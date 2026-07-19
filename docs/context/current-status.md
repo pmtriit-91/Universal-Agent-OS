@@ -35,10 +35,12 @@ The private host was subsequently hardened and reverified. GitHub Actions now us
 a selected allowlist with full-SHA enforcement; fork workflows are disabled;
 workflow tokens are read-only; and Dependency graph, Dependabot alerts, and malware
 alerts are enabled. Hosted CI run #10 passed all three operating systems on final
-checkpoint commit `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`. Optional Claude
-Code and Gemini CLI recovery attempts were blocked by external account credit and
-OAuth prerequisites, respectively, so neither is marked verified. Antigravity also
-remains evidence-required.
+checkpoint commit `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`. After those host
+rules were active, run #11 passed all three operating systems on commit
+`140b42d8c0bd24882f344bdea0361cdef7b7f035`. Optional Claude Code and Gemini
+CLI recovery attempts were blocked by external account credit and OAuth
+prerequisites, respectively, so neither is marked verified. Antigravity also remains
+evidence-required.
 
 The AOS-12.3 release follows the required two-commit checkpoint. Its generated
 `verified-release` manifest points to content commit
@@ -60,6 +62,8 @@ release-owned source bytes.
   passed the final documentation/Context Memory checkpoint on all three operating
   systems. Current host-hardening evidence is recorded in
   `docs/evidence/host-security-hardening-2026-07-19.md`.
+- [Hosted CI run #11](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686877044)
+  passed all three operating systems after the restricted Actions policy was active.
 - Research connectors remain optional and cannot prove release completion.
 - Operational candidate state and connector receipts are runtime-owned. Release JSON
   stores active routing/provenance/lifecycle authority, not transient discovery state.

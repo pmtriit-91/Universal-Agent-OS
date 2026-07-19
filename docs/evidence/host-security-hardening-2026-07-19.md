@@ -12,6 +12,11 @@ make the repository public.
 - [Hosted CI run #10](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686455959)
   passed Ubuntu, macOS, and Windows on commit
   `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`.
+- After the selected-actions allowlist and full-SHA host rule were saved,
+  [hosted CI run #11](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686877044)
+  passed Ubuntu, macOS, and Windows on commit
+  `140b42d8c0bd24882f344bdea0361cdef7b7f035`. This verifies that the hardened
+  policy still permits the governed workflow.
 - Dependency graph, Dependabot alerts, and Dependabot malware alerts are enabled.
 - GitHub Actions is restricted to actions owned by `pmtriit-91` plus the explicit
   `actions/checkout@*` and `actions/setup-python@*` allowlist.

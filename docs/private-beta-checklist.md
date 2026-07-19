@@ -13,6 +13,10 @@ corresponding commit, CI run, transaction receipt, or host setting.
   macOS, and Windows in
   [hosted CI run #10](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686455959)
   on commit `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`.
+- [x] After host hardening, the restricted Actions policy was exercised by
+  [hosted CI run #11](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686877044);
+  Ubuntu, macOS, and Windows all passed on commit
+  `140b42d8c0bd24882f344bdea0361cdef7b7f035`.
 - [x] Node, Python, and documentation fixtures report `BOUND` plus `FRESH`.
 - [x] V8 and V9 working-baseline migration apply and rollback receipts pass.
 - [x] Reproducible package and protected application inventory checks pass.

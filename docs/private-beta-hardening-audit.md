@@ -48,6 +48,9 @@ rule identifier.
 - [Hosted CI run #10](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686455959):
   success on all three jobs for final checkpoint commit
   `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`.
+- [Hosted CI run #11](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686877044):
+  success on all three jobs after the selected-actions allowlist and full-SHA host
+  rule were active, on commit `140b42d8c0bd24882f344bdea0361cdef7b7f035`.
 - The private GitHub host was reviewed and hardened. Actions now use a selected
   allowlist with full-SHA enforcement, fork workflows are disabled, workflow tokens
   are read-only, and Dependency graph plus Dependabot alerting are enabled. See the

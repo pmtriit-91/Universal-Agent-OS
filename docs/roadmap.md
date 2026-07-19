@@ -51,12 +51,12 @@ control, project isolation, provenance, or rollback.
   audit. Local acceptance is 27/27 and hosted run #9 passed Ubuntu, macOS, and
   Windows. It deliberately does not choose a project license or authorize
   publication.
-- Private-host operation was reverified after AOS-12.3: hosted run #10 passed all
-  three operating systems; selected Actions allowlisting and full-SHA enforcement
-  are active; fork workflows are disabled; workflow tokens are read-only; and
-  Dependency graph plus Dependabot alerting are enabled. Optional Claude and Gemini
-  recovery attempts remain unverified because external account prerequisites blocked
-  completion, not because a bridge failure was observed.
+- Private-host operation was reverified after AOS-12.3: hosted runs #10 and #11
+  passed all three operating systems, with #11 exercising the hardened selected
+  Actions allowlist and full-SHA rule. Fork workflows are disabled; workflow tokens
+  are read-only; and Dependency graph plus Dependabot alerting are enabled. Optional
+  Claude and Gemini recovery attempts remain unverified because external account
+  prerequisites blocked completion, not because a bridge failure was observed.
 
 ## Active sequence
 
