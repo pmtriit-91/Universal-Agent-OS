@@ -25,14 +25,26 @@ def load_json(path: Path, default: Any) -> Any:
 
 
 def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
-    process = subprocess.run(
-        argv,
-        cwd=PROJECT_ROOT,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-        check=False,
-    )
+    try:
+        process = subprocess.run(
+            argv,
+            cwd=PROJECT_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as error:
+        stdout = error.stdout if isinstance(error.stdout, str) else ""
+        stderr = error.stderr if isinstance(error.stderr, str) else ""
+        return {
+            "returncode": 124,
+            "parsed": {},
+            "stdout": stdout[-2000:],
+            "stderr": stderr[-2000:],
+            "timed_out": True,
+            "timeout_seconds": timeout,
+        }
     try:
         parsed = json.loads(process.stdout) if process.stdout.strip() else {}
     except json.JSONDecodeError:
@@ -42,6 +54,8 @@ def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
         "parsed": parsed,
         "stdout": process.stdout[-2000:],
         "stderr": process.stderr[-2000:],
+        "timed_out": False,
+        "timeout_seconds": timeout,
     }
 
 
@@ -148,13 +162,19 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
         argv = list(case["argv"])
         if argv and argv[0] in {"python", "python3", "py"}:
             argv[0] = sys.executable
-        command_result = run_json(argv)
+        timeout_seconds = case.get("timeout_seconds", 30)
+        if not isinstance(timeout_seconds, int) or not 1 <= timeout_seconds <= 300:
+            result.update({"passed": False, "error": "timeout_seconds must be an integer from 1 to 300"})
+            return result
+        command_result = run_json(argv, timeout=timeout_seconds)
         actual_ok = command_result["parsed"].get("ok") is True
         result.update(
             {
                 "passed": actual_ok is case.get("expected_ok", True),
                 "actual_ok": actual_ok,
                 "returncode": command_result["returncode"],
+                "timed_out": command_result["timed_out"],
+                "timeout_seconds": timeout_seconds,
             }
         )
         return result

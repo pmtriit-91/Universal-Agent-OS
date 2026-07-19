@@ -136,6 +136,7 @@
       "id": "control-center-security-and-parity",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-control-center-security.py"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {

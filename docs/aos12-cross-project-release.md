@@ -21,6 +21,11 @@ skills, runtime receipts, and application source remain consumer-owned.
   rollback. Dirty targets and custom root bridges are blocked.
 - Portable path validation rejects POSIX traversal, Windows drive paths, UNC paths,
   mixed-separator manifest entries, home-relative paths, and NUL on every host OS.
+- The release-local `.gitattributes` normalizes owned text to LF while classifying
+  governed vendor snapshots as non-text, so Git checkout cannot rewrite pinned vendor
+  bytes on Windows.
+- Behavioral command cases use bounded, case-specific timeouts and report a timeout as
+  a structured failed result instead of aborting the aggregate eval runner.
 - Two packages generated from the same manifest and selected client set have the
   same byte-tree digest.
 - CI runs the same dependency-free suite on Ubuntu, macOS, and Windows.

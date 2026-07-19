@@ -2,6 +2,7 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_owned_roots": [
+    ".gitattributes",
     ".agentignore",
     "AGENTS.md",
     "OS_MAINTENANCE_PROMPTS_VI.md",
