@@ -1,12 +1,12 @@
 # Agent OS Architecture Report & Evaluation (V8.0.7)
 
-This tailored report provides a comprehensive overview of the architectural principles, core features, strengths, weaknesses, and structural evaluations of **Agent OS** version **V8.0.7 (Runtime Enforcement Era)**. 
+This tailored report provides a comprehensive overview of the architectural principles, core features, strengths, weaknesses, and structural evaluations of **Agent OS** version **V8.0.7 (Runtime Enforcement Era)**.
 
 ---
 
 ## 1. Executive Summary
 
-**Agent OS** is a project-agnostic, markdown-driven agent operating system designed to run on top of advanced IDE environments. Its primary goal is to reduce orchestration cognition overhead while preserving and maximizing LLM reasoning depth. 
+**Agent OS** is a project-agnostic, markdown-driven agent operating system designed to run on top of advanced IDE environments. Its primary goal is to reduce orchestration cognition overhead while preserving and maximizing LLM reasoning depth.
 
 Version **V8.0.7** turns the prior markdown governance model into a more auditable runtime enforcement layer. It adds a local stdio MCP wrapper, deterministic workflow/capability resolver, redacted trace telemetry, behavioral eval runner, and private release snapshot governance for `.agents/` installations that intentionally remain outside application Git history.
 

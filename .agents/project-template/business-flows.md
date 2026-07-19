@@ -12,7 +12,7 @@ Steps:
 
 Critical rules:
 
-- 
+-
 
 Do not break:
 

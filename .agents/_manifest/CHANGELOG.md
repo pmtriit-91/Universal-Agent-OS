@@ -43,5 +43,5 @@
 - Curated eight MIT-licensed engineering skills from one pinned upstream revision.
 - Added dependency-free routing, lifecycle, firewall, and MCP behavioral evals.
 
-This repository copy is a `working-baseline` until an independent canonical Agent OS
-source repository and immutable release commit are designated.
+This repository is the local canonical Agent OS source. It remains unpublished and
+has no configured remote until the owner explicitly designates one.

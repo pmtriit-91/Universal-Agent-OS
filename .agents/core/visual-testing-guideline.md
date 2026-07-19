@@ -32,9 +32,9 @@ When a target element (like an Action button) is hidden inside a scrollable cont
 await page.evaluate(() => {
     const scroller = document.querySelector('.MuiDataGrid-virtualScroller');
     if (scroller) {
-        scroller.scrollTo({ 
-            left: scroller.scrollWidth, 
-            behavior: 'smooth' 
+        scroller.scrollTo({
+            left: scroller.scrollWidth,
+            behavior: 'smooth'
         });
     }
 });
