@@ -47,7 +47,7 @@ def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
 
 def resolve(prompt: str) -> dict[str, Any]:
     return run_json(
-        ["python3", ".agents/_tools/agent_os_resolver.py", "resolve", "--prompt", prompt],
+        [sys.executable, ".agents/_tools/agent_os_resolver.py", "resolve", "--prompt", prompt],
         timeout=10,
     )["parsed"]
 
@@ -81,7 +81,7 @@ def mcp_tools() -> list[str]:
         ]
     )
     process = subprocess.run(
-        ["python3", ".agents/_tools/agent_os_mcp_server.py"],
+        [sys.executable, ".agents/_tools/agent_os_mcp_server.py"],
         cwd=PROJECT_ROOT,
         input=payload,
         capture_output=True,
@@ -116,7 +116,7 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
         result.update({"passed": actual == case["expected_blocked"], "actual_blocked": actual})
         return result
     if case_type == "lifecycle":
-        actual = run_json(["python3", ".agents/_tools/agent_os_lifecycle.py", case["command"]])["parsed"]
+        actual = run_json([sys.executable, ".agents/_tools/agent_os_lifecycle.py", case["command"]])["parsed"]
         expected_state = case.get("expected_state")
         if expected_state == "derived":
             adapter_state = actual.get("adapter", {}).get("state")
@@ -145,7 +145,10 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
         )
         return result
     if case_type == "command":
-        command_result = run_json(case["argv"])
+        argv = list(case["argv"])
+        if argv and argv[0] in {"python", "python3", "py"}:
+            argv[0] = sys.executable
+        command_result = run_json(argv)
         actual_ok = command_result["parsed"].get("ok") is True
         result.update(
             {

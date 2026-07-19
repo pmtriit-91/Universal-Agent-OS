@@ -2,18 +2,10 @@
   "version": "9.1.0",
   "name": "Universal Agent OS Client Policy",
   "state_source": "_tools/agent_os_lifecycle.py doctor",
-  "clients": {
-    "codex": {
-      "root_bridge": "AGENTS.md",
-      "native_skills": ".agents/skills",
-      "fresh_session_validation_required": true
-    },
-    "antigravity": {
-      "native_agents_root": ".agents",
-      "global_symlink_allowed": false,
-      "repository_local_shim": "evidence_required"
-    }
-  },
+  "client_bridge_registry": "project-template/client-bridges.json",
+  "reference_client": "codex",
+  "fresh_session_validation_required": true,
+  "global_symlink_allowed": false,
   "modes": {
     "FAST": { "max_files": 6, "vendor_skills": "off_by_default" },
     "STANDARD": { "max_files": 16, "vendor_skills": "task_scoped" },

@@ -103,6 +103,25 @@ def main() -> None:
     rollback.add_argument("--transaction", required=True)
     rollback.add_argument("--confirm", action="store_true")
 
+    migration = top.add_parser("migration").add_subparsers(dest="action", required=True)
+    migration_inspect = migration.add_parser("inspect")
+    migration_inspect.add_argument("--target", default=".")
+    migration_plan = migration.add_parser("plan")
+    migration_plan.add_argument("--source", required=True)
+    migration_plan.add_argument("--target", default=".")
+    migration_apply = migration.add_parser("apply")
+    migration_apply.add_argument("--target", default=".")
+    migration_apply.add_argument("--plan", required=True)
+    migration_apply.add_argument("--confirm", action="store_true")
+    migration_rollback = migration.add_parser("rollback")
+    migration_rollback.add_argument("--target", default=".")
+    migration_rollback.add_argument("--transaction", required=True)
+    migration_rollback.add_argument("--confirm", action="store_true")
+
+    clients = top.add_parser("clients").add_subparsers(dest="action", required=True)
+    clients.add_parser("list")
+    clients.add_parser("validate")
+
     settings = top.add_parser("settings").add_subparsers(dest="action", required=True)
     settings.add_parser("show")
     serve = settings.add_parser("serve")
@@ -197,6 +216,21 @@ def main() -> None:
             if args.confirm:
                 command.append("--confirm")
         result = run_json(command)
+    elif args.area == "migration":
+        command = [".agents/_tools/agent_os_migrate.py", args.action, "--target", args.target]
+        if args.action == "plan":
+            command.extend(["--source", args.source])
+        elif args.action == "apply":
+            command.extend(["--plan", args.plan])
+            if args.confirm:
+                command.append("--confirm")
+        elif args.action == "rollback":
+            command.extend(["--transaction", args.transaction])
+            if args.confirm:
+                command.append("--confirm")
+        result = run_json(command)
+    elif args.area == "clients":
+        result = run_json([".agents/_tools/agent_os_clients.py", args.action])
     elif args.area == "settings" and args.action == "show":
         result = settings_snapshot()
     elif args.area == "settings" and args.action == "serve":

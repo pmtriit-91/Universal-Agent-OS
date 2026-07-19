@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from agent_os_paths import portable_relative
+
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 PROTOCOL_VERSION = "2025-06-18"
@@ -22,7 +24,7 @@ def error(code: str, message: str, details: dict[str, Any] | None = None) -> dic
 
 def run_script(arguments: list[str], timeout: int = 30) -> dict[str, Any]:
     process = subprocess.run(
-        ["python3", *arguments],
+        [sys.executable, *arguments],
         cwd=PROJECT_ROOT,
         capture_output=True,
         text=True,
@@ -48,7 +50,10 @@ def normalize_paths(raw_paths: Any) -> list[str]:
     normalized: list[str] = []
     root = PROJECT_ROOT.resolve()
     for raw in raw_paths:
-        candidate = Path(str(raw))
+        value = str(raw)
+        if not Path(value).is_absolute():
+            value = portable_relative(value)
+        candidate = Path(value)
         resolved = candidate.resolve() if candidate.is_absolute() else (root / candidate).resolve()
         if resolved != root and root not in resolved.parents:
             raise ValueError(f"Path is outside repository root: {raw}")
@@ -204,6 +209,14 @@ def tool_context_memory_handoffs(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_context_memory.py", "handoffs"])
 
 
+def tool_client_bridges(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_clients.py", "list"])
+
+
+def tool_migration_inspect(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_migrate.py", "inspect", "--target", "."])
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/doctor": tool_doctor,
     "agent_os/verify_core": tool_verify_core,
@@ -227,6 +240,8 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/context_memory_load": tool_context_memory_load,
     "agent_os/context_memory_tasks": tool_context_memory_tasks,
     "agent_os/context_memory_handoffs": tool_context_memory_handoffs,
+    "agent_os/client_bridges": tool_client_bridges,
+    "agent_os/migration_inspect": tool_migration_inspect,
 }
 
 TOOLS = [
@@ -379,6 +394,16 @@ TOOLS = [
     {
         "name": "agent_os/context_memory_handoffs",
         "description": "Read hash-verifiable project handoff receipts without mutating tasks or memory.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/client_bridges",
+        "description": "List governed repository-local client bridges and their discovery evidence from the canonical registry.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/migration_inspect",
+        "description": "Read the current repository migration family, protected inventory, Git cleanliness, and bridge compatibility without writing.",
         "inputSchema": {"type": "object", "properties": {}},
     },
 ]

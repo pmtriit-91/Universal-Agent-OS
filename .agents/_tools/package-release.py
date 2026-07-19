@@ -11,11 +11,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from agent_os_clients import load_registry, validate as validate_clients
 from agent_os_lifecycle import verify_core
+from agent_os_paths import safe_join
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "_manifest" / "base-release-manifest.json"
-BRIDGE_TEMPLATE = ROOT / "project-template" / "AGENTS.md"
 
 
 def load_json(path: Path) -> Any:
@@ -26,15 +27,7 @@ def load_json(path: Path) -> Any:
 
 
 def safe_path(root: Path, relative: str) -> Path:
-    candidate = Path(relative)
-    if candidate.is_absolute() or ".." in candidate.parts or not candidate.parts:
-        raise ValueError(f"unsafe manifest path: {relative}")
-    path = root.joinpath(*candidate.parts)
-    resolved_root = root.resolve()
-    resolved_parent = path.parent.resolve()
-    if resolved_parent != resolved_root and resolved_root not in resolved_parent.parents:
-        raise ValueError(f"manifest path escapes package root: {relative}")
-    return path
+    return safe_join(root, relative, canonical=True)
 
 
 def copy_entry(source: Path, destination: Path) -> None:
@@ -50,6 +43,7 @@ def copy_entry(source: Path, destination: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Package Universal Agent OS release bytes")
     parser.add_argument("--destination", required=True)
+    parser.add_argument("--client", action="append", default=[], help="Add a governed optional client shim by registry ID")
     parser.add_argument("--confirm", action="store_true")
     args = parser.parse_args()
     if not args.confirm:
@@ -79,6 +73,18 @@ def main() -> None:
         print(json.dumps({"ok": False, "reason_codes": ["MANIFEST_INVALID"]}, indent=2))
         raise SystemExit(2)
 
+    client_registry = load_registry()
+    client_validation = validate_clients(client_registry)
+    if not client_validation.get("ok"):
+        print(json.dumps({"ok": False, "reason_codes": ["CLIENT_BRIDGE_REGISTRY_INVALID"], "validation": client_validation}, indent=2))
+        raise SystemExit(2)
+    by_id = {item["id"]: item for item in client_registry["bridges"]}
+    requested = ["codex", *args.client]
+    unknown = sorted(set(requested) - set(by_id))
+    if unknown:
+        print(json.dumps({"ok": False, "reason_codes": ["CLIENT_BRIDGE_UNKNOWN"], "clients": unknown}, indent=2))
+        raise SystemExit(2)
+
     release_root = destination / ".agents"
     copied = 0
     try:
@@ -89,7 +95,17 @@ def main() -> None:
             copy_entry(safe_path(ROOT, relative), safe_path(release_root, relative))
             copied += 1
         copy_entry(MANIFEST, release_root / "_manifest" / "base-release-manifest.json")
-        copy_entry(BRIDGE_TEMPLATE, destination / "AGENTS.md")
+        installed: dict[str, str] = {}
+        for identifier in requested:
+            bridge = by_id[identifier]
+            root_file = bridge["root_file"]
+            template = safe_path(ROOT, bridge["template"])
+            target = safe_path(destination, root_file)
+            if root_file not in installed:
+                copy_entry(template, target)
+                installed[root_file] = identifier
+            elif target.read_bytes() != template.read_bytes():
+                raise ValueError(f"client bridge root conflict: {root_file}")
     except Exception as exc:
         print(json.dumps({"ok": False, "reason_codes": ["PACKAGE_FAILED"], "error": str(exc)}, indent=2))
         raise SystemExit(2)
@@ -101,6 +117,8 @@ def main() -> None:
         "manifest_entries": len(entries),
         "copied_entries": copied,
         "root_bridge": "AGENTS.md",
+        "client_bridges": sorted(installed),
+        "requested_clients": sorted(set(requested)),
         "application_scopes_included": False,
     }
     print(json.dumps(output, ensure_ascii=False, indent=2))

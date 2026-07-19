@@ -9,3 +9,8 @@ lifecycle engine. It has no project command runner and no release update endpoin
 
 `ide-policy.json` describes client expectations but is not a second lifecycle state
 authority.
+
+`project-template/client-bridges.json` is the machine-readable client authority.
+Codex is the reference client. Optional `CLAUDE.md` and `GEMINI.md` files only redirect
+to the canonical bridge; they do not duplicate policy or prove auto-discovery for an
+unwitnessed client version. Packaging can add governed shims with `--client`.

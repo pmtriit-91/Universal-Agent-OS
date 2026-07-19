@@ -23,6 +23,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from agent_os_paths import safe_join
+
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_REL = "project/context/context-manifest.json"
@@ -129,24 +131,10 @@ class ContextMemoryService:
         self.now = now
 
     def path(self, relative: str) -> Path:
-        candidate = Path(str(relative))
-        if candidate.is_absolute() or not candidate.parts or ".." in candidate.parts:
-            raise ValueError(f"unsafe Agent OS path: {relative}")
-        path = self.root.joinpath(*candidate.parts)
-        parent = path.parent.resolve()
-        if parent != self.root and self.root not in parent.parents:
-            raise ValueError(f"Agent OS path escapes root: {relative}")
-        return path
+        return safe_join(self.root, str(relative))
 
     def evidence_path(self, relative: str) -> Path:
-        candidate = Path(str(relative))
-        if candidate.is_absolute() or not candidate.parts or ".." in candidate.parts:
-            raise ValueError(f"unsafe evidence path: {relative}")
-        path = self.project_root.joinpath(*candidate.parts)
-        parent = path.parent.resolve()
-        if parent != self.project_root and self.project_root not in parent.parents:
-            raise ValueError(f"evidence path escapes repository: {relative}")
-        return path
+        return safe_join(self.project_root, str(relative))
 
     @staticmethod
     def application_owned(relative: str) -> bool:

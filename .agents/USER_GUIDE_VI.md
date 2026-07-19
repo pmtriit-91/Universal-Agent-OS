@@ -167,6 +167,36 @@ Sau khi review exact diff, verified source có thể được apply bằng trans
 rollback nếu post-apply verification thất bại. Commit, push và publish vẫn là các
 quyền riêng biệt, không được suy ra từ việc approve update.
 
+## Dùng trên nhiều dự án và nhiều client
+
+Codex là client chuẩn và đọc `AGENTS.md`. Danh sách client nằm trong một registry có
+thể kiểm tra bằng:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py clients list
+```
+
+`CLAUDE.md` và `GEMINI.md` tùy chọn chỉ chuyển hướng về `AGENTS.md`; chúng không chứa
+policy riêng và không tự chứng minh rằng mọi phiên bản client đều auto-discover file.
+Khi đóng gói, có thể chọn shim bằng `--client`; root `AGENTS.md` vẫn luôn có mặt.
+
+Bản V8 cũ hoặc V9 working-baseline phải dùng migration transaction, không copy đè:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py migration inspect
+python3 .agents/_tools/agent_os_cli.py migration plan --source /duong-dan/release/.agents
+python3 .agents/_tools/agent_os_cli.py migration apply --plan PLAN_ID --confirm
+```
+
+Plan khóa source manifest, Git HEAD, họ phiên bản, release inventory và digest vùng
+project-owned. Repository dirty, bridge custom cần merge tay hoặc source chưa verified
+đều bị chặn. Apply backup byte cũ, verify Core mới, giữ Project Adapter/Memory và có
+rollback tường minh.
+
+Bộ acceptance dựng ba repo tạm không liên quan (Node monorepo, Python service và site
+tài liệu), yêu cầu `BOUND` + `FRESH`, đồng thời kiểm tra path kiểu Windows/POSIX và
+package tái lập. CI chạy cùng suite trên Ubuntu, macOS và Windows.
+
 Bộ vendor hiện hành là 8 skill kỹ thuật được chọn lọc từ `addyosmani/agent-skills`,
 khóa tại một commit MIT cụ thể. `notebooklm-mcp-cli` và `obra/superpowers` được ghi
 nhận là nguồn nghiên cứu đã pin; chỉ phần nguyên lý phù hợp được chuyển hóa vào local

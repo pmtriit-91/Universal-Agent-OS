@@ -17,6 +17,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from agent_os_paths import portable_relative, safe_join
+
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 VERSION = "9.1.0"
@@ -249,7 +251,11 @@ def manifest_entries(manifest: dict[str, Any]) -> tuple[dict[str, dict[str, Any]
         path = entry.get("path")
         digest = entry.get("sha256")
         entry_type = entry.get("type")
-        if not isinstance(path, str) or not path or path in parsed:
+        try:
+            normalized = portable_relative(path, canonical=True)
+        except (TypeError, ValueError):
+            normalized = None
+        if not isinstance(path, str) or normalized != path or path in parsed:
             errors.append(f"MANIFEST_ENTRY_PATH_INVALID:{index}")
             continue
         if entry_type not in {"file", "symlink"} or not isinstance(digest, str) or not FULL_SHA256.fullmatch(digest):
@@ -482,15 +488,7 @@ def plan_update(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def update_relative_path(root: Path, relative: str) -> Path:
-    candidate = Path(relative)
-    if candidate.is_absolute() or ".." in candidate.parts or not candidate.parts:
-        raise ValueError(f"unsafe update path: {relative}")
-    resolved_root = root.resolve()
-    destination = root.joinpath(*candidate.parts)
-    resolved_parent = destination.parent.resolve()
-    if resolved_parent != resolved_root and resolved_root not in resolved_parent.parents:
-        raise ValueError(f"update path escapes release root: {relative}")
-    return destination
+    return safe_join(root, relative, canonical=True)
 
 
 def remove_update_path(path: Path) -> None:

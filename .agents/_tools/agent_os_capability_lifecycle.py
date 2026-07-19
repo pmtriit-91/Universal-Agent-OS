@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from agent_os_capabilities import INTEGRATION_MODES, tokens, trigger_matches_text
+from agent_os_paths import portable_relative, safe_join
 from agent_os_research import FULL_COMMIT, normalized_receipt_hash, validate_candidate
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
@@ -114,10 +115,7 @@ def decoded(value: str | None) -> bytes | None:
 
 
 def safe_relative(value: str) -> str:
-    candidate = Path(value)
-    if candidate.is_absolute() or not candidate.parts or ".." in candidate.parts:
-        raise ValueError(f"unsafe target path: {value}")
-    return candidate.as_posix()
+    return portable_relative(value)
 
 
 def receipt_hash(receipt: dict[str, Any]) -> str:
@@ -144,11 +142,7 @@ class CapabilityLifecycleService:
 
     def path(self, relative: str) -> Path:
         relative = safe_relative(relative)
-        path = self.root.joinpath(*Path(relative).parts)
-        resolved_parent = path.parent.resolve()
-        if resolved_parent != self.root and self.root not in resolved_parent.parents:
-            raise ValueError(f"target escapes Agent OS root: {relative}")
-        return path
+        return safe_join(self.root, relative)
 
     def git(self, *arguments: str) -> str | None:
         try:

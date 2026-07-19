@@ -1,6 +1,6 @@
 {
   "version": "9.1.0",
-  "purpose": "Behavioral checks for routing, context firewall, split integrity, capability lifecycle, project-bound Context Memory, update planning, and MCP readiness.",
+  "purpose": "Behavioral checks for routing, context firewall, split integrity, capability lifecycle, project-bound Context Memory, cross-project release, migrations, portable paths, client bridges, update planning, and MCP readiness.",
   "cases": [
     {
       "id": "route-agent-os-maintenance",
@@ -109,6 +109,30 @@
       "expected_ok": true
     },
     {
+      "id": "portable-path-safety",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-portable-paths.py"],
+      "expected_ok": true
+    },
+    {
+      "id": "client-bridge-registry",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/agent_os_clients.py", "validate"],
+      "expected_ok": true
+    },
+    {
+      "id": "cross-project-release-recovery",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-cross-project-release.py"],
+      "expected_ok": true
+    },
+    {
+      "id": "v8-v9-migration-transactions",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-agent-os-migrations.py"],
+      "expected_ok": true
+    },
+    {
       "id": "control-center-security-and-parity",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-control-center-security.py"],
@@ -157,7 +181,9 @@
         "agent_os/context_memory_doctor",
         "agent_os/context_memory_load",
         "agent_os/context_memory_tasks",
-        "agent_os/context_memory_handoffs"
+        "agent_os/context_memory_handoffs",
+        "agent_os/client_bridges",
+        "agent_os/migration_inspect"
       ]
     }
   ]

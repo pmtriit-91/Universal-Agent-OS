@@ -30,6 +30,15 @@ and routing tools.
 - `agent_os/research_status`
 - `agent_os/validate_research_registry`
 - `agent_os/effective_settings`
+- `agent_os/capability_lifecycle_status`
+- `agent_os/usage_review`
+- `agent_os/show_candidate`
+- `agent_os/context_memory_doctor`
+- `agent_os/context_memory_load`
+- `agent_os/context_memory_tasks`
+- `agent_os/context_memory_handoffs`
+- `agent_os/client_bridges`
+- `agent_os/migration_inspect`
 
 Each tool returns structured JSON with `ok` and task-specific details. `doctor` may
 truthfully return `ok: false, state: UNBOUND` when no Project Adapter exists. This is
@@ -46,3 +55,8 @@ Research status does not probe GitHub, NotebookLM, local indexes, or MCP servers
 reports connector configuration as `not-probed`; connector failure is isolated from
 boot and active routing. Candidate discovery and every integration write remain
 outside the early MCP surface.
+
+Context Memory tools diagnose and read only; they never apply a proposal. Client
+bridge listing is generated from the registry. Migration inspection reports only the
+current repository family and guards. Migration plan/apply/rollback remain CLI-only
+because they require transaction approval semantics.

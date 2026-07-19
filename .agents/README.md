@@ -205,6 +205,36 @@ context paths, project association, timestamps, and secret/path hygiene before a
 atomic write. A fingerprint is freshness/integrity metadata, not project identity by
 itself.
 
+## Cross-project clients and migrations
+
+Codex uses the canonical `AGENTS.md` bridge. Optional client shims are selected from
+`project-template/client-bridges.json`; their generated catalog can be rebuilt with:
+
+```bash
+python3 .agents/_tools/agent_os_clients.py render-readme --confirm
+python3 .agents/_tools/package-release.py --destination /tmp/release \
+  --client claude-code --client gemini-cli --confirm
+```
+
+Thin shims redirect to `AGENTS.md` and add no policy. A shim marked
+`client-dependent` or `evidence-required` is not a claim that every client version
+will auto-discover it.
+
+Legacy V8 and V9 working-baseline consumers migrate through a separate reviewed
+transaction:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py migration inspect
+python3 .agents/_tools/agent_os_cli.py migration plan --source /path/to/release/.agents
+python3 .agents/_tools/agent_os_cli.py migration apply --plan PLAN_ID --confirm
+```
+
+Migration rejects dirty repositories, unverified sources, stale plans, altered
+protected bytes, and root bridges requiring a manual merge. It backs up every
+release-owned target byte, verifies the new Core, and supports explicit rollback.
+Portable path validation applies the same Windows/POSIX rejection rules regardless
+of the host running the tool.
+
 ## Transactional updates
 
 Inspect a candidate `.agents` release without applying it:

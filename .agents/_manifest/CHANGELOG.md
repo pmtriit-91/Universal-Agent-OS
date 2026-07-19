@@ -1,5 +1,22 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-12 — Cross-project and cross-client release
+
+- Added three unrelated disposable consumer fixtures that bind a Node monorepo,
+  Python service, and documentation site, then recover `BOUND` plus `FRESH` state.
+- Added a machine-readable client bridge registry, generated catalog, optional thin
+  package shims, and read-only CLI/MCP views; Codex remains the reference client.
+- Added transactional V8 legacy and V9 working-baseline migration with dirty-target,
+  source provenance, HEAD/hash, protected-inventory, root-bridge, rollback, and
+  post-integrity gates.
+- Added host-independent path validation for POSIX traversal, Windows drives, UNC,
+  mixed separators, home paths, NUL, and symlink-parent escape.
+- Removed hard-coded `python3` process launches so the eval/MCP stack uses the active
+  interpreter on macOS, Linux, and Windows.
+- Added reproducible package byte-tree checks and a three-OS hosted CI matrix.
+- Kept non-Codex discovery evidence explicit and separated private-beta readiness
+  from public publication.
+
 ## V9.1.0 AOS-11 — Universal Context Memory
 
 - Added project-bound hot/warm/cold Context Memory stores with explicit authority,
