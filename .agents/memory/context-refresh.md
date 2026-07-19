@@ -1,21 +1,23 @@
 # Context Refresh Protocol — V9.1.0
 
+Context Memory is a project-bound index of verified records, not a transcript and
+not a substitute for current source.
+
 When starting a new session or large task:
 
-1. Read root `AGENTS.md`.
-2. Read `core/bootstrap.md`.
-3. Read `core/runtime-state.md`.
-4. Read project-specific memory if relevant.
-5. Read directly related source files.
-6. Inspect nearest dependency layer.
-7. Execute.
+1. Follow the root bridge and run the Agent OS lifecycle doctor.
+2. Continue only when the lifecycle state permits project context.
+3. If `project/context/context-manifest.json` exists, run:
 
-## External Memory
+   ```bash
+   python3 .agents/_tools/agent_os_context_memory.py doctor
+   ```
 
-Use external AgentMemory only when:
-- user explicitly asks,
-- task continues prior work,
-- current project memory is insufficient,
-- or there is a clear continuity trigger.
+4. Load hot context only when the diagnosis is `FRESH`. A `STALE` result may be
+   inspected as non-authoritative evidence; `DEGRADED` blocks memory authority.
+5. Reconcile every relevant record with its source refs, current Git, and direct
+   dependencies before mutation.
+6. Load warm context just in time. Load cold research only when the task needs it.
 
-External memory must be verified against current source code.
+NotebookLM and other external memory surfaces are cold research inputs. They cannot
+provide project identity, active-task authority, or completion evidence.

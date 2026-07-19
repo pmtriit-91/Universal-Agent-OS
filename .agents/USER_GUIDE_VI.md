@@ -28,8 +28,8 @@ Skill lõi có thể tự khám phá:
 - `thinking/constitution-first`: đối chiếu nhiệm vụ với mission và tiêu chí thành công.
 - `thinking/architecture-challenge-framework`: phản biện kiến trúc trước thay đổi lớn.
 
-`project-memory` là skill do từng ứng dụng sở hữu và chỉ có authority khi adapter ở
-trạng thái `BOUND`.
+`project-memory` là projection do từng ứng dụng sở hữu và chỉ có authority khi
+adapter ở trạng thái `BOUND` đồng thời Context Memory ở trạng thái `FRESH`.
 
 Người dùng không cần nhớ tên hoặc vị trí skill. Router V2 đọc descriptor nhỏ gọn để
 lọc theo lifecycle/permission, chọn đúng một capability chính và giải thích bằng
@@ -92,6 +92,36 @@ Update checker giữ pin cũ active cho đến khi plan mới được apply. `m
 Usage receipt chỉ lưu HMAC của task và metadata đã redaction, không lưu raw prompt.
 MCP vẫn chỉ đọc; commit, push và verified release vẫn là approval riêng.
 
+## Context Memory phổ quát
+
+Agent OS chỉ đóng gói engine, policy, schema và template. Dữ liệu thật luôn nằm trong
+`project/context/**`; projection nhỏ cho client nằm ở
+`skills/project-memory/SKILL.md`. Cả hai vùng đều thuộc dự án và không đi vào release.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py memory doctor
+python3 .agents/_tools/agent_os_cli.py memory load --tier hot
+python3 .agents/_tools/agent_os_cli.py memory initialize
+python3 .agents/_tools/agent_os_cli.py memory refresh
+python3 .agents/_tools/agent_os_cli.py memory propose /duong-dan/record.json
+python3 .agents/_tools/agent_os_cli.py memory apply --plan PLAN_ID --confirm
+```
+
+- `hot`: identity, trạng thái hiện tại, guardrail và issue quan trọng; có thể load lúc boot.
+- `warm`: decision, architecture, convention và known issue; chỉ load khi cần.
+- `cold`: research/history; NotebookLM chỉ được ở tầng này với authority
+  `research-only`.
+
+Mỗi record phải trỏ đến evidence và hash hiện tại. Sai project/remote, source stale,
+hai nguồn cùng authority mâu thuẫn, task trùng scope hoặc base commit cũ đều được đánh
+dấu trước mutation. `STALE` có thể đọc để đối chiếu nhưng không có authority;
+`DEGRADED` bị chặn.
+
+Task claim và handoff cũng tạo plan exact diff rồi mới apply. Handoff lưu kết quả đã
+xác minh, rủi ro còn lại, next action và evidence; không lưu conversation. Compaction
+chỉ summarize rồi archive cold research/history, không xóa record gốc hoặc decision
+đang active. MCP chỉ đọc; CLI và Control Center mới có write transaction.
+
 ## Control Center
 
 Mở Settings UI local bằng:
@@ -106,7 +136,7 @@ biết mục đích, khi dùng/không dùng, nguồn, commit/license, integratio
 permission, eval, decision và số activation receipt đã redaction; raw prompt không
 được lưu mặc định.
 
-Thay đổi settings hoặc capability luôn tạo plan có exact diff, Git HEAD, hash
+Thay đổi settings, capability hoặc Context Memory luôn tạo plan có exact diff, Git HEAD, hash
 trước/sau, protected digest và expiry. Nút Apply chỉ hoạt động sau xác nhận và
 revalidate; lỗi sẽ rollback. Core hard safety không thể tắt từ UI. Commit/push vẫn
 tách riêng và mặc định không có.

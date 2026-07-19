@@ -18,7 +18,11 @@
   },
   "memory": {
     "project_memory_requires_bound_adapter": true,
-    "source_evidence_over_memory": true
+    "context_memory_requires_fresh_diagnosis": true,
+    "source_evidence_over_memory": true,
+    "raw_conversation_allowed": false,
+    "notebooklm_max_tier": "cold",
+    "compaction": "summarize-then-archive"
   },
   "tools": {
     "capabilities_are_not_permission": true,

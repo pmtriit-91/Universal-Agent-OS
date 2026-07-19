@@ -185,6 +185,25 @@ def tool_show_candidate(arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_domain.py", "candidate", "--candidate", candidate])
 
 
+def tool_context_memory_doctor(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_context_memory.py", "doctor"])
+
+
+def tool_context_memory_load(arguments: dict[str, Any]) -> dict[str, Any]:
+    tier = arguments.get("tier", "hot")
+    if tier not in {"hot", "warm", "cold"}:
+        return error("INVALID_ARGUMENT", "tier must be hot, warm, or cold")
+    return run_script([".agents/_tools/agent_os_context_memory.py", "load", "--tier", tier])
+
+
+def tool_context_memory_tasks(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_context_memory.py", "tasks"])
+
+
+def tool_context_memory_handoffs(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_context_memory.py", "handoffs"])
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/doctor": tool_doctor,
     "agent_os/verify_core": tool_verify_core,
@@ -204,6 +223,10 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/capability_lifecycle_status": tool_capability_lifecycle_status,
     "agent_os/usage_review": tool_usage_review,
     "agent_os/show_candidate": tool_show_candidate,
+    "agent_os/context_memory_doctor": tool_context_memory_doctor,
+    "agent_os/context_memory_load": tool_context_memory_load,
+    "agent_os/context_memory_tasks": tool_context_memory_tasks,
+    "agent_os/context_memory_handoffs": tool_context_memory_handoffs,
 }
 
 TOOLS = [
@@ -334,6 +357,29 @@ TOOLS = [
             "properties": {"candidate": {"type": "string"}},
             "required": ["candidate"],
         },
+    },
+    {
+        "name": "agent_os/context_memory_doctor",
+        "description": "Diagnose project-bound Context Memory freshness, contamination, authority conflicts, and task overlap without writing.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/context_memory_load",
+        "description": "Read one Context Memory tier with explicit freshness and authority metadata; stale memory is never promoted to authority.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"tier": {"type": "string", "enum": ["hot", "warm", "cold"]}},
+        },
+    },
+    {
+        "name": "agent_os/context_memory_tasks",
+        "description": "Read the project-owned active-task ledger and overlap/stale-base diagnostics.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/context_memory_handoffs",
+        "description": "Read hash-verifiable project handoff receipts without mutating tasks or memory.",
+        "inputSchema": {"type": "object", "properties": {}},
     },
 ]
 

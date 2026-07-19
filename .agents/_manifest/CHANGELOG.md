@@ -1,5 +1,25 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-11 — Universal Context Memory
+
+- Added project-bound hot/warm/cold Context Memory stores with explicit authority,
+  evidence hashes, budgets, freshness diagnosis, and contamination protection.
+- Added independent `UNCONFIGURED`, `FRESH`, `STALE`, and `DEGRADED` memory states;
+  only `BOUND` plus `FRESH` permits the generated Project Memory projection.
+- Kept actual records, task ledger, handoffs, and projection application-owned while
+  shipping only engine, policy, schemas, templates, clients, and evals in Core.
+- Added two-phase initialize, refresh, record proposal, task claim, handoff, and cold
+  compaction transactions with Git/target guards, lock, exact diff, and rollback.
+- Added overlapping task-scope and stale-base detection plus immutable,
+  hash-verifiable handoff receipts for concurrent agents.
+- Rejected raw conversations, prompts, scratchpads, and chain-of-thought; restricted
+  NotebookLM to cold `research-only` authority.
+- Added CLI and Control Center write flows plus read-only MCP diagnosis, tier load,
+  task, and handoff projections.
+- Added fixtures for fresh recovery, wrong-project/remote contamination, source
+  drift, authority conflict, evidence refresh, partial failure, concurrent plans,
+  compaction preservation, and projection budgets.
+
 ## V9.1.0 AOS-10 — Autonomous capability lifecycle
 
 - Added one-approval transactional integration for eligible `vendor-pin`,

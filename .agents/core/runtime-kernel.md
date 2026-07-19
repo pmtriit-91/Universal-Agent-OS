@@ -12,7 +12,8 @@ sacrificing evidence, human control, project isolation, or safe transactions.
 2. State is derived from current evidence; it is never trusted as a mutable
    status flag.
 3. Read-only diagnostics remain available in every state.
-4. Project Memory and Adapter commands require `BOUND`.
+4. Adapter commands require `BOUND`; Project Memory authority additionally
+   requires a project-bound Context Memory result of `FRESH`.
 5. Core integrity and Adapter validity are independent checks.
 6. Git HEAD is freshness metadata, never project identity.
 7. Core update writes are restricted to release-owned manifest paths.
@@ -21,6 +22,10 @@ sacrificing evidence, human control, project isolation, or safe transactions.
    inactive.
 10. Stable OS and Adapter files remain Git-trackable; only explicit runtime
     output is ignored.
+11. Actual context records, task ledgers, handoffs, and memory projections are
+    application-owned. Core owns only their engine, policy, schemas, and templates.
+12. Raw conversations and chain-of-thought are not Context Memory records.
+    NotebookLM remains a cold research surface and cannot become boot authority.
 
 ## Derived states
 

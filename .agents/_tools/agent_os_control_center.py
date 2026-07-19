@@ -14,7 +14,8 @@ from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
 from agent_os_capability_lifecycle import CapabilityLifecycleService
-from agent_os_domain import candidate_show, lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
+from agent_os_context_memory import ContextMemoryService, load_json
+from agent_os_domain import candidate_show, lifecycle_snapshot, memory_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_transactions import TransactionService
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +27,7 @@ CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'sel
 class ControlCenterServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address: tuple[str, int], token: str, session_seconds: int, transactions: TransactionService | None = None, capability_transactions: CapabilityLifecycleService | None = None):
+    def __init__(self, address: tuple[str, int], token: str, session_seconds: int, transactions: TransactionService | None = None, capability_transactions: CapabilityLifecycleService | None = None, memory_transactions: ContextMemoryService | None = None):
         if address[0] != "127.0.0.1":
             raise ValueError("Control Center must bind exactly 127.0.0.1")
         super().__init__(address, ControlCenterHandler)
@@ -34,6 +35,7 @@ class ControlCenterServer(ThreadingHTTPServer):
         self.session_deadline = time.monotonic() + session_seconds
         self.transactions = transactions or TransactionService()
         self.capability_transactions = capability_transactions or CapabilityLifecycleService()
+        self.memory_transactions = memory_transactions or ContextMemoryService()
 
     @property
     def origin(self) -> str:
@@ -145,18 +147,28 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
                 result = lifecycle_snapshot()
             elif parsed.path == "/api/settings":
                 result = settings_snapshot()
+            elif parsed.path == "/api/memory":
+                result = memory_snapshot(service=self.server.memory_transactions)
+            elif parsed.path == "/api/memory/tasks":
+                result = self.server.memory_transactions.list_tasks()
+            elif parsed.path == "/api/memory/handoffs":
+                result = self.server.memory_transactions.list_handoffs()
             elif parsed.path == "/api/transactions":
                 settings_queue = self.server.transactions.queue()
                 capability_queue = self.server.capability_transactions.queue()
+                memory_plans = [load_json(path, {}) for path in sorted(self.server.memory_transactions.plans.glob("*.json"))] if self.server.memory_transactions.plans.is_dir() else []
+                memory_receipts = [load_json(path, {}) for path in sorted(self.server.memory_transactions.receipts.glob("*.json"))] if self.server.memory_transactions.receipts.is_dir() else []
                 result = {
                     "ok": settings_queue.get("ok") is True and capability_queue.get("ok") is True,
                     "plans": [
                         *({**item, "transaction_domain": "settings"} for item in settings_queue.get("plans", [])),
                         *({**item, "transaction_domain": "capability"} for item in capability_queue.get("plans", [])),
+                        *({**item, "transaction_domain": "memory"} for item in memory_plans),
                     ],
                     "receipts": [
                         *({**item, "transaction_domain": "settings"} for item in settings_queue.get("receipts", [])),
                         *({**item, "transaction_domain": "capability"} for item in capability_queue.get("receipts", [])),
+                        *({**item, "transaction_domain": "memory"} for item in memory_receipts),
                     ],
                 }
             elif parsed.path == "/api/routing":
@@ -196,10 +208,25 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
                 result = self.server.capability_transactions.plan_rollback(str(body.get("transaction_id", "")))
             elif parsed.path == "/api/lifecycle/recover":
                 result = self.server.capability_transactions.recover(body.get("confirm") is True)
+            elif parsed.path == "/api/memory/initialize/plan":
+                result = self.server.memory_transactions.plan_initialize()
+            elif parsed.path == "/api/memory/refresh/plan":
+                result = self.server.memory_transactions.plan_refresh()
+            elif parsed.path == "/api/memory/proposals/plan":
+                result = self.server.memory_transactions.plan_upsert(body.get("proposal"))
+            elif parsed.path == "/api/memory/tasks/plan":
+                result = self.server.memory_transactions.plan_claim_task(body.get("task"))
+            elif parsed.path == "/api/memory/handoffs/plan":
+                result = self.server.memory_transactions.plan_handoff(body.get("handoff"))
+            elif parsed.path == "/api/memory/compactions/plan":
+                result = self.server.memory_transactions.plan_compact(body.get("compaction"))
             elif parsed.path.startswith("/api/transactions/") and parsed.path.endswith("/apply"):
                 plan_id = unquote(parsed.path.removeprefix("/api/transactions/").removesuffix("/apply").strip("/"))
                 capability_plan = self.server.capability_transactions.plans / f"{plan_id}.json"
-                if capability_plan.is_file():
+                memory_plan = self.server.memory_transactions.plans / f"{plan_id}.json"
+                if memory_plan.is_file():
+                    result = self.server.memory_transactions.apply(plan_id, body.get("confirm") is True)
+                elif capability_plan.is_file():
                     result = self.server.capability_transactions.apply(plan_id, body.get("confirm") is True)
                 else:
                     result = self.server.transactions.apply_settings(plan_id, body.get("confirm") is True)

@@ -8,10 +8,13 @@ It must remain reusable across unrelated projects and supported clients.
 1. Run `python3 .agents/_tools/agent_os_lifecycle.py doctor` when the lifecycle
    tool is available.
 2. Read `core/bootstrap.md` and `core/runtime-kernel.md`.
-3. Resolve one workflow from `routing/workflow-registry.json` and at most one
+3. When the lifecycle state is `BOUND` and a project context manifest exists,
+   run the read-only Context Memory doctor. Load only hot context marked `FRESH`;
+   stale or conflicting memory is evidence to reconcile, not authority.
+4. Resolve one workflow from `routing/workflow-registry.json` and at most one
    primary capability from `routing/capability-registry.json` when needed.
-4. Load only files and skills required by the current task.
-5. Apply the derived state before using project-specific context.
+5. Load only files and skills required by the current task.
+6. Apply the derived states before using project-specific context.
 
 `UNBOUND` and `DEGRADED` permit read-only audit, `doctor`, `verify-core`, and
 `verify-adapter`. They block Project Memory authority, Adapter commands, and

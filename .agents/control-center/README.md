@@ -25,10 +25,17 @@ or background daemon.
 - The UI never writes authority files directly. A settings change first creates a
   plan with Git HEAD, before/after hashes, protected-scope digest, exact diff, risk,
   and expiry. Apply revalidates them and atomically writes or rolls back.
-- Runtime plans and receipts are ignored under `_runtime/control-center/**`.
+- Runtime plans and receipts are ignored under their `_runtime/control-center/**`,
+  `_runtime/capability-lifecycle/**`, and `_runtime/context-memory/**` domains.
 
 Application-owned settings use the settings transaction service. Capability
 integration, state changes, rollback, and crash recovery use the AOS-10 lifecycle
 transaction service. Both require a reviewed plan and explicit apply; neither can
 commit or push. Update deployment remains the separate release update transaction.
 MCP exposes only read projections of these states.
+
+The Context Memory panel shows freshness, authority, hot records, active tasks, and
+handoff counts. Initialization, refresh, record proposal, task claim, handoff, and
+compaction create review plans; the generic approval queue applies them through the
+Context Memory transaction engine. UI code cannot write project memory directly or
+promote stale/NotebookLM context to boot authority.

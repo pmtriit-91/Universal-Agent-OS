@@ -13,8 +13,11 @@ from copy import deepcopy
 from pathlib import Path
 
 from agent_os_control_center import CSP, ControlCenterServer
-from agent_os_domain import research_snapshot, settings_snapshot, skills_list
+from agent_os_context_memory import ContextMemoryService
+from agent_os_domain import memory_snapshot, research_snapshot, settings_snapshot, skills_list
 from agent_os_transactions import TransactionService
+
+ROOT = Path(__file__).resolve().parents[1]
 
 BASE_SETTINGS = {
     "schema_version": 1,
@@ -32,6 +35,14 @@ def repository(parent: Path, name: str) -> tuple[Path, Path]:
     (agent_root / "project").mkdir(parents=True)
     (agent_root / "skills" / "project-memory").mkdir(parents=True)
     (agent_root / "project" / "skill-config.json").write_text(json.dumps(BASE_SETTINGS, indent=2) + "\n", encoding="utf-8")
+    (agent_root / "memory").mkdir(parents=True)
+    (agent_root / "memory" / "context-policy.json").write_bytes((ROOT / "memory" / "context-policy.json").read_bytes())
+    (agent_root / "project" / "project-binding.json").write_text(
+        json.dumps({"schema_version": 1, "project_id": "fixture-project", "repository": {"kind": "git", "root_markers": ["marker.txt"], "remote_aliases": ["fixture/control-center"]}, "commands": [], "context_entrypoints": [], "created_at": "2026-07-19T00:00:00Z", "last_verified_at": "2026-07-19T00:00:00Z", "last_verified_commit": None}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (agent_root / "_manifest").mkdir(parents=True)
+    (agent_root / "_manifest" / "base-release-manifest.json").write_text('{"schema_version":1,"release_id":"fixture"}\n', encoding="utf-8")
     (agent_root / "skills" / "project-memory" / "SKILL.md").write_text("protected\n", encoding="utf-8")
     (root / ".gitignore").write_text(".agents/_runtime/\n", encoding="utf-8")
     (root / "marker.txt").write_text("baseline\n", encoding="utf-8")
@@ -65,8 +76,16 @@ def main() -> None:
     results: list[dict] = []
     with tempfile.TemporaryDirectory(prefix="agent-os-control-security-") as temporary:
         _, agent_root = repository(Path(temporary), "server")
+        memory_service = ContextMemoryService(agent_root)
+        initialized = memory_service.plan_initialize()
+        if not initialized.get("ok") or not memory_service.apply(initialized["plan"]["plan_id"], True).get("ok"):
+            raise RuntimeError("memory fixture initialization failed")
+        for command in (["git", "add", ".agents/project/context", ".agents/skills/project-memory/SKILL.md"], ["git", "commit", "-qm", "fixture memory"]):
+            result = subprocess.run(command, cwd=agent_root.parent, capture_output=True, text=True, timeout=10, check=False)
+            if result.returncode != 0:
+                raise RuntimeError(result.stderr)
         token = "test-token-with-sufficient-entropy-for-fixture"
-        server = ControlCenterServer(("127.0.0.1", 0), token, 300, TransactionService(agent_root))
+        server = ControlCenterServer(("127.0.0.1", 0), token, 300, TransactionService(agent_root), None, memory_service)
         port = server.server_address[1]
         origin = server.origin
         thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
@@ -92,6 +111,9 @@ def main() -> None:
                 parity = parity and api_status == 200 and json.loads(api_payload) == expected
             results.append({"id": "ui-domain-read-parity", "passed": parity})
 
+            api_status, _, api_payload = request(port, "GET", "/api/memory", token=token)
+            results.append({"id": "memory-ui-domain-read-parity", "passed": api_status == 200 and json.loads(api_payload) == memory_snapshot(service=memory_service)})
+
             status, _, _ = request(port, "GET", "/api/transactions", token="wrong")
             results.append({"id": "wrong-token-rejected", "passed": status == 401})
 
@@ -115,6 +137,10 @@ def main() -> None:
             plan_id = planned.get("plan", {}).get("plan_id", "")
             apply_status, _, apply_payload = request(port, "POST", f"/api/transactions/{plan_id}/apply", token=token, origin=origin, body=json.dumps({"confirm": True}))
             results.append({"id": "two-phase-api-apply", "passed": status == 201 and apply_status == 200 and json.loads(apply_payload).get("ok") is True})
+
+            memory_status, _, memory_payload = request(port, "POST", "/api/memory/refresh/plan", token=token, origin=origin, body="{}")
+            memory_plan = json.loads(memory_payload)
+            results.append({"id": "memory-mutation-is-plan-only", "passed": memory_status == 201 and memory_plan.get("plan", {}).get("status") == "pending-approval"})
 
             server.session_deadline = time.monotonic() - 1
             status, _, _ = request(port, "GET", "/api/transactions", token=token)

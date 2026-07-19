@@ -29,6 +29,8 @@ python3 .agents/_tools/agent_os_lifecycle.py doctor
 - `DEGRADED`: an expected component exists but fails validation or integrity.
 
 State is derived from evidence and is never declared by a static Markdown status file.
+Project context has a second diagnosis after `BOUND`: `FRESH`, `STALE`,
+`DEGRADED`, or `UNCONFIGURED`. Only `FRESH` permits Project Memory authority.
 
 ## Active authorities
 
@@ -156,8 +158,42 @@ An integration apply generates a `working-baseline` manifest so Core remains
 internally consistent. It does not claim a verified release: the separate content
 commit and generated manifest commit are still required.
 
+## Universal Context Memory
+
+Core ships the Context Memory engine, hard policy, schemas, and initialization
+templates. Actual hot/warm/cold stores, active tasks, handoffs, and the generated
+Project Memory projection remain application-owned and are excluded from release
+manifests.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py memory doctor
+python3 .agents/_tools/agent_os_cli.py memory load --tier hot
+python3 .agents/_tools/agent_os_cli.py memory initialize
+python3 .agents/_tools/agent_os_cli.py memory refresh
+python3 .agents/_tools/agent_os_cli.py memory propose /path/to/record.json
+python3 .agents/_tools/agent_os_cli.py memory apply --plan PLAN_ID --confirm
+```
+
+The context manifest indexes canonical project-owned stores and their hashes instead
+of copying the same facts into multiple Markdown files. Hot context contains only
+identity/current state/critical guardrails; warm context is loaded just in time;
+cold context holds research/history. NotebookLM is limited to cold research-only
+authority.
+
+Every record cites current evidence hashes. Wrong-project/remote data, same-rank
+authority conflicts, stale sources, overlapping active-task scopes, and stale task
+base commits are diagnosed before mutation. Task claims and hash-verifiable handoffs
+use the same two-phase transaction model. Compaction summarizes and archives cold
+research/history without deleting originals or touching active decisions.
+
+Raw conversations, prompts, scratchpads, and chain-of-thought are rejected. The
+generated `skills/project-memory/SKILL.md` is a small hot/warm projection, not the
+database. MCP exposes diagnosis/load/tasks/handoffs read-only; CLI and Control Center
+own reviewed writes and never commit or push.
+
 After an explicitly approved binding edit, regenerate its fingerprint and verify
-the adapter before treating Project Memory as authority:
+the adapter. Then require a `FRESH` Context Memory diagnosis before treating Project
+Memory as authority:
 
 ```bash
 python3 .agents/_tools/agent_os_lifecycle.py build-adapter-fingerprint --confirm

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_capability_lifecycle import CapabilityLifecycleService
+from agent_os_context_memory import ContextMemoryService
 from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_lifecycle import doctor
 from agent_os_transactions import TransactionService
@@ -26,6 +27,13 @@ def run_json(arguments: list[str]) -> dict[str, Any]:
         return json.loads(result.stdout)
     except json.JSONDecodeError:
         return {"ok": False, "error": {"code": "INVALID_TOOL_OUTPUT", "message": result.stderr[-2000:]}}
+
+
+def read_json_input(path: str) -> tuple[Any | None, str | None]:
+    try:
+        return json.loads(Path(path).expanduser().read_text(encoding="utf-8")), None
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return None, str(exc)
 
 
 def main() -> None:
@@ -110,6 +118,21 @@ def main() -> None:
     recover_lifecycle = lifecycle.add_parser("recover")
     recover_lifecycle.add_argument("--confirm", action="store_true")
 
+    memory = top.add_parser("memory").add_subparsers(dest="action", required=True)
+    memory.add_parser("doctor")
+    memory_load = memory.add_parser("load")
+    memory_load.add_argument("--tier", choices=["hot", "warm", "cold"], default="hot")
+    memory.add_parser("initialize")
+    memory.add_parser("refresh")
+    for action in ("propose", "claim", "handoff", "compact"):
+        command = memory.add_parser(action)
+        command.add_argument("input")
+    memory_apply = memory.add_parser("apply")
+    memory_apply.add_argument("--plan", required=True)
+    memory_apply.add_argument("--confirm", action="store_true")
+    memory.add_parser("tasks")
+    memory.add_parser("handoffs")
+
     args = parser.parse_args()
     if args.area == "doctor":
         result = doctor()
@@ -191,6 +214,34 @@ def main() -> None:
         result = lifecycle_snapshot()
     elif args.area == "lifecycle" and args.action == "recover":
         result = CapabilityLifecycleService().recover(args.confirm)
+    elif args.area == "memory":
+        service = ContextMemoryService()
+        if args.action == "doctor":
+            result = service.doctor()
+        elif args.action == "load":
+            result = service.load(args.tier)
+        elif args.action == "initialize":
+            result = service.plan_initialize()
+        elif args.action == "refresh":
+            result = service.plan_refresh()
+        elif args.action == "propose":
+            document, input_error = read_json_input(args.input)
+            result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_upsert(document)
+        elif args.action == "claim":
+            document, input_error = read_json_input(args.input)
+            result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_claim_task(document)
+        elif args.action == "handoff":
+            document, input_error = read_json_input(args.input)
+            result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_handoff(document)
+        elif args.action == "compact":
+            document, input_error = read_json_input(args.input)
+            result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_compact(document)
+        elif args.action == "apply":
+            result = service.apply(args.plan, args.confirm)
+        elif args.action == "tasks":
+            result = service.list_tasks()
+        else:
+            result = service.list_handoffs()
     else:
         result = {"ok": False, "error": {"code": "COMMAND_NOT_IMPLEMENTED"}}
 

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-os.local/schemas/context-memory-plan.schema.json",
+  "title": "Universal Agent OS context memory transaction plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "status", "operation", "created_at", "expires_at", "git_head", "core_manifest_sha256", "project_id", "changes", "exact_diff", "metadata", "commit_created", "push_performed", "content_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "plan_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "status": {"enum": ["pending-approval", "applied", "failed", "expired"]},
+    "operation": {"enum": ["initialize", "refresh", "upsert-record", "claim-task", "handoff", "compact"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "git_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "core_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "project_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "changes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "before_sha256", "after_sha256", "before_base64", "after_base64"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 512},
+          "before_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "after_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "before_base64": {"type": ["string", "null"]},
+          "after_base64": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "exact_diff": {"type": "string"},
+    "metadata": {"type": "object"},
+    "commit_created": {"const": false},
+    "push_performed": {"const": false},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

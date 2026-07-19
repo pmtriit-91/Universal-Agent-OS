@@ -1,30 +1,13 @@
 # Long-Term Memory Protocol
 
-Goal: help the agent remember long-term context of the project.
+Durable project memory uses the machine-readable Context Record contract. Store an
+item only when it is supported by current files, Git evidence, a project decision,
+or explicit user confirmation.
 
-The agent should update the memory when there is a:
+Use warm records for decisions, architecture, conventions, and known issues. Use
+cold records for research and history. Every record must include evidence paths and
+their current hashes; the engine marks drift instead of allowing stale memory to win.
 
-- Major architecture decision.
-- New confirmed convention.
-- Important business rule.
-- Important API contract.
-- Important UI/design invariant.
-- Known workaround or technical debt.
-- Only store verified information from existing project files, completed tasks, or explicit confirmation from the user.
-
-Do not store:
-
-- Temporary information.
-- Unconfirmed speculation.
-- Short-term debug logs.
-
-Proposed format:
-
-```md
-## YYYY-MM-DD - Decision Title
-
-Context:
-Decision:
-Impact:
-Related files:
-```
+Do not store raw conversations, prompts, reasoning traces, temporary debugging logs,
+unconfirmed speculation, secrets, or copied NotebookLM answers. A milestone update
+is a two-phase proposal and apply operation; it never commits or pushes.

@@ -1,34 +1,9 @@
-# Project Memory Template
+# Project Memory Projection Template
 
-Copy this template into `.agents/skills/project-memory/SKILL.md` or `.agents/project/project-memory.md` for each new project.
+Do not maintain a second handwritten memory catalog here. Initialize the
+project-owned Context Memory stores from `project-template/context/**`, then let the
+Context Memory engine generate `skills/project-memory/SKILL.md` as a compact hot/warm
+projection.
 
-## Current Project
-
-- Name: TODO
-- Type: TODO
-- Domain: TODO
-- Status: New project / Existing project
-
-## Verified Stack
-
-- Framework:
-- Language:
-- Styling:
-- State management:
-- Data/API:
-
-## Architecture Notes
-
-- TODO
-
-## Business / Domain Notes
-
-- TODO
-
-## Important Decisions
-
-- TODO
-
-## Known Risks / Constraints
-
-- TODO
+The generated skill is discoverable by compatible clients but is not the database.
+It becomes authoritative only when Agent OS is `BOUND` and Context Memory is `FRESH`.

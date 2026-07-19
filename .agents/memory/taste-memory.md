@@ -2,6 +2,9 @@
 
 Use to store the enduring aesthetic taste of the project or owner.
 
+Taste is a warm `convention` record with `user-confirmed` authority. It must cite a
+durable project evidence file; raw conversation is never stored as evidence.
+
 ## When to update
 
 Update when the user clearly confirms a long-term preference, for example:
@@ -20,13 +23,5 @@ Update when the user clearly confirms a long-term preference, for example:
 - Speculation.
 - Preferences not confirmed by the user.
 
-## Format
-
-```md
-## Taste Preference
-
-- Preference:
-- Anti-pattern:
-- Example:
-- Applies to:
-```
+Use the Context Record schema and keep the summary compact: preference, anti-pattern,
+applicable surface, and any confirmed example.

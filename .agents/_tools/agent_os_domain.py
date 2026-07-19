@@ -12,6 +12,7 @@ from typing import Any
 
 from agent_os_capabilities import capability_card, capability_cards, validate_catalog
 from agent_os_capability_lifecycle import CapabilityLifecycleService
+from agent_os_context_memory import ContextMemoryService
 from agent_os_lifecycle import doctor
 from agent_os_research import status as research_status, validate_registry as validate_research_registry
 from agent_os_resolver import resolve
@@ -270,6 +271,26 @@ def lifecycle_snapshot() -> dict[str, Any]:
     }
 
 
+def memory_snapshot(tier: str = "hot", service: ContextMemoryService | None = None) -> dict[str, Any]:
+    service = service or ContextMemoryService()
+    health = service.doctor()
+    loaded = service.load(tier) if health.get("state") not in {"UNCONFIGURED", "DEGRADED"} else {
+        "ok": False,
+        "authoritative": False,
+        "records": [],
+        "tasks": [],
+    }
+    handoffs = service.list_handoffs()
+    return {
+        "ok": health.get("state") in {"FRESH", "STALE"},
+        "health": health,
+        "context": loaded,
+        "handoff_count": len(handoffs.get("handoffs", [])),
+        "raw_conversation_stored": False,
+        "notebooklm_authority": "cold-research-only",
+    }
+
+
 def route_cli(args: argparse.Namespace) -> dict[str, Any]:
     if args.resource == "overview":
         return overview()
@@ -289,6 +310,8 @@ def route_cli(args: argparse.Namespace) -> dict[str, Any]:
         return usage_review(args.capability)
     if args.resource == "lifecycle":
         return lifecycle_snapshot()
+    if args.resource == "memory":
+        return memory_snapshot(args.tier)
     return {"ok": False, "error": {"code": "RESOURCE_NOT_IMPLEMENTED"}}
 
 
@@ -310,6 +333,8 @@ def main() -> None:
     usage = sub.add_parser("usage")
     usage.add_argument("--capability")
     sub.add_parser("lifecycle")
+    memory = sub.add_parser("memory")
+    memory.add_argument("--tier", choices=["hot", "warm", "cold"], default="hot")
     args = parser.parse_args()
     try:
         result = route_cli(args)
