@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Localhost, token, origin, CSP, and API parity tests for Control Center."""
+
+from __future__ import annotations
+
+import http.client
+import json
+import subprocess
+import tempfile
+import threading
+import time
+from copy import deepcopy
+from pathlib import Path
+
+from agent_os_control_center import CSP, ControlCenterServer
+from agent_os_domain import research_snapshot, settings_snapshot, skills_list
+from agent_os_transactions import TransactionService
+
+BASE_SETTINGS = {
+    "schema_version": 1,
+    "project_id": "fixture-project",
+    "default_mode": "DEEP",
+    "automation": {"discovery": "event-driven-and-manual", "activation_requires_approval": True, "background_daemon": False, "auto_commit": False, "auto_push": False},
+    "connectors": {"github": "optional", "notebooklm": "optional", "mcp-skill-index": "disabled"},
+    "budgets": {"max_candidates_per_scan": 20, "max_snapshot_bytes": 10485760, "plan_expiry_seconds": 900},
+}
+
+
+def repository(parent: Path, name: str) -> tuple[Path, Path]:
+    root = parent / name
+    agent_root = root / ".agents"
+    (agent_root / "project").mkdir(parents=True)
+    (agent_root / "skills" / "project-memory").mkdir(parents=True)
+    (agent_root / "project" / "skill-config.json").write_text(json.dumps(BASE_SETTINGS, indent=2) + "\n", encoding="utf-8")
+    (agent_root / "skills" / "project-memory" / "SKILL.md").write_text("protected\n", encoding="utf-8")
+    (root / ".gitignore").write_text(".agents/_runtime/\n", encoding="utf-8")
+    (root / "marker.txt").write_text("baseline\n", encoding="utf-8")
+    for command in (["git", "init", "-q"], ["git", "config", "user.name", "Agent OS Test"], ["git", "config", "user.email", "agent-os@example.invalid"], ["git", "add", "."], ["git", "commit", "-qm", "fixture baseline"]):
+        result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=10, check=False)
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr)
+    return root, agent_root
+
+
+def request(port: int, method: str, path: str, token: str | None = None, origin: str | None = None, body: str | None = None, host: str | None = None) -> tuple[int, dict[str, str], bytes]:
+    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    headers: dict[str, str] = {}
+    if token is not None:
+        headers["Authorization"] = f"Bearer {token}"
+    if origin is not None:
+        headers["Origin"] = origin
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    if host is not None:
+        headers["Host"] = host
+    connection.request(method, path, body=body, headers=headers)
+    response = connection.getresponse()
+    payload = response.read()
+    response_headers = {key: value for key, value in response.getheaders()}
+    connection.close()
+    return response.status, response_headers, payload
+
+
+def main() -> None:
+    results: list[dict] = []
+    with tempfile.TemporaryDirectory(prefix="agent-os-control-security-") as temporary:
+        _, agent_root = repository(Path(temporary), "server")
+        token = "test-token-with-sufficient-entropy-for-fixture"
+        server = ControlCenterServer(("127.0.0.1", 0), token, 300, TransactionService(agent_root))
+        port = server.server_address[1]
+        origin = server.origin
+        thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+        thread.start()
+        try:
+            status, headers, payload = request(port, "GET", "/")
+            text = payload.decode("utf-8")
+            results.append({"id": "static-local-no-cdn-csp", "passed": status == 200 and headers.get("Content-Security-Policy") == CSP and "https://" not in text and "http://" not in text})
+
+            status, _, _ = request(port, "GET", "/api/transactions")
+            results.append({"id": "api-token-required", "passed": status == 401})
+
+            status, _, payload = request(port, "GET", "/api/transactions", token=token)
+            results.append({"id": "authorized-read", "passed": status == 200 and json.loads(payload).get("ok") is True})
+
+            parity = True
+            for endpoint, expected in (
+                ("/api/skills", skills_list()),
+                ("/api/research", research_snapshot()),
+                ("/api/settings", settings_snapshot()),
+            ):
+                api_status, _, api_payload = request(port, "GET", endpoint, token=token)
+                parity = parity and api_status == 200 and json.loads(api_payload) == expected
+            results.append({"id": "ui-domain-read-parity", "passed": parity})
+
+            status, _, _ = request(port, "GET", "/api/transactions", token="wrong")
+            results.append({"id": "wrong-token-rejected", "passed": status == 401})
+
+            status, _, _ = request(port, "GET", "/", host="malicious.example")
+            results.append({"id": "host-header-rejected", "passed": status == 400})
+
+            desired = deepcopy(BASE_SETTINGS)
+            desired["default_mode"] = "FAST"
+            body = json.dumps({"desired": desired})
+            status, _, _ = request(port, "POST", "/api/settings/plan", token=token, body=body)
+            results.append({"id": "mutation-origin-required", "passed": status == 403})
+
+            status, _, _ = request(port, "POST", "/api/settings/plan", token=token, origin="http://malicious.example", body=body)
+            results.append({"id": "cross-origin-rejected", "passed": status == 403})
+
+            status, _, _ = request(port, "POST", "/api/settings/plan", token=token, origin=origin, body="{")
+            results.append({"id": "malformed-json-rejected", "passed": status == 400})
+
+            status, _, payload = request(port, "POST", "/api/settings/plan", token=token, origin=origin, body=body)
+            planned = json.loads(payload)
+            plan_id = planned.get("plan", {}).get("plan_id", "")
+            apply_status, _, apply_payload = request(port, "POST", f"/api/transactions/{plan_id}/apply", token=token, origin=origin, body=json.dumps({"confirm": True}))
+            results.append({"id": "two-phase-api-apply", "passed": status == 200 and apply_status == 200 and json.loads(apply_payload).get("ok") is True})
+
+            server.session_deadline = time.monotonic() - 1
+            status, _, _ = request(port, "GET", "/api/transactions", token=token)
+            results.append({"id": "session-expiry-enforced", "passed": status == 403})
+        finally:
+            server.shutdown()
+            thread.join(timeout=5)
+            server.server_close()
+
+        unsafe_bind_rejected = False
+        try:
+            ControlCenterServer(("0.0.0.0", 0), token, 300, TransactionService(agent_root))
+        except ValueError:
+            unsafe_bind_rejected = True
+        results.append({"id": "non-localhost-bind-rejected", "passed": unsafe_bind_rejected})
+
+    passed = sum(1 for item in results if item.get("passed"))
+    output = {"ok": passed == len(results), "passed": passed, "total": len(results), "results": results}
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if output["ok"] else 2)
+
+
+if __name__ == "__main__":
+    main()

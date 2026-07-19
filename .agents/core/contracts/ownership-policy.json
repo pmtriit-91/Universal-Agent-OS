@@ -12,6 +12,7 @@
     "_telemetry",
     "_tools",
     "core",
+    "control-center",
     "creative",
     "evals",
     "memory",
@@ -20,6 +21,7 @@
     "research",
     "routing",
     "safety",
+    "settings",
     "skills",
     "vendor",
     "workflows"

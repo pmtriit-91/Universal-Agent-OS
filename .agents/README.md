@@ -97,6 +97,24 @@ GitHub, NotebookLM, local snapshots, and MCP indexes are optional discovery sign
 Their health cannot affect boot or existing capability routing. Discovery never means
 installation, approval, activation, commit, or release.
 
+## Control Center and unified CLI
+
+The local Control Center presents health, capability cards, research inbox, approval
+queue, routing simulation, settings, update state, Context Memory readiness, and
+diagnostics without a Node or cloud dependency:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py doctor
+python3 .agents/_tools/agent_os_cli.py skills list
+python3 .agents/_tools/agent_os_cli.py skills simulate "audit Agent OS integrity"
+python3 .agents/_tools/agent_os_cli.py settings serve
+```
+
+CLI, MCP, and UI read the same Python domain service. Control Center binds only
+`127.0.0.1`, uses an expiring session token, strict origin/Host checks, CSP, and no
+CDN. Settings mutation is two-phase: generate a plan with exact diff/HEAD/hashes,
+then explicitly approve apply. It does not commit or push.
+
 After an explicitly approved binding edit, regenerate its fingerprint and verify
 the adapter before treating Project Memory as authority:
 

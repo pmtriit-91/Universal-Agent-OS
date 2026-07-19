@@ -13,6 +13,7 @@ from typing import Any
 
 from agent_os_capabilities import validate_catalog
 from agent_os_research import validate_registry as validate_research_registry
+from agent_os_domain import settings_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -127,6 +128,9 @@ def validate_paths() -> dict[str, Any]:
     research = validate_research_registry()
     if not research.get("ok"):
         errors.append({"code": "RESEARCH_REGISTRY_INVALID", "details": research.get("errors", [])})
+    settings = settings_snapshot()
+    if not settings.get("ok"):
+        errors.append({"code": "PROJECT_SETTINGS_INVALID", "details": settings.get("errors", [])})
     return {"ok": not errors, "version": VERSION, "errors": errors}
 
 

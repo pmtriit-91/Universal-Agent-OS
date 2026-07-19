@@ -4,11 +4,12 @@ Updated: 2026-07-19
 
 ## Current phase
 
-AOS-8 local implementation is under release verification. The canonical workspace derives `BOUND`;
+AOS-9 local implementation is under release verification. The canonical workspace derives `BOUND`;
 transactional update/rollback and reproducible packaging pass disposable fixtures.
 Every active route has a machine-readable capability descriptor and decision
 coverage, Router V2 exposes explainable CLI/read-only MCP projections, and the
-research lab statically gates candidates without executing upstream code.
+research lab statically gates candidates without executing upstream code. Control
+Center, CLI, and MCP share a read domain; settings writes require two-phase approval.
 
 The designated private GitHub remote has not yet been created from this workspace,
 so that external AOS-6 release-hosting gate remains open. No remote provenance is
@@ -23,6 +24,6 @@ claimed by local commits.
 
 ## Next gate
 
-AOS-9 must expose the same domain data through a localhost-only Control Center, first
-read-only and then through two-phase approval transactions. UI failure must not affect
-boot, CLI, MCP, or routing.
+AOS-10 must transactionally turn an approved candidate into registry, provenance,
+eval, manifest, and receipt updates; canary/shadow evidence, deprecation, usage review,
+and rollback must work without manual registry surgery.

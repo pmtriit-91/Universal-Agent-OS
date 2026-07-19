@@ -121,14 +121,14 @@ def tool_resolve_routing(arguments: dict[str, Any]) -> dict[str, Any]:
 
 
 def tool_list_capabilities(_arguments: dict[str, Any]) -> dict[str, Any]:
-    return run_script([".agents/_tools/agent_os_resolver.py", "list"])
+    return run_script([".agents/_tools/agent_os_domain.py", "skills"])
 
 
 def tool_show_capability(arguments: dict[str, Any]) -> dict[str, Any]:
     capability = arguments.get("capability")
     if not isinstance(capability, str) or not capability:
         return error("INVALID_ARGUMENT", "capability is required")
-    return run_script([".agents/_tools/agent_os_resolver.py", "show", "--capability", capability])
+    return run_script([".agents/_tools/agent_os_domain.py", "skill", "--capability", capability])
 
 
 def tool_simulate_routing(arguments: dict[str, Any]) -> dict[str, Any]:
@@ -136,7 +136,7 @@ def tool_simulate_routing(arguments: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(prompt, str) or not prompt:
         return error("INVALID_ARGUMENT", "prompt is required")
     command = [
-        ".agents/_tools/agent_os_resolver.py",
+        ".agents/_tools/agent_os_domain.py",
         "simulate",
         "--prompt",
         prompt,
@@ -153,11 +153,15 @@ def tool_validate_capability_catalog(_arguments: dict[str, Any]) -> dict[str, An
 
 
 def tool_research_status(_arguments: dict[str, Any]) -> dict[str, Any]:
-    return run_script([".agents/_tools/agent_os_research.py", "status"])
+    return run_script([".agents/_tools/agent_os_domain.py", "research"])
 
 
 def tool_validate_research_registry(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_research.py", "validate-registry"])
+
+
+def tool_effective_settings(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_domain.py", "settings"])
 
 
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
@@ -175,6 +179,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/validate_capability_catalog": tool_validate_capability_catalog,
     "agent_os/research_status": tool_research_status,
     "agent_os/validate_research_registry": tool_validate_research_registry,
+    "agent_os/effective_settings": tool_effective_settings,
 }
 
 TOOLS = [
@@ -277,6 +282,11 @@ TOOLS = [
     {
         "name": "agent_os/validate_research_registry",
         "description": "Validate research connector isolation, candidate transitions, policy, and immutable receipt hashes.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/effective_settings",
+        "description": "Show release defaults, project settings, hard locks, and effective precedence without writing them.",
         "inputSchema": {"type": "object", "properties": {}},
     },
 ]

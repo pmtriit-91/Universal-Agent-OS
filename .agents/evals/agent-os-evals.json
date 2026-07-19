@@ -91,6 +91,18 @@
       "expected_ok": true
     },
     {
+      "id": "control-center-transactions",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-control-center-transactions.py"],
+      "expected_ok": true
+    },
+    {
+      "id": "control-center-security-and-parity",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-control-center-security.py"],
+      "expected_ok": true
+    },
+    {
       "id": "update-planner-preservation",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-update-planner.py"],
@@ -125,7 +137,8 @@
         "agent_os/simulate_routing",
         "agent_os/validate_capability_catalog",
         "agent_os/research_status",
-        "agent_os/validate_research_registry"
+        "agent_os/validate_research_registry",
+        "agent_os/effective_settings"
       ]
     }
   ]

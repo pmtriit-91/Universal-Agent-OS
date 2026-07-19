@@ -65,6 +65,24 @@ framework cạnh tranh boot/router/memory. Script upstream bị quarantine và k
 giờ được chạy ở giai đoạn research. GitHub Trending, stars và NotebookLM chỉ là tín
 hiệu nghiên cứu; connector lỗi không làm hỏng boot hoặc skill đang active.
 
+## Control Center
+
+Mở Settings UI local bằng:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py settings serve
+```
+
+Lệnh in ra URL localhost kèm session token có hạn. UI không dùng CDN/cloud, không
+chạy nền và nếu hỏng cũng không ảnh hưởng boot, CLI, MCP hoặc router. Skill card cho
+biết mục đích, khi dùng/không dùng, nguồn, commit/license, integration mode, risk,
+permission, eval, decision và số activation receipt đã redaction; raw prompt không
+được lưu mặc định.
+
+Thay đổi settings luôn tạo plan có exact diff, Git HEAD, hash trước/sau, protected
+digest và expiry. Nút Apply chỉ hoạt động sau xác nhận và revalidate; lỗi sẽ rollback.
+Core hard safety không thể tắt từ UI. Commit/push vẫn tách riêng và mặc định không có.
+
 Sau khi người dùng phê duyệt sửa binding, tạo lại fingerprint rồi kiểm tra adapter:
 
 ```bash

@@ -255,7 +255,9 @@ def route_capability(text: str, registry: dict[str, Any] | None = None) -> dict[
             evidence.extend(f"semantic-token:{token}" for token in overlap[:5])
 
         negative_text = " ".join(descriptor.get("not_for", []))
-        negative_overlap = sorted(prompt_tokens & tokens(negative_text))
+        trigger_token_set = tokens(" ".join(str(value) for value in trigger_values))
+        negative_only_tokens = tokens(negative_text) - tokens(positive_text) - trigger_token_set
+        negative_overlap = sorted(prompt_tokens & negative_only_tokens)
         if len(negative_overlap) >= 2:
             score -= min(35, len(negative_overlap) * 7)
             evidence.extend(f"counterexample-token:{token}" for token in negative_overlap[:5])

@@ -29,6 +29,7 @@ and routing tools.
 - `agent_os/validate_capability_catalog`
 - `agent_os/research_status`
 - `agent_os/validate_research_registry`
+- `agent_os/effective_settings`
 
 Each tool returns structured JSON with `ok` and task-specific details. `doctor` may
 truthfully return `ok: false, state: UNBOUND` when no Project Adapter exists. This is

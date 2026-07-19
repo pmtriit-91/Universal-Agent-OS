@@ -1,5 +1,21 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-9 — Local Control Center
+
+- Added a Python-standard-library, static, no-CDN Control Center for health, skills,
+  research, approvals, routing, automation settings, update state, memory readiness,
+  and diagnostics.
+- Added a shared domain service and unified CLI so UI, CLI, and read-only MCP project
+  the same capability, research, routing, and settings authorities.
+- Added localhost-only binding, expiring Bearer sessions, strict Host/origin checks,
+  CSP, frame denial, no-referrer, no-store, input bounds, and redacted usage views.
+- Added two-phase application-owned settings transactions with clean-Git, HEAD,
+  before/after hash, protected digest, expiry, exact diff, atomic apply, receipt, and
+  failure rollback checks. Commit and push remain disabled.
+- Added disposable tests for stale/concurrent plans, dirty Git, expiry, hard locks,
+  rollback, authentication, CSRF/origin, malformed input, UI/domain parity, and
+  unsafe network binding.
+
 ## V9.1.0 AOS-8 — Skill Research and Assembly Lab
 
 - Added optional GitHub, NotebookLM, local, and MCP-index connector contracts whose
