@@ -51,13 +51,20 @@ control, project isolation, provenance, or rollback.
   audit. Local acceptance is 27/27 and hosted run #9 passed Ubuntu, macOS, and
   Windows. It deliberately does not choose a project license or authorize
   publication.
+- Private-host operation was reverified after AOS-12.3: hosted run #10 passed all
+  three operating systems; selected Actions allowlisting and full-SHA enforcement
+  are active; fork workflows are disabled; workflow tokens are read-only; and
+  Dependency graph plus Dependabot alerting are enabled. Optional Claude and Gemini
+  recovery attempts remain unverified because external account prerequisites blocked
+  completion, not because a bridge failure was observed.
 
 ## Active sequence
 
 1. **Private-beta operation**
    Use the admitted private release, retain evidence from real consumers, and keep
    non-Codex bridges labeled client-dependent until separately witnessed. Run the
-   publication audit as a diagnostic when release inputs change.
+   publication audit as a diagnostic when release inputs change. Private host
+   hardening is complete; non-Codex acceptance is optional follow-up evidence.
 2. **Public publication — inactive**
    Keep publication disabled until the owner selects a project license, verifies host
    visibility/security settings, completes any remaining client/security review, and

@@ -9,6 +9,10 @@ corresponding commit, CI run, transaction receipt, or host setting.
 - [x] Ubuntu, macOS, and Windows pass in
   [hosted CI run #9](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686308734)
   on manifest commit `5eb148cba83343c36fbe98d8e7482167f3b43a79`.
+- [x] The final AOS-12.3 documentation/Context Memory checkpoint also passed Ubuntu,
+  macOS, and Windows in
+  [hosted CI run #10](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686455959)
+  on commit `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`.
 - [x] Node, Python, and documentation fixtures report `BOUND` plus `FRESH`.
 - [x] V8 and V9 working-baseline migration apply and rollback receipts pass.
 - [x] Reproducible package and protected application inventory checks pass.
@@ -28,8 +32,17 @@ corresponding commit, CI run, transaction receipt, or host setting.
   separates engineering blockers from host/manual approval gates.
 - [x] Aggregate AOS-12.3 local evals pass 27/27, including publication readiness and
   read-only MCP parity.
+- [x] Private-repository host security settings were reviewed and hardened: selected
+  Actions allowlisting, full-SHA enforcement, read-only workflow tokens, disabled
+  fork workflows, Dependency graph, Dependabot alerts, and malware alerts. The
+  [redacted host evidence](evidence/host-security-hardening-2026-07-19.md) records
+  deliberate limits without storing credentials or ephemeral host tokens.
+- [x] Optional Claude and Gemini acceptance runs were attempted on a clean disposable
+  consumer. External credit and OAuth prerequisites prevented completion, so neither
+  client is falsely marked verified; Antigravity also remains evidence-required.
 - [ ] The owner has selected a project license. Current automatic blocker:
   `PROJECT_LICENSE_MISSING`.
-- [ ] Host visibility/security settings have been reverified for a public boundary.
+- [x] Current private host visibility and security settings have been reverified.
+  A separate public-boundary review is still required if publication is activated.
 - [ ] Public publication has been separately approved by the owner; it remains
   disabled.

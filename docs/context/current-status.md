@@ -31,6 +31,15 @@ release, Context Memory state, and clean Git state without prior conversation
 context or workspace mutation. Its redacted evidence summary and hash-verifiable
 handoff receipt satisfy the final private-beta admission gate.
 
+The private host was subsequently hardened and reverified. GitHub Actions now uses
+a selected allowlist with full-SHA enforcement; fork workflows are disabled;
+workflow tokens are read-only; and Dependency graph, Dependabot alerts, and malware
+alerts are enabled. Hosted CI run #10 passed all three operating systems on final
+checkpoint commit `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`. Optional Claude
+Code and Gemini CLI recovery attempts were blocked by external account credit and
+OAuth prerequisites, respectively, so neither is marked verified. Antigravity also
+remains evidence-required.
+
 The AOS-12.3 release follows the required two-commit checkpoint. Its generated
 `verified-release` manifest points to content commit
 `c9cadc6e395fabc8f0dd215266d1d020f27f74bb`; manifest commit
@@ -47,6 +56,10 @@ release-owned source bytes.
   passed all three Ubuntu, macOS, and Windows jobs on manifest commit
   `5eb148cba83343c36fbe98d8e7482167f3b43a79`; repository visibility was independently
   observed as `Private` in the signed-in GitHub UI.
+- [Hosted CI run #10](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686455959)
+  passed the final documentation/Context Memory checkpoint on all three operating
+  systems. Current host-hardening evidence is recorded in
+  `docs/evidence/host-security-hardening-2026-07-19.md`.
 - Research connectors remain optional and cannot prove release completion.
 - Operational candidate state and connector receipts are runtime-owned. Release JSON
   stores active routing/provenance/lifecycle authority, not transient discovery state.
@@ -59,7 +72,7 @@ The private beta is admitted. The witnessed recovery evidence is stored in
 `docs/evidence/fresh-codex-recovery-2026-07-19.md`; application-owned receipt
 `handoff-92a32d1a7d35e2fc15eb42bc` preserves its verified outcomes, remaining
 risks, next action, and evidence hash. Non-Codex client shims remain client-dependent
-until separately witnessed. Public publication remains disabled and requires a
-separate owner license decision, host security/visibility review, and explicit
-publication approval. The current automatic audit blocker is
-`PROJECT_LICENSE_MISSING`.
+until separately witnessed. Private host security/visibility review is complete.
+Public publication remains disabled and requires a separate owner license decision,
+any public-boundary security review, and explicit publication approval. The current
+automatic audit blocker is `PROJECT_LICENSE_MISSING`.
