@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos12.2-v9.1.0-canonical",
-  "created_at": "2026-07-19T09:25:05Z",
+  "release_id": "aos12.3-v9.1.0-canonical",
+  "created_at": "2026-07-19T12:03:25Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "c7fde6647e8adfd16f79cc04a27b4fb367440eda",
-    "created_from_repository_head": "c7fde6647e8adfd16f79cc04a27b4fb367440eda"
+    "source_commit": "c9cadc6e395fabc8f0dd215266d1d020f27f74bb",
+    "created_from_repository_head": "c9cadc6e395fabc8f0dd215266d1d020f27f74bb"
   },
   "excluded_scopes": [
     "project/**",
@@ -45,12 +45,17 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "c33e79c3f7839359bfc08c6f170e356fa2a1f17cc07ae770ecc894d3288ff2c1"
+      "sha256": "6578d82a33777e4a176aff914d0b7e9ca6bd295e41ec2105e0ee4b96c726ecd5"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "type": "file",
+      "sha256": "6fdd0c367e4597164d8678db44afa3f842c09e21f42001b3de7d967bc404a385"
     },
     {
       "path": "USER_GUIDE_VI.md",
       "type": "file",
-      "sha256": "68711a22c704ffe6cfe9f0f2e85e276db6d3ec7e8349c33875a46282f8ec9479"
+      "sha256": "6800d41b2c55e2c854a8385718eb4c0acb3c5fa11308c8cfa15d50cfe6caddfa"
     },
     {
       "path": "_ide/README.md",
@@ -65,12 +70,12 @@
     {
       "path": "_ide/mcp-specification.md",
       "type": "file",
-      "sha256": "7791887926e4f6cccd725ce63777e1cb1a072060e108c00f12035c5437cca75c"
+      "sha256": "70c48cb18dd689d0f0c95b932af8dce98db4f1c2078bbde203a033bd088b10f2"
     },
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "84e03b9bb40d1d3fbed070744e3dacc042e6d34a0e449d74cc27822c2164e7ec"
+      "sha256": "2724728f5976586600a665e78a5ebcb7fbe947c1ed9b5d1def0e52ea73a91994"
     },
     {
       "path": "_manifest/README.md",
@@ -125,7 +130,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "350d7b5c0c8853d0dca55b1897aaf8ca55114b9a9b728ae48e3e9671985d9120"
+      "sha256": "78d5e03c91ce6fdd8b6ff34159ee07901802488bd09f3f04d44d7f0e2651175a"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -155,7 +160,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "d8b929f13ee093dd9fb4757ca08372a176ca1a33f9949ba9d11746227cc884df"
+      "sha256": "d23d39196c6acccb2a2e6b61eef6e314a22d92d0d314930f4c4514e5fff0d588"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -166,6 +171,11 @@
       "path": "_tools/agent_os_paths.py",
       "type": "file",
       "sha256": "39eb3d07134721b9bd0ac3517cbe26c794078a892a1672d3907e43ac49782fd1"
+    },
+    {
+      "path": "_tools/agent_os_publication.py",
+      "type": "file",
+      "sha256": "dfe27d5bcde829ea7e509008782af8600c2f93bc9c3ec6ae99888ccf932c1d8e"
     },
     {
       "path": "_tools/agent_os_research.py",
@@ -233,9 +243,14 @@
       "sha256": "dac67d4632ac02db431546e5ae0d429f01cc6e5ca92154a6d72fe745088cd4d8"
     },
     {
+      "path": "_tools/test-publication-readiness.py",
+      "type": "file",
+      "sha256": "63b9e9d87d843b3ce12a67b289249f14d998ce234bcd019e086243418262f94e"
+    },
+    {
       "path": "_tools/test-release-package.py",
       "type": "file",
-      "sha256": "387eb146b0da98cdf021ca250e9280c85ced9b5185cd0fc383ee80e567e3d0e3"
+      "sha256": "17d0eb952de26690abbe514e4653abc38eb86c942e46771ccccedaf3f727dfaf"
     },
     {
       "path": "_tools/test-router-v2.py",
@@ -405,7 +420,7 @@
     {
       "path": "core/contracts/ownership-policy.json",
       "type": "file",
-      "sha256": "18d1e48f2f9ecb19566b52d5569e1cbe0af6ed47a5b06f5b55aa7265359a05d4"
+      "sha256": "6977a7e795201619ca48ae0d1be91c0ac68654e54af8af0cfaa05276938a4655"
     },
     {
       "path": "core/contracts/project-binding.schema.json",
@@ -525,7 +540,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "2332885e96f3b3a31f84576448e0adb3c856f4109663c784aed6cd88718f0ce8"
+      "sha256": "7ba0227154c93d38bd59e374a66e35638a2a6bb671bf5dbcd6f300935212e90a"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
