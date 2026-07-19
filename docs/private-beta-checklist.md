@@ -3,12 +3,12 @@
 This checklist is evidence-oriented. Checkmarks are not release authority; attach the
 corresponding commit, CI run, transaction receipt, or host setting.
 
-- [x] Verified AOS-12.2 manifest points to content commit
-  `c7fde6647e8adfd16f79cc04a27b4fb367440eda`.
+- [x] Verified AOS-12.3 manifest points to content commit
+  `c9cadc6e395fabc8f0dd215266d1d020f27f74bb`.
 - [x] Core, routing, vendor, skills, all behavioral evals, and whitespace pass.
 - [x] Ubuntu, macOS, and Windows pass in
-  [hosted CI run #6](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29681543791)
-  on manifest commit `25ae1334cddf40bf05226af6e05eebe2e7b1cd13`.
+  [hosted CI run #9](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686308734)
+  on manifest commit `5eb148cba83343c36fbe98d8e7482167f3b43a79`.
 - [x] Node, Python, and documentation fixtures report `BOUND` plus `FRESH`.
 - [x] V8 and V9 working-baseline migration apply and rollback receipts pass.
 - [x] Reproducible package and protected application inventory checks pass.
@@ -26,6 +26,8 @@ corresponding commit, CI run, transaction receipt, or host setting.
   persist credentials.
 - [x] The local publication audit is read-only, redacts matching secret values, and
   separates engineering blockers from host/manual approval gates.
+- [x] Aggregate AOS-12.3 local evals pass 27/27, including publication readiness and
+  read-only MCP parity.
 - [ ] The owner has selected a project license. Current automatic blocker:
   `PROJECT_LICENSE_MISSING`.
 - [ ] Host visibility/security settings have been reverified for a public boundary.

@@ -48,7 +48,9 @@ control, project isolation, provenance, or rollback.
   result without storing the transcript.
 - AOS-12.3 hardens private-beta operation with immutable CI action pins, a security
   disclosure policy, governed third-party notices, and a local read-only publication
-  audit. It deliberately does not choose a project license or authorize publication.
+  audit. Local acceptance is 27/27 and hosted run #9 passed Ubuntu, macOS, and
+  Windows. It deliberately does not choose a project license or authorize
+  publication.
 
 ## Active sequence
 

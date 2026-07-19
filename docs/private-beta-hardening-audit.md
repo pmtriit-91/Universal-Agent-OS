@@ -37,6 +37,15 @@ notices, workflow pins, governed provenance, tracked and non-ignored untracked s
 signatures, and non-Codex client evidence. Secret findings contain only a path and
 rule identifier.
 
+## Verified checkpoint
+
+- Content commit: `c9cadc6e395fabc8f0dd215266d1d020f27f74bb`.
+- Generated manifest commit: `5eb148cba83343c36fbe98d8e7482167f3b43a79`.
+- Release ID: `aos12.3-v9.1.0-canonical`; Core integrity 195/195.
+- Local aggregate evals: 27/27.
+- [Hosted CI run #9](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686308734):
+  success on all three Ubuntu, macOS, and Windows jobs for the manifest commit.
+
 ## Current result
 
 - Automatic blocker: `PROJECT_LICENSE_MISSING`.
