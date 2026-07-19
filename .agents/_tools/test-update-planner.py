@@ -79,11 +79,11 @@ def main() -> None:
         returncode, clean = run_plan(clean_source)
         provenance_passed = (
             provenance_status == "verified-release"
-            and clean.get("trusted_for_apply") is True
+            and clean.get("source", {}).get("trusted_for_apply") is True
             and "SOURCE_PROVENANCE_UNVERIFIED" not in clean.get("reason_codes", [])
         ) or (
             provenance_status == "working-baseline"
-            and clean.get("trusted_for_apply") is False
+            and clean.get("source", {}).get("trusted_for_apply") is False
             and "SOURCE_PROVENANCE_UNVERIFIED" in clean.get("reason_codes", [])
         )
         clean_passed = (
