@@ -39,6 +39,7 @@ and routing tools.
 - `agent_os/context_memory_handoffs`
 - `agent_os/client_bridges`
 - `agent_os/migration_inspect`
+- `agent_os/publication_audit`
 
 Each tool returns structured JSON with `ok` and task-specific details. `doctor` may
 truthfully return `ok: false, state: UNBOUND` when no Project Adapter exists. This is
@@ -60,3 +61,8 @@ Context Memory tools diagnose and read only; they never apply a proposal. Client
 bridge listing is generated from the registry. Migration inspection reports only the
 current repository family and guards. Migration plan/apply/rollback remain CLI-only
 because they require transaction approval semantics.
+
+Publication audit checks local license, disclosure, third-party notice, immutable CI
+pin, provenance, secret-signature, client-evidence, and manual-gate state. It never
+contacts a host, reports a matching secret value, publishes, or converts engineering
+readiness into owner approval.

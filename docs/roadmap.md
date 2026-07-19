@@ -46,15 +46,20 @@ control, project isolation, provenance, or rollback.
   Git state without prior conversation context or mutation. Redacted evidence and
   handoff receipt `handoff-92a32d1a7d35e2fc15eb42bc` preserve the acceptance
   result without storing the transcript.
+- AOS-12.3 hardens private-beta operation with immutable CI action pins, a security
+  disclosure policy, governed third-party notices, and a local read-only publication
+  audit. It deliberately does not choose a project license or authorize publication.
 
 ## Active sequence
 
 1. **Private-beta operation**
    Use the admitted private release, retain evidence from real consumers, and keep
-   non-Codex bridges labeled client-dependent until separately witnessed.
+   non-Codex bridges labeled client-dependent until separately witnessed. Run the
+   publication audit as a diagnostic when release inputs change.
 2. **Public publication — inactive**
-   Keep publication disabled until a separate security and license review is
-   explicitly approved.
+   Keep publication disabled until the owner selects a project license, verifies host
+   visibility/security settings, completes any remaining client/security review, and
+   explicitly approves the public release.
 
 ## Fixed defaults
 

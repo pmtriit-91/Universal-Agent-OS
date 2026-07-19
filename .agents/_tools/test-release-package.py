@@ -76,6 +76,7 @@ def main() -> None:
             and verified.returncode == 0
             and verify_result.get("ok") is True
             and (destination / "AGENTS.md").is_file()
+            and (destination / ".agents" / "THIRD_PARTY_NOTICES.md").is_file()
             and (destination / "CLAUDE.md").is_file()
             and (destination / "GEMINI.md").is_file()
             and package_result.get("requested_clients") == ["antigravity", "claude-code", "codex", "gemini-cli"]

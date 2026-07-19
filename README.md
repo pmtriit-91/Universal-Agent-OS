@@ -30,6 +30,19 @@ The [AOS-12 release contract](docs/aos12-cross-project-release.md) defines porta
 paths, client shims, migration transactions, unrelated fixtures, and private-beta
 evidence.
 
+Public publication is intentionally disabled. The read-only publication audit checks
+the project license decision, [security policy](SECURITY.md),
+[third-party notices](.agents/THIRD_PARTY_NOTICES.md), immutable workflow pins,
+governed provenance, tracked secret signatures, and remaining host/manual gates:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py publication audit
+```
+
+The audit does not contact the network, modify repository state, or authorize a
+release. The current private beta remains blocked from public publication until the
+owner explicitly selects a project license and separately approves publication.
+
 The local source history remains canonical engineering evidence. `main` tracks the
 designated `origin` at `https://github.com/pmtriit-91/Universal-Agent-OS.git`.
 Repository visibility is a host-side setting and must be checked in GitHub settings;

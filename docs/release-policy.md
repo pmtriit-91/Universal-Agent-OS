@@ -44,6 +44,24 @@ Before a manifest is built:
 9. Client bridge documentation is generated from its registry, and non-Codex shims
    do not claim auto-discovery without client-specific evidence.
 
+## Public publication gates
+
+Public publication is a separate state transition after a verified release. The
+read-only publication audit must report no automatic blockers, which requires:
+
+1. an explicit project license selected by the owner;
+2. a current `SECURITY.md` disclosure policy;
+3. complete third-party notices covering governed vendor and research sources;
+4. immutable full-commit pins for external workflow actions;
+5. valid vendor/research commit, license, allowlist, and hash provenance; and
+6. no recognized secret signature in tracked or non-ignored untracked source.
+
+Audit success still does not authorize publication. Repository visibility and host
+security settings must be verified on the signed-in host surface, residual client and
+security warnings must be reviewed, and the owner must approve publication as a
+separate external mutation. The audit does not contact the host and never reports a
+matching secret value.
+
 Publishing, pushing, and consumer deployment are separately approved operations.
 Private-beta readiness also requires hosted CI and repository visibility evidence;
 local Git configuration cannot prove either one.

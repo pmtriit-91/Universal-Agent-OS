@@ -15,6 +15,7 @@ from agent_os_capability_lifecycle import CapabilityLifecycleService
 from agent_os_context_memory import ContextMemoryService
 from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_lifecycle import doctor
+from agent_os_publication import audit as publication_audit
 from agent_os_transactions import TransactionService
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,6 +122,9 @@ def main() -> None:
     clients = top.add_parser("clients").add_subparsers(dest="action", required=True)
     clients.add_parser("list")
     clients.add_parser("validate")
+
+    publication = top.add_parser("publication").add_subparsers(dest="action", required=True)
+    publication.add_parser("audit")
 
     settings = top.add_parser("settings").add_subparsers(dest="action", required=True)
     settings.add_parser("show")
@@ -231,6 +235,8 @@ def main() -> None:
         result = run_json(command)
     elif args.area == "clients":
         result = run_json([".agents/_tools/agent_os_clients.py", args.action])
+    elif args.area == "publication" and args.action == "audit":
+        result = publication_audit()
     elif args.area == "settings" and args.action == "show":
         result = settings_snapshot()
     elif args.area == "settings" and args.action == "serve":

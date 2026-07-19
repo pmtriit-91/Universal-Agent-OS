@@ -21,4 +21,13 @@ corresponding commit, CI run, transaction receipt, or host setting.
 - [x] GitHub repository visibility was observed as `Private` in the signed-in host UI
   on 2026-07-19.
 - [x] No consumer project source or memory appears in the release manifest.
-- [ ] Public publication remains disabled pending a separate security/license review.
+- [x] Private-beta `SECURITY.md` and governed third-party notices are present.
+- [x] External workflow actions use immutable full commit SHAs and checkout does not
+  persist credentials.
+- [x] The local publication audit is read-only, redacts matching secret values, and
+  separates engineering blockers from host/manual approval gates.
+- [ ] The owner has selected a project license. Current automatic blocker:
+  `PROJECT_LICENSE_MISSING`.
+- [ ] Host visibility/security settings have been reverified for a public boundary.
+- [ ] Public publication has been separately approved by the owner; it remains
+  disabled.

@@ -128,6 +128,22 @@ CDN. Settings and capability mutations are two-phase: generate a plan with exact
 diff/HEAD/hashes, then explicitly approve apply. It does not commit or push. MCP
 remains read-only.
 
+## Publication readiness
+
+Public publication is not implied by a verified private release. Maintainers can run
+the local, read-only gate without contacting GitHub or changing state:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py publication audit
+```
+
+The result separates automatic blockers from manual gates. It checks for an explicit
+project license, `SECURITY.md`, governed third-party notices, immutable external
+workflow action SHAs, vendor/research provenance, tracked secret signatures, and
+client evidence. `publication_ready` remains false even after engineering checks pass
+until host visibility/security settings and owner approval are separately recorded.
+The audit reports only a secret rule and path, never a matching value.
+
 ## Autonomous capability lifecycle
 
 An agent can prepare candidate and assembly JSON, then request one reviewed apply:

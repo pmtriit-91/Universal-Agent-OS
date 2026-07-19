@@ -92,6 +92,22 @@ Update checker giữ pin cũ active cho đến khi plan mới được apply. `m
 Usage receipt chỉ lưu HMAC của task và metadata đã redaction, không lưu raw prompt.
 MCP vẫn chỉ đọc; commit, push và verified release vẫn là approval riêng.
 
+## Kiểm tra khả năng phát hành công khai
+
+Verified release dùng cho private beta không tự động có nghĩa là được phép public.
+Có thể chạy audit chỉ đọc sau để xem blocker mà không gọi mạng hoặc sửa trạng thái:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py publication audit
+```
+
+Audit kiểm tra giấy phép của chính dự án, `SECURITY.md`, third-party notices, full SHA
+của GitHub Actions, provenance vendor/research và chữ ký secret trong file Git quản
+lý. Nếu gặp secret, kết quả chỉ in đường dẫn và mã rule, không in giá trị. Dù toàn bộ
+gate kỹ thuật pass, `publication_ready` vẫn là `false` cho đến khi người sở hữu kiểm
+tra visibility/security trên host và phê duyệt public riêng. Hiện giấy phép dự án là
+quyết định pháp lý chưa được Agent OS tự chọn.
+
 ## Context Memory phổ quát
 
 Agent OS chỉ đóng gói engine, policy, schema và template. Dữ liệu thật luôn nằm trong

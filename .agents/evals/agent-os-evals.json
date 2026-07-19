@@ -160,6 +160,12 @@
       "expected_ok": true
     },
     {
+      "id": "publication-readiness-gates",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-publication-readiness.py"],
+      "expected_ok": true
+    },
+    {
       "id": "mcp-read-only-lifecycle-tools",
       "type": "mcp",
       "expect_tools": [
@@ -186,7 +192,8 @@
         "agent_os/context_memory_tasks",
         "agent_os/context_memory_handoffs",
         "agent_os/client_bridges",
-        "agent_os/migration_inspect"
+        "agent_os/migration_inspect",
+        "agent_os/publication_audit"
       ]
     }
   ]

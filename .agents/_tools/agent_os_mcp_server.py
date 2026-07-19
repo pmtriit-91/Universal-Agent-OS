@@ -217,6 +217,10 @@ def tool_migration_inspect(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_migrate.py", "inspect", "--target", "."])
 
 
+def tool_publication_audit(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_publication.py", "audit"])
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/doctor": tool_doctor,
     "agent_os/verify_core": tool_verify_core,
@@ -242,6 +246,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/context_memory_handoffs": tool_context_memory_handoffs,
     "agent_os/client_bridges": tool_client_bridges,
     "agent_os/migration_inspect": tool_migration_inspect,
+    "agent_os/publication_audit": tool_publication_audit,
 }
 
 TOOLS = [
@@ -404,6 +409,11 @@ TOOLS = [
     {
         "name": "agent_os/migration_inspect",
         "description": "Read the current repository migration family, protected inventory, Git cleanliness, and bridge compatibility without writing.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/publication_audit",
+        "description": "Audit project license, disclosure policy, third-party notices, immutable CI pins, secret signatures, and manual publication gates without contacting the network or changing state.",
         "inputSchema": {"type": "object", "properties": {}},
     },
 ]

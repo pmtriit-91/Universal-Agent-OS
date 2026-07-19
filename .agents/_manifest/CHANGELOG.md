@@ -1,5 +1,18 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-12.3 — Private-beta hardening
+
+- Added a dependency-free, read-only publication audit that separates automatic
+  engineering blockers from host-side checks and explicit owner approval.
+- Added a private-beta security disclosure policy and complete notices for governed
+  vendored and research sources without selecting a license for Agent OS itself.
+- Pinned external GitHub Actions to full commit SHAs, disabled persisted checkout
+  credentials, and bounded CI jobs with a timeout.
+- Added secret-signature scanning that covers tracked and non-ignored untracked files
+  but reports only path and rule, never a matched value.
+- Exposed the same audit through the CLI and read-only MCP, added adversarial
+  regression coverage, and kept public publication disabled.
+
 ## V9.1.0 AOS-12 — Cross-project and cross-client release
 
 - Added three unrelated disposable consumer fixtures that bind a Node monorepo,
