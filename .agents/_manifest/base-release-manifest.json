@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos11-v9.1.0-canonical",
-  "created_at": "2026-07-19T08:43:42Z",
+  "release_id": "aos12-v9.1.0-canonical",
+  "created_at": "2026-07-19T09:00:15Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2",
-    "created_from_repository_head": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+    "source_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d",
+    "created_from_repository_head": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
   },
   "excluded_scopes": [
     "project/**",
@@ -40,32 +40,32 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "429c0f3e2d74fa09cace1d99c2ae84b95b3c9125fae82021ed727da8c5f7f00e"
+      "sha256": "c33e79c3f7839359bfc08c6f170e356fa2a1f17cc07ae770ecc894d3288ff2c1"
     },
     {
       "path": "USER_GUIDE_VI.md",
       "type": "file",
-      "sha256": "9772c382fcdc56ed21afc3eb75fd2aa6ed0f7db3d5d72bf5777d5188705fe970"
+      "sha256": "68711a22c704ffe6cfe9f0f2e85e276db6d3ec7e8349c33875a46282f8ec9479"
     },
     {
       "path": "_ide/README.md",
       "type": "file",
-      "sha256": "1cf41c2a52a91bf88b69ab343beaa21960c9716d76836d4bf81a5572cd46c848"
+      "sha256": "5444dc94006a81ec4803aeeb138a6ecce6f71eed0cbb41a990061b52ad4cef36"
     },
     {
       "path": "_ide/ide-policy.json",
       "type": "file",
-      "sha256": "a35b0024ea2045baf6691c25357433f6bb36369f15bc04a9245411695de86072"
+      "sha256": "a7e0769be05b194745e8ca47a3e0ab632e58383d58b08140e4b8e0bb8798d0b5"
     },
     {
       "path": "_ide/mcp-specification.md",
       "type": "file",
-      "sha256": "403f49d3e7a6e06f7ed4287b8d5dc169e62aee15e7ac4c04d4a31dbee5ad367b"
+      "sha256": "7791887926e4f6cccd725ce63777e1cb1a072060e108c00f12035c5437cca75c"
     },
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "0abb93d225a98a0022d6e66d380dbff00c3c9ae27b7c80f163eeaedf48e1f905"
+      "sha256": "84e03b9bb40d1d3fbed070744e3dacc042e6d34a0e449d74cc27822c2164e7ec"
     },
     {
       "path": "_manifest/README.md",
@@ -115,17 +115,22 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "cdfdec97cd04ff0a03781806746ebf159e98365a33cf1ac6e98dcc928a027dc6"
+      "sha256": "56aab6213ffcdeeccf569c6e9bd5c05ab1101686cebc5758021c98de8a203f2d"
     },
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "6127c7351ee82abf78206e782199ae4055da8ae441134291d902d2ef08f8852c"
+      "sha256": "350d7b5c0c8853d0dca55b1897aaf8ca55114b9a9b728ae48e3e9671985d9120"
+    },
+    {
+      "path": "_tools/agent_os_clients.py",
+      "type": "file",
+      "sha256": "76a040da4d199043a307f72804e5ca6b2bd7eea2abf73ca62876f91786b1b7a0"
     },
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "5db7e3d09a9701f738b09072ccb1cab5fcbe71202e8ee63cc06d89adca9f0925"
+      "sha256": "f6de0388477f3690397205952374c4c1e040ef733c4f318f5193dd7fb89a18cf"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -140,12 +145,22 @@
     {
       "path": "_tools/agent_os_lifecycle.py",
       "type": "file",
-      "sha256": "386cc412e8c27d69ff40cadbeda8002001f4e584386610a5581b62b60a6a6135"
+      "sha256": "727a6683452aa7096f6cf12cdebec6b46d9bfd2a86952f38852bbf0f705eca4f"
     },
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "d26468cd33770121d6c508b8cb400c38fd750c6c49c328e02f7589d6fd37b78c"
+      "sha256": "d8b929f13ee093dd9fb4757ca08372a176ca1a33f9949ba9d11746227cc884df"
+    },
+    {
+      "path": "_tools/agent_os_migrate.py",
+      "type": "file",
+      "sha256": "63f49af47dd389ede73a8a37fd0e1030ecf61d0806cf79b39f5e298684d86360"
+    },
+    {
+      "path": "_tools/agent_os_paths.py",
+      "type": "file",
+      "sha256": "39eb3d07134721b9bd0ac3517cbe26c794078a892a1672d3907e43ac49782fd1"
     },
     {
       "path": "_tools/agent_os_research.py",
@@ -165,7 +180,7 @@
     {
       "path": "_tools/package-release.py",
       "type": "file",
-      "sha256": "6c67c07afcb86d4a666146a9d125ce9bc5ebd066de27a9672503a94d7a710b7f"
+      "sha256": "6a82d189a02f832e8651e6cd53687ee5a11f6ef54e2c9bae77db9a22fa6e0c7f"
     },
     {
       "path": "_tools/preflight.py",
@@ -175,7 +190,12 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "9ac62a1a7643fc41f224c20b5684e0d091a3b54749e6ea6cb60156c6e49b3a2e"
+      "sha256": "f62c2392ed9b4cedc4c0dfd5a38b5966457f7062fedfbab0e4e06ec3add7c483"
+    },
+    {
+      "path": "_tools/test-agent-os-migrations.py",
+      "type": "file",
+      "sha256": "53e54f5fd504b77e5ed6817ae8fdd645ac9d4a444f8aad147b3d198b71630e00"
     },
     {
       "path": "_tools/test-capability-lifecycle.py",
@@ -198,9 +218,19 @@
       "sha256": "267a69bddb564d787fb95bdd9f74cedad1300f4509e8cf16f2331d9315a9ad3d"
     },
     {
+      "path": "_tools/test-cross-project-release.py",
+      "type": "file",
+      "sha256": "1bb660acc8371b47e6e6fcf65cab9f21e6fe0c8ca32167a0fc1dfcce6ae66c05"
+    },
+    {
+      "path": "_tools/test-portable-paths.py",
+      "type": "file",
+      "sha256": "d668dfcdeac42835a6ba843dc0337133da36090743a94d45b1d915ac9efa267f"
+    },
+    {
       "path": "_tools/test-release-package.py",
       "type": "file",
-      "sha256": "daa6c7ad22293c437eea3555c934f48c13ba5a6b3cefdd1e3be5487cc1b73602"
+      "sha256": "387eb146b0da98cdf021ca250e9280c85ced9b5185cd0fc383ee80e567e3d0e3"
     },
     {
       "path": "_tools/test-router-v2.py",
@@ -333,6 +363,11 @@
       "sha256": "26ad1991baa3c6576d2ff22e0537ec4c0f956fa93e505572158c2dd6cf12c875"
     },
     {
+      "path": "core/contracts/client-bridge-registry.schema.json",
+      "type": "file",
+      "sha256": "468f5d2fa868324cb1dddc958a5bec46b22009b7eb783fd42b9da663b4182b02"
+    },
+    {
       "path": "core/contracts/context-manifest.schema.json",
       "type": "file",
       "sha256": "1eab64c4108d55e7e8ace89cabe6c119d9ee06056c270c284b23148ca2905b2d"
@@ -356,6 +391,11 @@
       "path": "core/contracts/handoff-receipt.schema.json",
       "type": "file",
       "sha256": "64bcf947a8e2030cd64e39e37c3513403f96cfc653899295c28337904bd945a0"
+    },
+    {
+      "path": "core/contracts/migration-plan.schema.json",
+      "type": "file",
+      "sha256": "27f5beaa50eedff165b7ea5f23f3f75f3816342c1639cd1edbf827b13f4cc8bb"
     },
     {
       "path": "core/contracts/ownership-policy.json",
@@ -480,12 +520,17 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "e307882611406510c2373a1782ea0ac157ac3c0e3fa6bf92b9201a439cb8e2f3"
+      "sha256": "56e6151718fe2f913fa3f9bb4a891c86a2e1a1c025b9e37a09d7ece2affc8a74"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
       "type": "file",
       "sha256": "504c998fb4553a3fa205262032547d00acfe7029c056bdc59583693462f755da"
+    },
+    {
+      "path": "evals/cross-project-fixtures.json",
+      "type": "file",
+      "sha256": "9df5c147613f6008b9ce05c0c9360bf2380b125a3013f4ca8c3d6bf27f79cd2a"
     },
     {
       "path": "evals/research-adversarial-corpus.json",
@@ -531,6 +576,26 @@
       "path": "project-template/business-flows.md",
       "type": "file",
       "sha256": "a7dfee186315b5c9f1561544a62155a1600a6cbef81c42fd7a2ee0329fe6a464"
+    },
+    {
+      "path": "project-template/client-bridges.json",
+      "type": "file",
+      "sha256": "bccffc9f0354a86bdbbb56f6111a1303524feea8ba810f9b222481601059466b"
+    },
+    {
+      "path": "project-template/clients/CLAUDE.md",
+      "type": "file",
+      "sha256": "2542f6a0aed446741e160d086ca4c21b4f50be82234a2cf9ce5b586b008418d1"
+    },
+    {
+      "path": "project-template/clients/GEMINI.md",
+      "type": "file",
+      "sha256": "2542f6a0aed446741e160d086ca4c21b4f50be82234a2cf9ce5b586b008418d1"
+    },
+    {
+      "path": "project-template/clients/README.md",
+      "type": "file",
+      "sha256": "a4c70f6c7779c5ebf15a6600f90ac056229de4dd4ba914d6d7cdbc4655fb6909"
     },
     {
       "path": "project-template/context/README.md",

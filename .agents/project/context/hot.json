@@ -10,22 +10,23 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Current implementation phase",
-      "summary": "AOS-11 Universal Context Memory is released through its two-commit checkpoint, and AOS-12 cross-project and cross-client validation is the active phase. Runtime claims still require current Git and test evidence.",
+      "summary": "AOS-12 cross-project and cross-client engineering is released through its two-commit checkpoint. Private-beta admission still requires hosted three-OS CI, private repository visibility, and a witnessed Codex consumer recovery; runtime claims require current Git and test evidence.",
       "status": "active",
       "authority": "git-evidence",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "5c2e0a8cbe38e9aa48c5b2a73a3f83b327227438c15cde6765d97e00083bda7b",
-          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+          "sha256": "393875f9fbba6757e4ba84529c9f75f89429cd4fe5b1b7a5280053be28348870",
+          "git_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T08:43:24Z",
+      "updated_at": "2026-07-19T09:00:01Z",
       "supersedes": [],
       "tags": [
         "status",
-        "aos-12"
+        "aos-12",
+        "private-beta"
       ]
     },
     {
@@ -41,12 +42,12 @@
       "source_refs": [
         {
           "path": "README.md",
-          "sha256": "527f31f95fd2da98fd74142f12727630764db8f0b65215d3d81d7a5eb350bfa2",
-          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+          "sha256": "5e0b776b4c63ddf273737cc9e4792c835eba7b3a3513b29f0fff7d8d3b65543a",
+          "git_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T08:43:34Z",
+      "updated_at": "2026-07-19T09:00:07Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -66,12 +67,12 @@
       "source_refs": [
         {
           "path": "docs/release-policy.md",
-          "sha256": "f295a24a70de299c166fc004a21db0006759ace8bab75f4997e56907dd6570cc",
-          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+          "sha256": "1b6082e50e784ca3de29c2041b7e883bc81b9b28f820c2aead3448c1b2487859",
+          "git_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T08:43:34Z",
+      "updated_at": "2026-07-19T09:00:07Z",
       "supersedes": [],
       "tags": [
         "ownership",

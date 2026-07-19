@@ -26,6 +26,9 @@ python3 .agents/_tools/run-agent-os-evals.py
 See [the roadmap](docs/roadmap.md) and [release policy](docs/release-policy.md).
 The [AOS-11 Context Memory contract](docs/aos11-context-memory-contract.md) defines
 freshness, contamination, tiering, coordination, and application ownership.
+The [AOS-12 release contract](docs/aos12-cross-project-release.md) defines portable
+paths, client shims, migration transactions, unrelated fixtures, and private-beta
+evidence.
 
 The local source history remains canonical engineering evidence. `main` tracks the
 designated `origin` at `https://github.com/pmtriit-91/Universal-Agent-OS.git`.

@@ -4,9 +4,11 @@ Updated: 2026-07-19
 
 ## Current phase
 
-AOS-11 is implemented, verified, and released through its two-commit checkpoint.
-Context Memory is
-project-bound, evidence-indexed, tiered hot/warm/cold, and independently diagnosed as
+AOS-12 is implemented, locally verified, and released through its two-commit
+checkpoint. The cross-project suite binds unrelated Node monorepo, Python service,
+and documentation-site fixtures; each reaches lifecycle `BOUND` and Context Memory
+`FRESH`. Context Memory remains project-bound, evidence-indexed, tiered hot/warm/cold,
+and independently diagnosed as
 `UNCONFIGURED`, `FRESH`, `STALE`, or `DEGRADED`. Actual records, active tasks,
 handoffs, and the generated Project Memory projection remain application-owned. Core
 contains only the reusable engine, policy, schemas, templates, clients, and evals.
@@ -22,16 +24,18 @@ exists at `pmtriit-91/Universal-Agent-OS`, and local `main` tracks `origin/main`
 Private visibility is not derivable from Git remote configuration and remains a
 host-side setting to verify separately.
 
-The AOS-11 release follows the required two-commit checkpoint. Its generated
+The AOS-12 release follows the required two-commit checkpoint. Its generated
 `verified-release` manifest points to content commit
-`754a5915efccaaa2b35f87b4fbbc4ddcbde72af2`; the manifest/status commit contains no
+`0868dab82ea7d8de42c905727ce8b6ebe42a7d1d`; the manifest/status commit contains no
 change to those release-owned source bytes.
 
 ## Boundaries
 
 - Application project source is outside this repository and outside current scope.
-- The AOS-11 gate is complete. AOS-12 cross-project and cross-client validation is
-  active.
+- The local AOS-12 gate is complete: aggregate evals 26/26, three consumer fixtures,
+  V8/V9 migrations, portable paths, reproducible packages, and release purity pass.
+- Hosted three-OS CI status and GitHub repository visibility are host-side evidence
+  still awaiting observation; local success does not silently promote them to PASS.
 - Research connectors remain optional and cannot prove release completion.
 - Operational candidate state and connector receipts are runtime-owned. Release JSON
   stores active routing/provenance/lifecycle authority, not transient discovery state.
@@ -40,6 +44,7 @@ change to those release-owned source bytes.
 
 ## Next gate
 
-Validate migrations, three unrelated consumer fixtures, thin client bridges,
-cross-platform path behavior, reproducible packages, and private-beta release
-evidence without importing consumer memory into the canonical release.
+Observe the manifest commit's Ubuntu/macOS/Windows CI matrix, confirm GitHub
+visibility is `PRIVATE`, witness a Codex private-beta consumer recovery, and attach
+those host-side receipts before calling the private beta fully admitted. Public
+publication remains a separate security and licensing decision.

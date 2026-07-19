@@ -34,11 +34,16 @@ control, project isolation, provenance, or rollback.
   scope coordination, handoff receipts, no-delete compaction, a generated projection,
   and CLI/read-only MCP/Control Center surfaces. Its verified manifest points to the
   separate AOS-11 content commit.
+- AOS-12 added three unrelated consumer fixtures, a governed client-bridge registry,
+  transactional V8/V9-baseline migrations, portable path enforcement, reproducible
+  packaging, and a Linux/macOS/Windows CI matrix. Local acceptance is 26/26; hosted
+  CI and repository visibility remain external evidence to observe.
 
 ## Active sequence
 
-1. **AOS-12 — Cross-project and Cross-client Release**
-   Validate migrations, clients, platforms, packaging, and private-beta releases.
+1. **Private-beta admission**
+   Observe hosted matrix results and private visibility, then witness a real Codex
+   consumer recovery and rollback rehearsal. Public publication is a later decision.
 
 ## Fixed defaults
 

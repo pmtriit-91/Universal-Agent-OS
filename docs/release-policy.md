@@ -35,5 +35,15 @@ Before a manifest is built:
 4. Application-owned inventory is preserved during update fixtures.
 5. Context Memory fixtures prove wrong-project rejection, stale-source demotion,
    task-scope conflict detection, handoff integrity, and no-delete compaction.
+6. Three unrelated consumer fixtures reach lifecycle `BOUND` and Context Memory
+   `FRESH` without release-owned project facts.
+7. V8 and V9 working-baseline migrations apply and roll back while preserving the
+   application-owned inventory byte-for-byte.
+8. Portable path and reproducible package gates pass; hosted CI covers Ubuntu,
+   macOS, and Windows.
+9. Client bridge documentation is generated from its registry, and non-Codex shims
+   do not claim auto-discovery without client-specific evidence.
 
 Publishing, pushing, and consumer deployment are separately approved operations.
+Private-beta readiness also requires hosted CI and repository visibility evidence;
+local Git configuration cannot prove either one.
