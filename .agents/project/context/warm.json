@@ -17,16 +17,16 @@
         {
           "path": "docs/roadmap.md",
           "sha256": "1a8d84d4e141f5b1ed0df424a6e07b29c49fd9b027b79260b5f0a0d1c13052d0",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         },
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T17:28:49Z",
+      "updated_at": "2026-07-19T17:34:15Z",
       "supersedes": [],
       "tags": [
         "context-memory",

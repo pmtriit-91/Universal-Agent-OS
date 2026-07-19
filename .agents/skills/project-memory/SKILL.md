@@ -19,7 +19,3 @@ canonical project evidence override stale or conflicting memory.
 ## Warm context
 
 - **Universal Context Memory ownership**: The distributable release owns Context Memory contracts, engine, policy, and templates; each consumer owns its actual records, task ledger, handoffs, archives, and generated Project Memory projection.
-
-## Active tasks
-
-- `aos13-architecture-rebaseline` — Reconstruct legacy architecture and re-baseline the Universal Agent OS roadmap (owner: `codex-maintainer`, base: `354aa1ea61ed`)

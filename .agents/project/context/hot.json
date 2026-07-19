@@ -17,26 +17,26 @@
         {
           "path": "docs/context/current-status.md",
           "sha256": "d09e3fcecdf2b2c8c05a1fe338d8a98d1fc38a1a9dcc9913be2027f96aae4d02",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "1a8d84d4e141f5b1ed0df424a6e07b29c49fd9b027b79260b5f0a0d1c13052d0",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "0fc5019b0eb276d6fe9ed29adbdf13123e3a84fd0cbd0b58ced2c548499493dc",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         },
         {
           "path": "docs/evolution/aos-13/phase-charter.md",
-          "sha256": "681846fb459e538ae927a8441eb910d023b82c42d4bbf52ee8f61b629a1b1ed7",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "sha256": "daad666cfd603f263f5ece7cd27c3ff4d7c1fd153863839dd99fc1bc1a7a51f9",
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T17:28:42Z",
+      "updated_at": "2026-07-19T17:34:15Z",
       "supersedes": [],
       "tags": [
         "status",
@@ -62,11 +62,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T17:18:11Z",
+      "updated_at": "2026-07-19T17:34:15Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -87,11 +87,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
+          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T17:18:11Z",
+      "updated_at": "2026-07-19T17:34:15Z",
       "supersedes": [],
       "tags": [
         "ownership",

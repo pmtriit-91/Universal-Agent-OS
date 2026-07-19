@@ -32,10 +32,10 @@
         ".agents/project/context/**",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083",
-      "status": "active",
+      "base_commit": "5b5fcb3062e7205874653f282e215f3fda407f18",
+      "status": "handed-off",
       "claimed_at": "2026-07-19T17:16:46Z",
-      "updated_at": "2026-07-19T17:16:46Z",
+      "updated_at": "2026-07-19T17:34:06Z",
       "evidence": [
         "docs/roadmap.md"
       ]

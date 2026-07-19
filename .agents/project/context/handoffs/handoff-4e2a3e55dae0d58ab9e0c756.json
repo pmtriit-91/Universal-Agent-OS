@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "handoff-4e2a3e55dae0d58ab9e0c756",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-architecture-rebaseline",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "5b5fcb3062e7205874653f282e215f3fda407f18",
+  "created_at": "2026-07-19T17:34:06Z",
+  "verified_outcomes": [
+    "The master roadmap, durable-work invariant, and AOS-13 through AOS-22 sequence are persisted in the canonical repository.",
+    "The Durable Work Governance Contract defines one authority per concern, persistence triggers, challenge gates, anti-sprawl rules, completion evidence, and handoff requirements.",
+    "The AOS-13 phase charter records workstreams, authority, risks, non-goals, exit gates, and the exact next action.",
+    "Agent OS lifecycle is BOUND, Core integrity is 195/195, the Project Adapter is BOUND, and the full regression suite passes 27/27."
+  ],
+  "unresolved_risks": [
+    "AOS-13 evidence inventory, historical reconstruction, NotebookLM synthesis, comparison scorecard, and target constitution remain incomplete.",
+    "The current task ledger treats any active task whose base commit differs from HEAD as stale and has no governed rebase operation; AOS-15 must replace this equality-only lifecycle with an explicit continuation or rebase transaction."
+  ],
+  "next_action": "Claim a new bounded AOS13-W1 task at current HEAD and create the evidence inventory and source manifest before NotebookLM synthesis.",
+  "evidence": [
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "1a8d84d4e141f5b1ed0df424a6e07b29c49fd9b027b79260b5f0a0d1c13052d0"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "0fc5019b0eb276d6fe9ed29adbdf13123e3a84fd0cbd0b58ced2c548499493dc"
+    },
+    {
+      "path": "docs/evolution/aos-13/phase-charter.md",
+      "sha256": "daad666cfd603f263f5ece7cd27c3ff4d7c1fd153863839dd99fc1bc1a7a51f9"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d09e3fcecdf2b2c8c05a1fe338d8a98d1fc38a1a9dcc9913be2027f96aae4d02"
+    }
+  ],
+  "content_sha256": "5b5e83df0770c8dc196a30a80904b52cdb7553ec7e82854fc3145d04f6a37496"
+}
