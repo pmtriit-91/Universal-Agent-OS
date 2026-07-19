@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos8-v9.1.0-canonical",
-  "created_at": "2026-07-19T07:16:49Z",
+  "release_id": "aos9-v9.1.0-canonical",
+  "created_at": "2026-07-19T07:27:44Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "canonical-repository:Universal-Agent-OS",
-    "source_commit": "9d137a5442d5c223624b226d540649598a5d93bc",
-    "created_from_repository_head": "9d137a5442d5c223624b226d540649598a5d93bc"
+    "source_commit": "37bc90477d694d4ac7fe4c1ab52c523d6a3af704",
+    "created_from_repository_head": "37bc90477d694d4ac7fe4c1ab52c523d6a3af704"
   },
   "excluded_scopes": [
     "project/**",
@@ -40,12 +40,12 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "4942f58487bdf5bcc6df074f3e4f29b8e21ca9df74df71ad0f536132db415301"
+      "sha256": "1909c0cd0c48e2f903b4bb4c0b2be908968a2b4c9027daa129f991c85c5cfb22"
     },
     {
       "path": "USER_GUIDE_VI.md",
       "type": "file",
-      "sha256": "44a8ed36bb2a4f84ad89284e71cb053f210dfe7ce6c77d7ab471a9cbc704e743"
+      "sha256": "853573f4326c6486e4feed8dbf2f0b8cee51ff0e2095380725548db0481f7fda"
     },
     {
       "path": "_ide/README.md",
@@ -60,12 +60,12 @@
     {
       "path": "_ide/mcp-specification.md",
       "type": "file",
-      "sha256": "e1f939096b8f85dbf7b6f032ba0550bc7e86e90ad35e2022a0a0c88e7b603745"
+      "sha256": "403f49d3e7a6e06f7ed4287b8d5dc169e62aee15e7ac4c04d4a31dbee5ad367b"
     },
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "4ff44aae13c5151424f5a2dee479588edc001bda3b6c7cdc359c14998739456b"
+      "sha256": "23f71c2a56f7c2f19c353363c7738ed88b0f8c15f86dddcb625753f2255bd3bb"
     },
     {
       "path": "_manifest/README.md",
@@ -110,7 +110,22 @@
     {
       "path": "_tools/agent_os_capabilities.py",
       "type": "file",
-      "sha256": "ebe229b1a48c8a382945c462ea6d6325c78a58fe671ffec6f9f5cf490455efc9"
+      "sha256": "1bc50a96e30b1f43e0225ad96b4452f6bd337eb99256d7229512e4acda0c109d"
+    },
+    {
+      "path": "_tools/agent_os_cli.py",
+      "type": "file",
+      "sha256": "a8f0d49702e2a8964121d2eb5d74944d2769399d2d6d10edfabc4aae5d3a1ff2"
+    },
+    {
+      "path": "_tools/agent_os_control_center.py",
+      "type": "file",
+      "sha256": "e355431e5de60b2503c43d49c0277d9629f8a14df788b266c955f779de26f25e"
+    },
+    {
+      "path": "_tools/agent_os_domain.py",
+      "type": "file",
+      "sha256": "d2402f9d3200f1ebbde599efe0f11aea5954794551734e4c2c0303bc201dc10d"
     },
     {
       "path": "_tools/agent_os_lifecycle.py",
@@ -120,7 +135,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "344b59e0e3d0b95ac6e5c9e841277337bd57cd9da90ac8b84968b0ee7902ab1c"
+      "sha256": "b37abe543f6906b299ffe0201ef7ec76a01f4e6258fd0b949297c292206c9cf6"
     },
     {
       "path": "_tools/agent_os_research.py",
@@ -133,6 +148,11 @@
       "sha256": "77442cd46d5ebfdda30c4bef4623e91de42ca0765bbd62ebfeddb11c1ef501ce"
     },
     {
+      "path": "_tools/agent_os_transactions.py",
+      "type": "file",
+      "sha256": "27676327d8dff9304076e7126e13897bf24516e4b20a0ecb0adafd3dbc8ddb2f"
+    },
+    {
       "path": "_tools/package-release.py",
       "type": "file",
       "sha256": "6c67c07afcb86d4a666146a9d125ce9bc5ebd066de27a9672503a94d7a710b7f"
@@ -140,12 +160,22 @@
     {
       "path": "_tools/preflight.py",
       "type": "file",
-      "sha256": "9eb3f208c182c28046db60de995409b0ed9f18c0c72e467a1ac3935476631dba"
+      "sha256": "7080dea5512654590129bf6c049cba36fa542125ab7c731d059b1da0bb3edd99"
     },
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
       "sha256": "9ac62a1a7643fc41f224c20b5684e0d091a3b54749e6ea6cb60156c6e49b3a2e"
+    },
+    {
+      "path": "_tools/test-control-center-security.py",
+      "type": "file",
+      "sha256": "67276cc913ce36829abe67cffd754592f5fee4f5c5698d24f7258b95ba684243"
+    },
+    {
+      "path": "_tools/test-control-center-transactions.py",
+      "type": "file",
+      "sha256": "267a69bddb564d787fb95bdd9f74cedad1300f4509e8cf16f2331d9315a9ad3d"
     },
     {
       "path": "_tools/test-release-package.py",
@@ -191,6 +221,26 @@
       "path": "_tools/verify-manifest.py",
       "type": "file",
       "sha256": "4ce78734febecb7639726f32a3a4d30d014d5a88bbb2cfdc95f1484bdad382d9"
+    },
+    {
+      "path": "control-center/README.md",
+      "type": "file",
+      "sha256": "7a663c901f76d2f709cea4111f5b6ab728765be353979eb779a2c0ad6a61b596"
+    },
+    {
+      "path": "control-center/app.js",
+      "type": "file",
+      "sha256": "fce4b3e273030f03f7da4f02ed699efa6885190e57f6626ba5a17dc7cd89f45f"
+    },
+    {
+      "path": "control-center/index.html",
+      "type": "file",
+      "sha256": "f9cb51c8879b197c4280fc731848005d759ee8e0ecae5ac02a9862a9fecb4cf5"
+    },
+    {
+      "path": "control-center/styles.css",
+      "type": "file",
+      "sha256": "68275c2e4cd837e91c5cfa2d846046a027fbb5d438608c82d0d9570acaffd36c"
     },
     {
       "path": "core/agent-intelligence-hierarchy.md",
@@ -240,7 +290,7 @@
     {
       "path": "core/contracts/ownership-policy.json",
       "type": "file",
-      "sha256": "382934b03480def4613499e04b4560004fb3cfd24ae70d6ce678b80c34fa18fe"
+      "sha256": "b910aeca0ab2ec2482cfbbf296b2d0bc9df4fc3d42d5875b965ef9a91be4d0b6"
     },
     {
       "path": "core/contracts/project-binding.schema.json",
@@ -251,6 +301,11 @@
       "path": "core/contracts/research-connector.schema.json",
       "type": "file",
       "sha256": "05b60fce82474151d9b3582ed07e4698773d783c1b1100e755965370682925ee"
+    },
+    {
+      "path": "core/contracts/settings.schema.json",
+      "type": "file",
+      "sha256": "36e72a8c0943bc2fdd58eb8635f0342dc0e27b3d9e908edd67521a482011d2b1"
     },
     {
       "path": "core/contracts/skill-candidate.schema.json",
@@ -355,7 +410,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "4060e309da3c7e8f270e92e74a4c7561ad9cf9ec321c1383f857c575986afc95"
+      "sha256": "17e4269aca4bafc6e7ab184d065ac793569ec32725132914220c9ea5b2a1fc73"
     },
     {
       "path": "evals/research-adversarial-corpus.json",
@@ -576,6 +631,11 @@
       "path": "safety/ui-invariants.md",
       "type": "file",
       "sha256": "acf2988dbfa5b578f793742faefddc8eee9c541564012942e6ff1e5f023fc39d"
+    },
+    {
+      "path": "settings/defaults.json",
+      "type": "file",
+      "sha256": "d49e42afea8a68a83396d50033e094f626d6111270cd67919000b492b51153f9"
     },
     {
       "path": "skills/agent-os-maintenance/SKILL.md",
