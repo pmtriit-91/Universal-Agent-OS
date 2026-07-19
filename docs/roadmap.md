@@ -41,12 +41,20 @@ control, project isolation, provenance, or rollback.
   bytes across Windows checkout and uses bounded per-case integration timeouts. Local
   acceptance is 26/26, hosted run #6 passed all three operating systems, and GitHub
   visibility was observed as `Private`.
+- Private-beta admission was completed by a witnessed fresh Codex sol-light recovery.
+  The session recovered the correct project, release, lifecycle, Context Memory, and
+  Git state without prior conversation context or mutation. Redacted evidence and
+  handoff receipt `handoff-92a32d1a7d35e2fc15eb42bc` preserve the acceptance
+  result without storing the transcript.
 
 ## Active sequence
 
-1. **Private-beta admission**
-   Witness a real fresh Codex consumer recovery without prior conversation context and
-   attach its handoff receipt. Public publication is a later decision.
+1. **Private-beta operation**
+   Use the admitted private release, retain evidence from real consumers, and keep
+   non-Codex bridges labeled client-dependent until separately witnessed.
+2. **Public publication — inactive**
+   Keep publication disabled until a separate security and license review is
+   explicitly approved.
 
 ## Fixed defaults
 

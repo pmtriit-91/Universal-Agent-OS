@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "handoff-92a32d1a7d35e2fc15eb42bc",
+  "project_id": "universal-agent-os",
+  "task_id": "private-beta-recovery-admission",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "5a2e1c985e6ab45a67955f16a94542f4f1ba76d4",
+  "created_at": "2026-07-19T09:41:19Z",
+  "verified_outcomes": [
+    "A fresh Codex sol-light session started from the root AGENTS.md without prior conversation context and returned an acceptance result of PASS.",
+    "The session independently recovered project universal-agent-os, lifecycle BOUND, Agent OS 9.1.0, release aos12.2-v9.1.0-canonical, Core integrity 192/192, and Context Memory FRESH.",
+    "The session verified AOS-12.2 content and manifest commits, synchronized local and remote main at HEAD 8799f1e5f5d1d0314c4d3bae8de72f43cb326c50, and a clean worktree and index.",
+    "No file, package, Git state, lifecycle state, or external system was mutated during the recovery test.",
+    "The witnessed Codex fresh-session recovery requirement for private-beta admission is satisfied."
+  ],
+  "unresolved_risks": [
+    "Non-Codex client shims remain client-dependent until separately witnessed.",
+    "Public publication remains disabled until a separate security and license review is approved."
+  ],
+  "next_action": "Operate the repository as a private beta and keep public publication disabled until the separate security and license review is explicitly approved.",
+  "evidence": [
+    {
+      "path": "docs/evidence/fresh-codex-recovery-2026-07-19.md",
+      "sha256": "8cd371719fedbe10c4d684662220bfdc144eaebe344d1a2446a5ff53bd86efdb"
+    }
+  ],
+  "content_sha256": "fd925db6796b23960c8f6a1828925c459c5c7e86c015b43abe698c073ece240f"
+}

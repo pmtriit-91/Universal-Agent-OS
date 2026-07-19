@@ -23,6 +23,10 @@ reviewed writes; MCP remains read-only.
 The canonical workspace is bound to `universal-agent-os`. The designated `origin`
 exists at `pmtriit-91/Universal-Agent-OS`, and local `main` tracks `origin/main`.
 The signed-in GitHub repository surface was observed as `Private` on 2026-07-19.
+A new Codex sol-light session then recovered the correct identity, lifecycle,
+release, Context Memory state, and clean Git state without prior conversation
+context or workspace mutation. Its redacted evidence summary and hash-verifiable
+handoff receipt satisfy the final private-beta admission gate.
 
 The AOS-12.2 release follows the required two-commit checkpoint. Its generated
 `verified-release` manifest points to content commit
@@ -44,8 +48,11 @@ release-owned source bytes.
 - `project-local` candidates remain application-owned and cannot enter a universal
   release transaction.
 
-## Next gate
+## Admission status
 
-Witness a real fresh Codex private-beta consumer recovery without prior conversation
-context and attach its handoff receipt before calling the private beta fully admitted.
-Public publication remains a separate security and licensing decision.
+The private beta is admitted. The witnessed recovery evidence is stored in
+`docs/evidence/fresh-codex-recovery-2026-07-19.md`; application-owned receipt
+`handoff-92a32d1a7d35e2fc15eb42bc` preserves its verified outcomes, remaining
+risks, next action, and evidence hash. Non-Codex client shims remain client-dependent
+until separately witnessed. Public publication remains disabled and requires a
+separate security and licensing decision.

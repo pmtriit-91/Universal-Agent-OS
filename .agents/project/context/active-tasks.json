@@ -1,5 +1,25 @@
 {
   "schema_version": 1,
   "project_id": "universal-agent-os",
-  "tasks": []
+  "tasks": [
+    {
+      "id": "private-beta-recovery-admission",
+      "title": "Record witnessed fresh Codex recovery and admit the private beta",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/private-beta-checklist.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "5a2e1c985e6ab45a67955f16a94542f4f1ba76d4",
+      "status": "handed-off",
+      "claimed_at": "2026-07-19T09:40:47Z",
+      "updated_at": "2026-07-19T09:41:19Z",
+      "evidence": [
+        "docs/evidence/fresh-codex-recovery-2026-07-19.md"
+      ]
+    }
+  ]
 }

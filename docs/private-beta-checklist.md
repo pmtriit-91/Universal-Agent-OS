@@ -12,8 +12,12 @@ corresponding commit, CI run, transaction receipt, or host setting.
 - [x] Node, Python, and documentation fixtures report `BOUND` plus `FRESH`.
 - [x] V8 and V9 working-baseline migration apply and rollback receipts pass.
 - [x] Reproducible package and protected application inventory checks pass.
-- [ ] Codex fresh-session recovery is witnessed; non-Codex shims remain explicitly
-  labeled client-dependent until separately witnessed.
+- [x] Codex fresh-session recovery was witnessed in a new sol-light session and
+  reported `PASS` without mutation. The redacted
+  [evidence summary](evidence/fresh-codex-recovery-2026-07-19.md) is bound to
+  [handoff receipt `handoff-92a32d1a7d35e2fc15eb42bc`](../.agents/project/context/handoffs/handoff-92a32d1a7d35e2fc15eb42bc.json).
+  Non-Codex shims remain explicitly labeled client-dependent until separately
+  witnessed.
 - [x] GitHub repository visibility was observed as `Private` in the signed-in host UI
   on 2026-07-19.
 - [x] No consumer project source or memory appears in the release manifest.
