@@ -19,19 +19,20 @@ control, project isolation, provenance, or rollback.
   remains an external repository-hosting action.
 - AOS-7 added machine-readable capability contracts and explainable Router V2
   projections for CLI and read-only MCP.
+- AOS-8 added a zero-execution candidate lab, optional connector boundaries, hard
+  supply-chain gates, overlap/shadow evaluation, state validation, and immutable
+  research decision receipts.
 
 ## Active sequence
 
-1. **AOS-8 — Skill Research and Assembly Lab**
-   Add candidate discovery, hard supply-chain gates, shadow evals, and decisions.
-2. **AOS-9 — Agent OS Control Center**
+1. **AOS-9 — Agent OS Control Center**
    Add a local-first Settings UI with read-only views and approval transactions.
-3. **AOS-10 — Autonomous Capability Lifecycle**
+2. **AOS-10 — Autonomous Capability Lifecycle**
    Automate approved integration, updates, deprecation, and rollback.
-4. **AOS-11 — Universal Context Memory**
+3. **AOS-11 — Universal Context Memory**
    Add hot/warm/cold context, freshness, contamination defense, and multi-agent
    handoff while keeping actual memory project-owned.
-5. **AOS-12 — Cross-project and Cross-client Release**
+4. **AOS-12 — Cross-project and Cross-client Release**
    Validate migrations, clients, platforms, packaging, and private-beta releases.
 
 ## Fixed defaults

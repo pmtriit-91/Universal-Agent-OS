@@ -27,6 +27,8 @@ and routing tools.
 - `agent_os/show_capability`
 - `agent_os/simulate_routing`
 - `agent_os/validate_capability_catalog`
+- `agent_os/research_status`
+- `agent_os/validate_research_registry`
 
 Each tool returns structured JSON with `ok` and task-specific details. `doctor` may
 truthfully return `ok: false, state: UNBOUND` when no Project Adapter exists. This is
@@ -38,3 +40,8 @@ Lifecycle writes such as manifest creation remain CLI-only and require explicit
 Capability responses are projections of the descriptor, policy, decision, routing,
 and vendor authorities. They may explain or simulate a selection but cannot activate,
 install, integrate, edit, or fetch a capability.
+
+Research status does not probe GitHub, NotebookLM, local indexes, or MCP servers. It
+reports connector configuration as `not-probed`; connector failure is isolated from
+boot and active routing. Candidate discovery and every integration write remain
+outside the early MCP surface.

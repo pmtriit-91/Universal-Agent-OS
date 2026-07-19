@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from pathlib import Path
 from typing import Any
@@ -95,6 +96,12 @@ def decision_ids() -> set[str]:
     }
 
 
+def decision_receipt_hash(receipt: dict[str, Any]) -> str:
+    payload = {key: value for key, value in receipt.items() if key != "content_sha256"}
+    encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def validate_catalog() -> dict[str, Any]:
     registry = load_json(REGISTRY_PATH, {})
     descriptors_document = load_json(DESCRIPTORS_PATH, {})
@@ -165,9 +172,20 @@ def validate_catalog() -> dict[str, Any]:
             errors.append({"code": "VENDOR_CAPABILITY_PROVENANCE_INVALID", "id": capability_id})
 
     receipt_capabilities: set[str] = set()
+    seen_receipts: set[str] = set()
     for receipt in decisions.get("receipts", []) if isinstance(decisions.get("receipts"), list) else []:
         if not isinstance(receipt, dict):
             continue
+        receipt_id = receipt.get("id")
+        if not isinstance(receipt_id, str) or receipt_id in seen_receipts:
+            errors.append({"code": "CAPABILITY_DECISION_ID_INVALID", "id": receipt_id})
+        if receipt.get("content_sha256") != decision_receipt_hash(receipt):
+            errors.append({"code": "CAPABILITY_DECISION_HASH_INVALID", "id": receipt_id})
+        supersedes = receipt.get("supersedes")
+        if supersedes is not None and supersedes not in seen_receipts:
+            errors.append({"code": "CAPABILITY_DECISION_SUPERSEDES_UNKNOWN", "id": receipt_id})
+        if isinstance(receipt_id, str):
+            seen_receipts.add(receipt_id)
         receipt_capabilities.update(str(value) for value in receipt.get("capability_ids", []))
     for missing in sorted(set(descriptors) - receipt_capabilities):
         errors.append({"code": "CAPABILITY_DECISION_COVERAGE_MISSING", "id": missing})

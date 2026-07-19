@@ -85,6 +85,12 @@
       "expected_ok": true
     },
     {
+      "id": "skill-research-adversarial-gates",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-skill-research-lab.py"],
+      "expected_ok": true
+    },
+    {
       "id": "update-planner-preservation",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-update-planner.py"],
@@ -117,7 +123,9 @@
         "agent_os/list_capabilities",
         "agent_os/show_capability",
         "agent_os/simulate_routing",
-        "agent_os/validate_capability_catalog"
+        "agent_os/validate_capability_catalog",
+        "agent_os/research_status",
+        "agent_os/validate_research_registry"
       ]
     }
   ]

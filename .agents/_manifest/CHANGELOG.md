@@ -1,5 +1,18 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-8 — Skill Research and Assembly Lab
+
+- Added optional GitHub, NotebookLM, local, and MCP-index connector contracts whose
+  failures are isolated from boot and active routing.
+- Added zero-execution static snapshot inspection for full commit/license provenance,
+  file hashes, archives, symlinks, executable content, prompt injection, unauthorized
+  mutation, global installers, competing frameworks, and portfolio overlap.
+- Added candidate states, positive/negative shadow routing, recommendations, and
+  hash-verifiable append-only decision receipt contracts.
+- Added an adversarial corpus covering missing licenses, dynamic refs, archives,
+  unsafe symlinks, scripts, prompt injection, Git automation, framework conflicts,
+  duplicate capabilities, receipt tampering, and offline connector isolation.
+
 ## V9.1.0 AOS-7 — Capability contract and Router V2
 
 - Added descriptors for every active local and vendored capability, including

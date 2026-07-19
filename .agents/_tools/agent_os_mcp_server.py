@@ -152,6 +152,14 @@ def tool_validate_capability_catalog(_arguments: dict[str, Any]) -> dict[str, An
     return run_script([".agents/_tools/agent_os_resolver.py", "validate-catalog"])
 
 
+def tool_research_status(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_research.py", "status"])
+
+
+def tool_validate_research_registry(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_research.py", "validate-registry"])
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/doctor": tool_doctor,
     "agent_os/verify_core": tool_verify_core,
@@ -165,6 +173,8 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/show_capability": tool_show_capability,
     "agent_os/simulate_routing": tool_simulate_routing,
     "agent_os/validate_capability_catalog": tool_validate_capability_catalog,
+    "agent_os/research_status": tool_research_status,
+    "agent_os/validate_research_registry": tool_validate_research_registry,
 }
 
 TOOLS = [
@@ -257,6 +267,16 @@ TOOLS = [
     {
         "name": "agent_os/validate_capability_catalog",
         "description": "Validate descriptor coverage, decisions, dependencies, lifecycle states, and vendor provenance.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/research_status",
+        "description": "Report optional connector configuration and candidate/decision counts without contacting the network.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/validate_research_registry",
+        "description": "Validate research connector isolation, candidate transitions, policy, and immutable receipt hashes.",
         "inputSchema": {"type": "object", "properties": {}},
     },
 ]

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_capabilities import validate_catalog
+from agent_os_research import validate_registry as validate_research_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -123,6 +124,9 @@ def validate_paths() -> dict[str, Any]:
     catalog = validate_catalog()
     if not catalog.get("ok"):
         errors.append({"code": "CAPABILITY_CATALOG_INVALID", "details": catalog.get("errors", [])})
+    research = validate_research_registry()
+    if not research.get("ok"):
+        errors.append({"code": "RESEARCH_REGISTRY_INVALID", "details": research.get("errors", [])})
     return {"ok": not errors, "version": VERSION, "errors": errors}
 
 

@@ -80,6 +80,23 @@ These views are generated from JSON authority rather than a second hand-maintain
 skill catalog. The local read-only MCP exposes equivalent list, show, simulate, and
 catalog-validation operations.
 
+## Skill Research Lab
+
+`research/**` is deliberately separate from active routing and vendor provenance.
+The static research engine can inspect a pinned snapshot, license, file hashes,
+symlinks, executable content, prompt injection, competing frameworks, portfolio
+overlap, and positive/negative shadow prompts without running upstream code:
+
+```bash
+python3 .agents/_tools/agent_os_research.py status
+python3 .agents/_tools/agent_os_research.py validate-registry
+python3 .agents/_tools/test-skill-research-lab.py
+```
+
+GitHub, NotebookLM, local snapshots, and MCP indexes are optional discovery signals.
+Their health cannot affect boot or existing capability routing. Discovery never means
+installation, approval, activation, commit, or release.
+
 After an explicitly approved binding edit, regenerate its fingerprint and verify
 the adapter before treating Project Memory as authority:
 

@@ -47,6 +47,24 @@ tại và phát một capability-gap chỉ đọc để nghiên cứu sau. Route
 Capability bị `disabled`, `quarantined`, `deprecated` hoặc `manual-only` không được
 tự động chọn.
 
+## Nghiên cứu và lắp skill
+
+Agent có thể tự phát hiện capability gap, đọc snapshot tĩnh và đề xuất `vendor-pin`,
+`adapt-local-skill`, `adapt-local-principles`, `project-local`, `research-only` hoặc
+`reject`. Người dùng không cần mở vendor để nhớ cách gọi. Tuy vậy discovery không tự
+động cài hay kích hoạt skill.
+
+```bash
+python3 .agents/_tools/agent_os_research.py status
+python3 .agents/_tools/agent_os_research.py validate-registry
+```
+
+Research Lab bắt buộc full commit, license phù hợp và hash file; chặn archive opaque,
+symlink thoát snapshot, prompt injection, global installer, Git/deploy automation và
+framework cạnh tranh boot/router/memory. Script upstream bị quarantine và không bao
+giờ được chạy ở giai đoạn research. GitHub Trending, stars và NotebookLM chỉ là tín
+hiệu nghiên cứu; connector lỗi không làm hỏng boot hoặc skill đang active.
+
 Sau khi người dùng phê duyệt sửa binding, tạo lại fingerprint rồi kiểm tra adapter:
 
 ```bash
