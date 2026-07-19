@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos12-v9.1.0-canonical",
-  "created_at": "2026-07-19T09:00:15Z",
+  "release_id": "aos12.1-v9.1.0-canonical",
+  "created_at": "2026-07-19T09:19:14Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d",
-    "created_from_repository_head": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
+    "source_commit": "34ae57580beb8a1c48f2a6733932b6f49c5fa106",
+    "created_from_repository_head": "34ae57580beb8a1c48f2a6733932b6f49c5fa106"
   },
   "excluded_scopes": [
     "project/**",
@@ -26,6 +26,11 @@
       "path": ".agentignore",
       "type": "file",
       "sha256": "a6ae1a6671e78e168e1805e8b25a4c76094decbba01f92964e639b2c768930ca"
+    },
+    {
+      "path": ".gitattributes",
+      "type": "file",
+      "sha256": "5405d85b8b3084381282392d771d106c129173b2fd0b42df6061936489d9c51b"
     },
     {
       "path": "AGENTS.md",
@@ -190,7 +195,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "f62c2392ed9b4cedc4c0dfd5a38b5966457f7062fedfbab0e4e06ec3add7c483"
+      "sha256": "d469cb739e38bbc7288e937ed7c7729a7e67f019a0eb807564f4b8ca64f8655b"
     },
     {
       "path": "_tools/test-agent-os-migrations.py",
@@ -225,7 +230,7 @@
     {
       "path": "_tools/test-portable-paths.py",
       "type": "file",
-      "sha256": "d668dfcdeac42835a6ba843dc0337133da36090743a94d45b1d915ac9efa267f"
+      "sha256": "dac67d4632ac02db431546e5ae0d429f01cc6e5ca92154a6d72fe745088cd4d8"
     },
     {
       "path": "_tools/test-release-package.py",
@@ -400,7 +405,7 @@
     {
       "path": "core/contracts/ownership-policy.json",
       "type": "file",
-      "sha256": "b910aeca0ab2ec2482cfbbf296b2d0bc9df4fc3d42d5875b965ef9a91be4d0b6"
+      "sha256": "18d1e48f2f9ecb19566b52d5569e1cbe0af6ed47a5b06f5b55aa7265359a05d4"
     },
     {
       "path": "core/contracts/project-binding.schema.json",
@@ -520,7 +525,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "56e6151718fe2f913fa3f9bb4a891c86a2e1a1c025b9e37a09d7ece2affc8a74"
+      "sha256": "2e8152ea927564e103d884b61ea2cb28b0ae7429d26bc289a0473c9b2ad32ae8"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
