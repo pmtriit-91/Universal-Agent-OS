@@ -10,38 +10,44 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Current implementation phase",
-      "summary": "AOS-12.2 is released and the private beta is admitted after a witnessed fresh Codex sol-light recovery independently returned PASS without mutation. Local evals remain 26/26, hosted CI passed Ubuntu, macOS, and Windows, and the repository remains private. Non-Codex bridges are client-dependent until separately witnessed; public publication remains disabled pending a separate security and license review.",
+      "summary": "AOS-12.3 is released through separate content and manifest commits. Core integrity is 195/195, local evals pass 27/27, and hosted CI run #9 passed Ubuntu, macOS, and Windows. The private beta remains admitted after witnessed fresh Codex recovery. Public publication remains disabled: the project license is not selected, host visibility/security review and explicit owner approval remain pending, and non-Codex bridges remain client-dependent until separately witnessed.",
       "status": "active",
       "authority": "git-evidence",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "c53975fedc7c62de1dc540a40f60072112e5314832c358c55179c30fa98acd8a",
-          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+          "sha256": "5d2fec334bd0f88a66e031356e9f799bfcb0b1fb2cf83e06d2ff998e0a3cdede",
+          "git_commit": "bad581356729d8c4a23ac9d70fa3abc644b8955e"
         },
         {
           "path": "docs/private-beta-checklist.md",
-          "sha256": "f67e578ec6b4ab0ca9c862322d7fb9513aa1f9342762f7e17c94a37d4f950ad5",
-          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+          "sha256": "cb688454d267b310cfda178653c766a385a84b2fe010b87923189a22f912cceb",
+          "git_commit": "bad581356729d8c4a23ac9d70fa3abc644b8955e"
+        },
+        {
+          "path": "docs/private-beta-hardening-audit.md",
+          "sha256": "5a1b07915fb9a8532042ecfaeea5940036ffa21aeb949e1c4585fc876648fbd5",
+          "git_commit": "bad581356729d8c4a23ac9d70fa3abc644b8955e"
         },
         {
           "path": "docs/evidence/fresh-codex-recovery-2026-07-19.md",
           "sha256": "8cd371719fedbe10c4d684662220bfdc144eaebe344d1a2446a5ff53bd86efdb",
-          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+          "git_commit": "bad581356729d8c4a23ac9d70fa3abc644b8955e"
         },
         {
           "path": ".agents/project/context/handoffs/handoff-92a32d1a7d35e2fc15eb42bc.json",
           "sha256": "dd803555d708bc2b430cd0b930a240465244abc0fb2a8b00ffd7ccd1edb6a3e0",
-          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+          "git_commit": "bad581356729d8c4a23ac9d70fa3abc644b8955e"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:42:29Z",
+      "updated_at": "2026-07-19T12:08:13Z",
       "supersedes": [],
       "tags": [
         "status",
-        "aos-12.2",
-        "private-beta-admitted"
+        "aos-12.3",
+        "private-beta-admitted",
+        "publication-blocked"
       ]
     },
     {
@@ -57,12 +63,12 @@
       "source_refs": [
         {
           "path": "README.md",
-          "sha256": "5e0b776b4c63ddf273737cc9e4792c835eba7b3a3513b29f0fff7d8d3b65543a",
-          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+          "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
+          "git_commit": "bad581356729d8c4a23ac9d70fa3abc644b8955e"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:42:39Z",
+      "updated_at": "2026-07-19T12:08:21Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -82,12 +88,12 @@
       "source_refs": [
         {
           "path": "docs/release-policy.md",
-          "sha256": "1b6082e50e784ca3de29c2041b7e883bc81b9b28f820c2aead3448c1b2487859",
-          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+          "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
+          "git_commit": "bad581356729d8c4a23ac9d70fa3abc644b8955e"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:42:39Z",
+      "updated_at": "2026-07-19T12:08:21Z",
       "supersedes": [],
       "tags": [
         "ownership",
