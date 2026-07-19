@@ -3,14 +3,18 @@
 This checklist is evidence-oriented. Checkmarks are not release authority; attach the
 corresponding commit, CI run, transaction receipt, or host setting.
 
-- [x] Verified manifest points to the exact AOS-12 content commit.
+- [x] Verified AOS-12.2 manifest points to content commit
+  `c7fde6647e8adfd16f79cc04a27b4fb367440eda`.
 - [x] Core, routing, vendor, skills, all behavioral evals, and whitespace pass.
-- [ ] Ubuntu, macOS, and Windows CI matrix jobs pass on the manifest commit.
+- [x] Ubuntu, macOS, and Windows pass in
+  [hosted CI run #6](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29681543791)
+  on manifest commit `25ae1334cddf40bf05226af6e05eebe2e7b1cd13`.
 - [x] Node, Python, and documentation fixtures report `BOUND` plus `FRESH`.
 - [x] V8 and V9 working-baseline migration apply and rollback receipts pass.
 - [x] Reproducible package and protected application inventory checks pass.
 - [ ] Codex fresh-session recovery is witnessed; non-Codex shims remain explicitly
   labeled client-dependent until separately witnessed.
-- [ ] GitHub repository visibility is confirmed `PRIVATE` in host evidence.
+- [x] GitHub repository visibility was observed as `Private` in the signed-in host UI
+  on 2026-07-19.
 - [x] No consumer project source or memory appears in the release manifest.
 - [ ] Public publication remains disabled pending a separate security/license review.

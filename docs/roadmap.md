@@ -16,7 +16,8 @@ control, project isolation, provenance, or rollback.
 - AOS-6 local engineering bound this independent source workspace and added
   reproducible packaging, transactional update/rollback, protected-scope
   preservation, fixtures, and CI. The designated GitHub remote now exists and
-  `main` tracks `origin/main`; private visibility remains a host-side setting.
+  `main` tracks `origin/main`; private visibility was confirmed from the signed-in
+  GitHub host surface.
 - AOS-7 added machine-readable capability contracts and explainable Router V2
   projections for CLI and read-only MCP.
 - AOS-8 added a zero-execution candidate lab, optional connector boundaries, hard
@@ -36,14 +37,16 @@ control, project isolation, provenance, or rollback.
   separate AOS-11 content commit.
 - AOS-12 added three unrelated consumer fixtures, a governed client-bridge registry,
   transactional V8/V9-baseline migrations, portable path enforcement, reproducible
-  packaging, and a Linux/macOS/Windows CI matrix. Local acceptance is 26/26; hosted
-  CI and repository visibility remain external evidence to observe.
+  packaging, and a Linux/macOS/Windows CI matrix. AOS-12.2 preserves exact vendor
+  bytes across Windows checkout and uses bounded per-case integration timeouts. Local
+  acceptance is 26/26, hosted run #6 passed all three operating systems, and GitHub
+  visibility was observed as `Private`.
 
 ## Active sequence
 
 1. **Private-beta admission**
-   Observe hosted matrix results and private visibility, then witness a real Codex
-   consumer recovery and rollback rehearsal. Public publication is a later decision.
+   Witness a real fresh Codex consumer recovery without prior conversation context and
+   attach its handoff receipt. Public publication is a later decision.
 
 ## Fixed defaults
 
