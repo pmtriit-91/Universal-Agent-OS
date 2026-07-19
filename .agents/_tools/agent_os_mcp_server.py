@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Optional stdio MCP adapter over the Agent OS V9 canonical tools."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Callable
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = ROOT.parent
+PROTOCOL_VERSION = "2025-06-18"
+SERVER_NAME = "universal-agent-os"
+SERVER_VERSION = "9.0.0"
+
+
+def error(code: str, message: str, details: dict[str, Any] | None = None) -> dict[str, Any]:
+    return {"ok": False, "error": {"code": code, "message": message, "details": details or {}}}
+
+
+def run_script(arguments: list[str], timeout: int = 30) -> dict[str, Any]:
+    process = subprocess.run(
+        ["python3", *arguments],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
+    )
+    try:
+        result = json.loads(process.stdout) if process.stdout.strip() else {}
+    except json.JSONDecodeError:
+        return error(
+            "INVALID_TOOL_OUTPUT",
+            "Agent OS tool did not return JSON.",
+            {"returncode": process.returncode, "stdout": process.stdout[-2000:], "stderr": process.stderr[-2000:]},
+        )
+    if process.returncode != 0 and result.get("ok") is not False:
+        return error("TOOL_FAILED", "Agent OS tool failed.", {"returncode": process.returncode, "result": result})
+    return result
+
+
+def normalize_paths(raw_paths: Any) -> list[str]:
+    if not isinstance(raw_paths, list):
+        raise ValueError("target_files must be a list")
+    normalized: list[str] = []
+    root = PROJECT_ROOT.resolve()
+    for raw in raw_paths:
+        candidate = Path(str(raw))
+        resolved = candidate.resolve() if candidate.is_absolute() else (root / candidate).resolve()
+        if resolved != root and root not in resolved.parents:
+            raise ValueError(f"Path is outside repository root: {raw}")
+        normalized.append(resolved.relative_to(root).as_posix())
+    return normalized
+
+
+def lifecycle(command: str) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_lifecycle.py", command])
+
+
+def tool_doctor(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return lifecycle("doctor")
+
+
+def tool_verify_core(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return lifecycle("verify-core")
+
+
+def tool_verify_adapter(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return lifecycle("verify-adapter")
+
+
+def tool_verify_vendors(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return lifecycle("verify-vendors")
+
+
+def tool_validate_skills(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return lifecycle("validate-skills")
+
+
+def tool_preflight(arguments: dict[str, Any]) -> dict[str, Any]:
+    mode = arguments.get("mode")
+    if mode not in {"FAST", "STANDARD", "DEEP"}:
+        return error("INVALID_ARGUMENT", "mode must be FAST, STANDARD, or DEEP")
+    command = [
+        ".agents/_tools/preflight.py",
+        "--mode",
+        str(mode),
+        "--files",
+        *normalize_paths(arguments.get("target_files", [])),
+    ]
+    if arguments.get("scan_git_staged"):
+        command.append("--scan-git-staged")
+    return run_script(command)
+
+
+def tool_validate_routing(arguments: dict[str, Any]) -> dict[str, Any]:
+    command = [".agents/_tools/validate-routing-sync.py"]
+    if arguments.get("check_manifest") is False:
+        command.append("--skip-manifest")
+    return run_script(command)
+
+
+def tool_resolve_routing(arguments: dict[str, Any]) -> dict[str, Any]:
+    prompt = arguments.get("prompt")
+    if not isinstance(prompt, str) or not prompt:
+        return error("INVALID_ARGUMENT", "prompt is required")
+    command = [
+        ".agents/_tools/agent_os_resolver.py",
+        "resolve",
+        "--prompt",
+        prompt,
+        "--files",
+        *normalize_paths(arguments.get("target_files", [])),
+    ]
+    if arguments.get("errors"):
+        command.extend(["--errors", str(arguments["errors"])])
+    return run_script(command)
+
+
+HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
+    "agent_os/doctor": tool_doctor,
+    "agent_os/verify_core": tool_verify_core,
+    "agent_os/verify_adapter": tool_verify_adapter,
+    "agent_os/verify_vendors": tool_verify_vendors,
+    "agent_os/validate_skills": tool_validate_skills,
+    "agent_os/run_preflight": tool_preflight,
+    "agent_os/validate_routing": tool_validate_routing,
+    "agent_os/resolve_routing": tool_resolve_routing,
+}
+
+TOOLS = [
+    {
+        "name": "agent_os/doctor",
+        "description": "Derive Agent OS state and report Core, Adapter, bridge, vendor, and skill evidence.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/verify_core",
+        "description": "Verify release-owned files against the split base release manifest.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/verify_adapter",
+        "description": "Validate project binding and Adapter evidence without loading Project Memory.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/verify_vendors",
+        "description": "Verify vendor commit, license metadata, allowlisted paths, and file hashes.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/validate_skills",
+        "description": "Validate release and governed vendor skill frontmatter and context-size limits.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/run_preflight",
+        "description": "Validate mode and repository-local target-file boundaries before writes.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {"type": "string", "enum": ["FAST", "STANDARD", "DEEP"]},
+                "target_files": {"type": "array", "items": {"type": "string"}},
+                "scan_git_staged": {"type": "boolean"},
+            },
+            "required": ["mode", "target_files"],
+        },
+    },
+    {
+        "name": "agent_os/validate_routing",
+        "description": "Validate routing, lifecycle paths, vendor lock, skills, and Core integrity.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"check_manifest": {"type": "boolean"}},
+        },
+    },
+    {
+        "name": "agent_os/resolve_routing",
+        "description": "Resolve one internal workflow and one primary capability for a task.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string"},
+                "target_files": {"type": "array", "items": {"type": "string"}},
+                "errors": {"type": "string"},
+            },
+            "required": ["prompt"],
+        },
+    },
+]
+
+
+def mcp_result(data: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}],
+        "isError": not data.get("ok", False),
+    }
+
+
+def handle(request: dict[str, Any]) -> dict[str, Any] | None:
+    request_id = request.get("id")
+    method = request.get("method")
+    if method == "notifications/initialized":
+        return None
+    if method == "initialize":
+        return {
+            "jsonrpc": "2.0",
+            "id": request_id,
+            "result": {
+                "protocolVersion": PROTOCOL_VERSION,
+                "capabilities": {"tools": {"listChanged": False}},
+                "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
+            },
+        }
+    if method == "ping":
+        return {"jsonrpc": "2.0", "id": request_id, "result": {}}
+    if method == "tools/list":
+        return {"jsonrpc": "2.0", "id": request_id, "result": {"tools": TOOLS}}
+    if method == "tools/call":
+        params = request.get("params") or {}
+        name = params.get("name")
+        handler = HANDLERS.get(name)
+        if not handler:
+            data = error("INVALID_ARGUMENT", f"Unknown tool: {name}")
+        else:
+            try:
+                data = handler(params.get("arguments") or {})
+            except subprocess.TimeoutExpired:
+                data = error("TOOL_TIMEOUT", "Agent OS tool timed out")
+            except Exception as exc:  # MCP boundary must return structured errors.
+                data = error("INTERNAL_ERROR", str(exc))
+        return {"jsonrpc": "2.0", "id": request_id, "result": mcp_result(data)}
+    return {"jsonrpc": "2.0", "id": request_id, "error": {"code": -32601, "message": "Method not found"}}
+
+
+def main() -> None:
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        try:
+            response = handle(json.loads(line))
+        except Exception as exc:
+            response = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": f"Invalid request: {exc}"},
+            }
+        if response is not None:
+            print(json.dumps(response, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()

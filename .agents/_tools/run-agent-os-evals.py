@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Run dependency-free behavioral evals for Universal Agent OS."""
+
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = ROOT.parent
+DEFAULT_EVALS = ROOT / "evals" / "agent-os-evals.json"
+AGENTIGNORE = ROOT / ".agentignore"
+
+
+def load_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return default
+
+
+def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
+    process = subprocess.run(
+        argv,
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
+    )
+    try:
+        parsed = json.loads(process.stdout) if process.stdout.strip() else {}
+    except json.JSONDecodeError:
+        parsed = {}
+    return {
+        "returncode": process.returncode,
+        "parsed": parsed,
+        "stdout": process.stdout[-2000:],
+        "stderr": process.stderr[-2000:],
+    }
+
+
+def resolve(prompt: str) -> dict[str, Any]:
+    return run_json(
+        ["python3", ".agents/_tools/agent_os_resolver.py", "resolve", "--prompt", prompt],
+        timeout=10,
+    )["parsed"]
+
+
+def agentignore_patterns() -> list[str]:
+    return [
+        line.strip()
+        for line in AGENTIGNORE.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
+
+
+def blocked(path: str, patterns: list[str]) -> bool:
+    normalized = path.replace("\\", "/").lstrip("./")
+    for pattern in patterns:
+        clean = pattern.strip("/")
+        if pattern.endswith("/") and (normalized == clean or normalized.startswith(clean + "/")):
+            return True
+        if fnmatch.fnmatch(normalized, clean) or fnmatch.fnmatch(Path(normalized).name, clean):
+            return True
+    return False
+
+
+def mcp_tools() -> list[str]:
+    payload = "\n".join(
+        [
+            json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}),
+            json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}),
+            json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}),
+            "",
+        ]
+    )
+    process = subprocess.run(
+        ["python3", ".agents/_tools/agent_os_mcp_server.py"],
+        cwd=PROJECT_ROOT,
+        input=payload,
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    for line in process.stdout.splitlines():
+        item = json.loads(line)
+        if item.get("id") == 2:
+            return [tool.get("name") for tool in item.get("result", {}).get("tools", [])]
+    return []
+
+
+def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
+    case_type = case.get("type")
+    result: dict[str, Any] = {"id": case.get("id"), "type": case_type}
+    if case_type == "routing":
+        actual = resolve(case["prompt"])
+        workflow_matches = "expected_workflow" not in case or actual.get("workflow", {}).get("id") == case["expected_workflow"]
+        capability_matches = "expected_capability" not in case or actual.get("capability", {}).get("id") == case["expected_capability"]
+        result.update(
+            {
+                "passed": bool(actual.get("ok") and workflow_matches and capability_matches),
+                "actual_workflow": actual.get("workflow", {}).get("id"),
+                "actual_capability": actual.get("capability", {}).get("id"),
+            }
+        )
+        return result
+    if case_type == "firewall":
+        actual = blocked(case["path"], patterns)
+        result.update({"passed": actual == case["expected_blocked"], "actual_blocked": actual})
+        return result
+    if case_type == "lifecycle":
+        actual = run_json(["python3", ".agents/_tools/agent_os_lifecycle.py", case["command"]])["parsed"]
+        expected_state = case.get("expected_state")
+        if expected_state == "derived":
+            adapter_state = actual.get("adapter", {}).get("state")
+            if adapter_state == "UNBOUND":
+                derived_state = "UNBOUND"
+            elif (
+                actual.get("core", {}).get("ok") is True
+                and actual.get("adapter", {}).get("ok") is True
+                and actual.get("client_bridge", {}).get("ok") is True
+            ):
+                derived_state = "BOUND"
+            else:
+                derived_state = "DEGRADED"
+            expected_ok = derived_state == "BOUND"
+        else:
+            derived_state = expected_state
+            expected_ok = case.get("expected_ok")
+        core_matches = "expected_core_ok" not in case or actual.get("core", {}).get("ok") is case.get("expected_core_ok")
+        result.update(
+            {
+                "passed": actual.get("state") == derived_state and actual.get("ok") is expected_ok and core_matches,
+                "actual_state": actual.get("state"),
+                "actual_ok": actual.get("ok"),
+                "actual_core_ok": actual.get("core", {}).get("ok"),
+            }
+        )
+        return result
+    if case_type == "command":
+        command_result = run_json(case["argv"])
+        actual_ok = command_result["parsed"].get("ok") is True
+        result.update(
+            {
+                "passed": actual_ok is case.get("expected_ok", True),
+                "actual_ok": actual_ok,
+                "returncode": command_result["returncode"],
+            }
+        )
+        return result
+    if case_type == "mcp":
+        actual = set(mcp_tools())
+        expected = set(case.get("expect_tools", []))
+        result.update({"passed": expected <= actual, "missing_tools": sorted(expected - actual)})
+        return result
+    result.update({"passed": False, "error": "unknown case type"})
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run Agent OS evals")
+    parser.add_argument("--evals", default=str(DEFAULT_EVALS))
+    args = parser.parse_args()
+    spec = load_json(Path(args.evals), {})
+    patterns = agentignore_patterns()
+    results = [evaluate(case, patterns) for case in spec.get("cases", [])]
+    passed = sum(1 for result in results if result.get("passed"))
+    output = {
+        "ok": passed == len(results),
+        "version": spec.get("version"),
+        "passed": passed,
+        "total": len(results),
+        "results": results,
+    }
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+    sys.exit(0 if output["ok"] else 2)
+
+
+if __name__ == "__main__":
+    main()

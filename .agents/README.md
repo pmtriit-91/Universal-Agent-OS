@@ -1,0 +1,85 @@
+# Universal Agent OS V9.0.0
+
+Agent OS is a portable, repository-local coordination layer for coding agents. Copying
+`.agents/` plus the thin root `AGENTS.md` bridge into a repository installs the release;
+it does not bind that release to the application automatically.
+
+## Architecture
+
+1. `AGENTS.md` and `core/` define the boot and safety kernel.
+2. `routing/` selects one workflow and at most one primary capability.
+3. `skills/` contains small release skills; `skills/project-memory/` is application-owned.
+4. `vendor/` contains only commit-pinned, license-approved, hash-locked files.
+5. `project/` contains the application-owned adapter; `_tools/` validates lifecycle state.
+
+The exact ownership boundary is machine-readable in
+`core/contracts/ownership-policy.json`. The release manifest intentionally excludes
+`project/**`, `skills/project-memory/**`, `skills/project-local/**`, and runtime output.
+
+## Derived state
+
+Run:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py doctor
+```
+
+- `UNBOUND`: no valid Project Adapter; audit and integrity operations only.
+- `BOUND`: Core, bridge, and Project Adapter all validate.
+- `DEGRADED`: an expected component exists but fails validation or integrity.
+
+State is derived from evidence and is never declared by a static Markdown status file.
+
+## Active authorities
+
+- `routing/workflow-registry.json`: workflow selection.
+- `routing/capability-registry.json`: capability and skill selection.
+- `vendor/vendor-lock.json`: vendor provenance and exact file hashes.
+- `_manifest/base-release-manifest.json`: release-owned file integrity.
+- `project/project-binding.json`: application identity, workspaces, evidenced
+  commands, and context entrypoints.
+- `project/adapter-fingerprint.json`: canonical digests for binding-critical
+  identity, commands, and context pointers.
+
+Markdown catalogs are explanatory views. They do not activate skills.
+
+## Validation
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py verify-core
+python3 .agents/_tools/agent_os_lifecycle.py verify-adapter
+python3 .agents/_tools/agent_os_lifecycle.py verify-vendors
+python3 .agents/_tools/agent_os_lifecycle.py validate-skills
+python3 .agents/_tools/preflight.py --validate-paths
+python3 .agents/_tools/validate-routing-sync.py
+python3 .agents/_tools/run-agent-os-evals.py
+```
+
+After an explicitly approved binding edit, regenerate its fingerprint and verify
+the adapter before treating Project Memory as authority:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py build-adapter-fingerprint --confirm
+python3 .agents/_tools/agent_os_lifecycle.py verify-adapter
+```
+
+Fingerprint generation validates root markers, workspaces, package-script evidence,
+context paths, project association, timestamps, and secret/path hygiene before an
+atomic write. A fingerprint is freshness/integrity metadata, not project identity by
+itself.
+
+## Read-only update planning
+
+Inspect a candidate `.agents` release without applying it:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py plan-update --source /path/to/candidate/.agents
+```
+
+The planner verifies the candidate manifest, rejects protected application paths,
+reports release-only changes and dirty ownership scopes, and hashes the current
+application-owned inventory. It performs no writes. A `working-baseline` source is
+reported as unverified provenance, and no `apply-update` command exists yet.
+
+The local MCP adapter is read-only and exposes the same validation engine. Historical
+release documents live under `_manifest/legacy/` and are not current instructions.

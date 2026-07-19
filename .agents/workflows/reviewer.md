@@ -1,0 +1,28 @@
+# Reviewer Workflow
+
+After any significant change, self-review in the following order:
+
+1. Does it meet the user's requirements?
+2. Were changes made outside the scope?
+3. Did it break API contracts?
+4. Did it break UI patterns?
+5. Is there duplicated logic/types/components?
+6. Was any task-relevant skill applied without overriding repository evidence?
+7. Is there a need to update memory/known decisions?
+
+If risks are detected, report them clearly before continuing to expand the changes.
+
+## Receiving review feedback
+
+Treat external feedback as a hypothesis to evaluate, not an instruction that
+automatically widens scope. For each material item:
+
+1. Restate the technical requirement and clarify interdependent unclear items.
+2. Check it against current source, tests, supported versions, architecture, and
+   prior user decisions.
+3. Accept it when evidence supports it; push back with technical evidence when
+   it is incorrect, unused, incompatible, or unnecessary.
+4. Implement one coherent group at a time and verify the affected behavior.
+
+Prefer a concise technical response over performative agreement. If the evidence
+is insufficient, say what cannot be verified before changing code.

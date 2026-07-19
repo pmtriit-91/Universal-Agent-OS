@@ -1,0 +1,47 @@
+# Universal Agent OS changelog
+
+## V9.0.0 AOS-5 — Read-only update planning
+
+- Added a CLI-only `plan-update` command that verifies an external release manifest
+  before computing a release-owned diff.
+- Hard-blocked Project Adapter, Project Memory, and project-local skill paths from
+  source release manifests independently of source policy claims.
+- Added separate dirty release/application reporting and a SHA-256 inventory of
+  protected application-owned state.
+- Kept update application intentionally unsupported until an independent canonical
+  source and transactional migration mechanism are designated.
+- Added temporary-fixture evals for clean planning, tampered sources, protected-scope
+  injection, and application-state preservation.
+
+## V9.0.0 AOS-4 — Project binding integrity
+
+- Added a machine-readable adapter fingerprint schema and canonical digest builder.
+- Strengthened Adapter verification for workspace markers, package-script evidence,
+  project association, context entrypoints, timestamps, and fingerprint tampering.
+- Made lifecycle eval state assertions portable across unbound and bound deployments.
+- Kept binding, fingerprint, Project Memory, and project preferences application-owned
+  and outside the Core release manifest.
+
+## V9.0.0 AOS-3.1 — NotebookLM Studio and methodology curation
+
+- Added a concise on-demand NotebookLM research and Studio skill based on live MCP
+  schemas and a pinned MIT upstream research revision.
+- Recorded research-source provenance separately from byte-for-byte vendor packages.
+- Adapted fresh-evidence and review-feedback principles from `obra/superpowers`
+  without importing its competing boot, hooks, router, subagent, Git, or telemetry
+  framework.
+- Added NotebookLM routing and behavioral coverage.
+
+## V9.0.0 — ownership and supply-chain baseline
+
+- Split release-owned Core from application-owned Project Adapter and Project Memory.
+- Added derived `UNBOUND`, `BOUND`, and `DEGRADED` lifecycle state.
+- Added repository-local client bridge and a read-only MCP adapter.
+- Replaced mixed-scope snapshots with a release-only SHA-256 manifest.
+- Added exact vendor commit, license, allowlist, and hash verification.
+- Removed unlicensed, opaque, duplicated, unsafe, and unregistered skill/tool payloads.
+- Curated eight MIT-licensed engineering skills from one pinned upstream revision.
+- Added dependency-free routing, lifecycle, firewall, and MCP behavioral evals.
+
+This repository copy is a `working-baseline` until an independent canonical Agent OS
+source repository and immutable release commit are designated.

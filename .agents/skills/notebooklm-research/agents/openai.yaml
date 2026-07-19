@@ -1,0 +1,4 @@
+interface:
+  display_name: "NotebookLM Research"
+  short_description: "Research and create grounded Studio artifacts"
+  default_prompt: "Use $notebooklm-research to research these sources and create the requested grounded NotebookLM output."

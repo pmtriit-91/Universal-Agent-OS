@@ -1,0 +1,62 @@
+# Hướng dẫn Universal Agent OS V9
+
+Agent OS là lớp điều phối agent có thể dùng lại giữa nhiều repository. Bản phát hành
+không được chứa tên dự án, đường dẫn máy cá nhân, lệnh riêng của ứng dụng hay ký ức từ
+dự án khác.
+
+## Cách hoạt động
+
+- `AGENTS.md` ở root giúp Codex và client tương thích tìm thấy `.agents/AGENTS.md`.
+- Core và routing chỉ nạp workflow/skill cần thiết cho nhiệm vụ hiện tại.
+- `project/**` và `skills/project-memory/**` thuộc ứng dụng, không thuộc bản phát hành.
+- Khi chưa có Project Adapter hợp lệ, trạng thái là `UNBOUND`; Agent OS chỉ cho phép
+  audit và kiểm tra integrity, không coi Project Memory là authority.
+
+Kiểm tra trạng thái bằng:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py doctor
+```
+
+## Skill hiện hành
+
+Skill lõi có thể tự khám phá:
+
+- `agent-os-maintenance`: bảo trì release, ownership, provenance và vendor supply chain.
+- `notebooklm-research`: nghiên cứu nguồn và tạo Studio artifact có kiểm soát qua
+  NotebookLM MCP; chỉ nạp khi nhiệm vụ yêu cầu NotebookLM.
+- `thinking/constitution-first`: đối chiếu nhiệm vụ với mission và tiêu chí thành công.
+- `thinking/architecture-challenge-framework`: phản biện kiến trúc trước thay đổi lớn.
+
+`project-memory` là skill do từng ứng dụng sở hữu và chỉ có authority khi adapter ở
+trạng thái `BOUND`.
+
+Sau khi người dùng phê duyệt sửa binding, tạo lại fingerprint rồi kiểm tra adapter:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py build-adapter-fingerprint --confirm
+python3 .agents/_tools/agent_os_lifecycle.py verify-adapter
+```
+
+Fingerprint khóa ba nhóm dữ liệu binding-critical: identity/workspace, command
+descriptor có package evidence, và context entrypoint. Nó không hash nội dung memory
+hay task log thường xuyên thay đổi.
+
+Có thể kiểm tra một candidate release theo chế độ chỉ đọc:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py plan-update --source /duong-dan/toi/.agents
+```
+
+Lệnh chỉ xác minh source manifest, tính Core diff, phân loại dirty path và tạo digest
+cho vùng application-owned. Nó không apply update. Source `working-baseline` luôn bị
+đánh dấu provenance chưa đủ tin cậy cho apply; hiện chưa có `apply-update`.
+
+Bộ vendor hiện hành là 8 skill kỹ thuật được chọn lọc từ `addyosmani/agent-skills`,
+khóa tại một commit MIT cụ thể. `notebooklm-mcp-cli` và `obra/superpowers` được ghi
+nhận là nguồn nghiên cứu đã pin; chỉ phần nguyên lý phù hợp được chuyển hóa vào local
+Core/skill. Registry chỉ nạp một skill phù hợp; popularity hoặc GitHub Trending không
+đủ để đưa nguyên một framework vào release.
+
+Agent OS không tự stage, commit, push, cài package, sửa cấu hình toàn cục hoặc chạy
+lệnh dự án chưa được chứng minh và cho phép.

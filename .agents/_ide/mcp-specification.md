@@ -1,0 +1,32 @@
+# Agent OS local MCP contract — V9.0.0
+
+Run the optional stdio server with:
+
+```bash
+python3 .agents/_tools/agent_os_mcp_server.py
+```
+
+## Trust boundary
+
+The server is read-only. It must not write manifests, bindings, memory, telemetry,
+source files, Git state, client configuration, or dependencies. All paths remain
+repository-relative and deterministic checks delegate to the canonical lifecycle
+and routing tools.
+
+## Tools
+
+- `agent_os/doctor`
+- `agent_os/verify_core`
+- `agent_os/verify_adapter`
+- `agent_os/verify_vendors`
+- `agent_os/validate_skills`
+- `agent_os/run_preflight`
+- `agent_os/validate_routing`
+- `agent_os/resolve_routing`
+
+Each tool returns structured JSON with `ok` and task-specific details. `doctor` may
+truthfully return `ok: false, state: UNBOUND` when no Project Adapter exists. This is
+an expected safe state, not an MCP transport error.
+
+Lifecycle writes such as manifest creation remain CLI-only and require explicit
+`--confirm`. Project command execution is intentionally outside this MCP surface.

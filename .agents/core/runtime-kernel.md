@@ -1,0 +1,53 @@
+# Runtime Kernel — V9.0.0
+
+## Mission
+
+Preserve agent intelligence while reducing orchestration overhead, without
+sacrificing evidence, human control, project isolation, or safe transactions.
+
+## Invariants
+
+1. Core is project-agnostic. Real project facts belong only to application-owned
+   Adapter scopes.
+2. State is derived from current evidence; it is never trusted as a mutable
+   status flag.
+3. Read-only diagnostics remain available in every state.
+4. Project Memory and Adapter commands require `BOUND`.
+5. Core integrity and Adapter validity are independent checks.
+6. Git HEAD is freshness metadata, never project identity.
+7. Core update writes are restricted to release-owned manifest paths.
+8. MCP and NotebookLM are optional interfaces, never boot dependencies.
+9. Routing has one active registry per domain. Vendor meta-routers remain
+   inactive.
+10. Stable OS and Adapter files remain Git-trackable; only explicit runtime
+    output is ignored.
+
+## Derived states
+
+### `UNBOUND`
+
+No valid project binding exists. Allow audit, diagnostics, and an explicitly
+authorized initialization or repair. Block project-context authority, Adapter
+commands, and normal project mutation.
+
+### `BOUND`
+
+Core integrity, client bridge, binding schema, repository identity, command
+evidence, and Adapter checks pass. Capabilities become eligible but remain
+subject to user intent and tool safety.
+
+### `DEGRADED`
+
+A binding exists but one or more required checks fail, or client discovery
+cannot be proven. Allow diagnostics and approved repair transactions. Block
+normal project-context authority and mutation.
+
+## Evidence and tools
+
+Prefer current source and low-cost local evidence. Browse current official
+documentation when facts may have changed. Use NotebookLM for multi-source
+research and critique when useful, then reconcile its output with repository
+truth.
+
+Never claim completion from documentation, filenames, a manifest timestamp, or
+an external model answer alone. Runtime claims require runtime evidence.
