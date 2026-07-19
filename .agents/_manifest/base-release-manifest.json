@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.0.0",
   "release_id": "aos5-v9.0.0-canonical",
-  "created_at": "2026-07-19T06:16:22Z",
+  "created_at": "2026-07-19T06:17:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "canonical-repository:Universal-Agent-OS",
-    "source_commit": "c9c2af8b157da106ffce6b88d07dbb2289b6306e",
-    "created_from_repository_head": "c9c2af8b157da106ffce6b88d07dbb2289b6306e"
+    "source_commit": "cd3c9117f300270b3549d71d83bead4e719ccf23",
+    "created_from_repository_head": "cd3c9117f300270b3549d71d83bead4e719ccf23"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/test-update-planner.py",
       "type": "file",
-      "sha256": "7d85f402de8466eac508291418b6e90a961b0abc4a7bbd1c89ff5267446812b8"
+      "sha256": "27484e69bdd3598f09eec7e5e62dfad10cd92aae47da0356703fe4c18fd4c947"
     },
     {
       "path": "_tools/update-manifest.py",
