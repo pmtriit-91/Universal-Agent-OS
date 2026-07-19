@@ -1,4 +1,4 @@
-# Universal Agent OS context firewall — V9.0.0
+# Universal Agent OS context firewall — V9.1.0
 # Exclude these payloads from broad context scans. This is not an access-control file.
 
 # Ephemeral runtime and Python cache

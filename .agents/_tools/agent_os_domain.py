@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_capabilities import capability_card, capability_cards, validate_catalog
+from agent_os_capability_lifecycle import CapabilityLifecycleService
 from agent_os_lifecycle import doctor
 from agent_os_research import status as research_status, validate_registry as validate_research_registry
 from agent_os_resolver import resolve
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 DEFAULTS_PATH = ROOT / "settings" / "defaults.json"
 PROJECT_SETTINGS_PATH = ROOT / "project" / "skill-config.json"
+PROJECT_BINDING_PATH = ROOT / "project" / "project-binding.json"
 CANDIDATES_PATH = ROOT / "research" / "candidate-registry.json"
 DECISIONS_PATH = ROOT / "research" / "decision-history.json"
 ACTIVATION_LOG = ROOT / "_telemetry" / "activation-receipts.jsonl"
@@ -71,7 +73,8 @@ def validate_project_settings(settings: Any, expected_project_id: str | None = N
     if not isinstance(settings, dict):
         return [{"code": "SETTINGS_INVALID"}]
     required = {"schema_version", "project_id", "default_mode", "automation", "connectors", "budgets"}
-    if set(settings) != required or settings.get("schema_version") != 1:
+    allowed = required | {"capability_overrides"}
+    if not required <= set(settings) or set(settings) - allowed or settings.get("schema_version") != 1:
         errors.append({"code": "SETTINGS_FIELDS_INVALID", "required": sorted(required)})
     if expected_project_id and settings.get("project_id") != expected_project_id:
         errors.append({"code": "PROJECT_ID_IMMUTABLE"})
@@ -102,13 +105,21 @@ def validate_project_settings(settings: Any, expected_project_id: str | None = N
         value = budgets.get(field)
         if not isinstance(value, int) or isinstance(value, bool) or not minimum <= value <= maximum:
             errors.append({"code": "BUDGET_VALUE_INVALID", "field": field, "minimum": minimum, "maximum": maximum})
+    overrides = settings.get("capability_overrides", {})
+    if not isinstance(overrides, dict) or any(
+        not isinstance(capability_id, str) or not capability_id or value not in {"automatic", "manual-only", "disabled"}
+        for capability_id, value in overrides.items()
+    ):
+        errors.append({"code": "CAPABILITY_OVERRIDES_INVALID"})
     return errors
 
 
 def settings_snapshot() -> dict[str, Any]:
     defaults = load_json(DEFAULTS_PATH, {})
     project = load_json(PROJECT_SETTINGS_PATH, {})
-    errors = validate_project_settings(project, str(project.get("project_id", "")))
+    binding = load_json(PROJECT_BINDING_PATH, {})
+    expected_project_id = str(binding.get("project_id") or project.get("project_id", ""))
+    errors = validate_project_settings(project, expected_project_id)
     return {
         "ok": not errors,
         "effective": merge_settings(defaults, project),
@@ -192,12 +203,70 @@ def research_snapshot() -> dict[str, Any]:
     registry = load_json(CANDIDATES_PATH, {})
     decisions = load_json(DECISIONS_PATH, {})
     validation = validate_research_registry()
+    lifecycle = CapabilityLifecycleService()
+    runtime_candidates = lifecycle.runtime_candidate_records()
+    runtime_decisions = lifecycle.runtime_decision_records()
     return {
         "ok": status.get("ok") is True and validation.get("ok") is True,
         "status": status,
-        "candidates": registry.get("candidates", []),
-        "decisions": decisions.get("receipts", []),
+        "candidates": [*registry.get("candidates", []), *runtime_candidates],
+        "decisions": [*decisions.get("receipts", []), *runtime_decisions],
+        "runtime_state": {
+            "candidate_count": len(runtime_candidates),
+            "decision_receipt_count": len(runtime_decisions),
+            "release_seed_is_operational_authority": False,
+        },
         "validation": validation,
+    }
+
+
+def candidate_show(candidate_id: str) -> dict[str, Any]:
+    registry = load_json(CANDIDATES_PATH, {})
+    runtime = CapabilityLifecycleService().runtime_candidate_records()
+    candidate = next(
+        (
+            item for item in [*registry.get("candidates", []), *runtime]
+            if isinstance(item, dict) and item.get("id") == candidate_id
+        ),
+        None,
+    )
+    return {
+        "ok": candidate is not None,
+        "candidate": candidate,
+        **({} if candidate is not None else {"error": {"code": "CANDIDATE_NOT_FOUND", "message": candidate_id}}),
+    }
+
+
+def usage_review(capability_id: str | None = None) -> dict[str, Any]:
+    result = CapabilityLifecycleService().usage_review()
+    if capability_id is None:
+        return result
+    record = next((item for item in result.get("summary", []) if item.get("capability_id") == capability_id), None)
+    return {
+        "ok": record is not None,
+        "capability": record,
+        "raw_prompts_stored": False,
+        "authority": "local-telemetry-only",
+        **({} if record is not None else {"error": {"code": "CAPABILITY_NOT_FOUND", "message": capability_id}}),
+    }
+
+
+def lifecycle_snapshot() -> dict[str, Any]:
+    service = CapabilityLifecycleService()
+    ledger = load_json(ROOT / "routing" / "capability-lifecycle.json", {"receipts": []})
+    queue = service.queue()
+    usage = service.usage_review()
+    return {
+        "ok": queue.get("ok") is True and usage.get("ok") is True,
+        "release_receipts": ledger.get("receipts", []),
+        "transactions": queue,
+        "usage": usage,
+        "activation_policy": {
+            "human_approval_required": True,
+            "working_baseline_before_verified_release": True,
+            "content_and_manifest_commits_separate": True,
+            "push_performed": False,
+        },
     }
 
 
@@ -214,6 +283,12 @@ def route_cli(args: argparse.Namespace) -> dict[str, Any]:
         return research_snapshot()
     if args.resource == "settings":
         return settings_snapshot()
+    if args.resource == "candidate":
+        return candidate_show(args.candidate)
+    if args.resource == "usage":
+        return usage_review(args.capability)
+    if args.resource == "lifecycle":
+        return lifecycle_snapshot()
     return {"ok": False, "error": {"code": "RESOURCE_NOT_IMPLEMENTED"}}
 
 
@@ -230,6 +305,11 @@ def main() -> None:
     simulation.add_argument("--errors", default="")
     sub.add_parser("research")
     sub.add_parser("settings")
+    candidate = sub.add_parser("candidate")
+    candidate.add_argument("--candidate", required=True)
+    usage = sub.add_parser("usage")
+    usage.add_argument("--capability")
+    sub.add_parser("lifecycle")
     args = parser.parse_args()
     try:
         result = route_cli(args)

@@ -40,6 +40,10 @@
         "max_snapshot_bytes": { "type": "integer", "minimum": 1024, "maximum": 104857600 },
         "plan_expiry_seconds": { "type": "integer", "minimum": 60, "maximum": 3600 }
       }
+    },
+    "capability_overrides": {
+      "type": "object",
+      "additionalProperties": { "enum": ["automatic", "manual-only", "disabled"] }
     }
   }
 }

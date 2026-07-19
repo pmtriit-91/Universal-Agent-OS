@@ -114,7 +114,7 @@ def main() -> None:
             planned = json.loads(payload)
             plan_id = planned.get("plan", {}).get("plan_id", "")
             apply_status, _, apply_payload = request(port, "POST", f"/api/transactions/{plan_id}/apply", token=token, origin=origin, body=json.dumps({"confirm": True}))
-            results.append({"id": "two-phase-api-apply", "passed": status == 200 and apply_status == 200 and json.loads(apply_payload).get("ok") is True})
+            results.append({"id": "two-phase-api-apply", "passed": status == 201 and apply_status == 200 and json.loads(apply_payload).get("ok") is True})
 
             server.session_deadline = time.monotonic() - 1
             status, _, _ = request(port, "GET", "/api/transactions", token=token)

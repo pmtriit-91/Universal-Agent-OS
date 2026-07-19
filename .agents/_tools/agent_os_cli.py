@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from agent_os_domain import overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate
+from agent_os_capability_lifecycle import CapabilityLifecycleService
+from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_lifecycle import doctor
 from agent_os_transactions import TransactionService
 
@@ -39,6 +40,35 @@ def main() -> None:
         command.add_argument("capability")
     simulation = skills.add_parser("simulate")
     simulation.add_argument("prompt")
+    usage = skills.add_parser("usage")
+    usage.add_argument("capability", nargs="?")
+    plan_integration = skills.add_parser("plan-integration")
+    plan_integration.add_argument("--candidate", required=True)
+    plan_integration.add_argument("--assembly", required=True)
+    apply_integration = skills.add_parser("apply-integration")
+    apply_integration.add_argument("--plan", required=True)
+    apply_integration.add_argument("--confirm", action="store_true")
+    plan_state = skills.add_parser("plan-state")
+    plan_state.add_argument("capability")
+    plan_state.add_argument("--state", choices=["manual-only", "disabled", "quarantined", "deprecated"], required=True)
+    plan_state.add_argument("--replacement")
+    plan_rollback = skills.add_parser("plan-rollback")
+    plan_rollback.add_argument("--transaction", required=True)
+    apply_rollback = skills.add_parser("apply-rollback")
+    apply_rollback.add_argument("--plan", required=True)
+    apply_rollback.add_argument("--confirm", action="store_true")
+    apply_state = skills.add_parser("apply-state")
+    apply_state.add_argument("--plan", required=True)
+    apply_state.add_argument("--confirm", action="store_true")
+    record_usage = skills.add_parser("record-usage")
+    record_usage.add_argument("capability")
+    record_usage.add_argument("--task", required=True)
+    record_usage.add_argument("--confidence", choices=["low", "medium", "high"], required=True)
+    record_usage.add_argument("--evidence", action="append", default=[])
+    record_usage.add_argument("--outcome", choices=["selected", "declined", "completed", "failed"], required=True)
+    check_update = skills.add_parser("check-update")
+    check_update.add_argument("capability")
+    check_update.add_argument("--candidate", required=True)
 
     research = top.add_parser("research").add_subparsers(dest="action", required=True)
     research.add_parser("status")
@@ -75,6 +105,10 @@ def main() -> None:
     apply_settings = settings.add_parser("apply")
     apply_settings.add_argument("--plan", required=True)
     apply_settings.add_argument("--confirm", action="store_true")
+    lifecycle = top.add_parser("lifecycle").add_subparsers(dest="action", required=True)
+    lifecycle.add_parser("status")
+    recover_lifecycle = lifecycle.add_parser("recover")
+    recover_lifecycle.add_argument("--confirm", action="store_true")
 
     args = parser.parse_args()
     if args.area == "doctor":
@@ -85,6 +119,30 @@ def main() -> None:
         result = skill_show(args.capability)
     elif args.area == "skills" and args.action == "simulate":
         result = simulate(args.prompt)
+    elif args.area == "skills" and args.action == "usage":
+        result = usage_review(args.capability)
+    elif args.area == "skills" and args.action == "plan-integration":
+        result = CapabilityLifecycleService().plan_integration(
+            json.loads(Path(args.candidate).expanduser().read_text(encoding="utf-8")),
+            json.loads(Path(args.assembly).expanduser().read_text(encoding="utf-8")),
+        )
+    elif args.area == "skills" and args.action == "apply-integration":
+        result = CapabilityLifecycleService().apply(args.plan, args.confirm, expected_operations={"capability-integrate", "capability-update"})
+    elif args.area == "skills" and args.action == "apply-rollback":
+        result = CapabilityLifecycleService().apply(args.plan, args.confirm, expected_operations={"capability-rollback"})
+    elif args.area == "skills" and args.action == "apply-state":
+        result = CapabilityLifecycleService().apply(args.plan, args.confirm, expected_operations={"capability-state-change"})
+    elif args.area == "skills" and args.action == "plan-state":
+        result = CapabilityLifecycleService().plan_state_change(args.capability, args.state, args.replacement)
+    elif args.area == "skills" and args.action == "plan-rollback":
+        result = CapabilityLifecycleService().plan_rollback(args.transaction)
+    elif args.area == "skills" and args.action == "record-usage":
+        result = CapabilityLifecycleService().record_usage(args.capability, args.task, args.confidence, args.evidence, args.outcome)
+    elif args.area == "skills" and args.action == "check-update":
+        result = CapabilityLifecycleService().compare_update(
+            args.capability,
+            json.loads(Path(args.candidate).expanduser().read_text(encoding="utf-8")),
+        )
     elif args.area == "research" and args.action == "status":
         result = research_snapshot()
     elif args.area == "research" and args.action == "discover":
@@ -129,6 +187,10 @@ def main() -> None:
             result = TransactionService().plan_settings(desired)
     elif args.area == "settings" and args.action == "apply":
         result = TransactionService().apply_settings(args.plan, args.confirm)
+    elif args.area == "lifecycle" and args.action == "status":
+        result = lifecycle_snapshot()
+    elif args.area == "lifecycle" and args.action == "recover":
+        result = CapabilityLifecycleService().recover(args.confirm)
     else:
         result = {"ok": False, "error": {"code": "COMMAND_NOT_IMPLEMENTED"}}
 

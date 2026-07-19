@@ -9,14 +9,17 @@ content.
 - `connectors.json` declares optional, failure-isolated discovery surfaces.
 - `research-policy.json` defines zero-execution provenance, license, security,
   overlap, and approval gates.
-- `candidate-registry.json` is the research portfolio, not active routing authority.
-- `decision-history.json` preserves hash-verifiable append-only research decisions.
+- `candidate-registry.json` is an empty portable seed for research views, not the
+  operational candidate database or active routing authority.
+- `decision-history.json` is the portable seed for curated research decisions.
 - `routing/capability-descriptors.json` remains the active runtime portfolio.
 - `vendor/vendor-lock.json` remains exact byte provenance for approved vendors.
 
-Connector health, account-specific notebook IDs, raw prompts, downloaded snapshots,
-and transient scan results belong under ignored `_runtime/research/**`; they are not
-release authority.
+Operational candidate states, connector receipts, connector health, account-specific
+notebook IDs, downloaded snapshots, and transient scan results belong under ignored
+`_runtime/research/**`; they are not release authority. Raw prompts are not persisted
+by default. Only an approved integration projects durable active facts into routing,
+capability decision, lifecycle, eval, and vendor authorities.
 
 ## Zero-execution inspection
 

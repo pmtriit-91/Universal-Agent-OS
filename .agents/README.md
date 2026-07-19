@@ -38,6 +38,10 @@ State is derived from evidence and is never declared by a static Markdown status
   permissions, risk, provenance, eval, and routing examples.
 - `routing/capability-policy.json`: hard routing and activation policy.
 - `routing/capability-decisions.json`: append-only integration rationale.
+- `routing/capability-lifecycle.json`: append-only integration, state, and rollback
+  receipts for the active portfolio.
+- `evals/capability-lifecycle-routing.json`: shadow routing evidence added by
+  approved integrations.
 - `vendor/vendor-lock.json`: vendor provenance and exact file hashes.
 - `_manifest/base-release-manifest.json`: release-owned file integrity.
 - `project/project-binding.json`: application identity, workspaces, evidenced
@@ -97,6 +101,12 @@ GitHub, NotebookLM, local snapshots, and MCP indexes are optional discovery sign
 Their health cannot affect boot or existing capability routing. Discovery never means
 installation, approval, activation, commit, or release.
 
+Transient candidate states and research receipts live under ignored
+`_runtime/research/**`. The empty release registry is a portable seed, not the
+operational discovery database. An approved integration moves only the durable active
+decision, provenance, eval, lifecycle receipt, and governed bytes into release
+authority.
+
 ## Control Center and unified CLI
 
 The local Control Center presents health, capability cards, research inbox, approval
@@ -112,8 +122,39 @@ python3 .agents/_tools/agent_os_cli.py settings serve
 
 CLI, MCP, and UI read the same Python domain service. Control Center binds only
 `127.0.0.1`, uses an expiring session token, strict origin/Host checks, CSP, and no
-CDN. Settings mutation is two-phase: generate a plan with exact diff/HEAD/hashes,
-then explicitly approve apply. It does not commit or push.
+CDN. Settings and capability mutations are two-phase: generate a plan with exact
+diff/HEAD/hashes, then explicitly approve apply. It does not commit or push. MCP
+remains read-only.
+
+## Autonomous capability lifecycle
+
+An agent can prepare candidate and assembly JSON, then request one reviewed apply:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py skills plan-integration \
+  --candidate /path/to/candidate.json --assembly /path/to/assembly.json
+python3 .agents/_tools/agent_os_cli.py skills apply-integration \
+  --plan PLAN_ID --confirm
+```
+
+The plan binds Git HEAD, policy/eval hashes, protected application digest, candidate
+hash, expiry, exact before/after bytes, and exact multi-file diff. Apply uses a global
+lock, writes the manifest last, verifies all bytes, and restores the prior tree after
+any failure. An interrupted transaction blocks new applies until explicit recovery:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py lifecycle status
+python3 .agents/_tools/agent_os_cli.py lifecycle recover --confirm
+```
+
+Update checks do not replace the active pin. Deprecation/disable/manual-only changes
+and compensating rollback also use reviewed plans. Usage receipts store an HMAC task
+hash and redacted metadata, never the raw prompt. `project-local`, `research-only`,
+and rejected candidates cannot enter the universal active portfolio.
+
+An integration apply generates a `working-baseline` manifest so Core remains
+internally consistent. It does not claim a verified release: the separate content
+commit and generated manifest commit are still required.
 
 After an explicitly approved binding edit, regenerate its fingerprint and verify
 the adapter before treating Project Memory as authority:

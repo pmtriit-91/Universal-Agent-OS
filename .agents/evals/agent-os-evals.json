@@ -1,6 +1,6 @@
 {
   "version": "9.1.0",
-  "purpose": "Behavioral checks for routing, context firewall, split integrity, lifecycle state, update planning, and MCP readiness.",
+  "purpose": "Behavioral checks for routing, context firewall, split integrity, capability lifecycle, update planning, and MCP readiness.",
   "cases": [
     {
       "id": "route-agent-os-maintenance",
@@ -97,6 +97,12 @@
       "expected_ok": true
     },
     {
+      "id": "capability-lifecycle-transactions",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-capability-lifecycle.py"],
+      "expected_ok": true
+    },
+    {
       "id": "control-center-security-and-parity",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-control-center-security.py"],
@@ -138,7 +144,10 @@
         "agent_os/validate_capability_catalog",
         "agent_os/research_status",
         "agent_os/validate_research_registry",
-        "agent_os/effective_settings"
+        "agent_os/effective_settings",
+        "agent_os/capability_lifecycle_status",
+        "agent_os/usage_review",
+        "agent_os/show_candidate"
       ]
     }
   ]

@@ -15,6 +15,7 @@ DESCRIPTORS_PATH = ROOT / "routing" / "capability-descriptors.json"
 POLICY_PATH = ROOT / "routing" / "capability-policy.json"
 DECISIONS_PATH = ROOT / "routing" / "capability-decisions.json"
 VENDOR_LOCK_PATH = ROOT / "vendor" / "vendor-lock.json"
+PROJECT_SETTINGS_PATH = ROOT / "project" / "skill-config.json"
 
 ACTIVE_STATES = {"active"}
 AUTO_BLOCKED_STATES = {"manual-only", "disabled", "quarantined", "deprecated"}
@@ -204,10 +205,11 @@ def capability_cards() -> list[dict[str, Any]]:
     routes = route_map()
     descriptors = descriptor_map()
     cards: list[dict[str, Any]] = []
+    overrides = project_overrides()
     for capability_id in sorted(descriptors):
         descriptor = descriptors[capability_id]
         route = routes.get(capability_id, {})
-        cards.append({**descriptor, "route": route})
+        cards.append({**descriptor, "project_override": overrides.get(capability_id, "automatic"), "route": route})
     return cards
 
 
@@ -215,11 +217,22 @@ def capability_card(capability_id: str) -> dict[str, Any] | None:
     return next((card for card in capability_cards() if card["id"] == capability_id), None)
 
 
-def route_capability(text: str, registry: dict[str, Any] | None = None) -> dict[str, Any]:
+def project_overrides() -> dict[str, str]:
+    settings = load_json(PROJECT_SETTINGS_PATH, {})
+    raw = settings.get("capability_overrides") if isinstance(settings, dict) else {}
+    return {
+        str(capability_id): str(value)
+        for capability_id, value in (raw.items() if isinstance(raw, dict) else [])
+        if value in {"automatic", "manual-only", "disabled"}
+    }
+
+
+def route_capability(text: str, registry: dict[str, Any] | None = None, overrides: dict[str, str] | None = None) -> dict[str, Any]:
     normalized = text.lower()
     prompt_tokens = tokens(text)
     routes = route_map(registry)
     descriptors = descriptor_map()
+    effective_overrides = project_overrides() if overrides is None else overrides
     ranked: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
 
@@ -231,6 +244,14 @@ def route_capability(text: str, registry: dict[str, Any] | None = None) -> dict[
         state = descriptor.get("lifecycle_state")
         if state != "active":
             excluded.append({"id": capability_id, "reason": f"lifecycle_state:{state}"})
+            continue
+        override = effective_overrides.get(capability_id, "automatic")
+        explicit_name = capability_id.replace("_", " ").replace("-", " ") in normalized
+        if override == "disabled":
+            excluded.append({"id": capability_id, "reason": "project_override:disabled"})
+            continue
+        if override == "manual-only" and not explicit_name:
+            excluded.append({"id": capability_id, "reason": "project_override:manual-only"})
             continue
 
         trigger_values = route.get("triggers", route.get("high_triggers", []))
@@ -277,6 +298,7 @@ def route_capability(text: str, registry: dict[str, Any] | None = None) -> dict[
                 "risk": descriptor.get("risk"),
                 "permissions": descriptor.get("permissions"),
                 "approval_required": any(value == "explicit-approval" for value in descriptor.get("permissions", {}).values()),
+                "project_override": override,
             }
         )
 

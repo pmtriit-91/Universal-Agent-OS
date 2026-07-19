@@ -27,6 +27,8 @@ or background daemon.
   and expiry. Apply revalidates them and atomically writes or rolls back.
 - Runtime plans and receipts are ignored under `_runtime/control-center/**`.
 
-The first write surface is intentionally narrow: application-owned project settings.
-Update deployment remains the existing CLI transaction, and integration activation
-is added only by the AOS-10 lifecycle.
+Application-owned settings use the settings transaction service. Capability
+integration, state changes, rollback, and crash recovery use the AOS-10 lifecycle
+transaction service. Both require a reviewed plan and explicit apply; neither can
+commit or push. Update deployment remains the separate release update transaction.
+MCP exposes only read projections of these states.

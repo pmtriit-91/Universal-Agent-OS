@@ -8,6 +8,7 @@
   "properties": {
     "schema_version": { "const": 1 },
     "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "target_capability_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
     "state": { "enum": ["discovered", "pinned", "blocked", "evaluating", "recommended", "approval-pending", "integrating", "active", "research-only", "rejected", "quarantined", "failed", "deprecated"] },
     "source": {
       "type": "object",

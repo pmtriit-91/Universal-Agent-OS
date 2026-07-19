@@ -1,5 +1,25 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-10 — Autonomous capability lifecycle
+
+- Added one-approval transactional integration for eligible `vendor-pin`,
+  `adapt-local-skill`, and `adapt-local-principles` candidates without executing
+  upstream code.
+- Bound plans to Git HEAD, protected application digest, policy/eval hashes,
+  candidate hash, expiry, exact diff, and exact before/after bytes.
+- Added atomic multi-authority apply, manifest-last verification, automatic
+  byte-for-byte failure rollback, write-ahead crash recovery, and compensating
+  explicit rollback with preserved history.
+- Added update comparison that keeps the old pin active until apply, project
+  automatic/manual-only/disabled overrides, lifecycle state changes, and HMAC-based
+  redacted usage review.
+- Kept operational research candidates and observations runtime-owned; active
+  routing, provenance, eval, and lifecycle receipts remain release-owned.
+- Added CLI, local Control Center, and read-only MCP projections plus adversarial
+  lifecycle, policy, routing, vendor, crash, and transaction coverage.
+- Capability apply produces an internally consistent `working-baseline` manifest;
+  verified release provenance still requires separate content and manifest commits.
+
 ## V9.1.0 AOS-9 — Local Control Center
 
 - Added a Python-standard-library, static, no-CDN Control Center for health, skills,
@@ -95,5 +115,6 @@
 - Curated eight MIT-licensed engineering skills from one pinned upstream revision.
 - Added dependency-free routing, lifecycle, firewall, and MCP behavioral evals.
 
-This repository is the local canonical Agent OS source. It remains unpublished and
-has no configured remote until the owner explicitly designates one.
+This repository is the canonical Agent OS source. Its designated `origin` is
+`https://github.com/pmtriit-91/Universal-Agent-OS.git`; repository visibility remains
+a host-side setting and is not proven by this changelog.

@@ -65,6 +65,33 @@ framework cạnh tranh boot/router/memory. Script upstream bị quarantine và k
 giờ được chạy ở giai đoạn research. GitHub Trending, stars và NotebookLM chỉ là tín
 hiệu nghiên cứu; connector lỗi không làm hỏng boot hoặc skill đang active.
 
+Candidate đang được nghiên cứu và receipt của connector nằm trong
+`_runtime/research/**`, không đi vào release. Candidate `project-local` luôn thuộc dự
+án sử dụng và không được lắp vào portfolio phổ quát.
+
+## Vòng đời capability tự động
+
+Sau khi agent đã tạo candidate và assembly hợp lệ, người dùng chỉ cần review một plan
+và approve một lần để lắp đồng bộ skill bytes, routing, descriptor, decision,
+provenance vendor nếu có, shadow eval, lifecycle receipt và manifest working-baseline:
+
+```bash
+python3 .agents/_tools/agent_os_cli.py skills plan-integration \
+  --candidate /duong-dan/candidate.json --assembly /duong-dan/assembly.json
+python3 .agents/_tools/agent_os_cli.py skills apply-integration \
+  --plan PLAN_ID --confirm
+```
+
+Plan khóa Git HEAD, hash policy/eval, protected digest, candidate hash, thời hạn,
+exact diff và byte trước/sau. Apply dùng lock toàn cục, ghi manifest cuối cùng và tự
+khôi phục toàn bộ byte nếu lỗi. Nếu tiến trình bị ngắt giữa transaction, mọi apply mới
+bị chặn cho đến khi người dùng xác nhận recovery.
+
+Update checker giữ pin cũ active cho đến khi plan mới được apply. `manual-only`,
+`disabled`, `quarantined`, `deprecated` và rollback đều dùng transaction có review.
+Usage receipt chỉ lưu HMAC của task và metadata đã redaction, không lưu raw prompt.
+MCP vẫn chỉ đọc; commit, push và verified release vẫn là approval riêng.
+
 ## Control Center
 
 Mở Settings UI local bằng:
@@ -79,9 +106,10 @@ biết mục đích, khi dùng/không dùng, nguồn, commit/license, integratio
 permission, eval, decision và số activation receipt đã redaction; raw prompt không
 được lưu mặc định.
 
-Thay đổi settings luôn tạo plan có exact diff, Git HEAD, hash trước/sau, protected
-digest và expiry. Nút Apply chỉ hoạt động sau xác nhận và revalidate; lỗi sẽ rollback.
-Core hard safety không thể tắt từ UI. Commit/push vẫn tách riêng và mặc định không có.
+Thay đổi settings hoặc capability luôn tạo plan có exact diff, Git HEAD, hash
+trước/sau, protected digest và expiry. Nút Apply chỉ hoạt động sau xác nhận và
+revalidate; lỗi sẽ rollback. Core hard safety không thể tắt từ UI. Commit/push vẫn
+tách riêng và mặc định không có.
 
 Sau khi người dùng phê duyệt sửa binding, tạo lại fingerprint rồi kiểm tra adapter:
 

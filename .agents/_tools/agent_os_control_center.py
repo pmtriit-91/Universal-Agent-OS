@@ -13,7 +13,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
-from agent_os_domain import overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate
+from agent_os_capability_lifecycle import CapabilityLifecycleService
+from agent_os_domain import candidate_show, lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_transactions import TransactionService
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,13 +26,14 @@ CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'sel
 class ControlCenterServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address: tuple[str, int], token: str, session_seconds: int, transactions: TransactionService | None = None):
+    def __init__(self, address: tuple[str, int], token: str, session_seconds: int, transactions: TransactionService | None = None, capability_transactions: CapabilityLifecycleService | None = None):
         if address[0] != "127.0.0.1":
             raise ValueError("Control Center must bind exactly 127.0.0.1")
         super().__init__(address, ControlCenterHandler)
         self.session_token = token
         self.session_deadline = time.monotonic() + session_seconds
         self.transactions = transactions or TransactionService()
+        self.capability_transactions = capability_transactions or CapabilityLifecycleService()
 
     @property
     def origin(self) -> str:
@@ -130,14 +132,33 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
                 result = overview()
             elif parsed.path == "/api/skills":
                 result = skills_list()
+            elif parsed.path.startswith("/api/skills/") and parsed.path.endswith("/usage"):
+                capability = unquote(parsed.path.removeprefix("/api/skills/").removesuffix("/usage").strip("/"))
+                result = usage_review(capability)
             elif parsed.path.startswith("/api/skills/"):
                 result = skill_show(unquote(parsed.path.removeprefix("/api/skills/")))
             elif parsed.path == "/api/research":
                 result = research_snapshot()
+            elif parsed.path.startswith("/api/research/"):
+                result = candidate_show(unquote(parsed.path.removeprefix("/api/research/")))
+            elif parsed.path == "/api/lifecycle":
+                result = lifecycle_snapshot()
             elif parsed.path == "/api/settings":
                 result = settings_snapshot()
             elif parsed.path == "/api/transactions":
-                result = self.server.transactions.queue()
+                settings_queue = self.server.transactions.queue()
+                capability_queue = self.server.capability_transactions.queue()
+                result = {
+                    "ok": settings_queue.get("ok") is True and capability_queue.get("ok") is True,
+                    "plans": [
+                        *({**item, "transaction_domain": "settings"} for item in settings_queue.get("plans", [])),
+                        *({**item, "transaction_domain": "capability"} for item in capability_queue.get("plans", [])),
+                    ],
+                    "receipts": [
+                        *({**item, "transaction_domain": "settings"} for item in settings_queue.get("receipts", [])),
+                        *({**item, "transaction_domain": "capability"} for item in capability_queue.get("receipts", [])),
+                    ],
+                }
             elif parsed.path == "/api/routing":
                 prompt = parse_qs(parsed.query).get("prompt", [""])[0]
                 if not prompt or len(prompt) > 4000:
@@ -165,13 +186,28 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
                 raise ValueError("JSON body must be an object")
             if parsed.path == "/api/settings/plan":
                 result = self.server.transactions.plan_settings(body.get("desired"))
+            elif parsed.path == "/api/skills/integrations/plan":
+                result = self.server.capability_transactions.plan_integration(body.get("candidate"), body.get("assembly"))
+            elif parsed.path == "/api/skills/states/plan":
+                result = self.server.capability_transactions.plan_state_change(
+                    str(body.get("capability_id", "")), str(body.get("state", "")), body.get("replacement")
+                )
+            elif parsed.path == "/api/skills/rollbacks/plan":
+                result = self.server.capability_transactions.plan_rollback(str(body.get("transaction_id", "")))
+            elif parsed.path == "/api/lifecycle/recover":
+                result = self.server.capability_transactions.recover(body.get("confirm") is True)
             elif parsed.path.startswith("/api/transactions/") and parsed.path.endswith("/apply"):
                 plan_id = unquote(parsed.path.removeprefix("/api/transactions/").removesuffix("/apply").strip("/"))
-                result = self.server.transactions.apply_settings(plan_id, body.get("confirm") is True)
+                capability_plan = self.server.capability_transactions.plans / f"{plan_id}.json"
+                if capability_plan.is_file():
+                    result = self.server.capability_transactions.apply(plan_id, body.get("confirm") is True)
+                else:
+                    result = self.server.transactions.apply_settings(plan_id, body.get("confirm") is True)
             else:
                 self.send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": {"code": "NOT_FOUND", "message": parsed.path}})
                 return
-            self.send_json(HTTPStatus.OK if result.get("ok") else HTTPStatus.CONFLICT, result)
+            success_status = HTTPStatus.CREATED if parsed.path.endswith("/plan") and result.get("ok") else HTTPStatus.OK
+            self.send_json(success_status if result.get("ok") else HTTPStatus.CONFLICT, result)
         except (ValueError, json.JSONDecodeError) as exc:
             self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": {"code": "INVALID_INPUT", "message": str(exc)}})
         except Exception:

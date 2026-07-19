@@ -164,6 +164,27 @@ def tool_effective_settings(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_domain.py", "settings"])
 
 
+def tool_capability_lifecycle_status(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_domain.py", "lifecycle"])
+
+
+def tool_usage_review(arguments: dict[str, Any]) -> dict[str, Any]:
+    command = [".agents/_tools/agent_os_domain.py", "usage"]
+    capability = arguments.get("capability")
+    if capability is not None:
+        if not isinstance(capability, str) or not capability:
+            return error("INVALID_ARGUMENT", "capability must be a non-empty string")
+        command.extend(["--capability", capability])
+    return run_script(command)
+
+
+def tool_show_candidate(arguments: dict[str, Any]) -> dict[str, Any]:
+    candidate = arguments.get("candidate")
+    if not isinstance(candidate, str) or not candidate:
+        return error("INVALID_ARGUMENT", "candidate is required")
+    return run_script([".agents/_tools/agent_os_domain.py", "candidate", "--candidate", candidate])
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/doctor": tool_doctor,
     "agent_os/verify_core": tool_verify_core,
@@ -180,6 +201,9 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/research_status": tool_research_status,
     "agent_os/validate_research_registry": tool_validate_research_registry,
     "agent_os/effective_settings": tool_effective_settings,
+    "agent_os/capability_lifecycle_status": tool_capability_lifecycle_status,
+    "agent_os/usage_review": tool_usage_review,
+    "agent_os/show_candidate": tool_show_candidate,
 }
 
 TOOLS = [
@@ -288,6 +312,28 @@ TOOLS = [
         "name": "agent_os/effective_settings",
         "description": "Show release defaults, project settings, hard locks, and effective precedence without writing them.",
         "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/capability_lifecycle_status",
+        "description": "Read lifecycle receipts, pending plans, and redacted usage review without mutating state.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/usage_review",
+        "description": "Review redacted local capability usage metadata; raw prompts are never returned.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"capability": {"type": "string"}},
+        },
+    },
+    {
+        "name": "agent_os/show_candidate",
+        "description": "Show one tracked research candidate without activating, importing, or executing it.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"candidate": {"type": "string"}},
+            "required": ["candidate"],
+        },
     },
 ]
 

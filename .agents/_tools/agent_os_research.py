@@ -10,6 +10,7 @@ import os
 import re
 import stat
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,7 @@ CONNECTORS_PATH = ROOT / "research" / "connectors.json"
 REGISTRY_PATH = ROOT / "research" / "candidate-registry.json"
 DECISIONS_PATH = ROOT / "research" / "decision-history.json"
 POLICY_PATH = ROOT / "research" / "research-policy.json"
+RUNTIME_CANDIDATES_PATH = ROOT / "_runtime" / "research" / "candidates.json"
 
 FULL_COMMIT = re.compile(r"^[0-9a-f]{40}$")
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -79,6 +81,34 @@ def normalized_receipt_hash(receipt: dict[str, Any]) -> str:
     payload = {key: value for key, value in receipt.items() if key != "content_sha256"}
     encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return sha256_bytes(encoded)
+
+
+def atomic_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", suffix=".tmp", delete=False) as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+        temporary = Path(handle.name)
+    temporary.replace(path)
+
+
+def persist_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
+    errors = validate_candidate(candidate)
+    if errors:
+        return {"ok": False, "reason_codes": ["CANDIDATE_VALIDATION_FAILED"], "errors": errors}
+    document = load_json(RUNTIME_CANDIDATES_PATH, {"schema_version": 1, "authority": "runtime-research-state", "candidates": []})
+    records = {
+        f"{item.get('id')}@{item.get('source', {}).get('commit')}": item
+        for item in document.get("candidates", [])
+        if isinstance(item, dict)
+    }
+    key = f"{candidate.get('id')}@{candidate.get('source', {}).get('commit')}"
+    records[key] = candidate
+    atomic_json(
+        RUNTIME_CANDIDATES_PATH,
+        {"schema_version": 1, "authority": "runtime-research-state", "candidates": [records[item] for item in sorted(records)]},
+    )
+    return {"ok": True, "candidate_key": key, "path": "_runtime/research/candidates.json"}
 
 
 def parse_frontmatter(path: Path) -> dict[str, str]:
@@ -388,6 +418,7 @@ def validate_registry() -> dict[str, Any]:
 def status() -> dict[str, Any]:
     validation = validate_registry()
     connectors = load_json(CONNECTORS_PATH, {}).get("connectors", [])
+    runtime_candidates = load_json(RUNTIME_CANDIDATES_PATH, {}).get("candidates", [])
     return {
         "ok": validation["ok"],
         "boot_dependency": False,
@@ -397,6 +428,7 @@ def status() -> dict[str, Any]:
             for item in connectors
         ],
         "registry": validation,
+        "runtime_candidates": len(runtime_candidates) if isinstance(runtime_candidates, list) else 0,
     }
 
 
@@ -435,6 +467,9 @@ def main() -> None:
             result = validate_registry()
         elif args.command == "discover":
             result = inspect_candidate(args)
+            if result.get("ok") is True and isinstance(result.get("candidate"), dict):
+                result["runtime_persistence"] = persist_candidate(result["candidate"])
+                result["persisted"] = result["runtime_persistence"].get("ok") is True
         elif args.command == "compare":
             result = compare_record(Path(args.candidate_file).expanduser().resolve())
         else:

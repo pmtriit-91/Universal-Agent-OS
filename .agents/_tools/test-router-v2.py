@@ -64,6 +64,32 @@ def main() -> None:
             ),
         }
     )
+    disabled = route_capability(
+        "Review this PR for code quality before merge.",
+        overrides={"code-review-and-quality": "disabled"},
+    )
+    results.append(
+        {
+            "id": "project-disabled-never-auto-routes",
+            "passed": disabled["selected"].get("id") != "code-review-and-quality"
+            and any(item.get("id") == "code-review-and-quality" and item.get("reason") == "project_override:disabled" for item in disabled["excluded"]),
+        }
+    )
+    manual = route_capability(
+        "Review this PR for code quality before merge.",
+        overrides={"code-review-and-quality": "manual-only"},
+    )
+    explicit = route_capability(
+        "Use code review and quality for this PR.",
+        overrides={"code-review-and-quality": "manual-only"},
+    )
+    results.append(
+        {
+            "id": "manual-only-requires-explicit-name",
+            "passed": manual["selected"].get("id") != "code-review-and-quality"
+            and explicit["selected"].get("id") == "code-review-and-quality",
+        }
+    )
     passed = sum(1 for result in results if result["passed"])
     output = {"ok": passed == len(results), "passed": passed, "total": len(results), "results": results}
     print(json.dumps(output, ensure_ascii=False, indent=2))

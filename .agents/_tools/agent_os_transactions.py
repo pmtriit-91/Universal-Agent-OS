@@ -91,6 +91,9 @@ class TransactionService:
         return canonical_hash(records)
 
     def project_id(self) -> str:
+        binding = load_json(self.root / "project" / "project-binding.json", {})
+        if isinstance(binding, dict) and binding.get("project_id"):
+            return str(binding["project_id"])
         current = load_json(self.target, {})
         return str(current.get("project_id", ""))
 
