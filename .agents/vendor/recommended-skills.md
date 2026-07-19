@@ -1,4 +1,4 @@
-# Vendor admission policy — V9.0.0
+# Vendor admission policy — V9.1.0
 
 There is no popularity-based recommended list. A repository appearing on GitHub
 Trending is a research lead, not an installation decision.

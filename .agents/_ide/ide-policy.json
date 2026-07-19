@@ -1,5 +1,5 @@
 {
-  "version": "9.0.0",
+  "version": "9.1.0",
   "name": "Universal Agent OS Client Policy",
   "state_source": "_tools/agent_os_lifecycle.py doctor",
   "clients": {

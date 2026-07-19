@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "agent_os_version": "9.0.0",
+  "agent_os_version": "9.1.0",
   "release_owned_roots": [
     ".agentignore",
     "AGENTS.md",

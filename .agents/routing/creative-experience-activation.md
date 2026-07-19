@@ -1,4 +1,4 @@
-# Creative Activation Contract — V9.0.0
+# Creative Activation Contract — V9.1.0
 
 Creative-lite is the default for small-to-medium UI tasks.
 The full creative pipeline should only be activated when the task genuinely requires cinematic/premium/motion/storytelling elements.

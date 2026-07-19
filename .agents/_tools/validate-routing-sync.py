@@ -24,7 +24,7 @@ def main() -> None:
     if not args.skip_manifest:
         checks["core_integrity"] = verify_core()
     errors = [name for name, result in checks.items() if not result.get("ok")]
-    output = {"ok": not errors, "version": "9.0.0", "checks": checks, "errors": errors}
+    output = {"ok": not errors, "version": "9.1.0", "checks": checks, "errors": errors}
     print(json.dumps(output, ensure_ascii=False, indent=2))
     sys.exit(0 if output["ok"] else 2)
 

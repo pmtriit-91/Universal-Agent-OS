@@ -1,4 +1,4 @@
-# Context Refresh Protocol — V9.0.0
+# Context Refresh Protocol — V9.1.0
 
 When starting a new session or large task:
 

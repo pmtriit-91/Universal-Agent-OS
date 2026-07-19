@@ -1,4 +1,4 @@
-# Memory Maintenance — V9.0.0
+# Memory Maintenance — V9.1.0
 
 Purpose:
 Preserve knowledge without growing context indefinitely.

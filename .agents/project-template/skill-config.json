@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "agent_os_version": "9.0.0",
+  "agent_os_version": "9.1.0",
   "purpose": "Legacy-compatible project preference template; not a binding authority.",
   "default_mode": "FAST",
   "creative_default": "lite",

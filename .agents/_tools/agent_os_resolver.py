@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Agent OS Resolver — Agent OS V9.0.0
+Agent OS Resolver — Agent OS V9.1.0
 
 Resolves internal workflows and capabilities from a task prompt using the
 authoritative routing registries. This is a deterministic helper for wrappers,

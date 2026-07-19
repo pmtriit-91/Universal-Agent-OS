@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "default_mode": "DEEP",
+  "automation": {
+    "discovery": "event-driven-and-manual",
+    "activation_requires_approval": true,
+    "background_daemon": false,
+    "auto_commit": false,
+    "auto_push": false
+  },
+  "connectors": {
+    "github": "optional",
+    "notebooklm": "optional"
+  }
+}

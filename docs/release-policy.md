@@ -1,0 +1,29 @@
+# Universal Agent OS release policy
+
+## Ownership
+
+Release manifests contain only paths classified as release-owned by
+`.agents/core/contracts/ownership-policy.json`. Application-owned Project Adapter,
+Project Memory, project-local skills, and runtime output are never release payloads.
+
+## Provenance
+
+A verified release uses two Git commits:
+
+1. a content commit containing the exact release-owned bytes;
+2. a manifest commit whose `source_commit` points to the content commit.
+
+The manifest commit avoids self-referential hashing because the manifest itself is
+excluded from its entry inventory.
+
+## Required gates
+
+Before a manifest is built:
+
+1. Git diff and whitespace checks pass.
+2. Core, vendor, skill, routing, and behavioral evals pass.
+3. The release-owned tree contains no project facts, host paths, secrets, unsafe
+   symlinks, unclassified stable files, or ungoverned vendor payloads.
+4. Application-owned inventory is preserved during update fixtures.
+
+Publishing, pushing, and consumer deployment are separately approved operations.

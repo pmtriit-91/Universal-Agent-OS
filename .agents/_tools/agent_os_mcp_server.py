@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 PROTOCOL_VERSION = "2025-06-18"
 SERVER_NAME = "universal-agent-os"
-SERVER_VERSION = "9.0.0"
+SERVER_VERSION = "9.1.0"
 
 
 def error(code: str, message: str, details: dict[str, Any] | None = None) -> dict[str, Any]:

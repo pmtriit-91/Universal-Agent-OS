@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
-VERSION = "9.0.0"
+VERSION = "9.1.0"
 IDE_POLICY = ROOT / "_ide" / "ide-policy.json"
 CAPABILITY_REGISTRY = ROOT / "routing" / "capability-registry.json"
 WORKFLOW_REGISTRY = ROOT / "routing" / "workflow-registry.json"

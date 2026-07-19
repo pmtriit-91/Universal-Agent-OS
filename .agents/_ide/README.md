@@ -1,4 +1,4 @@
-# Repository-local client integration — V9.0.0
+# Repository-local client integration — V9.1.0
 
 Agent OS uses the root `AGENTS.md` bridge for Codex-compatible discovery. It does not
 create global symlinks or modify client-global configuration.

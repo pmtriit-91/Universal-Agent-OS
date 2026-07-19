@@ -1,4 +1,4 @@
-# Agent OS local MCP contract — V9.0.0
+# Agent OS local MCP contract — V9.1.0
 
 Run the optional stdio server with:
 

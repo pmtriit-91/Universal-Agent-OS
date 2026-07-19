@@ -1,4 +1,4 @@
-# Universal Agent OS architecture and philosophy — V9.0.0
+# Universal Agent OS architecture and philosophy — V9.1.0
 
 ## Prime directive
 

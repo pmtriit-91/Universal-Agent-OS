@@ -1,4 +1,4 @@
-# Token Budget — V9.0.0
+# Token Budget — V9.1.0
 
 `core/bootstrap.md` is the primary source deciding the mode. This file specifies behavioral budget.
 

@@ -1,4 +1,4 @@
-# Universal Agent OS — V9.0.0
+# Universal Agent OS — V9.1.0
 
 Universal Agent OS is a repository-local coordination layer for coding agents.
 It must remain reusable across unrelated projects and supported clients.

@@ -48,9 +48,14 @@ Có thể kiểm tra một candidate release theo chế độ chỉ đọc:
 python3 .agents/_tools/agent_os_lifecycle.py plan-update --source /duong-dan/toi/.agents
 ```
 
-Lệnh chỉ xác minh source manifest, tính Core diff, phân loại dirty path và tạo digest
-cho vùng application-owned. Nó không apply update. Source `working-baseline` luôn bị
-đánh dấu provenance chưa đủ tin cậy cho apply; hiện chưa có `apply-update`.
+Lệnh xác minh source manifest, tính Core diff, phân loại dirty path, tạo digest cho
+vùng application-owned và trả `plan_id`; nó không ghi dữ liệu. Source
+`working-baseline` luôn bị đánh dấu provenance chưa đủ tin cậy cho apply.
+
+Sau khi review exact diff, verified source có thể được apply bằng transaction yêu cầu
+`--confirm`. Transaction chỉ ghi release-owned path, kiểm tra protected digest và tự
+rollback nếu post-apply verification thất bại. Commit, push và publish vẫn là các
+quyền riêng biệt, không được suy ra từ việc approve update.
 
 Bộ vendor hiện hành là 8 skill kỹ thuật được chọn lọc từ `addyosmani/agent-skills`,
 khóa tại một commit MIT cụ thể. `notebooklm-mcp-cli` và `obra/superpowers` được ghi

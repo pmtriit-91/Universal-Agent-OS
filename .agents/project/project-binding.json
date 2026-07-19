@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "repository": {
+    "kind": "git",
+    "root_markers": [
+      "AGENTS.md",
+      "README.md",
+      ".agents/_manifest/base-release-manifest.json",
+      "docs/roadmap.md"
+    ],
+    "remote_aliases": [
+      "pmtriit-91/Universal-Agent-OS"
+    ]
+  },
+  "commands": [],
+  "context_entrypoints": [
+    "docs/context/current-status.md",
+    "docs/roadmap.md",
+    "docs/release-policy.md"
+  ],
+  "created_at": "2026-07-19T06:47:10Z",
+  "last_verified_at": "2026-07-19T06:47:10Z",
+  "last_verified_commit": "64a2c60e787a6da0d995eef1bd93693a8ef5ac3a"
+}

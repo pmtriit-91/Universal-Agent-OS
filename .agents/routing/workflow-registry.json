@@ -1,5 +1,5 @@
 {
-  "version": "9.0.0",
+  "version": "9.1.0",
   "source_of_truth": "Runtime workflow selection for internal Agent OS workflows. Capability and skill routing remains governed by routing/capability-registry.json.",
   "default_selection_policy": {
     "load_one_workflow_first": true,

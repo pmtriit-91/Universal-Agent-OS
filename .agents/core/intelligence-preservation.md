@@ -1,7 +1,7 @@
-# Intelligence Preservation Contract — V9.0.0
+# Intelligence Preservation Contract — V9.1.0
 
-V9.0.0 must not be a "dumber but cheaper" system.
-V9.0.0 must be an "intelligent when needed, frugal where appropriate" system.
+V9.1.0 must not be a "dumber but cheaper" system.
+V9.1.0 must be an "intelligent when needed, frugal where appropriate" system.
 
 ## 1. Token saving is not intelligence reduction
 

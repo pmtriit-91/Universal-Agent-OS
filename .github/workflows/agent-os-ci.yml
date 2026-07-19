@@ -1,0 +1,27 @@
+name: Agent OS CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Core
+        run: python3 .agents/_tools/agent_os_lifecycle.py verify-core
+      - name: Validate routing paths
+        run: python3 .agents/_tools/validate-routing-sync.py
+      - name: Run behavioral evals
+        run: python3 .agents/_tools/run-agent-os-evals.py
+      - name: Check whitespace
+        run: git diff --check

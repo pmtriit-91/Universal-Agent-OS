@@ -1,4 +1,4 @@
-# Governed vendor capability catalog — V9.0.0
+# Governed vendor capability catalog — V9.1.0
 
 This is a human-readable view. `routing/capability-registry.json` is the loading
 authority and `vendor/vendor-lock.json` is the provenance authority.

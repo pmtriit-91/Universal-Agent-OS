@@ -1,5 +1,5 @@
 {
-  "version": "9.0.0",
+  "version": "9.1.0",
   "principle": "Resolve one primary capability. Vendor skills are task-scoped references and never boot authorities.",
   "source_of_truth": "core/runtime-kernel.md",
   "global_rules": {

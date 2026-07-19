@@ -1,4 +1,4 @@
-# Capability groups — V9.0.0
+# Capability groups — V9.1.0
 
 `routing/capability-registry.json` is authoritative. The current release has one
 vendor group, `engineering`, containing eight commit-pinned Addy Osmani skills.

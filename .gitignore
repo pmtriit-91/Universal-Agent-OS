@@ -1,0 +1,7 @@
+.DS_Store
+**/__pycache__/
+**/*.pyc
+.agents/_runtime/
+.agents/_telemetry/*.jsonl
+dist/
+build/

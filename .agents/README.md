@@ -1,4 +1,4 @@
-# Universal Agent OS V9.0.0
+# Universal Agent OS V9.1.0
 
 Agent OS is a portable, repository-local coordination layer for coding agents. Copying
 `.agents/` plus the thin root `AGENTS.md` bridge into a repository installs the release;
@@ -68,7 +68,7 @@ context paths, project association, timestamps, and secret/path hygiene before a
 atomic write. A fingerprint is freshness/integrity metadata, not project identity by
 itself.
 
-## Read-only update planning
+## Transactional updates
 
 Inspect a candidate `.agents` release without applying it:
 
@@ -77,9 +77,28 @@ python3 .agents/_tools/agent_os_lifecycle.py plan-update --source /path/to/candi
 ```
 
 The planner verifies the candidate manifest, rejects protected application paths,
-reports release-only changes and dirty ownership scopes, and hashes the current
-application-owned inventory. It performs no writes. A `working-baseline` source is
-reported as unverified provenance, and no `apply-update` command exists yet.
+reports release-only changes and dirty ownership scopes, hashes the current
+application-owned inventory, and returns a deterministic `plan_id`. It performs no
+writes. A `working-baseline` source remains unverified provenance.
+
+Apply an unchanged, ready plan only after reviewing its exact diff:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py apply-update \
+  --source /path/to/candidate/.agents --plan-id PLAN_ID --confirm
+```
+
+Apply writes only release-owned paths, copies the source manifest last, verifies Core
+and protected application inventory, and automatically restores its backup on any
+failure. A successful transaction returns an ID that can be explicitly rolled back:
+
+```bash
+python3 .agents/_tools/agent_os_lifecycle.py rollback-update \
+  --transaction-id TRANSACTION_ID --confirm
+```
+
+Backups and receipts live under ignored `_runtime/updates/**`. Apply and rollback do
+not stage, commit, push, publish, or execute Project Adapter commands.
 
 The local MCP adapter is read-only and exposes the same validation engine. Historical
 release documents live under `_manifest/legacy/` and are not current instructions.

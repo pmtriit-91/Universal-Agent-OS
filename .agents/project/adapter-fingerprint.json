@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "binding_schema_version": 1,
+  "algorithm": "sha256",
+  "digests": {
+    "project_identity": "8c779b2eab442fcec672da81875d57ed8070f8f355f624fd2c938f507951fd8b",
+    "commands": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "context_entrypoints": "8b7bf8b4dd7a38e580cab6419476c0a39e46d68b8eeaf81404af58ea8a6be121"
+  },
+  "verified_at": "2026-07-19T06:47:10Z",
+  "verified_commit": "64a2c60e787a6da0d995eef1bd93693a8ef5ac3a"
+}

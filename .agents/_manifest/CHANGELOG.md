@@ -1,5 +1,15 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-6 — Canonical source workspace and transactional update
+
+- Bound the independent source repository without placing maintainer context in the
+  distributable release.
+- Added deterministic update plan IDs, protected inventory evidence, transactional
+  release-owned apply, automatic failure rollback, and explicit rollback receipts.
+- Kept Project Adapter, Project Memory, project-local skills, Git operations, and
+  publishing outside update authority.
+- Added disposable apply/rollback/failure fixtures and canonical source CI.
+
 ## V9.0.0 AOS-5 — Read-only update planning
 
 - Added a CLI-only `plan-update` command that verifies an external release manifest
