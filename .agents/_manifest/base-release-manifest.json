@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos10-v9.1.0-canonical",
-  "created_at": "2026-07-19T08:11:31Z",
+  "release_id": "aos11-v9.1.0-canonical",
+  "created_at": "2026-07-19T08:43:42Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "9b5559829f50d5b1eb9c298d14fc6f068d1f6fea",
-    "created_from_repository_head": "9b5559829f50d5b1eb9c298d14fc6f068d1f6fea"
+    "source_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2",
+    "created_from_repository_head": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
   },
   "excluded_scopes": [
     "project/**",
@@ -30,7 +30,7 @@
     {
       "path": "AGENTS.md",
       "type": "file",
-      "sha256": "cd1b7552a18d67596359a2069bf9438680a9bb5f9cbd67f04e278ae580e47fd7"
+      "sha256": "69dcf33606506d8f28c04f004341e0af5a916a9bef21e581bfa7df3a7a713bd2"
     },
     {
       "path": "OS_MAINTENANCE_PROMPTS_VI.md",
@@ -40,12 +40,12 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "ae697c3b0737b8e2f195eed712c0cdec3ab5edc509ca3c46678c6ac3f4210769"
+      "sha256": "429c0f3e2d74fa09cace1d99c2ae84b95b3c9125fae82021ed727da8c5f7f00e"
     },
     {
       "path": "USER_GUIDE_VI.md",
       "type": "file",
-      "sha256": "5d1497cc12720932a853ed12489690e45c4c5562ff79d7b5790b47b4de882686"
+      "sha256": "9772c382fcdc56ed21afc3eb75fd2aa6ed0f7db3d5d72bf5777d5188705fe970"
     },
     {
       "path": "_ide/README.md",
@@ -65,7 +65,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "41c92e624ac29afb8bab3340c7260183522db87472e8284c5892715dd014dbb3"
+      "sha256": "0abb93d225a98a0022d6e66d380dbff00c3c9ae27b7c80f163eeaedf48e1f905"
     },
     {
       "path": "_manifest/README.md",
@@ -120,17 +120,22 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "d8514cfa5a72878853f7030b280a842f3b776b799495caf2b1a8aab120f8667f"
+      "sha256": "6127c7351ee82abf78206e782199ae4055da8ae441134291d902d2ef08f8852c"
+    },
+    {
+      "path": "_tools/agent_os_context_memory.py",
+      "type": "file",
+      "sha256": "5db7e3d09a9701f738b09072ccb1cab5fcbe71202e8ee63cc06d89adca9f0925"
     },
     {
       "path": "_tools/agent_os_control_center.py",
       "type": "file",
-      "sha256": "6a6df161dfe2ea111bf77ce1b872594530e811005b61271ce60e22d07aa4a40c"
+      "sha256": "8cc6a09f6fc2aa7252d42a81149c32e5e4a46590a0444b52a92782b0302ee739"
     },
     {
       "path": "_tools/agent_os_domain.py",
       "type": "file",
-      "sha256": "d684b6f230ca55d2a1d68ec0e99447f8c7e74cea1af2c1f5b3d0c63a8f9cd0f0"
+      "sha256": "af9217a9bfb78104b5549660f2a37fb7436f4bd0b8a3a813e46a694bc738b3eb"
     },
     {
       "path": "_tools/agent_os_lifecycle.py",
@@ -140,7 +145,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "e3da45418f57ce73ca8dded05fdb621d80c37e44d31d68b64ec5559aa0bf05a5"
+      "sha256": "d26468cd33770121d6c508b8cb400c38fd750c6c49c328e02f7589d6fd37b78c"
     },
     {
       "path": "_tools/agent_os_research.py",
@@ -178,9 +183,14 @@
       "sha256": "9b26907def1e3bb53e3dbdb6745c3fb488da09b414637d64f235de529303019a"
     },
     {
+      "path": "_tools/test-context-memory.py",
+      "type": "file",
+      "sha256": "9c6c8c954aebba4dbfa442d884659956e17652d7d6775b4984c44b2e9aaaaf2f"
+    },
+    {
       "path": "_tools/test-control-center-security.py",
       "type": "file",
-      "sha256": "d0e8995a4f67687088ada5d9d9bc8c83b896128e469a2fb9aece054a85ff16cb"
+      "sha256": "61dbb6de34eaf2617355022bd32a554beeb50f0050ea1d052e6f6ea7b5c0853a"
     },
     {
       "path": "_tools/test-control-center-transactions.py",
@@ -235,17 +245,17 @@
     {
       "path": "control-center/README.md",
       "type": "file",
-      "sha256": "c9d935613fbb7463aa53357bb8a26a2ef8cf22ae7b1cf589c4d706332ae9e040"
+      "sha256": "b7cb8baffc6ef5d0b7dd05d5bbb896ab131e09732e966317769f3e6bec0552da"
     },
     {
       "path": "control-center/app.js",
       "type": "file",
-      "sha256": "b4bd4eedaf8cda3a0cd621a6fad91ec9b79dfdc6887c30ee35c6e2c29205f55e"
+      "sha256": "f1d2e5b29c39a58f2112845c47a77a78fa19d64a4a88a36af937f7075ca0bca0"
     },
     {
       "path": "control-center/index.html",
       "type": "file",
-      "sha256": "683a9fe7adf01882691cc69b010e27e6446d06455d764582c2aaa460dffae019"
+      "sha256": "7a0ed3b004e6fb9365e20066a0b9548a2385569831abe2672f0d305e580eaf75"
     },
     {
       "path": "control-center/styles.css",
@@ -265,7 +275,7 @@
     {
       "path": "core/bootstrap.md",
       "type": "file",
-      "sha256": "f2cc249659f3b2c4b5ee5dcc0b3e0f751a60a39b0f04ecb40a3b1dd24fe734a8"
+      "sha256": "7761add3cdee8dcac9951f6fa979e0cf73d9646c7aa67156f2b995177e4cd6d7"
     },
     {
       "path": "core/conflict-resolution.md",
@@ -276,6 +286,11 @@
       "path": "core/contracts/activation-receipt.schema.json",
       "type": "file",
       "sha256": "e57c59eab7637ac62076460aee76f46d2e476cc20f3f7d24848f510bc39afa0f"
+    },
+    {
+      "path": "core/contracts/active-task-ledger.schema.json",
+      "type": "file",
+      "sha256": "ff442ad473d9e5ad3d16814e5b0f75bf32409202349909bd235e21f1aebb73dd"
     },
     {
       "path": "core/contracts/adapter-fingerprint.schema.json",
@@ -316,6 +331,31 @@
       "path": "core/contracts/capability-usage-review.schema.json",
       "type": "file",
       "sha256": "26ad1991baa3c6576d2ff22e0537ec4c0f956fa93e505572158c2dd6cf12c875"
+    },
+    {
+      "path": "core/contracts/context-manifest.schema.json",
+      "type": "file",
+      "sha256": "1eab64c4108d55e7e8ace89cabe6c119d9ee06056c270c284b23148ca2905b2d"
+    },
+    {
+      "path": "core/contracts/context-memory-plan.schema.json",
+      "type": "file",
+      "sha256": "ed2e6aa69c8a6120ee5f902204f5dcc23f937b2c5b67fc06cebbc55a40f8accb"
+    },
+    {
+      "path": "core/contracts/context-record.schema.json",
+      "type": "file",
+      "sha256": "3aef907d4bec350482dd9451fa6ada04cbdd30de3743b63b7c603488b28b1fc0"
+    },
+    {
+      "path": "core/contracts/context-store.schema.json",
+      "type": "file",
+      "sha256": "ae2f69785d67fd248ee6510d3c3e3884718647b3664c2d5a979384504e810c16"
+    },
+    {
+      "path": "core/contracts/handoff-receipt.schema.json",
+      "type": "file",
+      "sha256": "64bcf947a8e2030cd64e39e37c3513403f96cfc653899295c28337904bd945a0"
     },
     {
       "path": "core/contracts/ownership-policy.json",
@@ -380,12 +420,12 @@
     {
       "path": "core/runtime-kernel.md",
       "type": "file",
-      "sha256": "b13f185143c679493b88dea3c8b716c57daf6fb009cbfccd71e3b1bdc5799023"
+      "sha256": "526c7c583726b182cf459e243f87ee3186baa5f6f1965bd34b3ae3ff7a6eee16"
     },
     {
       "path": "core/runtime-state.md",
       "type": "file",
-      "sha256": "f92e9326e8eb9ebf1e70920995443bcc71465ebcbe036121e72de9c505317079"
+      "sha256": "640b301278f6860dff0e806aa94f745b744e6a2a0bc638068d6bfc1864f20e5d"
     },
     {
       "path": "core/token-budget.md",
@@ -440,7 +480,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "f4bbc059675b6cf6e3466773bc76133255b30b5c742c0b24e356551295aef7a2"
+      "sha256": "e307882611406510c2373a1782ea0ac157ac3c0e3fa6bf92b9201a439cb8e2f3"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -453,29 +493,34 @@
       "sha256": "21c35163b36153d6738df3c26bc16563eb8cdb1c39c8008aa3a75e4d031b210b"
     },
     {
+      "path": "memory/context-policy.json",
+      "type": "file",
+      "sha256": "fd039907335f2bc4cdcbf65e426cf048b14a06dc17ebc186bcdc19467ee7f226"
+    },
+    {
       "path": "memory/context-refresh.md",
       "type": "file",
-      "sha256": "358577cd55561a0bb2fafa2c58e61ccce8dd767e203c664fd461a8d48c2b1512"
+      "sha256": "a031340974a62424b2ac1af75bf7f33ec4baa33d5ff36a91f5e216fb410ddb04"
     },
     {
       "path": "memory/long-term-memory.md",
       "type": "file",
-      "sha256": "9e48e2943d77acb67455bfbe85134e9e38d5f12cf69e0e369563e791106488c8"
+      "sha256": "db1421bdb8eee83a666190bace0ae9f9ef3f0ef18e45f773e44fa5e062f4dedd"
     },
     {
       "path": "memory/memory-maintenance.md",
       "type": "file",
-      "sha256": "d86f72d5999223d8c03e206e600db08bb272065fed67b1b4367a0edf186fdff3"
+      "sha256": "95dc560b54532626e36bab3649577228d1d8eb9d769c1f293244df2cd21f2cf7"
     },
     {
       "path": "memory/taste-memory.md",
       "type": "file",
-      "sha256": "c2eeb9c6cb756fb1ecdcbd4c064abb61ccfa393e64a7df28f956fd34019fa48c"
+      "sha256": "2354ae44a0dbe729576842586e643df6077d443957fe8e55a7f46facb3b4e3aa"
     },
     {
       "path": "project-template/AGENTS.md",
       "type": "file",
-      "sha256": "b64093f82394e1ebc15fdabc2161798ac7a5d7d36643515f8044d9af577aeb34"
+      "sha256": "105c28833eb2943c977ad9b68af8cf561c07db6d53048862ce5f59cb7a9389da"
     },
     {
       "path": "project-template/architecture-map.md",
@@ -486,6 +531,36 @@
       "path": "project-template/business-flows.md",
       "type": "file",
       "sha256": "a7dfee186315b5c9f1561544a62155a1600a6cbef81c42fd7a2ee0329fe6a464"
+    },
+    {
+      "path": "project-template/context/README.md",
+      "type": "file",
+      "sha256": "f59da604d6daf8a5e2daa191d5bdc54b5a00941c5e5c4ea85194b6b885f928f0"
+    },
+    {
+      "path": "project-template/context/active-tasks.json",
+      "type": "file",
+      "sha256": "7edc1b85343b8c37e43719c5cfcf0f601e53b0079fc927ae4b5e1cd69dd812ad"
+    },
+    {
+      "path": "project-template/context/cold.json",
+      "type": "file",
+      "sha256": "fb388109e792eca80b1af305cd756003a8f930a69223e8b86016f51ccba0b072"
+    },
+    {
+      "path": "project-template/context/context-manifest.json",
+      "type": "file",
+      "sha256": "739a781a0635064141af74e4cc2d50e74f1ca796eed5ccc307065961c5d8db30"
+    },
+    {
+      "path": "project-template/context/hot.json",
+      "type": "file",
+      "sha256": "0b5d341d141cf7499a0b8e6e1e7c61eedfcb3999843278ce53fe3ed2fb6ec043"
+    },
+    {
+      "path": "project-template/context/warm.json",
+      "type": "file",
+      "sha256": "cb175a810ccb52f74e4e5483933c3a63c85339432230d36729bd2a3831aa06cb"
     },
     {
       "path": "project-template/design-system.md",
@@ -505,7 +580,7 @@
     {
       "path": "project-template/project-memory.md",
       "type": "file",
-      "sha256": "8662c76e277814e3d911b5c29dc66402ac01d6fe339c0239695b35d1b2c45115"
+      "sha256": "b1a81398c5adb6c4203504136721d08981e5ca5ed5efe66567aafa92d66c2274"
     },
     {
       "path": "project-template/project-overview.md",
@@ -515,7 +590,7 @@
     {
       "path": "project-template/skill-config.json",
       "type": "file",
-      "sha256": "d4b841d74d7371256583e111d2365043afa6e9530ec84ceeb6887f11ec880d5e"
+      "sha256": "f94d7bd80d9db54241613a44c30fe47e5553b9c243cbd981d437dd3218701b81"
     },
     {
       "path": "project-template/taste-profile.md",

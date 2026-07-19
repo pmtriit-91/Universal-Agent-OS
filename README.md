@@ -18,11 +18,14 @@ consumer repository and must survive Core updates unchanged.
 
 ```bash
 python3 .agents/_tools/agent_os_lifecycle.py doctor
+python3 .agents/_tools/agent_os_context_memory.py doctor
 python3 .agents/_tools/agent_os_lifecycle.py verify-core
 python3 .agents/_tools/run-agent-os-evals.py
 ```
 
 See [the roadmap](docs/roadmap.md) and [release policy](docs/release-policy.md).
+The [AOS-11 Context Memory contract](docs/aos11-context-memory-contract.md) defines
+freshness, contamination, tiering, coordination, and application ownership.
 
 The local source history remains canonical engineering evidence. `main` tracks the
 designated `origin` at `https://github.com/pmtriit-91/Universal-Agent-OS.git`.

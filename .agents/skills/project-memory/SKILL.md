@@ -1,34 +1,21 @@
 ---
 name: project-memory
-description: Canonical source-workspace memory for Universal Agent OS maintainers. Load only after doctor reports BOUND.
+description: Generated Context Memory projection for universal-agent-os. Load only after Agent OS and Context Memory doctors permit it.
 ---
 
-# Universal Agent OS Source Memory
+# Project Memory Projection
 
 Project ID: `universal-agent-os`
 
-## Current mission
+This is a compact projection, not the memory database. Current Git and
+canonical project evidence override stale or conflicting memory.
 
-Maintain the project-agnostic Agent OS release, capability lifecycle, Control Center,
-and universal Context Memory framework in this repository. Consumer project facts and
-actual project memory never belong to the release.
+## Hot context
 
-## Durable decisions
+- **Current implementation phase**: AOS-11 Universal Context Memory is released through its two-commit checkpoint, and AOS-12 cross-project and cross-client validation is the active phase. Runtime claims still require current Git and test evidence.
+- **Universal Agent OS source identity**: This repository is the canonical, project-agnostic Universal Agent OS source workspace; consumer project facts never belong to its release payload.
+- **Release and ownership guardrails**: Core release manifests exclude Project Adapter, actual Project Memory, project-local skills, and runtime state. Verified releases use separate content and manifest commits.
 
-- `.agents/**` is the distributable tree; root docs and fixtures support source
-  maintenance.
-- Project Adapter, Project Memory, and project-local skills are application-owned and
-  must survive Core updates byte-for-byte.
-- Agent research and evaluation may be automatic, but activating a capability or
-  granting sensitive permissions requires approval.
-- GitHub and NotebookLM are optional discovery inputs, not boot or release authority.
-- Context Memory framework is release-owned; actual memory remains project-owned.
+## Warm context
 
-## Canonical entrypoints
-
-1. `docs/context/current-status.md`
-2. `docs/roadmap.md`
-3. `docs/release-policy.md`
-4. `.agents/_manifest/base-release-manifest.json`
-
-Repository evidence and current Git state override this projection.
+- **Universal Context Memory ownership**: The distributable release owns Context Memory contracts, engine, policy, and templates; each consumer owns its actual records, task ledger, handoffs, archives, and generated Project Memory projection.

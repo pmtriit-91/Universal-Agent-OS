@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "tier": "hot",
+  "records": [
+    {
+      "schema_version": 1,
+      "id": "current-phase",
+      "project_id": "universal-agent-os",
+      "tier": "hot",
+      "kind": "current-state",
+      "title": "Current implementation phase",
+      "summary": "AOS-11 Universal Context Memory is released through its two-commit checkpoint, and AOS-12 cross-project and cross-client validation is the active phase. Runtime claims still require current Git and test evidence.",
+      "status": "active",
+      "authority": "git-evidence",
+      "source_refs": [
+        {
+          "path": "docs/context/current-status.md",
+          "sha256": "5c2e0a8cbe38e9aa48c5b2a73a3f83b327227438c15cde6765d97e00083bda7b",
+          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+        }
+      ],
+      "created_at": "2026-07-19T08:24:36Z",
+      "updated_at": "2026-07-19T08:43:24Z",
+      "supersedes": [],
+      "tags": [
+        "status",
+        "aos-12"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "project-identity",
+      "project_id": "universal-agent-os",
+      "tier": "hot",
+      "kind": "identity",
+      "title": "Universal Agent OS source identity",
+      "summary": "This repository is the canonical, project-agnostic Universal Agent OS source workspace; consumer project facts never belong to its release payload.",
+      "status": "active",
+      "authority": "binding",
+      "source_refs": [
+        {
+          "path": "README.md",
+          "sha256": "527f31f95fd2da98fd74142f12727630764db8f0b65215d3d81d7a5eb350bfa2",
+          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+        }
+      ],
+      "created_at": "2026-07-19T08:24:36Z",
+      "updated_at": "2026-07-19T08:43:34Z",
+      "supersedes": [],
+      "tags": [
+        "identity",
+        "universal"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "release-ownership-guardrails",
+      "project_id": "universal-agent-os",
+      "tier": "hot",
+      "kind": "guardrail",
+      "title": "Release and ownership guardrails",
+      "summary": "Core release manifests exclude Project Adapter, actual Project Memory, project-local skills, and runtime state. Verified releases use separate content and manifest commits.",
+      "status": "active",
+      "authority": "user-confirmed",
+      "source_refs": [
+        {
+          "path": "docs/release-policy.md",
+          "sha256": "f295a24a70de299c166fc004a21db0006759ace8bab75f4997e56907dd6570cc",
+          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+        }
+      ],
+      "created_at": "2026-07-19T08:24:36Z",
+      "updated_at": "2026-07-19T08:43:34Z",
+      "supersedes": [],
+      "tags": [
+        "ownership",
+        "release",
+        "safety"
+      ]
+    }
+  ]
+}

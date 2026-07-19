@@ -29,13 +29,15 @@ control, project isolation, provenance, or rollback.
   rollback, crash recovery, and an internally consistent working-baseline manifest.
   Upstream code remains static data throughout research and integration. Its
   verified manifest points to the separate AOS-10 content commit.
+- AOS-11 added project-bound hot/warm/cold memory, freshness and
+  contamination diagnosis, evidence refresh, transactional proposals, active-task
+  scope coordination, handoff receipts, no-delete compaction, a generated projection,
+  and CLI/read-only MCP/Control Center surfaces. Its verified manifest points to the
+  separate AOS-11 content commit.
 
 ## Active sequence
 
-1. **AOS-11 — Universal Context Memory**
-   Add hot/warm/cold context, freshness, contamination defense, and multi-agent
-   handoff while keeping actual memory project-owned.
-2. **AOS-12 — Cross-project and Cross-client Release**
+1. **AOS-12 — Cross-project and Cross-client Release**
    Validate migrations, clients, platforms, packaging, and private-beta releases.
 
 ## Fixed defaults

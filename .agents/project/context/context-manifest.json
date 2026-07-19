@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "repository": {
+    "remote_aliases": [
+      "pmtriit-91/Universal-Agent-OS"
+    ]
+  },
+  "authority_order": [
+    "binding",
+    "git-evidence",
+    "user-confirmed",
+    "project-decision",
+    "research-only",
+    "historical"
+  ],
+  "sources": [
+    {
+      "id": "hot-context",
+      "tier": "hot",
+      "path": "project/context/hot.json",
+      "owner": "application",
+      "format": "context-store-json",
+      "load_policy": "boot",
+      "authority": "git-evidence",
+      "content_sha256": "fe65599421da8062126e44a454512fbe7b10f4c440ea7d2821457c2138a9da55",
+      "canonical_keys": [
+        "identity",
+        "current-state",
+        "guardrails"
+      ]
+    },
+    {
+      "id": "warm-context",
+      "tier": "warm",
+      "path": "project/context/warm.json",
+      "owner": "application",
+      "format": "context-store-json",
+      "load_policy": "just-in-time",
+      "authority": "project-decision",
+      "content_sha256": "18455e2235c4dbf023144700567c3a9800833a97796ae1eb947eb767f5d541ab",
+      "canonical_keys": [
+        "decisions",
+        "architecture",
+        "conventions",
+        "known-issues"
+      ]
+    },
+    {
+      "id": "cold-context",
+      "tier": "cold",
+      "path": "project/context/cold.json",
+      "owner": "application",
+      "format": "context-store-json",
+      "load_policy": "explicit-only",
+      "authority": "research-only",
+      "content_sha256": "b42f7398c1510de521ef3869c8c69363efbbe410939fc493eed24692fd29785c",
+      "canonical_keys": [
+        "research",
+        "history"
+      ]
+    }
+  ],
+  "active_task_ledger": "project/context/active-tasks.json",
+  "active_task_ledger_sha256": "9c3c2af18432fcb179eeceb9bdba236496025670efdb3efedcc0540ead202269",
+  "handoff_directory": "project/context/handoffs",
+  "projection": "skills/project-memory/SKILL.md",
+  "budgets": {
+    "hot_max_bytes": 32768,
+    "warm_max_bytes": 131072,
+    "cold_max_records": 5000,
+    "projection_max_bytes": 16384
+  },
+  "refreshed_at": "2026-07-19T08:43:34Z",
+  "refreshed_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+}

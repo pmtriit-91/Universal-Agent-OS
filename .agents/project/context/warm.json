@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "tier": "warm",
+  "records": [
+    {
+      "schema_version": 1,
+      "id": "context-memory-architecture",
+      "project_id": "universal-agent-os",
+      "tier": "warm",
+      "kind": "architecture",
+      "title": "Universal Context Memory ownership",
+      "summary": "The distributable release owns Context Memory contracts, engine, policy, and templates; each consumer owns its actual records, task ledger, handoffs, archives, and generated Project Memory projection.",
+      "status": "active",
+      "authority": "project-decision",
+      "source_refs": [
+        {
+          "path": "docs/roadmap.md",
+          "sha256": "3c61b16126ed2250aaa8889ae53bd6b8db008fd2e0f665e5fed845d08ed870b4",
+          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+        },
+        {
+          "path": "docs/release-policy.md",
+          "sha256": "f295a24a70de299c166fc004a21db0006759ace8bab75f4997e56907dd6570cc",
+          "git_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
+        }
+      ],
+      "created_at": "2026-07-19T08:24:36Z",
+      "updated_at": "2026-07-19T08:43:34Z",
+      "supersedes": [],
+      "tags": [
+        "context-memory",
+        "ownership",
+        "architecture"
+      ]
+    }
+  ]
+}

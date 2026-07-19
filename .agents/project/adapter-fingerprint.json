@@ -6,8 +6,8 @@
   "digests": {
     "project_identity": "8c779b2eab442fcec672da81875d57ed8070f8f355f624fd2c938f507951fd8b",
     "commands": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "context_entrypoints": "8b7bf8b4dd7a38e580cab6419476c0a39e46d68b8eeaf81404af58ea8a6be121"
+    "context_entrypoints": "587d97fdafee1f5da2fac836601723f61c7107f6a12200686a81e9eb9e2e52b2"
   },
-  "verified_at": "2026-07-19T07:27:33Z",
-  "verified_commit": "37bc90477d694d4ac7fe4c1ab52c523d6a3af704"
+  "verified_at": "2026-07-19T08:44:00Z",
+  "verified_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
 }

@@ -15,11 +15,12 @@
   },
   "commands": [],
   "context_entrypoints": [
+    ".agents/project/context/context-manifest.json",
     "docs/context/current-status.md",
     "docs/roadmap.md",
     "docs/release-policy.md"
   ],
   "created_at": "2026-07-19T06:47:10Z",
-  "last_verified_at": "2026-07-19T07:27:33Z",
-  "last_verified_commit": "37bc90477d694d4ac7fe4c1ab52c523d6a3af704"
+  "last_verified_at": "2026-07-19T08:44:00Z",
+  "last_verified_commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2"
 }

@@ -5,6 +5,9 @@
 Release manifests contain only paths classified as release-owned by
 `.agents/core/contracts/ownership-policy.json`. Application-owned Project Adapter,
 Project Memory, project-local skills, and runtime output are never release payloads.
+This exclusion includes actual Context Memory stores, active-task ledgers, handoffs,
+archives, and generated projections. Core may ship their engine, policy, schemas, and
+templates only.
 
 ## Provenance
 
@@ -30,5 +33,7 @@ Before a manifest is built:
 3. The release-owned tree contains no project facts, host paths, secrets, unsafe
    symlinks, unclassified stable files, or ungoverned vendor payloads.
 4. Application-owned inventory is preserved during update fixtures.
+5. Context Memory fixtures prove wrong-project rejection, stale-source demotion,
+   task-scope conflict detection, handoff integrity, and no-delete compaction.
 
 Publishing, pushing, and consumer deployment are separately approved operations.
