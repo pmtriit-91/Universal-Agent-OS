@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.0.0",
-  "release_id": "aos5-v9.0.0-working-baseline",
-  "created_at": "2026-07-15T15:40:47Z",
+  "release_id": "aos5-v9.0.0-canonical",
+  "created_at": "2026-07-19T06:16:22Z",
   "hash_algorithm": "sha256",
   "provenance": {
-    "status": "working-baseline",
-    "source_locator": null,
-    "source_commit": null,
-    "created_from_repository_head": "5fbfecfab71541aa556448ebc2cdf4ceb2b0361d"
+    "status": "verified-release",
+    "source_locator": "canonical-repository:Universal-Agent-OS",
+    "source_commit": "c9c2af8b157da106ffce6b88d07dbb2289b6306e",
+    "created_from_repository_head": "c9c2af8b157da106ffce6b88d07dbb2289b6306e"
   },
   "excluded_scopes": [
     "project/**",
@@ -65,7 +65,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "0fdc6ee28773493e44573618cf07827415c5ee2f92c67aa9ef73822fdf565af0"
+      "sha256": "b7d57272a55910652c8af2f0e6ec32fb2ec086c16c4b6ce44a17ce12851a7d0e"
     },
     {
       "path": "_manifest/README.md",
@@ -95,7 +95,7 @@
     {
       "path": "_manifest/legacy/v8-architecture-report.md",
       "type": "file",
-      "sha256": "5c986689dc79957d8b4bec6077896c3b09a98c74f5a539d6475693337091fce8"
+      "sha256": "b02c47573a3f8d939f180306818e581a42565bf48f8535b92e5ddf9461b69d3f"
     },
     {
       "path": "_manifest/legacy/v8-mixed-files-sha256.json",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/test-update-planner.py",
       "type": "file",
-      "sha256": "964d41dba78dacaaeaabe9c4e146ab667dd8e0a55874cb7d68deed20a398f282"
+      "sha256": "7d85f402de8466eac508291418b6e90a961b0abc4a7bbd1c89ff5267446812b8"
     },
     {
       "path": "_tools/update-manifest.py",
@@ -245,7 +245,7 @@
     {
       "path": "core/visual-testing-guideline.md",
       "type": "file",
-      "sha256": "98bea8220f32a771bab49e051befd0e1e876057e5fcd414b3e86f5ef0bc8c821"
+      "sha256": "78c0b600a28326dd4bf17df3e29a48d1e9d90c28335c61ebb4c0f389b9181bfd"
     },
     {
       "path": "creative/cinematic-composition.md",
@@ -320,7 +320,7 @@
     {
       "path": "project-template/business-flows.md",
       "type": "file",
-      "sha256": "3e00ff8d459853322f467783b44e13e902ed007d201ef5ae405fa38e8ad6b907"
+      "sha256": "a7dfee186315b5c9f1561544a62155a1600a6cbef81c42fd7a2ee0329fe6a464"
     },
     {
       "path": "project-template/design-system.md",
