@@ -20,6 +20,25 @@
       "evidence": [
         "docs/evidence/fresh-codex-recovery-2026-07-19.md"
       ]
+    },
+    {
+      "id": "aos13-architecture-rebaseline",
+      "title": "Reconstruct legacy architecture and re-baseline the Universal Agent OS roadmap",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/evolution/**",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083",
+      "status": "active",
+      "claimed_at": "2026-07-19T17:16:46Z",
+      "updated_at": "2026-07-19T17:16:46Z",
+      "evidence": [
+        "docs/roadmap.md"
+      ]
     }
   ]
 }

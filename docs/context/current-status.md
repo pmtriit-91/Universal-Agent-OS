@@ -1,8 +1,27 @@
 # Universal Agent OS source status
 
-Updated: 2026-07-19
+Updated: 2026-07-20
 
 ## Current phase
+
+The released engineering baseline remains AOS-12.3. The active program phase is now
+**AOS-13 — Architectural Archaeology and Re-baseline**. Its purpose is to reconstruct
+the legacy Agent OS, compare it with the current canonical architecture, identify
+preserved strengths, regressions, and mission drift, and establish a reviewed target
+constitution before further runtime architecture work. At this checkpoint only the
+canonical roadmap, durable-work governance contract, AOS-13 phase charter, and active
+scope are persisted. The historical reports, NotebookLM research notebook and Studio
+artifacts, comparison scorecard, target constitution, and any AOS-14 implementation
+are not yet complete.
+
+`docs/roadmap.md` is the single roadmap authority. Questions and new ideas are mapped
+to its phase structure and do not replace the active phase unless they reveal a
+constitutional, safety, integrity, or dependency blocker.
+`docs/work-governance-contract.md` defines where plans, challenges, decisions, tasks,
+verification, and handoffs must be stored so material work does not remain trapped in
+chat or split into competing trackers.
+
+## Released baseline
 
 AOS-12.3 is implemented, locally verified, hosted-CI verified, and released through
 its two-commit checkpoint. It preserves the AOS-12 cross-project/private-beta

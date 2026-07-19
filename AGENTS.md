@@ -4,5 +4,10 @@ Read `.agents/AGENTS.md` and follow its boot contract before repository work.
 
 This repository is the canonical source workspace for Universal Agent OS. Run the
 repository-local doctor before loading Project Memory or performing source changes.
+Before changing the roadmap, opening or decomposing a phase, recording a material
+challenge or decision, delegating work, or handing off, read
+`docs/work-governance-contract.md`. Chat is intake, not durable project authority.
+Persist the minimum evidence-backed work artifact required by that contract when
+writes are authorized; never persist raw conversation or private chain-of-thought.
 Release updates must preserve `.agents/project/**`,
 `.agents/skills/project-memory/**`, and `.agents/skills/project-local/**`.

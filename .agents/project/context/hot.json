@@ -10,50 +10,42 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Current implementation phase",
-      "summary": "AOS-12.3 is released through separate content and manifest commits. Core integrity is 195/195, local evals pass 27/27, and hosted CI runs #9, #10, and #11 passed Ubuntu, macOS, and Windows; run #11 exercised the hardened Actions allowlist and full-SHA rule. The private beta is admitted after witnessed fresh Codex recovery. Private GitHub host hardening and review are complete. Optional Claude and Gemini recovery attempts were blocked by external credit and OAuth prerequisites, so non-Codex bridges remain client-dependent. Public publication remains disabled pending an owner-selected project license, any public-boundary security review, and explicit publication approval.",
+      "summary": "AOS-12.3 remains the released engineering baseline. AOS-13 Architectural Archaeology and Re-baseline is the active investigation phase. The canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter, and active task are persisted so material plans, challenges, decisions, tasks, verification, and handoffs do not remain trapped in chat or split into competing authorities. The next action is AOS13-W1: create the evidence inventory and source manifest before NotebookLM synthesis. Historical reports, NotebookLM Studio artifacts, the comparison scorecard, target constitution, portable durable-work schemas, and AOS-14 implementation remain incomplete.",
       "status": "active",
-      "authority": "git-evidence",
+      "authority": "user-confirmed",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "af096eb8d504438b9405af33ccbc14cc46ed6800a9fe1022c1509d263f1c58f2",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
+          "sha256": "d09e3fcecdf2b2c8c05a1fe338d8a98d1fc38a1a9dcc9913be2027f96aae4d02",
+          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
         },
         {
-          "path": "docs/private-beta-checklist.md",
-          "sha256": "d93cfb748a9610e9126a348293d4dc1766b88f172606618c467599c2c251558d",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
+          "path": "docs/roadmap.md",
+          "sha256": "1a8d84d4e141f5b1ed0df424a6e07b29c49fd9b027b79260b5f0a0d1c13052d0",
+          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
         },
         {
-          "path": "docs/private-beta-hardening-audit.md",
-          "sha256": "c3f33dc2a515f71071300691b4e339ceedc22fe1167b83430707e747810b8a37",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
+          "path": "docs/work-governance-contract.md",
+          "sha256": "0fc5019b0eb276d6fe9ed29adbdf13123e3a84fd0cbd0b58ced2c548499493dc",
+          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
         },
         {
-          "path": "docs/evidence/host-security-hardening-2026-07-19.md",
-          "sha256": "038fac067a1c36d7f8431e82e60f8cdbc2021d6ad1e747cdf97792ea38444050",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
-        },
-        {
-          "path": "docs/evidence/fresh-codex-recovery-2026-07-19.md",
-          "sha256": "8cd371719fedbe10c4d684662220bfdc144eaebe344d1a2446a5ff53bd86efdb",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
-        },
-        {
-          "path": ".agents/project/context/handoffs/handoff-92a32d1a7d35e2fc15eb42bc.json",
-          "sha256": "dd803555d708bc2b430cd0b930a240465244abc0fb2a8b00ffd7ccd1edb6a3e0",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
+          "path": "docs/evolution/aos-13/phase-charter.md",
+          "sha256": "681846fb459e538ae927a8441eb910d023b82c42d4bbf52ee8f61b629a1b1ed7",
+          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T12:27:31Z",
+      "updated_at": "2026-07-19T17:28:42Z",
       "supersedes": [],
       "tags": [
         "status",
-        "aos-12.3",
-        "private-beta-admitted",
-        "host-hardened",
-        "publication-blocked"
+        "aos-12.3-baseline",
+        "aos-13-active",
+        "architecture-rebaseline",
+        "roadmap-authority",
+        "durable-work-governance",
+        "phase-charter"
       ]
     },
     {
@@ -70,11 +62,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
+          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T12:27:37Z",
+      "updated_at": "2026-07-19T17:18:11Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -95,11 +87,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "e2df7e530b6e34c763464f3a31cf0e7eb3a80530"
+          "git_commit": "354aa1ea61ed18ca65933629d9ecfd20c8751083"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T12:27:37Z",
+      "updated_at": "2026-07-19T17:18:11Z",
       "supersedes": [],
       "tags": [
         "ownership",
