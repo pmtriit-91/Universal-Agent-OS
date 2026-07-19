@@ -23,6 +23,10 @@ and routing tools.
 - `agent_os/run_preflight`
 - `agent_os/validate_routing`
 - `agent_os/resolve_routing`
+- `agent_os/list_capabilities`
+- `agent_os/show_capability`
+- `agent_os/simulate_routing`
+- `agent_os/validate_capability_catalog`
 
 Each tool returns structured JSON with `ok` and task-specific details. `doctor` may
 truthfully return `ok: false, state: UNBOUND` when no Project Adapter exists. This is
@@ -30,3 +34,7 @@ an expected safe state, not an MCP transport error.
 
 Lifecycle writes such as manifest creation remain CLI-only and require explicit
 `--confirm`. Project command execution is intentionally outside this MCP surface.
+
+Capability responses are projections of the descriptor, policy, decision, routing,
+and vendor authorities. They may explain or simulate a selection but cannot activate,
+install, integrate, edit, or fetch a capability.

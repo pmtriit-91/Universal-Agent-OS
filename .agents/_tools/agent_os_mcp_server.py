@@ -120,6 +120,38 @@ def tool_resolve_routing(arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script(command)
 
 
+def tool_list_capabilities(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_resolver.py", "list"])
+
+
+def tool_show_capability(arguments: dict[str, Any]) -> dict[str, Any]:
+    capability = arguments.get("capability")
+    if not isinstance(capability, str) or not capability:
+        return error("INVALID_ARGUMENT", "capability is required")
+    return run_script([".agents/_tools/agent_os_resolver.py", "show", "--capability", capability])
+
+
+def tool_simulate_routing(arguments: dict[str, Any]) -> dict[str, Any]:
+    prompt = arguments.get("prompt")
+    if not isinstance(prompt, str) or not prompt:
+        return error("INVALID_ARGUMENT", "prompt is required")
+    command = [
+        ".agents/_tools/agent_os_resolver.py",
+        "simulate",
+        "--prompt",
+        prompt,
+        "--files",
+        *normalize_paths(arguments.get("target_files", [])),
+    ]
+    if arguments.get("errors"):
+        command.extend(["--errors", str(arguments["errors"])])
+    return run_script(command)
+
+
+def tool_validate_capability_catalog(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_resolver.py", "validate-catalog"])
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/doctor": tool_doctor,
     "agent_os/verify_core": tool_verify_core,
@@ -129,6 +161,10 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/run_preflight": tool_preflight,
     "agent_os/validate_routing": tool_validate_routing,
     "agent_os/resolve_routing": tool_resolve_routing,
+    "agent_os/list_capabilities": tool_list_capabilities,
+    "agent_os/show_capability": tool_show_capability,
+    "agent_os/simulate_routing": tool_simulate_routing,
+    "agent_os/validate_capability_catalog": tool_validate_capability_catalog,
 }
 
 TOOLS = [
@@ -179,7 +215,7 @@ TOOLS = [
         },
     },
     {
-        "name": "agent_os/resolve_routing",
+      "name": "agent_os/resolve_routing",
         "description": "Resolve one internal workflow and one primary capability for a task.",
         "inputSchema": {
             "type": "object",
@@ -189,7 +225,39 @@ TOOLS = [
                 "errors": {"type": "string"},
             },
             "required": ["prompt"],
+      },
+    },
+    {
+        "name": "agent_os/list_capabilities",
+        "description": "List active and inactive capability cards with purpose, provenance, risk, permissions, and eval status.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/show_capability",
+        "description": "Explain one capability and its route without activating it.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"capability": {"type": "string"}},
+            "required": ["capability"],
         },
+    },
+    {
+        "name": "agent_os/simulate_routing",
+        "description": "Simulate explainable workflow and capability selection and report alternatives and capability gaps.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string"},
+                "target_files": {"type": "array", "items": {"type": "string"}},
+                "errors": {"type": "string"},
+            },
+            "required": ["prompt"],
+        },
+    },
+    {
+        "name": "agent_os/validate_capability_catalog",
+        "description": "Validate descriptor coverage, decisions, dependencies, lifecycle states, and vendor provenance.",
+        "inputSchema": {"type": "object", "properties": {}},
     },
 ]
 

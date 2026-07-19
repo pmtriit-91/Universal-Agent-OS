@@ -4,9 +4,14 @@ Updated: 2026-07-19
 
 ## Current phase
 
-AOS-6 is active. The V9 canonical release and read-only update planner are verified.
-The source workspace binding, transactional updater, fixtures, and CI are the current
-implementation scope.
+AOS-7 local implementation is verified. The canonical workspace derives `BOUND`;
+transactional update/rollback and reproducible packaging pass disposable fixtures.
+Every active route has a machine-readable capability descriptor and decision
+coverage, and Router V2 exposes explainable CLI/read-only MCP projections.
+
+The designated private GitHub remote has not yet been created from this workspace,
+so that external AOS-6 release-hosting gate remains open. No remote provenance is
+claimed by local commits.
 
 ## Boundaries
 
@@ -17,5 +22,7 @@ implementation scope.
 
 ## Next gate
 
-The source workspace must derive `BOUND`, then update apply and rollback must preserve
-all protected application-owned bytes in disposable fixtures.
+AOS-8 must separate research candidates from the active portfolio, enforce pinned
+provenance/license/security gates, perform shadow evaluation, and preserve immutable
+decision history. GitHub and NotebookLM remain optional connectors and may fail
+without affecting boot or active routing.

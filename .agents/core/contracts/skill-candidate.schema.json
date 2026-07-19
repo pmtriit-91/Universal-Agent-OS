@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/schemas/skill-candidate.schema.json",
+  "title": "Universal Agent OS Skill Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "state", "source", "discovered_at", "evidence", "gate_results", "recommendation"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "state": { "enum": ["discovered", "pinned", "blocked", "evaluating", "recommended", "approval-pending", "integrating", "active", "research-only", "rejected", "quarantined", "failed", "deprecated"] },
+    "source": { "type": "object" },
+    "discovered_at": { "type": "string", "format": "date-time" },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "gate_results": { "type": "array", "items": { "type": "object" } },
+    "recommendation": { "enum": ["pending", "vendor-pin", "adapt-local-skill", "adapt-local-principles", "project-local", "research-only", "reject"] }
+  }
+}

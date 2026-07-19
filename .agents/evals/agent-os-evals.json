@@ -79,6 +79,12 @@
       "expected_ok": true
     },
     {
+      "id": "capability-router-v2",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-router-v2.py"],
+      "expected_ok": true
+    },
+    {
       "id": "update-planner-preservation",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-update-planner.py"],
@@ -107,7 +113,11 @@
         "agent_os/validate_skills",
         "agent_os/run_preflight",
         "agent_os/validate_routing",
-        "agent_os/resolve_routing"
+        "agent_os/resolve_routing",
+        "agent_os/list_capabilities",
+        "agent_os/show_capability",
+        "agent_os/simulate_routing",
+        "agent_os/validate_capability_catalog"
       ]
     }
   ]

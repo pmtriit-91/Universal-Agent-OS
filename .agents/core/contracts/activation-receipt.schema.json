@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/schemas/activation-receipt.schema.json",
+  "title": "Universal Agent OS Capability Activation Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "capability_id", "task_hash", "selected_at", "confidence", "evidence", "outcome"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "capability_id": { "type": "string" },
+    "task_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "selected_at": { "type": "string", "format": "date-time" },
+    "confidence": { "enum": ["low", "medium", "high"] },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "outcome": { "enum": ["selected", "declined", "completed", "failed"] }
+  }
+}

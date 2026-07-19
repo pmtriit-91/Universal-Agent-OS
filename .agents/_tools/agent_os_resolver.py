@@ -15,6 +15,13 @@ import json
 import sys
 from pathlib import Path
 
+from agent_os_capabilities import (
+    capability_card,
+    capability_cards,
+    route_capability,
+    validate_catalog,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW_REGISTRY = ROOT / "routing" / "workflow-registry.json"
 CAPABILITY_REGISTRY = ROOT / "routing" / "capability-registry.json"
@@ -96,48 +103,6 @@ def resolve_workflow(text: str, registry: dict) -> dict:
     return select_best(candidates, fallback)
 
 
-def resolve_capability(text: str, registry: dict) -> dict:
-    candidates = []
-    for cap_id, cap in (registry.get("capabilities") or {}).items():
-        score, matched = score_triggers(text, cap.get("triggers", []))
-        candidates.append({
-            "id": cap_id,
-            "type": "capability",
-            "path": "",
-            "load": cap.get("load", []),
-            "mode": cap.get("mode", "STANDARD"),
-            "score": score,
-            "matched_triggers": matched,
-        })
-
-    for skill_id, skill in (registry.get("vendor_skills") or {}).items():
-        if skill.get("role") == "disabled":
-            continue
-        score, matched = score_triggers(text, skill.get("high_triggers", []))
-        candidates.append({
-            "id": skill_id,
-            "type": "vendor_skill",
-            "path": skill.get("path", ""),
-            "group": skill.get("group", ""),
-            "role": skill.get("role", ""),
-            "mode": "STANDARD",
-            "score": score,
-            "matched_triggers": matched,
-        })
-
-    fallback = {
-        "id": "standard_feature",
-        "type": "capability",
-        "path": "",
-        "load": (registry.get("capabilities") or {}).get("standard_feature", {}).get("load", []),
-        "mode": "STANDARD",
-        "score": 35,
-        "matched_triggers": [],
-        "fallback": True,
-    }
-    return select_best(candidates, fallback)
-
-
 def dominant_mode(workflow: dict, capability: dict) -> str:
     workflow_mode = workflow.get("mode", "STANDARD")
     capability_mode = capability.get("mode", "STANDARD")
@@ -150,7 +115,8 @@ def resolve(args) -> dict:
     text = normalize_text([args.prompt, " ".join(args.files or []), args.errors or ""])
 
     workflow = resolve_workflow(text, workflow_registry)
-    capability = resolve_capability(text, capability_registry)
+    capability_routing = route_capability(text, capability_registry)
+    capability = capability_routing["selected"]
 
     warnings = []
     if workflow.get("fallback"):
@@ -165,6 +131,9 @@ def resolve(args) -> dict:
         "mode": dominant_mode(workflow, capability),
         "workflow": workflow,
         "capability": capability,
+        "alternatives": capability_routing["alternatives"],
+        "excluded_capabilities": capability_routing["excluded"],
+        "capability_gap": capability_routing["capability_gap"],
         "warnings": warnings,
     }
 
@@ -178,10 +147,34 @@ def main() -> None:
     r.add_argument("--files", nargs="*", default=[])
     r.add_argument("--errors", default="")
 
+    sub.add_parser("list")
+
+    show = sub.add_parser("show")
+    show.add_argument("--capability", required=True)
+
+    explain = sub.add_parser("explain")
+    explain.add_argument("--capability", required=True)
+
+    simulate = sub.add_parser("simulate")
+    simulate.add_argument("--prompt", required=True)
+    simulate.add_argument("--files", nargs="*", default=[])
+    simulate.add_argument("--errors", default="")
+
+    sub.add_parser("validate-catalog")
+
     args = parser.parse_args()
     try:
-        if args.cmd == "resolve":
+        if args.cmd in {"resolve", "simulate"}:
             result = resolve(args)
+        elif args.cmd == "list":
+            result = {"ok": True, "version": load_json(CAPABILITY_REGISTRY, {}).get("version"), "capabilities": capability_cards()}
+        elif args.cmd in {"show", "explain"}:
+            card = capability_card(args.capability)
+            result = {"ok": card is not None, "capability": card}
+            if card is None:
+                result["error"] = {"code": "CAPABILITY_NOT_FOUND", "message": args.capability}
+        elif args.cmd == "validate-catalog":
+            result = validate_catalog()
         else:
             result = {"ok": False, "error": {"code": "INVALID_ARGUMENT", "message": "Unknown command.", "details": {}}}
     except Exception as exc:

@@ -1,5 +1,18 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-7 — Capability contract and Router V2
+
+- Added descriptors for every active local and vendored capability, including
+  purpose, counter-examples, lifecycle, integration mode, provenance, permissions,
+  risk, token profile, eval state, compatibility, and decision reference.
+- Separated routing, vendor-byte provenance, policy, and append-only integration
+  rationale instead of treating one registry as every kind of authority.
+- Added hybrid deterministic/semantic ranking with confidence, evidence,
+  alternatives, lifecycle exclusion, and a safe capability-gap fallback.
+- Added CLI and read-only MCP list, show, explain/simulate, and catalog validation.
+- Added regression coverage proving complete descriptor/decision coverage, positive
+  routing, low-confidence fallback, and operational skill-card data.
+
 ## V9.1.0 AOS-6 — Canonical source workspace and transactional update
 
 - Bound the independent source repository without placing maintainer context in the

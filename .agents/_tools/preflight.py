@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from agent_os_capabilities import validate_catalog
+
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 VERSION = "9.1.0"
@@ -118,6 +120,9 @@ def validate_paths() -> dict[str, Any]:
     for relative in required_files:
         if not (ROOT / relative).is_file():
             errors.append({"code": "LIFECYCLE_FILE_MISSING", "path": relative})
+    catalog = validate_catalog()
+    if not catalog.get("ok"):
+        errors.append({"code": "CAPABILITY_CATALOG_INVALID", "details": catalog.get("errors", [])})
     return {"ok": not errors, "version": VERSION, "errors": errors}
 
 

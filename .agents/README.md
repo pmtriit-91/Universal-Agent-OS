@@ -33,7 +33,11 @@ State is derived from evidence and is never declared by a static Markdown status
 ## Active authorities
 
 - `routing/workflow-registry.json`: workflow selection.
-- `routing/capability-registry.json`: capability and skill selection.
+- `routing/capability-registry.json`: compact trigger/load map.
+- `routing/capability-descriptors.json`: active capability purpose, lifecycle,
+  permissions, risk, provenance, eval, and routing examples.
+- `routing/capability-policy.json`: hard routing and activation policy.
+- `routing/capability-decisions.json`: append-only integration rationale.
 - `vendor/vendor-lock.json`: vendor provenance and exact file hashes.
 - `_manifest/base-release-manifest.json`: release-owned file integrity.
 - `project/project-binding.json`: application identity, workspaces, evidenced
@@ -52,8 +56,29 @@ python3 .agents/_tools/agent_os_lifecycle.py verify-vendors
 python3 .agents/_tools/agent_os_lifecycle.py validate-skills
 python3 .agents/_tools/preflight.py --validate-paths
 python3 .agents/_tools/validate-routing-sync.py
+python3 .agents/_tools/agent_os_resolver.py validate-catalog
 python3 .agents/_tools/run-agent-os-evals.py
 ```
+
+## Explainable capability routing
+
+The V2 resolver first excludes inactive capabilities, then combines deterministic
+trigger evidence with small semantic descriptor metadata. It chooses one primary
+capability and returns confidence, evidence, alternatives, permissions, and explicit
+exclusions. Low-confidence work falls back to `standard_feature` and emits a
+capability-gap event for later research; it never downloads a skill while resolving
+the current task.
+
+```bash
+python3 .agents/_tools/agent_os_resolver.py list
+python3 .agents/_tools/agent_os_resolver.py show --capability notebooklm_research
+python3 .agents/_tools/agent_os_resolver.py explain --capability notebooklm_research
+python3 .agents/_tools/agent_os_resolver.py simulate --prompt "compare research sources"
+```
+
+These views are generated from JSON authority rather than a second hand-maintained
+skill catalog. The local read-only MCP exposes equivalent list, show, simulate, and
+catalog-validation operations.
 
 After an explicitly approved binding edit, regenerate its fingerprint and verify
 the adapter before treating Project Memory as authority:

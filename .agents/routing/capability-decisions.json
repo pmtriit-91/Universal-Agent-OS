@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "receipts": [
+    {
+      "id": "v9-native-core",
+      "capability_ids": ["fast_ui_fix", "standard_feature", "architecture_refactor", "agent_os_maintenance", "security_review", "quality_gates"],
+      "decided_at": "2026-07-15T00:00:00Z",
+      "decision": "native",
+      "evidence": ["core/runtime-kernel.md", "routing/capability-registry.json", "evals/agent-os-evals.json"],
+      "rationale": "Keep a small local set of coordination, safety, and verification capabilities that define Agent OS behavior and cannot be delegated to vendors.",
+      "constraints": ["Project facts remain application-owned.", "Capabilities never grant mutation authority."],
+      "supersedes": null
+    },
+    {
+      "id": "aos3-notebooklm-adaptation",
+      "capability_ids": ["notebooklm_research"],
+      "decided_at": "2026-07-15T00:00:00Z",
+      "decision": "adapt-local-skill",
+      "evidence": ["vendor/vendor-lock.json", "skills/notebooklm-research/SKILL.md"],
+      "rationale": "Adapt only the concise MCP and Studio workflow because the upstream skill is oversized and NotebookLM must remain optional rather than a boot dependency.",
+      "constraints": ["External state changes require matching user intent.", "Live tool schemas override remembered examples."],
+      "supersedes": null
+    },
+    {
+      "id": "v9-addy-curated",
+      "capability_ids": ["api-and-interface-design", "code-review-and-quality", "code-simplification", "debugging-and-error-recovery", "documentation-and-adrs", "security-and-hardening", "source-driven-development", "test-driven-development"],
+      "decided_at": "2026-07-15T00:00:00Z",
+      "decision": "vendor-pin",
+      "evidence": ["vendor/vendor-lock.json", "vendor/addy-agent-skills/LICENSE"],
+      "rationale": "Vendor only eight non-overlapping MIT instruction files that add practical engineering workflows while keeping upstream hooks, agents, commands, scripts, installers, and meta-routing excluded.",
+      "constraints": ["Vendored bytes remain unchanged.", "Only the exact pinned allowlist may load.", "Vendor skills remain task-scoped references."],
+      "supersedes": null
+    }
+  ]
+}

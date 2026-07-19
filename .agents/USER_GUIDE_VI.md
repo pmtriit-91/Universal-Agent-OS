@@ -31,6 +31,22 @@ Skill lõi có thể tự khám phá:
 `project-memory` là skill do từng ứng dụng sở hữu và chỉ có authority khi adapter ở
 trạng thái `BOUND`.
 
+Người dùng không cần nhớ tên hoặc vị trí skill. Router V2 đọc descriptor nhỏ gọn để
+lọc theo lifecycle/permission, chọn đúng một capability chính và giải thích bằng
+confidence, evidence, alternatives và lý do loại trừ. Có thể xem cùng nguồn dữ liệu
+mà Control Center sẽ sử dụng sau này:
+
+```bash
+python3 .agents/_tools/agent_os_resolver.py list
+python3 .agents/_tools/agent_os_resolver.py show --capability agent_os_maintenance
+python3 .agents/_tools/agent_os_resolver.py simulate --prompt "audit Agent OS integrity"
+```
+
+Nếu không capability nào đạt ngưỡng, router dùng `standard_feature` cho nhiệm vụ hiện
+tại và phát một capability-gap chỉ đọc để nghiên cứu sau. Router không tự tải skill.
+Capability bị `disabled`, `quarantined`, `deprecated` hoặc `manual-only` không được
+tự động chọn.
+
 Sau khi người dùng phê duyệt sửa binding, tạo lại fingerprint rồi kiểm tra adapter:
 
 ```bash
