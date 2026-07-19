@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos12.1-v9.1.0-canonical",
-  "created_at": "2026-07-19T09:19:14Z",
+  "release_id": "aos12.2-v9.1.0-canonical",
+  "created_at": "2026-07-19T09:25:05Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "34ae57580beb8a1c48f2a6733932b6f49c5fa106",
-    "created_from_repository_head": "34ae57580beb8a1c48f2a6733932b6f49c5fa106"
+    "source_commit": "c7fde6647e8adfd16f79cc04a27b4fb367440eda",
+    "created_from_repository_head": "c7fde6647e8adfd16f79cc04a27b4fb367440eda"
   },
   "excluded_scopes": [
     "project/**",
@@ -525,7 +525,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "2e8152ea927564e103d884b61ea2cb28b0ae7429d26bc289a0473c9b2ad32ae8"
+      "sha256": "2332885e96f3b3a31f84576448e0adb3c856f4109663c784aed6cd88718f0ce8"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
