@@ -15,8 +15,8 @@ control, project isolation, provenance, or rollback.
   update planning.
 - AOS-6 local engineering bound this independent source workspace and added
   reproducible packaging, transactional update/rollback, protected-scope
-  preservation, fixtures, and CI. Creating the designated private GitHub remote
-  remains an external repository-hosting action.
+  preservation, fixtures, and CI. The designated GitHub remote now exists and
+  `main` tracks `origin/main`; private visibility remains a host-side setting.
 - AOS-7 added machine-readable capability contracts and explainable Router V2
   projections for CLI and read-only MCP.
 - AOS-8 added a zero-execution candidate lab, optional connector boundaries, hard
@@ -24,15 +24,18 @@ control, project isolation, provenance, or rollback.
   research decision receipts.
 - AOS-9 added a localhost-only Control Center, shared CLI/MCP/UI read domain, and
   two-phase settings approval with stale-plan protection and automatic rollback.
+- AOS-10 local engineering added one-approval capability integration, update
+  comparison, project overrides, usage review, state transitions, compensating
+  rollback, crash recovery, and an internally consistent working-baseline manifest.
+  Upstream code remains static data throughout research and integration. Its
+  verified manifest points to the separate AOS-10 content commit.
 
 ## Active sequence
 
-1. **AOS-10 — Autonomous Capability Lifecycle**
-   Automate approved integration, updates, deprecation, and rollback.
-2. **AOS-11 — Universal Context Memory**
+1. **AOS-11 — Universal Context Memory**
    Add hot/warm/cold context, freshness, contamination defense, and multi-agent
    handoff while keeping actual memory project-owned.
-3. **AOS-12 — Cross-project and Cross-client Release**
+2. **AOS-12 — Cross-project and Cross-client Release**
    Validate migrations, clients, platforms, packaging, and private-beta releases.
 
 ## Fixed defaults
@@ -42,3 +45,5 @@ control, project isolation, provenance, or rollback.
 - Agent research and evaluation are automatic; release activation requires approval.
 - GitHub and NotebookLM are optional research connectors, never boot authorities.
 - No automatic install, commit, push, publish, or execution of upstream scripts.
+- `project-local` candidates remain consumer-owned and are never activated into the
+  canonical distributable portfolio.

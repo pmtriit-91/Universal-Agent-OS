@@ -16,6 +16,11 @@ A verified release uses two Git commits:
 The manifest commit avoids self-referential hashing because the manifest itself is
 excluded from its entry inventory.
 
+An approved capability transaction writes an internally consistent
+`working-baseline` manifest with a null `source_commit`. This keeps Core verifiable
+after the atomic multi-file apply but is not release provenance. It must be replaced
+by the verified manifest in step 2 above before a release is claimed.
+
 ## Required gates
 
 Before a manifest is built:

@@ -24,6 +24,7 @@ python3 .agents/_tools/run-agent-os-evals.py
 
 See [the roadmap](docs/roadmap.md) and [release policy](docs/release-policy.md).
 
-The local source history is canonical for current engineering evidence. A private
-GitHub remote is planned but must not be inferred until the host repository exists
-and its remote provenance has been verified.
+The local source history remains canonical engineering evidence. `main` tracks the
+designated `origin` at `https://github.com/pmtriit-91/Universal-Agent-OS.git`.
+Repository visibility is a host-side setting and must be checked in GitHub settings;
+the configured remote alone does not prove that the repository is private.

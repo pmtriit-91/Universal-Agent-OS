@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos9-v9.1.0-canonical",
-  "created_at": "2026-07-19T07:27:44Z",
+  "release_id": "aos10-v9.1.0-canonical",
+  "created_at": "2026-07-19T08:11:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
-    "source_locator": "canonical-repository:Universal-Agent-OS",
-    "source_commit": "37bc90477d694d4ac7fe4c1ab52c523d6a3af704",
-    "created_from_repository_head": "37bc90477d694d4ac7fe4c1ab52c523d6a3af704"
+    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
+    "source_commit": "9b5559829f50d5b1eb9c298d14fc6f068d1f6fea",
+    "created_from_repository_head": "9b5559829f50d5b1eb9c298d14fc6f068d1f6fea"
   },
   "excluded_scopes": [
     "project/**",
@@ -25,7 +25,7 @@
     {
       "path": ".agentignore",
       "type": "file",
-      "sha256": "ff69fe5a3654298161b59c75249277dfd91b93a7adab583a4150c12018b5d718"
+      "sha256": "a6ae1a6671e78e168e1805e8b25a4c76094decbba01f92964e639b2c768930ca"
     },
     {
       "path": "AGENTS.md",
@@ -40,12 +40,12 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "1909c0cd0c48e2f903b4bb4c0b2be908968a2b4c9027daa129f991c85c5cfb22"
+      "sha256": "ae697c3b0737b8e2f195eed712c0cdec3ab5edc509ca3c46678c6ac3f4210769"
     },
     {
       "path": "USER_GUIDE_VI.md",
       "type": "file",
-      "sha256": "853573f4326c6486e4feed8dbf2f0b8cee51ff0e2095380725548db0481f7fda"
+      "sha256": "5d1497cc12720932a853ed12489690e45c4c5562ff79d7b5790b47b4de882686"
     },
     {
       "path": "_ide/README.md",
@@ -65,7 +65,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "23f71c2a56f7c2f19c353363c7738ed88b0f8c15f86dddcb625753f2255bd3bb"
+      "sha256": "41c92e624ac29afb8bab3340c7260183522db87472e8284c5892715dd014dbb3"
     },
     {
       "path": "_manifest/README.md",
@@ -110,22 +110,27 @@
     {
       "path": "_tools/agent_os_capabilities.py",
       "type": "file",
-      "sha256": "1bc50a96e30b1f43e0225ad96b4452f6bd337eb99256d7229512e4acda0c109d"
+      "sha256": "71a2817027b30d082a121f43a6e655f7e005c13820434d1f286684e121686677"
+    },
+    {
+      "path": "_tools/agent_os_capability_lifecycle.py",
+      "type": "file",
+      "sha256": "cdfdec97cd04ff0a03781806746ebf159e98365a33cf1ac6e98dcc928a027dc6"
     },
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "a8f0d49702e2a8964121d2eb5d74944d2769399d2d6d10edfabc4aae5d3a1ff2"
+      "sha256": "d8514cfa5a72878853f7030b280a842f3b776b799495caf2b1a8aab120f8667f"
     },
     {
       "path": "_tools/agent_os_control_center.py",
       "type": "file",
-      "sha256": "e355431e5de60b2503c43d49c0277d9629f8a14df788b266c955f779de26f25e"
+      "sha256": "6a6df161dfe2ea111bf77ce1b872594530e811005b61271ce60e22d07aa4a40c"
     },
     {
       "path": "_tools/agent_os_domain.py",
       "type": "file",
-      "sha256": "d2402f9d3200f1ebbde599efe0f11aea5954794551734e4c2c0303bc201dc10d"
+      "sha256": "d684b6f230ca55d2a1d68ec0e99447f8c7e74cea1af2c1f5b3d0c63a8f9cd0f0"
     },
     {
       "path": "_tools/agent_os_lifecycle.py",
@@ -135,12 +140,12 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "b37abe543f6906b299ffe0201ef7ec76a01f4e6258fd0b949297c292206c9cf6"
+      "sha256": "e3da45418f57ce73ca8dded05fdb621d80c37e44d31d68b64ec5559aa0bf05a5"
     },
     {
       "path": "_tools/agent_os_research.py",
       "type": "file",
-      "sha256": "12a0fb04e10540d9e8bfa13d1f1f69b486cf8ae1b3b6ab74fa2f57ca318c94f1"
+      "sha256": "50d617a8433ab97b29410115626532caa0ecbb07ad880e703de3e1b7b1ebd6ad"
     },
     {
       "path": "_tools/agent_os_resolver.py",
@@ -150,7 +155,7 @@
     {
       "path": "_tools/agent_os_transactions.py",
       "type": "file",
-      "sha256": "27676327d8dff9304076e7126e13897bf24516e4b20a0ecb0adafd3dbc8ddb2f"
+      "sha256": "049d44cb17878fcfa5fa438677c65f0e6fbf9243d0df9fe27eb2a871d870c854"
     },
     {
       "path": "_tools/package-release.py",
@@ -168,9 +173,14 @@
       "sha256": "9ac62a1a7643fc41f224c20b5684e0d091a3b54749e6ea6cb60156c6e49b3a2e"
     },
     {
+      "path": "_tools/test-capability-lifecycle.py",
+      "type": "file",
+      "sha256": "9b26907def1e3bb53e3dbdb6745c3fb488da09b414637d64f235de529303019a"
+    },
+    {
       "path": "_tools/test-control-center-security.py",
       "type": "file",
-      "sha256": "67276cc913ce36829abe67cffd754592f5fee4f5c5698d24f7258b95ba684243"
+      "sha256": "d0e8995a4f67687088ada5d9d9bc8c83b896128e469a2fb9aece054a85ff16cb"
     },
     {
       "path": "_tools/test-control-center-transactions.py",
@@ -185,7 +195,7 @@
     {
       "path": "_tools/test-router-v2.py",
       "type": "file",
-      "sha256": "fc91d1f913d6a34ae97a2b665794114d96dfc199d838753124aeebb7fe419223"
+      "sha256": "07e331d07d5296d25aed946d51e7c4763438b24f3281012a94b658c8aeaf578b"
     },
     {
       "path": "_tools/test-skill-research-lab.py",
@@ -225,17 +235,17 @@
     {
       "path": "control-center/README.md",
       "type": "file",
-      "sha256": "7a663c901f76d2f709cea4111f5b6ab728765be353979eb779a2c0ad6a61b596"
+      "sha256": "c9d935613fbb7463aa53357bb8a26a2ef8cf22ae7b1cf589c4d706332ae9e040"
     },
     {
       "path": "control-center/app.js",
       "type": "file",
-      "sha256": "fce4b3e273030f03f7da4f02ed699efa6885190e57f6626ba5a17dc7cd89f45f"
+      "sha256": "b4bd4eedaf8cda3a0cd621a6fad91ec9b79dfdc6887c30ee35c6e2c29205f55e"
     },
     {
       "path": "control-center/index.html",
       "type": "file",
-      "sha256": "f9cb51c8879b197c4280fc731848005d759ee8e0ecae5ac02a9862a9fecb4cf5"
+      "sha256": "683a9fe7adf01882691cc69b010e27e6446d06455d764582c2aaa460dffae019"
     },
     {
       "path": "control-center/styles.css",
@@ -265,7 +275,7 @@
     {
       "path": "core/contracts/activation-receipt.schema.json",
       "type": "file",
-      "sha256": "fe41a0de2c64cbf49b138a9ee30f0cbb6a50cc551b0ce982c7925d399e75eef9"
+      "sha256": "e57c59eab7637ac62076460aee76f46d2e476cc20f3f7d24848f510bc39afa0f"
     },
     {
       "path": "core/contracts/adapter-fingerprint.schema.json",
@@ -283,9 +293,29 @@
       "sha256": "0733876313d8c43c95c071f0792b6001197648b12b7c3a37d29b0b98b70d55b7"
     },
     {
+      "path": "core/contracts/capability-integration-plan.schema.json",
+      "type": "file",
+      "sha256": "1dad47acbeff978a73617e0fa37d690f2626771cbe150bb1d7d32b9d54112baf"
+    },
+    {
+      "path": "core/contracts/capability-lifecycle-receipt.schema.json",
+      "type": "file",
+      "sha256": "f1cd23246f1338a2cccb4975457eb6439286aeb15e42c33fc801550b8e6f5379"
+    },
+    {
       "path": "core/contracts/capability-policy.schema.json",
       "type": "file",
       "sha256": "2d8eb6082eb601189d4502e102e687fb9992ea399978d0343b579007dbf1ad7d"
+    },
+    {
+      "path": "core/contracts/capability-routing-corpus.schema.json",
+      "type": "file",
+      "sha256": "2dcb14f0722ef2fe341fc4c5709ac30874106268dcbf1c8f47c435deff032eb7"
+    },
+    {
+      "path": "core/contracts/capability-usage-review.schema.json",
+      "type": "file",
+      "sha256": "26ad1991baa3c6576d2ff22e0537ec4c0f956fa93e505572158c2dd6cf12c875"
     },
     {
       "path": "core/contracts/ownership-policy.json",
@@ -305,12 +335,12 @@
     {
       "path": "core/contracts/settings.schema.json",
       "type": "file",
-      "sha256": "36e72a8c0943bc2fdd58eb8635f0342dc0e27b3d9e908edd67521a482011d2b1"
+      "sha256": "51f574309e344ed6ba8c31da61e2ba89e636dd003396d6f039c1053e9904f775"
     },
     {
       "path": "core/contracts/skill-candidate.schema.json",
       "type": "file",
-      "sha256": "96c7904e901538d5b37ba5be13f5623a11fb47dac2c0c3eac6b6df68d7ad4072"
+      "sha256": "8162bc82ca33688b94d07a1dfcdc63192f2779e217eaaab8f27c8c45c529be11"
     },
     {
       "path": "core/contracts/skill-decision-receipt.schema.json",
@@ -410,7 +440,12 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "17e4269aca4bafc6e7ab184d065ac793569ec32725132914220c9ea5b2a1fc73"
+      "sha256": "f4bbc059675b6cf6e3466773bc76133255b30b5c742c0b24e356551295aef7a2"
+    },
+    {
+      "path": "evals/capability-lifecycle-routing.json",
+      "type": "file",
+      "sha256": "504c998fb4553a3fa205262032547d00acfe7029c056bdc59583693462f755da"
     },
     {
       "path": "evals/research-adversarial-corpus.json",
@@ -490,7 +525,7 @@
     {
       "path": "research/README.md",
       "type": "file",
-      "sha256": "7c62d14f22d56a9b958b90fcb932b11c461c1606196d2367388147352040c294"
+      "sha256": "ab8ef1f713b5e5bd06dd01169280e263aa982e5eac5242ffcd934083e52747dd"
     },
     {
       "path": "research/candidate-registry.json",
@@ -568,6 +603,11 @@
       "sha256": "1602f4a0ad49dca65bea766d1f946ceaa44eb69a1e9e45b307380804750778c8"
     },
     {
+      "path": "routing/capability-lifecycle.json",
+      "type": "file",
+      "sha256": "7acba6a51c2713191a73658ad0c538f32d8058531ac7fcab7bb5f2181498db26"
+    },
+    {
       "path": "routing/capability-policy.json",
       "type": "file",
       "sha256": "d6ea370d6d4fcb1698932b405fa05482819d47437d85cff38ad407cc2cdf2d6d"
@@ -635,7 +675,7 @@
     {
       "path": "settings/defaults.json",
       "type": "file",
-      "sha256": "d49e42afea8a68a83396d50033e094f626d6111270cd67919000b492b51153f9"
+      "sha256": "28f73b84cf4f124f57c87191fa502988062dff182452a7292bbe5e6e96059b5b"
     },
     {
       "path": "skills/agent-os-maintenance/SKILL.md",
