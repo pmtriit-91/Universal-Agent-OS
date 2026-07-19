@@ -10,28 +10,38 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Current implementation phase",
-      "summary": "AOS-12.2 is released through its two-commit checkpoint; local evals are 26/26, hosted CI run #6 passed Ubuntu, macOS, and Windows, and the GitHub repository was observed as Private. Private-beta admission now awaits only a witnessed fresh Codex consumer recovery; public publication remains a separate decision.",
+      "summary": "AOS-12.2 is released and the private beta is admitted after a witnessed fresh Codex sol-light recovery independently returned PASS without mutation. Local evals remain 26/26, hosted CI passed Ubuntu, macOS, and Windows, and the repository remains private. Non-Codex bridges are client-dependent until separately witnessed; public publication remains disabled pending a separate security and license review.",
       "status": "active",
       "authority": "git-evidence",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "2482d6fef4e216da3d00c93345a4320ac21672567b96fadbaa96f50f172e1ace",
-          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
+          "sha256": "c53975fedc7c62de1dc540a40f60072112e5314832c358c55179c30fa98acd8a",
+          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
         },
         {
           "path": "docs/private-beta-checklist.md",
-          "sha256": "a60405de057a7fe31c8d7aee0420d22df63102dd7d993a921701e69487d342be",
-          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
+          "sha256": "f67e578ec6b4ab0ca9c862322d7fb9513aa1f9342762f7e17c94a37d4f950ad5",
+          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+        },
+        {
+          "path": "docs/evidence/fresh-codex-recovery-2026-07-19.md",
+          "sha256": "8cd371719fedbe10c4d684662220bfdc144eaebe344d1a2446a5ff53bd86efdb",
+          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-92a32d1a7d35e2fc15eb42bc.json",
+          "sha256": "dd803555d708bc2b430cd0b930a240465244abc0fb2a8b00ffd7ccd1edb6a3e0",
+          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:29:42Z",
+      "updated_at": "2026-07-19T09:42:29Z",
       "supersedes": [],
       "tags": [
         "status",
         "aos-12.2",
-        "private-beta"
+        "private-beta-admitted"
       ]
     },
     {
@@ -48,11 +58,11 @@
         {
           "path": "README.md",
           "sha256": "5e0b776b4c63ddf273737cc9e4792c835eba7b3a3513b29f0fff7d8d3b65543a",
-          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
+          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:30:07Z",
+      "updated_at": "2026-07-19T09:42:39Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -73,11 +83,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "1b6082e50e784ca3de29c2041b7e883bc81b9b28f820c2aead3448c1b2487859",
-          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
+          "git_commit": "fd0c7e18b691acb96eb95deadafe579dc9a47bd8"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:30:07Z",
+      "updated_at": "2026-07-19T09:42:39Z",
       "supersedes": [],
       "tags": [
         "ownership",
