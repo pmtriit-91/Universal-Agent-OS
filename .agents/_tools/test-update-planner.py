@@ -67,22 +67,35 @@ def copy_release(destination: Path) -> None:
 def main() -> None:
     results: list[dict[str, Any]] = []
     before = tree_digest(PROTECTED)
+    manifest = json.loads(
+        (ROOT / "_manifest" / "base-release-manifest.json").read_text(encoding="utf-8")
+    )
+    provenance_status = manifest.get("provenance", {}).get("status")
     with tempfile.TemporaryDirectory(prefix="agent-os-update-planner-") as temp:
         temp_root = Path(temp)
 
         clean_source = temp_root / "clean" / ".agents"
         copy_release(clean_source)
         returncode, clean = run_plan(clean_source)
+        provenance_passed = (
+            provenance_status == "verified-release"
+            and clean.get("trusted_for_apply") is True
+            and "SOURCE_PROVENANCE_UNVERIFIED" not in clean.get("reason_codes", [])
+        ) or (
+            provenance_status == "working-baseline"
+            and clean.get("trusted_for_apply") is False
+            and "SOURCE_PROVENANCE_UNVERIFIED" in clean.get("reason_codes", [])
+        )
         clean_passed = (
             returncode == 0
             and clean.get("ok") is True
             and clean.get("writes_performed") is False
             and clean.get("release_diff") == {"added": [], "modified": [], "removed": []}
             and clean.get("protected_application", {}).get("inventory_sha256")
-            and "SOURCE_PROVENANCE_UNVERIFIED" in clean.get("reason_codes", [])
+            and provenance_passed
             and not clean.get("dirty_paths", {}).get("unclassified")
         )
-        results.append({"id": "clean-working-baseline-plan", "passed": bool(clean_passed)})
+        results.append({"id": "clean-source-plan", "passed": bool(clean_passed)})
 
         tampered_source = temp_root / "tampered" / ".agents"
         copy_release(tampered_source)
