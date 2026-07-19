@@ -10,22 +10,27 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Current implementation phase",
-      "summary": "AOS-12 cross-project and cross-client engineering is released through its two-commit checkpoint. Private-beta admission still requires hosted three-OS CI, private repository visibility, and a witnessed Codex consumer recovery; runtime claims require current Git and test evidence.",
+      "summary": "AOS-12.2 is released through its two-commit checkpoint; local evals are 26/26, hosted CI run #6 passed Ubuntu, macOS, and Windows, and the GitHub repository was observed as Private. Private-beta admission now awaits only a witnessed fresh Codex consumer recovery; public publication remains a separate decision.",
       "status": "active",
       "authority": "git-evidence",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "393875f9fbba6757e4ba84529c9f75f89429cd4fe5b1b7a5280053be28348870",
-          "git_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
+          "sha256": "2482d6fef4e216da3d00c93345a4320ac21672567b96fadbaa96f50f172e1ace",
+          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
+        },
+        {
+          "path": "docs/private-beta-checklist.md",
+          "sha256": "a60405de057a7fe31c8d7aee0420d22df63102dd7d993a921701e69487d342be",
+          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:00:01Z",
+      "updated_at": "2026-07-19T09:29:42Z",
       "supersedes": [],
       "tags": [
         "status",
-        "aos-12",
+        "aos-12.2",
         "private-beta"
       ]
     },
@@ -43,11 +48,11 @@
         {
           "path": "README.md",
           "sha256": "5e0b776b4c63ddf273737cc9e4792c835eba7b3a3513b29f0fff7d8d3b65543a",
-          "git_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
+          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:00:07Z",
+      "updated_at": "2026-07-19T09:30:07Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -68,11 +73,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "1b6082e50e784ca3de29c2041b7e883bc81b9b28f820c2aead3448c1b2487859",
-          "git_commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d"
+          "git_commit": "c685047522475463193b9ad46cc72f4ae929762d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T09:00:07Z",
+      "updated_at": "2026-07-19T09:30:07Z",
       "supersedes": [],
       "tags": [
         "ownership",
