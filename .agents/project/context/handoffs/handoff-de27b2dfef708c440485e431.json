@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "handoff-de27b2dfef708c440485e431",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-2-notebooklm-behavioral-hardening",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "133705f1ecd3747aa5f60dcf2b7c9d837a3c516f",
+  "created_at": "2026-07-21T09:00:29Z",
+  "verified_outcomes": [
+    "Repository-local precedence over global nlm-skill is encoded and validated.",
+    "NotebookLM behavioral fixtures pass 7/7 and live trace validation passes 8/8.",
+    "Live MCP 0.9.0 read-only workflow preserved source scope, conversation continuity, and Studio follow-up without download or mutation.",
+    "AOS-13.2 release content and manifest commits verified with Core 199/199 and aggregate eval 30/30."
+  ],
+  "unresolved_risks": [
+    "Hosted CI has not been claimed for AOS-13.2.",
+    "Multi-session and multi-client behavioral reliability remains AOS-21 field evidence.",
+    "Public task-rebase lifecycle remains deferred to AOS-17."
+  ],
+  "next_action": "Open AOS-14 Project Genesis investigation/design with a phase charter and challenge gate before runtime implementation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-13-2/phase-charter.md",
+      "sha256": "650f59eb2630d7dbb58c6d106c92a1cf9778d3f6f57c598254e6686389a2fed1"
+    },
+    {
+      "path": "docs/evolution/aos-13-2/handoff.md",
+      "sha256": "0a172df3499e8bb140c3d4c93f367ee4cf85d7bc8a60ab0a821f9d1ef7d7e4d5"
+    },
+    {
+      "path": "docs/evolution/aos-13-2/evidence/live-notebooklm-acceptance.json",
+      "sha256": "60ac52c5b67ddf6a0d43704bcfe382bfa3d91896a4ec0062c74f9731d58a2b78"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "255548dc24486d28931f25641dc94206f17eb4317372eef341723d3689cd5572"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "61122d6cb807850233f045ff994bca26dc5f0b35db7837ed3ccffe865da310b6"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "8201dbc2130c90f27f8fe9177af02a6ee12eb24ab7c37d756cae7c24776730e5"
+    }
+  ],
+  "content_sha256": "325ecb479b2b2c280f660c48505bc94d0457b432e1252fa9d3ff3ae9c67cbffc"
+}

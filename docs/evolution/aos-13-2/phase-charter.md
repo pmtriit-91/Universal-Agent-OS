@@ -1,7 +1,6 @@
 # AOS-13.2 — Hardening hành vi NotebookLM và precedence của host skill
 
-Trạng thái: **Implementation và live read-only acceptance đã verify; release
-checkpoint đang chờ**
+Trạng thái: **Đã hoàn thành, verify và release local**
 
 ## Mục đích
 
@@ -37,7 +36,7 @@ Skill Assembly đã hoãn.
 | AOS13.2-W2 | Định nghĩa repository-local precedence với host-global skill | Verified |
 | AOS13.2-W3 | Bổ sung trace contract và adversarial behavioral fixture | Verified |
 | AOS13.2-W4 | Chạy live read-only workflow trên notebook AOS-13 hiện hữu | Verified |
-| AOS13.2-W5 | Verify aggregate, tạo release hai commit và handoff | In progress |
+| AOS13.2-W5 | Verify aggregate, tạo release hai commit và handoff | Verified |
 
 Task ownership machine-readable thuộc `.agents/project/context/active-tasks.json`;
 bảng trên chỉ là index điều hướng.
@@ -89,7 +88,20 @@ bảng trên chỉ là index điều hướng.
 - Host skill có thể đổi ở version sau. Upstream update cần audit lại protected policy,
   không được tự động thắng local capability.
 
+## Bằng chứng release
+
+- Content commit: `78f2b3d081bc36afc94205e2a7aeb88f423c448b`.
+- Manifest commit: `133705f1ecd3747aa5f60dcf2b7c9d837a3c516f`.
+- Release ID: `aos13.2-v9.1.0-canonical`.
+- Core integrity: 199/199; lifecycle và Adapter: `BOUND`.
+- Behavioral fixture: 7/7; fixture cùng live trace: 8/8.
+- Router V2: 18/18; Research Lab: 14/14; capability lifecycle: 23/23.
+- Aggregate eval sau manifest: 30/30 PASS, gồm package purity và cross-project
+  recovery. Đây là local verification; hosted CI chưa được claim cho AOS-13.2.
+
 ## Hành động tiếp theo
 
-Chạy full release verification, tạo checkpoint hai commit AOS-13.2, refresh Context
-Memory và handoff. Sau đó quay lại investigation/design AOS-14 Project Genesis.
+Context Memory đã được refresh về `FRESH`, handoff receipt đã được ghi và task
+AOS-13.2 đã chuyển sang `handed-off`. Phiên kế tiếp mở investigation/design AOS-14
+Project Genesis. Không tự suy rộng thành quyền implement AOS-14 runtime trước phase
+charter và challenge gate của AOS-14.

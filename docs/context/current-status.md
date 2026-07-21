@@ -4,11 +4,13 @@ Cập nhật: 2026-07-21
 
 ## Phase hiện tại
 
-Baseline kỹ thuật đã release là **AOS-13.1 — Phổ quát hóa NotebookLM Research
-Runtime**. Checkpoint đang hoạt động là **AOS-13.2 — Hardening hành vi NotebookLM và
-host-skill precedence**. Implementation, fixture 7/7 và live read-only acceptance đã
-PASS; release checkpoint hai commit còn pending. AOS-14 Project Genesis vẫn là major
-phase kế tiếp và chưa bắt đầu investigation/design.
+Baseline kỹ thuật đã release là **AOS-13.2 — Hardening hành vi NotebookLM và
+host-skill precedence**. Content commit là
+`78f2b3d081bc36afc94205e2a7aeb88f423c448b`; manifest commit là
+`133705f1ecd3747aa5f60dcf2b7c9d837a3c516f`; release ID là
+`aos13.2-v9.1.0-canonical`. Core 199/199, lifecycle và Adapter `BOUND`, behavioral
+fixture 7/7, fixture cộng live trace 8/8 và aggregate eval 30/30 đều PASS. AOS-14
+Project Genesis là major phase kế tiếp và chưa bắt đầu investigation/design.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local
@@ -137,11 +139,12 @@ tách thành các tracker cạnh tranh.
 
 ## Baseline đã release
 
-AOS-13.1 đã được verify và release local bằng checkpoint hai commit. Nó giữ nguyên
-baseline cross-project/private-beta và publication hardening của AOS-12.3, đồng thời
-đưa direct NotebookLM MCP research, Studio exploration và export-by-exception vào
-release-owned capability. Hosted CI của AOS-12.3 vẫn là bằng chứng host gần nhất;
-AOS-13.1 chưa claim hosted CI hoặc public publication.
+AOS-13.2 đã được verify và release local bằng checkpoint hai commit. Nó giữ nguyên
+AOS-13.1 direct MCP research runtime, đồng thời bổ sung repository-local precedence
+trước host-global skill và behavioral trace contract. Release package vẫn bảo toàn
+cross-project/private-beta cùng publication hardening của AOS-12.3. Hosted CI của
+AOS-12.3 vẫn là bằng chứng host gần nhất; AOS-13.2 chưa claim hosted CI hoặc public
+publication.
 
 Cross-project suite bind các fixture Node monorepo, Python service và documentation
 site không liên quan; mỗi fixture đạt lifecycle `BOUND` và Context Memory `FRESH`.

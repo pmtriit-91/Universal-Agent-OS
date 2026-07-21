@@ -247,8 +247,7 @@ Bằng chứng release:
 
 ### AOS-13.2 — Hardening hành vi NotebookLM và host-skill precedence
 
-Trạng thái: **Implementation và live read-only acceptance đã verify; release
-checkpoint đang chờ.**
+Trạng thái: **Đã hoàn thành, verify và release local.**
 
 Mục đích: khép hai acceptance gap được audit sau AOS-13.1: routing eval chưa chứng
 minh tool sequence và local/global NotebookLM skill có interface-selection policy
@@ -265,6 +264,14 @@ Exit gate:
   forbidden mutation/download và targeted-export exception.
 - Live workflow trên notebook hiện hữu PASS mà không download hoặc mutation.
 - Full release verification và checkpoint hai commit hoàn tất trước handoff AOS-14.
+
+Bằng chứng release:
+
+- Content commit: `78f2b3d081bc36afc94205e2a7aeb88f423c448b`.
+- Manifest commit: `133705f1ecd3747aa5f60dcf2b7c9d837a3c516f`.
+- Release ID: `aos13.2-v9.1.0-canonical`; Core 199/199, aggregate eval 30/30,
+  behavioral fixture 7/7 và live trace acceptance PASS.
+- Đây là local release evidence; hosted CI AOS-13.2 chưa được claim.
 
 ### AOS-14 — Project Genesis và Constitution
 
