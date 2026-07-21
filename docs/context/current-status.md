@@ -4,11 +4,12 @@ Cập nhật: 2026-07-21
 
 ## Phase hiện tại
 
-Baseline kỹ thuật đã release vẫn là AOS-12.3. Program phase đang hoạt động là
-**AOS-13 — Khảo cổ kiến trúc và tái lập baseline**. Mục đích của phase là dựng lại
-Agent OS cũ, so sánh với kiến trúc canonical hiện tại, xác định điểm mạnh được giữ
-lại, regression và mission drift, đồng thời thiết lập target constitution đã review
-trước khi tiếp tục công việc kiến trúc runtime.
+Baseline kỹ thuật đã release vẫn là AOS-12.3. **AOS-13 — Khảo cổ kiến trúc và tái lập
+baseline** đã hoàn thành investigation/design review và đang chờ checkpoint Git W6.
+Major phase kế tiếp là AOS-14 Project Genesis; investigation/design AOS-14 chưa được
+mở. Mục đích AOS-13 là dựng lại Agent OS cũ, so sánh với kiến trúc canonical hiện
+tại, xác định điểm mạnh được giữ lại, regression và mission drift, đồng thời thiết lập
+target constitution đã review trước khi tiếp tục công việc kiến trúc runtime.
 
 Canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter và active
 scope đã được lưu. Các artifact quản trị chính dành cho chủ sở hữu đã chuyển sang
@@ -55,7 +56,7 @@ hơn meaning, autonomy và learning; không có lý do evidence-backed để rew
 W4 đã handoff bằng receipt bất biến `handoff-529b01143ee4b7b1bae667e5` với exact
 evidence hash; receipt không phải release receipt hay bằng chứng operational usage.
 
-AOS13-W5 đang active tại base commit `04c05ae`. Notebook owned/private
+AOS13-W5 đã hoàn thành tại base commit `04c05ae`. Notebook owned/private
 `f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1` có 23 independent source và ba source W2/W3/W4
 chỉ được thêm sau independent synthesis. Reconciliation bác các claim bị trộn
 legacy/consumer/advisory và giữ nguyên verdict W4. Studio report, data table, mind map
@@ -67,9 +68,22 @@ aggregate eval 27/27. W5 đã handoff bằng receipt bất biến
 `handoff-5e219fd2d7f43eef648004e1`; receipt lưu exact evidence hash, không biến Studio
 artifact thành authority.
 
-Next action tại clean HEAD là claim AOS13-W6 để review target constitution, dependency
-và risk envelope. Mọi implementation AOS-14 vẫn chưa bắt đầu. NotebookLM chỉ là
-advisory cold research, không phải completion authority.
+AOS13-W6 đã review target constitution, challenge record và dependency sequence.
+Contract mới khóa primary user, input/transformation/output/outcome, định nghĩa hữu
+hạn cho “100% recovery”, 12 invariant và risk-tiered autonomy. Challenge review bác
+cách hiểu automation là quyền vô hạn, giữ owner sovereignty ở mission/risk ceiling và
+giữ agent autonomy cho reasoning/planning/delegation trong scope được cấp. Thứ tự
+AOS-14 → AOS-22 không đổi; AOS-14 Genesis là dependency kế tiếp.
+
+Repository gate W6 pass: lifecycle `BOUND`, Core 195/195, routing validation và
+aggregate eval 27/27. Handoff bất biến là
+`handoff-3f5cb9b4d6b8d80406378278`; receipt lưu evidence hash tại thời điểm verification
+và không phải bằng chứng AOS-14 runtime.
+
+Next action tại clean HEAD sau checkpoint W6 là mở task investigation/design AOS-14 cho
+Project Genesis schema, lifecycle, authority và adversarial fixture. Project Genesis
+runtime vẫn chưa được implement. NotebookLM chỉ là advisory cold research, không phải
+completion authority.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về

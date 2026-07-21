@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "handoff-3f5cb9b4d6b8d80406378278",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-w6-target-constitution",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9",
+  "created_at": "2026-07-21T03:54:35Z",
+  "verified_outcomes": [
+    "A target constitution now defines the primary user, finite input-transformation-output-outcome contract, measurable recovery meaning, twelve invariants, product boundaries, and change control for AOS-14 onward.",
+    "The autonomy boundary distinguishes owner-controlled ends from agent-optimized means and classifies AUTO-READ, AUTO-WORK, APPROVAL-BOUND, ALWAYS-EXPLICIT, and FORBIDDEN actions.",
+    "Constitution First and the Architecture Challenge Framework resolved conceptual blockers around unbounded recovery, duplicate authority, unlimited autonomy, and silent constitution mutation.",
+    "The dependency review retained the AOS-14 through AOS-22 order and assigned each known gap to a phase owner without rewriting the verified foundation.",
+    "The AOS-13 exit gate is satisfied at the design and evidence level; AOS-14 Project Genesis runtime remains unimplemented.",
+    "Lifecycle is BOUND, Core integrity is 195/195, routing validation passes, aggregate evals pass 27/27, and the documentation diff passes whitespace validation."
+  ],
+  "unresolved_risks": [
+    "The optimal critical-record set across different project domains remains unknown and must be tested with small AOS-14 schemas and unrelated fixtures.",
+    "Long-horizon recovery across years and multiple schema generations has not been operationally proven.",
+    "Risk-tiered autonomy and approval fatigue require field and usability evidence in AOS-16, AOS-20, and AOS-21.",
+    "Safe observability breadth, task continuation after checkpoints, non-Codex client adherence, and real multi-agent coordination remain assigned future gaps rather than current capabilities."
+  ],
+  "next_action": "After checkpointing W6, open AOS-14 as a separate investigation/design task for Project Genesis schema, lifecycle states, authority and supersession, owner confirmation boundaries, and adversarial fixtures; do not claim runtime implementation from the AOS-13 constitution documents.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-13/analysis/target-constitution-proposal.md",
+      "sha256": "7c4a1b8b01b3953a4c7f9272e1905bc33265038e827eb59019633cc517244631"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/target-constitution-challenge.md",
+      "sha256": "e57a98fa69b50077ec1592f5270eb5db9fd7ab8d40d2fff30a786fc85c53cb5f"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/dependency-sequence-review.md",
+      "sha256": "7bf636a6a47d98aceb914dd91405db13d13f0e0cb2920e1b52c3da251a9cc6bd"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/architecture-comparison-matrix.md",
+      "sha256": "8d69c9799cc89645942cfe175514b4cb91dad1c0ee3beede07239bfaeb9ead9f"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md",
+      "sha256": "6f3458ad07306ab248a07f6350d6d2f0709c3a46d0d3a379db755a42f9ebfc04"
+    },
+    {
+      "path": "docs/evolution/aos-13/phase-charter.md",
+      "sha256": "b258fd917af4e780b9692cdbe7972cfb9574f9c31df907fe40659e1818bb6e5d"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d495b423086d17e6d09c23ec3ee5bc17e859230923e53cdd10c71ba16a83d30e"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "4436c09a9108bde83f99b0ef59fe3754d19b8c7ae25f9682940d8a3a964ba19d"
+    }
+  ],
+  "content_sha256": "e1907c1991609116b51fe5df7a79bfce7d3372ace859e3d2c6f96968dae6a208"
+}

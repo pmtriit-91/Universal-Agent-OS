@@ -1,7 +1,8 @@
 # Phase Charter AOS-13
 
 - Phase: AOS-13 — Khảo cổ kiến trúc và tái lập baseline
-- Trạng thái: đang điều tra
+- Trạng thái: đã hoàn thành điều tra, review, verification và handoff W6; chờ
+  checkpoint Git
 - Roadmap authority: [`docs/roadmap.md`](../../roadmap.md)
 - Work-governance authority: [`docs/work-governance-contract.md`](../../work-governance-contract.md)
 - Task authority: [`.agents/project/context/active-tasks.json`](../../../.agents/project/context/active-tasks.json)
@@ -45,7 +46,7 @@ Mỗi claim quan trọng phải được gắn nhãn `VERIFIED`, `INFERRED`, `UN
 | AOS13-W3 | Đánh giá kiến trúc hiện tại | Verified | [Báo cáo hệ thống hiện tại và capability map](analysis/current-architecture-assessment.md) |
 | AOS13-W4 | So sánh regression và mission drift | Verified | [Comparison matrix và regression register](analysis/architecture-comparison-matrix.md) |
 | AOS13-W5 | NotebookLM synthesis độc lập | Verified | [Notebook manifest](evidence/notebooklm-manifest.json) và [reconciliation report](analysis/notebooklm-independent-synthesis.md) |
-| AOS13-W6 | Review target constitution và dependency | Planned | Constitution đề xuất, challenge record và thứ tự phase đã review |
+| AOS13-W6 | Review target constitution và dependency | Verified | [Target Constitution](analysis/target-constitution-proposal.md), [challenge record](analysis/target-constitution-challenge.md) và [dependency review](analysis/dependency-sequence-review.md) |
 
 Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bảng này là index
 điều hướng cấp phase, không phải task tracker thứ hai.
@@ -120,7 +121,7 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 - Constitution First và Architecture Challenge Framework đã được dùng làm review
   gate; NotebookLM vẫn chưa được dùng trước W5.
 
-## Kết quả W5 đang hoạt động
+## Kết quả W5
 
 - Đã tạo notebook owned/private riêng `f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1`, nạp
   23 nguồn independent trước khi nạp ba report reconciliation W2/W3/W4.
@@ -139,6 +140,29 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 - W5 đã handoff bằng receipt bất biến
   [`handoff-5e219fd2d7f43eef648004e1`](../../../.agents/project/context/handoffs/handoff-5e219fd2d7f43eef648004e1.json)
   sau khi lifecycle/Core/routing và aggregate eval 27/27 đều pass.
+
+## Kết quả W6
+
+- Đã khóa primary user và contract input → transformation → output → outcome cho
+  Agent OS; “100% recovery” được giới hạn thành 100% tập critical record có version,
+  không phải raw conversation hoặc mọi chi tiết tạm thời.
+- Đã review 12 điều khoản target constitution: mission-first, owner/agent authority,
+  one-authority, project isolation, durable work, evidence, risk-tiered autonomy,
+  transaction/recovery, JIT context, controlled learning, offline Core và field
+  evidence.
+- Đã phân ranh `AUTO-READ`, `AUTO-WORK`, `APPROVAL-BOUND`, `ALWAYS-EXPLICIT` và
+  `FORBIDDEN`; tự động hóa reasoning/planning/delegation không được hiểu thành quyền
+  tự đổi mission hoặc gây external/irreversible effect không approval.
+- Architecture challenge đã giải quyết ba blocker khái niệm: recovery vô hạn,
+  authority trùng lặp và constitution tự sửa. Remaining risk có phase owner rõ ở
+  AOS-14 đến AOS-21.
+- Dependency review giữ nguyên AOS-14 → AOS-22. AOS-14 Genesis phải đi trước
+  continuity, decision intelligence, orchestration, learning, scale, UI, field proof
+  và skill assembly.
+- W6 chỉ đóng design/review gate; Project Genesis runtime chưa được implement.
+- Repository gate pass lifecycle `BOUND`, Core 195/195, routing sync và aggregate eval
+  27/27. W6 đã handoff bằng receipt bất biến
+  [`handoff-3f5cb9b4d6b8d80406378278`](../../../.agents/project/context/handoffs/handoff-3f5cb9b4d6b8d80406378278.json).
 
 ## Kết quả phản biện
 
@@ -185,8 +209,17 @@ receipt bất biến
 [`handoff-5e219fd2d7f43eef648004e1`](../../../.agents/project/context/handoffs/handoff-5e219fd2d7f43eef648004e1.json)
 lưu exact evidence hash; W4 vẫn là comparison verdict authority.
 
+W6 đã hoàn thành review tại
+[`target-constitution-proposal.md`](analysis/target-constitution-proposal.md),
+[`target-constitution-challenge.md`](analysis/target-constitution-challenge.md) và
+[`dependency-sequence-review.md`](analysis/dependency-sequence-review.md). Handoff W6
+là
+[`handoff-3f5cb9b4d6b8d80406378278`](../../../.agents/project/context/handoffs/handoff-3f5cb9b4d6b8d80406378278.json)
+và lưu exact hash của evidence tại thời điểm verification.
+
 ## Hành động tiếp theo
 
-Tại clean HEAD tiếp theo, claim AOS13-W6 để review target constitution, dependency và
-risk envelope từ owner-confirmed intent cùng W2/W3/W4/W5. NotebookLM vẫn chỉ là
-advisory cold research và không được tự thay đổi comparison verdict.
+Sau checkpoint/handoff W6, mở AOS-14 bằng một task investigation/design riêng cho
+Project Genesis schema, lifecycle, authority và adversarial fixture. Không nhảy thẳng
+vào implementation trước phase charter và design gate AOS-14. NotebookLM vẫn chỉ là
+advisory cold research.

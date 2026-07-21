@@ -173,6 +173,34 @@
         "docs/roadmap.md",
         "docs/work-governance-contract.md"
       ]
+    },
+    {
+      "id": "aos13-w6-target-constitution",
+      "title": "Review the target constitution, dependency order, and risk envelope for post-AOS-13 development",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-13/analysis/target-constitution-proposal.md",
+        "docs/evolution/aos-13/analysis/target-constitution-challenge.md",
+        "docs/evolution/aos-13/analysis/dependency-sequence-review.md",
+        "docs/evolution/aos-13/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9",
+      "status": "handed-off",
+      "claimed_at": "2026-07-21T03:48:43Z",
+      "updated_at": "2026-07-21T03:54:35Z",
+      "evidence": [
+        "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+        "docs/evolution/aos-13/analysis/current-architecture-assessment.md",
+        "docs/evolution/aos-13/analysis/architecture-comparison-matrix.md",
+        "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md",
+        "docs/evolution/aos-13/evidence/source-manifest.json",
+        "docs/roadmap.md",
+        "docs/work-governance-contract.md"
+      ]
     }
   ]
 }

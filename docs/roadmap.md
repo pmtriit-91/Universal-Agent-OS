@@ -145,8 +145,8 @@ tiếng Việt liên kết tới artifact gốc.
 
 ### AOS-13 — Khảo cổ kiến trúc và tái lập baseline
 
-Trạng thái: **Đang điều tra; roadmap đã được duyệt, artifact nghiên cứu chưa hoàn
-thành.**
+Trạng thái: **Đã hoàn thành điều tra, review, verification và handoff W6; chờ
+checkpoint Git.**
 
 Mục đích: dựng lại mô tả đáng tin cậy nhất về Agent OS cũ, so sánh với
 V9.1/AOS-12.3, phát hiện regression và mission drift, đồng thời thiết lập baseline
@@ -175,6 +175,17 @@ Công việc:
   slide deck. Mọi Studio artifact chỉ là synthesis tư vấn và phải được đối chiếu với
   bằng chứng Git/source.
 
+Kết quả review W6 được lưu tại:
+
+- [`Target Constitution`](evolution/aos-13/analysis/target-constitution-proposal.md):
+  primary user, input/transformation/output/outcome, North Star hữu hạn, 12 invariant
+  và risk envelope;
+- [`Target Constitution Challenge`](evolution/aos-13/analysis/target-constitution-challenge.md):
+  phản biện product, UX, architecture, scale, operations, cost, compliance và black
+  swan;
+- [`Dependency Sequence Review`](evolution/aos-13/analysis/dependency-sequence-review.md):
+  xác nhận thứ tự AOS-14 → AOS-22 và gate chuyển phase.
+
 Exit gate:
 
 - Mọi claim lịch sử/hiện tại quan trọng đều có bằng chứng hoặc nhãn bất định rõ ràng.
@@ -188,6 +199,8 @@ Exit gate:
 - Có target constitution và thứ tự dependency đã review trước khi thiết kế AOS-14.
 
 ### AOS-14 — Project Genesis và Constitution
+
+Trạng thái: **Major phase kế tiếp; investigation/design chưa bắt đầu.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
