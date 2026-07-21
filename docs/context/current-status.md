@@ -45,10 +45,20 @@ W3 đã handoff bằng receipt bất biến `handoff-c33667b56c3af8d8c29fcee0`; 
 local pass 27/27. Receipt lưu hash của report, phase charter, current status và evidence
 đầu vào tại thời điểm handoff, không phải release receipt.
 
-Comparison scorecard W4, NotebookLM Studio artifact W5, target constitution W6 và
-mọi implementation AOS-14 vẫn chưa hoàn thành. Next action sau checkpoint W3 là claim
-AOS13-W4 tại HEAD mới và so sánh W2/W3 theo evidence để phân biệt preserved, improved,
-removed, regressed, deferred và rejected. Chưa dùng NotebookLM trước W5.
+AOS13-W4 đã hoàn thành comparison matrix và regression register. Kết luận hiện tại:
+không có bằng chứng mission reversal; safety/project isolation/integrity/transaction/
+memory/portability được cải thiện. Safe observability breadth là regression cần
+replacement ở AOS-18; creative/UI route breadth bị remove nhưng impact vẫn `UNKNOWN`.
+Project Genesis là current gap deferred AOS-14, không phải contract legacy đã chứng
+minh bị xóa. Rủi ro chính là implementation imbalance: nền governance/release đi xa
+hơn meaning, autonomy và learning; không có lý do evidence-backed để rewrite toàn bộ.
+W4 đã handoff bằng receipt bất biến `handoff-529b01143ee4b7b1bae667e5` với exact
+evidence hash; receipt không phải release receipt hay bằng chứng operational usage.
+
+NotebookLM Studio artifact W5, target constitution W6 và mọi implementation AOS-14
+vẫn chưa hoàn thành. Next action sau checkpoint W4 là dùng NotebookLM theo source
+manifest đã pin để tạo independent synthesis và đối chiếu với W2/W3/W4; NotebookLM
+chỉ là advisory cold research, không phải completion authority.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về

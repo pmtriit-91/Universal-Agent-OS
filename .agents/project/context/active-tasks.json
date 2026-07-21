@@ -125,6 +125,28 @@
         "docs/evolution/aos-13/evidence/source-manifest.json",
         "docs/roadmap.md"
       ]
+    },
+    {
+      "id": "aos13-w4-architecture-comparison",
+      "title": "Compare legacy and current Agent OS architecture and classify regression and mission drift",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-13/analysis/architecture-comparison-matrix.md",
+        "docs/evolution/aos-13/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c",
+      "status": "handed-off",
+      "claimed_at": "2026-07-21T03:10:00Z",
+      "updated_at": "2026-07-21T03:14:36Z",
+      "evidence": [
+        "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+        "docs/evolution/aos-13/analysis/current-architecture-assessment.md",
+        "docs/evolution/aos-13/evidence/source-manifest.json",
+        "docs/roadmap.md"
+      ]
     }
   ]
 }

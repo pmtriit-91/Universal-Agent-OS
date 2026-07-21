@@ -10,58 +10,63 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. Program phase đang hoạt động là AOS-13 Khảo cổ kiến trúc và tái lập baseline. W1 đã pin evidence; W2 đã dựng lại P0-P2; W3 đã audit canonical architecture độc lập tại base commit 4f1fe72. W3 xác minh lifecycle BOUND, Core 195/195, 15 active capability, 10 workflow, 20 schema, 25 MCP read-only tool, Context Memory FRESH và aggregate eval 27/27. Nền ownership/integrity/transaction/rollback/recovery mạnh, nhưng Router V2 vẫn là lexical scoring, research connector chưa tự truy vấn GitHub/NotebookLM, canonical workspace có 0 candidate/lifecycle receipt/usage observation, Control Center chưa có browser UX E2E, và chưa có Project Genesis completeness contract hay task rebase lifecycle. W3 handoff là handoff-c33667b56c3af8d8c29fcee0. Next action là claim AOS13-W4 tại clean HEAD và so sánh W2/W3 theo preserved/improved/removed/regressed/deferred/rejected. W5 mới dùng NotebookLM; W6 mới review target constitution. LiveTube chỉ là historical consumer evidence; artifact quản trị cho chủ sở hữu dùng tiếng Việt, identifier/machine contract dùng tiếng Anh.",
+      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. Program phase đang hoạt động là AOS-13 Khảo cổ kiến trúc và tái lập baseline. W1 đã pin evidence; W2 đã dựng lại P0-P2; W3 đã audit canonical architecture; W4 đã hoàn thành comparison matrix và regression register. Không có bằng chứng mission reversal. Project isolation, integrity, transaction, Context Memory và portability là material improvement. Safe observability breadth là regression cần replacement ở AOS-18; creative/UI route breadth đã bị remove nhưng user impact vẫn UNKNOWN; Project Genesis là current gap deferred AOS-14, không phải legacy regression đã chứng minh. Rủi ro chính là implementation imbalance: safety/release trưởng thành hơn meaning, autonomy và learning. W4 handoff là handoff-529b01143ee4b7b1bae667e5. Next action là AOS13-W5: tạo NotebookLM synthesis bị ràng buộc bởi source manifest và đối chiếu với W2/W3/W4; NotebookLM chỉ là advisory cold research. W6 mới review target constitution. LiveTube chỉ là historical consumer evidence; artifact quản trị cho chủ sở hữu dùng tiếng Việt, identifier/machine contract dùng tiếng Anh.",
       "status": "active",
       "authority": "user-confirmed",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "11c870026c688492e391eb3160d72bb89c28115fda1fa2a9b3b8369b872c98f2",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "sha256": "72eed45c6c7c2c07541c1dde784e433bceece50166e8c136bf305df29fff7a81",
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "dc24be91d2b6439803b5e15f726880eec023b755e1d668298666c5af7c252639",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
           "path": "docs/evolution/aos-13/phase-charter.md",
-          "sha256": "d8c6b5747d9ff1d4574345d3024e87803a7aa41e98037ef3e5ed5a303ea64ec5",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "sha256": "26a5bb70a8a43996cc74ab7983f509af67f7d194e716a24144353caae1c0d80f",
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
           "path": "docs/evolution/aos-13/analysis/evidence-inventory.md",
           "sha256": "15b79c6b74b8f34624de1e94549916ccc9dc051d842db43051d0a01e8665ee5b",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
           "path": "docs/evolution/aos-13/evidence/source-manifest.json",
           "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
           "path": "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
           "sha256": "9eeaa080ca16bd0bf35e5faa6fd39d5b59f00e3fca7d65475aa9a2dd3debc1e3",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
           "path": "docs/evolution/aos-13/analysis/current-architecture-assessment.md",
           "sha256": "c3f2f38e5af1fed5cd3b27a9215f082c6a8a86570479baaeb74be6d260f3ac4b",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-c33667b56c3af8d8c29fcee0.json",
-          "sha256": "639f95d3d4d7fbcc04def957962ff848cffb5b988b7eb3afe35ea80dfeb432f7",
-          "git_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b"
+          "path": "docs/evolution/aos-13/analysis/architecture-comparison-matrix.md",
+          "sha256": "8d69c9799cc89645942cfe175514b4cb91dad1c0ee3beede07239bfaeb9ead9f",
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-529b01143ee4b7b1bae667e5.json",
+          "sha256": "751ccbade2126b225d60e438aba83217a69f88e777e5ff205dcad14711ca84d0",
+          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T03:08:32Z",
+      "updated_at": "2026-07-21T03:16:29Z",
       "supersedes": [],
       "tags": [
         "status",
@@ -75,8 +80,10 @@
         "aos13-w1-verified",
         "aos13-w2-verified",
         "aos13-w3-verified",
-        "current-architecture-assessment",
-        "next-aos13-w4"
+        "aos13-w4-verified",
+        "architecture-comparison",
+        "mission-drift-assessed",
+        "next-aos13-w5"
       ]
     },
     {

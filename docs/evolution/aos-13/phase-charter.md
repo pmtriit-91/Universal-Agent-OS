@@ -43,7 +43,7 @@ Mỗi claim quan trọng phải được gắn nhãn `VERIFIED`, `INFERRED`, `UN
 | AOS13-W1 | Inventory bằng chứng và phân chia thời kỳ | Verified | [Evidence inventory](analysis/evidence-inventory.md) và [source manifest](evidence/source-manifest.json) |
 | AOS13-W2 | Dựng lại kiến trúc cũ | Verified | [Báo cáo legacy có phân loại bằng chứng](analysis/legacy-architecture-reconstruction.md) |
 | AOS13-W3 | Đánh giá kiến trúc hiện tại | Verified | [Báo cáo hệ thống hiện tại và capability map](analysis/current-architecture-assessment.md) |
-| AOS13-W4 | So sánh regression và mission drift | Planned | Comparison matrix và regression register |
+| AOS13-W4 | So sánh regression và mission drift | Verified | [Comparison matrix và regression register](analysis/architecture-comparison-matrix.md) |
 | AOS13-W5 | NotebookLM synthesis độc lập | Planned | Notebook manifest có ownership và Studio artifact đã đối chiếu |
 | AOS13-W6 | Review target constitution và dependency | Planned | Constitution đề xuất, challenge record và thứ tự phase đã review |
 
@@ -101,6 +101,25 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
   rebase lifecycle. Claim phục hồi “100% critical truth” vì vậy chưa đạt.
 - NotebookLM chưa được dùng trong W3; synthesis độc lập vẫn thuộc W5.
 
+## Kết quả W4
+
+- Không tìm thấy mission reversal: mission-before-build, source thắng memory, JIT
+  context, one-primary capability, Core project-agnostic và tool-not-permission đều
+  được giữ hoặc cải thiện.
+- Project isolation, integrity, vendor governance, transaction, Context Memory,
+  portability và eval là material improvement có code/fixture evidence.
+- Safe observability breadth là regression đã xác định: V8 trace không an toàn đã bị
+  loại đúng, nhưng replacement hiện có 0 usage observation và chưa đủ cho learning.
+- Creative/UI route breadth bị remove; user harm vẫn `UNKNOWN`, không được khôi phục
+  trước field corpus/AOS-22.
+- Direct project input/output contract từng bị xóa vẫn `UNKNOWN`. Project Genesis là
+  current gap `DEFERRED` AOS-14, không phải legacy regression đã chứng minh.
+- Drift hiện tại là implementation imbalance: safety/release trưởng thành hơn
+  meaning/autonomy/learning. Không cần rewrite foundation; phải khóa target
+  constitution và risk envelope trước implementation tiếp.
+- Constitution First và Architecture Challenge Framework đã được dùng làm review
+  gate; NotebookLM vẫn chưa được dùng trước W5.
+
 ## Kết quả phản biện
 
 - **Blocker đã giải quyết:** roadmap và phase plan chỉ nằm trong chat sẽ không tồn tại
@@ -138,17 +157,17 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 
 ## Tóm tắt bàn giao gần nhất
 
-W3 đã hoàn thành audit canonical architecture tại
-[`current-architecture-assessment.md`](analysis/current-architecture-assessment.md).
-Report phân biệt rõ capability đã implement/fixture-tested với capability đã có
-operational evidence. Machine handoff receipt bất biến
-[`handoff-c33667b56c3af8d8c29fcee0`](../../../.agents/project/context/handoffs/handoff-c33667b56c3af8d8c29fcee0.json)
-lưu exact evidence hash và kết quả aggregate eval 27/27 của checkpoint W3; W1 source
-manifest và W2 reconstruction tiếp tục là historical evidence authority riêng.
+W4 đã hoàn thành comparison matrix và regression register tại
+[`architecture-comparison-matrix.md`](analysis/architecture-comparison-matrix.md).
+Report phân biệt regression thật với removal, intentional rejection, deferred
+capability và unknown impact. Machine handoff receipt bất biến
+[`handoff-529b01143ee4b7b1bae667e5`](../../../.agents/project/context/handoffs/handoff-529b01143ee4b7b1bae667e5.json)
+lưu exact evidence hash của checkpoint W4; W2 và W3 tiếp tục là authority cho hai
+phía so sánh.
 
 ## Hành động tiếp theo
 
-Sau checkpoint/handoff W3, claim AOS13-W4 tại HEAD mới và lập comparison matrix giữa
-W2 với W3. Phân loại `preserved`, `improved`, `removed`, `regressed`, `deferred` và
-`rejected`; không xem mọi gap hiện tại là regression nếu legacy chưa từng implement.
-Chưa dùng NotebookLM synthesis trước W5.
+Sau checkpoint/handoff W4, bắt đầu AOS13-W5 theo NotebookLM research protocol: tạo
+notebook evolution có ownership, nạp source theo manifest đã pin, sinh report/bảng/
+mind map/slide và đối chiếu mọi claim với W2/W3/W4. NotebookLM vẫn chỉ là advisory
+cold research và không được tự thay đổi comparison verdict.
