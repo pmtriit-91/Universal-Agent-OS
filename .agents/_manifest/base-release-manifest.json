@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos13.1-v9.1.0-canonical",
-  "created_at": "2026-07-21T07:31:55Z",
+  "release_id": "aos13.2-v9.1.0-canonical",
+  "created_at": "2026-07-21T08:55:46Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "9626f00b9faceb3eefcf91d2be0b6a5305ca4a79",
-    "created_from_repository_head": "9626f00b9faceb3eefcf91d2be0b6a5305ca4a79"
+    "source_commit": "78f2b3d081bc36afc94205e2a7aeb88f423c448b",
+    "created_from_repository_head": "78f2b3d081bc36afc94205e2a7aeb88f423c448b"
   },
   "excluded_scopes": [
     "project/**",
@@ -35,7 +35,7 @@
     {
       "path": "AGENTS.md",
       "type": "file",
-      "sha256": "69dcf33606506d8f28c04f004341e0af5a916a9bef21e581bfa7df3a7a713bd2"
+      "sha256": "54648a467b43537268f3c5b88bedc695149ad69ac12a7f04109473f637830cc7"
     },
     {
       "path": "OS_MAINTENANCE_PROMPTS_VI.md",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "72d2bc792a8615aabf4ef5834a4e0857667bd5c9fe2a9d079572de37749497ff"
+      "sha256": "c9eff2aaa6929147cbab64ef411722c816e0fb9945400ae47d8d3f704d3849e6"
     },
     {
       "path": "_manifest/README.md",
@@ -236,6 +236,11 @@
       "path": "_tools/test-cross-project-release.py",
       "type": "file",
       "sha256": "1bb660acc8371b47e6e6fcf65cab9f21e6fe0c8ca32167a0fc1dfcce6ae66c05"
+    },
+    {
+      "path": "_tools/test-notebooklm-behavioral-contract.py",
+      "type": "file",
+      "sha256": "1d424c30bd51182ef89abfda1e348394474491a43dc5b9c89da85ee36abd0be9"
     },
     {
       "path": "_tools/test-portable-paths.py",
@@ -418,6 +423,11 @@
       "sha256": "27f5beaa50eedff165b7ea5f23f3f75f3816342c1639cd1edbf827b13f4cc8bb"
     },
     {
+      "path": "core/contracts/notebooklm-research-trace.schema.json",
+      "type": "file",
+      "sha256": "499e0e7eebf6e45ab3b2fd9ad8b7da9ed86a0eada35ca68d92a760cbc9968edb"
+    },
+    {
       "path": "core/contracts/ownership-policy.json",
       "type": "file",
       "sha256": "6977a7e795201619ca48ae0d1be91c0ac68654e54af8af0cfaa05276938a4655"
@@ -540,7 +550,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "586701548f9cb6af6b290c4a53ea3d35173e06ab0e79a58670baa0d236f9a3ad"
+      "sha256": "d65f42b67b4cb4818e79ae32ad68a910ed0ed0d9fe615b1d6115490d9bf4379e"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -551,6 +561,11 @@
       "path": "evals/cross-project-fixtures.json",
       "type": "file",
       "sha256": "9df5c147613f6008b9ce05c0c9360bf2380b125a3013f4ca8c3d6bf27f79cd2a"
+    },
+    {
+      "path": "evals/notebooklm-behavioral-evals.json",
+      "type": "file",
+      "sha256": "c4d4a590cfe071055123872c4f0e97feb296e16e3fa96a4c55d8329f83a07666"
     },
     {
       "path": "evals/research-adversarial-corpus.json",
@@ -760,7 +775,7 @@
     {
       "path": "routing/capability-descriptors.json",
       "type": "file",
-      "sha256": "00198616708ca41194d50ed099e87c973816352253d5f33b34a5d0fbd3bb074a"
+      "sha256": "9e442a84ea95e873ed48bc377fa6277f87f412b677e7110b66d7264f98785f79"
     },
     {
       "path": "routing/capability-lifecycle.json",
@@ -775,7 +790,7 @@
     {
       "path": "routing/capability-registry.json",
       "type": "file",
-      "sha256": "987abe9304de64a80ebfb4b6fc77d239005d6ce7a325eea8fe97fb205df1db80"
+      "sha256": "bd48de7511f774ff1a4c51ab2f807d734c9177c2a9423a1606bb68a543401d18"
     },
     {
       "path": "routing/capability-routing-guide.md",
@@ -850,7 +865,7 @@
     {
       "path": "skills/notebooklm-research/SKILL.md",
       "type": "file",
-      "sha256": "683b79556259a3836805903902c934a52b00687a664bd56cf5f5a261c53ef5a4"
+      "sha256": "59ef895f9395e168f125ff50d8f725d6d7d858136c3a4565d3b3fa10f76d3e3d"
     },
     {
       "path": "skills/notebooklm-research/agents/openai.yaml",
@@ -860,7 +875,7 @@
     {
       "path": "skills/notebooklm-research/references/direct-research.md",
       "type": "file",
-      "sha256": "58382ff52888532e53f3b4928d253329f48666045a96fd9a04e81942da2c164e"
+      "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e"
     },
     {
       "path": "skills/notebooklm-research/references/studio.md",
