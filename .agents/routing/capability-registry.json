@@ -9,6 +9,24 @@
     "vendor_meta_routers_enabled": false,
     "external_tools_require_user_intent_or_verification_need": true
   },
+  "host_skill_precedence": {
+    "default_rule": "registered-repository-capability-wins",
+    "external_role_on_overlap": "reference-only",
+    "rules": [
+      {
+        "capability_id": "notebooklm_research",
+        "local_skill": "skills/notebooklm-research/SKILL.md",
+        "external_skill_ids": ["nlm-skill"],
+        "on_conflict": "repository-local-wins",
+        "protected_policies": [
+          "mcp-first",
+          "mutation-approval",
+          "export-by-exception",
+          "research-only-authority"
+        ]
+      }
+    ]
+  },
   "modes": {
     "FAST": { "max_files": 6, "vendor_skills": "off_by_default" },
     "STANDARD": { "max_files": 16, "vendor_skills": "task_scoped" },
@@ -43,7 +61,7 @@
       "mode": "DEEP",
       "triggers": ["NotebookLM", "nlm MCP", "notebook research", "cross-source synthesis", "Studio exploration", "Studio artifact", "mind map", "data table", "Audio Overview", "Video Overview", "NotebookLM report"],
       "load": ["skills/notebooklm-research/SKILL.md"],
-      "checks": ["live MCP schema and server_info", "existing notebook first", "smallest relevant source scope", "conversation follow-up discipline", "Studio interaction fallback", "external-state intent", "no bulk-export default", "bounded status polling", "local evidence reconciliation"]
+      "checks": ["repository-local host-skill precedence", "live MCP schema and server_info", "existing notebook first", "smallest relevant source scope", "conversation follow-up discipline", "Studio interaction fallback", "external-state intent", "no bulk-export default", "bounded status polling", "redacted behavioral trace", "local evidence reconciliation"]
     },
     "security_review": {
       "mode": "DEEP",

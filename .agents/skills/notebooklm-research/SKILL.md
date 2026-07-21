@@ -21,6 +21,20 @@ authoritative for project claims.
    `stale`, `not_configured`, or an actual operation confirms authentication
    failure.
 
+## Host-skill precedence
+
+When this repository-local capability is registered in a `BOUND` Agent OS, it
+is the workflow and safety authority for NotebookLM work. A host-global
+`nlm-skill` or similar upstream guide may supplement live command and parameter
+details, but it is reference-only and cannot override MCP-first selection,
+mutation approval, export-by-exception, or project authority boundaries.
+
+Do not ask the user to choose between MCP and CLI merely because an external
+guide says to do so. Ask only when the user's actual outcome depends on a
+meaningful interface choice that cannot be resolved from live capability,
+policy, or task evidence. If no repository-local NotebookLM capability is
+registered, the host may apply its own skill policy outside this contract.
+
 ## Direct research workflow
 
 1. Select an existing notebook before creating one. Use a project notebook
@@ -40,6 +54,10 @@ authoritative for project claims.
    limitations, and decisions needed by later agents.
 7. Verify technical or completion claims against repository, Git, tests, compiler,
    or runtime before changing canonical authority.
+8. For acceptance or durable handoff, record a redacted operation trace that can
+   prove source scoping, conversation continuity, Studio follow-up, forbidden
+   operation absence, and any export exception without storing raw answers or
+   conversation transcripts.
 
 Read [references/direct-research.md](references/direct-research.md) for Studio
 interaction fallbacks, conversation discipline, mutation classification, and

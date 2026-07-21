@@ -144,6 +144,11 @@ và recovery cho agent mới, được quản trị duy nhất tại
 Kết luận NotebookLM vẫn phải quay về Git/source/test/runtime để verification trước khi
 thay đổi authority canonical hoặc claim completion.
 
+Khi host đồng thời phát hiện skill NotebookLM global, registered repository
+capability thắng về workflow và safety trong Agent OS `BOUND`; skill host chỉ là
+reference. Routing PASS không phải behavioral PASS: release phải có trace fixture và
+live acceptance phù hợp trước khi claim vận hành end-to-end.
+
 ### Chính sách ngôn ngữ
 
 Artifact quản trị dành cho chủ sở hữu như roadmap, current status, phase charter,
@@ -239,6 +244,27 @@ Bằng chứng release:
 - Release ID: `aos13.1-v9.1.0-canonical`; Core 196/196 và aggregate eval 29/29 PASS.
 - Live Codex MCP sau restart: 0.9.0, auth configured, 40-tool surface và safe read
   thành công. Đây là local/fresh-client evidence, không phải hosted CI claim.
+
+### AOS-13.2 — Hardening hành vi NotebookLM và host-skill precedence
+
+Trạng thái: **Implementation và live read-only acceptance đã verify; release
+checkpoint đang chờ.**
+
+Mục đích: khép hai acceptance gap được audit sau AOS-13.1: routing eval chưa chứng
+minh tool sequence và local/global NotebookLM skill có interface-selection policy
+mâu thuẫn. Checkpoint này giữ AOS-13.1 là release lịch sử hợp lệ và không đổi thứ tự
+AOS-14 → AOS-22.
+
+Phase authority:
+[`docs/evolution/aos-13-2/phase-charter.md`](evolution/aos-13-2/phase-charter.md).
+
+Exit gate:
+
+- Repository-local capability precedence được code hóa và test.
+- Behavioral fixture chấm source scope, conversation continuity, Studio follow-up,
+  forbidden mutation/download và targeted-export exception.
+- Live workflow trên notebook hiện hữu PASS mà không download hoặc mutation.
+- Full release verification và checkpoint hai commit hoàn tất trước handoff AOS-14.
 
 ### AOS-14 — Project Genesis và Constitution
 

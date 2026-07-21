@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "aos13-2-live-notebooklm-read-only",
+  "mode": "live",
+  "capability_id": "notebooklm_research",
+  "intent": "Verify a direct MCP research and Studio semantic follow-up workflow against the existing AOS-13 notebook without download or mutation.",
+  "read_only": true,
+  "events": [
+    {
+      "sequence": 1,
+      "operation": "server_info",
+      "interface": "mcp",
+      "result": "success",
+      "notes": "Version 0.9.0, latest 0.9.0, auth configured, 40 callable NotebookLM tools."
+    },
+    {
+      "sequence": 2,
+      "operation": "select_existing_notebook",
+      "interface": "mcp",
+      "result": "success",
+      "notes": "Pinned AOS-13 notebook identity matched; 26 sources were observed."
+    },
+    {
+      "sequence": 3,
+      "operation": "select_sources",
+      "interface": "mcp",
+      "source_refs": ["current-roadmap", "durable-work-contract"],
+      "result": "success"
+    },
+    {
+      "sequence": 4,
+      "operation": "notebook_query",
+      "interface": "mcp",
+      "source_refs": ["current-roadmap", "durable-work-contract"],
+      "conversation_ref": "redacted-live-conversation-1",
+      "result": "success",
+      "notes": "The answer separated sourced facts, inference, and an evidence gap. Raw answer was not persisted."
+    },
+    {
+      "sequence": 5,
+      "operation": "studio_status",
+      "interface": "mcp",
+      "artifact_ref": "aos13-architecture-mind-map",
+      "result": "success",
+      "notes": "Artifact type mind_map and completed status were verified; node structure was not exposed by MCP."
+    },
+    {
+      "sequence": 6,
+      "operation": "notebook_query",
+      "interface": "mcp",
+      "source_refs": ["current-roadmap", "durable-work-contract"],
+      "conversation_ref": "redacted-live-conversation-1",
+      "artifact_ref": "aos13-architecture-mind-map",
+      "derived_from_artifact": true,
+      "result": "success",
+      "notes": "Semantic follow-up used the owner-visible Durable Work Governance branch; the same conversation was preserved."
+    },
+    {
+      "sequence": 7,
+      "operation": "handoff",
+      "interface": "none",
+      "provenance": {
+        "notebook": true,
+        "sources": true,
+        "conversation": true,
+        "artifact": true
+      },
+      "result": "success",
+      "notes": "Only aliases, operation results, limitations, and provenance were persisted."
+    }
+  ],
+  "expected_outcome": "pass",
+  "limitations": [
+    "This is one observed Codex session, not proof that every future model or client will comply.",
+    "The MCP exposed mind-map metadata but not its node graph, so the branch interaction used a disclosed semantic query fallback.",
+    "No download, export, creation, revision, sharing, authentication change, or deletion was performed."
+  ]
+}

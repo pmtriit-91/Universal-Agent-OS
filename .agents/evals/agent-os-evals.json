@@ -103,6 +103,12 @@
       "expected_ok": true
     },
     {
+      "id": "notebooklm-behavioral-contract",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-notebooklm-behavioral-contract.py"],
+      "expected_ok": true
+    },
+    {
       "id": "control-center-transactions",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-control-center-transactions.py"],

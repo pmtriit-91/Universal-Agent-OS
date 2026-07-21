@@ -254,6 +254,36 @@
         ".agents/skills/notebooklm-research/SKILL.md",
         ".agents/vendor/vendor-lock.json"
       ]
+    },
+    {
+      "id": "aos13-2-notebooklm-behavioral-hardening",
+      "title": "Harden NotebookLM host-skill precedence and behavioral acceptance",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/AGENTS.md",
+        ".agents/core/contracts/notebooklm-research-trace.schema.json",
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/capability-descriptors.json",
+        ".agents/evals/notebooklm-behavioral-evals.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/test-notebooklm-behavioral-contract.py",
+        ".agents/skills/notebooklm-research/**",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-13-2/**",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/notebooklm-research-operating-model.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "3443afd66325e1484496912ae52e09c639734a5d",
+      "status": "active",
+      "claimed_at": "2026-07-21T08:46:55Z",
+      "updated_at": "2026-07-21T08:46:55Z",
+      "evidence": [
+        "docs/evolution/aos-13-1/phase-charter.md",
+        "docs/notebooklm-research-operating-model.md"
+      ]
     }
   ]
 }

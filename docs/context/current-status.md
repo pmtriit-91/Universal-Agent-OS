@@ -5,10 +5,25 @@ Cập nhật: 2026-07-21
 ## Phase hiện tại
 
 Baseline kỹ thuật đã release là **AOS-13.1 — Phổ quát hóa NotebookLM Research
-Runtime**. AOS-13 đã hoàn thành investigation/design review, verification, handoff và
-checkpoint Git W6 tại commit `cb780a5`. AOS-13.1 đã hoàn tất live reconnect,
-skill/provenance/routing/eval gate và checkpoint release hai commit. AOS-14 Project
-Genesis là major phase kế tiếp; investigation/design AOS-14 chưa bắt đầu.
+Runtime**. Checkpoint đang hoạt động là **AOS-13.2 — Hardening hành vi NotebookLM và
+host-skill precedence**. Implementation, fixture 7/7 và live read-only acceptance đã
+PASS; release checkpoint hai commit còn pending. AOS-14 Project Genesis vẫn là major
+phase kế tiếp và chưa bắt đầu investigation/design.
+
+AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
+routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local
+`notebooklm-research` và global `nlm-skill` có policy chọn interface mâu thuẫn. Local
+registered capability hiện được xác định là authority khi Agent OS `BOUND`; host
+skill chỉ là reference. Behavioral contract mới chặn hỏi chọn CLI/MCP không cần thiết,
+thiếu source scope, mất conversation continuity, convenience bulk-download và
+mutation trong read-only.
+
+Live gate hiện tại dùng MCP 0.9.0 trên notebook AOS-13 đã pin: `server_info`, notebook
+hiện hữu, hai source alias, scoped query, completed mind map và focused follow-up dùng
+cùng conversation đều PASS; không download hoặc external mutation. MCP không trả node
+graph của mind map nên interaction dùng semantic fallback đã disclosure. Bằng chứng
+đã redaction nằm tại
+`docs/evolution/aos-13-2/evidence/live-notebooklm-acceptance.json`.
 
 Canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter và active
 scope đã được lưu. Các artifact quản trị chính dành cho chủ sở hữu đã chuyển sang

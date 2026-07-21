@@ -76,6 +76,13 @@ Never load vendor hooks, commands, agents, installers, or meta-routers.
 Every vendored file must be covered by `vendor/vendor-lock.json` with a
 redistribution-compatible license, exact commit, allowlisted paths, and hashes.
 
+When a registered repository-local capability overlaps a host-global skill or
+guide, the registered repository capability controls workflow, permissions, and
+safety while the Agent OS is `BOUND`. The host-global skill is reference-only
+for supplemental tool semantics and cannot introduce a competing router,
+approval rule, or interface-selection policy. Machine-readable exceptions and
+aliases belong in `routing/capability-registry.json`.
+
 ## Language and response policy
 
 Write Core rules, technical files, schemas, scripts, and configuration in

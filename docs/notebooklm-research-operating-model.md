@@ -42,6 +42,20 @@ state, tự thay đổi mission, chứng minh runtime completion hoặc thắng 
 Sự cố NotebookLM, MCP hoặc giao diện Studio phải làm research capability chuyển sang
 degraded mode; nó không được làm hỏng boot, routing hoặc recovery của Agent OS.
 
+## Precedence khi host có skill NotebookLM riêng
+
+Khi Agent OS ở trạng thái `BOUND` và capability `notebooklm_research` đã đăng ký,
+release skill trong repository là authority cho workflow, permission và safety. Skill
+global của host như `nlm-skill` chỉ được dùng làm reference bổ sung cho live tool
+semantics; nó không được override MCP-first, mutation approval, export-by-exception
+hoặc research-only authority.
+
+Vì vậy agent không hỏi người dùng chọn CLI hay MCP chỉ do cả hai cùng được cài. Chỉ
+hỏi khi outcome thực sự phụ thuộc một lựa chọn interface mà live capability, policy
+và evidence không tự giải quyết được. Policy máy đọc được nằm trong
+`.agents/routing/capability-registry.json`; overlap với host skill không được ghi sai
+thành conflict giữa hai capability active.
+
 ## Quy trình mặc định: direct-research-first
 
 1. Kiểm tra live MCP schema và authentication hiện hành; không suy đoán tool hoặc
@@ -118,6 +132,28 @@ Khi research ảnh hưởng công việc sau, record chỉ giữ phần cần th
 Studio output không tự trở thành source authority. Không thêm lại artifact do
 NotebookLM sinh vào chính notebook như nguồn mới nếu không có mục đích rõ ràng, vì có
 thể tạo vòng lặp tự trích dẫn và làm mờ provenance.
+
+## Behavioral acceptance
+
+Routing PASS chỉ chứng minh agent chọn đúng capability. Claim vận hành cần thêm trace
+đã redaction chứng minh thứ tự observable:
+
+```text
+server_info
+  -> existing notebook
+  -> explicit minimal source scope
+  -> notebook query
+  -> Studio status or visible branch
+  -> focused query with the same conversation
+  -> minimal durable handoff
+```
+
+Trace phải chứng minh mutation và download không được gọi trong read-only workflow.
+Targeted download chỉ hợp lệ khi có explicit intent và một ngoại lệ như deliverable,
+offline evidence, retention hoặc exact visual inspection. Không lưu raw answer, raw
+prompt, credential, account identifier hoặc transcript. Fixture deterministic chứng
+minh policy; live acceptance chứng minh một phiên được quan sát; cả hai không được
+suy rộng thành bảo đảm tuyệt đối cho mọi model tương lai.
 
 ## Recovery cho agent mới
 

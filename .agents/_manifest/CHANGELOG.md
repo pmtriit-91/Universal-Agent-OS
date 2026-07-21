@@ -1,5 +1,17 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-13.2 — NotebookLM behavioral and host-skill hardening
+
+- Added explicit repository-local precedence over overlapping host-global skills
+  while keeping external guides available as reference-only tool documentation.
+- Added a machine-readable NotebookLM research trace contract and deterministic
+  positive/negative behavioral fixtures for source scope, conversation continuity,
+  Studio follow-up, read-only mutation boundaries, and targeted export exceptions.
+- Added a live redacted acceptance record for the existing AOS-13 notebook without
+  persisting raw answers, conversation history, credentials, or account identifiers.
+- Kept AOS-13.1 as a valid prior release while separating routing/integrity evidence
+  from end-to-end behavioral acceptance.
+
 ## V9.1.0 AOS-13.1 — NotebookLM direct research runtime
 
 - Changed the release-owned NotebookLM skill from artifact-oriented guidance to an

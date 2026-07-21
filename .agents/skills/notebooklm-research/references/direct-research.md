@@ -13,6 +13,12 @@ repository, tests, compiler, runtime, or owner-confirmed product contract.
 NotebookLM failure must degrade only the optional research capability. It must not
 block Agent OS boot, project binding, local inspection, or ordinary implementation.
 
+When a host-global NotebookLM guide overlaps this registered release skill, use it
+only for supplemental live tool semantics. The repository-local capability wins on
+interface selection, approval, export, provenance, and authority. In particular, an
+upstream instruction to ask between CLI and MCP does not override MCP-first behavior
+inside a `BOUND` Agent OS.
+
 ## Direct-query sequence
 
 ```text
@@ -119,3 +125,9 @@ When research affects later work, retain only:
 
 Do not copy the entire notebook, corpus, generated artifact set, raw prompts, or raw
 chat transcript into Git.
+
+For behavioral acceptance, a redacted trace may retain operation names, ordering,
+source aliases, a non-secret conversation reference, artifact aliases, result state,
+and explicit export rationale. It must prove that prohibited downloads or mutations
+were absent; it must not preserve answer bodies, credentials, account identifiers,
+or raw conversation history.

@@ -20,3 +20,7 @@ canonical project evidence override stale or conflicting memory.
 ## Warm context
 
 - **Universal Context Memory ownership**: The distributable release owns Context Memory contracts, engine, policy, and templates; each consumer owns its actual records, task ledger, handoffs, archives, and generated Project Memory projection.
+
+## Active tasks
+
+- `aos13-2-notebooklm-behavioral-hardening` — Harden NotebookLM host-skill precedence and behavioral acceptance (owner: `codex-maintainer`, base: `3443afd66325`)
