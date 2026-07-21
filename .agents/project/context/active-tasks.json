@@ -84,6 +84,26 @@
         "docs/work-governance-contract.md",
         "docs/evolution/aos-13/phase-charter.md"
       ]
+    },
+    {
+      "id": "aos13-w2-legacy-architecture",
+      "title": "Reconstruct the legacy P0-P2 Agent OS architecture from pinned evidence",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+        "docs/evolution/aos-13/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb",
+      "status": "handed-off",
+      "claimed_at": "2026-07-21T02:45:20Z",
+      "updated_at": "2026-07-21T02:57:31Z",
+      "evidence": [
+        "docs/evolution/aos-13/analysis/evidence-inventory.md",
+        "docs/evolution/aos-13/evidence/source-manifest.json"
+      ]
     }
   ]
 }

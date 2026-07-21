@@ -41,7 +41,7 @@ Mỗi claim quan trọng phải được gắn nhãn `VERIFIED`, `INFERRED`, `UN
 | --- | --- | --- | --- |
 | AOS13-W0 | Nền tảng work governance | Đã áp dụng cho canonical workspace; chưa universal hóa | Work Governance Contract và phase charter này |
 | AOS13-W1 | Inventory bằng chứng và phân chia thời kỳ | Verified | [Evidence inventory](analysis/evidence-inventory.md) và [source manifest](evidence/source-manifest.json) |
-| AOS13-W2 | Dựng lại kiến trúc cũ | Planned | Báo cáo legacy có phân loại bằng chứng |
+| AOS13-W2 | Dựng lại kiến trúc cũ | Verified | [Báo cáo legacy có phân loại bằng chứng](analysis/legacy-architecture-reconstruction.md) |
 | AOS13-W3 | Đánh giá kiến trúc hiện tại | Planned | Báo cáo hệ thống hiện tại và capability map |
 | AOS13-W4 | So sánh regression và mission drift | Planned | Comparison matrix và regression register |
 | AOS13-W5 | NotebookLM synthesis độc lập | Planned | Notebook manifest có ownership và Studio artifact đã đối chiếu |
@@ -61,6 +61,25 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 - LiveTube được giữ làm historical consumer evidence; không có project fact nào được
   nâng thành universal Core authority.
 - NotebookLM chưa được dùng trong W1 và vẫn chỉ là cold research surface cho W5.
+
+## Kết quả W2
+
+- Đã dựng lại P0–P2 bằng claim ledger `VERIFIED`, `INFERRED`, `UNKNOWN` và
+  `REJECTED`; không dùng điểm self-assessment V8 làm acceptance evidence.
+- Snapshot V8 xác minh mô hình năm lớp, 590 file, 9 capability, 32 vendor skill, 10
+  workflow, 10 eval và 6 MCP tool; đồng thời xác minh resolver chỉ dùng substring,
+  preflight không hard-enforce exact approved plan và mixed manifest ký cả
+  application-owned state.
+- Đã xác minh Project Memory InsureGO tồn tại nguyên byte trong snapshot LiveTube V8
+  và V9 working baseline. V9 xử lý đúng bằng cách giữ baseline `UNBOUND`, tách
+  ownership/lifecycle; AOS-4 mới migration và bind LiveTube.
+- V9 giảm trust surface xuống 123 file, 8 vendor skill và release-only manifest 118
+  entry nhưng giữ nguyên 10 workflow cùng thuật toán resolver; đây là ownership
+  transition, chưa phải Router V2 hay Context Memory hoàn chỉnh.
+- Không tìm thấy direct contract “project input/output”. Constitution First, Project
+  Overview và Planner đã xác minh bao phủ persona/mission/success, purpose/users/
+  constraints và objective/scope/risk/test; claim mạnh hơn vẫn là `UNKNOWN`.
+- NotebookLM chưa được dùng trong W2; independent synthesis vẫn thuộc W5.
 
 ## Kết quả phản biện
 
@@ -99,18 +118,16 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 
 ## Tóm tắt bàn giao gần nhất
 
-Machine receipt bất biến:
-[`handoff-dbe88723a913e57ff6c0460f`](../../../.agents/project/context/handoffs/handoff-dbe88723a913e57ff6c0460f.json).
-
-W1 đã xác minh sáu thời kỳ, 17 milestone commit, 18 artifact Git và bốn owner-local
-source; toàn bộ Git path/hash cùng local hash đều khớp. Lifecycle `BOUND`, Core
-integrity 195/195, Project Adapter `BOUND`, Context Memory `FRESH` và full regression
-suite 27/27. Chưa có direct Git snapshot cho V1–V7.7.6; bốn owner-local report chưa
-portable; chưa hoàn thành dựng lại lịch sử, NotebookLM synthesis, comparison
-scorecard hoặc target constitution.
+W2 đã hoàn thành reconstruction P0–P2 tại
+[`legacy-architecture-reconstruction.md`](analysis/legacy-architecture-reconstruction.md).
+Machine handoff receipt bất biến
+[`handoff-599482b11fdfc7345889f479`](../../../.agents/project/context/handoffs/handoff-599482b11fdfc7345889f479.json)
+lưu exact evidence hash của checkpoint W2. W1 source manifest tiếp tục là evidence
+authority; P0 chưa có direct Git snapshot và owner-local report vẫn chưa portable.
 
 ## Hành động tiếp theo
 
-Sau khi checkpoint/handoff W1, claim task AOS13-W2 tại HEAD mới và dựng lại kiến trúc
-cũ từ P0–P2. Mọi claim phải dùng source manifest, giữ uncertainty và chưa yêu cầu
-NotebookLM synthesis trước W5.
+Sau checkpoint/handoff W2, claim AOS13-W3 tại HEAD mới và audit kiến trúc canonical
+hiện tại độc lập từ source, schemas, tests, fixtures, manifests và runtime checks.
+Không dùng W2 để tự động suy ra current behavior; chưa so sánh regression/mission
+drift trước W4 và chưa dùng NotebookLM synthesis trước W5.

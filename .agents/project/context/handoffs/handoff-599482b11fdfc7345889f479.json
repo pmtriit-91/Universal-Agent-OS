@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "handoff-599482b11fdfc7345889f479",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-w2-legacy-architecture",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb",
+  "created_at": "2026-07-21T02:57:31Z",
+  "verified_outcomes": [
+    "AOS13-W2 reconstructs P0 through P2 with an explicit VERIFIED, INFERRED, UNKNOWN, and REJECTED claim ledger grounded in the W1 source manifest.",
+    "The V8 snapshot at 2884e059 verifies a five-layer architecture with 590 Agent OS files, 9 internal capabilities, 32 registered vendor skills, 10 workflows, 10 behavioral evals, 6 MCP tools, and a 588-entry mixed-ownership manifest.",
+    "Source inspection rejects strong V8 claims of semantic routing, exact approved-plan blast-radius enforcement, automatic trace redaction, independent Core integrity, and reliable auto-commit prevention.",
+    "The LiveTube V8 and V9 working-baseline snapshots contain byte-identical InsureGO Project Memory; V9 safely gates that state as UNBOUND, while AOS-4 performs the evidence-backed LiveTube migration and binding.",
+    "The V9 transition reduces the Agent OS tree to 123 files and a 118-entry release-only manifest, adds machine-readable ownership and derived lifecycle state, but retains the 10 workflows and the V8 resolver algorithm.",
+    "No direct project input-output contract was located; Constitution First, Project Overview, and Planner provide the closest verified persona, mission, success, purpose, scope, risk, and test surfaces, while any stronger historical claim remains UNKNOWN.",
+    "Lifecycle is BOUND, Core integrity is 195/195, routing validation passes, whitespace validation passes, and the aggregate regression suite passes 27/27."
+  ],
+  "unresolved_risks": [
+    "P0 V1 through V7.7.6 still lacks a located direct Git snapshot and remains retrospective evidence only.",
+    "The owner-local advisory reports remain hash-pinned but are not portable to a clean clone.",
+    "W2 does not audit current AOS-12.3 behavior, score current maturity, or decide which narrowed V8 capabilities are true regressions.",
+    "Current architecture assessment W3, regression and mission-drift comparison W4, NotebookLM independent synthesis W5, and target constitution W6 remain incomplete."
+  ],
+  "next_action": "After checkpointing W2, claim AOS13-W3 at the new HEAD and independently audit the current canonical architecture from source, schemas, manifests, tests, fixtures, and runtime checks; do not infer current behavior from W2 and do not start NotebookLM synthesis before W5.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+      "sha256": "9eeaa080ca16bd0bf35e5faa6fd39d5b59f00e3fca7d65475aa9a2dd3debc1e3"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6a43de6edf551a7386c17bff1fa52077cf3f81f9a986ca065055286a149da8cf"
+    },
+    {
+      "path": "docs/evolution/aos-13/evidence/source-manifest.json",
+      "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44"
+    }
+  ],
+  "content_sha256": "bce6f10ffdcf43588cba1f2271c8a8e0c098fb10cf392c35bdcd5c157b97b162"
+}

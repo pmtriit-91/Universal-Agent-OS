@@ -22,9 +22,20 @@ tại `docs/evolution/aos-13/analysis/evidence-inventory.md`. Năm legacy artifa
 canonical import đã được xác minh có byte trùng với LiveTube V9 snapshot; lịch sử
 V1–V7.7.6 vẫn chỉ là retrospective narrative và không được coi là runtime proof.
 
-Báo cáo dựng lại kiến trúc cũ của W2, notebook nghiên cứu NotebookLM cùng Studio
-artifact, comparison scorecard, target constitution và mọi implementation AOS-14 vẫn
-chưa hoàn thành. Next action sau checkpoint W1 là claim AOS13-W2 và phân tích P0–P2.
+AOS13-W2 đã dựng lại kiến trúc P0–P2 trong
+`docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md`. Kết quả xác
+minh V8 có nền mission/thinking/layering/routing thật nhưng nhiều hard-enforcement
+claim vượt quá code; mixed manifest ký cả Project Adapter/Memory đang nhiễm InsureGO.
+V9 tách ownership và derived lifecycle state, giảm `.agents` từ 590 xuống 123 file,
+nhưng baseline vẫn giữ nguyên resolver và memory protocol; AOS-4 mới migration/bind
+LiveTube. Không tìm thấy direct project input/output contract, chỉ tìm thấy các bề
+mặt gần nghĩa Constitution First, Project Overview và Planner; claim mạnh hơn vẫn là
+`UNKNOWN`.
+
+Audit kiến trúc hiện tại W3, NotebookLM Studio artifact W5, comparison scorecard W4,
+target constitution W6 và mọi implementation AOS-14 vẫn chưa hoàn thành. Next action
+sau checkpoint W2 là claim AOS13-W3 tại HEAD mới và audit current canonical source
+độc lập; chưa dùng NotebookLM trước W5.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về

@@ -10,43 +10,53 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. AOS-13 Khảo cổ kiến trúc và tái lập baseline là phase đang điều tra. AOS13-W1 đã hoàn thành evidence inventory và source manifest: hai repository, sáu thời kỳ, 17 milestone commit, 18 artifact Git, bốn external local source cùng authority/contamination/known-gap boundary đã được pin. Lịch sử V1-V7.7.6 vẫn là INFERRED vì chưa có direct Git snapshot; LiveTube chỉ là historical consumer evidence; NotebookLM chưa được dùng. Artifact quản trị dành cho chủ sở hữu dùng tiếng Việt; identifier và machine contract vẫn dùng tiếng Anh. Next action sau checkpoint/handoff W1 là claim AOS13-W2 và dựng lại kiến trúc cũ từ P0-P2. Historical reconstruction report, NotebookLM Studio artifact, comparison scorecard, target constitution, portable durable-work schema và implementation AOS-14 vẫn chưa hoàn thành.",
+      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. AOS-13 Khảo cổ kiến trúc và tái lập baseline là phase đang điều tra. AOS13-W1 đã pin hai repository, sáu thời kỳ, 17 milestone commit, 18 artifact Git và bốn owner-local source với authority boundary. AOS13-W2 đã dựng lại P0-P2 bằng claim ledger VERIFIED/INFERRED/UNKNOWN/REJECTED: V8 có mission/thinking/layering/routing thật nhưng resolver chỉ substring, preflight không hard-enforce exact approved plan, mixed manifest ký cả Project Adapter/Memory nhiễm InsureGO và trace không tự redaction payload. V9 tách ownership/lifecycle, giảm 590 xuống 123 file và giữ contaminated state ở UNBOUND cho tới migration AOS-4, nhưng baseline vẫn giữ thuật toán resolver cùng memory protocol V8. Không tìm thấy direct project input-output contract; Constitution First, Project Overview và Planner là các bề mặt gần nghĩa đã verified, claim mạnh hơn vẫn UNKNOWN. W2 handoff là handoff-599482b11fdfc7345889f479. Next action là claim AOS13-W3 tại HEAD mới để audit current canonical architecture độc lập; W4 mới so sánh regression/mission drift, W5 mới dùng NotebookLM và W6 mới review target constitution. LiveTube chỉ là historical consumer evidence; artifact quản trị cho chủ sở hữu dùng tiếng Việt, identifier/machine contract dùng tiếng Anh.",
       "status": "active",
       "authority": "user-confirmed",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "5479adbf06b5bf8a8041512d1ec47f0c2d1b3fc177e790636610ade397bb70a8",
-          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+          "sha256": "6a43de6edf551a7386c17bff1fa52077cf3f81f9a986ca065055286a149da8cf",
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "dc24be91d2b6439803b5e15f726880eec023b755e1d668298666c5af7c252639",
-          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec",
-          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
         },
         {
           "path": "docs/evolution/aos-13/phase-charter.md",
-          "sha256": "383e759cb17d8135f2ddac670b6b9590d2d5e9f20f43e370afc8757d8ad82cab",
-          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+          "sha256": "3411a1b84125316294d80d963a6ec0534fcefd2268d9251a5b40b4b34eec2a8b",
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
         },
         {
           "path": "docs/evolution/aos-13/analysis/evidence-inventory.md",
           "sha256": "15b79c6b74b8f34624de1e94549916ccc9dc051d842db43051d0a01e8665ee5b",
-          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
         },
         {
           "path": "docs/evolution/aos-13/evidence/source-manifest.json",
           "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44",
-          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
+        },
+        {
+          "path": "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+          "sha256": "9eeaa080ca16bd0bf35e5faa6fd39d5b59f00e3fca7d65475aa9a2dd3debc1e3",
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-599482b11fdfc7345889f479.json",
+          "sha256": "5e271887c0d6630bdf52e251af31dcaa6f50c15173204d4cacbc6abda738970c",
+          "git_commit": "5a2fa75f3fe2caf0321e9f2ff3094db434e8a4bb"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T02:43:53Z",
+      "updated_at": "2026-07-21T02:58:17Z",
       "supersedes": [],
       "tags": [
         "status",
@@ -59,7 +69,10 @@
         "vietnamese-first-governance",
         "aos13-w1-verified",
         "evidence-inventory",
-        "source-manifest"
+        "source-manifest",
+        "aos13-w2-verified",
+        "legacy-architecture-reconstruction",
+        "next-aos13-w3"
       ]
     },
     {
