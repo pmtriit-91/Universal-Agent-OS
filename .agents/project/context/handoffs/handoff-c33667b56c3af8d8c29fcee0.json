@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "handoff-c33667b56c3af8d8c29fcee0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-w3-current-architecture",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b",
+  "created_at": "2026-07-21T03:07:47Z",
+  "verified_outcomes": [
+    "Current canonical architecture was audited independently at base commit 4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b.",
+    "The capability map distinguishes implemented and fixture-tested behavior from operationally observed behavior.",
+    "Local lifecycle is BOUND, Core integrity is 195/195, Context Memory is FRESH, and the aggregate eval suite passes 27/27.",
+    "Router V2 is verified as deterministic lexical routing rather than model-based semantic reasoning.",
+    "Research connectors, Control Center browser UX, Project Genesis completeness, canonical lifecycle dogfooding, and non-Codex client acceptance remain explicitly bounded gaps."
+  ],
+  "unresolved_risks": [
+    "The current active-task lifecycle has no rebase or continuation transaction after Git HEAD advances.",
+    "Canonical runtime has zero capability candidates, lifecycle receipts, and usage observations, so operational effectiveness is not yet proven.",
+    "The critical-record set needed to measure complete long-horizon recovery is not defined until Project Genesis and later memory contracts."
+  ],
+  "next_action": "At the next clean HEAD, claim AOS13-W4 and compare W2 with W3 using a claim-level preserved/improved/removed/regressed/deferred/rejected matrix; do not use NotebookLM before W5.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-13/analysis/current-architecture-assessment.md",
+      "sha256": "c3f2f38e5af1fed5cd3b27a9215f082c6a8a86570479baaeb74be6d260f3ac4b"
+    },
+    {
+      "path": "docs/evolution/aos-13/phase-charter.md",
+      "sha256": "5cf4ba8c6e96d08377982a96af23860d6a2ed35e192f466ef98c6850a4913194"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "8ed3b1ee059b02d412087bcaf2f2e6b37de5c435b74d5e40ce1fa531f1852c5d"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+      "sha256": "9eeaa080ca16bd0bf35e5faa6fd39d5b59f00e3fca7d65475aa9a2dd3debc1e3"
+    },
+    {
+      "path": "docs/evolution/aos-13/evidence/source-manifest.json",
+      "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44"
+    }
+  ],
+  "content_sha256": "19b7081697077936a998b5d2bba01ed606e4a1a0418c3ad6a61a3dbb3a937707"
+}

@@ -42,7 +42,7 @@ Mỗi claim quan trọng phải được gắn nhãn `VERIFIED`, `INFERRED`, `UN
 | AOS13-W0 | Nền tảng work governance | Đã áp dụng cho canonical workspace; chưa universal hóa | Work Governance Contract và phase charter này |
 | AOS13-W1 | Inventory bằng chứng và phân chia thời kỳ | Verified | [Evidence inventory](analysis/evidence-inventory.md) và [source manifest](evidence/source-manifest.json) |
 | AOS13-W2 | Dựng lại kiến trúc cũ | Verified | [Báo cáo legacy có phân loại bằng chứng](analysis/legacy-architecture-reconstruction.md) |
-| AOS13-W3 | Đánh giá kiến trúc hiện tại | Planned | Báo cáo hệ thống hiện tại và capability map |
+| AOS13-W3 | Đánh giá kiến trúc hiện tại | Verified | [Báo cáo hệ thống hiện tại và capability map](analysis/current-architecture-assessment.md) |
 | AOS13-W4 | So sánh regression và mission drift | Planned | Comparison matrix và regression register |
 | AOS13-W5 | NotebookLM synthesis độc lập | Planned | Notebook manifest có ownership và Studio artifact đã đối chiếu |
 | AOS13-W6 | Review target constitution và dependency | Planned | Constitution đề xuất, challenge record và thứ tự phase đã review |
@@ -81,6 +81,26 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
   constraints và objective/scope/risk/test; claim mạnh hơn vẫn là `UNKNOWN`.
 - NotebookLM chưa được dùng trong W2; independent synthesis vẫn thuộc W5.
 
+## Kết quả W3
+
+- Đã audit độc lập canonical source tại base commit `4f1fe72`: 210 file tracked dưới
+  `.agents`, 195 release entry, 20 schema, 10 workflow, 15 active capability, 25 MCP
+  read-only tool và 27 aggregate eval case.
+- Local runtime evidence xác minh lifecycle `BOUND`, Core 195/195, vendor 9 file,
+  skill validation 12 và Context Memory `FRESH`.
+- Router V2 có lifecycle/override filter, descriptor, counterexample, confidence,
+  alternatives và capability-gap output nhưng vẫn là lexical token scoring xác định,
+  không phải model-based semantic reasoning.
+- Research Lab và capability transaction đã có hard gate, rollback/crash-recovery
+  fixture; connector discovery thực tế vẫn nhận pinned local directory. Canonical
+  workspace có 0 candidate, 0 lifecycle receipt và 0 usage observation.
+- Control Center có localhost/token/origin/CSP/session và read-domain parity test,
+  nhưng chưa có browser DOM/UX/accessibility E2E.
+- Context Memory có freshness, contamination, conflict, active-task, handoff và
+  no-delete compaction; chưa có Project Genesis completeness contract hoặc task
+  rebase lifecycle. Claim phục hồi “100% critical truth” vì vậy chưa đạt.
+- NotebookLM chưa được dùng trong W3; synthesis độc lập vẫn thuộc W5.
+
 ## Kết quả phản biện
 
 - **Blocker đã giải quyết:** roadmap và phase plan chỉ nằm trong chat sẽ không tồn tại
@@ -118,16 +138,17 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 
 ## Tóm tắt bàn giao gần nhất
 
-W2 đã hoàn thành reconstruction P0–P2 tại
-[`legacy-architecture-reconstruction.md`](analysis/legacy-architecture-reconstruction.md).
-Machine handoff receipt bất biến
-[`handoff-599482b11fdfc7345889f479`](../../../.agents/project/context/handoffs/handoff-599482b11fdfc7345889f479.json)
-lưu exact evidence hash của checkpoint W2. W1 source manifest tiếp tục là evidence
-authority; P0 chưa có direct Git snapshot và owner-local report vẫn chưa portable.
+W3 đã hoàn thành audit canonical architecture tại
+[`current-architecture-assessment.md`](analysis/current-architecture-assessment.md).
+Report phân biệt rõ capability đã implement/fixture-tested với capability đã có
+operational evidence. Machine handoff receipt bất biến
+[`handoff-c33667b56c3af8d8c29fcee0`](../../../.agents/project/context/handoffs/handoff-c33667b56c3af8d8c29fcee0.json)
+lưu exact evidence hash và kết quả aggregate eval 27/27 của checkpoint W3; W1 source
+manifest và W2 reconstruction tiếp tục là historical evidence authority riêng.
 
 ## Hành động tiếp theo
 
-Sau checkpoint/handoff W2, claim AOS13-W3 tại HEAD mới và audit kiến trúc canonical
-hiện tại độc lập từ source, schemas, tests, fixtures, manifests và runtime checks.
-Không dùng W2 để tự động suy ra current behavior; chưa so sánh regression/mission
-drift trước W4 và chưa dùng NotebookLM synthesis trước W5.
+Sau checkpoint/handoff W3, claim AOS13-W4 tại HEAD mới và lập comparison matrix giữa
+W2 với W3. Phân loại `preserved`, `improved`, `removed`, `regressed`, `deferred` và
+`rejected`; không xem mọi gap hiện tại là regression nếu legacy chưa từng implement.
+Chưa dùng NotebookLM synthesis trước W5.

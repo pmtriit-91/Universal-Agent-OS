@@ -104,6 +104,27 @@
         "docs/evolution/aos-13/analysis/evidence-inventory.md",
         "docs/evolution/aos-13/evidence/source-manifest.json"
       ]
+    },
+    {
+      "id": "aos13-w3-current-architecture",
+      "title": "Audit the current canonical Agent OS architecture and capability map from direct evidence",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-13/analysis/current-architecture-assessment.md",
+        "docs/evolution/aos-13/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "4f1fe72eed8b1a9a40a21e0879c73fbb9d45f16b",
+      "status": "handed-off",
+      "claimed_at": "2026-07-21T03:00:10Z",
+      "updated_at": "2026-07-21T03:07:47Z",
+      "evidence": [
+        "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+        "docs/evolution/aos-13/evidence/source-manifest.json",
+        "docs/roadmap.md"
+      ]
     }
   ]
 }

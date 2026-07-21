@@ -32,10 +32,23 @@ LiveTube. Không tìm thấy direct project input/output contract, chỉ tìm th
 mặt gần nghĩa Constitution First, Project Overview và Planner; claim mạnh hơn vẫn là
 `UNKNOWN`.
 
-Audit kiến trúc hiện tại W3, NotebookLM Studio artifact W5, comparison scorecard W4,
-target constitution W6 và mọi implementation AOS-14 vẫn chưa hoàn thành. Next action
-sau checkpoint W2 là claim AOS13-W3 tại HEAD mới và audit current canonical source
-độc lập; chưa dùng NotebookLM trước W5.
+AOS13-W3 đã audit kiến trúc canonical hiện tại độc lập tại base commit `4f1fe72`.
+Report xác minh lifecycle `BOUND`, Core 195/195, 15 active capability, 10 workflow,
+20 schema, 25 MCP read-only tool và Context Memory `FRESH`. Nền ownership, integrity,
+transaction, rollback, migration và recovery đã có evidence mạnh. Router V2 vẫn là
+lexical token scoring chứ chưa phải semantic reasoning; research connector chưa tự
+truy vấn GitHub/NotebookLM; canonical workspace có 0 candidate/lifecycle receipt/
+usage observation; Control Center chưa có browser UX E2E; Project Genesis completeness
+contract và task rebase lifecycle chưa tồn tại.
+
+W3 đã handoff bằng receipt bất biến `handoff-c33667b56c3af8d8c29fcee0`; aggregate eval
+local pass 27/27. Receipt lưu hash của report, phase charter, current status và evidence
+đầu vào tại thời điểm handoff, không phải release receipt.
+
+Comparison scorecard W4, NotebookLM Studio artifact W5, target constitution W6 và
+mọi implementation AOS-14 vẫn chưa hoàn thành. Next action sau checkpoint W3 là claim
+AOS13-W4 tại HEAD mới và so sánh W2/W3 theo evidence để phân biệt preserved, improved,
+removed, regressed, deferred và rejected. Chưa dùng NotebookLM trước W5.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về
