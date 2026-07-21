@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos12.3-v9.1.0-canonical",
-  "created_at": "2026-07-19T12:03:25Z",
+  "release_id": "aos13.1-v9.1.0-canonical",
+  "created_at": "2026-07-21T07:31:55Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "c9cadc6e395fabc8f0dd215266d1d020f27f74bb",
-    "created_from_repository_head": "c9cadc6e395fabc8f0dd215266d1d020f27f74bb"
+    "source_commit": "9626f00b9faceb3eefcf91d2be0b6a5305ca4a79",
+    "created_from_repository_head": "9626f00b9faceb3eefcf91d2be0b6a5305ca4a79"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "2724728f5976586600a665e78a5ebcb7fbe947c1ed9b5d1def0e52ea73a91994"
+      "sha256": "72d2bc792a8615aabf4ef5834a4e0857667bd5c9fe2a9d079572de37749497ff"
     },
     {
       "path": "_manifest/README.md",
@@ -540,12 +540,12 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "7ba0227154c93d38bd59e374a66e35638a2a6bb671bf5dbcd6f300935212e90a"
+      "sha256": "586701548f9cb6af6b290c4a53ea3d35173e06ab0e79a58670baa0d236f9a3ad"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
       "type": "file",
-      "sha256": "504c998fb4553a3fa205262032547d00acfe7029c056bdc59583693462f755da"
+      "sha256": "f47d1089edd0adb2628ea783935b99af8dab077c025eadba12125b4886dd16c0"
     },
     {
       "path": "evals/cross-project-fixtures.json",
@@ -755,17 +755,17 @@
     {
       "path": "routing/capability-decisions.json",
       "type": "file",
-      "sha256": "2ce8cb74d51d8372060391499e012ed7428a999ef7e2bedf8f3b41897c1a502e"
+      "sha256": "f2ef87d211541b4bec8b86264db743e2fd91ed378f0a57afb66bcded81efa42a"
     },
     {
       "path": "routing/capability-descriptors.json",
       "type": "file",
-      "sha256": "1602f4a0ad49dca65bea766d1f946ceaa44eb69a1e9e45b307380804750778c8"
+      "sha256": "00198616708ca41194d50ed099e87c973816352253d5f33b34a5d0fbd3bb074a"
     },
     {
       "path": "routing/capability-lifecycle.json",
       "type": "file",
-      "sha256": "7acba6a51c2713191a73658ad0c538f32d8058531ac7fcab7bb5f2181498db26"
+      "sha256": "4d633aab1f1de647bf0f6fcac3fdb0f315a679ffbbb3822bcdc01b609ae2f43f"
     },
     {
       "path": "routing/capability-policy.json",
@@ -775,7 +775,7 @@
     {
       "path": "routing/capability-registry.json",
       "type": "file",
-      "sha256": "f28a1f93a65e7e11a91804eba9a1b50e4c9545599a3216d9aeb01d5b0038d3d7"
+      "sha256": "987abe9304de64a80ebfb4b6fc77d239005d6ce7a325eea8fe97fb205df1db80"
     },
     {
       "path": "routing/capability-routing-guide.md",
@@ -850,17 +850,22 @@
     {
       "path": "skills/notebooklm-research/SKILL.md",
       "type": "file",
-      "sha256": "61712ed3ba60e5309893765f83d185f6263c9672ceca7b8e6a65a252a968c1ab"
+      "sha256": "683b79556259a3836805903902c934a52b00687a664bd56cf5f5a261c53ef5a4"
     },
     {
       "path": "skills/notebooklm-research/agents/openai.yaml",
       "type": "file",
-      "sha256": "839bfebccc97eaba9d908deef11cda1313fa55db8684309e8f239c5da354963a"
+      "sha256": "ace654e758e19d646c61f2e9760605e58285626afc00ae0053eece46349d5a68"
+    },
+    {
+      "path": "skills/notebooklm-research/references/direct-research.md",
+      "type": "file",
+      "sha256": "58382ff52888532e53f3b4928d253329f48666045a96fd9a04e81942da2c164e"
     },
     {
       "path": "skills/notebooklm-research/references/studio.md",
       "type": "file",
-      "sha256": "3850a58d1798028b03ea091b53b3c63e065de62149eed37ca2ff5e47608add6c"
+      "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9"
     },
     {
       "path": "skills/thinking/architecture-challenge-framework/SKILL.md",
@@ -945,7 +950,7 @@
     {
       "path": "vendor/vendor-lock.json",
       "type": "file",
-      "sha256": "ed2b194804f60bf8052bd102f7dfc4185a37410eebe4d92b21ecb4722e6fb5ed"
+      "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5"
     },
     {
       "path": "workflows/advanced-agent-loop.md",
