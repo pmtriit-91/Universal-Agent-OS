@@ -1,11 +1,16 @@
 # Nợ kỹ thuật: đọc trọn vẹn NotebookLM Studio artifact qua một MCP contract
 
-ID: `AOS-NLM-DEBT-001`  
-Trạng thái: `DEFERRED`  
-Mức độ: `MATERIAL_FOLLOW_UP`, không phải blocker của AOS-14  
+ID: `AOS-NLM-DEBT-001`
+
+Trạng thái: `DEFERRED`
+
+Mức độ: `MATERIAL_FOLLOW_UP`, không phải blocker của AOS-14
+
 Authority: record nợ kỹ thuật canonical; roadmap và Context Memory chỉ liên kết hoặc
-chiếu lại record này  
-Phát hiện: 2026-07-21  
+chiếu lại record này
+
+Phát hiện: 2026-07-21
+
 Thời điểm đánh giá lại: AOS-19; bằng chứng thực địa thuộc AOS-21
 
 ## Vấn đề
@@ -178,4 +183,3 @@ Nợ chỉ được chuyển sang `RESOLVED` khi có bằng chứng cho tất c�
   không phải durable evidence.
 - Source cài đặt `notebooklm-mcp-cli 0.9.0` được inspect read-only; implementation
   tương lai phải pin lại upstream source thay vì dựa vào byte trong host environment.
-
