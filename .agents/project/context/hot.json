@@ -10,76 +10,124 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. AOS-13 Khảo cổ kiến trúc và tái lập baseline đã hoàn thành W1-W6 ở cấp investigation/design review; W6 đang chờ checkpoint Git. Target Constitution khóa primary user, input-transformation-output-outcome, định nghĩa 100% recovery là toàn bộ versioned critical set, 12 invariant và risk-tiered autonomy. Owner kiểm soát mission/risk ceiling; agent tối ưu reasoning, planning, delegation và reversible work trong scope. Constitution challenge bác unbounded recovery, duplicate authority, unlimited autonomy và silent constitution mutation. Dependency review giữ AOS-14 đến AOS-22 theo thứ tự Genesis, continuity, decision, orchestration, learning, scale, Control Center, field maturity và skill assembly. W6 gate pass lifecycle BOUND, Core 195/195, routing sync và aggregate eval 27/27; handoff là handoff-3f5cb9b4d6b8d80406378278. Next action tại clean HEAD là mở AOS-14 investigation/design cho Project Genesis schema/lifecycle/authority/adversarial fixtures; runtime chưa implement. NotebookLM chỉ là advisory cold research. LiveTube chỉ là historical consumer evidence; artifact quản trị cho chủ sở hữu dùng tiếng Việt, identifier/machine contract dùng tiếng Anh.",
+      "summary": "AOS-12.3 là baseline đã release; AOS-13 đã checkpoint tại cb780a5. AOS-13.1 NotebookLM Research Runtime đang active và chưa release. W1-W4 đã hoàn tất: host CLI/skills 0.9.0, universal MCP-first direct-research skill, Studio exploration, provenance pin, routing, decision/lifecycle receipts và behavioral eval. Sau khi restart Codex, live MCP 0.9.0, auth configured, 40-tool surface và safe notebook-list read đã được xác minh; upstream Codex skill là first-class install target. Skill-creator quick validator PASS với PyYAML trong isolated uv environment. Release manifest cố ý chưa refresh trước content commit nên Core mismatch là expected, không phải runtime PASS. Next action: content commit, verified manifest commit, aggregate release eval và final handoff; chỉ sau đó mới mở AOS-14 Project Genesis investigation/design. NotebookLM vẫn optional research-only, không phải boot/project/completion authority. LiveTube chỉ là historical consumer evidence.",
       "status": "active",
       "authority": "user-confirmed",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "33442c2d14f8419da86a4a681b5e823f09ac8c205aa6b0a7144510bf6f7effaf",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "sha256": "6ed4990c646e982ca7a3e2712238ffb50ae358757286f835e19cf426f9919d68",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "1aa5328dd51ac23c96d2525c833df6e755fd56579a5dcc7606f7f619d116172b",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "sha256": "2e76bb3ae576cf9378f069e7fbfe9970a1b4c5d0b23eb5af07891e7bc952f981",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
           "path": "docs/work-governance-contract.md",
-          "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "sha256": "3c53446aea941f8af6ee98dc9ce3881bcf6d740c6153db8bbf67d9e0146b279b",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
-          "path": "docs/evolution/aos-13/phase-charter.md",
-          "sha256": "a7b6dabb17540aed813e1316c02b5295004914989d1677faeb87f7406b2c6de6",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "path": "docs/notebooklm-research-operating-model.md",
+          "sha256": "eb4adbd80554a9814a2410d34324c49682a3788bf68e177c17c5d5f4fae6a47e",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
-          "path": "docs/evolution/aos-13/analysis/target-constitution-proposal.md",
-          "sha256": "7c4a1b8b01b3953a4c7f9272e1905bc33265038e827eb59019633cc517244631",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "path": "docs/evolution/aos-13-1/phase-charter.md",
+          "sha256": "f9c16210f8ba14e5160012be7c9bc42fb0da7ecf7cd9caf3cb96d0b6a3c6fae5",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
-          "path": "docs/evolution/aos-13/analysis/target-constitution-challenge.md",
-          "sha256": "e57a98fa69b50077ec1592f5270eb5db9fd7ab8d40d2fff30a786fc85c53cb5f",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "path": "docs/evolution/aos-13-1/evidence/upstream-and-host-audit.md",
+          "sha256": "cc2a4b39804b44e1b3be5e3433b6c86e4f3ee19aba787db4f2a7cbdae69b8445",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
-          "path": "docs/evolution/aos-13/analysis/dependency-sequence-review.md",
-          "sha256": "7bf636a6a47d98aceb914dd91405db13d13f0e0cb2920e1b52c3da251a9cc6bd",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "path": ".agents/skills/notebooklm-research/SKILL.md",
+          "sha256": "683b79556259a3836805903902c934a52b00687a664bd56cf5f5a261c53ef5a4",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
-          "path": "docs/evolution/aos-13/analysis/architecture-comparison-matrix.md",
-          "sha256": "8d69c9799cc89645942cfe175514b4cb91dad1c0ee3beede07239bfaeb9ead9f",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "path": ".agents/skills/notebooklm-research/references/direct-research.md",
+          "sha256": "58382ff52888532e53f3b4928d253329f48666045a96fd9a04e81942da2c164e",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         },
         {
-          "path": "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md",
-          "sha256": "6f3458ad07306ab248a07f6350d6d2f0709c3a46d0d3a379db755a42f9ebfc04",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
-        },
-        {
-          "path": ".agents/project/context/handoffs/handoff-3f5cb9b4d6b8d80406378278.json",
-          "sha256": "14476db3cc7175d2cf0afae7b0b69cb0a1ff2180dc633f9642e79b5d2bff02ba",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "path": ".agents/vendor/vendor-lock.json",
+          "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T03:55:45Z",
+      "updated_at": "2026-07-21T07:29:20Z",
       "supersedes": [],
       "tags": [
         "status",
         "aos-12.3-baseline",
-        "aos-13-verified",
-        "architecture-rebaseline",
-        "target-constitution-reviewed",
-        "risk-tiered-autonomy",
-        "dependency-sequence-reviewed",
-        "roadmap-authority",
-        "durable-work-governance",
-        "vietnamese-first-governance",
+        "aos-13-checkpointed",
+        "aos-13.1-active",
+        "notebooklm-mcp-0.9.0",
+        "direct-research-runtime",
+        "manifest-refresh-pending",
+        "fresh-mcp-reconnect-verified",
         "next-aos14-design"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "notebooklm-direct-research",
+      "project_id": "universal-agent-os",
+      "tier": "hot",
+      "kind": "guardrail",
+      "title": "NotebookLM direct research operating model",
+      "summary": "Use the release-owned NotebookLM skill as the universal consumer behavior projection. Prefer live MCP over CLI and query existing notebooks with the smallest relevant source scope; preserve conversation continuity and use Studio artifacts as exploration surfaces. If an exact Studio UI action is unavailable through MCP, use an authorized browser or a disclosed semantic query fallback instead of bulk-downloading the corpus. External mutations require matching user intent; deletion requires explicit confirmation. Persist only filtered findings and minimal provenance, verify technical claims locally, and never treat NotebookLM as boot, project, runtime, or completion authority.",
+      "status": "active",
+      "authority": "user-confirmed",
+      "source_refs": [
+        {
+          "path": "docs/notebooklm-research-operating-model.md",
+          "sha256": "eb4adbd80554a9814a2410d34324c49682a3788bf68e177c17c5d5f4fae6a47e",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
+        },
+        {
+          "path": "docs/evolution/aos-13-1/phase-charter.md",
+          "sha256": "f9c16210f8ba14e5160012be7c9bc42fb0da7ecf7cd9caf3cb96d0b6a3c6fae5",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
+        },
+        {
+          "path": ".agents/skills/notebooklm-research/SKILL.md",
+          "sha256": "683b79556259a3836805903902c934a52b00687a664bd56cf5f5a261c53ef5a4",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
+        },
+        {
+          "path": ".agents/skills/notebooklm-research/references/direct-research.md",
+          "sha256": "58382ff52888532e53f3b4928d253329f48666045a96fd9a04e81942da2c164e",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
+        },
+        {
+          "path": ".agents/skills/notebooklm-research/references/studio.md",
+          "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
+        },
+        {
+          "path": ".agents/vendor/vendor-lock.json",
+          "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
+        }
+      ],
+      "created_at": "2026-07-21T06:43:13Z",
+      "updated_at": "2026-07-21T07:29:30Z",
+      "supersedes": [],
+      "tags": [
+        "notebooklm",
+        "mcp-first",
+        "direct-research",
+        "studio-exploration",
+        "semantic-fallback",
+        "research-only",
+        "no-bulk-export-default"
       ]
     },
     {
@@ -96,11 +144,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T03:55:50Z",
+      "updated_at": "2026-07-21T06:42:23Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -121,11 +169,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "6266e1506dac7e4714af28b2e113a528afa3d4e9"
+          "git_commit": "cb780a552c07bc0122843b5c5640b185e77d5725"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T03:55:50Z",
+      "updated_at": "2026-07-21T06:42:23Z",
       "supersedes": [],
       "tags": [
         "ownership",

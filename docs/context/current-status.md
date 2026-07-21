@@ -5,11 +5,11 @@ Cập nhật: 2026-07-21
 ## Phase hiện tại
 
 Baseline kỹ thuật đã release vẫn là AOS-12.3. **AOS-13 — Khảo cổ kiến trúc và tái lập
-baseline** đã hoàn thành investigation/design review và đang chờ checkpoint Git W6.
-Major phase kế tiếp là AOS-14 Project Genesis; investigation/design AOS-14 chưa được
-mở. Mục đích AOS-13 là dựng lại Agent OS cũ, so sánh với kiến trúc canonical hiện
-tại, xác định điểm mạnh được giữ lại, regression và mission drift, đồng thời thiết lập
-target constitution đã review trước khi tiếp tục công việc kiến trúc runtime.
+baseline** đã hoàn thành investigation/design review, verification, handoff và
+checkpoint Git W6 tại commit `cb780a5`. **AOS-13.1 — Phổ quát hóa NotebookLM Research
+Runtime** hiện là checkpoint liên pha đang hoạt động và chưa release. AOS-14 Project
+Genesis chỉ mở sau khi AOS-13.1 đóng các gate skill/provenance/routing/reconnect;
+investigation/design AOS-14 chưa bắt đầu.
 
 Canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter và active
 scope đã được lưu. Các artifact quản trị chính dành cho chủ sở hữu đã chuyển sang
@@ -68,6 +68,13 @@ aggregate eval 27/27. W5 đã handoff bằng receipt bất biến
 `handoff-5e219fd2d7f43eef648004e1`; receipt lưu exact evidence hash, không biến Studio
 artifact thành authority.
 
+Owner đã khóa cách vận hành NotebookLM tại
+`docs/notebooklm-research-operating-model.md`: notebook/corpus hiện có là research
+runtime được agent dùng trực tiếp qua MCP; Studio là bề mặt khám phá và follow-up;
+download/export không phải workflow mặc định. Agent chỉ lưu kết luận đã lọc cùng
+provenance tối thiểu và vẫn phải xác minh claim kỹ thuật bằng Git/source/test/runtime.
+Quy tắc này không nâng NotebookLM thành boot hoặc completion authority.
+
 AOS13-W6 đã review target constitution, challenge record và dependency sequence.
 Contract mới khóa primary user, input/transformation/output/outcome, định nghĩa hữu
 hạn cho “100% recovery”, 12 invariant và risk-tiered autonomy. Challenge review bác
@@ -80,10 +87,30 @@ aggregate eval 27/27. Handoff bất biến là
 `handoff-3f5cb9b4d6b8d80406378278`; receipt lưu evidence hash tại thời điểm verification
 và không phải bằng chứng AOS-14 runtime.
 
-Next action tại clean HEAD sau checkpoint W6 là mở task investigation/design AOS-14 cho
-Project Genesis schema, lifecycle, authority và adversarial fixture. Project Genesis
-runtime vẫn chưa được implement. NotebookLM chỉ là advisory cold research, không phải
-completion authority.
+Host đã nâng `notebooklm-mcp-cli` bằng `uv tool` từ 0.8.6 lên 0.9.0, cài upstream
+user-level skill 0.9.0 cho Codex và nâng skill Antigravity lên 0.9.0. Codex MCP được
+cấu hình bằng `uvx`. Sau khi khởi động lại Codex, live MCP báo 0.9.0, auth
+`configured`, đủ 40 tool và có `download_all_artifacts`; safe notebook-list read cũng
+thành công. Upstream Codex skill là target cài đặt chính thức qua
+`nlm skill install codex`, không phải skill chỉ dành cho Antigravity. Provenance
+upstream pin tag `v0.9.0` tại commit
+`2f28855b1545ea321568be6e39dc8c2efb338dd5`; bằng chứng đã lọc nằm trong dossier
+AOS-13.1 và không chứa credential/account identifier.
+
+AOS13.1-W3/W4 đã hoàn tất universal release skill, direct-research reference,
+provenance 0.9.0, routing, decision/lifecycle receipt và eval coverage. Skill 12/12,
+vendor/provenance, routing sync, Router V2 18/18, Research Lab 14/14 và capability
+lifecycle 23/23 đều PASS. Ba route NotebookLM mới/cũ cũng PASS. Aggregate release eval
+chưa được claim PASS vì Core manifest cố ý chưa refresh trước content commit; working
+tree hiện có 11 release-owned file đổi và một manifest entry mới, nên
+`CORE_MANIFEST_MISMATCH` là kết quả đúng theo two-commit release policy.
+
+`skill-creator` quick validator cũng PASS bằng PyYAML trong isolated `uv` environment,
+không thêm dependency vào repository. Next action là tạo content commit, build
+verified manifest trỏ đúng commit đó, tạo manifest commit riêng và chạy aggregate
+release eval. Chỉ sau final verification/handoff mới mở investigation/design AOS-14
+cho Project Genesis. Project Genesis runtime vẫn chưa được implement. NotebookLM chỉ
+là advisory cold research, không phải completion authority.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về

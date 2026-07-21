@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "handoff-e5b1f82999764209247a596b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-1-notebooklm-universalization",
+  "from_owner": "codex-maintainer",
+  "to_owner": "next-agent",
+  "base_commit": "cb780a552c07bc0122843b5c5640b185e77d5725",
+  "created_at": "2026-07-21T07:17:14Z",
+  "verified_outcomes": [
+    "The release-owned NotebookLM capability now defines MCP-first direct research on existing notebooks, source-scoped follow-up, conversation continuity, Studio exploration, semantic/browser fallback, mutation boundaries, and filtered durable provenance for every consumer release.",
+    "Upstream notebooklm-mcp-cli 0.9.0 is pinned to full commit 2f28855b1545ea321568be6e39dc8c2efb338dd5 with MIT license and inspected file hashes; the upstream skill was adapted rather than vendored wholesale.",
+    "The host global package, Codex user skill, and Antigravity skill report 0.9.0; Codex MCP remains configured through uvx.",
+    "Skill validation 12/12, vendor/provenance validation, routing sync without manifest, Router V2 18/18, Skill Research Lab 14/14, capability lifecycle 23/23, three NotebookLM routes, decision receipt hash, lifecycle receipt hash, JSON validation, and whitespace validation pass.",
+    "Context Memory is FRESH and exposes AOS-13.1 as the active phase plus the release-skill NotebookLM guardrail to fresh agents."
+  ],
+  "unresolved_risks": [
+    "The live long-running MCP process in this Codex session still reports 0.8.6; a fresh session or reconnect must prove server_info 0.9.0 and the 40-tool surface.",
+    "Core and aggregate release gates intentionally report manifest mismatch because release-owned bytes changed before the required content commit; do not refresh the verified manifest against an uncommitted tree.",
+    "The optional skill-creator quick validator could not run because host Python lacks PyYAML; the native Agent OS skill validator passed and no package was installed for the duplicate check.",
+    "No content commit, manifest commit, stage, push, or public release has been performed."
+  ],
+  "next_action": "Review the AOS-13.1 content checkpoint. When the owner requests it, create the content commit first, build a verified manifest that points to that exact commit, create a separate manifest commit, then run a fresh Codex MCP server_info 0.9.0/40-tool check and the aggregate release eval before closing AOS-13.1 or opening AOS-14.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-13-1/phase-charter.md",
+      "sha256": "ad18e3f95bed105b03d550bd1c88ea278171b398b967530546539f34334c6d18"
+    },
+    {
+      "path": "docs/evolution/aos-13-1/evidence/upstream-and-host-audit.md",
+      "sha256": "c0224b9d29ebf85c1869a2c2dbc4745aeb30977c55953bfce1ada4b95f5e4a46"
+    },
+    {
+      "path": "docs/notebooklm-research-operating-model.md",
+      "sha256": "eb4adbd80554a9814a2410d34324c49682a3788bf68e177c17c5d5f4fae6a47e"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "fd1f5f982e521e6031cd7b5849ab2100eb379d42584b47e2208ec61674fd837d"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "2e76bb3ae576cf9378f069e7fbfe9970a1b4c5d0b23eb5af07891e7bc952f981"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/SKILL.md",
+      "sha256": "683b79556259a3836805903902c934a52b00687a664bd56cf5f5a261c53ef5a4"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/references/direct-research.md",
+      "sha256": "58382ff52888532e53f3b4928d253329f48666045a96fd9a04e81942da2c164e"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/references/studio.md",
+      "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9"
+    },
+    {
+      "path": ".agents/vendor/vendor-lock.json",
+      "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5"
+    },
+    {
+      "path": ".agents/routing/capability-descriptors.json",
+      "sha256": "00198616708ca41194d50ed099e87c973816352253d5f33b34a5d0fbd3bb074a"
+    },
+    {
+      "path": ".agents/routing/capability-decisions.json",
+      "sha256": "f2ef87d211541b4bec8b86264db743e2fd91ed378f0a57afb66bcded81efa42a"
+    },
+    {
+      "path": ".agents/routing/capability-lifecycle.json",
+      "sha256": "4d633aab1f1de647bf0f6fcac3fdb0f315a679ffbbb3822bcdc01b609ae2f43f"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "586701548f9cb6af6b290c4a53ea3d35173e06ab0e79a58670baa0d236f9a3ad"
+    },
+    {
+      "path": ".agents/evals/capability-lifecycle-routing.json",
+      "sha256": "f47d1089edd0adb2628ea783935b99af8dab077c025eadba12125b4886dd16c0"
+    }
+  ],
+  "content_sha256": "971a2e257ce58d2c46827505013c4432ab05eb7472f66529c4b0c691a9020e13"
+}

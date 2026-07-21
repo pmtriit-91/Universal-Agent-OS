@@ -129,6 +129,21 @@ liên kết với nhau thay vì trở thành các bản sao cạnh tranh. Agent 
 supersede artifact hiện hành thay vì tạo roadmap, task tracker hoặc decision history
 song song.
 
+### Invariant về nghiên cứu NotebookLM trực tiếp
+
+NotebookLM là research runtime trung gian dùng trực tiếp qua MCP, không phải kho để
+agent mặc định tải toàn bộ corpus hoặc Studio artifact về rồi tự đọc lại thủ công.
+Agent phải ưu tiên notebook hiện có, truy vấn tập nguồn nhỏ nhất, tiếp tục follow-up
+trên cùng research context và dùng report, data table, mind map, slides cùng các bề
+mặt Studio khác để khám phá, phản biện và đào sâu. Export chỉ là ngoại lệ phục vụ
+deliverable, offline evidence hoặc giới hạn tool cụ thể.
+
+Quy trình đầy đủ, bao gồm Studio tương tác, semantic fallback, provenance, authority
+và recovery cho agent mới, được quản trị duy nhất tại
+[`docs/notebooklm-research-operating-model.md`](notebooklm-research-operating-model.md).
+Kết luận NotebookLM vẫn phải quay về Git/source/test/runtime để verification trước khi
+thay đổi authority canonical hoặc claim completion.
+
 ### Chính sách ngôn ngữ
 
 Artifact quản trị dành cho chủ sở hữu như roadmap, current status, phase charter,
@@ -145,8 +160,8 @@ tiếng Việt liên kết tới artifact gốc.
 
 ### AOS-13 — Khảo cổ kiến trúc và tái lập baseline
 
-Trạng thái: **Đã hoàn thành điều tra, review, verification và handoff W6; chờ
-checkpoint Git.**
+Trạng thái: **Đã hoàn thành điều tra, review, verification, handoff và checkpoint Git
+W6 tại `cb780a5`.**
 
 Mục đích: dựng lại mô tả đáng tin cậy nhất về Agent OS cũ, so sánh với
 V9.1/AOS-12.3, phát hiện regression và mission drift, đồng thời thiết lập baseline
@@ -198,9 +213,28 @@ Exit gate:
   thoại cũ.
 - Có target constitution và thứ tự dependency đã review trước khi thiết kế AOS-14.
 
+### AOS-13.1 — Phổ quát hóa NotebookLM Research Runtime
+
+Trạng thái: **Checkpoint liên pha đang hoạt động; chưa release.**
+
+Mục đích: đưa mô hình direct MCP research, Studio exploration và export-by-exception
+vào chính release-owned NotebookLM capability để mọi consumer nhận cùng behavior,
+đồng thời pin và kiểm chứng upstream `notebooklm-mcp-cli` 0.9.0.
+
+Checkpoint này không đổi dependency sequence AOS-14 → AOS-22. Nó chỉ hoàn thiện
+research runtime dùng cho các phase sau. Phase authority nằm tại
+[`docs/evolution/aos-13-1/phase-charter.md`](evolution/aos-13-1/phase-charter.md).
+
+Exit gate:
+
+- Universal skill tự đủ nghĩa, không phụ thuộc docs riêng của canonical repository.
+- Upstream version/commit/license/hash, routing và behavior eval được refresh.
+- Global Codex integration được cài và live MCP 0.9.0 được xác minh sau reconnect.
+- Core/release gate pass và checkpoint hai commit hoàn tất trước khi claim release.
+
 ### AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Major phase kế tiếp; investigation/design chưa bắt đầu.**
+Trạng thái: **Major phase kế tiếp sau AOS-13.1; investigation/design chưa bắt đầu.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
@@ -409,6 +443,8 @@ số lượng feature và dung lượng tài liệu tự thân không làm tăng
 - Discovery theo event và manual; không có background daemon ẩn.
 - Agent tự động research và evaluation; activation vào release cần approval.
 - GitHub và NotebookLM là research connector tùy chọn, không bao giờ là boot authority.
+  Khi NotebookLM khả dụng, agent ưu tiên direct MCP research trên notebook/corpus hiện
+  có và không bulk-download hoặc dựng lại corpus theo thói quen.
 - Không tự động install, commit, push, publish hoặc thực thi upstream script.
 - Candidate `project-local` luôn thuộc consumer và không bao giờ được activate vào
   canonical distributable portfolio.

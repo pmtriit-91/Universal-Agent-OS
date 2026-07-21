@@ -36,6 +36,18 @@
       "constraints": ["Vendored bytes remain unchanged.", "Only the exact pinned allowlist may load.", "Vendor skills remain task-scoped references."],
       "supersedes": null,
       "content_sha256": "1e6fc21339644fd969a548a8edd2a4af83524cfb0494085c79a1b842234a9f0d"
+    },
+    {
+      "id": "aos13-1-notebooklm-v090-adaptation",
+      "candidate_id": "notebooklm-mcp-cli-v0.9.0",
+      "capability_ids": ["notebooklm_research"],
+      "decided_at": "2026-07-21T07:08:00Z",
+      "decision": "adapt-local-skill",
+      "evidence": ["vendor/vendor-lock.json", "skills/notebooklm-research/SKILL.md", "skills/notebooklm-research/references/direct-research.md"],
+      "rationale": "Keep a concise MCP-first Agent OS adaptation of upstream 0.9.0 so every consumer can research existing notebooks and Studio surfaces directly without inheriting bulk-download, installer, Git, or competing interface-selection policy.",
+      "constraints": ["Live MCP schemas override versioned examples.", "NotebookLM remains optional research-only authority.", "External mutations require matching user intent; deletion requires explicit confirmation.", "Bulk artifact download is backup/export only, never the default research path."],
+      "supersedes": "aos3-notebooklm-adaptation",
+      "content_sha256": "5c9c059a1041f50ca397fa0007a7b27d5197e0a7c223af07730da53395b77a80"
     }
   ]
 }

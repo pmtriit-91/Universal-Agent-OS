@@ -1,7 +1,7 @@
 # NotebookLM Studio reference
 
 Use runtime `studio_status(action="list_types")` as the option authority. The
-current MCP exposes these artifact classes:
+0.9.0 research baseline exposes these artifact classes, but live schemas always win:
 
 | Intent | `artifact_type` | Main options |
 | --- | --- | --- |
@@ -30,12 +30,23 @@ format options from the requested artifact without an intake questionnaire.
 
 ## Lifecycle
 
-1. Obtain explicit generation intent.
-2. Call `studio_create(..., confirm=True)` with selected `source_ids` when useful.
-3. Poll `studio_status` until `completed`, `failed`, or the bounded wait expires.
-4. Use `studio_revise` only for targeted slide changes; it creates a new artifact.
-5. Download or export only when the user requests a local or Workspace artifact.
+1. Inspect existing artifacts before creating a duplicate. Existing artifacts may be
+   used as exploration surfaces for focused notebook follow-up.
+2. Obtain explicit generation intent.
+3. Call `studio_create(..., confirm=True)` with selected `source_ids` when useful.
+4. Poll the specific artifact with `studio_status` until `completed`, `failed`, or the
+   bounded wait expires. The 0.9.0 server returns lean paginated status by default;
+   request detailed prompt/source data only when it is needed.
+5. Use `studio_revise` only for targeted slide changes; it creates a new artifact.
+6. Download or export only for a requested deliverable, evidence, retention, or a
+   concrete inspection limitation. `download_all_artifacts` is a bulk backup/export
+   capability, never a default research step.
 
-Research basis: `jacob-bd/notebooklm-mcp-cli` 0.8.7 at commit
-`74e38de4c9966622d2906bb9b10295a7741dfe94` (MIT). This reference is a concise
+For mind-map branch exploration, use a live Studio interaction when available. If the
+MCP has no node interaction method, prefer an authorized authenticated browser for
+exact UI state or formulate a focused `notebook_query` from the node label/path and
+disclose the semantic fallback. Do not download the corpus to simulate a click.
+
+Research basis: `jacob-bd/notebooklm-mcp-cli` 0.9.0 at commit
+`2f28855b1545ea321568be6e39dc8c2efb338dd5` (MIT). This reference is a concise
 Agent OS adaptation; live MCP schemas take precedence over the upstream guide.

@@ -39,11 +39,25 @@ finding, constraint, uncertainty, decision và acceptance result.
 | Bằng chứng verification | Git, test, source evidence và `docs/evidence/**` khi cần report bền vững | Claim chỉ rõ bằng chứng; tài liệu không tự chứng minh runtime behavior |
 | Handoff | `.agents/project/context/handoffs/**` | Outcome, risk, next action và evidence có thể xác minh bằng hash |
 | Projection phục vụ recovery | Context Memory và Project Memory skill được sinh | Chỉ là projection; không thể override source |
+| Research operating model | `docs/notebooklm-research-operating-model.md` | NotebookLM được dùng trực tiếp qua MCP; export không phải mặc định |
 | Research synthesis | NotebookLM hoặc external research artifact | Chỉ mang tính tư vấn; phải đối chiếu với bằng chứng canonical |
 
 Khi artifact người đọc được và record máy đọc được mô tả cùng một công việc, một bên
 được chỉ định là authority còn bên kia lưu ID hoặc link. Chúng không được tiến hóa
 như hai bản sao độc lập.
+
+### NotebookLM là research runtime, không phải export pipeline
+
+Với nghiên cứu nhiều nguồn, agent dùng notebook đã tồn tại và MCP để truy vấn,
+follow-up, tìm xung đột, phản biện và khai thác Studio just-in-time. Report, data table,
+mind map, slides và artifact Studio khác là bề mặt khám phá có thể dẫn tới câu hỏi tiếp
+theo; chúng không chỉ là file đầu ra để tải về.
+
+Agent không bulk-download corpus hoặc tái dựng kho nghiên cứu local theo mặc định.
+Chỉ kết luận đã lọc cùng notebook/source/query/artifact ID, limitation và bằng chứng
+verification cần thiết mới được lưu bền vững. Quy trình chi tiết và fallback khi MCP
+không biểu diễn đầy đủ tương tác Studio nằm tại
+[`docs/notebooklm-research-operating-model.md`](notebooklm-research-operating-model.md).
 
 ## Lifecycle bắt buộc
 

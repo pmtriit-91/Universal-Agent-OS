@@ -1,5 +1,24 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-13.1 — NotebookLM direct research runtime
+
+- Changed the release-owned NotebookLM skill from artifact-oriented guidance to an
+  MCP-first direct research workflow over existing notebooks and curated sources.
+- Added source-scoped follow-ups, conversation continuity, Studio exploration, mind
+  map semantic/browser fallback, and durable filtered-provenance guidance.
+- Kept NotebookLM optional and research-only; repository, Git, tests, compiler, and
+  runtime remain authority for project and completion claims.
+- Classified Studio generation and external mutation by user intent, with deletion
+  requiring explicit confirmation and bulk artifact download reserved for authorized
+  delivery or backup rather than routine research.
+- Updated inspected upstream provenance to `notebooklm-mcp-cli` 0.9.0 at full commit
+  `2f28855b1545ea321568be6e39dc8c2efb338dd5` without vendoring the upstream installer,
+  Git workflow, or competing interface-selection policy.
+- Added routing and shadow-eval coverage for direct notebook research, Studio branch
+  exploration, local-evidence negatives, and unwanted bulk export.
+- Host-level CLI/MCP and user-scope skill updates are maintenance evidence only; they
+  are not release payload or proof that a live client reconnected successfully.
+
 ## V9.1.0 AOS-12.3 — Private-beta hardening
 
 - Added a dependency-free, read-only publication audit that separates automatic

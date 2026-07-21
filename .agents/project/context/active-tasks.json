@@ -201,6 +201,59 @@
         "docs/roadmap.md",
         "docs/work-governance-contract.md"
       ]
+    },
+    {
+      "id": "notebooklm-direct-research-doctrine",
+      "title": "Persist the direct NotebookLM MCP research operating model",
+      "owner": "codex-maintainer",
+      "scope": [
+        "AGENTS.md",
+        "docs/notebooklm-research-operating-model.md",
+        "docs/roadmap.md",
+        "docs/work-governance-contract.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "cb780a552c07bc0122843b5c5640b185e77d5725",
+      "status": "handed-off",
+      "claimed_at": "2026-07-21T06:40:37Z",
+      "updated_at": "2026-07-21T06:45:08Z",
+      "evidence": [
+        "docs/evolution/aos-13/evidence/notebooklm-manifest.json",
+        "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md"
+      ]
+    },
+    {
+      "id": "aos13-1-notebooklm-universalization",
+      "title": "Universalize the NotebookLM MCP research runtime and release skill",
+      "owner": "next-agent",
+      "scope": [
+        "docs/evolution/aos-13-1/**",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/notebooklm-research-operating-model.md",
+        ".agents/skills/notebooklm-research/**",
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/capability-descriptors.json",
+        ".agents/routing/capability-decisions.json",
+        ".agents/routing/capability-lifecycle.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/evals/capability-lifecycle-routing.json",
+        ".agents/vendor/vendor-lock.json",
+        ".agents/_manifest/CHANGELOG.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "cb780a552c07bc0122843b5c5640b185e77d5725",
+      "status": "active",
+      "claimed_at": "2026-07-21T07:04:08Z",
+      "updated_at": "2026-07-21T07:17:14Z",
+      "evidence": [
+        "docs/notebooklm-research-operating-model.md",
+        ".agents/skills/notebooklm-research/SKILL.md",
+        ".agents/vendor/vendor-lock.json"
+      ]
     }
   ]
 }

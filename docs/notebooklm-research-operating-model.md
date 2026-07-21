@@ -1,0 +1,136 @@
+# Mô hình vận hành nghiên cứu NotebookLM qua MCP
+
+Trạng thái: chính sách nghiên cứu đang hoạt động của canonical source workspace
+
+## Phạm vi phát hành và nguồn hành vi phổ quát
+
+Tài liệu này là governance authority của canonical source workspace. Hành vi phải đi
+theo mọi bản Agent OS được đóng gói tại
+`.agents/skills/notebooklm-research/SKILL.md` cùng các reference của skill đó. Vì vậy:
+
+- consumer agent chỉ cần boot release skill vẫn biết direct-research-first, cách dùng
+  Studio để khám phá, mutation boundary và yêu cầu đối chiếu bằng chứng;
+- docs này giải thích rationale, ownership và policy dài hạn nhưng không phải điều
+  kiện để capability hoạt động trong một project consumer;
+- khi hai bề mặt lệch nhau, release không được tuyên bố hoàn tất cho tới khi projection
+  trong skill được đồng bộ và eval lại; không duy trì hai catalog hành vi độc lập.
+
+## Mục đích
+
+NotebookLM là research runtime trung gian để agent làm việc trực tiếp với một corpus
+nguồn đã được tuyển chọn, không phải kho artifact mà agent phải tải toàn bộ về rồi đọc
+lại thủ công. MCP là bề mặt truy cập mặc định cho việc chọn notebook, kiểm tra nguồn,
+truy vấn, tiếp tục hội thoại nghiên cứu và sử dụng các khả năng Studio.
+
+Mục tiêu vận hành là giảm việc nạp tài liệu lặp lại vào context window, bảo toàn môi
+trường nghiên cứu qua nhiều phiên và giúp agent dành context cho phản biện, quyết định
+và verification. Download/export chỉ phục vụ một deliverable vật lý, offline evidence
+hoặc định dạng mà công cụ trực tiếp chưa thể đọc; nó không phải bước mặc định.
+
+## Vị trí trong authority
+
+```text
+NotebookLM notebook + sources + Studio
+        -> research, retrieval, synthesis, critique và discovery
+        -> claim có source ID/query ID/artifact ID và mức bất định
+        -> đối chiếu với repository, Git, test hoặc runtime
+        -> chỉ kết luận đã kiểm chứng mới đi vào authority canonical
+```
+
+NotebookLM và Studio là `research-only`. Chúng không thể bind project, xác định Git
+state, tự thay đổi mission, chứng minh runtime completion hoặc thắng source canonical.
+Sự cố NotebookLM, MCP hoặc giao diện Studio phải làm research capability chuyển sang
+degraded mode; nó không được làm hỏng boot, routing hoặc recovery của Agent OS.
+
+## Quy trình mặc định: direct-research-first
+
+1. Kiểm tra live MCP schema và authentication hiện hành; không suy đoán tool hoặc
+   parameter từ trí nhớ.
+2. Tìm và chọn notebook hiện có trước khi tạo notebook mới. Dùng notebook/source
+   manifest nếu repository đã pin ID, ownership, purpose và provenance.
+3. Kiểm tra source inventory và chỉ chọn tập nguồn nhỏ nhất đủ trả lời câu hỏi. Không
+   tải toàn corpus về chỉ để agent tự đọc tuần tự.
+4. Dùng MCP truy vấn trực tiếp. Với chuỗi nghiên cứu liên tục, giữ `conversation_id`
+   để follow-up dùng đúng ngữ cảnh; mở conversation mới khi câu hỏi hoặc authority
+   boundary thay đổi đáng kể.
+5. Yêu cầu NotebookLM tách sourced fact, xung đột nguồn, phản biện, evidence gap và
+   inference. Câu trả lời quan trọng phải giữ notebook ID, source ID và query hoặc
+   conversation ID khi tool cung cấp.
+6. Dùng Studio như các bề mặt nghiên cứu, không chỉ như sản phẩm xuất bản:
+   - report cho synthesis dài;
+   - data table cho extraction và so sánh có cấu trúc;
+   - mind map cho khám phá quan hệ và chọn nhánh đào sâu;
+   - slides/infographic/audio/video cho góc nhìn truyền đạt hoặc review;
+   - quiz/flashcards cho kiểm tra coverage khi phù hợp.
+7. Đặt câu hỏi tiếp theo trực tiếp trên notebook từ finding hoặc nhánh Studio đáng chú
+   ý. Không coi artifact đầu tiên là kết luận cuối.
+8. Đối chiếu claim ảnh hưởng tới architecture, roadmap, implementation hoặc completion
+   với Git/source/test/runtime của repository.
+9. Chỉ lưu kết luận đã lọc, provenance tối thiểu, conflict, unknown và quyết định cần
+   tồn tại lâu dài. Không sao chép toàn bộ notebook, raw conversation hoặc corpus vào
+   Git.
+
+## Mind map và Studio tương tác
+
+Mind map là một research navigator. Agent dùng node, quan hệ cha-con và nhánh lân cận
+để tạo vòng lặp hỏi đáp có ngữ cảnh, ví dụ chọn một node về `Durable Work Governance`
+rồi truy vấn nó trong ngữ cảnh nhánh `Governance` và các nguồn đã chọn.
+
+Ưu tiên theo thứ tự:
+
+1. dùng tool Studio/MCP trực tiếp nếu live schema hỗ trợ thao tác cần thiết;
+2. nếu thao tác click/expand chưa được MCP biểu diễn nhưng UI được phép và khả dụng,
+   dùng browser đã đăng nhập để tương tác với Studio;
+3. nếu chỉ có cấu trúc artifact, dùng node và ancestry để tạo truy vấn tương đương qua
+   `notebook_query`, đồng thời ghi rõ đây là semantic fallback chứ không phải exact UI
+   interaction.
+
+Không được thay thế một thao tác Studio thiếu bằng việc bulk-download toàn bộ nguồn.
+Nếu metadata MCP và UI mâu thuẫn, giữ artifact ID, ghi conflict và xác minh qua bề mặt
+thứ hai trước khi kết luận type hoặc trạng thái.
+
+## Khi nào được tạo, thay đổi hoặc export
+
+Các thao tác tạo notebook, thêm nguồn, chạy research tìm nguồn mới, tạo/revise Studio
+artifact, share, download/export hoặc delete là external state change. Chúng chỉ được
+thực hiện khi user intent hoặc active task cho phép và phải giữ ID/provenance trả về.
+
+Export hợp lệ khi ít nhất một điều kiện đúng:
+
+- người dùng yêu cầu deliverable cục bộ;
+- cần file để review định dạng, offline handoff hoặc bằng chứng tái lập được;
+- live tool không thể đọc loại artifact nhưng nội dung cần thiết cho task;
+- retention policy yêu cầu snapshot đã redaction và có scope rõ ràng.
+
+Export không hợp lệ chỉ vì agent quen đọc file local hoặc chưa thử MCP direct query.
+
+## Durable record tối thiểu
+
+Khi research ảnh hưởng công việc sau, record chỉ giữ phần cần thiết:
+
+- notebook ID, ownership và purpose;
+- source ID hoặc source subset thực sự được dùng;
+- query/conversation/artifact ID nếu công cụ trả về;
+- sourced claim, conflict, unknown và inference đã tách rõ;
+- repository evidence dùng để xác minh hoặc bác claim;
+- quyết định, limitation và next action.
+
+Studio output không tự trở thành source authority. Không thêm lại artifact do
+NotebookLM sinh vào chính notebook như nguồn mới nếu không có mục đích rõ ràng, vì có
+thể tạo vòng lặp tự trích dẫn và làm mờ provenance.
+
+## Recovery cho agent mới
+
+Khi task cần research nhiều nguồn, agent mới phải:
+
+1. đọc policy này và notebook manifest được phase/project chỉ định;
+2. kết nối notebook hiện có thay vì dựng lại corpus;
+3. kiểm tra source/artifact freshness và limitation đã ghi;
+4. truy vấn trực tiếp, tiếp tục nghiên cứu just-in-time;
+5. quay về repository để verify claim trước khi thay đổi authority hoặc tuyên bố hoàn
+   thành.
+
+Notebook AOS-13 hiện tại được pin tại
+[`docs/evolution/aos-13/evidence/notebooklm-manifest.json`](evolution/aos-13/evidence/notebooklm-manifest.json).
+Đây là ví dụ application-owned cho một workstream nghiên cứu; ID của notebook đó không
+được hard-code vào universal release hoặc dùng cho project khác.

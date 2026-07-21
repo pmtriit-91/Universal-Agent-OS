@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-15T00:00:00Z",
+  "generated_at": "2026-07-21T07:08:00Z",
   "packages": [
     {
       "id": "addy-agent-skills-curated",
@@ -39,19 +39,20 @@
     {
       "id": "notebooklm-mcp-cli",
       "repository": "https://github.com/jacob-bd/notebooklm-mcp-cli",
-      "version": "0.8.7",
-      "commit": "74e38de4c9966622d2906bb9b10295a7741dfe94",
+      "version": "0.9.0",
+      "commit": "2f28855b1545ea321568be6e39dc8c2efb338dd5",
       "license": "MIT",
       "integration": "adapt-local-skill",
       "files_inspected": {
-        "src/notebooklm_tools/data/SKILL.md": "713f7ce33951e96dfde9a3055579ef34136cd2c60bcc0d1c84e567ca927fca88",
-        "src/notebooklm_tools/data/references/studio-prompting-guide.md": "0b2d2a02138e1d535fc42b69d069071056593136755a8d448340ad11e0705200"
+        "src/notebooklm_tools/data/SKILL.md": "1d7244317830816cca98a25a92ac0aa359ac5d409c28017642a9047f625699dc",
+        "src/notebooklm_tools/data/references/studio-prompting-guide.md": "51c26cfbc2dea440f676501cf19fe712bba347640f064bcd3f86ed3cbd68a3f9"
       },
       "local_influence": [
         "skills/notebooklm-research/SKILL.md",
+        "skills/notebooklm-research/references/direct-research.md",
         "skills/notebooklm-research/references/studio.md"
       ],
-      "decision": "Upstream skill is 891 lines and uses extra frontmatter; adapt only the MCP and Studio procedure."
+      "decision": "Upstream skill is 898 lines and includes interface-selection, installer, bulk-download, and Git workflow policy that cannot become universal authority; adapt only MCP-first direct research, auth, follow-up, Studio, and bounded lifecycle procedures."
     },
     {
       "id": "obra-superpowers",

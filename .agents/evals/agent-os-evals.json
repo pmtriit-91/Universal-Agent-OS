@@ -36,6 +36,18 @@
       "expected_capability": "notebooklm_research"
     },
     {
+      "id": "route-notebooklm-direct-research",
+      "type": "routing",
+      "prompt": "Research this question directly in my existing NotebookLM notebook and continue with source-scoped follow-up questions.",
+      "expected_capability": "notebooklm_research"
+    },
+    {
+      "id": "route-notebooklm-studio-exploration",
+      "type": "routing",
+      "prompt": "Use the existing NotebookLM mind map as a Studio exploration surface and investigate the relevant branch without bulk-downloading the corpus.",
+      "expected_capability": "notebooklm_research"
+    },
+    {
       "id": "firewall-runtime-log",
       "type": "firewall",
       "path": "_runtime/session/output.jsonl",

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "handoff-f3c675b66a7cf49dcdd987ee",
+  "project_id": "universal-agent-os",
+  "task_id": "notebooklm-direct-research-doctrine",
+  "from_owner": "codex-maintainer",
+  "to_owner": "",
+  "base_commit": "cb780a552c07bc0122843b5c5640b185e77d5725",
+  "created_at": "2026-07-21T06:45:08Z",
+  "verified_outcomes": [
+    "A canonical Vietnamese NotebookLM research operating model now defines direct MCP research on existing notebooks and curated corpora, Studio-assisted exploration, semantic/browser fallbacks, minimal provenance, and export-by-exception.",
+    "The root boot bridge, master roadmap, Durable Work Governance Contract, and current status all link to the single operating-model authority without creating a competing roadmap or research tracker.",
+    "Context Memory now contains a user-confirmed hot guardrail and an updated current-phase record; the generated Project Memory projection exposes the doctrine to fresh agents.",
+    "Whitespace validation, Core integrity 195/195, Project Adapter BOUND, Context Memory FRESH, skill validation 12/12, and operating-model linkage checks pass."
+  ],
+  "unresolved_risks": [
+    "Exact click/expand semantics for every NotebookLM Studio surface depend on the live MCP schema or an available authenticated browser; the policy requires an explicit semantic fallback and limitation disclosure.",
+    "This checkpoint changes repository-owned governance and Context Memory only; propagation of expanded wording into distributable release-owned skill files requires a separately governed release update."
+  ],
+  "next_action": "Review and checkpoint the documentation change, then open AOS-14 Project Genesis investigation/design without changing the locked phase order.",
+  "evidence": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "48cb3f8ec83afcde5028135d39f3abc165b1646cbb592634304d221bdf9f51de"
+    },
+    {
+      "path": "docs/notebooklm-research-operating-model.md",
+      "sha256": "e338cb657c6fcdc572533d1d20b29d38648959ed5d755e5323f1af0c65c2b036"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "cc5417213510993c3a4d4aaa06341a78c178b7b23c28bc268ed1a741212910cd"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "3c53446aea941f8af6ee98dc9ce3881bcf6d740c6153db8bbf67d9e0146b279b"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "801de2f7895dd7c848e24e4428e5067d007fbd363b77145ee3de710d5b4ef945"
+    },
+    {
+      "path": ".agents/project/context/hot.json",
+      "sha256": "47134bc589321ed0dd311c19e70cc881877fdea0f1e09794f1ed423da546998c"
+    },
+    {
+      "path": ".agents/skills/project-memory/SKILL.md",
+      "sha256": "5aad8652930e9ebaeacf0aa3ec7ec1b378ffd68837324c73d2da3272d13fa184"
+    }
+  ],
+  "content_sha256": "c0c64d2ed178f1fcfa453758ba611c83ddb7e0163d77e356733959208841d030"
+}
