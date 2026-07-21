@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "manifest_id": "aos13-w5-notebooklm-manifest",
+  "project_id": "universal-agent-os",
+  "generated_at": "2026-07-21T03:36:26Z",
+  "base_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84",
+  "authority": "cold-research-only",
+  "notebook": {
+    "id": "f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1",
+    "title": "Universal Agent OS — Architecture Evolution AOS-13",
+    "url": "https://notebooklm.google.com/notebook/f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1",
+    "ownership": "owned",
+    "is_shared": false,
+    "created_at": "2026-07-21T03:19:35Z",
+    "last_modified_observed_at": "2026-07-21T03:33:40Z",
+    "sharing_changed": false
+  },
+  "connector": {
+    "name": "notebooklm-mcp-cli",
+    "version": "0.8.6",
+    "latest_version_observed": "0.9.0",
+    "update_available": true,
+    "update_applied": false,
+    "auth_status": "configured"
+  },
+  "source_manifest": {
+    "path": "docs/evolution/aos-13/evidence/source-manifest.json",
+    "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44",
+    "notebooklm_source_id": "39f01de4-3e4c-4002-b993-25e34784450c"
+  },
+  "source_sets": {
+    "independent": {
+      "purpose": "Generate an external synthesis before NotebookLM can see W2, W3, or W4 conclusions.",
+      "source_count": 23,
+      "sources": [
+        { "evidence_id": "aos13-w1-source-manifest", "notebooklm_source_id": "39f01de4-3e4c-4002-b993-25e34784450c" },
+        { "evidence_id": "legacy-evolution-through-v8", "notebooklm_source_id": "9c372e04-d830-43e5-9866-0ba3c54afd6c" },
+        { "evidence_id": "legacy-history-through-v8", "notebooklm_source_id": "18caaf5e-a647-4d57-85b3-9a9c3ee9df2a" },
+        { "evidence_id": "legacy-v8-architecture", "notebooklm_source_id": "85429a22-3e40-4912-aa73-fbac86287e21" },
+        { "evidence_id": "legacy-lessons-through-v8", "notebooklm_source_id": "80c626f4-f117-4f30-9db5-367b7f2e872a" },
+        { "evidence_id": "legacy-changelog-through-v8", "notebooklm_source_id": "576cca6d-b52e-4bec-ae7d-83574a91806d" },
+        { "evidence_id": "aos2-contract-design", "notebooklm_source_id": "f926b570-0907-4feb-93b6-0319bde6a2c6" },
+        { "evidence_id": "aos3-notebook-superpowers-review", "notebooklm_source_id": "cbe244be-c438-48f0-96a9-30dfc247ef30" },
+        { "evidence_id": "aos3-update-report", "notebooklm_source_id": "52fe970e-aed7-4761-873f-316f3f017586" },
+        { "evidence_id": "aos4-binding-report", "notebooklm_source_id": "3ddb7ea9-0baa-44fc-ba31-7c8413ba1c04" },
+        { "evidence_id": "aos5-update-planner-report", "notebooklm_source_id": "b5f6dbe1-939e-4d0c-a866-531cd164fbc3" },
+        { "evidence_id": "current-runtime-kernel", "notebooklm_source_id": "0dad646a-a848-4428-b1cc-155284c3890c" },
+        { "evidence_id": "current-release-manifest", "notebooklm_source_id": "3630c97a-85be-478c-bf00-e5f9e4ee7fee" },
+        { "evidence_id": "current-roadmap", "notebooklm_source_id": "d17a3239-2c74-4dc8-9e2e-6a461b8a6be1" },
+        { "evidence_id": "current-status", "notebooklm_source_id": "b32e4f1f-d4f7-4ff4-a385-ce443a8b33ca" },
+        { "evidence_id": "durable-work-contract", "notebooklm_source_id": "b500929d-ac57-4a1b-aa52-7cb204d147e0" },
+        { "evidence_id": "aos13-phase-charter", "notebooklm_source_id": "c3e9cc07-9d2f-4938-aaa2-d70c1a568b00" },
+        { "evidence_id": "aos11-context-memory-contract", "notebooklm_source_id": "279d1b16-ba61-4e57-aa13-5ec1dd3d8114" },
+        { "evidence_id": "aos12-cross-project-release-contract", "notebooklm_source_id": "dfd26027-89ab-41ee-9004-3a16ddff0af7" },
+        { "evidence_id": "codex-audit-local", "notebooklm_source_id": "fb412b91-6afb-4fba-82eb-c33a36b4f892" },
+        { "evidence_id": "context-os-v1-local", "notebooklm_source_id": "6b54ee82-8bdf-432e-98c1-c95b6e738587" },
+        { "evidence_id": "context-os-v2-local", "notebooklm_source_id": "26cd0a86-27ae-4d5c-9f38-b431c4a70dd9" },
+        { "evidence_id": "livetube-recovery-report-local", "notebooklm_source_id": "78b45b32-ed34-4ccc-951c-c012011fd201" }
+      ]
+    },
+    "reconciliation": {
+      "purpose": "Reconcile the independent synthesis against the evidence-reviewed W2, W3, and W4 outputs.",
+      "source_count": 3,
+      "sources": [
+        {
+          "evidence_id": "w2-legacy-reconstruction",
+          "path": "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
+          "sha256": "9eeaa080ca16bd0bf35e5faa6fd39d5b59f00e3fca7d65475aa9a2dd3debc1e3",
+          "notebooklm_source_id": "0e0b80d9-f46a-4342-986d-84bd0eef113e"
+        },
+        {
+          "evidence_id": "w3-current-assessment",
+          "path": "docs/evolution/aos-13/analysis/current-architecture-assessment.md",
+          "sha256": "c3f2f38e5af1fed5cd3b27a9215f082c6a8a86570479baaeb74be6d260f3ac4b",
+          "notebooklm_source_id": "a987bd47-9d2f-4462-8a57-4295e4288f4a"
+        },
+        {
+          "evidence_id": "w4-comparison-matrix",
+          "path": "docs/evolution/aos-13/analysis/architecture-comparison-matrix.md",
+          "sha256": "8d69c9799cc89645942cfe175514b4cb91dad1c0ee3beede07239bfaeb9ead9f",
+          "notebooklm_source_id": "f3af5506-7b67-457e-8762-c61fc80a55d4"
+        }
+      ]
+    }
+  },
+  "queries": [
+    {
+      "id": "independent-synthesis",
+      "status": "success",
+      "conversation_id": "96534db6-6e88-42ed-b181-ba4ac41d9314",
+      "source_set": "independent",
+      "authority": "advisory"
+    },
+    {
+      "id": "w2-w4-reconciliation",
+      "status": "success",
+      "conversation_id": "96534db6-6e88-42ed-b181-ba4ac41d9314",
+      "source_set": "reconciliation-plus-manifest-roadmap",
+      "authority": "advisory"
+    },
+    {
+      "id": "apply-update-and-r02-correction",
+      "status": "success",
+      "conversation_id": "96534db6-6e88-42ed-b181-ba4ac41d9314",
+      "source_set": "w3-w4-only",
+      "authority": "advisory"
+    }
+  ],
+  "studio_artifacts": [
+    {
+      "type": "report",
+      "artifact_id": "2c76c555-7749-49b5-be33-a68f4b462d37",
+      "status": "completed",
+      "source_set": "independent",
+      "reconciled_by": "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md"
+    },
+    {
+      "type": "data_table",
+      "artifact_id": "1abbc5e0-b918-427e-9214-96a3c66253ab",
+      "status": "completed",
+      "source_set": "independent",
+      "reconciled_by": "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md"
+    },
+    {
+      "type": "mind_map",
+      "artifact_id": "a22b8999-0a3c-46c6-86ac-ba9182ad74bd",
+      "status": "completed",
+      "source_set": "independent",
+      "connector_observation": "studio_create returned a mind_map payload and the NotebookLM UI showed a completed mind-map card; studio_status misclassified the same artifact ID as flashcards",
+      "verified_by": "notebooklm-ui-read-only-inspection",
+      "reconciled_by": "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md"
+    },
+    {
+      "type": "slide_deck",
+      "artifact_id": "64f30924-8dbc-42e5-b842-98558c53c7ca",
+      "title": "Universal Agent OS Architectural Archaeology",
+      "status": "completed",
+      "source_set": "independent",
+      "connector_observation": "three early MCP polls returned unknown while the UI showed generation in progress; the final UI and MCP checks both reported completion, and MCP exposed a download URL",
+      "verified_by": "notebooklm-ui-and-mcp-status",
+      "reconciled_by": "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md"
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "path": ".agents/_manifest/legacy/v8-architecture-report.md",
+      "notebooklm_source_id": "f389a0a2-1f55-4ff1-98c7-707a95ed4bd5",
+      "reason": "working-tree hash did not match the pinned W1 snapshot",
+      "resolution": "deleted from notebook and replaced with exact text from commit 95d81bfac721e380d0ff9002533d906049dc9fd2"
+    }
+  ],
+  "completion_rule": "NotebookLM outputs cannot change current status, close W5, or alter W4 verdicts without reconciliation against repository and Git evidence."
+}

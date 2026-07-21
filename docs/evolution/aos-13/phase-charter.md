@@ -44,7 +44,7 @@ Mỗi claim quan trọng phải được gắn nhãn `VERIFIED`, `INFERRED`, `UN
 | AOS13-W2 | Dựng lại kiến trúc cũ | Verified | [Báo cáo legacy có phân loại bằng chứng](analysis/legacy-architecture-reconstruction.md) |
 | AOS13-W3 | Đánh giá kiến trúc hiện tại | Verified | [Báo cáo hệ thống hiện tại và capability map](analysis/current-architecture-assessment.md) |
 | AOS13-W4 | So sánh regression và mission drift | Verified | [Comparison matrix và regression register](analysis/architecture-comparison-matrix.md) |
-| AOS13-W5 | NotebookLM synthesis độc lập | Planned | Notebook manifest có ownership và Studio artifact đã đối chiếu |
+| AOS13-W5 | NotebookLM synthesis độc lập | Verified | [Notebook manifest](evidence/notebooklm-manifest.json) và [reconciliation report](analysis/notebooklm-independent-synthesis.md) |
 | AOS13-W6 | Review target constitution và dependency | Planned | Constitution đề xuất, challenge record và thứ tự phase đã review |
 
 Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bảng này là index
@@ -120,6 +120,26 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 - Constitution First và Architecture Challenge Framework đã được dùng làm review
   gate; NotebookLM vẫn chưa được dùng trước W5.
 
+## Kết quả W5 đang hoạt động
+
+- Đã tạo notebook owned/private riêng `f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1`, nạp
+  23 nguồn independent trước khi nạp ba report reconciliation W2/W3/W4.
+- Independent synthesis xác nhận một số kết luận W4 nhưng cũng trộn legacy,
+  consumer và advisory claim vào current runtime. Reconciliation đã bác current
+  P0/P1/P3 triage, plan-file blast radius, generator–critic runtime, SQL memory và
+  LiveTube-as-Core.
+- Correction query W3/W4 xác nhận current `apply-update` đã implement/fixture-tested;
+  creative/UI R-02 là `REMOVED`, user harm `UNKNOWN`, không phải regression đã chứng
+  minh.
+- Studio report, data table, mind map và slide deck đã hoàn tất. MCP misclassify
+  mind-map ID thành `flashcards` nhưng UI xác minh đúng card; slide ban đầu bị MCP
+  báo `unknown`, sau đó final UI + MCP đều xác minh `completed`.
+- W4 verdict không đổi. NotebookLM run này chứng minh citation không đủ nếu resolver
+  không cưỡng chế authority, temporal scope, project boundary và runtime-vs-design.
+- W5 đã handoff bằng receipt bất biến
+  [`handoff-5e219fd2d7f43eef648004e1`](../../../.agents/project/context/handoffs/handoff-5e219fd2d7f43eef648004e1.json)
+  sau khi lifecycle/Core/routing và aggregate eval 27/27 đều pass.
+
 ## Kết quả phản biện
 
 - **Blocker đã giải quyết:** roadmap và phase plan chỉ nằm trong chat sẽ không tồn tại
@@ -157,17 +177,16 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 
 ## Tóm tắt bàn giao gần nhất
 
-W4 đã hoàn thành comparison matrix và regression register tại
-[`architecture-comparison-matrix.md`](analysis/architecture-comparison-matrix.md).
-Report phân biệt regression thật với removal, intentional rejection, deferred
-capability và unknown impact. Machine handoff receipt bất biến
-[`handoff-529b01143ee4b7b1bae667e5`](../../../.agents/project/context/handoffs/handoff-529b01143ee4b7b1bae667e5.json)
-lưu exact evidence hash của checkpoint W4; W2 và W3 tiếp tục là authority cho hai
-phía so sánh.
+W5 đã hoàn thành independent synthesis, Studio generation và reconciliation tại
+[`notebooklm-independent-synthesis.md`](analysis/notebooklm-independent-synthesis.md).
+Notebook/source/artifact ID và connector anomaly nằm trong
+[`notebooklm-manifest.json`](evidence/notebooklm-manifest.json). Machine handoff
+receipt bất biến
+[`handoff-5e219fd2d7f43eef648004e1`](../../../.agents/project/context/handoffs/handoff-5e219fd2d7f43eef648004e1.json)
+lưu exact evidence hash; W4 vẫn là comparison verdict authority.
 
 ## Hành động tiếp theo
 
-Sau checkpoint/handoff W4, bắt đầu AOS13-W5 theo NotebookLM research protocol: tạo
-notebook evolution có ownership, nạp source theo manifest đã pin, sinh report/bảng/
-mind map/slide và đối chiếu mọi claim với W2/W3/W4. NotebookLM vẫn chỉ là advisory
-cold research và không được tự thay đổi comparison verdict.
+Tại clean HEAD tiếp theo, claim AOS13-W6 để review target constitution, dependency và
+risk envelope từ owner-confirmed intent cùng W2/W3/W4/W5. NotebookLM vẫn chỉ là
+advisory cold research và không được tự thay đổi comparison verdict.

@@ -10,63 +10,68 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. Program phase đang hoạt động là AOS-13 Khảo cổ kiến trúc và tái lập baseline. W1 đã pin evidence; W2 đã dựng lại P0-P2; W3 đã audit canonical architecture; W4 đã hoàn thành comparison matrix và regression register. Không có bằng chứng mission reversal. Project isolation, integrity, transaction, Context Memory và portability là material improvement. Safe observability breadth là regression cần replacement ở AOS-18; creative/UI route breadth đã bị remove nhưng user impact vẫn UNKNOWN; Project Genesis là current gap deferred AOS-14, không phải legacy regression đã chứng minh. Rủi ro chính là implementation imbalance: safety/release trưởng thành hơn meaning, autonomy và learning. W4 handoff là handoff-529b01143ee4b7b1bae667e5. Next action là AOS13-W5: tạo NotebookLM synthesis bị ràng buộc bởi source manifest và đối chiếu với W2/W3/W4; NotebookLM chỉ là advisory cold research. W6 mới review target constitution. LiveTube chỉ là historical consumer evidence; artifact quản trị cho chủ sở hữu dùng tiếng Việt, identifier/machine contract dùng tiếng Anh.",
+      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. Program phase đang hoạt động là AOS-13 Khảo cổ kiến trúc và tái lập baseline. W1-W5 đã verified và handed off. W5 tạo notebook owned/private f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1 với 23 independent source và ba reconciliation source W2/W3/W4. Independent synthesis bộc lộ authority contamination; reconciliation bác current P0/P1/P3 triage, plan-file blast radius, generator-critic runtime, SQL memory và LiveTube-as-Core. Correction query xác nhận current apply-update đã implement/fixture-tested và creative/UI R-02 là REMOVED với user harm UNKNOWN. W4 verdict không đổi. Studio report, data table, mind map và slide deck đều completed; MCP mind-map type mismatch đã được UI xác minh. W5 repository gate pass lifecycle BOUND, Core 195/195, routing sync và aggregate eval 27/27; handoff là handoff-5e219fd2d7f43eef648004e1. Next action tại clean HEAD là claim AOS13-W6 để review target constitution, dependency và risk envelope; chưa implement AOS-14. NotebookLM chỉ là advisory cold research. LiveTube chỉ là historical consumer evidence; artifact quản trị cho chủ sở hữu dùng tiếng Việt, identifier/machine contract dùng tiếng Anh.",
       "status": "active",
       "authority": "user-confirmed",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "72eed45c6c7c2c07541c1dde784e433bceece50166e8c136bf305df29fff7a81",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "sha256": "9ceb222354d3be4a43e97bd3b422653627112650188cfed3a9b9c464702875c5",
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "dc24be91d2b6439803b5e15f726880eec023b755e1d668298666c5af7c252639",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
           "path": "docs/evolution/aos-13/phase-charter.md",
-          "sha256": "26a5bb70a8a43996cc74ab7983f509af67f7d194e716a24144353caae1c0d80f",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
-        },
-        {
-          "path": "docs/evolution/aos-13/analysis/evidence-inventory.md",
-          "sha256": "15b79c6b74b8f34624de1e94549916ccc9dc051d842db43051d0a01e8665ee5b",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "sha256": "e0d0fef572e067f5fb83d87584261dd96eb821f4de7ae152936fb0b75d092112",
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
           "path": "docs/evolution/aos-13/evidence/source-manifest.json",
           "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
+        },
+        {
+          "path": "docs/evolution/aos-13/evidence/notebooklm-manifest.json",
+          "sha256": "3006d70c28b9a869a60be1a66439f51d49e54a9664bfafaf1deb96eb368ddea8",
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
           "path": "docs/evolution/aos-13/analysis/legacy-architecture-reconstruction.md",
           "sha256": "9eeaa080ca16bd0bf35e5faa6fd39d5b59f00e3fca7d65475aa9a2dd3debc1e3",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
           "path": "docs/evolution/aos-13/analysis/current-architecture-assessment.md",
           "sha256": "c3f2f38e5af1fed5cd3b27a9215f082c6a8a86570479baaeb74be6d260f3ac4b",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
           "path": "docs/evolution/aos-13/analysis/architecture-comparison-matrix.md",
           "sha256": "8d69c9799cc89645942cfe175514b4cb91dad1c0ee3beede07239bfaeb9ead9f",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-529b01143ee4b7b1bae667e5.json",
-          "sha256": "751ccbade2126b225d60e438aba83217a69f88e777e5ff205dcad14711ca84d0",
-          "git_commit": "efbcea58f94a63417736c06703f5ba3f45f4b91c"
+          "path": "docs/evolution/aos-13/analysis/notebooklm-independent-synthesis.md",
+          "sha256": "6f3458ad07306ab248a07f6350d6d2f0709c3a46d0d3a379db755a42f9ebfc04",
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-5e219fd2d7f43eef648004e1.json",
+          "sha256": "ea64bd42aee565c9d8b14419fce7ee9d375f7c460f84cb2fb5c594fe1edf4c92",
+          "git_commit": "04c05ae40017bcce6ce701dafe5698e4411e7a84"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T03:16:29Z",
+      "updated_at": "2026-07-21T03:45:55Z",
       "supersedes": [],
       "tags": [
         "status",
@@ -75,15 +80,15 @@
         "architecture-rebaseline",
         "roadmap-authority",
         "durable-work-governance",
-        "phase-charter",
         "vietnamese-first-governance",
         "aos13-w1-verified",
         "aos13-w2-verified",
         "aos13-w3-verified",
         "aos13-w4-verified",
-        "architecture-comparison",
-        "mission-drift-assessed",
-        "next-aos13-w5"
+        "aos13-w5-verified",
+        "notebooklm-cold-research",
+        "studio-artifacts-completed",
+        "next-aos13-w6"
       ]
     },
     {

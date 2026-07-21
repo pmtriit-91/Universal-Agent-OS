@@ -55,10 +55,21 @@ hơn meaning, autonomy và learning; không có lý do evidence-backed để rew
 W4 đã handoff bằng receipt bất biến `handoff-529b01143ee4b7b1bae667e5` với exact
 evidence hash; receipt không phải release receipt hay bằng chứng operational usage.
 
-NotebookLM Studio artifact W5, target constitution W6 và mọi implementation AOS-14
-vẫn chưa hoàn thành. Next action sau checkpoint W4 là dùng NotebookLM theo source
-manifest đã pin để tạo independent synthesis và đối chiếu với W2/W3/W4; NotebookLM
-chỉ là advisory cold research, không phải completion authority.
+AOS13-W5 đang active tại base commit `04c05ae`. Notebook owned/private
+`f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1` có 23 independent source và ba source W2/W3/W4
+chỉ được thêm sau independent synthesis. Reconciliation bác các claim bị trộn
+legacy/consumer/advisory và giữ nguyên verdict W4. Studio report, data table, mind map
+và slide deck đã hoàn tất; MCP misclassify mind-map type nhưng UI xác minh đúng, còn
+slide được final UI + MCP xác minh `completed`.
+
+Repository gate W5 pass: lifecycle `BOUND`, Core 195/195, routing validation pass và
+aggregate eval 27/27. W5 đã handoff bằng receipt bất biến
+`handoff-5e219fd2d7f43eef648004e1`; receipt lưu exact evidence hash, không biến Studio
+artifact thành authority.
+
+Next action tại clean HEAD là claim AOS13-W6 để review target constitution, dependency
+và risk envelope. Mọi implementation AOS-14 vẫn chưa bắt đầu. NotebookLM chỉ là
+advisory cold research, không phải completion authority.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về
