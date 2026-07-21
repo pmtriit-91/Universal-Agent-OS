@@ -273,6 +273,14 @@ Bằng chứng release:
   behavioral fixture 7/7 và live trace acceptance PASS.
 - Đây là local release evidence; hosted CI AOS-13.2 chưa được claim.
 
+Nợ kỹ thuật hậu kiểm `AOS-NLM-DEBT-001`: MCP chưa có một read contract hợp nhất cho
+exact Studio artifact content, prompt, source/citation mapping, hash và limitation.
+Record canonical nằm tại
+[`notebooklm-artifact-read-debt.md`](evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md).
+Nợ này được `DEFERRED`, không mở lại AOS-13.2, không chặn AOS-14 và không thay đổi thứ
+tự AOS-14 → AOS-22. Cửa sổ đánh giá implementation là AOS-19; field proof thuộc
+AOS-21.
+
 ### AOS-14 — Project Genesis và Constitution
 
 Trạng thái: **Major phase kế tiếp; investigation/design chưa bắt đầu.**
@@ -395,6 +403,9 @@ Công việc:
   chế và latency hữu hạn.
 - Corruption một phần, stale plan, write bị gián đoạn, connector outage, thiếu tool,
   thế hệ schema cũ và degraded mode trên client không được hỗ trợ.
+- Đánh giá và, nếu được owner activate, giải quyết `AOS-NLM-DEBT-001` bằng read
+  contract versioned cho NotebookLM Studio artifact; không patch host package ẩn và
+  không biến connector thành boot dependency.
 - macOS, Linux, Windows, đóng gói tái lập được và Core vận hành offline.
 
 Exit gate:
@@ -433,6 +444,9 @@ Công việc:
   kiện bên ngoài cho phép.
 - Điều phối đa agent thực, legacy migration, fault injection, long-horizon replay và
   owner usability review.
+- Nếu `AOS-NLM-DEBT-001` đã được implement ở AOS-19, một fresh-session Codex run phải
+  chứng minh one-call artifact read, provenance/limitation đúng và failure degradation
+  an toàn trước khi claim nợ đã đóng.
 
 Exit gate:
 

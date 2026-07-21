@@ -16,22 +16,60 @@
       "source_refs": [
         {
           "path": "docs/roadmap.md",
-          "sha256": "61122d6cb807850233f045ff994bca26dc5f0b35db7837ed3ccffe865da310b6",
-          "git_commit": "133705f1ecd3747aa5f60dcf2b7c9d837a3c516f"
+          "sha256": "56ea60911b5f63b62a9256f8f7c3a970c20bc5ac32658d764ddf804a815126cb",
+          "git_commit": "5c2f1d2d6ea31db36810ccc26012d02b9b5c45ce"
         },
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "133705f1ecd3747aa5f60dcf2b7c9d837a3c516f"
+          "git_commit": "5c2f1d2d6ea31db36810ccc26012d02b9b5c45ce"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T09:00:53Z",
+      "updated_at": "2026-07-21T09:53:26Z",
       "supersedes": [],
       "tags": [
         "context-memory",
         "ownership",
         "architecture"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "notebooklm-artifact-read-debt",
+      "project_id": "universal-agent-os",
+      "tier": "warm",
+      "kind": "known-issue",
+      "title": "NotebookLM unified artifact read contract",
+      "summary": "AOS-NLM-DEBT-001 is deferred technical debt: NotebookLM MCP 0.9.0 lacks one versioned read contract that returns exact Studio artifact content, generation prompt, source/citation mapping, content hash, retrieval method, and limitations in one agent call. Do not patch host site-packages or use bulk download as a workaround. Keep AOS-14 through AOS-18 on the current roadmap; reassess implementation in AOS-19 and require fresh-session field proof in AOS-21 before resolving the debt.",
+      "status": "active",
+      "authority": "project-decision",
+      "source_refs": [
+        {
+          "path": "docs/evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md",
+          "sha256": "b84cdaa9c329ca962eac1eaecb737e0abc1ce304ec486d5613f9831ee4c196d1",
+          "git_commit": "5c2f1d2d6ea31db36810ccc26012d02b9b5c45ce"
+        },
+        {
+          "path": "docs/notebooklm-research-operating-model.md",
+          "sha256": "5f2bcf2a6f06342adcf62d20bdd145e57390c28844c13480bf0d4c640eec94ee",
+          "git_commit": "5c2f1d2d6ea31db36810ccc26012d02b9b5c45ce"
+        },
+        {
+          "path": "docs/roadmap.md",
+          "sha256": "56ea60911b5f63b62a9256f8f7c3a970c20bc5ac32658d764ddf804a815126cb",
+          "git_commit": "5c2f1d2d6ea31db36810ccc26012d02b9b5c45ce"
+        }
+      ],
+      "created_at": "2026-07-21T09:53:16Z",
+      "updated_at": "2026-07-21T09:53:16Z",
+      "supersedes": [],
+      "tags": [
+        "notebooklm",
+        "technical-debt",
+        "artifact-read",
+        "mcp",
+        "deferred"
       ]
     }
   ]

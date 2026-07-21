@@ -27,6 +27,16 @@ graph của mind map nên interaction dùng semantic fallback đã disclosure. B
 đã redaction nằm tại
 `docs/evolution/aos-13-2/evidence/live-notebooklm-acceptance.json`.
 
+Hậu kiểm thực tế đã ghi nhận nợ kỹ thuật `AOS-NLM-DEBT-001`: MCP 0.9.0 chưa có một
+operation hợp nhất để Codex đọc exact Studio artifact content cùng prompt,
+source/citation mapping, hash và limitation trong một lần gọi. Khả năng này có thể
+xây bằng companion MCP adapter hoặc upstream change hợp nhất status, targeted
+retrieval, parsing và provenance. Nợ đang `DEFERRED`, không có active implementation
+task, không chặn AOS-14 và không thay đổi sequence hiện hành. Record canonical cùng
+acceptance gate nằm tại
+`docs/evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md`; AOS-19 là cửa sổ
+đánh giá implementation và AOS-21 sở hữu field proof.
+
 Canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter và active
 scope đã được lưu. Các artifact quản trị chính dành cho chủ sở hữu đã chuyển sang
 chính sách Vietnamese-first tại commit `dd8e7e8`; technical identifier và machine

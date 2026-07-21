@@ -103,6 +103,21 @@ Không được thay thế một thao tác Studio thiếu bằng việc bulk-dow
 Nếu metadata MCP và UI mâu thuẫn, giữ artifact ID, ghi conflict và xác minh qua bề mặt
 thứ hai trước khi kết luận type hoặc trạng thái.
 
+## Nợ kỹ thuật về exact artifact read
+
+MCP 0.9.0 chưa cung cấp một operation hợp nhất trả exact Studio artifact content,
+generation prompt, source scope, citation mapping, content hash và limitation trong
+cùng một contract. Các dữ liệu này hiện nằm rải rác giữa `studio_status`, targeted
+`download_artifact`, source inventory, parser cục bộ và đôi khi browser UI. Vì vậy
+agent có thể cần nhiều round-trip chỉ để hoàn thành một ý định đọc artifact.
+
+Nợ kỹ thuật canonical là
+[`AOS-NLM-DEBT-001`](evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md).
+Nợ đang `DEFERRED`, không chặn AOS-14 và không cho phép bulk-download như một
+workaround. Cho tới khi contract được giải quyết, agent tiếp tục ưu tiên direct query,
+chỉ targeted-download khi exact content thực sự cần và phải công khai khi citation
+mapping hoặc completeness không thể xác minh.
+
 ## Khi nào được tạo, thay đổi hoặc export
 
 Các thao tác tạo notebook, thêm nguồn, chạy research tìm nguồn mới, tạo/revise Studio
