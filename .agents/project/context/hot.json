@@ -9,34 +9,34 @@
       "project_id": "universal-agent-os",
       "tier": "hot",
       "kind": "current-state",
-      "title": "Current implementation phase",
-      "summary": "AOS-12.3 remains the released engineering baseline. AOS-13 Architectural Archaeology and Re-baseline is the active investigation phase. The canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter, and active task are persisted so material plans, challenges, decisions, tasks, verification, and handoffs do not remain trapped in chat or split into competing authorities. The next action is AOS13-W1: create the evidence inventory and source manifest before NotebookLM synthesis. Historical reports, NotebookLM Studio artifacts, the comparison scorecard, target constitution, portable durable-work schemas, and AOS-14 implementation remain incomplete.",
+      "title": "Phase triển khai hiện tại",
+      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. AOS-13 Khảo cổ kiến trúc và tái lập baseline là phase đang điều tra. Roadmap canonical, Durable Work Governance Contract, AOS-13 phase charter và task ledger đã được lưu để plan, challenge, decision, task, verification và handoff quan trọng không bị kẹt trong chat hoặc tách thành các authority cạnh tranh. Artifact quản trị dành cho chủ sở hữu dùng tiếng Việt; identifier và machine contract vẫn dùng tiếng Anh. Next action là claim task AOS13-W1 rồi tạo evidence inventory cùng source manifest trước NotebookLM synthesis. Historical report, NotebookLM Studio artifact, comparison scorecard, target constitution, portable durable-work schema và implementation AOS-14 vẫn chưa hoàn thành.",
       "status": "active",
       "authority": "user-confirmed",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "d09e3fcecdf2b2c8c05a1fe338d8a98d1fc38a1a9dcc9913be2027f96aae4d02",
-          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
+          "sha256": "843779ef98cdd572b4547ae81da9994a4ff4c5c6ae595b54e5de77d3065074fb",
+          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "1a8d84d4e141f5b1ed0df424a6e07b29c49fd9b027b79260b5f0a0d1c13052d0",
-          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
+          "sha256": "dc24be91d2b6439803b5e15f726880eec023b755e1d668298666c5af7c252639",
+          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
         },
         {
           "path": "docs/work-governance-contract.md",
-          "sha256": "0fc5019b0eb276d6fe9ed29adbdf13123e3a84fd0cbd0b58ced2c548499493dc",
-          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
+          "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec",
+          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
         },
         {
           "path": "docs/evolution/aos-13/phase-charter.md",
-          "sha256": "daad666cfd603f263f5ece7cd27c3ff4d7c1fd153863839dd99fc1bc1a7a51f9",
-          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
+          "sha256": "5dbf0d4bc0765cd81f9cad1d81f84a064242e391d4620da111536a0c467072be",
+          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T17:34:15Z",
+      "updated_at": "2026-07-21T02:22:47Z",
       "supersedes": [],
       "tags": [
         "status",
@@ -45,7 +45,8 @@
         "architecture-rebaseline",
         "roadmap-authority",
         "durable-work-governance",
-        "phase-charter"
+        "phase-charter",
+        "vietnamese-first-governance"
       ]
     },
     {
@@ -62,11 +63,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
+          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T17:34:15Z",
+      "updated_at": "2026-07-21T02:23:02Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -87,11 +88,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "5b5fcb3062e7205874653f282e215f3fda407f18"
+          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-19T17:34:15Z",
+      "updated_at": "2026-07-21T02:23:02Z",
       "supersedes": [],
       "tags": [
         "ownership",

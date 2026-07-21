@@ -1,101 +1,107 @@
-# Universal Agent OS source status
+# Trạng thái source Universal Agent OS
 
-Updated: 2026-07-20
+Cập nhật: 2026-07-21
 
-## Current phase
+## Phase hiện tại
 
-The released engineering baseline remains AOS-12.3. The active program phase is now
-**AOS-13 — Architectural Archaeology and Re-baseline**. Its purpose is to reconstruct
-the legacy Agent OS, compare it with the current canonical architecture, identify
-preserved strengths, regressions, and mission drift, and establish a reviewed target
-constitution before further runtime architecture work. At this checkpoint only the
-canonical roadmap, durable-work governance contract, AOS-13 phase charter, and active
-scope are persisted. The historical reports, NotebookLM research notebook and Studio
-artifacts, comparison scorecard, target constitution, and any AOS-14 implementation
-are not yet complete.
+Baseline kỹ thuật đã release vẫn là AOS-12.3. Program phase đang hoạt động là
+**AOS-13 — Khảo cổ kiến trúc và tái lập baseline**. Mục đích của phase là dựng lại
+Agent OS cũ, so sánh với kiến trúc canonical hiện tại, xác định điểm mạnh được giữ
+lại, regression và mission drift, đồng thời thiết lập target constitution đã review
+trước khi tiếp tục công việc kiến trúc runtime.
 
-`docs/roadmap.md` is the single roadmap authority. Questions and new ideas are mapped
-to its phase structure and do not replace the active phase unless they reveal a
-constitutional, safety, integrity, or dependency blocker.
-`docs/work-governance-contract.md` defines where plans, challenges, decisions, tasks,
-verification, and handoffs must be stored so material work does not remain trapped in
-chat or split into competing trackers.
+Canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter và active
+scope đã được lưu. Các artifact quản trị chính dành cho chủ sở hữu đã chuyển sang
+chính sách Vietnamese-first trong working tree; technical identifier và machine
+record vẫn giữ tiếng Anh. Thay đổi localization hiện chờ review và Git checkpoint.
 
-## Released baseline
+Historical report, notebook nghiên cứu NotebookLM cùng Studio artifact, comparison
+scorecard, target constitution và mọi implementation AOS-14 vẫn chưa hoàn thành.
 
-AOS-12.3 is implemented, locally verified, hosted-CI verified, and released through
-its two-commit checkpoint. It preserves the AOS-12 cross-project/private-beta
-baseline while hardening the publication boundary with immutable workflow action
-pins, non-persisted checkout credentials, a security disclosure policy, governed
-third-party notices, and a dependency-free read-only publication audit. The audit
-does not select a project license or authorize publication. The cross-project suite
-binds unrelated Node monorepo, Python service, and documentation-site fixtures; each
-reaches lifecycle `BOUND` and Context Memory `FRESH`. Context Memory remains
-project-bound, evidence-indexed, tiered hot/warm/cold, and independently diagnosed as
-`UNCONFIGURED`, `FRESH`, `STALE`, or `DEGRADED`. Actual records, active tasks,
-handoffs, and the generated Project Memory projection remain application-owned. Core
-contains only the reusable engine, policy, schemas, templates, clients, and evals.
+`docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
+vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về
+constitution, safety, integrity hoặc dependency.
+`docs/work-governance-contract.md` định nghĩa nơi phải lưu plan, challenge, decision,
+task, verification và handoff để công việc quan trọng không bị kẹt trong chat hoặc bị
+tách thành các tracker cạnh tranh.
 
-Fresh-session recovery, project/remote contamination, stale evidence, same-rank
-authority conflicts, NotebookLM cold-only enforcement, transaction rollback,
-concurrent task plans, scope overlap, stale task base, handoff integrity, and
-no-delete compaction pass disposable fixtures. CLI and Control Center provide
-reviewed writes; MCP remains read-only.
+## Baseline đã release
 
-The canonical workspace is bound to `universal-agent-os`. The designated `origin`
-exists at `pmtriit-91/Universal-Agent-OS`, and local `main` tracks `origin/main`.
-The signed-in GitHub repository surface was observed as `Private` on 2026-07-19.
-A new Codex sol-light session then recovered the correct identity, lifecycle,
-release, Context Memory state, and clean Git state without prior conversation
-context or workspace mutation. Its redacted evidence summary and hash-verifiable
-handoff receipt satisfy the final private-beta admission gate.
+AOS-12.3 đã được implement, verify local, verify trên hosted CI và release bằng
+checkpoint hai commit. Nó bảo toàn baseline cross-project/private-beta của AOS-12,
+đồng thời gia cố publication boundary bằng workflow action pin bất biến, checkout
+credential không được lưu, chính sách báo cáo bảo mật, third-party notice được quản
+trị và publication audit local chỉ đọc. Audit không chọn project license hoặc cho phép
+publication.
 
-The private host was subsequently hardened and reverified. GitHub Actions now uses
-a selected allowlist with full-SHA enforcement; fork workflows are disabled;
-workflow tokens are read-only; and Dependency graph, Dependabot alerts, and malware
-alerts are enabled. Hosted CI run #10 passed all three operating systems on final
-checkpoint commit `04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`. After those host
-rules were active, run #11 passed all three operating systems on commit
-`140b42d8c0bd24882f344bdea0361cdef7b7f035`. Optional Claude Code and Gemini
-CLI recovery attempts were blocked by external account credit and OAuth
-prerequisites, respectively, so neither is marked verified. Antigravity also remains
-evidence-required.
+Cross-project suite bind các fixture Node monorepo, Python service và documentation
+site không liên quan; mỗi fixture đạt lifecycle `BOUND` và Context Memory `FRESH`.
+Context Memory vẫn có project binding, được index theo evidence, chia tier
+hot/warm/cold và được chẩn đoán độc lập thành `UNCONFIGURED`, `FRESH`, `STALE` hoặc
+`DEGRADED`. Actual record, active task, handoff và Project Memory projection được sinh
+vẫn thuộc application. Core chỉ chứa engine, policy, schema, template, client và eval
+có thể tái sử dụng.
 
-The AOS-12.3 release follows the required two-commit checkpoint. Its generated
-`verified-release` manifest points to content commit
+Các disposable fixture đã pass fresh-session recovery, project/remote contamination,
+stale evidence, authority conflict cùng rank, NotebookLM cold-only enforcement,
+transaction rollback, concurrent task plan, scope overlap, stale task base, handoff
+integrity và no-delete compaction. CLI và Control Center cung cấp thao tác ghi đã
+review; MCP vẫn chỉ đọc.
+
+Canonical workspace được bind với `universal-agent-os`. `origin` được chỉ định là
+`pmtriit-91/Universal-Agent-OS` và local `main` theo dõi `origin/main`. Giao diện
+GitHub có đăng nhập đã quan sát repository ở trạng thái `Private` ngày 2026-07-19.
+Một phiên Codex sol-light mới sau đó đã khôi phục đúng identity, lifecycle, release,
+Context Memory state và clean Git state mà không dùng context hội thoại trước hoặc
+gây mutation. Evidence summary đã redaction và handoff receipt có thể xác minh bằng
+hash đáp ứng admission gate cuối của private beta.
+
+Private host sau đó được gia cố và xác minh lại. GitHub Actions dùng selected allowlist
+với full-SHA enforcement; fork workflow bị tắt; workflow token chỉ đọc; Dependency
+graph, Dependabot alert và malware alert được bật. Hosted CI run #10 pass cả ba hệ
+điều hành trên commit checkpoint cuối
+`04d5f1b0a513c517483e0258d80fb2cb5a0b2eaf`. Sau khi các host rule này hoạt động,
+run #11 pass cả ba hệ điều hành trên commit
+`140b42d8c0bd24882f344bdea0361cdef7b7f035`. Các lần acceptance tùy chọn cho Claude
+Code và Gemini CLI bị chặn bởi credit tài khoản và điều kiện OAuth bên ngoài; vì vậy
+không client nào được đánh dấu verified. Antigravity cũng vẫn cần bằng chứng.
+
+Release AOS-12.3 tuân theo checkpoint hai commit bắt buộc. Manifest
+`verified-release` được sinh trỏ tới content commit
 `c9cadc6e395fabc8f0dd215266d1d020f27f74bb`; manifest commit
-`5eb148cba83343c36fbe98d8e7482167f3b43a79` contains no change to those
-release-owned source bytes.
+`5eb148cba83343c36fbe98d8e7482167f3b43a79` không thay đổi các byte source
+release-owned đó.
 
-## Boundaries
+## Ranh giới
 
-- Application project source is outside this repository and outside current scope.
-- The local AOS-12.3 gate is complete: aggregate evals 27/27, three consumer fixtures,
-  V8/V9 migrations, portable paths, reproducible packages, release purity, and the
-  publication-readiness regression suite pass.
+- Source của application project nằm ngoài repository này và ngoài scope hiện tại.
+- Gate local AOS-12.3 đã hoàn thành: aggregate eval 27/27, ba consumer fixture,
+  migration V8/V9, portable path, reproducible package, release purity và publication
+  readiness regression suite đều pass.
 - [Hosted CI run #9](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686308734)
-  passed all three Ubuntu, macOS, and Windows jobs on manifest commit
-  `5eb148cba83343c36fbe98d8e7482167f3b43a79`; repository visibility was independently
-  observed as `Private` in the signed-in GitHub UI.
+  pass Ubuntu, macOS và Windows trên manifest commit
+  `5eb148cba83343c36fbe98d8e7482167f3b43a79`; repository visibility được quan sát độc
+  lập là `Private` trên GitHub UI có đăng nhập.
 - [Hosted CI run #10](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686455959)
-  passed the final documentation/Context Memory checkpoint on all three operating
-  systems. Current host-hardening evidence is recorded in
+  pass checkpoint documentation/Context Memory cuối trên cả ba hệ điều hành. Bằng
+  chứng host hardening hiện tại được ghi trong
   `docs/evidence/host-security-hardening-2026-07-19.md`.
 - [Hosted CI run #11](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29686877044)
-  passed all three operating systems after the restricted Actions policy was active.
-- Research connectors remain optional and cannot prove release completion.
-- Operational candidate state and connector receipts are runtime-owned. Release JSON
-  stores active routing/provenance/lifecycle authority, not transient discovery state.
-- `project-local` candidates remain application-owned and cannot enter a universal
-  release transaction.
+  pass cả ba hệ điều hành sau khi restricted Actions policy hoạt động.
+- Research connector vẫn tùy chọn và không thể chứng minh release completion.
+- Candidate state vận hành và connector receipt thuộc runtime. Release JSON lưu
+  authority active routing/provenance/lifecycle, không lưu transient discovery state.
+- Candidate `project-local` thuộc application và không thể đi vào universal release
+  transaction.
 
-## Admission status
+## Trạng thái admission
 
-The private beta is admitted. The witnessed recovery evidence is stored in
+Private beta đã được admission. Bằng chứng recovery có người chứng kiến được lưu tại
 `docs/evidence/fresh-codex-recovery-2026-07-19.md`; application-owned receipt
-`handoff-92a32d1a7d35e2fc15eb42bc` preserves its verified outcomes, remaining
-risks, next action, and evidence hash. Non-Codex client shims remain client-dependent
-until separately witnessed. Private host security/visibility review is complete.
-Public publication remains disabled and requires a separate owner license decision,
-any public-boundary security review, and explicit publication approval. The current
-automatic audit blocker is `PROJECT_LICENSE_MISSING`.
+`handoff-92a32d1a7d35e2fc15eb42bc` bảo toàn verified outcome, remaining risk, next
+action và evidence hash. Shim ngoài Codex vẫn phụ thuộc client tới khi được chứng kiến
+riêng. Review security/visibility của private host đã hoàn thành.
+
+Public publication vẫn bị tắt và cần quyết định license riêng của chủ sở hữu, mọi
+public-boundary security review liên quan và approval publication rõ ràng. Automatic
+audit blocker hiện tại là `PROJECT_LICENSE_MISSING`.

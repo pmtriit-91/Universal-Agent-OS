@@ -1,391 +1,401 @@
-# Universal Agent OS master roadmap
+# Lộ trình tổng thể Universal Agent OS
 
-Last reviewed: 2026-07-20
+Ngày rà soát gần nhất: 2026-07-21
 
-## Mission
+## Sứ mệnh
 
-Build a project-agnostic operating system that lets fresh or concurrent agents
-recover why a project exists, what is true now, what work is active, and how to
-continue safely without old conversation. Increase operational autonomy for
-reasoning, challenge, planning, delegation, verification, and handoff without
-weakening owner sovereignty, project isolation, provenance, or rollback.
+Xây dựng một hệ điều hành không phụ thuộc dự án, cho phép agent mới hoặc nhiều agent
+đồng thời khôi phục được vì sao dự án tồn tại, điều gì đang đúng ở hiện tại, công việc
+nào đang hoạt động và cách tiếp tục an toàn mà không cần cuộc trò chuyện cũ. Tăng mức
+tự chủ vận hành cho suy luận, phản biện, lập kế hoạch, phân công, kiểm chứng và bàn giao
+nhưng không làm suy yếu chủ quyền của chủ sở hữu, sự cô lập dự án, nguồn gốc bằng chứng
+hoặc khả năng rollback.
 
-## North Star acceptance
+## Tiêu chí North Star
 
-A fresh agent on a clean clone, different machine, or different supported client
-must be able to do all of the following from repository evidence alone:
+Một agent mới trên clean clone, máy khác hoặc client được hỗ trợ khác phải có khả năng
+thực hiện tất cả nội dung sau chỉ từ bằng chứng trong repository:
 
-1. Verify project identity and Agent OS integrity.
-2. Recover the project problem, primary users, inputs, transformations, outputs,
-   desired outcomes, success criteria, non-goals, and invariants.
-3. Recover current state, active work, durable decisions, unresolved risks, and
-   evidence without using old conversation.
-4. Detect stale, conflicting, contaminated, corrupt, or wrong-project context.
-5. Challenge assumptions, compare alternatives, create an evidence-backed plan,
-   and decide whether subagents or independent validation are warranted.
-6. Execute only within the active autonomy and risk envelope, with bounded retry,
-   transactional writes, rollback, and explicit escalation conditions.
-7. Produce a durable handoff so the next agent can continue without the owner
-   reconstructing the history manually.
+1. Xác minh danh tính dự án và tính toàn vẹn của Agent OS.
+2. Khôi phục vấn đề của dự án, người dùng chính, đầu vào, quá trình biến đổi, đầu ra,
+   kết quả mong muốn, tiêu chí thành công, non-goal và invariant.
+3. Khôi phục trạng thái hiện tại, công việc đang hoạt động, quyết định bền vững, rủi ro
+   chưa giải quyết và bằng chứng mà không dùng cuộc trò chuyện cũ.
+4. Phát hiện context cũ, xung đột, nhiễm chéo, hỏng hoặc thuộc sai dự án.
+5. Phản biện giả định, so sánh phương án, lập kế hoạch dựa trên bằng chứng và quyết định
+   có cần subagent hoặc kiểm chứng độc lập hay không.
+6. Chỉ thực thi trong phạm vi tự chủ và rủi ro đang có hiệu lực, với retry hữu hạn,
+   thao tác ghi có transaction, rollback và điều kiện escalation rõ ràng.
+7. Tạo bàn giao bền vững để agent tiếp theo có thể tiếp tục mà không bắt chủ sở hữu
+   phải dựng lại lịch sử thủ công.
 
-"Complete recovery" means recovering every record classified as critical by the
-versioned project contract. It does not mean retaining raw conversation, private
-chain-of-thought, or every transient implementation detail.
+“Khôi phục đầy đủ” nghĩa là khôi phục mọi record được hợp đồng dự án có version phân
+loại là critical. Khái niệm này không có nghĩa là giữ raw conversation, private
+chain-of-thought hoặc mọi chi tiết triển khai tạm thời.
 
-## Completed baseline
+## Baseline đã hoàn thành
 
-- AOS-0 through AOS-5 established audit evidence, split ownership, V9 Core,
-  governed vendors, binding integrity, a verified canonical source, and read-only
-  update planning.
-- AOS-6 local engineering bound this independent source workspace and added
-  reproducible packaging, transactional update/rollback, protected-scope
-  preservation, fixtures, and CI. The designated GitHub remote now exists and
-  `main` tracks `origin/main`; private visibility was confirmed from the signed-in
-  GitHub host surface.
-- AOS-7 added machine-readable capability contracts and explainable Router V2
-  projections for CLI and read-only MCP.
-- AOS-8 added a zero-execution candidate lab, optional connector boundaries, hard
-  supply-chain gates, overlap/shadow evaluation, state validation, and immutable
-  research decision receipts.
-- AOS-9 added a localhost-only Control Center, shared CLI/MCP/UI read domain, and
-  two-phase settings approval with stale-plan protection and automatic rollback.
-- AOS-10 local engineering added one-approval capability integration, update
-  comparison, project overrides, usage review, state transitions, compensating
-  rollback, crash recovery, and an internally consistent working-baseline manifest.
-  Upstream code remains static data throughout research and integration. Its
-  verified manifest points to the separate AOS-10 content commit.
-- AOS-11 added project-bound hot/warm/cold memory, freshness and
-  contamination diagnosis, evidence refresh, transactional proposals, active-task
-  scope coordination, handoff receipts, no-delete compaction, a generated projection,
-  and CLI/read-only MCP/Control Center surfaces. Its verified manifest points to the
-  separate AOS-11 content commit.
-- AOS-12 added three unrelated consumer fixtures, a governed client-bridge registry,
-  transactional V8/V9-baseline migrations, portable path enforcement, reproducible
-  packaging, and a Linux/macOS/Windows CI matrix. AOS-12.2 preserves exact vendor
-  bytes across Windows checkout and uses bounded per-case integration timeouts. Local
-  acceptance is 26/26, hosted run #6 passed all three operating systems, and GitHub
-  visibility was observed as `Private`.
-- Private-beta admission was completed by a witnessed fresh Codex sol-light recovery.
-  The session recovered the correct project, release, lifecycle, Context Memory, and
-  Git state without prior conversation context or mutation. Redacted evidence and
-  handoff receipt `handoff-92a32d1a7d35e2fc15eb42bc` preserve the acceptance
-  result without storing the transcript.
-- AOS-12.3 hardens private-beta operation with immutable CI action pins, a security
-  disclosure policy, governed third-party notices, and a local read-only publication
-  audit. Local acceptance is 27/27 and hosted run #9 passed Ubuntu, macOS, and
-  Windows. It deliberately does not choose a project license or authorize
-  publication.
-- Private-host operation was reverified after AOS-12.3: hosted runs #10 and #11
-  passed all three operating systems, with #11 exercising the hardened selected
-  Actions allowlist and full-SHA rule. Fork workflows are disabled; workflow tokens
-  are read-only; and Dependency graph plus Dependabot alerting are enabled. Optional
-  Claude and Gemini recovery attempts remain unverified because external account
-  prerequisites blocked completion, not because a bridge failure was observed.
+- AOS-0 đến AOS-5 đã thiết lập bằng chứng audit, tách ownership, V9 Core, vendor được
+  quản trị, tính toàn vẹn của binding, canonical source đã xác minh và update planning
+  chỉ đọc.
+- AOS-6 đã bind source workspace độc lập này và bổ sung đóng gói tái lập được,
+  update/rollback có transaction, bảo toàn protected scope, fixture và CI. GitHub
+  remote được chỉ định đã tồn tại, `main` theo dõi `origin/main`, và trạng thái private
+  đã được xác nhận trên giao diện GitHub có đăng nhập.
+- AOS-7 đã bổ sung capability contract có thể đọc bằng máy và projection Router V2 có
+  khả năng giải thích cho CLI và MCP chỉ đọc.
+- AOS-8 đã bổ sung candidate lab không thực thi code, ranh giới connector tùy chọn,
+  hard gate cho supply chain, overlap/shadow evaluation, kiểm tra trạng thái và
+  research decision receipt bất biến.
+- AOS-9 đã bổ sung Control Center chỉ chạy trên localhost, read domain dùng chung cho
+  CLI/MCP/UI và approval cài đặt hai pha với bảo vệ stale plan cùng rollback tự động.
+- AOS-10 đã bổ sung tích hợp capability bằng một approval, so sánh update, project
+  override, usage review, state transition, compensating rollback, crash recovery và
+  manifest working-baseline nhất quán nội bộ. Upstream code luôn là dữ liệu tĩnh trong
+  suốt quá trình research và integration. Manifest đã xác minh trỏ tới content commit
+  riêng của AOS-10.
+- AOS-11 đã bổ sung memory hot/warm/cold có project binding, chẩn đoán freshness và
+  contamination, refresh bằng chứng, proposal có transaction, điều phối scope của
+  active task, handoff receipt, compaction không xóa, projection được sinh và bề mặt
+  CLI/MCP chỉ đọc/Control Center. Manifest đã xác minh trỏ tới content commit riêng
+  của AOS-11.
+- AOS-12 đã bổ sung ba consumer fixture không liên quan, client-bridge registry được
+  quản trị, migration V8/V9-baseline có transaction, kiểm tra portable path, đóng gói
+  tái lập được và CI matrix Linux/macOS/Windows. AOS-12.2 bảo toàn chính xác byte của
+  vendor qua Windows checkout và dùng timeout hữu hạn cho từng integration case.
+  Acceptance local đạt 26/26, hosted run #6 pass cả ba hệ điều hành và trạng thái
+  GitHub được quan sát là `Private`.
+- Private-beta admission đã hoàn thành bằng một phiên recovery Codex sol-light mới có
+  người chứng kiến. Phiên đó khôi phục đúng project, release, lifecycle, Context
+  Memory và Git state mà không dùng context hội thoại trước đó hoặc gây mutation.
+  Bằng chứng đã redaction và handoff receipt
+  `handoff-92a32d1a7d35e2fc15eb42bc` lưu kết quả acceptance mà không lưu transcript.
+- AOS-12.3 gia cố vận hành private beta bằng action CI pin bất biến, chính sách báo
+  cáo bảo mật, third-party notice được quản trị và publication audit local chỉ đọc.
+  Acceptance local đạt 27/27 và hosted run #9 pass Ubuntu, macOS và Windows. Giai đoạn
+  này cố ý không chọn project license hoặc cho phép publication.
+- Vận hành private host đã được xác minh lại sau AOS-12.3: hosted run #10 và #11 pass
+  cả ba hệ điều hành; run #11 kiểm tra selected Actions allowlist đã gia cố và quy tắc
+  full-SHA. Fork workflow bị tắt, workflow token chỉ đọc, Dependency graph và cảnh báo
+  Dependabot được bật. Các lần thử recovery tùy chọn bằng Claude và Gemini vẫn chưa
+  được xác minh vì bị chặn bởi điều kiện tài khoản bên ngoài, không phải vì đã quan sát
+  thấy lỗi bridge.
 
-## Program governance
+## Quản trị chương trình
 
-This roadmap is the single canonical roadmap authority. A chat message, NotebookLM
-artifact, task note, or generated Project Memory projection cannot replace it.
-`docs/context/current-status.md` owns current verified state; this file owns phase
-order, objectives, and exit gates.
+Roadmap này là authority duy nhất và canonical cho lộ trình. Chat, artifact NotebookLM,
+task note hoặc Project Memory projection được sinh không thể thay thế nó.
+`docs/context/current-status.md` sở hữu trạng thái đã xác minh hiện tại; file này sở
+hữu thứ tự phase, mục tiêu và exit gate.
 
-Only one major phase may be active at a time. Each phase moves through:
+Chỉ một major phase được phép hoạt động tại một thời điểm. Mỗi phase đi qua chu trình:
 
 ```text
 investigate -> design -> implement -> verify -> release -> handoff
 ```
 
-New questions and ideas are classified before they can affect execution:
+Câu hỏi và ý tưởng mới phải được phân loại trước khi tác động tới việc thực thi:
 
 ```text
-new idea or observation
+ý tưởng hoặc quan sát mới
         |
-        +-- invalidates mission, safety, or a phase dependency
-        |       -> controlled roadmap review
+        +-- làm mất hiệu lực mission, safety hoặc dependency của phase
+        |       -> rà soát roadmap có kiểm soát
         |
-        +-- blocks the active phase
-        |       -> investigate inside the active phase
+        +-- chặn phase hiện tại
+        |       -> điều tra bên trong phase hiện tại
         |
-        +-- belongs to a later phase
-                -> record as a later-phase input; do not change active work
+        +-- thuộc phase sau
+                -> ghi làm input cho phase sau; không đổi công việc hiện tại
 ```
 
-An active phase may be interrupted only by a constitutional contradiction, a safety
-or integrity blocker, or evidence that its dependency order is impossible. Runtime
-completion requires current code, tests, Git, and claim-specific evidence; a document
-or NotebookLM artifact alone cannot close an implementation phase.
+Chỉ được ngắt phase đang hoạt động khi có mâu thuẫn hiến định, blocker về safety hoặc
+integrity, hay bằng chứng cho thấy thứ tự dependency không khả thi. Hoàn thành runtime
+đòi hỏi bằng chứng hiện tại từ code, test, Git và từng claim cụ thể; tài liệu hoặc
+artifact NotebookLM không thể tự đóng một implementation phase.
 
-### Durable work invariant
+### Invariant về công việc bền vững
 
-Material planning and coordination must survive the conversation that produced it.
-The canonical procedure is defined by
-[`docs/work-governance-contract.md`](work-governance-contract.md). Roadmaps, phase
-charters, evidence-backed plans, challenge outcomes, decisions, active tasks,
-verification, and handoffs must be persisted under their designated authority when
-they affect later work or another agent. Chat remains intake; raw conversation,
-scratchpads, and private chain-of-thought are never project records.
+Việc lập kế hoạch và điều phối quan trọng phải tồn tại lâu hơn cuộc trò chuyện đã tạo
+ra nó. Quy trình canonical được định nghĩa trong
+[`docs/work-governance-contract.md`](work-governance-contract.md). Roadmap, phase
+charter, kế hoạch dựa trên bằng chứng, kết quả phản biện, quyết định, active task,
+verification và handoff phải được lưu dưới authority được chỉ định khi chúng ảnh hưởng
+tới công việc sau hoặc agent khác. Chat chỉ là nơi tiếp nhận; raw conversation,
+scratchpad và private chain-of-thought không bao giờ là record của dự án.
 
-There is one authority per kind of fact. Human-readable documents and
-machine-readable records link to each other instead of becoming competing copies.
-Agents must update or supersede the current artifact rather than creating a parallel
-roadmap, task tracker, or decision history.
+Mỗi loại sự thật chỉ có một authority. Tài liệu cho người đọc và record máy đọc được
+liên kết với nhau thay vì trở thành các bản sao cạnh tranh. Agent phải cập nhật hoặc
+supersede artifact hiện hành thay vì tạo roadmap, task tracker hoặc decision history
+song song.
 
-## Active program sequence
+### Chính sách ngôn ngữ
 
-### AOS-13 — Architectural Archaeology and Re-baseline
+Artifact quản trị dành cho chủ sở hữu như roadmap, current status, phase charter,
+plan, checklist, report và handoff summary dùng tiếng Việt làm ngôn ngữ chính. Tên
+file, đường dẫn, ID, JSON key, enum, status token, CLI, schema, code, Core contract,
+manifest và receipt máy đọc được vẫn dùng tiếng Anh. Không duy trì hai bản authority
+Việt–Anh song song; bản dịch hoặc UI khác chỉ là projection có liên kết.
 
-Status: **Active investigation; roadmap approved, research artifacts not yet
-completed.**
+Evidence report và receipt lịch sử đã bất biến được giữ nguyên ngôn ngữ và byte để
+không phá hash hoặc provenance. Khi cần cho người dùng, phase charter cung cấp tóm tắt
+tiếng Việt liên kết tới artifact gốc.
 
-Purpose: reconstruct the strongest available account of the legacy Agent OS, compare
-it with V9.1/AOS-12.3, detect regressions and mission drift, and establish the
-constitutional baseline for all later work before changing runtime architecture.
+## Trình tự chương trình đang hoạt động
 
-Work:
+### AOS-13 — Khảo cổ kiến trúc và tái lập baseline
 
-- Partition evidence into legacy conceptual history, tracked V7/V8 snapshots, the V9
-  transition, current canonical source/runtime, and user-confirmed future intent.
-- Reconstruct removed or compressed capabilities such as Mission Before Build,
-  Constitution First, intent discovery, specification, context engineering, and
-  planning without treating contaminated project copies as canonical authority.
-- Classify every material claim as `VERIFIED`, `INFERRED`, `UNKNOWN`, or `REJECTED`.
-- Produce a legacy architecture reconstruction, current architecture assessment,
-  capability regression register, comparison matrix, mission-drift assessment, and
-  proposed future constitution under one reviewed `docs/evolution/**` structure.
-- Establish the repository-local durable-work contract and maintain an AOS-13 phase
-  dossier that links objectives, workstreams, evidence, challenges, decisions, active
-  tasks, and exit gates without duplicating their canonical authorities.
-- Create one owned NotebookLM notebook dedicated to architecture evolution. Maintain
-  a source manifest with era, path or commit, hash, authority, source ID, and date.
-- Use NotebookLM Studio for a Vietnamese report, structured comparison table, mind
-  map, and slide deck. Treat every Studio artifact as advisory synthesis and reconcile
-  it against Git/source evidence.
+Trạng thái: **Đang điều tra; roadmap đã được duyệt, artifact nghiên cứu chưa hoàn
+thành.**
 
-Exit gate:
+Mục đích: dựng lại mô tả đáng tin cậy nhất về Agent OS cũ, so sánh với
+V9.1/AOS-12.3, phát hiện regression và mission drift, đồng thời thiết lập baseline
+hiến định cho mọi công việc sau trước khi thay đổi kiến trúc runtime.
 
-- Every critical historical/current claim has evidence or an explicit uncertainty
-  label.
-- Preserved, improved, removed, regressed, and intentionally rejected capabilities
-  are distinguishable.
-- The assessment answers whether the current system departed from its original
-  mission and which losses must be restored.
-- A fresh agent can locate the active phase dossier and distinguish planned,
-  challenged, decided, active, verified, deferred, and superseded work without old
-  conversation.
-- A reviewed target constitution and dependency order exist before AOS-14 design.
+Công việc:
 
-### AOS-14 — Project Genesis and Constitution
-
-Purpose: restore a native, machine-readable project-definition lifecycle instead of
-depending on optional vendor skills or narrative memory.
-
-The project-owned Genesis contract must represent:
-
-- identity, problem, primary users, and why-now evidence;
-- project inputs, core transformations, outputs, and desired user outcomes;
-- success measures, acceptance evidence, and explicit failure conditions;
-- scope, non-goals, invariants, constraints, assumptions, and unknowns;
-- authority for each fact plus controlled evolution and supersession.
-
-The agent should derive evidence-backed fields from the repository and ask the owner
-only for high-impact product truth that cannot be inferred safely. Core owns the
-schema, validation, lifecycle, templates, and projections; each consumer owns its
-actual constitution.
+- Chia bằng chứng thành lịch sử khái niệm cũ, snapshot V7/V8 được Git theo dõi, giai
+  đoạn chuyển đổi V9, source/runtime canonical hiện tại và ý định tương lai được người
+  dùng xác nhận.
+- Dựng lại capability đã bị xóa hoặc rút gọn như Mission Before Build, Constitution
+  First, khám phá intent, specification, context engineering và planning mà không coi
+  bản sao bị nhiễm từ consumer project là authority canonical.
+- Phân loại mọi claim quan trọng thành `VERIFIED`, `INFERRED`, `UNKNOWN` hoặc
+  `REJECTED`.
+- Tạo bản dựng lại kiến trúc cũ, đánh giá kiến trúc hiện tại, capability regression
+  register, comparison matrix, đánh giá mission drift và đề xuất hiến pháp tương lai
+  trong một cấu trúc `docs/evolution/**` đã được review.
+- Thiết lập durable-work contract cấp repository và duy trì dossier AOS-13 liên kết
+  mục tiêu, workstream, bằng chứng, phản biện, quyết định, active task và exit gate mà
+  không sao chép authority canonical.
+- Tạo một notebook NotebookLM có ownership rõ ràng, chuyên cho tiến hóa kiến trúc.
+  Duy trì source manifest gồm thời kỳ, path hoặc commit, hash, authority, source ID và
+  ngày.
+- Dùng NotebookLM Studio tạo báo cáo tiếng Việt, bảng so sánh có cấu trúc, mind map và
+  slide deck. Mọi Studio artifact chỉ là synthesis tư vấn và phải được đối chiếu với
+  bằng chứng Git/source.
 
 Exit gate:
 
-- Missing, draft, confirmed, stale, conflicting, and contaminated constitution states
-  are detected deterministically.
-- A fresh agent recovers the confirmed Genesis contract and flags implementation or
-  roadmap work that contradicts it.
-- No project-specific Genesis data enters the universal release payload.
+- Mọi claim lịch sử/hiện tại quan trọng đều có bằng chứng hoặc nhãn bất định rõ ràng.
+- Capability được giữ nguyên, cải thiện, xóa, regression hoặc chủ động loại bỏ có thể
+  phân biệt được.
+- Bản đánh giá trả lời liệu hệ thống hiện tại có rời xa sứ mệnh ban đầu hay không và
+  phần mất mát nào phải được phục hồi.
+- Agent mới có thể tìm phase dossier đang hoạt động và phân biệt công việc planned,
+  challenged, decided, active, verified, deferred và superseded mà không cần hội
+  thoại cũ.
+- Có target constitution và thứ tự dependency đã review trước khi thiết kế AOS-14.
 
-### AOS-15 — Long-Horizon Context Continuity
+### AOS-14 — Project Genesis và Constitution
 
-Purpose: preserve the right project knowledge across agents, machines, schema
-generations, and long periods of inactivity.
+Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
+thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
 
-Work:
+Genesis contract thuộc project phải biểu diễn:
 
-- Make Genesis concepts first-class context records and define the critical-record
-  recovery contract.
-- Make phase, plan, challenge, decision, task-graph, verification, and handoff
-  references first-class durable-work records with explicit authority and
-  supersession semantics.
-- Add schema evolution, migration, durable references, retention, archival, repair,
-  offline export/restore, corruption detection, and dangling-reference diagnosis.
-- Preserve source authority and supersession through summarize-and-archive
-  compaction; never silently delete mission, decisions, active work, or handoffs.
-- Add clean-clone recovery, partial-loss reconstruction, and simulated multi-year
-  migration fixtures.
+- danh tính, vấn đề, người dùng chính và bằng chứng why-now;
+- đầu vào dự án, core transformation, đầu ra và kết quả người dùng mong muốn;
+- thước đo thành công, bằng chứng acceptance và điều kiện thất bại rõ ràng;
+- scope, non-goal, invariant, constraint, assumption và unknown;
+- authority của từng fact cùng cơ chế evolution và supersession có kiểm soát.
+
+Agent nên suy ra các field có bằng chứng từ repository và chỉ hỏi chủ sở hữu về sự
+thật sản phẩm có ảnh hưởng lớn mà không thể suy ra an toàn. Core sở hữu schema,
+validation, lifecycle, template và projection; mỗi consumer sở hữu constitution thực
+tế của mình.
 
 Exit gate:
 
-- Fresh recovery returns every critical record defined by the current contract.
-- Old schemas migrate without silent semantic loss.
-- Wrong-project, stale, corrupt, contradictory, and incomplete memory cannot become
-  authority.
+- Phát hiện deterministic các trạng thái constitution missing, draft, confirmed,
+  stale, conflicting và contaminated.
+- Agent mới khôi phục confirmed Genesis contract và gắn cờ implementation hoặc
+  roadmap mâu thuẫn với nó.
+- Không có dữ liệu Genesis riêng của project lọt vào universal release payload.
 
-### AOS-16 — Governed Autonomous Reasoning
+### AOS-15 — Context Continuity dài hạn
 
-Purpose: let agents choose better development paths without silently redefining the
-owner's mission or exceeding the approved risk envelope.
+Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
+gian dài không hoạt động.
 
-Work:
+Công việc:
 
-- Goal hierarchy, objective functions, constraints, assumptions, confidence, and
+- Biến khái niệm Genesis thành context record hạng nhất và định nghĩa hợp đồng khôi
+  phục critical record.
+- Biến tham chiếu phase, plan, challenge, decision, task graph, verification và
+  handoff thành durable-work record hạng nhất với authority và supersession rõ ràng.
+- Bổ sung schema evolution, migration, durable reference, retention, archival,
+  repair, offline export/restore, phát hiện corruption và chẩn đoán dangling reference.
+- Bảo toàn source authority và supersession qua compaction summarize-and-archive;
+  không bao giờ âm thầm xóa mission, decision, active work hoặc handoff.
+- Bổ sung clean-clone recovery, dựng lại sau mất dữ liệu một phần và fixture mô phỏng
+  migration nhiều năm.
+
+Exit gate:
+
+- Fresh recovery trả về mọi critical record được contract hiện tại định nghĩa.
+- Schema cũ migrate mà không mất ngữ nghĩa âm thầm.
+- Memory sai project, stale, corrupt, contradictory hoặc incomplete không thể trở
+  thành authority.
+
+### AOS-16 — Suy luận tự chủ có quản trị
+
+Mục đích: cho phép agent chọn hướng phát triển tốt hơn mà không âm thầm định nghĩa lại
+sứ mệnh của chủ sở hữu hoặc vượt quá risk envelope được duyệt.
+
+Công việc:
+
+- Goal hierarchy, objective function, constraint, assumption, confidence và
   uncertainty.
-- Generator-critic comparison, alternative ranking, durable plan/challenge/decision
-  receipts, stop rules, retry budgets, and escalation policy. Receipts preserve
-  evidence and rationale sufficient for review, never private chain-of-thought.
-- Explicit separation between owner-controlled constitution and autonomous
-  operational reasoning.
+- So sánh generator–critic, xếp hạng phương án, plan/challenge/decision receipt bền
+  vững, stop rule, retry budget và escalation policy. Receipt giữ bằng chứng và phần
+  lý giải đủ để review, không bao giờ giữ private chain-of-thought.
+- Tách rõ constitution do chủ sở hữu kiểm soát khỏi suy luận vận hành tự chủ.
 
 Exit gate:
 
-- Major decisions expose alternatives, evidence, uncertainty, and rejection reasons.
-- The agent can challenge a proposed implementation while preserving owner intent.
-- Low-confidence or irreversible decisions escalate instead of being guessed.
+- Quyết định lớn hiển thị phương án, bằng chứng, bất định và lý do loại bỏ.
+- Agent có thể phản biện implementation được đề xuất mà vẫn giữ owner intent.
+- Quyết định confidence thấp hoặc không thể đảo ngược phải escalate thay vì đoán.
 
-### AOS-17 — Multi-Agent Orchestration
+### AOS-17 — Điều phối đa agent
 
-Purpose: automate task decomposition, delegation, coordination, validation, and
-handoff across concurrent agents.
+Mục đích: tự động hóa phân rã task, phân công, điều phối, validation và handoff giữa
+nhiều agent đồng thời.
 
-Work:
+Công việc:
 
-- Dependency-aware task graphs and bounded task sizing.
-- Role and subagent selection based on task need, not fixed ritual.
-- Scope leases, base commits, overlap detection, budgets, timeout, retry,
-  cancellation, and crash recovery.
-- Durable task-graph state, independent validators, evidence merging, conflict
-  handling, and durable handoffs.
-
-Exit gate:
-
-- Agents do not duplicate or overwrite overlapping work silently.
-- Delegated claims are independently verified before completion.
-- Loss of one agent does not lose the active task, evidence, risks, or next action.
-
-### AOS-18 — Self-Evaluation and Controlled Learning
-
-Purpose: learn from outcomes without unsafe autonomous Core self-modification.
-
-Work:
-
-- Redacted outcome telemetry and decision-quality review.
-- Failure taxonomy, repeated-failure detection, routing and plan quality evaluation,
-  unused/misleading memory diagnosis, and evidence-backed improvement proposals.
-- Shadow evals and regression additions before a proposed behavioral change can
-  enter a release transaction.
+- Task graph nhận biết dependency và kích thước task hữu hạn.
+- Chọn role và subagent theo nhu cầu task, không theo nghi thức cố định.
+- Scope lease, base commit, phát hiện overlap, budget, timeout, retry, cancellation và
+  crash recovery.
+- Trạng thái task graph bền vững, validator độc lập, hợp nhất bằng chứng, xử lý xung
+  đột và handoff bền vững.
 
 Exit gate:
 
-- The OS can explain what failed, why, whether the failure is recurrent, and what
-  evidence supports an improvement.
-- Learning creates reviewable proposals and evals, not silent policy mutation.
+- Agent không âm thầm làm trùng hoặc ghi đè công việc có scope chồng lấn.
+- Claim được phân công phải được xác minh độc lập trước khi hoàn thành.
+- Mất một agent không làm mất active task, bằng chứng, rủi ro hoặc next action.
 
-### AOS-19 — Scale, Resilience, and Portability
+### AOS-18 — Tự đánh giá và học có kiểm soát
 
-Purpose: prove that the architecture survives realistic growth and failure.
+Mục đích: học từ kết quả mà không tự sửa đổi Core một cách thiếu an toàn.
 
-Work:
+Công việc:
 
-- Large repositories, thousands of context records, concurrent agents, constrained
-  token budgets, and bounded latency.
-- Partial corruption, stale plans, interrupted writes, connector outages, missing
-  tools, old schema generations, and unsupported-client degradation.
-- macOS, Linux, Windows, reproducible packaging, and offline core operation.
-
-Exit gate:
-
-- Performance budgets and failure-recovery targets pass defined load and fault
-  suites.
-- Optional GitHub, NotebookLM, MCP, UI, or client connectors cannot break core boot,
-  recovery, or active routing.
-
-### AOS-20 — Control Center and Personalization
-
-Purpose: make mission, memory, automation, decisions, permissions, task graphs, and
-recovery understandable and adjustable without exposing raw internal files.
-
-Work:
-
-- Project Genesis and mission-health surfaces.
-- Current phase, task graph, agent/subagent state, decision explanations, memory
-  freshness, conflicts, recovery, and rollback.
-- User-owned automation levels, approval/risk budgets, preferences, and accessible
-  failure explanations.
+- Outcome telemetry đã redaction và review chất lượng quyết định.
+- Failure taxonomy, phát hiện lỗi lặp lại, đánh giá chất lượng routing và plan, chẩn
+  đoán memory không dùng hoặc gây hiểu sai, cùng improvement proposal dựa trên bằng
+  chứng.
+- Shadow eval và regression bổ sung trước khi behavioral change được đề xuất có thể
+  đi vào release transaction.
 
 Exit gate:
 
-- UI, CLI, and read-only MCP present the same domain state.
-- Personalization cannot bypass Core hard safety or project ownership.
-- A non-maintainer can understand why the OS acted and how to recover safely.
+- OS giải thích được điều gì thất bại, vì sao, lỗi có lặp lại không và bằng chứng nào
+  hỗ trợ cải tiến.
+- Learning tạo proposal và eval có thể review, không âm thầm thay đổi policy.
 
-### AOS-21 — Real-World Maturity Proof
+### AOS-19 — Scale, resilience và portability
 
-Purpose: replace synthetic confidence with field evidence.
+Mục đích: chứng minh kiến trúc chịu được tăng trưởng và lỗi thực tế.
 
-Work:
+Công việc:
 
-- At least three unrelated real projects in addition to disposable fixtures.
-- Fresh recovery on multiple sessions, machines or accounts, and supported clients
-  when external prerequisites permit.
-- Real multi-agent coordination, legacy migration, fault injection, long-horizon
-  replay, and owner usability review.
+- Repository lớn, hàng nghìn context record, nhiều agent đồng thời, token budget hạn
+  chế và latency hữu hạn.
+- Corruption một phần, stale plan, write bị gián đoạn, connector outage, thiếu tool,
+  thế hệ schema cũ và degraded mode trên client không được hỗ trợ.
+- macOS, Linux, Windows, đóng gói tái lập được và Core vận hành offline.
 
 Exit gate:
 
-- Evidence-backed score is at least 9.2/10 overall.
-- No critical dimension is below 9.0; Project Genesis, Context Continuity, and Safety
-  are each at least 9.5.
-- No unresolved P0 blocker remains, and real-consumer evidence supports the score.
+- Performance budget và mục tiêu failure recovery pass load/fault suite đã định nghĩa.
+- GitHub, NotebookLM, MCP, UI hoặc client connector tùy chọn không thể làm hỏng Core
+  boot, recovery hoặc active routing.
 
-### AOS-22 — Skill Intelligence and Assembly
+### AOS-20 — Control Center và cá nhân hóa
 
-Status: **Deferred until AOS-14 through AOS-21 fundamentals pass.**
+Mục đích: làm cho mission, memory, automation, decision, permission, task graph và
+recovery dễ hiểu, dễ điều chỉnh mà không buộc người dùng thao tác file nội bộ thô.
 
-Resume broad skill discovery and assembly only after the OS can determine its actual
-capability gaps from a stable mission, long-lived context, reliable routing,
-orchestration outcomes, and self-evaluation evidence. Existing supply-chain and
-approval gates remain active while this phase is deferred.
+Công việc:
 
-## Maturity scorecard
+- Bề mặt Project Genesis và mission health.
+- Current phase, task graph, trạng thái agent/subagent, giải thích decision, memory
+  freshness, conflict, recovery và rollback.
+- Mức automation, approval/risk budget, preference do người dùng sở hữu và giải thích
+  lỗi dễ tiếp cận.
 
-Near-maximum maturity is judged by evidence in eleven dimensions; feature count and
-document volume do not increase the score by themselves.
+Exit gate:
 
-| Dimension | Required proof |
+- UI, CLI và MCP chỉ đọc trình bày cùng một domain state.
+- Personalization không thể vượt Core hard safety hoặc project ownership.
+- Người không phải maintainer vẫn hiểu vì sao OS hành động và cách recovery an toàn.
+
+### AOS-21 — Chứng minh độ trưởng thành thực tế
+
+Mục đích: thay tự tin từ synthetic test bằng bằng chứng thực địa.
+
+Công việc:
+
+- Ít nhất ba project thực không liên quan ngoài disposable fixture.
+- Fresh recovery qua nhiều phiên, máy hoặc tài khoản và client được hỗ trợ khi điều
+  kiện bên ngoài cho phép.
+- Điều phối đa agent thực, legacy migration, fault injection, long-horizon replay và
+  owner usability review.
+
+Exit gate:
+
+- Điểm dựa trên bằng chứng đạt ít nhất 9.2/10 tổng thể.
+- Không dimension critical nào dưới 9.0; Project Genesis, Context Continuity và Safety
+  đều đạt ít nhất 9.5.
+- Không còn P0 blocker chưa giải quyết và bằng chứng consumer thực hỗ trợ điểm số.
+
+### AOS-22 — Skill Intelligence và Assembly
+
+Trạng thái: **Hoãn đến khi nền tảng AOS-14 đến AOS-21 pass.**
+
+Chỉ tiếp tục discovery và assembly skill diện rộng sau khi OS có thể xác định
+capability gap thực tế từ mission ổn định, context sống lâu, routing đáng tin cậy,
+kết quả orchestration và bằng chứng self-evaluation. Các supply-chain gate và approval
+gate hiện có vẫn hoạt động trong khi phase này bị hoãn.
+
+## Bảng điểm trưởng thành
+
+Độ trưởng thành gần tối đa được đánh giá bằng bằng chứng trên mười một dimension;
+số lượng feature và dung lượng tài liệu tự thân không làm tăng điểm.
+
+| Dimension | Bằng chứng bắt buộc |
 | --- | --- |
-| Project Genesis | Mission, inputs, outputs, outcomes, success, and non-goals have a validated contract |
-| Context continuity | Clean-clone recovery, migration, contamination, and partial-loss tests |
-| Work governance | Roadmap, phase, plan, challenge, decision, task, verification, and handoff authorities remain linked and recoverable |
-| Decision intelligence | Alternatives, evidence, confidence, and escalation are observable |
-| Multi-agent orchestration | Decomposition, leases, independent validation, and handoff work under concurrency |
-| Safety and ownership | Permission boundaries, transaction rollback, and project isolation hold |
-| Reliability | Failure injection and recovery targets pass |
-| Scale and efficiency | Large-context/task workloads remain within budgets |
-| Explainability and UX | Owner can understand state, decisions, and recovery without internal archaeology |
-| Portability | Multiple projects, operating systems, and supported clients are evidenced |
-| Evolvability | Schema/release upgrades preserve constitutional meaning and application-owned data |
+| Project Genesis | Mission, input, output, outcome, success và non-goal có contract đã validation |
+| Context continuity | Clean-clone recovery, migration, contamination và partial-loss test |
+| Work governance | Authority roadmap, phase, plan, challenge, decision, task, verification và handoff luôn liên kết và khôi phục được |
+| Decision intelligence | Phương án, bằng chứng, confidence và escalation có thể quan sát |
+| Multi-agent orchestration | Decomposition, lease, independent validation và handoff hoạt động khi concurrent |
+| Safety và ownership | Permission boundary, transaction rollback và project isolation được giữ vững |
+| Reliability | Mục tiêu fault injection và recovery đạt yêu cầu |
+| Scale và efficiency | Workload context/task lớn vẫn nằm trong budget |
+| Explainability và UX | Chủ sở hữu hiểu state, decision và recovery mà không phải khảo cổ nội bộ |
+| Portability | Có bằng chứng trên nhiều project, hệ điều hành và client được hỗ trợ |
+| Evolvability | Nâng cấp schema/release bảo toàn ý nghĩa hiến định và dữ liệu application-owned |
 
-## Deferred and parallel tracks
+## Track hoãn và song song
 
-- **Private-beta operation:** continue gathering real-consumer evidence without
-  changing this active phase order.
-- **Public publication:** remain inactive until the owner selects a project license,
-  the public-boundary review passes, and publication is explicitly approved.
-- **Application product work:** LiveTube and other consumer feature development stay
-  outside the canonical Agent OS program unless used as an explicitly bounded field
-  fixture.
+- **Vận hành private beta:** tiếp tục thu thập bằng chứng consumer thực mà không thay
+  đổi thứ tự phase đang hoạt động.
+- **Public publication:** giữ inactive tới khi chủ sở hữu chọn project license,
+  public-boundary review pass và publication được duyệt rõ ràng.
+- **Phát triển sản phẩm ứng dụng:** LiveTube và feature của consumer khác nằm ngoài
+  chương trình Agent OS canonical trừ khi được dùng làm field fixture có scope rõ ràng.
 
-## Fixed defaults
+## Mặc định cố định
 
-- Local web Control Center, not an IDE-specific extension.
-- Event-driven and manual discovery; no hidden background daemon.
-- Agent research and evaluation are automatic; release activation requires approval.
-- GitHub and NotebookLM are optional research connectors, never boot authorities.
-- No automatic install, commit, push, publish, or execution of upstream scripts.
-- `project-local` candidates remain consumer-owned and are never activated into the
+- Control Center là local web, không phải extension riêng cho IDE.
+- Discovery theo event và manual; không có background daemon ẩn.
+- Agent tự động research và evaluation; activation vào release cần approval.
+- GitHub và NotebookLM là research connector tùy chọn, không bao giờ là boot authority.
+- Không tự động install, commit, push, publish hoặc thực thi upstream script.
+- Candidate `project-local` luôn thuộc consumer và không bao giờ được activate vào
   canonical distributable portfolio.

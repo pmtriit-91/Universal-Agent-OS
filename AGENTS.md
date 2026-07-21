@@ -9,5 +9,8 @@ challenge or decision, delegating work, or handing off, read
 `docs/work-governance-contract.md`. Chat is intake, not durable project authority.
 Persist the minimum evidence-backed work artifact required by that contract when
 writes are authorized; never persist raw conversation or private chain-of-thought.
+Human-facing governance artifacts are Vietnamese-first under the language boundary
+in that contract. Preserve English code, schemas, JSON keys and enums, IDs, CLI,
+paths, Core contracts, manifests, and immutable machine receipts.
 Release updates must preserve `.agents/project/**`,
 `.agents/skills/project-memory/**`, and `.agents/skills/project-local/**`.

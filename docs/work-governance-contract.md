@@ -1,174 +1,184 @@
-# Durable Work Governance Contract
+# Hợp đồng quản trị công việc bền vững
 
-Status: active repository policy
+Trạng thái: chính sách đang hoạt động của repository
 
-## Purpose
+## Mục đích
 
-Make material work recoverable, reviewable, and scientifically traceable across
-sessions and agents. A conversation can introduce an idea, but it cannot be the only
-place where an accepted plan, challenge outcome, phase boundary, task assignment,
-decision, verification result, or handoff exists.
+Làm cho công việc quan trọng có thể khôi phục, review và truy vết khoa học qua nhiều
+phiên và agent. Một cuộc trò chuyện có thể đưa ra ý tưởng, nhưng không thể là nơi duy
+nhất tồn tại plan đã chấp nhận, kết quả phản biện, ranh giới phase, task assignment,
+decision, verification result hoặc handoff.
 
-This contract governs the canonical Universal Agent OS source workspace now. AOS-15
-through AOS-17 will generalize its record schemas, lifecycle automation, fixtures,
-and projections for consumer repositories.
+Contract này quản trị canonical source workspace của Universal Agent OS ngay từ hiện
+tại. AOS-15 đến AOS-17 sẽ phổ quát hóa record schema, lifecycle automation, fixture và
+projection của nó cho consumer repository.
 
-## Safety and privacy boundary
+## Ranh giới an toàn và riêng tư
 
-Persist conclusions and the minimum rationale needed to review them. Do not persist:
+Chỉ lưu kết luận và phần lý giải tối thiểu cần thiết để review. Không lưu:
 
-- raw conversations or raw prompts by default;
-- private chain-of-thought, hidden scratchpads, or unfiltered model deliberation;
-- secrets, credentials, unnecessary personal data, or unredacted external content;
-- speculative statements presented as verified facts.
+- raw conversation hoặc raw prompt theo mặc định;
+- private chain-of-thought, hidden scratchpad hoặc model deliberation chưa lọc;
+- secret, credential, dữ liệu cá nhân không cần thiết hoặc nội dung bên ngoài chưa
+  redaction;
+- phát biểu suy đoán dưới dạng fact đã verified.
 
-Durable reasoning evidence consists of claims, sources, assumptions, alternatives,
-challenge findings, constraints, uncertainty, decisions, and acceptance results.
+Bằng chứng suy luận bền vững gồm claim, source, assumption, alternative, challenge
+finding, constraint, uncertainty, decision và acceptance result.
 
-## Authority map
+## Bản đồ authority
 
-| Concern | Canonical authority | Rule |
+| Mối quan tâm | Authority canonical | Quy tắc |
 | --- | --- | --- |
-| Mission and project definition | Project Genesis contract after AOS-14 | Owner-confirmed constitutional truth; never inferred silently |
-| Phase order, purpose, and exit gates | `docs/roadmap.md` | Exactly one master roadmap |
-| Current verified state | `docs/context/current-status.md` | Evidence-backed status, not future intent |
-| Active phase working model | `docs/evolution/<phase-id>/phase-charter.md` | Links to authorities; does not copy their full contents |
-| Active task ownership and scope | `.agents/project/context/active-tasks.json` | Machine-readable coordination authority |
-| Durable decisions and challenges | Phase dossier during AOS-13; governed receipts after AOS-16 | Record alternatives, evidence, outcome, and supersession |
-| Verification evidence | Git, tests, source evidence, and `docs/evidence/**` where a durable report is needed | Claims identify exact evidence; documents alone do not prove runtime behavior |
-| Handoffs | `.agents/project/context/handoffs/**` | Hash-verifiable outcome, risks, next action, and evidence |
-| Recovery projection | Context Memory and generated Project Memory skill | Projection only; cannot override its sources |
-| Research synthesis | NotebookLM or external research artifact | Advisory only; reconcile against canonical evidence |
+| Mission và định nghĩa dự án | Project Genesis contract sau AOS-14 | Sự thật hiến định do chủ sở hữu xác nhận; không bao giờ âm thầm suy diễn |
+| Thứ tự, mục đích và exit gate của phase | `docs/roadmap.md` | Chỉ một master roadmap |
+| Trạng thái hiện tại đã xác minh | `docs/context/current-status.md` | Trạng thái dựa trên bằng chứng, không phải ý định tương lai |
+| Mô hình làm việc của active phase | `docs/evolution/<phase-id>/phase-charter.md` | Liên kết tới authority; không sao chép toàn bộ nội dung |
+| Ownership và scope của active task | `.agents/project/context/active-tasks.json` | Authority điều phối machine-readable |
+| Decision và challenge bền vững | Phase dossier trong AOS-13; receipt được quản trị sau AOS-16 | Ghi alternative, evidence, outcome và supersession |
+| Bằng chứng verification | Git, test, source evidence và `docs/evidence/**` khi cần report bền vững | Claim chỉ rõ bằng chứng; tài liệu không tự chứng minh runtime behavior |
+| Handoff | `.agents/project/context/handoffs/**` | Outcome, risk, next action và evidence có thể xác minh bằng hash |
+| Projection phục vụ recovery | Context Memory và Project Memory skill được sinh | Chỉ là projection; không thể override source |
+| Research synthesis | NotebookLM hoặc external research artifact | Chỉ mang tính tư vấn; phải đối chiếu với bằng chứng canonical |
 
-When a human-readable artifact and a machine-readable record describe the same work,
-one is designated authority and the other stores an ID or link. They must not evolve
-as independent copies.
+Khi artifact người đọc được và record máy đọc được mô tả cùng một công việc, một bên
+được chỉ định là authority còn bên kia lưu ID hoặc link. Chúng không được tiến hóa
+như hai bản sao độc lập.
 
-## Required lifecycle
+## Lifecycle bắt buộc
 
 ```text
 intake
-  -> classify against mission and roadmap
-  -> persist or update the phase charter and evidence-backed plan
-  -> challenge assumptions, risks, dependencies, and alternatives
-  -> decide, defer, reject, or request owner truth
-  -> claim bounded tasks with owner, scope, base commit, and acceptance gates
-  -> execute and attach evidence
-  -> verify claims independently where risk warrants
-  -> update current state
-  -> hand off or close
-  -> supersede or archive without silent deletion
+  -> phân loại theo mission và roadmap
+  -> lưu hoặc cập nhật phase charter và plan dựa trên bằng chứng
+  -> phản biện assumption, risk, dependency và alternative
+  -> decide, defer, reject hoặc yêu cầu owner truth
+  -> claim task hữu hạn có owner, scope, base commit và acceptance gate
+  -> thực thi và gắn bằng chứng
+  -> kiểm chứng độc lập khi mức rủi ro yêu cầu
+  -> cập nhật current state
+  -> handoff hoặc close
+  -> supersede hoặc archive mà không xóa âm thầm
 ```
 
-If writes are not authorized, the agent may analyze in chat but must label the result
-ephemeral and must not claim that the project can recover it later.
+Nếu chưa được phép ghi, agent có thể phân tích trong chat nhưng phải gắn nhãn kết quả
+là ephemeral và không được tuyên bố dự án có thể khôi phục nó về sau.
 
-## Persistence trigger
+## Điều kiện bắt buộc lưu vật lý
 
-Create or update a durable artifact when work does any of the following:
+Tạo hoặc cập nhật durable artifact khi công việc:
 
-- changes mission, scope, roadmap order, phase status, architecture, public contract,
-  data model, security boundary, permission, or acceptance criteria;
-- spans another session or agent;
-- creates, decomposes, delegates, blocks, cancels, or completes a material task;
-- selects among meaningful alternatives or rejects a credible option;
-- records an unresolved risk, assumption, unknown, failure, or follow-up that can
-  affect later work;
-- claims an implementation, migration, release, or recovery result.
+- thay đổi mission, scope, thứ tự roadmap, trạng thái phase, architecture, public
+  contract, data model, security boundary, permission hoặc acceptance criteria;
+- kéo dài sang phiên hoặc agent khác;
+- tạo, phân rã, phân công, block, cancel hoặc complete một task quan trọng;
+- lựa chọn giữa các alternative có ý nghĩa hoặc loại bỏ một phương án đáng tin;
+- ghi risk, assumption, unknown, failure hoặc follow-up chưa giải quyết có thể ảnh
+  hưởng công việc sau;
+- đưa ra claim về implementation, migration, release hoặc recovery result.
 
-Do not create a durable artifact for transient narration, routine command output that
-does not support a claim, or a reversible micro-choice with no downstream effect.
+Không tạo durable artifact cho lời tường thuật tạm thời, output lệnh thông thường
+không hỗ trợ claim hoặc micro-choice có thể đảo ngược và không có ảnh hưởng phía sau.
 
-## Minimum durable record
+## Nội dung tối thiểu của durable record
 
-A material artifact records only the fields relevant to its type, selected from:
+Một artifact quan trọng chỉ ghi các field phù hợp với loại của nó, được chọn từ:
 
-- stable ID, title, type, lifecycle state, owner, and timestamps;
-- project and phase binding, scope, base commit, dependencies, and affected authority;
-- problem, objective, inputs, expected outputs, outcome, non-goals, and invariants;
-- evidence references with claim status such as `VERIFIED`, `INFERRED`, `UNKNOWN`,
-  or `REJECTED`;
-- assumptions, constraints, risks, confidence, alternatives, challenge findings, and
-  rejection reasons;
-- acceptance gates, verification results, unresolved items, and next action;
-- predecessor, supersedes, or replacement references.
+- ID ổn định, title, type, lifecycle state, owner và timestamp;
+- project/phase binding, scope, base commit, dependency và authority bị ảnh hưởng;
+- problem, objective, input, expected output, outcome, non-goal và invariant;
+- evidence reference với claim status như `VERIFIED`, `INFERRED`, `UNKNOWN` hoặc
+  `REJECTED`;
+- assumption, constraint, risk, confidence, alternative, challenge finding và lý do
+  loại bỏ;
+- acceptance gate, verification result, unresolved item và next action;
+- predecessor, supersedes hoặc replacement reference.
 
-The record should be compact enough for a fresh agent to load just in time. Evidence
-is linked, not copied wholesale.
+Record phải đủ gọn để agent mới nạp just-in-time. Bằng chứng được liên kết, không sao
+chép toàn bộ.
 
 ## Phase dossier
 
-Each active major phase has one directory:
+Mỗi major phase đang hoạt động có một thư mục:
 
 ```text
 docs/evolution/<phase-id>/
   phase-charter.md
-  analysis/       # created only when evidence-backed analysis exists
-  decisions/      # created only when a durable phase decision exists
-  evidence/       # created only when evidence is not already authoritative elsewhere
-  handoff.md      # created only when the phase is handed off or closed
+  analysis/       # chỉ tạo khi có phân tích dựa trên bằng chứng
+  decisions/      # chỉ tạo khi có phase decision cần lưu bền vững
+  evidence/       # chỉ tạo khi bằng chứng chưa có authority ở nơi khác
+  handoff.md      # chỉ tạo khi phase được handoff hoặc close
 ```
 
-`phase-charter.md` is the navigation surface for the phase. It records purpose,
-boundaries, workstreams, dependencies, risks, outputs, exit gates, and links to the
-task ledger and evidence. It must not become a second roadmap or task database.
+`phase-charter.md` là bề mặt điều hướng của phase. Nó ghi purpose, boundary,
+workstream, dependency, risk, output, exit gate và link tới task ledger cùng evidence.
+Nó không được trở thành roadmap hoặc task database thứ hai.
 
-## Anti-sprawl rules
+## Quy tắc chống lan man
 
-1. One master roadmap, one current-status authority, one active-task ledger, and one
-   phase charter per active phase.
-2. Search for an existing authority before creating a file or schema.
-3. Update or supersede an artifact instead of creating `copy`, `final-v2`, or an
-   unlinked alternative.
-4. Separate planned, approved, active, verified, released, deferred, rejected, and
-   superseded states. A plan is never evidence of implementation.
-5. Link to source evidence rather than duplicating large content.
-6. Archive through an explicit supersession relationship; never silently erase a
-   material decision, failure, risk, or handoff.
-7. Keep application-owned records outside the release payload and preserve them
-   during Core updates.
-8. Generated summaries and UI views are projections, not new authorities.
+1. Một master roadmap, một current-status authority, một active-task ledger và một
+   phase charter cho mỗi active phase.
+2. Tìm authority hiện có trước khi tạo file hoặc schema.
+3. Cập nhật hoặc supersede artifact thay vì tạo `copy`, `final-v2` hoặc alternative
+   không liên kết.
+4. Tách rõ trạng thái planned, approved, active, verified, released, deferred,
+   rejected và superseded. Plan không bao giờ là bằng chứng implementation.
+5. Liên kết source evidence thay vì sao chép nội dung lớn.
+6. Archive qua quan hệ supersession rõ ràng; không âm thầm xóa decision, failure, risk
+   hoặc handoff quan trọng.
+7. Giữ record application-owned ngoài release payload và bảo toàn chúng khi Core
+   update.
+8. Summary được sinh và UI view là projection, không phải authority mới.
 
 ## Challenge gate
 
-Before activating a major plan or changing phase order, record:
+Trước khi activate major plan hoặc đổi thứ tự phase, phải ghi:
 
-- mission fit and observable user value;
-- alternatives considered and why they were not selected;
-- product, UX, architecture, scale, operational, cost, compliance, and black-swan
-  risks that materially apply;
-- assumptions and evidence gaps;
-- rollback or recovery path;
-- blockers, material risks, and follow-ups.
+- mức phù hợp với mission và giá trị người dùng có thể quan sát;
+- alternative đã xem xét và lý do không chọn;
+- risk liên quan về product, UX, architecture, scale, operation, cost, compliance và
+  black swan;
+- assumption và evidence gap;
+- đường rollback hoặc recovery;
+- blocker, material risk và follow-up.
 
-A blocker prevents activation. A material risk must have an owner or mitigation. A
-follow-up is placed in the correct later phase rather than interrupting active work.
+Blocker ngăn activation. Material risk phải có owner hoặc mitigation. Follow-up được
+đặt vào đúng phase sau thay vì ngắt công việc đang hoạt động.
 
-## Completion and handoff gate
+## Completion và handoff gate
 
-Work is not complete because a chat response, plan, report, or NotebookLM artifact
-says so. Completion requires claim-specific source, Git, test, runtime, or review
-evidence and an updated authoritative state.
+Công việc không hoàn thành chỉ vì chat response, plan, report hoặc NotebookLM artifact
+nói như vậy. Completion cần bằng chứng cụ thể cho claim từ source, Git, test, runtime
+hoặc review cùng authoritative state đã cập nhật.
 
-Work that another session or agent may need must end with a durable handoff containing
-verified outcomes, unresolved risks, exact next action, relevant base or final commit,
-and evidence references. A fresh agent must be able to continue without reconstructing
-the conversation.
+Công việc mà phiên hoặc agent khác có thể cần phải kết thúc bằng handoff bền vững gồm
+verified outcome, unresolved risk, next action chính xác, base/final commit liên quan
+và evidence reference. Agent mới phải tiếp tục được mà không dựng lại cuộc trò chuyện.
 
-## Enforcement roadmap
+## Chính sách ngôn ngữ
 
-- AOS-13 applies this contract to the canonical source workspace and validates the
-  phase-dossier pattern through architectural archaeology.
-- AOS-14 makes mission and project definition a machine-readable constitutional
-  authority.
-- AOS-15 adds portable durable-work schemas, migrations, freshness, recovery, and
-  retention.
-- AOS-16 generates and validates evidence-backed plan, challenge, and decision
-  receipts.
-- AOS-17 automates task graphs, delegation, leases, validation, and handoff.
-- AOS-20 exposes the same authorities through Control Center without creating a
-  parallel UI database.
+- Artifact quản trị cho chủ sở hữu dùng tiếng Việt: roadmap, current status, phase
+  charter, plan, checklist, report và handoff summary.
+- Thành phần kỹ thuật giữ tiếng Anh: code, schema, JSON key, enum, ID, status token,
+  CLI, file/path identifier, Core contract, manifest và machine receipt.
+- Không tạo bản authority tiếng Anh và tiếng Việt song song. Projection bản dịch phải
+  liên kết tới authority và không được tự thay đổi semantic.
+- Evidence hoặc receipt bất biến giữ nguyên byte. Tóm tắt tiếng Việt được đặt trong
+  phase dossier hoặc Control Center thay vì sửa artifact gốc.
 
-The contract is fully operational for the universal release only when clean-clone and
-multi-agent fixtures prove that all critical work records can be recovered without
-old conversation and without loading raw chain-of-thought.
+## Roadmap enforcement
+
+- AOS-13 áp dụng contract này vào canonical source workspace và validation mẫu phase
+  dossier qua quá trình khảo cổ kiến trúc.
+- AOS-14 biến mission và project definition thành constitutional authority
+  machine-readable.
+- AOS-15 bổ sung schema, migration, freshness, recovery và retention cho durable work
+  có tính portable.
+- AOS-16 sinh và validation plan, challenge và decision receipt dựa trên bằng chứng.
+- AOS-17 tự động hóa task graph, delegation, lease, validation và handoff.
+- AOS-20 trình bày cùng các authority đó qua Control Center mà không tạo UI database
+  song song.
+
+Contract chỉ vận hành đầy đủ trong universal release khi clean-clone và multi-agent
+fixture chứng minh mọi critical work record có thể recovery mà không cần hội thoại cũ
+và không nạp raw chain-of-thought.

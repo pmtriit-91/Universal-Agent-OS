@@ -39,6 +39,29 @@
       "evidence": [
         "docs/roadmap.md"
       ]
+    },
+    {
+      "id": "aos13-vietnamese-governance-localization",
+      "title": "Localize human-facing governance artifacts into Vietnamese without changing technical semantics",
+      "owner": "codex-maintainer",
+      "scope": [
+        "AGENTS.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-13/phase-charter.md",
+        "docs/private-beta-checklist.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "653002728cea34aab488c05bf6a528598221b8d5",
+      "status": "handed-off",
+      "claimed_at": "2026-07-21T02:17:34Z",
+      "updated_at": "2026-07-21T02:26:37Z",
+      "evidence": [
+        "docs/roadmap.md",
+        "docs/work-governance-contract.md"
+      ]
     }
   ]
 }

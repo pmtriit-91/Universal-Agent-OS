@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "handoff-4b0fd7ef50eae523b73e14d1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-vietnamese-governance-localization",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "653002728cea34aab488c05bf6a528598221b8d5",
+  "created_at": "2026-07-21T02:26:37Z",
+  "verified_outcomes": [
+    "The canonical human-facing roadmap, current status, work governance contract, AOS-13 phase charter, and private-beta checklist are Vietnamese-first while preserving technical identifiers, states, commands, paths, evidence, and authority boundaries.",
+    "The client bridge now tells future agents that human-facing governance artifacts are Vietnamese-first and that code, schemas, JSON keys and enums, IDs, CLI, paths, Core contracts, manifests, and immutable machine receipts remain English.",
+    "Context Memory and its generated Project Memory projection record the language boundary and the unchanged next action AOS13-W1.",
+    "Whitespace validation passes, lifecycle is BOUND, Core integrity is 195/195, Context Memory is FRESH, the Project Adapter is BOUND, and the aggregate regression suite passes 27/27."
+  ],
+  "unresolved_risks": [
+    "The Vietnamese localization remains an uncommitted working-tree checkpoint pending owner review and an explicitly authorized Git commit.",
+    "Historical evidence reports and immutable machine receipts intentionally remain English; their bytes must not be rewritten merely for localization.",
+    "AOS13-W1 evidence inventory and source manifest have not started."
+  ],
+  "next_action": "Review and checkpoint the Vietnamese-first governance localization; then claim AOS13-W1 at the current HEAD and create the evidence inventory and source manifest before NotebookLM synthesis.",
+  "evidence": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "6f31346cdd443187e37b64b9dbdbbd5efa74c98ad64623bf3c5a488d06045fe9"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "dc24be91d2b6439803b5e15f726880eec023b755e1d668298666c5af7c252639"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "843779ef98cdd572b4547ae81da9994a4ff4c5c6ae595b54e5de77d3065074fb"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec"
+    },
+    {
+      "path": "docs/evolution/aos-13/phase-charter.md",
+      "sha256": "5dbf0d4bc0765cd81f9cad1d81f84a064242e391d4620da111536a0c467072be"
+    },
+    {
+      "path": "docs/private-beta-checklist.md",
+      "sha256": "16783c3433861f70f5f5028dcc0d731bdf2b0ae345fc3d9ad556cc14c1e793ce"
+    }
+  ],
+  "content_sha256": "de9443ce9fdbec44d842f3d64200ea1e9e67bc0c5b48f407ddce411fe30447f3"
+}
