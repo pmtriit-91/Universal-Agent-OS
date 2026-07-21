@@ -22,8 +22,16 @@ projection; `project-overview.md` chỉ là narrative template. Phase charter n�
 `docs/evolution/aos-14/analysis/genesis-contract-inventory.md`. Kết quả challenge là
 `ACCEPTED_WITH_GATES`: confirmation phải là explicit owner event, inference chỉ tạo
 draft, actual Genesis thuộc application và package purity phải chặn consumer data.
-Next action sau checkpoint W1 là W2 thiết kế schema và field-authority matrix trước
-khi sửa engine hoặc template.
+W1 đã được checkpoint tại commit `4f326e7`; W2 được mở tại chính HEAD này trước mọi
+thay đổi engine hoặc template.
+
+AOS14-W2 đã hoàn thành schema proposal tại
+`docs/evolution/aos-14/analysis/genesis-schema-proposal.md`. Thiết kế chọn claim group
+có provenance riêng; lifecycle state luôn được derive; `confirmed` bắt buộc có owner
+confirmation receipt; Git/research inference chỉ tạo draft. Actual instance được đề
+xuất ở `.agents/project/genesis.json` và không thuộc release manifest. W3 là bước kế
+tiếp để hiện thực hóa Core JSON Schema và thiết kế validator/lifecycle/doctor reason
+code; chưa có Genesis runtime hoặc confirmed instance trong W2.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local

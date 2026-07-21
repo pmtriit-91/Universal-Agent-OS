@@ -314,6 +314,32 @@
         ".agents/project/project-binding.json",
         ".agents/project-template/project-overview.md"
       ]
+    },
+    {
+      "id": "aos14-w2-genesis-schema-design",
+      "title": "Design the Project Genesis schema and field-authority matrix",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-14/phase-charter.md",
+        "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "4f326e7285c36905f83377a144eb6296e7498bb9",
+      "status": "handed-off",
+      "claimed_at": "2026-07-21T10:43:07Z",
+      "updated_at": "2026-07-21T10:44:56Z",
+      "evidence": [
+        "docs/evolution/aos-14/phase-charter.md",
+        "docs/evolution/aos-14/analysis/genesis-contract-inventory.md",
+        "docs/evolution/aos-13/analysis/target-constitution-proposal.md",
+        "docs/evolution/aos-13/analysis/target-constitution-challenge.md",
+        "docs/work-governance-contract.md",
+        ".agents/core/contracts/context-record.schema.json",
+        ".agents/core/contracts/project-binding.schema.json"
+      ]
     }
   ]
 }

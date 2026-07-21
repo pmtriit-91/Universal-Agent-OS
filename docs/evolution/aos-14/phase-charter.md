@@ -41,14 +41,15 @@ không tự thay đổi mission.
 | ID | Công việc | Trạng thái |
 | --- | --- | --- |
 | AOS14-W1 | Inventory contract tái sử dụng và khóa phase boundary | Verified |
-| AOS14-W2 | Thiết kế Genesis schema, field authority và supersession | Planned |
+| AOS14-W2 | Thiết kế Genesis schema, field authority và supersession | Verified |
 | AOS14-W3 | Thiết kế validator, lifecycle và doctor reason code | Planned |
 | AOS14-W4 | Thiết kế project template, boot projection và migration | Planned |
 | AOS14-W5 | Tạo adversarial fixture cho sáu trạng thái và package purity | Planned |
 | AOS14-W6 | Implement, verify, release và fresh-session recovery | Planned |
 
-W1 chỉ xác minh nền tái sử dụng và ranh giới phase. `Verified` không có nghĩa schema,
-validator, fixture hoặc runtime AOS-14 đã tồn tại.
+W1 chỉ xác minh nền tái sử dụng và ranh giới phase. W2 đã review schema proposal theo
+claim group, confirmation receipt và derived lifecycle state. `Verified` ở W1/W2
+không có nghĩa Core schema, validator, fixture hoặc runtime AOS-14 đã tồn tại.
 
 ## Contract tối thiểu phải thiết kế
 
@@ -101,5 +102,6 @@ Kết quả W1: **ACCEPTED_WITH_GATES**.
 
 ## Hành động tiếp theo
 
-Mở AOS14-W2 tại checkpoint sạch sau khi W1 được review/commit. W2 phải tạo schema
-proposal và field-authority matrix trước khi sửa engine hoặc project template.
+Sau khi W2 được review/checkpoint, mở AOS14-W3 để hiện thực hóa Core schema và thiết
+kế validator/lifecycle/doctor reason code. W3 phải giữ state derived, confirmation
+receipt-backed và application ownership; không tự tạo actual confirmed Genesis.

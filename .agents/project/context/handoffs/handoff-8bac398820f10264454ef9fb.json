@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "handoff-8bac398820f10264454ef9fb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos14-w2-genesis-schema-design",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "4f326e7285c36905f83377a144eb6296e7498bb9",
+  "created_at": "2026-07-21T10:44:56Z",
+  "verified_outcomes": [
+    "The Project Genesis proposal defines an application-owned .agents/project/genesis.json and a Core-owned project-genesis.schema.json boundary.",
+    "Constitutional data is modeled as claim groups with independent authority, evidence, confirmation, confidence, and supersession instead of one document-wide authority flag.",
+    "Lifecycle state is derived and cannot be self-declared; confirmed requires receipt-backed owner confirmation while Git or research inference remains draft.",
+    "The field-authority matrix covers all required Genesis groups and distinguishes owner truth, binding facts, project decisions, Git evidence, research, assumptions, and unknowns.",
+    "Confirmation, revision, supersession, extension, projection, privacy, and package-purity invariants are defined for W3 implementation.",
+    "Lifecycle is BOUND with Core integrity 199/199, Context Memory is FRESH, and the diff passes whitespace validation."
+  ],
+  "unresolved_risks": [
+    "W3 must decide stable reason codes for schema-invalid documents without granting them authority.",
+    "Semantic drift cannot be detected from byte hashes alone and requires explicit policy and fixtures.",
+    "Nested success metrics and constraints may require item-level claims if claim-group granularity proves too coarse.",
+    "No Core schema, validator, confirmation receipt implementation, or actual Genesis instance exists yet."
+  ],
+  "next_action": "After reviewing and checkpointing W2, claim AOS14-W3 at the new clean HEAD and implement the Core JSON Schema plus validator/lifecycle/doctor reason-code design without creating an owner-confirmed application Genesis instance.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+      "sha256": "7a9d1fb63fa2716d59853d431a2c98b4fb8244c3ddbd38905494c30e97f92cf9"
+    },
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-contract-inventory.md",
+      "sha256": "77cd1f730b96673d4d4d9c9f0bb7e9b0ae843ef3974a67a04d6a0e9e4347959c"
+    },
+    {
+      "path": "docs/evolution/aos-14/phase-charter.md",
+      "sha256": "c780e6920e6d1b1e593fabd64a42f4cff41028bbe13646e3e5b96156bf7fa1da"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "0681218fd55c49c9e36a124f4220dc15b79387c2a2c87124ed3962c4b2c1efc5"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "388fab3fc8f7d4dfac90e5cd2f040f896f329c459b738805dca46bdb9d3d7743"
+    }
+  ],
+  "content_sha256": "66624200643cb4d832523134efd9980d1782646c5d6187d04c1a5b1546dd0fd6"
+}

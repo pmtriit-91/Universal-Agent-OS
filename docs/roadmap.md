@@ -283,8 +283,8 @@ AOS-21.
 
 ### AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Investigation/design đang hoạt động; AOS14-W1 đã inventory contract và
-khóa phase boundary, runtime chưa implement.**
+Trạng thái: **Investigation/design đang hoạt động; AOS14-W1/W2 đã khóa boundary và
+schema proposal, Core schema/runtime chưa implement.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
@@ -309,6 +309,12 @@ W1 xác nhận Project Binding, Context Memory và `project-overview.md` là n�
 dụng nhưng không phải Genesis contract. W2 phải thiết kế schema cùng field-authority
 matrix trước khi sửa engine; owner cho phép tiếp tục roadmap không được diễn giải
 thành confirmation ngầm cho mọi product truth.
+
+W2 schema proposal nằm tại
+[`genesis-schema-proposal.md`](evolution/aos-14/analysis/genesis-schema-proposal.md).
+Thiết kế dùng claim group có provenance riêng, state được derive, confirmation bằng
+owner receipt và actual Genesis ở `.agents/project/genesis.json`. W3 là bước kế tiếp
+để hiện thực hóa Core schema cùng validator/lifecycle reason code.
 
 Exit gate:
 

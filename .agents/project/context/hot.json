@@ -16,52 +16,52 @@
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "d30544f374c1b4b62adf570473b63d24a19b5c3f9bf5c1060efecdc5f3609af0",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "sha256": "0681218fd55c49c9e36a124f4220dc15b79387c2a2c87124ed3962c4b2c1efc5",
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "6c6182e7d98d41708d1ae03e6c7152bdb2b2b0004a9a81a38c86425f760e2210",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "sha256": "388fab3fc8f7d4dfac90e5cd2f040f896f329c459b738805dca46bdb9d3d7743",
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "3c53446aea941f8af6ee98dc9ce3881bcf6d740c6153db8bbf67d9e0146b279b",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "5f2bcf2a6f06342adcf62d20bdd145e57390c28844c13480bf0d4c640eec94ee",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": "docs/evolution/aos-13-2/phase-charter.md",
           "sha256": "6ced9f982ae2a3636cbde8cc1e976bb34fea2491ecf5a9eea3c8a3c9b0df2a84",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": "docs/evolution/aos-13-2/evidence/live-notebooklm-acceptance.json",
           "sha256": "60ac52c5b67ddf6a0d43704bcfe382bfa3d91896a4ec0062c74f9731d58a2b78",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": ".agents/_manifest/base-release-manifest.json",
           "sha256": "8201dbc2130c90f27f8fe9177af02a6ee12eb24ab7c37d756cae7c24776730e5",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "59ef895f9395e168f125ff50d8f725d6d7d858136c3a4565d3b3fa10f76d3e3d",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": ".agents/core/contracts/notebooklm-research-trace.schema.json",
           "sha256": "499e0e7eebf6e45ab3b2fd9ad8b7da9ed86a0eada35ca68d92a760cbc9968edb",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T10:36:05Z",
+      "updated_at": "2026-07-21T10:44:33Z",
       "supersedes": [],
       "tags": [
         "status",
@@ -86,36 +86,36 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "5f2bcf2a6f06342adcf62d20bdd145e57390c28844c13480bf0d4c640eec94ee",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": "docs/evolution/aos-13-1/phase-charter.md",
           "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "59ef895f9395e168f125ff50d8f725d6d7d858136c3a4565d3b3fa10f76d3e3d",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/direct-research.md",
           "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/studio.md",
           "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         },
         {
           "path": ".agents/vendor/vendor-lock.json",
           "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         }
       ],
       "created_at": "2026-07-21T06:43:13Z",
-      "updated_at": "2026-07-21T10:36:05Z",
+      "updated_at": "2026-07-21T10:42:47Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -141,11 +141,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T10:36:05Z",
+      "updated_at": "2026-07-21T10:42:47Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -166,11 +166,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc"
+          "git_commit": "4f326e7285c36905f83377a144eb6296e7498bb9"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T10:36:05Z",
+      "updated_at": "2026-07-21T10:42:47Z",
       "supersedes": [],
       "tags": [
         "ownership",
