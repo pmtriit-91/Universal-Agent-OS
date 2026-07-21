@@ -283,7 +283,8 @@ AOS-21.
 
 ### AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Major phase kế tiếp; investigation/design chưa bắt đầu.**
+Trạng thái: **Investigation/design đang hoạt động; AOS14-W1 đã inventory contract và
+khóa phase boundary, runtime chưa implement.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
@@ -300,6 +301,14 @@ Agent nên suy ra các field có bằng chứng từ repository và chỉ hỏi 
 thật sản phẩm có ảnh hưởng lớn mà không thể suy ra an toàn. Core sở hữu schema,
 validation, lifecycle, template và projection; mỗi consumer sở hữu constitution thực
 tế của mình.
+
+Phase charter và W1 inventory canonical nằm tại
+[`aos-14/phase-charter.md`](evolution/aos-14/phase-charter.md) và
+[`genesis-contract-inventory.md`](evolution/aos-14/analysis/genesis-contract-inventory.md).
+W1 xác nhận Project Binding, Context Memory và `project-overview.md` là nền tái sử
+dụng nhưng không phải Genesis contract. W2 phải thiết kế schema cùng field-authority
+matrix trước khi sửa engine; owner cho phép tiếp tục roadmap không được diễn giải
+thành confirmation ngầm cho mọi product truth.
 
 Exit gate:
 

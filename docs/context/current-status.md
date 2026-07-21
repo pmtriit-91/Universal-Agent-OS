@@ -10,7 +10,20 @@ host-skill precedence**. Content commit là
 `133705f1ecd3747aa5f60dcf2b7c9d837a3c516f`; release ID là
 `aos13.2-v9.1.0-canonical`. Core 199/199, lifecycle và Adapter `BOUND`, behavioral
 fixture 7/7, fixture cộng live trace 8/8 và aggregate eval 30/30 đều PASS. AOS-14
-Project Genesis là major phase kế tiếp và chưa bắt đầu investigation/design.
+Project Genesis hiện là phase investigation/design đang hoạt động. AOS14-W1 đã
+inventory contract tái sử dụng và khóa phase boundary tại base `6b97358`; runtime
+Genesis chưa được implement.
+
+AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
+reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời
+đúng repository; Context Memory phục hồi state/evidence; Project Memory chỉ là derived
+projection; `project-overview.md` chỉ là narrative template. Phase charter nằm tại
+`docs/evolution/aos-14/phase-charter.md`, inventory và challenge gate nằm tại
+`docs/evolution/aos-14/analysis/genesis-contract-inventory.md`. Kết quả challenge là
+`ACCEPTED_WITH_GATES`: confirmation phải là explicit owner event, inference chỉ tạo
+draft, actual Genesis thuộc application và package purity phải chặn consumer data.
+Next action sau checkpoint W1 là W2 thiết kế schema và field-authority matrix trước
+khi sửa engine hoặc template.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local

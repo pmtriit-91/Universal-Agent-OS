@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "handoff-3de22ea5fb24a1614d582f79",
+  "project_id": "universal-agent-os",
+  "task_id": "aos14-w1-genesis-contract-inventory",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "6b973588be37b6c3b44a05ecf1393d6ce796d7bc",
+  "created_at": "2026-07-21T10:36:49Z",
+  "verified_outcomes": [
+    "AOS-14 now has a Vietnamese-first phase charter with explicit authority boundaries, six workstreams, exit gates, non-goals, and an ACCEPTED_WITH_GATES challenge result.",
+    "The W1 inventory proves that Project Binding, Context Memory, Project Memory projection, and project-overview are reusable foundations but none is a Project Genesis contract.",
+    "The design boundary keeps Core-owned schema, validation, lifecycle, template, projection, and reason codes separate from application-owned actual Genesis data.",
+    "Owner-confirmed product truth is separated from Git-derived draft inference, project decisions, research, assumptions, and unknowns; roadmap continuation is not treated as implicit constitutional confirmation.",
+    "The required lifecycle states are pinned as missing, draft, confirmed, stale, conflicting, and contaminated without aliasing them to Context Memory state.",
+    "Lifecycle is BOUND with Core integrity 199/199, Context Memory is FRESH with no conflict or stale evidence, and the documentation diff passes whitespace validation."
+  ],
+  "unresolved_risks": [
+    "Field-level versus claim-group authority granularity remains a W2 schema decision.",
+    "Confirmation receipt shape, semantic drift rules, supersession transaction rules, and stable doctor reason codes remain unimplemented.",
+    "Actual unrelated-project fixtures and package-purity failure cases remain required before runtime acceptance.",
+    "No actual Genesis instance has been confirmed for the canonical workspace; repository-derived facts remain draft inputs only."
+  ],
+  "next_action": "After reviewing and checkpointing W1, claim AOS14-W2 at the new clean HEAD and design the Project Genesis schema plus field-authority matrix before modifying the engine or project template.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-14/phase-charter.md",
+      "sha256": "20d26bdb7852bd3551a2d5c496fc765531720f595fb0dd3d81c791f9ae0872bc"
+    },
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-contract-inventory.md",
+      "sha256": "77cd1f730b96673d4d4d9c9f0bb7e9b0ae843ef3974a67a04d6a0e9e4347959c"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d30544f374c1b4b62adf570473b63d24a19b5c3f9bf5c1060efecdc5f3609af0"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "6c6182e7d98d41708d1ae03e6c7152bdb2b2b0004a9a81a38c86425f760e2210"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/target-constitution-proposal.md",
+      "sha256": "7c4a1b8b01b3953a4c7f9272e1905bc33265038e827eb59019633cc517244631"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/target-constitution-challenge.md",
+      "sha256": "e57a98fa69b50077ec1592f5270eb5db9fd7ab8d40d2fff30a786fc85c53cb5f"
+    },
+    {
+      "path": "docs/evolution/aos-13/analysis/dependency-sequence-review.md",
+      "sha256": "7bf636a6a47d98aceb914dd91405db13d13f0e0cb2920e1b52c3da251a9cc6bd"
+    },
+    {
+      "path": ".agents/core/contracts/context-record.schema.json",
+      "sha256": "3aef907d4bec350482dd9451fa6ada04cbdd30de3743b63b7c603488b28b1fc0"
+    },
+    {
+      "path": ".agents/core/contracts/context-manifest.schema.json",
+      "sha256": "1eab64c4108d55e7e8ace89cabe6c119d9ee06056c270c284b23148ca2905b2d"
+    },
+    {
+      "path": ".agents/core/contracts/project-binding.schema.json",
+      "sha256": "66c74d26f2ed191d7b708cad97ee74bb9044d837ed8c00574fa111907b69220a"
+    }
+  ],
+  "content_sha256": "38d8d9fec234bc5e35849ba22e4b0dcd5c64ac8f51285e2a8484c081577dc9f2"
+}
