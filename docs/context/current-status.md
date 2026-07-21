@@ -12,11 +12,19 @@ trước khi tiếp tục công việc kiến trúc runtime.
 
 Canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter và active
 scope đã được lưu. Các artifact quản trị chính dành cho chủ sở hữu đã chuyển sang
-chính sách Vietnamese-first trong working tree; technical identifier và machine
-record vẫn giữ tiếng Anh. Thay đổi localization hiện chờ review và Git checkpoint.
+chính sách Vietnamese-first tại commit `dd8e7e8`; technical identifier và machine
+record vẫn giữ tiếng Anh.
 
-Historical report, notebook nghiên cứu NotebookLM cùng Studio artifact, comparison
-scorecard, target constitution và mọi implementation AOS-14 vẫn chưa hoàn thành.
+AOS13-W1 đã pin hai repository, sáu thời kỳ, milestone commit, artifact hash,
+authority class, contamination boundary và known gap trong
+`docs/evolution/aos-13/evidence/source-manifest.json`. Bản inventory cho người đọc nằm
+tại `docs/evolution/aos-13/analysis/evidence-inventory.md`. Năm legacy artifact trong
+canonical import đã được xác minh có byte trùng với LiveTube V9 snapshot; lịch sử
+V1–V7.7.6 vẫn chỉ là retrospective narrative và không được coi là runtime proof.
+
+Báo cáo dựng lại kiến trúc cũ của W2, notebook nghiên cứu NotebookLM cùng Studio
+artifact, comparison scorecard, target constitution và mọi implementation AOS-14 vẫn
+chưa hoàn thành. Next action sau checkpoint W1 là claim AOS13-W2 và phân tích P0–P2.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về

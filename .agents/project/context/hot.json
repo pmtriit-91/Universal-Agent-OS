@@ -10,33 +10,43 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. AOS-13 Khảo cổ kiến trúc và tái lập baseline là phase đang điều tra. Roadmap canonical, Durable Work Governance Contract, AOS-13 phase charter và task ledger đã được lưu để plan, challenge, decision, task, verification và handoff quan trọng không bị kẹt trong chat hoặc tách thành các authority cạnh tranh. Artifact quản trị dành cho chủ sở hữu dùng tiếng Việt; identifier và machine contract vẫn dùng tiếng Anh. Next action là claim task AOS13-W1 rồi tạo evidence inventory cùng source manifest trước NotebookLM synthesis. Historical report, NotebookLM Studio artifact, comparison scorecard, target constitution, portable durable-work schema và implementation AOS-14 vẫn chưa hoàn thành.",
+      "summary": "AOS-12.3 vẫn là baseline kỹ thuật đã release. AOS-13 Khảo cổ kiến trúc và tái lập baseline là phase đang điều tra. AOS13-W1 đã hoàn thành evidence inventory và source manifest: hai repository, sáu thời kỳ, 17 milestone commit, 18 artifact Git, bốn external local source cùng authority/contamination/known-gap boundary đã được pin. Lịch sử V1-V7.7.6 vẫn là INFERRED vì chưa có direct Git snapshot; LiveTube chỉ là historical consumer evidence; NotebookLM chưa được dùng. Artifact quản trị dành cho chủ sở hữu dùng tiếng Việt; identifier và machine contract vẫn dùng tiếng Anh. Next action sau checkpoint/handoff W1 là claim AOS13-W2 và dựng lại kiến trúc cũ từ P0-P2. Historical reconstruction report, NotebookLM Studio artifact, comparison scorecard, target constitution, portable durable-work schema và implementation AOS-14 vẫn chưa hoàn thành.",
       "status": "active",
       "authority": "user-confirmed",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "843779ef98cdd572b4547ae81da9994a4ff4c5c6ae595b54e5de77d3065074fb",
-          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
+          "sha256": "5479adbf06b5bf8a8041512d1ec47f0c2d1b3fc177e790636610ade397bb70a8",
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "dc24be91d2b6439803b5e15f726880eec023b755e1d668298666c5af7c252639",
-          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec",
-          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
         },
         {
           "path": "docs/evolution/aos-13/phase-charter.md",
-          "sha256": "5dbf0d4bc0765cd81f9cad1d81f84a064242e391d4620da111536a0c467072be",
-          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
+          "sha256": "383e759cb17d8135f2ddac670b6b9590d2d5e9f20f43e370afc8757d8ad82cab",
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+        },
+        {
+          "path": "docs/evolution/aos-13/analysis/evidence-inventory.md",
+          "sha256": "15b79c6b74b8f34624de1e94549916ccc9dc051d842db43051d0a01e8665ee5b",
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
+        },
+        {
+          "path": "docs/evolution/aos-13/evidence/source-manifest.json",
+          "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44",
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T02:22:47Z",
+      "updated_at": "2026-07-21T02:43:53Z",
       "supersedes": [],
       "tags": [
         "status",
@@ -46,7 +56,10 @@
         "roadmap-authority",
         "durable-work-governance",
         "phase-charter",
-        "vietnamese-first-governance"
+        "vietnamese-first-governance",
+        "aos13-w1-verified",
+        "evidence-inventory",
+        "source-manifest"
       ]
     },
     {
@@ -63,11 +76,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T02:23:02Z",
+      "updated_at": "2026-07-21T02:43:53Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -88,11 +101,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "653002728cea34aab488c05bf6a528598221b8d5"
+          "git_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-21T02:23:02Z",
+      "updated_at": "2026-07-21T02:43:53Z",
       "supersedes": [],
       "tags": [
         "ownership",

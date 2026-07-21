@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "handoff-dbe88723a913e57ff6c0460f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-w1-evidence-inventory",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+  "created_at": "2026-07-21T02:43:30Z",
+  "verified_outcomes": [
+    "AOS13-W1 defines six evidence periods covering pre-Git retrospective history, the V8 LiveTube deployment, the V9 consumer transition, canonical source extraction, AOS-6 through AOS-12.3 runtime buildout, and the current AOS-13 re-baseline.",
+    "The source manifest pins two repositories, 17 milestone commits, 18 Git artifacts, and four owner-local advisory sources with authority and contamination boundaries.",
+    "All milestone commits resolve, every Git artifact matches its recorded SHA-256, and all four owner-local files match their recorded SHA-256.",
+    "Five legacy history artifacts in canonical import 95d81bf are byte-identical to their LiveTube V9 snapshot 8539a27 counterparts.",
+    "Manifest structure validation, whitespace validation, lifecycle BOUND, Core integrity 195/195, Context Memory FRESH, Project Adapter BOUND, and the aggregate regression suite 27/27 all pass."
+  ],
+  "unresolved_risks": [
+    "No direct Git snapshots were located for V1 through V7.7.6, so that period remains INFERRED from retrospective documents.",
+    "Historical V8 maturity scores are self-assessment and have not been reproduced by an independent acceptance corpus.",
+    "Four owner-local reports are hash-pinned but not portable to a clean clone; any later ingestion requires an explicit redaction and provenance decision.",
+    "The legacy architecture reconstruction, current architecture assessment, mission-drift comparison, NotebookLM synthesis, and target constitution remain incomplete."
+  ],
+  "next_action": "After checkpointing W1, claim AOS13-W2 at the new HEAD and reconstruct the legacy P0-P2 architecture using only the pinned source manifest; preserve uncertainty and do not start NotebookLM synthesis before W5.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-13/analysis/evidence-inventory.md",
+      "sha256": "15b79c6b74b8f34624de1e94549916ccc9dc051d842db43051d0a01e8665ee5b"
+    },
+    {
+      "path": "docs/evolution/aos-13/evidence/source-manifest.json",
+      "sha256": "ca6ae48556123542f8215e71ef8074bd23992c197c09867fa01962a41122df44"
+    }
+  ],
+  "content_sha256": "13d2388af88123ad0415901b8c861e66177626c3ed07ae97b1e1d6f1023a3803"
+}

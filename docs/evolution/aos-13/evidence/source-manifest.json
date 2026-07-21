@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "manifest_id": "aos13-w1-source-manifest",
+  "project_id": "universal-agent-os",
+  "generated_at": "2026-07-21T02:34:47Z",
+  "base_commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+  "purpose": "Pin the evidence set and authority boundaries used to reconstruct Agent OS history during AOS-13.",
+  "claim_statuses": [
+    "VERIFIED",
+    "INFERRED",
+    "UNKNOWN",
+    "REJECTED"
+  ],
+  "authority_rules": {
+    "current_behavior": "Current canonical source, tests, manifests, and runtime verification.",
+    "historical_structure": "A full Git commit containing the relevant bytes.",
+    "pre_git_history": "Retrospective documents are historical authority with INFERRED claims and cannot independently prove runtime behavior.",
+    "owner_intent": "Explicit owner-confirmed outcomes may define target intent but cannot prove implementation.",
+    "external_research": "Advisory only until ingested, redacted, pinned, and reconciled with repository evidence.",
+    "notebooklm": "Cold research only; never boot, current-state, or completion authority."
+  },
+  "repositories": [
+    {
+      "id": "universal-agent-os",
+      "role": "canonical-source",
+      "remote": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
+      "current_branch": "main"
+    },
+    {
+      "id": "livetube-consumer-history",
+      "role": "historical-consumer-snapshot",
+      "remote": "https://github.com/pmtriit-91/LiveTube-Voice-Dubber_v2.git",
+      "current_branch": "main",
+      "authority_limit": "May prove historical deployed bytes and migration events; never overrides the canonical Agent OS source."
+    }
+  ],
+  "periods": [
+    {
+      "id": "P0-pre-git-retrospective",
+      "label": "V1 through V7.7.6 retrospective history",
+      "status": "INFERRED",
+      "start": "UNKNOWN",
+      "end": "V7.7.6",
+      "direct_git_snapshot": false,
+      "source_ids": [
+        "legacy-evolution-through-v8",
+        "legacy-history-through-v8",
+        "legacy-lessons-through-v8",
+        "legacy-changelog-through-v8"
+      ],
+      "limit": "The repository contains retrospective narratives but no located Git commits for these releases."
+    },
+    {
+      "id": "P1-v8-mixed-consumer-deployment",
+      "label": "V7.8.0 through V8.0.7 mixed deployment inside LiveTube",
+      "status": "VERIFIED",
+      "start": "2884e059cd5d104f81b54e1c1cc81dfd2c5f6d3a",
+      "end": "2884e059cd5d104f81b54e1c1cc81dfd2c5f6d3a",
+      "direct_git_snapshot": true,
+      "source_ids": [
+        "livetube-v8-checkpoint",
+        "legacy-v8-architecture",
+        "legacy-changelog-through-v8"
+      ]
+    },
+    {
+      "id": "P2-v9-consumer-transition",
+      "label": "V9 separation, LiveTube binding, and read-only update planning",
+      "status": "VERIFIED",
+      "start": "8539a275969e10af7199f79b4ee6038aaf30f3e1",
+      "end": "75095aa0cf56ee4d5f2640fb67fd500e0d71a979",
+      "direct_git_snapshot": true,
+      "source_ids": [
+        "aos2-contract-design",
+        "aos3-update-report",
+        "aos3-notebook-superpowers-review",
+        "aos4-binding-report",
+        "aos5-update-planner-report"
+      ]
+    },
+    {
+      "id": "P3-canonical-source-foundation",
+      "label": "Canonical repository extraction and provenance foundation",
+      "status": "VERIFIED",
+      "start": "95d81bfac721e380d0ff9002533d906049dc9fd2",
+      "end": "64a2c60e787a6da0d995eef1bd93693a8ef5ac3a",
+      "direct_git_snapshot": true,
+      "source_ids": [
+        "canonical-import",
+        "canonical-designation",
+        "canonical-provenance-manifest"
+      ]
+    },
+    {
+      "id": "P4-canonical-runtime-buildout",
+      "label": "AOS-6 through AOS-12.3 verified runtime and private-beta hardening",
+      "status": "VERIFIED",
+      "start": "179fddd6b15dcc3af6a849453d5719296076109a",
+      "end": "354aa1ea61ed18ca65933629d9ecfd20c8751083",
+      "direct_git_snapshot": true,
+      "source_ids": [
+        "aos6-runtime",
+        "aos7-router-v2",
+        "aos8-research-lab",
+        "aos9-control-center",
+        "aos10-capability-lifecycle",
+        "aos11-context-memory",
+        "aos12-cross-project-release",
+        "aos12-3-hardening"
+      ]
+    },
+    {
+      "id": "P5-aos13-rebaseline",
+      "label": "Durable work governance and architecture re-baseline",
+      "status": "VERIFIED",
+      "start": "5b5fcb3062e7205874653f282e215f3fda407f18",
+      "end": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "direct_git_snapshot": true,
+      "source_ids": [
+        "durable-work-governance",
+        "vietnamese-governance-checkpoint"
+      ]
+    }
+  ],
+  "milestone_commits": [
+    {
+      "id": "livetube-v8-checkpoint",
+      "repository": "livetube-consumer-history",
+      "commit": "2884e059cd5d104f81b54e1c1cc81dfd2c5f6d3a",
+      "subject": "feat: check point agent os",
+      "period": "P1-v8-mixed-consumer-deployment",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "v9-working-baseline",
+      "repository": "livetube-consumer-history",
+      "commit": "8539a275969e10af7199f79b4ee6038aaf30f3e1",
+      "subject": "feat(agent-os): establish v9 working baseline",
+      "period": "P2-v9-consumer-transition",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "livetube-project-binding",
+      "repository": "livetube-consumer-history",
+      "commit": "d8f8fd36bb91477172ec8291db0af266f93ce924",
+      "subject": "feat(agent-os): bind LiveTube project context",
+      "period": "P2-v9-consumer-transition",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "livetube-update-planner",
+      "repository": "livetube-consumer-history",
+      "commit": "2d7910cf055adb29aa176c2aff1f1ef9dbb39914",
+      "subject": "feat(agent-os): add read-only update planner",
+      "period": "P2-v9-consumer-transition",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "canonical-import",
+      "repository": "universal-agent-os",
+      "commit": "95d81bfac721e380d0ff9002533d906049dc9fd2",
+      "subject": "chore: import Universal Agent OS V9 release baseline",
+      "period": "P3-canonical-source-foundation",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "canonical-designation",
+      "repository": "universal-agent-os",
+      "commit": "fa24567997c153f05d7df835428ec7807c6873c9",
+      "subject": "chore: designate local canonical Agent OS source",
+      "period": "P3-canonical-source-foundation",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "canonical-provenance-manifest",
+      "repository": "universal-agent-os",
+      "commit": "64a2c60e787a6da0d995eef1bd93693a8ef5ac3a",
+      "subject": "chore: refresh canonical release manifest",
+      "period": "P3-canonical-source-foundation",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos6-runtime",
+      "repository": "universal-agent-os",
+      "commit": "179fddd6b15dcc3af6a849453d5719296076109a",
+      "subject": "feat: implement AOS-6 transactional source lifecycle",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos7-router-v2",
+      "repository": "universal-agent-os",
+      "commit": "50dd9c9ac78396b07e334055fab16cb23c05b92f",
+      "subject": "feat: add AOS-7 capability contracts and Router V2",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos8-research-lab",
+      "repository": "universal-agent-os",
+      "commit": "9d137a5442d5c223624b226d540649598a5d93bc",
+      "subject": "feat: implement AOS-8 skill research lab",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos9-control-center",
+      "repository": "universal-agent-os",
+      "commit": "37bc90477d694d4ac7fe4c1ab52c523d6a3af704",
+      "subject": "feat: implement AOS-9 local Control Center",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos10-capability-lifecycle",
+      "repository": "universal-agent-os",
+      "commit": "9b5559829f50d5b1eb9c298d14fc6f068d1f6fea",
+      "subject": "feat: implement AOS-10 capability lifecycle",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos11-context-memory",
+      "repository": "universal-agent-os",
+      "commit": "754a5915efccaaa2b35f87b4fbbc4ddcbde72af2",
+      "subject": "feat: implement AOS-11 context memory",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos12-cross-project-release",
+      "repository": "universal-agent-os",
+      "commit": "0868dab82ea7d8de42c905727ce8b6ebe42a7d1d",
+      "subject": "feat: implement AOS-12 cross-project release",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "aos12-3-hardening",
+      "repository": "universal-agent-os",
+      "commit": "c9cadc6e395fabc8f0dd215266d1d020f27f74bb",
+      "manifest_commit": "5eb148cba83343c36fbe98d8e7482167f3b43a79",
+      "subject": "feat: harden private beta publication boundary",
+      "period": "P4-canonical-runtime-buildout",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "durable-work-governance",
+      "repository": "universal-agent-os",
+      "commit": "5b5fcb3062e7205874653f282e215f3fda407f18",
+      "subject": "docs(agent-os): establish durable work governance",
+      "period": "P5-aos13-rebaseline",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "vietnamese-governance-checkpoint",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "subject": "docs(governance): localize maintainer surfaces to Vietnamese",
+      "period": "P5-aos13-rebaseline",
+      "status": "VERIFIED"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "legacy-evolution-through-v8",
+      "repository": "universal-agent-os",
+      "commit": "95d81bfac721e380d0ff9002533d906049dc9fd2",
+      "path": ".agents/_manifest/legacy/evolution-history-through-v8.md",
+      "sha256": "69232567a2a8a4c827a907b76e0665e80ca5cdc9ffe2a115fe89131bca942056",
+      "authority": "historical-retrospective",
+      "status": "VERIFIED",
+      "use": "Version narrative, lessons, invariants, and anti-pattern candidates; runtime claims require independent Git or source evidence."
+    },
+    {
+      "id": "legacy-history-through-v8",
+      "repository": "universal-agent-os",
+      "commit": "95d81bfac721e380d0ff9002533d906049dc9fd2",
+      "path": ".agents/_manifest/legacy/history-through-v8.md",
+      "sha256": "74da2a4ac73fdfccd9b2c939cfd1d114e81bac9b38bc37c7d70c75256c667126",
+      "authority": "historical-retrospective",
+      "status": "VERIFIED",
+      "use": "Compact era index only."
+    },
+    {
+      "id": "legacy-v8-architecture",
+      "repository": "universal-agent-os",
+      "commit": "95d81bfac721e380d0ff9002533d906049dc9fd2",
+      "path": ".agents/_manifest/legacy/v8-architecture-report.md",
+      "sha256": "5c986689dc79957d8b4bec6077896c3b09a98c74f5a539d6475693337091fce8",
+      "authority": "historical-self-assessment",
+      "status": "VERIFIED",
+      "use": "V8 component and design inventory; numerical maturity scores are unverified self-assessment."
+    },
+    {
+      "id": "legacy-lessons-through-v8",
+      "repository": "universal-agent-os",
+      "commit": "95d81bfac721e380d0ff9002533d906049dc9fd2",
+      "path": ".agents/_manifest/legacy/lessons-through-v8.md",
+      "sha256": "25cfb755caf0bed9fda97377d9a135919c044e346e68e487519310c9776b713b",
+      "authority": "historical-retrospective",
+      "status": "VERIFIED",
+      "use": "Candidate lessons to verify against snapshots and current regressions."
+    },
+    {
+      "id": "legacy-changelog-through-v8",
+      "repository": "universal-agent-os",
+      "commit": "95d81bfac721e380d0ff9002533d906049dc9fd2",
+      "path": ".agents/_manifest/legacy/changelog-through-v8.md",
+      "sha256": "18749ee735177c368e0453393747b179269d3993decfc2ba81f07586d91e31f1",
+      "authority": "historical-retrospective",
+      "status": "VERIFIED",
+      "use": "Claim index for V7.7.6 through V8.0.7."
+    },
+    {
+      "id": "aos2-contract-design",
+      "repository": "livetube-consumer-history",
+      "commit": "8539a275969e10af7199f79b4ee6038aaf30f3e1",
+      "path": "docs/agent_os_aos2_contract_design.md",
+      "sha256": "5b39b0c6dc3f27646077c5dd29d4560498b59f64b8a9fb6310313b450a33bf39",
+      "authority": "design-record",
+      "status": "VERIFIED",
+      "use": "V9 constitution, ownership, lifecycle, binding, integrity, and client contract design; design does not prove implementation."
+    },
+    {
+      "id": "aos3-notebook-superpowers-review",
+      "repository": "livetube-consumer-history",
+      "commit": "8539a275969e10af7199f79b4ee6038aaf30f3e1",
+      "path": "docs/agent_os_aos3_1_notebook_superpowers_review.md",
+      "sha256": "9519e0458339ef3df0a9144399fd8000a1c9ef1f13e5a04ea13afe6b7157cf63",
+      "authority": "review-record",
+      "status": "VERIFIED",
+      "use": "Recorded selection boundaries for NotebookLM and Superpowers principles."
+    },
+    {
+      "id": "aos3-update-report",
+      "repository": "livetube-consumer-history",
+      "commit": "8539a275969e10af7199f79b4ee6038aaf30f3e1",
+      "path": "docs/agent_os_aos3_update_report.md",
+      "sha256": "62c93a2153ea36cbdb8e27b86b7288d1d2bc67a68e182575a9e285f1f25e1f92",
+      "authority": "implementation-report",
+      "status": "VERIFIED",
+      "use": "AOS-3 claimed outcomes; verify behavioral claims against source and tests."
+    },
+    {
+      "id": "aos4-binding-report",
+      "repository": "livetube-consumer-history",
+      "commit": "d8f8fd36bb91477172ec8291db0af266f93ce924",
+      "path": "docs/agent_os_aos4_project_binding_report.md",
+      "sha256": "b5df77c2d446caad30b370540f199dd35365ff61c289ab2dfc3a06c50e96d9f1",
+      "authority": "implementation-report",
+      "status": "VERIFIED",
+      "use": "Project binding and contamination remediation evidence for the LiveTube consumer."
+    },
+    {
+      "id": "aos5-update-planner-report",
+      "repository": "livetube-consumer-history",
+      "commit": "75095aa0cf56ee4d5f2640fb67fd500e0d71a979",
+      "path": "docs/agent_os_aos5_update_planner_report.md",
+      "sha256": "6581e4d0ed5a9d4465577f94ad5b77aaf7c49b75c2c9034c1c938ff341d1de79",
+      "authority": "implementation-report",
+      "status": "VERIFIED",
+      "use": "Read-only update planner and canonical-source discovery evidence."
+    },
+    {
+      "id": "current-runtime-kernel",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": ".agents/core/runtime-kernel.md",
+      "sha256": "526c7c583726b182cf459e243f87ee3186baa5f6f1965bd34b3ae3ff7a6eee16",
+      "authority": "current-core-contract",
+      "status": "VERIFIED",
+      "use": "Current runtime invariants and state model."
+    },
+    {
+      "id": "current-release-manifest",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9b750738a1900dff8c15fe2ed4c78bb479695ff39b223533006dc9e8321e501b",
+      "authority": "current-release-inventory",
+      "status": "VERIFIED",
+      "use": "Exact current release-owned byte inventory and provenance."
+    },
+    {
+      "id": "current-roadmap",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": "docs/roadmap.md",
+      "sha256": "dc24be91d2b6439803b5e15f726880eec023b755e1d668298666c5af7c252639",
+      "authority": "roadmap",
+      "status": "VERIFIED",
+      "use": "Current phase order, intent, and exit gates."
+    },
+    {
+      "id": "current-status",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": "docs/context/current-status.md",
+      "sha256": "843779ef98cdd572b4547ae81da9994a4ff4c5c6ae595b54e5de77d3065074fb",
+      "authority": "current-status",
+      "status": "VERIFIED",
+      "use": "Current evidence-backed project state before W1 updates."
+    },
+    {
+      "id": "durable-work-contract",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": "docs/work-governance-contract.md",
+      "sha256": "b602e4655cb229d19741fce8a9a9d12e9a736e3132d3b44a82d557127acf31ec",
+      "authority": "work-governance",
+      "status": "VERIFIED",
+      "use": "Authority map and durable evidence rules for AOS-13."
+    },
+    {
+      "id": "aos13-phase-charter",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": "docs/evolution/aos-13/phase-charter.md",
+      "sha256": "5dbf0d4bc0765cd81f9cad1d81f84a064242e391d4620da111536a0c467072be",
+      "authority": "phase-charter",
+      "status": "VERIFIED",
+      "use": "AOS-13 scope, risks, workstreams, and exit gates before W1 updates."
+    },
+    {
+      "id": "aos11-context-memory-contract",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": "docs/aos11-context-memory-contract.md",
+      "sha256": "60fed68677400e4b331e6ab37a3a548d0a0ea44737d3dbad7de9b14d21564164",
+      "authority": "released-contract",
+      "status": "VERIFIED",
+      "use": "Current Context Memory ownership, freshness, and recovery contract."
+    },
+    {
+      "id": "aos12-cross-project-release-contract",
+      "repository": "universal-agent-os",
+      "commit": "dd8e7e800341b4528ec73a3041155a91fc9a9a12",
+      "path": "docs/aos12-cross-project-release.md",
+      "sha256": "d51d991521a8ba0e8a1245d9df04c6ac0b2af07c95ddb0aa4d8bd675cc0a0ff8",
+      "authority": "released-contract",
+      "status": "VERIFIED",
+      "use": "Current portability, migration, fixture, and release boundary contract."
+    }
+  ],
+  "external_local_sources": [
+    {
+      "id": "codex-audit-local",
+      "locator": "owner-local:Desktop/codex-audit.md",
+      "sha256": "1f1277e1a036e0e649963a508f0e9ab52d8c2d9dc8ca61c421bc3f400e835b2e",
+      "authority": "advisory-audit",
+      "status": "VERIFIED",
+      "ingestion_state": "not-ingested",
+      "use": "AOS-0/AOS-1 correction context; must be reconciled with Git evidence."
+    },
+    {
+      "id": "context-os-v1-local",
+      "locator": "owner-local:Desktop/BAO_CAO_THIET_KE_CONTEXT_OS_CODEX_NOTEBOOKLM.md",
+      "sha256": "b224a065f0ede421568008c7084bebc011ac374ef57caceb11e5fcd0fec425af",
+      "authority": "advisory-research",
+      "status": "VERIFIED",
+      "ingestion_state": "not-ingested",
+      "use": "Initial Context OS proposal; superseded by V2 for LiveTube integration direction when they conflict."
+    },
+    {
+      "id": "context-os-v2-local",
+      "locator": "owner-local:Desktop/BAO_CAO_V2_TICH_HOP_UNIVERSAL_AGENT_OS_PROJECT_CONTEXT_NOTEBOOKLM.md",
+      "sha256": "d5faaefb7483f3f4ea843e86443f8b6455728a5ad4a3a3f50b646aeeab066717",
+      "authority": "owner-prioritized-advisory-specification",
+      "status": "VERIFIED",
+      "ingestion_state": "not-ingested",
+      "use": "Preferred over V1 for LiveTube integration direction; still cannot override current canonical source or runtime evidence."
+    },
+    {
+      "id": "livetube-recovery-report-local",
+      "locator": "owner-local:Desktop/boi-canh-du-an.md",
+      "sha256": "a90e2bb3a539bced4d735adc26c1de798f84f5f9eac9c7664624ef7798aef212",
+      "authority": "consumer-forensic-report",
+      "status": "VERIFIED",
+      "ingestion_state": "not-ingested",
+      "use": "Consumer-project and contamination evidence only; never universal Core authority."
+    }
+  ],
+  "known_gaps": [
+    {
+      "id": "no-direct-v1-v7-git-snapshots",
+      "status": "UNKNOWN",
+      "impact": "Exact bytes, dates, and runtime behavior for V1 through V7.7.6 cannot yet be independently reproduced."
+    },
+    {
+      "id": "legacy-self-scores-unverified",
+      "status": "UNKNOWN",
+      "impact": "The V8 architecture report scores are historical self-assessment, not acceptance evidence."
+    },
+    {
+      "id": "external-sources-not-portable",
+      "status": "UNKNOWN",
+      "impact": "Owner-local reports are hash-pinned but unavailable to clean clones until an explicit redacted ingestion decision is made."
+    },
+    {
+      "id": "no-notebooklm-synthesis-yet",
+      "status": "VERIFIED",
+      "impact": "W1 intentionally precedes NotebookLM synthesis; no NotebookLM statement is used as evidence in this manifest."
+    }
+  ]
+}

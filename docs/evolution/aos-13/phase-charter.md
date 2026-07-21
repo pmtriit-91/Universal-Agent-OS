@@ -40,7 +40,7 @@ Mỗi claim quan trọng phải được gắn nhãn `VERIFIED`, `INFERRED`, `UN
 | ID | Workstream | Trạng thái | Đầu ra bền vững |
 | --- | --- | --- | --- |
 | AOS13-W0 | Nền tảng work governance | Đã áp dụng cho canonical workspace; chưa universal hóa | Work Governance Contract và phase charter này |
-| AOS13-W1 | Inventory bằng chứng và phân chia thời kỳ | Planned | Source manifest có provenance và authority |
+| AOS13-W1 | Inventory bằng chứng và phân chia thời kỳ | Verified | [Evidence inventory](analysis/evidence-inventory.md) và [source manifest](evidence/source-manifest.json) |
 | AOS13-W2 | Dựng lại kiến trúc cũ | Planned | Báo cáo legacy có phân loại bằng chứng |
 | AOS13-W3 | Đánh giá kiến trúc hiện tại | Planned | Báo cáo hệ thống hiện tại và capability map |
 | AOS13-W4 | So sánh regression và mission drift | Planned | Comparison matrix và regression register |
@@ -49,6 +49,18 @@ Mỗi claim quan trọng phải được gắn nhãn `VERIFIED`, `INFERRED`, `UN
 
 Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bảng này là index
 điều hướng cấp phase, không phải task tracker thứ hai.
+
+## Kết quả W1
+
+- Đã pin hai repository, sáu thời kỳ, 17 milestone commit, 18 artifact trong Git và
+  bốn external local source bằng full SHA hoặc SHA-256.
+- Đã xác minh năm legacy artifact trong canonical import `95d81bf` có byte trùng với
+  LiveTube V9 snapshot `8539a27`.
+- Lịch sử V1–V7.7.6 chỉ có retrospective narrative nên được phân loại `INFERRED`,
+  không được dùng để tuyên bố runtime behavior.
+- LiveTube được giữ làm historical consumer evidence; không có project fact nào được
+  nâng thành universal Core authority.
+- NotebookLM chưa được dùng trong W1 và vẫn chỉ là cold research surface cho W5.
 
 ## Kết quả phản biện
 
@@ -88,14 +100,17 @@ Ownership và scope chi tiết của task chỉ thuộc active-task ledger. Bả
 ## Tóm tắt bàn giao gần nhất
 
 Machine receipt bất biến:
-[`handoff-4e2a3e55dae0d58ab9e0c756`](../../../.agents/project/context/handoffs/handoff-4e2a3e55dae0d58ab9e0c756.json).
+[`handoff-dbe88723a913e57ff6c0460f`](../../../.agents/project/context/handoffs/handoff-dbe88723a913e57ff6c0460f.json).
 
-Checkpoint đã xác minh roadmap, Durable Work Governance Contract và phase charter đã
-được lưu; lifecycle `BOUND`, Core integrity 195/195, Project Adapter `BOUND` và full
-regression suite 27/27. Chưa hoàn thành evidence inventory, dựng lại lịch sử,
-NotebookLM synthesis, comparison scorecard hoặc target constitution.
+W1 đã xác minh sáu thời kỳ, 17 milestone commit, 18 artifact Git và bốn owner-local
+source; toàn bộ Git path/hash cùng local hash đều khớp. Lifecycle `BOUND`, Core
+integrity 195/195, Project Adapter `BOUND`, Context Memory `FRESH` và full regression
+suite 27/27. Chưa có direct Git snapshot cho V1–V7.7.6; bốn owner-local report chưa
+portable; chưa hoàn thành dựng lại lịch sử, NotebookLM synthesis, comparison
+scorecard hoặc target constitution.
 
 ## Hành động tiếp theo
 
-Claim một task AOS13-W1 hữu hạn tại HEAD hiện tại, sau đó tạo evidence inventory và
-source manifest trước khi yêu cầu NotebookLM synthesis.
+Sau khi checkpoint/handoff W1, claim task AOS13-W2 tại HEAD mới và dựng lại kiến trúc
+cũ từ P0–P2. Mọi claim phải dùng source manifest, giữ uncertainty và chưa yêu cầu
+NotebookLM synthesis trước W5.
