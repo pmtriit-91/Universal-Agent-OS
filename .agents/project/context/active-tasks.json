@@ -245,10 +245,10 @@
         ".agents/project/context/**",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "cb780a552c07bc0122843b5c5640b185e77d5725",
-      "status": "active",
+      "base_commit": "780bcdc011b38d6b7a7a024c3b8ad2e71658f262",
+      "status": "handed-off",
       "claimed_at": "2026-07-21T07:04:08Z",
-      "updated_at": "2026-07-21T07:17:14Z",
+      "updated_at": "2026-07-21T07:36:41Z",
       "evidence": [
         "docs/notebooklm-research-operating-model.md",
         ".agents/skills/notebooklm-research/SKILL.md",

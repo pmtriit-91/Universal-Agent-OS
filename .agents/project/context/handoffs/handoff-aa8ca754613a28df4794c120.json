@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "handoff-aa8ca754613a28df4794c120",
+  "project_id": "universal-agent-os",
+  "task_id": "aos13-1-notebooklm-universalization",
+  "from_owner": "next-agent",
+  "to_owner": null,
+  "base_commit": "780bcdc011b38d6b7a7a024c3b8ad2e71658f262",
+  "created_at": "2026-07-21T07:36:41Z",
+  "verified_outcomes": [
+    "The release-owned NotebookLM capability defines MCP-first direct research on existing notebooks, source-scoped follow-up, conversation continuity, Studio exploration, semantic/browser fallback, mutation boundaries, and filtered durable provenance for every consumer release.",
+    "Upstream notebooklm-mcp-cli 0.9.0 is pinned to full commit 2f28855b1545ea321568be6e39dc8c2efb338dd5 with MIT license and inspected file hashes; the upstream skill was adapted rather than vendored wholesale.",
+    "After Codex restart, the callable MCP reports version 0.9.0, latest 0.9.0, configured auth, and exactly 40 tools; a safe notebook list read succeeded without persisting private notebook metadata.",
+    "The dedicated upstream Codex skill and Antigravity skill report 0.9.0. The skill-creator quick validator passes with PyYAML supplied only in an isolated uv validation environment.",
+    "AOS-13.1 was released with content commit 9626f00b9faceb3eefcf91d2be0b6a5305ca4a79 and manifest commit 38ce7a6aba6f5ade48512cda38d65d511777cd97; manifest provenance points to the exact content commit.",
+    "At the manifest commit, Core integrity passes 196/196, lifecycle and Project Adapter are BOUND, routing sync passes, and aggregate Agent OS evals pass 29/29."
+  ],
+  "unresolved_risks": [
+    "Hosted CI has not been claimed for AOS-13.1; 29/29 is local release evidence.",
+    "NotebookLM authentication, network access, and Studio UI availability remain external dependencies; Agent OS boot and local authority must continue to work when they are unavailable.",
+    "Exact interactive Studio navigation may require an authorized browser when no semantic MCP operation exists; bulk export remains exception-only.",
+    "No push or public publication was performed. Public publication remains separately approval-bound and license-blocked."
+  ],
+  "next_action": "Open AOS-14 as a separate investigation/design task for the Project Genesis contract, lifecycle states, authority and supersession, owner confirmation boundaries, and adversarial fixtures. Do not claim AOS-14 runtime implementation from the AOS-13 constitution documents or the completed AOS-13.1 NotebookLM release.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-13-1/phase-charter.md",
+      "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c"
+    },
+    {
+      "path": "docs/evolution/aos-13-1/evidence/upstream-and-host-audit.md",
+      "sha256": "cc2a4b39804b44e1b3be5e3433b6c86e4f3ee19aba787db4f2a7cbdae69b8445"
+    },
+    {
+      "path": "docs/notebooklm-research-operating-model.md",
+      "sha256": "eb4adbd80554a9814a2410d34324c49682a3788bf68e177c17c5d5f4fae6a47e"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "24d69cab44f78cffe75a1aced4b694176ce91c98a9da903e35344599e5527915"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "5d968c7d4a08c5fcbcf14968b2ea14c18b440b844d01e40948a59b7eb7e4afe1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2a6247933e1f4571bba43278ecf342171d4e154ff038dcdb8a21a2c26df0aadb"
+    },
+    {
+      "path": ".agents/_manifest/CHANGELOG.md",
+      "sha256": "72d2bc792a8615aabf4ef5834a4e0857667bd5c9fe2a9d079572de37749497ff"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/SKILL.md",
+      "sha256": "683b79556259a3836805903902c934a52b00687a664bd56cf5f5a261c53ef5a4"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/references/direct-research.md",
+      "sha256": "58382ff52888532e53f3b4928d253329f48666045a96fd9a04e81942da2c164e"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/references/studio.md",
+      "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9"
+    },
+    {
+      "path": ".agents/vendor/vendor-lock.json",
+      "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5"
+    },
+    {
+      "path": ".agents/routing/capability-descriptors.json",
+      "sha256": "00198616708ca41194d50ed099e87c973816352253d5f33b34a5d0fbd3bb074a"
+    },
+    {
+      "path": ".agents/routing/capability-decisions.json",
+      "sha256": "f2ef87d211541b4bec8b86264db743e2fd91ed378f0a57afb66bcded81efa42a"
+    },
+    {
+      "path": ".agents/routing/capability-lifecycle.json",
+      "sha256": "4d633aab1f1de647bf0f6fcac3fdb0f315a679ffbbb3822bcdc01b609ae2f43f"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "586701548f9cb6af6b290c4a53ea3d35173e06ab0e79a58670baa0d236f9a3ad"
+    },
+    {
+      "path": ".agents/evals/capability-lifecycle-routing.json",
+      "sha256": "f47d1089edd0adb2628ea783935b99af8dab077c025eadba12125b4886dd16c0"
+    }
+  ],
+  "content_sha256": "66429e6e515e89065d68926b439000d403cc1c8ab444f4562a76a3f4fb8a3947"
+}
