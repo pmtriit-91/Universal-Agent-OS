@@ -215,7 +215,7 @@ Exit gate:
 
 ### AOS-13.1 — Phổ quát hóa NotebookLM Research Runtime
 
-Trạng thái: **Checkpoint liên pha đang hoạt động; chưa release.**
+Trạng thái: **Đã hoàn thành, verify và release local.**
 
 Mục đích: đưa mô hình direct MCP research, Studio exploration và export-by-exception
 vào chính release-owned NotebookLM capability để mọi consumer nhận cùng behavior,
@@ -232,9 +232,17 @@ Exit gate:
 - Global Codex integration được cài và live MCP 0.9.0 được xác minh sau reconnect.
 - Core/release gate pass và checkpoint hai commit hoàn tất trước khi claim release.
 
+Bằng chứng release:
+
+- Content commit: `9626f00b9faceb3eefcf91d2be0b6a5305ca4a79`.
+- Manifest commit: `38ce7a6aba6f5ade48512cda38d65d511777cd97`.
+- Release ID: `aos13.1-v9.1.0-canonical`; Core 196/196 và aggregate eval 29/29 PASS.
+- Live Codex MCP sau restart: 0.9.0, auth configured, 40-tool surface và safe read
+  thành công. Đây là local/fresh-client evidence, không phải hosted CI claim.
+
 ### AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Major phase kế tiếp sau AOS-13.1; investigation/design chưa bắt đầu.**
+Trạng thái: **Major phase kế tiếp; investigation/design chưa bắt đầu.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.

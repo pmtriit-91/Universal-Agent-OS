@@ -1,6 +1,6 @@
 # AOS-13.1 — Phổ quát hóa NotebookLM Research Runtime
 
-Trạng thái: **Đang triển khai; chưa release**
+Trạng thái: **Đã hoàn thành, verify và release local**
 
 ## Mục đích
 
@@ -58,7 +58,7 @@ Giữ `adapt-local-skill`, không `vendor-pin` toàn bộ upstream skill:
 | AOS13.1-W2 | Nâng global CLI/MCP và skill của Codex/Antigravity | Verified |
 | AOS13.1-W3 | Cập nhật universal skill và direct-research reference | Verified |
 | AOS13.1-W4 | Refresh provenance, routing, decision và eval coverage | Verified |
-| AOS13.1-W5 | Verify, release checkpoint hai commit và fresh-agent test | Active; chờ release gate |
+| AOS13.1-W5 | Verify, release checkpoint hai commit và fresh-client test | Verified |
 
 Task ownership machine-readable thuộc `.agents/project/context/active-tasks.json`;
 bảng này chỉ là index điều hướng.
@@ -101,13 +101,18 @@ bảng này chỉ là index điều hướng.
   không lưu notebook metadata vào repository.
 - `skill-creator` quick validator đã PASS bằng PyYAML trong isolated `uv` validation
   environment; không thêm dependency vào project hoặc Agent OS release.
-- Aggregate release eval chưa thể xanh ở working tree hiện tại vì 11 release-owned
-  file đã đổi và có một manifest entry mới; Core báo `CORE_MANIFEST_MISMATCH` đúng
-  theo two-commit release policy. Đây không được ghi thành runtime PASS.
+- Content commit `9626f00b9faceb3eefcf91d2be0b6a5305ca4a79` chứa chính xác
+  các byte release-owned của checkpoint. Manifest commit
+  `38ce7a6aba6f5ade48512cda38d65d511777cd97` phát hành release ID
+  `aos13.1-v9.1.0-canonical` và trỏ provenance về đúng content commit.
+- Core 196/196, lifecycle và Project Adapter `BOUND`, routing sync PASS và aggregate
+  release eval 29/29 PASS tại manifest commit. Release package purity và publication
+  readiness regression cũng nằm trong aggregate PASS.
+- Xác minh live sau khi khởi động lại Codex là fresh-client reconnect smoke test cho
+  MCP 0.9.0; nó không được diễn giải thành hosted CI hoặc cross-account acceptance.
 
 ## Hành động tiếp theo
 
-Review content checkpoint, tạo content commit khi chủ sở hữu yêu cầu, rồi build
-verified manifest trỏ đúng content commit và tạo manifest commit riêng. Sau đó chạy
-aggregate release eval, ghi final verification/handoff và đóng W5. Không mở AOS-14
-trước khi các gate này hoàn tất.
+Ghi final handoff và cập nhật Context Memory để đóng AOS-13.1. Sau checkpoint này,
+phase kế tiếp là investigation/design AOS-14 Project Genesis; không tự động suy rộng
+thành quyền implement AOS-14 ngoài scope được người dùng giao.

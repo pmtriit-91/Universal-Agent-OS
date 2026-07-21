@@ -4,12 +4,11 @@ Cập nhật: 2026-07-21
 
 ## Phase hiện tại
 
-Baseline kỹ thuật đã release vẫn là AOS-12.3. **AOS-13 — Khảo cổ kiến trúc và tái lập
-baseline** đã hoàn thành investigation/design review, verification, handoff và
-checkpoint Git W6 tại commit `cb780a5`. **AOS-13.1 — Phổ quát hóa NotebookLM Research
-Runtime** hiện là checkpoint liên pha đang hoạt động và chưa release. AOS-14 Project
-Genesis chỉ mở sau khi AOS-13.1 đóng các gate skill/provenance/routing/reconnect;
-investigation/design AOS-14 chưa bắt đầu.
+Baseline kỹ thuật đã release là **AOS-13.1 — Phổ quát hóa NotebookLM Research
+Runtime**. AOS-13 đã hoàn thành investigation/design review, verification, handoff và
+checkpoint Git W6 tại commit `cb780a5`. AOS-13.1 đã hoàn tất live reconnect,
+skill/provenance/routing/eval gate và checkpoint release hai commit. AOS-14 Project
+Genesis là major phase kế tiếp; investigation/design AOS-14 chưa bắt đầu.
 
 Canonical roadmap, Durable Work Governance Contract, AOS-13 phase charter và active
 scope đã được lưu. Các artifact quản trị chính dành cho chủ sở hữu đã chuyển sang
@@ -100,17 +99,19 @@ AOS-13.1 và không chứa credential/account identifier.
 AOS13.1-W3/W4 đã hoàn tất universal release skill, direct-research reference,
 provenance 0.9.0, routing, decision/lifecycle receipt và eval coverage. Skill 12/12,
 vendor/provenance, routing sync, Router V2 18/18, Research Lab 14/14 và capability
-lifecycle 23/23 đều PASS. Ba route NotebookLM mới/cũ cũng PASS. Aggregate release eval
-chưa được claim PASS vì Core manifest cố ý chưa refresh trước content commit; working
-tree hiện có 11 release-owned file đổi và một manifest entry mới, nên
-`CORE_MANIFEST_MISMATCH` là kết quả đúng theo two-commit release policy.
+lifecycle 23/23 đều PASS. Ba route NotebookLM mới/cũ cũng PASS. `skill-creator` quick
+validator PASS bằng PyYAML trong isolated `uv` environment, không thêm dependency vào
+repository.
 
-`skill-creator` quick validator cũng PASS bằng PyYAML trong isolated `uv` environment,
-không thêm dependency vào repository. Next action là tạo content commit, build
-verified manifest trỏ đúng commit đó, tạo manifest commit riêng và chạy aggregate
-release eval. Chỉ sau final verification/handoff mới mở investigation/design AOS-14
-cho Project Genesis. Project Genesis runtime vẫn chưa được implement. NotebookLM chỉ
-là advisory cold research, không phải completion authority.
+AOS13.1-W5 đã hoàn tất release hai commit. Content commit là
+`9626f00b9faceb3eefcf91d2be0b6a5305ca4a79`; manifest commit là
+`38ce7a6aba6f5ade48512cda38d65d511777cd97`, release ID
+`aos13.1-v9.1.0-canonical`. Tại manifest commit, Core 196/196, lifecycle/Adapter
+`BOUND`, routing sync PASS và aggregate eval 29/29 PASS. Đây là local release
+verification; hosted CI cho commit này chưa được claim. Next action sau final
+Context Memory handoff là investigation/design AOS-14 Project Genesis. Project
+Genesis runtime chưa được implement. NotebookLM vẫn chỉ là advisory research, không
+phải boot, project, runtime hoặc completion authority.
 
 `docs/roadmap.md` là roadmap authority duy nhất. Câu hỏi và ý tưởng mới được ánh xạ
 vào cấu trúc phase, không thay thế phase hiện tại trừ khi phát hiện blocker về
@@ -121,12 +122,11 @@ tách thành các tracker cạnh tranh.
 
 ## Baseline đã release
 
-AOS-12.3 đã được implement, verify local, verify trên hosted CI và release bằng
-checkpoint hai commit. Nó bảo toàn baseline cross-project/private-beta của AOS-12,
-đồng thời gia cố publication boundary bằng workflow action pin bất biến, checkout
-credential không được lưu, chính sách báo cáo bảo mật, third-party notice được quản
-trị và publication audit local chỉ đọc. Audit không chọn project license hoặc cho phép
-publication.
+AOS-13.1 đã được verify và release local bằng checkpoint hai commit. Nó giữ nguyên
+baseline cross-project/private-beta và publication hardening của AOS-12.3, đồng thời
+đưa direct NotebookLM MCP research, Studio exploration và export-by-exception vào
+release-owned capability. Hosted CI của AOS-12.3 vẫn là bằng chứng host gần nhất;
+AOS-13.1 chưa claim hosted CI hoặc public publication.
 
 Cross-project suite bind các fixture Node monorepo, Python service và documentation
 site không liên quan; mỗi fixture đạt lifecycle `BOUND` và Context Memory `FRESH`.
