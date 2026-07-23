@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos14-v9.1.0-canonical",
-  "created_at": "2026-07-23T04:06:25Z",
+  "created_at": "2026-07-23T04:08:36Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "78175aa88103cbd8bc29ee1e6360562cb0be9da7",
-    "created_from_repository_head": "78175aa88103cbd8bc29ee1e6360562cb0be9da7"
+    "source_commit": "15858b59c7b9715224aa89e177ac6c3efb93cc9d",
+    "created_from_repository_head": "15858b59c7b9715224aa89e177ac6c3efb93cc9d"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "ba6f0c8df2d004cadf1807fd4a090e7c8fc538342d8a656ab4d2646fde015460"
+      "sha256": "e27daeba5317a5964c723e43271aa9d45a2b1403d8fc7553d1e70268a86e1cef"
     },
     {
       "path": "_manifest/README.md",
