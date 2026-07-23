@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f345f26d9f6e56a8f841caae",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f02-release-provenance",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd",
+  "created_at": "2026-07-23T09:19:13Z",
+  "verified_outcomes": [
+    "Verified-release manifest creation now requires a complete locator and commit pair, an existing commit equal to exact HEAD, and a locator matching a configured Git fetch or push remote.",
+    "The builder compares every release-owned path, type, exact Git blob SHA-256, and symlink target against the committed tree before atomically replacing the manifest.",
+    "Exact commit inspection uses git ls-tree and git cat-file rather than git archive, so export-ignore and export-subst cannot alter the provenance proof.",
+    "Working-baseline creation remains available for development trees, while consumers require created_from_repository_head to equal source_commit before trusting a verified release.",
+    "Failure diagnostics disclose only the configured remote count and never configured remote values.",
+    "Final Review remediated Git archive transform and remote-value disclosure findings and left no blocker or material finding open inside CR-F02.",
+    "Core verified 213/213, focused release-provenance acceptance passed 10/10, aggregate evaluation passed 39/39, lifecycle remained BOUND, and Context Memory returned FRESH after exact-commit refresh."
+  ],
+  "unresolved_risks": [
+    "The proof is intentionally offline and does not claim the source commit was pushed or that a configured remote is reachable; hosted publication remains a separate gate.",
+    "CR-F03 through CR-F08 remain unresolved, so the cumulative review is still REMEDIATION_REQUIRED and AOS15-W3 remains blocked.",
+    "This checkpoint is a working baseline and does not claim a new verified release."
+  ],
+  "next_action": "Proceed to CR-F03 telemetry privacy hardening while keeping AOS15-W3 blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_lifecycle.py",
+      "sha256": "0e707c55022f4bbf49b7e8e2f8e14b08ed7dab6fd90b58e773e4cf462af974d3",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": ".agents/_tools/test-release-manifest-provenance.py",
+      "sha256": "1ffdda0b9676cbe5f5ccbdf0f33330be99c6d88679e6028b105f27d566c5fc48",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": ".agents/core/contracts/base-release-manifest.schema.json",
+      "sha256": "1d00051104939e0018c38457caf97c4250f2e7bd0e0d6702cbe72f5b2a822e74",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "ad461bcac1ed96ad9c9ecda4a6200373d5512e485d47f174495bf3b5230d3a1e",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e73af68071e7a2f787aeeae044804b78349c14e7ddf9f496b176b21bd6340ff1",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": "docs/release-policy.md",
+      "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "6358cb90096fcf4c5829741373c491d9eacddbfb0c0cf2981e9858e76277f9a3",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f02-release-provenance-verification.json",
+      "sha256": "c50f95fe7d7faad126a86da772ddfe86f3d743acb78817381d863e6d7c81f6bb",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "77c07b392abf537fac9c748b457ada2c1ead8542395381f33d59b0fae3094460",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a78b041051728d846be8946e4e096b93b5dacf03fea01c54efd610cc067635b7",
+      "git_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd"
+    }
+  ],
+  "content_sha256": "8bc58198a3679b0df52973dd075eda35858c0e13b3417446437793c2285d2764"
+}
