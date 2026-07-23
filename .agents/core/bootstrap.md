@@ -10,11 +10,15 @@ Use the smallest safe boot sequence.
    projection; otherwise expose state and reason codes without claim values.
 5. If a project context manifest exists, run the read-only Context Memory doctor.
    Load hot context only when it is `FRESH`; its lifecycle is independent of Genesis.
-6. Resolve one internal workflow if a workflow is needed.
-7. Resolve one primary capability if specialized guidance is needed.
-8. Inspect current source and direct dependencies.
-9. Execute only work authorized by the user.
-10. Validate in proportion to risk and report evidence.
+6. Before a dependent major phase open, phase release, or final phase handoff, inspect
+   the declared work-governance authority and verified hot context. If cumulative
+   review is due, missing, or `REMEDIATION_REQUIRED`, select the reviewer workflow and
+   block the transition until `PASS` or `PASS_AFTER_REMEDIATION`.
+7. Resolve one internal workflow if a workflow is needed.
+8. Resolve one primary capability if specialized guidance is needed.
+9. Inspect current source and direct dependencies.
+10. Execute only work authorized by the user.
+11. Validate in proportion to risk and report evidence.
 
 Do not scan all workflows or vendor skills. Do not load Project Memory before a
 valid `BOUND` state and a `FRESH` Context Memory diagnosis. Never use a missing,

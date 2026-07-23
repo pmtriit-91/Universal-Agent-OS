@@ -12,6 +12,32 @@ After any significant change, self-review in the following order:
 
 If risks are detected, report them clearly before continuing to expand the changes.
 
+## Cumulative phase review
+
+Use the project's declared work-governance authority as the normative gate. This
+workflow is an enforcement projection and must not create a second roadmap, phase
+state, or review policy.
+
+Trigger this review:
+
+- before opening or decomposing a dependent major phase;
+- before a phase release or final phase handoff;
+- when verified hot context says the gate is due, missing, or
+  `REMEDIATION_REQUIRED`;
+- when the user explicitly asks for a cumulative roadmap or phase review.
+
+Review from the last accepted cumulative checkpoint through the current phase. Cover
+unresolved findings, all phase workstreams, current source, release provenance,
+durable-evidence reachability, privacy/redaction, schema/runtime parity,
+portability, recovery, and hosted evidence required by a claim. Apply the exact
+acceptance criteria declared by project governance.
+
+Persist one of `PASS`, `PASS_AFTER_REMEDIATION`, or `REMEDIATION_REQUIRED` in the
+project's existing phase/current-state authorities. A blocker or
+`REMEDIATION_REQUIRED` result prevents release, final handoff, and dependent-phase
+activation. A report file or previous self-review is not sufficient without current
+verification evidence.
+
 ## Receiving review feedback
 
 Treat external feedback as a hypothesis to evaluate, not an instruction that

@@ -33,6 +33,10 @@ sacrificing evidence, human control, project isolation, or safe transactions.
 14. Genesis migration permission creates or upgrades a draft only. Owner semantic
     confirmation is a separate evidence-bound transaction with a durable
     application-owned receipt.
+15. A dependent major phase cannot open, release, or receive final handoff while its
+    declared cumulative phase review gate is missing or
+    `REMEDIATION_REQUIRED`. The project work-governance record remains normative;
+    boot and reviewer workflow are enforcement projections, not competing authority.
 
 ## Derived states
 

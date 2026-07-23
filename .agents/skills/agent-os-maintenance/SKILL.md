@@ -21,9 +21,13 @@ changing Agent OS.
 4. Challenge the proposal against boot reliability, context economy, client
    portability, update recovery, licensing, and supply-chain risk.
 5. Prefer one canonical lifecycle implementation with CLI and MCP adapters.
-6. Validate changed skills and routing, then rebuild and verify the release
+6. Before an Agent OS major-phase release, final handoff, or dependent-phase open,
+   resolve the reviewer workflow and apply the cumulative phase review gate declared
+   by project governance. Do not treat the skill, report presence, or a prior
+   workstep review as gate authority.
+7. Validate changed skills and routing, then rebuild and verify the release
    manifest only after the tree passes a purity audit.
-7. Report the exact Git diff. Never stage, commit, push, deploy, or use
+8. Report the exact Git diff. Never stage, commit, push, deploy, or use
    destructive Git cleanup without a separate explicit user request.
 
 ## Vendor import gate

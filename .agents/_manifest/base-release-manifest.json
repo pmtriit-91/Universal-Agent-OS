@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos14-v9.1.0-canonical",
-  "created_at": "2026-07-23T04:08:36Z",
+  "release_id": "aos15-cumulative-review-enforcement-working",
+  "created_at": "2026-07-23T07:31:41Z",
   "hash_algorithm": "sha256",
   "provenance": {
-    "status": "verified-release",
-    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "15858b59c7b9715224aa89e177ac6c3efb93cc9d",
-    "created_from_repository_head": "15858b59c7b9715224aa89e177ac6c3efb93cc9d"
+    "status": "working-baseline",
+    "source_locator": null,
+    "source_commit": null,
+    "created_from_repository_head": "f944abe76465444dfec63b9ebb9dd3073609ca27"
   },
   "excluded_scopes": [
     "project/**",
@@ -35,7 +35,7 @@
     {
       "path": "AGENTS.md",
       "type": "file",
-      "sha256": "e64dd00c196a662b018a82bd5da1b8ceb6045f01c5f5d5e60d9704ab531c2b1f"
+      "sha256": "0751e8fbd36e8c92ca25c3f48e2dc6dbc9c9ba410db6ec0a243a524af5fd0874"
     },
     {
       "path": "OS_MAINTENANCE_PROMPTS_VI.md",
@@ -253,6 +253,11 @@
       "sha256": "1d424c30bd51182ef89abfda1e348394474491a43dc5b9c89da85ee36abd0be9"
     },
     {
+      "path": "_tools/test-phase-review-contract.py",
+      "type": "file",
+      "sha256": "c4b9e34c9c736e14da4eeb1ddf2993ac20d15eaf5886ce8ee21bfc7a0a986d50"
+    },
+    {
       "path": "_tools/test-portable-paths.py",
       "type": "file",
       "sha256": "dac67d4632ac02db431546e5ae0d429f01cc6e5ca92154a6d72fe745088cd4d8"
@@ -355,7 +360,7 @@
     {
       "path": "core/bootstrap.md",
       "type": "file",
-      "sha256": "2f6dc1b6ca3042d9657a1617072305a5b835f6573cb63f580a10799d7ba151ab"
+      "sha256": "30097c08b7d0b12080c699299aab75db4335284e862af617431f7142a74e02c6"
     },
     {
       "path": "core/conflict-resolution.md",
@@ -530,7 +535,7 @@
     {
       "path": "core/runtime-kernel.md",
       "type": "file",
-      "sha256": "88ff4460eca65c5d0dc500bd32d6ca6ac694e6f35a167a20a167104e01c1aff4"
+      "sha256": "b2ed5ee0f3aa6b6a48ea8f1189b47c770148b5ae845b6c9b530673ea17c5fe13"
     },
     {
       "path": "core/runtime-state.md",
@@ -590,7 +595,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "2611034236a5b7c4109cd242c841d71a35b4e4e086e075d0617396393d1805e1"
+      "sha256": "95e719ca00a4d26ce9784cb39044f8d8af5e7fcaa0284ea6b9ab2f14db39a70b"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -860,7 +865,7 @@
     {
       "path": "routing/workflow-registry.json",
       "type": "file",
-      "sha256": "314d479d91459556f9d5e499f57cd5b78e95591142c712b8944144fe967faa0c"
+      "sha256": "9fd6e3751d8be02e36bca75d10847e018e214fd8088c96752519ba678056b4df"
     },
     {
       "path": "safety/advanced-security-scan.md",
@@ -905,7 +910,7 @@
     {
       "path": "skills/agent-os-maintenance/SKILL.md",
       "type": "file",
-      "sha256": "435aba62c1b5f16626cc771f94e7ed16673c9b10c7f9c9463af1cc199c412673"
+      "sha256": "3780e584580b944598fe3a48cc54491758dcddce44b47ce338bf487e4b73ff2e"
     },
     {
       "path": "skills/agent-os-maintenance/agents/openai.yaml",
@@ -1065,7 +1070,7 @@
     {
       "path": "workflows/reviewer.md",
       "type": "file",
-      "sha256": "949be03a2b3631da08cc0c942bba2fe682f6ab9d9a24fcf7238a2bce0df560aa"
+      "sha256": "346feffbc9fe680c664461a9720762ee261e351637264912eee6f44f87f17318"
     }
   ]
 }

@@ -13,7 +13,8 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 33/33 đều PASS tại manifest commit. Actual Genesis của canonical workspace vẫn cố ý
 ở trạng thái `missing`; không có product truth nào được tự xác nhận từ quyền tiếp tục
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
-và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate.
+và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
+review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -38,6 +39,28 @@ hash, role/cardinality, lifecycle và application-extension boundary đã đư�
 Review evidence:
 `docs/evolution/aos-15/analysis/w2-final-review.md` và
 `docs/evolution/aos-15/analysis/w2-final-review-addendum.md`.
+
+Cumulative review tại base `f944abe` replay PASS 14 release checkpoint đại diện và
+xác minh 16 manifest lịch sử có source provenance nhất quán. Current local suite vẫn
+PASS Core 209/209, aggregate 33/33, Context Memory 24/24 và Genesis adversarial
+52/52. Tuy nhiên audit tìm thấy blocker về handoff evidence không còn reachable,
+builder `verified-release` chưa enforce provenance, telemetry lưu raw evidence dù
+claim redaction và Genesis fresh-clone fail khi Git dùng `core.autocrlf=true`.
+Hosted run
+[`29986491640`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29986491640)
+PASS Ubuntu/macOS nhưng FAIL Windows đúng Genesis transaction case. Bốn material
+finding bổ sung nằm ở Context Memory fail-closed/schema parity và CI
+whitespace/diagnostics. Authority và repair gate:
+`docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md`.
+
+Cumulative Phase Review Gate không còn chỉ là policy trong `docs`. Enforcement
+projection release-owned hiện nằm trong `.agents/AGENTS.md`, Core bootstrap/runtime
+invariant, workflow routing, reviewer workflow và Agent OS maintenance guard; root
+`AGENTS.md` bind projection đó vào source workspace. Focused enforcement fixture pass
+6/6; predicted working-baseline pass Core 210/210 và aggregate 35/35. Manifest hiện
+tại là `aos15-cumulative-review-enforcement-working` với provenance
+`working-baseline`; nó không phải verified release mới và không đóng các runtime
+blocker của cumulative audit.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

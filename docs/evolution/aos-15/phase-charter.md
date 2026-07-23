@@ -1,6 +1,7 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1 và W2 đã checkpoint; W2 PASS_AFTER_REMEDIATION, W3 chưa mở**
+Trạng thái: **W1 và W2 đã checkpoint; cumulative review REMEDIATION_REQUIRED, W3 bị
+giữ chưa mở**
 
 ## Mục đích
 
@@ -81,6 +82,18 @@ Final review:
 [`analysis/w2-final-review-addendum.md`](analysis/w2-final-review-addendum.md).
 W2 content checkpoint: `b085bdb4852c3729e6e426732f51739d261b510d`.
 
+Cumulative review authority:
+[`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
+Gate này review release snapshot từ roadmap baseline, source hiện tại, 23 handoff,
+provenance/privacy/schema parity và hosted CI. Kết quả `REMEDIATION_REQUIRED`; đây là
+repair checkpoint nền trước W3, không đổi mục đích hoặc thứ tự W3–W6.
+
+Gate đã có enforcement projection release-owned tại boot contract, runtime kernel,
+workflow routing, reviewer workflow và maintenance guard. Normative criteria vẫn
+thuộc `docs/work-governance-contract.md`; projection không tạo roadmap hoặc status
+authority thứ hai. Focused fixture 6/6 và predicted aggregate 35/35 PASS trên
+working-baseline 210 Core entry.
+
 ## Exit gate
 
 - Versioned critical-set contract định nghĩa hữu hạn record bắt buộc theo project và
@@ -145,7 +158,17 @@ Final Review Gate của W2 đã trả `PASS_AFTER_REMEDIATION`; blocker/material
 trong scope đã được sửa và verification sạch nằm tại
 [`analysis/w2-final-review.md`](analysis/w2-final-review.md), với lượt rà soát bổ sung
 tại [`analysis/w2-final-review-addendum.md`](analysis/w2-final-review-addendum.md).
-W2 đã checkpoint tại `b085bdb`. Bước kế tiếp là mở W3
-schema/registry/profile và read-only continuity doctor qua một task mới; W3 chưa
-active trong checkpoint này. Write migration, task continuation/rebase, retention và
-export/restore vẫn thuộc W4/W5.
+W2 đã checkpoint tại `b085bdb`. Cumulative review sau W2 giữ nguyên verdict design
+nhưng phát hiện blocker nền về durable handoff evidence, release provenance,
+telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
+schema parity và CI assurance. W3 chưa được mở.
+
+Hành động kế tiếp là owner duyệt repair gate trong
+[`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md),
+sau đó repair và verify trên checkpoint riêng. Chỉ khi gate
+`PASS_AFTER_REMEDIATION` mới mở W3 schema/registry/profile và read-only continuity
+doctor. Write migration, task continuation/rebase, retention và export/restore vẫn
+thuộc W4/W5.
+
+Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
+phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

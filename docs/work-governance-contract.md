@@ -181,6 +181,45 @@ Self-report của phiên implementation không thay thế review. Chỉ commit k
 Review Gate trả `PASS` hoặc `PASS_AFTER_REMEDIATION`. Gate này không tự mở rộng quyền
 push, deploy, release, gửi dữ liệu hoặc thực hiện external mutation.
 
+## Cumulative Phase Review Gate sau mỗi major phase
+
+Final Review Gate của từng workstep không thay thế lượt review tích lũy. Khi một major
+phase đi tới `verify`, `release` hoặc `handoff`, và trước khi phase phụ thuộc kế tiếp
+được mở, agent phải tự kích hoạt Cumulative Phase Review Gate; chủ sở hữu không phải
+nhớ yêu cầu lại.
+
+Gate này phải:
+
+1. lấy roadmap baseline hoặc cumulative checkpoint đã chấp nhận gần nhất làm mốc và
+   đọc toàn bộ unresolved finding còn hiệu lực;
+2. đối chiếu output của mọi workstream trong phase với constitution, roadmap,
+   authority boundary, public contract và dependency sequence;
+3. replay release/checkpoint lịch sử ở mức cần thiết, chạy verification tích lũy trên
+   source hiện tại và kiểm hosted/cross-platform evidence khi claim phụ thuộc nó;
+4. audit provenance, privacy/redaction, schema/runtime parity, portability,
+   transaction/recovery và khả năng truy xuất durable evidence chứ không chỉ self-hash
+   của receipt;
+5. challenge độc lập product, UX, architecture, scale, operation, cost, compliance và
+   black-swan failure;
+6. phân loại kết quả thành `PASS`, `PASS_AFTER_REMEDIATION` hoặc
+   `REMEDIATION_REQUIRED`, lưu report trong phase dossier và đồng bộ roadmap/current
+   status;
+7. chặn release, handoff cuối hoặc mở phase phụ thuộc khi còn blocker; material
+   finding chỉ được defer khi có owner, phase đích và acceptance gate rõ.
+
+Mỗi phase charter phải chỉ ra cumulative checkpoint gần nhất và trigger kế tiếp.
+Agent khởi động phase hoặc chuẩn bị handoff phải kiểm gate này như một phần boot/work
+governance, không chờ nhắc trong chat. Gate không tự mở rộng quyền sửa code, commit,
+push, deploy, publish hoặc mutation bên ngoài.
+
+Contract này là normative authority. Cơ chế release-owned trong `.agents` chỉ là
+enforcement projection: `AGENTS.md` và `core/bootstrap.md` phát hiện phase transition,
+`routing/workflow-registry.json` chọn reviewer,
+`workflows/reviewer.md` thực thi gate, còn
+`skills/agent-os-maintenance/SKILL.md` bổ sung guard khi chính Agent OS đóng phase.
+Behavioral fixture phải chặn drift giữa các projection này. Không projection nào
+được tự định nghĩa status, acceptance criteria hoặc roadmap thứ hai.
+
 ## Completion và handoff gate
 
 Công việc không hoàn thành chỉ vì chat response, plan, report hoặc NotebookLM artifact

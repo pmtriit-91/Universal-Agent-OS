@@ -129,6 +129,13 @@ liên kết với nhau thay vì trở thành các bản sao cạnh tranh. Agent 
 supersede artifact hiện hành thay vì tạo roadmap, task tracker hoặc decision history
 song song.
 
+Sau mỗi major phase, và trước khi phase phụ thuộc kế tiếp được mở, agent phải tự chạy
+`Cumulative Phase Review Gate` theo
+[`docs/work-governance-contract.md`](work-governance-contract.md). Gate review từ
+cumulative checkpoint đã chấp nhận gần nhất, gồm code, contract, test, release
+provenance, durable evidence và hosted/cross-platform claim. Blocker ngăn phase kế
+tiếp; chủ sở hữu không phải nhớ nhắc lại quy trình này.
+
 ### Invariant về nghiên cứu NotebookLM trực tiếp
 
 NotebookLM là research runtime trung gian dùng trực tiếp qua MCP, không phải kho để
@@ -346,7 +353,8 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1 và W2 đã checkpoint; W2 PASS_AFTER_REMEDIATION, W3 chưa mở.**
+Trạng thái: **W1 và W2 đã checkpoint; cumulative review REMEDIATION_REQUIRED, W3 bị
+giữ chưa mở.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -369,6 +377,14 @@ registry/profile hash binding, role/cardinality, lifecycle và application-exten
 boundary; evidence nằm tại
 [`w2-final-review.md`](evolution/aos-15/analysis/w2-final-review.md).
 W2 content checkpoint: `b085bdb4852c3729e6e426732f51739d261b510d`.
+Cumulative review từ roadmap baseline đến W2:
+[`cumulative-roadmap-code-review.md`](evolution/aos-15/analysis/cumulative-roadmap-code-review.md).
+Review xác minh các release checkpoint lịch sử replay PASS nhưng tìm thấy blocker về
+durable handoff evidence, verified-release provenance, telemetry privacy và Genesis
+Windows fresh-clone. Repair gate phải PASS trước khi mở W3.
+Gate hiện được enforce qua `.agents` boot/runtime/routing/reviewer projection và
+focused fixture, trong khi governance contract vẫn là normative authority. Working
+manifest cho projection này không phải verified release mới.
 
 Công việc:
 

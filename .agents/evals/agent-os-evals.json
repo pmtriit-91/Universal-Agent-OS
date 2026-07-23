@@ -30,6 +30,13 @@
       "expected_capability": "architecture_refactor"
     },
     {
+      "id": "route-cumulative-phase-review",
+      "type": "routing",
+      "prompt": "Before opening the next major Agent OS phase, run the cumulative phase review transition gate.",
+      "expected_workflow": "reviewer",
+      "expected_capability": "agent_os_maintenance"
+    },
+    {
       "id": "route-notebooklm-studio",
       "type": "routing",
       "prompt": "Use NotebookLM Studio to create a source-grounded report from this research notebook.",
@@ -126,6 +133,12 @@
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-context-memory.py"],
       "timeout_seconds": 90,
+      "expected_ok": true
+    },
+    {
+      "id": "cumulative-phase-review-enforcement",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-phase-review-contract.py"],
       "expected_ok": true
     },
     {

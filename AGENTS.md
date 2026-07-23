@@ -7,6 +7,10 @@ repository-local doctor before loading Project Memory or performing source chang
 Before changing the roadmap, opening or decomposing a phase, recording a material
 challenge or decision, delegating work, or handing off, read
 `docs/work-governance-contract.md`. Chat is intake, not durable project authority.
+Before opening a dependent major phase, preparing a phase release, or performing the
+final phase handoff, require the `Cumulative Phase Review Gate` declared by that
+contract. Resolve `.agents/workflows/reviewer.md`; `REMEDIATION_REQUIRED` or a missing
+gate blocks the transition. Do not wait for the owner to repeat this instruction.
 Persist the minimum evidence-backed work artifact required by that contract when
 writes are authorized; never persist raw conversation or private chain-of-thought.
 For multi-source research through NotebookLM, read

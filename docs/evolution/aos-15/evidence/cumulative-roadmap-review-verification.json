@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "audit_id": "roadmap-cumulative-review-aos15-w2",
+  "project_id": "universal-agent-os",
+  "reviewed_at": "2026-07-23",
+  "base_commit": "f944abe76465444dfec63b9ebb9dd3073609ca27",
+  "result": "remediation-required",
+  "historical_release_provenance": {
+    "verified_manifest_versions": 16,
+    "source_commits_exist": 16,
+    "source_commits_are_first_parent": 16,
+    "created_from_head_matches_source": 16
+  },
+  "historical_snapshot_replay": [
+    {
+      "phase": "AOS-0..AOS-5",
+      "commit": "64a2c60e787a6da0d995eef1bd93693a8ef5ac3a",
+      "core": "120/120",
+      "aggregate": "14/14",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-6",
+      "commit": "b192623f085a2944324e9761d641453a2770c75d",
+      "core": "124/124",
+      "aggregate": "16/16",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-7",
+      "commit": "3c5cd6e3f3bea94bf87895bc20bbb92ceb15768c",
+      "core": "134/134",
+      "aggregate": "17/17",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-8",
+      "commit": "8552e3ca120a9b7fb3468ce3e4646c556d83cc9d",
+      "core": "143/143",
+      "aggregate": "18/18",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-9",
+      "commit": "7fe423db823d444417c34d4edf915085d2b9c2d3",
+      "core": "155/155",
+      "aggregate": "20/20",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-10",
+      "commit": "f1d169cd53212d6c896a34e1b32e23bcaf27cfe4",
+      "core": "163/163",
+      "aggregate": "21/21",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-11",
+      "commit": "cb9975d8e4efd30b8ce3c3ae30f2cf3b6a1da5b8",
+      "core": "178/178",
+      "aggregate": "22/22",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-12",
+      "commit": "ddb55a4a99a73d9cd8d27a6d04ac4436dfbed3a3",
+      "core": "191/191",
+      "aggregate": "26/26",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-12.1",
+      "commit": "51b2b93f7206e05ce7f1470d4f6579ca2cbb6ee6",
+      "core": "192/192",
+      "aggregate": "26/26",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-12.2",
+      "commit": "25ae1334cddf40bf05226af6e05eebe2e7b1cd13",
+      "core": "192/192",
+      "aggregate": "26/26",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-12.3",
+      "commit": "5eb148cba83343c36fbe98d8e7482167f3b43a79",
+      "core": "195/195",
+      "aggregate": "27/27",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-13.1",
+      "commit": "38ce7a6aba6f5ade48512cda38d65d511777cd97",
+      "core": "196/196",
+      "aggregate": "29/29",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-13.2",
+      "commit": "133705f1ecd3747aa5f60dcf2b7c9d837a3c516f",
+      "core": "199/199",
+      "aggregate": "30/30",
+      "result": "pass"
+    },
+    {
+      "phase": "AOS-14",
+      "commit": "5d9389fe118609bb87b75991ba5cdef758846962",
+      "core": "209/209",
+      "aggregate": "33/33",
+      "result": "pass"
+    }
+  ],
+  "current_local_verification": {
+    "core": "210/210 pass",
+    "aggregate": "35/35 pass",
+    "cumulative_phase_review": "6/6 pass",
+    "context_memory": "24/24 pass",
+    "context_memory_doctor": "FRESH under current-working-tree validation; Git reachability is not enforced",
+    "genesis_transactions": "7/7 pass",
+    "genesis_adversarial": "52/52 pass",
+    "routing": "pass",
+    "python_compileall": "pass",
+    "json_parse": "pass",
+    "unsafe_symlinks": 0,
+    "executable_files": 0
+  },
+  "hosted_ci": {
+    "run_id": 29986491640,
+    "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/29986491640",
+    "ubuntu": "pass",
+    "macos": "pass",
+    "windows": "fail",
+    "failed_case": "project-genesis-transactions-projection-and-recovery",
+    "reproduced_case": "fresh-session-recovery",
+    "reproduced_condition": "git core.autocrlf=true",
+    "failure_reason": "content hashes bind checkout bytes, so LF-to-CRLF conversion makes binding, README and confirmation evidence stale after fresh clone"
+  },
+  "handoff_integrity": {
+    "receipts": 23,
+    "self_hash_valid": 23,
+    "evidence_references": 152,
+    "affected_receipts": 8,
+    "unreachable_evidence_references": 23,
+    "recoverable_only_from_dangling_git_blobs": 5,
+    "absent_from_git_object_database": 18,
+    "affected_receipt_ids": [
+      "handoff-3f5cb9b4d6b8d80406378278",
+      "handoff-529b01143ee4b7b1bae667e5",
+      "handoff-5e219fd2d7f43eef648004e1",
+      "handoff-c33667b56c3af8d8c29fcee0",
+      "handoff-de27b2dfef708c440485e431",
+      "handoff-e5b1f82999764209247a596b",
+      "handoff-f3c675b66a7cf49dcdd987ee",
+      "handoff-f4d459396652202534b4b5d8"
+    ]
+  },
+  "adversarial_probes": [
+    {
+      "id": "context-memory-false-git-provenance",
+      "result": "reproduced",
+      "observed": "plan-refresh assigned current uncommitted file hashes to git_commit=HEAD and doctor returned FRESH although HEAD did not contain those bytes"
+    },
+    {
+      "id": "verified-release-false-provenance",
+      "result": "reproduced",
+      "observed": "build-manifest accepted a dirty release tree, unrelated source locator and nonexistent 40-hex source commit as verified-release"
+    },
+    {
+      "id": "context-manifest-malformed-nested-type",
+      "result": "reproduced",
+      "observed": "doctor exited 1 with AttributeError instead of structured DEGRADED diagnostics"
+    },
+    {
+      "id": "task-ledger-schema-runtime-parity",
+      "result": "reproduced",
+      "observed": "unknown task status and forbidden transcript marker were not diagnosed after the ledger hash was refreshed"
+    },
+    {
+      "id": "usage-telemetry-redaction",
+      "result": "reproduced",
+      "observed": "raw evidence text was persisted while the receipt declared raw_prompt_stored=false"
+    },
+    {
+      "id": "ci-whitespace-committed-diff",
+      "result": "reproduced",
+      "observed": "git diff --check returned 0 for a clean checkout containing committed trailing whitespace; git diff-tree --check --root -r HEAD detected it"
+    },
+    {
+      "id": "aggregate-failure-observability",
+      "result": "confirmed-by-source-and-hosted-log",
+      "observed": "the aggregate runner captures child stdout/stderr but omits them from failed command results"
+    }
+  ],
+  "governance_enforcement_followup": {
+    "status": "working-baseline-verified",
+    "normative_authority": "docs/work-governance-contract.md",
+    "enforcement_projections": [
+      ".agents/AGENTS.md",
+      ".agents/core/bootstrap.md",
+      ".agents/core/runtime-kernel.md",
+      ".agents/routing/workflow-registry.json",
+      ".agents/workflows/reviewer.md",
+      ".agents/skills/agent-os-maintenance/SKILL.md",
+      "AGENTS.md"
+    ],
+    "focused_fixture": "6/6 pass",
+    "routing": "reviewer + agent_os_maintenance pass",
+    "working_core": "210/210 pass",
+    "working_aggregate": "35/35 pass",
+    "manifest_release_id": "aos15-cumulative-review-enforcement-working",
+    "manifest_provenance": "working-baseline",
+    "verified_release_claimed": false,
+    "current_enforcement_level": "boot-routing-workflow-fixture",
+    "machine_phase_state_detector": "not-implemented",
+    "future_ownership": {
+      "AOS-15": "make the gate result a recoverable typed continuity reference",
+      "AOS-17": "automate phase-transition orchestration and hard state-machine enforcement"
+    }
+  }
+}

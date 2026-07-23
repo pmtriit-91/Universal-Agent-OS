@@ -17,10 +17,17 @@ It must remain reusable across unrelated projects and supported clients.
 4. If a project context manifest exists, run the read-only Context Memory doctor.
    Load only hot context marked `FRESH`; stale or conflicting memory is evidence to
    reconcile, not authority. Genesis and Context Memory have independent lifecycles.
-5. Resolve one workflow from `routing/workflow-registry.json` and at most one
+5. Before opening or decomposing a dependent major phase, preparing a phase release,
+   or performing the final phase handoff, inspect the declared project
+   work-governance authority and verified hot context for the cumulative phase review
+   state. When the gate is due, missing, or `REMEDIATION_REQUIRED`, resolve the
+   reviewer workflow before any executor workflow. Block the transition until the
+   gate is `PASS` or `PASS_AFTER_REMEDIATION`; document presence alone is not a
+   completed gate.
+6. Resolve one workflow from `routing/workflow-registry.json` and at most one
    primary capability from `routing/capability-registry.json` when needed.
-6. Load only files and skills required by the current task.
-7. Apply the derived states before using project-specific context.
+7. Load only files and skills required by the current task.
+8. Apply the derived states before using project-specific context.
 
 `UNBOUND` and `DEGRADED` permit read-only audit, `doctor`, `verify-core`, and
 `verify-adapter`. They block Project Memory authority, Adapter commands, and
