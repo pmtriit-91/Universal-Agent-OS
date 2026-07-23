@@ -181,6 +181,7 @@
       "id": "project-genesis-adversarial-and-package-boundary",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-project-genesis-adversarial.py"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {

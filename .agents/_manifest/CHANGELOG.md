@@ -28,6 +28,9 @@
 - Added bounded, privacy-filtered aggregate failure diagnostics that retain failed
   child case IDs and structured reason codes while excluding successful child
   records and redacting common sensitive assignments.
+- Extended aggregate diagnostics to both `results` and `cases` child schemas,
+  added a raw-free Windows DPAPI round-trip probe with bounded error codes, and
+  gave the 52-case Genesis adversarial suite a cross-platform 90-second budget.
 - Hardened Context Memory and new handoff receipts with exact reachable Git-blob
   evidence binding; uncommitted, missing, unreachable, and hash-mismatched evidence
   now fails closed with structured diagnostics.

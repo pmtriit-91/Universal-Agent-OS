@@ -105,7 +105,12 @@ def sha256_bytes(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
-def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
+def windows_dpapi(
+    content: bytes,
+    *,
+    protect: bool,
+    diagnostics: list[str] | None = None,
+) -> bytes | None:
     """Protect or unprotect bytes for the current Windows user via DPAPI."""
     if os.name != "nt":
         return None
@@ -116,7 +121,7 @@ def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
         class DataBlob(ctypes.Structure):
             _fields_ = [
                 ("cbData", wintypes.DWORD),
-                ("pbData", ctypes.POINTER(ctypes.c_ubyte)),
+                ("pbData", ctypes.POINTER(ctypes.c_char)),
             ]
 
         def blob(value: bytes) -> tuple[DataBlob, Any]:
@@ -124,7 +129,7 @@ def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
             return (
                 DataBlob(
                     len(value),
-                    ctypes.cast(buffer, ctypes.POINTER(ctypes.c_ubyte)),
+                    ctypes.cast(buffer, ctypes.POINTER(ctypes.c_char)),
                 ),
                 buffer,
             )
@@ -136,7 +141,7 @@ def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
         crypt32.CryptProtectData.argtypes = [
             ctypes.POINTER(DataBlob),
             wintypes.LPCWSTR,
-            ctypes.POINTER(DataBlob),
+            ctypes.c_void_p,
             ctypes.c_void_p,
             ctypes.c_void_p,
             wintypes.DWORD,
@@ -146,7 +151,7 @@ def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
         crypt32.CryptUnprotectData.argtypes = [
             ctypes.POINTER(DataBlob),
             ctypes.c_void_p,
-            ctypes.POINTER(DataBlob),
+            ctypes.c_void_p,
             ctypes.c_void_p,
             ctypes.c_void_p,
             wintypes.DWORD,
@@ -159,10 +164,11 @@ def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
             else crypt32.CryptUnprotectData
         )
         description = "Universal Agent OS telemetry key" if protect else None
+        ctypes.set_last_error(0)
         succeeded = operation(
             ctypes.byref(input_blob),
             description,
-            ctypes.byref(entropy_blob),
+            ctypes.cast(ctypes.byref(entropy_blob), ctypes.c_void_p),
             None,
             None,
             0x1,
@@ -170,17 +176,30 @@ def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
         )
         _ = input_buffer, entropy_buffer
         if not succeeded or not output_blob.pbData:
+            if diagnostics is not None:
+                action = "PROTECT" if protect else "UNPROTECT"
+                diagnostics.append(f"DPAPI_{action}_FAILED_{ctypes.get_last_error()}")
             return None
+        result = ctypes.string_at(output_blob.pbData, output_blob.cbData)
         try:
-            return ctypes.string_at(output_blob.pbData, output_blob.cbData)
+            return result
         finally:
-            local_free = ctypes.WinDLL("kernel32", use_last_error=True).LocalFree
-            local_free.argtypes = [ctypes.c_void_p]
-            local_free.restype = ctypes.c_void_p
-            local_free(ctypes.cast(output_blob.pbData, ctypes.c_void_p))
-    except Exception:
+            try:
+                local_free = ctypes.WinDLL("kernel32", use_last_error=True).LocalFree
+                local_free.argtypes = [ctypes.c_void_p]
+                local_free.restype = ctypes.c_void_p
+                local_free(ctypes.cast(output_blob.pbData, ctypes.c_void_p))
+            except Exception:
+                # The protected result remains valid. Cleanup failure is bounded
+                # to this allocation and must not downgrade storage to plaintext.
+                if diagnostics is not None:
+                    diagnostics.append("DPAPI_LOCAL_FREE_EXCEPTION")
+    except Exception as error:
         # The FFI boundary is security-sensitive: any platform/signature failure
         # must disable telemetry rather than expose or persist an unprotected key.
+        if diagnostics is not None:
+            action = "PROTECT" if protect else "UNPROTECT"
+            diagnostics.append(f"DPAPI_{action}_EXCEPTION_{type(error).__name__}")
         return None
 
 

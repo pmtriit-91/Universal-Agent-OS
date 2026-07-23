@@ -21,6 +21,7 @@ from agent_os_capability_lifecycle import (
     recent_jsonl_lines,
     receipt_hash,
     usage_receipt_errors,
+    windows_dpapi,
 )
 
 NOW = datetime(2026, 7, 23, 9, 30, tzinfo=timezone.utc)
@@ -77,6 +78,30 @@ def main() -> None:
     results: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="agent-os-telemetry-privacy-") as directory:
         base = Path(directory)
+        if os.name == "nt":
+            dpapi_diagnostics: list[str] = []
+            dpapi_probe = b"agent-os-dpapi-roundtrip-probe"
+            protected_probe = windows_dpapi(
+                dpapi_probe,
+                protect=True,
+                diagnostics=dpapi_diagnostics,
+            )
+            recovered_probe = (
+                windows_dpapi(
+                    protected_probe,
+                    protect=False,
+                    diagnostics=dpapi_diagnostics,
+                )
+                if protected_probe is not None
+                else None
+            )
+            results.append(
+                {
+                    "id": "windows-dpapi-roundtrip",
+                    "passed": recovered_probe == dpapi_probe,
+                    "error": ",".join(dpapi_diagnostics) if dpapi_diagnostics else None,
+                }
+            )
         service = fixture(base, "primary")
         recorded = service.record_usage(
             "standard_feature",
@@ -86,7 +111,11 @@ def main() -> None:
             "completed",
         )
         receipt = recorded.get("receipt", {})
-        raw_log = service.telemetry.read_text(encoding="utf-8")
+        raw_log = (
+            service.telemetry.read_text(encoding="utf-8")
+            if service.telemetry.is_file()
+            else ""
+        )
         results.append(
             {
                 "id": "raw-input-never-persists",
@@ -105,7 +134,11 @@ def main() -> None:
         )
 
         key = service.telemetry_key()
-        stored_key = service.telemetry_salt.read_bytes()
+        stored_key = (
+            service.telemetry_salt.read_bytes()
+            if service.telemetry_salt.is_file()
+            else b""
+        )
         expected_evidence = [
             service.telemetry_hmac(key or b"", b"evidence", EVIDENCE_MARKER.encode("utf-8")),
             service.telemetry_hmac(key or b"", b"evidence", SECRET_MARKER.encode("utf-8")),
@@ -128,7 +161,11 @@ def main() -> None:
             }
         )
 
-        before_rejections = service.telemetry.read_bytes()
+        before_rejections = (
+            service.telemetry.read_bytes()
+            if service.telemetry.is_file()
+            else b""
+        )
         rejected = [
             service.record_usage("standard_feature", "", "high", [], "completed"),
             service.record_usage("standard_feature", "task", "high", ["x"] * 9, "completed"),
@@ -140,7 +177,12 @@ def main() -> None:
             {
                 "id": "unbounded-or-invalid-input-is-rejected-before-write",
                 "passed": all(item.get("ok") is False for item in rejected)
-                and service.telemetry.read_bytes() == before_rejections,
+                and (
+                    service.telemetry.read_bytes()
+                    if service.telemetry.is_file()
+                    else b""
+                )
+                == before_rejections,
             }
         )
 

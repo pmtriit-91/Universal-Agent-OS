@@ -39,6 +39,20 @@ def main() -> None:
         }
     )
     failed_results = structured.get("child_result", {}).get("failed_results", [])
+    case_structured = runner.failure_diagnostics(
+        {
+            "parsed": {
+                "ok": False,
+                "cases": [
+                    {"id": "passing-case", "passed": True},
+                    {"id": "failing-case", "passed": False},
+                ],
+            },
+            "stdout": "raw case output",
+            "stderr": "",
+        }
+    )
+    failed_cases = case_structured.get("child_result", {}).get("failed_results", [])
     unparsed = runner.failure_diagnostics(
         {
             "parsed": {},
@@ -60,6 +74,9 @@ def main() -> None:
                 len(failed_results) == 1
                 and failed_results[0].get("id") == "failing-child"
                 and "passing-child" not in json.dumps(structured)
+                and len(failed_cases) == 1
+                and failed_cases[0].get("id") == "failing-case"
+                and "passing-case" not in json.dumps(case_structured)
             ),
         },
         {

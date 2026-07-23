@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cr-f04-cross-platform-integrity-working",
-  "created_at": "2026-07-23T12:41:31Z",
+  "release_id": "aos15-windows-ci-remediation-working",
+  "created_at": "2026-07-23T12:50:54Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "fa9c73ef5ff87c4d03c31daf3dbd822a7b305938"
+    "created_from_repository_head": "3350e54436fb90a3effb6cdb02db46e86ce5b900"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "90b6a5b9b0177b89cc6e3fb8d25144463c3758a222feb790c7277e8cb084c98c"
+      "sha256": "074173be6766e5f5ec4627f596126f955659fc09a367b36e6607019d96bf4e55"
     },
     {
       "path": "_manifest/README.md",
@@ -125,7 +125,7 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "788287b307e35afcedf6a97c901d4bf0f0f4f9af2d4e1b3b06f6a501c11a07ca"
+      "sha256": "cf200733424871472601ebdbcd549ba987bb28fb9bb2320db2b568deb5dc6462"
     },
     {
       "path": "_tools/agent_os_cli.py",
@@ -215,7 +215,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "85e55784589779245ca6f0cfac1cfc42b33f8b7380d2884b42f687178497d21b"
+      "sha256": "ad17a343703fefe74f96f6eb731362afa44458b6c0a8e90660de3049a1441e0c"
     },
     {
       "path": "_tools/test-agent-os-migrations.py",
@@ -255,7 +255,7 @@
     {
       "path": "_tools/test-eval-runner-diagnostics.py",
       "type": "file",
-      "sha256": "f06056b987bccce88eb477b709ec2c6609326bcaf77671ca537af8469074a1a7"
+      "sha256": "2dcf29347ed94be1466b622b7451f8f25f5e34761392fd7f7fe63de8ad551eb2"
     },
     {
       "path": "_tools/test-notebooklm-behavioral-contract.py",
@@ -315,7 +315,7 @@
     {
       "path": "_tools/test-telemetry-privacy.py",
       "type": "file",
-      "sha256": "0bccb2e486d54ec3357897816f970bce88e421332bf3d7025f77ac6b93e9e463"
+      "sha256": "9c2e3d2619df8c4c6983912c72c7c97099ef3269b5fe1fd7f6fbd9d6385f4f4f"
     },
     {
       "path": "_tools/test-update-planner.py",
@@ -615,7 +615,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "052f6ffdcb00901f479f5c6acd6b690c19b563d68cf9a0aaf5b1acbdd8eaba52"
+      "sha256": "6f4ba6b8215fb19b8e18ae2f7b5f0fbb71f5432af2def3934df815e145f6c705"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

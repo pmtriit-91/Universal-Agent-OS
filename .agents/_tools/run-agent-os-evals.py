@@ -90,6 +90,8 @@ def failure_diagnostics(command_result: dict[str, Any]) -> dict[str, Any]:
                 diagnostic_text(item) for item in reason_codes[:DIAGNOSTIC_FAILURE_LIMIT]
             ]
         failures = parsed.get("results")
+        if not isinstance(failures, list):
+            failures = parsed.get("cases")
         if isinstance(failures, list):
             summary["failed_results"] = []
             for item in failures:
