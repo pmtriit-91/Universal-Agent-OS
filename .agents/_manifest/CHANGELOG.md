@@ -1,6 +1,6 @@
 # Universal Agent OS changelog
 
-## V9.1.0 AOS-14 — Project Genesis and Constitution (unreleased)
+## V9.1.0 AOS-14 — Project Genesis and Constitution
 
 - Added application-owned Project Genesis lifecycle states, strict schema and
   evidence-bound durable owner confirmation receipts.
