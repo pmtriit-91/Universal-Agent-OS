@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ed41beb3dbfb0893fed48093",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f01-git-durable-evidence",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d",
+  "created_at": "2026-07-23T08:54:18Z",
+  "verified_outcomes": [
+    "Context Memory source references now bind exact SHA-256 bytes to an existing reachable Git commit and reject untracked, staged, or working-tree-only evidence.",
+    "Context Memory refresh no longer labels uncommitted checkout bytes as HEAD evidence, and doctor emits structured missing, unreachable, mismatch, stale, and uncommitted diagnostics.",
+    "New handoff receipts use schema version 2 with path, sha256, and git_commit for each evidence reference.",
+    "Immutable schema version 1 receipts remain unchanged; exact evidence is resolved only from reachable path history and unrecoverable historical references remain disclosed.",
+    "Final Review remediated the legacy base-commit-only resolver defect and left no blocker or material finding open inside CR-F01.",
+    "Core verified 212/212, aggregate evaluation passed 38/38, Context Memory fixtures passed 32/32, cumulative phase review fixtures passed 6/6, and lifecycle remained BOUND."
+  ],
+  "unresolved_risks": [
+    "Twenty-three immutable legacy evidence references remain unrecoverable and are intentionally reported as historical warnings.",
+    "CR-F02 through CR-F08 remain unresolved, so the cumulative review is still REMEDIATION_REQUIRED and AOS15-W3 remains blocked.",
+    "This checkpoint is a working baseline and does not claim a verified release or hosted multi-platform verification."
+  ],
+  "next_action": "Proceed to CR-F02 verified-release provenance hardening while keeping AOS15-W3 blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "f00518153e39a6e480342316cb58cb0fa6d177e84284f879bfce57f8ac79b2e9",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory.py",
+      "sha256": "20e6855ebe2dbbb428e98861ce1d2b1a6d7c94de8acc077a5d3e9bc8d76b17a9",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": ".agents/core/contracts/context-record.schema.json",
+      "sha256": "f1b8d73b715eacd10f1c88274ba907ecdede9042f515b2f2448f339b1921cd92",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": ".agents/core/contracts/handoff-receipt.schema.json",
+      "sha256": "ef64e92cb686eba4d0ae2a88315946a783a5a66108a4ffe61bddb725078cfe59",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a570224e78890caa80e97576a2faa1d8ab80f1b6b15e761303e33bb1f910e0b5",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "447b405e0821429f4a4c97553f49ed58250a093bf7e124b629eb2661552f5f63",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+      "sha256": "98b111639f492e3095321195b621bc2108394bd93ab0563c3ab1e409977196a4",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "76be20daceef19d0d8675e4c27a0bce629a56f43f604df6df2e1df080600eb55",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "62628d142839bd296e2af53c68949b56c8b77d378bc6162fd70c4b0170cd9cab",
+      "git_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d"
+    }
+  ],
+  "content_sha256": "68e1e015bdf2d59faedfabc525a2681e488658661c7516d82705c7b35a02919b"
+}
