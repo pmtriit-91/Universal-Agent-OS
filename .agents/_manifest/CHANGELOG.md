@@ -22,6 +22,9 @@
 - Added conditional provenance schema constraints and ten adversarial release
   fixtures covering fake, ancestor, incomplete, wrong-remote, tracked-dirty,
   untracked-dirty, atomic-failure, working-baseline, and consumer-forgery paths.
+- Made release-provenance fixture inputs byte-deterministic instead of relying on
+  platform text-mode newline translation, so the fixture tests exact Git bytes on
+  Windows without manufacturing CRLF drift after declaring `eol=lf`.
 - Hardened Context Memory and new handoff receipts with exact reachable Git-blob
   evidence binding; uncommitted, missing, unreachable, and hash-mismatched evidence
   now fails closed with structured diagnostics.

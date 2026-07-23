@@ -119,19 +119,16 @@ def prepare_seed(destination: Path) -> tuple[Path, str]:
         ),
     )
     attributes = repo / ".agents" / ".gitattributes"
-    attributes.write_text(
-        attributes.read_text(encoding="utf-8")
-        + "\ncore/export-ignored-fixture.txt export-ignore\n"
-        + "core/export-substituted-fixture.txt export-subst\n",
-        encoding="utf-8",
+    attributes.write_bytes(
+        attributes.read_bytes()
+        + b"\ncore/export-ignored-fixture.txt export-ignore\n"
+        + b"core/export-substituted-fixture.txt export-subst\n"
     )
-    (repo / ".agents" / "core" / "export-ignored-fixture.txt").write_text(
-        "exact committed bytes remain release-owned\n",
-        encoding="utf-8",
+    (repo / ".agents" / "core" / "export-ignored-fixture.txt").write_bytes(
+        b"exact committed bytes remain release-owned\n"
     )
-    (repo / ".agents" / "core" / "export-substituted-fixture.txt").write_text(
-        "literal archive placeholder: $Format:%H$\n",
-        encoding="utf-8",
+    (repo / ".agents" / "core" / "export-substituted-fixture.txt").write_bytes(
+        b"literal archive placeholder: $Format:%H$\n"
     )
     commands = [
         ["init", "--quiet"],

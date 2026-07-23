@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos15-cr-f04-cross-platform-integrity-working",
-  "created_at": "2026-07-23T12:21:13Z",
+  "created_at": "2026-07-23T12:33:52Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187"
+    "created_from_repository_head": "f83e1035014910eb13ba6050f8e077e5de03180a"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "907ffa20f62459243665b549368534d2ca9a2b16f7f4c00bacf9b99748ca0d33"
+      "sha256": "bbecc2416733c38388dde4e3df6cb52718df0c6a8d4a74b98f51a555e8f73d83"
     },
     {
       "path": "_manifest/README.md",
@@ -290,7 +290,7 @@
     {
       "path": "_tools/test-release-manifest-provenance.py",
       "type": "file",
-      "sha256": "1ffdda0b9676cbe5f5ccbdf0f33330be99c6d88679e6028b105f27d566c5fc48"
+      "sha256": "e713e54ba3aefce52f69b6a23b8f1dd32c49bbf0388fef8cac60ec9e55aff7f9"
     },
     {
       "path": "_tools/test-release-package.py",
