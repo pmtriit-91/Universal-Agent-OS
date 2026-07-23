@@ -5,7 +5,7 @@
   "task_id": "aos15-repair-cr-f04-cross-platform-integrity",
   "base_commit": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187",
   "verified_at": "2026-07-23",
-  "result": "pass-local-pending-hosted-windows",
+  "result": "pass-after-remediation",
   "scope": {
     "genesis": "Git-canonical evidence and source hashing for tracked clean paths with raw transaction-byte fallback",
     "context_memory": "legacy recovery fixture binds exact reachable Git blob while working tree is CRLF",
@@ -46,15 +46,15 @@
     },
     "core": {
       "result": "pass",
-      "passed": 214,
-      "total": 214,
-      "manifest_release_id": "aos15-cr-f04-cross-platform-integrity-working",
+      "passed": 215,
+      "total": 215,
+      "manifest_release_id": "aos15-windows-ci-remediation-working",
       "manifest_provenance": "working-baseline"
     },
     "aggregate": {
       "result": "pass",
-      "passed": 40,
-      "total": 40
+      "passed": 41,
+      "total": 41
     },
     "routing": "pass",
     "python_compile": "pass",
@@ -88,20 +88,32 @@
     }
   ],
   "final_review": {
-    "verdict": "pass-local-pending-hosted-windows",
+    "verdict": "pass-after-remediation",
     "remaining_local_blockers": 0,
     "remaining_local_material_findings": 0,
-    "remaining_external_gate": "GitHub Actions Windows runner must pass the full aggregate after checkpoint publication."
+    "remaining_external_gate": null
   },
   "hosted_ci": {
-    "status": "pending",
-    "required_jobs": [
-      "ubuntu-latest",
-      "macos-latest",
-      "windows-latest"
-    ],
+    "status": "pass",
+    "run_id": 30016001782,
+    "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782",
+    "branch": "test/windows-ci-fix",
+    "commit": "f8294b9bbe223eb9787005ea4f263954aa9de6af",
+    "jobs": {
+      "ubuntu-latest": "pass",
+      "macos-latest": "pass",
+      "windows-latest": "pass"
+    },
+    "windows_duration_seconds": 207,
+    "workflow_duration_seconds": 219,
     "verified_release_claimed": false
   },
   "w3_open": false,
+  "w3_blocked_by": [
+    "CR-F05",
+    "CR-F06",
+    "CR-F07",
+    "CR-F08"
+  ],
   "raw_conversation_stored": false
 }

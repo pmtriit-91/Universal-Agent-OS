@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F03 đã checkpoint; CR-F04 đã implement local và
-chờ full/hosted Windows verification; cumulative review vẫn REMEDIATION_REQUIRED,
-W3 bị giữ chưa mở**
+Trạng thái: **W1, W2 và CR-F01–CR-F03 đã checkpoint; CR-F04 đã đạt
+PASS_AFTER_REMEDIATION trên hosted matrix và chờ durable checkpoint/handoff;
+cumulative review vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
 
 ## Mục đích
 
@@ -117,16 +117,17 @@ Focused fixture PASS 9/9; Final Review đã remediate malformed Unicode, hash co
 sai type, key permission và unbounded read. Working baseline PASS Core 214/214,
 aggregate 40/40 và lifecycle `BOUND`.
 
-Remediation scope 4 cho CR-F04 đã implement local: Genesis dùng Git-canonical bytes
+Remediation scope 4 cho CR-F04 đã được xác minh: Genesis dùng Git-canonical bytes
 cho tracked clean evidence nhưng giữ raw transaction bytes cho path chưa commit;
 fresh-clone fixture bắt buộc `core.autocrlf=true` và CRLF thật. Context Memory
 fixture CR-F01 giờ chỉ claim exact Git blob thay vì working-tree CRLF. Telemetry giữ
 mode `0600` được kiểm chứng trên POSIX và bảo vệ khóa current-user bằng DPAPI trên
 Windows. Focused local PASS Genesis 7/7, Genesis validator 9/9, Genesis adversarial
 52/52, Context Memory 32/32, telemetry privacy 10/10 và capability lifecycle 23/23.
-Working baseline PASS Core 214/214, aggregate 40/40 và Final Review local không còn
-blocker/material. Scope còn chờ hosted Windows; CR-F04–CR-F08 chưa được dùng để mở
-W3 sớm.
+Working head `f8294b9` PASS Core 215/215 và aggregate 41/41. Hosted
+[`run #41`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782)
+PASS Ubuntu, macOS và Windows; verdict scope là `PASS_AFTER_REMEDIATION`. CR-F05–CR-F08
+vẫn giữ W3 bị chặn.
 
 ## Exit gate
 
@@ -198,8 +199,8 @@ telemetry privacy và Windows fresh-clone, cùng bốn material finding về fai
 schema parity và CI assurance. W3 chưa được mở.
 
 CR-F01–CR-F03 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F04 đã PASS local Core/aggregate/Final Review và hành động kế tiếp là hosted
-Windows trước khi tiếp tục tuần tự CR-F05–CR-F08 theo
+CR-F04 đã PASS local lẫn hosted Core/aggregate/Final Review và hành động kế tiếp là
+durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F05–CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task

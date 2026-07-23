@@ -257,9 +257,10 @@
       }
     },
     "cr_f04": {
-      "status": "implemented-local-pending-hosted-windows",
+      "status": "hosted-verified-pending-checkpoint",
       "implementation_base_commit": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187",
       "task_id": "aos15-repair-cr-f04-cross-platform-integrity",
+      "verification_head": "f8294b9bbe223eb9787005ea4f263954aa9de6af",
       "genesis_hash_semantics": "Git-canonical HEAD bytes for tracked clean paths; actual bytes for uncommitted transaction state",
       "context_memory_runtime_changed": false,
       "context_memory_fixture_semantics": "legacy receipt hashes exact reachable Git blob while working tree is CRLF",
@@ -276,28 +277,38 @@
         "telemetry_privacy": "10/10 pass",
         "capability_lifecycle": "23/23 pass"
       },
-      "core": "214/214 pass",
-      "aggregate": "40/40 pass",
-      "manifest_release_id": "aos15-cr-f04-cross-platform-integrity-working",
+      "core": "215/215 pass",
+      "aggregate": "41/41 pass",
+      "manifest_release_id": "aos15-windows-ci-remediation-working",
       "manifest_provenance": "working-baseline",
       "platform_contract_references": [
         "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata",
         "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata"
       ],
-      "hosted_windows": "pending",
+      "hosted_ci": {
+        "status": "pass",
+        "run_id": 30016001782,
+        "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782",
+        "branch": "test/windows-ci-fix",
+        "commit": "f8294b9bbe223eb9787005ea4f263954aa9de6af",
+        "ubuntu": "pass",
+        "macos": "pass",
+        "windows": "pass",
+        "windows_duration_seconds": 207,
+        "workflow_duration_seconds": 219
+      },
       "final_review": {
-        "verdict": "pass-local-pending-hosted-windows",
+        "verdict": "pass-after-remediation",
         "field_findings_remediated": [
           "legacy Context Memory fixture no longer claims working-tree CRLF bytes as reachable Git evidence",
           "telemetry key confidentiality now has native POSIX and Windows protection profiles"
         ],
         "remaining_local_blockers": 0,
         "remaining_local_material_findings": 0,
-        "remaining_external_gate": "hosted Windows aggregate pass"
+        "remaining_external_gate": null
       }
     },
     "unresolved_findings": [
-      "CR-F04",
       "CR-F05",
       "CR-F06",
       "CR-F07",

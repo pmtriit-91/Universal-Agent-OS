@@ -15,8 +15,8 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
 và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
 review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
-CR-F01–CR-F03 đã checkpoint/handoff. CR-F04 đã implement local và chờ full/hosted
-Windows verification; CR-F04–CR-F08 vẫn còn mở.
+CR-F01–CR-F03 đã checkpoint/handoff. CR-F04 đã đạt `PASS_AFTER_REMEDIATION` trên
+hosted matrix tại commit `f8294b9`; CR-F05–CR-F08 vẫn còn mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -95,17 +95,19 @@ unbounded JSONL read. Working manifest hiện là
 lifecycle `BOUND`. Verdict scope là
 `PASS_AFTER_REMEDIATION`.
 
-CR-F04 đã implement local trên base `ae5ebd1`. Genesis dùng byte canonical của Git
+CR-F04 đã được xác minh trên base `ae5ebd1`. Genesis dùng byte canonical của Git
 `HEAD` cho path tracked và clean, còn path untracked/staged/đang transaction vẫn dùng
 byte thực; fresh-clone fixture ép `core.autocrlf=true`, xác nhận CRLF thật và PASS
 7/7. Context Memory runtime giữ exact Git-blob contract, còn fixture legacy CR-F01
 được sửa để không claim hash CRLF không tồn tại trong history; focused PASS 32/32.
 Telemetry giữ mode `0600` được kiểm chứng trên POSIX và dùng DPAPI current-user cho
 khóa at-rest trên Windows; focused privacy PASS 10/10 và capability lifecycle
-23/23. Genesis validator PASS 9/9, adversarial PASS 52/52. Working baseline PASS Core
-214/214, aggregate 40/40, routing/compile/whitespace và Final Review local không còn
-blocker/material. Scope còn chờ hosted Windows nên verdict là
-`PASS_LOCAL_PENDING_HOSTED_WINDOWS`; W3 tiếp tục bị giữ.
+23/23. Genesis validator PASS 9/9, adversarial PASS 52/52. Working baseline tại
+`f8294b9` PASS Core 215/215 và aggregate 41/41. Hosted
+[`run #41`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782)
+PASS Ubuntu, macOS và Windows; Windows job hoàn tất trong 3m27s. Verdict CR-F04 là
+`PASS_AFTER_REMEDIATION`. W3 tiếp tục bị giữ bởi CR-F05–CR-F08 và cumulative verdict
+tổng vẫn là `REMEDIATION_REQUIRED`.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

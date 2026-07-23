@@ -393,11 +393,11 @@ guard. CR-F03 đã checkpoint receipt v2 HMAC-only tại content `850af15d` và 
 `ae5ebd1`, với strict
 runtime/read validation và legacy privacy disclosure; focused privacy PASS 9/9,
 Core 214/214, aggregate 40/40 và Final Review PASS sau remediation. CR-F04 đã
-implement local Git-canonical Genesis evidence, exact-blob Context Memory fixture và
-POSIX/Windows-native telemetry key protection; focused local PASS Genesis 7/7,
-Context Memory 32/32 và telemetry 10/10, Core 214/214, aggregate 40/40 cùng Final
-Review local PASS nhưng còn chờ hosted Windows verification. CR-F04–CR-F08 vẫn mở
-nên W3 tiếp tục bị giữ.
+đạt `PASS_AFTER_REMEDIATION` với Git-canonical Genesis evidence, exact-blob Context
+Memory fixture và POSIX/Windows-native telemetry key protection; focused local PASS
+Genesis 7/7, Context Memory 32/32 và telemetry 10/10. Working head `f8294b9` PASS
+Core 215/215, aggregate 41/41 và hosted run `30016001782` PASS Ubuntu, macOS lẫn
+Windows. CR-F05–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
 
 Công việc:
 

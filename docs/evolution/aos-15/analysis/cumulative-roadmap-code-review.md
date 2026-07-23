@@ -272,8 +272,9 @@ CR-F03. Evidence:
 
 ### Scope 4 — CR-F04: cross-platform integrity
 
-Trạng thái: **IMPLEMENTED_LOCAL_PENDING_HOSTED_WINDOWS** trên base
-`ae5ebd141a8fa0f64c2903bafa67ed50a8476187`. Task authority:
+Trạng thái: **PASS_AFTER_REMEDIATION** trên base
+`ae5ebd141a8fa0f64c2903bafa67ed50a8476187`, verified head
+`f8294b9bbe223eb9787005ea4f263954aa9de6af`. Task authority:
 `aos15-repair-cr-f04-cross-platform-integrity`.
 
 Genesis doctor và transaction guard giờ dùng byte canonical từ Git `HEAD` khi path
@@ -302,15 +303,18 @@ Telemetry key dùng hai protection profile có cùng failure boundary:
   trước khi append telemetry.
 
 Focused telemetry privacy hiện PASS 10/10 và capability lifecycle PASS 23/23 cục bộ.
-Full working-baseline PASS Core 214/214, aggregate 40/40, routing, compile và
+Full working-baseline PASS Core 215/215, aggregate 41/41, routing, compile và
 whitespace diagnostics. Final Review không còn blocker/material local; Microsoft
 DPAPI contract xác nhận default current-user/same-machine scope, optional entropy
 phải giống khi decrypt, integrity được kiểm bằng MAC và output phải `LocalFree`.
 Implementation tuân thủ các boundary đó, không dùng machine-wide flag.
 
-Scope chưa được trả `PASS_AFTER_REMEDIATION` cho tới khi hosted matrix xác nhận
-Windows PASS. Verdict hiện tại là `PASS_LOCAL_PENDING_HOSTED_WINDOWS`; W3 tiếp tục
-bị chặn. Evidence:
+Hosted
+[`run #41`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782)
+tại commit `f8294b9` PASS cả Ubuntu, macOS và Windows; Windows job hoàn tất trong
+3m27s và toàn workflow trong 3m39s. External gate của CR-F04 đã đóng và verdict scope
+là `PASS_AFTER_REMEDIATION`. Cumulative verdict tổng vẫn `REMEDIATION_REQUIRED`; W3
+tiếp tục bị chặn bởi CR-F05–CR-F08. Evidence:
 [`cr-f04-cross-platform-verification.json`](../evidence/cr-f04-cross-platform-verification.json).
 
 ## Enforcement follow-up cho Cumulative Phase Review Gate
