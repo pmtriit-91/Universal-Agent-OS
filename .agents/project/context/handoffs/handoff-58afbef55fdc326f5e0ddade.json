@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "handoff-58afbef55fdc326f5e0ddade",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w1-context-continuity-contract",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "f0ee4d8a355ee1a28445f9fcc190ef1c6354f7ac",
+  "created_at": "2026-07-23T04:20:07Z",
+  "verified_outcomes": [
+    "Current Context Memory, Genesis, task, handoff, governance and recovery contracts were inventoried at the AOS-14 baseline.",
+    "The baseline contains 4 hot, 2 warm and 0 cold records, 19 handed-off tasks, 20 handoff receipts and 24 passing current-generation Context Memory fixtures.",
+    "Critical-set completeness, schema evolution, durable reference graph, task continuation, retention, export, restore and partial-loss gaps were recorded.",
+    "Constitution and architecture challenges accepted a versioned critical set plus a small reference envelope with type-specific canonical authority.",
+    "AOS15-W1 was checkpointed at f0ee4d8a355ee1a28445f9fcc190ef1c6354f7ac without modifying release-owned Core or creating an actual Genesis."
+  ],
+  "unresolved_risks": [
+    "No AOS-15 runtime or schema has been implemented.",
+    "Multi-generation and partial-loss behavior remains unverified.",
+    "Context Memory still lacks a public active-task continuation or rebase transaction.",
+    "The canonical workspace remains GENESIS_MISSING by design."
+  ],
+  "next_action": "Design the W2 critical-set declaration, durable reference envelope, type registry, compatibility matrix and adversarial acceptance matrix before runtime implementation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "25379d525a4657492e14c45b40646dd0c2c458fe742ae29b0888497c99fb0a34"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/durable-context-contract-inventory.md",
+      "sha256": "2458c758a03b66ad1bc289873da4eb81afe527f5d37e4975b943c955c8549631"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5caa3736aa64b7715216f95133fc7d8f538d2f8a0761d46d1a69bb03088dcfdb"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "2d67a60f8e99a5cb86de38e01e8998615bd4d25e931c3a37ff839d82b2c0646c"
+    }
+  ],
+  "content_sha256": "fd2fd8cd0ee6354263ee02b8abb52b3f6890a658fff21f1ba35f857e2f7219ae"
+}
