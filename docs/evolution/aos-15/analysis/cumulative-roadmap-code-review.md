@@ -128,6 +128,53 @@ AOS15-W3 mới được mở trên clean HEAD. W3 vẫn giữ scope read-only co
 schema/registry/profile/doctor; repair không được âm thầm kéo W4 write migration hoặc
 AOS-17 orchestration vào sớm.
 
+## Tiến độ remediation
+
+### Scope 1 — CR-F01: Git-durable Context Memory và handoff
+
+Trạng thái: **IMPLEMENTED_LOCAL_PENDING_CHECKPOINT** tại base
+`f5601c1040caa662391feca754b3dbff3f40148f`.
+
+Runtime hiện lấy SHA-256 từ Git blob của commit được khai, bắt buộc commit tồn tại và
+reachable từ current HEAD, đồng thời từ chối evidence untracked, staged hoặc có
+working-tree delta. Context Memory refresh không còn được phép lấy bytes chưa commit
+rồi gắn nhãn `git_commit=HEAD`. Doctor phân biệt missing commit, unreachable commit,
+path không có trong commit, Git-blob hash mismatch, current evidence stale và
+uncommitted evidence bằng reason code riêng.
+
+Handoff receipt mới dùng schema v2 và mỗi evidence reference bắt buộc có bộ ba
+`path` + `sha256` + `git_commit`. Receipt v1 lịch sử được giữ nguyên byte. Doctor chỉ
+claim recoverable khi tìm thấy exact hash trong reachable Git history; nếu không tìm
+thấy, nó phát cảnh báo `HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE` thay vì sửa receipt
+hoặc dựng lại provenance giả.
+
+Trên source trước khi sửa tài liệu trạng thái, doctor trả `FRESH` với 25 receipt v1,
+169 reference, 146 reference recoverable và đúng 23 reference lịch sử
+unrecoverable. Con số 23 giữ nguyên finding gốc dù đã có thêm hai receipt hợp lệ sau
+base audit. Focused Context Memory fixture hiện PASS 32/32, gồm cả:
+
+- chặn uncommitted/untracked evidence và refresh chưa commit;
+- phát hiện missing, unreachable và Git-blob hash mismatch;
+- chứng minh receipt v1 có thể tìm exact bytes ở commit reachable không trùng
+  `base_commit`;
+- làm `DEGRADED` khi receipt v2 khai commit evidence không tồn tại.
+
+Scope này chưa được coi là checkpoint hoặc đóng CR-F01 cho đến khi Final Review,
+manifest working-baseline và content commit hoàn tất. Local verification hiện PASS
+Core 212/212, aggregate 38/38 và working manifest
+`aos15-cr-f01-git-durable-evidence-working`; chưa có verified release mới. CR-F02–
+CR-F08 vẫn unresolved; verdict cumulative tổng thể vẫn là `REMEDIATION_REQUIRED` và
+W3 vẫn bị chặn.
+
+Final Review riêng cho scope 1 đã rà soát trust boundary, schema/runtime parity,
+transaction refresh, immutable receipt, checkout cleanliness và negative path. Lượt
+review đầu phát hiện một material finding: legacy resolver chỉ kiểm `base_commit`,
+nên đã đếm sai 108 reference không khôi phục được. Implementation được sửa để tìm
+exact hash trên reachable history của chính path; hai regression case khóa cả nhánh
+recoverable và unrecoverable. Sau remediation không còn blocker/material finding mới
+trong scope CR-F01. Verdict scope là `PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`;
+đây không phải verdict cho CR-F02–CR-F08 hoặc cumulative gate tổng.
+
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 
 Normative authority vẫn là

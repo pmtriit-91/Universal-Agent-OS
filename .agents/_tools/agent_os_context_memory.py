@@ -45,6 +45,7 @@ PLAN_ID = re.compile(r"^[0-9a-f]{24}$")
 AUTHORITY = ["binding", "git-evidence", "user-confirmed", "project-decision", "research-only", "historical"]
 TIERS = {"hot", "warm", "cold"}
 ACTIVE_TASK_STATES = {"active", "blocked"}
+EVIDENCE_STALE_CODES = {"CONTEXT_EVIDENCE_STALE", "CONTEXT_EVIDENCE_UNCOMMITTED"}
 FORBIDDEN_KEYS = {
     "raw_prompt",
     "raw_prompts",
@@ -129,6 +130,7 @@ class ContextMemoryService:
         self.receipts = self.runtime / "receipts"
         self.lock_path = self.runtime / "apply.lock"
         self.now = now
+        self._legacy_evidence_cache: dict[tuple[str, str, str], str | None] = {}
 
     def path(self, relative: str) -> Path:
         return safe_join(self.root, str(relative))
@@ -182,6 +184,155 @@ class ContextMemoryService:
         except (OSError, subprocess.TimeoutExpired):
             return False
         return result.returncode == 0
+
+    def commit_exists(self, commit: str) -> bool:
+        if not FULL_COMMIT.fullmatch(commit):
+            return False
+        try:
+            result = subprocess.run(
+                ["git", "cat-file", "-e", f"{commit}^{{commit}}"],
+                cwd=self.project_root, capture_output=True, timeout=10, check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        return result.returncode == 0
+
+    def git_blob_bytes(self, commit: str, relative: str) -> bytes | None:
+        if not FULL_COMMIT.fullmatch(commit):
+            return None
+        try:
+            path = self.evidence_path(relative)
+            canonical = path.relative_to(self.project_root).as_posix()
+            result = subprocess.run(
+                ["git", "cat-file", "blob", f"{commit}:{canonical}"],
+                cwd=self.project_root, capture_output=True, timeout=10, check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired, ValueError):
+            return None
+        return result.stdout if result.returncode == 0 else None
+
+    def git_path_is_clean(self, relative: str) -> bool:
+        try:
+            path = self.evidence_path(relative)
+            canonical = path.relative_to(self.project_root).as_posix()
+            checks = (
+                ["git", "diff", "--quiet", "--no-ext-diff", "--", canonical],
+                ["git", "diff", "--cached", "--quiet", "--no-ext-diff", "--", canonical],
+            )
+            for command in checks:
+                result = subprocess.run(
+                    command, cwd=self.project_root, capture_output=True, timeout=10, check=False,
+                )
+                if result.returncode != 0:
+                    return False
+        except (OSError, subprocess.TimeoutExpired, ValueError):
+            return False
+        return True
+
+    def committed_evidence_ref(self, relative: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+        try:
+            path = self.evidence_path(relative)
+            canonical = path.relative_to(self.project_root).as_posix()
+        except ValueError:
+            return None, [{"code": "CONTEXT_EVIDENCE_PATH_UNSAFE", "path": relative}]
+        if not path.is_file() or path.is_symlink():
+            return None, [{"code": "CONTEXT_EVIDENCE_MISSING", "path": canonical}]
+        head = self.head()
+        if not head:
+            return None, [{"code": "CONTEXT_EVIDENCE_COMMIT_UNAVAILABLE", "path": canonical}]
+        blob = self.git_blob_bytes(head, canonical)
+        if blob is None:
+            return None, [{"code": "CONTEXT_EVIDENCE_NOT_COMMITTED", "path": canonical, "git_commit": head}]
+        if not self.git_path_is_clean(canonical):
+            return None, [{"code": "CONTEXT_EVIDENCE_UNCOMMITTED", "path": canonical, "git_commit": head}]
+        return {"path": canonical, "sha256": sha256_bytes(blob), "git_commit": head}, []
+
+    def validate_git_evidence_ref(
+        self,
+        ref: dict[str, Any],
+        *,
+        require_current: bool,
+    ) -> list[dict[str, Any]]:
+        relative = str(ref.get("path", ""))
+        expected = str(ref.get("sha256", ""))
+        commit = ref.get("git_commit")
+        try:
+            path = self.evidence_path(relative)
+            canonical = path.relative_to(self.project_root).as_posix()
+        except ValueError:
+            return [{"code": "CONTEXT_EVIDENCE_PATH_UNSAFE", "path": relative}]
+        if not SHA256.fullmatch(expected):
+            return [{"code": "CONTEXT_EVIDENCE_HASH_INVALID", "path": canonical}]
+        if not isinstance(commit, str) or not FULL_COMMIT.fullmatch(commit):
+            return [{"code": "CONTEXT_EVIDENCE_COMMIT_REQUIRED", "path": canonical}]
+        if not self.commit_exists(commit):
+            return [{"code": "CONTEXT_EVIDENCE_COMMIT_MISSING", "path": canonical, "git_commit": commit}]
+        if not self.commit_is_ancestor(commit):
+            return [{"code": "CONTEXT_EVIDENCE_COMMIT_UNREACHABLE", "path": canonical, "git_commit": commit}]
+        blob = self.git_blob_bytes(commit, canonical)
+        if blob is None:
+            return [{"code": "CONTEXT_EVIDENCE_PATH_NOT_IN_COMMIT", "path": canonical, "git_commit": commit}]
+        actual = sha256_bytes(blob)
+        if actual != expected:
+            return [{
+                "code": "CONTEXT_EVIDENCE_GIT_HASH_MISMATCH",
+                "path": canonical,
+                "git_commit": commit,
+                "expected": expected,
+                "actual": actual,
+            }]
+        if not require_current:
+            return []
+        head = self.head()
+        head_blob = self.git_blob_bytes(head, canonical) if head else None
+        if head_blob is None or not path.is_file() or path.is_symlink():
+            return [{"code": "CONTEXT_EVIDENCE_MISSING", "path": canonical}]
+        if not self.git_path_is_clean(canonical):
+            return [{"code": "CONTEXT_EVIDENCE_UNCOMMITTED", "path": canonical, "git_commit": head}]
+        current = sha256_bytes(head_blob)
+        if current != expected:
+            return [{
+                "code": "CONTEXT_EVIDENCE_STALE",
+                "path": canonical,
+                "git_commit": commit,
+                "expected": expected,
+                "actual": current,
+            }]
+        return []
+
+    def find_reachable_evidence_commit(
+        self,
+        relative: str,
+        expected_sha256: str,
+        preferred_commit: str | None = None,
+    ) -> str | None:
+        try:
+            path = self.evidence_path(relative)
+            canonical = path.relative_to(self.project_root).as_posix()
+        except ValueError:
+            return None
+        head = self.head()
+        if not head or not SHA256.fullmatch(expected_sha256):
+            return None
+        cache_key = (canonical, expected_sha256, head)
+        if cache_key in self._legacy_evidence_cache:
+            return self._legacy_evidence_cache[cache_key]
+        candidates: list[str] = []
+        if (
+            isinstance(preferred_commit, str)
+            and FULL_COMMIT.fullmatch(preferred_commit)
+            and self.commit_is_ancestor(preferred_commit)
+        ):
+            candidates.append(preferred_commit)
+        history = self.git("log", "--format=%H", "HEAD", "--", canonical) or ""
+        candidates.extend(commit for commit in history.splitlines() if commit not in candidates)
+        for commit in candidates:
+            blob = self.git_blob_bytes(commit, canonical)
+            if blob is not None and sha256_bytes(blob) == expected_sha256:
+                self._legacy_evidence_cache[cache_key] = commit
+                return commit
+        self._legacy_evidence_cache[cache_key] = None
+        return None
 
     def binding(self) -> dict[str, Any]:
         return self.document(BINDING_REL, {})
@@ -271,7 +422,14 @@ class ContextMemoryService:
             "refreshed_commit": self.head(),
         }
 
-    def validate_record(self, record: Any, tier: str, project_id: str) -> list[dict[str, Any]]:
+    def validate_record(
+        self,
+        record: Any,
+        tier: str,
+        project_id: str,
+        *,
+        verify_evidence: bool = True,
+    ) -> list[dict[str, Any]]:
         errors: list[dict[str, Any]] = []
         required = {
             "schema_version", "id", "project_id", "tier", "kind", "title", "summary",
@@ -313,21 +471,34 @@ class ContextMemoryService:
                 errors.append({"code": "CONTEXT_EVIDENCE_INVALID", "id": record.get("id")})
                 continue
             try:
-                evidence = self.evidence_path(str(ref.get("path", "")))
+                self.evidence_path(str(ref.get("path", "")))
             except ValueError:
                 errors.append({"code": "CONTEXT_EVIDENCE_PATH_UNSAFE", "id": record.get("id"), "path": ref.get("path")})
                 continue
-            actual = sha256_bytes(evidence.read_bytes()) if evidence.is_file() and not evidence.is_symlink() else None
-            if actual != ref.get("sha256"):
-                errors.append({"code": "CONTEXT_EVIDENCE_STALE", "id": record.get("id"), "path": ref.get("path")})
             commit = ref.get("git_commit")
+            if not SHA256.fullmatch(str(ref.get("sha256", ""))):
+                errors.append({"code": "CONTEXT_EVIDENCE_HASH_INVALID", "id": record.get("id"), "path": ref.get("path")})
+                continue
             if commit is not None and not FULL_COMMIT.fullmatch(str(commit)):
-                errors.append({"code": "CONTEXT_EVIDENCE_COMMIT_INVALID", "id": record.get("id")})
+                errors.append({"code": "CONTEXT_EVIDENCE_COMMIT_INVALID", "id": record.get("id"), "path": ref.get("path")})
+                continue
+            if verify_evidence:
+                errors.extend(
+                    {**item, "id": record.get("id")}
+                    for item in self.validate_git_evidence_ref(ref, require_current=True)
+                )
         if not isinstance(record.get("supersedes"), list) or not isinstance(record.get("tags"), list):
             errors.append({"code": "CONTEXT_RECORD_LIST_FIELDS_INVALID", "id": record.get("id")})
         return errors
 
-    def validate_store(self, store: Any, tier: str, project_id: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    def validate_store(
+        self,
+        store: Any,
+        tier: str,
+        project_id: str,
+        *,
+        verify_evidence: bool = True,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         errors: list[dict[str, Any]] = []
         records: list[dict[str, Any]] = []
         if not isinstance(store, dict) or set(store) != {"schema_version", "project_id", "tier", "records"}:
@@ -337,7 +508,7 @@ class ContextMemoryService:
         raw_records = store.get("records") if isinstance(store.get("records"), list) else []
         identifiers: set[str] = set()
         for record in raw_records:
-            errors.extend(self.validate_record(record, tier, project_id))
+            errors.extend(self.validate_record(record, tier, project_id, verify_evidence=verify_evidence))
             if isinstance(record, dict):
                 identifier = str(record.get("id", ""))
                 if identifier in identifiers:
@@ -406,7 +577,89 @@ class ContextMemoryService:
                     conflicts.append({"code": "TASK_SCOPE_CONFLICT", "tasks": [first.get("id"), second.get("id")]})
         return errors, stale, conflicts
 
-    def validate_manifest(self, manifest: Any, verify_hashes: bool = True) -> dict[str, Any]:
+    def validate_handoffs(self) -> dict[str, Any]:
+        errors: list[dict[str, Any]] = []
+        warnings: list[dict[str, Any]] = []
+        summary = {
+            "receipts": 0,
+            "legacy_receipts": 0,
+            "git_durable_receipts": 0,
+            "evidence_references": 0,
+            "recoverable_references": 0,
+            "legacy_recoverable_references": 0,
+            "unrecoverable_references": 0,
+        }
+        directory = self.path(HANDOFF_DIR_REL)
+        if not directory.exists():
+            return {"errors": errors, "warnings": warnings, "summary": summary}
+        if not directory.is_dir() or directory.is_symlink():
+            return {
+                "errors": [{"code": "HANDOFF_DIRECTORY_INVALID", "path": HANDOFF_DIR_REL}],
+                "warnings": warnings,
+                "summary": summary,
+            }
+        for path in sorted(directory.glob("handoff-*.json")):
+            summary["receipts"] += 1
+            receipt = load_json(path, None)
+            receipt_id = receipt.get("id") if isinstance(receipt, dict) else path.stem
+            if not isinstance(receipt, dict) or receipt.get("content_sha256") != receipt_hash(receipt):
+                errors.append({"code": "HANDOFF_RECEIPT_INVALID_OR_TAMPERED", "id": receipt_id})
+                continue
+            schema_version = receipt.get("schema_version")
+            if schema_version not in {1, 2}:
+                errors.append({"code": "HANDOFF_SCHEMA_VERSION_UNSUPPORTED", "id": receipt_id, "schema_version": schema_version})
+                continue
+            legacy = schema_version == 1
+            summary["legacy_receipts" if legacy else "git_durable_receipts"] += 1
+            evidence = receipt.get("evidence")
+            if not isinstance(evidence, list) or not evidence:
+                errors.append({"code": "HANDOFF_EVIDENCE_INVALID", "id": receipt_id})
+                continue
+            receipt_failed = False
+            for ref in evidence:
+                summary["evidence_references"] += 1
+                required = {"path", "sha256"} if legacy else {"path", "sha256", "git_commit"}
+                if not isinstance(ref, dict) or set(ref) != required:
+                    issues = [{"code": "HANDOFF_EVIDENCE_FIELDS_INVALID"}]
+                elif legacy:
+                    resolved_commit = self.find_reachable_evidence_commit(
+                        str(ref.get("path", "")),
+                        str(ref.get("sha256", "")),
+                        str(receipt.get("base_commit", "")),
+                    )
+                    issues = [] if resolved_commit else [{"code": "CONTEXT_EVIDENCE_NOT_REACHABLE"}]
+                else:
+                    issues = self.validate_git_evidence_ref(
+                        ref,
+                        require_current=False,
+                    )
+                if not issues:
+                    summary["recoverable_references"] += 1
+                    if legacy:
+                        summary["legacy_recoverable_references"] += 1
+                    continue
+                summary["unrecoverable_references"] += 1
+                receipt_failed = True
+                for issue in issues:
+                    detail = {
+                        "id": receipt_id,
+                        "path": ref.get("path") if isinstance(ref, dict) else None,
+                        "cause": issue.get("code"),
+                    }
+                    if legacy:
+                        warnings.append({"code": "HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE", **detail})
+                    else:
+                        errors.append({"code": "HANDOFF_EVIDENCE_NOT_GIT_DURABLE", **detail})
+            if not legacy and receipt_failed:
+                summary["git_durable_receipts"] -= 1
+        return {"errors": errors, "warnings": warnings, "summary": summary}
+
+    def validate_manifest(
+        self,
+        manifest: Any,
+        verify_hashes: bool = True,
+        verify_evidence: bool = True,
+    ) -> dict[str, Any]:
         binding = self.binding()
         project_id = binding.get("project_id")
         errors: list[dict[str, Any]] = []
@@ -417,7 +670,15 @@ class ContextMemoryService:
             "active_task_ledger", "active_task_ledger_sha256", "handoff_directory", "projection", "budgets", "refreshed_at", "refreshed_commit",
         }
         if not isinstance(manifest, dict) or set(manifest) != required:
-            return {"errors": [{"code": "CONTEXT_MANIFEST_FIELDS_INVALID"}], "stale": [], "conflicts": [], "stores": {}, "tasks": {}}
+            return {
+                "errors": [{"code": "CONTEXT_MANIFEST_FIELDS_INVALID"}],
+                "stale": [],
+                "conflicts": [],
+                "warnings": [],
+                "stores": {},
+                "tasks": {},
+                "handoff_durability": {},
+            }
         if manifest.get("schema_version") != 1 or not project_id or manifest.get("project_id") != project_id:
             errors.append({"code": "CONTEXT_MANIFEST_PROJECT_CONTAMINATION", "expected": project_id, "actual": manifest.get("project_id")})
         aliases = {
@@ -466,9 +727,14 @@ class ContextMemoryService:
             if verify_hashes and actual_hash != source.get("content_sha256"):
                 stale.append({"code": "CONTEXT_SOURCE_STALE", "id": identifier, "path": relative, "expected": source.get("content_sha256"), "actual": actual_hash})
             store = load_json(self.path(relative), None)
-            store_errors, records = self.validate_store(store, tier, str(project_id))
-            errors.extend({**item, "source": identifier} for item in store_errors if item.get("code") != "CONTEXT_EVIDENCE_STALE")
-            stale.extend({**item, "source": identifier} for item in store_errors if item.get("code") == "CONTEXT_EVIDENCE_STALE")
+            store_errors, records = self.validate_store(
+                store,
+                tier,
+                str(project_id),
+                verify_evidence=verify_evidence,
+            )
+            errors.extend({**item, "source": identifier} for item in store_errors if item.get("code") not in EVIDENCE_STALE_CODES)
+            stale.extend({**item, "source": identifier} for item in store_errors if item.get("code") in EVIDENCE_STALE_CODES)
             stores[relative] = store
             records_by_tier[tier].extend(records)
             try:
@@ -484,7 +750,11 @@ class ContextMemoryService:
                 keys_by_rank[identity] = (identifier, actual_hash)
         if {source.get("tier") for source in sources if isinstance(source, dict)} != TIERS:
             errors.append({"code": "CONTEXT_TIERS_INCOMPLETE"})
-        if manifest.get("active_task_ledger") != TASKS_REL or manifest.get("projection") != PROJECTION_REL:
+        if (
+            manifest.get("active_task_ledger") != TASKS_REL
+            or manifest.get("handoff_directory") != HANDOFF_DIR_REL
+            or manifest.get("projection") != PROJECTION_REL
+        ):
             errors.append({"code": "CONTEXT_STANDARD_PATHS_INVALID"})
         ledger = self.document(TASKS_REL, {})
         ledger_content = self.read_bytes(TASKS_REL)
@@ -499,6 +769,8 @@ class ContextMemoryService:
         refreshed_commit = manifest.get("refreshed_commit")
         if refreshed_commit is not None and not self.commit_is_ancestor(str(refreshed_commit)):
             stale.append({"code": "CONTEXT_MANIFEST_COMMIT_STALE", "refreshed_commit": refreshed_commit, "current_head": self.head()})
+        handoff_validation = self.validate_handoffs()
+        errors.extend(handoff_validation["errors"])
         for tier, records in records_by_tier.items():
             budget = manifest.get("budgets", {}).get(f"{tier}_max_bytes")
             if tier in {"hot", "warm"} and isinstance(budget, int):
@@ -507,7 +779,16 @@ class ContextMemoryService:
                     errors.append({"code": "CONTEXT_TIER_BUDGET_EXCEEDED", "tier": tier, "bytes": size, "maximum": budget})
             if tier == "cold" and len(records) > manifest.get("budgets", {}).get("cold_max_records", 5000):
                 errors.append({"code": "CONTEXT_TIER_BUDGET_EXCEEDED", "tier": tier, "records": len(records)})
-        return {"errors": errors, "stale": stale, "conflicts": conflicts, "stores": stores, "tasks": ledger, "records_by_tier": records_by_tier}
+        return {
+            "errors": errors,
+            "stale": stale,
+            "conflicts": conflicts,
+            "warnings": handoff_validation["warnings"],
+            "stores": stores,
+            "tasks": ledger,
+            "records_by_tier": records_by_tier,
+            "handoff_durability": handoff_validation["summary"],
+        }
 
     def doctor(self) -> dict[str, Any]:
         manifest_path = self.path(MANIFEST_REL)
@@ -524,6 +805,7 @@ class ContextMemoryService:
         errors = validation["errors"]
         stale = validation["stale"]
         conflicts = validation["conflicts"]
+        warnings = validation.get("warnings", [])
         if errors or conflicts:
             state = "DEGRADED"
         elif stale:
@@ -540,6 +822,8 @@ class ContextMemoryService:
             "errors": errors,
             "conflicts": conflicts,
             "stale": stale,
+            "warnings": warnings,
+            "handoff_durability": validation.get("handoff_durability", {}),
             "source_count": len(manifest.get("sources", [])),
             "task_count": len(validation.get("tasks", {}).get("tasks", [])) if isinstance(validation.get("tasks"), dict) else 0,
             "raw_conversation_stored": False,
@@ -575,15 +859,10 @@ class ContextMemoryService:
             return refs, [{"code": "CONTEXT_EVIDENCE_REQUIRED"}]
         for value in paths[:32]:
             relative = str(value)
-            try:
-                path = self.evidence_path(relative)
-            except ValueError:
-                errors.append({"code": "CONTEXT_EVIDENCE_PATH_UNSAFE", "path": relative})
-                continue
-            if not path.is_file() or path.is_symlink():
-                errors.append({"code": "CONTEXT_EVIDENCE_MISSING", "path": relative})
-                continue
-            refs.append({"path": relative, "sha256": sha256_bytes(path.read_bytes()), "git_commit": self.head()})
+            ref, ref_errors = self.committed_evidence_ref(relative)
+            errors.extend(ref_errors)
+            if ref is not None:
+                refs.append(ref)
         return refs, errors
 
     def build_record(self, proposal: Any, project_id: str, existing: dict[str, Any] | None = None) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
@@ -681,18 +960,13 @@ class ContextMemoryService:
             for record in store.get("records", []):
                 changed = False
                 for ref in record.get("source_refs", []):
-                    try:
-                        path = self.evidence_path(str(ref.get("path", "")))
-                    except ValueError:
-                        errors.append({"code": "CONTEXT_EVIDENCE_PATH_UNSAFE", "id": record.get("id"), "path": ref.get("path")})
+                    refreshed, ref_errors = self.committed_evidence_ref(str(ref.get("path", "")))
+                    errors.extend({**item, "id": record.get("id")} for item in ref_errors)
+                    if refreshed is None:
                         continue
-                    if not path.is_file() or path.is_symlink():
-                        errors.append({"code": "CONTEXT_EVIDENCE_MISSING", "id": record.get("id"), "path": ref.get("path")})
-                        continue
-                    actual = sha256_bytes(path.read_bytes())
-                    if ref.get("sha256") != actual or ref.get("git_commit") != self.head():
-                        ref["sha256"] = actual
-                        ref["git_commit"] = self.head()
+                    if ref != refreshed:
+                        ref.clear()
+                        ref.update(refreshed)
                         changed = True
                 if changed:
                     record["updated_at"] = iso_time(self.now())
@@ -762,7 +1036,7 @@ class ContextMemoryService:
 
     def plan_refresh(self) -> dict[str, Any]:
         manifest = self.document(MANIFEST_REL, {})
-        validation = self.validate_manifest(manifest, verify_hashes=False)
+        validation = self.validate_manifest(manifest, verify_hashes=False, verify_evidence=False)
         if validation["errors"] or validation["conflicts"]:
             return {"ok": False, "reason_codes": ["CONTEXT_REFRESH_BLOCKED"], "errors": validation["errors"], "conflicts": validation["conflicts"]}
         stores, refresh_errors = self.refreshed_stores()
@@ -849,7 +1123,7 @@ class ContextMemoryService:
         created = iso_time(self.now())
         seed = {"task": task["id"], "from": task["owner"], "to": proposal.get("to_owner"), "at": created, "head": self.head()}
         receipt = {
-            "schema_version": 1,
+            "schema_version": 2,
             "id": f"handoff-{canonical_hash(seed)[:24]}",
             "project_id": self.binding().get("project_id"),
             "task_id": task["id"],
@@ -860,7 +1134,10 @@ class ContextMemoryService:
             "verified_outcomes": [str(item) for item in outcomes],
             "unresolved_risks": [str(item) for item in risks],
             "next_action": proposal["next_action"],
-            "evidence": [{"path": item["path"], "sha256": item["sha256"]} for item in refs],
+            "evidence": [
+                {"path": item["path"], "sha256": item["sha256"], "git_commit": item["git_commit"]}
+                for item in refs
+            ],
         }
         receipt["content_sha256"] = receipt_hash(receipt)
         to_owner = proposal.get("to_owner")
@@ -1031,7 +1308,14 @@ class ContextMemoryService:
                 receipt = load_json(path, {})
                 if isinstance(receipt, dict) and receipt.get("content_sha256") == receipt_hash(receipt):
                     handoffs.append(receipt)
-        return {"ok": True, "handoffs": handoffs}
+        validation = self.validate_handoffs()
+        return {
+            "ok": not validation["errors"],
+            "handoffs": handoffs,
+            "errors": validation["errors"],
+            "warnings": validation["warnings"],
+            "durability": validation["summary"],
+        }
 
 
 def read_input(path: str) -> Any:

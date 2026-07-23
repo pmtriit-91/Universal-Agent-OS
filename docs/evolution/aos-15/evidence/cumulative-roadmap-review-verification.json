@@ -155,6 +155,64 @@
       "handoff-f4d459396652202534b4b5d8"
     ]
   },
+  "remediation_progress": {
+    "overall_result": "remediation-required",
+    "w3_open": false,
+    "cr_f01": {
+      "status": "implemented-local-pending-checkpoint",
+      "implementation_base_commit": "f5601c1040caa662391feca754b3dbff3f40148f",
+      "new_context_reference_contract": [
+        "path",
+        "sha256",
+        "git_commit"
+      ],
+      "new_handoff_schema_version": 2,
+      "legacy_receipts_mutated": false,
+      "context_memory_fixture": "32/32 pass",
+      "core": "212/212 pass",
+      "aggregate": "38/38 pass",
+      "manifest_release_id": "aos15-cr-f01-git-durable-evidence-working",
+      "manifest_provenance": "working-baseline",
+      "final_review": {
+        "verdict": "pass-after-remediation-pending-checkpoint",
+        "material_findings": 1,
+        "material_findings_remediated": 1,
+        "finding": "legacy resolution initially trusted only receipt base_commit and over-counted unrecoverable references",
+        "remediation": "search exact evidence hash across reachable history for the referenced path and lock both recovery branches with regression fixtures",
+        "remaining_in_scope_blockers": 0,
+        "remaining_in_scope_material_findings": 0
+      },
+      "doctor_before_status_document_updates": "FRESH",
+      "current_handoff_durability": {
+        "receipts": 25,
+        "legacy_receipts": 25,
+        "git_durable_receipts": 0,
+        "evidence_references": 169,
+        "recoverable_references": 146,
+        "legacy_recoverable_references": 146,
+        "unrecoverable_references": 23
+      },
+      "acceptance_coverage": [
+        "reject uncommitted and untracked evidence",
+        "reject refresh from uncommitted evidence",
+        "detect missing and unreachable evidence commits",
+        "detect Git blob hash mismatch",
+        "recover legacy evidence from exact bytes anywhere in reachable path history",
+        "disclose unrecoverable legacy evidence without rewriting immutable receipts",
+        "degrade on a v2 handoff evidence commit that does not exist"
+      ]
+    },
+    "unresolved_findings": [
+      "CR-F02",
+      "CR-F03",
+      "CR-F04",
+      "CR-F05",
+      "CR-F06",
+      "CR-F07",
+      "CR-F08"
+    ],
+    "verified_release_claimed": false
+  },
   "adversarial_probes": [
     {
       "id": "context-memory-false-git-provenance",

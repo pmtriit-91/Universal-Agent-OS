@@ -614,6 +614,39 @@
         ".agents/core/runtime-kernel.md",
         ".agents/routing/capability-registry.json"
       ]
+    },
+    {
+      "id": "aos15-repair-cr-f01-git-durable-evidence",
+      "title": "Repair Context Memory and handoff Git-durable evidence validation before AOS15-W3",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory.py",
+        ".agents/core/contracts/context-*.schema.json",
+        ".agents/core/contracts/handoff-receipt.schema.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "f5601c1040caa662391feca754b3dbff3f40148f",
+      "status": "active",
+      "claimed_at": "2026-07-23T08:31:04Z",
+      "updated_at": "2026-07-23T08:31:04Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory.py",
+        ".agents/core/contracts/context-manifest.schema.json",
+        ".agents/core/contracts/handoff-receipt.schema.json"
+      ]
     }
   ]
 }

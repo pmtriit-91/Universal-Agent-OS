@@ -20,7 +20,7 @@
     "content_sha256"
   ],
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"enum": [1, 2]},
     "id": {"type": "string", "pattern": "^handoff-[0-9a-f]{24}$"},
     "project_id": {"type": "string", "minLength": 1, "maxLength": 128},
     "task_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,95}$"},
@@ -50,10 +50,27 @@
         "required": ["path", "sha256"],
         "properties": {
           "path": {"type": "string", "minLength": 1, "maxLength": 512},
-          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "git_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
         }
       }
     },
     "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"schema_version": {"const": 2}}
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "items": {
+              "required": ["path", "sha256", "git_commit"]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

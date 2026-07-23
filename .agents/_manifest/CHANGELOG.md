@@ -2,6 +2,12 @@
 
 ## V9.1.0 — Portable documentation governance
 
+- Hardened Context Memory and new handoff receipts with exact reachable Git-blob
+  evidence binding; uncommitted, missing, unreachable, and hash-mismatched evidence
+  now fails closed with structured diagnostics.
+- Preserved immutable v1 handoff receipts while resolving only exact bytes in
+  reachable history and disclosing unrecoverable historical references; new
+  receipts use schema v2 with an explicit evidence commit.
 - Added a release-owned documentation-map scaffold without making project
   documentation a Core boot, binding, lifecycle, or project-truth dependency.
 - Added task-time planner and reviewer guards for concern classification, canonical

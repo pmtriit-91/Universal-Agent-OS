@@ -38,6 +38,13 @@ def run(command: list[str], cwd: Path) -> None:
         raise RuntimeError(result.stderr or result.stdout)
 
 
+def run_output(command: list[str], cwd: Path) -> str:
+    result = subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=20, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr or result.stdout)
+    return result.stdout.strip()
+
+
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(json_bytes(value))
@@ -102,6 +109,18 @@ def apply_plan(service: ContextMemoryService, result: dict[str, Any]) -> dict[st
     if not result.get("ok"):
         return result
     return service.apply(result["plan"]["plan_id"], True)
+
+
+def rewrite_hot_reference(service: ContextMemoryService, update: Callable[[dict[str, Any]], None]) -> None:
+    hot = service.document(HOT_REL, {})
+    reference = hot["records"][0]["source_refs"][0]
+    update(reference)
+    write_json(service.path(HOT_REL), hot)
+    manifest = service.document(MANIFEST_REL, {})
+    next(item for item in manifest["sources"] if item["tier"] == "hot")["content_sha256"] = sha256_bytes(
+        service.path(HOT_REL).read_bytes()
+    )
+    write_json(service.path(MANIFEST_REL), manifest)
 
 
 def case_initialize_read_only(base: Path) -> bool:
@@ -176,8 +195,80 @@ def case_refresh_rebinds_evidence(base: Path) -> bool:
     (service.project_root / "README.md").write_text("# Fixture project\n\nUpdated evidence.\n", encoding="utf-8")
     if service.doctor().get("state") != "STALE":
         return False
+    blocked = service.plan_refresh()
+    if blocked.get("ok") or not any(
+        item.get("code") == "CONTEXT_EVIDENCE_UNCOMMITTED" for item in blocked.get("errors", [])
+    ):
+        return False
+    run(["git", "add", "README.md"], service.project_root)
+    run(["git", "commit", "-m", "commit updated evidence"], service.project_root)
     refreshed = apply_plan(service, service.plan_refresh())
     return bool(refreshed.get("ok") and service.doctor().get("state") == "FRESH")
+
+
+def case_uncommitted_evidence_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    (service.project_root / "README.md").write_text("# Dirty fixture evidence\n", encoding="utf-8")
+    result = service.plan_upsert(evidence_proposal("dirty-evidence", "hot", "current-state", "git-evidence"))
+    return bool(
+        not result.get("ok")
+        and any(item.get("code") == "CONTEXT_EVIDENCE_UNCOMMITTED" for item in result.get("errors", []))
+    )
+
+
+def case_untracked_evidence_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    (service.project_root / "untracked.md").write_text("not committed\n", encoding="utf-8")
+    proposal = evidence_proposal("untracked-evidence", "hot", "current-state", "git-evidence")
+    proposal["evidence"] = ["untracked.md"]
+    result = service.plan_upsert(proposal)
+    return bool(
+        not result.get("ok")
+        and any(item.get("code") == "CONTEXT_EVIDENCE_NOT_COMMITTED" for item in result.get("errors", []))
+    )
+
+
+def case_missing_evidence_commit_degrades(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    if not apply_plan(
+        service,
+        service.plan_upsert(evidence_proposal("missing-commit", "hot", "current-state", "git-evidence")),
+    ).get("ok"):
+        return False
+    rewrite_hot_reference(service, lambda ref: ref.update({"git_commit": "f" * 40}))
+    health = service.doctor()
+    return health.get("state") == "DEGRADED" and "CONTEXT_EVIDENCE_COMMIT_MISSING" in health.get("reason_codes", [])
+
+
+def case_unreachable_evidence_commit_degrades(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    if not apply_plan(
+        service,
+        service.plan_upsert(evidence_proposal("unreachable-commit", "hot", "current-state", "git-evidence")),
+    ).get("ok"):
+        return False
+    tree = run_output(["git", "rev-parse", "HEAD^{tree}"], service.project_root)
+    orphan = run_output(["git", "commit-tree", tree, "-m", "unreachable evidence commit"], service.project_root)
+    rewrite_hot_reference(service, lambda ref: ref.update({"git_commit": orphan}))
+    health = service.doctor()
+    return health.get("state") == "DEGRADED" and "CONTEXT_EVIDENCE_COMMIT_UNREACHABLE" in health.get("reason_codes", [])
+
+
+def case_git_evidence_hash_mismatch_degrades(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    if not apply_plan(
+        service,
+        service.plan_upsert(evidence_proposal("hash-mismatch", "hot", "current-state", "git-evidence")),
+    ).get("ok"):
+        return False
+    rewrite_hot_reference(service, lambda ref: ref.update({"sha256": "0" * 64}))
+    health = service.doctor()
+    return health.get("state") == "DEGRADED" and "CONTEXT_EVIDENCE_GIT_HASH_MISMATCH" in health.get("reason_codes", [])
 
 
 def case_authority_conflict(base: Path) -> bool:
@@ -372,10 +463,124 @@ def case_handoff_receipt(base: Path) -> bool:
         "evidence": ["README.md"],
     }
     applied = apply_plan(service, service.plan_handoff(proposal))
-    handoffs = service.list_handoffs().get("handoffs", [])
+    handoff_result = service.list_handoffs()
+    handoffs = handoff_result.get("handoffs", [])
     tasks = service.list_tasks().get("tasks", [])
     task = next(item for item in tasks if item["id"] == "live-handoff")
-    return bool(applied.get("ok") and len(handoffs) == 1 and handoffs[0]["content_sha256"] == receipt_hash(handoffs[0]) and task["owner"] == "agent-b")
+    evidence = handoffs[0].get("evidence", []) if handoffs else []
+    return bool(
+        applied.get("ok")
+        and handoff_result.get("ok")
+        and len(handoffs) == 1
+        and handoffs[0].get("schema_version") == 2
+        and handoffs[0]["content_sha256"] == receipt_hash(handoffs[0])
+        and evidence
+        and evidence[0].get("git_commit") == service.head()
+        and handoff_result.get("durability", {}).get("git_durable_receipts") == 1
+        and handoff_result.get("durability", {}).get("unrecoverable_references") == 0
+        and task["owner"] == "agent-b"
+    )
+
+
+def case_legacy_handoff_limitation_disclosed(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    receipt = {
+        "schema_version": 1,
+        "id": "handoff-" + "1" * 24,
+        "project_id": "fixture-project",
+        "task_id": "legacy-task",
+        "from_owner": "legacy-agent",
+        "to_owner": None,
+        "base_commit": service.head(),
+        "created_at": "2026-07-19T09:00:00Z",
+        "verified_outcomes": ["Legacy outcome."],
+        "unresolved_risks": [],
+        "next_action": "Disclose missing historical bytes.",
+        "evidence": [{"path": "README.md", "sha256": "0" * 64}],
+    }
+    receipt["content_sha256"] = receipt_hash(receipt)
+    write_json(service.path("project/context/handoffs") / f"{receipt['id']}.json", receipt)
+    health = service.doctor()
+    warning = next(
+        (item for item in health.get("warnings", []) if item.get("code") == "HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE"),
+        None,
+    )
+    return bool(
+        health.get("state") == "FRESH"
+        and warning
+        and warning.get("cause") == "CONTEXT_EVIDENCE_NOT_REACHABLE"
+        and health.get("handoff_durability", {}).get("unrecoverable_references") == 1
+    )
+
+
+def case_legacy_handoff_reachable_history_recovers(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    baseline = service.head()
+    (service.project_root / "README.md").write_text("# Later committed evidence\n", encoding="utf-8")
+    run(["git", "add", "README.md"], service.project_root)
+    run(["git", "commit", "-m", "add later evidence"], service.project_root)
+    receipt = {
+        "schema_version": 1,
+        "id": "handoff-" + "2" * 24,
+        "project_id": "fixture-project",
+        "task_id": "legacy-recoverable-task",
+        "from_owner": "legacy-agent",
+        "to_owner": None,
+        "base_commit": baseline,
+        "created_at": "2026-07-19T09:00:00Z",
+        "verified_outcomes": ["Later committed evidence remains reachable."],
+        "unresolved_risks": [],
+        "next_action": "Resolve the exact bytes from reachable history.",
+        "evidence": [{
+            "path": "README.md",
+            "sha256": sha256_bytes((service.project_root / "README.md").read_bytes()),
+        }],
+    }
+    receipt["content_sha256"] = receipt_hash(receipt)
+    write_json(service.path("project/context/handoffs") / f"{receipt['id']}.json", receipt)
+    health = service.doctor()
+    durability = health.get("handoff_durability", {})
+    return bool(
+        health.get("state") == "FRESH"
+        and not health.get("warnings")
+        and durability.get("legacy_recoverable_references") == 1
+        and durability.get("unrecoverable_references") == 0
+    )
+
+
+def case_v2_handoff_missing_commit_degrades(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    receipt = {
+        "schema_version": 2,
+        "id": "handoff-" + "3" * 24,
+        "project_id": "fixture-project",
+        "task_id": "v2-missing-commit-task",
+        "from_owner": "agent-a",
+        "to_owner": "agent-b",
+        "base_commit": service.head(),
+        "created_at": "2026-07-19T09:00:00Z",
+        "verified_outcomes": ["Receipt is structurally complete."],
+        "unresolved_risks": [],
+        "next_action": "Reject the nonexistent evidence commit.",
+        "evidence": [{
+            "path": "README.md",
+            "sha256": sha256_bytes((service.project_root / "README.md").read_bytes()),
+            "git_commit": "f" * 40,
+        }],
+    }
+    receipt["content_sha256"] = receipt_hash(receipt)
+    write_json(service.path("project/context/handoffs") / f"{receipt['id']}.json", receipt)
+    health = service.doctor()
+    durability = health.get("handoff_durability", {})
+    return bool(
+        health.get("state") == "DEGRADED"
+        and "HANDOFF_EVIDENCE_NOT_GIT_DURABLE" in health.get("reason_codes", [])
+        and durability.get("git_durable_receipts") == 0
+        and durability.get("unrecoverable_references") == 1
+    )
 
 
 def case_compaction_preserves_originals(base: Path) -> bool:
@@ -436,7 +641,12 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("wrong-repository-memory-blocked", case_repository_contamination),
     ("stale-memory-loses-authority", case_stale_source_loses_authority),
     ("ancestor-refresh-remains-fresh", case_ancestor_refresh_remains_fresh),
-    ("refresh-rebinds-evidence", case_refresh_rebinds_evidence),
+    ("refresh-requires-committed-evidence", case_refresh_rebinds_evidence),
+    ("uncommitted-evidence-rejected", case_uncommitted_evidence_rejected),
+    ("untracked-evidence-rejected", case_untracked_evidence_rejected),
+    ("missing-evidence-commit-degrades", case_missing_evidence_commit_degrades),
+    ("unreachable-evidence-commit-degrades", case_unreachable_evidence_commit_degrades),
+    ("git-evidence-hash-mismatch-degrades", case_git_evidence_hash_mismatch_degrades),
     ("same-rank-authority-conflict", case_authority_conflict),
     ("notebooklm-is-cold-research-only", case_notebooklm_cold_only),
     ("raw-conversation-rejected", case_raw_conversation_rejected),
@@ -451,6 +661,9 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("concurrent-task-plan-invalidated", case_concurrent_task_plan_invalidated),
     ("stale-task-base-blocks-handoff", case_stale_task_blocks_handoff),
     ("handoff-is-hash-verifiable", case_handoff_receipt),
+    ("legacy-handoff-limitation-disclosed", case_legacy_handoff_limitation_disclosed),
+    ("legacy-handoff-reachable-history-recovers", case_legacy_handoff_reachable_history_recovers),
+    ("v2-handoff-missing-commit-degrades", case_v2_handoff_missing_commit_degrades),
     ("compaction-preserves-originals", case_compaction_preserves_originals),
     ("active-decision-not-compacted", case_active_decision_not_compacted),
     ("projection-budget-and-cold-exclusion", case_projection_budget_and_no_cold),

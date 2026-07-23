@@ -58,11 +58,11 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["path", "sha256"],
+        "required": ["path", "sha256", "git_commit"],
         "properties": {
           "path": {"type": "string", "minLength": 1, "maxLength": 512},
           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-          "git_commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"}
+          "git_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
         }
       }
     },
