@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0e4f3ca7c6056594d84c7605",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f04-cross-platform-integrity",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "722577ada510d9ad4a26621907d5bd4294c95005",
+  "created_at": "2026-07-23T15:37:57Z",
+  "verified_outcomes": [
+    "Genesis tracked-clean evidence uses Git-canonical bytes and the fresh-clone fixture verifies a real core.autocrlf=true CRLF worktree.",
+    "The legacy Context Memory regression fixture binds an exact reachable Git blob without weakening runtime evidence validation.",
+    "Telemetry key protection is fail-closed with verified mode 0600 on POSIX and current-user DPAPI on Windows.",
+    "Working head f8294b9 passed Core 215/215 and aggregate 41/41 locally.",
+    "GitHub Actions run 30016001782 passed ubuntu-latest, macos-latest, and windows-latest; CR-F04 verdict is PASS_AFTER_REMEDIATION."
+  ],
+  "unresolved_risks": [
+    "The cumulative AOS-15 gate remains REMEDIATION_REQUIRED because CR-F05 through CR-F08 are unresolved.",
+    "AOS-14 remains the latest verified release; the current manifest is only a working-baseline and no release is claimed.",
+    "Twenty-three legacy handoff evidence references remain unrecoverable and are disclosed rather than rewritten."
+  ],
+  "next_action": "Repair CR-F05 structured fail-closed handling for malformed nested Context Memory manifests; keep AOS15-W3 blocked until CR-F05 through CR-F08 all pass and the cumulative gate is rerun.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "575a7a5b8558f8f736616703deb9c9cef27908a0f4c6aaf9152dc06bde56f587",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "665bf5d451036de07a62260280f3b039d04a591b6920e9dd78c315841c7df037",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "29f44062baa31873e95821e8f8ab6fddf652bd4ab36501b43e29e5536a26a3d6",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "fb1f611329424aef7e214f3f33d66f5e0ee49793ca34a8025df1836e9c1fbb45",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f04-cross-platform-verification.json",
+      "sha256": "a21630b5f2f595e7ac169225fe183373c3998cde5d12de31573dc2a0d89c100c",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+      "sha256": "d214bf2f00df9ad4b9f12f0286c523c8da045f7202593163dcbdbd9b42b5264a",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1efaed18ea44d864346ab556eb707746376aa38f73af83ed4de2638f86fb292a",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "bdb2879a257cf47534d46c773505353cf0d426b15fc59ba2d1e7466c8fa8e5ba",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "af8001fd50c078f4b11ea4362f1098b0cee38fa174aed678b23e6f6c26b3a68d",
+      "git_commit": "722577ada510d9ad4a26621907d5bd4294c95005"
+    }
+  ],
+  "content_sha256": "37ed02a0087d29e3460d39454cce633c78a85b4c92085d47f3319b6f15b3300d"
+}
