@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos15-cr-f04-cross-platform-integrity-working",
-  "created_at": "2026-07-23T12:33:52Z",
+  "created_at": "2026-07-23T12:41:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f83e1035014910eb13ba6050f8e077e5de03180a"
+    "created_from_repository_head": "fa9c73ef5ff87c4d03c31daf3dbd822a7b305938"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "bbecc2416733c38388dde4e3df6cb52718df0c6a8d4a74b98f51a555e8f73d83"
+      "sha256": "90b6a5b9b0177b89cc6e3fb8d25144463c3758a222feb790c7277e8cb084c98c"
     },
     {
       "path": "_manifest/README.md",
@@ -215,7 +215,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "d469cb739e38bbc7288e937ed7c7729a7e67f019a0eb807564f4b8ca64f8655b"
+      "sha256": "85e55784589779245ca6f0cfac1cfc42b33f8b7380d2884b42f687178497d21b"
     },
     {
       "path": "_tools/test-agent-os-migrations.py",
@@ -251,6 +251,11 @@
       "path": "_tools/test-documentation-governance.py",
       "type": "file",
       "sha256": "0ff57ac0179a89466297729c8b4e0c0a73cea07e41cf4baea713ceb6c12835b5"
+    },
+    {
+      "path": "_tools/test-eval-runner-diagnostics.py",
+      "type": "file",
+      "sha256": "f06056b987bccce88eb477b709ec2c6609326bcaf77671ca537af8469074a1a7"
     },
     {
       "path": "_tools/test-notebooklm-behavioral-contract.py",
@@ -610,7 +615,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "8acf196c001af02009fa6927ab2cbe40387ccbd6041fcac0baa653e8d329fb01"
+      "sha256": "052f6ffdcb00901f479f5c6acd6b690c19b563d68cf9a0aaf5b1acbdd8eaba52"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

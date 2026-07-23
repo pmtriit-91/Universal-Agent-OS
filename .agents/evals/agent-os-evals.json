@@ -245,6 +245,12 @@
       "expected_ok": true
     },
     {
+      "id": "aggregate-failure-diagnostics",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-eval-runner-diagnostics.py"],
+      "expected_ok": true
+    },
+    {
       "id": "mcp-read-only-lifecycle-tools",
       "type": "mcp",
       "expect_tools": [

@@ -25,6 +25,9 @@
 - Made release-provenance fixture inputs byte-deterministic instead of relying on
   platform text-mode newline translation, so the fixture tests exact Git bytes on
   Windows without manufacturing CRLF drift after declaring `eol=lf`.
+- Added bounded, privacy-filtered aggregate failure diagnostics that retain failed
+  child case IDs and structured reason codes while excluding successful child
+  records and redacting common sensitive assignments.
 - Hardened Context Memory and new handoff receipts with exact reachable Git-blob
   evidence binding; uncommitted, missing, unreachable, and hash-mismatched evidence
   now fails closed with structured diagnostics.

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 DEFAULT_EVALS = ROOT / "evals" / "agent-os-evals.json"
 AGENTIGNORE = ROOT / ".agentignore"
+DIAGNOSTIC_TEXT_LIMIT = 2000
+DIAGNOSTIC_FAILURE_LIMIT = 20
+SENSITIVE_ASSIGNMENT = re.compile(
+    r"(?i)\b(api[_-]?key|authorization|password|secret|token)"
+    r"(\s*[:=]\s*)([^\s,;]+)"
+)
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -57,6 +64,63 @@ def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
         "timed_out": False,
         "timeout_seconds": timeout,
     }
+
+
+def diagnostic_text(value: Any) -> str:
+    text = str(value)[-DIAGNOSTIC_TEXT_LIMIT:]
+    return SENSITIVE_ASSIGNMENT.sub(
+        lambda match: f"{match.group(1)}{match.group(2)}[REDACTED]",
+        text,
+    )
+
+
+def failure_diagnostics(command_result: dict[str, Any]) -> dict[str, Any]:
+    """Return bounded, privacy-filtered child diagnostics only for failed cases."""
+    diagnostics: dict[str, Any] = {}
+    parsed = command_result.get("parsed")
+    if isinstance(parsed, dict) and parsed:
+        summary = {
+            key: parsed[key]
+            for key in ("ok", "passed", "total")
+            if isinstance(parsed.get(key), (bool, int))
+        }
+        reason_codes = parsed.get("reason_codes")
+        if isinstance(reason_codes, list):
+            summary["reason_codes"] = [
+                diagnostic_text(item) for item in reason_codes[:DIAGNOSTIC_FAILURE_LIMIT]
+            ]
+        failures = parsed.get("results")
+        if isinstance(failures, list):
+            summary["failed_results"] = []
+            for item in failures:
+                if not isinstance(item, dict) or item.get("passed") is True:
+                    continue
+                failure = {
+                    "id": diagnostic_text(item.get("id", "unknown")),
+                    "passed": item.get("passed"),
+                }
+                if "error" in item:
+                    failure["error"] = diagnostic_text(item["error"])
+                item_reasons = item.get("reason_codes")
+                if isinstance(item_reasons, list):
+                    failure["reason_codes"] = [
+                        diagnostic_text(value)
+                        for value in item_reasons[:DIAGNOSTIC_FAILURE_LIMIT]
+                    ]
+                summary["failed_results"].append(failure)
+                if len(summary["failed_results"]) >= DIAGNOSTIC_FAILURE_LIMIT:
+                    break
+        if "error" in parsed:
+            summary["error"] = diagnostic_text(parsed["error"])
+        diagnostics["child_result"] = summary
+    else:
+        stdout = command_result.get("stdout")
+        if isinstance(stdout, str) and stdout.strip():
+            diagnostics["stdout_tail"] = diagnostic_text(stdout)
+    stderr = command_result.get("stderr")
+    if isinstance(stderr, str) and stderr.strip():
+        diagnostics["stderr_tail"] = diagnostic_text(stderr)
+    return diagnostics
 
 
 def resolve(prompt: str) -> dict[str, Any]:
@@ -177,6 +241,8 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
                 "timeout_seconds": timeout_seconds,
             }
         )
+        if result["passed"] is False:
+            result["diagnostics"] = failure_diagnostics(command_result)
         return result
     if case_type == "mcp":
         actual = set(mcp_tools())
