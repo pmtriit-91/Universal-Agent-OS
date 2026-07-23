@@ -5,16 +5,21 @@ Use the smallest safe boot sequence.
 1. Invoke the read-only lifecycle doctor.
 2. Read `runtime-kernel.md`.
 3. Apply `UNBOUND`, `BOUND`, or `DEGRADED` permissions before project context.
-4. If `BOUND` and a project context manifest exists, run the read-only Context
-   Memory doctor. Load hot context only when it is `FRESH`.
-5. Resolve one internal workflow if a workflow is needed.
-6. Resolve one primary capability if specialized guidance is needed.
-7. Inspect current source and direct dependencies.
-8. Execute only work authorized by the user.
-9. Validate in proportion to risk and report evidence.
+4. If `BOUND`, inspect Project Genesis source and projection health. Load
+   constitutional claims only from a `confirmed` source with a matching bounded
+   projection; otherwise expose state and reason codes without claim values.
+5. If a project context manifest exists, run the read-only Context Memory doctor.
+   Load hot context only when it is `FRESH`; its lifecycle is independent of Genesis.
+6. Resolve one internal workflow if a workflow is needed.
+7. Resolve one primary capability if specialized guidance is needed.
+8. Inspect current source and direct dependencies.
+9. Execute only work authorized by the user.
+10. Validate in proportion to risk and report evidence.
 
 Do not scan all workflows or vendor skills. Do not load Project Memory before a
-valid `BOUND` state and a `FRESH` Context Memory diagnosis. Read-only forensic
+valid `BOUND` state and a `FRESH` Context Memory diagnosis. Never use a missing,
+draft, stale, conflicting, contaminated, or projection-mismatched Genesis as
+constitutional truth. Read-only forensic
 inspection is allowed when explicitly authorized, but stale, conflicting, or
 contaminated project context remains untrusted.
 

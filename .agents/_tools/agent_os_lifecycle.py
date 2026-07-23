@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_paths import portable_relative, safe_join
+from agent_os_genesis import doctor as genesis_doctor
+from agent_os_genesis_transactions import GenesisService
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -1339,6 +1341,8 @@ def doctor() -> dict[str, Any]:
     core = verify_core()
     adapter = verify_adapter()
     bridge = verify_bridge()
+    genesis_source = genesis_doctor()
+    genesis_projection = GenesisService().projection_status()
     reasons = [*core.get("reason_codes", []), *adapter.get("reason_codes", [])]
     if not bridge.get("ok"):
         reasons.append(str(bridge.get("reason_code")))
@@ -1356,6 +1360,14 @@ def doctor() -> dict[str, Any]:
         "core": core,
         "adapter": adapter,
         "client_bridge": bridge,
+        "genesis": {
+            "source": genesis_source,
+            "projection": genesis_projection,
+            "constitutional_authority_available": (
+                genesis_source.get("state") == "confirmed"
+                and genesis_projection.get("ok") is True
+            ),
+        },
         "allowed": ["read-only audit", "doctor", "verify-core", "verify-adapter"]
         if state != "BOUND"
         else ["normal capabilities remain subject to user intent and safety policy"],

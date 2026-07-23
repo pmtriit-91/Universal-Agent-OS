@@ -108,6 +108,37 @@ gate kỹ thuật pass, `publication_ready` vẫn là `false` cho đến khi ng�
 tra visibility/security trên host và phê duyệt public riêng. Hiện giấy phép dự án là
 quyết định pháp lý chưa được Agent OS tự chọn.
 
+## Project Genesis
+
+Core phát hành schema, doctor, transaction engine và placeholder
+`project-template/genesis.json`; mỗi dự án sở hữu `project/genesis.json`,
+`project/genesis-confirmations/**` và `project/genesis-projection.json`. Placeholder
+luôn mang identity `unbound-consumer` và không được copy nguyên byte thành dữ liệu dự
+án.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py genesis doctor
+python3 .agents/_tools/agent_os_cli.py genesis plan-migration
+python3 .agents/_tools/agent_os_cli.py genesis apply-migration --plan PLAN_ID --confirm
+python3 .agents/_tools/agent_os_cli.py genesis plan-confirmation --input /duong-dan/candidate.json
+python3 .agents/_tools/agent_os_cli.py genesis apply-confirmation --plan PLAN_ID --confirm
+python3 .agents/_tools/agent_os_cli.py genesis projection
+python3 .agents/_tools/agent_os_cli.py genesis recover --confirm
+```
+
+`apply-migration --confirm` chỉ cho phép thực hiện plan kỹ thuật và luôn tạo draft;
+nó không xác nhận mission, primary user hay product truth. `apply-confirmation` là
+thao tác riêng: plan phải hiển thị exact claim delta, khóa Git HEAD, Project Binding,
+fingerprint, revision, source/evidence hash và chỉ khi người sở hữu xác nhận nghĩa của
+nội dung thì mới tạo durable receipt. Agent không được suy ra sự xác nhận này từ câu
+lệnh “tiếp tục”, từ README, NotebookLM, Context Memory hoặc quyền migration.
+
+Boot chỉ nạp claim khi source là `confirmed` và projection tối đa 64 KiB khớp revision
+cùng source hash. Các state `missing`, `draft`, `stale`, `conflicting` và
+`contaminated` chỉ trả state/reason, không tiết lộ claim như sự thật. Transaction dùng
+backup, write-ahead receipt, atomic replace, post-doctor verification, rollback và
+explicit recovery; không tự commit hoặc push.
+
 ## Context Memory phổ quát
 
 Agent OS chỉ đóng gói engine, policy, schema và template. Dữ liệu thật luôn nằm trong

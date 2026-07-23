@@ -252,7 +252,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
 TOOLS = [
     {
         "name": "agent_os/doctor",
-        "description": "Derive Agent OS state and report Core, Adapter, bridge, vendor, and skill evidence.",
+        "description": "Derive Agent OS state and report Core, Adapter, bridge, Genesis source/projection, vendor, and skill evidence.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {

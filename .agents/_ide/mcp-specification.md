@@ -15,7 +15,7 @@ and routing tools.
 
 ## Tools
 
-- `agent_os/doctor`
+- `agent_os/doctor` (includes Project Genesis source/projection health)
 - `agent_os/verify_core`
 - `agent_os/verify_adapter`
 - `agent_os/verify_vendors`

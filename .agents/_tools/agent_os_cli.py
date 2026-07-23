@@ -15,6 +15,7 @@ from agent_os_capability_lifecycle import CapabilityLifecycleService
 from agent_os_context_memory import ContextMemoryService
 from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_genesis import doctor as genesis_doctor
+from agent_os_genesis_transactions import GenesisService
 from agent_os_lifecycle import doctor
 from agent_os_publication import audit as publication_audit
 from agent_os_transactions import TransactionService
@@ -144,6 +145,22 @@ def main() -> None:
 
     genesis = top.add_parser("genesis").add_subparsers(dest="action", required=True)
     genesis.add_parser("doctor")
+    genesis.add_parser("plan-migration")
+    genesis_apply_migration = genesis.add_parser("apply-migration")
+    genesis_apply_migration.add_argument("--plan", required=True)
+    genesis_apply_migration.add_argument("--confirm", action="store_true")
+    genesis_plan_confirmation = genesis.add_parser("plan-confirmation")
+    genesis_plan_confirmation.add_argument("--input", required=True)
+    genesis_apply_confirmation = genesis.add_parser("apply-confirmation")
+    genesis_apply_confirmation.add_argument("--plan", required=True)
+    genesis_apply_confirmation.add_argument("--confirm", action="store_true")
+    genesis.add_parser("projection")
+    genesis.add_parser("plan-projection")
+    genesis_apply_projection = genesis.add_parser("apply-projection")
+    genesis_apply_projection.add_argument("--plan", required=True)
+    genesis_apply_projection.add_argument("--confirm", action="store_true")
+    genesis_recover = genesis.add_parser("recover")
+    genesis_recover.add_argument("--confirm", action="store_true")
 
     memory = top.add_parser("memory").add_subparsers(dest="action", required=True)
     memory.add_parser("doctor")
@@ -258,8 +275,36 @@ def main() -> None:
         result = lifecycle_snapshot()
     elif args.area == "lifecycle" and args.action == "recover":
         result = CapabilityLifecycleService().recover(args.confirm)
-    elif args.area == "genesis" and args.action == "doctor":
-        result = genesis_doctor()
+    elif args.area == "genesis":
+        service = GenesisService()
+        if args.action == "doctor":
+            result = genesis_doctor()
+            result["projection"] = service.projection_status()
+            result["constitutional_authority_available"] = (
+                result.get("state") == "confirmed"
+                and result["projection"].get("ok") is True
+            )
+        elif args.action == "plan-migration":
+            result = service.plan_migration()
+        elif args.action == "apply-migration":
+            result = service.apply_migration(args.plan, args.confirm)
+        elif args.action == "plan-confirmation":
+            document, input_error = read_json_input(args.input)
+            result = (
+                {"ok": False, "error": {"code": "GENESIS_INPUT_INVALID", "message": input_error}}
+                if input_error
+                else service.plan_confirmation(document)
+            )
+        elif args.action == "apply-confirmation":
+            result = service.apply_confirmation(args.plan, args.confirm)
+        elif args.action == "projection":
+            result = service.projection_status()
+        elif args.action == "plan-projection":
+            result = service.plan_projection()
+        elif args.action == "apply-projection":
+            result = service.apply_projection(args.plan, args.confirm)
+        else:
+            result = service.recover(args.confirm)
     elif args.area == "memory":
         service = ContextMemoryService()
         if args.action == "doctor":

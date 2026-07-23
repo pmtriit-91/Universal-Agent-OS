@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "phase": "AOS-14",
+  "workstream": "AOS14-W6",
+  "observed_at": "2026-07-23T03:57:20Z",
+  "base_commit": "e31b733e7dd2690a66885185f52edc90bb909b05",
+  "canonical_manifest_changed": false,
+  "canonical_actual_genesis_created": false,
+  "focused": {
+    "project_genesis_lifecycle": {
+      "passed": 9,
+      "total": 9
+    },
+    "project_genesis_transactions_projection_recovery": {
+      "passed": 7,
+      "total": 7,
+      "clean_clone_recovery": true,
+      "interrupted_transaction_recovery": true,
+      "reviewed_plan_id_integrity": true
+    },
+    "project_genesis_adversarial": {
+      "passed": 52,
+      "total": 52,
+      "non_executable": 0
+    }
+  },
+  "predicted_release": {
+    "release_id": "aos14-predicted-v9.1.0",
+    "provenance_status": "working-baseline",
+    "entries": 209,
+    "unclassified_paths": 0,
+    "manifest_sha256": "d6758c1fc44216db4bfcfab28887718eb93834b56828672abe908ac5549bb02d",
+    "aggregate_sha256": "2720be03d70a4a0113d24c71b7af92eb6ceca64c0b897439ad72678d8b96274c",
+    "aggregate_passed": 33,
+    "aggregate_total": 33,
+    "gates": {
+      "genesis_transactions_projection_recovery": true,
+      "genesis_adversarial_package_boundary": true,
+      "release_package_purity": true,
+      "update_transaction_recovery": true,
+      "v8_v9_migration_transactions": true,
+      "cross_project_release_recovery": true
+    }
+  },
+  "authority_limits": {
+    "predicted_release_is_not_release_receipt": true,
+    "owner_confirmation_not_inferred_from_roadmap_permission": true,
+    "hosted_ci_claimed": false
+  }
+}

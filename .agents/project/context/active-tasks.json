@@ -460,6 +460,35 @@
         ".agents/_tools/agent_os_genesis.py",
         ".agents/_tools/test-project-genesis-adversarial.py"
       ]
+    },
+    {
+      "id": "aos14-w6-genesis-runtime-release",
+      "title": "Implement, verify, and prepare release of Project Genesis runtime",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/project-template/genesis.json",
+        ".agents/core/contracts/project-genesis*.json",
+        ".agents/_tools/agent_os_genesis*.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/test-project-genesis*.py",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-14/**",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "e31b733e7dd2690a66885185f52edc90bb909b05",
+      "status": "active",
+      "claimed_at": "2026-07-23T03:33:31Z",
+      "updated_at": "2026-07-23T03:33:31Z",
+      "evidence": [
+        "docs/evolution/aos-14/phase-charter.md",
+        "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",
+        "docs/evolution/aos-14/analysis/w1-w5-integrity-audit.md"
+      ]
     }
   ]
 }

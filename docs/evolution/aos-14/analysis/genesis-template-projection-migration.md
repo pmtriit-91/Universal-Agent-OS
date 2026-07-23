@@ -1,6 +1,6 @@
 # AOS14-W4 — Genesis template, boot projection và migration contract
 
-Trạng thái: **RE-AUDITED AND REPAIRED IN AOS14-R1 — chưa implement runtime/template**
+Trạng thái: **RE-AUDITED IN AOS14-R1 — IMPLEMENTED AND FOCUSED-VERIFIED IN W6**
 
 ## Kết luận
 
@@ -191,9 +191,9 @@ Các code này không thay thế W3 lifecycle reason code và không cấp autho
 | Black swan | Wrong-project placeholder hoặc consumer data vào package | Blocker | Unbound contamination fail-closed + W5 package-purity fixtures |
 | Black swan | Context Memory stale nhưng Genesis confirmed | Material risk | Hai doctor độc lập; constitution readable, operations fail closed |
 
-Kết quả challenge sau AOS14-R1: **ACCEPTED_WITH_GATES**. Trust-root blocker đã được
-khóa ở contract/validator nhưng write transaction vẫn chưa implement; các mitigation
-trên là acceptance criteria bắt buộc cho W5/W6.
+Kết quả challenge sau AOS14-R1: **ACCEPTED_WITH_GATES**. Trust-root blocker được khóa
+ở contract/validator; W6 đã hiện thực write transaction và các mitigation vận hành.
+Full release checkpoint vẫn là gate cuối.
 
 ## Implementation boundary chuyển W5
 
@@ -203,6 +203,26 @@ confirmation/evidence forgery, required-value semantics, schema/runtime parity,
 symlink/portable path, required extension, release selection và ba domain Node,
 Python, documentation. W6 mới tích hợp runtime, template, CLI transaction, projection
 generation, release manifest và fresh-session recovery sau khi fixture pass.
+
+## Realization W6
+
+- Placeholder release-owned đúng schema nằm tại
+  `.agents/project-template/genesis.json`; initializer chỉ dùng shape và materialize
+  identity từ verified Binding/fingerprint.
+- `agent_os_genesis_transactions.py` tách migration, owner semantic confirmation và
+  projection plan/apply. Mỗi plan khóa HEAD, Binding/fingerprint, source revision/hash,
+  evidence, expiry và exact diff.
+- Mỗi apply ghi backup-index và receipt `applying` trước atomic replace, chạy source
+  doctor sau write, rollback khi state sai và hỗ trợ explicit interrupted recovery.
+- Migration receipt ghi semantic confirmation là false. Confirmation tạo durable
+  application-owned receipt bind project/document/revision/claim/value/authority/
+  evidence/supersession; runtime receipt không thay thế receipt hiến định.
+- Lifecycle doctor trả source và projection health độc lập với Context Memory.
+  Non-confirmed projection chỉ chứa state/reason; confirmed projection phải khớp
+  revision/source hash và nằm trong 64 KiB.
+- Focused W6 pass 7/7 và adversarial corpus pass 52/52 executable, gồm sáu contract
+  migration/projection trước đây chỉ là specification. Fixture clean clone phục hồi
+  confirmed Genesis không cần chat; canonical workspace vẫn không có actual Genesis.
 
 Corrective evidence:
 [`w1-w5-integrity-audit.md`](w1-w5-integrity-audit.md).

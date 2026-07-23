@@ -116,7 +116,13 @@ def validate_paths() -> dict[str, Any]:
         "core/contracts/ownership-policy.json",
         "core/contracts/project-binding.schema.json",
         "core/contracts/adapter-fingerprint.schema.json",
+        "core/contracts/project-genesis.schema.json",
+        "core/contracts/project-genesis-confirmation-receipt.schema.json",
+        "core/contracts/project-genesis-projection.schema.json",
         "_tools/agent_os_lifecycle.py",
+        "_tools/agent_os_genesis.py",
+        "_tools/agent_os_genesis_transactions.py",
+        "project-template/genesis.json",
         "vendor/vendor-lock.json",
     ]
     for relative in required_files:

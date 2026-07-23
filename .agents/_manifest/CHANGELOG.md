@@ -1,5 +1,23 @@
 # Universal Agent OS changelog
 
+## V9.1.0 AOS-14 — Project Genesis and Constitution (unreleased)
+
+- Added application-owned Project Genesis lifecycle states, strict schema and
+  evidence-bound durable owner confirmation receipts.
+- Added an empty release-owned `unbound-consumer` template; the initializer derives
+  project identity from a verified Binding and fingerprint instead of copying
+  placeholder bytes.
+- Added separate two-phase migration, semantic confirmation, and projection
+  transactions with exact deltas, HEAD/binding/source guards, write-ahead backups,
+  atomic writes, rollback, and explicit crash recovery.
+- Added a 64 KiB source-hash/revision-bound boot projection that discloses claim
+  values only for confirmed Genesis.
+- Added executable lifecycle, authority-forgery, migration, projection,
+  cross-domain, package-purity, interruption-recovery, and clean-clone fixtures.
+- Kept actual Genesis, confirmation ledgers, and projections outside the universal
+  release payload. Permission to continue work or apply a migration is not owner
+  confirmation of constitutional product claims.
+
 ## V9.1.0 AOS-13.2 — NotebookLM behavioral and host-skill hardening
 
 - Added explicit repository-local precedence over overlapping host-global skills

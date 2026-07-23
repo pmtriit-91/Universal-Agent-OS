@@ -45,11 +45,11 @@
     {"id": "confirmed-node-monorepo", "kind": "lifecycle", "executable": true, "expected_state": "confirmed", "expected_reason": null},
     {"id": "confirmed-python-service", "kind": "lifecycle", "executable": true, "expected_state": "confirmed", "expected_reason": null},
     {"id": "confirmed-documentation-site", "kind": "lifecycle", "executable": true, "expected_state": "confirmed", "expected_reason": null},
-    {"id": "migration-apply-is-not-confirmation", "kind": "migration-contract", "executable": false, "expected_reason": "GENESIS_CONFIRMATION_INCOMPLETE", "acceptance": "Applying an inferred migration draft never creates user-confirmed authority."},
-    {"id": "migration-plan-stale", "kind": "migration-contract", "executable": false, "expected_reason": "GENESIS_MIGRATION_PLAN_STALE", "acceptance": "Apply rejects HEAD, binding, revision, source-hash, or evidence drift."},
-    {"id": "migration-partial-write", "kind": "migration-contract", "executable": false, "expected_reason": "GENESIS_MIGRATION_BLOCKED", "acceptance": "A failed post-apply doctor restores the before image atomically."},
-    {"id": "projection-source-drift", "kind": "projection-contract", "executable": false, "expected_reason": "GENESIS_PROJECTION_STALE", "acceptance": "Projection revision and source hash must match confirmed canonical Genesis."},
-    {"id": "projection-nonconfirmed-disclosure", "kind": "projection-contract", "executable": false, "expected_reason": "GENESIS_CONFIRMATION_INCOMPLETE", "acceptance": "Non-confirmed source projects state and reasons only, never claim values as truth."},
-    {"id": "initializer-materializes-binding", "kind": "migration-contract", "executable": false, "expected_reason": "GENESIS_MIGRATION_REQUIRED", "acceptance": "Initializer derives project identity from verified binding and never copies unbound placeholder bytes."}
+    {"id": "migration-apply-is-not-confirmation", "kind": "migration-contract", "executable": true, "expected_reason": "GENESIS_CONFIRMATION_INCOMPLETE", "acceptance": "Applying an inferred migration draft never creates user-confirmed authority."},
+    {"id": "migration-plan-stale", "kind": "migration-contract", "executable": true, "expected_reason": "GENESIS_MIGRATION_PLAN_STALE", "acceptance": "Apply rejects HEAD, binding, revision, source-hash, or evidence drift."},
+    {"id": "migration-partial-write", "kind": "migration-contract", "executable": true, "expected_reason": "GENESIS_MIGRATION_BLOCKED", "acceptance": "A failed post-apply doctor restores the before image atomically."},
+    {"id": "projection-source-drift", "kind": "projection-contract", "executable": true, "expected_reason": "GENESIS_PROJECTION_STALE", "acceptance": "Projection revision and source hash must match confirmed canonical Genesis."},
+    {"id": "projection-nonconfirmed-disclosure", "kind": "projection-contract", "executable": true, "expected_reason": "GENESIS_CONFIRMATION_INCOMPLETE", "acceptance": "Non-confirmed source projects state and reasons only, never claim values as truth."},
+    {"id": "initializer-materializes-binding", "kind": "migration-contract", "executable": true, "expected_reason": "GENESIS_MIGRATION_REQUIRED", "acceptance": "Initializer derives project identity from verified binding and never copies unbound placeholder bytes."}
   ]
 }

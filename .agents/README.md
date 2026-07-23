@@ -174,6 +174,31 @@ An integration apply generates a `working-baseline` manifest so Core remains
 internally consistent. It does not claim a verified release: the separate content
 commit and generated manifest commit are still required.
 
+## Project Genesis
+
+Core ships the Genesis schemas, lifecycle doctor, transaction engine, and an empty
+`unbound-consumer` template. Each application owns its actual
+`project/genesis.json`, durable confirmation ledger, and bounded boot projection;
+those paths never enter a release manifest.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py genesis doctor
+python3 .agents/_tools/agent_os_cli.py genesis plan-migration
+python3 .agents/_tools/agent_os_cli.py genesis apply-migration --plan PLAN_ID --confirm
+python3 .agents/_tools/agent_os_cli.py genesis plan-confirmation --input /path/to/candidate.json
+python3 .agents/_tools/agent_os_cli.py genesis apply-confirmation --plan PLAN_ID --confirm
+python3 .agents/_tools/agent_os_cli.py genesis projection
+python3 .agents/_tools/agent_os_cli.py genesis recover --confirm
+```
+
+Migration approval only materializes or upgrades a draft. Owner semantic
+confirmation is a separate exact-delta transaction bound to Git HEAD, verified
+Project Binding and fingerprint, revision, source/evidence hashes, and a durable
+claim-basis receipt. Missing, draft, stale, conflicting, contaminated, or
+projection-mismatched Genesis data is never loaded as constitutional truth.
+Transactions keep runtime backups and write-ahead receipts, verify with the source
+doctor after atomic writes, roll back failures, and never commit or push.
+
 ## Universal Context Memory
 
 Core ships the Context Memory engine, hard policy, schemas, and initialization

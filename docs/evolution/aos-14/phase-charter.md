@@ -1,6 +1,7 @@
 # AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Implementation đang hoạt động; W1–W5 đã re-audit/remediate, chưa release**
+Trạng thái: **W6 implementation và focused verification đã hoàn tất; full release
+gate/checkpoint còn lại**
 
 ## Mục đích
 
@@ -46,14 +47,15 @@ không tự thay đổi mission.
 | AOS14-W4 | Thiết kế project template, boot projection và migration | Re-audited/Verified |
 | AOS14-W5 | Tạo adversarial fixture cho sáu trạng thái và package purity | Remediated/Verified |
 | AOS14-R1 | Re-audit integrity W1–W5 và sửa authority/validation gap | Verified |
-| AOS14-W6 | Implement, verify, release và fresh-session recovery | Planned |
+| AOS14-W6 | Implement, verify, release và fresh-session recovery | Active / pre-release gates pass |
 
 W1 xác minh nền tái sử dụng và ranh giới phase. AOS14-R1 audit lại W1–W5 và phát hiện
 trust model inline confirmation, value-only basis, empty truth, bare project decision,
 schema/runtime parity và non-executable assurance gap. W2–W5 đã được sửa theo durable
 application-owned confirmation receipt, evidence-bound claim basis, semantic/budget
-gate và adversarial coverage. Actual Genesis vẫn chưa được tạo; template, projection,
-migration/confirmation write transaction và release còn thuộc W6.
+gate và adversarial coverage. W6 đã implement template, projection,
+migration/confirmation transaction và recovery. Actual Genesis của canonical
+workspace vẫn không được tạo hoặc xác nhận; full release checkpoint còn lại.
 
 ## Contract tối thiểu phải thiết kế
 
@@ -104,7 +106,7 @@ Kết quả W1: **ACCEPTED_WITH_GATES**.
 - Material risk: supersession graph vòng hoặc dangling; W3/W5 phải validation và có
   fixture riêng.
 
-## Kết quả W3/R1 và hành động tiếp theo
+## Kết quả W3/R1/W6 và hành động tiếp theo
 
 W3/R1 khóa strict JSON/schema vào `draft` với `GENESIS_DOCUMENT_INVALID`; state
 `conflicting` chỉ dành cho supersession graph lỗi hoặc active singleton claim không
@@ -135,10 +137,31 @@ template path vẫn release-owned.
 Audit authority:
 [`analysis/w1-w5-integrity-audit.md`](analysis/w1-w5-integrity-audit.md).
 
-Predicted-release snapshot với 205 release entry pass full aggregate 32/32; canonical
+Predicted-release snapshot R1 với 205 release entry pass full aggregate 32/32; canonical
 workspace vẫn 24/32 vì 8 gate phụ thuộc manifest AOS-13.2 chưa rebuild. Đây là
 pre-release regression evidence, không phải release receipt.
 
-Bước kế tiếp là AOS14-W6: implement template, projection, initializer/migration
-transaction và các reason code còn thiếu; chuyển sáu contract fixture thành executable,
-chạy full verification, release checkpoint hai commit và fresh-session recovery.
+W6 thêm placeholder `project-template/genesis.json`, projection schema, transaction
+engine và CLI tách `plan/apply-migration`, `plan/apply-confirmation`,
+`plan/apply-projection` cùng explicit recovery. Plan khóa Git HEAD, verified Binding
+và fingerprint, source revision/hash, evidence và exact diff. Runtime ghi backup cùng
+write-ahead receipt trước atomic replace, post-apply chạy source doctor và rollback
+nếu state sai. Migration receipt luôn ghi `semantic_confirmation_performed=false`;
+owner confirmation dùng durable application-owned receipt bind toàn bộ claim basis.
+
+Focused W6 fixture pass 7/7: initializer không copy placeholder, migration giữ draft,
+confirmation là transaction riêng, confirmed projection khớp source, clean clone
+phục hồi không cần chat, interrupted transaction được recovery byte-for-byte và plan
+bị sửa sau review không thể giữ nguyên plan ID.
+Adversarial corpus hiện pass 52/52 executable; sáu migration/projection contract trước
+đây không còn là specification-only. Boot contract và lifecycle doctor đã tích hợp
+source/projection health nhưng không hạ lifecycle chỉ vì canonical workspace chưa có
+actual Genesis.
+
+Predicted manifest từ exact content state hiện có 209 release-owned entry, không có
+unclassified path và pass aggregate 33/33 gồm package/update/migration/cross-project.
+Receipt pre-release machine-readable nằm tại
+`evidence/w6-verification.json`; nó không phải release receipt. Bước còn lại là
+checkpoint content, dựng canonical verified manifest ở commit riêng, chạy lại full
+gate và durable handoff. Không tạo actual Genesis của canonical workspace trong quá
+trình này.

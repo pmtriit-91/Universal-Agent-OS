@@ -26,6 +26,13 @@ sacrificing evidence, human control, project isolation, or safe transactions.
     application-owned. Core owns only their engine, policy, schemas, and templates.
 12. Raw conversations and chain-of-thought are not Context Memory records.
     NotebookLM remains a cold research surface and cannot become boot authority.
+13. Project Genesis is the application-owned constitutional authority only when its
+    derived source state is `confirmed` and its bounded projection matches revision
+    and source hash. Project Binding establishes identity; Context Memory preserves
+    operations; neither silently substitutes for Genesis.
+14. Genesis migration permission creates or upgrades a draft only. Owner semantic
+    confirmation is a separate evidence-bound transaction with a durable
+    application-owned receipt.
 
 ## Derived states
 

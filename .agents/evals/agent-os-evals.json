@@ -1,6 +1,6 @@
 {
   "version": "9.1.0",
-  "purpose": "Behavioral checks for routing, context firewall, split integrity, capability lifecycle, project-bound Context Memory, cross-project release, migrations, portable paths, client bridges, update planning, and MCP readiness.",
+  "purpose": "Behavioral checks for routing, context firewall, split integrity, capability lifecycle, project-bound Context Memory and Genesis, cross-project release, migrations, portable paths, client bridges, update planning, and MCP readiness.",
   "cases": [
     {
       "id": "route-agent-os-maintenance",
@@ -132,6 +132,12 @@
       "id": "project-genesis-derived-lifecycle",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-project-genesis.py"],
+      "expected_ok": true
+    },
+    {
+      "id": "project-genesis-transactions-projection-and-recovery",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-project-genesis-transactions.py"],
       "expected_ok": true
     },
     {

@@ -11,8 +11,9 @@ host-skill precedence**. Content commit là
 `aos13.2-v9.1.0-canonical`. Core 199/199, lifecycle và Adapter `BOUND`, behavioral
 fixture 7/7, fixture cộng live trace 8/8 và aggregate eval 30/30 đều PASS. AOS-14
 Project Genesis hiện là phase implementation đang hoạt động. AOS14-W1–W5 đã được
-re-audit và remediate qua AOS14-R1; W6 implementation/release chưa bắt đầu. Actual
-Genesis của canonical workspace vẫn không được tạo.
+re-audit và remediate qua AOS14-R1; W6 runtime và focused verification đã hoàn tất,
+còn full release gate/checkpoint. Actual Genesis của canonical workspace vẫn không
+được tạo hoặc xác nhận.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời
@@ -44,17 +45,26 @@ AOS14-R1 audit authority nằm tại
 `docs/evolution/aos-14/analysis/w1-w5-integrity-audit.md`. Audit bác trạng thái
 assurance cũ vì inline `confirmed_by=owner`, value-only confirmation basis, empty
 product truth, bare project decision, required extension, schema parity và fixture
-blind spot. Sau remediation, focused fixture 9/9 và adversarial executable 46/46
-PASS; ba domain Node monorepo, Python service và documentation site đều pass.
-6/6 migration/projection case được giữ rõ là non-executable specification, không
-được tính thành runtime pass. Predicted-release snapshot với 205 release entry pass
-aggregate 32/32 gồm package, update/rollback, migration và cross-project recovery.
-Canonical aggregate hiện 24/32 vì tám gate cùng phụ thuộc baseline manifest AOS-13.2
-chưa rebuild; manifest canonical không bị sửa trước W6.
+blind spot. Sau remediation W3/R1, focused fixture 9/9 và adversarial executable
+46/46 PASS; ba domain Node monorepo, Python service và documentation site đều pass.
+Predicted-release snapshot R1 với 205 release entry pass aggregate 32/32 gồm package,
+update/rollback, migration và cross-project recovery.
 
-W6 là bước kế tiếp để implement sáu contract còn lại, template,
-confirmation/migration transaction, bounded projection, release checkpoint hai commit
-và fresh-session recovery.
+W6 hiện đã thêm placeholder `unbound-consumer`, projection schema, source/projection
+boot health và transaction tách biệt cho migration, owner semantic confirmation,
+projection regeneration và interrupted recovery. Plan khóa Git HEAD, verified
+Binding/fingerprint, revision/source/evidence hash và exact delta; write dùng
+write-ahead backup/receipt, atomic replace, post-doctor và rollback. Migration chỉ tạo
+draft và không sinh confirmation authority. Focused W6 pass 7/7; clean-clone recovery
+đúng confirmed Genesis không cần chat; adversarial corpus hiện 52/52 executable và
+không còn case specification-only.
+
+Predicted manifest từ exact W6 content hiện có 209 release-owned entry, không có
+unclassified path và pass aggregate 33/33 gồm package/update/migration/cross-project;
+receipt nằm tại `docs/evolution/aos-14/evidence/w6-verification.json`. Actual
+canonical Genesis vẫn vắng mặt. Canonical manifest còn là AOS-13.2; bước kế tiếp là
+checkpoint content, dựng verified manifest ở commit riêng, chạy lại full gate và
+durable handoff.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local
