@@ -16,17 +16,17 @@
       "source_refs": [
         {
           "path": "docs/roadmap.md",
-          "sha256": "5b3170c484420e940517c9e5ca5b9462f6ab39607ad653933445bdeaabe95a5b",
-          "git_commit": "b459fb93b14b73fe4102976c32a137ab483194fb"
+          "sha256": "0922a09798a636ec84d7630a8a9c3ea3415b086072e9d6039eaab8865e0a7215",
+          "git_commit": "b085bdb4852c3729e6e426732f51739d261b510d"
         },
         {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
-          "git_commit": "b459fb93b14b73fe4102976c32a137ab483194fb"
+          "git_commit": "b085bdb4852c3729e6e426732f51739d261b510d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-23T06:47:52Z",
+      "updated_at": "2026-07-23T06:50:42Z",
       "supersedes": [],
       "tags": [
         "context-memory",
@@ -48,21 +48,21 @@
         {
           "path": "docs/evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md",
           "sha256": "21278b4c7c662d56f08a9e27c3d2bad03a8ae4b804fa5b94f2c3e8a99a4527e5",
-          "git_commit": "b459fb93b14b73fe4102976c32a137ab483194fb"
+          "git_commit": "b085bdb4852c3729e6e426732f51739d261b510d"
         },
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "5f2bcf2a6f06342adcf62d20bdd145e57390c28844c13480bf0d4c640eec94ee",
-          "git_commit": "b459fb93b14b73fe4102976c32a137ab483194fb"
+          "git_commit": "b085bdb4852c3729e6e426732f51739d261b510d"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "5b3170c484420e940517c9e5ca5b9462f6ab39607ad653933445bdeaabe95a5b",
-          "git_commit": "b459fb93b14b73fe4102976c32a137ab483194fb"
+          "sha256": "0922a09798a636ec84d7630a8a9c3ea3415b086072e9d6039eaab8865e0a7215",
+          "git_commit": "b085bdb4852c3729e6e426732f51739d261b510d"
         }
       ],
       "created_at": "2026-07-21T09:53:16Z",
-      "updated_at": "2026-07-23T06:47:52Z",
+      "updated_at": "2026-07-23T06:50:42Z",
       "supersedes": [],
       "tags": [
         "notebooklm",

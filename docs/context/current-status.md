@@ -33,7 +33,7 @@ nguyên byte khi adopt overlay; unknown generation phải preserve và fail clos
 Adversarial acceptance matrix khóa 29 case, không cho specification-only được tính
 pass. Final review W2 trả `PASS_AFTER_REMEDIATION`; Core ownership, registry/profile
 hash, role/cardinality, lifecycle và application-extension boundary đã được sửa. W2
-còn checkpoint trước W3 read-only schema/doctor. Authority:
+đã checkpoint tại `b085bdb`; W3 read-only schema/doctor chưa mở. Authority:
 `docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md`.
 Review evidence:
 `docs/evolution/aos-15/analysis/w2-final-review.md` và

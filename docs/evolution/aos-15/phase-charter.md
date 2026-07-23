@@ -1,7 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **Investigation/design đang hoạt động; W1 checkpointed, W2 design đã
-PASS_AFTER_REMEDIATION và còn checkpoint**
+Trạng thái: **W1 và W2 đã checkpoint; W2 PASS_AFTER_REMEDIATION, W3 chưa mở**
 
 ## Mục đích
 
@@ -64,7 +63,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | ID | Công việc | Trạng thái |
 | --- | --- | --- |
 | AOS15-W1 | Inventory contract hiện tại, constitution review và challenge gate | Verified |
-| AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Active / design complete |
+| AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Verified |
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Planned |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Planned |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Planned |
@@ -80,6 +79,7 @@ W2 authority:
 Final review:
 [`analysis/w2-final-review.md`](analysis/w2-final-review.md) và
 [`analysis/w2-final-review-addendum.md`](analysis/w2-final-review-addendum.md).
+W2 content checkpoint: `b085bdb4852c3729e6e426732f51739d261b510d`.
 
 ## Exit gate
 
@@ -145,6 +145,7 @@ Final Review Gate của W2 đã trả `PASS_AFTER_REMEDIATION`; blocker/material
 trong scope đã được sửa và verification sạch nằm tại
 [`analysis/w2-final-review.md`](analysis/w2-final-review.md), với lượt rà soát bổ sung
 tại [`analysis/w2-final-review-addendum.md`](analysis/w2-final-review-addendum.md).
-Bước kế tiếp là checkpoint W2 rồi W3 schema/registry/profile và read-only continuity
-doctor. Write migration, task continuation/rebase, retention và export/restore vẫn
-thuộc W4/W5.
+W2 đã checkpoint tại `b085bdb`. Bước kế tiếp là mở W3
+schema/registry/profile và read-only continuity doctor qua một task mới; W3 chưa
+active trong checkpoint này. Write migration, task continuation/rebase, retention và
+export/restore vẫn thuộc W4/W5.

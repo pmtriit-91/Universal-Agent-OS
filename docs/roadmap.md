@@ -346,8 +346,7 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **Investigation/design đang hoạt động; W1 checkpointed, W2 design đã
-PASS_AFTER_REMEDIATION và còn checkpoint.**
+Trạng thái: **W1 và W2 đã checkpoint; W2 PASS_AFTER_REMEDIATION, W3 chưa mở.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -369,6 +368,7 @@ authority readiness. Compatibility overlay không rewrite Context Memory/Genesis
 registry/profile hash binding, role/cardinality, lifecycle và application-extension
 boundary; evidence nằm tại
 [`w2-final-review.md`](evolution/aos-15/analysis/w2-final-review.md).
+W2 content checkpoint: `b085bdb4852c3729e6e426732f51739d261b510d`.
 
 Công việc:
 

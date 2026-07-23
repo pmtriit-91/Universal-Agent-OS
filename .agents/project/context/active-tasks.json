@@ -523,10 +523,10 @@
         ".agents/project/context/**",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "b459fb93b14b73fe4102976c32a137ab483194fb",
-      "status": "active",
+      "base_commit": "b085bdb4852c3729e6e426732f51739d261b510d",
+      "status": "handed-off",
       "claimed_at": "2026-07-23T04:20:42Z",
-      "updated_at": "2026-07-23T04:20:42Z",
+      "updated_at": "2026-07-23T06:51:09Z",
       "evidence": [
         "docs/evolution/aos-15/phase-charter.md",
         "docs/evolution/aos-15/analysis/durable-context-contract-inventory.md",
