@@ -4,16 +4,15 @@ Cập nhật: 2026-07-23
 
 ## Phase hiện tại
 
-Baseline kỹ thuật đã release là **AOS-13.2 — Hardening hành vi NotebookLM và
-host-skill precedence**. Content commit là
-`78f2b3d081bc36afc94205e2a7aeb88f423c448b`; manifest commit là
-`133705f1ecd3747aa5f60dcf2b7c9d837a3c516f`; release ID là
-`aos13.2-v9.1.0-canonical`. Core 199/199, lifecycle và Adapter `BOUND`, behavioral
-fixture 7/7, fixture cộng live trace 8/8 và aggregate eval 30/30 đều PASS. AOS-14
-Project Genesis hiện là phase implementation đang hoạt động. AOS14-W1–W5 đã được
-re-audit và remediate qua AOS14-R1; W6 runtime và focused verification đã hoàn tất,
-còn full release gate/checkpoint. Actual Genesis của canonical workspace vẫn không
-được tạo hoặc xác nhận.
+Baseline kỹ thuật đã release là **AOS-14 — Project Genesis và Constitution**.
+Implementation commit là `78175aa88103cbd8bc29ee1e6360562cb0be9da7`, content
+commit canonical là `15858b59c7b9715224aa89e177ac6c3efb93cc9d`, manifest commit
+là `5d9389fe118609bb87b75991ba5cdef758846962` và release ID là
+`aos14-v9.1.0-canonical`. Core 209/209, lifecycle và Adapter `BOUND`, focused
+lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggregate
+33/33 đều PASS tại manifest commit. Actual Genesis của canonical workspace vẫn cố ý
+ở trạng thái `missing`; không có product truth nào được tự xác nhận từ quyền tiếp tục
+roadmap. Phase kế tiếp là AOS-15 Context Continuity.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời
@@ -59,12 +58,11 @@ draft và không sinh confirmation authority. Focused W6 pass 7/7; clean-clone r
 đúng confirmed Genesis không cần chat; adversarial corpus hiện 52/52 executable và
 không còn case specification-only.
 
-Predicted manifest từ exact W6 content hiện có 209 release-owned entry, không có
-unclassified path và pass aggregate 33/33 gồm package/update/migration/cross-project;
-receipt nằm tại `docs/evolution/aos-14/evidence/w6-verification.json`. Actual
-canonical Genesis vẫn vắng mặt. Canonical manifest còn là AOS-13.2; bước kế tiếp là
-checkpoint content, dựng verified manifest ở commit riêng, chạy lại full gate và
-durable handoff.
+Canonical manifest AOS-14 có 209 release-owned entry, không có unclassified path và
+pass aggregate 33/33 gồm package/update/migration/cross-project tại commit `5d9389f`.
+Receipt nằm tại `docs/evolution/aos-14/evidence/w6-verification.json`. Fresh-session
+fixture đã phục hồi confirmed Genesis từ clean clone không cần chat; canonical
+workspace vẫn không tạo actual Genesis.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local

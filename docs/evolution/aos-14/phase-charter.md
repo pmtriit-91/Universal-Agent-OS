@@ -1,7 +1,6 @@
 # AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **W6 implementation và focused verification đã hoàn tất; full release
-gate/checkpoint còn lại**
+Trạng thái: **Verified và local release hoàn tất**
 
 ## Mục đích
 
@@ -47,7 +46,7 @@ không tự thay đổi mission.
 | AOS14-W4 | Thiết kế project template, boot projection và migration | Re-audited/Verified |
 | AOS14-W5 | Tạo adversarial fixture cho sáu trạng thái và package purity | Remediated/Verified |
 | AOS14-R1 | Re-audit integrity W1–W5 và sửa authority/validation gap | Verified |
-| AOS14-W6 | Implement, verify, release và fresh-session recovery | Active / pre-release gates pass |
+| AOS14-W6 | Implement, verify, release và fresh-session recovery | Verified |
 
 W1 xác minh nền tái sử dụng và ranh giới phase. AOS14-R1 audit lại W1–W5 và phát hiện
 trust model inline confirmation, value-only basis, empty truth, bare project decision,
@@ -55,7 +54,7 @@ schema/runtime parity và non-executable assurance gap. W2–W5 đã được s�
 application-owned confirmation receipt, evidence-bound claim basis, semantic/budget
 gate và adversarial coverage. W6 đã implement template, projection,
 migration/confirmation transaction và recovery. Actual Genesis của canonical
-workspace vẫn không được tạo hoặc xác nhận; full release checkpoint còn lại.
+workspace vẫn không được tạo hoặc xác nhận.
 
 ## Contract tối thiểu phải thiết kế
 
@@ -158,10 +157,13 @@ Adversarial corpus hiện pass 52/52 executable; sáu migration/projection contr
 source/projection health nhưng không hạ lifecycle chỉ vì canonical workspace chưa có
 actual Genesis.
 
-Predicted manifest từ exact content state hiện có 209 release-owned entry, không có
-unclassified path và pass aggregate 33/33 gồm package/update/migration/cross-project.
-Receipt pre-release machine-readable nằm tại
-`evidence/w6-verification.json`; nó không phải release receipt. Bước còn lại là
-checkpoint content, dựng canonical verified manifest ở commit riêng, chạy lại full
-gate và durable handoff. Không tạo actual Genesis của canonical workspace trong quá
-trình này.
+Canonical release `aos14-v9.1.0-canonical` dùng implementation commit `78175aa`,
+content commit `15858b5` và manifest commit `5d9389f`. Manifest có 209 release-owned
+entry, không có unclassified path; lifecycle `BOUND`, Core 209/209 và aggregate
+33/33 PASS tại manifest commit. Receipt machine-readable nằm tại
+`evidence/w6-verification.json`.
+
+Fresh-session fixture phục hồi confirmed Genesis từ clean clone mà không cần lịch sử
+chat. Canonical workspace vẫn cố ý giữ actual Genesis ở trạng thái `missing`; quyền
+tiếp tục roadmap không bị diễn giải thành owner semantic confirmation. Phase đã đạt
+exit gate và handoff sang việc mở AOS-15 Context Continuity.

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "phase": "AOS-14",
   "workstream": "AOS14-W6",
-  "observed_at": "2026-07-23T03:57:20Z",
+  "observed_at": "2026-07-23T04:10:04Z",
   "base_commit": "e31b733e7dd2690a66885185f52edc90bb909b05",
-  "canonical_manifest_changed": false,
+  "canonical_manifest_changed": true,
   "canonical_actual_genesis_created": false,
   "focused": {
     "project_genesis_lifecycle": {
@@ -41,6 +41,23 @@
       "v8_v9_migration_transactions": true,
       "cross_project_release_recovery": true
     }
+  },
+  "actual_release": {
+    "release_id": "aos14-v9.1.0-canonical",
+    "implementation_commit": "78175aa88103cbd8bc29ee1e6360562cb0be9da7",
+    "content_commit": "15858b59c7b9715224aa89e177ac6c3efb93cc9d",
+    "manifest_commit": "5d9389fe118609bb87b75991ba5cdef758846962",
+    "provenance_status": "verified-release",
+    "entries": 209,
+    "unclassified_paths": 0,
+    "manifest_sha256": "5ebf62ab26205b2c978168f8ceb8ef4c30b11a0096765a0232b0171efe0ad249",
+    "lifecycle_state": "BOUND",
+    "core_verified": 209,
+    "core_total": 209,
+    "aggregate_passed": 33,
+    "aggregate_total": 33,
+    "actual_genesis_state": "missing",
+    "hosted_ci_claimed": false
   },
   "authority_limits": {
     "predicted_release_is_not_release_receipt": true,

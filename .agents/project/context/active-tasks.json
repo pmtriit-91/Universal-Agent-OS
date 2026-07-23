@@ -480,10 +480,10 @@
         ".agents/project/context/**",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "e31b733e7dd2690a66885185f52edc90bb909b05",
-      "status": "active",
+      "base_commit": "5d9389fe118609bb87b75991ba5cdef758846962",
+      "status": "handed-off",
       "claimed_at": "2026-07-23T03:33:31Z",
-      "updated_at": "2026-07-23T03:33:31Z",
+      "updated_at": "2026-07-23T04:12:10Z",
       "evidence": [
         "docs/evolution/aos-14/phase-charter.md",
         "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",

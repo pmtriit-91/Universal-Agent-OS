@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "handoff-332b08d92354756cc8e3f96f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos14-w6-genesis-runtime-release",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "5d9389fe118609bb87b75991ba5cdef758846962",
+  "created_at": "2026-07-23T04:12:10Z",
+  "verified_outcomes": [
+    "Project Genesis runtime, template, lifecycle, projection and transaction boundaries are implemented.",
+    "Migration permission cannot create owner semantic confirmation; durable receipts bind confirmed claims to evidence.",
+    "Focused lifecycle passed 9/9, transaction and recovery passed 7/7, and the adversarial corpus passed 52/52 executable cases.",
+    "Release aos14-v9.1.0-canonical uses content commit 15858b59c7b9715224aa89e177ac6c3efb93cc9d and manifest commit 5d9389fe118609bb87b75991ba5cdef758846962.",
+    "Core verified 209/209, lifecycle is BOUND, and aggregate evaluation passed 33/33 at the manifest commit.",
+    "Clean-clone recovery succeeded without conversation history and the canonical workspace contains no actual Genesis."
+  ],
+  "unresolved_risks": [
+    "Hosted CI has not been claimed for AOS-14.",
+    "The canonical workspace remains GENESIS_MISSING until a separate owner-authorized Genesis transaction is performed.",
+    "Long-term schema evolution, retention and durable context recovery remain assigned to AOS-15.",
+    "NotebookLM unified artifact content, prompt and citation retrieval remains deferred as AOS-NLM-DEBT-001."
+  ],
+  "next_action": "Open AOS-15 Context Continuity with an evidence inventory, phase charter and challenge gate before implementation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-14/phase-charter.md",
+      "sha256": "ae00ad2bce407e1f43013e6b5930ad9c7f4efa232655f311fd78d70d8e60d0bd"
+    },
+    {
+      "path": "docs/evolution/aos-14/handoff.md",
+      "sha256": "14ac48331a94412747387e4269f2c12d4caa70fcbc0e2c83d6217d23a5ebb090"
+    },
+    {
+      "path": "docs/evolution/aos-14/evidence/w6-verification.json",
+      "sha256": "5d9874e2e86664d6ad6aeca17ce13a410a5d723af322394816db72b847db515e"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "cc0b09ae88900770629bd1216769a62c7ce1ae63ff2ef2e43052dcd791378b5d"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "8ff585954c32ecfb2cb80afd08611a0b11243d36e3625db33825d9cf77ded306"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5ebf62ab26205b2c978168f8ceb8ef4c30b11a0096765a0232b0171efe0ad249"
+    }
+  ],
+  "content_sha256": "ec37e215dc3b408b4b6bac4f64ed6022ecf0da8e1bb6bd906629236eaa5870b8"
+}

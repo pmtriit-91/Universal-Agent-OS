@@ -283,8 +283,7 @@ AOS-21.
 
 ### AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **W6 implementation và focused verification đã hoàn tất; full release
-gate/checkpoint còn lại.**
+Trạng thái: **Verified và local release hoàn tất.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
@@ -328,12 +327,14 @@ rollback/recovery và boot integration. Focused W6 pass 7/7; clean-clone recover
 không cần chat và adversarial corpus pass 52/52 executable, nên sáu
 migration/projection case không còn specification-only. Predicted manifest hiện có
 209 entry, không có unclassified path và pass aggregate 33/33 gồm package/update/
-migration/cross-project; canonical manifest AOS-13.2 chưa rebuild.
+migration/cross-project. Canonical release `aos14-v9.1.0-canonical` dùng content
+commit `15858b5` và manifest commit `5d9389f`; Core 209/209, lifecycle `BOUND` và
+aggregate 33/33 PASS tại manifest commit.
 Audit canonical:
 [`w1-w5-integrity-audit.md`](evolution/aos-14/analysis/w1-w5-integrity-audit.md).
-Bước kế tiếp là checkpoint content, dựng canonical verified manifest ở commit riêng,
-chạy lại full gate và durable handoff. Actual Genesis của canonical workspace vẫn
-không được tạo hoặc xác nhận.
+Fresh-session recovery đã được chứng minh bằng clean-clone fixture. Actual Genesis
+của canonical workspace vẫn không được tạo hoặc xác nhận; bước kế tiếp là mở AOS-15
+Context Continuity theo governance contract.
 
 Exit gate:
 
