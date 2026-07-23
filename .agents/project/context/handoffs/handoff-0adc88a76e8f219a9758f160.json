@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0adc88a76e8f219a9758f160",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f03-telemetry-privacy",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91",
+  "created_at": "2026-07-23T09:50:49Z",
+  "verified_outcomes": [
+    "Activation telemetry receipt schema v2 replaces raw evidence with at most eight locally keyed HMAC-SHA256 hashes and uses domain separation between task and evidence digests.",
+    "The runtime bounds task, evidence, receipt and JSONL-tail input, requires a 32-byte local key with mode 0600, validates the exact receipt contract before append, and performs one bounded OS write.",
+    "Usage review and activation history share the strict receipt validator, reject schema v1 and tampered records, expose only validated hashes, and report privacy_unsafe_records_ignored without returning unsafe content.",
+    "Legacy consumer-local schema v1 telemetry is isolated and disclosed but is not automatically rewritten or deleted without explicit operator authority.",
+    "Final Review remediated malformed Unicode handling, non-string hash containers, existing key permissions and unbounded JSONL reads; no blocker or material finding remains inside CR-F03.",
+    "Focused telemetry privacy acceptance passed 9/9, capability lifecycle passed 23/23, Core passed 214/214, aggregate evaluation passed 40/40 and lifecycle remained BOUND.",
+    "CR-F03 content is checkpointed at commit 850af15d639f54c453cecdc32744b1b6b3f46c91 with working-baseline release ID aos15-cr-f03-telemetry-privacy-working."
+  ],
+  "unresolved_risks": [
+    "Existing consumer-local schema v1 telemetry files may still contain raw evidence bytes; the new runtime isolates and counts them but does not claim those historical bytes were erased.",
+    "An actor who can read the local HMAC key and guess an input can test that guess; filesystem protection remains part of the telemetry trust boundary.",
+    "CR-F04 through CR-F08 remain unresolved, the cumulative review remains REMEDIATION_REQUIRED and AOS15-W3 must stay blocked.",
+    "This checkpoint is a working baseline and does not claim a new verified release or hosted cross-platform publication."
+  ],
+  "next_action": "In the next full-quota session, run the Agent OS and Context Memory boot doctors, then claim and remediate CR-F04 Genesis cross-platform fresh-clone behavior while keeping AOS15-W3 blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_capability_lifecycle.py",
+      "sha256": "710ca55c6419a5d3eec233f2db0ff8f90e311a3abaf052a2e23df3fe48f144b6",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": ".agents/_tools/agent_os_domain.py",
+      "sha256": "86137eb83567b97c79d6b80ed8636002fd74755b20ccc64495da9e2798c7e74c",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": ".agents/_tools/test-telemetry-privacy.py",
+      "sha256": "04c727fd1aa80d2f28550bb1486396ccb4a057d39bf3445e154ca1d836c3e583",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": ".agents/core/contracts/activation-receipt.schema.json",
+      "sha256": "8abc7852ea9b391439d8774549355177d1f436a928f6700d3f3f8dcd9578a42e",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": ".agents/core/contracts/capability-usage-review.schema.json",
+      "sha256": "6ba5350ca08b81e0039963571d98e4237ba69df5166ebf8b0de0e1a3c956d5c8",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "8acf196c001af02009fa6927ab2cbe40387ccbd6041fcac0baa653e8d329fb01",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "06e70881e02927ce3a4fd6a253d746a28888cc3cd51d92b44144a0b7dc876f39",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f03-telemetry-privacy-verification.json",
+      "sha256": "b3381946b46743d47eb89449753cd6d6876cc273c86a9b880fbaa3a8af1b6e81",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "2762a19879cd974724a77707b15ed23d3f295fc5c50829450aa82cd0253c09cb",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "41ddb71c8182f5cea7b89daa622613601f84d880e28bad1563bfe22ccdd63738",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "95ea044a2c452f7ded54aecaa88668a7a0fe3ffefb4834f0d06ef266f5d331d6",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "6af4d97cc72d9239492ea6276e2834261d6e802470bb4fae9bc8fb4887c16009",
+      "git_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91"
+    }
+  ],
+  "content_sha256": "0456af836fd57955cb2c0c1cf1ef6847e11a49831173fa2374ab338ac4464e39"
+}
