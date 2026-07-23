@@ -112,6 +112,7 @@
     }
   ],
   "current_local_verification": {
+    "captured_at_base_commit": true,
     "core": "210/210 pass",
     "aggregate": "35/35 pass",
     "cumulative_phase_review": "6/6 pass",
@@ -159,8 +160,9 @@
     "overall_result": "remediation-required",
     "w3_open": false,
     "cr_f01": {
-      "status": "implemented-local-pending-checkpoint",
-      "implementation_base_commit": "f5601c1040caa662391feca754b3dbff3f40148f",
+      "status": "checkpointed",
+      "content_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d",
+      "handoff_commit": "273180a288ba0957a32dc57934bdc73c1029424b",
       "new_context_reference_contract": [
         "path",
         "sha256",
@@ -174,7 +176,7 @@
       "manifest_release_id": "aos15-cr-f01-git-durable-evidence-working",
       "manifest_provenance": "working-baseline",
       "final_review": {
-        "verdict": "pass-after-remediation-pending-checkpoint",
+        "verdict": "pass-after-remediation",
         "material_findings": 1,
         "material_findings_remediated": 1,
         "finding": "legacy resolution initially trusted only receipt base_commit and over-counted unrecoverable references",
@@ -182,13 +184,13 @@
         "remaining_in_scope_blockers": 0,
         "remaining_in_scope_material_findings": 0
       },
-      "doctor_before_status_document_updates": "FRESH",
-      "current_handoff_durability": {
-        "receipts": 25,
+      "context_memory_doctor": "FRESH",
+      "handoff_durability_at_checkpoint": {
+        "receipts": 26,
         "legacy_receipts": 25,
-        "git_durable_receipts": 0,
-        "evidence_references": 169,
-        "recoverable_references": 146,
+        "git_durable_receipts": 1,
+        "evidence_references": 178,
+        "recoverable_references": 155,
         "legacy_recoverable_references": 146,
         "unrecoverable_references": 23
       },
@@ -202,9 +204,57 @@
         "degrade on a v2 handoff evidence commit that does not exist"
       ]
     },
+    "cr_f02": {
+      "status": "checkpointed",
+      "content_commit": "87611bcbb2764b59ab0f0b71c29c69290dec50dd",
+      "handoff_commit": "815427924da52c69a8d7d4c469c6ff7fc8b60c29",
+      "focused_fixture": "10/10 pass",
+      "core": "213/213 pass",
+      "aggregate": "39/39 pass",
+      "manifest_release_id": "aos15-cr-f02-release-provenance-working",
+      "manifest_provenance": "working-baseline",
+      "verified_release_created": false,
+      "final_review": {
+        "verdict": "pass-after-remediation",
+        "material_findings": 2,
+        "material_findings_remediated": 2,
+        "remediations": [
+          "replace git archive with exact ls-tree and cat-file plumbing to defeat export-ignore and export-subst transforms",
+          "remove configured remote values from failure diagnostics"
+        ],
+        "remaining_in_scope_blockers": 0,
+        "remaining_in_scope_material_findings": 0
+      }
+    },
+    "cr_f03": {
+      "status": "pass-after-remediation-pending-checkpoint",
+      "implementation_base_commit": "815427924da52c69a8d7d4c469c6ff7fc8b60c29",
+      "activation_receipt_schema_version": 2,
+      "task_and_evidence_persistence": "domain-separated local hmac only",
+      "legacy_schema_v1_authority": false,
+      "legacy_runtime_data_automatically_mutated": false,
+      "privacy_risk_disclosure": "privacy_unsafe_records_ignored",
+      "focused_fixture": "9/9 pass",
+      "capability_lifecycle_fixture": "23/23 pass",
+      "core": "214/214 pass",
+      "aggregate": "40/40 pass",
+      "manifest_release_id": "aos15-cr-f03-telemetry-privacy-working",
+      "manifest_provenance": "working-baseline",
+      "final_review": {
+        "verdict": "pass-after-remediation-pending-checkpoint",
+        "material_findings": 4,
+        "material_findings_remediated": 4,
+        "remediations": [
+          "fail closed on malformed Unicode",
+          "type-check hash containers before uniqueness checks",
+          "restrict existing HMAC keys to mode 0600",
+          "bound telemetry JSONL reads by record and byte budgets"
+        ],
+        "remaining_in_scope_blockers": 0,
+        "remaining_in_scope_material_findings": 0
+      }
+    },
     "unresolved_findings": [
-      "CR-F02",
-      "CR-F03",
       "CR-F04",
       "CR-F05",
       "CR-F06",

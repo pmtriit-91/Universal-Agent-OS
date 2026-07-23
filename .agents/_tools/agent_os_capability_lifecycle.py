@@ -38,6 +38,29 @@ SCRIPT_SUFFIXES = {".sh", ".bash", ".zsh", ".py", ".js", ".mjs", ".cjs", ".ts", 
 ALLOWED_MODES = {"vendor-pin", "adapt-local-skill", "adapt-local-principles"}
 ALLOWED_STATES = {"active", "manual-only", "disabled", "quarantined", "deprecated"}
 PERMISSION_FIELDS = {"filesystem", "shell", "git", "network", "secrets", "external_state"}
+USAGE_CONFIDENCE = {"low", "medium", "high"}
+USAGE_OUTCOMES = {"selected", "declined", "completed", "failed"}
+USAGE_MAX_TASK_BYTES = 65536
+USAGE_MAX_EVIDENCE_ITEMS = 8
+USAGE_MAX_EVIDENCE_BYTES = 4096
+USAGE_MAX_STORED_RECEIPT_BYTES = 4096
+USAGE_RECEIPT_FIELDS = {
+    "schema_version",
+    "receipt_id",
+    "capability_id",
+    "capability_version",
+    "router_version",
+    "task_hash",
+    "task_hash_algorithm",
+    "selected_at",
+    "confidence",
+    "evidence_hashes",
+    "evidence_hash_algorithm",
+    "outcome",
+    "raw_prompt_stored",
+    "raw_evidence_stored",
+    "content_sha256",
+}
 
 REGISTRY = "routing/capability-registry.json"
 DESCRIPTORS = "routing/capability-descriptors.json"
@@ -124,6 +147,87 @@ def receipt_hash(receipt: dict[str, Any]) -> str:
 
 def receipt_valid(receipt: dict[str, Any]) -> bool:
     return receipt.get("content_sha256") == receipt_hash(receipt)
+
+
+def usage_receipt_errors(receipt: Any) -> list[str]:
+    """Validate the exact privacy-safe activation receipt contract.
+
+    Schema v1 receipts are intentionally rejected: their ``evidence`` field may
+    contain raw operator or prompt-derived text. Callers must ignore them rather
+    than project that data onto any read surface.
+    """
+    if not isinstance(receipt, dict):
+        return ["USAGE_RECEIPT_NOT_OBJECT"]
+    errors: list[str] = []
+    if set(receipt) != USAGE_RECEIPT_FIELDS:
+        errors.append("USAGE_RECEIPT_FIELDS_INVALID")
+    if receipt.get("schema_version") != 2:
+        errors.append("USAGE_RECEIPT_SCHEMA_UNSAFE")
+    if not isinstance(receipt.get("receipt_id"), str) or PLAN_ID.fullmatch(receipt["receipt_id"]) is None:
+        errors.append("USAGE_RECEIPT_ID_INVALID")
+    if not isinstance(receipt.get("capability_id"), str) or SAFE_ID.fullmatch(receipt["capability_id"]) is None:
+        errors.append("USAGE_CAPABILITY_ID_INVALID")
+    for field in ("capability_version", "router_version"):
+        value = receipt.get(field)
+        if not isinstance(value, str) or not value or len(value) > 64:
+            errors.append(f"USAGE_{field.upper()}_INVALID")
+    for field in ("task_hash",):
+        value = receipt.get(field)
+        if not isinstance(value, str) or SHA256.fullmatch(value) is None:
+            errors.append(f"USAGE_{field.upper()}_INVALID")
+    if receipt.get("task_hash_algorithm") != "hmac-sha256-v2":
+        errors.append("USAGE_TASK_HASH_ALGORITHM_INVALID")
+    selected_at = receipt.get("selected_at")
+    try:
+        parsed_at = parse_time(selected_at) if isinstance(selected_at, str) else None
+    except ValueError:
+        parsed_at = None
+    if parsed_at is None or parsed_at.tzinfo is None:
+        errors.append("USAGE_SELECTED_AT_INVALID")
+    if receipt.get("confidence") not in USAGE_CONFIDENCE:
+        errors.append("USAGE_CONFIDENCE_INVALID")
+    evidence_hashes = receipt.get("evidence_hashes")
+    evidence_hashes_valid = isinstance(evidence_hashes, list)
+    if evidence_hashes_valid:
+        evidence_hashes_valid = (
+            len(evidence_hashes) <= USAGE_MAX_EVIDENCE_ITEMS
+            and all(isinstance(item, str) and SHA256.fullmatch(item) is not None for item in evidence_hashes)
+            and len(evidence_hashes) == len(set(evidence_hashes))
+        )
+    if not evidence_hashes_valid:
+        errors.append("USAGE_EVIDENCE_HASHES_INVALID")
+    if receipt.get("evidence_hash_algorithm") != "hmac-sha256-v2":
+        errors.append("USAGE_EVIDENCE_HASH_ALGORITHM_INVALID")
+    if receipt.get("outcome") not in USAGE_OUTCOMES:
+        errors.append("USAGE_OUTCOME_INVALID")
+    if receipt.get("raw_prompt_stored") is not False:
+        errors.append("USAGE_RAW_PROMPT_FLAG_INVALID")
+    if receipt.get("raw_evidence_stored") is not False:
+        errors.append("USAGE_RAW_EVIDENCE_FLAG_INVALID")
+    if not isinstance(receipt.get("content_sha256"), str) or SHA256.fullmatch(receipt["content_sha256"]) is None:
+        errors.append("USAGE_CONTENT_HASH_INVALID")
+    elif not receipt_valid(receipt):
+        errors.append("USAGE_CONTENT_HASH_MISMATCH")
+    return errors
+
+
+def recent_jsonl_lines(path: Path, record_limit: int) -> list[bytes]:
+    """Read a bounded JSONL tail without loading an unbounded telemetry file."""
+    if record_limit <= 0:
+        return []
+    byte_limit = record_limit * USAGE_MAX_STORED_RECEIPT_BYTES
+    try:
+        with path.open("rb") as handle:
+            end = handle.seek(0, os.SEEK_END)
+            start = max(0, end - byte_limit)
+            handle.seek(start)
+            content = handle.read(byte_limit)
+    except OSError:
+        return []
+    if start:
+        newline = content.find(b"\n")
+        content = b"" if newline < 0 else content[newline + 1 :]
+    return content.splitlines()[-record_limit:]
 
 
 class CapabilityLifecycleService:
@@ -1229,54 +1333,144 @@ class CapabilityLifecycleService:
             allow_dirty=True,
         )
 
+    def telemetry_key(self) -> bytes | None:
+        """Load or create the local telemetry HMAC key without disclosing it."""
+        self.telemetry_salt.parent.mkdir(parents=True, exist_ok=True)
+        if not self.telemetry_salt.exists():
+            descriptor: int | None = None
+            try:
+                descriptor = os.open(self.telemetry_salt, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+                key = os.urandom(32)
+                written = os.write(descriptor, key)
+                if written != len(key):
+                    return None
+                os.fsync(descriptor)
+            except FileExistsError:
+                pass
+            except OSError:
+                return None
+            finally:
+                if descriptor is not None:
+                    os.close(descriptor)
+        try:
+            key = self.telemetry_salt.read_bytes()
+        except OSError:
+            return None
+        try:
+            os.chmod(self.telemetry_salt, 0o600)
+        except OSError:
+            return None
+        return key if len(key) == 32 else None
+
+    @staticmethod
+    def telemetry_hmac(key: bytes, domain: bytes, value: bytes) -> str:
+        return hmac.new(key, b"agent-os-telemetry-v2\0" + domain + b"\0" + value, hashlib.sha256).hexdigest()
+
+    def append_usage_receipt(self, receipt: dict[str, Any]) -> bool:
+        """Append one bounded, raw-free receipt with a single OS write."""
+        payload = (json.dumps(receipt, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+        self.telemetry.parent.mkdir(parents=True, exist_ok=True)
+        descriptor: int | None = None
+        try:
+            descriptor = os.open(self.telemetry, os.O_APPEND | os.O_CREAT | os.O_WRONLY, 0o600)
+            written = os.write(descriptor, payload)
+            if written != len(payload):
+                return False
+            os.fsync(descriptor)
+        except OSError:
+            return False
+        finally:
+            if descriptor is not None:
+                os.close(descriptor)
+        return True
+
     def record_usage(self, capability_id: str, task: str, confidence: str, evidence: list[str], outcome: str) -> dict[str, Any]:
         descriptor_document = self.document(DESCRIPTORS, {})
         known = {item.get("id"): item for item in descriptor_document.get("capabilities", []) if isinstance(item, dict)}
-        if capability_id not in known or confidence not in {"low", "medium", "high"} or outcome not in {"selected", "declined", "completed", "failed"}:
+        try:
+            task_bytes = task.encode("utf-8") if isinstance(task, str) else b""
+            evidence_bytes = (
+                [item.encode("utf-8") for item in evidence]
+                if isinstance(evidence, list) and all(isinstance(item, str) for item in evidence)
+                else []
+            )
+        except UnicodeEncodeError:
+            task_bytes = b""
+            evidence_bytes = []
+        evidence_valid = bool(
+            isinstance(evidence, list)
+            and len(evidence) == len(evidence_bytes)
+            and len(evidence) <= USAGE_MAX_EVIDENCE_ITEMS
+            and all(
+                isinstance(item, str)
+                and 0 < len(encoded_item) <= USAGE_MAX_EVIDENCE_BYTES
+                for item, encoded_item in zip(evidence, evidence_bytes)
+            )
+        )
+        if (
+            capability_id not in known
+            or confidence not in USAGE_CONFIDENCE
+            or outcome not in USAGE_OUTCOMES
+            or not 0 < len(task_bytes) <= USAGE_MAX_TASK_BYTES
+            or not evidence_valid
+        ):
             return {"ok": False, "reason_codes": ["USAGE_RECEIPT_INVALID"]}
-        if not self.telemetry_salt.is_file():
-            self.telemetry_salt.parent.mkdir(parents=True, exist_ok=True)
-            descriptor = os.open(self.telemetry_salt, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-            try:
-                os.write(descriptor, os.urandom(32))
-            finally:
-                os.close(descriptor)
-        salt = self.telemetry_salt.read_bytes()
+        salt = self.telemetry_key()
+        if salt is None:
+            return {"ok": False, "reason_codes": ["USAGE_TELEMETRY_KEY_INVALID"]}
         selected_at = iso_time(self.now())
+        evidence_hashes = list(
+            dict.fromkeys(
+                self.telemetry_hmac(salt, b"evidence", item)
+                for item in evidence_bytes
+            )
+        )
         receipt = {
-            "schema_version": 1,
+            "schema_version": 2,
             "receipt_id": canonical_hash({"capability": capability_id, "at": selected_at, "nonce": os.urandom(16).hex()})[:24],
             "capability_id": capability_id,
             "capability_version": known[capability_id].get("version"),
             "router_version": self.document(REGISTRY, {}).get("version"),
-            "task_hash": hmac.new(salt, task.encode("utf-8"), hashlib.sha256).hexdigest(),
-            "task_hash_algorithm": "hmac-sha256",
+            "task_hash": self.telemetry_hmac(salt, b"task", task_bytes),
+            "task_hash_algorithm": "hmac-sha256-v2",
             "selected_at": selected_at,
             "confidence": confidence,
-            "evidence": [str(item)[:160] for item in evidence[:8]],
+            "evidence_hashes": evidence_hashes,
+            "evidence_hash_algorithm": "hmac-sha256-v2",
             "outcome": outcome,
             "raw_prompt_stored": False,
+            "raw_evidence_stored": False,
         }
         receipt["content_sha256"] = receipt_hash(receipt)
-        self.telemetry.parent.mkdir(parents=True, exist_ok=True)
-        with self.telemetry.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(receipt, ensure_ascii=False, sort_keys=True) + "\n")
-        return {"ok": True, "receipt": receipt, "raw_prompt_stored": False}
+        if usage_receipt_errors(receipt):
+            return {"ok": False, "reason_codes": ["USAGE_RECEIPT_INVALID"]}
+        if not self.append_usage_receipt(receipt):
+            return {"ok": False, "reason_codes": ["USAGE_TELEMETRY_WRITE_FAILED"]}
+        return {"ok": True, "receipt": receipt, "raw_prompt_stored": False, "raw_evidence_stored": False}
 
     def usage_review(self) -> dict[str, Any]:
         descriptor_document = self.document(DESCRIPTORS, {})
         known = sorted(item.get("id") for item in descriptor_document.get("capabilities", []) if isinstance(item, dict) and item.get("id"))
         records: dict[str, list[dict[str, Any]]] = {capability_id: [] for capability_id in known}
         malformed = 0
+        privacy_unsafe = 0
         if self.telemetry.is_file():
-            for line in self.telemetry.read_text(encoding="utf-8", errors="ignore").splitlines()[-10000:]:
+            for line in recent_jsonl_lines(self.telemetry, 10000):
                 try:
-                    item = json.loads(line)
-                except json.JSONDecodeError:
+                    item = json.loads(line.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
                     malformed += 1
                     continue
-                if not isinstance(item, dict) or not receipt_valid(item) or item.get("raw_prompt_stored") is not False:
+                errors = usage_receipt_errors(item)
+                if errors:
                     malformed += 1
+                    if isinstance(item, dict) and (
+                        item.get("schema_version") != 2
+                        or "evidence" in item
+                        or item.get("raw_prompt_stored") is not False
+                        or item.get("raw_evidence_stored") is not False
+                    ):
+                        privacy_unsafe += 1
                     continue
                 if item.get("capability_id") in records:
                     records[item["capability_id"]].append(item)
@@ -1293,7 +1487,15 @@ class CapabilityLifecycleService:
                     "review_recommended": len(items) >= 3 and failed / len(items) >= 0.5,
                 }
             )
-        return {"ok": True, "summary": summary, "malformed_records_ignored": malformed, "raw_prompts_stored": False, "authority": "local-telemetry-only"}
+        return {
+            "ok": True,
+            "summary": summary,
+            "malformed_records_ignored": malformed,
+            "privacy_unsafe_records_ignored": privacy_unsafe,
+            "raw_prompts_stored": False,
+            "raw_evidence_stored": False,
+            "authority": "local-telemetry-only",
+        }
 
     def queue(self) -> dict[str, Any]:
         plans = [load_json(path, {}) for path in sorted(self.plans.glob("*.json"))] if self.plans.is_dir() else []

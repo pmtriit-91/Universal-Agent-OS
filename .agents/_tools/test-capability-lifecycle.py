@@ -443,13 +443,35 @@ def main() -> None:
         results.append({"id": "competing-framework-is-principles-only", "passed": bool(principle_plan.get("ok") and principle_apply.get("ok") and local_bytes == local_content and local_bytes != upstream_content and not (agent / "vendor/competing-framework").exists())})
 
         project, agent, service = fixture(base, "usage")
-        usage = service.record_usage("standard_feature", "secret raw task prompt", "high", ["trigger:feature"], "failed")
+        usage = service.record_usage(
+            "standard_feature",
+            "secret raw task prompt",
+            "high",
+            ["trigger:feature", "token=secret-evidence-marker"],
+            "failed",
+        )
         for _ in range(2):
             service.record_usage("standard_feature", "another task", "high", ["trigger:feature"], "declined")
         review = service.usage_review()
         raw_log = service.telemetry.read_text()
         summary = next(item for item in review["summary"] if item["capability_id"] == "standard_feature")
-        results.append({"id": "usage-is-redacted-and-reviewable", "passed": bool(usage.get("ok") and "secret raw task prompt" not in raw_log and usage["raw_prompt_stored"] is False and summary["review_recommended"] is True)})
+        results.append(
+            {
+                "id": "usage-is-redacted-and-reviewable",
+                "passed": bool(
+                    usage.get("ok")
+                    and "secret raw task prompt" not in raw_log
+                    and "trigger:feature" not in raw_log
+                    and "token=secret-evidence-marker" not in raw_log
+                    and usage["raw_prompt_stored"] is False
+                    and usage["raw_evidence_stored"] is False
+                    and usage["receipt"].get("schema_version") == 2
+                    and "evidence" not in usage["receipt"]
+                    and len(usage["receipt"].get("evidence_hashes", [])) == 2
+                    and summary["review_recommended"] is True
+                ),
+            }
+        )
 
         project, agent, service = fixture(base, "state-change")
         planned = service.plan_state_change("standard_feature", "deprecated")

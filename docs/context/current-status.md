@@ -15,8 +15,8 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
 và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
 review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
-CR-F01 đã checkpoint và handoff; CR-F02 đã implement local chờ Final
-Review/checkpoint. CR-F03–CR-F08 vẫn còn mở.
+CR-F01 và CR-F02 đã checkpoint/handoff; CR-F03 đã implement local, qua Final Review
+và chờ checkpoint. CR-F04–CR-F08 vẫn còn mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -59,10 +59,11 @@ Cumulative Phase Review Gate không còn chỉ là policy trong `docs`. Enforcem
 projection release-owned hiện nằm trong `.agents/AGENTS.md`, Core bootstrap/runtime
 invariant, workflow routing, reviewer workflow và Agent OS maintenance guard; root
 `AGENTS.md` bind projection đó vào source workspace. Focused enforcement fixture pass
-6/6; predicted working-baseline pass Core 210/210 và aggregate 35/35. Manifest hiện
-tại là `aos15-cumulative-review-enforcement-working` với provenance
-`working-baseline`; nó không phải verified release mới và không đóng các runtime
-blocker của cumulative audit.
+6/6; working-baseline tại checkpoint projection pass Core 210/210 và aggregate
+35/35. Manifest `aos15-cumulative-review-enforcement-working` của checkpoint đó có
+provenance `working-baseline`; current working manifest đã được CR-F03 thay thế như
+mô tả dưới. Không manifest nào trong repair gate này là verified release mới hoặc tự
+đóng các runtime blocker còn lại của cumulative audit.
 
 CR-F01 đã được remediate và checkpoint: Context Memory chỉ nhận evidence từ
 exact Git blob thuộc commit có thật và reachable, refresh chặn file uncommitted hoặc
@@ -73,13 +74,26 @@ với 155/178 reference recoverable; focused fixture PASS 32/32. Content commit 
 `1e4939f`, durable handoff commit là `273180a`; manifest
 `aos15-cr-f01-git-durable-evidence-working` giữ provenance `working-baseline`.
 
-CR-F02 hiện đã implement local: `verified-release` builder chỉ chấp nhận locator và
+CR-F02 đã checkpoint tại content `87611bc` và handoff `8154279`:
+`verified-release` builder chỉ chấp nhận locator và
 commit đầy đủ khi commit có thật, bằng exact HEAD, locator trùng configured Git
 remote và mọi release-owned byte trùng snapshot commit. Failure không sửa manifest;
 dirty tree chỉ có thể tạo `working-baseline`. Update consumer còn bắt buộc
 `created_from_repository_head == source_commit`. Focused adversarial fixture PASS
-10/10; scope đang chờ Final Review/checkpoint, không phải verified release và chưa đủ
-điều kiện mở W3.
+10/10, Core 213/213 và aggregate 39/39 tại checkpoint. Scope trả
+`PASS_AFTER_REMEDIATION`, không phải verified release và chưa đủ điều kiện mở W3.
+
+CR-F03 đã implement local trên base `8154279`: activation receipt schema v2 chỉ lưu
+HMAC cho task/evidence với domain separation, giới hạn input, exact validator và
+khóa local 32 byte permission `0600`. Review/history chỉ nhận receipt v2 hợp lệ và
+không trả raw evidence. Receipt v1 hoặc tampered record bị cô lập, đồng thời
+`privacy_unsafe_records_ignored` disclosure số record local cũ có nguy cơ chứa raw
+data thay vì tự ý xóa runtime consumer. Focused privacy fixture PASS 9/9. Final
+Review đã sửa malformed Unicode, non-string hash container, key permission và
+unbounded JSONL read. Working manifest hiện là
+`aos15-cr-f03-telemetry-privacy-working`; Core PASS 214/214, aggregate PASS 40/40 và
+lifecycle `BOUND`. Verdict scope là
+`PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`. CR-F04–CR-F08 còn mở nên W3 vẫn bị giữ.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

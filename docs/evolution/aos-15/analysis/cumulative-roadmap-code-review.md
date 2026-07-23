@@ -91,9 +91,9 @@ checkpoint tự nhất quán; nó không thay hosted multi-OS evidence.
 Không sửa receipt bất biến để che CR-F01. Exact byte đã mất phải được ghi nhận là
 historical limitation; chỉ reference còn reachable mới được claim recoverable.
 
-## Current verification
+## Verification tại base audit
 
-Trên host local hiện tại:
+Tại base `f944abe` trên host audit:
 
 - Core 210/210, aggregate 35/35, Cumulative Phase Review fixture 6/6 và
   Context Memory 24/24;
@@ -177,8 +177,9 @@ cho CR-F02–CR-F08 hoặc cumulative gate tổng.
 
 ### Scope 2 — CR-F02: verified-release provenance
 
-Trạng thái: **IMPLEMENTED_LOCAL_PENDING_CHECKPOINT** tại base
-`273180a288ba0957a32dc57934bdc73c1029424b`.
+Trạng thái: **CHECKPOINTED** bằng content commit
+`87611bcbb2764b59ab0f0b71c29c69290dec50dd` và durable handoff commit
+`815427924da52c69a8d7d4c469c6ff7fc8b60c29`.
 
 Builder không còn suy ra `verified-release` chỉ từ hai chuỗi không rỗng. Cặp
 `source_locator`/`source_commit` phải đầy đủ; commit phải là Git commit có thật và
@@ -214,7 +215,46 @@ Final Review lượt đầu phát hiện implementation dùng `git archive`, nê
 khóa cả hai attribute trên một verified build hợp lệ. Review cũng loại configured
 remote value khỏi failure payload để diagnostics không làm lộ credential có thể nằm
 trong Git config. Không còn blocker/material finding mới trong scope sau remediation;
-verdict CR-F02 là `PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`.
+verdict CR-F02 là `PASS_AFTER_REMEDIATION`. Tại checkpoint, Core PASS 213/213,
+focused provenance PASS 10/10, aggregate PASS 39/39, lifecycle `BOUND` và Context
+Memory `FRESH`. Đây vẫn là working baseline, không phải verified release mới.
+
+### Scope 3 — CR-F03: activation telemetry privacy
+
+Trạng thái: **IMPLEMENTED_LOCAL_PENDING_CHECKPOINT** tại base
+`815427924da52c69a8d7d4c469c6ff7fc8b60c29`.
+
+Architecture Challenge trả `PROCEED_WITH_GATES`: telemetry vẫn được giữ để đo số lần
+chọn và tỷ lệ fail/decline, nhưng task và evidence chỉ được persist dưới HMAC cục bộ
+có domain separation; receipt, runtime validator và bề mặt đọc phải dùng cùng một
+contract; dữ liệu v1 có khả năng chứa raw evidence bị cô lập và disclosure chứ không
+tự động xóa dữ liệu runtime thuộc consumer.
+
+Activation receipt schema v2 thay `evidence` bằng tối đa tám
+`evidence_hashes`, dùng `hmac-sha256-v2` khác domain với `task_hash`, đồng thời khai
+rõ cả `raw_prompt_stored=false` và `raw_evidence_stored=false`. Input task/evidence
+được giới hạn byte và reject trước write; HMAC key phải đúng 32 byte, được hạ
+permission về `0600`, và receipt được append bằng một OS write sau khi exact runtime
+validator xác nhận schema/hash. Review/history chỉ đọc bounded JSONL tail, chỉ nhận
+receipt v2 tự hash hợp lệ và không còn project field `evidence`.
+
+Receipt v1, receipt bị sửa hoặc record sai schema không được dùng cho thống kê hay
+trả ra client. `usage_review` đếm riêng
+`privacy_unsafe_records_ignored` để owner biết local runtime cũ cần xử lý; source
+release không tự ý rewrite/delete telemetry application-local. Điều này chặn read
+exposure và future raw write nhưng không claim đã xóa byte v1 từng tồn tại ở một
+consumer cũ.
+
+Focused privacy fixture PASS 9/9, khóa raw marker absence, keyed/domain-separated
+HMAC, giới hạn input, corrupt key, malformed Unicode, schema/hash tamper, receipt v1
+isolation và hash-only read projection.
+
+Final Review phát hiện bốn material gap trong lượt đầu: malformed Unicode có thể
+raise, non-string hash container có thể làm validator raise, existing key chưa được
+hạ permission và reader nạp toàn bộ JSONL. Cả bốn đã được remediate và thêm
+regression coverage. Không còn blocker/material finding trong scope; verdict CR-F03
+là `PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`. Evidence:
+[`cr-f03-telemetry-privacy-verification.json`](../evidence/cr-f03-telemetry-privacy-verification.json).
 
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 

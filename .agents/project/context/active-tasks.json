@@ -676,6 +676,43 @@
         ".agents/_tools/agent_os_lifecycle.py",
         ".agents/core/contracts/base-release-manifest.schema.json"
       ]
+    },
+    {
+      "id": "aos15-repair-cr-f03-telemetry-privacy",
+      "title": "Enforce privacy-safe activation telemetry before AOS15-W3",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/agent_os_domain.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/test-telemetry-privacy.py",
+        ".agents/core/contracts/activation-receipt.schema.json",
+        ".agents/core/contracts/capability-usage-review.schema.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-15/evidence/cr-f03-telemetry-privacy-verification.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "CHANGELOG.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "815427924da52c69a8d7d4c469c6ff7fc8b60c29",
+      "status": "active",
+      "claimed_at": "2026-07-23T09:23:45Z",
+      "updated_at": "2026-07-23T09:23:45Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/agent_os_domain.py",
+        ".agents/core/contracts/activation-receipt.schema.json",
+        ".agents/core/contracts/capability-usage-review.schema.json"
+      ]
     }
   ]
 }

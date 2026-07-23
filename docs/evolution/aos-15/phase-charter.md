@@ -1,7 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01 đã checkpoint; CR-F02 đã implement local chờ
-checkpoint; cumulative review vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
+Trạng thái: **W1, W2, CR-F01 và CR-F02 đã checkpoint; CR-F03 đã implement local qua
+Final Review và chờ checkpoint; cumulative review vẫn REMEDIATION_REQUIRED, W3 bị
+giữ chưa mở**
 
 ## Mục đích
 
@@ -100,12 +101,21 @@ reachable Git blob, còn 23 reference lịch sử đã mất được disclosure
 ngược provenance. Focused fixture PASS 32/32, Core 212/212 và aggregate 38/38 tại
 checkpoint.
 
-Remediation scope 2 cho CR-F02 đã implement local: verified builder bắt buộc commit
+Remediation scope 2 cho CR-F02 đã checkpoint tại content `87611bc` và handoff
+`8154279`: verified builder bắt buộc commit
 có thật bằng exact HEAD, locator khớp configured remote và release-owned checkout
 trùng exact Git snapshot; mọi rejection giữ nguyên manifest. Consumer đồng thời bắt
 buộc `created_from_repository_head == source_commit`. Focused adversarial fixture
-PASS 10/10. Scope này còn chờ Final Review/checkpoint; CR-F03–CR-F08 vẫn mở và không
-được dùng để mở W3 sớm.
+PASS 10/10 và scope trả `PASS_AFTER_REMEDIATION`.
+
+Remediation scope 3 cho CR-F03 đã implement local: activation receipt v2 thay raw
+evidence bằng HMAC domain-separated, giới hạn input/receipt, strict validator và
+read projection chỉ chứa validated hash. Receipt v1 hoặc tampered record bị cô lập,
+đếm `privacy_unsafe_records_ignored` và không tự ý xóa local runtime của consumer.
+Focused fixture PASS 9/9; Final Review đã remediate malformed Unicode, hash container
+sai type, key permission và unbounded read. Working baseline PASS Core 214/214,
+aggregate 40/40 và lifecycle `BOUND`. Scope chờ checkpoint; CR-F04–CR-F08 vẫn mở và
+không được dùng để mở W3 sớm.
 
 ## Exit gate
 
@@ -176,8 +186,9 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-CR-F01 đã trả `PASS_AFTER_REMEDIATION` và checkpoint/handoff riêng. Hành động kế tiếp
-là hoàn tất Final Review/checkpoint cho CR-F02, sau đó tiếp tục tuần tự CR-F03–CR-F08 theo
+CR-F01 và CR-F02 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
+CR-F03 đã qua Final Review và chờ checkpoint; hành động kế tiếp sau checkpoint là
+tiếp tục tuần tự CR-F04–CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task

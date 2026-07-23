@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_capabilities import capability_card, capability_cards, validate_catalog
-from agent_os_capability_lifecycle import CapabilityLifecycleService
+from agent_os_capability_lifecycle import CapabilityLifecycleService, recent_jsonl_lines, usage_receipt_errors
 from agent_os_context_memory import ContextMemoryService
 from agent_os_lifecycle import doctor
 from agent_os_research import status as research_status, validate_registry as validate_research_registry
@@ -166,17 +166,25 @@ def activation_history() -> dict[str, list[dict[str, Any]]]:
     records: dict[str, list[dict[str, Any]]] = {}
     if not ACTIVATION_LOG.is_file():
         return records
-    try:
-        lines = ACTIVATION_LOG.read_text(encoding="utf-8").splitlines()[-1000:]
-    except (OSError, UnicodeDecodeError):
-        return records
-    allowed = {"capability_id", "task_hash", "selected_at", "confidence", "evidence", "outcome"}
+    lines = recent_jsonl_lines(ACTIVATION_LOG, 1000)
+    allowed = {
+        "capability_id",
+        "task_hash",
+        "task_hash_algorithm",
+        "selected_at",
+        "confidence",
+        "evidence_hashes",
+        "evidence_hash_algorithm",
+        "outcome",
+        "raw_prompt_stored",
+        "raw_evidence_stored",
+    }
     for line in lines:
         try:
-            item = json.loads(line)
-        except json.JSONDecodeError:
+            item = json.loads(line.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
             continue
-        if not isinstance(item, dict) or not isinstance(item.get("capability_id"), str):
+        if usage_receipt_errors(item):
             continue
         redacted = {key: item[key] for key in allowed if key in item}
         records.setdefault(item["capability_id"], []).append(redacted)
@@ -190,6 +198,7 @@ def skill_show(capability_id: str) -> dict[str, Any]:
         "capability": card,
         "activation_history": activation_history().get(capability_id, []),
         "raw_prompts_stored": False,
+        "raw_evidence_stored": False,
         **({} if card is not None else {"error": {"code": "CAPABILITY_NOT_FOUND", "message": capability_id}}),
     }
 
@@ -246,7 +255,10 @@ def usage_review(capability_id: str | None = None) -> dict[str, Any]:
     return {
         "ok": record is not None,
         "capability": record,
+        "malformed_records_ignored": result.get("malformed_records_ignored", 0),
+        "privacy_unsafe_records_ignored": result.get("privacy_unsafe_records_ignored", 0),
         "raw_prompts_stored": False,
+        "raw_evidence_stored": False,
         "authority": "local-telemetry-only",
         **({} if record is not None else {"error": {"code": "CAPABILITY_NOT_FOUND", "message": capability_id}}),
     }

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cr-f02-release-provenance-working",
-  "created_at": "2026-07-23T09:12:56Z",
+  "release_id": "aos15-cr-f03-telemetry-privacy-working",
+  "created_at": "2026-07-23T09:37:23Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "273180a288ba0957a32dc57934bdc73c1029424b"
+    "created_from_repository_head": "815427924da52c69a8d7d4c469c6ff7fc8b60c29"
   },
   "excluded_scopes": [
     "project/**",
@@ -125,12 +125,12 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "56aab6213ffcdeeccf569c6e9bd5c05ab1101686cebc5758021c98de8a203f2d"
+      "sha256": "710ca55c6419a5d3eec233f2db0ff8f90e311a3abaf052a2e23df3fe48f144b6"
     },
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "263ca75a829be5d2b53928c6ce7e623516bfa4fcb5dfe9754bf6caee173677af"
+      "sha256": "98a60b51eda404a7c6563905fcea5f7483855d675aede1c119dd098f4b24ab12"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -150,7 +150,7 @@
     {
       "path": "_tools/agent_os_domain.py",
       "type": "file",
-      "sha256": "af9217a9bfb78104b5549660f2a37fb7436f4bd0b8a3a813e46a694bc738b3eb"
+      "sha256": "86137eb83567b97c79d6b80ed8636002fd74755b20ccc64495da9e2798c7e74c"
     },
     {
       "path": "_tools/agent_os_genesis.py",
@@ -225,7 +225,7 @@
     {
       "path": "_tools/test-capability-lifecycle.py",
       "type": "file",
-      "sha256": "9b26907def1e3bb53e3dbdb6745c3fb488da09b414637d64f235de529303019a"
+      "sha256": "3a823ab18c950033e2bfd921da933df5de9635b6fbb54d5681793e169e24ed03"
     },
     {
       "path": "_tools/test-context-memory.py",
@@ -308,6 +308,11 @@
       "sha256": "5ef28ceb3ff8bc683bca85d6d18fa98f63846fda553f7b7954a5a7e2588ea39a"
     },
     {
+      "path": "_tools/test-telemetry-privacy.py",
+      "type": "file",
+      "sha256": "04c727fd1aa80d2f28550bb1486396ccb4a057d39bf3445e154ca1d836c3e583"
+    },
+    {
       "path": "_tools/test-update-planner.py",
       "type": "file",
       "sha256": "27484e69bdd3598f09eec7e5e62dfad10cd92aae47da0356703fe4c18fd4c947"
@@ -380,7 +385,7 @@
     {
       "path": "core/contracts/activation-receipt.schema.json",
       "type": "file",
-      "sha256": "e57c59eab7637ac62076460aee76f46d2e476cc20f3f7d24848f510bc39afa0f"
+      "sha256": "8abc7852ea9b391439d8774549355177d1f436a928f6700d3f3f8dcd9578a42e"
     },
     {
       "path": "core/contracts/active-task-ledger.schema.json",
@@ -425,7 +430,7 @@
     {
       "path": "core/contracts/capability-usage-review.schema.json",
       "type": "file",
-      "sha256": "26ad1991baa3c6576d2ff22e0537ec4c0f956fa93e505572158c2dd6cf12c875"
+      "sha256": "6ba5350ca08b81e0039963571d98e4237ba69df5166ebf8b0de0e1a3c956d5c8"
     },
     {
       "path": "core/contracts/client-bridge-registry.schema.json",
@@ -605,7 +610,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "ad461bcac1ed96ad9c9ecda4a6200373d5512e485d47f174495bf3b5230d3a1e"
+      "sha256": "8acf196c001af02009fa6927ab2cbe40387ccbd6041fcac0baa653e8d329fb01"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

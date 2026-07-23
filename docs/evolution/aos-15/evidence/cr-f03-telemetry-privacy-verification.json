@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-cr-f03-telemetry-privacy-verification",
+  "finding_id": "CR-F03",
+  "project_id": "universal-agent-os",
+  "verified_at": "2026-07-23",
+  "base_commit": "815427924da52c69a8d7d4c469c6ff7fc8b60c29",
+  "status": "pass-after-remediation-pending-checkpoint",
+  "architecture_challenge": {
+    "verdict": "proceed-with-gates",
+    "product": "Preserve capability observation and failure-ratio utility without persisting raw task or evidence text.",
+    "ux": "The CLI accepts evidence signals but the runtime persists only keyed hashes and read clients expose only validated receipt v2 fields.",
+    "architecture": "One activation receipt v2 contract and one dependency-free validator govern write, review and history surfaces.",
+    "scale": "Task and evidence inputs, receipt count and JSONL tail bytes are bounded.",
+    "operations": "Malformed, tampered and schema v1 records are ignored with separate privacy-risk disclosure.",
+    "privacy": "Raw prompts, evidence, secrets and credentials are absent from newly persisted receipts and all read projections.",
+    "black_swan": [
+      "legacy schema v1 receipt with raw evidence",
+      "tampered self-hash",
+      "corrupt or over-permissive HMAC key",
+      "malformed Unicode",
+      "non-string hash container",
+      "unbounded telemetry file"
+    ]
+  },
+  "contract": {
+    "activation_receipt_schema_version": 2,
+    "task_hash_algorithm": "hmac-sha256-v2",
+    "evidence_hash_algorithm": "hmac-sha256-v2",
+    "hash_domain_separation": true,
+    "raw_prompt_stored": false,
+    "raw_evidence_stored": false,
+    "max_task_bytes": 65536,
+    "max_evidence_items": 8,
+    "max_evidence_item_bytes": 4096,
+    "max_stored_receipt_bytes_for_tail_budget": 4096,
+    "hmac_key_bytes": 32,
+    "hmac_key_mode": "0600",
+    "append_shape": "one bounded OS write after exact runtime validation"
+  },
+  "runtime_enforcement": [
+    "reject invalid or unencodable input before telemetry key creation or receipt append",
+    "persist task and evidence only as locally keyed, domain-separated HMAC-SHA256 digests",
+    "deduplicate repeated evidence hashes and reject more than eight evidence signals",
+    "require exact receipt v2 fields, enums, timestamps, hashes, algorithms and self-hash",
+    "fail closed when the local key is unreadable, corrupt or cannot be restricted to mode 0600",
+    "read only a bounded JSONL tail and ignore invalid UTF-8, malformed JSON, schema v1 and tampered receipts",
+    "never project the legacy evidence field through activation history, CLI or MCP-backed domain reads",
+    "report privacy_unsafe_records_ignored without returning unsafe receipt content"
+  ],
+  "focused_verification": {
+    "command": "python3 .agents/_tools/test-telemetry-privacy.py",
+    "result": "9/9 pass",
+    "cases": [
+      "raw-input-never-persists",
+      "hashes-are-keyed-and-domain-separated",
+      "unbounded-or-invalid-input-is-rejected-before-write",
+      "corrupt-hmac-key-fails-closed",
+      "legacy-and-tampered-receipts-are-isolated",
+      "read-surface-exposes-only-validated-hashes",
+      "runtime-validator-enforces-exact-v2-schema",
+      "duplicate-signals-have-one-bounded-hash",
+      "jsonl-tail-is-byte-and-record-bounded"
+    ]
+  },
+  "regression_verification": {
+    "capability_lifecycle": "23/23 pass",
+    "core": "214/214 pass",
+    "aggregate": "40/40 pass",
+    "lifecycle": "BOUND",
+    "context_memory": "pending exact-commit refresh after checkpoint"
+  },
+  "final_review": {
+    "verdict": "pass-after-remediation-pending-checkpoint",
+    "material_findings": 4,
+    "material_findings_remediated": 4,
+    "remediations": [
+      "catch malformed Unicode before hashing instead of allowing an exception",
+      "type-check every evidence hash before uniqueness evaluation",
+      "restrict existing HMAC keys to mode 0600 and fail closed when that cannot be enforced",
+      "replace whole-file telemetry reads with a record-count and byte-bounded JSONL tail"
+    ],
+    "remaining_in_scope_blockers": 0,
+    "remaining_in_scope_material_findings": 0
+  },
+  "legacy_data_boundary": {
+    "schema_v1_accepted_as_usage_authority": false,
+    "schema_v1_returned_to_clients": false,
+    "automatic_rewrite_or_deletion": false,
+    "disclosure": "Existing consumer-local schema v1 files may still contain raw evidence bytes. The release isolates and counts them but does not mutate application-owned runtime data without explicit operator action."
+  },
+  "limitations": [
+    "HMAC values intentionally support same-install correlation and are not cross-install identifiers.",
+    "A local actor that can read the HMAC key and guess an input can test that guess; filesystem protection remains part of the trust boundary.",
+    "This scope does not implement AOS-18 learning, external telemetry export or automatic cleanup of consumer-local legacy logs.",
+    "CR-F04 through CR-F08 remain unresolved, so AOS15-W3 stays blocked."
+  ],
+  "release": {
+    "kind": "working-baseline",
+    "release_id": "aos15-cr-f03-telemetry-privacy-working",
+    "verified_release_created": false
+  }
+}

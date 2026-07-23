@@ -386,9 +386,13 @@ Gate hiện được enforce qua `.agents` boot/runtime/routing/reviewer project
 focused fixture, trong khi governance contract vẫn là normative authority. Working
 manifest cho projection này không phải verified release mới.
 CR-F01 đã checkpoint exact reachable Git-blob binding tại content `1e4939f` và
-handoff `273180a`. CR-F02 đã implement local verified builder proof cho existing
+handoff `273180a`. CR-F02 đã checkpoint verified builder proof tại content `87611bc`
+và handoff `8154279`, khóa existing
 exact HEAD, configured remote và exact release-owned snapshot, cùng consumer equality
-guard; còn chờ Final Review/checkpoint. CR-F03–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
+guard. CR-F03 đã implement local receipt v2 HMAC-only cho task/evidence, strict
+runtime/read validation và legacy privacy disclosure; focused privacy PASS 9/9,
+Core 214/214, aggregate 40/40, Final Review PASS sau remediation và còn chờ
+checkpoint. CR-F04–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
 
 Công việc:
 

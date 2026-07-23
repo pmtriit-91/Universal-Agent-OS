@@ -75,7 +75,12 @@ def main() -> None:
     record_usage.add_argument("capability")
     record_usage.add_argument("--task", required=True)
     record_usage.add_argument("--confidence", choices=["low", "medium", "high"], required=True)
-    record_usage.add_argument("--evidence", action="append", default=[])
+    record_usage.add_argument(
+        "--evidence",
+        action="append",
+        default=[],
+        help="Evidence signal hashed locally before persistence; raw text is never stored.",
+    )
     record_usage.add_argument("--outcome", choices=["selected", "declined", "completed", "failed"], required=True)
     check_update = skills.add_parser("check-update")
     check_update.add_argument("capability")
