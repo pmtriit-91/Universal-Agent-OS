@@ -10,9 +10,9 @@ host-skill precedence**. Content commit là
 `133705f1ecd3747aa5f60dcf2b7c9d837a3c516f`; release ID là
 `aos13.2-v9.1.0-canonical`. Core 199/199, lifecycle và Adapter `BOUND`, behavioral
 fixture 7/7, fixture cộng live trace 8/8 và aggregate eval 30/30 đều PASS. AOS-14
-Project Genesis hiện là phase implementation đang hoạt động. AOS14-W1/W2 đã khóa
-boundary và schema design; AOS14-W3 đã hiện thực Core schema cùng lifecycle doctor
-chỉ đọc. Actual Genesis của canonical workspace vẫn không được tạo.
+Project Genesis hiện là phase implementation đang hoạt động. AOS14-W1–W5 đã được
+re-audit và remediate qua AOS14-R1; W6 implementation/release chưa bắt đầu. Actual
+Genesis của canonical workspace vẫn không được tạo.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời
@@ -25,19 +25,36 @@ draft, actual Genesis thuộc application và package purity phải chặn consu
 W1 đã được checkpoint tại commit `4f326e7`; W2 được mở tại chính HEAD này trước mọi
 thay đổi engine hoặc template.
 
-AOS14-W2 đã hoàn thành schema proposal tại
+AOS14-W2/R1 đã khóa schema proposal tại
 `docs/evolution/aos-14/analysis/genesis-schema-proposal.md`. Thiết kế chọn claim group
-có provenance riêng; lifecycle state luôn được derive; `confirmed` bắt buộc có owner
-confirmation receipt; Git/research inference chỉ tạo draft. Actual instance được đề
-xuất ở `.agents/project/genesis.json` và không thuộc release manifest. W3 đã thêm
-Core schema, validator dependency-free, CLI `agent-os genesis doctor` và focused
-fixture 7/7. Doctor derive deterministic sáu state; invalid document là `draft` với
-reason code riêng. W4 đã review contract template/projection/migration tại
+có provenance riêng; lifecycle state luôn được derive; `confirmed` bắt buộc resolve
+durable application-owned confirmation receipt bind project/document/claim/evidence;
+Git/research/project-decision inference chỉ tạo draft. Actual instance ở
+`.agents/project/genesis.json` và receipt ledger ở
+`.agents/project/genesis-confirmations/**`, đều không thuộc release manifest.
+W3/R1 đã thêm hai Core schema, validator dependency-free, CLI
+`agent-os genesis doctor` và focused fixture 9/9. Doctor derive deterministic sáu
+state; invalid document là `draft` với reason code riêng. W4/R1 đã review contract
+template/projection/migration tại
 `docs/evolution/aos-14/analysis/genesis-template-projection-migration.md`: placeholder
-không có authority, projection chỉ chứa active confirmed claim và Genesis migration
-tách khỏi release migration lẫn owner confirmation. W5 là bước kế tiếp cho full
-adversarial fixture và package purity. Baseline AOS-13.2 manifest không bị rewrite
-giữa phase; full release gate thuộc W6.
+không có authority, projection tối đa 64 KiB chỉ chứa active confirmed claim và
+Genesis migration tách khỏi release migration lẫn owner confirmation.
+
+AOS14-R1 audit authority nằm tại
+`docs/evolution/aos-14/analysis/w1-w5-integrity-audit.md`. Audit bác trạng thái
+assurance cũ vì inline `confirmed_by=owner`, value-only confirmation basis, empty
+product truth, bare project decision, required extension, schema parity và fixture
+blind spot. Sau remediation, focused fixture 9/9 và adversarial executable 46/46
+PASS; ba domain Node monorepo, Python service và documentation site đều pass.
+6/6 migration/projection case được giữ rõ là non-executable specification, không
+được tính thành runtime pass. Predicted-release snapshot với 205 release entry pass
+aggregate 32/32 gồm package, update/rollback, migration và cross-project recovery.
+Canonical aggregate hiện 24/32 vì tám gate cùng phụ thuộc baseline manifest AOS-13.2
+chưa rebuild; manifest canonical không bị sửa trước W6.
+
+W6 là bước kế tiếp để implement sáu contract còn lại, template,
+confirmation/migration transaction, bounded projection, release checkpoint hai commit
+và fresh-session recovery.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local

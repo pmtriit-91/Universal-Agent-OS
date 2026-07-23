@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "handoff-12bd8ecc8ddb0184e7def340",
+  "project_id": "universal-agent-os",
+  "task_id": "aos14-r1-w1-w5-integrity-repair",
+  "from_owner": "codex-maintainer",
+  "to_owner": "",
+  "base_commit": "83d2322c0d4e4c7bcb72dcef7972fe33e3f37e9f",
+  "created_at": "2026-07-23T03:29:43Z",
+  "verified_outcomes": [
+    "W1-W5 re-audit persisted with blocker/material findings and corrective decisions.",
+    "Genesis doctor now requires a durable application-owned receipt and evidence-bound claim basis; inline confirmation and bare project decision cannot confirm truth.",
+    "Strict JSON, semantic completeness, uncertainty, extension, path/date/symlink, singleton and 64 KiB boot-budget gates are enforced.",
+    "Focused lifecycle fixtures pass 9/9 and adversarial executable fixtures pass 46/46 across Node, Python and documentation domains.",
+    "A disposable predicted-release manifest with 205 entries passes the full aggregate 32/32 without modifying the canonical AOS-13.2 manifest."
+  ],
+  "unresolved_risks": [
+    "Six migration/projection cases remain explicit non-executable specifications owned by W6.",
+    "Local owner receipt proves an authorized Agent OS workflow, not cryptographic human identity; W6 must preserve the explicit-confirmation policy boundary.",
+    "Canonical aggregate remains 24/32 until W6 builds the real manifest and release checkpoint."
+  ],
+  "next_action": "Open AOS14-W6 to implement the unbound template, confirmation and migration transactions, bounded projection, canonical two-commit release, and fresh-session recovery.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-14/analysis/w1-w5-integrity-audit.md",
+      "sha256": "177ef2470cbd0ce1a0e7a02265991d50527d961523e311d72b14e226173cc0b7"
+    },
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-contract-inventory.md",
+      "sha256": "0f3cc42f2e977be91f3734074625bc60776064b5222b488837b20ed700222e70"
+    },
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+      "sha256": "0863a6935198f8987aae79820f8af49dcc5e2a0a8deefb9cc158a22a35cd7cdc"
+    },
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",
+      "sha256": "a67ad62b49562d99e9a75f3bd32cb4f90f1d29bd756c60144ee9839c858243b3"
+    },
+    {
+      "path": "docs/evolution/aos-14/phase-charter.md",
+      "sha256": "8aba3d2b3ca2c18e7f29544b4e37d52efa58d0834a6b825d9e14c099c01c57c7"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "29f7e379055f3e132ded51d5b8db26ef364452e6173ffde0c86908dc8a98ba16"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "6321350d1d8ee651cda62aabd367ee6761e318b0910c7b615496f76e3f7adebb"
+    },
+    {
+      "path": ".agents/core/contracts/project-genesis.schema.json",
+      "sha256": "45537ce981b1bde93a0f3bc7a2c4604a6b02ce2ebe91e3741e9434ce892415d7"
+    },
+    {
+      "path": ".agents/core/contracts/project-genesis-confirmation-receipt.schema.json",
+      "sha256": "5f19d2a5f60a8c75e07359d2fe8cbaaa3152e2466214556c87aeab6461c92e0b"
+    },
+    {
+      "path": ".agents/_tools/agent_os_genesis.py",
+      "sha256": "2c457285e386a9212dfd72ef354e35ef7388c0fcc85db2de46a60e87e678770f"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis.py",
+      "sha256": "bc0e397898233e152ee0010b6fb8703b8d59c7b5373397c06ffe596378b6c4af"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis-adversarial.py",
+      "sha256": "f5aea677d15619ab3afabf1d065eb9b3264405e0168257544f5cbe82dbeb7389"
+    },
+    {
+      "path": ".agents/evals/project-genesis-adversarial.json",
+      "sha256": "ea84609202c851fc37aaa0501502860db34a530762bdf555c4fa6bce7abf3948"
+    }
+  ],
+  "content_sha256": "97d6eab95430e91e4a15c8b98fb1d8a542289354c46a9c52bed9cdcd3c5c03de"
+}

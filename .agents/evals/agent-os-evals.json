@@ -135,6 +135,12 @@
       "expected_ok": true
     },
     {
+      "id": "project-genesis-adversarial-and-package-boundary",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-project-genesis-adversarial.py"],
+      "expected_ok": true
+    },
+    {
       "id": "portable-path-safety",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-portable-paths.py"],

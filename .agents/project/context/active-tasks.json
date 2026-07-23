@@ -401,6 +401,65 @@
         ".agents/project-template/context/context-manifest.json",
         ".agents/_tools/agent_os_migrate.py"
       ]
+    },
+    {
+      "id": "aos14-w5-genesis-adversarial-fixtures",
+      "title": "Build the Project Genesis adversarial fixture matrix and package-purity checks",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-14/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "83d2322c0d4e4c7bcb72dcef7972fe33e3f37e9f",
+      "status": "handed-off",
+      "claimed_at": "2026-07-23T02:53:45Z",
+      "updated_at": "2026-07-23T02:57:00Z",
+      "evidence": [
+        "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",
+        "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+        "docs/evolution/aos-14/phase-charter.md",
+        ".agents/core/contracts/project-genesis.schema.json",
+        ".agents/core/contracts/ownership-policy.json",
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/_tools/test-project-genesis.py",
+        ".agents/_tools/test-release-package.py"
+      ]
+    },
+    {
+      "id": "aos14-r1-w1-w5-integrity-repair",
+      "title": "Re-audit and repair Project Genesis W1-W5 authority and validation integrity",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/core/contracts/project-genesis.schema.json",
+        ".agents/core/contracts/project-genesis-confirmation-receipt.schema.json",
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/_tools/test-project-genesis.py",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-14/**",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "83d2322c0d4e4c7bcb72dcef7972fe33e3f37e9f",
+      "status": "handed-off",
+      "claimed_at": "2026-07-23T03:11:11Z",
+      "updated_at": "2026-07-23T03:29:43Z",
+      "evidence": [
+        "docs/evolution/aos-14/analysis/genesis-contract-inventory.md",
+        "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+        "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/_tools/test-project-genesis-adversarial.py"
+      ]
     }
   ]
 }

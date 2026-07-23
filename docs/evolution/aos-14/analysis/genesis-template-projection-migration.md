@@ -1,6 +1,6 @@
 # AOS14-W4 — Genesis template, boot projection và migration contract
 
-Trạng thái: **REVIEWED DESIGN — chưa implement runtime/template**
+Trạng thái: **RE-AUDITED AND REPAIRED IN AOS14-R1 — chưa implement runtime/template**
 
 ## Kết luận
 
@@ -119,6 +119,11 @@ generate. Doctor luôn derive source state trước. Projection mismatch dùng r
 `GENESIS_PROJECTION_STALE` nhưng không hạ canonical Genesis thành stale nếu source và
 evidence vẫn hợp lệ.
 
+Projection JSON tối đa 64 KiB. Nếu projection thiếu/stale, boot chỉ được tạo lại cùng
+một bounded view từ confirmed source; không nạp full evidence/history như fallback.
+Nếu active values không thể biểu diễn trong budget, source chưa đạt boot-readiness và
+phải trả `GENESIS_BOOT_BUDGET_EXCEEDED` thay vì cắt âm thầm.
+
 ## Migration contract
 
 ### Các family
@@ -143,11 +148,15 @@ sửa Genesis. Genesis application migration là transaction riêng:
    của product claim.
 4. Apply revalidate HEAD, binding, source hash và revision; stale plan bị từ chối.
 5. Write dùng temporary file + atomic replace, tăng revision đúng một, lưu backup và
-   immutable receipt dưới `_runtime/genesis/transactions/**`.
+   hash-verifiable operational receipt dưới `_runtime/genesis/transactions/**`.
+   Runtime receipt phục vụ recovery, không phải durable constitutional authority và
+   không được gọi là immutable sau clean clone.
 6. Post-apply doctor phải trả state dự kiến; nếu sai thì rollback tự động.
 
-Owner confirmation là transaction khác, có visible claim delta và receipt-backed
-value hash. Không dùng cùng một nút hoặc cùng một receipt với migration apply.
+Owner confirmation là transaction khác, có visible claim delta và claim-basis hash.
+Durable confirmation receipt thuộc
+`.agents/project/genesis-confirmations/**`; runtime journal của transaction vẫn thuộc
+`_runtime`. Không dùng cùng một nút hoặc cùng một receipt với migration apply.
 
 ### Legacy narrative
 
@@ -173,20 +182,27 @@ Các code này không thay thế W3 lifecycle reason code và không cấp autho
 | --- | --- | --- | --- |
 | Product | Form lớn có thể tạo confirmation fatigue | Material risk | Confirmation theo delta; W6 fixture nested success/constraint |
 | UX | “Apply migration” dễ bị hiểu là “confirm mission” | Blocker | Tách transaction, label và receipt; không share action |
+| Architecture | Inline receipt hoặc bare `project-decision` cho phép agent tự nâng authority | Blocker | Durable receipt ledger + evidence-bound claim basis; schema v1 chỉ user-confirmed truth |
 | Architecture | Đưa Genesis vào Project Memory tạo coupling lifecycle sai | Blocker | Dedicated application-owned projection; doctor source-first |
-| Scale | Full evidence graph làm boot context phình | Material risk | Projection chỉ active confirmed values + revision/hash |
+| Scale | Full evidence graph hoặc oversized claim làm boot context phình | Material risk | Projection chỉ active confirmed values + revision/hash, tối đa 64 KiB |
 | Operations | Projection hoặc apply dở dang sau crash | Blocker | Atomic replace, backup, post-apply doctor và rollback |
 | Cost | Thêm một doctor/transaction path cần maintenance | Follow-up | Dependency-free, reuse binding/hash/path/transaction primitives |
 | Compliance | Narrative có thể chứa secret/account ID | Blocker | Secret/path filter trước plan; raw text không auto-import |
 | Black swan | Wrong-project placeholder hoặc consumer data vào package | Blocker | Unbound contamination fail-closed + W5 package-purity fixtures |
 | Black swan | Context Memory stale nhưng Genesis confirmed | Material risk | Hai doctor độc lập; constitution readable, operations fail closed |
 
-Kết quả challenge: **ACCEPTED_WITH_GATES**. Không còn blocker thiết kế; các mitigation
+Kết quả challenge sau AOS14-R1: **ACCEPTED_WITH_GATES**. Trust-root blocker đã được
+khóa ở contract/validator nhưng write transaction vẫn chưa implement; các mitigation
 trên là acceptance criteria bắt buộc cho W5/W6.
 
 ## Implementation boundary chuyển W5
 
 W5 được phép tạo adversarial fixture cho template/projection/migration nhưng chưa
-được tạo actual confirmed Genesis trong canonical workspace. W6 mới tích hợp runtime,
-template, CLI transaction, projection generation, release manifest và fresh-session
-recovery sau khi fixture pass.
+được tạo actual confirmed Genesis trong canonical workspace. Fixture phải gồm
+confirmation/evidence forgery, required-value semantics, schema/runtime parity,
+symlink/portable path, required extension, release selection và ba domain Node,
+Python, documentation. W6 mới tích hợp runtime, template, CLI transaction, projection
+generation, release manifest và fresh-session recovery sau khi fixture pass.
+
+Corrective evidence:
+[`w1-w5-integrity-audit.md`](w1-w5-integrity-audit.md).

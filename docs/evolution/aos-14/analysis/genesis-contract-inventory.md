@@ -1,6 +1,6 @@
 # AOS14-W1 — Inventory contract và phase boundary của Project Genesis
 
-Trạng thái: **VERIFIED — design evidence, chưa phải runtime evidence**
+Trạng thái: **RE-AUDITED IN AOS14-R1 — design evidence, chưa phải runtime evidence**
 
 ## Kết luận
 
@@ -45,7 +45,9 @@ Project Memory   -> Projection nhỏ, derived từ các authority trên để ag
 
 ## Required core và extension boundary đề xuất cho W2
 
-Required core phải đủ nhỏ để mọi project có thể hoàn thành:
+Required core phải hữu hạn và có boot budget để mọi project có thể hoàn thành. Mười
+bảy semantic slot dưới đây là completeness checklist, không phải bằng chứng rằng UX
+đã “nhỏ”; W5 phải kiểm ít nhất ba domain và W6 phải giữ projection trong budget:
 
 1. `identity`, `problem`, `primary_user`, `why_now`;
 2. `input`, `core_transformation`, `output`, `desired_outcome`;
@@ -104,6 +106,9 @@ mọi field hiến định.
 - Field hoặc claim group phải giữ authority/evidence/confirmation đủ granular để
   không tạo confirmation giả.
 - Confirmation là explicit owner event có receipt; inference chỉ được ở `draft`.
+- Receipt local chứng minh owner-authorized transaction theo permission contract,
+  không phải cryptographic human identity. Trust root và durable receipt ledger phải
+  được thiết kế trước khi doctor được phép trả `confirmed`.
 - Supersession transaction phải chống stale base, cycle, dangling ref và concurrent
   writer.
 - Package purity phải kiểm actual bytes/path, không chỉ tin owner label.
@@ -120,6 +125,19 @@ mọi field hiến định.
 4. Genesis doctor độc lập nhưng phối hợp với lifecycle BOUND và Context Memory FRESH.
 5. NotebookLM không cần cho W1 vì direct repository contracts là authority đầy đủ;
    research bên ngoài chỉ dùng khi W2 gặp unknown thật sự về schema hoặc UX.
+
+## Addendum AOS14-R1
+
+Re-audit xác nhận inventory, contract separation và ownership decision của W1 vẫn
+đúng. Ba gap đã được bổ sung làm gate:
+
+1. confirmation phải resolve durable application-owned receipt và bind evidence;
+2. required core phải có semantic non-empty/budget rule, không chỉ đủ key;
+3. cross-domain fixture phải dùng Node monorepo, Python service và documentation
+   site trước khi claim schema portable.
+
+Chi tiết finding và corrective decision nằm tại
+[`w1-w5-integrity-audit.md`](w1-w5-integrity-audit.md).
 
 ## Evidence đã kiểm tra
 

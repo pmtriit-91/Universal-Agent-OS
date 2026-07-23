@@ -1,6 +1,6 @@
 # AOS14-W2 — Project Genesis schema và field-authority matrix
 
-Trạng thái: **IMPLEMENTED IN W3 — chưa release**
+Trạng thái: **REPAIRED IN AOS14-R1 — chưa release**
 
 ## Quyết định chính
 
@@ -52,8 +52,8 @@ schema validity, required claims, authority, confirmation, evidence freshness,
 conflict và contamination. Điều này tránh file tự tuyên bố `confirmed`.
 
 Mỗi slot là một claim-history array để giữ successor và superseded claim mà không
-rewrite lịch sử. Singleton slot chỉ được có một active leaf tương thích; collection
-slot có thể có nhiều active leaf.
+rewrite lịch sử. Singleton slot chỉ được có đúng một active leaf; collection slot có
+thể có nhiều active leaf.
 
 ## Shape của claim group
 
@@ -73,8 +73,8 @@ slot có thể có nhiều active leaf.
   ],
   "confirmation": {
     "event_id": "confirmation-receipt-id",
-    "confirmed_by": "owner",
-    "confirmed_at": "date-time",
+    "receipt_ref": ".agents/project/genesis-confirmations/confirmation-receipt-id.json",
+    "receipt_sha256": "64-hex",
     "basis_sha256": "64-hex"
   },
   "supersedes": [],
@@ -86,7 +86,8 @@ slot có thể có nhiều active leaf.
 ### Quy tắc bắt buộc
 
 - `claim_id` bất biến trong một revision lineage.
-- `value` được canonical JSON serialize trước khi tạo `basis_sha256`.
+- `basis_sha256` canonicalize project/document/slot/claim ID, value, authority,
+  confidence, evidence set, supersession và claim timestamp; nó không chỉ hash value.
 - `authority=user-confirmed` bắt buộc có confirmation receipt hợp lệ.
 - Agent inference dùng `authority=git-evidence`, `confidence=inferred` và không có
   confirmation.
@@ -103,7 +104,9 @@ slot có thể có nhiều active leaf.
 
 - `binding`: chỉ dành cho project identity/binding fact do verified binding cung cấp.
 - `user-confirmed`: product truth có confirmation receipt.
-- `project-decision`: quyết định durable đã có authority riêng.
+- `project-decision`: provenance của quyết định durable. Trong schema v1 chưa release,
+  nó vẫn là draft input và không tự thỏa constitutional confirmation; AOS-16 có thể
+  mở bridge bằng schema version mới sau khi generic decision receipt có trust contract.
 - `git-evidence`: fact suy ra và hash được từ repository.
 - `research-only`: advisory research, không constitutional.
 - `historical`: historical context, không active truth.
@@ -126,24 +129,25 @@ slot và cùng authority nhưng khác value tạo `conflicting`.
 | `identity` | Có | `binding` + owner confirmation cho product name/meaning | Có | Project ID, remote, root marker |
 | `problem` | Có | `user-confirmed` | Có | Confirmation basis; evidence semantic review |
 | `primary_user` | Có | `user-confirmed` | Có | Confirmation basis |
-| `why_now` | Có | `user-confirmed` hoặc verified evidence được owner chấp nhận | Có | Evidence hash/time policy |
+| `why_now` | Có | `user-confirmed` | Có | Evidence hash/time policy |
 | `input` | Có | `user-confirmed` | Có | Confirmation basis |
 | `core_transformation` | Có | `user-confirmed` | Có | Confirmation basis |
 | `output` | Có | `user-confirmed` | Có | Confirmation basis |
 | `desired_outcome` | Có | `user-confirmed` | Có | Confirmation basis |
 | `success` | Có | `user-confirmed` | Có | Metric definition/version |
-| `acceptance_evidence` | Có | `project-decision` hoặc `user-confirmed` | Có | Referenced contract/hash |
+| `acceptance_evidence` | Có | `user-confirmed`; decision receipt là evidence | Có | Referenced contract/hash |
 | `failure_conditions` | Có | `user-confirmed` | Có | Confirmation basis |
-| `scope` | Có | `user-confirmed` / active project decision | Có | Decision/confirmation basis |
+| `scope` | Có | `user-confirmed`; project decision là draft provenance | Có | Decision/confirmation basis |
 | `non_goals` | Có | `user-confirmed` | Có | Confirmation basis |
 | `invariants` | Có | `user-confirmed` | Có | Confirmation basis |
-| `constraints` | Có | Mixed theo từng claim: owner, binding hoặc verified Git | Có | Source-specific |
+| `constraints` | Có | `user-confirmed`; binding/Git có thể làm evidence | Có | Source-specific |
 | `assumptions` | Có, có thể rỗng | Không dùng để thỏa confirmed truth | Có | Explicit review date/evidence |
 | `unknowns` | Có, có thể rỗng | Không dùng để thỏa confirmed truth | Có | Resolution/supersession |
 
-`assumptions` và `unknowns` phải có mặt để sự không chắc chắn không bị mất, nhưng
-không chặn `confirmed` nếu danh sách rỗng hoặc từng item được đánh dấu non-blocking.
-Unknown có `impact=constitutional` luôn giữ document ở `draft`.
+`assumptions` và `unknowns` phải có key nhưng claim-history được phép rỗng. Item hiện
+hữu không chặn `confirmed` chỉ khi explicit
+`impact=non-blocking|informational|operational` hoặc `blocking=false`. Unknown hay
+assumption có impact hiến định/blocking luôn giữ document ở `draft`.
 
 ## Required core versus extension
 
@@ -156,23 +160,35 @@ reverse-DNS hoặc slug đã đăng ký, ví dụ `com.example.regulatory`, vớ
 - không được override required core, authority enum hoặc lifecycle semantics.
 
 Core validator chỉ xác minh envelope của extension. Domain validator riêng chịu trách
-nhiệm nội dung; extension invalid được báo nhưng chỉ chặn `confirmed` khi owner đã
-explicitly chọn `required_for_confirmation=true`.
+nhiệm nội dung. Khi `required_for_confirmation=true` mà validator tương ứng chưa được
+đăng ký hoặc chưa pass, doctor phải giữ `draft` với
+`GENESIS_EXTENSION_VALIDATION_REQUIRED`; không được bỏ qua extension.
 
 ## Confirmation model
 
-Confirmation là mutation hai pha và tạo receipt riêng, không phải boolean do agent
-ghi trực tiếp.
+Confirmation là mutation hai pha và tạo receipt application-owned riêng, không phải
+boolean hoặc object authority inline do agent ghi trực tiếp.
 
 1. Plan chứa project ID, Git HEAD, Genesis revision, target claim IDs, canonical
-   value hash, evidence hash và expiry.
+   claim-basis hash, source/evidence hash và expiry.
 2. Owner xác nhận plan nhìn thấy được.
-3. Apply revalidate stale base/evidence, ghi atomic revision mới và receipt.
-4. Receipt chứa `confirmed_by=owner`, timestamp, before/after hash và claim IDs; không
-   chứa raw conversation.
+3. Apply revalidate stale base/evidence, ghi atomic Genesis revision và durable receipt
+   dưới `.agents/project/genesis-confirmations/**`; operational journal/rollback
+   receipt có thể nằm ở `_runtime`.
+4. Durable receipt bind project, document, issued revision, `confirmed_by_role=owner`,
+   timestamp, plan hash và từng slot/claim/basis hash; không chứa raw conversation.
+5. Claim chỉ giữ event ID, receipt ref/hash và basis hash. Doctor resolve receipt,
+   kiểm internal content hash, project/document/revision và claim binding trước khi
+   cấp authority.
 
 Confirmation theo delta: claim không đổi value/evidence basis không cần hỏi lại. Khi
 claim đổi, confirmation cũ vẫn còn lịch sử nhưng không hợp lệ cho value mới.
+
+Trust boundary local này chứng minh transaction đã đi qua owner-confirmation workflow
+theo permission contract của Agent OS. Nó không được mô tả là cryptographic proof
+về danh tính con người khi chưa có trusted signer. Policy cấm agent gọi confirmation
+apply nếu owner chưa explicit xác nhận visible claim delta; W6 phải là write path duy
+nhất tạo receipt.
 
 ## Supersession và revision
 
@@ -191,7 +207,8 @@ claim đổi, confirmation cũ vẫn còn lịch sử nhưng không hợp lệ c
 1. Không có file: `missing`.
 2. Sai project identity, cross-project evidence hoặc release contamination:
    `contaminated`.
-3. Schema/graph invalid hoặc active same-rank incompatible claims: `conflicting`.
+3. Graph invalid hoặc nhiều active singleton claim: `conflicting`. JSON/schema
+   invalid vẫn fail closed ở `draft` với `GENESIS_DOCUMENT_INVALID`.
 4. Evidence/confirmation basis drift: `stale`.
 5. Thiếu required claim, confirmation hoặc có constitutional unknown: `draft`.
 6. Mọi gate pass: `confirmed`.
@@ -213,35 +230,40 @@ syntax-invalid document tuyệt đối không có constitutional authority.
 ## Security và privacy
 
 - `value` và evidence ref bị chặn nếu khớp secret/token/private-key pattern.
-- Absolute path, home path và external account identifier không thuộc portable
-  Genesis.
-- Confirmation receipt định danh role `owner`, không cần lưu email/account ID.
-- Package purity scan phải kiểm `.agents/project/genesis.json` và mọi fixture actual
-  data không xuất hiện trong release manifest.
+- Absolute/home/Windows-drive path, dot segment, duplicate JSON key, non-finite number
+  và symlink escape không thuộc portable Genesis.
+- Document tối đa 1 MiB; mỗi value tối đa 64 KiB; history/evidence/extension đều có
+  item budget.
+- Confirmation receipt định danh role `owner`, không lưu email/account ID và không
+  lưu raw conversation.
+- Package purity scan phải kiểm `.agents/project/genesis.json`, confirmation ledger
+  và mọi fixture actual data không xuất hiện trong release manifest.
 
 ## Adversarial review
 
 Thiết kế này xử lý các failure chính của W1:
 
 - Partial confirmation: authority theo claim group, không theo document.
-- Agent self-confirmation: `confirmed` được derive từ receipt, không phải field tự
-  khai báo.
+- Agent self-confirmation: `confirmed` phải resolve receipt application-owned
+  hash-verifiable; inline `confirmed_by=owner` luôn invalid.
 - Semantic drift: content hash chỉ phát hiện byte drift; product-truth source thay
   đổi cần explicit semantic review rule ở W3.
 - Concurrent fork: revision và stale-plan guard.
 - Supersession corruption: acyclic, same-slot, same-project validation.
 - Consumer leak: application-owned path + manifest/package scan.
 
-Remaining design risk: claim-group granularity có thể vẫn quá thô cho structured
-`constraints` và `success`. W3 fixture nên thử nested metric/constraint; chỉ tách tới
-item-level nếu conflict hoặc confirmation UX chứng minh cần thiết.
+Remaining design risk: local receipt không có cryptographic human signer và
+claim-group granularity có thể vẫn quá thô cho structured `constraints`/`success`.
+Rủi ro đầu được giữ rõ trong trust boundary và policy; rủi ro sau được theo dõi qua
+nested/cross-domain fixture trước khi cân nhắc item-level schema.
 
 ## Quyết định chuyển W3
 
 W3 được phép hiện thực hóa schema/validator proposal dựa trên các invariant sau:
 
 1. State luôn derived.
-2. Confirmation là receipt-backed owner event.
+2. Confirmation là receipt-backed owner-authorized event; không claim cryptographic
+   human identity.
 3. Git/research inference không tự thành confirmed truth.
 4. Actual Genesis luôn application-owned.
 5. Supersession giữ lịch sử và chống stale/concurrent mutation.
@@ -250,12 +272,18 @@ W3 được phép hiện thực hóa schema/validator proposal dựa trên các 
 ## W3 implementation receipt
 
 - Core contract: `.agents/core/contracts/project-genesis.schema.json`.
+- Durable receipt contract:
+  `.agents/core/contracts/project-genesis-confirmation-receipt.schema.json`.
 - Read-only validator: `.agents/_tools/agent_os_genesis.py`.
 - CLI surface: `python3 .agents/_tools/agent_os_cli.py genesis doctor`.
 - Lifecycle state không được lưu trong document; doctor derive theo precedence đã
   review.
 - JSON syntax hoặc schema envelope lỗi trả `draft` cùng
   `GENESIS_DOCUMENT_INVALID`; nó không giả vờ là một semantic conflict.
-- Focused acceptance fixture `.agents/_tools/test-project-genesis.py` pass 7/7.
+- Focused acceptance fixture `.agents/_tools/test-project-genesis.py` pass 9/9 sau
+  AOS14-R1.
 - W3 không tạo `.agents/project/genesis.json`, template, projection hoặc migration;
   các phần đó vẫn thuộc W4-W6.
+
+Audit và corrective decision đầy đủ:
+[`w1-w5-integrity-audit.md`](w1-w5-integrity-audit.md).

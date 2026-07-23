@@ -283,8 +283,8 @@ AOS-21.
 
 ### AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Implementation đang hoạt động; AOS14-W1-W4 đã verify schema, derived
-lifecycle doctor và template/projection/migration design; chưa release.**
+Trạng thái: **Implementation đang hoạt động; AOS14-W1–W5 đã được re-audit và
+remediate qua AOS14-R1; W6 implementation/release còn lại.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
@@ -313,13 +313,21 @@ thành confirmation ngầm cho mọi product truth.
 W2 schema proposal nằm tại
 [`genesis-schema-proposal.md`](evolution/aos-14/analysis/genesis-schema-proposal.md).
 Thiết kế dùng claim group có provenance riêng, state được derive, confirmation bằng
-owner receipt và actual Genesis ở `.agents/project/genesis.json`. W3 đã hiện thực
-Core schema, read-only validator, stable reason code và focused fixture 7/7; invalid
+durable application-owned receipt và actual Genesis ở `.agents/project/genesis.json`.
+AOS14-R1 audit lại toàn bộ W1–W5, sửa inline-confirmation trust gap, evidence-basis
+drift, empty truth, bare project-decision, schema/runtime parity, boot budget và
+non-executable assurance overclaim. W3/R1 hiện có Core schema, confirmation receipt
+schema, read-only validator, stable reason code và focused fixture 9/9; invalid
 document được phân loại `draft`, không bị gọi sai là semantic conflict. W4 design tại
 [`genesis-template-projection-migration.md`](evolution/aos-14/analysis/genesis-template-projection-migration.md)
 khóa unbound placeholder, confirmed-only source-hash-bound projection và migration
-transaction tách khỏi owner confirmation. W5 là bước kế tiếp cho adversarial fixture
-và package purity.
+transaction tách khỏi owner confirmation. W5/R1 verify 46/46 executable fixture gồm
+ba domain và release selection; 6/6 migration/projection case vẫn explicit
+non-executable. Predicted-release snapshot 205 entry pass aggregate 32/32; canonical
+manifest AOS-13.2 chưa rebuild. Audit canonical:
+[`w1-w5-integrity-audit.md`](evolution/aos-14/analysis/w1-w5-integrity-audit.md).
+W6 là bước kế tiếp để implement sáu contract còn lại, confirmation/migration
+transaction, bounded projection, canonical release và fresh-session recovery.
 
 Exit gate:
 

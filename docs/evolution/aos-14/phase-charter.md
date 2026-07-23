@@ -1,6 +1,6 @@
 # AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Implementation đang hoạt động; W3 validator đã verify, chưa release**
+Trạng thái: **Implementation đang hoạt động; W1–W5 đã re-audit/remediate, chưa release**
 
 ## Mục đích
 
@@ -40,18 +40,20 @@ không tự thay đổi mission.
 
 | ID | Công việc | Trạng thái |
 | --- | --- | --- |
-| AOS14-W1 | Inventory contract tái sử dụng và khóa phase boundary | Verified |
-| AOS14-W2 | Thiết kế Genesis schema, field authority và supersession | Verified |
-| AOS14-W3 | Hiện thực schema, validator, lifecycle và doctor reason code | Verified |
-| AOS14-W4 | Thiết kế project template, boot projection và migration | Verified |
-| AOS14-W5 | Tạo adversarial fixture cho sáu trạng thái và package purity | Planned |
+| AOS14-W1 | Inventory contract tái sử dụng và khóa phase boundary | Re-audited/Verified |
+| AOS14-W2 | Thiết kế Genesis schema, field authority và supersession | Re-audited/Verified |
+| AOS14-W3 | Hiện thực schema, validator, lifecycle và doctor reason code | Remediated/Verified |
+| AOS14-W4 | Thiết kế project template, boot projection và migration | Re-audited/Verified |
+| AOS14-W5 | Tạo adversarial fixture cho sáu trạng thái và package purity | Remediated/Verified |
+| AOS14-R1 | Re-audit integrity W1–W5 và sửa authority/validation gap | Verified |
 | AOS14-W6 | Implement, verify, release và fresh-session recovery | Planned |
 
-W1 xác minh nền tái sử dụng và ranh giới phase. W2 review schema proposal theo claim
-group, confirmation receipt và derived lifecycle state. W3 đã thêm Core JSON Schema,
-doctor dependency-free chỉ đọc, CLI `agent-os genesis doctor` và fixture tập trung
-cho sáu lifecycle state cùng nhánh invalid. Actual Genesis vẫn chưa được tạo; template,
-boot projection, migration, full adversarial suite và release còn thuộc W4-W6.
+W1 xác minh nền tái sử dụng và ranh giới phase. AOS14-R1 audit lại W1–W5 và phát hiện
+trust model inline confirmation, value-only basis, empty truth, bare project decision,
+schema/runtime parity và non-executable assurance gap. W2–W5 đã được sửa theo durable
+application-owned confirmation receipt, evidence-bound claim basis, semantic/budget
+gate và adversarial coverage. Actual Genesis vẫn chưa được tạo; template, projection,
+migration/confirmation write transaction và release còn thuộc W6.
 
 ## Contract tối thiểu phải thiết kế
 
@@ -102,16 +104,17 @@ Kết quả W1: **ACCEPTED_WITH_GATES**.
 - Material risk: supersession graph vòng hoặc dangling; W3/W5 phải validation và có
   fixture riêng.
 
-## Kết quả W3 và hành động tiếp theo
+## Kết quả W3/R1 và hành động tiếp theo
 
-W3 khóa invalid JSON/schema vào `draft` với `GENESIS_DOCUMENT_INVALID`; state
+W3/R1 khóa strict JSON/schema vào `draft` với `GENESIS_DOCUMENT_INVALID`; state
 `conflicting` chỉ dành cho supersession graph lỗi hoặc active singleton claim không
 tương thích. Các reason code còn lại là `GENESIS_MISSING`,
 `GENESIS_PROJECT_CONTAMINATION`, `GENESIS_CLAIM_GRAPH_CONFLICT`,
-`GENESIS_EVIDENCE_OR_CONFIRMATION_STALE` và `GENESIS_CONFIRMATION_INCOMPLETE`.
-Focused fixture pass 7/7 cho missing, invalid, contaminated, conflicting, stale,
-draft và confirmed. Baseline release AOS-13.2 và manifest của nó không bị rewrite
-giữa phase; full manifest/aggregate release gate thuộc W6.
+`GENESIS_EVIDENCE_OR_CONFIRMATION_STALE`, `GENESIS_CONFIRMATION_INCOMPLETE`,
+`GENESIS_REQUIRED_VALUE_EMPTY`, `GENESIS_EXTENSION_VALIDATION_REQUIRED` và
+`GENESIS_BOOT_BUDGET_EXCEEDED`. Focused fixture pass 9/9. Baseline release AOS-13.2
+và manifest của nó không bị rewrite giữa phase; full canonical manifest/release gate
+thuộc W6.
 
 W4 đã review thiết kế tại
 `analysis/genesis-template-projection-migration.md`. Template release-owned chỉ là
@@ -121,6 +124,21 @@ bound, tách lifecycle khỏi Context Memory. Migration Agent OS tiếp tục pr
 `project/**`; Genesis migration là transaction riêng và apply không đồng nghĩa owner
 confirmation.
 
-Bước kế tiếp là AOS14-W5: tạo adversarial fixture cho sáu lifecycle state, unbound
-template, partial/stale migration, projection drift và package purity; không tạo actual
-confirmed Genesis cho canonical workspace.
+W5/R1 dùng corpus `evals/project-genesis-adversarial.json` và harness
+`_tools/test-project-genesis-adversarial.py`. Kết quả là 46/46 fixture thực thi PASS
+cho lifecycle, receipt/evidence forgery, semantic completeness, graph, strict JSON,
+secret/path/symlink safety, boot budget, ba domain và release selection. 6/6 contract
+migration/projection được ghi rõ là non-executable specification trước W6. Actual
+`project/genesis.json` và confirmation ledger bị loại khỏi release selection; unbound
+template path vẫn release-owned.
+
+Audit authority:
+[`analysis/w1-w5-integrity-audit.md`](analysis/w1-w5-integrity-audit.md).
+
+Predicted-release snapshot với 205 release entry pass full aggregate 32/32; canonical
+workspace vẫn 24/32 vì 8 gate phụ thuộc manifest AOS-13.2 chưa rebuild. Đây là
+pre-release regression evidence, không phải release receipt.
+
+Bước kế tiếp là AOS14-W6: implement template, projection, initializer/migration
+transaction và các reason code còn thiếu; chuyển sáu contract fixture thành executable,
+chạy full verification, release checkpoint hai commit và fresh-session recovery.
