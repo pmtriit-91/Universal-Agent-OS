@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "verification_id": "aos15-cr-f04-cross-platform-integrity",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f04-cross-platform-integrity",
+  "base_commit": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187",
+  "verified_at": "2026-07-23",
+  "result": "pass-local-pending-hosted-windows",
+  "scope": {
+    "genesis": "Git-canonical evidence and source hashing for tracked clean paths with raw transaction-byte fallback",
+    "context_memory": "legacy recovery fixture binds exact reachable Git blob while working tree is CRLF",
+    "telemetry": "verified POSIX mode 0600 or Windows current-user DPAPI key protection"
+  },
+  "verification": {
+    "genesis_transactions": {
+      "result": "pass",
+      "passed": 7,
+      "total": 7,
+      "autocrlf": true,
+      "crlf_worktree_asserted": true
+    },
+    "genesis_validator": {
+      "result": "pass",
+      "passed": 9,
+      "total": 9
+    },
+    "genesis_adversarial": {
+      "result": "pass",
+      "passed": 52,
+      "total": 52
+    },
+    "context_memory": {
+      "result": "pass",
+      "passed": 32,
+      "total": 32
+    },
+    "telemetry_privacy": {
+      "result": "pass",
+      "passed": 10,
+      "total": 10
+    },
+    "capability_lifecycle": {
+      "result": "pass",
+      "passed": 23,
+      "total": 23
+    },
+    "core": {
+      "result": "pass",
+      "passed": 214,
+      "total": 214,
+      "manifest_release_id": "aos15-cr-f04-cross-platform-integrity-working",
+      "manifest_provenance": "working-baseline"
+    },
+    "aggregate": {
+      "result": "pass",
+      "passed": 40,
+      "total": 40
+    },
+    "routing": "pass",
+    "python_compile": "pass",
+    "json_parse": "pass",
+    "git_diff_check": "pass"
+  },
+  "security_contract": {
+    "posix": "The raw 32-byte HMAC key is accepted only after chmod succeeds and the observed mode is exactly 0600.",
+    "windows": "The 32-byte HMAC key is stored only as a DPAPI current-user blob with domain-specific optional entropy. Existing raw 32-byte Windows keys are atomically upgraded.",
+    "failure_boundary": "A symlink, malformed key, permission failure, DPAPI failure, decrypt failure, or invalid key length fails closed before telemetry append.",
+    "portability_limit": "Windows DPAPI binds telemetry key recovery to the same user and normally the same machine. Telemetry is local runtime state and is not a portable release or Context Memory authority."
+  },
+  "external_contract_references": [
+    {
+      "authority": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata",
+      "verified_claims": [
+        "Default protection is normally scoped to the same logon credentials and machine.",
+        "CRYPTPROTECT_UI_FORBIDDEN supports non-interactive operation.",
+        "The output DATA_BLOB allocation must be released with LocalFree."
+      ]
+    },
+    {
+      "authority": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata",
+      "verified_claims": [
+        "The same optional entropy must be supplied during unprotect.",
+        "Unprotect performs an integrity check.",
+        "The output DATA_BLOB allocation must be released with LocalFree."
+      ]
+    }
+  ],
+  "final_review": {
+    "verdict": "pass-local-pending-hosted-windows",
+    "remaining_local_blockers": 0,
+    "remaining_local_material_findings": 0,
+    "remaining_external_gate": "GitHub Actions Windows runner must pass the full aggregate after checkpoint publication."
+  },
+  "hosted_ci": {
+    "status": "pending",
+    "required_jobs": [
+      "ubuntu-latest",
+      "macos-latest",
+      "windows-latest"
+    ],
+    "verified_release_claimed": false
+  },
+  "w3_open": false,
+  "raw_conversation_stored": false
+}

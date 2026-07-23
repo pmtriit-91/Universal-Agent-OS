@@ -181,12 +181,13 @@ def main() -> None:
         git(project, "commit", "-qm", "persist confirmed application Genesis")
         clone = Path(temporary) / "fresh-clone"
         subprocess.run(
-            ["git", "clone", "-q", str(project), str(clone)],
+            ["git", "-c", "core.autocrlf=true", "clone", "-q", str(project), str(clone)],
             capture_output=True,
             text=True,
             timeout=30,
             check=True,
         )
+        git(clone, "config", "core.autocrlf", "true")
         fresh_root = clone / ".agents"
         fresh_doctor = doctor(fresh_root)
         fresh_projection = GenesisService(fresh_root).projection_status()
@@ -196,6 +197,7 @@ def main() -> None:
                 "passed": (
                     fresh_doctor.get("state") == "confirmed"
                     and fresh_projection.get("ok") is True
+                    and b"\r\n" in (clone / "README.md").read_bytes()
                     and set(fresh_projection.get("claims", {})) == TRUTH_SLOTS
                     and fresh_projection["claims"]["identity"] == {"project_id": "w6-fixture"}
                 ),

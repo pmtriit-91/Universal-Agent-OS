@@ -521,6 +521,9 @@ def case_legacy_handoff_reachable_history_recovers(base: Path) -> bool:
     (service.project_root / "README.md").write_text("# Later committed evidence\n", encoding="utf-8")
     run(["git", "add", "README.md"], service.project_root)
     run(["git", "commit", "-m", "add later evidence"], service.project_root)
+    run(["git", "config", "core.autocrlf", "true"], service.project_root)
+    (service.project_root / "README.md").write_bytes(b"# Later committed evidence\r\n")
+    committed_blob = service.git_blob_bytes(service.head(), "README.md")
     receipt = {
         "schema_version": 1,
         "id": "handoff-" + "2" * 24,
@@ -535,7 +538,7 @@ def case_legacy_handoff_reachable_history_recovers(base: Path) -> bool:
         "next_action": "Resolve the exact bytes from reachable history.",
         "evidence": [{
             "path": "README.md",
-            "sha256": sha256_bytes((service.project_root / "README.md").read_bytes()),
+            "sha256": sha256_bytes(committed_blob or b""),
         }],
     }
     receipt["content_sha256"] = receipt_hash(receipt)
@@ -544,6 +547,7 @@ def case_legacy_handoff_reachable_history_recovers(base: Path) -> bool:
     durability = health.get("handoff_durability", {})
     return bool(
         health.get("state") == "FRESH"
+        and b"\r\n" in (service.project_root / "README.md").read_bytes()
         and not health.get("warnings")
         and durability.get("legacy_recoverable_references") == 1
         and durability.get("unrecoverable_references") == 0

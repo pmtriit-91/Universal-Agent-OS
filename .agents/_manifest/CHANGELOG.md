@@ -2,6 +2,16 @@
 
 ## V9.1.0 — Portable documentation governance
 
+- Made Project Genesis evidence, confirmation receipts, source guards, and
+  projections use Git-canonical bytes for tracked clean paths while preserving raw
+  bytes for uncommitted transaction state, so CRLF checkout transforms do not make a
+  confirmed Genesis stale.
+- Added an enforced `core.autocrlf=true` fresh-clone fixture and corrected the
+  Context Memory legacy-history fixture to claim only exact reachable Git-blob
+  bytes, even when the working tree uses CRLF.
+- Protected telemetry HMAC keys with verified mode `0600` on POSIX and current-user
+  DPAPI on Windows; existing raw Windows keys are upgraded in place and any
+  protection failure remains fail closed.
 - Hardened `verified-release` manifest creation so locator and commit must be
   supplied together, the commit must exist and equal Git `HEAD`, the locator must
   match a configured fetch or push remote, and every release-owned byte must match

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import stat
 import tempfile
 from copy import deepcopy
@@ -16,6 +17,7 @@ from agent_os_capability_lifecycle import (
     DESCRIPTORS,
     REGISTRY,
     CapabilityLifecycleService,
+    TELEMETRY_KEY_DPAPI_PREFIX,
     recent_jsonl_lines,
     receipt_hash,
     usage_receipt_errors,
@@ -102,19 +104,26 @@ def main() -> None:
             }
         )
 
-        key = service.telemetry_salt.read_bytes()
+        key = service.telemetry_key()
+        stored_key = service.telemetry_salt.read_bytes()
         expected_evidence = [
-            service.telemetry_hmac(key, b"evidence", EVIDENCE_MARKER.encode("utf-8")),
-            service.telemetry_hmac(key, b"evidence", SECRET_MARKER.encode("utf-8")),
+            service.telemetry_hmac(key or b"", b"evidence", EVIDENCE_MARKER.encode("utf-8")),
+            service.telemetry_hmac(key or b"", b"evidence", SECRET_MARKER.encode("utf-8")),
         ]
+        platform_key_protected = (
+            stored_key.startswith(TELEMETRY_KEY_DPAPI_PREFIX)
+            and stored_key != key
+            and service.telemetry_key() == key
+        ) if os.name == "nt" else stat.S_IMODE(service.telemetry_salt.stat().st_mode) == 0o600
         results.append(
             {
                 "id": "hashes-are-keyed-and-domain-separated",
                 "passed": bool(
-                    receipt.get("evidence_hashes") == expected_evidence
+                    key
+                    and receipt.get("evidence_hashes") == expected_evidence
                     and receipt.get("task_hash") == service.telemetry_hmac(key, b"task", TASK_MARKER.encode("utf-8"))
                     and service.telemetry_hmac(key, b"task", EVIDENCE_MARKER.encode("utf-8")) != expected_evidence[0]
-                    and stat.S_IMODE(service.telemetry_salt.stat().st_mode) == 0o600
+                    and platform_key_protected
                 ),
             }
         )
@@ -144,6 +153,31 @@ def main() -> None:
                 "id": "corrupt-hmac-key-fails-closed",
                 "passed": corrupt_result.get("reason_codes") == ["USAGE_TELEMETRY_KEY_INVALID"]
                 and not corrupt_service.telemetry.exists(),
+            }
+        )
+
+        legacy_key_service = fixture(base, "legacy-key")
+        legacy_key_service.telemetry_salt.parent.mkdir(parents=True, exist_ok=True)
+        legacy_key = b"k" * 32
+        legacy_key_service.telemetry_salt.write_bytes(legacy_key)
+        if os.name != "nt":
+            os.chmod(legacy_key_service.telemetry_salt, 0o644)
+        migrated_key = legacy_key_service.telemetry_key()
+        migrated_storage = legacy_key_service.telemetry_salt.read_bytes()
+        results.append(
+            {
+                "id": "existing-key-is-upgraded-to-platform-protection",
+                "passed": bool(
+                    migrated_key == legacy_key
+                    and (
+                        (
+                            migrated_storage.startswith(TELEMETRY_KEY_DPAPI_PREFIX)
+                            and migrated_storage != legacy_key
+                        )
+                        if os.name == "nt"
+                        else stat.S_IMODE(legacy_key_service.telemetry_salt.stat().st_mode) == 0o600
+                    )
+                ),
             }
         )
 

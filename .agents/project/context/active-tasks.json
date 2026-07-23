@@ -713,6 +713,39 @@
         ".agents/core/contracts/activation-receipt.schema.json",
         ".agents/core/contracts/capability-usage-review.schema.json"
       ]
+    },
+    {
+      "id": "aos15-repair-cr-f04-cross-platform-integrity",
+      "title": "Repair Genesis, Context Memory fixture, and telemetry key protection on Windows",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/_tools/agent_os_genesis_transactions.py",
+        ".agents/_tools/test-project-genesis-transactions.py",
+        ".agents/_tools/test-context-memory.py",
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/test-telemetry-privacy.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/**",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "CHANGELOG.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187",
+      "status": "active",
+      "claimed_at": "2026-07-23T12:09:05Z",
+      "updated_at": "2026-07-23T12:09:05Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
     }
   ]
 }

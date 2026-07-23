@@ -19,6 +19,7 @@ import hmac
 import json
 import os
 import re
+import stat
 import subprocess
 import tempfile
 from copy import deepcopy
@@ -44,6 +45,9 @@ USAGE_MAX_TASK_BYTES = 65536
 USAGE_MAX_EVIDENCE_ITEMS = 8
 USAGE_MAX_EVIDENCE_BYTES = 4096
 USAGE_MAX_STORED_RECEIPT_BYTES = 4096
+TELEMETRY_KEY_BYTES = 32
+TELEMETRY_KEY_DPAPI_PREFIX = b"agent-os-dpapi-v1\0"
+TELEMETRY_KEY_DPAPI_ENTROPY = b"agent-os-telemetry-key-v2"
 USAGE_RECEIPT_FIELDS = {
     "schema_version",
     "receipt_id",
@@ -99,6 +103,85 @@ def parse_time(value: str) -> datetime:
 
 def sha256_bytes(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
+
+
+def windows_dpapi(content: bytes, *, protect: bool) -> bytes | None:
+    """Protect or unprotect bytes for the current Windows user via DPAPI."""
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class DataBlob(ctypes.Structure):
+            _fields_ = [
+                ("cbData", wintypes.DWORD),
+                ("pbData", ctypes.POINTER(ctypes.c_ubyte)),
+            ]
+
+        def blob(value: bytes) -> tuple[DataBlob, Any]:
+            buffer = ctypes.create_string_buffer(value)
+            return (
+                DataBlob(
+                    len(value),
+                    ctypes.cast(buffer, ctypes.POINTER(ctypes.c_ubyte)),
+                ),
+                buffer,
+            )
+
+        input_blob, input_buffer = blob(content)
+        entropy_blob, entropy_buffer = blob(TELEMETRY_KEY_DPAPI_ENTROPY)
+        output_blob = DataBlob()
+        crypt32 = ctypes.WinDLL("crypt32", use_last_error=True)
+        crypt32.CryptProtectData.argtypes = [
+            ctypes.POINTER(DataBlob),
+            wintypes.LPCWSTR,
+            ctypes.POINTER(DataBlob),
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            wintypes.DWORD,
+            ctypes.POINTER(DataBlob),
+        ]
+        crypt32.CryptProtectData.restype = wintypes.BOOL
+        crypt32.CryptUnprotectData.argtypes = [
+            ctypes.POINTER(DataBlob),
+            ctypes.c_void_p,
+            ctypes.POINTER(DataBlob),
+            ctypes.c_void_p,
+            ctypes.c_void_p,
+            wintypes.DWORD,
+            ctypes.POINTER(DataBlob),
+        ]
+        crypt32.CryptUnprotectData.restype = wintypes.BOOL
+        operation = (
+            crypt32.CryptProtectData
+            if protect
+            else crypt32.CryptUnprotectData
+        )
+        description = "Universal Agent OS telemetry key" if protect else None
+        succeeded = operation(
+            ctypes.byref(input_blob),
+            description,
+            ctypes.byref(entropy_blob),
+            None,
+            None,
+            0x1,
+            ctypes.byref(output_blob),
+        )
+        _ = input_buffer, entropy_buffer
+        if not succeeded or not output_blob.pbData:
+            return None
+        try:
+            return ctypes.string_at(output_blob.pbData, output_blob.cbData)
+        finally:
+            local_free = ctypes.WinDLL("kernel32", use_last_error=True).LocalFree
+            local_free.argtypes = [ctypes.c_void_p]
+            local_free.restype = ctypes.c_void_p
+            local_free(ctypes.cast(output_blob.pbData, ctypes.c_void_p))
+    except Exception:
+        # The FFI boundary is security-sensitive: any platform/signature failure
+        # must disable telemetry rather than expose or persist an unprotected key.
+        return None
 
 
 def canonical_hash(value: Any) -> str:
@@ -1336,13 +1419,22 @@ class CapabilityLifecycleService:
     def telemetry_key(self) -> bytes | None:
         """Load or create the local telemetry HMAC key without disclosing it."""
         self.telemetry_salt.parent.mkdir(parents=True, exist_ok=True)
+        if self.telemetry_salt.is_symlink():
+            return None
         if not self.telemetry_salt.exists():
             descriptor: int | None = None
             try:
+                key = os.urandom(TELEMETRY_KEY_BYTES)
+                if os.name == "nt":
+                    protected = windows_dpapi(key, protect=True)
+                    if protected is None:
+                        return None
+                    stored = TELEMETRY_KEY_DPAPI_PREFIX + protected
+                else:
+                    stored = key
                 descriptor = os.open(self.telemetry_salt, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-                key = os.urandom(32)
-                written = os.write(descriptor, key)
-                if written != len(key):
+                written = os.write(descriptor, stored)
+                if written != len(stored):
                     return None
                 os.fsync(descriptor)
             except FileExistsError:
@@ -1352,15 +1444,35 @@ class CapabilityLifecycleService:
             finally:
                 if descriptor is not None:
                     os.close(descriptor)
-        try:
-            key = self.telemetry_salt.read_bytes()
-        except OSError:
+        if self.telemetry_salt.is_symlink() or not self.telemetry_salt.is_file():
             return None
         try:
-            os.chmod(self.telemetry_salt, 0o600)
+            stored = self.telemetry_salt.read_bytes()
         except OSError:
             return None
-        return key if len(key) == 32 else None
+        if os.name == "nt":
+            if stored.startswith(TELEMETRY_KEY_DPAPI_PREFIX):
+                key = windows_dpapi(stored[len(TELEMETRY_KEY_DPAPI_PREFIX):], protect=False)
+            elif len(stored) == TELEMETRY_KEY_BYTES:
+                key = stored
+                protected = windows_dpapi(key, protect=True)
+                if protected is None:
+                    return None
+                try:
+                    atomic_bytes(self.telemetry_salt, TELEMETRY_KEY_DPAPI_PREFIX + protected)
+                except OSError:
+                    return None
+            else:
+                return None
+        else:
+            try:
+                os.chmod(self.telemetry_salt, 0o600)
+                if stat.S_IMODE(self.telemetry_salt.stat().st_mode) != 0o600:
+                    return None
+            except OSError:
+                return None
+            key = stored
+        return key if key is not None and len(key) == TELEMETRY_KEY_BYTES else None
 
     @staticmethod
     def telemetry_hmac(key: bytes, domain: bytes, value: bytes) -> str:

@@ -227,8 +227,10 @@
       }
     },
     "cr_f03": {
-      "status": "pass-after-remediation-pending-checkpoint",
+      "status": "checkpointed",
       "implementation_base_commit": "815427924da52c69a8d7d4c469c6ff7fc8b60c29",
+      "content_commit": "850af15d639f54c453cecdc32744b1b6b3f46c91",
+      "handoff_commit": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187",
       "activation_receipt_schema_version": 2,
       "task_and_evidence_persistence": "domain-separated local hmac only",
       "legacy_schema_v1_authority": false,
@@ -241,7 +243,7 @@
       "manifest_release_id": "aos15-cr-f03-telemetry-privacy-working",
       "manifest_provenance": "working-baseline",
       "final_review": {
-        "verdict": "pass-after-remediation-pending-checkpoint",
+        "verdict": "pass-after-remediation",
         "material_findings": 4,
         "material_findings_remediated": 4,
         "remediations": [
@@ -252,6 +254,46 @@
         ],
         "remaining_in_scope_blockers": 0,
         "remaining_in_scope_material_findings": 0
+      }
+    },
+    "cr_f04": {
+      "status": "implemented-local-pending-hosted-windows",
+      "implementation_base_commit": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187",
+      "task_id": "aos15-repair-cr-f04-cross-platform-integrity",
+      "genesis_hash_semantics": "Git-canonical HEAD bytes for tracked clean paths; actual bytes for uncommitted transaction state",
+      "context_memory_runtime_changed": false,
+      "context_memory_fixture_semantics": "legacy receipt hashes exact reachable Git blob while working tree is CRLF",
+      "telemetry_key_protection": {
+        "posix": "verified mode 0600",
+        "windows": "DPAPI current-user with domain-specific optional entropy",
+        "failure_mode": "fail-closed-before-telemetry-append"
+      },
+      "local_focused_verification": {
+        "genesis_transactions": "7/7 pass with core.autocrlf=true and CRLF assertion",
+        "genesis_validator": "9/9 pass",
+        "genesis_adversarial": "52/52 pass",
+        "context_memory": "32/32 pass",
+        "telemetry_privacy": "10/10 pass",
+        "capability_lifecycle": "23/23 pass"
+      },
+      "core": "214/214 pass",
+      "aggregate": "40/40 pass",
+      "manifest_release_id": "aos15-cr-f04-cross-platform-integrity-working",
+      "manifest_provenance": "working-baseline",
+      "platform_contract_references": [
+        "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata",
+        "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata"
+      ],
+      "hosted_windows": "pending",
+      "final_review": {
+        "verdict": "pass-local-pending-hosted-windows",
+        "field_findings_remediated": [
+          "legacy Context Memory fixture no longer claims working-tree CRLF bytes as reachable Git evidence",
+          "telemetry key confidentiality now has native POSIX and Windows protection profiles"
+        ],
+        "remaining_local_blockers": 0,
+        "remaining_local_material_findings": 0,
+        "remaining_external_gate": "hosted Windows aggregate pass"
       }
     },
     "unresolved_findings": [
@@ -288,6 +330,16 @@
       "id": "usage-telemetry-redaction",
       "result": "reproduced",
       "observed": "raw evidence text was persisted while the receipt declared raw_prompt_stored=false"
+    },
+    {
+      "id": "context-memory-legacy-fixture-crlf-provenance",
+      "result": "reproduced-and-corrected",
+      "observed": "the fixture hashed CRLF working-tree bytes that did not exist in the reachable LF Git blob, while the runtime correctly searched exact committed bytes"
+    },
+    {
+      "id": "telemetry-key-posix-mode-on-windows",
+      "result": "reproduced-and-remediated-locally",
+      "observed": "the privacy fixture treated POSIX mode 0600 as a universal confidentiality proof; the runtime now uses verified POSIX mode or Windows current-user DPAPI"
     },
     {
       "id": "ci-whitespace-committed-diff",

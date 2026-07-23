@@ -82,7 +82,7 @@ checkpoint tự nhất quán; nó không thay hosted multi-OS evidence.
 | CR-F01 | Blocker | Durable reference chưa bắt buộc exact byte tồn tại trong Git commit đã khai. Handoff có 23/152 reference thuộc 8/23 receipt không còn reachable từ current file hoặc reachable Git history; chỉ 5 còn trong dangling blob và 18 không còn trong object database. `plan-refresh` cũng có thể gắn hash của file chưa commit vào `git_commit=HEAD` rồi doctor vẫn trả `FRESH`. | Audit toàn bộ receipt/Git object; probe refresh ngay trên audit working tree; danh sách receipt trong evidence JSON |
 | CR-F02 | Blocker | `build-manifest` gắn `verified-release` chỉ vì có locator và chuỗi 40 hex; không kiểm commit tồn tại, bằng HEAD, remote hay clean release tree. | Probe dirty tree + commit giả vẫn trả `ok:true` và `verified-release` |
 | CR-F03 | Blocker | Usage telemetry HMAC `task` nhưng lưu `evidence` nguyên văn rồi khai `raw_prompt_stored:false`. | Raw marker xuất hiện trong JSONL sau `record_usage` |
-| CR-F04 | Blocker | Genesis evidence hash phụ thuộc checkout bytes. `core.autocrlf=true` làm fresh clone thành `stale`; hosted Windows fail đúng aggregate case này. | Local reproduction fail riêng `fresh-session-recovery`; hosted run `29986491640` |
+| CR-F04 | Blocker | Genesis evidence hash phụ thuộc checkout bytes. `core.autocrlf=true` làm fresh clone thành `stale`; hosted Windows fail đúng aggregate case này. Follow-up trên run `29996713326` còn lộ hai portability defect tích lũy: fixture legacy CR-F01 lấy hash working-tree CRLF thay vì Git blob và CR-F03 dùng POSIX mode `0600` như acceptance tuyệt đối trên Windows. | Local reproduction fail riêng `fresh-session-recovery`; hosted runs `29986491640` và `29996713326`; focused reproduction của ba aggregate case |
 | CR-F05 | Material | Context Memory doctor không fail closed có cấu trúc khi nested manifest sai type. | `repository: "corrupt"` gây `AttributeError`, exit 1, không có JSON |
 | CR-F06 | Material | Validator task ledger không đạt parity với schema và privacy policy: thiếu status enum, type/time/evidence validation và forbidden-payload scan. | Status lạ + transcript marker không sinh reason code tương ứng |
 | CR-F07 | Material | CI `git diff --check` là no-op với committed diff trên clean checkout. | Fixture committed trailing whitespace: lệnh CI exit 0; `git diff-tree --check --root -r HEAD` exit 2 |
@@ -113,6 +113,17 @@ với `core.autocrlf=true`, chỉ `fresh-session-recovery` fail và doctor báo 
 Binding, README cùng confirmation receipt. Vì vậy đây là portability defect có thể
 tái hiện, không phải trạng thái “đang chạy” chưa kết thúc.
 
+Follow-up sau checkpoint CR-F01 và CR-F03 xác nhận hai failure Windows mới không phải
+hai implementation bug độc lập của Context Memory:
+
+- `legacy-handoff-reachable-history-recovers` tạo receipt v1 từ working-tree bytes
+  CRLF trong khi runtime đúng contract chỉ tìm exact Git blob LF; fixture đã tự tạo
+  provenance không thể tồn tại trong reachable history;
+- telemetry vẫn tạo HMAC đúng, nhưng acceptance
+  `stat.S_IMODE(path.stat().st_mode) == 0o600` giả định permission model POSIX.
+  Windows không chứng minh confidentiality bằng mode bit đó, nên contract cần cơ chế
+  bảo vệ khóa native thay vì bỏ test.
+
 ## Repair gate đề xuất trước W3
 
 | Thứ tự | Scope repair | Acceptance gate |
@@ -120,7 +131,7 @@ tái hiện, không phải trạng thái “đang chạy” chưa kết thúc.
 | 1 | Context/handoff durable evidence | Refresh và receipt mới phải bind exact source hash với existing Git commit; doctor phát hiện uncommitted/dangling/unreachable; lịch sử mất byte được disclosure, không giả phục hồi |
 | 2 | Provenance và privacy | Verified release chỉ sinh từ clean exact HEAD/remote/commit có thật; telemetry không lưu raw prompt/evidence và claim redaction phải đúng byte |
 | 3 | Context Memory fail-closed | Runtime đạt parity schema cho manifest/task/handoff, scan forbidden payload và mọi corruption trả JSON reason code |
-| 4 | Cross-platform Genesis | Evidence normalization hoặc Git-blob semantics rõ ràng; fresh clone pass với `autocrlf=true` và hosted Windows |
+| 4 | Cross-platform integrity | Genesis dùng Git-canonical bytes cho tracked clean evidence; legacy Context Memory fixture chỉ claim hash thực sự có trong Git; telemetry dùng `0600` được kiểm chứng trên POSIX và current-user DPAPI trên Windows; ba focused case cùng hosted Windows phải PASS |
 | 5 | CI assurance/diagnostics | Whitespace kiểm committed range; failed command hiển thị bounded stdout/stderr; full local + hosted matrix sạch |
 
 Repair phải theo Final Review Gate và checkpoint riêng. Sau khi năm gate trên PASS,
@@ -221,8 +232,9 @@ Memory `FRESH`. Đây vẫn là working baseline, không phải verified release
 
 ### Scope 3 — CR-F03: activation telemetry privacy
 
-Trạng thái: **IMPLEMENTED_LOCAL_PENDING_CHECKPOINT** tại base
-`815427924da52c69a8d7d4c469c6ff7fc8b60c29`.
+Trạng thái: **CHECKPOINTED** bằng content commit
+`850af15d639f54c453cecdc32744b1b6b3f46c91` và durable handoff commit
+`ae5ebd141a8fa0f64c2903bafa67ed50a8476187`.
 
 Architecture Challenge trả `PROCEED_WITH_GATES`: telemetry vẫn được giữ để đo số lần
 chọn và tỷ lệ fail/decline, nhưng task và evidence chỉ được persist dưới HMAC cục bộ
@@ -245,7 +257,7 @@ release không tự ý rewrite/delete telemetry application-local. Điều này 
 exposure và future raw write nhưng không claim đã xóa byte v1 từng tồn tại ở một
 consumer cũ.
 
-Focused privacy fixture PASS 9/9, khóa raw marker absence, keyed/domain-separated
+Focused privacy fixture tại checkpoint PASS 9/9, khóa raw marker absence, keyed/domain-separated
 HMAC, giới hạn input, corrupt key, malformed Unicode, schema/hash tamper, receipt v1
 isolation và hash-only read projection.
 
@@ -253,8 +265,53 @@ Final Review phát hiện bốn material gap trong lượt đầu: malformed Uni
 raise, non-string hash container có thể làm validator raise, existing key chưa được
 hạ permission và reader nạp toàn bộ JSONL. Cả bốn đã được remediate và thêm
 regression coverage. Không còn blocker/material finding trong scope; verdict CR-F03
-là `PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`. Evidence:
+gốc là `PASS_AFTER_REMEDIATION`. Portability gap của key protection trên Windows
+được phát hiện sau checkpoint và được quản lý trong scope 4, không sửa ngược receipt
+CR-F03. Evidence:
 [`cr-f03-telemetry-privacy-verification.json`](../evidence/cr-f03-telemetry-privacy-verification.json).
+
+### Scope 4 — CR-F04: cross-platform integrity
+
+Trạng thái: **IMPLEMENTED_LOCAL_PENDING_HOSTED_WINDOWS** trên base
+`ae5ebd141a8fa0f64c2903bafa67ed50a8476187`. Task authority:
+`aos15-repair-cr-f04-cross-platform-integrity`.
+
+Genesis doctor và transaction guard giờ dùng byte canonical từ Git `HEAD` khi path
+được tracked và Git-clean; path untracked, staged hoặc đang trong transaction vẫn
+được hash từ byte thực. Vì vậy checkout LF và CRLF có cùng evidence identity mà
+tampering vẫn làm path rời trạng thái clean và bị phát hiện. Confirmation receipt,
+Project Binding, Genesis source và projection source hash cùng dùng một semantic,
+không còn mỗi bề mặt tự chọn cách hash.
+
+Fixture fresh clone chủ động clone với `core.autocrlf=true`, giữ cấu hình đó trong
+clone, chứng minh working tree thật sự có CRLF rồi yêu cầu Genesis doctor `confirmed`
+và projection hợp lệ. Focused Genesis transaction PASS 7/7; adversarial Genesis
+PASS 52/52 và validator PASS 9/9 cục bộ.
+
+Context Memory runtime không bị nới: evidence mới vẫn bind exact reachable Git blob.
+Regression fixture v1 được sửa để receipt giữ SHA-256 của blob đã commit trong khi
+working tree cố ý là CRLF. Focused Context Memory PASS 32/32, khóa cả điều kiện CRLF
+và exact-history recovery.
+
+Telemetry key dùng hai protection profile có cùng failure boundary:
+
+- POSIX: key raw 32 byte chỉ hợp lệ sau khi mode thực tế bằng `0600`;
+- Windows: key at-rest được bảo vệ bằng DPAPI current-user với entropy
+  domain-specific; raw key 32 byte cũ được nâng cấp tại chỗ sang DPAPI. Symlink,
+  corrupt key, DPAPI failure hoặc permission enforcement failure đều fail closed
+  trước khi append telemetry.
+
+Focused telemetry privacy hiện PASS 10/10 và capability lifecycle PASS 23/23 cục bộ.
+Full working-baseline PASS Core 214/214, aggregate 40/40, routing, compile và
+whitespace diagnostics. Final Review không còn blocker/material local; Microsoft
+DPAPI contract xác nhận default current-user/same-machine scope, optional entropy
+phải giống khi decrypt, integrity được kiểm bằng MAC và output phải `LocalFree`.
+Implementation tuân thủ các boundary đó, không dùng machine-wide flag.
+
+Scope chưa được trả `PASS_AFTER_REMEDIATION` cho tới khi hosted matrix xác nhận
+Windows PASS. Verdict hiện tại là `PASS_LOCAL_PENDING_HOSTED_WINDOWS`; W3 tiếp tục
+bị chặn. Evidence:
+[`cr-f04-cross-platform-verification.json`](../evidence/cr-f04-cross-platform-verification.json).
 
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 

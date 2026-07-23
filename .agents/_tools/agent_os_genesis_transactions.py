@@ -35,6 +35,7 @@ from agent_os_genesis import (
     meaningful_value,
     projected_truth,
     sha256_file,
+    sha256_project_file,
     uncertainty_is_non_blocking,
     valid_datetime,
 )
@@ -231,12 +232,16 @@ class GenesisService:
         )
         if not fingerprint_valid:
             return None, None, None
-        return value, sha256_file(self.binding_path), sha256_file(self.fingerprint_path)
+        return (
+            value,
+            sha256_project_file(self.project_root, self.binding_path),
+            sha256_project_file(self.project_root, self.fingerprint_path),
+        )
 
     def source_guard(self) -> dict[str, Any]:
         if not self.genesis.is_file():
             return {"source_sha256": None, "source_revision": None}
-        source_sha = sha256_file(self.genesis)
+        source_sha = sha256_project_file(self.project_root, self.genesis)
         try:
             source = load_json(self.genesis)
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
@@ -526,7 +531,7 @@ class GenesisService:
                 "path": ".agents/project-template/genesis.json",
                 "state": "unbound",
                 "reason_code": "GENESIS_TEMPLATE_UNBOUND",
-                "sha256": sha256_file(self.template),
+                "sha256": sha256_project_file(self.project_root, self.template),
                 "bytes_copied": False,
             },
             "target": "project/genesis.json",

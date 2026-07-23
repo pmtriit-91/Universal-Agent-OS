@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2, CR-F01 và CR-F02 đã checkpoint; CR-F03 đã implement local qua
-Final Review và chờ checkpoint; cumulative review vẫn REMEDIATION_REQUIRED, W3 bị
-giữ chưa mở**
+Trạng thái: **W1, W2 và CR-F01–CR-F03 đã checkpoint; CR-F04 đã implement local và
+chờ full/hosted Windows verification; cumulative review vẫn REMEDIATION_REQUIRED,
+W3 bị giữ chưa mở**
 
 ## Mục đích
 
@@ -108,14 +108,25 @@ trùng exact Git snapshot; mọi rejection giữ nguyên manifest. Consumer đ�
 buộc `created_from_repository_head == source_commit`. Focused adversarial fixture
 PASS 10/10 và scope trả `PASS_AFTER_REMEDIATION`.
 
-Remediation scope 3 cho CR-F03 đã implement local: activation receipt v2 thay raw
+Remediation scope 3 cho CR-F03 đã checkpoint tại content `850af15d` và handoff
+`ae5ebd1`: activation receipt v2 thay raw
 evidence bằng HMAC domain-separated, giới hạn input/receipt, strict validator và
 read projection chỉ chứa validated hash. Receipt v1 hoặc tampered record bị cô lập,
 đếm `privacy_unsafe_records_ignored` và không tự ý xóa local runtime của consumer.
 Focused fixture PASS 9/9; Final Review đã remediate malformed Unicode, hash container
 sai type, key permission và unbounded read. Working baseline PASS Core 214/214,
-aggregate 40/40 và lifecycle `BOUND`. Scope chờ checkpoint; CR-F04–CR-F08 vẫn mở và
-không được dùng để mở W3 sớm.
+aggregate 40/40 và lifecycle `BOUND`.
+
+Remediation scope 4 cho CR-F04 đã implement local: Genesis dùng Git-canonical bytes
+cho tracked clean evidence nhưng giữ raw transaction bytes cho path chưa commit;
+fresh-clone fixture bắt buộc `core.autocrlf=true` và CRLF thật. Context Memory
+fixture CR-F01 giờ chỉ claim exact Git blob thay vì working-tree CRLF. Telemetry giữ
+mode `0600` được kiểm chứng trên POSIX và bảo vệ khóa current-user bằng DPAPI trên
+Windows. Focused local PASS Genesis 7/7, Genesis validator 9/9, Genesis adversarial
+52/52, Context Memory 32/32, telemetry privacy 10/10 và capability lifecycle 23/23.
+Working baseline PASS Core 214/214, aggregate 40/40 và Final Review local không còn
+blocker/material. Scope còn chờ hosted Windows; CR-F04–CR-F08 chưa được dùng để mở
+W3 sớm.
 
 ## Exit gate
 
@@ -186,9 +197,9 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-CR-F01 và CR-F02 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F03 đã qua Final Review và chờ checkpoint; hành động kế tiếp sau checkpoint là
-tiếp tục tuần tự CR-F04–CR-F08 theo
+CR-F01–CR-F03 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
+CR-F04 đã PASS local Core/aggregate/Final Review và hành động kế tiếp là hosted
+Windows trước khi tiếp tục tuần tự CR-F05–CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task

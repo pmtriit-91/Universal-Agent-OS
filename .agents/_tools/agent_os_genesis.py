@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -76,6 +77,44 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def git_canonical_bytes(project_root: Path, path: Path) -> bytes | None:
+    """Return the HEAD blob for a tracked path whose Git-clean content is unchanged."""
+    try:
+        canonical = path.relative_to(project_root).as_posix()
+        if path.is_symlink() or not path.is_file():
+            return None
+        checks = (
+            ["git", "diff", "--quiet", "--no-ext-diff", "--", canonical],
+            ["git", "diff", "--cached", "--quiet", "--no-ext-diff", "--", canonical],
+        )
+        for command in checks:
+            result = subprocess.run(
+                command,
+                cwd=project_root,
+                capture_output=True,
+                timeout=10,
+                check=False,
+            )
+            if result.returncode != 0:
+                return None
+        result = subprocess.run(
+            ["git", "cat-file", "blob", f"HEAD:{canonical}"],
+            cwd=project_root,
+            capture_output=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return None
+    return result.stdout if result.returncode == 0 else None
+
+
+def sha256_project_file(project_root: Path, path: Path) -> str:
+    """Hash Git-canonical bytes when safe, otherwise hash the transaction bytes."""
+    canonical = git_canonical_bytes(project_root, path)
+    return hashlib.sha256(canonical).hexdigest() if canonical is not None else sha256_file(path)
 
 
 def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -464,7 +503,7 @@ def evidence_health(
         if has_symlink_component(project_root, evidence_path):
             contamination.append(f"symlink evidence is not admissible: {slot}/{claim['claim_id']}:{ref}")
             continue
-        if not evidence_path.is_file() or sha256_file(evidence_path) != evidence["sha256"]:
+        if not evidence_path.is_file() or sha256_project_file(project_root, evidence_path) != evidence["sha256"]:
             stale.append(f"evidence drift: {slot}/{claim['claim_id']}:{ref}")
     return contamination, stale
 
@@ -508,7 +547,7 @@ def confirmation_health(
         or not receipt_path.is_file()
     ):
         return [f"confirmation receipt missing: {slot}/{claim['claim_id']}"]
-    if sha256_file(receipt_path) != confirmation["receipt_sha256"]:
+    if sha256_project_file(project_root, receipt_path) != confirmation["receipt_sha256"]:
         return [f"confirmation receipt byte drift: {slot}/{claim['claim_id']}"]
     try:
         receipt = load_json(receipt_path)
@@ -668,7 +707,7 @@ def doctor(root: Path = ROOT, genesis_path: Path | None = None) -> dict[str, Any
             reason_codes=reason_codes,
             errors=draft,
             revision=document["revision"],
-            source_sha256=sha256_file(path),
+            source_sha256=sha256_project_file(project_root, path),
         )
         return result
     result.update(
@@ -676,7 +715,7 @@ def doctor(root: Path = ROOT, genesis_path: Path | None = None) -> dict[str, Any
         state="confirmed",
         reason_codes=[],
         revision=document["revision"],
-        source_sha256=sha256_file(path),
+        source_sha256=sha256_project_file(project_root, path),
         active_claim_ids={slot: [claim["claim_id"] for claim in claims] for slot, claims in active.items()},
     )
     return result

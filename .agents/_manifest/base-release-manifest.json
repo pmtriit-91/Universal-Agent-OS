@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cr-f03-telemetry-privacy-working",
-  "created_at": "2026-07-23T09:37:23Z",
+  "release_id": "aos15-cr-f04-cross-platform-integrity-working",
+  "created_at": "2026-07-23T12:21:13Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "815427924da52c69a8d7d4c469c6ff7fc8b60c29"
+    "created_from_repository_head": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "3fae4f598c4393020699f94d90a8818cb2b95c231289a9203ebfc20a4b0626db"
+      "sha256": "907ffa20f62459243665b549368534d2ca9a2b16f7f4c00bacf9b99748ca0d33"
     },
     {
       "path": "_manifest/README.md",
@@ -125,7 +125,7 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "710ca55c6419a5d3eec233f2db0ff8f90e311a3abaf052a2e23df3fe48f144b6"
+      "sha256": "788287b307e35afcedf6a97c901d4bf0f0f4f9af2d4e1b3b06f6a501c11a07ca"
     },
     {
       "path": "_tools/agent_os_cli.py",
@@ -155,12 +155,12 @@
     {
       "path": "_tools/agent_os_genesis.py",
       "type": "file",
-      "sha256": "2c457285e386a9212dfd72ef354e35ef7388c0fcc85db2de46a60e87e678770f"
+      "sha256": "596f326d9b18a98f3a60647581914f3454042ed7df299eecda3c99be6bf1ec2c"
     },
     {
       "path": "_tools/agent_os_genesis_transactions.py",
       "type": "file",
-      "sha256": "c451c6e49c822f5053f373156332190f1a04bec8f26cf51d149a5c44a9890e8b"
+      "sha256": "7ad6e83341ca7a7bdc40d052232b31d41cf760d3fd96a3f7dfbb3712e61f6037"
     },
     {
       "path": "_tools/agent_os_lifecycle.py",
@@ -230,7 +230,7 @@
     {
       "path": "_tools/test-context-memory.py",
       "type": "file",
-      "sha256": "20e6855ebe2dbbb428e98861ce1d2b1a6d7c94de8acc077a5d3e9bc8d76b17a9"
+      "sha256": "390a3b3308108c1dd5041ba0e70e8e863d0691c7f4ed6d8ace883c85277519e9"
     },
     {
       "path": "_tools/test-control-center-security.py",
@@ -275,7 +275,7 @@
     {
       "path": "_tools/test-project-genesis-transactions.py",
       "type": "file",
-      "sha256": "f563cb74d4ceebd12f24509b59fe538673f4f4e5ee25879b3804f2e4df2b09f1"
+      "sha256": "7a5e6c2dd7b03927ce4b70ed81e41f4e59518ee683bcae450e0329b16229f174"
     },
     {
       "path": "_tools/test-project-genesis.py",
@@ -310,7 +310,7 @@
     {
       "path": "_tools/test-telemetry-privacy.py",
       "type": "file",
-      "sha256": "04c727fd1aa80d2f28550bb1486396ccb4a057d39bf3445e154ca1d836c3e583"
+      "sha256": "0bccb2e486d54ec3357897816f970bce88e421332bf3d7025f77ac6b93e9e463"
     },
     {
       "path": "_tools/test-update-planner.py",
