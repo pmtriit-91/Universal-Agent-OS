@@ -1451,7 +1451,14 @@ class CapabilityLifecycleService:
                     stored = TELEMETRY_KEY_DPAPI_PREFIX + protected
                 else:
                     stored = key
-                descriptor = os.open(self.telemetry_salt, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+                descriptor = os.open(
+                    self.telemetry_salt,
+                    os.O_CREAT
+                    | os.O_EXCL
+                    | os.O_WRONLY
+                    | getattr(os, "O_BINARY", 0),
+                    0o600,
+                )
                 written = os.write(descriptor, stored)
                 if written != len(stored):
                     return None
@@ -1503,7 +1510,14 @@ class CapabilityLifecycleService:
         self.telemetry.parent.mkdir(parents=True, exist_ok=True)
         descriptor: int | None = None
         try:
-            descriptor = os.open(self.telemetry, os.O_APPEND | os.O_CREAT | os.O_WRONLY, 0o600)
+            descriptor = os.open(
+                self.telemetry,
+                os.O_APPEND
+                | os.O_CREAT
+                | os.O_WRONLY
+                | getattr(os, "O_BINARY", 0),
+                0o600,
+            )
             written = os.write(descriptor, payload)
             if written != len(payload):
                 return False

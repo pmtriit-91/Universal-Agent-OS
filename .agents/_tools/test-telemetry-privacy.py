@@ -119,6 +119,9 @@ def main() -> None:
         results.append(
             {
                 "id": "raw-input-never-persists",
+                "error": ",".join(recorded.get("reason_codes", []))
+                if recorded.get("ok") is not True
+                else None,
                 "passed": bool(
                     recorded.get("ok")
                     and TASK_MARKER not in raw_log
