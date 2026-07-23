@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "handoff-b552d8d648555bc44e6c24fc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos14-w4-genesis-template-projection-migration",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "c98c73c95b1237c276508ee5d7f10c922cc4b1b8",
+  "created_at": "2026-07-23T02:51:12Z",
+  "verified_outcomes": [
+    "The W4 constitution-first review confirms that Genesis template, boot projection, and migration are necessary to make W3 usable without replacing Project Binding or Context Memory.",
+    "The release-owned Genesis template is an unbound empty placeholder; a transactional initializer materializes a project-bound application draft and never copies placeholder bytes as authority.",
+    "Genesis boot projection is application-owned, confirmed-only, revision/source-hash bound, and independent from Context Memory lifecycle.",
+    "Agent OS release migration continues to preserve project/**; Genesis application migration is a separate atomic transaction whose apply confirmation is not semantic owner confirmation.",
+    "Legacy README, project-overview, Project Memory, and NotebookLM content can only enter migration as hashed draft or historical evidence.",
+    "Architecture challenge accepted the design with explicit gates for confirmation UX, atomic rollback, secret filtering, projection drift, partial migration, and package contamination."
+  ],
+  "unresolved_risks": [
+    "The template, projection generator, Genesis migration transaction, CLI surface, and reason codes are design-only until W6 implementation.",
+    "W5 must provide adversarial fixtures for unbound template use, graph/state precedence, stale plans, partial migration rollback, projection drift, and consumer package purity.",
+    "Nested success and constraint claims may still create confirmation fatigue and require item-level fixture evidence.",
+    "The AOS-13.2 release manifest remains intentionally unchanged until the AOS-14 W6 release checkpoint."
+  ],
+  "next_action": "After reviewing and checkpointing W4, claim AOS14-W5 at the new clean HEAD and implement the complete adversarial Genesis fixture matrix and package-purity checks without creating a confirmed canonical Genesis instance.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",
+      "sha256": "9d743d07e6774ace52bc28f7679019135e245cdc9a0574fbb5fe3398b386a793"
+    },
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+      "sha256": "3b4b0a719f322e57b3f7eb968ba8ad517974d8a327ccb00f880ce67f23871d44"
+    },
+    {
+      "path": "docs/evolution/aos-14/phase-charter.md",
+      "sha256": "fc8664c9b07b51813aec77c955ca5540583dfd6e7d5c1e9dc314368ea6f14a6b"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6567a6466fde1cca96cd7954f2455e37d43256ab985c768abb122ead40a1f7a8"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "c04ac6c4ff8b7ce967bd00e9b0201a89d8f032a03cb6270df7cbba7e2aab514c"
+    }
+  ],
+  "content_sha256": "96d5646d2c3e7c22fe32e3e994214ef87f1d75e0a5b1b43ff3533c6630f74328"
+}

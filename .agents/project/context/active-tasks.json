@@ -371,6 +371,36 @@
         ".agents/core/contracts/context-record.schema.json",
         ".agents/core/contracts/project-binding.schema.json"
       ]
+    },
+    {
+      "id": "aos14-w4-genesis-template-projection-migration",
+      "title": "Design the Project Genesis template, confirmed-only boot projection, and migration contract",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",
+        "docs/evolution/aos-14/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "c98c73c95b1237c276508ee5d7f10c922cc4b1b8",
+      "status": "handed-off",
+      "claimed_at": "2026-07-23T02:48:49Z",
+      "updated_at": "2026-07-23T02:51:12Z",
+      "evidence": [
+        "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+        "docs/evolution/aos-14/analysis/genesis-contract-inventory.md",
+        "docs/evolution/aos-13/analysis/target-constitution-proposal.md",
+        "docs/work-governance-contract.md",
+        ".agents/core/contracts/project-genesis.schema.json",
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/project-template/AGENTS.md",
+        ".agents/project-template/project-overview.md",
+        ".agents/project-template/project-memory.md",
+        ".agents/project-template/context/context-manifest.json",
+        ".agents/_tools/agent_os_migrate.py"
+      ]
     }
   ]
 }

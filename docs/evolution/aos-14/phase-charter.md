@@ -43,7 +43,7 @@ không tự thay đổi mission.
 | AOS14-W1 | Inventory contract tái sử dụng và khóa phase boundary | Verified |
 | AOS14-W2 | Thiết kế Genesis schema, field authority và supersession | Verified |
 | AOS14-W3 | Hiện thực schema, validator, lifecycle và doctor reason code | Verified |
-| AOS14-W4 | Thiết kế project template, boot projection và migration | Planned |
+| AOS14-W4 | Thiết kế project template, boot projection và migration | Verified |
 | AOS14-W5 | Tạo adversarial fixture cho sáu trạng thái và package purity | Planned |
 | AOS14-W6 | Implement, verify, release và fresh-session recovery | Planned |
 
@@ -113,5 +113,14 @@ Focused fixture pass 7/7 cho missing, invalid, contaminated, conflicting, stale,
 draft và confirmed. Baseline release AOS-13.2 và manifest của nó không bị rewrite
 giữa phase; full manifest/aggregate release gate thuộc W6.
 
-Bước kế tiếp là AOS14-W4: thiết kế project template, boot projection và migration
-mà không tạo actual confirmed Genesis cho canonical workspace.
+W4 đã review thiết kế tại
+`analysis/genesis-template-projection-migration.md`. Template release-owned chỉ là
+placeholder `unbound-consumer`; initializer materialize application-owned draft thay
+vì copy placeholder. Boot projection application-owned, confirmed-only và source-hash
+bound, tách lifecycle khỏi Context Memory. Migration Agent OS tiếp tục preserve
+`project/**`; Genesis migration là transaction riêng và apply không đồng nghĩa owner
+confirmation.
+
+Bước kế tiếp là AOS14-W5: tạo adversarial fixture cho sáu lifecycle state, unbound
+template, partial/stale migration, projection drift và package purity; không tạo actual
+confirmed Genesis cho canonical workspace.

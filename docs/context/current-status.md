@@ -32,8 +32,12 @@ confirmation receipt; Git/research inference chỉ tạo draft. Actual instance 
 xuất ở `.agents/project/genesis.json` và không thuộc release manifest. W3 đã thêm
 Core schema, validator dependency-free, CLI `agent-os genesis doctor` và focused
 fixture 7/7. Doctor derive deterministic sáu state; invalid document là `draft` với
-reason code riêng. W4 là bước kế tiếp cho template, boot projection và migration.
-Baseline AOS-13.2 manifest không bị rewrite giữa phase; full release gate thuộc W6.
+reason code riêng. W4 đã review contract template/projection/migration tại
+`docs/evolution/aos-14/analysis/genesis-template-projection-migration.md`: placeholder
+không có authority, projection chỉ chứa active confirmed claim và Genesis migration
+tách khỏi release migration lẫn owner confirmation. W5 là bước kế tiếp cho full
+adversarial fixture và package purity. Baseline AOS-13.2 manifest không bị rewrite
+giữa phase; full release gate thuộc W6.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local

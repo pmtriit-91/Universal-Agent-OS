@@ -283,8 +283,8 @@ AOS-21.
 
 ### AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Implementation đang hoạt động; AOS14-W1-W3 đã verify schema và derived
-lifecycle doctor, chưa có template/projection/migration hoặc release.**
+Trạng thái: **Implementation đang hoạt động; AOS14-W1-W4 đã verify schema, derived
+lifecycle doctor và template/projection/migration design; chưa release.**
 
 Mục đích: phục hồi lifecycle định nghĩa dự án dạng machine-readable ngay trong hệ
 thống, thay vì phụ thuộc optional vendor skill hoặc narrative memory.
@@ -315,8 +315,11 @@ W2 schema proposal nằm tại
 Thiết kế dùng claim group có provenance riêng, state được derive, confirmation bằng
 owner receipt và actual Genesis ở `.agents/project/genesis.json`. W3 đã hiện thực
 Core schema, read-only validator, stable reason code và focused fixture 7/7; invalid
-document được phân loại `draft`, không bị gọi sai là semantic conflict. W4 là bước kế
-tiếp cho project template, boot projection và migration.
+document được phân loại `draft`, không bị gọi sai là semantic conflict. W4 design tại
+[`genesis-template-projection-migration.md`](evolution/aos-14/analysis/genesis-template-projection-migration.md)
+khóa unbound placeholder, confirmed-only source-hash-bound projection và migration
+transaction tách khỏi owner confirmation. W5 là bước kế tiếp cho adversarial fixture
+và package purity.
 
 Exit gate:
 
