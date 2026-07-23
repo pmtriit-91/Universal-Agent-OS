@@ -474,6 +474,7 @@ def run_transaction_case(case: dict[str, Any]) -> bool:
             write_json(root / "project/genesis.json", document)
             project = root.parent
             git(project, "init", "-q")
+            git(project, "config", "core.autocrlf", "false")
             git(project, "config", "user.email", "fixture@example.invalid")
             git(project, "config", "user.name", "Genesis Fixture")
             git(project, "add", ".")

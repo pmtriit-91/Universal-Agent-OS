@@ -16,7 +16,7 @@ from agent_os_genesis import (
     content_hash,
     doctor,
     document_errors,
-    sha256_file,
+    sha256_project_file,
 )
 from agent_os_genesis_transactions import GenesisService
 from agent_os_lifecycle import expected_adapter_digests
@@ -79,6 +79,7 @@ def unbound_fixture(base: Path, project_id: str = "w6-fixture") -> tuple[Path, P
     template = json.loads((ROOT / "project-template/genesis.json").read_text(encoding="utf-8"))
     write_json(root / "project-template/genesis.json", template)
     git(project, "init", "-q")
+    git(project, "config", "core.autocrlf", "true")
     git(project, "config", "user.email", "fixture@example.invalid")
     git(project, "config", "user.name", "Genesis Fixture")
     git(project, "add", ".")
@@ -89,7 +90,7 @@ def unbound_fixture(base: Path, project_id: str = "w6-fixture") -> tuple[Path, P
 def populate_candidate(root: Path) -> dict[str, Any]:
     document = json.loads((root / "project/genesis.json").read_text(encoding="utf-8"))
     timestamp = document["updated_at"]
-    source_sha = sha256_file(root.parent / "README.md")
+    source_sha = sha256_project_file(root.parent, root.parent / "README.md")
     for slot in REQUIRED_SLOTS:
         if slot in {"identity", "assumptions", "unknowns"}:
             continue
@@ -166,6 +167,16 @@ def main() -> None:
         cases.append(
             {
                 "id": "separate-owner-confirmation",
+                "error": json.dumps(
+                    {
+                        "plan_reason_codes": confirmation_plan.get("reason_codes", []),
+                        "plan_errors": confirmation_plan.get("errors", []),
+                        "apply_reason_codes": confirmation_apply.get("reason_codes", []),
+                        "apply_error": confirmation_apply.get("receipt", {}).get("error"),
+                    },
+                    ensure_ascii=False,
+                    sort_keys=True,
+                ),
                 "passed": (
                     confirmation_plan.get("ok") is True
                     and confirmation_plan.get("plan", {}).get("requires")
@@ -194,6 +205,16 @@ def main() -> None:
         cases.append(
             {
                 "id": "fresh-session-recovery",
+                "error": json.dumps(
+                    {
+                        "doctor_state": fresh_doctor.get("state"),
+                        "doctor_reason_codes": fresh_doctor.get("reason_codes", []),
+                        "doctor_stale": fresh_doctor.get("stale", []),
+                        "projection_reason_codes": fresh_projection.get("reason_codes", []),
+                    },
+                    ensure_ascii=False,
+                    sort_keys=True,
+                ),
                 "passed": (
                     fresh_doctor.get("state") == "confirmed"
                     and fresh_projection.get("ok") is True

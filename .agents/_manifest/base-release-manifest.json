@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-windows-binary-integrity-working",
-  "created_at": "2026-07-23T12:57:03Z",
+  "release_id": "aos15-windows-crlf-verification-working",
+  "created_at": "2026-07-23T13:24:44Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "0ae4314a60aadce92d1231b551091706c514bf06"
+    "created_from_repository_head": "f995db5c373252f446ae18784060fdfd983f0648"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "5a485f25cbc39e3613fa1da8fcd6aa713f7890cf485c95f3a2f686c225d64207"
+      "sha256": "42a5e0e97556561dbace2a74eda087adf7a6de2fb2133664cac03e73bf6393ec"
     },
     {
       "path": "_manifest/README.md",
@@ -275,12 +275,12 @@
     {
       "path": "_tools/test-project-genesis-adversarial.py",
       "type": "file",
-      "sha256": "866bd359ab786d963d5ac9b3bb0172d9eb1036fd38c447583101dacda8b19ef8"
+      "sha256": "c3b9904973baa5afa3b86efa53229ac0a4fc3434fa23273c42a187606d8c48ba"
     },
     {
       "path": "_tools/test-project-genesis-transactions.py",
       "type": "file",
-      "sha256": "7a5e6c2dd7b03927ce4b70ed81e41f4e59518ee683bcae450e0329b16229f174"
+      "sha256": "28a1d541bf73bb25ecdcbcacb949dda621c94a983cc96c2caa58f044654dc3e0"
     },
     {
       "path": "_tools/test-project-genesis.py",

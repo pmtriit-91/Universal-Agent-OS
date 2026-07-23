@@ -33,6 +33,9 @@
   gave the 52-case Genesis adversarial suite a cross-platform 90-second budget.
 - Opened telemetry key and JSONL receipt descriptors in binary mode on Windows so
   CRT newline translation cannot corrupt DPAPI ciphertext or exact receipt bytes.
+- Made the Genesis transaction fixture claim Git-canonical evidence under an
+  explicit `core.autocrlf=true` baseline, while isolating the projection-drift
+  adversarial fixture from unrelated checkout normalization.
 - Hardened Context Memory and new handoff receipts with exact reachable Git-blob
   evidence binding; uncommitted, missing, unreachable, and hash-mismatched evidence
   now fails closed with structured diagnostics.
