@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "handoff-a21b21e1831e1b9c380cff19",
+  "project_id": "universal-agent-os",
+  "task_id": "work-governance-final-review-gate",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "b459fb93b14b73fe4102976c32a137ab483194fb",
+  "created_at": "2026-07-23T06:47:41Z",
+  "verified_outcomes": [
+    "The source workspace governance contract now requires a full-workstep final review before checkpoint, commit or handoff.",
+    "The gate reviews objective, scope, authority, ownership, compatibility, security, recovery, portability, cost and complexity.",
+    "Blocker and material findings must be remediated in scope, followed by a clean verification rerun and durable evidence.",
+    "The gate does not expand authority for push, deploy, release or external mutation.",
+    "AOS15-W2 exercised the gate and recorded PASS_AFTER_REMEDIATION after resolving design findings."
+  ],
+  "unresolved_risks": [
+    "Universal runtime enforcement of this source-governance rule remains future Agent OS implementation work.",
+    "Projects that do not consume a later release containing the rule will not inherit it automatically."
+  ],
+  "next_action": "Apply the Final Review Gate to every remaining AOS-15 workstep and carry an enforceable projection into the appropriate future universal release.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "e4ef9317e4bc195548cca9c9eb820f35ca5f5e0cce23cc11bdbe4409aad7c09e"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w2-final-review.md",
+      "sha256": "fa0b31696ac05e6924f39cd02faf5c571f95c54c4bdd9efd6b38ce8255ce86b4"
+    }
+  ],
+  "content_sha256": "61321666ee5dae1e876d328586a08819b12891c54060591631c23fccf5cf5a16"
+}

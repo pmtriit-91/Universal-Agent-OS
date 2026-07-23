@@ -159,6 +159,28 @@ Trước khi activate major plan hoặc đổi thứ tự phase, phải ghi:
 Blocker ngăn activation. Material risk phải có owner hoặc mitigation. Follow-up được
 đặt vào đúng phase sau thay vì ngắt công việc đang hoạt động.
 
+## Final Review Gate sau mỗi workstep
+
+Trước checkpoint, commit hoặc handoff của mỗi workstep, agent phải thực hiện một lượt
+review cuối dựa trên **toàn bộ diff/output của chính workstep**, không chỉ phần vừa sửa
+gần nhất:
+
+1. đối chiếu outcome với objective, scope, acceptance gate, authority và non-goal;
+2. review ownership, backward compatibility, security/privacy, failure/recovery,
+   portability, cost và complexity;
+3. chạy diagnostics/test phù hợp; với design/docs phải tìm contradiction,
+   unenforceable rule, authority duplication và implementation claim chưa có bằng
+   chứng;
+4. phân loại finding thành `blocker`, `material` hoặc `follow-up`;
+5. sửa mọi blocker/material nằm trong scope; chỉ defer khi có owner, phase đích và
+   acceptance gate rõ;
+6. chạy lại verification sạch sau remediation;
+7. ghi kết quả review và evidence cần thiết vào phase/task/handoff authority.
+
+Self-report của phiên implementation không thay thế review. Chỉ commit khi Final
+Review Gate trả `PASS` hoặc `PASS_AFTER_REMEDIATION`. Gate này không tự mở rộng quyền
+push, deploy, release, gửi dữ liệu hoặc thực hiện external mutation.
+
 ## Completion và handoff gate
 
 Công việc không hoàn thành chỉ vì chat response, plan, report hoặc NotebookLM artifact

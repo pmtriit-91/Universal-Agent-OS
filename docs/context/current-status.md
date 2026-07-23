@@ -13,7 +13,7 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 33/33 đều PASS tại manifest commit. Actual Genesis của canonical workspace vẫn cố ý
 ở trạng thái `missing`; không có product truth nào được tự xác nhận từ quyền tiếp tục
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
-và challenge gate đã hoàn tất, còn checkpoint trước W2.
+và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -24,6 +24,20 @@ retention/export/restore hoặc partial-loss recovery. Thiết kế được ch�
 là reference envelope nhỏ cùng type-specific authority; không copy Genesis, roadmap
 hoặc handoff vào memory database cạnh tranh. Authority W1:
 `docs/evolution/aos-15/analysis/durable-context-contract-inventory.md`.
+
+W1 checkpoint tại `f0ee4d8` và handoff tại `b459fb9`. AOS15-W2 hiện đã thiết kế
+application-owned continuity catalog, Core record type registry/recovery profile,
+requirement `required`/`state-aware`/`advisory`, typed dependency/supersession và hai
+trục topology completeness/authority readiness. Context Memory/Genesis v1 được giữ
+nguyên byte khi adopt overlay; unknown generation phải preserve và fail closed.
+Adversarial acceptance matrix khóa 29 case, không cho specification-only được tính
+pass. Final review W2 trả `PASS_AFTER_REMEDIATION`; Core ownership, registry/profile
+hash, role/cardinality, lifecycle và application-extension boundary đã được sửa. W2
+còn checkpoint trước W3 read-only schema/doctor. Authority:
+`docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md`.
+Review evidence:
+`docs/evolution/aos-15/analysis/w2-final-review.md` và
+`docs/evolution/aos-15/analysis/w2-final-review-addendum.md`.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

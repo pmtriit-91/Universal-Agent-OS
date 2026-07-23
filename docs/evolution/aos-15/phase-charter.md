@@ -1,7 +1,7 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **Investigation/design đang hoạt động; W1 analysis hoàn tất, checkpoint
-còn lại**
+Trạng thái: **Investigation/design đang hoạt động; W1 checkpointed, W2 design đã
+PASS_AFTER_REMEDIATION và còn checkpoint**
 
 ## Mục đích
 
@@ -63,8 +63,8 @@ Kết luận: **PROCEED_WITH_GATES**.
 
 | ID | Công việc | Trạng thái |
 | --- | --- | --- |
-| AOS15-W1 | Inventory contract hiện tại, constitution review và challenge gate | Active / analysis complete |
-| AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Planned |
+| AOS15-W1 | Inventory contract hiện tại, constitution review và challenge gate | Verified |
+| AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Active / design complete |
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Planned |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Planned |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Planned |
@@ -72,6 +72,14 @@ Kết luận: **PROCEED_WITH_GATES**.
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
+
+W1 content checkpoint là `f0ee4d8`; durable handoff
+`handoff-58afbef55fdc326f5e0ddade` được ghi tại commit `b459fb9`.
+W2 authority:
+[`analysis/critical-set-reference-envelope-proposal.md`](analysis/critical-set-reference-envelope-proposal.md).
+Final review:
+[`analysis/w2-final-review.md`](analysis/w2-final-review.md) và
+[`analysis/w2-final-review-addendum.md`](analysis/w2-final-review-addendum.md).
 
 ## Exit gate
 
@@ -118,9 +126,25 @@ Blocker trước W2 implementation:
 Material risk và alternative đầy đủ nằm trong W1 inventory. Không có blocker còn mở
 đối với **thiết kế W2**; chưa đủ evidence để bắt đầu runtime implementation.
 
-## Hành động kế tiếp
+## Kết quả W2 và hành động kế tiếp
 
-Checkpoint W1, sau đó W2 thiết kế critical-set declaration, record type registry,
-durable reference envelope và compatibility matrix. Trước khi sửa engine/schema phải
-chứng minh cách giữ nguyên authority của Genesis, roadmap, phase dossier, task ledger
-và handoff receipt.
+W2 chọn một application-owned `project/context/continuity.json` chứa critical set và
+reference envelope, cùng Core type registry/recovery profile. Catalog không chứa
+payload; authority luôn do Binding, Genesis, Context Memory, governance hoặc
+type-specific validator hiện có derive. Lifecycle tách topology completeness khỏi
+authority readiness để `state-aware` Genesis có thể disclosure `missing` mà không tạo
+truth hoặc hạ Core/Adapter.
+
+Compatibility matrix giữ Context Memory/Genesis v1 nguyên byte khi adopt overlay;
+unknown generation được preserve và fail closed. Adversarial matrix có 29 case cho
+contamination, path/hash/schema drift, graph/supersession, missing state, payload/
+secret rejection, registry/profile drift, role/extension collision, semantic
+migration, recovery và clean clone.
+
+Final Review Gate của W2 đã trả `PASS_AFTER_REMEDIATION`; blocker/material finding
+trong scope đã được sửa và verification sạch nằm tại
+[`analysis/w2-final-review.md`](analysis/w2-final-review.md), với lượt rà soát bổ sung
+tại [`analysis/w2-final-review-addendum.md`](analysis/w2-final-review-addendum.md).
+Bước kế tiếp là checkpoint W2 rồi W3 schema/registry/profile và read-only continuity
+doctor. Write migration, task continuation/rebase, retention và export/restore vẫn
+thuộc W4/W5.

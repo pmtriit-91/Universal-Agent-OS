@@ -1,6 +1,6 @@
 # Lộ trình tổng thể Universal Agent OS
 
-Ngày rà soát gần nhất: 2026-07-21
+Ngày rà soát gần nhất: 2026-07-23
 
 ## Sứ mệnh
 
@@ -346,8 +346,8 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **Investigation/design đang hoạt động; W1 inventory và challenge gate đã
-hoàn tất, checkpoint còn lại.**
+Trạng thái: **Investigation/design đang hoạt động; W1 checkpointed, W2 design đã
+PASS_AFTER_REMEDIATION và còn checkpoint.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -359,6 +359,16 @@ W1 authority:
 W1 chọn versioned critical-set declaration, shared durable reference envelope và
 type-specific schema/authority. Không copy Genesis, roadmap, phase dossier, task hoặc
 handoff vào một memory database cạnh tranh; không tạo universal event journal.
+W1 checkpoint tại `f0ee4d8`, handoff tại `b459fb9`.
+W2 proposal:
+[`critical-set-reference-envelope-proposal.md`](evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md).
+W2 chọn application-owned continuity catalog cùng Core type registry/recovery
+profile, giữ payload tại canonical authority và tách topology completeness khỏi
+authority readiness. Compatibility overlay không rewrite Context Memory/Genesis v1;
+29 adversarial case khóa boundary trước W3. Final Review Gate đã sửa Core ownership,
+registry/profile hash binding, role/cardinality, lifecycle và application-extension
+boundary; evidence nằm tại
+[`w2-final-review.md`](evolution/aos-15/analysis/w2-final-review.md).
 
 Công việc:
 
