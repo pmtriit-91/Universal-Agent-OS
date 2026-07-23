@@ -346,8 +346,19 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
+Trạng thái: **Investigation/design đang hoạt động; W1 inventory và challenge gate đã
+hoàn tất, checkpoint còn lại.**
+
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
+
+Phase charter:
+[`aos-15/phase-charter.md`](evolution/aos-15/phase-charter.md).
+W1 authority:
+[`durable-context-contract-inventory.md`](evolution/aos-15/analysis/durable-context-contract-inventory.md).
+W1 chọn versioned critical-set declaration, shared durable reference envelope và
+type-specific schema/authority. Không copy Genesis, roadmap, phase dossier, task hoặc
+handoff vào một memory database cạnh tranh; không tạo universal event journal.
 
 Công việc:
 

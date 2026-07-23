@@ -12,7 +12,18 @@ là `5d9389fe118609bb87b75991ba5cdef758846962` và release ID là
 lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggregate
 33/33 đều PASS tại manifest commit. Actual Genesis của canonical workspace vẫn cố ý
 ở trạng thái `missing`; không có product truth nào được tự xác nhận từ quyền tiếp tục
-roadmap. Phase kế tiếp là AOS-15 Context Continuity.
+roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
+và challenge gate đã hoàn tất, còn checkpoint trước W2.
+
+AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
+`handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
+project isolation, freshness, authority, transaction, rollback, compaction no-delete
+và projection budget nhưng chưa có versioned critical-set completeness,
+multi-generation migration, durable reference graph, continuation/rebase,
+retention/export/restore hoặc partial-loss recovery. Thiết kế được chấp nhận cho W2
+là reference envelope nhỏ cùng type-specific authority; không copy Genesis, roadmap
+hoặc handoff vào memory database cạnh tranh. Authority W1:
+`docs/evolution/aos-15/analysis/durable-context-contract-inventory.md`.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

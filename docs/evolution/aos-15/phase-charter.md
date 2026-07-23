@@ -1,0 +1,126 @@
+# AOS-15 — Context Continuity dài hạn
+
+Trạng thái: **Investigation/design đang hoạt động; W1 analysis hoàn tất, checkpoint
+còn lại**
+
+## Mục đích
+
+Bảo toàn đúng tập critical record của một project qua nhiều agent, máy, thế hệ schema
+và khoảng nghỉ dài mà không cần raw conversation. Recovery phải phục hồi đúng
+authority, lifecycle, supersession và dependency; state sai project, stale, corrupt,
+contradictory hoặc incomplete không được trở thành authority.
+
+## Base và authority
+
+- Base mở phase: `1a2c6181398b302df55a5d9dcd4141dea56dc364`.
+- Baseline release: `aos14-v9.1.0-canonical`, content `15858b5`, manifest `5d9389f`.
+- Roadmap authority: `docs/roadmap.md`.
+- Durable work policy: `docs/work-governance-contract.md`.
+- Target constitution:
+  `docs/evolution/aos-13/analysis/target-constitution-proposal.md`.
+- AOS-14 handoff: `docs/evolution/aos-14/handoff.md`.
+- Task ownership machine-readable thuộc
+  `.agents/project/context/active-tasks.json`; bảng dưới chỉ là index.
+
+Canonical workspace vẫn chưa có actual Genesis. AOS-15 không được tạo hoặc xác nhận
+Genesis thay chủ sở hữu; nó chỉ định nghĩa cách tham chiếu và phục hồi authority khi
+record tồn tại hợp lệ.
+
+## Constitution First
+
+- **Primary user:** owner/maintainer phát triển project dài hạn qua nhiều phiên, agent
+  và máy.
+- **Mission outcome:** agent mới tiếp tục đúng hướng mà owner không phải kể lại lịch
+  sử hoặc nhớ vị trí nội bộ.
+- **Observable success:** clean recovery trả đủ versioned critical set, migration
+  không mất ngữ nghĩa và state sai/corrupt/incomplete fail closed.
+- **Existing capability:** Context Memory v1, Project Genesis, Project Binding và
+  governance artifact đã giải quyết từng miền nhưng chưa có continuity contract liên
+  kết chúng qua schema generation và partial-loss recovery.
+- **Removal harm:** bỏ AOS-15 giữ lại khoảng trống giữa “file còn tồn tại” và “agent
+  chứng minh đã phục hồi đủ critical truth”.
+- **Mission-drift guard:** không lưu mọi chat, không tạo universal event journal,
+  không nhập canonical authority vào một memory database thứ hai và không kéo
+  Decision Engine/Task Graph/UI từ AOS-16/AOS-17/AOS-20 vào phase này.
+
+Kết luận: **PROCEED_WITH_GATES**.
+
+## Boundary authority
+
+| Concern | Canonical authority | Vai trò của AOS-15 |
+| --- | --- | --- |
+| Project identity | Project Binding | Tham chiếu và kiểm contamination; không sao chép identity owner |
+| Product constitution | Confirmed Project Genesis | Khai báo critical reference và completeness; không copy claim thành memory truth |
+| Phase order | `docs/roadmap.md` | Durable reference và migration metadata |
+| Current verified state | `docs/context/current-status.md` | Reference có hash/revision; projection nhỏ |
+| Phase/challenge/decision | Phase dossier và receipt canonical | Type-specific record/reference; không tạo authority song song |
+| Active work | Task ledger | Continuation/rebase lifecycle và dependency integrity; chưa tự động điều phối |
+| Handoff | Durable handoff receipt | Index, validate, recover và phát hiện dangling reference |
+| Verification | Git/test/runtime evidence | Reference có claim status; không biến report thành runtime proof |
+| Research | NotebookLM/external artifact | Cold advisory reference; không vào critical authority mặc định |
+
+## Workstream
+
+| ID | Công việc | Trạng thái |
+| --- | --- | --- |
+| AOS15-W1 | Inventory contract hiện tại, constitution review và challenge gate | Active / analysis complete |
+| AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Planned |
+| AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Planned |
+| AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Planned |
+| AOS15-W5 | Retention, summarize/archive, offline export và restore | Planned |
+| AOS15-W6 | Multi-generation, partial-loss, clean-clone adversarial release | Planned |
+
+W1 authority:
+[`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
+
+## Exit gate
+
+- Versioned critical-set contract định nghĩa hữu hạn record bắt buộc theo project và
+  schema generation.
+- Fresh recovery trả về mọi critical record, authority và dependency cần thiết hoặc
+  fail closed bằng reason code cụ thể.
+- Schema cũ migrate qua reviewed transaction mà không âm thầm mất semantic,
+  provenance, supersession hoặc unknown field.
+- Wrong-project, stale, corrupt, contradictory, missing và dangling record không
+  được load như authority.
+- Compaction giữ source authority và archive nguyên bản; retention không âm thầm xóa
+  mission, decision, active task hoặc handoff.
+- Offline export/restore có manifest hash, portable path, project binding, partial
+  failure recovery và không chứa raw conversation/chain-of-thought.
+- Clean-clone, multi-generation và partial-loss fixture pass trước release.
+
+## Non-goal
+
+- Không xây Decision Engine, critic ranking hoặc objective function của AOS-16.
+- Không xây dependency scheduler, lease hoặc multi-agent orchestration của AOS-17.
+- Không xây telemetry learning của AOS-18 hoặc Control Center UI của AOS-20.
+- Không thay Project Genesis, Project Binding, roadmap hoặc canonical phase dossier
+  bằng Context Memory.
+- Không lưu raw conversation, prompt, private chain-of-thought, secret hoặc bulk
+  NotebookLM corpus.
+- Không khôi phục V8 arbitrary trace/event journal.
+
+## Challenge gate
+
+Blocker trước W2 implementation:
+
+1. Critical set phải hữu hạn, versioned và project-bound; không dùng khẩu hiệu “100%
+   memory”.
+2. Shared envelope chỉ tham chiếu type-specific authority; không copy toàn bộ
+   Genesis, roadmap, decision hoặc handoff vào một store cạnh tranh.
+3. Migration phải giữ unknown field, provenance và supersession hoặc fail closed;
+   không được nâng schema version chỉ vì JSON parse thành công.
+4. Reference graph phải phát hiện missing, dangling, cycle, wrong-project và
+   content-hash drift trước khi trả `FRESH`.
+5. Export/restore và compaction phải có no-delete boundary cho critical record cùng
+   explicit recovery.
+
+Material risk và alternative đầy đủ nằm trong W1 inventory. Không có blocker còn mở
+đối với **thiết kế W2**; chưa đủ evidence để bắt đầu runtime implementation.
+
+## Hành động kế tiếp
+
+Checkpoint W1, sau đó W2 thiết kế critical-set declaration, record type registry,
+durable reference envelope và compatibility matrix. Trước khi sửa engine/schema phải
+chứng minh cách giữ nguyên authority của Genesis, roadmap, phase dossier, task ledger
+và handoff receipt.

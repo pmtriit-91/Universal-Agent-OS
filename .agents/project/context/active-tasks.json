@@ -489,6 +489,28 @@
         "docs/evolution/aos-14/analysis/genesis-template-projection-migration.md",
         "docs/evolution/aos-14/analysis/w1-w5-integrity-audit.md"
       ]
+    },
+    {
+      "id": "aos15-w1-context-continuity-contract",
+      "title": "Inventory and challenge the AOS-15 Context Continuity contract",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/**",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "1a2c6181398b302df55a5d9dcd4141dea56dc364",
+      "status": "active",
+      "claimed_at": "2026-07-23T04:15:50Z",
+      "updated_at": "2026-07-23T04:15:50Z",
+      "evidence": [
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/evolution/aos-15/analysis/durable-context-contract-inventory.md",
+        "docs/evolution/aos-14/handoff.md",
+        "docs/roadmap.md"
+      ]
     }
   ]
 }
