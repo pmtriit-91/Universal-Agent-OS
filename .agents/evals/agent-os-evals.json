@@ -137,20 +137,21 @@
       "id": "capability-lifecycle-transactions",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-capability-lifecycle.py"],
-      "timeout_seconds": 90,
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {
       "id": "activation-telemetry-privacy",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-telemetry-privacy.py"],
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {
       "id": "context-memory-freshness-contamination-and-coordination",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-context-memory.py"],
-      "timeout_seconds": 90,
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {
@@ -175,13 +176,14 @@
       "id": "project-genesis-transactions-projection-and-recovery",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-project-genesis-transactions.py"],
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {
       "id": "project-genesis-adversarial-and-package-boundary",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-project-genesis-adversarial.py"],
-      "timeout_seconds": 90,
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {

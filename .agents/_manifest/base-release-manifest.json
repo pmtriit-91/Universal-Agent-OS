@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-windows-crlf-verification-working",
-  "created_at": "2026-07-23T13:24:44Z",
+  "release_id": "aos15-windows-ci-remediation-working",
+  "created_at": "2026-07-23T14:28:39Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f995db5c373252f446ae18784060fdfd983f0648"
+    "created_from_repository_head": "c55469875f2ba1ef37993d7002055d913c0a25d3"
   },
   "excluded_scopes": [
     "project/**",
@@ -615,7 +615,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "6f4ba6b8215fb19b8e18ae2f7b5f0fbb71f5432af2def3934df815e145f6c705"
+      "sha256": "bdb2879a257cf47534d46c773505353cf0d426b15fc59ba2d1e7466c8fa8e5ba"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
