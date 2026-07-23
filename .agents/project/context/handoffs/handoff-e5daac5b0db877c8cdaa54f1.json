@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "handoff-e5daac5b0db877c8cdaa54f1",
+  "project_id": "universal-agent-os",
+  "task_id": "docs-information-architecture-foundation",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "da786b259d1621bbc577cb448f8b194698b5af61",
+  "created_at": "2026-07-23T08:09:01Z",
+  "verified_outcomes": [
+    "The canonical source workspace now has one documentation-placement authority that defines the current docs tree, per-file and per-directory roles, update routing, creation rules, and safe evolution without duplicating roadmap or current-state authority.",
+    "Every consumer release now carries a non-authoritative documentation-map scaffold plus task-time planner and reviewer guards; missing project-local documentation maps remain fail-open for boot and unrelated implementation work.",
+    "NotebookLM routing now supports bounded proactive read-only research for curated multi-source synthesis, conflict analysis, historical reconstruction, and Studio continuation while retaining local-fact negatives and explicit approval for external state mutation.",
+    "The final review remediated a Core manifest mismatch, a duplicate-capability overlap regression, an ambiguous NotebookLM read-only permission boundary, and stale Context Memory evidence.",
+    "The aggregate Agent OS evaluation passed 38/38, documentation governance passed 6/6, skill-research adversarial gates passed 14/14, NotebookLM behavioral acceptance passed 7/7, Core verified 212/212, lifecycle remained BOUND, and Context Memory returned FRESH.",
+    "The rebuilt manifest is explicitly a working-baseline; this checkpoint does not claim a verified release, open AOS15-W3, or clear the existing cumulative review blockers."
+  ],
+  "unresolved_risks": [
+    "The cumulative roadmap review remains REMEDIATION_REQUIRED; its existing blocker and material findings still govern AOS15-W3 admission.",
+    "Documentation placement is enforced through agent instructions, planner/reviewer workflow, template, and behavioral eval rather than a mandatory machine-readable project schema; making it a Core boot dependency remains intentionally rejected.",
+    "AOS-NLM-DEBT-001 remains deferred: exact Studio artifact content, prompt, source/citation mapping, hash, retrieval method, and limitations are not yet available through one MCP read contract."
+  ],
+  "next_action": "Use the documentation map and portable guards for subsequent work, then resume the scoped cumulative-review remediation queue while keeping AOS15-W3 blocked until the declared gate passes.",
+  "evidence": [
+    {
+      "path": "docs/README.md",
+      "sha256": "ce9c418bacc6cd7982dc52dfe3153917affd919fa1ce89b9a4ca9f6c0b6c80df"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "8beb0e4e7194fef845096dfd193e0d5032ea0229bdc60ac39c686d9defb5e1aa"
+    },
+    {
+      "path": "docs/notebooklm-research-operating-model.md",
+      "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579"
+    },
+    {
+      "path": ".agents/project-template/documentation-map.md",
+      "sha256": "951cc300f84a82bb8b36c8b4a6ee53a834c875c5af644b5a7a8dce3068f1e822"
+    },
+    {
+      "path": ".agents/workflows/planner.md",
+      "sha256": "1aa18ddaba228833a73a2aad6f8a5465db7c77312b135c11d887e90badf0d62b"
+    },
+    {
+      "path": ".agents/workflows/reviewer.md",
+      "sha256": "661e9bde7d97fbaef31d55f633295a8dab7c39c5de70c9f8a97d263c1deba6a5"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/SKILL.md",
+      "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743"
+    },
+    {
+      "path": ".agents/_tools/test-documentation-governance.py",
+      "sha256": "0ff57ac0179a89466297729c8b4e0c0a73cea07e41cf4baea713ceb6c12835b5"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "506da9f27c1f3ca280328cb0417f96cd9bd225aa1c8237b213e2574d8b476bf5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4ab229608f6a12ac5b69ea53523be912eb75ac6aef53b017a7bb44077c104972"
+    }
+  ],
+  "content_sha256": "de969123decb326fb34258c042217911dcd40bcda6225c546714d1937a4f4289"
+}
