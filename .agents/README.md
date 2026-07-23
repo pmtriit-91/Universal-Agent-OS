@@ -12,6 +12,11 @@ it does not bind that release to the application automatically.
 4. `vendor/` contains only commit-pinned, license-approved, hash-locked files.
 5. `project/` contains the application-owned adapter; `_tools/` validates lifecycle state.
 
+`project-template/documentation-map.md` is a non-authoritative scaffold for projects
+that need to establish or repair their own documentation information architecture.
+Agents consult an adapted project-local map only before durable documentation
+mutation; Core never parses it as boot, binding, lifecycle, roadmap, or project truth.
+
 The exact ownership boundary is machine-readable in
 `core/contracts/ownership-policy.json`. The release manifest intentionally excludes
 `project/**`, `skills/project-memory/**`, `skills/project-local/**`, and runtime output.

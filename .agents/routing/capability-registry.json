@@ -59,9 +59,9 @@
     },
     "notebooklm_research": {
       "mode": "DEEP",
-      "triggers": ["NotebookLM", "nlm MCP", "notebook research", "cross-source synthesis", "Studio exploration", "Studio artifact", "mind map", "data table", "Audio Overview", "Video Overview", "NotebookLM report"],
+      "triggers": ["NotebookLM", "nlm MCP", "notebook research", "cross-source synthesis", "curated research corpus", "conflicting research sources", "historical architecture reconstruction", "multi-source evidence synthesis", "Studio exploration", "Studio artifact", "mind map", "data table", "Audio Overview", "Video Overview", "NotebookLM report"],
       "load": ["skills/notebooklm-research/SKILL.md"],
-      "checks": ["repository-local host-skill precedence", "live MCP schema and server_info", "existing notebook first", "smallest relevant source scope", "conversation follow-up discipline", "Studio interaction fallback", "external-state intent", "no bulk-export default", "bounded status polling", "redacted behavioral trace", "local evidence reconciliation"]
+      "checks": ["proactive activation value exceeds overhead", "skip single local facts and fresh prior research", "repository-local host-skill precedence", "live MCP schema and server_info", "existing notebook first", "smallest relevant source scope", "conversation follow-up discipline", "Studio interaction fallback", "external-state intent", "no bulk-export default", "bounded status polling", "stop when decision input is sufficient", "redacted behavioral trace", "local evidence reconciliation"]
     },
     "security_review": {
       "mode": "DEEP",

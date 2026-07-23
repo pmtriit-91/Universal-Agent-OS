@@ -69,6 +69,12 @@ paths and must not enter the release manifest.
 
 - Treat tools as capabilities, not standing permission.
 - Inspect direct dependencies and contracts before edits.
+- Before creating, renaming, or moving durable project documentation, inspect the
+  repository-declared documentation map when one exists. Treat it as placement and
+  navigation authority only, not as project truth. If no map exists, use
+  `project-template/documentation-map.md` as a task-time scaffold only when
+  documentation governance is in scope. Its absence must never affect boot,
+  lifecycle state, or unrelated implementation work.
 - Preserve unrelated and uncommitted user changes.
 - Never auto-stage, commit, push, deploy, migrate data, or use destructive Git
   cleanup.

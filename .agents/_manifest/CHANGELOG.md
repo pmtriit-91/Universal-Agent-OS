@@ -1,5 +1,18 @@
 # Universal Agent OS changelog
 
+## V9.1.0 — Portable documentation governance
+
+- Added a release-owned documentation-map scaffold without making project
+  documentation a Core boot, binding, lifecycle, or project-truth dependency.
+- Added task-time planner and reviewer guards for concern classification, canonical
+  authority selection, machine/human separation, historical reference safety, and
+  final documentation integrity review.
+- Added bounded proactive NotebookLM activation for curated multi-source synthesis,
+  conflict analysis, historical reconstruction, and large-corpus critique, with
+  explicit local-fact and fresh-research exclusions.
+- Added positive and negative behavioral fixtures so documentation governance and
+  research routing travel with every consumer release.
+
 ## V9.1.0 AOS-14 — Project Genesis and Constitution
 
 - Added application-owned Project Genesis lifecycle states, strict schema and

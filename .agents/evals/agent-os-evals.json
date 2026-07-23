@@ -55,6 +55,18 @@
       "expected_capability": "notebooklm_research"
     },
     {
+      "id": "route-notebooklm-proactive-synthesis",
+      "type": "routing",
+      "prompt": "Synthesize conflicts in the curated research corpus before we decide a consequential system design.",
+      "expected_capability": "notebooklm_research"
+    },
+    {
+      "id": "route-local-fact-without-notebooklm",
+      "type": "routing",
+      "prompt": "Read this single local file and explain what the current function does.",
+      "expected_capability": "standard_feature"
+    },
+    {
       "id": "firewall-runtime-log",
       "type": "firewall",
       "path": "_runtime/session/output.jsonl",
@@ -139,6 +151,12 @@
       "id": "cumulative-phase-review-enforcement",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-phase-review-contract.py"],
+      "expected_ok": true
+    },
+    {
+      "id": "portable-documentation-governance",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-documentation-governance.py"],
       "expected_ok": true
     },
     {

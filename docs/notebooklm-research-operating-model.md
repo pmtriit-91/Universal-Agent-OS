@@ -27,6 +27,28 @@ trường nghiên cứu qua nhiều phiên và giúp agent dành context cho ph�
 và verification. Download/export chỉ phục vụ một deliverable vật lý, offline evidence
 hoặc định dạng mà công cụ trực tiếp chưa thể đọc; nó không phải bước mặc định.
 
+## Heuristic kích hoạt chủ động
+
+Agent không cần chờ người dùng gọi tên NotebookLM nếu read-only research đã nằm trong
+scope và project có notebook/corpus liên quan. Capability nên được chọn khi giá trị
+tổng hợp dự kiến lớn hơn chi phí tool/context, đặc biệt trong các trường hợp:
+
+- tổng hợp hoặc tìm xung đột giữa nhiều nguồn đã được tuyển chọn;
+- reconstruct lịch sử, quyết định hoặc architecture qua nhiều phase/report/phiên;
+- phản biện một quyết định quan trọng trên corpus quá lớn để đọc tuần tự hiệu quả;
+- tiếp tục research conversation hoặc khai thác Studio surface đã tồn tại;
+- tạo source-grounded research artifact mà NotebookLM hỗ trợ.
+
+Không dùng NotebookLM cho một file local, Git state, test/compiler output, runtime
+behavior, simple lookup hoặc câu hỏi đã có durable research còn fresh. Agent kiểm
+local evidence trước cho local fact, dừng research khi đã đủ hypothesis hoặc decision
+input, lưu kết luận lọc cùng provenance tối thiểu rồi quay về repository verification.
+Việc query lặp lại không được dùng để trì hoãn một quyết định kỹ thuật hữu hạn.
+
+NotebookLM hỏng hoặc không được cấu hình chỉ làm research path chuyển sang degraded
+fallback; nó không chặn boot, implementation, review hoặc completion nếu claim vẫn có
+thể kiểm chứng bằng authority khác.
+
 ## Vị trí trong authority
 
 ```text

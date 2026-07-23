@@ -31,6 +31,7 @@ finding, constraint, uncertainty, decision và acceptance result.
 | Mối quan tâm | Authority canonical | Quy tắc |
 | --- | --- | --- |
 | Mission và định nghĩa dự án | Project Genesis contract sau AOS-14 | Sự thật hiến định do chủ sở hữu xác nhận; không bao giờ âm thầm suy diễn |
+| Vị trí, vai trò và cách cập nhật tài liệu | `docs/README.md` | Chỉ sở hữu documentation placement/navigation; không sao chép roadmap hoặc current state |
 | Thứ tự, mục đích và exit gate của phase | `docs/roadmap.md` | Chỉ một master roadmap |
 | Trạng thái hiện tại đã xác minh | `docs/context/current-status.md` | Trạng thái dựa trên bằng chứng, không phải ý định tương lai |
 | Mô hình làm việc của active phase | `docs/evolution/<phase-id>/phase-charter.md` | Liên kết tới authority; không sao chép toàn bộ nội dung |
@@ -45,6 +46,12 @@ finding, constraint, uncertainty, decision và acceptance result.
 Khi artifact người đọc được và record máy đọc được mô tả cùng một công việc, một bên
 được chỉ định là authority còn bên kia lưu ID hoặc link. Chúng không được tiến hóa
 như hai bản sao độc lập.
+
+Trước khi tạo, đổi tên hoặc di chuyển durable documentation, agent phải đọc
+[`docs/README.md`](README.md), phân loại concern và tìm authority hiện có. Thiếu map
+không được làm hỏng Core boot hoặc chặn implementation task không liên quan; trong
+consumer project, release workflow dùng project-local map nếu có và
+`.agents/project-template/documentation-map.md` chỉ như scaffold thích nghi.
 
 ### NotebookLM là research runtime, không phải export pipeline
 

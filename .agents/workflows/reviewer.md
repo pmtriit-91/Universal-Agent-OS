@@ -12,6 +12,28 @@ After any significant change, self-review in the following order:
 
 If risks are detected, report them clearly before continuing to expand the changes.
 
+## Documentation integrity review
+
+When durable project documentation changed, verify:
+
+1. placement matches the project-local documentation map or an evidence-backed
+   existing convention;
+2. the map owns navigation only and does not duplicate roadmap, current state, task,
+   decision, or evidence authority;
+3. human-readable summaries link to machine-readable task, handoff, receipt, or
+   manifest authority instead of copying it;
+4. new artifacts have a stable path, lifecycle, owner, consumer, and inbound link;
+5. renames or moves preserve historical references, supersession, and affected
+   hash/receipt validity;
+6. raw conversation, chain-of-thought, secrets, cache, and ordinary command output did
+   not enter durable documentation;
+7. implementation and completion claims still have current source, Git, test, hosted,
+   or runtime evidence.
+
+Do not fail unrelated work merely because a project-local documentation map is absent.
+Report the gap, and require map establishment only when documentation creation or
+restructuring is part of the authorized scope.
+
 ## Cumulative phase review
 
 Use the project's declared work-governance authority as the normative gate. This

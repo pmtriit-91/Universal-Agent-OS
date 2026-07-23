@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cumulative-review-enforcement-working",
-  "created_at": "2026-07-23T07:31:41Z",
+  "release_id": "aos-docs-information-architecture-working",
+  "created_at": "2026-07-23T08:04:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f944abe76465444dfec63b9ebb9dd3073609ca27"
+    "created_from_repository_head": "da786b259d1621bbc577cb448f8b194698b5af61"
   },
   "excluded_scopes": [
     "project/**",
@@ -35,7 +35,7 @@
     {
       "path": "AGENTS.md",
       "type": "file",
-      "sha256": "0751e8fbd36e8c92ca25c3f48e2dc6dbc9c9ba410db6ec0a243a524af5fd0874"
+      "sha256": "ac4772bcbf2d63ed2537cdf0e2fb6117d064ad0ce08024426ae186ac5a35c233"
     },
     {
       "path": "OS_MAINTENANCE_PROMPTS_VI.md",
@@ -45,7 +45,7 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "2ad36929db990f21547923ea1fcc1dcf6031fb2f2686bdd510d0a35d324a5130"
+      "sha256": "97488a62061c11e9e24b12946f0007d3cccdf877a307865c2f31d63c6d91e595"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "e27daeba5317a5964c723e43271aa9d45a2b1403d8fc7553d1e70268a86e1cef"
+      "sha256": "ece106bc8a6c8d72e4f3d4dddd7ed86b989d4a5c57517ff35dee7eed91bd22a1"
     },
     {
       "path": "_manifest/README.md",
@@ -246,6 +246,11 @@
       "path": "_tools/test-cross-project-release.py",
       "type": "file",
       "sha256": "1bb660acc8371b47e6e6fcf65cab9f21e6fe0c8ca32167a0fc1dfcce6ae66c05"
+    },
+    {
+      "path": "_tools/test-documentation-governance.py",
+      "type": "file",
+      "sha256": "0ff57ac0179a89466297729c8b4e0c0a73cea07e41cf4baea713ceb6c12835b5"
     },
     {
       "path": "_tools/test-notebooklm-behavioral-contract.py",
@@ -595,7 +600,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "95e719ca00a4d26ce9784cb39044f8d8af5e7fcaa0284ea6b9ab2f14db39a70b"
+      "sha256": "506da9f27c1f3ca280328cb0417f96cd9bd225aa1c8237b213e2574d8b476bf5"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -718,6 +723,11 @@
       "sha256": "a0f5897c91347eed71c056b2c54d356ba2bb78bc82b01b22b1bc44c7a555ca58"
     },
     {
+      "path": "project-template/documentation-map.md",
+      "type": "file",
+      "sha256": "951cc300f84a82bb8b36c8b4a6ee53a834c875c5af644b5a7a8dce3068f1e822"
+    },
+    {
       "path": "project-template/domain-vocabulary.md",
       "type": "file",
       "sha256": "143e767c12b4aeeb4ebcab4f8a309ea15f4e03b5a653491b88519bf44988005b"
@@ -830,7 +840,7 @@
     {
       "path": "routing/capability-descriptors.json",
       "type": "file",
-      "sha256": "9e442a84ea95e873ed48bc377fa6277f87f412b677e7110b66d7264f98785f79"
+      "sha256": "36ba75bb96b26c8d185b7edc8cdb6b7eb557f99eb39cbd84cd43c7f000fd2cca"
     },
     {
       "path": "routing/capability-lifecycle.json",
@@ -845,7 +855,7 @@
     {
       "path": "routing/capability-registry.json",
       "type": "file",
-      "sha256": "bd48de7511f774ff1a4c51ab2f807d734c9177c2a9423a1606bb68a543401d18"
+      "sha256": "b541cd73ee3b697b827de9387c0b38fa5c51ea176708d1c7ec1f5f0fb3e6cb2d"
     },
     {
       "path": "routing/capability-routing-guide.md",
@@ -920,7 +930,7 @@
     {
       "path": "skills/notebooklm-research/SKILL.md",
       "type": "file",
-      "sha256": "59ef895f9395e168f125ff50d8f725d6d7d858136c3a4565d3b3fa10f76d3e3d"
+      "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743"
     },
     {
       "path": "skills/notebooklm-research/agents/openai.yaml",
@@ -1060,7 +1070,7 @@
     {
       "path": "workflows/planner.md",
       "type": "file",
-      "sha256": "6205c0229808a7c951d3ab4ef58b5c281768faf995e5fc51922171423eae8d4a"
+      "sha256": "1aa18ddaba228833a73a2aad6f8a5465db7c77312b135c11d887e90badf0d62b"
     },
     {
       "path": "workflows/refactoring.md",
@@ -1070,7 +1080,7 @@
     {
       "path": "workflows/reviewer.md",
       "type": "file",
-      "sha256": "346feffbc9fe680c664461a9720762ee261e351637264912eee6f44f87f17318"
+      "sha256": "661e9bde7d97fbaef31d55f633295a8dab7c39c5de70c9f8a97d263c1deba6a5"
     }
   ]
 }

@@ -35,6 +35,30 @@ meaningful interface choice that cannot be resolved from live capability,
 policy, or task evidence. If no repository-local NotebookLM capability is
 registered, the host may apply its own skill policy outside this contract.
 
+## Activation heuristic
+
+Do not wait for the user to name NotebookLM when read-only research is already
+within task scope and the repository has a relevant curated notebook. Prefer this
+capability when one or more of these signals is material:
+
+- synthesis or conflict analysis across multiple curated sources;
+- historical or architectural reconstruction spanning phases, reports, or sessions;
+- critique of a consequential decision against a corpus too large for efficient
+  local sequential reading;
+- continuation of an existing research conversation or exploration of an existing
+  Studio surface;
+- a request for a source-grounded research artifact that NotebookLM supports.
+
+Do not activate it for a single local file, Git state, compiler/test output, current
+runtime behavior, simple lookup, or a question already answered by fresh durable
+research. Local evidence should remain the cheaper first check for local facts.
+
+Select the capability proactively only when its expected synthesis value exceeds its
+tool and context overhead. Stop querying when the evidence is sufficient to form the
+next hypothesis or decision input, record only filtered findings and minimal
+provenance, then return to repository verification. Do not use repeated research to
+avoid making a bounded engineering decision.
+
 ## Direct research workflow
 
 1. Select an existing notebook before creating one. Use a project notebook
