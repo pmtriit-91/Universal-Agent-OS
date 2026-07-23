@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos13.2-v9.1.0-canonical",
-  "created_at": "2026-07-21T08:55:46Z",
+  "release_id": "aos14-v9.1.0-canonical",
+  "created_at": "2026-07-23T04:06:25Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "78f2b3d081bc36afc94205e2a7aeb88f423c448b",
-    "created_from_repository_head": "78f2b3d081bc36afc94205e2a7aeb88f423c448b"
+    "source_commit": "78175aa88103cbd8bc29ee1e6360562cb0be9da7",
+    "created_from_repository_head": "78175aa88103cbd8bc29ee1e6360562cb0be9da7"
   },
   "excluded_scopes": [
     "project/**",
@@ -35,7 +35,7 @@
     {
       "path": "AGENTS.md",
       "type": "file",
-      "sha256": "54648a467b43537268f3c5b88bedc695149ad69ac12a7f04109473f637830cc7"
+      "sha256": "e64dd00c196a662b018a82bd5da1b8ceb6045f01c5f5d5e60d9704ab531c2b1f"
     },
     {
       "path": "OS_MAINTENANCE_PROMPTS_VI.md",
@@ -45,7 +45,7 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "6578d82a33777e4a176aff914d0b7e9ca6bd295e41ec2105e0ee4b96c726ecd5"
+      "sha256": "2ad36929db990f21547923ea1fcc1dcf6031fb2f2686bdd510d0a35d324a5130"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -55,7 +55,7 @@
     {
       "path": "USER_GUIDE_VI.md",
       "type": "file",
-      "sha256": "6800d41b2c55e2c854a8385718eb4c0acb3c5fa11308c8cfa15d50cfe6caddfa"
+      "sha256": "6ddc8bc74d2fbe8d9a755a344e8be9f6522db60faa525e2db8742c3604eb1b23"
     },
     {
       "path": "_ide/README.md",
@@ -70,12 +70,12 @@
     {
       "path": "_ide/mcp-specification.md",
       "type": "file",
-      "sha256": "70c48cb18dd689d0f0c95b932af8dce98db4f1c2078bbde203a033bd088b10f2"
+      "sha256": "2669c6153b3ef847bea2d3c4e1c59e33559fbe474a13e9803f59de1baf985d67"
     },
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "c9eff2aaa6929147cbab64ef411722c816e0fb9945400ae47d8d3f704d3849e6"
+      "sha256": "ba6f0c8df2d004cadf1807fd4a090e7c8fc538342d8a656ab4d2646fde015460"
     },
     {
       "path": "_manifest/README.md",
@@ -130,7 +130,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "78d5e03c91ce6fdd8b6ff34159ee07901802488bd09f3f04d44d7f0e2651175a"
+      "sha256": "263ca75a829be5d2b53928c6ce7e623516bfa4fcb5dfe9754bf6caee173677af"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -153,14 +153,24 @@
       "sha256": "af9217a9bfb78104b5549660f2a37fb7436f4bd0b8a3a813e46a694bc738b3eb"
     },
     {
+      "path": "_tools/agent_os_genesis.py",
+      "type": "file",
+      "sha256": "2c457285e386a9212dfd72ef354e35ef7388c0fcc85db2de46a60e87e678770f"
+    },
+    {
+      "path": "_tools/agent_os_genesis_transactions.py",
+      "type": "file",
+      "sha256": "c451c6e49c822f5053f373156332190f1a04bec8f26cf51d149a5c44a9890e8b"
+    },
+    {
       "path": "_tools/agent_os_lifecycle.py",
       "type": "file",
-      "sha256": "727a6683452aa7096f6cf12cdebec6b46d9bfd2a86952f38852bbf0f705eca4f"
+      "sha256": "6d1cd315cfd5134d39333989bd5ae29f5746c89aff6e4fe329a3556a85e63d58"
     },
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "d23d39196c6acccb2a2e6b61eef6e314a22d92d0d314930f4c4514e5fff0d588"
+      "sha256": "151be1db05ac6bdebd3e2366f5586f1a7c3db6a33edefdeccbbbb399e8b731eb"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -200,7 +210,7 @@
     {
       "path": "_tools/preflight.py",
       "type": "file",
-      "sha256": "7080dea5512654590129bf6c049cba36fa542125ab7c731d059b1da0bb3edd99"
+      "sha256": "135e72f7db3c78d1c069450876d3656ac7c293e26075495c0d09e61cfa6792ab"
     },
     {
       "path": "_tools/run-agent-os-evals.py",
@@ -246,6 +256,21 @@
       "path": "_tools/test-portable-paths.py",
       "type": "file",
       "sha256": "dac67d4632ac02db431546e5ae0d429f01cc6e5ca92154a6d72fe745088cd4d8"
+    },
+    {
+      "path": "_tools/test-project-genesis-adversarial.py",
+      "type": "file",
+      "sha256": "866bd359ab786d963d5ac9b3bb0172d9eb1036fd38c447583101dacda8b19ef8"
+    },
+    {
+      "path": "_tools/test-project-genesis-transactions.py",
+      "type": "file",
+      "sha256": "f563cb74d4ceebd12f24509b59fe538673f4f4e5ee25879b3804f2e4df2b09f1"
+    },
+    {
+      "path": "_tools/test-project-genesis.py",
+      "type": "file",
+      "sha256": "bc0e397898233e152ee0010b6fb8703b8d59c7b5373397c06ffe596378b6c4af"
     },
     {
       "path": "_tools/test-publication-readiness.py",
@@ -330,7 +355,7 @@
     {
       "path": "core/bootstrap.md",
       "type": "file",
-      "sha256": "7761add3cdee8dcac9951f6fa979e0cf73d9646c7aa67156f2b995177e4cd6d7"
+      "sha256": "2f6dc1b6ca3042d9657a1617072305a5b835f6573cb63f580a10799d7ba151ab"
     },
     {
       "path": "core/conflict-resolution.md",
@@ -438,6 +463,21 @@
       "sha256": "66c74d26f2ed191d7b708cad97ee74bb9044d837ed8c00574fa111907b69220a"
     },
     {
+      "path": "core/contracts/project-genesis-confirmation-receipt.schema.json",
+      "type": "file",
+      "sha256": "5f19d2a5f60a8c75e07359d2fe8cbaaa3152e2466214556c87aeab6461c92e0b"
+    },
+    {
+      "path": "core/contracts/project-genesis-projection.schema.json",
+      "type": "file",
+      "sha256": "7df41f51c129ae0b4ba08aa999cf3ffecb2dc84093549993a680e98fb619d1db"
+    },
+    {
+      "path": "core/contracts/project-genesis.schema.json",
+      "type": "file",
+      "sha256": "45537ce981b1bde93a0f3bc7a2c4604a6b02ce2ebe91e3741e9434ce892415d7"
+    },
+    {
       "path": "core/contracts/research-connector.schema.json",
       "type": "file",
       "sha256": "05b60fce82474151d9b3582ed07e4698773d783c1b1100e755965370682925ee"
@@ -490,7 +530,7 @@
     {
       "path": "core/runtime-kernel.md",
       "type": "file",
-      "sha256": "526c7c583726b182cf459e243f87ee3186baa5f6f1965bd34b3ae3ff7a6eee16"
+      "sha256": "88ff4460eca65c5d0dc500bd32d6ca6ac694e6f35a167a20a167104e01c1aff4"
     },
     {
       "path": "core/runtime-state.md",
@@ -550,7 +590,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "d65f42b67b4cb4818e79ae32ad68a910ed0ed0d9fe615b1d6115490d9bf4379e"
+      "sha256": "2611034236a5b7c4109cd242c841d71a35b4e4e086e075d0617396393d1805e1"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -566,6 +606,11 @@
       "path": "evals/notebooklm-behavioral-evals.json",
       "type": "file",
       "sha256": "c4d4a590cfe071055123872c4f0e97feb296e16e3fa96a4c55d8329f83a07666"
+    },
+    {
+      "path": "evals/project-genesis-adversarial.json",
+      "type": "file",
+      "sha256": "21e4dd26fc03faecf3ee217dc50b0b9d3e76fbfb9fda74dc8b167820e7c91150"
     },
     {
       "path": "evals/research-adversarial-corpus.json",
@@ -671,6 +716,11 @@
       "path": "project-template/domain-vocabulary.md",
       "type": "file",
       "sha256": "143e767c12b4aeeb4ebcab4f8a309ea15f4e03b5a653491b88519bf44988005b"
+    },
+    {
+      "path": "project-template/genesis.json",
+      "type": "file",
+      "sha256": "3a6dc8c174bce951cd1e82e23d0c119cd9bdc4b9229f8033bc8fd2290fbce8cf"
     },
     {
       "path": "project-template/known-decisions.md",
