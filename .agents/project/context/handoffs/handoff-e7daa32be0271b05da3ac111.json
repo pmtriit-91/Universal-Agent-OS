@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "handoff-e7daa32be0271b05da3ac111",
+  "project_id": "universal-agent-os",
+  "task_id": "roadmap-cumulative-review-aos15-w2",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "3b7c794bd0da1d5417582f1ab695ebbd27ea400c",
+  "created_at": "2026-07-23T07:42:38Z",
+  "verified_outcomes": [
+    "The cumulative roadmap audit and Agent OS enforcement content were checkpointed at 3b7c794bd0da1d5417582f1ab695ebbd27ea400c.",
+    "Fourteen representative historical release snapshots replayed successfully and all sixteen historical verified-release manifests resolved to valid first-parent source commits.",
+    "The cumulative audit result is REMEDIATION_REQUIRED with four blocker and four material findings; AOS15-W3 remains unopened.",
+    "The Cumulative Phase Review Gate now has one normative governance authority and release-owned boot, runtime, routing, reviewer, maintenance-skill and source-bridge enforcement projections.",
+    "The focused cumulative review fixture passed 6/6, aggregate evaluation passed 35/35, Core verification passed 210/210, Context Memory passed 24/24, and lifecycle remained BOUND.",
+    "The current manifest is explicitly a working-baseline and does not claim a new verified release."
+  ],
+  "unresolved_risks": [
+    "CR-F01 through CR-F04 remain blockers covering durable evidence reachability, verified-release provenance, telemetry privacy, and Genesis Windows fresh-clone portability.",
+    "CR-F05 through CR-F08 remain material findings covering fail-closed diagnostics, schema/runtime parity, committed whitespace assurance, and aggregate failure observability.",
+    "Context Memory has no public active-task continuation or rebase transaction yet; this remains planned for AOS15-W4.",
+    "The phase review gate is enforced through boot, routing and workflow projections but is not yet a hard machine phase-state scheduler; typed continuity belongs to AOS-15 and orchestration to AOS-17."
+  ],
+  "next_action": "At the new clean checkpoint, claim a scoped remediation task and repair CR-F01 durable Context Memory and handoff evidence reachability first; keep AOS15-W3 blocked until every repair-gate item passes.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "2c8acef6f0bc51b493a70c467743485cad180e98baefe2b0b13e826464597b78"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+      "sha256": "430c124f518f11f9523d18e0ce6aa12aef396599270f5459a514306629a9844c"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "b93853e97ac7c76cf95f14c15ab2a65b6a77f939d524c8a6248e3bbf6c824198"
+    },
+    {
+      "path": ".agents/_tools/test-phase-review-contract.py",
+      "sha256": "c4b9e34c9c736e14da4eeb1ddf2993ac20d15eaf5886ce8ee21bfc7a0a986d50"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d233fdfadf2a666289b518a7264f4e51519e660b10c294e65a0708fb55e777d5"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "81725ea1db4a13cadbaae0408d79dbc5fe2506ba696aede71688f0a5dcc67d13"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "68165c8e184c3f9b193f92efa623936bdf6dcc42d92693dd7b8a404bc737e525"
+    }
+  ],
+  "content_sha256": "eb4490df56127528744f202d7da49862dd203af886658be29be90d2dc5cfb8fc"
+}

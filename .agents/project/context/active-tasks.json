@@ -552,6 +552,32 @@
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w2-final-review.md"
       ]
+    },
+    {
+      "id": "roadmap-cumulative-review-aos15-w2",
+      "title": "Cumulative code and integrity review from roadmap baseline through AOS-15 W2",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/**",
+        ".github/**",
+        "docs/**",
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "SECURITY.md"
+      ],
+      "base_commit": "3b7c794bd0da1d5417582f1ab695ebbd27ea400c",
+      "status": "handed-off",
+      "claimed_at": "2026-07-23T07:00:16Z",
+      "updated_at": "2026-07-23T07:42:38Z",
+      "evidence": [
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/work-governance-contract.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/evals/agent-os-evals.json",
+        ".github/workflows/agent-os-ci.yml"
+      ]
     }
   ]
 }
