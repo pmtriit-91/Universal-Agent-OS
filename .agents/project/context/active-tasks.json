@@ -340,6 +340,37 @@
         ".agents/core/contracts/context-record.schema.json",
         ".agents/core/contracts/project-binding.schema.json"
       ]
+    },
+    {
+      "id": "aos14-w3-genesis-validator",
+      "title": "Implement Project Genesis schema, validator lifecycle and doctor reason codes",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/core/contracts/project-genesis.schema.json",
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/test-project-genesis.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-14/phase-charter.md",
+        "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "8abd501fabf5e6f06b7015eb38c41cfec2e3865a",
+      "status": "handed-off",
+      "claimed_at": "2026-07-23T02:31:00Z",
+      "updated_at": "2026-07-23T02:38:13Z",
+      "evidence": [
+        "docs/evolution/aos-14/phase-charter.md",
+        "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+        "docs/evolution/aos-14/analysis/genesis-contract-inventory.md",
+        "docs/evolution/aos-13/analysis/target-constitution-proposal.md",
+        "docs/work-governance-contract.md",
+        ".agents/core/contracts/context-record.schema.json",
+        ".agents/core/contracts/project-binding.schema.json"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-07-21
+Cập nhật: 2026-07-23
 
 ## Phase hiện tại
 
@@ -10,9 +10,9 @@ host-skill precedence**. Content commit là
 `133705f1ecd3747aa5f60dcf2b7c9d837a3c516f`; release ID là
 `aos13.2-v9.1.0-canonical`. Core 199/199, lifecycle và Adapter `BOUND`, behavioral
 fixture 7/7, fixture cộng live trace 8/8 và aggregate eval 30/30 đều PASS. AOS-14
-Project Genesis hiện là phase investigation/design đang hoạt động. AOS14-W1 đã
-inventory contract tái sử dụng và khóa phase boundary tại base `6b97358`; runtime
-Genesis chưa được implement.
+Project Genesis hiện là phase implementation đang hoạt động. AOS14-W1/W2 đã khóa
+boundary và schema design; AOS14-W3 đã hiện thực Core schema cùng lifecycle doctor
+chỉ đọc. Actual Genesis của canonical workspace vẫn không được tạo.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời
@@ -29,9 +29,11 @@ AOS14-W2 đã hoàn thành schema proposal tại
 `docs/evolution/aos-14/analysis/genesis-schema-proposal.md`. Thiết kế chọn claim group
 có provenance riêng; lifecycle state luôn được derive; `confirmed` bắt buộc có owner
 confirmation receipt; Git/research inference chỉ tạo draft. Actual instance được đề
-xuất ở `.agents/project/genesis.json` và không thuộc release manifest. W3 là bước kế
-tiếp để hiện thực hóa Core JSON Schema và thiết kế validator/lifecycle/doctor reason
-code; chưa có Genesis runtime hoặc confirmed instance trong W2.
+xuất ở `.agents/project/genesis.json` và không thuộc release manifest. W3 đã thêm
+Core schema, validator dependency-free, CLI `agent-os genesis doctor` và focused
+fixture 7/7. Doctor derive deterministic sáu state; invalid document là `draft` với
+reason code riêng. W4 là bước kế tiếp cho template, boot projection và migration.
+Baseline AOS-13.2 manifest không bị rewrite giữa phase; full release gate thuộc W6.
 
 AOS-13.2 được mở vì audit độc lập xác nhận aggregate 29/29 trước đây chỉ chứng minh
 routing/integrity, không chứng minh chuỗi MCP/Studio; đồng thời local

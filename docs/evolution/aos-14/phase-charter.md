@@ -1,6 +1,6 @@
 # AOS-14 — Project Genesis và Constitution
 
-Trạng thái: **Investigation/design đang hoạt động; runtime chưa implement**
+Trạng thái: **Implementation đang hoạt động; W3 validator đã verify, chưa release**
 
 ## Mục đích
 
@@ -42,14 +42,16 @@ không tự thay đổi mission.
 | --- | --- | --- |
 | AOS14-W1 | Inventory contract tái sử dụng và khóa phase boundary | Verified |
 | AOS14-W2 | Thiết kế Genesis schema, field authority và supersession | Verified |
-| AOS14-W3 | Thiết kế validator, lifecycle và doctor reason code | Planned |
+| AOS14-W3 | Hiện thực schema, validator, lifecycle và doctor reason code | Verified |
 | AOS14-W4 | Thiết kế project template, boot projection và migration | Planned |
 | AOS14-W5 | Tạo adversarial fixture cho sáu trạng thái và package purity | Planned |
 | AOS14-W6 | Implement, verify, release và fresh-session recovery | Planned |
 
-W1 chỉ xác minh nền tái sử dụng và ranh giới phase. W2 đã review schema proposal theo
-claim group, confirmation receipt và derived lifecycle state. `Verified` ở W1/W2
-không có nghĩa Core schema, validator, fixture hoặc runtime AOS-14 đã tồn tại.
+W1 xác minh nền tái sử dụng và ranh giới phase. W2 review schema proposal theo claim
+group, confirmation receipt và derived lifecycle state. W3 đã thêm Core JSON Schema,
+doctor dependency-free chỉ đọc, CLI `agent-os genesis doctor` và fixture tập trung
+cho sáu lifecycle state cùng nhánh invalid. Actual Genesis vẫn chưa được tạo; template,
+boot projection, migration, full adversarial suite và release còn thuộc W4-W6.
 
 ## Contract tối thiểu phải thiết kế
 
@@ -100,8 +102,16 @@ Kết quả W1: **ACCEPTED_WITH_GATES**.
 - Material risk: supersession graph vòng hoặc dangling; W3/W5 phải validation và có
   fixture riêng.
 
-## Hành động tiếp theo
+## Kết quả W3 và hành động tiếp theo
 
-Sau khi W2 được review/checkpoint, mở AOS14-W3 để hiện thực hóa Core schema và thiết
-kế validator/lifecycle/doctor reason code. W3 phải giữ state derived, confirmation
-receipt-backed và application ownership; không tự tạo actual confirmed Genesis.
+W3 khóa invalid JSON/schema vào `draft` với `GENESIS_DOCUMENT_INVALID`; state
+`conflicting` chỉ dành cho supersession graph lỗi hoặc active singleton claim không
+tương thích. Các reason code còn lại là `GENESIS_MISSING`,
+`GENESIS_PROJECT_CONTAMINATION`, `GENESIS_CLAIM_GRAPH_CONFLICT`,
+`GENESIS_EVIDENCE_OR_CONFIRMATION_STALE` và `GENESIS_CONFIRMATION_INCOMPLETE`.
+Focused fixture pass 7/7 cho missing, invalid, contaminated, conflicting, stale,
+draft và confirmed. Baseline release AOS-13.2 và manifest của nó không bị rewrite
+giữa phase; full manifest/aggregate release gate thuộc W6.
+
+Bước kế tiếp là AOS14-W4: thiết kế project template, boot projection và migration
+mà không tạo actual confirmed Genesis cho canonical workspace.

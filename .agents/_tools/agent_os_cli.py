@@ -14,6 +14,7 @@ from typing import Any
 from agent_os_capability_lifecycle import CapabilityLifecycleService
 from agent_os_context_memory import ContextMemoryService
 from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
+from agent_os_genesis import doctor as genesis_doctor
 from agent_os_lifecycle import doctor
 from agent_os_publication import audit as publication_audit
 from agent_os_transactions import TransactionService
@@ -141,6 +142,9 @@ def main() -> None:
     recover_lifecycle = lifecycle.add_parser("recover")
     recover_lifecycle.add_argument("--confirm", action="store_true")
 
+    genesis = top.add_parser("genesis").add_subparsers(dest="action", required=True)
+    genesis.add_parser("doctor")
+
     memory = top.add_parser("memory").add_subparsers(dest="action", required=True)
     memory.add_parser("doctor")
     memory_load = memory.add_parser("load")
@@ -254,6 +258,8 @@ def main() -> None:
         result = lifecycle_snapshot()
     elif args.area == "lifecycle" and args.action == "recover":
         result = CapabilityLifecycleService().recover(args.confirm)
+    elif args.area == "genesis" and args.action == "doctor":
+        result = genesis_doctor()
     elif args.area == "memory":
         service = ContextMemoryService()
         if args.action == "doctor":

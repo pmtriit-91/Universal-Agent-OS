@@ -129,6 +129,12 @@
       "expected_ok": true
     },
     {
+      "id": "project-genesis-derived-lifecycle",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-project-genesis.py"],
+      "expected_ok": true
+    },
+    {
       "id": "portable-path-safety",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-portable-paths.py"],

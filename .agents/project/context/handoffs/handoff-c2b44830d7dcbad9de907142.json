@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "handoff-c2b44830d7dcbad9de907142",
+  "project_id": "universal-agent-os",
+  "task_id": "aos14-w3-genesis-validator",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "8abd501fabf5e6f06b7015eb38c41cfec2e3865a",
+  "created_at": "2026-07-23T02:38:13Z",
+  "verified_outcomes": [
+    "Project Genesis now has a release-owned Draft 2020-12 JSON Schema while each actual .agents/project/genesis.json remains application-owned and absent from this workspace.",
+    "The dependency-free read-only Genesis doctor derives missing, draft, confirmed, stale, conflicting, and contaminated states; lifecycle state is never trusted from document data.",
+    "Invalid JSON or schema envelope returns draft with GENESIS_DOCUMENT_INVALID, while semantic graph and active singleton conflicts use GENESIS_CLAIM_GRAPH_CONFLICT.",
+    "Owner confirmation is receipt-backed and value-hash bound; Git/research inference cannot satisfy confirmed product truth.",
+    "The agent-os CLI exposes genesis doctor without adding a third-party runtime dependency.",
+    "Focused W3 lifecycle fixtures pass 7/7, Python compilation and JSON parsing pass, and git diff whitespace validation passes."
+  ],
+  "unresolved_risks": [
+    "Project template, boot projection, migration and confirmation mutation transactions remain for AOS14-W4 and later workstreams.",
+    "The complete adversarial suite for partial migration, graph cycles, cross-project packaging and package purity remains AOS14-W5 scope.",
+    "The AOS-13.2 release manifest intentionally remains unchanged during active AOS-14 development, so aggregate release checks that depend on Core manifest integrity remain degraded until the W6 release checkpoint.",
+    "Semantic product drift beyond deterministic evidence and confirmation hashes still requires explicit owner review policy."
+  ],
+  "next_action": "After reviewing and checkpointing W3, claim AOS14-W4 at the new clean HEAD and design the application-owned Genesis template, confirmed-only boot projection, and migration path without creating a confirmed canonical Genesis instance.",
+  "evidence": [
+    {
+      "path": ".agents/core/contracts/project-genesis.schema.json",
+      "sha256": "65d9b31ee810dcced65040b74b7cebada2416349a92aa05fe28b9e8630beb0d0"
+    },
+    {
+      "path": ".agents/_tools/agent_os_genesis.py",
+      "sha256": "da289f746d80577685971041ded4f0b8251c9c1664ab7b73f5d2f8d758edf878"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis.py",
+      "sha256": "bfe26172e955a80b8b604b86298a0809104b637bb143261f1acd597de578258c"
+    },
+    {
+      "path": "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+      "sha256": "3b4b0a719f322e57b3f7eb968ba8ad517974d8a327ccb00f880ce67f23871d44"
+    },
+    {
+      "path": "docs/evolution/aos-14/phase-charter.md",
+      "sha256": "2fcc4c05257e655a01a6f63cac58230b55ef61994450530df392b22e64bd86d5"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6357e3eb3ffef3bc2131fd9900a9cc169953ddb24712c103dcebb9de7aca4c56"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "190adabcc6c808c1535405a25fe529977fb76aa2263d4ebb4ba73b4b556aa59d"
+    }
+  ],
+  "content_sha256": "58b8fc86e4bc8f7ec3dc8c1855377d0020f04f3d20354d6ae8863fa3093bae4f"
+}

@@ -1,6 +1,6 @@
 # AOS14-W2 — Project Genesis schema và field-authority matrix
 
-Trạng thái: **REVIEWED — schema design, chưa phải Core schema/runtime**
+Trạng thái: **IMPLEMENTED IN W3 — chưa release**
 
 ## Quyết định chính
 
@@ -23,23 +23,23 @@ actual `genesis.json` của từng project không thuộc release manifest.
   "document_id": "genesis-example-project",
   "revision": 1,
   "claims": {
-    "identity": {},
-    "problem": {},
-    "primary_user": {},
-    "why_now": {},
-    "input": {},
-    "core_transformation": {},
-    "output": {},
-    "desired_outcome": {},
-    "success": {},
-    "acceptance_evidence": {},
-    "failure_conditions": {},
-    "scope": {},
-    "non_goals": {},
-    "invariants": {},
-    "constraints": {},
-    "assumptions": {},
-    "unknowns": {}
+    "identity": [],
+    "problem": [],
+    "primary_user": [],
+    "why_now": [],
+    "input": [],
+    "core_transformation": [],
+    "output": [],
+    "desired_outcome": [],
+    "success": [],
+    "acceptance_evidence": [],
+    "failure_conditions": [],
+    "scope": [],
+    "non_goals": [],
+    "invariants": [],
+    "constraints": [],
+    "assumptions": [],
+    "unknowns": []
   },
   "extensions": {},
   "created_at": "date-time",
@@ -50,6 +50,10 @@ actual `genesis.json` của từng project không thuộc release manifest.
 `lifecycle_state` không được lưu như source of truth. Doctor phải derive state từ
 schema validity, required claims, authority, confirmation, evidence freshness,
 conflict và contamination. Điều này tránh file tự tuyên bố `confirmed`.
+
+Mỗi slot là một claim-history array để giữ successor và superseded claim mà không
+rewrite lịch sử. Singleton slot chỉ được có một active leaf tương thích; collection
+slot có thể có nhiều active leaf.
 
 ## Shape của claim group
 
@@ -242,3 +246,16 @@ W3 được phép hiện thực hóa schema/validator proposal dựa trên các 
 4. Actual Genesis luôn application-owned.
 5. Supersession giữ lịch sử và chống stale/concurrent mutation.
 6. Projection chỉ nâng confirmed active claims vào boot authority.
+
+## W3 implementation receipt
+
+- Core contract: `.agents/core/contracts/project-genesis.schema.json`.
+- Read-only validator: `.agents/_tools/agent_os_genesis.py`.
+- CLI surface: `python3 .agents/_tools/agent_os_cli.py genesis doctor`.
+- Lifecycle state không được lưu trong document; doctor derive theo precedence đã
+  review.
+- JSON syntax hoặc schema envelope lỗi trả `draft` cùng
+  `GENESIS_DOCUMENT_INVALID`; nó không giả vờ là một semantic conflict.
+- Focused acceptance fixture `.agents/_tools/test-project-genesis.py` pass 7/7.
+- W3 không tạo `.agents/project/genesis.json`, template, projection hoặc migration;
+  các phần đó vẫn thuộc W4-W6.
