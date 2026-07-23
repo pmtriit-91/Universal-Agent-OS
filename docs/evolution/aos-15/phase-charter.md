@@ -1,7 +1,7 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1 và W2 đã checkpoint; CR-F01 đã implement local chờ checkpoint;
-cumulative review vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
+Trạng thái: **W1, W2 và CR-F01 đã checkpoint; CR-F02 đã implement local chờ
+checkpoint; cumulative review vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
 
 ## Mục đích
 
@@ -94,14 +94,18 @@ thuộc `docs/work-governance-contract.md`; projection không tạo roadmap ho�
 authority thứ hai. Focused fixture 6/6 và predicted aggregate 35/35 PASS trên
 working-baseline 210 Core entry.
 
-Remediation scope 1 cho CR-F01 đã chuyển Context Memory source reference và handoff
-receipt mới sang exact Git-blob binding. Receipt v1 bất biến chỉ được claim
-recoverable khi exact bytes còn trong reachable history; 23 reference lịch sử đã mất
-được disclosure thay vì sửa ngược provenance. Focused fixture mới PASS 32/32. Trạng
-thái này vẫn là `IMPLEMENTED_LOCAL_PENDING_CHECKPOINT`; CR-F02–CR-F08 còn mở và không
-được dùng để mở W3 sớm. Working verification hiện PASS Core 212/212, aggregate 38/38
-và manifest `aos15-cr-f01-git-durable-evidence-working` có provenance
-`working-baseline`.
+Remediation scope 1 cho CR-F01 đã checkpoint tại content commit `1e4939f` và handoff
+commit `273180a`: Context Memory source reference cùng receipt v2 bind exact
+reachable Git blob, còn 23 reference lịch sử đã mất được disclosure thay vì sửa
+ngược provenance. Focused fixture PASS 32/32, Core 212/212 và aggregate 38/38 tại
+checkpoint.
+
+Remediation scope 2 cho CR-F02 đã implement local: verified builder bắt buộc commit
+có thật bằng exact HEAD, locator khớp configured remote và release-owned checkout
+trùng exact Git snapshot; mọi rejection giữ nguyên manifest. Consumer đồng thời bắt
+buộc `created_from_repository_head == source_commit`. Focused adversarial fixture
+PASS 10/10. Scope này còn chờ Final Review/checkpoint; CR-F03–CR-F08 vẫn mở và không
+được dùng để mở W3 sớm.
 
 ## Exit gate
 
@@ -172,9 +176,8 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-Final Review riêng cho CR-F01 trả
-`PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`; hành động kế tiếp là tạo checkpoint
-riêng cho scope này, sau đó tiếp tục tuần tự CR-F02–CR-F08 theo
+CR-F01 đã trả `PASS_AFTER_REMEDIATION` và checkpoint/handoff riêng. Hành động kế tiếp
+là hoàn tất Final Review/checkpoint cho CR-F02, sau đó tiếp tục tuần tự CR-F03–CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task

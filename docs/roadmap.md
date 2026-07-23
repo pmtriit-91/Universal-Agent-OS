@@ -385,6 +385,10 @@ Windows fresh-clone. Repair gate phải PASS trước khi mở W3.
 Gate hiện được enforce qua `.agents` boot/runtime/routing/reviewer projection và
 focused fixture, trong khi governance contract vẫn là normative authority. Working
 manifest cho projection này không phải verified release mới.
+CR-F01 đã checkpoint exact reachable Git-blob binding tại content `1e4939f` và
+handoff `273180a`. CR-F02 đã implement local verified builder proof cho existing
+exact HEAD, configured remote và exact release-owned snapshot, cùng consumer equality
+guard; còn chờ Final Review/checkpoint. CR-F03–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
 
 Công việc:
 

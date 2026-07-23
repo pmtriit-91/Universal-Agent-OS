@@ -227,6 +227,12 @@
       "expected_ok": true
     },
     {
+      "id": "release-manifest-provenance",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-release-manifest-provenance.py"],
+      "expected_ok": true
+    },
+    {
       "id": "publication-readiness-gates",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-publication-readiness.py"],

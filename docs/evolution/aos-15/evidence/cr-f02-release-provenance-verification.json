@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "audit_id": "aos15-cr-f02-release-provenance",
+  "recorded_at": "2026-07-23T09:14:16Z",
+  "base_commit": "273180a288ba0957a32dc57934bdc73c1029424b",
+  "status": "PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT",
+  "finding": "CR-F02",
+  "acceptance": {
+    "complete_source_pair_required": true,
+    "source_commit_must_exist": true,
+    "source_commit_must_equal_head": true,
+    "source_locator_must_match_configured_remote": true,
+    "configured_remote_values_are_not_disclosed": true,
+    "release_tree_must_equal_commit_snapshot": true,
+    "git_attributes_cannot_transform_commit_bytes": true,
+    "failure_preserves_existing_manifest": true,
+    "consumer_requires_created_from_head_equality": true,
+    "working_baseline_remains_available": true
+  },
+  "verification": {
+    "focused_fixture": {
+      "command": "python3 .agents/_tools/test-release-manifest-provenance.py",
+      "passed": 10,
+      "total": 10,
+      "status": "PASS"
+    },
+    "core": {
+      "command": "python3 .agents/_tools/agent_os_lifecycle.py verify-core",
+      "passed": 213,
+      "total": 213,
+      "status": "PASS"
+    },
+    "aggregate": {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py",
+      "passed": 39,
+      "total": 39,
+      "status": "PASS"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "status": "PASS"
+    },
+    "context_memory_pre_checkpoint": {
+      "command": "python3 .agents/_tools/agent_os_context_memory.py doctor",
+      "state": "STALE",
+      "reason_codes": [
+        "CONTEXT_EVIDENCE_UNCOMMITTED"
+      ],
+      "expected": true,
+      "resolution": "Commit the reviewed CR-F02 evidence, then refresh and hand off against that exact commit."
+    }
+  },
+  "reason_codes": [
+    "SOURCE_PROVENANCE_ARGUMENTS_INCOMPLETE",
+    "SOURCE_COMMIT_NOT_FOUND",
+    "SOURCE_COMMIT_NOT_HEAD",
+    "SOURCE_LOCATOR_NOT_CONFIGURED_REMOTE",
+    "RELEASE_TREE_NOT_EXACT_HEAD",
+    "SOURCE_PROVENANCE_INVALID"
+  ],
+  "final_review": {
+    "verdict": "PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT",
+    "initial_material_findings": [
+      "git archive can apply export-ignore and export-subst instead of exposing exact Git blob bytes",
+      "failure diagnostics exposed configured remote values"
+    ],
+    "remediation": [
+      "read exact commit entries with git ls-tree and batch-read exact blobs with git cat-file",
+      "regress export-ignore and export-subst on the successful verified path",
+      "return only configured remote count, never configured remote values"
+    ],
+    "unresolved_findings_in_scope": []
+  },
+  "limitations": [
+    "The proof is offline and does not claim that the commit was pushed or that the configured remote is reachable.",
+    "Hosted publication and cross-platform evidence remain separate release gates.",
+    "The manifest excludes itself from snapshot equality to preserve the two-commit content-then-manifest release model."
+  ],
+  "release": {
+    "kind": "working-baseline",
+    "release_id": "aos15-cr-f02-release-provenance-working",
+    "verified_release_created": false
+  }
+}

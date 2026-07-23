@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cr-f01-git-durable-evidence-working",
-  "created_at": "2026-07-23T08:48:23Z",
+  "release_id": "aos15-cr-f02-release-provenance-working",
+  "created_at": "2026-07-23T09:12:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f5601c1040caa662391feca754b3dbff3f40148f"
+    "created_from_repository_head": "273180a288ba0957a32dc57934bdc73c1029424b"
   },
   "excluded_scopes": [
     "project/**",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "a4d57f780c059aa4c64e38ff946df3b72db6895b845f69468a64770fea1af7f9"
+      "sha256": "3fae4f598c4393020699f94d90a8818cb2b95c231289a9203ebfc20a4b0626db"
     },
     {
       "path": "_manifest/README.md",
@@ -165,7 +165,7 @@
     {
       "path": "_tools/agent_os_lifecycle.py",
       "type": "file",
-      "sha256": "6d1cd315cfd5134d39333989bd5ae29f5746c89aff6e4fe329a3556a85e63d58"
+      "sha256": "0e707c55022f4bbf49b7e8e2f8e14b08ed7dab6fd90b58e773e4cf462af974d3"
     },
     {
       "path": "_tools/agent_os_mcp_server.py",
@@ -288,6 +288,11 @@
       "sha256": "63b9e9d87d843b3ce12a67b289249f14d998ce234bcd019e086243418262f94e"
     },
     {
+      "path": "_tools/test-release-manifest-provenance.py",
+      "type": "file",
+      "sha256": "1ffdda0b9676cbe5f5ccbdf0f33330be99c6d88679e6028b105f27d566c5fc48"
+    },
+    {
       "path": "_tools/test-release-package.py",
       "type": "file",
       "sha256": "17d0eb952de26690abbe514e4653abc38eb86c942e46771ccccedaf3f727dfaf"
@@ -390,7 +395,7 @@
     {
       "path": "core/contracts/base-release-manifest.schema.json",
       "type": "file",
-      "sha256": "9a4001b5e37bc67ebeaa05361a7df3ce954ee23d65d6f6714e4abf50e2482055"
+      "sha256": "1d00051104939e0018c38457caf97c4250f2e7bd0e0d6702cbe72f5b2a822e74"
     },
     {
       "path": "core/contracts/capability-descriptor.schema.json",
@@ -600,7 +605,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "506da9f27c1f3ca280328cb0417f96cd9bd225aa1c8237b213e2574d8b476bf5"
+      "sha256": "ad461bcac1ed96ad9c9ecda4a6200373d5512e485d47f174495bf3b5230d3a1e"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

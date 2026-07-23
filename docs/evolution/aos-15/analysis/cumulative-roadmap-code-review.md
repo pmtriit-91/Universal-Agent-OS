@@ -132,8 +132,9 @@ AOS-17 orchestration vào sớm.
 
 ### Scope 1 — CR-F01: Git-durable Context Memory và handoff
 
-Trạng thái: **IMPLEMENTED_LOCAL_PENDING_CHECKPOINT** tại base
-`f5601c1040caa662391feca754b3dbff3f40148f`.
+Trạng thái: **CHECKPOINTED** bằng content commit
+`1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d` và durable handoff commit
+`273180a288ba0957a32dc57934bdc73c1029424b`.
 
 Runtime hiện lấy SHA-256 từ Git blob của commit được khai, bắt buộc commit tồn tại và
 reachable từ current HEAD, đồng thời từ chối evidence untracked, staged hoặc có
@@ -148,10 +149,10 @@ claim recoverable khi tìm thấy exact hash trong reachable Git history; nếu 
 thấy, nó phát cảnh báo `HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE` thay vì sửa receipt
 hoặc dựng lại provenance giả.
 
-Trên source trước khi sửa tài liệu trạng thái, doctor trả `FRESH` với 25 receipt v1,
-169 reference, 146 reference recoverable và đúng 23 reference lịch sử
-unrecoverable. Con số 23 giữ nguyên finding gốc dù đã có thêm hai receipt hợp lệ sau
-base audit. Focused Context Memory fixture hiện PASS 32/32, gồm cả:
+Sau checkpoint, doctor trả `FRESH` với 26 receipt: 25 receipt v1 bất biến và một
+receipt v2 Git-durable. Tổng 178 evidence reference gồm 155 reference recoverable và
+đúng 23 reference lịch sử unrecoverable. Con số 23 giữ nguyên finding gốc thay vì
+che mất exact byte đã thất lạc. Focused Context Memory fixture PASS 32/32, gồm cả:
 
 - chặn uncommitted/untracked evidence và refresh chưa commit;
 - phát hiện missing, unreachable và Git-blob hash mismatch;
@@ -159,12 +160,11 @@ base audit. Focused Context Memory fixture hiện PASS 32/32, gồm cả:
   `base_commit`;
 - làm `DEGRADED` khi receipt v2 khai commit evidence không tồn tại.
 
-Scope này chưa được coi là checkpoint hoặc đóng CR-F01 cho đến khi Final Review,
-manifest working-baseline và content commit hoàn tất. Local verification hiện PASS
-Core 212/212, aggregate 38/38 và working manifest
-`aos15-cr-f01-git-durable-evidence-working`; chưa có verified release mới. CR-F02–
-CR-F08 vẫn unresolved; verdict cumulative tổng thể vẫn là `REMEDIATION_REQUIRED` và
-W3 vẫn bị chặn.
+Scope này đã qua Final Review, working-baseline, content checkpoint và durable
+handoff. Local verification tại checkpoint PASS Core 212/212 và aggregate 38/38 với
+manifest `aos15-cr-f01-git-durable-evidence-working`; chưa có verified release mới.
+CR-F02–CR-F08 không vì vậy tự đóng; verdict cumulative tổng thể vẫn là
+`REMEDIATION_REQUIRED` và W3 vẫn bị chặn.
 
 Final Review riêng cho scope 1 đã rà soát trust boundary, schema/runtime parity,
 transaction refresh, immutable receipt, checkout cleanliness và negative path. Lượt
@@ -172,8 +172,49 @@ review đầu phát hiện một material finding: legacy resolver chỉ kiểm 
 nên đã đếm sai 108 reference không khôi phục được. Implementation được sửa để tìm
 exact hash trên reachable history của chính path; hai regression case khóa cả nhánh
 recoverable và unrecoverable. Sau remediation không còn blocker/material finding mới
-trong scope CR-F01. Verdict scope là `PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`;
-đây không phải verdict cho CR-F02–CR-F08 hoặc cumulative gate tổng.
+trong scope CR-F01. Verdict scope là `PASS_AFTER_REMEDIATION`; đây không phải verdict
+cho CR-F02–CR-F08 hoặc cumulative gate tổng.
+
+### Scope 2 — CR-F02: verified-release provenance
+
+Trạng thái: **IMPLEMENTED_LOCAL_PENDING_CHECKPOINT** tại base
+`273180a288ba0957a32dc57934bdc73c1029424b`.
+
+Builder không còn suy ra `verified-release` chỉ từ hai chuỗi không rỗng. Cặp
+`source_locator`/`source_commit` phải đầy đủ; commit phải là Git commit có thật và
+trùng exact `HEAD`; locator phải trùng một fetch hoặc push URL đang được Git cấu
+hình. Sau đó runtime đọc exact tree/blob trực tiếp bằng `git ls-tree` và
+`git cat-file --batch`, không checkout và không đi qua export transform của
+`.gitattributes`, rồi so sánh path, type, SHA-256 cùng symlink target của toàn bộ
+release-owned tree với working tree. Manifest self được loại theo ownership policy
+để tránh self-reference; project, runtime và client-local scope không bị biến thành
+release provenance.
+
+Mọi failure xảy ra trước atomic replace nên giữ nguyên manifest hiện hành.
+`working-baseline` vẫn được phép phản ánh release tree đang phát triển, nhưng luôn có
+`source_commit=null` và không thể được update planner tin như release. Ở phía
+consumer, `verified-release` chỉ có `trusted_for_apply=true` khi
+`created_from_repository_head == source_commit`; schema cũng khóa shape, full commit
+và working-baseline nullability tương ứng.
+
+Focused adversarial fixture PASS 10/10, gồm commit giả, commit tổ tiên, locator không
+cấu hình, thiếu một nửa provenance, tracked/untracked release drift, export
+attribute bypass, atomic non-mutation, working-baseline dirty tree và consumer
+forgery. Evidence:
+[`cr-f02-release-provenance-verification.json`](../evidence/cr-f02-release-provenance-verification.json).
+
+Trust boundary này cố ý là offline local proof. Nó không chạy network và không claim
+commit đã được push hoặc remote đang reachable; publication/hosted evidence vẫn là
+gate riêng. Mô hình release hai commit giữ nguyên: content commit được kiểm là exact
+HEAD khi tạo manifest, sau đó manifest commit mới ghi manifest đó.
+
+Final Review lượt đầu phát hiện implementation dùng `git archive`, nên
+`.gitattributes` với `export-ignore` hoặc `export-subst` có thể thay đổi tập/byte được
+đem so sánh. Runtime đã được sửa sang Git tree/blob plumbing trực tiếp và fixture
+khóa cả hai attribute trên một verified build hợp lệ. Review cũng loại configured
+remote value khỏi failure payload để diagnostics không làm lộ credential có thể nằm
+trong Git config. Không còn blocker/material finding mới trong scope sau remediation;
+verdict CR-F02 là `PASS_AFTER_REMEDIATION_PENDING_CHECKPOINT`.
 
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 

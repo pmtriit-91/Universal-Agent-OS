@@ -2,6 +2,16 @@
 
 ## V9.1.0 — Portable documentation governance
 
+- Hardened `verified-release` manifest creation so locator and commit must be
+  supplied together, the commit must exist and equal Git `HEAD`, the locator must
+  match a configured fetch or push remote, and every release-owned byte must match
+  the exact committed snapshot.
+- Kept dirty development snapshots available only as `working-baseline`, made
+  rejected provenance builds atomic, and required consumers to match
+  `created_from_repository_head` with `source_commit` before trusting an update.
+- Added conditional provenance schema constraints and ten adversarial release
+  fixtures covering fake, ancestor, incomplete, wrong-remote, tracked-dirty,
+  untracked-dirty, atomic-failure, working-baseline, and consumer-forgery paths.
 - Hardened Context Memory and new handoff receipts with exact reachable Git-blob
   evidence binding; uncommitted, missing, unreachable, and hash-mismatched evidence
   now fails closed with structured diagnostics.
