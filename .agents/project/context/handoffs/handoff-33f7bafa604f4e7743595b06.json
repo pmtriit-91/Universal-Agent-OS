@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "id": "handoff-33f7bafa604f4e7743595b06",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f05-context-manifest-fail-closed",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654",
+  "created_at": "2026-07-24T01:52:25Z",
+  "verified_outcomes": [
+    "Context Memory doctor validates top-level and nested manifest shapes before semantic access, then returns DEGRADED with structured reason codes instead of raising a traceback.",
+    "The seven-family corruption matrix passes with Context Memory 33/33, Core 215/215, aggregate 41/41, documentation governance 6/6, and no remaining blocker or material finding inside CR-F05.",
+    "GitHub Actions run 30059654882 at commit fb10e874af4e491c398926a770bdb7ab1e70914b passes ubuntu-latest, macos-latest, and windows-latest; CR-F05 is PASS_AFTER_REMEDIATION."
+  ],
+  "unresolved_risks": [
+    "CR-F06 through CR-F08 remain unresolved; the cumulative verdict is REMEDIATION_REQUIRED and AOS15-W3 stays blocked.",
+    "AOS-14 remains the latest verified release; the current CR-F05 manifest has working-baseline provenance only.",
+    "Twenty-three legacy handoff evidence references remain unrecoverable and explicitly disclosed by Context Memory doctor."
+  ],
+  "next_action": "Repair CR-F06 task-ledger schema and privacy parity, then continue CR-F07 and CR-F08 sequentially; keep AOS15-W3 blocked until every remaining finding passes remediation and the cumulative gate is rerun.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "2edae2d734fa9499a913153a95fbf190cd91cad471e0028d3d685e3090bcbd37",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+      "sha256": "87394a522cd10a98ea60c175ab4a2a30866c74c04739870a8466d75ea3bb58e5",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f05-context-manifest-fail-closed-verification.json",
+      "sha256": "284cb2954553ecd54619e4d514e0904aec8c6281549332f1452a73d178f8150c",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "e96aa81daffee84aa3990fb83344b2763310c109b16affa2b7821346ee7f3a1e",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "26d0c30485fd3911803761f26c97398b6c41a709ea31531dd3f9cf6f3ddc17f8",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "3097eb881e16ce082e56cd495261128ca495ad2d282f66947e905c68aea93a47",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "17d9c3da4f8658de0fe91a86f4d8d473ca0698dbcaf735b06094b7918f9c5542",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory.py",
+      "sha256": "30581281dd53fdfe7b4d6abe717d17e1dfabaf02099d583d46497864c09e511b",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d0b111c1d9a5872d78ca09b87b17d39ab72952775b91999002a459d9930536f3",
+      "git_commit": "d7acdaa4beb3c139a5513c2d5eb3ed08b28c5654"
+    }
+  ],
+  "content_sha256": "a1e62d0294f1742607f1a7ea9a89ae1220227616bed4b12f0f5342c22bacd8c9"
+}
