@@ -397,7 +397,8 @@ Core 214/214, aggregate 40/40 và Final Review PASS sau remediation. CR-F04 đã
 Memory fixture và POSIX/Windows-native telemetry key protection; focused local PASS
 Genesis 7/7, Context Memory 32/32 và telemetry 10/10. Working head `f8294b9` PASS
 Core 215/215, aggregate 41/41 và hosted run `30016001782` PASS Ubuntu, macOS lẫn
-Windows. CR-F05 đã hosted verified; CR-F06–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
+Windows. CR-F05 đã checkpoint/handoff; CR-F06 đã local verified và chờ durable
+checkpoint/handoff. CR-F07–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
 
 CR-F05 đã đạt `PASS_AFTER_REMEDIATION`: Context Memory doctor validation
 nested manifest shape trước semantic và luôn trả `DEGRADED` + reason code có cấu
@@ -405,7 +406,16 @@ trúc cho repository, sources, source field hoặc budgets sai type. Corruption 
 PASS 33/33; working baseline PASS Core 215/215 và aggregate 41/41. Hosted
 [`run #44`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882)
 tại commit `fb10e87` PASS Ubuntu, macOS và Windows. CR-F05 chờ durable
-checkpoint/handoff, còn CR-F06–CR-F08 chưa xử lý nên W3 vẫn bị giữ.
+checkpoint/handoff tại thời điểm scope verification.
+
+CR-F05 sau đó đã checkpoint/handoff tại `28b38b3`. CR-F06 đã đạt
+`PASS_AFTER_REMEDIATION` cục bộ: validator task ledger thực thi đủ status enum,
+string/list bound, full commit, timezone-aware timestamp, evidence shape và privacy
+scan; transaction writer từ chối proposal không thể tạo ledger hợp lệ. Focused
+Context Memory PASS 35/35, Core 215/215 và aggregate 41/41 trên working baseline
+`aos15-cr-f06-task-ledger-parity-working`. Việc quan sát hosted CI thông thường được
+giao cho chủ sở hữu; CR-F06 chờ durable checkpoint/handoff, còn CR-F07–CR-F08 tiếp
+tục giữ W3 bị chặn.
 
 Công việc:
 

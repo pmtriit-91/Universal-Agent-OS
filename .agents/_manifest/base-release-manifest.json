@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-windows-integration-timeout-working",
-  "created_at": "2026-07-24T02:01:20Z",
+  "release_id": "aos15-cr-f06-task-ledger-parity-working",
+  "created_at": "2026-07-24T02:20:14Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "28b38b3779ed5b00dc70c55d2994a8c78da43fb7"
+    "created_from_repository_head": "75980abe866b0d5fa83b18f31856b3c31aa155f0"
   },
   "excluded_scopes": [
     "project/**",
@@ -140,7 +140,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "17d9c3da4f8658de0fe91a86f4d8d473ca0698dbcaf735b06094b7918f9c5542"
+      "sha256": "60271f2b718bca1a36bbb4a1ff56afea3f671550f1ebf555bf2dbede088a87ad"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -230,7 +230,7 @@
     {
       "path": "_tools/test-context-memory.py",
       "type": "file",
-      "sha256": "30581281dd53fdfe7b4d6abe717d17e1dfabaf02099d583d46497864c09e511b"
+      "sha256": "dd696ab5078c192a667994d06c2333b26468097d033cbf55d65c122508f005cf"
     },
     {
       "path": "_tools/test-control-center-security.py",

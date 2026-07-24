@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-cr-f06-task-ledger-parity-verification",
+  "finding_id": "CR-F06",
+  "project_id": "universal-agent-os",
+  "verified_at": "2026-07-24",
+  "implementation_base_commit": "75980abe866b0d5fa83b18f31856b3c31aa155f0",
+  "task_id": "aos15-repair-cr-f06-task-ledger-parity",
+  "status": "local-verified-pending-checkpoint",
+  "original_gap": {
+    "schema_contract": "status enum, bounded typed fields, date-time timestamps, evidence array and privacy-safe payload",
+    "runtime_behavior": "validated only exact fields, identifier, scope path and base commit",
+    "observed_failures": [
+      "unknown task status produced no structured validation error",
+      "invalid title, owner, timestamp and evidence types produced no corresponding reason code",
+      "transcript markers in a persisted task produced no privacy reason code",
+      "claim transaction could coerce invalid values or iterate a non-list evidence value"
+    ]
+  },
+  "runtime_contract": {
+    "task_states": [
+      "active",
+      "blocked",
+      "handed-off",
+      "complete",
+      "cancelled"
+    ],
+    "ledger_wide_forbidden_payload_scan": true,
+    "task_field_bounds_match_schema": true,
+    "timezone_aware_timestamp_required": true,
+    "writer_validator_parity": true,
+    "structured_reason_codes": [
+      "TASK_LEDGER_FIELDS_INVALID",
+      "TASK_LEDGER_FORBIDDEN_PAYLOAD",
+      "TASK_FIELDS_INVALID",
+      "TASK_TITLE_INVALID",
+      "TASK_OWNER_INVALID",
+      "TASK_SCOPE_INVALID",
+      "TASK_BASE_COMMIT_INVALID",
+      "TASK_STATUS_INVALID",
+      "TASK_TIMESTAMP_INVALID",
+      "TASK_EVIDENCE_INVALID",
+      "TASK_FORBIDDEN_PAYLOAD"
+    ]
+  },
+  "focused_verification": {
+    "command": "python3 .agents/_tools/test-context-memory.py",
+    "result": "35/35 pass",
+    "cases": [
+      "task-ledger-schema-and-privacy-parity",
+      "task-claim-schema-and-privacy-gate"
+    ]
+  },
+  "regression_verification": {
+    "python_compile": "pass",
+    "core": "215/215 pass",
+    "aggregate": "41/41 pass",
+    "context_memory_doctor": "FRESH",
+    "manifest_release_id": "aos15-cr-f06-task-ledger-parity-working",
+    "manifest_provenance": "working-baseline"
+  },
+  "final_review": {
+    "verdict": "pass-after-remediation",
+    "material_findings": 2,
+    "material_findings_remediated": 2,
+    "findings": [
+      "The first validator change scanned individual tasks but did not explicitly scan the complete ledger privacy boundary.",
+      "Reader parity alone did not prove the task-claim transaction rejected the same malformed and privacy-unsafe inputs."
+    ],
+    "remediations": [
+      "Added ledger-wide forbidden-payload validation while retaining task-specific diagnostics.",
+      "Applied the same type, size and privacy constraints before task creation and added a writer regression matrix."
+    ],
+    "remaining_in_scope_blockers": 0,
+    "remaining_in_scope_material_findings": 0
+  },
+  "hosted_ci": {
+    "status": "delegated-to-owner",
+    "completion_dependency": false,
+    "agent_monitoring_required": false
+  },
+  "limitations": [
+    "CR-F07 committed whitespace assurance remains unresolved.",
+    "CR-F08 aggregate child diagnostic projection remains unresolved.",
+    "AOS15-W3 stays blocked and no verified release is claimed."
+  ],
+  "raw_conversation_stored": false
+}

@@ -42,9 +42,11 @@ SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{2,95}$")
 FULL_COMMIT = re.compile(r"^[0-9a-f]{40}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 PLAN_ID = re.compile(r"^[0-9a-f]{24}$")
+DATE_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$")
 AUTHORITY = ["binding", "git-evidence", "user-confirmed", "project-decision", "research-only", "historical"]
 TIERS = {"hot", "warm", "cold"}
 ACTIVE_TASK_STATES = {"active", "blocked"}
+TASK_STATES = ACTIVE_TASK_STATES | {"handed-off", "complete", "cancelled"}
 EVIDENCE_STALE_CODES = {"CONTEXT_EVIDENCE_STALE", "CONTEXT_EVIDENCE_UNCOMMITTED"}
 FORBIDDEN_KEYS = {
     "raw_prompt",
@@ -69,6 +71,27 @@ def iso_time(value: datetime) -> str:
 
 def parse_time(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def valid_date_time(value: Any) -> bool:
+    if not isinstance(value, str) or DATE_TIME.fullmatch(value) is None:
+        return False
+    try:
+        normalized = value.replace("t", "T")
+        if normalized.endswith("z"):
+            normalized = normalized[:-1] + "Z"
+        parsed = parse_time(normalized)
+    except (TypeError, ValueError):
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def valid_string_list(value: Any, minimum: int, maximum: int) -> bool:
+    return (
+        isinstance(value, list)
+        and minimum <= len(value) <= maximum
+        and all(isinstance(item, str) and 1 <= len(item) <= 512 for item in value)
+    )
 
 
 def sha256_bytes(content: bytes) -> str:
@@ -542,9 +565,23 @@ class ContextMemoryService:
         conflicts: list[dict[str, Any]] = []
         if not isinstance(ledger, dict) or set(ledger) != {"schema_version", "project_id", "tasks"}:
             return [{"code": "TASK_LEDGER_FIELDS_INVALID"}], stale, conflicts
-        if ledger.get("schema_version") != 1 or ledger.get("project_id") != project_id:
+        ledger_project_id = ledger.get("project_id")
+        raw_tasks = ledger.get("tasks")
+        if (
+            type(ledger.get("schema_version")) is not int
+            or ledger.get("schema_version") != 1
+            or not isinstance(ledger_project_id, str)
+            or not 1 <= len(ledger_project_id) <= 128
+            or not isinstance(raw_tasks, list)
+        ):
+            errors.append({"code": "TASK_LEDGER_FIELDS_INVALID"})
+        if has_forbidden_payload(ledger):
+            errors.append({"code": "TASK_LEDGER_FORBIDDEN_PAYLOAD"})
+        if isinstance(ledger_project_id, str) and ledger_project_id != project_id:
             errors.append({"code": "TASK_LEDGER_PROJECT_CONTAMINATION"})
-        tasks = ledger.get("tasks") if isinstance(ledger.get("tasks"), list) else []
+        if not isinstance(raw_tasks, list):
+            return errors, stale, conflicts
+        tasks = raw_tasks
         identifiers: set[str] = set()
         head = self.head()
         active: list[dict[str, Any]] = []
@@ -553,23 +590,40 @@ class ContextMemoryService:
             if not isinstance(task, dict) or set(task) != required:
                 errors.append({"code": "TASK_FIELDS_INVALID"})
                 continue
-            identifier = str(task.get("id", ""))
+            identifier_value = task.get("id")
+            identifier = identifier_value if isinstance(identifier_value, str) else ""
             if not SAFE_ID.fullmatch(identifier) or identifier in identifiers:
                 errors.append({"code": "TASK_ID_INVALID_OR_DUPLICATED", "id": identifier})
             identifiers.add(identifier)
-            scope = task.get("scope") if isinstance(task.get("scope"), list) else []
-            if not scope:
-                errors.append({"code": "TASK_SCOPE_REQUIRED", "id": identifier})
-            for item in scope:
-                try:
-                    self.evidence_path(str(item).removesuffix("/**"))
-                except ValueError:
-                    errors.append({"code": "TASK_SCOPE_UNSAFE", "id": identifier, "scope": item})
-            if not FULL_COMMIT.fullmatch(str(task.get("base_commit", ""))):
+            if has_forbidden_payload(task):
+                errors.append({"code": "TASK_FORBIDDEN_PAYLOAD", "id": identifier})
+            if not isinstance(task.get("title"), str) or not 3 <= len(task["title"]) <= 240:
+                errors.append({"code": "TASK_TITLE_INVALID", "id": identifier})
+            if not isinstance(task.get("owner"), str) or not 1 <= len(task["owner"]) <= 128:
+                errors.append({"code": "TASK_OWNER_INVALID", "id": identifier})
+            scope = task.get("scope")
+            scope_valid = valid_string_list(scope, 1, 64)
+            if not scope_valid:
+                errors.append({"code": "TASK_SCOPE_INVALID", "id": identifier})
+            else:
+                for item in scope:
+                    try:
+                        self.evidence_path(item.removesuffix("/**"))
+                    except ValueError:
+                        errors.append({"code": "TASK_SCOPE_UNSAFE", "id": identifier, "scope": item})
+            base_commit = task.get("base_commit")
+            if not isinstance(base_commit, str) or not FULL_COMMIT.fullmatch(base_commit):
                 errors.append({"code": "TASK_BASE_COMMIT_INVALID", "id": identifier})
             elif task.get("status") in ACTIVE_TASK_STATES and head and task.get("base_commit") != head:
                 stale.append({"code": "TASK_BASE_COMMIT_STALE", "id": identifier, "base_commit": task.get("base_commit"), "current_head": head})
-            if task.get("status") in ACTIVE_TASK_STATES:
+            if task.get("status") not in TASK_STATES:
+                errors.append({"code": "TASK_STATUS_INVALID", "id": identifier})
+            for field in ("claimed_at", "updated_at"):
+                if not valid_date_time(task.get(field)):
+                    errors.append({"code": "TASK_TIMESTAMP_INVALID", "id": identifier, "field": field})
+            if not valid_string_list(task.get("evidence"), 0, 64):
+                errors.append({"code": "TASK_EVIDENCE_INVALID", "id": identifier})
+            if task.get("status") in ACTIVE_TASK_STATES and scope_valid:
                 active.append(task)
         for index, first in enumerate(active):
             for second in active[index + 1:]:
@@ -1129,13 +1183,25 @@ class ContextMemoryService:
         allowed = {"id", "title", "owner", "scope", "evidence"}
         if not isinstance(proposal, dict) or set(proposal) != allowed or has_forbidden_payload(proposal):
             return {"ok": False, "reason_codes": ["TASK_PROPOSAL_INVALID"]}
-        identifier = str(proposal.get("id", ""))
-        scope = proposal.get("scope") if isinstance(proposal.get("scope"), list) else []
-        if not SAFE_ID.fullmatch(identifier) or not scope or not proposal.get("owner") or not proposal.get("title"):
+        identifier = proposal.get("id")
+        title = proposal.get("title")
+        owner = proposal.get("owner")
+        scope = proposal.get("scope")
+        evidence = proposal.get("evidence")
+        if (
+            not isinstance(identifier, str)
+            or not SAFE_ID.fullmatch(identifier)
+            or not isinstance(title, str)
+            or not 3 <= len(title) <= 240
+            or not isinstance(owner, str)
+            or not 1 <= len(owner) <= 128
+            or not valid_string_list(scope, 1, 64)
+            or not valid_string_list(evidence, 0, 64)
+        ):
             return {"ok": False, "reason_codes": ["TASK_PROPOSAL_INVALID"]}
         for item in scope:
             try:
-                self.evidence_path(str(item).removesuffix("/**"))
+                self.evidence_path(item.removesuffix("/**"))
             except ValueError:
                 return {"ok": False, "reason_codes": ["TASK_SCOPE_UNSAFE"], "scope": item}
         ledger = deepcopy(self.document(TASKS_REL, {}))
@@ -1148,14 +1214,14 @@ class ContextMemoryService:
         timestamp = iso_time(self.now())
         task = {
             "id": identifier,
-            "title": str(proposal["title"]),
-            "owner": str(proposal["owner"]),
-            "scope": [str(item) for item in scope],
+            "title": title,
+            "owner": owner,
+            "scope": scope,
             "base_commit": self.head(),
             "status": "active",
             "claimed_at": timestamp,
             "updated_at": timestamp,
-            "evidence": [str(item) for item in proposal.get("evidence", [])],
+            "evidence": evidence,
         }
         ledger["tasks"] = [*tasks, task]
         desired = self.desired_with_manifest(self.current_stores(), ledger, self.document(MANIFEST_REL, {}))

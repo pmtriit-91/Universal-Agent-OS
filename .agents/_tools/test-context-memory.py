@@ -123,6 +123,15 @@ def rewrite_hot_reference(service: ContextMemoryService, update: Callable[[dict[
     write_json(service.path(MANIFEST_REL), manifest)
 
 
+def rewrite_task_ledger(service: ContextMemoryService, update: Callable[[dict[str, Any]], None]) -> None:
+    ledger = service.document(TASKS_REL, {})
+    update(ledger)
+    write_json(service.path(TASKS_REL), ledger)
+    manifest = service.document(MANIFEST_REL, {})
+    manifest["active_task_ledger_sha256"] = sha256_bytes(service.path(TASKS_REL).read_bytes())
+    write_json(service.path(MANIFEST_REL), manifest)
+
+
 def case_initialize_read_only(base: Path) -> bool:
     service = fixture(base)
     planned = service.plan_initialize()
@@ -473,6 +482,72 @@ def case_task_overlap_blocked(base: Path) -> bool:
     return applied.get("ok") and not blocked.get("ok") and "TASK_SCOPE_CONFLICT" in blocked.get("reason_codes", [])
 
 
+def case_task_ledger_schema_and_privacy_parity(base: Path) -> bool:
+    mutations: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
+        ("tasks-shape", lambda ledger: ledger.update({"tasks": {}}), "TASK_LEDGER_FIELDS_INVALID"),
+        ("task-shape", lambda ledger: ledger["tasks"].__setitem__(0, "corrupt"), "TASK_FIELDS_INVALID"),
+        ("status-enum", lambda ledger: ledger["tasks"][0].update({"status": "mystery"}), "TASK_STATUS_INVALID"),
+        ("title-type", lambda ledger: ledger["tasks"][0].update({"title": 7}), "TASK_TITLE_INVALID"),
+        ("owner-type", lambda ledger: ledger["tasks"][0].update({"owner": []}), "TASK_OWNER_INVALID"),
+        ("scope-type", lambda ledger: ledger["tasks"][0].update({"scope": [7]}), "TASK_SCOPE_INVALID"),
+        ("commit-type", lambda ledger: ledger["tasks"][0].update({"base_commit": 7}), "TASK_BASE_COMMIT_INVALID"),
+        ("timestamp-format", lambda ledger: ledger["tasks"][0].update({"claimed_at": "2026-07-24"}), "TASK_TIMESTAMP_INVALID"),
+        ("evidence-shape", lambda ledger: ledger["tasks"][0].update({"evidence": "README.md"}), "TASK_EVIDENCE_INVALID"),
+        (
+            "privacy-marker",
+            lambda ledger: ledger["tasks"][0].update({"evidence": ["<|user|> raw transcript"]}),
+            "TASK_FORBIDDEN_PAYLOAD",
+        ),
+    ]
+    for identifier, mutation, expected_code in mutations:
+        service = fixture(base / identifier)
+        initialize(service)
+        claim = {
+            "id": "schema-task",
+            "title": "Schema parity task",
+            "owner": "agent-a",
+            "scope": ["src/**"],
+            "evidence": ["README.md"],
+        }
+        if not apply_plan(service, service.plan_claim_task(claim)).get("ok"):
+            return False
+        rewrite_task_ledger(service, mutation)
+        health = service.doctor()
+        if health.get("state") != "DEGRADED" or expected_code not in health.get("reason_codes", []):
+            return False
+    return True
+
+
+def case_task_claim_schema_and_privacy_gate(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    baseline: dict[str, Any] = {
+        "id": "claim-schema-task",
+        "title": "Claim schema task",
+        "owner": "agent-a",
+        "scope": ["src/**"],
+        "evidence": ["README.md"],
+    }
+    invalid: list[dict[str, Any]] = []
+    for field, value in (
+        ("title", 7),
+        ("owner", []),
+        ("scope", [7]),
+        ("scope", ["src/**"] * 65),
+        ("evidence", "README.md"),
+        ("evidence", ["README.md"] * 65),
+        ("evidence", ["<|assistant|> raw transcript"]),
+    ):
+        proposal = dict(baseline)
+        proposal[field] = value
+        invalid.append(proposal)
+    results = [service.plan_claim_task(proposal) for proposal in invalid]
+    return all(
+        not result.get("ok") and "TASK_PROPOSAL_INVALID" in result.get("reason_codes", [])
+        for result in results
+    )
+
+
 def case_concurrent_task_plan_invalidated(base: Path) -> bool:
     service = fixture(base)
     initialize(service)
@@ -724,6 +799,8 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("stale-head-rejected", case_stale_head_rejected),
     ("concurrent-apply-lock", case_concurrent_lock),
     ("overlapping-task-scope-blocked", case_task_overlap_blocked),
+    ("task-ledger-schema-and-privacy-parity", case_task_ledger_schema_and_privacy_parity),
+    ("task-claim-schema-and-privacy-gate", case_task_claim_schema_and_privacy_gate),
     ("concurrent-task-plan-invalidated", case_concurrent_task_plan_invalidated),
     ("stale-task-base-blocks-handoff", case_stale_task_blocks_handoff),
     ("handoff-is-hash-verifiable", case_handoff_receipt),

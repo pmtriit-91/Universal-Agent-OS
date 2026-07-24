@@ -362,6 +362,44 @@ tổng chưa đóng.
 Evidence:
 [`cr-f05-context-manifest-fail-closed-verification.json`](../evidence/cr-f05-context-manifest-fail-closed-verification.json).
 
+### Scope 6 — CR-F06: active-task ledger schema và privacy parity
+
+Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
+base `75980ab`. Task authority: `aos15-repair-cr-f06-task-ledger-parity`.
+
+Root cause là schema và runtime đã tiến hóa tách rời. JSON Schema bắt buộc status
+enum, bounded string/list, full commit, `date-time` và evidence array, nhưng
+`validate_tasks()` trước đó chỉ kiểm exact field, ID, scope/path và commit. Status
+lạ vẫn được load như record không active; title/owner/time/evidence sai type không
+sinh diagnostic, còn transcript marker trong task ledger không đi qua privacy
+scanner. Writer cũng coercion một số field sang string và có thể raise khi evidence
+không phải list.
+
+Runtime giờ fail closed theo ba lớp:
+
+- ledger envelope xác minh exact field set, integer schema version, project ID bound,
+  tasks array và quét forbidden payload toàn ledger;
+- từng task xác minh ID, title, owner, scope cardinality/item type/path safety, full
+  commit, status enum, timezone-aware timestamp, evidence cardinality/item type và
+  privacy marker bằng reason code riêng;
+- transaction claim dùng cùng type/size/privacy boundary trước khi tạo task, không
+  coercion input sai thành record có vẻ hợp lệ.
+
+Focused fixture thêm corruption matrix cho tasks/task shape, status, title, owner,
+scope, commit, timestamp, evidence và transcript marker; writer matrix khóa scalar,
+oversize và forbidden proposal. Context Memory PASS 35/35. Core PASS 215/215,
+aggregate PASS 41/41 và doctor workspace vẫn `FRESH` trên working manifest
+`aos15-cr-f06-task-ledger-parity-working`.
+
+Final Review lượt đầu phát hiện validator mới chỉ quét từng task và chưa chứng minh
+writer áp dụng cùng contract. Ledger-wide privacy scan cùng writer-side regression
+đã được bổ sung; không còn blocker/material finding trong scope. Hosted CI observation
+cho checkpoint thông thường được giao cho chủ sở hữu theo operating decision ngày
+2026-07-24 và không làm agent dừng remediation queue. Verdict scope là
+`PASS_AFTER_REMEDIATION` cục bộ; CR-F07–CR-F08 và cumulative verdict tổng vẫn mở.
+Evidence:
+[`cr-f06-task-ledger-parity-verification.json`](../evidence/cr-f06-task-ledger-parity-verification.json).
+
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 
 Normative authority vẫn là

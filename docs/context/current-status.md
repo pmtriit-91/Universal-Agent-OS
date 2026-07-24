@@ -15,9 +15,9 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
 và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
 review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
-CR-F01–CR-F04 đã checkpoint/handoff. CR-F05 đã đạt
-`PASS_AFTER_REMEDIATION` trên hosted matrix tại commit `fb10e87` và chờ durable
-checkpoint/handoff; CR-F06–CR-F08 vẫn còn mở.
+CR-F01–CR-F05 đã checkpoint/handoff. CR-F06 đã đạt
+`PASS_AFTER_REMEDIATION` cục bộ và chờ durable checkpoint/handoff; CR-F07–CR-F08
+vẫn còn mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -121,7 +121,19 @@ nhánh tier object không hashable và top-level scalar response. Hosted
 [`run #44`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882)
 tại commit `fb10e874af4e491c398926a770bdb7ab1e70914b` PASS Ubuntu, macOS và
 Windows trong 3m47s. CR-F05 đạt `PASS_AFTER_REMEDIATION` và chờ durable
-checkpoint/handoff; W3 vẫn bị CR-F06–CR-F08 cùng cumulative
+checkpoint/handoff tại thời điểm scope verification.
+
+CR-F05 sau đó đã được checkpoint bằng content commit `fb10e87`, evidence commit
+`d7acdaa` và durable handoff commit `28b38b3`. CR-F06 đã khóa parity giữa active-task
+ledger schema, runtime validator và transaction writer: enum status, giới hạn
+title/owner/scope/evidence, full commit, timestamp có timezone và payload cấm đều
+fail closed bằng reason code có cấu trúc. Corruption/writer matrix focused PASS
+35/35; Core PASS 215/215 và aggregate PASS 41/41 trên working baseline
+`aos15-cr-f06-task-ledger-parity-working`. Final Review bổ sung ledger-wide privacy
+scan và writer-side type/size gate; không còn blocker/material finding trong scope.
+Hosted CI observation cho checkpoint thông thường được giao cho chủ sở hữu, không
+làm agent dừng lộ trình. CR-F06 đạt `PASS_AFTER_REMEDIATION` cục bộ và chờ durable
+checkpoint/handoff; W3 vẫn bị CR-F07–CR-F08 cùng cumulative
 `REMEDIATION_REQUIRED` chặn.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor

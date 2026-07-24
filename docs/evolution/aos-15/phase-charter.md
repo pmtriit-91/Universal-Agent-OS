@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F04 đã checkpoint; CR-F05 đã đạt
-PASS_AFTER_REMEDIATION trên hosted matrix và chờ durable checkpoint/handoff;
-cumulative review vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
+Trạng thái: **W1, W2 và CR-F01–CR-F05 đã checkpoint; CR-F06 đã đạt
+PASS_AFTER_REMEDIATION cục bộ và chờ durable checkpoint/handoff; cumulative review
+vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở bởi CR-F07–CR-F08**
 
 ## Mục đích
 
@@ -138,7 +138,19 @@ working manifest `aos15-cr-f05-context-manifest-fail-closed-working`. Final Revi
 [`run #44`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882)
 tại commit `fb10e874af4e491c398926a770bdb7ab1e70914b` PASS Ubuntu, macOS và
 Windows trong 3m47s; verdict scope là `PASS_AFTER_REMEDIATION`. CR-F05 chờ durable
-checkpoint/handoff, còn CR-F06–CR-F08 tiếp tục giữ W3 bị chặn.
+checkpoint/handoff tại thời điểm scope verification.
+
+Remediation scope 6 cho CR-F06 đồng bộ active-task ledger runtime với schema và
+privacy boundary. Validator hiện khóa exact field set, schema/project envelope,
+status enum, giới hạn title/owner/scope/evidence, full Git commit và timestamp có
+timezone; payload mang transcript/reasoning marker trả reason code privacy thay vì
+được load. Transaction writer áp dụng cùng type/size/privacy gate nên không thể tự
+tạo ledger mà doctor sẽ từ chối. Focused matrix gồm corruption lúc đọc và proposal
+sai lúc ghi PASS 35/35; Core 215/215 và aggregate 41/41 trên working manifest
+`aos15-cr-f06-task-ledger-parity-working`. Final Review đã bổ sung ledger-wide
+privacy scan và writer-side gate; verdict scope là `PASS_AFTER_REMEDIATION` cục bộ.
+Hosted CI observation thông thường thuộc chủ sở hữu; CR-F06 chờ durable
+checkpoint/handoff, còn CR-F07–CR-F08 tiếp tục giữ W3 bị chặn.
 
 ## Exit gate
 
@@ -209,9 +221,9 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-CR-F01–CR-F04 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F05 đã PASS local Core/aggregate/Final Review cùng hosted matrix và hành động kế
-tiếp là durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F06–CR-F08 theo
+CR-F01–CR-F05 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
+CR-F06 đã PASS focused/Core/aggregate/Final Review cục bộ và hành động kế tiếp là
+durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F07–CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task
