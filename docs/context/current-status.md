@@ -16,7 +16,8 @@ roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c61
 và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
 review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
 CR-F01–CR-F04 đã checkpoint/handoff. CR-F05 đã đạt
-`PASS_AFTER_REMEDIATION` cục bộ và chờ hosted matrix; CR-F06–CR-F08 vẫn còn mở.
+`PASS_AFTER_REMEDIATION` trên hosted matrix tại commit `fb10e87` và chờ durable
+checkpoint/handoff; CR-F06–CR-F08 vẫn còn mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -106,17 +107,21 @@ khóa at-rest trên Windows; focused privacy PASS 10/10 và capability lifecycle
 `f8294b9` PASS Core 215/215 và aggregate 41/41. Hosted
 [`run #41`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782)
 PASS Ubuntu, macOS và Windows; Windows job hoàn tất trong 3m27s. Verdict CR-F04 là
-`PASS_AFTER_REMEDIATION`. W3 tiếp tục bị giữ bởi CR-F05–CR-F08 và cumulative verdict
+`PASS_AFTER_REMEDIATION`. W3 tiếp tục bị giữ bởi CR-F06–CR-F08 và cumulative verdict
 tổng vẫn là `REMEDIATION_REQUIRED`.
 
 CR-F05 đã sửa trust boundary của Context Memory manifest validator. Doctor không còn
 gọi `.get()`, tạo set hoặc đọc budget trên nested value chưa chứng minh type;
 top-level/repository/sources/source fields/budgets sai shape trả `DEGRADED` cùng
-reason code có cấu trúc thay vì traceback. Focused corruption matrix gồm bảy họ input và PASS
-33/33; working manifest `aos15-cr-f05-context-manifest-fail-closed-working` PASS Core
-215/215, aggregate 41/41, routing và Context Memory doctor vẫn `FRESH`. Final Review
-đã tìm rồi sửa nhánh tier object không hashable và top-level scalar response. Hosted matrix còn pending nên
-CR-F05 chưa checkpoint; W3 vẫn bị CR-F05–CR-F08 và cumulative
+reason code có cấu trúc thay vì traceback. Focused corruption matrix gồm bảy họ input
+và PASS 33/33; working manifest
+`aos15-cr-f05-context-manifest-fail-closed-working` PASS Core 215/215, aggregate
+41/41, routing và Context Memory doctor vẫn `FRESH`. Final Review đã tìm rồi sửa
+nhánh tier object không hashable và top-level scalar response. Hosted
+[`run #44`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882)
+tại commit `fb10e874af4e491c398926a770bdb7ab1e70914b` PASS Ubuntu, macOS và
+Windows trong 3m47s. CR-F05 đạt `PASS_AFTER_REMEDIATION` và chờ durable
+checkpoint/handoff; W3 vẫn bị CR-F06–CR-F08 cùng cumulative
 `REMEDIATION_REQUIRED` chặn.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor

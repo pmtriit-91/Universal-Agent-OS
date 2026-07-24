@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1, W2 và CR-F01–CR-F04 đã checkpoint; CR-F05 đã đạt
-PASS_AFTER_REMEDIATION cục bộ và chờ hosted verification; cumulative review vẫn
-REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
+PASS_AFTER_REMEDIATION trên hosted matrix và chờ durable checkpoint/handoff;
+cumulative review vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
 
 ## Mục đích
 
@@ -126,17 +126,19 @@ Windows. Focused local PASS Genesis 7/7, Genesis validator 9/9, Genesis adversar
 52/52, Context Memory 32/32, telemetry privacy 10/10 và capability lifecycle 23/23.
 Working head `f8294b9` PASS Core 215/215 và aggregate 41/41. Hosted
 [`run #41`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782)
-PASS Ubuntu, macOS và Windows; verdict scope là `PASS_AFTER_REMEDIATION`. CR-F05–CR-F08
-vẫn giữ W3 bị chặn.
+PASS Ubuntu, macOS và Windows; verdict scope là `PASS_AFTER_REMEDIATION`. CR-F05 đã
+hosted verified; CR-F06–CR-F08 vẫn giữ W3 bị chặn.
 
 Remediation scope 5 cho CR-F05 đã làm Context Memory doctor fail closed có cấu trúc
 khi nested manifest sai type. Repository, sources, source field và budgets được
 kiểm shape trước semantic; tier object không hashable không còn lọt vào completeness
 set. Corruption matrix focused PASS 33/33, Core 215/215 và aggregate 41/41 trên
 working manifest `aos15-cr-f05-context-manifest-fail-closed-working`. Final Review
-đã sửa thêm tier-set path và top-level scalar response; local verdict là
-`PASS_AFTER_REMEDIATION`, còn hosted matrix đang là external gate. CR-F06–CR-F08
-tiếp tục giữ W3 bị chặn.
+đã sửa thêm tier-set path và top-level scalar response. Hosted
+[`run #44`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882)
+tại commit `fb10e874af4e491c398926a770bdb7ab1e70914b` PASS Ubuntu, macOS và
+Windows trong 3m47s; verdict scope là `PASS_AFTER_REMEDIATION`. CR-F05 chờ durable
+checkpoint/handoff, còn CR-F06–CR-F08 tiếp tục giữ W3 bị chặn.
 
 ## Exit gate
 
@@ -208,8 +210,8 @@ telemetry privacy và Windows fresh-clone, cùng bốn material finding về fai
 schema parity và CI assurance. W3 chưa được mở.
 
 CR-F01–CR-F04 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F05 đã PASS local Core/aggregate/Final Review và hành động kế tiếp là hosted
-verification cùng durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F06–CR-F08 theo
+CR-F05 đã PASS local Core/aggregate/Final Review cùng hosted matrix và hành động kế
+tiếp là durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F06–CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task

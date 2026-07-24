@@ -314,13 +314,14 @@ Hosted
 tại commit `f8294b9` PASS cả Ubuntu, macOS và Windows; Windows job hoàn tất trong
 3m27s và toàn workflow trong 3m39s. External gate của CR-F04 đã đóng và verdict scope
 là `PASS_AFTER_REMEDIATION`. Cumulative verdict tổng vẫn `REMEDIATION_REQUIRED`; W3
-tiếp tục bị chặn bởi CR-F05–CR-F08. Evidence:
+tiếp tục bị chặn bởi CR-F06–CR-F08. Evidence:
 [`cr-f04-cross-platform-verification.json`](../evidence/cr-f04-cross-platform-verification.json).
 
 ### Scope 5 — CR-F05: Context Memory manifest fail-closed
 
-Trạng thái: **LOCAL PASS, CHỜ HOSTED VERIFICATION** trên base `4cda7d0`. Task
-authority: `aos15-repair-cr-f05-context-manifest-fail-closed`.
+Trạng thái: **HOSTED VERIFIED, CHỜ DURABLE CHECKPOINT/HANDOFF** trên base
+`4cda7d0`. Task authority:
+`aos15-repair-cr-f05-context-manifest-fail-closed`.
 
 Root cause không nằm ở JSON parser mà ở thứ tự validation: runtime gọi `.get()` trên
 `repository` trước khi chứng minh đó là object; các nhánh tương tự còn tồn tại ở
@@ -352,9 +353,12 @@ Final Review tìm thêm hai material path. `source.tier={}` đã bị source gua
 nhưng vẫn đi vào tier-set completeness và có thể raise vì object không hashable.
 Ngoài ra, `validate_manifest()` từ chối top-level scalar nhưng `doctor()` vẫn gọi
 `.get()` trên chính scalar khi dựng response. Runtime và fixture đã sửa cả hai;
-không còn blocker/material finding cục bộ trong scope. Verdict hiện là
-`PASS_AFTER_REMEDIATION` cục bộ, còn hosted matrix phải PASS trước checkpoint.
-CR-F06–CR-F08 và cumulative verdict tổng không tự đóng.
+không còn blocker/material finding cục bộ trong scope. Hosted
+[`run #44`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882)
+tại commit `fb10e874af4e491c398926a770bdb7ab1e70914b` PASS đủ Ubuntu, macOS và
+Windows trong 3m47s. Verdict scope là `PASS_AFTER_REMEDIATION`; durable
+checkpoint/handoff còn lại không thay đổi việc CR-F06–CR-F08 và cumulative verdict
+tổng chưa đóng.
 Evidence:
 [`cr-f05-context-manifest-fail-closed-verification.json`](../evidence/cr-f05-context-manifest-fail-closed-verification.json).
 

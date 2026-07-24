@@ -6,7 +6,7 @@
   "verified_at": "2026-07-24",
   "implementation_base_commit": "4cda7d0632bd980cce5a481f7268add48bbeab93",
   "task_id": "aos15-repair-cr-f05-context-manifest-fail-closed",
-  "status": "local-pass-pending-hosted-verification",
+  "status": "hosted-verified-pending-checkpoint",
   "original_failure": {
     "input": {
       "repository": "corrupt"
@@ -52,7 +52,7 @@
     "manifest_provenance": "working-baseline"
   },
   "final_review": {
-    "verdict": "pass-after-remediation-pending-hosted-verification",
+    "verdict": "pass-after-remediation",
     "material_findings": 2,
     "material_findings_remediated": 2,
     "findings": [
@@ -73,7 +73,18 @@
     "AOS15-W3 stays blocked and no verified release is claimed."
   ],
   "hosted_ci": {
-    "status": "pending"
+    "status": "pass",
+    "run_id": 30059654882,
+    "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882",
+    "branch": "main",
+    "commit": "fb10e874af4e491c398926a770bdb7ab1e70914b",
+    "jobs": {
+      "ubuntu-latest": "pass",
+      "macos-latest": "pass",
+      "windows-latest": "pass"
+    },
+    "workflow_duration_seconds": 227,
+    "verified_release_claimed": false
   },
   "raw_conversation_stored": false
 }
