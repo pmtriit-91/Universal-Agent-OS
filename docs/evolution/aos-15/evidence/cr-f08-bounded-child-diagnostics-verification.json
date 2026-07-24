@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-cr-f08-bounded-child-diagnostics-verification",
+  "finding_id": "CR-F08",
+  "project_id": "universal-agent-os",
+  "verified_at": "2026-07-24",
+  "implementation_base_commit": "bf9d4ddfb16047b54573f610277e78b3fe6bea3d",
+  "task_id": "aos15-repair-cr-f08-bounded-child-diagnostics",
+  "status": "local-verified-pending-checkpoint",
+  "existing_implementation_provenance": [
+    "3350e54 fix(ci): expose bounded child diagnostics",
+    "0ae4314 fix(ci): harden Windows runtime verification"
+  ],
+  "original_gap": {
+    "aggregate_behavior": "captured child stdout and stderr but omitted them from failed command results",
+    "hosted_effect": "logs exposed only the aggregate return code and hid the failing child or subcase"
+  },
+  "review_findings": [
+    "stdout and stderr were tail-truncated before redaction, so a long secret could lose its key prefix and leak its value tail",
+    "quoted JSON keys and authorization bearer values were not completely covered by the redaction pattern",
+    "TimeoutExpired can carry bytes even with text mode, but non-string partial output was discarded",
+    "a non-empty unrecognized JSON result produced an empty child_result instead of a safe stdout fallback",
+    "an invalid child passed field could be projected as an unbounded untrusted value",
+    "the focused fixture did not prove evaluate attachment, timeout partial output or failure-count limits end to end"
+  ],
+  "runtime_contract": {
+    "diagnostic_text_limit": 2000,
+    "failed_child_limit": 20,
+    "failed_children_only": true,
+    "redaction_before_truncation": true,
+    "sensitive_assignment_redaction": true,
+    "bearer_token_redaction": true,
+    "timeout_bytes_decoded_with_replacement": true,
+    "unrecognized_json_stdout_fallback": true,
+    "invalid_passed_value_normalized": true,
+    "successful_command_diagnostics_omitted": true
+  },
+  "focused_verification": {
+    "command": "python3 .agents/_tools/test-eval-runner-diagnostics.py",
+    "result": "7/7 pass",
+    "cases": [
+      "structured-output-keeps-only-failed-child",
+      "diagnostics-redact-sensitive-assignments",
+      "redaction-precedes-bounded-tail",
+      "unrecognized-json-falls-back-to-output",
+      "failed-child-count-is-bounded",
+      "evaluate-attaches-safe-child-diagnostics",
+      "timeout-keeps-decoded-partial-output"
+    ]
+  },
+  "regression_verification": {
+    "python_compile": "pass",
+    "core": "217/217 pass",
+    "aggregate": "42/42 pass",
+    "manifest_release_id": "aos15-cr-f08-bounded-child-diagnostics-working",
+    "manifest_provenance": "working-baseline"
+  },
+  "final_review": {
+    "verdict": "pass-after-remediation",
+    "material_findings": 6,
+    "material_findings_remediated": 6,
+    "remaining_in_scope_blockers": 0,
+    "remaining_in_scope_material_findings": 0
+  },
+  "hosted_ci": {
+    "status": "delegated-to-owner",
+    "completion_dependency": false,
+    "agent_monitoring_required": false,
+    "minimum_integration_timeout_seconds": 120
+  },
+  "limitations": [
+    "The cumulative phase review verdict remains REMEDIATION_REQUIRED until it is rerun over all eight repaired scopes.",
+    "No verified release is claimed by this working baseline."
+  ],
+  "raw_conversation_stored": false
+}

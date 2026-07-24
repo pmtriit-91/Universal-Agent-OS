@@ -397,8 +397,8 @@ Core 214/214, aggregate 40/40 và Final Review PASS sau remediation. CR-F04 đã
 Memory fixture và POSIX/Windows-native telemetry key protection; focused local PASS
 Genesis 7/7, Context Memory 32/32 và telemetry 10/10. Working head `f8294b9` PASS
 Core 215/215, aggregate 41/41 và hosted run `30016001782` PASS Ubuntu, macOS lẫn
-Windows. CR-F05 và CR-F06 đã checkpoint/handoff; CR-F07 đã local verified và chờ
-durable checkpoint/handoff. CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
+Windows. CR-F05–CR-F07 đã checkpoint/handoff; CR-F08 đã local verified và chờ
+durable checkpoint/handoff. Sau đó cumulative gate phải rerun trước khi W3 được mở.
 
 CR-F05 đã đạt `PASS_AFTER_REMEDIATION`: Context Memory doctor validation
 nested manifest shape trước semantic và luôn trả `DEGRADED` + reason code có cấu
@@ -423,8 +423,17 @@ range, fail closed khi base không hợp lệ/không có object, fallback kiểm
 HEAD và vẫn kiểm working/staged diff. Checkout dùng full history để range evidence
 có sẵn. Git fixture tái hiện working-tree no-op, committed defect ở HEAD và defect
 nằm sau clean tip; focused PASS 5/5. Working baseline PASS Core 217/217 và aggregate
-42/42. Hosted CI observation được giao cho chủ sở hữu; CR-F07 chờ durable
-checkpoint/handoff, còn CR-F08 tiếp tục giữ W3 bị chặn.
+42/42. Hosted CI observation được giao cho chủ sở hữu; CR-F07 đã checkpoint content
+`4b1e05e` và handoff `bf9d4dd`.
+
+CR-F08 đã gia cố implementation aggregate diagnostic hiện hữu: partial timeout bytes
+được decode, secret được redaction trước khi cắt bounded tail, JSON key/bearer được
+che, shape lạ fallback về stdout an toàn và chỉ tối đa 20 failed child được project.
+Focused end-to-end fixture PASS 7/7; working baseline
+`aos15-cr-f08-bounded-child-diagnostics-working` PASS Core 217/217 và aggregate
+42/42. Hosted CI observation thuộc chủ sở hữu, integration timeout giữ tối thiểu 120
+giây. CR-F08 chờ durable checkpoint/handoff; cumulative
+`REMEDIATION_REQUIRED` vẫn chặn W3 cho tới lượt review hợp nhất.
 
 Công việc:
 

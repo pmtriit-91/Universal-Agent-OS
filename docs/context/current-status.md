@@ -15,9 +15,10 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
 và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
 review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
-CR-F01–CR-F06 đã checkpoint/handoff. CR-F07 đã đạt
-`PASS_AFTER_REMEDIATION` cục bộ và chờ durable checkpoint/handoff; CR-F08 vẫn còn
-mở.
+CR-F01–CR-F07 đã checkpoint/handoff. CR-F08 đã đạt
+`PASS_AFTER_REMEDIATION` cục bộ và chờ durable checkpoint/handoff. Sau checkpoint
+này, Cumulative Phase Review Gate phải được rerun trên toàn bộ source hợp nhất trước
+khi W3 có thể mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -143,9 +144,20 @@ và vẫn kiểm working/staged diff. Workflow checkout full history để base 
 verify; missing/malformed base fail closed. Git fixture thật tái hiện lỗi cũ rồi
 chứng minh HEAD và multi-commit range behavior PASS 5/5. Working baseline
 `aos15-cr-f07-committed-whitespace-working` PASS Core 217/217 và aggregate 42/42.
-Final Review sửa merge-commit fallback; CR-F07 đạt `PASS_AFTER_REMEDIATION` cục bộ
-và chờ durable checkpoint/handoff. Hosted CI observation thuộc chủ sở hữu; W3 vẫn
-bị CR-F08 cùng cumulative `REMEDIATION_REQUIRED` chặn.
+Final Review sửa merge-commit fallback; CR-F07 đạt `PASS_AFTER_REMEDIATION`, content
+checkpoint `4b1e05e` và durable handoff `bf9d4dd`. Hosted CI observation thuộc chủ
+sở hữu.
+
+CR-F08 đã reconcile implementation diagnostic có từ `3350e54`/`0ae4314` và gia cố
+privacy/portability: decode partial bytes khi timeout, redaction trước bounded tail,
+che JSON sensitive key và bearer token, unknown-JSON fallback, failed-child limit và
+không project field sai type. Focused fixture PASS 7/7; Core PASS 217/217 và
+aggregate PASS 42/42 trên working baseline
+`aos15-cr-f08-bounded-child-diagnostics-working`. Final Review đã remediate sáu
+material gap; CR-F08 hiện chờ durable checkpoint/handoff. Agent không theo dõi hosted
+CI thông thường; integration timeout giữ tối thiểu 120 giây và việc quan sát thuộc
+chủ sở hữu. W3 vẫn bị cumulative verdict `REMEDIATION_REQUIRED` chặn cho tới lượt
+rerun hợp nhất.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

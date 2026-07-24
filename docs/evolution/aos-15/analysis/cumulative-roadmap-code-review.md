@@ -402,8 +402,9 @@ Evidence:
 
 ### Scope 7 — CR-F07: committed whitespace assurance
 
-Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
-base `e53aba7`. Task authority: `aos15-repair-cr-f07-committed-whitespace`.
+Trạng thái: **CHECKPOINTED** bằng content commit `4b1e05ee4c5a50273246e6e6a7a13c29990b6aad`
+và durable handoff commit `bf9d4ddfb16047b54573f610277e78b3fe6bea3d`.
+Task authority: `aos15-repair-cr-f07-committed-whitespace`.
 
 Root cause là CI chạy `git diff --check` sau checkout sạch. Lệnh này chỉ so working
 tree với index, nên không kiểm byte đã nằm trong commit. Chỉ thay bằng kiểm `HEAD`
@@ -433,6 +434,43 @@ scope. Hosted CI observation thông thường được giao cho chủ sở hữu
 dừng remediation queue. Verdict scope là `PASS_AFTER_REMEDIATION` cục bộ; CR-F08 và
 cumulative verdict tổng vẫn mở. Evidence:
 [`cr-f07-committed-whitespace-verification.json`](../evidence/cr-f07-committed-whitespace-verification.json).
+
+### Scope 8 — CR-F08: bounded child diagnostics
+
+Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
+base `bf9d4dd`. Task authority:
+`aos15-repair-cr-f08-bounded-child-diagnostics`.
+
+Hai commit trước `3350e54` và `0ae4314` đã đưa diagnostic của command con vào
+aggregate result, chỉ giữ child fail, giới hạn text 2.000 ký tự và tối đa 20 failure.
+Vì vậy root finding “chỉ thấy return code” đã có implementation nền. Final Review
+không viết lại cơ chế này mà rà trust boundary của chính implementation đó.
+
+Review phát hiện sáu material gap: output bị cắt tail trước khi redaction; JSON key
+có quote và authorization bearer chưa được che kín; `TimeoutExpired` có thể trả
+bytes khiến partial output Windows bị bỏ; parsed JSON lạ sinh `child_result` rỗng;
+field `passed` sai type có thể đưa payload thô vào report; fixture chưa chạy
+`evaluate()` end-to-end hoặc khóa timeout/failure limit.
+
+Runtime hiện decode partial bytes bằng UTF-8 replacement, redaction toàn chuỗi trước
+khi lấy bounded tail, che sensitive assignment và bearer token, chỉ project scalar
+an toàn cùng failed child đã whitelist, fallback về stdout đã lọc khi JSON không có
+shape nhận biết và không gắn diagnostics cho command pass. Mọi count/text đều có
+hard limit; raw stdout/stderr không được phát lại.
+
+Focused fixture PASS 7/7, gồm structured failed-only projection, JSON/bearer
+redaction, long-secret ordering, unknown-JSON fallback, 20-child limit,
+`evaluate()` attachment và timeout partial bytes. Python compile PASS, working
+manifest `aos15-cr-f08-bounded-child-diagnostics-working` PASS Core 217/217 và
+aggregate 42/42. Không còn blocker/material finding trong scope; verdict CR-F08 là
+`PASS_AFTER_REMEDIATION` cục bộ.
+
+Hosted CI observation thuộc chủ sở hữu theo operating decision ngày 2026-07-24;
+integration timeout vẫn được giữ tối thiểu 120 giây và agent không poll workflow.
+Sau checkpoint/handoff CR-F08, toàn bộ CR-F01–CR-F08 đều đã remediate nhưng W3 vẫn
+chưa tự mở: Cumulative Phase Review Gate phải được rerun trên source hợp nhất trước
+khi chuyển phase. Evidence:
+[`cr-f08-bounded-child-diagnostics-verification.json`](../evidence/cr-f08-bounded-child-diagnostics-verification.json).
 
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 

@@ -233,11 +233,12 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-CR-F01–CR-F06 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F07 đã PASS focused/Core/aggregate/Final Review cục bộ và hành động kế tiếp là
-durable checkpoint/handoff trước khi tiếp tục CR-F08 theo
+CR-F01–CR-F07 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
+CR-F08 đã PASS focused 7/7, Core 217/217, aggregate 42/42 và Final Review cục bộ;
+hành động kế tiếp là durable checkpoint/handoff rồi rerun Cumulative Phase Review
+Gate theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
-Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
+Chỉ khi toàn bộ repair gate và cumulative rerun trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task
 continuation/rebase, retention và export/restore vẫn thuộc W4/W5.
 

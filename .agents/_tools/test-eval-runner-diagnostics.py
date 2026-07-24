@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -28,7 +29,7 @@ def main() -> None:
                     {"id": "passing-child", "passed": True},
                     {
                         "id": "failing-child",
-                        "passed": False,
+                        "passed": "token=invalid-passed-private",
                         "error": "token=private-value",
                         "reason_codes": ["CHILD_FAILED"],
                     },
@@ -57,15 +58,74 @@ def main() -> None:
         {
             "parsed": {},
             "stdout": "plain failure output",
-            "stderr": "password=hunter2 traceback",
+            "stderr": (
+                'password=hunter2 Authorization: Bearer bearer-private '
+                '{"token": "json-private"} traceback'
+            ),
         }
     )
     bounded = runner.failure_diagnostics(
         {
             "parsed": {},
-            "stdout": "x" * (runner.DIAGNOSTIC_TEXT_LIMIT + 100),
+            "stdout": "token=" + ("s" * (runner.DIAGNOSTIC_TEXT_LIMIT + 1000)),
             "stderr": "",
         }
+    )
+    unrecognized = runner.failure_diagnostics(
+        {
+            "parsed": {"unexpected": "shape"},
+            "stdout": "fallback detail",
+            "stderr": "",
+        }
+    )
+    many_failures = runner.failure_diagnostics(
+        {
+            "parsed": {
+                "ok": False,
+                "results": [
+                    {"id": f"failure-{index}", "passed": False}
+                    for index in range(runner.DIAGNOSTIC_FAILURE_LIMIT + 5)
+                ],
+            },
+            "stdout": "",
+            "stderr": "",
+        }
+    )
+    evaluated = runner.evaluate(
+        {
+            "id": "end-to-end-failure",
+            "type": "command",
+            "argv": [
+                sys.executable,
+                "-c",
+                (
+                    "import json; "
+                    "print(json.dumps({'ok': False, 'results': "
+                    "[{'id': 'child', 'passed': False, "
+                    "'error': 'secret=end-to-end-private'}]})); "
+                    "raise SystemExit(2)"
+                ),
+            ],
+            "expected_ok": True,
+        },
+        [],
+    )
+    timeout_result = runner.run_json(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import sys, time; "
+                "print('timeout-detail', flush=True); "
+                "sys.stderr.write('token=timeout-private\\n'); "
+                "sys.stderr.flush(); "
+                "time.sleep(2)"
+            ),
+        ],
+        timeout=1,
+    )
+    limited_failures = many_failures.get("child_result", {}).get(
+        "failed_results", []
     )
     results: list[dict[str, Any]] = [
         {
@@ -83,14 +143,57 @@ def main() -> None:
             "id": "diagnostics-redact-sensitive-assignments",
             "passed": bool(
                 "private-value" not in json.dumps(structured)
+                and "invalid-passed-private" not in json.dumps(structured)
                 and "hunter2" not in json.dumps(unparsed)
+                and "bearer-private" not in json.dumps(unparsed)
+                and "json-private" not in json.dumps(unparsed)
                 and "[REDACTED]" in json.dumps(structured)
                 and "[REDACTED]" in json.dumps(unparsed)
             ),
         },
         {
-            "id": "unparsed-output-is-bounded",
-            "passed": len(bounded.get("stdout_tail", "")) <= runner.DIAGNOSTIC_TEXT_LIMIT,
+            "id": "redaction-precedes-bounded-tail",
+            "passed": bool(
+                len(bounded.get("stdout_tail", "")) <= runner.DIAGNOSTIC_TEXT_LIMIT
+                and ("s" * 100) not in bounded.get("stdout_tail", "")
+                and "[REDACTED]" in bounded.get("stdout_tail", "")
+            ),
+        },
+        {
+            "id": "unrecognized-json-falls-back-to-output",
+            "passed": unrecognized.get("stdout_tail") == "fallback detail",
+        },
+        {
+            "id": "failed-child-count-is-bounded",
+            "passed": bool(
+                len(limited_failures) == runner.DIAGNOSTIC_FAILURE_LIMIT
+                and limited_failures[-1].get("id") == "failure-19"
+                and "failure-20" not in json.dumps(many_failures)
+            ),
+        },
+        {
+            "id": "evaluate-attaches-safe-child-diagnostics",
+            "passed": bool(
+                evaluated.get("passed") is False
+                and evaluated.get("returncode") == 2
+                and evaluated.get("diagnostics", {})
+                .get("child_result", {})
+                .get("failed_results", [{}])[0]
+                .get("id")
+                == "child"
+                and "end-to-end-private" not in json.dumps(evaluated)
+                and "[REDACTED]" in json.dumps(evaluated)
+            ),
+        },
+        {
+            "id": "timeout-keeps-decoded-partial-output",
+            "passed": bool(
+                timeout_result.get("timed_out") is True
+                and timeout_result.get("returncode") == 124
+                and "timeout-detail" in timeout_result.get("stdout", "")
+                and "timeout-private" not in timeout_result.get("stderr", "")
+                and "[REDACTED]" in timeout_result.get("stderr", "")
+            ),
         },
     ]
     passed = sum(1 for result in results if result["passed"])

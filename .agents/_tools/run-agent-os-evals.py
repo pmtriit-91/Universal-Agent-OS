@@ -19,9 +19,12 @@ AGENTIGNORE = ROOT / ".agentignore"
 DIAGNOSTIC_TEXT_LIMIT = 2000
 DIAGNOSTIC_FAILURE_LIMIT = 20
 SENSITIVE_ASSIGNMENT = re.compile(
-    r"(?i)\b(api[_-]?key|authorization|password|secret|token)"
-    r"(\s*[:=]\s*)([^\s,;]+)"
+    r"(?i)(?<![A-Za-z0-9_])"
+    r"([\"']?(?:api[_-]?key|authorization|password|secret|token)[\"']?"
+    r"\s*[:=]\s*)"
+    r"(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|[^\r\n]+)"
 )
+BEARER_TOKEN = re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]+")
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -29,6 +32,31 @@ def load_json(path: Path, default: Any) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return default
+
+
+def output_text(value: Any) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return ""
+
+
+def diagnostic_text(value: Any) -> str:
+    if isinstance(value, (str, bytes)):
+        text = output_text(value)
+    elif isinstance(value, (bool, int, float)):
+        text = str(value)
+    elif isinstance(value, (dict, list)):
+        text = json.dumps(value, ensure_ascii=False)
+    else:
+        text = ""
+    redacted = SENSITIVE_ASSIGNMENT.sub(
+        lambda match: f"{match.group(1)}[REDACTED]",
+        text,
+    )
+    redacted = BEARER_TOKEN.sub("Bearer [REDACTED]", redacted)
+    return redacted[-DIAGNOSTIC_TEXT_LIMIT:]
 
 
 def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
@@ -42,36 +70,30 @@ def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
             check=False,
         )
     except subprocess.TimeoutExpired as error:
-        stdout = error.stdout if isinstance(error.stdout, str) else ""
-        stderr = error.stderr if isinstance(error.stderr, str) else ""
+        stdout = output_text(error.stdout)
+        stderr = output_text(error.stderr)
         return {
             "returncode": 124,
             "parsed": {},
-            "stdout": stdout[-2000:],
-            "stderr": stderr[-2000:],
+            "stdout": diagnostic_text(stdout),
+            "stderr": diagnostic_text(stderr),
             "timed_out": True,
             "timeout_seconds": timeout,
         }
+    stdout = output_text(process.stdout)
+    stderr = output_text(process.stderr)
     try:
-        parsed = json.loads(process.stdout) if process.stdout.strip() else {}
+        parsed = json.loads(stdout) if stdout.strip() else {}
     except json.JSONDecodeError:
         parsed = {}
     return {
         "returncode": process.returncode,
         "parsed": parsed,
-        "stdout": process.stdout[-2000:],
-        "stderr": process.stderr[-2000:],
+        "stdout": diagnostic_text(stdout),
+        "stderr": diagnostic_text(stderr),
         "timed_out": False,
         "timeout_seconds": timeout,
     }
-
-
-def diagnostic_text(value: Any) -> str:
-    text = str(value)[-DIAGNOSTIC_TEXT_LIMIT:]
-    return SENSITIVE_ASSIGNMENT.sub(
-        lambda match: f"{match.group(1)}{match.group(2)}[REDACTED]",
-        text,
-    )
 
 
 def failure_diagnostics(command_result: dict[str, Any]) -> dict[str, Any]:
@@ -86,20 +108,23 @@ def failure_diagnostics(command_result: dict[str, Any]) -> dict[str, Any]:
         }
         reason_codes = parsed.get("reason_codes")
         if isinstance(reason_codes, list):
-            summary["reason_codes"] = [
+            bounded_reasons = [
                 diagnostic_text(item) for item in reason_codes[:DIAGNOSTIC_FAILURE_LIMIT]
             ]
+            if bounded_reasons:
+                summary["reason_codes"] = bounded_reasons
         failures = parsed.get("results")
         if not isinstance(failures, list):
             failures = parsed.get("cases")
         if isinstance(failures, list):
-            summary["failed_results"] = []
+            failed_results = []
             for item in failures:
                 if not isinstance(item, dict) or item.get("passed") is True:
                     continue
+                passed_value = item.get("passed")
                 failure = {
                     "id": diagnostic_text(item.get("id", "unknown")),
-                    "passed": item.get("passed"),
+                    "passed": passed_value if isinstance(passed_value, bool) else False,
                 }
                 if "error" in item:
                     failure["error"] = diagnostic_text(item["error"])
@@ -109,13 +134,16 @@ def failure_diagnostics(command_result: dict[str, Any]) -> dict[str, Any]:
                         diagnostic_text(value)
                         for value in item_reasons[:DIAGNOSTIC_FAILURE_LIMIT]
                     ]
-                summary["failed_results"].append(failure)
-                if len(summary["failed_results"]) >= DIAGNOSTIC_FAILURE_LIMIT:
+                failed_results.append(failure)
+                if len(failed_results) >= DIAGNOSTIC_FAILURE_LIMIT:
                     break
+            if failed_results:
+                summary["failed_results"] = failed_results
         if "error" in parsed:
             summary["error"] = diagnostic_text(parsed["error"])
-        diagnostics["child_result"] = summary
-    else:
+        if summary:
+            diagnostics["child_result"] = summary
+    if "child_result" not in diagnostics:
         stdout = command_result.get("stdout")
         if isinstance(stdout, str) and stdout.strip():
             diagnostics["stdout_tail"] = diagnostic_text(stdout)

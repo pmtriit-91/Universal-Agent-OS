@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cr-f07-committed-whitespace-working",
-  "created_at": "2026-07-24T02:27:16Z",
+  "release_id": "aos15-cr-f08-bounded-child-diagnostics-working",
+  "created_at": "2026-07-24T02:38:51Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e53aba7ad408d1ea2a42f59549e10f66b1624f1b"
+    "created_from_repository_head": "bf9d4ddfb16047b54573f610277e78b3fe6bea3d"
   },
   "excluded_scopes": [
     "project/**",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "ad17a343703fefe74f96f6eb731362afa44458b6c0a8e90660de3049a1441e0c"
+      "sha256": "7eee4dc7b98e85fba27d88fab6f110eb980b48c7e41aaa89866771e3e31450df"
     },
     {
       "path": "_tools/test-agent-os-migrations.py",
@@ -265,7 +265,7 @@
     {
       "path": "_tools/test-eval-runner-diagnostics.py",
       "type": "file",
-      "sha256": "2dcf29347ed94be1466b622b7451f8f25f5e34761392fd7f7fe63de8ad551eb2"
+      "sha256": "2966a27bd5e008b0b0a4a3af85afb8d64bf10318ad2fa20c07bbdfbba861ca88"
     },
     {
       "path": "_tools/test-notebooklm-behavioral-contract.py",
