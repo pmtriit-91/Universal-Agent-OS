@@ -780,6 +780,27 @@
         ".agents/_tools/test-context-memory.py",
         ".agents/core/contracts/context-manifest.schema.json"
       ]
+    },
+    {
+      "id": "aos15-stabilize-windows-cross-project-eval",
+      "title": "Stabilize the bounded cross-project recovery integration timeout on Windows",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "28b38b3779ed5b00dc70c55d2994a8c78da43fb7",
+      "status": "active",
+      "claimed_at": "2026-07-24T02:00:36Z",
+      "updated_at": "2026-07-24T02:00:36Z",
+      "evidence": [
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/test-cross-project-release.py",
+        ".github/workflows/agent-os-ci.yml",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md"
+      ]
     }
   ]
 }

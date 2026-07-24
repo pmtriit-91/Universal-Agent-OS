@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cr-f05-context-manifest-fail-closed-working",
-  "created_at": "2026-07-24T01:39:34Z",
+  "release_id": "aos15-windows-integration-timeout-working",
+  "created_at": "2026-07-24T02:01:20Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4cda7d0632bd980cce5a481f7268add48bbeab93"
+    "created_from_repository_head": "28b38b3779ed5b00dc70c55d2994a8c78da43fb7"
   },
   "excluded_scopes": [
     "project/**",
@@ -615,7 +615,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "bdb2879a257cf47534d46c773505353cf0d426b15fc59ba2d1e7466c8fa8e5ba"
+      "sha256": "d25e8a6f243b9a41ee1525fc4fe0e83950bc29177e0c74598b51708f373b741f"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
