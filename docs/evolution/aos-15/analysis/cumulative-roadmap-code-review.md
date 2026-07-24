@@ -317,6 +317,47 @@ là `PASS_AFTER_REMEDIATION`. Cumulative verdict tổng vẫn `REMEDIATION_REQUI
 tiếp tục bị chặn bởi CR-F05–CR-F08. Evidence:
 [`cr-f04-cross-platform-verification.json`](../evidence/cr-f04-cross-platform-verification.json).
 
+### Scope 5 — CR-F05: Context Memory manifest fail-closed
+
+Trạng thái: **LOCAL PASS, CHỜ HOSTED VERIFICATION** trên base `4cda7d0`. Task
+authority: `aos15-repair-cr-f05-context-manifest-fail-closed`.
+
+Root cause không nằm ở JSON parser mà ở thứ tự validation: runtime gọi `.get()` trên
+`repository` trước khi chứng minh đó là object; các nhánh tương tự còn tồn tại ở
+`budgets`, `sources`, `canonical_keys` và phép dựng tập tier. Vì vậy corruption có
+thể thoát khỏi doctor dưới dạng `AttributeError` hoặc `TypeError`, làm CLI không thể
+trả state/reason code có cấu trúc.
+
+Runtime giờ validation shape trước semantic:
+
+- repository và `remote_aliases` sai shape trả
+  `CONTEXT_MANIFEST_REPOSITORY_INVALID`; contamination chỉ được so sau khi shape hợp
+  lệ;
+- `sources` không phải array trả `CONTEXT_MANIFEST_SOURCES_INVALID`; source field
+  sai type, hash hoặc list shape trả `CONTEXT_SOURCE_FIELDS_INVALID`;
+- tier completeness chỉ nhận tier string đã validation, nên object không hashable
+  không thể đi vào set;
+- budget object phải đủ key, integer không phải boolean và nằm trong schema range
+  trước khi được dùng; shape sai trả `CONTEXT_MANIFEST_BUDGETS_INVALID`;
+- doctor tính `source_count` an toàn khi `sources` không phải list.
+
+Focused fixture bổ sung một corruption matrix gồm top-level scalar, repository
+scalar, alias null, sources scalar, canonical key null, tier object và budgets
+scalar. Context Memory
+PASS 33/33; Core PASS 215/215, aggregate PASS 41/41, routing PASS và doctor của
+workspace vẫn `FRESH` trên working manifest
+`aos15-cr-f05-context-manifest-fail-closed-working`.
+
+Final Review tìm thêm hai material path. `source.tier={}` đã bị source guard từ chối
+nhưng vẫn đi vào tier-set completeness và có thể raise vì object không hashable.
+Ngoài ra, `validate_manifest()` từ chối top-level scalar nhưng `doctor()` vẫn gọi
+`.get()` trên chính scalar khi dựng response. Runtime và fixture đã sửa cả hai;
+không còn blocker/material finding cục bộ trong scope. Verdict hiện là
+`PASS_AFTER_REMEDIATION` cục bộ, còn hosted matrix phải PASS trước checkpoint.
+CR-F06–CR-F08 và cumulative verdict tổng không tự đóng.
+Evidence:
+[`cr-f05-context-manifest-fail-closed-verification.json`](../evidence/cr-f05-context-manifest-fail-closed-verification.json).
+
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 
 Normative authority vẫn là

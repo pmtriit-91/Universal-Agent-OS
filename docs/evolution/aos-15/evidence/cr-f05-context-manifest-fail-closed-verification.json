@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-cr-f05-context-manifest-fail-closed-verification",
+  "finding_id": "CR-F05",
+  "project_id": "universal-agent-os",
+  "verified_at": "2026-07-24",
+  "implementation_base_commit": "4cda7d0632bd980cce5a481f7268add48bbeab93",
+  "task_id": "aos15-repair-cr-f05-context-manifest-fail-closed",
+  "status": "local-pass-pending-hosted-verification",
+  "original_failure": {
+    "input": {
+      "repository": "corrupt"
+    },
+    "observed": "AttributeError: 'str' object has no attribute 'get'",
+    "process_behavior": "exit 1 without a JSON doctor result"
+  },
+  "runtime_contract": {
+    "invalid_state": "DEGRADED",
+    "structured_result_required": true,
+    "traceback_allowed": false,
+    "reason_codes": [
+      "CONTEXT_MANIFEST_REPOSITORY_INVALID",
+      "CONTEXT_MANIFEST_SOURCES_INVALID",
+      "CONTEXT_SOURCE_FIELDS_INVALID",
+      "CONTEXT_MANIFEST_BUDGETS_INVALID"
+    ],
+    "repository_contamination_checked_only_after_shape_validation": true,
+    "source_count_safe_for_non_array_input": true,
+    "budget_enforcement_runs_only_after_budget_shape_validation": true
+  },
+  "corruption_matrix": [
+    "manifest is a scalar",
+    "repository is a scalar",
+    "repository.remote_aliases is null",
+    "sources is a scalar",
+    "source.canonical_keys is null",
+    "source.tier is an object",
+    "budgets is a scalar"
+  ],
+  "focused_verification": {
+    "command": "python3 .agents/_tools/test-context-memory.py",
+    "result": "33/33 pass",
+    "case": "malformed-manifest-fails-closed"
+  },
+  "regression_verification": {
+    "python_compile": "pass",
+    "routing_sync": "pass",
+    "core": "215/215 pass",
+    "aggregate": "41/41 pass",
+    "context_memory_doctor": "FRESH",
+    "manifest_release_id": "aos15-cr-f05-context-manifest-fail-closed-working",
+    "manifest_provenance": "working-baseline"
+  },
+  "final_review": {
+    "verdict": "pass-after-remediation-pending-hosted-verification",
+    "material_findings": 2,
+    "material_findings_remediated": 2,
+    "findings": [
+      "The first shape guard still allowed an unhashable source.tier object to reach the tier-set completeness check.",
+      "Top-level non-object manifests were rejected by validate_manifest but doctor called get on the rejected value while rendering its response."
+    ],
+    "remediations": [
+      "Only validated string tiers participate in completeness evaluation and the corruption matrix includes an object-valued tier.",
+      "Doctor renders response metadata only from a validated object view and the corruption matrix includes a top-level scalar."
+    ],
+    "remaining_in_scope_blockers": 0,
+    "remaining_in_scope_material_findings": 0
+  },
+  "limitations": [
+    "CR-F06 task-ledger schema and privacy parity remains unresolved.",
+    "CR-F07 committed whitespace assurance remains unresolved.",
+    "CR-F08 aggregate child diagnostic projection remains unresolved.",
+    "AOS15-W3 stays blocked and no verified release is claimed."
+  ],
+  "hosted_ci": {
+    "status": "pending"
+  },
+  "raw_conversation_stored": false
+}

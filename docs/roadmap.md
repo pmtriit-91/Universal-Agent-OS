@@ -399,6 +399,12 @@ Genesis 7/7, Context Memory 32/32 và telemetry 10/10. Working head `f8294b9` PA
 Core 215/215, aggregate 41/41 và hosted run `30016001782` PASS Ubuntu, macOS lẫn
 Windows. CR-F05–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
 
+CR-F05 đã đạt `PASS_AFTER_REMEDIATION` cục bộ: Context Memory doctor validation
+nested manifest shape trước semantic và luôn trả `DEGRADED` + reason code có cấu
+trúc cho repository, sources, source field hoặc budgets sai type. Corruption matrix
+PASS 33/33; working baseline PASS Core 215/215 và aggregate 41/41. Hosted matrix còn
+pending, còn CR-F06–CR-F08 chưa xử lý, nên W3 vẫn bị giữ.
+
 Công việc:
 
 - Biến khái niệm Genesis thành context record hạng nhất và định nghĩa hợp đồng khôi

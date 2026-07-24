@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-windows-ci-remediation-working",
-  "created_at": "2026-07-23T14:28:39Z",
+  "release_id": "aos15-cr-f05-context-manifest-fail-closed-working",
+  "created_at": "2026-07-24T01:39:34Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c55469875f2ba1ef37993d7002055d913c0a25d3"
+    "created_from_repository_head": "4cda7d0632bd980cce5a481f7268add48bbeab93"
   },
   "excluded_scopes": [
     "project/**",
@@ -140,7 +140,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "f00518153e39a6e480342316cb58cb0fa6d177e84284f879bfce57f8ac79b2e9"
+      "sha256": "17d9c3da4f8658de0fe91a86f4d8d473ca0698dbcaf735b06094b7918f9c5542"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -230,7 +230,7 @@
     {
       "path": "_tools/test-context-memory.py",
       "type": "file",
-      "sha256": "390a3b3308108c1dd5041ba0e70e8e863d0691c7f4ed6d8ace883c85277519e9"
+      "sha256": "30581281dd53fdfe7b4d6abe717d17e1dfabaf02099d583d46497864c09e511b"
     },
     {
       "path": "_tools/test-control-center-security.py",

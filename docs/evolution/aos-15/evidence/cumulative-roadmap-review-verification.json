@@ -308,6 +308,39 @@
         "remaining_external_gate": null
       }
     },
+    "cr_f05": {
+      "status": "local-pass-pending-hosted-verification",
+      "implementation_base_commit": "4cda7d0632bd980cce5a481f7268add48bbeab93",
+      "task_id": "aos15-repair-cr-f05-context-manifest-fail-closed",
+      "runtime_contract": "malformed Context Memory manifests return DEGRADED with structured reason codes and no traceback",
+      "corruption_matrix": [
+        "top-level scalar",
+        "repository scalar",
+        "repository aliases null",
+        "sources scalar",
+        "canonical keys null",
+        "tier object",
+        "budgets scalar"
+      ],
+      "focused_fixture": "33/33 pass",
+      "core": "215/215 pass",
+      "aggregate": "41/41 pass",
+      "manifest_release_id": "aos15-cr-f05-context-manifest-fail-closed-working",
+      "manifest_provenance": "working-baseline",
+      "hosted_ci": "pending",
+      "final_review": {
+        "verdict": "pass-after-remediation-pending-hosted-verification",
+        "material_findings": 2,
+        "material_findings_remediated": 2,
+        "remediations": [
+          "filter tier completeness to validated strings and lock object-valued tier with a regression probe",
+          "render doctor response metadata from an object-only view and lock top-level scalar corruption with a regression probe"
+        ],
+        "remaining_local_blockers": 0,
+        "remaining_local_material_findings": 0,
+        "remaining_external_gate": "hosted CI matrix"
+      }
+    },
     "unresolved_findings": [
       "CR-F05",
       "CR-F06",

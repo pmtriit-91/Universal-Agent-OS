@@ -166,6 +166,67 @@ def case_repository_contamination(base: Path) -> bool:
     return health.get("state") == "DEGRADED" and "CONTEXT_REPOSITORY_CONTAMINATION" in health.get("reason_codes", [])
 
 
+def case_malformed_manifest_fails_closed(base: Path) -> bool:
+    top_level_service = fixture(base / "top-level-type")
+    initialize(top_level_service)
+    write_json(top_level_service.path(MANIFEST_REL), "corrupt")
+    top_level_health = top_level_service.doctor()
+    if (
+        top_level_health.get("ok") is not False
+        or top_level_health.get("state") != "DEGRADED"
+        or "CONTEXT_MANIFEST_FIELDS_INVALID" not in top_level_health.get("reason_codes", [])
+        or not isinstance(top_level_health.get("errors"), list)
+    ):
+        return False
+    mutations: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
+        (
+            "repository-type",
+            lambda manifest: manifest.__setitem__("repository", "corrupt"),
+            "CONTEXT_MANIFEST_REPOSITORY_INVALID",
+        ),
+        (
+            "repository-aliases-type",
+            lambda manifest: manifest["repository"].__setitem__("remote_aliases", None),
+            "CONTEXT_MANIFEST_REPOSITORY_INVALID",
+        ),
+        (
+            "sources-type",
+            lambda manifest: manifest.__setitem__("sources", "corrupt"),
+            "CONTEXT_MANIFEST_SOURCES_INVALID",
+        ),
+        (
+            "source-canonical-keys-type",
+            lambda manifest: manifest["sources"][0].__setitem__("canonical_keys", None),
+            "CONTEXT_SOURCE_FIELDS_INVALID",
+        ),
+        (
+            "source-tier-type",
+            lambda manifest: manifest["sources"][0].__setitem__("tier", {}),
+            "CONTEXT_SOURCE_FIELDS_INVALID",
+        ),
+        (
+            "budgets-type",
+            lambda manifest: manifest.__setitem__("budgets", "corrupt"),
+            "CONTEXT_MANIFEST_BUDGETS_INVALID",
+        ),
+    ]
+    for identifier, mutate, expected_code in mutations:
+        service = fixture(base / identifier)
+        initialize(service)
+        manifest = service.document(MANIFEST_REL, {})
+        mutate(manifest)
+        write_json(service.path(MANIFEST_REL), manifest)
+        health = service.doctor()
+        if (
+            health.get("ok") is not False
+            or health.get("state") != "DEGRADED"
+            or expected_code not in health.get("reason_codes", [])
+            or not isinstance(health.get("errors"), list)
+        ):
+            return False
+    return True
+
+
 def case_stale_source_loses_authority(base: Path) -> bool:
     service = fixture(base)
     initialize(service)
@@ -643,6 +704,7 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("fresh-agent-recovery", case_fresh_recovery),
     ("wrong-project-memory-blocked", case_project_contamination),
     ("wrong-repository-memory-blocked", case_repository_contamination),
+    ("malformed-manifest-fails-closed", case_malformed_manifest_fails_closed),
     ("stale-memory-loses-authority", case_stale_source_loses_authority),
     ("ancestor-refresh-remains-fresh", case_ancestor_refresh_remains_fresh),
     ("refresh-requires-committed-evidence", case_refresh_rebinds_evidence),

@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F03 đã checkpoint; CR-F04 đã đạt
-PASS_AFTER_REMEDIATION trên hosted matrix và chờ durable checkpoint/handoff;
-cumulative review vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
+Trạng thái: **W1, W2 và CR-F01–CR-F04 đã checkpoint; CR-F05 đã đạt
+PASS_AFTER_REMEDIATION cục bộ và chờ hosted verification; cumulative review vẫn
+REMEDIATION_REQUIRED, W3 bị giữ chưa mở**
 
 ## Mục đích
 
@@ -129,6 +129,15 @@ Working head `f8294b9` PASS Core 215/215 và aggregate 41/41. Hosted
 PASS Ubuntu, macOS và Windows; verdict scope là `PASS_AFTER_REMEDIATION`. CR-F05–CR-F08
 vẫn giữ W3 bị chặn.
 
+Remediation scope 5 cho CR-F05 đã làm Context Memory doctor fail closed có cấu trúc
+khi nested manifest sai type. Repository, sources, source field và budgets được
+kiểm shape trước semantic; tier object không hashable không còn lọt vào completeness
+set. Corruption matrix focused PASS 33/33, Core 215/215 và aggregate 41/41 trên
+working manifest `aos15-cr-f05-context-manifest-fail-closed-working`. Final Review
+đã sửa thêm tier-set path và top-level scalar response; local verdict là
+`PASS_AFTER_REMEDIATION`, còn hosted matrix đang là external gate. CR-F06–CR-F08
+tiếp tục giữ W3 bị chặn.
+
 ## Exit gate
 
 - Versioned critical-set contract định nghĩa hữu hạn record bắt buộc theo project và
@@ -198,9 +207,9 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-CR-F01–CR-F03 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F04 đã PASS local lẫn hosted Core/aggregate/Final Review và hành động kế tiếp là
-durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F05–CR-F08 theo
+CR-F01–CR-F04 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
+CR-F05 đã PASS local Core/aggregate/Final Review và hành động kế tiếp là hosted
+verification cùng durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F06–CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task

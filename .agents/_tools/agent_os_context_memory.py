@@ -681,13 +681,27 @@ class ContextMemoryService:
             }
         if manifest.get("schema_version") != 1 or not project_id or manifest.get("project_id") != project_id:
             errors.append({"code": "CONTEXT_MANIFEST_PROJECT_CONTAMINATION", "expected": project_id, "actual": manifest.get("project_id")})
-        aliases = {
-            self.normalize_remote(str(item))
-            for item in manifest.get("repository", {}).get("remote_aliases", [])
-            if isinstance(item, str) and item
-        }
+        repository = manifest.get("repository")
+        aliases: set[str] = set()
+        repository_valid = (
+            isinstance(repository, dict)
+            and set(repository) == {"remote_aliases"}
+            and isinstance(repository.get("remote_aliases"), list)
+            and bool(repository["remote_aliases"])
+            and all(
+                isinstance(item, str) and 1 <= len(item) <= 256
+                for item in repository["remote_aliases"]
+            )
+        )
+        if not repository_valid:
+            errors.append({"code": "CONTEXT_MANIFEST_REPOSITORY_INVALID"})
+        else:
+            aliases = {
+                self.normalize_remote(item)
+                for item in repository["remote_aliases"]
+            }
         current_aliases = self.current_remote_aliases()
-        if current_aliases and not aliases.intersection(current_aliases):
+        if repository_valid and current_aliases and not aliases.intersection(current_aliases):
             errors.append({"code": "CONTEXT_REPOSITORY_CONTAMINATION", "manifest_aliases": sorted(aliases), "binding_aliases": sorted(current_aliases)})
         if manifest.get("authority_order") != AUTHORITY:
             errors.append({"code": "CONTEXT_AUTHORITY_ORDER_INVALID"})
@@ -695,11 +709,32 @@ class ContextMemoryService:
         keys_by_rank: dict[tuple[int, str], tuple[str, str]] = {}
         stores: dict[str, Any] = {}
         records_by_tier: dict[str, list[dict[str, Any]]] = {tier: [] for tier in TIERS}
-        sources = manifest.get("sources") if isinstance(manifest.get("sources"), list) else []
+        raw_sources = manifest.get("sources")
+        if not isinstance(raw_sources, list):
+            errors.append({"code": "CONTEXT_MANIFEST_SOURCES_INVALID"})
+        sources = raw_sources if isinstance(raw_sources, list) else []
         for source in sources:
             source_required = {"id", "tier", "path", "owner", "format", "load_policy", "authority", "content_sha256", "canonical_keys"}
             if not isinstance(source, dict) or set(source) - (source_required | {"connector"}) or not source_required <= set(source):
                 errors.append({"code": "CONTEXT_SOURCE_FIELDS_INVALID"})
+                continue
+            canonical_keys = source.get("canonical_keys")
+            connector = source.get("connector")
+            if (
+                not isinstance(source.get("id"), str)
+                or not isinstance(source.get("tier"), str)
+                or not isinstance(source.get("path"), str)
+                or not isinstance(source.get("owner"), str)
+                or not isinstance(source.get("format"), str)
+                or not isinstance(source.get("load_policy"), str)
+                or not isinstance(source.get("authority"), str)
+                or not SHA256.fullmatch(str(source.get("content_sha256", "")))
+                or not isinstance(canonical_keys, list)
+                or not canonical_keys
+                or not all(isinstance(key, str) and 1 <= len(key) <= 128 for key in canonical_keys)
+                or (connector is not None and (not isinstance(connector, str) or len(connector) > 64))
+            ):
+                errors.append({"code": "CONTEXT_SOURCE_FIELDS_INVALID", "id": source.get("id")})
                 continue
             identifier = str(source.get("id", ""))
             tier = str(source.get("tier", ""))
@@ -742,13 +777,18 @@ class ContextMemoryService:
             except ValueError:
                 errors.append({"code": "CONTEXT_SOURCE_AUTHORITY_INVALID", "id": identifier})
                 rank = len(AUTHORITY)
-            for key in source.get("canonical_keys", []):
+            for key in canonical_keys:
                 identity = (rank, str(key))
                 previous = keys_by_rank.get(identity)
                 if previous and previous[1] != actual_hash:
                     conflicts.append({"code": "CONTEXT_AUTHORITY_CONFLICT", "canonical_key": key, "sources": [previous[0], identifier]})
                 keys_by_rank[identity] = (identifier, actual_hash)
-        if {source.get("tier") for source in sources if isinstance(source, dict)} != TIERS:
+        observed_tiers = {
+            source.get("tier")
+            for source in sources
+            if isinstance(source, dict) and isinstance(source.get("tier"), str)
+        }
+        if observed_tiers != TIERS:
             errors.append({"code": "CONTEXT_TIERS_INCOMPLETE"})
         if (
             manifest.get("active_task_ledger") != TASKS_REL
@@ -771,13 +811,32 @@ class ContextMemoryService:
             stale.append({"code": "CONTEXT_MANIFEST_COMMIT_STALE", "refreshed_commit": refreshed_commit, "current_head": self.head()})
         handoff_validation = self.validate_handoffs()
         errors.extend(handoff_validation["errors"])
+        raw_budgets = manifest.get("budgets")
+        budget_fields = {
+            "hot_max_bytes",
+            "warm_max_bytes",
+            "cold_max_records",
+            "projection_max_bytes",
+        }
+        budgets_valid = (
+            isinstance(raw_budgets, dict)
+            and set(raw_budgets) == budget_fields
+            and all(type(raw_budgets.get(field)) is int for field in budget_fields)
+            and 1024 <= raw_budgets["hot_max_bytes"] <= 262144
+            and 1024 <= raw_budgets["warm_max_bytes"] <= 1048576
+            and 1 <= raw_budgets["cold_max_records"] <= 100000
+            and 512 <= raw_budgets["projection_max_bytes"] <= 65536
+        )
+        if not budgets_valid:
+            errors.append({"code": "CONTEXT_MANIFEST_BUDGETS_INVALID"})
+        budgets = raw_budgets if budgets_valid else {}
         for tier, records in records_by_tier.items():
-            budget = manifest.get("budgets", {}).get(f"{tier}_max_bytes")
+            budget = budgets.get(f"{tier}_max_bytes")
             if tier in {"hot", "warm"} and isinstance(budget, int):
                 size = len(json_bytes({"records": records}))
                 if size > budget:
                     errors.append({"code": "CONTEXT_TIER_BUDGET_EXCEEDED", "tier": tier, "bytes": size, "maximum": budget})
-            if tier == "cold" and len(records) > manifest.get("budgets", {}).get("cold_max_records", 5000):
+            if tier == "cold" and isinstance(budgets.get("cold_max_records"), int) and len(records) > budgets["cold_max_records"]:
                 errors.append({"code": "CONTEXT_TIER_BUDGET_EXCEEDED", "tier": tier, "records": len(records)})
         return {
             "errors": errors,
@@ -802,6 +861,7 @@ class ContextMemoryService:
             }
         manifest = self.document(MANIFEST_REL, {})
         validation = self.validate_manifest(manifest)
+        manifest_fields = manifest if isinstance(manifest, dict) else {}
         errors = validation["errors"]
         stale = validation["stale"]
         conflicts = validation["conflicts"]
@@ -815,16 +875,16 @@ class ContextMemoryService:
         return {
             "ok": state == "FRESH",
             "state": state,
-            "project_id": manifest.get("project_id"),
+            "project_id": manifest_fields.get("project_id"),
             "git_head": self.head(),
-            "refreshed_commit": manifest.get("refreshed_commit"),
+            "refreshed_commit": manifest_fields.get("refreshed_commit"),
             "reason_codes": list(dict.fromkeys(item["code"] for item in [*errors, *conflicts, *stale])),
             "errors": errors,
             "conflicts": conflicts,
             "stale": stale,
             "warnings": warnings,
             "handoff_durability": validation.get("handoff_durability", {}),
-            "source_count": len(manifest.get("sources", [])),
+            "source_count": len(manifest_fields.get("sources", [])) if isinstance(manifest_fields.get("sources"), list) else 0,
             "task_count": len(validation.get("tasks", {}).get("tasks", [])) if isinstance(validation.get("tasks"), dict) else 0,
             "raw_conversation_stored": False,
             "notebooklm_authority": "cold-research-only",
