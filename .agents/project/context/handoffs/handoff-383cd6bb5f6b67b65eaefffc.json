@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "id": "handoff-383cd6bb5f6b67b65eaefffc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-cumulative-review-after-remediation",
+  "from_owner": "next-agent",
+  "to_owner": null,
+  "base_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9",
+  "created_at": "2026-07-24T03:56:11Z",
+  "verified_outcomes": [
+    "Cumulative Phase Review Gate returned PASS_AFTER_REMEDIATION after CR-F01 through CR-F10.",
+    "CR-F09 aligns handoff schema, project binding, privacy validation and list projection; focused Context Memory passed 39/39.",
+    "CR-F10 redacts namespace-prefixed credentials in bounded child diagnostics; focused diagnostics passed 15/15.",
+    "Final local verification passed Core 217/217, aggregate 42/42, lifecycle BOUND and Context Memory FRESH.",
+    "AOS15-W3 is eligible only after this durable handoff is committed; no W3 implementation was started."
+  ],
+  "unresolved_risks": [
+    "Twenty-three immutable legacy v1 evidence references remain unrecoverable and disclosed as warnings.",
+    "The current manifest is a working baseline and does not claim a new verified release.",
+    "Hosted CI observation remains delegated to the project owner and was not polled by the agent."
+  ],
+  "next_action": "At a clean committed HEAD, verify lifecycle BOUND and Context Memory FRESH, then open AOS15-W3 as the read-only continuity schema, registry, recovery profile and lifecycle doctor workstream without pulling W4 or W5 operations forward.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "ce5f7478117fd93fee6102c3903dcc9d467ee28320fd3f881d4faf9017f61516",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+      "sha256": "82cf91f32214f9f6f3b8c054a83fb09a5ef76eaac0be1b71eb7dd83875b31342",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f09-handoff-runtime-parity-verification.json",
+      "sha256": "50b6e81821f1e7fb96e00c0659837be1f8551f6693b41bddbb4433dd892a8293",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f10-diagnostic-secret-redaction-verification.json",
+      "sha256": "53cb22eabbdee0e3dd800a0a67a0a66a230d3437d47f073aa89d7dec089974e2",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "146b832176cc3be80c2f1b60dc688592f22ce2075689415624e7414024328eb6",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6da356cb0caf1a1567cfc49bba090f8b5b8f10651444f69e255d22221e0548c6",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "9918d20679f3b20c1435c1b328410ed37808a5578336b9088e85f358e4d51ea4",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "a34c86b5cce16f9195c84f4a8c08438587b89550291719ee5edc130ff43027e2",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "38cc0c5ddea018c3e5e1f4eef5f7328b3591843591d0daa4737176d28c206fbf",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory.py",
+      "sha256": "71c611779d164f4f540ac8668ee5ed8c95ed9801508f05f004c1f370933b57e6",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": ".agents/_tools/test-eval-runner-diagnostics.py",
+      "sha256": "22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "10b8d3cf6e37d39502c883479c7d15619386d74a4ee09d642d6dfd028a2070af",
+      "git_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9"
+    }
+  ],
+  "content_sha256": "cc4b42e75da466650b54350cee5812d4c0c4c7a9524c0e014cc2ae81cb974241"
+}
