@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-085d57f8f8966cea0c50f150",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f07-committed-whitespace",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "4b1e05ee4c5a50273246e6e6a7a13c29990b6aad",
+  "created_at": "2026-07-24T02:29:29Z",
+  "verified_outcomes": [
+    "CI now checks committed whitespace across the pull-request base or push-before range through HEAD, with a root- and merge-aware HEAD fallback.",
+    "Malformed or unavailable base commits fail closed, full history is checked out, and working-tree plus staged whitespace remain independently guarded.",
+    "Final Review added explicit merge-parent fallback; the real Git fixture passed 5/5, Core passed 217/217 and aggregate evaluation passed 42/42 locally."
+  ],
+  "unresolved_risks": [
+    "CR-F08 aggregate child diagnostic projection remains unresolved.",
+    "The cumulative AOS-15 verdict remains REMEDIATION_REQUIRED and AOS15-W3 stays blocked.",
+    "Routine hosted CI observation is delegated to the owner and is not monitored by the agent."
+  ],
+  "next_action": "Repair CR-F08 by projecting bounded stdout and stderr from failed child commands into aggregate results without leaking unbounded or sensitive output, then rerun the cumulative gate.",
+  "evidence": [
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "96156dec9844e1a212adab78c435a848a303af8412db97565f67682d00fac250",
+      "git_commit": "4b1e05ee4c5a50273246e6e6a7a13c29990b6aad"
+    },
+    {
+      "path": ".agents/_tools/check-committed-whitespace.py",
+      "sha256": "678e5873c7d2d84873cc076d7deed6423fd34a43f5d9f1479bc6eea6f9ff7087",
+      "git_commit": "4b1e05ee4c5a50273246e6e6a7a13c29990b6aad"
+    },
+    {
+      "path": ".agents/_tools/test-committed-whitespace.py",
+      "sha256": "b16c6da3831a4cf5c231833883fd949e3d4419aadc120e60988094c547c285e0",
+      "git_commit": "4b1e05ee4c5a50273246e6e6a7a13c29990b6aad"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "108502d015ea3132f87c25cbd53a0dfdb18d686410c395191e5d555c2ee8f1f2",
+      "git_commit": "4b1e05ee4c5a50273246e6e6a7a13c29990b6aad"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f07-committed-whitespace-verification.json",
+      "sha256": "90c70b60df6dd1ee3a311c57aa00a489940364ae46ecd73cc417efb5da859efd",
+      "git_commit": "4b1e05ee4c5a50273246e6e6a7a13c29990b6aad"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "5bb6dca4510315d695b10440bf3d4bf5351495d5349946792cb849dfe5ccc2e3",
+      "git_commit": "4b1e05ee4c5a50273246e6e6a7a13c29990b6aad"
+    }
+  ],
+  "content_sha256": "a4597a2cbbd0abb8fcc02c5d17623e07e3e43ca28e5f7d89d4f361e4738c83d5"
+}
