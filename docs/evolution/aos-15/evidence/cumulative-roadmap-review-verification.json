@@ -8,7 +8,10 @@
   "rerun_base_commit": "5f44fd4545970043d485b24764081d87df50338b",
   "initial_result": "remediation-required",
   "result": "pass-after-remediation",
-  "checkpoint_status": "pending",
+  "checkpoint_status": "complete",
+  "content_checkpoint_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9",
+  "durable_handoff_commit": "eec3a21b2d73ef5c952c3035c58503395bb30ed4",
+  "durable_handoff_id": "handoff-383cd6bb5f6b67b65eaefffc",
   "historical_release_provenance": {
     "verified_manifest_versions": 16,
     "source_commits_exist": 16,
@@ -391,7 +394,9 @@
       "final_review": "pass-after-remediation"
     },
     "cr_f09": {
-      "status": "local-verified-pending-checkpoint",
+      "status": "checkpointed",
+      "content_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9",
+      "handoff_commit": "eec3a21b2d73ef5c952c3035c58503395bb30ed4",
       "runtime_contract": "handoff schema, project, privacy and list parity",
       "focused_fixture": "39/39 pass",
       "live_receipts": "35/35 valid",
@@ -399,7 +404,9 @@
       "final_review": "pass-after-remediation"
     },
     "cr_f10": {
-      "status": "local-verified-pending-checkpoint",
+      "status": "checkpointed",
+      "content_commit": "0b825ce2a079e198b6a80fd677571a86fd9f1af9",
+      "handoff_commit": "eec3a21b2d73ef5c952c3035c58503395bb30ed4",
       "runtime_contract": "namespace-aware diagnostic secret redaction",
       "focused_fixture": "15/15 pass",
       "final_review": "pass-after-remediation"
@@ -426,7 +433,7 @@
     "hosted_ci_polled_by_agent": false,
     "integration_timeout_minimum_seconds": 120,
     "verdict": "pass-after-remediation",
-    "w3_activation": "blocked-until-durable-checkpoint-and-handoff"
+    "w3_activation": "ready-not-claimed"
   },
   "adversarial_probes": [
     {

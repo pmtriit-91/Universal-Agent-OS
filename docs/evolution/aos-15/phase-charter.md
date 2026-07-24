@@ -1,8 +1,7 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F08 đã checkpoint; cumulative rerun đã remediate
-CR-F09/CR-F10 và trả PASS_AFTER_REMEDIATION cục bộ; chờ durable checkpoint/handoff,
-W3 chưa mở**
+Trạng thái: **W1, W2 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
+PASS_AFTER_REMEDIATION; AOS15-W3 READY nhưng chưa triển khai**
 
 ## Mục đích
 
@@ -66,7 +65,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | --- | --- | --- |
 | AOS15-W1 | Inventory contract hiện tại, constitution review và challenge gate | Verified |
 | AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Verified |
-| AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Planned |
+| AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Ready |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Planned |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Planned |
 | AOS15-W6 | Multi-generation, partial-loss, clean-clone adversarial release | Planned |
@@ -179,11 +178,11 @@ gia cố redactor cho sensitive key có namespace prefix như `OPENAI_API_KEY`,
 Integrated Core 217/217 và aggregate 42/42 trên working manifest
 `aos15-cumulative-security-remediation-working`.
 
-Cumulative verdict hiện là `PASS_AFTER_REMEDIATION` cục bộ với 0 blocker/material
-finding còn mở. W3 vẫn giữ `Planned`: CR-F09/CR-F10, verdict và evidence phải được
-durable checkpoint/handoff trước khi transition được claim. Working manifest không
-phải verified release; agent không poll hosted CI và integration timeout giữ tối
-thiểu 120 giây.
+Cumulative verdict là `PASS_AFTER_REMEDIATION` với 0 blocker/material finding còn
+mở. CR-F09/CR-F10 và verdict đã checkpoint tại content `0b825ce`, handoff
+`eec3a21`; W3 chuyển sang `Ready` nhưng chưa được claim hoặc triển khai. Working
+manifest không phải verified release; agent không poll hosted CI và integration
+timeout giữ tối thiểu 120 giây.
 
 ## Exit gate
 
@@ -257,8 +256,8 @@ schema parity và CI assurance. W3 chưa được mở.
 CR-F01–CR-F08 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
 Cumulative rerun theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md)
-đã remediate CR-F09/CR-F10 và trả `PASS_AFTER_REMEDIATION` cục bộ. Hành động kế
-tiếp là durable checkpoint/handoff của working result này; chỉ sau đó mới được mở W3
+đã remediate CR-F09/CR-F10 và trả `PASS_AFTER_REMEDIATION`. Content `0b825ce` cùng
+handoff `eec3a21` đã đóng gate; hành động kế tiếp là claim W3
 schema/registry/profile và read-only continuity doctor. Write migration, task
 continuation/rebase, retention và export/restore vẫn thuộc W4/W5.
 

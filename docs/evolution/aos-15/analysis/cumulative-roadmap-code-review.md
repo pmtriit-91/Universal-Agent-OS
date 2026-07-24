@@ -1,6 +1,6 @@
 # Tổng review code và integrity từ đầu roadmap đến AOS15-W2
 
-Trạng thái: **PASS_AFTER_REMEDIATION CỤC BỘ — CHỜ DURABLE CHECKPOINT/HANDOFF**
+Trạng thái: **PASS_AFTER_REMEDIATION — CHECKPOINTED, AOS15-W3 READY**
 
 Audit ID: `roadmap-cumulative-review-aos15-w2`
 
@@ -35,10 +35,10 @@ có namespace prefix (`CR-F10`). Cả hai đã được sửa cùng negative fix
 
 Kết quả cuối không phủ định W1/W2 design. Cumulative gate hiện trả
 `PASS_AFTER_REMEDIATION` cục bộ, không còn blocker/material finding trong phạm vi đã
-review. Tuy nhiên, `AOS15-W3` vẫn chưa được mở trong working tree này: verdict cùng
-CR-F09/CR-F10 phải được durable checkpoint/handoff trước, rồi phiên tiếp theo mới
-được claim transition. AOS-14 vẫn là verified release gần nhất; working manifest
-không tạo verified-release claim mới.
+review. Verdict cùng CR-F09/CR-F10 đã được content checkpoint tại `0b825ce` và
+durable handoff tại `eec3a21`. `AOS15-W3` hiện đủ điều kiện để mở nhưng chưa được
+claim hoặc triển khai trong checkpoint này. AOS-14 vẫn là verified release gần nhất;
+working manifest không tạo verified-release claim mới.
 
 Phản biện tiếp theo của chủ sở hữu được chấp nhận: policy chỉ nằm trong `docs` chưa đủ
 để điều phối agent. Gate hiện đã có enforcement projection release-owned trong boot,
@@ -489,8 +489,8 @@ Review Gate phải được rerun trên source hợp nhất trước khi chuyể
 
 ### Scope 9 — CR-F09: handoff schema/runtime/list parity
 
-Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
-base `5f44fd4`. Task authority:
+Trạng thái: **CHECKPOINTED** bằng content commit `0b825ce` và durable handoff
+`eec3a21`. Task authority:
 `aos15-cumulative-review-after-remediation`.
 
 Rerun đối kháng xác nhận self-hash chỉ chứng minh receipt không bị đổi sau khi tạo;
@@ -512,8 +512,8 @@ unrecoverable warning. Không còn blocker/material finding trong scope. Evidenc
 
 ### Scope 10 — CR-F10: diagnostic secret redaction
 
-Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
-base `5f44fd4`. Task authority:
+Trạng thái: **CHECKPOINTED** bằng content commit `0b825ce` và durable handoff
+`eec3a21`. Task authority:
 `aos15-cumulative-review-after-remediation`.
 
 Review lại F08 bằng secret corpus thực tế phát hiện regex left-boundary không match
@@ -550,8 +550,8 @@ thiểu 120 giây. Bằng chứng multi-OS đã có của các checkpoint trư�
 nhưng working tree này không claim hosted verification hoặc verified release mới.
 
 Verdict rerun: **PASS_AFTER_REMEDIATION** với 0 blocker và 0 material finding còn mở
-trong scope. Transition sang W3 vẫn bị khóa về mặt durable-work lifecycle cho đến khi
-working result này được checkpoint/handoff.
+trong scope. Content commit `0b825ce` và handoff commit `eec3a21` đã đóng
+durable-work gate; W3 hiện `READY` nhưng chưa được claim hoặc triển khai.
 
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 
@@ -589,9 +589,9 @@ là hard runtime state machine.
 
 - Mission và dependency sequence AOS-14 → AOS-15 → AOS-16 không bị đảo ngược.
 - W1/W2 giữ verdict design `Verified`; cumulative assurance của repository trên
-  working tree hiện tại là `PASS_AFTER_REMEDIATION`.
+  checkpoint hiện tại là `PASS_AFTER_REMEDIATION`.
 - Không claim current release mới, không sửa immutable historical receipt và không
-  mở W3 trong audit này trước durable checkpoint/handoff.
+  triển khai W3 trong audit này.
 - CR-F09/CR-F10 chứng minh aggregate PASS không thay thế adversarial review; hai gap
   đã được khóa bằng negative fixture và integrated rerun sạch.
 - Cumulative Phase Review Gate phải tự chạy sau mỗi major phase và trước khi phase kế

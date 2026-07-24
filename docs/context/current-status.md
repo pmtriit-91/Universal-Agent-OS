@@ -15,9 +15,9 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
 và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. CR-F01–
 CR-F08 đã checkpoint/handoff. Cumulative rerun trên source hợp nhất phát hiện và
-remediate thêm CR-F09/CR-F10; verdict hiện là `PASS_AFTER_REMEDIATION` cục bộ với
-Core 217/217 và aggregate 42/42. W3 vẫn chưa mở cho đến khi working result này được
-durable checkpoint/handoff.
+remediate thêm CR-F09/CR-F10; verdict là `PASS_AFTER_REMEDIATION` với Core 217/217
+và aggregate 42/42. Content `0b825ce` cùng handoff `eec3a21` đã đóng gate;
+AOS15-W3 hiện `Ready` nhưng chưa được claim hoặc triển khai.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -171,8 +171,10 @@ hiện che `OPENAI_API_KEY`, `GITHUB_TOKEN`, `AWS_SECRET_ACCESS_KEY`,
 guard; focused fixture PASS 15/15. Working manifest
 `aos15-cumulative-security-remediation-working` có provenance `working-baseline`,
 lifecycle `BOUND`, Core 217/217 và aggregate 42/42. Cumulative verdict là
-`PASS_AFTER_REMEDIATION` với 0 blocker/material finding còn mở trong scope, nhưng
-đang chờ durable checkpoint/handoff nên W3 vẫn `Planned` và chưa được claim mở.
+`PASS_AFTER_REMEDIATION` với 0 blocker/material finding còn mở trong scope. Content
+checkpoint `0b825ce`, durable receipt `handoff-383cd6bb5f6b67b65eaefffc` và handoff
+commit `eec3a21` đã được ghi; W3 chuyển sang `Ready` nhưng chưa được claim hoặc
+triển khai.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

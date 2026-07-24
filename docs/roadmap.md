@@ -353,9 +353,8 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F08 đã checkpoint; cumulative rerun
-PASS_AFTER_REMEDIATION cục bộ sau CR-F09/CR-F10; chờ durable checkpoint/handoff,
-W3 chưa mở.**
+Trạng thái: **W1, W2 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
+PASS_AFTER_REMEDIATION; W3 READY nhưng chưa triển khai.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -443,10 +442,10 @@ namespace prefix trong bounded child diagnostic và giữ false-positive guard; 
 fixture PASS 15/15. Integrated lifecycle `BOUND`, Core 217/217, aggregate 42/42 trên
 working manifest `aos15-cumulative-security-remediation-working`.
 
-Cumulative gate hiện trả `PASS_AFTER_REMEDIATION` cục bộ, 0 blocker/material finding
-còn mở. Kết quả này chưa tự mở W3: working result, CR-F09 và CR-F10 phải được durable
-checkpoint/handoff trước; AOS-14 vẫn là verified release gần nhất và không có hosted
-CI claim mới.
+Cumulative gate trả `PASS_AFTER_REMEDIATION`, 0 blocker/material finding còn mở.
+CR-F09/CR-F10 được checkpoint tại content `0b825ce` và handoff `eec3a21`. W3 hiện
+`Ready` nhưng chưa được claim hoặc triển khai; AOS-14 vẫn là verified release gần
+nhất và không có hosted CI claim mới.
 
 Công việc:
 
