@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "id": "handoff-99bde7e6d7015d8d820044e3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-cumulative-review-after-remediation",
+  "from_owner": "codex-maintainer",
+  "to_owner": "next-agent",
+  "base_commit": "75753e325b075cd102cf15926d593fc6c06e7142",
+  "created_at": "2026-07-24T02:47:34Z",
+  "verified_outcomes": [
+    "CR-F08 bounded child diagnostics is complete at content commit c4b87907e470ea62bfbba9bd827a6f343d4d0fae and durable handoff commit 75753e325b075cd102cf15926d593fc6c06e7142.",
+    "CR-F08 Final Review remediated six material gaps; focused diagnostics passed 7/7, Core passed 217/217, aggregate evaluation passed 42/42 and lifecycle was BOUND locally.",
+    "All CR-F01 through CR-F08 remediation scopes now have local PASS_AFTER_REMEDIATION evidence and durable handoffs.",
+    "The Cumulative Phase Review Gate task was claimed at 75753e325b075cd102cf15926d593fc6c06e7142 but no substantive cumulative review or W3 activation was performed before this pause.",
+    "Hosted CI monitoring is delegated to the owner; integration timeouts remain at least 120 seconds and agents must not spend quota polling workflows."
+  ],
+  "unresolved_risks": [
+    "The authoritative cumulative verdict remains REMEDIATION_REQUIRED until the integrated post-remediation gate is completed.",
+    "AOS15-W3 remains blocked and must not be opened from this handoff alone.",
+    "AOS-14 remains the latest verified release; the CR-F08 manifest is only a working baseline.",
+    "Context Memory still discloses 23 unrecoverable references from immutable legacy handoff receipts; this is an accepted historical limitation, not a new blocker."
+  ],
+  "next_action": "Boot a fresh session, run Agent OS and Context Memory doctors, load Project Memory, resume task aos15-cumulative-review-after-remediation, apply constitution-first plus architecture-challenge-framework and complete the Cumulative Phase Review Gate before deciding whether AOS15-W3 may open; do not monitor hosted CI.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-7422f1ee0b84a1d275fcfad4.json",
+      "sha256": "1c4eebae8be6c4f42c19e0c8ec1ce2d26c4c707bcfd315eb4319596e37d997df",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f08-bounded-child-diagnostics-verification.json",
+      "sha256": "91ccec1cf3cc2759c4fad76006f8170b988bdcf9d1765701fa318e2135d70072",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "295cc70a8a88b126f7f7a1cbcab9acfb8192f9959355467a048671757b57391a",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+      "sha256": "87394a522cd10a98ea60c175ab4a2a30866c74c04739870a8466d75ea3bb58e5",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "68c762971fcb37aefc423aa222abf5741324c820ba4ce3b637264f9b2a045437",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "8beb0e4e7194fef845096dfd193e0d5032ea0229bdc60ac39c686d9defb5e1aa",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "28ba9c8cfdbd3e39c33b3719a0ab23d787271c10a25999bf33d6af4d05f8f7a3",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "17ef30d97c6a300def65c96a55ece14a7a0742e31a27bd489d16db39c5900210",
+      "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+    }
+  ],
+  "content_sha256": "d4b9852dfa22e43f49c2f824e0c9c5c1681ef8c01e89c31123ebf7cb58e10884"
+}

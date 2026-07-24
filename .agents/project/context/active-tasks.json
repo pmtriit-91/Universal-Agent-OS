@@ -885,6 +885,30 @@
         "docs/context/current-status.md",
         "docs/roadmap.md"
       ]
+    },
+    {
+      "id": "aos15-cumulative-review-after-remediation",
+      "title": "Rerun the AOS-15 Cumulative Phase Review Gate after CR-F01 through CR-F08 remediation",
+      "owner": "next-agent",
+      "scope": [
+        "docs/evolution/aos-15/**",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "75753e325b075cd102cf15926d593fc6c06e7142",
+      "status": "active",
+      "claimed_at": "2026-07-24T02:45:40Z",
+      "updated_at": "2026-07-24T02:47:34Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
     }
   ]
 }
