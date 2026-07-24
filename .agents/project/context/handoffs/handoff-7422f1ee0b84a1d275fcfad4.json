@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7422f1ee0b84a1d275fcfad4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-repair-cr-f08-bounded-child-diagnostics",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae",
+  "created_at": "2026-07-24T02:43:44Z",
+  "verified_outcomes": [
+    "The existing aggregate diagnostic implementation was reconciled and hardened instead of replaced; failed commands now expose only bounded, whitelisted child diagnostics.",
+    "Diagnostic text is redacted before tail truncation, sensitive JSON assignments and bearer tokens are covered, and timeout partial bytes are decoded without discarding Windows output.",
+    "Unrecognized child JSON falls back to filtered stdout, invalid passed values are normalized, failed children are capped at 20, and successful commands do not emit diagnostics.",
+    "Final Review remediated six material gaps; the focused fixture passed 7/7, Core passed 217/217 and aggregate evaluation passed 42/42 locally at content commit c4b87907e470ea62bfbba9bd827a6f343d4d0fae.",
+    "All CR-F01 through CR-F08 remediation scopes now have local PASS_AFTER_REMEDIATION evidence; hosted CI observation remains delegated to the owner and was not monitored by the agent."
+  ],
+  "unresolved_risks": [
+    "The cumulative AOS-15 verdict remains REMEDIATION_REQUIRED until the Cumulative Phase Review Gate is rerun over the integrated CR-F01 through CR-F08 source.",
+    "AOS15-W3 must remain unopened until that cumulative rerun returns PASS or PASS_AFTER_REMEDIATION.",
+    "AOS-14 remains the latest verified release; the CR-F08 manifest is a working baseline.",
+    "Routine hosted CI observation is delegated to the owner; integration cases retain a minimum 120-second timeout."
+  ],
+  "next_action": "Rerun the Cumulative Phase Review Gate over the integrated AOS-15 remediation source, persist its evidence and only open AOS15-W3 if the gate permits the transition.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "7eee4dc7b98e85fba27d88fab6f110eb980b48c7e41aaa89866771e3e31450df",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    },
+    {
+      "path": ".agents/_tools/test-eval-runner-diagnostics.py",
+      "sha256": "2966a27bd5e008b0b0a4a3af85afb8d64bf10318ad2fa20c07bbdfbba861ca88",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ee0724938c087bf4e99a785c85b1636fdd8ef4257a4bc6eeab44b0ff11d4d659",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cr-f08-bounded-child-diagnostics-verification.json",
+      "sha256": "91ccec1cf3cc2759c4fad76006f8170b988bdcf9d1765701fa318e2135d70072",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "295cc70a8a88b126f7f7a1cbcab9acfb8192f9959355467a048671757b57391a",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "68c762971fcb37aefc423aa222abf5741324c820ba4ce3b637264f9b2a045437",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "28ba9c8cfdbd3e39c33b3719a0ab23d787271c10a25999bf33d6af4d05f8f7a3",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "17ef30d97c6a300def65c96a55ece14a7a0742e31a27bd489d16db39c5900210",
+      "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+    }
+  ],
+  "content_sha256": "0a3877f5e5d35d3db447a872a2cda89b64d3d26d101481269b2a7fbe13424c9c"
+}
