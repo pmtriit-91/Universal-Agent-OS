@@ -353,8 +353,9 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1 và W2 đã checkpoint; cumulative review REMEDIATION_REQUIRED, W3 bị
-giữ chưa mở.**
+Trạng thái: **W1, W2 và CR-F01–CR-F08 đã checkpoint; cumulative rerun
+PASS_AFTER_REMEDIATION cục bộ sau CR-F09/CR-F10; chờ durable checkpoint/handoff,
+W3 chưa mở.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -397,8 +398,8 @@ Core 214/214, aggregate 40/40 và Final Review PASS sau remediation. CR-F04 đã
 Memory fixture và POSIX/Windows-native telemetry key protection; focused local PASS
 Genesis 7/7, Context Memory 32/32 và telemetry 10/10. Working head `f8294b9` PASS
 Core 215/215, aggregate 41/41 và hosted run `30016001782` PASS Ubuntu, macOS lẫn
-Windows. CR-F05–CR-F07 đã checkpoint/handoff; CR-F08 đã local verified và chờ
-durable checkpoint/handoff. Sau đó cumulative gate phải rerun trước khi W3 được mở.
+Windows. CR-F05–CR-F08 đã checkpoint/handoff; cumulative gate đã được rerun trên
+source hợp nhất và kết quả được mô tả dưới đây.
 
 CR-F05 đã đạt `PASS_AFTER_REMEDIATION`: Context Memory doctor validation
 nested manifest shape trước semantic và luôn trả `DEGRADED` + reason code có cấu
@@ -432,8 +433,20 @@ che, shape lạ fallback về stdout an toàn và chỉ tối đa 20 failed chil
 Focused end-to-end fixture PASS 7/7; working baseline
 `aos15-cr-f08-bounded-child-diagnostics-working` PASS Core 217/217 và aggregate
 42/42. Hosted CI observation thuộc chủ sở hữu, integration timeout giữ tối thiểu 120
-giây. CR-F08 chờ durable checkpoint/handoff; cumulative
-`REMEDIATION_REQUIRED` vẫn chặn W3 cho tới lượt review hợp nhất.
+giây. CR-F08 đã checkpoint tại content `c4b8790` và handoff `75753e3`.
+
+Cumulative rerun trên base `5f44fd4` phát hiện rồi remediate thêm CR-F09 và CR-F10.
+CR-F09 khóa parity giữa handoff schema, project binding, privacy validator và list
+surface; focused Context Memory PASS 39/39, 35/35 live receipt hợp lệ và 23 legacy
+unrecoverable evidence reference vẫn được disclosure. CR-F10 che sensitive key có
+namespace prefix trong bounded child diagnostic và giữ false-positive guard; focused
+fixture PASS 15/15. Integrated lifecycle `BOUND`, Core 217/217, aggregate 42/42 trên
+working manifest `aos15-cumulative-security-remediation-working`.
+
+Cumulative gate hiện trả `PASS_AFTER_REMEDIATION` cục bộ, 0 blocker/material finding
+còn mở. Kết quả này chưa tự mở W3: working result, CR-F09 và CR-F10 phải được durable
+checkpoint/handoff trước; AOS-14 vẫn là verified release gần nhất và không có hosted
+CI claim mới.
 
 Công việc:
 

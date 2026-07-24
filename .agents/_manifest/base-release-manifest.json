@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-cr-f08-bounded-child-diagnostics-working",
-  "created_at": "2026-07-24T02:38:51Z",
+  "release_id": "aos15-cumulative-security-remediation-working",
+  "created_at": "2026-07-24T03:38:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "bf9d4ddfb16047b54573f610277e78b3fe6bea3d"
+    "created_from_repository_head": "5f44fd4545970043d485b24764081d87df50338b"
   },
   "excluded_scopes": [
     "project/**",
@@ -140,7 +140,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "60271f2b718bca1a36bbb4a1ff56afea3f671550f1ebf555bf2dbede088a87ad"
+      "sha256": "a34c86b5cce16f9195c84f4a8c08438587b89550291719ee5edc130ff43027e2"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "7eee4dc7b98e85fba27d88fab6f110eb980b48c7e41aaa89866771e3e31450df"
+      "sha256": "38cc0c5ddea018c3e5e1f4eef5f7328b3591843591d0daa4737176d28c206fbf"
     },
     {
       "path": "_tools/test-agent-os-migrations.py",
@@ -240,7 +240,7 @@
     {
       "path": "_tools/test-context-memory.py",
       "type": "file",
-      "sha256": "dd696ab5078c192a667994d06c2333b26468097d033cbf55d65c122508f005cf"
+      "sha256": "71c611779d164f4f540ac8668ee5ed8c95ed9801508f05f004c1f370933b57e6"
     },
     {
       "path": "_tools/test-control-center-security.py",
@@ -265,7 +265,7 @@
     {
       "path": "_tools/test-eval-runner-diagnostics.py",
       "type": "file",
-      "sha256": "2966a27bd5e008b0b0a4a3af85afb8d64bf10318ad2fa20c07bbdfbba861ca88"
+      "sha256": "22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f"
     },
     {
       "path": "_tools/test-notebooklm-behavioral-contract.py",

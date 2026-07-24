@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F06 đã checkpoint; CR-F07 đã đạt
-PASS_AFTER_REMEDIATION cục bộ và chờ durable checkpoint/handoff; cumulative review
-vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở bởi CR-F08**
+Trạng thái: **W1, W2 và CR-F01–CR-F08 đã checkpoint; cumulative rerun đã remediate
+CR-F09/CR-F10 và trả PASS_AFTER_REMEDIATION cục bộ; chờ durable checkpoint/handoff,
+W3 chưa mở**
 
 ## Mục đích
 
@@ -86,8 +86,9 @@ W2 content checkpoint: `b085bdb4852c3729e6e426732f51739d261b510d`.
 Cumulative review authority:
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Gate này review release snapshot từ roadmap baseline, source hiện tại, 23 handoff,
-provenance/privacy/schema parity và hosted CI. Kết quả `REMEDIATION_REQUIRED`; đây là
-repair checkpoint nền trước W3, không đổi mục đích hoặc thứ tự W3–W6.
+provenance/privacy/schema parity và hosted CI. Kết quả lượt đầu là
+`REMEDIATION_REQUIRED`; đây là repair checkpoint nền trước W3, không đổi mục đích
+hoặc thứ tự W3–W6.
 
 Gate đã có enforcement projection release-owned tại boot contract, runtime kernel,
 workflow routing, reviewer workflow và maintenance guard. Normative criteria vẫn
@@ -164,6 +165,26 @@ verdict scope là `PASS_AFTER_REMEDIATION` cục bộ. Hosted CI observation th�
 thuộc chủ sở hữu; CR-F07 chờ durable checkpoint/handoff, còn CR-F08 tiếp tục giữ W3
 bị chặn.
 
+Remediation scope 8 cho CR-F08 đã checkpoint tại content `c4b8790` và handoff
+`75753e3`. Failed child diagnostic được decode, redaction trước bounded tail, giới
+hạn 2.000 ký tự/20 failure và chỉ project field an toàn. Focused fixture PASS 7/7,
+Core 217/217 và aggregate 42/42.
+
+Cumulative rerun trên base `5f44fd4` phát hiện rồi remediate thêm hai material
+finding. CR-F09 buộc validator và list handoff dùng cùng exact schema/project/privacy
+trust boundary; Context Memory fixture PASS 39/39 và live repository có 35/35
+receipt hợp lệ, với 23 legacy evidence reference tiếp tục được disclosure. CR-F10
+gia cố redactor cho sensitive key có namespace prefix như `OPENAI_API_KEY`,
+`GITHUB_TOKEN` và `AWS_SECRET_ACCESS_KEY`; focused diagnostic fixture PASS 15/15.
+Integrated Core 217/217 và aggregate 42/42 trên working manifest
+`aos15-cumulative-security-remediation-working`.
+
+Cumulative verdict hiện là `PASS_AFTER_REMEDIATION` cục bộ với 0 blocker/material
+finding còn mở. W3 vẫn giữ `Planned`: CR-F09/CR-F10, verdict và evidence phải được
+durable checkpoint/handoff trước khi transition được claim. Working manifest không
+phải verified release; agent không poll hosted CI và integration timeout giữ tối
+thiểu 120 giây.
+
 ## Exit gate
 
 - Versioned critical-set contract định nghĩa hữu hạn record bắt buộc theo project và
@@ -233,12 +254,11 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-CR-F01–CR-F07 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F08 đã PASS focused 7/7, Core 217/217, aggregate 42/42 và Final Review cục bộ;
-hành động kế tiếp là durable checkpoint/handoff rồi rerun Cumulative Phase Review
-Gate theo
-[`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
-Chỉ khi toàn bộ repair gate và cumulative rerun trả `PASS_AFTER_REMEDIATION` mới mở W3
+CR-F01–CR-F08 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
+Cumulative rerun theo
+[`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md)
+đã remediate CR-F09/CR-F10 và trả `PASS_AFTER_REMEDIATION` cục bộ. Hành động kế
+tiếp là durable checkpoint/handoff của working result này; chỉ sau đó mới được mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task
 continuation/rebase, retention và export/restore vẫn thuộc W4/W5.
 

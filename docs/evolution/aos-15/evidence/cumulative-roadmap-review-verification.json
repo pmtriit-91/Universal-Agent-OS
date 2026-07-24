@@ -3,8 +3,12 @@
   "audit_id": "roadmap-cumulative-review-aos15-w2",
   "project_id": "universal-agent-os",
   "reviewed_at": "2026-07-23",
+  "rerun_reviewed_at": "2026-07-24",
   "base_commit": "f944abe76465444dfec63b9ebb9dd3073609ca27",
-  "result": "remediation-required",
+  "rerun_base_commit": "5f44fd4545970043d485b24764081d87df50338b",
+  "initial_result": "remediation-required",
+  "result": "pass-after-remediation",
+  "checkpoint_status": "pending",
   "historical_release_provenance": {
     "verified_manifest_versions": 16,
     "source_commits_exist": 16,
@@ -157,8 +161,9 @@
     ]
   },
   "remediation_progress": {
-    "overall_result": "remediation-required",
+    "overall_result": "pass-after-remediation",
     "w3_open": false,
+    "w3_eligible_after_checkpoint": true,
     "cr_f01": {
       "status": "checkpointed",
       "content_commit": "1e4939fd6b5677cdc1a74e25a89e20b3a0e6454d",
@@ -257,10 +262,11 @@
       }
     },
     "cr_f04": {
-      "status": "hosted-verified-pending-checkpoint",
+      "status": "checkpointed",
       "implementation_base_commit": "ae5ebd141a8fa0f64c2903bafa67ed50a8476187",
       "task_id": "aos15-repair-cr-f04-cross-platform-integrity",
       "verification_head": "f8294b9bbe223eb9787005ea4f263954aa9de6af",
+      "handoff_commit": "4cda7d0632bd980cce5a481f7268add48bbeab93",
       "genesis_hash_semantics": "Git-canonical HEAD bytes for tracked clean paths; actual bytes for uncommitted transaction state",
       "context_memory_runtime_changed": false,
       "context_memory_fixture_semantics": "legacy receipt hashes exact reachable Git blob while working tree is CRLF",
@@ -309,10 +315,12 @@
       }
     },
     "cr_f05": {
-      "status": "hosted-verified-pending-checkpoint",
+      "status": "checkpointed",
       "implementation_base_commit": "4cda7d0632bd980cce5a481f7268add48bbeab93",
       "task_id": "aos15-repair-cr-f05-context-manifest-fail-closed",
       "verification_head": "fb10e874af4e491c398926a770bdb7ab1e70914b",
+      "evidence_commit": "d7acdaa",
+      "handoff_commit": "28b38b3",
       "runtime_contract": "malformed Context Memory manifests return DEGRADED with structured reason codes and no traceback",
       "corruption_matrix": [
         "top-level scalar",
@@ -352,12 +360,73 @@
         "remaining_external_gate": null
       }
     },
-    "unresolved_findings": [
-      "CR-F06",
-      "CR-F07",
-      "CR-F08"
-    ],
+    "cr_f06": {
+      "status": "checkpointed",
+      "content_commit": "c52875a",
+      "handoff_commit": "e53aba7",
+      "runtime_contract": "active-task ledger schema, privacy and writer parity",
+      "focused_fixture": "35/35 pass",
+      "core": "215/215 pass",
+      "aggregate": "41/41 pass",
+      "final_review": "pass-after-remediation"
+    },
+    "cr_f07": {
+      "status": "checkpointed",
+      "content_commit": "4b1e05e",
+      "handoff_commit": "bf9d4dd",
+      "runtime_contract": "portable committed-range whitespace verification",
+      "focused_fixture": "5/5 pass",
+      "core": "217/217 pass",
+      "aggregate": "42/42 pass",
+      "final_review": "pass-after-remediation"
+    },
+    "cr_f08": {
+      "status": "checkpointed",
+      "content_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae",
+      "handoff_commit": "75753e325b075cd102cf15926d593fc6c06e7142",
+      "runtime_contract": "bounded privacy-safe child diagnostics",
+      "focused_fixture": "7/7 pass",
+      "core": "217/217 pass",
+      "aggregate": "42/42 pass",
+      "final_review": "pass-after-remediation"
+    },
+    "cr_f09": {
+      "status": "local-verified-pending-checkpoint",
+      "runtime_contract": "handoff schema, project, privacy and list parity",
+      "focused_fixture": "39/39 pass",
+      "live_receipts": "35/35 valid",
+      "remaining_legacy_warnings": 23,
+      "final_review": "pass-after-remediation"
+    },
+    "cr_f10": {
+      "status": "local-verified-pending-checkpoint",
+      "runtime_contract": "namespace-aware diagnostic secret redaction",
+      "focused_fixture": "15/15 pass",
+      "final_review": "pass-after-remediation"
+    },
+    "unresolved_findings": [],
     "verified_release_claimed": false
+  },
+  "integrated_rerun": {
+    "base_commit": "5f44fd4545970043d485b24764081d87df50338b",
+    "working_manifest_release_id": "aos15-cumulative-security-remediation-working",
+    "manifest_provenance": "working-baseline",
+    "lifecycle": "BOUND",
+    "context_memory_doctor": "FRESH",
+    "core": "217/217 pass",
+    "aggregate": "42/42 pass",
+    "context_memory_focused": "39/39 pass",
+    "diagnostic_redaction_focused": "15/15 pass",
+    "historical_verified_releases": "16/16 provenance and source tree valid",
+    "git_durable_handoff_references": "80/80 exact Git blob valid",
+    "legacy_unrecoverable_references_disclosed": 23,
+    "architecture_challenge": "accepted-with-gates",
+    "remaining_blockers": 0,
+    "remaining_material_findings": 0,
+    "hosted_ci_polled_by_agent": false,
+    "integration_timeout_minimum_seconds": 120,
+    "verdict": "pass-after-remediation",
+    "w3_activation": "blocked-until-durable-checkpoint-and-handoff"
   },
   "adversarial_probes": [
     {
@@ -402,8 +471,18 @@
     },
     {
       "id": "aggregate-failure-observability",
-      "result": "confirmed-by-source-and-hosted-log",
-      "observed": "the aggregate runner captures child stdout/stderr but omits them from failed command results"
+      "result": "remediated-and-checkpointed",
+      "observed": "failed child output is now decoded, redacted, bounded and projected through an allowlist"
+    },
+    {
+      "id": "handoff-validator-list-parity",
+      "result": "reproduced-and-remediated-locally",
+      "observed": "self-rehashed foreign-project, malformed and privacy-unsafe receipts are now rejected before they can reach the list surface"
+    },
+    {
+      "id": "diagnostic-namespace-secret-redaction",
+      "result": "reproduced-and-remediated-locally",
+      "observed": "OpenAI, GitHub and AWS namespace-prefixed secret keys are redacted without broad false-positive matches"
     }
   ],
   "governance_enforcement_followup": {

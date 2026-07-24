@@ -15,11 +15,6 @@
       "authority": "project-decision",
       "source_refs": [
         {
-          "path": "docs/roadmap.md",
-          "sha256": "17ef30d97c6a300def65c96a55ece14a7a0742e31a27bd489d16db39c5900210",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
-        },
-        {
           "path": "docs/release-policy.md",
           "sha256": "3b57eb55f933d5dbe3d25628fb84afa7a8cc2ef127bf2eb96dade7e6ad9bef41",
           "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
@@ -53,11 +48,6 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
-        },
-        {
-          "path": "docs/roadmap.md",
-          "sha256": "17ef30d97c6a300def65c96a55ece14a7a0742e31a27bd489d16db39c5900210",
           "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
         }
       ],

@@ -13,12 +13,11 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 33/33 đều PASS tại manifest commit. Actual Genesis của canonical workspace vẫn cố ý
 ở trạng thái `missing`; không có product truth nào được tự xác nhận từ quyền tiếp tục
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
-và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
-review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
-CR-F01–CR-F07 đã checkpoint/handoff. CR-F08 đã đạt
-`PASS_AFTER_REMEDIATION` cục bộ và chờ durable checkpoint/handoff. Sau checkpoint
-này, Cumulative Phase Review Gate phải được rerun trên toàn bộ source hợp nhất trước
-khi W3 có thể mở.
+và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. CR-F01–
+CR-F08 đã checkpoint/handoff. Cumulative rerun trên source hợp nhất phát hiện và
+remediate thêm CR-F09/CR-F10; verdict hiện là `PASS_AFTER_REMEDIATION` cục bộ với
+Core 217/217 và aggregate 42/42. W3 vẫn chưa mở cho đến khi working result này được
+durable checkpoint/handoff.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -108,8 +107,8 @@ khóa at-rest trên Windows; focused privacy PASS 10/10 và capability lifecycle
 `f8294b9` PASS Core 215/215 và aggregate 41/41. Hosted
 [`run #41`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782)
 PASS Ubuntu, macOS và Windows; Windows job hoàn tất trong 3m27s. Verdict CR-F04 là
-`PASS_AFTER_REMEDIATION`. W3 tiếp tục bị giữ bởi CR-F06–CR-F08 và cumulative verdict
-tổng vẫn là `REMEDIATION_REQUIRED`.
+`PASS_AFTER_REMEDIATION`. Tại checkpoint CR-F04, W3 tiếp tục bị giữ bởi
+CR-F06–CR-F08 và cumulative verdict tổng khi đó vẫn là `REMEDIATION_REQUIRED`.
 
 CR-F05 đã sửa trust boundary của Context Memory manifest validator. Doctor không còn
 gọi `.get()`, tạo set hoặc đọc budget trên nested value chưa chứng minh type;
@@ -134,8 +133,8 @@ fail closed bằng reason code có cấu trúc. Corruption/writer matrix focused
 scan và writer-side type/size gate; không còn blocker/material finding trong scope.
 Hosted CI observation cho checkpoint thông thường được giao cho chủ sở hữu, không
 làm agent dừng lộ trình. CR-F06 đạt `PASS_AFTER_REMEDIATION` cục bộ và chờ durable
-checkpoint/handoff; W3 vẫn bị CR-F07–CR-F08 cùng cumulative
-`REMEDIATION_REQUIRED` chặn.
+checkpoint/handoff; tại thời điểm scope verification, W3 vẫn bị CR-F07–CR-F08 cùng
+cumulative `REMEDIATION_REQUIRED` chặn.
 
 CR-F06 sau đó đã checkpoint bằng content commit `c52875a` và durable handoff commit
 `e53aba7`. CR-F07 đã thay CI working-tree no-op bằng committed-range checker dùng
@@ -154,10 +153,26 @@ che JSON sensitive key và bearer token, unknown-JSON fallback, failed-child lim
 không project field sai type. Focused fixture PASS 7/7; Core PASS 217/217 và
 aggregate PASS 42/42 trên working baseline
 `aos15-cr-f08-bounded-child-diagnostics-working`. Final Review đã remediate sáu
-material gap; CR-F08 hiện chờ durable checkpoint/handoff. Agent không theo dõi hosted
-CI thông thường; integration timeout giữ tối thiểu 120 giây và việc quan sát thuộc
-chủ sở hữu. W3 vẫn bị cumulative verdict `REMEDIATION_REQUIRED` chặn cho tới lượt
-rerun hợp nhất.
+material gap; content checkpoint là `c4b8790`, durable handoff là `75753e3`. Agent
+không theo dõi hosted CI thông thường; integration timeout giữ tối thiểu 120 giây và
+việc quan sát thuộc chủ sở hữu.
+
+Cumulative rerun trên base `5f44fd4` không chỉ tin aggregate PASS mà audit lại
+schema/runtime, privacy, provenance và adversarial surface. CR-F09 phát hiện
+self-rehashed receipt vẫn có thể được list dù sai project/shape hoặc chứa transcript
+marker. Runtime giờ validate exact field set, project binding, ID/filename,
+reachable commit, evidence v1/v2 và forbidden payload trước khi list; focused Context
+Memory PASS 39/39. Live repository có 35/35 receipt hợp lệ, 249 evidence reference,
+226 recoverable và đúng 23 legacy unrecoverable warning.
+
+CR-F10 phát hiện redactor của F08 bỏ lọt sensitive key có namespace prefix. Regex
+hiện che `OPENAI_API_KEY`, `GITHUB_TOKEN`, `AWS_SECRET_ACCESS_KEY`,
+`client_secret`, bearer/basic token trước bounded tail, đồng thời giữ false-positive
+guard; focused fixture PASS 15/15. Working manifest
+`aos15-cumulative-security-remediation-working` có provenance `working-baseline`,
+lifecycle `BOUND`, Core 217/217 và aggregate 42/42. Cumulative verdict là
+`PASS_AFTER_REMEDIATION` với 0 blocker/material finding còn mở trong scope, nhưng
+đang chờ durable checkpoint/handoff nên W3 vẫn `Planned` và chưa được claim mở.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

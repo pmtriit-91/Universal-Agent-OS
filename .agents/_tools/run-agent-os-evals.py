@@ -20,9 +20,16 @@ DIAGNOSTIC_TEXT_LIMIT = 2000
 DIAGNOSTIC_FAILURE_LIMIT = 20
 SENSITIVE_ASSIGNMENT = re.compile(
     r"(?i)(?<![A-Za-z0-9_])"
-    r"([\"']?(?:api[_-]?key|authorization|password|secret|token)[\"']?"
+    r"([\"']?(?:(?:[A-Za-z][A-Za-z0-9]*[_-])*(?:"
+    r"secret[_-]?access[_-]?key|access[_-]?key|api[_-]?key|"
+    r"client[_-]?secret|refresh[_-]?token|authorization|password|secret|token"
+    r"))[\"']?"
     r"\s*[:=]\s*)"
-    r"(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|[^\r\n]+)"
+    r"(?:"
+    r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'"
+    r"|(?:bearer|basic)\s+[A-Za-z0-9._~+/=-]+"
+    r"|[^\s,;}\]\)]+"
+    r")"
 )
 BEARER_TOKEN = re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]+")
 

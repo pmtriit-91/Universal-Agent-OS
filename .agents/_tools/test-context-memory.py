@@ -583,6 +583,64 @@ def case_stale_task_blocks_handoff(base: Path) -> bool:
     return not result.get("ok") and "TASK_BASE_COMMIT_STALE" in result.get("reason_codes", [])
 
 
+def handoff_fixture_receipt(
+    service: ContextMemoryService,
+    identifier: str,
+    *,
+    schema_version: int = 2,
+) -> dict[str, Any]:
+    evidence: dict[str, Any] = {
+        "path": "README.md",
+        "sha256": sha256_bytes(service.git_blob_bytes(service.head() or "", "README.md") or b""),
+    }
+    if schema_version == 2:
+        evidence["git_commit"] = service.head()
+    receipt = {
+        "schema_version": schema_version,
+        "id": identifier,
+        "project_id": "fixture-project",
+        "task_id": "receipt-validation-task",
+        "from_owner": "agent-a",
+        "to_owner": "agent-b",
+        "base_commit": service.head(),
+        "created_at": "2026-07-19T09:00:00Z",
+        "verified_outcomes": ["Receipt validation outcome."],
+        "unresolved_risks": [],
+        "next_action": "Continue only from a validated receipt.",
+        "evidence": [evidence],
+    }
+    receipt["content_sha256"] = receipt_hash(receipt)
+    return receipt
+
+
+def persist_handoff_fixture(
+    service: ContextMemoryService,
+    receipt: dict[str, Any],
+    *,
+    filename_id: str | None = None,
+) -> None:
+    receipt["content_sha256"] = receipt_hash(receipt)
+    identifier = filename_id or str(receipt["id"])
+    write_json(service.path("project/context/handoffs") / f"{identifier}.json", receipt)
+
+
+def handoff_fails_closed(
+    service: ContextMemoryService,
+    expected_code: str,
+    forbidden_output: str = "",
+) -> bool:
+    health = service.doctor()
+    listing = service.list_handoffs()
+    exposed = json.dumps({"health": health, "listing": listing}, ensure_ascii=False)
+    return bool(
+        health.get("state") == "DEGRADED"
+        and expected_code in health.get("reason_codes", [])
+        and not listing.get("ok")
+        and listing.get("handoffs") == []
+        and (not forbidden_output or forbidden_output not in exposed)
+    )
+
+
 def case_handoff_receipt(base: Path) -> bool:
     service = fixture(base)
     initialize(service)
@@ -618,6 +676,142 @@ def case_handoff_receipt(base: Path) -> bool:
     )
 
 
+def case_foreign_project_handoff_fails_closed(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    receipt = handoff_fixture_receipt(service, "handoff-" + "4" * 24)
+    foreign_project = "foreign-private-project"
+    receipt["project_id"] = foreign_project
+    persist_handoff_fixture(service, receipt)
+    return handoff_fails_closed(service, "HANDOFF_PROJECT_CONTAMINATION", foreign_project)
+
+
+def case_malformed_handoff_fields_fail_closed(base: Path) -> bool:
+    mutations: list[tuple[str, Callable[[dict[str, Any]], None], str, bool]] = [
+        (
+            "extra-field",
+            lambda receipt: receipt.update({"private_note": "do-not-expose-private-note"}),
+            "HANDOFF_RECEIPT_FIELDS_INVALID",
+            True,
+        ),
+        (
+            "schema-type",
+            lambda receipt: receipt.update({"schema_version": True}),
+            "HANDOFF_SCHEMA_VERSION_UNSUPPORTED",
+            True,
+        ),
+        (
+            "id-shape",
+            lambda receipt: receipt.update({"id": "handoff-invalid"}),
+            "HANDOFF_ID_INVALID",
+            True,
+        ),
+        (
+            "task-id",
+            lambda receipt: receipt.update({"task_id": "INVALID TASK"}),
+            "HANDOFF_TASK_ID_INVALID",
+            True,
+        ),
+        (
+            "owner-bound",
+            lambda receipt: receipt.update({"from_owner": "a" * 129}),
+            "HANDOFF_OWNER_INVALID",
+            True,
+        ),
+        (
+            "to-owner-type",
+            lambda receipt: receipt.update({"to_owner": []}),
+            "HANDOFF_OWNER_INVALID",
+            True,
+        ),
+        (
+            "to-owner-bound",
+            lambda receipt: receipt.update({"to_owner": "a" * 129}),
+            "HANDOFF_OWNER_INVALID",
+            True,
+        ),
+        (
+            "timestamp",
+            lambda receipt: receipt.update({"created_at": "2026-07-19"}),
+            "HANDOFF_TIMESTAMP_INVALID",
+            True,
+        ),
+        (
+            "base-commit-format",
+            lambda receipt: receipt.update({"base_commit": "f" * 39}),
+            "HANDOFF_BASE_COMMIT_INVALID",
+            True,
+        ),
+        (
+            "base-commit-unreachable",
+            lambda receipt: receipt.update({"base_commit": "f" * 40}),
+            "HANDOFF_BASE_COMMIT_NOT_REACHABLE",
+            True,
+        ),
+        (
+            "outcomes-type",
+            lambda receipt: receipt.update({"verified_outcomes": "not-a-list"}),
+            "HANDOFF_OUTCOMES_INVALID",
+            True,
+        ),
+        (
+            "outcomes-bound",
+            lambda receipt: receipt.update({"verified_outcomes": []}),
+            "HANDOFF_OUTCOMES_INVALID",
+            True,
+        ),
+        (
+            "next-action-bound",
+            lambda receipt: receipt.update({"next_action": "no"}),
+            "HANDOFF_NEXT_ACTION_INVALID",
+            True,
+        ),
+        (
+            "unsafe-path",
+            lambda receipt: receipt["evidence"][0].update({"path": "../private.txt"}),
+            "HANDOFF_EVIDENCE_INVALID",
+            True,
+        ),
+        (
+            "content-hash-tamper",
+            lambda receipt: receipt.update({"content_sha256": "0" * 64}),
+            "HANDOFF_RECEIPT_INVALID_OR_TAMPERED",
+            False,
+        ),
+    ]
+    for index, (name, mutate, expected_code, rehash) in enumerate(mutations):
+        service = fixture(base / name)
+        initialize(service)
+        filename_id = f"handoff-{index + 5:024x}"
+        receipt = handoff_fixture_receipt(service, filename_id)
+        mutate(receipt)
+        if rehash:
+            persist_handoff_fixture(service, receipt, filename_id=filename_id)
+        else:
+            write_json(service.path("project/context/handoffs") / f"{filename_id}.json", receipt)
+        if not handoff_fails_closed(service, expected_code, "do-not-expose-private-note"):
+            return False
+    return True
+
+
+def case_handoff_transcript_marker_fails_closed(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    receipt = handoff_fixture_receipt(service, "handoff-" + "c" * 24)
+    private_transcript = "<|user|> do-not-expose-raw-handoff"
+    receipt["next_action"] = private_transcript
+    persist_handoff_fixture(service, receipt)
+    return handoff_fails_closed(service, "HANDOFF_FORBIDDEN_PAYLOAD", private_transcript)
+
+
+def case_handoff_filename_id_mismatch_fails_closed(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    receipt = handoff_fixture_receipt(service, "handoff-" + "d" * 24)
+    persist_handoff_fixture(service, receipt, filename_id="handoff-" + "e" * 24)
+    return handoff_fails_closed(service, "HANDOFF_FILENAME_ID_MISMATCH")
+
+
 def case_legacy_handoff_limitation_disclosed(base: Path) -> bool:
     service = fixture(base)
     initialize(service)
@@ -638,6 +832,7 @@ def case_legacy_handoff_limitation_disclosed(base: Path) -> bool:
     receipt["content_sha256"] = receipt_hash(receipt)
     write_json(service.path("project/context/handoffs") / f"{receipt['id']}.json", receipt)
     health = service.doctor()
+    listing = service.list_handoffs()
     warning = next(
         (item for item in health.get("warnings", []) if item.get("code") == "HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE"),
         None,
@@ -646,6 +841,8 @@ def case_legacy_handoff_limitation_disclosed(base: Path) -> bool:
         health.get("state") == "FRESH"
         and warning
         and warning.get("cause") == "CONTEXT_EVIDENCE_NOT_REACHABLE"
+        and listing.get("ok")
+        and [item.get("id") for item in listing.get("handoffs", [])] == [receipt["id"]]
         and health.get("handoff_durability", {}).get("unrecoverable_references") == 1
     )
 
@@ -680,11 +877,14 @@ def case_legacy_handoff_reachable_history_recovers(base: Path) -> bool:
     receipt["content_sha256"] = receipt_hash(receipt)
     write_json(service.path("project/context/handoffs") / f"{receipt['id']}.json", receipt)
     health = service.doctor()
+    listing = service.list_handoffs()
     durability = health.get("handoff_durability", {})
     return bool(
         health.get("state") == "FRESH"
         and b"\r\n" in (service.project_root / "README.md").read_bytes()
         and not health.get("warnings")
+        and listing.get("ok")
+        and [item.get("id") for item in listing.get("handoffs", [])] == [receipt["id"]]
         and durability.get("legacy_recoverable_references") == 1
         and durability.get("unrecoverable_references") == 0
     )
@@ -714,10 +914,13 @@ def case_v2_handoff_missing_commit_degrades(base: Path) -> bool:
     receipt["content_sha256"] = receipt_hash(receipt)
     write_json(service.path("project/context/handoffs") / f"{receipt['id']}.json", receipt)
     health = service.doctor()
+    listing = service.list_handoffs()
     durability = health.get("handoff_durability", {})
     return bool(
         health.get("state") == "DEGRADED"
         and "HANDOFF_EVIDENCE_NOT_GIT_DURABLE" in health.get("reason_codes", [])
+        and not listing.get("ok")
+        and listing.get("handoffs") == []
         and durability.get("git_durable_receipts") == 0
         and durability.get("unrecoverable_references") == 1
     )
@@ -804,6 +1007,10 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("concurrent-task-plan-invalidated", case_concurrent_task_plan_invalidated),
     ("stale-task-base-blocks-handoff", case_stale_task_blocks_handoff),
     ("handoff-is-hash-verifiable", case_handoff_receipt),
+    ("foreign-project-handoff-fails-closed", case_foreign_project_handoff_fails_closed),
+    ("malformed-handoff-fields-fail-closed", case_malformed_handoff_fields_fail_closed),
+    ("handoff-transcript-marker-fails-closed", case_handoff_transcript_marker_fails_closed),
+    ("handoff-filename-id-mismatch-fails-closed", case_handoff_filename_id_mismatch_fails_closed),
     ("legacy-handoff-limitation-disclosed", case_legacy_handoff_limitation_disclosed),
     ("legacy-handoff-reachable-history-recovers", case_legacy_handoff_reachable_history_recovers),
     ("v2-handoff-missing-commit-degrades", case_v2_handoff_missing_commit_degrades),

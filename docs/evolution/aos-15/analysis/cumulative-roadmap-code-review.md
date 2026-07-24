@@ -1,10 +1,13 @@
 # Tổng review code và integrity từ đầu roadmap đến AOS15-W2
 
-Trạng thái: **REMEDIATION_REQUIRED**
+Trạng thái: **PASS_AFTER_REMEDIATION CỤC BỘ — CHỜ DURABLE CHECKPOINT/HANDOFF**
 
 Audit ID: `roadmap-cumulative-review-aos15-w2`
 
 Base được review: `f944abe76465444dfec63b9ebb9dd3073609ca27`
+
+Rerun hợp nhất: working tree trên base
+`5f44fd4545970043d485b24764081d87df50338b`
 
 ## Kết luận dành cho chủ sở hữu
 
@@ -13,9 +16,8 @@ Mười bốn snapshot đại diện từ AOS-5 đến AOS-14 đều replay đư
 của snapshot; 16 manifest `verified-release` lịch sử đều trỏ tới source commit có
 thật, nằm ngay trước manifest commit và khớp `created_from_repository_head`.
 
-Tuy nhiên, trạng thái hiện tại **chưa đủ điều kiện mở AOS15-W3**. Audit tìm thấy bốn
-blocker nền và bốn material finding mà focused test hiện tại chưa chặn. Ba nhóm quan
-trọng nhất là:
+Lượt audit đầu tìm thấy bốn blocker nền và bốn material finding mà focused test khi
+đó chưa chặn. Ba nhóm quan trọng nhất là:
 
 1. một số handoff tự xác minh được receipt nhưng không còn khôi phục được exact
    evidence mà receipt đã hash;
@@ -24,8 +26,19 @@ trọng nhất là:
 3. Genesis fresh-clone fail trên Windows vì hash đang phụ thuộc line ending của
    checkout.
 
-Kết quả này không phủ định W1/W2 design. Nó bổ sung một repair gate trước W3 để W3
-không xây continuity doctor trên nền durability/provenance còn hở.
+CR-F01–CR-F08 đã được remediate, Final Review và durable checkpoint/handoff. Rerun
+hợp nhất sau remediation tiếp tục phát hiện hai material finding mới: validator/list
+handoff chưa cùng trust boundary (`CR-F09`) và diagnostic redactor chưa che secret
+có namespace prefix (`CR-F10`). Cả hai đã được sửa cùng negative fixture; Core
+217/217 và aggregate 42/42 PASS trên working manifest
+`aos15-cumulative-security-remediation-working`.
+
+Kết quả cuối không phủ định W1/W2 design. Cumulative gate hiện trả
+`PASS_AFTER_REMEDIATION` cục bộ, không còn blocker/material finding trong phạm vi đã
+review. Tuy nhiên, `AOS15-W3` vẫn chưa được mở trong working tree này: verdict cùng
+CR-F09/CR-F10 phải được durable checkpoint/handoff trước, rồi phiên tiếp theo mới
+được claim transition. AOS-14 vẫn là verified release gần nhất; working manifest
+không tạo verified-release claim mới.
 
 Phản biện tiếp theo của chủ sở hữu được chấp nhận: policy chỉ nằm trong `docs` chưa đủ
 để điều phối agent. Gate hiện đã có enforcement projection release-owned trong boot,
@@ -87,6 +100,8 @@ checkpoint tự nhất quán; nó không thay hosted multi-OS evidence.
 | CR-F06 | Material | Validator task ledger không đạt parity với schema và privacy policy: thiếu status enum, type/time/evidence validation và forbidden-payload scan. | Status lạ + transcript marker không sinh reason code tương ứng |
 | CR-F07 | Material | CI `git diff --check` là no-op với committed diff trên clean checkout. | Fixture committed trailing whitespace: lệnh CI exit 0; `git diff-tree --check --root -r HEAD` exit 2 |
 | CR-F08 | Material | Aggregate eval nuốt stdout/stderr của command con khi report failure, làm hosted log không chỉ ra subcase. | `run_json` capture output nhưng `evaluate` không đưa output lỗi vào result |
+| CR-F09 | Material | Handoff receipt tự rehash có thể được validator/list chấp nhận dù sai project, sai schema/shape hoặc chứa payload bị cấm. | Probe foreign-project, malformed v2 và transcript marker vẫn được list trước remediation |
+| CR-F10 | Material | Bounded diagnostic redactor bỏ lọt sensitive key có namespace prefix. | Probe `OPENAI_API_KEY`, `GITHUB_TOKEN`, `AWS_SECRET_ACCESS_KEY` và `client_secret` |
 
 Không sửa receipt bất biến để che CR-F01. Exact byte đã mất phải được ghi nhận là
 historical limitation; chỉ reference còn reachable mới được claim recoverable.
@@ -174,8 +189,8 @@ che mất exact byte đã thất lạc. Focused Context Memory fixture PASS 32/3
 Scope này đã qua Final Review, working-baseline, content checkpoint và durable
 handoff. Local verification tại checkpoint PASS Core 212/212 và aggregate 38/38 với
 manifest `aos15-cr-f01-git-durable-evidence-working`; chưa có verified release mới.
-CR-F02–CR-F08 không vì vậy tự đóng; verdict cumulative tổng thể vẫn là
-`REMEDIATION_REQUIRED` và W3 vẫn bị chặn.
+Tại thời điểm scope 1, CR-F02–CR-F08 chưa tự đóng; verdict cumulative tổng thể khi đó
+vẫn là `REMEDIATION_REQUIRED` và W3 vẫn bị chặn.
 
 Final Review riêng cho scope 1 đã rà soát trust boundary, schema/runtime parity,
 transaction refresh, immutable receipt, checkout cleanliness và negative path. Lượt
@@ -313,8 +328,8 @@ Hosted
 [`run #41`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30016001782)
 tại commit `f8294b9` PASS cả Ubuntu, macOS và Windows; Windows job hoàn tất trong
 3m27s và toàn workflow trong 3m39s. External gate của CR-F04 đã đóng và verdict scope
-là `PASS_AFTER_REMEDIATION`. Cumulative verdict tổng vẫn `REMEDIATION_REQUIRED`; W3
-tiếp tục bị chặn bởi CR-F06–CR-F08. Evidence:
+là `PASS_AFTER_REMEDIATION`. Tại checkpoint CR-F04, cumulative verdict tổng vẫn
+`REMEDIATION_REQUIRED`; W3 tiếp tục bị chặn bởi CR-F06–CR-F08. Evidence:
 [`cr-f04-cross-platform-verification.json`](../evidence/cr-f04-cross-platform-verification.json).
 
 ### Scope 5 — CR-F05: Context Memory manifest fail-closed
@@ -437,8 +452,9 @@ cumulative verdict tổng vẫn mở. Evidence:
 
 ### Scope 8 — CR-F08: bounded child diagnostics
 
-Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
-base `bf9d4dd`. Task authority:
+Trạng thái: **CHECKPOINTED** bằng content commit
+`c4b87907e470ea62bfbba9bd827a6f343d4d0fae` và durable handoff commit
+`75753e325b075cd102cf15926d593fc6c06e7142`. Task authority:
 `aos15-repair-cr-f08-bounded-child-diagnostics`.
 
 Hai commit trước `3350e54` và `0ae4314` đã đưa diagnostic của command con vào
@@ -467,10 +483,75 @@ aggregate 42/42. Không còn blocker/material finding trong scope; verdict CR-F0
 
 Hosted CI observation thuộc chủ sở hữu theo operating decision ngày 2026-07-24;
 integration timeout vẫn được giữ tối thiểu 120 giây và agent không poll workflow.
-Sau checkpoint/handoff CR-F08, toàn bộ CR-F01–CR-F08 đều đã remediate nhưng W3 vẫn
-chưa tự mở: Cumulative Phase Review Gate phải được rerun trên source hợp nhất trước
-khi chuyển phase. Evidence:
+Toàn bộ CR-F01–CR-F08 đã checkpoint/handoff nhưng W3 không tự mở: Cumulative Phase
+Review Gate phải được rerun trên source hợp nhất trước khi chuyển phase. Evidence:
 [`cr-f08-bounded-child-diagnostics-verification.json`](../evidence/cr-f08-bounded-child-diagnostics-verification.json).
+
+### Scope 9 — CR-F09: handoff schema/runtime/list parity
+
+Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
+base `5f44fd4`. Task authority:
+`aos15-cumulative-review-after-remediation`.
+
+Rerun đối kháng xác nhận self-hash chỉ chứng minh receipt không bị đổi sau khi tạo;
+nó không chứng minh receipt thuộc đúng project, đúng schema hoặc an toàn để trả qua
+list surface. Validator cũ có thể chấp nhận rồi hiển thị receipt foreign-project,
+v2 sai shape hoặc chứa raw transcript marker nếu attacker tính lại `receipt_sha256`.
+
+Runtime hiện fail closed trước khi receipt được đưa vào tập listable: exact field set,
+schema version, ID/filename, project binding, task/owner/timestamp, reachable base
+commit, outcome/risk/next-action bounds, evidence v1/v2 và forbidden payload đều
+được kiểm. `list_handoffs()` chỉ project receipt đã qua cùng validator. Receipt v1
+lịch sử vẫn bất biến và được list cùng warning durability; 23 exact evidence
+reference đã mất không được biến thành recoverable claim.
+
+Focused Context Memory fixture PASS 39/39. Live repository có 35/35 receipt hợp lệ,
+10 receipt v2 Git-durable, 249 evidence reference, 226 recoverable và đúng 23 legacy
+unrecoverable warning. Không còn blocker/material finding trong scope. Evidence:
+[`cr-f09-handoff-runtime-parity-verification.json`](../evidence/cr-f09-handoff-runtime-parity-verification.json).
+
+### Scope 10 — CR-F10: diagnostic secret redaction
+
+Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
+base `5f44fd4`. Task authority:
+`aos15-cumulative-review-after-remediation`.
+
+Review lại F08 bằng secret corpus thực tế phát hiện regex left-boundary không match
+key có namespace prefix. Vì vậy diagnostic tuy đã bounded vẫn có thể phát lại
+`OPENAI_API_KEY`, `GITHUB_TOKEN` hoặc `AWS_SECRET_ACCESS_KEY`.
+
+Redactor hiện nhận sensitive suffix sau namespace, giới hạn value match theo
+non-greedy boundary, che authorization bearer/basic và vẫn chạy trước bounded tail.
+Negative fixture khóa cả secret case lẫn false-positive như `tokenizer`,
+`authorization_code`, `client_secretary` và `refresh_tokenizer`. Focused diagnostic
+fixture PASS 15/15, Python compile PASS; integrated aggregate vẫn PASS 42/42. Không
+còn blocker/material finding trong scope. Evidence:
+[`cr-f10-diagnostic-secret-redaction-verification.json`](../evidence/cr-f10-diagnostic-secret-redaction-verification.json).
+
+## Rerun hợp nhất sau remediation
+
+Rerun sử dụng chính source hợp nhất trên base `5f44fd4`, không suy kết quả từ
+self-report của từng scope:
+
+- Core 217/217 và aggregate behavioral eval 42/42 PASS;
+- Context Memory adversarial 39/39 và diagnostic redaction 15/15 PASS;
+- 16/16 historical verified release giữ provenance/source-tree hợp lệ;
+- 80/80 evidence reference của 10 receipt v2 khớp exact Git blob; 23 reference v1
+  không còn exact byte tiếp tục được disclosure;
+- lifecycle `BOUND`; working manifest
+  `aos15-cumulative-security-remediation-working` có provenance
+  `working-baseline`;
+- Architecture Challenge trả `ACCEPTED_WITH_GATES`: W3 chỉ read-only, tách topology
+  khỏi authority readiness, source hash lấy từ reachable Git blob và không kéo
+  operation W4/W5 vào sớm.
+
+Agent không poll hosted CI theo operating decision; integration timeout vẫn tối
+thiểu 120 giây. Bằng chứng multi-OS đã có của các checkpoint trước được giữ nguyên,
+nhưng working tree này không claim hosted verification hoặc verified release mới.
+
+Verdict rerun: **PASS_AFTER_REMEDIATION** với 0 blocker và 0 material finding còn mở
+trong scope. Transition sang W3 vẫn bị khóa về mặt durable-work lifecycle cho đến khi
+working result này được checkpoint/handoff.
 
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 
@@ -507,10 +588,12 @@ là hard runtime state machine.
 ## Verdict kiến trúc
 
 - Mission và dependency sequence AOS-14 → AOS-15 → AOS-16 không bị đảo ngược.
-- W1/W2 giữ verdict design `Verified`; cumulative assurance của repository là
-  `REMEDIATION_REQUIRED`.
+- W1/W2 giữ verdict design `Verified`; cumulative assurance của repository trên
+  working tree hiện tại là `PASS_AFTER_REMEDIATION`.
 - Không claim current release mới, không sửa immutable historical receipt và không
-  mở W3 trong audit này.
+  mở W3 trong audit này trước durable checkpoint/handoff.
+- CR-F09/CR-F10 chứng minh aggregate PASS không thay thế adversarial review; hai gap
+  đã được khóa bằng negative fixture và integrated rerun sạch.
 - Cumulative Phase Review Gate phải tự chạy sau mỗi major phase và trước khi phase kế
   tiếp mở; đây là trách nhiệm vận hành của Agent OS, không phải việc chủ sở hữu phải
   nhớ nhắc thủ công.

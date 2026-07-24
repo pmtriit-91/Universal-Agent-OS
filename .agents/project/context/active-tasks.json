@@ -888,26 +888,38 @@
     },
     {
       "id": "aos15-cumulative-review-after-remediation",
-      "title": "Rerun the AOS-15 Cumulative Phase Review Gate after CR-F01 through CR-F08 remediation",
+      "title": "Complete the AOS-15 Cumulative Phase Review Gate and CR-F09/CR-F10 integrated remediation",
       "owner": "next-agent",
       "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory.py",
+        ".agents/core/contracts/handoff-receipt.schema.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/test-eval-runner-diagnostics.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
         "docs/evolution/aos-15/**",
         "docs/context/current-status.md",
         "docs/roadmap.md",
         ".agents/project/context/**",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "75753e325b075cd102cf15926d593fc6c06e7142",
+      "base_commit": "5f44fd4545970043d485b24764081d87df50338b",
       "status": "active",
       "claimed_at": "2026-07-24T02:45:40Z",
-      "updated_at": "2026-07-24T02:47:34Z",
+      "updated_at": "2026-07-24T03:45:25Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
         "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
         "docs/evolution/aos-15/phase-charter.md",
         ".agents/workflows/reviewer.md",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/core/contracts/handoff-receipt.schema.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        "docs/evolution/aos-15/evidence/cr-f09-handoff-runtime-parity-verification.json",
+        "docs/evolution/aos-15/evidence/cr-f10-diagnostic-secret-redaction-verification.json"
       ]
     }
   ]

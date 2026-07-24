@@ -12,7 +12,7 @@ canonical project evidence override stale or conflicting memory.
 
 ## Hot context
 
-- **Phase triển khai hiện tại**: AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1/W2 đã checkpoint; cumulative review từ roadmap baseline đến W2 vẫn REMEDIATION_REQUIRED và giữ W3 chưa mở. CR-F01–CR-F07 đã đạt PASS_AFTER_REMEDIATION và durable checkpoint/handoff. CR-F07 khóa committed whitespace theo push/PR range, PASS focused 5/5, Core 217/217 và aggregate 42/42 cục bộ tại content commit 4b1e05e; hosted CI observation thuộc chủ sở hữu. CR-F08 bounded child diagnostics là finding cuối còn mở trước khi rerun cumulative gate. Current manifest aos15-cr-f07-committed-whitespace-working là working-baseline, không phải verified release.
+- **Phase triển khai hiện tại**: AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1/W2 và CR-F01–CR-F08 đã checkpoint/handoff; CR-F08 nằm tại content c4b8790 và handoff 75753e3. Task aos15-cumulative-review-after-remediation đang active trên base 5f44fd4. Working tree đang ghi nhận cumulative PASS_AFTER_REMEDIATION sau CR-F09/CR-F10 nhưng kết quả chưa phải durable authority cho đến checkpoint/handoff; vì vậy W3 vẫn chưa mở. Current manifest là working-baseline, không phải verified release. Hosted CI observation thuộc chủ sở hữu.
 - **NotebookLM direct research operating model**: Use the release-owned NotebookLM skill as the universal consumer behavior projection. Prefer live MCP over CLI and query existing notebooks with the smallest relevant source scope; preserve conversation continuity and use Studio artifacts as exploration surfaces. If an exact Studio UI action is unavailable through MCP, use an authorized browser or a disclosed semantic query fallback instead of bulk-downloading the corpus. External mutations require matching user intent; deletion requires explicit confirmation. Persist only filtered findings and minimal provenance, verify technical claims locally, and never treat NotebookLM as boot, project, runtime, or completion authority.
 - **Universal Agent OS source identity**: This repository is the canonical, project-agnostic Universal Agent OS source workspace; consumer project facts never belong to its release payload.
 - **Release and ownership guardrails**: Core release manifests exclude Project Adapter, actual Project Memory, project-local skills, and runtime state. Verified releases use separate content and manifest commits.
@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-cumulative-review-after-remediation` — Rerun the AOS-15 Cumulative Phase Review Gate after CR-F01 through CR-F08 remediation (owner: `next-agent`, base: `75753e325b07`)
+- `aos15-cumulative-review-after-remediation` — Complete the AOS-15 Cumulative Phase Review Gate and CR-F09/CR-F10 integrated remediation (owner: `next-agent`, base: `5f44fd454597`)

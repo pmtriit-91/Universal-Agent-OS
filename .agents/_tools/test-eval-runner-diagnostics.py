@@ -17,6 +17,51 @@ if SPEC is None or SPEC.loader is None:
 runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
+SENSITIVE_FIXTURES = [
+    (
+        "openai-api-key",
+        "OPENAI_API_KEY=sk-openai-private status=openai-kept",
+        "sk-openai-private",
+        "status=openai-kept",
+    ),
+    (
+        "github-token",
+        '"GITHUB_TOKEN": "ghp_github-private", "status": "github-kept"',
+        "ghp_github-private",
+        '"status": "github-kept"',
+    ),
+    (
+        "aws-secret-access-key",
+        "AWS_SECRET_ACCESS_KEY='aws/private+key='; region=aws-kept",
+        "aws/private+key=",
+        "region=aws-kept",
+    ),
+    (
+        "client-secret",
+        "client_secret=client-private next=client-kept",
+        "client-private",
+        "next=client-kept",
+    ),
+    (
+        "refresh-token",
+        "refresh-token: refresh-private, next=refresh-kept",
+        "refresh-private",
+        "next=refresh-kept",
+    ),
+    (
+        "authorization-bearer",
+        "Authorization: Bearer auth-private; trace=auth-kept",
+        "auth-private",
+        "trace=auth-kept",
+    ),
+    (
+        "standalone-bearer",
+        "request failed with bearer direct-private retry=bearer-kept",
+        "direct-private",
+        "retry=bearer-kept",
+    ),
+]
+
 
 def main() -> None:
     structured = runner.failure_diagnostics(
@@ -67,7 +112,8 @@ def main() -> None:
     bounded = runner.failure_diagnostics(
         {
             "parsed": {},
-            "stdout": "token=" + ("s" * (runner.DIAGNOSTIC_TEXT_LIMIT + 1000)),
+            "stdout": "OPENAI_API_KEY="
+            + ("s" * (runner.DIAGNOSTIC_TEXT_LIMIT + 1000)),
             "stderr": "",
         }
     )
@@ -127,6 +173,20 @@ def main() -> None:
     limited_failures = many_failures.get("child_result", {}).get(
         "failed_results", []
     )
+    sensitive_results = [
+        (
+            fixture_id,
+            runner.diagnostic_text(source),
+            private_value,
+            safe_suffix,
+        )
+        for fixture_id, source, private_value, safe_suffix in SENSITIVE_FIXTURES
+    ]
+    false_positive_source = (
+        "tokenizer=word monkey=banana authorization_code=safe "
+        "client_secretary=safe refresh_tokenizer=safe"
+    )
+    false_positive_result = runner.diagnostic_text(false_positive_source)
     results: list[dict[str, Any]] = [
         {
             "id": "structured-output-keeps-only-failed-child",
@@ -194,6 +254,21 @@ def main() -> None:
                 and "timeout-private" not in timeout_result.get("stderr", "")
                 and "[REDACTED]" in timeout_result.get("stderr", "")
             ),
+        },
+        *[
+            {
+                "id": f"redacts-{fixture_id}-without-consuming-safe-suffix",
+                "passed": bool(
+                    private_value not in redacted
+                    and safe_suffix in redacted
+                    and "[REDACTED]" in redacted
+                ),
+            }
+            for fixture_id, redacted, private_value, safe_suffix in sensitive_results
+        ],
+        {
+            "id": "credential-like-words-are-not-false-positives",
+            "passed": false_positive_result == false_positive_source,
         },
     ]
     passed = sum(1 for result in results if result["passed"])

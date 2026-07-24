@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-cr-f09-handoff-runtime-parity-verification",
+  "finding_id": "CR-F09",
+  "project_id": "universal-agent-os",
+  "verified_at": "2026-07-24",
+  "implementation_base_commit": "5f44fd4545970043d485b24764081d87df50338b",
+  "task_id": "aos15-cumulative-review-after-remediation",
+  "status": "local-verified-pending-checkpoint",
+  "original_gap": {
+    "summary": "A self-rehashed receipt could pass the handoff integrity check and be listed even when its schema, project binding or privacy boundary was invalid.",
+    "impact": [
+      "foreign-project state could be projected as local continuity",
+      "malformed v2 receipts could bypass schema/runtime parity",
+      "forbidden transcript content could be returned by the handoff listing surface"
+    ]
+  },
+  "runtime_contract": {
+    "exact_receipt_fields": true,
+    "schema_runtime_parity": true,
+    "project_binding_required": true,
+    "receipt_id_filename_match_required": true,
+    "base_commit_must_exist_and_be_reachable": true,
+    "evidence_v1_v2_shape_validated": true,
+    "forbidden_payload_rejected": true,
+    "invalid_receipts_not_listed": true,
+    "legacy_v1_warning_compatibility_preserved": true
+  },
+  "focused_verification": {
+    "command": "python3 .agents/_tools/test-context-memory.py",
+    "result": "39/39 pass",
+    "adversarial_coverage": [
+      "foreign project binding",
+      "extra and malformed receipt fields",
+      "boolean schema version",
+      "invalid receipt and task identifiers",
+      "invalid owners and timestamps",
+      "missing or unreachable base commit",
+      "oversized outcome, risk and next-action collections",
+      "unsafe evidence paths and malformed evidence shapes",
+      "tampered receipt hash",
+      "forbidden transcript marker",
+      "receipt ID and filename mismatch",
+      "v2 evidence without a commit"
+    ]
+  },
+  "live_repository_verification": {
+    "receipts": 35,
+    "valid_listed_receipts": 35,
+    "validation_errors": 0,
+    "legacy_receipts": 25,
+    "git_durable_receipts": 10,
+    "evidence_references": 249,
+    "recoverable_references": 226,
+    "legacy_unrecoverable_references": 23
+  },
+  "regression_verification": {
+    "core": "217/217 pass",
+    "aggregate": "42/42 pass",
+    "context_memory_doctor": "FRESH",
+    "manifest_release_id": "aos15-cumulative-security-remediation-working",
+    "manifest_provenance": "working-baseline"
+  },
+  "final_review": {
+    "verdict": "pass-after-remediation",
+    "remaining_in_scope_blockers": 0,
+    "remaining_in_scope_material_findings": 0
+  },
+  "limitations": [
+    "The 23 unrecoverable references belong to immutable legacy v1 receipts and remain disclosed warnings.",
+    "This local working baseline does not claim a new verified release."
+  ],
+  "raw_conversation_stored": false
+}

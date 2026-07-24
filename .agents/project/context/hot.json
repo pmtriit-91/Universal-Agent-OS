@@ -10,55 +10,35 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1/W2 đã checkpoint; cumulative review từ roadmap baseline đến W2 vẫn REMEDIATION_REQUIRED và giữ W3 chưa mở. CR-F01–CR-F07 đã đạt PASS_AFTER_REMEDIATION và durable checkpoint/handoff. CR-F07 khóa committed whitespace theo push/PR range, PASS focused 5/5, Core 217/217 và aggregate 42/42 cục bộ tại content commit 4b1e05e; hosted CI observation thuộc chủ sở hữu. CR-F08 bounded child diagnostics là finding cuối còn mở trước khi rerun cumulative gate. Current manifest aos15-cr-f07-committed-whitespace-working là working-baseline, không phải verified release.",
+      "summary": "AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1/W2 và CR-F01–CR-F08 đã checkpoint/handoff; CR-F08 nằm tại content c4b8790 và handoff 75753e3. Task aos15-cumulative-review-after-remediation đang active trên base 5f44fd4. Working tree đang ghi nhận cumulative PASS_AFTER_REMEDIATION sau CR-F09/CR-F10 nhưng kết quả chưa phải durable authority cho đến checkpoint/handoff; vì vậy W3 vẫn chưa mở. Current manifest là working-baseline, không phải verified release. Hosted CI observation thuộc chủ sở hữu.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
-        {
-          "path": "docs/context/current-status.md",
-          "sha256": "28ba9c8cfdbd3e39c33b3719a0ab23d787271c10a25999bf33d6af4d05f8f7a3",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
-        },
-        {
-          "path": "docs/roadmap.md",
-          "sha256": "17ef30d97c6a300def65c96a55ece14a7a0742e31a27bd489d16db39c5900210",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
-        },
-        {
-          "path": "docs/evolution/aos-15/phase-charter.md",
-          "sha256": "68c762971fcb37aefc423aa222abf5741324c820ba4ce3b637264f9b2a045437",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
-        },
-        {
-          "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
-          "sha256": "295cc70a8a88b126f7f7a1cbcab9acfb8192f9959355467a048671757b57391a",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
-        },
-        {
-          "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
-          "sha256": "87394a522cd10a98ea60c175ab4a2a30866c74c04739870a8466d75ea3bb58e5",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
-        },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "8beb0e4e7194fef845096dfd193e0d5032ea0229bdc60ac39c686d9defb5e1aa",
           "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
         },
         {
-          "path": ".agents/_manifest/base-release-manifest.json",
-          "sha256": "ee0724938c087bf4e99a785c85b1636fdd8ef4257a4bc6eeab44b0ff11d4d659",
-          "git_commit": "c4b87907e470ea62bfbba9bd827a6f343d4d0fae"
+          "path": ".agents/project/context/handoffs/handoff-7422f1ee0b84a1d275fcfad4.json",
+          "sha256": "1c4eebae8be6c4f42c19e0c8ec1ce2d26c4c707bcfd315eb4319596e37d997df",
+          "git_commit": "75753e325b075cd102cf15926d593fc6c06e7142"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-99bde7e6d7015d8d820044e3.json",
+          "sha256": "796ceb3a7420bfb48b330db46ed2b8ad87de69b1658ee243c10422fe80e00d21",
+          "git_commit": "5f44fd4545970043d485b24764081d87df50338b"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-24T02:43:00Z",
+      "updated_at": "2026-07-24T03:45:25Z",
       "supersedes": [],
       "tags": [
         "aos-15",
         "context-continuity",
         "cumulative-review",
-        "remediation-required",
-        "cr-f05-hosted-verified"
+        "pass-after-remediation-pending-checkpoint",
+        "cr-f10-local-verified"
       ]
     },
     {
