@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "id": "handoff-aee3eb2a30d836635c5fd8b6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-stabilize-windows-cross-project-eval",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "d16d9d0506d3f4ba437e04bb66b1391b7e048301",
+  "created_at": "2026-07-24T02:10:38Z",
+  "verified_outcomes": [
+    "The cross-project release recovery evaluation now has an explicit bounded timeout of 120 seconds, matching its heavy integration profile without weakening any behavioral assertion.",
+    "Local verification passed the direct cross-project fixture 3/3, Core integrity 215/215, and the aggregate Agent OS evaluation 41/41.",
+    "Hosted CI observation is intentionally delegated to the owner and is not a completion dependency for this non-product timeout stabilization task."
+  ],
+  "unresolved_risks": [
+    "CR-F06 through CR-F08 remain unresolved; the cumulative AOS-15 verdict is REMEDIATION_REQUIRED and AOS15-W3 stays blocked.",
+    "Hosted runner duration can still vary, but the bounded 120-second budget prevents the known false failure from the previous 30-second default."
+  ],
+  "next_action": "Repair CR-F06 task-ledger schema and privacy parity, then continue CR-F07 and CR-F08 sequentially without spending agent quota monitoring routine hosted CI runs.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "d25e8a6f243b9a41ee1525fc4fe0e83950bc29177e0c74598b51708f373b741f",
+      "git_commit": "d16d9d0506d3f4ba437e04bb66b1391b7e048301"
+    },
+    {
+      "path": ".agents/_tools/test-cross-project-release.py",
+      "sha256": "1bb660acc8371b47e6e6fcf65cab9f21e6fe0c8ca32167a0fc1dfcce6ae66c05",
+      "git_commit": "d16d9d0506d3f4ba437e04bb66b1391b7e048301"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "af8001fd50c078f4b11ea4362f1098b0cee38fa174aed678b23e6f6c26b3a68d",
+      "git_commit": "d16d9d0506d3f4ba437e04bb66b1391b7e048301"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "2edae2d734fa9499a913153a95fbf190cd91cad471e0028d3d685e3090bcbd37",
+      "git_commit": "d16d9d0506d3f4ba437e04bb66b1391b7e048301"
+    }
+  ],
+  "content_sha256": "037d28bb2b3886bac3637922ee9880e836a2e82dbe90b6a0e6e4c115cf967130"
+}
