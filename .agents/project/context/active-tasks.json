@@ -827,6 +827,33 @@
         ".agents/_tools/test-context-memory.py",
         "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md"
       ]
+    },
+    {
+      "id": "aos15-repair-cr-f07-committed-whitespace",
+      "title": "Repair committed whitespace assurance across push and pull-request ranges before AOS15-W3",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/_tools/check-committed-whitespace.py",
+        ".agents/_tools/test-committed-whitespace.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-15/**",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "e53aba7ad408d1ea2a42f59549e10f66b1624f1b",
+      "status": "active",
+      "claimed_at": "2026-07-24T02:24:26Z",
+      "updated_at": "2026-07-24T02:24:26Z",
+      "evidence": [
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json"
+      ]
     }
   ]
 }

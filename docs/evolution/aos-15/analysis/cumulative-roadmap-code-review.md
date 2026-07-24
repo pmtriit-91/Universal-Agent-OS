@@ -400,6 +400,40 @@ cho checkpoint thông thường được giao cho chủ sở hữu theo operatin
 Evidence:
 [`cr-f06-task-ledger-parity-verification.json`](../evidence/cr-f06-task-ledger-parity-verification.json).
 
+### Scope 7 — CR-F07: committed whitespace assurance
+
+Trạng thái: **LOCAL PASS_AFTER_REMEDIATION, CHỜ DURABLE CHECKPOINT/HANDOFF** trên
+base `e53aba7`. Task authority: `aos15-repair-cr-f07-committed-whitespace`.
+
+Root cause là CI chạy `git diff --check` sau checkout sạch. Lệnh này chỉ so working
+tree với index, nên không kiểm byte đã nằm trong commit. Chỉ thay bằng kiểm `HEAD`
+cũng chưa đủ: một push nhiều commit có thể đặt defect ở commit trước và clean tip
+không chạm file đó; pull request cần đối chiếu với base của nhánh.
+
+Checker mới có boundary hữu hạn:
+
+- pull request dùng base SHA, push dùng event `before`, rồi chạy
+  `git diff --check <base>..<HEAD>` trên full-history checkout;
+- base phải là full 40-hex commit và object phải tồn tại; sai hoặc thiếu object fail
+  closed thay vì âm thầm fallback;
+- event không có base hợp lệ như first push dùng
+  `git diff-tree --check --root -m -r HEAD`, bao phủ root và merge commit;
+- working-tree và staged diff vẫn được kiểm riêng; diagnostic mỗi process bị giới hạn
+  byte và mọi Git subprocess có timeout.
+
+Fixture tạo repository thật và chứng minh năm case: clean checkout làm lệnh cũ no-op,
+fallback phát hiện committed whitespace ở HEAD, HEAD-only không thay push range,
+base-to-tip phát hiện defect nằm sau clean follow-up commit và repaired final range
+PASS. Focused result 5/5. Working manifest
+`aos15-cr-f07-committed-whitespace-working` PASS Core 217/217 và aggregate 42/42.
+
+Final Review phát hiện fallback `diff-tree` cần explicit merge-parent mode; `-m` đã
+được bổ sung và fixture chạy lại sạch. Không còn blocker/material finding trong
+scope. Hosted CI observation thông thường được giao cho chủ sở hữu và không làm agent
+dừng remediation queue. Verdict scope là `PASS_AFTER_REMEDIATION` cục bộ; CR-F08 và
+cumulative verdict tổng vẫn mở. Evidence:
+[`cr-f07-committed-whitespace-verification.json`](../evidence/cr-f07-committed-whitespace-verification.json).
+
 ## Enforcement follow-up cho Cumulative Phase Review Gate
 
 Normative authority vẫn là

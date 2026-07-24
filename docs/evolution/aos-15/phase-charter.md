@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F05 đã checkpoint; CR-F06 đã đạt
+Trạng thái: **W1, W2 và CR-F01–CR-F06 đã checkpoint; CR-F07 đã đạt
 PASS_AFTER_REMEDIATION cục bộ và chờ durable checkpoint/handoff; cumulative review
-vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở bởi CR-F07–CR-F08**
+vẫn REMEDIATION_REQUIRED, W3 bị giữ chưa mở bởi CR-F08**
 
 ## Mục đích
 
@@ -152,6 +152,18 @@ privacy scan và writer-side gate; verdict scope là `PASS_AFTER_REMEDIATION` c�
 Hosted CI observation thông thường thuộc chủ sở hữu; CR-F06 chờ durable
 checkpoint/handoff, còn CR-F07–CR-F08 tiếp tục giữ W3 bị chặn.
 
+Remediation scope 7 cho CR-F07 thay working-tree-only `git diff --check` bằng checker
+portable có committed-range semantics. Push dùng `before..HEAD`, pull request dùng
+base SHA tới `HEAD`, còn event không có base dùng `diff-tree --root -m`; base sai
+shape hoặc không có Git object fail closed. Workflow fetch full history và checker
+vẫn khóa cả working/staged diff. Fixture tạo Git repository thật, tái hiện clean
+checkout no-op, defect ở HEAD, defect nằm sau clean tip và clean repaired range;
+focused PASS 5/5. Final Review bổ sung merge-parent fallback. Working baseline
+`aos15-cr-f07-committed-whitespace-working` PASS Core 217/217 và aggregate 42/42;
+verdict scope là `PASS_AFTER_REMEDIATION` cục bộ. Hosted CI observation thông thường
+thuộc chủ sở hữu; CR-F07 chờ durable checkpoint/handoff, còn CR-F08 tiếp tục giữ W3
+bị chặn.
+
 ## Exit gate
 
 - Versioned critical-set contract định nghĩa hữu hạn record bắt buộc theo project và
@@ -221,9 +233,9 @@ nhưng phát hiện blocker nền về durable handoff evidence, release provena
 telemetry privacy và Windows fresh-clone, cùng bốn material finding về fail-closed,
 schema parity và CI assurance. W3 chưa được mở.
 
-CR-F01–CR-F05 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
-CR-F06 đã PASS focused/Core/aggregate/Final Review cục bộ và hành động kế tiếp là
-durable checkpoint/handoff trước khi tiếp tục tuần tự CR-F07–CR-F08 theo
+CR-F01–CR-F06 đã trả `PASS_AFTER_REMEDIATION` rồi checkpoint/handoff riêng.
+CR-F07 đã PASS focused/Core/aggregate/Final Review cục bộ và hành động kế tiếp là
+durable checkpoint/handoff trước khi tiếp tục CR-F08 theo
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md).
 Chỉ khi toàn bộ repair gate trả `PASS_AFTER_REMEDIATION` mới mở W3
 schema/registry/profile và read-only continuity doctor. Write migration, task

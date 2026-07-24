@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-cr-f07-committed-whitespace-verification",
+  "finding_id": "CR-F07",
+  "project_id": "universal-agent-os",
+  "verified_at": "2026-07-24",
+  "implementation_base_commit": "e53aba7ad408d1ea2a42f59549e10f66b1624f1b",
+  "task_id": "aos15-repair-cr-f07-committed-whitespace",
+  "status": "local-verified-pending-checkpoint",
+  "original_gap": {
+    "workflow_command": "git diff --check",
+    "observed": "return code 0 on a clean checkout whose HEAD commit contains trailing whitespace",
+    "semantic_gap": "working-tree diff is not committed change-range assurance"
+  },
+  "runtime_contract": {
+    "pull_request_range": "AGENT_OS_CI_PR_BASE..HEAD",
+    "push_range": "AGENT_OS_CI_PUSH_BASE..HEAD",
+    "base_shape": "full 40-hex commit",
+    "base_object_required": true,
+    "fallback": "git diff-tree --check --root -m -r HEAD",
+    "working_tree_checked": true,
+    "staged_diff_checked": true,
+    "diagnostic_max_bytes_per_process": 65536,
+    "git_timeout_seconds": 30,
+    "workflow_fetch_depth": 0
+  },
+  "focused_verification": {
+    "command": "python3 .agents/_tools/test-committed-whitespace.py",
+    "result": "5/5 pass",
+    "cases": [
+      "clean-checkout-working-diff-is-noop",
+      "head-fallback-detects-committed-whitespace",
+      "head-only-does-not-substitute-for-push-range",
+      "push-range-detects-defect-behind-clean-tip",
+      "clean-final-range-passes"
+    ]
+  },
+  "regression_verification": {
+    "python_compile": "pass",
+    "current_head_checker": "pass",
+    "core": "217/217 pass",
+    "aggregate": "42/42 pass",
+    "manifest_release_id": "aos15-cr-f07-committed-whitespace-working",
+    "manifest_provenance": "working-baseline"
+  },
+  "final_review": {
+    "verdict": "pass-after-remediation",
+    "material_findings": 1,
+    "material_findings_remediated": 1,
+    "findings": [
+      "Fallback diff-tree semantics needed explicit merge-parent traversal when no event base is available."
+    ],
+    "remediations": [
+      "Added -m to the root-aware committed HEAD fallback and reran the real Git fixture."
+    ],
+    "remaining_in_scope_blockers": 0,
+    "remaining_in_scope_material_findings": 0
+  },
+  "hosted_ci": {
+    "status": "delegated-to-owner",
+    "completion_dependency": false,
+    "agent_monitoring_required": false
+  },
+  "limitations": [
+    "CR-F08 aggregate child diagnostic projection remains unresolved.",
+    "AOS15-W3 stays blocked and no verified release is claimed."
+  ],
+  "raw_conversation_stored": false
+}

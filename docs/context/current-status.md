@@ -15,9 +15,9 @@ lifecycle 9/9, transaction/recovery 7/7, adversarial 52/52 executable và aggreg
 roadmap. AOS-15 Context Continuity đã mở investigation W1 tại base `1a2c618`; inventory
 và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate. Cumulative
 review từ đầu roadmap đến W2 hiện trả `REMEDIATION_REQUIRED`; W3 bị giữ chưa mở.
-CR-F01–CR-F05 đã checkpoint/handoff. CR-F06 đã đạt
-`PASS_AFTER_REMEDIATION` cục bộ và chờ durable checkpoint/handoff; CR-F07–CR-F08
-vẫn còn mở.
+CR-F01–CR-F06 đã checkpoint/handoff. CR-F07 đã đạt
+`PASS_AFTER_REMEDIATION` cục bộ và chờ durable checkpoint/handoff; CR-F08 vẫn còn
+mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -135,6 +135,17 @@ Hosted CI observation cho checkpoint thông thường được giao cho chủ s�
 làm agent dừng lộ trình. CR-F06 đạt `PASS_AFTER_REMEDIATION` cục bộ và chờ durable
 checkpoint/handoff; W3 vẫn bị CR-F07–CR-F08 cùng cumulative
 `REMEDIATION_REQUIRED` chặn.
+
+CR-F06 sau đó đã checkpoint bằng content commit `c52875a` và durable handoff commit
+`e53aba7`. CR-F07 đã thay CI working-tree no-op bằng committed-range checker dùng
+push `before` hoặc pull-request base tới `HEAD`, fallback bằng `diff-tree --root -m`
+và vẫn kiểm working/staged diff. Workflow checkout full history để base luôn có thể
+verify; missing/malformed base fail closed. Git fixture thật tái hiện lỗi cũ rồi
+chứng minh HEAD và multi-commit range behavior PASS 5/5. Working baseline
+`aos15-cr-f07-committed-whitespace-working` PASS Core 217/217 và aggregate 42/42.
+Final Review sửa merge-commit fallback; CR-F07 đạt `PASS_AFTER_REMEDIATION` cục bộ
+và chờ durable checkpoint/handoff. Hosted CI observation thuộc chủ sở hữu; W3 vẫn
+bị CR-F08 cùng cumulative `REMEDIATION_REQUIRED` chặn.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

@@ -249,6 +249,12 @@
       "expected_ok": true
     },
     {
+      "id": "committed-whitespace-assurance",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-committed-whitespace.py"],
+      "expected_ok": true
+    },
+    {
       "id": "aggregate-failure-diagnostics",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-eval-runner-diagnostics.py"],

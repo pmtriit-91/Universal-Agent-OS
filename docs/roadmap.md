@@ -397,8 +397,8 @@ Core 214/214, aggregate 40/40 và Final Review PASS sau remediation. CR-F04 đã
 Memory fixture và POSIX/Windows-native telemetry key protection; focused local PASS
 Genesis 7/7, Context Memory 32/32 và telemetry 10/10. Working head `f8294b9` PASS
 Core 215/215, aggregate 41/41 và hosted run `30016001782` PASS Ubuntu, macOS lẫn
-Windows. CR-F05 đã checkpoint/handoff; CR-F06 đã local verified và chờ durable
-checkpoint/handoff. CR-F07–CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
+Windows. CR-F05 và CR-F06 đã checkpoint/handoff; CR-F07 đã local verified và chờ
+durable checkpoint/handoff. CR-F08 vẫn mở nên W3 tiếp tục bị giữ.
 
 CR-F05 đã đạt `PASS_AFTER_REMEDIATION`: Context Memory doctor validation
 nested manifest shape trước semantic và luôn trả `DEGRADED` + reason code có cấu
@@ -416,6 +416,15 @@ Context Memory PASS 35/35, Core 215/215 và aggregate 41/41 trên working baseli
 `aos15-cr-f06-task-ledger-parity-working`. Việc quan sát hosted CI thông thường được
 giao cho chủ sở hữu; CR-F06 chờ durable checkpoint/handoff, còn CR-F07–CR-F08 tiếp
 tục giữ W3 bị chặn.
+
+CR-F06 sau đó đã checkpoint/handoff tại `e53aba7`. CR-F07 đã đạt
+`PASS_AFTER_REMEDIATION` cục bộ: CI checker dùng push/PR base-to-HEAD committed
+range, fail closed khi base không hợp lệ/không có object, fallback kiểm root/merge
+HEAD và vẫn kiểm working/staged diff. Checkout dùng full history để range evidence
+có sẵn. Git fixture tái hiện working-tree no-op, committed defect ở HEAD và defect
+nằm sau clean tip; focused PASS 5/5. Working baseline PASS Core 217/217 và aggregate
+42/42. Hosted CI observation được giao cho chủ sở hữu; CR-F07 chờ durable
+checkpoint/handoff, còn CR-F08 tiếp tục giữ W3 bị chặn.
 
 Công việc:
 
