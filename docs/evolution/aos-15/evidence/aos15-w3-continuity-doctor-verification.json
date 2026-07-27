@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-w3-continuity-doctor-verification",
+  "phase_id": "aos-15",
+  "workstream_id": "AOS15-W3",
+  "task_id": "aos15-w3-continuity-doctor",
+  "base_commit": "73f63b99e0e291810b13bf8bf8d8515fb27b88d0",
+  "verified_at": "2026-07-27T15:33:54Z",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "scope": {
+    "implemented": [
+      "continuity catalog v1 schema and strict durable reference envelope",
+      "release-owned record type registry and recovery profile",
+      "unbound consumer continuity catalog template",
+      "read-only topology and authority-readiness doctor",
+      "CLI and MCP read-only doctor surfaces",
+      "executable lifecycle, graph, ownership, privacy and portability fixtures"
+    ],
+    "excluded": [
+      "catalog materialization or mutation",
+      "schema migration",
+      "task continuation or rebase",
+      "retention or archive mutation",
+      "offline export or restore",
+      "hosted CI observation"
+    ]
+  },
+  "verification": [
+    {
+      "command": "python3 .agents/_tools/test-continuity.py",
+      "passed": 36,
+      "total": 36,
+      "non_executable": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-context-memory.py",
+      "passed": 39,
+      "total": 39
+    },
+    {
+      "command": "python3 .agents/_tools/agent_os_lifecycle.py verify-core",
+      "passed": 223,
+      "total": 223,
+      "release_id": "aos15-w3-continuity-doctor-working"
+    },
+    {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py",
+      "passed": 43,
+      "total": 43
+    }
+  ],
+  "contract_hashes": {
+    ".agents/core/contracts/continuity-catalog.schema.json": "fb634a16b9c11d8eb19b559c9d02ad973f0a0aa9311e29900b1ed8cf964cfd7f",
+    ".agents/memory/continuity-record-types.json": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
+    ".agents/memory/continuity-recovery-profiles.json": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
+    ".agents/project-template/context/continuity.json": "eacf005115b3974bf2c02a8aef4c42b1458623038f76e8b4d3bed81139c143c9",
+    ".agents/_tools/agent_os_continuity.py": "b5d7898f3744e721581feb0c5f2f530c2b544f833a9adc2ff3b0b20b06ac14cf",
+    ".agents/_tools/test-continuity.py": "6ddf946b18497ad9b4b4c4b4d75784946c54f2bac42ba0f4c11d9544dd889879",
+    ".agents/_manifest/base-release-manifest.json": "0d7158bea489ea84511a18cbeaaddc6a12ca86c698ab3afd0938fa58c7b7c0b8"
+  },
+  "derived_state": {
+    "canonical_catalog": "UNCONFIGURED",
+    "canonical_catalog_reason": "CONTINUITY_CATALOG_MISSING",
+    "canonical_catalog_expected": true,
+    "explanation": "W3 is read-only and does not materialize application-owned continuity state.",
+    "working_manifest_provenance": "working-baseline",
+    "verified_release_created": false,
+    "hosted_ci_claimed": false
+  },
+  "privacy": {
+    "raw_conversation_stored": false,
+    "prompt_stored": false,
+    "chain_of_thought_stored": false,
+    "secret_stored": false
+  }
+}

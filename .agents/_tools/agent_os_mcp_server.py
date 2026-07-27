@@ -209,6 +209,10 @@ def tool_context_memory_handoffs(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_context_memory.py", "handoffs"])
 
 
+def tool_continuity_doctor(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return run_script([".agents/_tools/agent_os_continuity.py", "doctor"])
+
+
 def tool_client_bridges(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_clients.py", "list"])
 
@@ -244,6 +248,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/context_memory_load": tool_context_memory_load,
     "agent_os/context_memory_tasks": tool_context_memory_tasks,
     "agent_os/context_memory_handoffs": tool_context_memory_handoffs,
+    "agent_os/continuity_doctor": tool_continuity_doctor,
     "agent_os/client_bridges": tool_client_bridges,
     "agent_os/migration_inspect": tool_migration_inspect,
     "agent_os/publication_audit": tool_publication_audit,
@@ -399,6 +404,11 @@ TOOLS = [
     {
         "name": "agent_os/context_memory_handoffs",
         "description": "Read hash-verifiable project handoff receipts without mutating tasks or memory.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/continuity_doctor",
+        "description": "Diagnose the project continuity catalog, critical-set topology, source authority readiness, graph integrity, and registry/profile drift without writing.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {

@@ -921,6 +921,38 @@
         "docs/evolution/aos-15/evidence/cr-f09-handoff-runtime-parity-verification.json",
         "docs/evolution/aos-15/evidence/cr-f10-diagnostic-secret-redaction-verification.json"
       ]
+    },
+    {
+      "id": "aos15-w3-continuity-doctor",
+      "title": "Implement the AOS-15 read-only continuity schema, registry, recovery profile and lifecycle doctor",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/core/contracts/continuity-catalog.schema.json",
+        ".agents/memory/continuity-record-types.json",
+        ".agents/memory/continuity-recovery-profiles.json",
+        ".agents/project-template/context/continuity.json",
+        ".agents/_tools/agent_os_continuity.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/test-continuity.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-15/**",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "73f63b99e0e291810b13bf8bf8d8515fb27b88d0",
+      "status": "active",
+      "claimed_at": "2026-07-27T15:11:01Z",
+      "updated_at": "2026-07-27T15:11:01Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/work-governance-contract.md",
+        ".agents/project/context/handoffs/handoff-383cd6bb5f6b67b65eaefffc.json"
+      ]
     }
   ]
 }

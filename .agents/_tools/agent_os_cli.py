@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_capability_lifecycle import CapabilityLifecycleService
+from agent_os_continuity import doctor as continuity_doctor
 from agent_os_context_memory import ContextMemoryService
 from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_genesis import doctor as genesis_doctor
@@ -182,6 +183,9 @@ def main() -> None:
     memory.add_parser("tasks")
     memory.add_parser("handoffs")
 
+    continuity = top.add_parser("continuity").add_subparsers(dest="action", required=True)
+    continuity.add_parser("doctor")
+
     args = parser.parse_args()
     if args.area == "doctor":
         result = doctor()
@@ -338,6 +342,8 @@ def main() -> None:
             result = service.list_tasks()
         else:
             result = service.list_handoffs()
+    elif args.area == "continuity" and args.action == "doctor":
+        result = continuity_doctor()
     else:
         result = {"ok": False, "error": {"code": "COMMAND_NOT_IMPLEMENTED"}}
 

@@ -354,7 +354,7 @@ Exit gate:
 ### AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1, W2 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W3 READY nhưng chưa triển khai.**
+PASS_AFTER_REMEDIATION; W3 đã local verify và chờ checkpoint/handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -444,8 +444,14 @@ working manifest `aos15-cumulative-security-remediation-working`.
 
 Cumulative gate trả `PASS_AFTER_REMEDIATION`, 0 blocker/material finding còn mở.
 CR-F09/CR-F10 được checkpoint tại content `0b825ce` và handoff `eec3a21`. W3 hiện
-`Ready` nhưng chưa được claim hoặc triển khai; AOS-14 vẫn là verified release gần
-nhất và không có hosted CI claim mới.
+đã được claim tại base `73f63b9` và implement contract read-only cho catalog schema
+v1, Core type registry/recovery profile, unbound template, topology/authority doctor
+cùng CLI/MCP surface. Final Review W3 trả `PASS_AFTER_REMEDIATION` sau khi sửa
+identity tuple, revision rule, task-ledger mapping và bounded failure path. Focused
+continuity PASS `36/36`, Context Memory `39/39`, Core working manifest `223/223` và
+aggregate `43/43`. Canonical application catalog chưa được materialize đúng non-goal
+W3; task còn active và chưa checkpoint/handoff, nên W4 chưa mở. AOS-14 vẫn là
+verified release gần nhất và không có hosted CI claim mới.
 
 Công việc:
 

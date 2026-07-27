@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-07-24
+Cập nhật: 2026-07-27
 
 ## Phase hiện tại
 
@@ -17,7 +17,9 @@ và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate.
 CR-F08 đã checkpoint/handoff. Cumulative rerun trên source hợp nhất phát hiện và
 remediate thêm CR-F09/CR-F10; verdict là `PASS_AFTER_REMEDIATION` với Core 217/217
 và aggregate 42/42. Content `0b825ce` cùng handoff `eec3a21` đã đóng gate;
-AOS15-W3 hiện `Ready` nhưng chưa được claim hoặc triển khai.
+AOS15-W3 sau đó đã được claim tại base `73f63b9`; implementation read-only hiện đạt
+Final Review `PASS_AFTER_REMEDIATION`, nhưng chưa có content checkpoint hoặc durable
+handoff.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -37,7 +39,8 @@ nguyên byte khi adopt overlay; unknown generation phải preserve và fail clos
 Adversarial acceptance matrix khóa 29 case, không cho specification-only được tính
 pass. Final review W2 trả `PASS_AFTER_REMEDIATION`; Core ownership, registry/profile
 hash, role/cardinality, lifecycle và application-extension boundary đã được sửa. W2
-đã checkpoint tại `b085bdb`; W3 read-only schema/doctor chưa mở. Authority:
+đã checkpoint tại `b085bdb`; W3 read-only schema/doctor được mở sau cumulative gate.
+Authority:
 `docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md`.
 Review evidence:
 `docs/evolution/aos-15/analysis/w2-final-review.md` và
@@ -175,6 +178,20 @@ lifecycle `BOUND`, Core 217/217 và aggregate 42/42. Cumulative verdict là
 checkpoint `0b825ce`, durable receipt `handoff-383cd6bb5f6b67b65eaefffc` và handoff
 commit `eec3a21` đã được ghi; W3 chuyển sang `Ready` nhưng chưa được claim hoặc
 triển khai.
+
+AOS15-W3 hiện có continuity catalog schema v1, release-owned record type registry và
+recovery profile, unbound consumer template, cùng read-only doctor trên CLI/MCP.
+Doctor validate exact registry/profile hash, portable Git-durable source, role và
+cardinality, dependency/supersession graph, privacy boundary và type-specific
+authority readiness; topology complete không tự cấp authority. Focused fixture sau
+Final Review PASS `36/36` với `non_executable=0`, Context Memory regression `39/39`,
+Core working manifest `223/223` và aggregate `43/43`. Review đã remediate identity
+tuple, missing revision rule, task-ledger result mapping và bounded failure path;
+verdict là `PASS_AFTER_REMEDIATION`. Canonical workspace vẫn chưa materialize
+application-owned `continuity.json`, nên continuity doctor trả `UNCONFIGURED` có chủ
+đích. W3 task còn `active`, chưa checkpoint/handoff; W4 chưa được claim. Evidence:
+`docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
+`docs/evolution/aos-15/analysis/w3-final-review.md`.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời
