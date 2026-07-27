@@ -13,6 +13,7 @@ from typing import Any
 
 from agent_os_capability_lifecycle import CapabilityLifecycleService
 from agent_os_continuity import doctor as continuity_doctor
+from agent_os_continuity_transactions import ContinuityTransactionService
 from agent_os_context_memory import ContextMemoryService
 from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
 from agent_os_genesis import doctor as genesis_doctor
@@ -174,7 +175,7 @@ def main() -> None:
     memory_load.add_argument("--tier", choices=["hot", "warm", "cold"], default="hot")
     memory.add_parser("initialize")
     memory.add_parser("refresh")
-    for action in ("propose", "claim", "handoff", "compact"):
+    for action in ("propose", "claim", "continue", "handoff", "compact"):
         command = memory.add_parser(action)
         command.add_argument("input")
     memory_apply = memory.add_parser("apply")
@@ -185,6 +186,17 @@ def main() -> None:
 
     continuity = top.add_parser("continuity").add_subparsers(dest="action", required=True)
     continuity.add_parser("doctor")
+    continuity.add_parser("initialize")
+    continuity.add_parser("refresh")
+    continuity.add_parser("migrate")
+    continuity_repair = continuity.add_parser("repair")
+    continuity_repair.add_argument("--backup")
+    continuity_rollback = continuity.add_parser("rollback")
+    continuity_rollback.add_argument("--transaction", required=True)
+    continuity_apply = continuity.add_parser("apply")
+    continuity_apply.add_argument("--plan", required=True)
+    continuity_apply.add_argument("--confirm", action="store_true")
+    continuity.add_parser("transactions")
 
     args = parser.parse_args()
     if args.area == "doctor":
@@ -330,6 +342,9 @@ def main() -> None:
         elif args.action == "claim":
             document, input_error = read_json_input(args.input)
             result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_claim_task(document)
+        elif args.action == "continue":
+            document, input_error = read_json_input(args.input)
+            result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_continue_task(document)
         elif args.action == "handoff":
             document, input_error = read_json_input(args.input)
             result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_handoff(document)
@@ -342,8 +357,24 @@ def main() -> None:
             result = service.list_tasks()
         else:
             result = service.list_handoffs()
-    elif args.area == "continuity" and args.action == "doctor":
-        result = continuity_doctor()
+    elif args.area == "continuity":
+        service = ContinuityTransactionService()
+        if args.action == "doctor":
+            result = continuity_doctor()
+        elif args.action == "initialize":
+            result = service.plan_initialize()
+        elif args.action == "refresh":
+            result = service.plan_refresh()
+        elif args.action == "migrate":
+            result = service.plan_migrate()
+        elif args.action == "repair":
+            result = service.plan_repair(args.backup)
+        elif args.action == "rollback":
+            result = service.plan_rollback(args.transaction)
+        elif args.action == "apply":
+            result = service.apply(args.plan, args.confirm)
+        else:
+            result = service.list_transactions()
     else:
         result = {"ok": False, "error": {"code": "COMMAND_NOT_IMPLEMENTED"}}
 

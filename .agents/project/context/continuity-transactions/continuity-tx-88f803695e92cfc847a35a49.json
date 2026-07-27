@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "transaction_id": "continuity-tx-88f803695e92cfc847a35a49",
+  "operation": "initialize",
+  "status": "applied",
+  "project_id": "universal-agent-os",
+  "base_commit": "4870f74619aa9a0db016957a29e730ae96621367",
+  "applied_at": "2026-07-27T16:02:20Z",
+  "source_generation": null,
+  "target_generation": 1,
+  "binding_sha256": "151dc28eb29fc46ef241f583906efd109be804530305f0f21107e00933091db5",
+  "adapter_fingerprint_sha256": "3342b232dfc1f2f7e8e5d8d9b72c2fff75e52e0097ee17c4d39910aee52beed1",
+  "record_type_registry_sha256": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
+  "recovery_profile_sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
+  "migration_registry_sha256": "e71b697f22727411d6c536e86491955626e0e67572431bde861536c5d073c5e4",
+  "before_catalog_sha256": null,
+  "after_catalog_sha256": "0ebb43ef5dc19b11092bfeb69776fa12716de93cadce0e2bf025c215d00b785b",
+  "source_inventory_sha256": "4f8a6af9a1254cd3297cfde832bb63af7589156096a7e2b345da5cda570c7695",
+  "critical_set_before": [],
+  "critical_set_after": [
+    "active-task-ledger",
+    "agent-os-release",
+    "context-manifest",
+    "current-status",
+    "project-binding",
+    "project-genesis",
+    "roadmap"
+  ],
+  "unknown_fields_sha256": null,
+  "backup": {
+    "backup_id": "continuity-backup-aaa63474c386c45aeef773c6",
+    "index_path": "project/context/continuity-backups/continuity-backup-aaa63474c386c45aeef773c6/index.json",
+    "index_sha256": "d7ea227891c50b9280a8876f4c30e458af0e7f52f89340af6e6d21b512d7f128"
+  },
+  "semantic_completeness": {
+    "topology_state": "complete",
+    "authority_state": "unavailable",
+    "reason_codes": [
+      "CONTINUITY_SOURCE_DRIFT",
+      "CONTINUITY_STATE_AWARE_SOURCE_MISSING"
+    ]
+  },
+  "rollback_verified": true,
+  "source_deleted": false,
+  "owner_confirmation_performed": false,
+  "raw_conversation_stored": false,
+  "commit_created": false,
+  "push_performed": false,
+  "content_sha256": "cc6659a9a814fd40d0e112e53ccc61be24d6fb74f39dcc590e46cb56cb841154"
+}

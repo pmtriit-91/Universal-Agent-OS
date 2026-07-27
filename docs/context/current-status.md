@@ -19,8 +19,9 @@ remediate thêm CR-F09/CR-F10; verdict là `PASS_AFTER_REMEDIATION` với Core 2
 và aggregate 42/42. Content `0b825ce` cùng handoff `eec3a21` đã đóng gate;
 AOS15-W3 sau đó được claim tại base `73f63b9`, đạt Final Review
 `PASS_AFTER_REMEDIATION` và đã checkpoint content tại `8cb40e4`. Durable handoff
-`handoff-7359d25602e5aa0599449819` đóng task W3; W4 chuyển sang `Ready` nhưng chưa
-được claim.
+`handoff-7359d25602e5aa0599449819` đóng task W3. W4 được claim tại base `4870f74`
+và đã local-verify `PASS_AFTER_REMEDIATION`; hiện chờ content checkpoint và durable
+handoff, còn W5 chưa được mở.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -191,10 +192,22 @@ tuple, missing revision rule, task-ledger result mapping và bounded failure pat
 verdict là `PASS_AFTER_REMEDIATION`. Canonical workspace vẫn chưa materialize
 application-owned `continuity.json`, nên continuity doctor trả `UNCONFIGURED` có chủ
 đích. Content checkpoint W3 là `8cb40e4`; durable receipt
-`handoff-7359d25602e5aa0599449819` đã đóng task. W4 ở trạng thái `Ready`, chưa được
-claim. Evidence:
+`handoff-7359d25602e5aa0599449819` đã đóng task. W4 hiện có transaction service cho
+initialize/refresh/migrate/repair/rollback, backup và receipt strict, continuation
+transaction của Context Memory, CLI/MCP adapter cùng migration v0→v1 đã đăng ký.
+Final Review đã remediate plan/backup/receipt rehash boundary và lỗi khởi động MCP,
+sau đó PASS transaction `16/16`, Continuity `36/36`, Context Memory `43/43`, Core
+`228/228` và aggregate `44/44`. Catalog canonical đã được materialize bằng
+transaction `continuity-tx-88f803695e92cfc847a35a49`; topology `complete`, nhưng
+authority tạm `unavailable` trong dirty pre-checkpoint state do release manifest,
+Context Memory và task ledger đang khác committed source; Genesis vẫn `missing` đúng
+boundary. W4 chờ content checkpoint và durable handoff; W5 chưa được claim.
+Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.
+Evidence W4:
+`docs/evolution/aos-15/evidence/aos15-w4-continuity-transactions-verification.json`;
+review: `docs/evolution/aos-15/analysis/w4-final-review.md`.
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

@@ -963,6 +963,41 @@
         "docs/context/current-status.md",
         "docs/roadmap.md"
       ]
+    },
+    {
+      "id": "aos15-w4-continuity-transactions",
+      "title": "Implement AOS-15 continuity migration, continuation/rebase, backup, rollback and repair transactions",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/core/contracts/continuity-*.schema.json",
+        ".agents/memory/continuity-*.json",
+        ".agents/project-template/context/continuity*.json",
+        ".agents/_tools/agent_os_continuity*.py",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/test-continuity*.py",
+        ".agents/_tools/test-context-memory.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/**",
+        "docs/evolution/aos-15/**",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "4870f74619aa9a0db016957a29e730ae96621367",
+      "status": "active",
+      "claimed_at": "2026-07-27T15:45:27Z",
+      "updated_at": "2026-07-27T15:45:27Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md",
+        "docs/evolution/aos-15/analysis/w3-final-review.md",
+        "docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json",
+        ".agents/project/context/handoffs/handoff-7359d25602e5aa0599449819.json"
+      ]
     }
   ]
 }

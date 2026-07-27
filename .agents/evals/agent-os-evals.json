@@ -267,7 +267,14 @@
       "expected_ok": true
     },
     {
-      "id": "mcp-read-only-lifecycle-tools",
+      "id": "continuity-transaction-recovery",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-continuity-transactions.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
+      "id": "mcp-lifecycle-and-transaction-tools",
       "type": "mcp",
       "expect_tools": [
         "agent_os/doctor",
@@ -292,7 +299,11 @@
         "agent_os/context_memory_load",
         "agent_os/context_memory_tasks",
         "agent_os/context_memory_handoffs",
+        "agent_os/context_memory_plan_continue",
         "agent_os/continuity_doctor",
+        "agent_os/continuity_plan",
+        "agent_os/continuity_apply",
+        "agent_os/continuity_transactions",
         "agent_os/client_bridges",
         "agent_os/migration_inspect",
         "agent_os/publication_audit"

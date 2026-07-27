@@ -583,6 +583,137 @@ def case_stale_task_blocks_handoff(base: Path) -> bool:
     return not result.get("ok") and "TASK_BASE_COMMIT_STALE" in result.get("reason_codes", [])
 
 
+def case_task_continuation_rebases_and_unblocks_handoff(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    claim = {
+        "id": "continued-task",
+        "title": "Continued task",
+        "owner": "agent-a",
+        "scope": ["src/**"],
+        "evidence": ["README.md"],
+    }
+    if not apply_plan(service, service.plan_claim_task(claim)).get("ok"):
+        return False
+    previous_base = next(
+        item["base_commit"]
+        for item in service.document(TASKS_REL, {})["tasks"]
+        if item["id"] == "continued-task"
+    )
+    run(["git", "add", ".agents/project/context", ".agents/skills/project-memory/SKILL.md"], service.project_root)
+    run(["git", "commit", "-m", "checkpoint continued task"], service.project_root)
+    current_head = service.head()
+    proposal = {
+        "task_id": "continued-task",
+        "owner": "agent-a",
+        "evidence": ["README.md"],
+    }
+    planned = service.plan_continue_task(proposal)
+    unchanged_before_apply = next(
+        item["base_commit"]
+        for item in service.document(TASKS_REL, {})["tasks"]
+        if item["id"] == "continued-task"
+    )
+    applied = apply_plan(service, planned)
+    task = next(
+        item
+        for item in service.document(TASKS_REL, {})["tasks"]
+        if item["id"] == "continued-task"
+    )
+    handoff = service.plan_handoff(
+        {
+            "task_id": "continued-task",
+            "from_owner": "agent-a",
+            "to_owner": "agent-b",
+            "verified_outcomes": ["Continuation transaction verified."],
+            "unresolved_risks": [],
+            "next_action": "Continue from the exact checkpoint.",
+            "evidence": ["README.md"],
+        }
+    )
+    return bool(
+        previous_base != current_head
+        and planned.get("ok")
+        and unchanged_before_apply == previous_base
+        and applied.get("ok")
+        and task["base_commit"] == current_head
+        and service.doctor().get("state") == "FRESH"
+        and handoff.get("ok")
+    )
+
+
+def case_task_continuation_wrong_owner_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    claim = {
+        "id": "owner-task",
+        "title": "Owner task",
+        "owner": "agent-a",
+        "scope": ["src/**"],
+        "evidence": ["README.md"],
+    }
+    if not apply_plan(service, service.plan_claim_task(claim)).get("ok"):
+        return False
+    result = service.plan_continue_task(
+        {"task_id": "owner-task", "owner": "agent-b", "evidence": []}
+    )
+    return bool(
+        not result.get("ok")
+        and result.get("reason_codes") == ["TASK_CONTINUATION_OWNER_MISMATCH"]
+    )
+
+
+def case_task_continuation_diverged_base_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    claim = {
+        "id": "diverged-task",
+        "title": "Diverged task",
+        "owner": "agent-a",
+        "scope": ["src/**"],
+        "evidence": ["README.md"],
+    }
+    if not apply_plan(service, service.plan_claim_task(claim)).get("ok"):
+        return False
+    rewrite_task_ledger(
+        service,
+        lambda ledger: ledger["tasks"][0].update({"base_commit": "f" * 40}),
+    )
+    result = service.plan_continue_task(
+        {"task_id": "diverged-task", "owner": "agent-a", "evidence": []}
+    )
+    return bool(
+        not result.get("ok")
+        and result.get("reason_codes") == ["TASK_CONTINUATION_BASE_DIVERGED"]
+    )
+
+
+def case_task_continuation_uncommitted_evidence_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    claim = {
+        "id": "evidence-task",
+        "title": "Evidence task",
+        "owner": "agent-a",
+        "scope": ["src/**"],
+        "evidence": ["README.md"],
+    }
+    if not apply_plan(service, service.plan_claim_task(claim)).get("ok"):
+        return False
+    (service.project_root / "uncommitted.md").write_text("not committed\n", encoding="utf-8")
+    result = service.plan_continue_task(
+        {
+            "task_id": "evidence-task",
+            "owner": "agent-a",
+            "evidence": ["uncommitted.md"],
+        }
+    )
+    return bool(
+        not result.get("ok")
+        and result.get("reason_codes") == ["TASK_CONTINUATION_EVIDENCE_INVALID"]
+    )
+
+
 def handoff_fixture_receipt(
     service: ContextMemoryService,
     identifier: str,
@@ -1006,6 +1137,10 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("task-claim-schema-and-privacy-gate", case_task_claim_schema_and_privacy_gate),
     ("concurrent-task-plan-invalidated", case_concurrent_task_plan_invalidated),
     ("stale-task-base-blocks-handoff", case_stale_task_blocks_handoff),
+    ("task-continuation-rebases-and-unblocks-handoff", case_task_continuation_rebases_and_unblocks_handoff),
+    ("task-continuation-wrong-owner-rejected", case_task_continuation_wrong_owner_rejected),
+    ("task-continuation-diverged-base-rejected", case_task_continuation_diverged_base_rejected),
+    ("task-continuation-uncommitted-evidence-rejected", case_task_continuation_uncommitted_evidence_rejected),
     ("handoff-is-hash-verifiable", case_handoff_receipt),
     ("foreign-project-handoff-fails-closed", case_foreign_project_handoff_fails_closed),
     ("malformed-handoff-fields-fail-closed", case_malformed_handoff_fields_fail_closed),

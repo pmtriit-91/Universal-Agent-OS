@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from agent_os_context_memory import ContextMemoryService
+from agent_os_continuity_transactions import ContinuityTransactionService
 from agent_os_paths import portable_relative
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,8 +211,48 @@ def tool_context_memory_handoffs(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_context_memory.py", "handoffs"])
 
 
+def tool_context_memory_plan_continue(arguments: dict[str, Any]) -> dict[str, Any]:
+    return ContextMemoryService().plan_continue_task(arguments)
+
+
 def tool_continuity_doctor(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_continuity.py", "doctor"])
+
+
+def tool_continuity_plan(arguments: dict[str, Any]) -> dict[str, Any]:
+    operation = arguments.get("operation")
+    service = ContinuityTransactionService()
+    if operation == "initialize":
+        return service.plan_initialize()
+    if operation == "refresh":
+        return service.plan_refresh()
+    if operation == "migrate":
+        return service.plan_migrate()
+    if operation == "repair":
+        backup = arguments.get("backup")
+        if backup is not None and not isinstance(backup, str):
+            return error("INVALID_ARGUMENT", "backup must be a string when provided")
+        return service.plan_repair(backup)
+    if operation == "rollback":
+        transaction = arguments.get("transaction")
+        if not isinstance(transaction, str) or not transaction:
+            return error("INVALID_ARGUMENT", "transaction is required for rollback")
+        return service.plan_rollback(transaction)
+    return error("INVALID_ARGUMENT", "operation must be initialize, refresh, migrate, repair, or rollback")
+
+
+def tool_continuity_apply(arguments: dict[str, Any]) -> dict[str, Any]:
+    plan = arguments.get("plan")
+    confirm = arguments.get("confirm")
+    if not isinstance(plan, str) or not plan:
+        return error("INVALID_ARGUMENT", "plan is required")
+    if confirm is not True:
+        return error("WRITE_CONFIRMATION_REQUIRED", "confirm must be true")
+    return ContinuityTransactionService().apply(plan, True)
+
+
+def tool_continuity_transactions(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return ContinuityTransactionService().list_transactions()
 
 
 def tool_client_bridges(_arguments: dict[str, Any]) -> dict[str, Any]:
@@ -248,7 +290,11 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/context_memory_load": tool_context_memory_load,
     "agent_os/context_memory_tasks": tool_context_memory_tasks,
     "agent_os/context_memory_handoffs": tool_context_memory_handoffs,
+    "agent_os/context_memory_plan_continue": tool_context_memory_plan_continue,
     "agent_os/continuity_doctor": tool_continuity_doctor,
+    "agent_os/continuity_plan": tool_continuity_plan,
+    "agent_os/continuity_apply": tool_continuity_apply,
+    "agent_os/continuity_transactions": tool_continuity_transactions,
     "agent_os/client_bridges": tool_client_bridges,
     "agent_os/migration_inspect": tool_migration_inspect,
     "agent_os/publication_audit": tool_publication_audit,
@@ -407,8 +453,61 @@ TOOLS = [
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
+        "name": "agent_os/context_memory_plan_continue",
+        "description": "Plan an exact active-task continuation/rebase at current Git HEAD without applying it.",
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["task_id", "owner", "evidence"],
+            "properties": {
+                "task_id": {"type": "string"},
+                "owner": {"type": "string"},
+                "evidence": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {"type": "string"}
+                }
+            }
+        },
+    },
+    {
         "name": "agent_os/continuity_doctor",
         "description": "Diagnose the project continuity catalog, critical-set topology, source authority readiness, graph integrity, and registry/profile drift without writing.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "agent_os/continuity_plan",
+        "description": "Create a reviewable continuity initialize, refresh, migrate, repair, or rollback plan; no application state is applied.",
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["operation"],
+            "properties": {
+                "operation": {
+                    "type": "string",
+                    "enum": ["initialize", "refresh", "migrate", "repair", "rollback"]
+                },
+                "backup": {"type": "string"},
+                "transaction": {"type": "string"}
+            }
+        },
+    },
+    {
+        "name": "agent_os/continuity_apply",
+        "description": "Apply one reviewed continuity plan with backup, rollback verification, and durable receipt; explicit confirm=true is mandatory.",
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["plan", "confirm"],
+            "properties": {
+                "plan": {"type": "string"},
+                "confirm": {"const": True}
+            }
+        },
+    },
+    {
+        "name": "agent_os/continuity_transactions",
+        "description": "List validated application-owned continuity transaction receipts without mutating state.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {

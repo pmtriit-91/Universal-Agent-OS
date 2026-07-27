@@ -354,7 +354,8 @@ Exit gate:
 ### AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1–W3 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W4 Ready và chưa được claim.**
+PASS_AFTER_REMEDIATION; W4 đã local-verify `PASS_AFTER_REMEDIATION`, chờ content
+checkpoint và durable handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -451,8 +452,17 @@ identity tuple, revision rule, task-ledger mapping và bounded failure path. Foc
 continuity PASS `36/36`, Context Memory `39/39`, Core working manifest `223/223` và
 aggregate `43/43`. Canonical application catalog chưa được materialize đúng non-goal
 W3. Content checkpoint là `8cb40e4`; durable receipt
-`handoff-7359d25602e5aa0599449819` đã đóng task. W4 chuyển sang `Ready` nhưng chưa
-được claim. AOS-14 vẫn là verified release gần nhất và không có hosted CI claim mới.
+`handoff-7359d25602e5aa0599449819` đã đóng task. W4 được claim tại base `4870f74`,
+implement continuity transaction service cùng task continuation, backup/rollback,
+repair và migration v0→v1 đã đăng ký. Final Review W4 trả
+`PASS_AFTER_REMEDIATION`: transaction fixture `16/16`, Continuity W3 `36/36`,
+Context Memory `43/43`, Core working manifest `228/228` và aggregate `44/44`.
+Catalog application-owned đã được materialize bằng receipt
+`continuity-tx-88f803695e92cfc847a35a49`; topology `complete`, còn authority
+`unavailable` có chủ đích trong dirty pre-checkpoint state vì source canonical chưa
+ở content commit và Genesis vẫn `missing`. W4 chờ content checkpoint cùng durable
+handoff; W5 chưa được mở. AOS-14 vẫn là verified release gần nhất và không có hosted
+CI claim mới.
 
 Công việc:
 

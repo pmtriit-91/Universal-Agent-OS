@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w3-continuity-doctor-working",
-  "created_at": "2026-07-27T15:28:48Z",
+  "release_id": "aos15-w4-continuity-transactions-working",
+  "created_at": "2026-07-27T16:05:45Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "73f63b99e0e291810b13bf8bf8d8515fb27b88d0"
+    "created_from_repository_head": "4870f74619aa9a0db016957a29e730ae96621367"
   },
   "excluded_scopes": [
     "project/**",
@@ -130,7 +130,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "3d704a467b7775222ebf382bc14713d9d7dffec303d0b24aa33380a2e6ce3e63"
+      "sha256": "6e299761b2a32fc8c6ff0b7e0c736188f52af1e8185b728864e42bdbea59efdf"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -140,12 +140,17 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "a34c86b5cce16f9195c84f4a8c08438587b89550291719ee5edc130ff43027e2"
+      "sha256": "09b4acc7409c3c5ddf6a49a7533ff212bf61d24427d1d4ba4cd65d194f669a23"
     },
     {
       "path": "_tools/agent_os_continuity.py",
       "type": "file",
       "sha256": "b5d7898f3744e721581feb0c5f2f530c2b544f833a9adc2ff3b0b20b06ac14cf"
+    },
+    {
+      "path": "_tools/agent_os_continuity_transactions.py",
+      "type": "file",
+      "sha256": "d64bd27b0dae265a06ad1544ae6f99f6801ca7f0aa799ab03492b98ac186e689"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -175,7 +180,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "e25b5c9a6074ad0f878068bd0d4d169284ce9847182ea56af5eb9bb5012333bf"
+      "sha256": "71684669a40c9034ef6a47062c4a515a98af6cb56b1da61893448cde80f129a7"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -245,7 +250,12 @@
     {
       "path": "_tools/test-context-memory.py",
       "type": "file",
-      "sha256": "71c611779d164f4f540ac8668ee5ed8c95ed9801508f05f004c1f370933b57e6"
+      "sha256": "2ed8dda2c1382ee213c2761bd953cb6d4ddf6661eb9409e349f5f2b9add231ad"
+    },
+    {
+      "path": "_tools/test-continuity-transactions.py",
+      "type": "file",
+      "sha256": "d15c9adc631a17d8f330732af0a280a497a6a3252b91a051e4541701b581dc81"
     },
     {
       "path": "_tools/test-continuity.py",
@@ -483,9 +493,19 @@
       "sha256": "ae2f69785d67fd248ee6510d3c3e3884718647b3664c2d5a979384504e810c16"
     },
     {
+      "path": "core/contracts/continuity-backup-index.schema.json",
+      "type": "file",
+      "sha256": "427d3bedee26510e3b3e724534302bf2c872eea4f8b3d36bfb5637752031b73f"
+    },
+    {
       "path": "core/contracts/continuity-catalog.schema.json",
       "type": "file",
       "sha256": "fb634a16b9c11d8eb19b559c9d02ad973f0a0aa9311e29900b1ed8cf964cfd7f"
+    },
+    {
+      "path": "core/contracts/continuity-transaction-receipt.schema.json",
+      "type": "file",
+      "sha256": "8bd701c074bb0189b2fffea6189143ef3d8952a03790e1ea52f15c270a0bc48c"
     },
     {
       "path": "core/contracts/handoff-receipt.schema.json",
@@ -640,7 +660,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "d5fba14de816e24fe04238c4e8405564568ad0295909f13c3c6f359606f7f499"
+      "sha256": "28c3f13994d1fcf49d5d8bd0915b3cdb29070e145b3f1d188b814708ebc50926"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -676,6 +696,11 @@
       "path": "memory/context-refresh.md",
       "type": "file",
       "sha256": "a031340974a62424b2ac1af75bf7f33ec4baa33d5ff36a91f5e216fb410ddb04"
+    },
+    {
+      "path": "memory/continuity-migrations.json",
+      "type": "file",
+      "sha256": "e71b697f22727411d6c536e86491955626e0e67572431bde861536c5d073c5e4"
     },
     {
       "path": "memory/continuity-record-types.json",

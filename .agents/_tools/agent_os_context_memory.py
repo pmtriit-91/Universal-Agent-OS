@@ -1374,6 +1374,87 @@ class ContextMemoryService:
         desired = self.desired_with_manifest(self.current_stores(), ledger, self.document(MANIFEST_REL, {}))
         return self.create_plan("claim-task", desired, {"task_id": identifier, "owner": task["owner"]})
 
+    def plan_continue_task(self, proposal: Any) -> dict[str, Any]:
+        allowed = {"task_id", "owner", "evidence"}
+        if not isinstance(proposal, dict) or set(proposal) != allowed or has_forbidden_payload(proposal):
+            return {"ok": False, "reason_codes": ["TASK_CONTINUATION_PROPOSAL_INVALID"]}
+        task_id = proposal.get("task_id")
+        owner = proposal.get("owner")
+        evidence = proposal.get("evidence")
+        if (
+            not isinstance(task_id, str)
+            or not SAFE_ID.fullmatch(task_id)
+            or not isinstance(owner, str)
+            or not 1 <= len(owner) <= 128
+            or not valid_string_list(evidence, 0, 64)
+        ):
+            return {"ok": False, "reason_codes": ["TASK_CONTINUATION_PROPOSAL_INVALID"]}
+        ledger = deepcopy(self.document(TASKS_REL, {}))
+        project_id = str(self.binding().get("project_id", ""))
+        task_errors, task_stale, task_conflicts = self.validate_tasks(ledger, project_id)
+        non_base_errors = [
+            item
+            for item in task_errors
+            if item.get("code") != "TASK_BASE_COMMIT_STALE"
+        ]
+        unrelated_stale = [
+            item
+            for item in task_stale
+            if item.get("id") != task_id or item.get("code") != "TASK_BASE_COMMIT_STALE"
+        ]
+        if non_base_errors or unrelated_stale or task_conflicts:
+            return {
+                "ok": False,
+                "reason_codes": ["TASK_CONTINUATION_LEDGER_INVALID"],
+                "errors": [*non_base_errors, *unrelated_stale],
+                "conflicts": task_conflicts,
+            }
+        task = next(
+            (item for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("id") == task_id),
+            None,
+        )
+        if not isinstance(task, dict) or task.get("status") not in ACTIVE_TASK_STATES:
+            return {"ok": False, "reason_codes": ["TASK_CONTINUATION_NOT_ACTIVE"]}
+        if task.get("owner") != owner:
+            return {"ok": False, "reason_codes": ["TASK_CONTINUATION_OWNER_MISMATCH"]}
+        head = self.head()
+        base = task.get("base_commit")
+        if not head:
+            return {"ok": False, "reason_codes": ["GIT_HEAD_UNAVAILABLE"]}
+        if not isinstance(base, str) or not self.commit_exists(base) or not self.commit_is_ancestor(base):
+            return {
+                "ok": False,
+                "reason_codes": ["TASK_CONTINUATION_BASE_DIVERGED"],
+                "base_commit": base,
+                "current_head": head,
+            }
+        for relative in evidence:
+            _ref, errors = self.committed_evidence_ref(relative)
+            if errors:
+                return {
+                    "ok": False,
+                    "reason_codes": ["TASK_CONTINUATION_EVIDENCE_INVALID"],
+                    "errors": errors,
+                }
+        task["base_commit"] = head
+        task["updated_at"] = iso_time(self.now())
+        task["evidence"] = list(dict.fromkeys([*task.get("evidence", []), *evidence]))
+        desired = self.desired_with_manifest(
+            self.current_stores(),
+            ledger,
+            self.document(MANIFEST_REL, {}),
+        )
+        return self.create_plan(
+            "continue-task",
+            desired,
+            {
+                "task_id": task_id,
+                "owner": owner,
+                "previous_base_commit": base,
+                "continued_base_commit": head,
+            },
+        )
+
     def plan_handoff(self, proposal: Any) -> dict[str, Any]:
         allowed = {"task_id", "from_owner", "to_owner", "verified_outcomes", "unresolved_risks", "next_action", "evidence"}
         if not isinstance(proposal, dict) or set(proposal) != allowed or has_forbidden_payload(proposal):
@@ -1600,6 +1681,8 @@ def main() -> None:
     propose.add_argument("--input", required=True)
     claim = commands.add_parser("plan-claim")
     claim.add_argument("--input", required=True)
+    continuation = commands.add_parser("plan-continue")
+    continuation.add_argument("--input", required=True)
     handoff = commands.add_parser("plan-handoff")
     handoff.add_argument("--input", required=True)
     compact = commands.add_parser("plan-compact")
@@ -1624,6 +1707,8 @@ def main() -> None:
             result = service.plan_upsert(read_input(args.input))
         elif args.command == "plan-claim":
             result = service.plan_claim_task(read_input(args.input))
+        elif args.command == "plan-continue":
+            result = service.plan_continue_task(read_input(args.input))
         elif args.command == "plan-handoff":
             result = service.plan_handoff(read_input(args.input))
         elif args.command == "plan-compact":

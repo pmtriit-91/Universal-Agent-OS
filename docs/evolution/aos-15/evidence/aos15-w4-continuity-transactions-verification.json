@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-w4-continuity-transactions-verification",
+  "phase_id": "aos-15",
+  "workstream_id": "AOS15-W4",
+  "task_id": "aos15-w4-continuity-transactions",
+  "base_commit": "4870f74619aa9a0db016957a29e730ae96621367",
+  "verified_at": "2026-07-27T16:05:49Z",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "scope": {
+    "implemented": [
+      "reviewable initialize, refresh, migrate, repair and rollback plans",
+      "strict backup index and transaction receipt contracts",
+      "backup-before-write, atomic application and verified rollback",
+      "registered fail-closed continuity draft-v0 to v1 migration",
+      "Context Memory active-task continuation transaction",
+      "CLI and MCP transaction adapters",
+      "application-owned continuity catalog, projection, backup and receipt"
+    ],
+    "excluded": [
+      "retention or summarize-and-archive mutation",
+      "offline export or restore bundle",
+      "clean-clone multi-generation release recovery",
+      "owner confirmation or Genesis creation",
+      "automatic commit or push",
+      "hosted CI observation"
+    ]
+  },
+  "verification": [
+    {
+      "command": "python3 .agents/_tools/test-continuity-transactions.py",
+      "passed": 16,
+      "total": 16,
+      "non_executable": 2,
+      "deferred": [
+        "C23:AOS15-W5",
+        "C26:AOS15-W6"
+      ]
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity.py",
+      "passed": 36,
+      "total": 36
+    },
+    {
+      "command": "python3 .agents/_tools/test-context-memory.py",
+      "passed": 43,
+      "total": 43
+    },
+    {
+      "command": "python3 .agents/_tools/agent_os_lifecycle.py verify-core",
+      "passed": 228,
+      "total": 228,
+      "release_id": "aos15-w4-continuity-transactions-working"
+    },
+    {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py",
+      "passed": 44,
+      "total": 44
+    }
+  ],
+  "contract_hashes": {
+    ".agents/core/contracts/continuity-backup-index.schema.json": "427d3bedee26510e3b3e724534302bf2c872eea4f8b3d36bfb5637752031b73f",
+    ".agents/core/contracts/continuity-transaction-receipt.schema.json": "8bd701c074bb0189b2fffea6189143ef3d8952a03790e1ea52f15c270a0bc48c",
+    ".agents/memory/continuity-migrations.json": "e71b697f22727411d6c536e86491955626e0e67572431bde861536c5d073c5e4",
+    ".agents/_tools/agent_os_continuity_transactions.py": "d64bd27b0dae265a06ad1544ae6f99f6801ca7f0aa799ab03492b98ac186e689",
+    ".agents/_tools/agent_os_context_memory.py": "09b4acc7409c3c5ddf6a49a7533ff212bf61d24427d1d4ba4cd65d194f669a23",
+    ".agents/_tools/test-continuity-transactions.py": "d15c9adc631a17d8f330732af0a280a497a6a3252b91a051e4541701b581dc81",
+    ".agents/_tools/test-context-memory.py": "2ed8dda2c1382ee213c2761bd953cb6d4ddf6661eb9409e349f5f2b9add231ad",
+    ".agents/_manifest/base-release-manifest.json": "c97f4bd5faf455ea624c98e6fcefbce254ad4d990025ee2e386ba95893417588"
+  },
+  "materialization": {
+    "transaction_id": "continuity-tx-88f803695e92cfc847a35a49",
+    "backup_id": "continuity-backup-aaa63474c386c45aeef773c6",
+    "catalog_sha256": "0ebb43ef5dc19b11092bfeb69776fa12716de93cadce0e2bf025c215d00b785b",
+    "projection_sha256": "7f06f9b1d3b0f79f81d03f68e9469098140c9c6ce9d65b63f8d5a8b4260f68e7",
+    "backup_index_sha256": "d7ea227891c50b9280a8876f4c30e458af0e7f52f89340af6e6d21b512d7f128",
+    "transaction_receipt_file_sha256": "40bfdb47a922c471893683c9846e47fd7b05409db94af2836576ec7126eb083a",
+    "topology_state": "complete",
+    "authority_state": "unavailable",
+    "authority_reason": "dirty pre-checkpoint canonical sources plus state-aware Genesis missing"
+  },
+  "derived_state": {
+    "working_manifest_provenance": "working-baseline",
+    "verified_release_created": false,
+    "hosted_ci_claimed": false,
+    "w5_opened": false
+  },
+  "privacy": {
+    "raw_conversation_stored": false,
+    "prompt_stored": false,
+    "chain_of_thought_stored": false,
+    "secret_stored": false
+  }
+}
