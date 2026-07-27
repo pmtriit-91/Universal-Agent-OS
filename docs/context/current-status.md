@@ -17,9 +17,10 @@ và challenge gate đã checkpoint; W2 design hiện đã qua Final Review Gate.
 CR-F08 đã checkpoint/handoff. Cumulative rerun trên source hợp nhất phát hiện và
 remediate thêm CR-F09/CR-F10; verdict là `PASS_AFTER_REMEDIATION` với Core 217/217
 và aggregate 42/42. Content `0b825ce` cùng handoff `eec3a21` đã đóng gate;
-AOS15-W3 sau đó đã được claim tại base `73f63b9`; implementation read-only hiện đạt
-Final Review `PASS_AFTER_REMEDIATION`, nhưng chưa có content checkpoint hoặc durable
-handoff.
+AOS15-W3 sau đó được claim tại base `73f63b9`, đạt Final Review
+`PASS_AFTER_REMEDIATION` và đã checkpoint content tại `8cb40e4`. Durable handoff
+`handoff-7359d25602e5aa0599449819` đóng task W3; W4 chuyển sang `Ready` nhưng chưa
+được claim.
 
 AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
 `handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
@@ -189,7 +190,9 @@ Core working manifest `223/223` và aggregate `43/43`. Review đã remediate ide
 tuple, missing revision rule, task-ledger result mapping và bounded failure path;
 verdict là `PASS_AFTER_REMEDIATION`. Canonical workspace vẫn chưa materialize
 application-owned `continuity.json`, nên continuity doctor trả `UNCONFIGURED` có chủ
-đích. W3 task còn `active`, chưa checkpoint/handoff; W4 chưa được claim. Evidence:
+đích. Content checkpoint W3 là `8cb40e4`; durable receipt
+`handoff-7359d25602e5aa0599449819` đã đóng task. W4 ở trạng thái `Ready`, chưa được
+claim. Evidence:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.
 

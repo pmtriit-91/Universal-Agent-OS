@@ -1,8 +1,7 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1, W2 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; AOS15-W3 implementation đã qua Final Review
-PASS_AFTER_REMEDIATION và chờ checkpoint/handoff**
+Trạng thái: **W1–W3 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
+PASS_AFTER_REMEDIATION; AOS15-W4 Ready và chưa được claim**
 
 ## Mục đích
 
@@ -66,8 +65,8 @@ Kết luận: **PROCEED_WITH_GATES**.
 | --- | --- | --- |
 | AOS15-W1 | Inventory contract hiện tại, constitution review và challenge gate | Verified |
 | AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Verified |
-| AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Local verified; checkpoint pending |
-| AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Planned |
+| AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
+| AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Ready |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Planned |
 | AOS15-W6 | Multi-generation, partial-loss, clean-clone adversarial release | Planned |
 
@@ -265,9 +264,11 @@ PASS `36/36`, Context Memory `39/39`, Core `223/223` và aggregate `43/43`.
 Verification nằm tại
 [`evidence/aos15-w3-continuity-doctor-verification.json`](evidence/aos15-w3-continuity-doctor-verification.json)
 và review tại
-[`analysis/w3-final-review.md`](analysis/w3-final-review.md). W3 vẫn chờ content
-checkpoint/durable handoff; write migration, task continuation/rebase, retention và
-export/restore tiếp tục thuộc W4/W5 và chưa được mở.
+[`analysis/w3-final-review.md`](analysis/w3-final-review.md). W3 đã checkpoint tại
+content `8cb40e4` và đóng bằng receipt
+`handoff-7359d25602e5aa0599449819`. Write migration, task continuation/rebase,
+backup/rollback và repair thuộc W4; retention cùng export/restore tiếp tục thuộc W5.
+W4 hiện `Ready` nhưng chưa được claim.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

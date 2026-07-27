@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7359d25602e5aa0599449819",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w3-continuity-doctor",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f",
+  "created_at": "2026-07-27T15:42:11Z",
+  "verified_outcomes": [
+    "AOS15-W3 defines the strict continuity catalog schema, Core record-type registry, recovery profile, and unbound consumer template without copying canonical payloads into a competing authority.",
+    "The read-only continuity doctor validates project binding, exact Core contract hashes, Git-reachable evidence, identity and revision rules, dependency and supersession topology, provider readiness, privacy, and bounded catalog/projection budgets.",
+    "CLI and MCP expose the same canonical doctor; the canonical source workspace returns structured UNCONFIGURED with CONTINUITY_CATALOG_MISSING because W3 intentionally does not materialize the application-owned catalog.",
+    "Final Review returned PASS_AFTER_REMEDIATION after resolving four material findings; focused continuity passed 36/36, Context Memory regression passed 39/39, Core passed 223/223, and aggregate evaluation passed 43/43 locally."
+  ],
+  "unresolved_risks": [
+    "The public continuation/rebase transaction does not exist yet; the current checkpoint procedure still requires task-ledger rebasing before handoff and is an explicit AOS15-W4 scope.",
+    "The application-owned continuity catalog, schema migration, backup, rollback, and repair transactions remain intentionally deferred to AOS15-W4.",
+    "No new hosted CI result is claimed; hosted CI observation remains with the owner under the established project operating preference."
+  ],
+  "next_action": "At the clean W3 handoff checkpoint, run lifecycle and Context Memory doctors, resolve the executor workflow, then claim AOS15-W4 at the exact Git HEAD. Implement schema migration, active-task continuation/rebase, backup, rollback, and repair transactions without pulling W5 retention, archive, export, or restore scope forward.",
+  "evidence": [
+    {
+      "path": ".agents/core/contracts/continuity-catalog.schema.json",
+      "sha256": "fb634a16b9c11d8eb19b559c9d02ad973f0a0aa9311e29900b1ed8cf964cfd7f",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": ".agents/memory/continuity-record-types.json",
+      "sha256": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": ".agents/memory/continuity-recovery-profiles.json",
+      "sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": ".agents/project-template/context/continuity.json",
+      "sha256": "eacf005115b3974bf2c02a8aef4c42b1458623038f76e8b4d3bed81139c143c9",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity.py",
+      "sha256": "b5d7898f3744e721581feb0c5f2f530c2b544f833a9adc2ff3b0b20b06ac14cf",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity.py",
+      "sha256": "6ddf946b18497ad9b4b4c4b4d75784946c54f2bac42ba0f4c11d9544dd889879",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w3-final-review.md",
+      "sha256": "cfb5cf29100b716696f3122e4494243fdd17acaa84d7654ac71fbf29a6dbe8cc",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json",
+      "sha256": "36d6b1a11edd0c45c87992f11712a53b767fa21b4d06091994619e065480a3d1",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "edf697517535ddd5477d934900e879b7990b67843c74589267f13690e8ff3878",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "b535dec11c2326760e5827d024e3a90603dd89d75e327bdd10e40934b098e1a2",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "8b529dcc5e5594eb96b5b5af6e1b0984be0b48f4930ec9a9a774fb49336bff1f",
+      "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+    }
+  ],
+  "content_sha256": "630e04c693045eebda31ffeb36e9c46bd4bc3106257fe856b8cca6e93a1c6be4"
+}

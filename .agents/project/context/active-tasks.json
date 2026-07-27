@@ -943,15 +943,25 @@
         ".agents/project/context/**",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "73f63b99e0e291810b13bf8bf8d8515fb27b88d0",
-      "status": "active",
+      "base_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f",
+      "status": "handed-off",
       "claimed_at": "2026-07-27T15:11:01Z",
-      "updated_at": "2026-07-27T15:11:01Z",
+      "updated_at": "2026-07-27T15:42:11Z",
       "evidence": [
         "docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md",
         "docs/evolution/aos-15/phase-charter.md",
         "docs/work-governance-contract.md",
-        ".agents/project/context/handoffs/handoff-383cd6bb5f6b67b65eaefffc.json"
+        ".agents/project/context/handoffs/handoff-383cd6bb5f6b67b65eaefffc.json",
+        ".agents/core/contracts/continuity-catalog.schema.json",
+        ".agents/memory/continuity-record-types.json",
+        ".agents/memory/continuity-recovery-profiles.json",
+        ".agents/project-template/context/continuity.json",
+        ".agents/_tools/agent_os_continuity.py",
+        ".agents/_tools/test-continuity.py",
+        "docs/evolution/aos-15/analysis/w3-final-review.md",
+        "docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json",
+        "docs/context/current-status.md",
+        "docs/roadmap.md"
       ]
     }
   ]
