@@ -10,40 +10,40 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1/W2 và CR-F01–CR-F08 đã checkpoint/handoff; CR-F08 nằm tại content c4b8790 và handoff 75753e3. Cumulative Phase Review đã trả PASS_AFTER_REMEDIATION sau CR-F09/CR-F10, content checkpoint tại 0b825ce và durable receipt handoff-383cd6bb5f6b67b65eaefffc ghi nhận hoàn tất. AOS15-W3 là workstream kế tiếp đủ điều kiện nhưng vẫn chưa mở trong checkpoint này. Current manifest là working-baseline, không phải verified release. Hosted CI observation thuộc chủ sở hữu.",
+      "summary": "AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1–W4 và CR-F01–CR-F10 đã checkpoint/handoff; W4 content tại 551e6e8, durable handoff handoff-b2d23e2ee8d15b230c1297b7 và continuity refresh transaction continuity-tx-018f5d6637727e99cf4f6872 đã hoàn tất. Continuity topology complete, toàn bộ 6 required reference available; actual Project Genesis vẫn missing có chủ đích theo state-aware boundary. AOS15-W5 là workstream kế tiếp nhưng chưa được claim hoặc mở. Current manifest là working-baseline, không phải verified release. Hosted CI observation thuộc chủ sở hữu.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "8beb0e4e7194fef845096dfd193e0d5032ea0229bdc60ac39c686d9defb5e1aa",
-          "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+          "git_commit": "1aa03414fa142922c43896ca18eb35328ed798d4"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-7422f1ee0b84a1d275fcfad4.json",
-          "sha256": "1c4eebae8be6c4f42c19e0c8ec1ce2d26c4c707bcfd315eb4319596e37d997df",
-          "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+          "path": "docs/evolution/aos-15/analysis/w4-final-review.md",
+          "sha256": "34d5fef06ec6dc98e1806118e81ba5b9dcb22c07214ccfbbf6537ccaebc1bc57",
+          "git_commit": "1aa03414fa142922c43896ca18eb35328ed798d4"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-99bde7e6d7015d8d820044e3.json",
-          "sha256": "796ceb3a7420bfb48b330db46ed2b8ad87de69b1658ee243c10422fe80e00d21",
-          "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+          "path": ".agents/project/context/handoffs/handoff-b2d23e2ee8d15b230c1297b7.json",
+          "sha256": "1c83fc6af2623f777b2e83feebc2402feb819cc8b4c67869c4e3ae099248997f",
+          "git_commit": "1aa03414fa142922c43896ca18eb35328ed798d4"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-383cd6bb5f6b67b65eaefffc.json",
-          "sha256": "8efd25f99b91ac1f7daf1d4001df3f8c0a325fec735769bd43c5988f02c3e923",
-          "git_commit": "8cb40e43e9cdd7c22181a60e39faac0e5c9f9b2f"
+          "path": ".agents/project/context/continuity-transactions/continuity-tx-018f5d6637727e99cf4f6872.json",
+          "sha256": "798078ef36d0c67da27b13de3c7cae4fded8a3f0fc95f206217b04ac953de98c",
+          "git_commit": "1aa03414fa142922c43896ca18eb35328ed798d4"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-27T15:41:10Z",
+      "updated_at": "2026-07-28T02:00:15Z",
       "supersedes": [],
       "tags": [
         "aos-15",
         "context-continuity",
-        "cumulative-review",
-        "cumulative-gate-checkpointed",
-        "w3-ready"
+        "w4-complete",
+        "w5-ready-not-claimed",
+        "working-baseline"
       ]
     },
     {
