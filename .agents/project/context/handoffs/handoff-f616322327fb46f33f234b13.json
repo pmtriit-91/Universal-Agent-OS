@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f616322327fb46f33f234b13",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1c1-transaction-lock-primitive",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "65aa806c0a38c65446bd25688725b0de89594d76",
+  "created_at": "2026-07-29T15:09:07Z",
+  "verified_outcomes": [
+    "P1c1 added only the shared kernel-backed transaction-lock primitive and its focused shard; the exact six non-generated paths contain two code/test owners plus four durable authority documents.",
+    "The primitive retains a stable lock file, uses POSIX flock or Windows msvcrt byte-range exclusion as liveness authority, bounds diagnostic metadata at 1024 bytes, and never treats metadata as transaction completion authority.",
+    "Focused proof passed 10 of 10 cases covering stable-file retention, idempotent release, reacquisition, independent domains, legacy and corrupt fail-closed behavior, invalid owner rejection, live-owner exclusion, and crash recovery.",
+    "Conservative code and test churn is 318 of 320 lines; py_compile, Ruff format and check, and exact-file Pyright passed with a 120-second watchdog, five-second heartbeat, process-tree kill, and zero retry.",
+    "W6 remains six registered, two executable, and four deferred; stale-lock selector returned expected exit 2 with W6_CASE_DEFERRED, one attempt, closed streams, and no timeout or protocol error.",
+    "Working manifest and Core match 269 of 269 entries, documentation governance and phase review each pass 6 of 6, Adapter is BOUND, diff check is clean, and no hosted Actions run was triggered or claimed."
+  ],
+  "unresolved_risks": [
+    "P1c1 is a primitive only and does not make the W6 stale-lock integration gate executable.",
+    "P1c2a must migrate only Context Memory acquire and release plus a new focused shard; it must not add cases to the 1640-line test-context-memory.py or absorb Continuity and portability consumers.",
+    "Windows msvcrt behavior is implemented but has only local static validation until authorized cross-platform evidence is available after hosted minutes reset.",
+    "Legacy empty or corrupt lock files intentionally fail closed because they carry no trustworthy owner or kernel-liveness evidence."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then perform read-only exact-scope inventory and claim only P1c2a Context Memory adoption plus its new focused shard within the six-path, 260-line, eight-case ceiling.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "1644442976e9c1daa848268d405c36d42efd388e3b0a0c0392ba62a2f8548da0",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "907d4cda2326b670b95755cf1ec02315061fef9882ddb5bc572aec56fb0e29c6",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "7282d752efc906fe16d0b3f2a6c825bb7304d5535813830b503037ada77d4496",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a1ed090b243081cb96ee482ca0f9800380cc74fb270aebbeef88df24dda69ec9",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "549eed57cf6d43c69120d01290cbe02d15e7eea97639099b5889f30bc26cad4a",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+      "sha256": "7cdf713b4b433ddd693fffcc5ccfa1359b1e03713dcb75858bdd9e07a71687dc",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "cabe1882d8ff258b7e9f3df44f4274c79fa8142519602e1ad6527141ac5590b3",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "4f98eb4634f0fb71334a8289143623f957967a1b58d35077c5e1d60452ecd860",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+      "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142",
+      "git_commit": "65aa806c0a38c65446bd25688725b0de89594d76"
+    }
+  ],
+  "content_sha256": "7fbff2bdf040993967be262ea5100e3e16f89881a089681f37f76d846077173e"
+}
