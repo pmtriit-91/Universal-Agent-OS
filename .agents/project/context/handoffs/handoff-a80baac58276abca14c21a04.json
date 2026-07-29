@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a80baac58276abca14c21a04",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1c2a-context-memory-lock-adoption",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5",
+  "created_at": "2026-07-29T15:24:21Z",
+  "verified_outcomes": [
+    "P1c2a changed only Context Memory lock adoption and one focused shard across the exact six non-generated paths; it did not modify the 1640-line acceptance monolith, Continuity, or portability consumers.",
+    "Context Memory apply now retains a stable lock file and uses the shared kernel-backed primitive with owner context-memory-apply; release drops kernel ownership without unlinking the file.",
+    "Live-owner exclusion preserves TRANSACTION_BUSY compatibility while returning TRANSACTION_LOCK_BUSY evidence, and legacy empty or corrupt metadata fails closed with TRANSACTION_LOCK_LEGACY_UNVERIFIED before target writes or receipts.",
+    "Conservative source and test churn is 199 of 260 lines; the focused shard passed 6 of 6 and the Context Memory acceptance suite passed 55 of 55 under a 120-second watchdog, five-second heartbeat, process-tree kill, and zero retry.",
+    "py_compile, Ruff lint, exact-file Pyright, and new-shard Ruff format check passed; the existing monolith whole-file formatter drift was not absorbed after an attempted broad reformat was stopped and fully restored outside the intended patch.",
+    "W6 remains six registered, two executable, and four deferred; stale-lock selector returned expected exit 2 with W6_CASE_DEFERRED, one attempt, closed streams, and no timeout or protocol error.",
+    "Working manifest and Core match 270 of 270 entries, documentation governance and phase review each pass 6 of 6, Adapter is BOUND, diff check is clean, and no hosted Actions run was triggered or claimed."
+  ],
+  "unresolved_risks": [
+    "P1c2a adopts the primitive only in Context Memory and intentionally leaves the W6 stale-lock integration gate deferred.",
+    "P1c2b must migrate only Continuity transaction acquire and release plus a new focused shard within six non-generated paths, 260 source/test lines, and eight focused cases; it must not absorb portability coordination.",
+    "Windows msvcrt behavior remains locally static through the shared primitive until authorized cross-platform evidence is available after hosted minutes reset.",
+    "The supplemental task-scope suite currently passes 7 of 8 because its historical continuation fixture targets P1a1r, which is already handed-off at HEAD; this pre-existing fixture debt is outside P1c2a lock scope.",
+    "The 2505-line Context Memory monolith is not normalized to the current Ruff formatter; future formatting requires a dedicated bounded maintenance task rather than incidental reformatting."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then perform read-only exact-scope inventory and claim only P1c2b Continuity lock adoption plus its new focused shard within the six-path, 260-line, eight-case ceiling.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "bdcf52a9fb7705d60d950a8c2c76813d8374876fcbbdc8553f87dca0dbeec06d",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "33fd0fea578b011f43ae1491c2fd96b5acf24c70ed2279d4e4ca7692ddc607e9",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "512add4ad6cc1e2306516472d315ef1222df53d64d9c751b940fcd254087d205",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "579c0fa543655dd070c848e454c95eb386ffa69d324816fbde0140a06e2d7e98",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "549eed57cf6d43c69120d01290cbe02d15e7eea97639099b5889f30bc26cad4a",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "683335c79718d514f94c1a5a0fc09f18f7765ecc4a496c39ecfd2bc645f364ec",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-transaction-lock.py",
+      "sha256": "377889686a7a6c29b5f05904c3c9f08347e465f300d323d44ff49ef991a413b6",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory.py",
+      "sha256": "99afbb367534afbbf953dad06b318b64521bf5d722deff53371407af28b47657",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-task-scopes.py",
+      "sha256": "500e57044301eb999ea64542b11f1ac95ca69926f3c33fc9e636a118b6bc22fe",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "4f98eb4634f0fb71334a8289143623f957967a1b58d35077c5e1d60452ecd860",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+      "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c939717ff4d5dfff8fbb25ca21914640ea491d65172e009914390406414bf508",
+      "git_commit": "09df4e2461fbbe7d9fae015546f11fbf9d86d7e5"
+    }
+  ],
+  "content_sha256": "64a710143e86851046a1b6bb9ef3042de59fbe49e84cc5c1255b8c1a8529d839"
+}
