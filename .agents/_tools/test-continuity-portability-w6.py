@@ -14,13 +14,13 @@ from typing import Any
 
 from test_continuity_portability_supervisor import supervise_command
 
-HARNESS_VERSION = "aos15-w6-p1a2d-v1"
+HARNESS_VERSION = "aos15-w6-p1b4-v1"
 DEFAULT_TIMEOUT_SECONDS = 30
 MAX_TIMEOUT_SECONDS = 120
 HEARTBEAT_SECONDS = 5
 AUTOMATIC_RETRIES = 0
 DEFERRED_REASON_CODE = "W6_CASE_DEFERRED"
-EXECUTABLE_SHARD_IDS = {"windows-path"}
+EXECUTABLE_SHARD_IDS = {"windows-path", "dependency-order"}
 BASELINE_CASE_SET_SHA256 = (
     "711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a"
 )

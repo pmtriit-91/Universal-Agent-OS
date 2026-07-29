@@ -360,7 +360,7 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành b�
 P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
-và P1b1/P1b2 đã handoff; P1b3 Final Review PASS, đang chờ content commit.**
+và P1b1–P1b3 đã handoff; P1b4 Final Review PASS, đang chờ content commit.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -576,8 +576,18 @@ reverse execution order. Actual source/test/schema churn `268/380`; focused PASS
 Forged/malformed order fail closed trước backup/write hoặc receipt admission;
 injected failure rollback byte-for-byte. Working manifest và Core PASS `267/267`;
 documentation-governance/phase-review PASS `6/6`; Adapter `BOUND`, diff check sạch;
-Final Review toàn diff PASS. W6 registry và dependency-order gate vẫn deferred;
-P1b4 bị chặn đến content commit, continuation và handoff P1b3.
+Final Review toàn diff PASS. W6 registry và dependency-order gate vẫn deferred; tại
+checkpoint đó P1b4 còn chờ content commit, continuation và handoff P1b3.
+
+P1b3 đã content/handoff/refresh tại `37169d0`/`1696542`/`6794ec7`, receipt
+`handoff-a5027f2a02a2604855baf4dd`. P1b4 activation chỉ sửa hai test-owner file với
+conservative churn `137/300`, replay ba proof `10/10 + 10/10 + 8/8`. Selector
+dependency-order PASS `1/1`; mixed aggregate expected exit `2` báo đúng `2 passed /
+4 deferred`, một attempt, zero retry, closed streams và không timeout. Compile,
+Ruff/format/Pyright PASS; working manifest/Core `267/267`,
+documentation/phase-review `6/6`, Adapter `BOUND`, diff check sạch và Final Review
+toàn diff PASS. Dependency-order behavior gate được tính PASS; P1c chỉ mở sau
+content commit, continuation và handoff P1b4.
 
 Công việc:
 

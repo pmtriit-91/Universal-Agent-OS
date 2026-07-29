@@ -2131,6 +2131,40 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1b4-dependency-activation",
+      "title": "Activate only the dependency-order W6 shard and preserve four deferred gates",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "6794ec7ac7474c598224639489885977102ae4de",
+      "status": "active",
+      "claimed_at": "2026-07-29T14:30:35Z",
+      "updated_at": "2026-07-29T14:30:35Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-a5027f2a02a2604855baf4dd.json",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-order-primitive.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-plan.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-apply.py"
+      ]
     }
   ]
 }

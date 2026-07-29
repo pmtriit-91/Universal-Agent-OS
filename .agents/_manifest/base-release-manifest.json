@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1b3-dependency-apply-working",
-  "created_at": "2026-07-29T14:21:52Z",
+  "release_id": "aos15-w6-p1b4-dependency-activation-working",
+  "created_at": "2026-07-29T14:34:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "9d0c3914bdba92f2ea1ced50d2729a0232264218"
+    "created_from_repository_head": "6794ec7ac7474c598224639489885977102ae4de"
   },
   "excluded_scopes": [
     "project/**",
@@ -330,7 +330,7 @@
     {
       "path": "_tools/test-continuity-portability-w6-dependency-order.py",
       "type": "file",
-      "sha256": "a14940b54b6815e8fb2d3edab59703b533e66c68a3af822b5add0ffa13610117"
+      "sha256": "785e3e223b88436879383da8ff498de0fb261c81d3723745f079cb814fa45f28"
     },
     {
       "path": "_tools/test-continuity-portability-w6-dependency-plan.py",
@@ -375,7 +375,7 @@
     {
       "path": "_tools/test-continuity-portability-w6.py",
       "type": "file",
-      "sha256": "16825a3d8376d9f928bd6042e59da3227580599257e7e05f96085b797a9d638e"
+      "sha256": "4f98eb4634f0fb71334a8289143623f957967a1b58d35077c5e1d60452ecd860"
     },
     {
       "path": "_tools/test-continuity-portability.py",

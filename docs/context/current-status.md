@@ -144,8 +144,17 @@ shard PASS `23/23`, compile/Ruff/format/Pyright/schema PASS. Forged order fail t
 backup/write, malformed receipt order fail closed; injected mid-order failure
 rollback byte-for-byte. Working manifest và Core PASS `267/267`;
 documentation-governance/phase-review PASS `6/6`; Adapter `BOUND`, diff check sạch;
-Final Review toàn diff PASS. W6 registry và dependency-order gate vẫn deferred;
-P1b4 bị chặn đến content commit, continuation và handoff P1b3.
+Final Review toàn diff PASS. W6 registry và dependency-order gate vẫn deferred; tại
+checkpoint đó P1b4 còn chờ content commit, continuation và handoff P1b3.
+
+P1b3 đã content/handoff/refresh tại `37169d0`/`1696542`/`6794ec7`, receipt
+`handoff-a5027f2a02a2604855baf4dd`. P1b4 chỉ sửa hai test-owner file với conservative
+churn `137/300` và replay ba proof `10/10 + 10/10 + 8/8`. Selector dependency-order
+PASS `1/1`; mixed aggregate expected exit `2` báo đúng `2 passed / 4 deferred`, một
+attempt, zero retry, closed streams và không timeout. Compile/Ruff/format/Pyright
+PASS; working manifest/Core `267/267`, documentation/phase-review `6/6`, Adapter
+`BOUND`, diff check sạch; Final Review toàn diff PASS. Dependency-order behavior
+gate được tính PASS; P1c còn chờ content commit, continuation và handoff P1b4.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -357,9 +366,9 @@ collision admission đã handoff; P1a2d Windows-path activation đã handoff t�
 `3d821f0` và refresh `66b9349`. Windows path collision là behavior gate W6 duy nhất
 đã PASS implementation. P1b planning-only đã handoff tại `f74474d`; P1b1 pure
 dependency-order primitive đã handoff tại `82117fb`; P1b2 restore-plan contract đã
-handoff tại `b11d983`; P1b3 ordered apply Final Review PASS và đang chờ content
-commit; clean-clone/release proof, dependency order, stale-lock, multi-generation và
-partial-loss vẫn deferred.
+handoff tại `b11d983`; P1b3 ordered apply đã handoff tại `1696542`; P1b4
+dependency-order activation Final Review PASS và đang chờ content commit. Stale-lock,
+multi-generation, partial-loss và clean-clone vẫn deferred.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.
