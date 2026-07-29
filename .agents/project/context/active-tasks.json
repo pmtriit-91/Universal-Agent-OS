@@ -1696,16 +1696,27 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "dbb1c212a425c6cca342b6d378cc4b3c264294a1",
-      "status": "active",
+      "base_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f",
+      "status": "handed-off",
       "claimed_at": "2026-07-29T08:09:54Z",
-      "updated_at": "2026-07-29T08:09:54Z",
+      "updated_at": "2026-07-29T08:20:39Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
         ".agents/project/context/handoffs/handoff-3219b23ea6fb9fc8125677e7.json",
         ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/test_continuity_portability_supervisor.py"
+        ".agents/_tools/test_continuity_portability_supervisor.py",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+        ".agents/_tools/test-continuity-portability-w6-multi-generation.py",
+        ".agents/_tools/test-continuity-portability-w6-partial-loss.py",
+        ".agents/_tools/test-continuity-portability-w6-clean-clone.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ]

@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "id": "handoff-fde52094e412f5b3e4d11206",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p0c2-six-shard-deferred-registry",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f",
+  "created_at": "2026-07-29T08:20:39Z",
+  "verified_outcomes": [
+    "Content commit 869a1d7 creates one bounded W6 registry driver and six physical deferred shards without changing production behavior or the committed W5 driver blob.",
+    "The registry contains exactly six legacy W5 deferred case IDs with case-set SHA-256 711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a, zero executable cases and zero passed cases.",
+    "Selecting one shard or all six runs through the shared supervisor and fails closed with exit 2 plus W6_CASE_DEFERRED; every shard used one attempt with no timeout, retry or protocol error and closed its streams.",
+    "Final Review hardened worker admission to bind the selected shard_id and exact case metadata before accepting the deferred state.",
+    "Ruff and Pyright were clean; documentation-governance and phase-review contracts each passed 6 of 6.",
+    "Working manifest aos15-w6-p0c2-deferred-registry-working binds 259 of 259 release-owned entries and lifecycle plus Adapter returned BOUND.",
+    "P0c2 stayed within one control-plane concern, 11 non-generated writable paths and 427 test-source lines."
+  ],
+  "unresolved_risks": [
+    "All six W6 cases remain deliberately deferred and are not behavior evidence; P1a through P2c are still unclaimed.",
+    "The next task must not convert any unrelated deferred shard to executable or pass.",
+    "The current manifest is a working-baseline, not a verified release.",
+    "Actual Project Genesis remains state-aware missing by owner design.",
+    "No new hosted CI or cross-platform execution is claimed."
+  ],
+  "next_action": "Inventory and claim only bounded task P1a for Windows target path collision semantics from content checkpoint 869a1d7 after this handoff is committed. Record exact production and test scope, source/test estimate, case budget and watchdog budget before mutation; activate only the windows-path shard, preserve all P2 guards and the other five deferred shards, and STOP_AND_SPLIT if any Capacity Gate threshold is crossed.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "39bfb86c4afb42a3965b4c0aa8a80658d47ce8af63aa27ea2713cb4769f18b2c",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "32639613dfe0865de57bc7d6ccc7228d18098f0d5fd230afecea0162020420ab",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
+      "sha256": "a14940b54b6815e8fb2d3edab59703b533e66c68a3af822b5add0ffa13610117",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+      "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-multi-generation.py",
+      "sha256": "3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-partial-loss.py",
+      "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-clean-clone.py",
+      "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c089a1904fd91c42e775b0b98251b90c18fe4d59765b082d8c3eed0ed61870e3",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "13455a251df3674a16ec5626a6b170507575888975623a83ac69bc8a8b4efc97",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "34b6f2db0e335aa681a58788372d753a7f04f5cec16ddd15b5d36cb3dab39e3f",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "c518834175ab406a3819b4e68bb79aa16e2b943ebc0dbc0900b46a55071cc4de",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "89077722f00ddae56fcfa5caa48005aea5d256b2bb8ff85b1c78e31b92feab0e",
+      "git_commit": "869a1d79e5c04313113f160f1f0e3c9802bf854f"
+    }
+  ],
+  "content_sha256": "fbdba483d44557d4e077bdf6a298838d025b1acc66c561b44c2548262a4bb7e4"
+}
