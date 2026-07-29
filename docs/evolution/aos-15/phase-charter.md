@@ -2,7 +2,8 @@
 
 Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
 PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a đã
-handoff, P0b capacity enforcement đang active, behavior implementation bị chặn**
+handoff; P0b đã handoff; P0c bị tách; P0c1 supervisor extraction đã
+PASS_AFTER_REMEDIATION và đang chờ handoff; behavior implementation bị chặn**
 
 ## Mục đích
 
@@ -69,7 +70,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a handed off; P0b capacity enforcement active; behavior implementation blocked |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0b handed off; P0c split; P0c1 accepted/awaiting handoff; behavior implementation blocked |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -366,9 +367,10 @@ P0a không sở hữu production/test source; implementation chỉ được clai
 capacity enforcement và P0c bounded harness. Mỗi gate có task, Final Review,
 checkpoint và handoff riêng; vượt Capacity Gate phải `STOP_AND_SPLIT`.
 P0a đã checkpoint content tại `6bada65`, handoff tại `e27fb87` bằng receipt
-`handoff-f6cb726d0b03135331e38769`. P0b hiện chỉ sở hữu boot/planner/reviewer
-enforcement projection, focused fixture và working manifest; chưa sở hữu sáu behavior
-gate.
+`handoff-f6cb726d0b03135331e38769`. P0b checkpoint tại `f72641d`, handoff tại
+`398e6f9` bằng receipt `handoff-68a7d58ac8c842b71b3429fe`. P0c inventory vượt
+12-path ceiling nên đã `STOP_AND_SPLIT`: P0c1 chỉ extract shared supervisor, P0c2 mới
+được tạo six-shard registry sau handoff. Chưa task nào sở hữu sáu behavior gate.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

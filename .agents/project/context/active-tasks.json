@@ -1636,6 +1636,35 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p0c1-supervisor-extraction",
+      "title": "Extract the proven W5 process supervisor for bounded W6 harness reuse without changing W5 cases",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/test_continuity_portability_supervisor.py",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/skills/project-memory/SKILL.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "398e6f998c01f24eedb8b557b22d9db78b5f81a5",
+      "status": "active",
+      "claimed_at": "2026-07-29T07:38:19Z",
+      "updated_at": "2026-07-29T07:38:19Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/analysis/w5-r2-test-harness-review.md",
+        ".agents/project/context/handoffs/handoff-68a7d58ac8c842b71b3429fe.json"
+      ]
     }
   ]
 }

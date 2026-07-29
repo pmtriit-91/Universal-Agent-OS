@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a HANDED_OFF; P0b ACTIVE; behavior implementation BLOCKED**
+Trạng thái: **P0a–P0b HANDED_OFF; P0c1 ACCEPTED/AWAITING HANDOFF; behavior implementation BLOCKED**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p0b-capacity-enforcement`
+Task hiện tại: `aos15-w6-p0c1-supervisor-extraction`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -44,22 +44,24 @@ Vượt một ngưỡng là `STOP_AND_SPLIT`, không phải lý do tăng ceiling
 SP0 Control plane
   P0a governance + decision + parent index
     -> P0b capacity enforcement projection
-      -> P0c W6 bounded harness/registry
-        -> SP1 Safety contracts
-             P1a Windows path collision
-             P1b dependency-ordered restore
-             P1c stale-lock recovery
-        -> SP2 Recovery proofs
-             P2a multi-generation portability
-             P2b partial-loss recovery
-             P2c clean-clone proof
-        -> SP3 Release
-             P3a local integration + source freeze
-             P3b authorized hosted/cross-platform evidence
-             P3c cumulative review + AOS-15 closeout
+      -> P0c bounded harness index
+           P0c1 shared supervisor extraction
+             -> P0c2 six-shard deferred registry
+               -> SP1 Safety contracts
+                    P1a Windows path collision
+                    P1b dependency-ordered restore
+                    P1c stale-lock recovery
+               -> SP2 Recovery proofs
+                    P2a multi-generation portability
+                    P2b partial-loss recovery
+                    P2c clean-clone proof
+               -> SP3 Release
+                    P3a local integration + source freeze
+                    P3b authorized hosted/cross-platform evidence
+                    P3c cumulative review + AOS-15 closeout
 ```
 
-SP1 task có thể chạy tuần tự sau P0c. SP2 phải dùng contract ổn định từ SP1; P2c phụ
+SP1 task có thể chạy tuần tự sau P0c2. SP2 phải dùng contract ổn định từ SP1; P2c phụ
 thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 
 ## Sub-plan registry
@@ -67,9 +69,11 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | Sub-plan | Executable node | Outcome hữu hạn | Trạng thái |
 | --- | --- | --- | --- |
 | SP0 Control plane | P0a | Capacity Gate, challenge decision, parent index | Handed off at `e27fb87` |
-| SP0 Control plane | P0b | Boot/planner/reviewer projection và focused drift fixture | Active |
-| SP0 Control plane | P0c | Registry cho đúng sáu deferred case, shard/timeout baseline; không đổi behavior | Blocked by P0b |
-| SP1 Safety | P1a | Fail closed cho Windows reserved/case-fold/Unicode collision | Blocked by P0c |
+| SP0 Control plane | P0b | Boot/planner/reviewer projection và focused drift fixture | Handed off at `398e6f9` |
+| SP0 Control plane | P0c | Parent index cho bounded harness; không được claim nguyên khối | Split by Capacity Gate |
+| SP0 Control plane | P0c1 | Tách shared process supervisor, giữ W5 83-case parity | Accepted; awaiting handoff |
+| SP0 Control plane | P0c2 | Registry và sáu shard W6 ở trạng thái non-executable | Blocked by P0c1 |
+| SP1 Safety | P1a | Fail closed cho Windows reserved/case-fold/Unicode collision | Blocked by P0c2 |
 | SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
@@ -92,7 +96,9 @@ không sửa parent scope để hấp thụ phần phát sinh.
   phase charter và current status không mâu thuẫn.
 - P0b: release-owned projection nhắc và enforce inventory/stop-and-split; focused
   behavioral fixture chặn mega-claim giả lập; manifest parity sạch.
-- P0c: đúng sáu W6 case được đăng ký mà chưa đánh dấu pass; từng shard có selector,
+- P0c1: shared supervisor giữ nguyên W5 selector/progress, timeout, descendant kill,
+  zero retry và exact `83/83` parity; không thêm W6 case hoặc production behavior.
+- P0c2: đúng sáu W6 case được đăng ký mà chưa đánh dấu pass; từng shard có selector,
   progress, timeout và kill descendant; baseline cũ không regress.
 
 ### SP1 — Safety contracts
@@ -143,11 +149,25 @@ source hash và next bounded diagnostic trước khi tiếp tục.
   available, Genesis state-aware missing.
 - P0a content: `6bada65`; handoff commit `e27fb87`, receipt
   `handoff-f6cb726d0b03135331e38769`.
-- Active task: `aos15-w6-p0b-capacity-enforcement`.
-- Mutation chỉ được phép trong exact enforcement projection/fixture scope của P0b;
+- P0b content: `f72641d`; handoff commit `398e6f9`, receipt
+  `handoff-68a7d58ac8c842b71b3429fe`.
+- Active task: `aos15-w6-p0c1-supervisor-extraction`; acceptance đã PASS, đang chờ
+  content commit và durable handoff.
+- Mutation chỉ được phép trong exact shared-supervisor extraction scope của P0c1;
   sáu W6 behavior gate vẫn chưa được claim.
-- Exact next action sau handoff P0b: claim P0c bounded harness/registry; chưa claim
-  sáu implementation gate.
+- Exact next action sau handoff P0c1: claim P0c2 six-shard deferred registry; chưa
+  claim sáu implementation gate.
+
+## P0c Capacity split
+
+Inventory trước mutation cho thấy P0c nguyên khối cần shared supervisor, W6 registry,
+sáu physical shard và bốn state document, vượt ceiling 12 non-generated path. P0c vì
+vậy trở thành parent index, không có task claim. `STOP_AND_SPLIT` tạo:
+
+- P0c1: chỉ extract supervisor đã chứng minh từ W5, tối đa hai test-source path;
+- P0c2: chỉ tạo registry/six shard non-executable và state update sau P0c1 handoff.
+
+Không byte code nào của P0c bị sửa trước quyết định phân rã này.
 
 ## P0b Final Review checkpoint
 
@@ -173,6 +193,34 @@ aggregate bounded đầy đủ tiếp tục thuộc integration checkpoint P3a.
 
 Verdict pre-checkpoint: **PASS_AFTER_REMEDIATION**. Context Memory sẽ được refresh từ
 content commit trước durable handoff.
+
+## P0c1 Final Review checkpoint
+
+P0c1 giữ đúng một concern: tách supervisor đã chứng minh khỏi W5 driver mà không đổi
+case hoặc behavior. Exact scope thực tế gồm sáu non-generated writable path, trong đó
+chỉ có hai test-source path; ba generated task/projection path được liệt kê riêng.
+Driver W5 giảm từ 880 xuống 648 dòng và shared module có 246 dòng.
+
+Final Review phát hiện cách đếm ban đầu chỉ nhìn dòng thêm và che mất deletion churn:
+hai test-source path khi đó có 527 dòng thêm/xóa, vượt Capacity Gate 500 dòng. Module
+đã được compact về hình thức mà không đổi control flow; conservative churn cuối là
+đúng 500 dòng. Source sau remediation mới được dùng cho acceptance cuối:
+
+- Ruff sạch trên driver và shared supervisor; Pyright `0 errors`;
+- shard registry giữ nguyên năm shard, `83` case, heartbeat `5s`, timeout tối đa
+  `120s`, zero automatic retry;
+- dual timeout self-test PASS cho cả leader còn sống và leader đã thoát nhưng
+  descendant giữ pipe; process tree bị dừng trong tối đa `1.164s`, stream đóng sạch;
+- W5 exact parity `83/83`, case-set SHA-256
+  `a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be`,
+  năm shard đều một attempt, không timeout và không retry; shard lâu nhất
+  `restore=105.843s/120s`;
+- working manifest `aos15-w6-p0c1-shared-supervisor-working` có `252/252` entry;
+  lifecycle và Adapter đều `BOUND`; đây không phải verified release;
+- `git diff --check` sạch.
+
+Verdict: **PASS_AFTER_REMEDIATION**. P0c2 vẫn bị chặn cho đến khi P0c1 có content
+commit, working manifest, Context Memory refresh và durable handoff độc lập.
 
 ## Stop conditions
 

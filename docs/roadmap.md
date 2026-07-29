@@ -355,7 +355,8 @@ Exit gate:
 
 Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
 PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a đã
-handoff, P0b capacity enforcement đang active, behavior implementation bị chặn.**
+handoff; P0b đã handoff; P0c bị tách; P0c1 supervisor extraction đã
+PASS_AFTER_REMEDIATION và đang chờ handoff; behavior implementation bị chặn.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -498,8 +499,12 @@ chia workstream thành control plane, safety contracts, recovery proofs và rele
 Capacity Gate bắt buộc dừng/tách khi scope, LOC, test case hoặc runtime vượt ngưỡng;
 mỗi executable node phải có task, Final Review, commit và handoff riêng. P0b
 enforcement và P0c bounded harness chặn sáu behavior gate. P0a đã checkpoint tại
-`6bada65`, handoff tại `e27fb87`; P0b hiện active với exact enforcement scope.
-AOS-14 vẫn là verified release gần nhất và chưa có hosted CI claim mới.
+`6bada65`, handoff tại `e27fb87`; P0b checkpoint tại `f72641d`, handoff tại
+`398e6f9`. P0c inventory vượt 12-path ceiling nên đã tách thành P0c1 shared supervisor
+và P0c2 six-shard registry. P0c1 giữ exact W5 parity `83/83` và
+PASS_AFTER_REMEDIATION sau khi conservative source/test churn được hạ từ 527 về đúng
+trần 500; task đang chờ handoff, chưa mở behavior gate. AOS-14 vẫn là verified
+release gần nhất và chưa có hosted CI claim mới.
 
 Công việc:
 

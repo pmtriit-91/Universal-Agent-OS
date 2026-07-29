@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-capacity-enforcement-p0b-working",
-  "created_at": "2026-07-29T07:24:16Z",
+  "release_id": "aos15-w6-p0c1-shared-supervisor-working",
+  "created_at": "2026-07-29T07:53:26Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e27fb876ea2ce5fedefacc61ecf3bc497caab2e2"
+    "created_from_repository_head": "398e6f998c01f24eedb8b557b22d9db78b5f81a5"
   },
   "excluded_scopes": [
     "project/**",
@@ -305,7 +305,7 @@
     {
       "path": "_tools/test-continuity-portability.py",
       "type": "file",
-      "sha256": "609ff5a45e96551b5e59842db0a26aeda249eeaf9d9cef81c2e66fe9a8d69207"
+      "sha256": "c86a322401992692742d88e783d5377666fdff705aed30d988d192fc7c07f7f0"
     },
     {
       "path": "_tools/test-continuity-portability.pyrightconfig.json",
@@ -421,6 +421,11 @@
       "path": "_tools/test-update-transaction.py",
       "type": "file",
       "sha256": "b3765506f2b452231154a39db59f03aa20bdea730ad8870c40f9fc725c9911f8"
+    },
+    {
+      "path": "_tools/test_continuity_portability_supervisor.py",
+      "type": "file",
+      "sha256": "660413ac8559e35aca19560a8d02de8e3e12dd553e009564b9b26f800907d9fb"
     },
     {
       "path": "_tools/test_continuity_portability_support.py",

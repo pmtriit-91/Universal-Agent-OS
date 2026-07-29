@@ -69,8 +69,12 @@ và
 W6 đã mở lớp planning/control plane. P0a
 `aos15-w6-p0a-bounded-opening-plan` đã checkpoint content tại `6bada65`, handoff
 tại `e27fb87` bằng receipt `handoff-f6cb726d0b03135331e38769`. P0b
-`aos15-w6-p0b-capacity-enforcement` hiện active; chưa có sáu behavior implementation
-gate nào được claim. Decision
+`aos15-w6-p0b-capacity-enforcement` đã checkpoint tại `f72641d`, handoff tại
+`398e6f9` bằng receipt `handoff-68a7d58ac8c842b71b3429fe`. P0c inventory vượt
+12-path ceiling nên đã `STOP_AND_SPLIT`; P0c1
+`aos15-w6-p0c1-supervisor-extraction` đã PASS_AFTER_REMEDIATION với exact W5 parity
+`83/83` và đang chờ content commit/handoff; chưa có sáu behavior implementation gate
+nào được claim. Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
 [`W6 decomposition plan`](../evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md)
@@ -273,9 +277,10 @@ Production modularization R3 và integration R4 đã hoàn tất; source freeze 
 đã bind exact hash. R5 attempt đã cancel sau post-manifest static finding; R4b
 static convergence đã complete và source freeze mới bind exact hash. R5b cùng
 post-checkpoint Continuity seal đã handoff; W5 không còn task active.
-W6 planning/control plane P0a đã handoff; P0b capacity enforcement hiện active.
-Clean-clone/release proof, Windows path collision, dependency order và stale-lock
-recovery chưa được claim implementation.
+W6 planning/control plane P0a–P0b đã handoff. P0c bị tách thành P0c1 shared
+supervisor và P0c2 six-shard registry; P0c1 hiện active. Clean-clone/release proof,
+Windows path collision, dependency order và stale-lock recovery chưa được claim
+implementation.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.
