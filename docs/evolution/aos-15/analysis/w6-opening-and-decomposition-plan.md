@@ -1,6 +1,6 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0b HANDED_OFF; P0c1 ACCEPTED/AWAITING HANDOFF; behavior implementation BLOCKED**
+Trạng thái: **P0a–P0c1 HANDED_OFF; P0c2 ACCEPTED/AWAITING HANDOFF; behavior implementation BLOCKED**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
 Task hiện tại: `aos15-w6-p0c1-supervisor-extraction`
@@ -71,8 +71,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP0 Control plane | P0a | Capacity Gate, challenge decision, parent index | Handed off at `e27fb87` |
 | SP0 Control plane | P0b | Boot/planner/reviewer projection và focused drift fixture | Handed off at `398e6f9` |
 | SP0 Control plane | P0c | Parent index cho bounded harness; không được claim nguyên khối | Split by Capacity Gate |
-| SP0 Control plane | P0c1 | Tách shared process supervisor, giữ W5 83-case parity | Accepted; awaiting handoff |
-| SP0 Control plane | P0c2 | Registry và sáu shard W6 ở trạng thái non-executable | Blocked by P0c1 |
+| SP0 Control plane | P0c1 | Tách shared process supervisor, giữ W5 83-case parity | Handed off at `dbb1c21` |
+| SP0 Control plane | P0c2 | Registry và sáu shard W6 ở trạng thái non-executable | Accepted; awaiting handoff |
 | SP1 Safety | P1a | Fail closed cho Windows reserved/case-fold/Unicode collision | Blocked by P0c2 |
 | SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b |
@@ -151,12 +151,12 @@ source hash và next bounded diagnostic trước khi tiếp tục.
   `handoff-f6cb726d0b03135331e38769`.
 - P0b content: `f72641d`; handoff commit `398e6f9`, receipt
   `handoff-68a7d58ac8c842b71b3429fe`.
-- Active task: `aos15-w6-p0c1-supervisor-extraction`; acceptance đã PASS, đang chờ
-  content commit và durable handoff.
-- Mutation chỉ được phép trong exact shared-supervisor extraction scope của P0c1;
-  sáu W6 behavior gate vẫn chưa được claim.
-- Exact next action sau handoff P0c1: claim P0c2 six-shard deferred registry; chưa
-  claim sáu implementation gate.
+- P0c1 content: `7f5dd8e`; handoff commit `dbb1c21`, receipt
+  `handoff-3219b23ea6fb9fc8125677e7`.
+- Active task: `aos15-w6-p0c2-six-shard-deferred-registry`; acceptance đã PASS, đang
+  chờ content commit và durable handoff.
+- Exact next action sau handoff P0c2: claim riêng P1a Windows path collision; chưa
+  claim P1b–P3 hoặc bất kỳ implementation bundle nào.
 
 ## P0c Capacity split
 
@@ -221,6 +221,82 @@ hai test-source path khi đó có 527 dòng thêm/xóa, vượt Capacity Gate 50
 
 Verdict: **PASS_AFTER_REMEDIATION**. P0c2 vẫn bị chặn cho đến khi P0c1 có content
 commit, working manifest, Context Memory refresh và durable handoff độc lập.
+
+## P0c2 Capacity envelope
+
+Inventory tại base `dbb1c212a425c6cca342b6d378cc4b3c264294a1` cho phép
+`PROCEED` với đúng một concern: tạo control-plane scaffold cho sáu W6 case ở trạng
+thái deferred/non-executable. P0c2 không sửa production behavior, không thêm case
+PASS và không thay W5 source.
+
+Exact non-generated writable scope gồm 11 path:
+
+1. `.agents/_tools/test-continuity-portability-w6.py`;
+2. `.agents/_tools/test-continuity-portability-w6-windows-path.py`;
+3. `.agents/_tools/test-continuity-portability-w6-dependency-order.py`;
+4. `.agents/_tools/test-continuity-portability-w6-stale-lock.py`;
+5. `.agents/_tools/test-continuity-portability-w6-multi-generation.py`;
+6. `.agents/_tools/test-continuity-portability-w6-partial-loss.py`;
+7. `.agents/_tools/test-continuity-portability-w6-clean-clone.py`;
+8. `docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md`;
+9. `docs/evolution/aos-15/phase-charter.md`;
+10. `docs/roadmap.md`;
+11. `docs/context/current-status.md`.
+
+Generated/application state được liệt kê riêng: working manifest, active task ledger,
+context manifest, hot/warm store, Project Memory projection và handoff receipt.
+Ước lượng bảy test-source path tối đa 440 dòng; driver đăng ký đúng sáu deferred case,
+mỗi physical shard chỉ giữ một case và không có executable assertion. Mỗi selected
+shard đi qua shared supervisor với heartbeat `5s`, hard timeout không quá `120s`,
+process-tree kill và zero automatic retry.
+
+Acceptance hữu hạn:
+
+- `--list-shards` trả đúng sáu ID/path/case, tất cả `executable=false` và không case
+  nào có trạng thái PASS;
+- chọn một hoặc sáu shard đều chạy qua shared supervisor, trả fail-closed exit `2`
+  với reason `W6_CASE_DEFERRED`, không timeout/retry;
+- Ruff/Pyright sạch trên bảy path mới;
+- committed W5 driver/blob và registry `83` case không đổi so với `7f5dd8e`; không
+  lặp full aggregate trong control-plane task;
+- Final Review, working manifest, lifecycle/Adapter, content commit và durable
+  handoff độc lập trước khi mở P1a.
+
+Nếu source/test vượt 500 dòng, tổng scope cần path non-generated thứ 13, hoặc
+scaffold bắt đầu chứa behavior assertion, P0c2 phải `STOP_AND_SPLIT` trước mutation
+phát sinh.
+
+## P0c2 Final Review checkpoint
+
+P0c2 giữ đúng control-plane concern: một driver registry và sáu physical shard chỉ
+phát deferred metadata. Actual scope là 11 non-generated path và 427 dòng
+test-source; không production path nào đổi, không executable case hoặc PASS assertion
+nào được thêm.
+
+Final Review tìm thấy worker admission ban đầu mới kiểm reason/counter mà chưa bind
+worker `shard_id` và exact case metadata. Driver đã được harden để buộc cả hai giá
+trị khớp registry trước khi công nhận trạng thái deferred. Kết quả sau remediation:
+
+- Ruff sạch trên bảy W6 path; Pyright `0 errors`;
+- registry-only trả đúng sáu shard/sáu case, `executable_cases=0`,
+  `passed_cases=0`, case-set SHA-256
+  `711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a`;
+- selector một shard và mặc định cả sáu shard đều fail closed exit `2` với
+  `W6_CASE_DEFERRED`; mỗi shard một attempt, không timeout/retry, stream đóng sạch,
+  protocol error rỗng;
+- tập case W6 bằng exact legacy W5 deferred set
+  (`C26`, dependency order, multi-generation, partial-loss, stale-lock, Windows
+  collision);
+- W5 driver blob giữ nguyên
+  `184b85b5e9e552bccee244cf8cdd48c38364b108` so với content `7f5dd8e`;
+- documentation-governance và phase-review contract đều `6/6`;
+- working manifest `aos15-w6-p0c2-deferred-registry-working` có `259/259` entry;
+  lifecycle và Adapter đều `BOUND`; đây không phải verified release;
+- `git diff --check` sạch.
+
+Verdict: **PASS_AFTER_REMEDIATION**. P1a vẫn bị chặn cho đến khi P0c2 có working
+manifest, lifecycle/Adapter proof, content commit, Context Memory refresh và durable
+handoff độc lập.
 
 ## Stop conditions
 

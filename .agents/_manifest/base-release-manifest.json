@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p0c1-shared-supervisor-working",
-  "created_at": "2026-07-29T07:53:26Z",
+  "release_id": "aos15-w6-p0c2-deferred-registry-working",
+  "created_at": "2026-07-29T08:14:48Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "398e6f998c01f24eedb8b557b22d9db78b5f81a5"
+    "created_from_repository_head": "dbb1c212a425c6cca342b6d378cc4b3c264294a1"
   },
   "excluded_scopes": [
     "project/**",
@@ -301,6 +301,41 @@
       "path": "_tools/test-continuity-portability-retention-archive.py",
       "type": "file",
       "sha256": "190521453eb1e343202116d67cc1b7156aa1d6b4ed510c7941c6ae3de8982112"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-clean-clone.py",
+      "type": "file",
+      "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-dependency-order.py",
+      "type": "file",
+      "sha256": "a14940b54b6815e8fb2d3edab59703b533e66c68a3af822b5add0ffa13610117"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-multi-generation.py",
+      "type": "file",
+      "sha256": "3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-partial-loss.py",
+      "type": "file",
+      "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-stale-lock.py",
+      "type": "file",
+      "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-windows-path.py",
+      "type": "file",
+      "sha256": "32639613dfe0865de57bc7d6ccc7228d18098f0d5fd230afecea0162020420ab"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6.py",
+      "type": "file",
+      "sha256": "39bfb86c4afb42a3965b4c0aa8a80658d47ce8af63aa27ea2713cb4769f18b2c"
     },
     {
       "path": "_tools/test-continuity-portability.py",

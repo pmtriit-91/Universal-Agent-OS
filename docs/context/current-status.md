@@ -73,8 +73,10 @@ tại `e27fb87` bằng receipt `handoff-f6cb726d0b03135331e38769`. P0b
 `398e6f9` bằng receipt `handoff-68a7d58ac8c842b71b3429fe`. P0c inventory vượt
 12-path ceiling nên đã `STOP_AND_SPLIT`; P0c1
 `aos15-w6-p0c1-supervisor-extraction` đã PASS_AFTER_REMEDIATION với exact W5 parity
-`83/83` và đang chờ content commit/handoff; chưa có sáu behavior implementation gate
-nào được claim. Decision
+`83/83`, content `7f5dd8e` và handoff `dbb1c21`. P0c2 six-shard deferred registry đã
+PASS_AFTER_REMEDIATION ở 11 non-generated path/427 test-source line, đúng sáu case
+non-executable và đang chờ handoff; chưa có sáu behavior implementation gate nào
+được claim. Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
 [`W6 decomposition plan`](../evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md)
