@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0a7d485ffab3c1af4d89eb01",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1a2c-restore-collision-admission",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266",
+  "created_at": "2026-07-29T12:58:49Z",
+  "verified_outcomes": [
+    "Restore plan, backup-index, and receipt admission now reject case-only and NFC/NFD portable collision-key duplicates while preserving current valid artifacts, distinct paths, and existing malformed or exact-duplicate invalid behavior.",
+    "The focused P1a2c shard passed 10 of 10 cases and the final recorded W5 restore regression passed 23 of 23 cases under supervised hard timeouts with zero automatic retry.",
+    "The implementation stayed at 213 of 300 permitted source/test churn and 10 of 10 cases; the W6 registry remains exactly six deferred cases with zero executable and zero passed cases.",
+    "Pyright and py_compile passed, scoped Ruff checks passed with declared historical debt excluded, documentation governance and phase review passed 6 of 6, the working manifest matches 263 of 263 entries, and lifecycle plus Adapter remain BOUND."
+  ],
+  "unresolved_risks": [
+    "The W6 windows-path integration shard remains deferred and has not yet combined export, archive, and restore admission into the single executable W6 behavior gate.",
+    "P1a2d must activate only windows-portable-path-collisions, keep the other five W6 cases deferred, and STOP_AND_SPLIT if activation or integration exceeds its declared envelope.",
+    "Historical EXE001, broad-exception, SIM, unused-local, and whole-file Ruff formatting debt in the large restore mixin remains outside this behavior-scoped task."
+  ],
+  "next_action": "Commit this handoff, refresh Context Memory to FRESH, then inventory and claim only P1a2d Windows-path shard activation/integration without opening P1b or any other W6 case.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "1443df0f23c773653ff39c8b12242f6a7366800bdfc148a3a766dfc69ccf7b6d",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "7b61ccefcdeb9ccbaeedfea029089d9030085252bf681e69d74e31de0ab6b61a",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path-restore.py",
+      "sha256": "2da3f41a24917a7017965c9b0622e6af890bc76c1ce7e8465cf709ab83f20c5f",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "8c3621c55662af366273abce67f17c93da651076ce8b090db9ff2db12b985905",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "11fc48e7f41ffb595138e838c496b890af28bdf50803ee14df4fece305ac7cf4",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "e8bd9b2e27000c86826dc3ce64b00b15fcd01d382cc9e987d3eee5a8d92538fa",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "9ad3ce749be6046478144297ccba94e1b4460d5263c890d8d03815ddc0e153f6",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "39bfb86c4afb42a3965b4c0aa8a80658d47ce8af63aa27ea2713cb4769f18b2c",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "32639613dfe0865de57bc7d6ccc7228d18098f0d5fd230afecea0162020420ab",
+      "git_commit": "778b692bb503fbd1d861ca7df2d9a673e626d266"
+    }
+  ],
+  "content_sha256": "5104247ae6580d6adb377d294d0a285c156af2b6f053dfbe38223eaab63dd0c1"
+}
