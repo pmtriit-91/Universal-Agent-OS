@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w4-continuity-transactions-working",
-  "created_at": "2026-07-27T16:05:45Z",
+  "release_id": "aos15-w5-retention-portability-r5b-working",
+  "created_at": "2026-07-29T02:59:58Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4870f74619aa9a0db016957a29e730ae96621367"
+    "created_from_repository_head": "13fe73d2105e3553f236629a4a39b5099cc891bb"
   },
   "excluded_scopes": [
     "project/**",
@@ -45,7 +45,7 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "97488a62061c11e9e24b12946f0007d3cccdf877a307865c2f31d63c6d91e595"
+      "sha256": "bd8fc2026aeb745a5a9f91159983cb5889359571c1e3da75bff68e61b3a5d7ad"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -55,7 +55,7 @@
     {
       "path": "USER_GUIDE_VI.md",
       "type": "file",
-      "sha256": "6ddc8bc74d2fbe8d9a755a344e8be9f6522db60faa525e2db8742c3604eb1b23"
+      "sha256": "71a23b22243713841f152f2e17aac6b27a9abdefd084712b76ef74bab1d3eea5"
     },
     {
       "path": "_ide/README.md",
@@ -75,7 +75,7 @@
     {
       "path": "_manifest/CHANGELOG.md",
       "type": "file",
-      "sha256": "42a5e0e97556561dbace2a74eda087adf7a6de2fb2133664cac03e73bf6393ec"
+      "sha256": "a6406dfa287d58556bd690e29c62b27190e30993f13a3c26e3fdb804a07ce9e9"
     },
     {
       "path": "_manifest/README.md",
@@ -130,7 +130,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "6e299761b2a32fc8c6ff0b7e0c736188f52af1e8185b728864e42bdbea59efdf"
+      "sha256": "894f525b09d73d4e802ebf7f69af8d84ed7f326a17cdfd3c9eb2e79368edd11d"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -140,12 +140,37 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "09b4acc7409c3c5ddf6a49a7533ff212bf61d24427d1d4ba4cd65d194f669a23"
+      "sha256": "a0d5fd202e89f44238256e18313aa2b7ea8ee99d094942258da97e88510bd1c1"
     },
     {
       "path": "_tools/agent_os_continuity.py",
       "type": "file",
-      "sha256": "b5d7898f3744e721581feb0c5f2f530c2b544f833a9adc2ff3b0b20b06ac14cf"
+      "sha256": "f3875a309c3fd668a0c83acfb1a6d84f4b4bce12525582bf27386a67b8ca9ca0"
+    },
+    {
+      "path": "_tools/agent_os_continuity_portability.py",
+      "type": "file",
+      "sha256": "4a2c0804de6a9ecd797609670791612775b3b321793e63ff6912076943d91718"
+    },
+    {
+      "path": "_tools/agent_os_continuity_portability_export.py",
+      "type": "file",
+      "sha256": "51cb773ffabdd4e4635ff6e4672967688f23d817a212cf5c2e6ea59d03867036"
+    },
+    {
+      "path": "_tools/agent_os_continuity_portability_foundation.py",
+      "type": "file",
+      "sha256": "a8c5f5914f0e95aef09b315d21957564af71b6a49586fbab31b2c0005479bd53"
+    },
+    {
+      "path": "_tools/agent_os_continuity_portability_restore.py",
+      "type": "file",
+      "sha256": "6172bce40038d012a5b45e3f52a476b55176871f2bc8b0ac6751c2af417156d0"
+    },
+    {
+      "path": "_tools/agent_os_continuity_portability_retention_archive.py",
+      "type": "file",
+      "sha256": "73b89ba6cf04bbcb69b0203979142f94a135eabafb61176a52649ba8893df8d1"
     },
     {
       "path": "_tools/agent_os_continuity_transactions.py",
@@ -250,7 +275,42 @@
     {
       "path": "_tools/test-context-memory.py",
       "type": "file",
-      "sha256": "2ed8dda2c1382ee213c2761bd953cb6d4ddf6661eb9409e349f5f2b9add231ad"
+      "sha256": "99afbb367534afbbf953dad06b318b64521bf5d722deff53371407af28b47657"
+    },
+    {
+      "path": "_tools/test-continuity-portability-cli-integration.py",
+      "type": "file",
+      "sha256": "b57bc4223ac4d2c3970c564685bccd4adf628447a5444f71ce29a8bf51d624b6"
+    },
+    {
+      "path": "_tools/test-continuity-portability-export.py",
+      "type": "file",
+      "sha256": "978337fa6552fb7a24ca80ec2e6857e63f47c73d24bd470cd5217a9e1a2c3872"
+    },
+    {
+      "path": "_tools/test-continuity-portability-path-security.py",
+      "type": "file",
+      "sha256": "5082efccbb53260553fd0513befa4280cbf71a5c237d711b52256c5cf366ed58"
+    },
+    {
+      "path": "_tools/test-continuity-portability-restore.py",
+      "type": "file",
+      "sha256": "b5fcfd04581f7509840a6842790fa3e1632e5c1bb76325874cc8aaa35e76627a"
+    },
+    {
+      "path": "_tools/test-continuity-portability-retention-archive.py",
+      "type": "file",
+      "sha256": "190521453eb1e343202116d67cc1b7156aa1d6b4ed510c7941c6ae3de8982112"
+    },
+    {
+      "path": "_tools/test-continuity-portability.py",
+      "type": "file",
+      "sha256": "609ff5a45e96551b5e59842db0a26aeda249eeaf9d9cef81c2e66fe9a8d69207"
+    },
+    {
+      "path": "_tools/test-continuity-portability.pyrightconfig.json",
+      "type": "file",
+      "sha256": "b789dda7699b7258b334c5b8cb29c53119bd1114bce7b03dc19e75542d93cf63"
     },
     {
       "path": "_tools/test-continuity-transactions.py",
@@ -260,7 +320,7 @@
     {
       "path": "_tools/test-continuity.py",
       "type": "file",
-      "sha256": "6ddf946b18497ad9b4b4c4b4d75784946c54f2bac42ba0f4c11d9544dd889879"
+      "sha256": "093e2b25ff6dffd29623ed19325e507dae3983ddc0845d0396be012d5cf79a74"
     },
     {
       "path": "_tools/test-control-center-security.py",
@@ -356,6 +416,11 @@
       "path": "_tools/test-update-transaction.py",
       "type": "file",
       "sha256": "b3765506f2b452231154a39db59f03aa20bdea730ad8870c40f9fc725c9911f8"
+    },
+    {
+      "path": "_tools/test_continuity_portability_support.py",
+      "type": "file",
+      "sha256": "d339fa37528cc8399694d4b7195d21fa33918342c293c573ba852e3ff2d42fbf"
     },
     {
       "path": "_tools/update-manifest.py",
@@ -480,7 +545,7 @@
     {
       "path": "core/contracts/context-memory-plan.schema.json",
       "type": "file",
-      "sha256": "ed2e6aa69c8a6120ee5f902204f5dcc23f937b2c5b67fc06cebbc55a40f8accb"
+      "sha256": "787e40543e8284a6aa36b208563d0ecd596308543986194ddb1e47d73e0e0e40"
     },
     {
       "path": "core/contracts/context-record.schema.json",
@@ -493,6 +558,11 @@
       "sha256": "ae2f69785d67fd248ee6510d3c3e3884718647b3664c2d5a979384504e810c16"
     },
     {
+      "path": "core/contracts/continuity-archive-manifest.schema.json",
+      "type": "file",
+      "sha256": "34ff90f03cd09599c4dd44a7bd6a511567c014dffcf4a7af854a5de03f74f988"
+    },
+    {
       "path": "core/contracts/continuity-backup-index.schema.json",
       "type": "file",
       "sha256": "427d3bedee26510e3b3e724534302bf2c872eea4f8b3d36bfb5637752031b73f"
@@ -501,6 +571,41 @@
       "path": "core/contracts/continuity-catalog.schema.json",
       "type": "file",
       "sha256": "fb634a16b9c11d8eb19b559c9d02ad973f0a0aa9311e29900b1ed8cf964cfd7f"
+    },
+    {
+      "path": "core/contracts/continuity-export-manifest.schema.json",
+      "type": "file",
+      "sha256": "c16a8e5aa64cad6a707cd7491b66256745aae4372eb2b683c99f38ab05f16f63"
+    },
+    {
+      "path": "core/contracts/continuity-portability-plan.schema.json",
+      "type": "file",
+      "sha256": "5675a8144fff6245922db2da7394c3223c4a2158e4a3d4914613344240084a1c"
+    },
+    {
+      "path": "core/contracts/continuity-portability-receipt.schema.json",
+      "type": "file",
+      "sha256": "d0cf4db1e544bbd5c6e8301edb11840e3158846ef72b5ddf74667e6527cb7ad7"
+    },
+    {
+      "path": "core/contracts/continuity-restore-backup-index.schema.json",
+      "type": "file",
+      "sha256": "1f56fa1e3690dd2b77a234605cdfe10ec2339224e724718ac3c55632b8d33c2a"
+    },
+    {
+      "path": "core/contracts/continuity-restore-plan.schema.json",
+      "type": "file",
+      "sha256": "7b31a20451004082ea819b53742532d7e06dce5df3db818def7b088397fd3984"
+    },
+    {
+      "path": "core/contracts/continuity-restore-receipt.schema.json",
+      "type": "file",
+      "sha256": "d6fdbdc87a1a91bbd0835d8570415f006ea04ed75b80459ee7a648de064ea27c"
+    },
+    {
+      "path": "core/contracts/continuity-retention-policy.schema.json",
+      "type": "file",
+      "sha256": "b6845c16015ed528d1ec9cd13587be7ac2b2a4116d090685e3fcbde88c7d234d"
     },
     {
       "path": "core/contracts/continuity-transaction-receipt.schema.json",
@@ -660,7 +765,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "28c3f13994d1fcf49d5d8bd0915b3cdb29070e145b3f1d188b814708ebc50926"
+      "sha256": "13ba07240f7b16ea8a5ad86ea168a78e5cd3267af1967bae3d4ae7fc810886f6"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -711,6 +816,11 @@
       "path": "memory/continuity-recovery-profiles.json",
       "type": "file",
       "sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d"
+    },
+    {
+      "path": "memory/continuity-retention-policy.json",
+      "type": "file",
+      "sha256": "f496184bc1fd75899313f527adf3b8acfb63f24c6ac1d87a1baae1273f63099b"
     },
     {
       "path": "memory/long-term-memory.md",

@@ -274,6 +274,13 @@
       "expected_ok": true
     },
     {
+      "id": "continuity-offline-portability",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-continuity-portability.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "mcp-lifecycle-and-transaction-tools",
       "type": "mcp",
       "expect_tools": [

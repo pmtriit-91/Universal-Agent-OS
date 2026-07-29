@@ -3,16 +3,17 @@
 
 from __future__ import annotations
 
-import hashlib
+import base64
 import json
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
+from collections.abc import Callable
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from agent_os_context_memory import (
     COLD_REL,
@@ -20,14 +21,12 @@ from agent_os_context_memory import (
     MANIFEST_REL,
     PROJECTION_REL,
     TASKS_REL,
-    WARM_REL,
     ContextMemoryService,
     canonical_hash,
     json_bytes,
     receipt_hash,
     sha256_bytes,
 )
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -109,6 +108,30 @@ def apply_plan(service: ContextMemoryService, result: dict[str, Any]) -> dict[st
     if not result.get("ok"):
         return result
     return service.apply(result["plan"]["plan_id"], True)
+
+
+def persist_rederived_plan(
+    service: ContextMemoryService,
+    source: dict[str, Any],
+) -> dict[str, Any]:
+    plan = deepcopy(source)
+    plan["changes"] = sorted(plan["changes"], key=lambda change: change["path"])
+    plan["exact_diff"] = service.render_exact_diff(plan["changes"])
+    plan["plan_id"] = canonical_hash(
+        {
+            key: value
+            for key, value in plan.items()
+            if key not in {"plan_id", "content_sha256"}
+        }
+    )[:24]
+    plan["content_sha256"] = receipt_hash(plan)
+    write_json(service.plans / f"{plan['plan_id']}.json", plan)
+    return plan
+
+
+def replace_plan_after(change: dict[str, Any], content: bytes) -> None:
+    change["after_sha256"] = sha256_bytes(content)
+    change["after_base64"] = base64.b64encode(content).decode("ascii")
 
 
 def rewrite_hot_reference(service: ContextMemoryService, update: Callable[[dict[str, Any]], None]) -> None:
@@ -424,6 +447,79 @@ def case_failure_rolls_back(base: Path) -> bool:
     )
 
 
+def case_post_receipt_failure_removes_false_receipt(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    planned = service.plan_upsert(
+        evidence_proposal(
+            "receipt-rollback-record",
+            "hot",
+            "guardrail",
+            "user-confirmed",
+        )
+    )
+    plan_id = planned["plan"]["plan_id"]
+    changes = planned["plan"]["changes"]
+    before = {item["path"]: service.read_bytes(item["path"]) for item in changes}
+    receipts_before = {
+        item.name for item in service.receipts.glob("*.json") if item.is_file()
+    }
+    os.environ["AGENT_OS_TEST_MODE"] = "1"
+    try:
+        failed = service.apply(
+            plan_id,
+            True,
+            test_fail_after_receipt=True,
+        )
+    finally:
+        os.environ.pop("AGENT_OS_TEST_MODE", None)
+    stored_plan = json.loads(
+        (service.plans / f"{plan_id}.json").read_text(encoding="utf-8")
+    )
+    receipts_after = {
+        item.name for item in service.receipts.glob("*.json") if item.is_file()
+    }
+    return bool(
+        not failed.get("ok")
+        and failed.get("rollback_verified") is True
+        and stored_plan.get("status") == "failed"
+        and stored_plan.get("content_sha256") == receipt_hash(stored_plan)
+        and receipts_after == receipts_before
+        and all(service.read_bytes(path) == content for path, content in before.items())
+    )
+
+
+def case_post_receipt_cleanup_failure_is_incomplete(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    planned = service.plan_upsert(
+        evidence_proposal(
+            "receipt-cleanup-failure",
+            "hot",
+            "guardrail",
+            "user-confirmed",
+        )
+    )
+    changes = planned["plan"]["changes"]
+    before = {item["path"]: service.read_bytes(item["path"]) for item in changes}
+    os.environ["AGENT_OS_TEST_MODE"] = "1"
+    try:
+        failed = service.apply(
+            planned["plan"]["plan_id"],
+            True,
+            test_fail_after_receipt=True,
+            test_fail_receipt_cleanup=True,
+        )
+    finally:
+        os.environ.pop("AGENT_OS_TEST_MODE", None)
+    return bool(
+        failed.get("ok") is False
+        and failed.get("reason_codes") == ["MEMORY_APPLY_ROLLBACK_INCOMPLETE"]
+        and failed.get("rollback_verified") is False
+        and all(service.read_bytes(path) == content for path, content in before.items())
+    )
+
+
 def case_tampered_plan_rejected(base: Path) -> bool:
     service = fixture(base)
     initialize(service)
@@ -431,9 +527,110 @@ def case_tampered_plan_rejected(base: Path) -> bool:
     plan_path = service.path(f"_runtime/context-memory/plans/{planned['plan']['plan_id']}.json")
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     plan["operation"] = "compact"
+    plan["content_sha256"] = receipt_hash(plan)
     write_json(plan_path, plan)
     result = service.apply(planned["plan"]["plan_id"], True)
-    return not result.get("ok") and "PLAN_NOT_FOUND_OR_TAMPERED" in result.get("reason_codes", [])
+    return bool(
+        not result.get("ok")
+        and "PLAN_NOT_FOUND_OR_TAMPERED" in result.get("reason_codes", [])
+        and "CONTEXT_PLAN_INVALID" in result.get("validation_errors", [])
+    )
+
+
+def case_rederived_plan_path_escalation_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    planned = service.plan_upsert(
+        evidence_proposal("path-escalation", "hot", "guardrail", "user-confirmed")
+    )
+    plan = planned["plan"]
+    unauthorized_path = "project/context/handoffs/handoff-" + "a" * 24 + ".json"
+    content = json_bytes({"unexpected": "operation target"})
+    plan["changes"] = [
+        {
+            "path": unauthorized_path,
+            "before_sha256": None,
+            "after_sha256": sha256_bytes(content),
+            "before_base64": None,
+            "after_base64": base64.b64encode(content).decode("ascii"),
+        }
+    ]
+    plan["exact_diff"] = service.render_exact_diff(plan["changes"])
+    plan["plan_id"] = canonical_hash(
+        {
+            key: value
+            for key, value in plan.items()
+            if key not in {"plan_id", "content_sha256"}
+        }
+    )[:24]
+    plan["content_sha256"] = receipt_hash(plan)
+    write_json(service.plans / f"{plan['plan_id']}.json", plan)
+    result = service.apply(plan["plan_id"], True)
+    return bool(
+        not result.get("ok")
+        and "PLAN_NOT_FOUND_OR_TAMPERED" in result.get("reason_codes", [])
+        and "CONTEXT_PLAN_METADATA_INVALID" in result.get("validation_errors", [])
+        and not service.path(unauthorized_path).exists()
+    )
+
+
+def case_rederived_receipt_only_handoff_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    claim = {
+        "id": "orphan-handoff",
+        "title": "Orphan handoff guard",
+        "owner": "agent-a",
+        "scope": ["src/**"],
+        "evidence": ["README.md"],
+    }
+    if not apply_plan(service, service.plan_claim_task(claim)).get("ok"):
+        return False
+    planned = service.plan_handoff(
+        {
+            "task_id": "orphan-handoff",
+            "from_owner": "agent-a",
+            "to_owner": "agent-b",
+            "verified_outcomes": ["Receipt-only handoff attack fixture prepared."],
+            "unresolved_risks": [],
+            "next_action": "Reject the orphan handoff receipt.",
+            "evidence": ["README.md"],
+        }
+    )
+    if not planned.get("ok"):
+        return False
+    plan = planned["plan"]
+    handoff_path = (
+        f"project/context/handoffs/{plan['metadata']['handoff_id']}.json"
+    )
+    receipt_change = next(
+        item for item in plan["changes"] if item["path"] == handoff_path
+    )
+    plan["changes"] = [receipt_change]
+    plan["exact_diff"] = service.render_exact_diff(plan["changes"])
+    plan["plan_id"] = canonical_hash(
+        {
+            key: value
+            for key, value in plan.items()
+            if key not in {"plan_id", "content_sha256"}
+        }
+    )[:24]
+    plan["content_sha256"] = receipt_hash(plan)
+    write_json(service.plans / f"{plan['plan_id']}.json", plan)
+    result = service.apply(plan["plan_id"], True)
+    task = next(
+        item
+        for item in service.document(TASKS_REL, {})["tasks"]
+        if item["id"] == "orphan-handoff"
+    )
+    return bool(
+        not result.get("ok")
+        and "PLAN_NOT_FOUND_OR_TAMPERED" in result.get("reason_codes", [])
+        and "CONTEXT_PLAN_METADATA_INVALID"
+        in result.get("validation_errors", [])
+        and task["owner"] == "agent-a"
+        and not service.path(handoff_path).exists()
+    )
 
 
 def case_expired_plan_rejected(base: Path) -> bool:
@@ -581,6 +778,35 @@ def case_stale_task_blocks_handoff(base: Path) -> bool:
     }
     result = service.plan_handoff(proposal)
     return not result.get("ok") and "TASK_BASE_COMMIT_STALE" in result.get("reason_codes", [])
+
+
+def case_same_owner_handoff_rejected(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    claim = {
+        "id": "same-owner-handoff",
+        "title": "Same owner handoff guard",
+        "owner": "agent-a",
+        "scope": ["src/**"],
+        "evidence": ["README.md"],
+    }
+    if not apply_plan(service, service.plan_claim_task(claim)).get("ok"):
+        return False
+    result = service.plan_handoff(
+        {
+            "task_id": "same-owner-handoff",
+            "from_owner": "agent-a",
+            "to_owner": "agent-a",
+            "verified_outcomes": ["Same-owner transfer is not a handoff."],
+            "unresolved_risks": [],
+            "next_action": "Continue under the existing owner.",
+            "evidence": ["README.md"],
+        }
+    )
+    return bool(
+        not result.get("ok")
+        and result.get("reason_codes") == ["HANDOFF_OWNER_UNCHANGED"]
+    )
 
 
 def case_task_continuation_rebases_and_unblocks_handoff(base: Path) -> bool:
@@ -1082,6 +1308,116 @@ def case_compaction_preserves_originals(base: Path) -> bool:
     )
 
 
+def case_rederived_compaction_cannot_delete_originals(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    for identifier in ("history-one", "history-two"):
+        if not apply_plan(
+            service,
+            service.plan_upsert(
+                evidence_proposal(identifier, "cold", "historical", "historical")
+            ),
+        ).get("ok"):
+            return False
+    planned = service.plan_compact(
+        {
+            "record_ids": ["history-one", "history-two"],
+            "summary": evidence_proposal(
+                "history-summary",
+                "cold",
+                "historical",
+                "historical",
+                "Summary preserves both historical records.",
+            ),
+        }
+    )
+    if not planned.get("ok"):
+        return False
+    plan = deepcopy(planned["plan"])
+    cold_change = next(change for change in plan["changes"] if change["path"] == COLD_REL)
+    cold_after = json.loads(base64.b64decode(cold_change["after_base64"]).decode("utf-8"))
+    cold_after["records"] = [
+        record for record in cold_after["records"] if record["id"] == "history-summary"
+    ]
+    cold_content = json_bytes(cold_after)
+    replace_plan_after(cold_change, cold_content)
+    manifest_change = next(
+        change for change in plan["changes"] if change["path"] == MANIFEST_REL
+    )
+    manifest_after = json.loads(
+        base64.b64decode(manifest_change["after_base64"]).decode("utf-8")
+    )
+    next(
+        source for source in manifest_after["sources"] if source["tier"] == "cold"
+    )["content_sha256"] = sha256_bytes(cold_content)
+    replace_plan_after(manifest_change, json_bytes(manifest_after))
+    rederived = persist_rederived_plan(service, plan)
+    cold_before = service.read_bytes(COLD_REL)
+    result = service.apply(rederived["plan_id"], True)
+    records = service.document(COLD_REL, {}).get("records", [])
+    return bool(
+        not result.get("ok")
+        and "PLAN_NOT_FOUND_OR_TAMPERED" in result.get("reason_codes", [])
+        and "CONTEXT_COMPACTION_TRANSITION_INVALID"
+        in result.get("validation_errors", [])
+        and service.read_bytes(COLD_REL) == cold_before
+        and {record.get("id") for record in records}
+        == {"history-one", "history-two"}
+    )
+
+
+def case_rederived_compaction_cannot_rewrite_projection(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    for identifier in ("history-one", "history-two"):
+        if not apply_plan(
+            service,
+            service.plan_upsert(
+                evidence_proposal(identifier, "cold", "historical", "historical")
+            ),
+        ).get("ok"):
+            return False
+    planned = service.plan_compact(
+        {
+            "record_ids": ["history-one", "history-two"],
+            "summary": evidence_proposal(
+                "history-summary",
+                "cold",
+                "historical",
+                "historical",
+                "Summary preserves both historical records.",
+            ),
+        }
+    )
+    if not planned.get("ok"):
+        return False
+    plan = deepcopy(planned["plan"])
+    projection_before = service.read_bytes(PROJECTION_REL)
+    if projection_before is None:
+        return False
+    projection_after = projection_before + b"\n## Non-canonical projection\n"
+    plan["changes"].append(
+        {
+            "path": PROJECTION_REL,
+            "before_sha256": sha256_bytes(projection_before),
+            "after_sha256": sha256_bytes(projection_after),
+            "before_base64": base64.b64encode(projection_before).decode("ascii"),
+            "after_base64": base64.b64encode(projection_after).decode("ascii"),
+        }
+    )
+    rederived = persist_rederived_plan(service, plan)
+    cold_before = service.read_bytes(COLD_REL)
+    result = service.apply(rederived["plan_id"], True)
+    return bool(
+        not result.get("ok")
+        and "PLAN_NOT_FOUND_OR_TAMPERED" in result.get("reason_codes", [])
+        and "CONTEXT_COMPACTION_TRANSITION_INVALID"
+        in result.get("validation_errors", [])
+        and service.read_bytes(PROJECTION_REL) == projection_before
+        and service.read_bytes(COLD_REL) == cold_before
+    )
+
+
 def case_active_decision_not_compacted(base: Path) -> bool:
     service = fixture(base)
     initialize(service)
@@ -1096,6 +1432,54 @@ def case_active_decision_not_compacted(base: Path) -> bool:
     return not result.get("ok") and "COMPACTION_ONLY_ACTIVE_COLD_HISTORY_OR_RESEARCH" in result.get("reason_codes", [])
 
 
+def case_compaction_duplicate_ids_rejected_by_creator(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    if not apply_plan(
+        service,
+        service.plan_upsert(
+            evidence_proposal("history-one", "cold", "historical", "historical")
+        ),
+    ).get("ok"):
+        return False
+    result = service.plan_compact(
+        {
+            "record_ids": ["history-one", "history-one"],
+            "summary": evidence_proposal(
+                "history-summary", "cold", "historical", "historical"
+            ),
+        }
+    )
+    return bool(
+        not result.get("ok")
+        and result.get("reason_codes") == ["COMPACTION_PROPOSAL_INVALID"]
+    )
+
+
+def case_compaction_summary_collision_rejected_by_creator(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    if not apply_plan(
+        service,
+        service.plan_upsert(
+            evidence_proposal("history-one", "cold", "historical", "historical")
+        ),
+    ).get("ok"):
+        return False
+    result = service.plan_compact(
+        {
+            "record_ids": ["history-one"],
+            "summary": evidence_proposal(
+                "history-one", "cold", "historical", "historical"
+            ),
+        }
+    )
+    return bool(
+        not result.get("ok")
+        and result.get("reason_codes") == ["COMPACTION_SUMMARY_INVALID"]
+    )
+
+
 def case_projection_budget_and_no_cold(base: Path) -> bool:
     service = fixture(base)
     initialize(service)
@@ -1106,6 +1490,74 @@ def case_projection_budget_and_no_cold(base: Path) -> bool:
     projection = service.path(PROJECTION_REL).read_bytes()
     maximum = service.document(MANIFEST_REL, {})["budgets"]["projection_max_bytes"]
     return len(projection) <= maximum and b"Hot Guardrail" in projection and b"Notebook Research" not in projection
+
+
+def case_projection_tamper_degrades(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    projection = service.read_bytes(PROJECTION_REL)
+    if projection is None:
+        return False
+    service.path(PROJECTION_REL).write_bytes(projection + b"\n## Non-canonical projection\n")
+    health = service.doctor()
+    return bool(
+        health.get("state") == "DEGRADED"
+        and "CONTEXT_PROJECTION_NON_CANONICAL" in health.get("reason_codes", [])
+    )
+
+
+def case_projection_refresh_repairs_tamper(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    canonical = service.read_bytes(PROJECTION_REL)
+    if canonical is None:
+        return False
+    service.path(PROJECTION_REL).write_bytes(canonical + b"\n## Non-canonical projection\n")
+    degraded = service.doctor()
+    planned = service.plan_refresh()
+    applied = apply_plan(service, planned)
+    recovered = service.doctor()
+    return bool(
+        degraded.get("state") == "DEGRADED"
+        and planned.get("ok")
+        and planned["plan"].get("operation") == "repair-projection"
+        and {change.get("path") for change in planned["plan"].get("changes", [])}
+        == {PROJECTION_REL}
+        and applied.get("ok")
+        and service.read_bytes(PROJECTION_REL) == canonical
+        and recovered.get("state") == "FRESH"
+    )
+
+
+def case_projection_only_repair_rejects_source_stale_state(base: Path) -> bool:
+    service = fixture(base)
+    initialize(service)
+    canonical_projection = service.read_bytes(PROJECTION_REL)
+    hot_content = service.read_bytes(HOT_REL)
+    if canonical_projection is None or hot_content is None:
+        return False
+    service.path(HOT_REL).write_bytes(hot_content + b"\n")
+    service.path(PROJECTION_REL).write_bytes(
+        canonical_projection + b"\n## Non-canonical projection\n"
+    )
+    planned = service.plan_refresh()
+    direct_repair = service.create_plan(
+        "repair-projection",
+        {PROJECTION_REL: canonical_projection},
+        {"repair": "canonical-projection"},
+    )
+    rejected = apply_plan(service, direct_repair)
+    return bool(
+        planned.get("ok")
+        and planned["plan"].get("operation") == "refresh"
+        and direct_repair.get("ok")
+        and not rejected.get("ok")
+        and "CONTEXT_PROJECTION_REPAIR_INVALID"
+        in rejected.get("validation_errors", [])
+        and service.read_bytes(HOT_REL) == hot_content + b"\n"
+        and service.read_bytes(PROJECTION_REL)
+        == canonical_projection + b"\n## Non-canonical projection\n"
+    )
 
 
 CASES: list[tuple[str, Callable[[Path], bool]]] = [
@@ -1128,7 +1580,11 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("evidence-path-traversal-rejected", case_path_traversal_rejected),
     ("two-phase-confirmation-and-apply", case_transaction_confirmation_and_apply),
     ("partial-write-rolls-back", case_failure_rolls_back),
+    ("post-receipt-failure-removes-false-receipt", case_post_receipt_failure_removes_false_receipt),
+    ("post-receipt-cleanup-failure-is-incomplete", case_post_receipt_cleanup_failure_is_incomplete),
     ("tampered-plan-rejected", case_tampered_plan_rejected),
+    ("rederived-plan-path-escalation-rejected", case_rederived_plan_path_escalation_rejected),
+    ("rederived-receipt-only-handoff-rejected", case_rederived_receipt_only_handoff_rejected),
     ("expired-plan-rejected", case_expired_plan_rejected),
     ("stale-head-rejected", case_stale_head_rejected),
     ("concurrent-apply-lock", case_concurrent_lock),
@@ -1137,6 +1593,7 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("task-claim-schema-and-privacy-gate", case_task_claim_schema_and_privacy_gate),
     ("concurrent-task-plan-invalidated", case_concurrent_task_plan_invalidated),
     ("stale-task-base-blocks-handoff", case_stale_task_blocks_handoff),
+    ("same-owner-handoff-rejected", case_same_owner_handoff_rejected),
     ("task-continuation-rebases-and-unblocks-handoff", case_task_continuation_rebases_and_unblocks_handoff),
     ("task-continuation-wrong-owner-rejected", case_task_continuation_wrong_owner_rejected),
     ("task-continuation-diverged-base-rejected", case_task_continuation_diverged_base_rejected),
@@ -1150,8 +1607,15 @@ CASES: list[tuple[str, Callable[[Path], bool]]] = [
     ("legacy-handoff-reachable-history-recovers", case_legacy_handoff_reachable_history_recovers),
     ("v2-handoff-missing-commit-degrades", case_v2_handoff_missing_commit_degrades),
     ("compaction-preserves-originals", case_compaction_preserves_originals),
+    ("rederived-compaction-cannot-delete-originals", case_rederived_compaction_cannot_delete_originals),
+    ("rederived-compaction-cannot-rewrite-projection", case_rederived_compaction_cannot_rewrite_projection),
     ("active-decision-not-compacted", case_active_decision_not_compacted),
+    ("compaction-duplicate-ids-rejected-by-creator", case_compaction_duplicate_ids_rejected_by_creator),
+    ("compaction-summary-collision-rejected-by-creator", case_compaction_summary_collision_rejected_by_creator),
     ("projection-budget-and-cold-exclusion", case_projection_budget_and_no_cold),
+    ("projection-tamper-degrades", case_projection_tamper_degrades),
+    ("projection-refresh-repairs-tamper", case_projection_refresh_repairs_tamper),
+    ("projection-only-repair-rejects-source-stale-state", case_projection_only_repair_rejects_source_stale_state),
 ]
 
 

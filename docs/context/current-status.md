@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-07-27
+Cập nhật: 2026-07-29
 
 ## Phase hiện tại
 
@@ -19,14 +19,56 @@ remediate thêm CR-F09/CR-F10; verdict là `PASS_AFTER_REMEDIATION` với Core 2
 và aggregate 42/42. Content `0b825ce` cùng handoff `eec3a21` đã đóng gate;
 AOS15-W3 sau đó được claim tại base `73f63b9`, đạt Final Review
 `PASS_AFTER_REMEDIATION` và đã checkpoint content tại `8cb40e4`. Durable handoff
-`handoff-7359d25602e5aa0599449819` đóng task W3. W4 được claim tại base `4870f74`
-và đã local-verify `PASS_AFTER_REMEDIATION`; hiện chờ content checkpoint và durable
-handoff, còn W5 chưa được mở.
+`handoff-7359d25602e5aa0599449819` đóng task W3. W4 được claim tại base `4870f74`,
+checkpoint content tại `551e6e8`, đóng bằng
+`handoff-b2d23e2ee8d15b230c1297b7` và seal Continuity revision 3 tại `13fe73d`.
+W5 hiện ở trạng thái rescue. Hai task cũ `aos15-w5-retention-portability` và
+`aos15-w5-review-remediation` đã được chuyển `cancelled` để loại scope conflict; source
+được freeze, không bị reset hoặc xóa. R1 inventory đã trả `SALVAGE_SELECTIVE`; R2
+`aos15-w5-r2-test-harness` đã complete với `PASS_AFTER_REMEDIATION`: 83/83
+characterization case, static undefined-name gate sạch và hai timeout probe đều
+bounded. R3a portability foundation cũng đã complete với `PASS_AFTER_REMEDIATION`:
+facade giảm còn 5.234 dòng, foundation 1.268 dòng, dependency một chiều và aggregate
+exact parity `83/83`. R3b retention/archive tiếp tục complete với
+`PASS_AFTER_REMEDIATION`: facade giảm còn 4.313 dòng, mixin mới 1.020 dòng,
+no-delete/holds/provenance giữ nguyên và aggregate exact parity `83/83`. R3c export
+cũng complete với `PASS_AFTER_REMEDIATION`: facade giảm còn 2.926 dòng, export
+mixin 1.493 dòng và aggregate exact parity `83/83`. R3d restore tiếp tục complete
+với `PASS_AFTER_REMEDIATION`: facade giảm còn 1.423 dòng, restore mixin 1.604 dòng,
+backup/rollback/receipt guard giữ nguyên và aggregate exact parity `83/83`. R4
+integration/remediation tiếp tục complete với `PASS_AFTER_REMEDIATION`: Context
+Memory `55/55`, W3 `36/36`, W4 `16/16`, W5 `83/83` và source freeze 32 path đã được
+bind exact hash. R5 closeout attempt đã bị cancel vì post-manifest full-source static
+gate tìm thấy import hygiene debt trong ba frozen path; manifest attempt đã
+supersede trước checkpoint. R4b static convergence đã complete với
+`PASS_AFTER_REMEDIATION`: Ruff contract sạch trên 17 frozen Python path, Pyright sạch
+trên 7 harness và 3 remediation path, Context Memory `55/55`, W3 `36/36`, W5
+`83/83`. Source freeze mới bind 32 path bằng digest
+`bab298b31516f6ecaf920f742db19a79b8965ce98943fad8bc2ba958637153a5`.
+R5b đã claim exact 63-path content-closeout/handoff scope sau pre-apply correction và
+là W5 task active duy nhất; Continuity seal thuộc post-checkpoint sub-task. R5b Final
+Review đã trả `PASS_AFTER_REMEDIATION`: replacement working manifest 250/250,
+lifecycle/Adapter `BOUND`, Context Memory `FRESH`, aggregate `45/45` và source freeze
+replay đúng exact digest. Rescue authority nằm tại
+[`w5-rescue-strategy.md`](../evolution/aos-15/decisions/w5-rescue-strategy.md) và
+[`w5-rescue-plan.md`](../evolution/aos-15/analysis/w5-rescue-plan.md). Review authority
+R2/evidence nằm tại
+[`w5-r2-test-harness-review.md`](../evolution/aos-15/analysis/w5-r2-test-harness-review.md)
+và
+[`aos15-w5-r2-test-harness-verification.json`](../evolution/aos-15/evidence/aos15-w5-r2-test-harness-verification.json);
+Current W5 closeout review/evidence nằm tại
+[`w5-r5b-closeout-review.md`](../evolution/aos-15/analysis/w5-r5b-closeout-review.md)
+và
+[`aos15-w5-r5b-closeout-verification.json`](../evolution/aos-15/evidence/aos15-w5-r5b-closeout-verification.json).
+Content checkpoint và durable handoff chưa được tạo.
+Continuity topology `complete` nhưng authority `unavailable` đúng dirty
+pre-checkpoint/Genesis-missing boundary. AOS15-W6 chưa mở và AOS-14 vẫn là verified
+release gần nhất.
 
-AOS15-W1 xác minh Context Memory v1 hiện có 4 hot, 2 warm, 0 cold record, 19 task đều
-`handed-off`, 20 handoff receipt và 24 fixture current-generation. Nền hiện tại đã có
-project isolation, freshness, authority, transaction, rollback, compaction no-delete
-và projection budget nhưng chưa có versioned critical-set completeness,
+AOS15-W1 xác minh Context Memory v1 khi đó có 4 hot, 2 warm, 0 cold record, 19 task
+đều `handed-off`, 20 handoff receipt và 24 fixture current-generation. Baseline tại
+W1 đã có project isolation, freshness, authority, transaction, rollback, compaction
+no-delete và projection budget nhưng chưa có versioned critical-set completeness,
 multi-generation migration, durable reference graph, continuation/rebase,
 retention/export/restore hoặc partial-loss recovery. Thiết kế được chấp nhận cho W2
 là reference envelope nhỏ cùng type-specific authority; không copy Genesis, roadmap
@@ -201,13 +243,47 @@ sau đó PASS transaction `16/16`, Continuity `36/36`, Context Memory `43/43`, C
 transaction `continuity-tx-88f803695e92cfc847a35a49`; topology `complete`, nhưng
 authority tạm `unavailable` trong dirty pre-checkpoint state do release manifest,
 Context Memory và task ledger đang khác committed source; Genesis vẫn `missing` đúng
-boundary. W4 chờ content checkpoint và durable handoff; W5 chưa được claim.
+boundary. W4 đã checkpoint/handoff; Continuity hiện topology `complete`, toàn bộ 6
+required reference `available`, còn Genesis state-aware `missing` đúng chủ đích.
+W5 rescue giữ base `13fe73d`; design/acceptance authority:
+`docs/evolution/aos-15/analysis/w5-retention-portability-design.md`. Decision
+`AOS15-D-W5-RESCUE-001` chọn salvage-first với tối đa một task active. R1 đã inventory
+đủ tracked/untracked source và chọn `SALVAGE_SELECTIVE`; R2 đã tách 5 shard cùng
+support module, bỏ dynamic namespace injection, giữ exact parity `83/83` và đóng
+orphan-pipe timeout blocker. R3a đã tách bounded IO/path/Git foundation 1.268 dòng,
+giảm facade xuống 5.234 dòng và giữ exact parity. R3b tiếp tục tách retention/archive
+mixin 1.020 dòng, giảm facade còn 4.313 dòng và giữ retention/archive `17/17`,
+aggregate exact parity `83/83`. R3c đã tách export mixin 1.493 dòng, giảm facade còn
+2.926 dòng và giữ exact parity. R3d đã tách restore mixin 1.604 dòng, giảm facade
+còn 1.423 dòng và tiếp tục giữ exact parity `83/83`.
+Production modularization R3 và integration R4 đã hoàn tất; source freeze 32 path
+đã bind exact hash. R5 attempt đã cancel sau post-manifest static finding; R4b
+static convergence đã complete và source freeze mới bind exact hash. R5b đã claim
+exact closeout scope và là W5 task active duy nhất.
+W6 clean-clone/release proof chưa mở; Windows
+path collision, dependency order và stale-lock recovery tiếp tục thuộc W6.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.
 Evidence W4:
 `docs/evolution/aos-15/evidence/aos15-w4-continuity-transactions-verification.json`;
 review: `docs/evolution/aos-15/analysis/w4-final-review.md`.
+Evidence W5:
+[`aos15-w5-retention-portability-verification.json`](../evolution/aos-15/evidence/aos15-w5-retention-portability-verification.json);
+review:
+[`w5-final-review.md`](../evolution/aos-15/analysis/w5-final-review.md).
+R2 characterization evidence:
+[`aos15-w5-r2-test-harness-verification.json`](../evolution/aos-15/evidence/aos15-w5-r2-test-harness-verification.json);
+review:
+[`w5-r2-test-harness-review.md`](../evolution/aos-15/analysis/w5-r2-test-harness-review.md).
+R3b retention/archive evidence:
+[`aos15-w5-r3b-retention-archive-verification.json`](../evolution/aos-15/evidence/aos15-w5-r3b-retention-archive-verification.json);
+review:
+[`w5-r3b-retention-archive-review.md`](../evolution/aos-15/analysis/w5-r3b-retention-archive-review.md).
+R3c export evidence:
+[`aos15-w5-r3c-export-verification.json`](../evolution/aos-15/evidence/aos15-w5-r3c-export-verification.json);
+review:
+[`w5-r3c-export-review.md`](../evolution/aos-15/analysis/w5-r3c-export-review.md).
 
 AOS14-W1 xác nhận repository chưa có Genesis schema, validator, lifecycle, doctor
 reason code, actual instance hoặc adversarial fixture. Project Binding chỉ trả lời

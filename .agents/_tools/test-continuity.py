@@ -8,24 +8,25 @@ import json
 import shutil
 import subprocess
 import tempfile
+from collections.abc import Callable
 from contextlib import nullcontext
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from unittest.mock import patch
 
+from agent_os_context_memory import ContextMemoryService
 from agent_os_continuity import (
     CATALOG_FIELDS,
     CORE_REGISTRY_REL,
     DEPENDENCY_FIELDS,
     PROFILE_REGISTRY_REL,
     REFERENCE_FIELDS,
-    ROOT as SOURCE_ROOT,
     SOURCE_FIELDS,
     doctor,
     sha256_file,
 )
-
+from agent_os_continuity import ROOT as SOURCE_ROOT
 
 STAMP = "2026-07-27T00:00:00Z"
 PROJECT_ID = "fixture-project"
@@ -150,9 +151,16 @@ def make_fixture(base: Path) -> tuple[Path, dict[str, Any]]:
         stores[tier] = path.read_bytes()
     task_path = root / "project/context/active-tasks.json"
     write_json(task_path, {"schema_version": 1, "project_id": PROJECT_ID, "tasks": []})
-    root.joinpath("skills/project-memory/SKILL.md").write_text(
-        "---\nname: project-memory\ndescription: Fixture projection.\n---\n\n# Fixture\n",
-        encoding="utf-8",
+    root.joinpath("skills/project-memory/SKILL.md").write_bytes(
+        ContextMemoryService(root).render_projection(
+            PROJECT_ID,
+            {
+                tier: json.loads(content.decode("utf-8"))
+                for tier, content in stores.items()
+            },
+            json.loads(task_path.read_text(encoding="utf-8")),
+            16384,
+        )
     )
     manifest = {
         "schema_version": 1,

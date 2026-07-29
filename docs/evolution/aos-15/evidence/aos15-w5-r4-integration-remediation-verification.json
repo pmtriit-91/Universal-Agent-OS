@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-w5-r4-integration-remediation-verification",
+  "phase_id": "aos-15",
+  "workstream_id": "AOS15-W5",
+  "task_id": "aos15-w5-r4-integration-remediation",
+  "base_commit": "13fe73d2105e3553f236629a4a39b5099cc891bb",
+  "verified_at": "2026-07-28T10:29:32Z",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "lifecycle_context": {
+    "state_before_verification": "DEGRADED",
+    "reason_codes": [
+      "CORE_MANIFEST_MISMATCH"
+    ],
+    "transaction_class": "owner-authorized W5 rescue integration repair",
+    "project_memory_used_as_authority": false,
+    "manifest_rebuilt": false,
+    "context_projection_refreshed": false,
+    "interpretation": "expected dirty pre-checkpoint state; R5 exclusively owns regeneration"
+  },
+  "implementation": {
+    "cli": {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "894f525b09d73d4e802ebf7f69af8d84ed7f326a17cdfd3c9eb2e79368edd11d",
+      "bytes": 24245,
+      "lines": 486,
+      "imports_canonical_facade": true,
+      "imports_internal_mixins": false
+    },
+    "context_memory": {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "a0d5fd202e89f44238256e18313aa2b7ea8ee99d094942258da97e88510bd1c1",
+      "bytes": 114290,
+      "lines": 2477
+    },
+    "behavior_changed_in_r4": false,
+    "import_hygiene_only": true,
+    "write_scope_count": 8,
+    "write_scope_expanded": false
+  },
+  "verification": [
+    {
+      "command": "python3 -m py_compile agent_os_cli.py agent_os_context_memory.py",
+      "ok": true,
+      "files": 2
+    },
+    {
+      "command": "ruff check --select F821,F401,I001,UP035 --ignore EXE001 agent_os_cli.py agent_os_context_memory.py",
+      "ok": true,
+      "diagnostics": 0
+    },
+    {
+      "command": "pyright --project temporary-exact-target-config --outputjson",
+      "ok": true,
+      "pyright_version": "1.1.411",
+      "files_analyzed": 2,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "temporary_config_persisted": false
+    },
+    {
+      "command": "jsonschema 4.26.0 validator_for(...).check_schema(...)",
+      "ok": true,
+      "schemas_checked": 12,
+      "isolated_virtualenv": "/tmp/aos15-w5-r4-jsonschema-venv",
+      "repository_files_added": false,
+      "system_python_modified": false
+    },
+    {
+      "command": "bounded test-context-memory.py",
+      "ok": true,
+      "passed": 55,
+      "total": 55,
+      "duration_seconds": 29.114,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "bounded test-continuity.py",
+      "ok": true,
+      "passed": 36,
+      "total": 36,
+      "duration_seconds": 16.066,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "bounded test-continuity-transactions.py",
+      "ok": true,
+      "passed": 16,
+      "total": 16,
+      "non_executable": 2,
+      "duration_seconds": 13.05,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "bounded test-continuity-portability.py",
+      "ok": true,
+      "passed": 83,
+      "total": 83,
+      "aggregate_parity": true,
+      "baseline_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "actual_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "ordered_case_registry_sha256": "c55ed233053776e5d4e62f8a58943c63bf3ceda1bfcd8de8f888b88b163b27f8",
+      "duration_seconds": 98.393,
+      "timed_out": false,
+      "automatic_retries": 0,
+      "shards": [
+        {
+          "id": "retention-archive",
+          "passed": 17,
+          "total": 17,
+          "duration_seconds": 3.904
+        },
+        {
+          "id": "path-security",
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 14.267
+        },
+        {
+          "id": "cli-integration",
+          "passed": 2,
+          "total": 2,
+          "duration_seconds": 4.032
+        },
+        {
+          "id": "export",
+          "passed": 32,
+          "total": 32,
+          "duration_seconds": 24.602
+        },
+        {
+          "id": "restore",
+          "passed": 23,
+          "total": 23,
+          "duration_seconds": 51.279
+        }
+      ]
+    },
+    {
+      "command": "temporary supervisor dual timeout probes",
+      "ok": true,
+      "timeout_seconds": 1,
+      "leader_alive_exit_code": 124,
+      "leader_exited_descendant_exit_code": 124,
+      "both_process_groups_terminated": true,
+      "automatic_retries": 0
+    },
+    {
+      "command": "git diff --check",
+      "ok": true
+    }
+  ],
+  "source_freeze": {
+    "declared": true,
+    "declared_at": "2026-07-28T10:29:32Z",
+    "path_count": 32,
+    "bytes_total": 804120,
+    "lines_total": 19605,
+    "canonicalization": "json.dumps(items, sort_keys=True, separators=(comma,colon), UTF-8)",
+    "inventory_sha256": "96bf81ca0564e79ee6da5e28e3aa8b85b0baa5be1c04504a898727f47bf9f8a3",
+    "items": [
+      {
+        "path": ".agents/README.md",
+        "sha256": "bd8fc2026aeb745a5a9f91159983cb5889359571c1e3da75bff68e61b3a5d7ad",
+        "bytes": 19319,
+        "lines": 386
+      },
+      {
+        "path": ".agents/USER_GUIDE_VI.md",
+        "sha256": "71a23b22243713841f152f2e17aac6b27a9abdefd084712b76ef74bab1d3eea5",
+        "bytes": 18445,
+        "lines": 318
+      },
+      {
+        "path": ".agents/_manifest/CHANGELOG.md",
+        "sha256": "a6406dfa287d58556bd690e29c62b27190e30993f13a3c26e3fdb804a07ce9e9",
+        "bytes": 19291,
+        "lines": 306
+      },
+      {
+        "path": ".agents/_tools/agent_os_cli.py",
+        "sha256": "894f525b09d73d4e802ebf7f69af8d84ed7f326a17cdfd3c9eb2e79368edd11d",
+        "bytes": 24245,
+        "lines": 486
+      },
+      {
+        "path": ".agents/_tools/agent_os_context_memory.py",
+        "sha256": "a0d5fd202e89f44238256e18313aa2b7ea8ee99d094942258da97e88510bd1c1",
+        "bytes": 114290,
+        "lines": 2477
+      },
+      {
+        "path": ".agents/_tools/agent_os_continuity.py",
+        "sha256": "8f0031fd8a4594a5cb8901286ceaac2ff69923247d26452bdf72166a60cc4195",
+        "bytes": 58963,
+        "lines": 1365
+      },
+      {
+        "path": ".agents/_tools/agent_os_continuity_portability.py",
+        "sha256": "4a2c0804de6a9ecd797609670791612775b3b321793e63ff6912076943d91718",
+        "bytes": 54440,
+        "lines": 1423
+      },
+      {
+        "path": ".agents/_tools/agent_os_continuity_portability_export.py",
+        "sha256": "51cb773ffabdd4e4635ff6e4672967688f23d817a212cf5c2e6ea59d03867036",
+        "bytes": 61523,
+        "lines": 1493
+      },
+      {
+        "path": ".agents/_tools/agent_os_continuity_portability_foundation.py",
+        "sha256": "a8c5f5914f0e95aef09b315d21957564af71b6a49586fbab31b2c0005479bd53",
+        "bytes": 48196,
+        "lines": 1268
+      },
+      {
+        "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+        "sha256": "6172bce40038d012a5b45e3f52a476b55176871f2bc8b0ac6751c2af417156d0",
+        "bytes": 63389,
+        "lines": 1604
+      },
+      {
+        "path": ".agents/_tools/agent_os_continuity_portability_retention_archive.py",
+        "sha256": "73b89ba6cf04bbcb69b0203979142f94a135eabafb61176a52649ba8893df8d1",
+        "bytes": 39877,
+        "lines": 1020
+      },
+      {
+        "path": ".agents/_tools/test-context-memory.py",
+        "sha256": "7bf95100cfab0539b19d93d07ec5ba736a117e16e895368ec62c8617ce582bbb",
+        "bytes": 65755,
+        "lines": 1643
+      },
+      {
+        "path": ".agents/_tools/test-continuity.py",
+        "sha256": "46d847511398e321cf38f2c5f6896961261ed431283b0006ebf4999df666bbe3",
+        "bytes": 28091,
+        "lines": 736
+      },
+      {
+        "path": ".agents/_tools/test-continuity-portability-cli-integration.py",
+        "sha256": "b57bc4223ac4d2c3970c564685bccd4adf628447a5444f71ce29a8bf51d624b6",
+        "bytes": 2918,
+        "lines": 84
+      },
+      {
+        "path": ".agents/_tools/test-continuity-portability-export.py",
+        "sha256": "978337fa6552fb7a24ca80ec2e6857e63f47c73d24bd470cd5217a9e1a2c3872",
+        "bytes": 32518,
+        "lines": 776
+      },
+      {
+        "path": ".agents/_tools/test-continuity-portability-path-security.py",
+        "sha256": "5082efccbb53260553fd0513befa4280cbf71a5c237d711b52256c5cf366ed58",
+        "bytes": 13948,
+        "lines": 361
+      },
+      {
+        "path": ".agents/_tools/test-continuity-portability-restore.py",
+        "sha256": "b5fcfd04581f7509840a6842790fa3e1632e5c1bb76325874cc8aaa35e76627a",
+        "bytes": 30594,
+        "lines": 719
+      },
+      {
+        "path": ".agents/_tools/test-continuity-portability-retention-archive.py",
+        "sha256": "190521453eb1e343202116d67cc1b7156aa1d6b4ed510c7941c6ae3de8982112",
+        "bytes": 19357,
+        "lines": 486
+      },
+      {
+        "path": ".agents/_tools/test-continuity-portability.py",
+        "sha256": "609ff5a45e96551b5e59842db0a26aeda249eeaf9d9cef81c2e66fe9a8d69207",
+        "bytes": 28845,
+        "lines": 880
+      },
+      {
+        "path": ".agents/_tools/test-continuity-portability.pyrightconfig.json",
+        "sha256": "b789dda7699b7258b334c5b8cb29c53119bd1114bce7b03dc19e75542d93cf63",
+        "bytes": 403,
+        "lines": 17
+      },
+      {
+        "path": ".agents/_tools/test_continuity_portability_support.py",
+        "sha256": "d339fa37528cc8399694d4b7195d21fa33918342c293c573ba852e3ff2d42fbf",
+        "bytes": 8929,
+        "lines": 277
+      },
+      {
+        "path": ".agents/core/contracts/context-memory-plan.schema.json",
+        "sha256": "787e40543e8284a6aa36b208563d0ecd596308543986194ddb1e47d73e0e0e40",
+        "bytes": 6547,
+        "lines": 157
+      },
+      {
+        "path": ".agents/core/contracts/continuity-archive-manifest.schema.json",
+        "sha256": "34ff90f03cd09599c4dd44a7bd6a511567c014dffcf4a7af854a5de03f74f988",
+        "bytes": 6042,
+        "lines": 175
+      },
+      {
+        "path": ".agents/core/contracts/continuity-export-manifest.schema.json",
+        "sha256": "c16a8e5aa64cad6a707cd7491b66256745aae4372eb2b683c99f38ab05f16f63",
+        "bytes": 5911,
+        "lines": 174
+      },
+      {
+        "path": ".agents/core/contracts/continuity-portability-plan.schema.json",
+        "sha256": "5675a8144fff6245922db2da7394c3223c4a2158e4a3d4914613344240084a1c",
+        "bytes": 3758,
+        "lines": 113
+      },
+      {
+        "path": ".agents/core/contracts/continuity-portability-receipt.schema.json",
+        "sha256": "d0cf4db1e544bbd5c6e8301edb11840e3158846ef72b5ddf74667e6527cb7ad7",
+        "bytes": 3611,
+        "lines": 101
+      },
+      {
+        "path": ".agents/core/contracts/continuity-restore-backup-index.schema.json",
+        "sha256": "1f56fa1e3690dd2b77a234605cdfe10ec2339224e724718ac3c55632b8d33c2a",
+        "bytes": 2075,
+        "lines": 65
+      },
+      {
+        "path": ".agents/core/contracts/continuity-restore-plan.schema.json",
+        "sha256": "7b31a20451004082ea819b53742532d7e06dce5df3db818def7b088397fd3984",
+        "bytes": 3577,
+        "lines": 104
+      },
+      {
+        "path": ".agents/core/contracts/continuity-restore-receipt.schema.json",
+        "sha256": "d6fdbdc87a1a91bbd0835d8570415f006ea04ed75b80459ee7a648de064ea27c",
+        "bytes": 4955,
+        "lines": 142
+      },
+      {
+        "path": ".agents/core/contracts/continuity-retention-policy.schema.json",
+        "sha256": "b6845c16015ed528d1ec9cd13587be7ac2b2a4116d090685e3fcbde88c7d234d",
+        "bytes": 2351,
+        "lines": 72
+      },
+      {
+        "path": ".agents/evals/agent-os-evals.json",
+        "sha256": "13ba07240f7b16ea8a5ad86ea168a78e5cd3267af1967bae3d4ae7fc810886f6",
+        "bytes": 10619,
+        "lines": 320
+      },
+      {
+        "path": ".agents/memory/continuity-retention-policy.json",
+        "sha256": "f496184bc1fd75899313f527adf3b8acfb63f24c6ac1d87a1baae1273f63099b",
+        "bytes": 1338,
+        "lines": 57
+      }
+    ],
+    "regenerate_at_closeout": [
+      ".agents/_manifest/base-release-manifest.json",
+      ".agents/project/context/context-manifest.json",
+      ".agents/project/context/hot.json",
+      ".agents/skills/project-memory/SKILL.md"
+    ]
+  },
+  "final_review": {
+    "findings": [
+      {
+        "id": "W5-R4-F01",
+        "initial_severity": "material",
+        "status": "resolved",
+        "finding": "CLI and Context Memory integration runtime retained import-order, dead-import and deprecated Callable import debt",
+        "resolution": "import-only cleanup followed by static and all integration regression gates"
+      },
+      {
+        "id": "W5-R4-F02",
+        "initial_severity": "follow-up",
+        "status": "resolved",
+        "finding": "jsonschema was unavailable in the system interpreter and pip --user was blocked by PEP 668",
+        "resolution": "use a temporary isolated virtualenv without changing system Python or repository dependencies"
+      },
+      {
+        "id": "W5-R4-F03",
+        "initial_severity": "material",
+        "status": "resolved",
+        "finding": "the temporary supervisor did not initially handle macOS EPERM while probing a just-terminated process group",
+        "resolution": "handle EPERM fail-safely and replay both leader-alive and leader-exited-descendant timeout probes"
+      }
+    ],
+    "open_blockers": 0,
+    "open_material_findings": 0,
+    "follow_ups": [
+      {
+        "id": "W5-R4-FU01",
+        "target": "aos15-w5-r5-closeout",
+        "acceptance": "verify the 32-path source freeze digest before rebuilding the manifest exactly once"
+      }
+    ]
+  },
+  "task_state_after_review": {
+    "status": "complete",
+    "next_task": "aos15-w5-r5-closeout",
+    "next_task_claimed": false,
+    "w5_overall_verdict": "REMEDIATION_REQUIRED",
+    "w6_opened": false
+  },
+  "privacy": {
+    "raw_conversation_stored": false,
+    "prompt_stored": false,
+    "chain_of_thought_stored": false,
+    "real_secret_stored": false,
+    "raw_command_log_persisted": false
+  }
+}

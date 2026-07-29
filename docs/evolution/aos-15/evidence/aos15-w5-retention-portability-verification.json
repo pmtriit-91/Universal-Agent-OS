@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-w5-retention-portability-verification",
+  "phase_id": "aos-15",
+  "workstream_id": "AOS15-W5",
+  "task_id": "aos15-w5-retention-portability",
+  "remediation_task_id": "aos15-w5-review-remediation",
+  "base_commit": "13fe73d2105e3553f236629a4a39b5099cc891bb",
+  "verified_at": "2026-07-28T06:34:16Z",
+  "verdict": "REMEDIATION_REQUIRED",
+  "scope": {
+    "implemented": [
+      "generation-1 retention inspection and explicit no-delete archive",
+      "deterministic durable archive manifest, storage and receipt validation",
+      "provider-driven exact Git-reachable offline export closure",
+      "bounded privacy, path, byte, directory and Git traversal validation",
+      "transactional restore with backup-before-write and exact rollback",
+      "retryable restore attempts after verified rollback with exact per-attempt backup binding",
+      "descriptor-bounded regular-file reads with identity and change detection",
+      "symlink-safe owned runtime, staging, plan, lock, archive and receipt roots",
+      "strict fail-closed validation for rehashed unsafe restore target paths",
+      "semantic Context Memory compaction validation",
+      "canonical Project Memory doctor and projection-only repair transaction",
+      "CLI adapters over the canonical portability service"
+    ],
+    "excluded": [
+      "automatic age or count retention execution",
+      "prune or source deletion",
+      "Windows reserved-name, case-fold or Unicode-normalization collision proof",
+      "dependency-ordered restore",
+      "stale-lock owner recovery",
+      "clean-clone, multi-generation or partial-loss release proof",
+      "MCP mutation",
+      "automatic commit, push or hosted CI observation"
+    ]
+  },
+  "verification": [
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability.py",
+      "passed": 78,
+      "total": 78,
+      "non_executable": 6,
+      "deferred": [
+        "windows-portable-path-collisions:AOS15-W6",
+        "dependency-ordered-restore:AOS15-W6",
+        "stale-lock-recovery:AOS15-W6",
+        "C26:AOS15-W6",
+        "multi-generation-portability:AOS15-W6",
+        "partial-loss-recovery:AOS15-W6"
+      ]
+    },
+    {
+      "command": "python3 .agents/_tools/test-context-memory.py",
+      "passed": 55,
+      "total": 55
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity.py",
+      "passed": 36,
+      "total": 36
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-transactions.py",
+      "passed": 16,
+      "total": 16,
+      "non_executable": 2,
+      "deferred_metadata": [
+        "C23:AOS15-W5-covered-by-portability-suite",
+        "C26:AOS15-W6"
+      ]
+    },
+    {
+      "command": "python3 .agents/_tools/agent_os_lifecycle.py verify-core",
+      "passed": 239,
+      "total": 239,
+      "release_id": "aos15-w5-retention-portability-working"
+    },
+    {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py",
+      "passed": 45,
+      "total": 45
+    }
+  ],
+  "focused_summary": {
+    "passed": 185,
+    "total": 185,
+    "independent_reviewer_verdict": "PENDING",
+    "py_compile": "PASS",
+    "json_schema_parse": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "contract_hashes": {
+    ".agents/core/contracts/context-memory-plan.schema.json": "787e40543e8284a6aa36b208563d0ecd596308543986194ddb1e47d73e0e0e40",
+    ".agents/core/contracts/continuity-retention-policy.schema.json": "b6845c16015ed528d1ec9cd13587be7ac2b2a4116d090685e3fcbde88c7d234d",
+    ".agents/core/contracts/continuity-archive-manifest.schema.json": "34ff90f03cd09599c4dd44a7bd6a511567c014dffcf4a7af854a5de03f74f988",
+    ".agents/core/contracts/continuity-export-manifest.schema.json": "c16a8e5aa64cad6a707cd7491b66256745aae4372eb2b683c99f38ab05f16f63",
+    ".agents/core/contracts/continuity-portability-plan.schema.json": "5675a8144fff6245922db2da7394c3223c4a2158e4a3d4914613344240084a1c",
+    ".agents/core/contracts/continuity-portability-receipt.schema.json": "d0cf4db1e544bbd5c6e8301edb11840e3158846ef72b5ddf74667e6527cb7ad7",
+    ".agents/core/contracts/continuity-restore-backup-index.schema.json": "1f56fa1e3690dd2b77a234605cdfe10ec2339224e724718ac3c55632b8d33c2a",
+    ".agents/core/contracts/continuity-restore-plan.schema.json": "7b31a20451004082ea819b53742532d7e06dce5df3db818def7b088397fd3984",
+    ".agents/core/contracts/continuity-restore-receipt.schema.json": "d6fdbdc87a1a91bbd0835d8570415f006ea04ed75b80459ee7a648de064ea27c",
+    ".agents/memory/continuity-retention-policy.json": "f496184bc1fd75899313f527adf3b8acfb63f24c6ac1d87a1baae1273f63099b",
+    ".agents/_tools/agent_os_context_memory.py": "2fd56457fbbd2883ca6cf61dab321a9dd808b9e54422c049386188b1da813454",
+    ".agents/_tools/agent_os_continuity_portability.py": "5915b66b2ac5f1d9cedcc6fb71102ba3b75abf8202b2d937a107caa5e8f4d4fe",
+    ".agents/_tools/test-context-memory.py": "7bf95100cfab0539b19d93d07ec5ba736a117e16e895368ec62c8617ce582bbb",
+    ".agents/_tools/test-continuity.py": "46d847511398e321cf38f2c5f6896961261ed431283b0006ebf4999df666bbe3",
+    ".agents/_tools/test-continuity-portability.py": "d9be77abbcc38aaf7f8bc9c42894e6ac98d2a9940b90d8246d120180dabfd4dd",
+    ".agents/_manifest/base-release-manifest.json": "d46b091e23b4a296d3f34f757d0a4580b7833e540d467c37b18858a4eba97dbb"
+  },
+  "derived_state": {
+    "lifecycle": "BOUND",
+    "context_memory": "FRESH",
+    "continuity_topology": "complete",
+    "continuity_authority": "unavailable",
+    "continuity_authority_reason": "dirty pre-checkpoint source drift plus state-aware Genesis missing",
+    "working_manifest_provenance": "working-baseline",
+    "verified_release_created": false,
+    "content_checkpoint_created": false,
+    "durable_handoff_created": false,
+    "w6_opened": false,
+    "hosted_ci_claimed": false
+  },
+  "privacy": {
+    "raw_conversation_stored": false,
+    "prompt_stored": false,
+    "chain_of_thought_stored": false,
+    "secret_stored": false,
+    "privacy_claim": "bounded supported-signature validation, not universal secret detection"
+  }
+}

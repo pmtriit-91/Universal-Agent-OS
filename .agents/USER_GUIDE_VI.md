@@ -167,7 +167,71 @@ dấu trước mutation. `STALE` có thể đọc để đối chiếu nhưng kh
 Task claim và handoff cũng tạo plan exact diff rồi mới apply. Handoff lưu kết quả đã
 xác minh, rủi ro còn lại, next action và evidence; không lưu conversation. Compaction
 chỉ summarize rồi archive cold research/history, không xóa record gốc hoặc decision
-đang active. MCP chỉ đọc; CLI và Control Center mới có write transaction.
+đang active. Validator tái dựng canonical transition: mọi original không được chọn
+phải giữ nguyên, original được chọn chỉ đổi `active` thành `archived`, summary là
+record mới duy nhất và projection không được đổi. Doctor cũng so projection với bản
+render canonical; nếu chỉ projection lệch hoặc mất, lệnh `memory refresh` tạo plan
+`repair-projection` một file để review/apply thay vì sửa trực tiếp. MCP chỉ đọc; CLI
+và Control Center mới có write transaction.
+
+## Retention và portability của Continuity
+
+Retention không suy diễn từ tên file. Policy giữ `critical-active`, required hoặc
+state-aware đang active, dependency target, completion evidence và recovery artifact.
+Archive chỉ chép exact byte đã xác minh vào artifact deterministic, giữ nguyên source
+và provenance; summary không trở thành authority mới.
+
+Generation 1 chỉ cung cấp inspection và archive do người dùng chọn explicit. Mọi
+reference hiện đều có `prune_eligible=false`; `age` và `count` mới là vocabulary của
+policy tương lai, chưa phải threshold đang chạy và không kích hoạt xóa tự động.
+Receipt archive có trạng thái `durable-verified` và chỉ hợp lệ khi mở lại được
+canonical archive, exact file set, hash payload và Git provenance reachable.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py continuity retention
+python3 .agents/_tools/agent_os_cli.py continuity plan-archive /duong-dan/reference-ids.json
+python3 .agents/_tools/agent_os_cli.py continuity apply-archive --plan PLAN_ID --confirm
+```
+
+Bundle offline là thư mục có manifest strict, không phải zip/tar opaque. Export lấy
+provider-driven transitive closure được dựng lại từ exact Git commit reachable, bind
+project ID, Binding, Adapter fingerprint, Core, catalog/profile/policy và hash từng
+payload; mọi byte trong closure phải đã Git-durable. Vì vậy bundle tự thêm, bỏ hoặc
+sửa source rồi rehash vẫn bị chặn. Destination phải chưa tồn tại; parent phải tồn tại
+trước và giữ nguyên là thư mục thật, không symlink, cho đến lúc publish. Git chỉ được
+đọc bằng literal path lookup hoặc scoped-prefix enumeration có bound; filesystem scan
+đếm mọi file, directory và entry bị bỏ qua, nên non-JSON clutter hay cây empty
+directory không thể né budget.
+`inspect-bundle` chỉ xác nhận integrity; bundle chưa có authority cho đến khi restore
+tương thích và doctors canonical pass. Receipt export mang trạng thái
+`external-unverified` và giữ inline manifest snapshot có bound để mở lại exact Git
+closure: đó là provenance của lần export, không phải bằng chứng durable rằng thư mục
+ngoài repository vẫn còn tồn tại. Nếu archive/export lỗi sau publish, runtime chỉ báo
+rolled back khi đã chứng minh cả false receipt lẫn artifact đều không còn; cleanup
+không trọn vẹn có reason code và state flag riêng.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py continuity plan-export --destination /duong-dan/bundle
+python3 .agents/_tools/agent_os_cli.py continuity apply-export --plan PLAN_ID --confirm
+python3 .agents/_tools/agent_os_cli.py continuity inspect-bundle --source /duong-dan/bundle
+python3 .agents/_tools/agent_os_cli.py continuity plan-restore --source /duong-dan/bundle
+python3 .agents/_tools/agent_os_cli.py continuity apply-restore --plan PLAN_ID --confirm
+```
+
+Restore sai project/Binding/fingerprint/Core, payload bị sửa hoặc thừa, path escape,
+symlink, các chữ ký secret/prompt/reasoning được hỗ trợ, target stale hay bundle tự
+nâng quyền ghi Core đều bị chặn trước write. Privacy gate là scanner theo contract và
+structured field đã khai báo, không phải detector tổng quát cho mọi secret hoặc dữ
+liệu che giấu. Core và identity chỉ `verify-only`; application target được backup
+vào durable application directory không symlink trước atomic replace. Receipt thành
+công ghi `rollback_ready`, phải mở lại được backup và bind project cùng sáu contract
+hash vào exact Git blob reachable; nó không tuyên bố rollback đã xảy ra.
+Nếu apply lỗi, `rollback_verified` chỉ đúng khi exact byte thật sự được phục hồi;
+rollback không đầy đủ dùng reason code riêng và khai rõ false applied receipt đã xóa
+được hay chưa.
+Các lệnh này không commit/push. W5 chỉ mở mutation qua CLI, không mở thêm MCP write
+surface. Việc mở lại receipt thành công chỉ chứng minh retained before-image còn
+nguyên, không chứng minh target chưa drift sau thời điểm receipt được tạo.
 
 ## Control Center
 

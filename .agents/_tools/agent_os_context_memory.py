@@ -18,13 +18,13 @@ import os
 import re
 import subprocess
 import tempfile
+from collections.abc import Callable
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from agent_os_paths import safe_join
-
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_REL = "project/context/context-manifest.json"
@@ -74,6 +74,53 @@ HANDOFF_FIELDS = {
     "next_action",
     "evidence",
     "content_sha256",
+}
+PLAN_FIELDS = {
+    "schema_version",
+    "plan_id",
+    "status",
+    "operation",
+    "created_at",
+    "expires_at",
+    "git_head",
+    "core_manifest_sha256",
+    "project_id",
+    "changes",
+    "exact_diff",
+    "metadata",
+    "commit_created",
+    "push_performed",
+    "content_sha256",
+}
+PLAN_CHANGE_FIELDS = {
+    "path",
+    "before_sha256",
+    "after_sha256",
+    "before_base64",
+    "after_base64",
+}
+PLAN_OPERATIONS = {
+    "initialize",
+    "refresh",
+    "repair-projection",
+    "upsert-record",
+    "claim-task",
+    "continue-task",
+    "handoff",
+    "compact",
+}
+CONTEXT_STATE_PATHS = {
+    HOT_REL,
+    WARM_REL,
+    COLD_REL,
+    TASKS_REL,
+    MANIFEST_REL,
+    PROJECTION_REL,
+}
+TIER_PATHS = {
+    "hot": HOT_REL,
+    "warm": WARM_REL,
+    "cold": COLD_REL,
 }
 
 
@@ -1039,6 +1086,33 @@ class ContextMemoryService:
                     errors.append({"code": "CONTEXT_TIER_BUDGET_EXCEEDED", "tier": tier, "bytes": size, "maximum": budget})
             if tier == "cold" and isinstance(budgets.get("cold_max_records"), int) and len(records) > budgets["cold_max_records"]:
                 errors.append({"code": "CONTEXT_TIER_BUDGET_EXCEEDED", "tier": tier, "records": len(records)})
+        projection_content = self.read_bytes(PROJECTION_REL)
+        if projection_content is None:
+            errors.append({"code": "CONTEXT_PROJECTION_MISSING_OR_UNSAFE", "path": PROJECTION_REL})
+        elif (
+            budgets_valid
+            and isinstance(ledger, dict)
+            and all(
+                isinstance(stores.get(relative), dict)
+                for relative in (HOT_REL, WARM_REL, COLD_REL)
+            )
+        ):
+            try:
+                expected_projection = self.render_projection(
+                    str(project_id),
+                    {
+                        "hot": stores[HOT_REL],
+                        "warm": stores[WARM_REL],
+                        "cold": stores[COLD_REL],
+                    },
+                    ledger,
+                    budgets["projection_max_bytes"],
+                )
+            except (AttributeError, KeyError, TypeError, ValueError):
+                errors.append({"code": "CONTEXT_PROJECTION_RENDER_INVALID", "path": PROJECTION_REL})
+            else:
+                if projection_content != expected_projection:
+                    errors.append({"code": "CONTEXT_PROJECTION_NON_CANONICAL", "path": PROJECTION_REL})
         return {
             "errors": errors,
             "stale": stale,
@@ -1214,6 +1288,551 @@ class ContextMemoryService:
             "cold": self.document(COLD_REL, {}),
         }
 
+    @staticmethod
+    def valid_hash(value: Any, *, nullable: bool = False) -> bool:
+        return (nullable and value is None) or (
+            isinstance(value, str) and SHA256.fullmatch(value) is not None
+        )
+
+    @staticmethod
+    def render_exact_diff(changes: list[dict[str, Any]]) -> str:
+        result = ""
+        for change in changes:
+            before = decoded(change.get("before_base64"))
+            after = decoded(change.get("after_base64"))
+            before_lines = (before or b"").decode(
+                "utf-8", errors="replace"
+            ).splitlines(keepends=True)
+            after_lines = (after or b"").decode(
+                "utf-8", errors="replace"
+            ).splitlines(keepends=True)
+            result += "".join(
+                difflib.unified_diff(
+                    before_lines,
+                    after_lines,
+                    fromfile=f"a/.agents/{change['path']}",
+                    tofile=f"b/.agents/{change['path']}",
+                )
+            )
+        return result
+
+    def validate_plan_metadata(
+        self,
+        operation: str,
+        metadata: Any,
+        change_paths: set[str],
+    ) -> list[str]:
+        if not isinstance(metadata, dict) or has_forbidden_payload(metadata):
+            return ["CONTEXT_PLAN_METADATA_INVALID"]
+        fields = set(metadata)
+        if operation == "initialize":
+            if (
+                fields != {"project_id"}
+                or metadata.get("project_id") != self.binding().get("project_id")
+                or change_paths != CONTEXT_STATE_PATHS
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            return []
+        if operation == "refresh":
+            previous = metadata.get("previous_refreshed_commit")
+            if (
+                fields != {"previous_refreshed_commit"}
+                or (
+                    previous is not None
+                    and (
+                        not isinstance(previous, str)
+                        or FULL_COMMIT.fullmatch(previous) is None
+                    )
+                )
+                or MANIFEST_REL not in change_paths
+                or not change_paths <= {
+                    HOT_REL,
+                    WARM_REL,
+                    COLD_REL,
+                    MANIFEST_REL,
+                    PROJECTION_REL,
+                }
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            return []
+        if operation == "repair-projection":
+            if (
+                fields != {"repair"}
+                or metadata.get("repair") != "canonical-projection"
+                or change_paths != {PROJECTION_REL}
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            return []
+        if operation == "upsert-record":
+            tier = metadata.get("tier")
+            record_id = metadata.get("record_id")
+            allowed_paths = {
+                TIER_PATHS.get(str(tier), ""),
+                MANIFEST_REL,
+                PROJECTION_REL,
+            }
+            if (
+                fields != {"record_id", "tier"}
+                or not isinstance(record_id, str)
+                or SAFE_ID.fullmatch(record_id) is None
+                or tier not in TIERS
+                or TIER_PATHS[tier] not in change_paths
+                or MANIFEST_REL not in change_paths
+                or not change_paths <= allowed_paths
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            return []
+        if operation in {"claim-task", "continue-task"}:
+            required = {"task_id", "owner"}
+            if operation == "continue-task":
+                required |= {"previous_base_commit", "continued_base_commit"}
+            task_id = metadata.get("task_id")
+            owner = metadata.get("owner")
+            if (
+                fields != required
+                or not isinstance(task_id, str)
+                or SAFE_ID.fullmatch(task_id) is None
+                or not isinstance(owner, str)
+                or not 1 <= len(owner) <= 128
+                or change_paths != {TASKS_REL, MANIFEST_REL, PROJECTION_REL}
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            if operation == "continue-task" and any(
+                not isinstance(metadata.get(field), str)
+                or FULL_COMMIT.fullmatch(metadata[field]) is None
+                for field in ("previous_base_commit", "continued_base_commit")
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            return []
+        if operation == "handoff":
+            task_id = metadata.get("task_id")
+            handoff_id = metadata.get("handoff_id")
+            handoff_path = f"{HANDOFF_DIR_REL}/{handoff_id}.json"
+            if (
+                fields != {"task_id", "handoff_id"}
+                or not isinstance(task_id, str)
+                or SAFE_ID.fullmatch(task_id) is None
+                or not isinstance(handoff_id, str)
+                or HANDOFF_ID.fullmatch(handoff_id) is None
+                or not {TASKS_REL, MANIFEST_REL, handoff_path} <= change_paths
+                or not change_paths
+                <= {TASKS_REL, MANIFEST_REL, PROJECTION_REL, handoff_path}
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            return []
+        if operation == "compact":
+            archived = metadata.get("archived_record_ids")
+            summary_id = metadata.get("summary_id")
+            if (
+                fields
+                != {"archived_record_ids", "summary_id", "records_deleted"}
+                or not isinstance(archived, list)
+                or not archived
+                or not all(
+                    isinstance(item, str) and SAFE_ID.fullmatch(item) is not None
+                    for item in archived
+                )
+                or archived != sorted(archived)
+                or len(archived) != len(set(archived))
+                or not isinstance(summary_id, str)
+                or SAFE_ID.fullmatch(summary_id) is None
+                or summary_id in archived
+                or type(metadata.get("records_deleted")) is not int
+                or metadata["records_deleted"] != 0
+                or not {COLD_REL, MANIFEST_REL} <= change_paths
+                or not change_paths <= {COLD_REL, MANIFEST_REL, PROJECTION_REL}
+            ):
+                return ["CONTEXT_PLAN_METADATA_INVALID"]
+            return []
+        return ["CONTEXT_PLAN_METADATA_INVALID"]
+
+    def validate_compaction_transition(
+        self,
+        plan: dict[str, Any],
+        changes: dict[str, tuple[bytes | None, bytes | None]],
+    ) -> list[str]:
+        invalid = ["CONTEXT_COMPACTION_TRANSITION_INVALID"]
+        if set(changes) != {COLD_REL, MANIFEST_REL}:
+            return invalid
+
+        cold_before_bytes, cold_after_bytes = changes[COLD_REL]
+        manifest_before_bytes, manifest_after_bytes = changes[MANIFEST_REL]
+        current_hot_bytes = self.read_bytes(HOT_REL)
+        current_warm_bytes = self.read_bytes(WARM_REL)
+        current_task_bytes = self.read_bytes(TASKS_REL)
+        current_projection_bytes = self.read_bytes(PROJECTION_REL)
+        if any(
+            content is None
+            for content in (
+                cold_before_bytes,
+                cold_after_bytes,
+                manifest_before_bytes,
+                manifest_after_bytes,
+                current_hot_bytes,
+                current_warm_bytes,
+                current_task_bytes,
+                current_projection_bytes,
+            )
+        ):
+            return invalid
+
+        try:
+            cold_before = json.loads(cold_before_bytes.decode("utf-8"))
+            cold_after = json.loads(cold_after_bytes.decode("utf-8"))
+            manifest_before = json.loads(manifest_before_bytes.decode("utf-8"))
+            manifest_after = json.loads(manifest_after_bytes.decode("utf-8"))
+            hot = json.loads(current_hot_bytes.decode("utf-8"))
+            warm = json.loads(current_warm_bytes.decode("utf-8"))
+            tasks = json.loads(current_task_bytes.decode("utf-8"))
+            plan_created = parse_time(str(plan["created_at"]))
+        except (KeyError, TypeError, ValueError, UnicodeDecodeError, json.JSONDecodeError):
+            return invalid
+
+        project_id = str(plan.get("project_id", ""))
+        before_errors, before_records = self.validate_store(
+            cold_before,
+            "cold",
+            project_id,
+            verify_evidence=False,
+        )
+        after_errors, after_records = self.validate_store(
+            cold_after,
+            "cold",
+            project_id,
+            verify_evidence=False,
+        )
+        if (
+            before_errors
+            or after_errors
+            or not isinstance(cold_before.get("records"), list)
+            or not isinstance(cold_after.get("records"), list)
+            or not isinstance(hot, dict)
+            or not isinstance(warm, dict)
+            or not isinstance(tasks, dict)
+        ):
+            return invalid
+
+        metadata = plan.get("metadata")
+        if not isinstance(metadata, dict):
+            return invalid
+        archived_ids = metadata.get("archived_record_ids")
+        summary_id = metadata.get("summary_id")
+        if not isinstance(archived_ids, list) or not isinstance(summary_id, str):
+            return invalid
+
+        before_by_id = {str(record.get("id")): record for record in before_records}
+        after_by_id = {str(record.get("id")): record for record in after_records}
+        expected_after_ids = set(before_by_id) | {summary_id}
+        if (
+            summary_id in before_by_id
+            or set(after_by_id) != expected_after_ids
+            or [str(record.get("id")) for record in after_records]
+            != sorted(expected_after_ids)
+        ):
+            return invalid
+
+        update_times: set[str] = set()
+        selected_before_times: list[datetime] = []
+        expected_records: list[dict[str, Any]] = []
+        archived_set = set(archived_ids)
+        for identifier, before_record in before_by_id.items():
+            after_record = after_by_id.get(identifier)
+            if not isinstance(after_record, dict):
+                return invalid
+            if identifier not in archived_set:
+                if after_record != before_record:
+                    return invalid
+                expected_records.append(deepcopy(before_record))
+                continue
+            if (
+                before_record.get("status") != "active"
+                or before_record.get("kind") not in {"research", "historical"}
+                or after_record.get("status") != "archived"
+                or not valid_date_time(after_record.get("updated_at"))
+            ):
+                return invalid
+            try:
+                before_updated = parse_time(str(before_record.get("updated_at")))
+                after_updated = parse_time(str(after_record.get("updated_at")))
+            except (TypeError, ValueError):
+                return invalid
+            if after_updated < before_updated or after_updated > plan_created:
+                return invalid
+            expected_record = deepcopy(before_record)
+            expected_record["status"] = "archived"
+            expected_record["updated_at"] = after_record["updated_at"]
+            if after_record != expected_record:
+                return invalid
+            update_times.add(str(after_record["updated_at"]))
+            selected_before_times.append(before_updated)
+            expected_records.append(expected_record)
+        if (
+            len(archived_set) != len(archived_ids)
+            or archived_set - set(before_by_id)
+            or len(update_times) != 1
+        ):
+            return invalid
+
+        summary = after_by_id.get(summary_id)
+        if (
+            not isinstance(summary, dict)
+            or summary.get("status") != "active"
+            or summary.get("tier") != "cold"
+            or summary.get("kind") not in {"research", "historical"}
+            or summary.get("supersedes") != archived_ids
+            or not valid_date_time(summary.get("created_at"))
+            or summary.get("created_at") != summary.get("updated_at")
+            or self.validate_record(summary, "cold", project_id)
+        ):
+            return invalid
+        try:
+            summary_created = parse_time(str(summary["created_at"]))
+            archived_at = parse_time(next(iter(update_times)))
+        except (KeyError, TypeError, ValueError):
+            return invalid
+        if (
+            not selected_before_times
+            or max(selected_before_times) > summary_created
+            or summary_created > archived_at
+            or archived_at > plan_created
+        ):
+            return invalid
+        expected_records.append(deepcopy(summary))
+        expected_cold = deepcopy(cold_before)
+        expected_cold["records"] = sorted(
+            expected_records,
+            key=lambda record: str(record.get("id", "")),
+        )
+        if cold_after != expected_cold or cold_after_bytes != json_bytes(expected_cold):
+            return invalid
+
+        baseline = self.validate_manifest(
+            manifest_before,
+            verify_hashes=True,
+            verify_evidence=False,
+        )
+        if baseline["errors"] or baseline["stale"] or baseline["conflicts"]:
+            return invalid
+        if (
+            not isinstance(manifest_before, dict)
+            or not isinstance(manifest_after, dict)
+            or not valid_date_time(manifest_before.get("refreshed_at"))
+            or not valid_date_time(manifest_after.get("refreshed_at"))
+        ):
+            return invalid
+        try:
+            before_refreshed = parse_time(str(manifest_before["refreshed_at"]))
+            after_refreshed = parse_time(str(manifest_after["refreshed_at"]))
+        except (KeyError, TypeError, ValueError):
+            return invalid
+        if not before_refreshed <= archived_at <= after_refreshed <= plan_created:
+            return invalid
+
+        store_bytes_before = {
+            HOT_REL: current_hot_bytes,
+            WARM_REL: current_warm_bytes,
+            COLD_REL: cold_before_bytes,
+        }
+        expected_manifest_before = self.render_manifest(
+            project_id,
+            store_bytes_before,
+            current_task_bytes,
+            manifest_before,
+        )
+        expected_manifest_before["refreshed_at"] = manifest_before["refreshed_at"]
+        expected_manifest_before["refreshed_commit"] = manifest_before.get("refreshed_commit")
+        if (
+            manifest_before != expected_manifest_before
+            or manifest_before_bytes != json_bytes(expected_manifest_before)
+        ):
+            return invalid
+
+        store_bytes_after = {
+            HOT_REL: current_hot_bytes,
+            WARM_REL: current_warm_bytes,
+            COLD_REL: cold_after_bytes,
+        }
+        expected_manifest_after = self.render_manifest(
+            project_id,
+            store_bytes_after,
+            current_task_bytes,
+            manifest_before,
+        )
+        expected_manifest_after["refreshed_at"] = manifest_after["refreshed_at"]
+        expected_manifest_after["refreshed_commit"] = plan.get("git_head")
+        if (
+            manifest_after != expected_manifest_after
+            or manifest_after_bytes != json_bytes(expected_manifest_after)
+        ):
+            return invalid
+
+        maximum = manifest_after.get("budgets", {}).get("projection_max_bytes")
+        if type(maximum) is not int:
+            return invalid
+        try:
+            expected_projection = self.render_projection(
+                project_id,
+                {"hot": hot, "warm": warm, "cold": cold_after},
+                tasks,
+                maximum,
+            )
+        except (TypeError, ValueError):
+            return invalid
+        if current_projection_bytes != expected_projection:
+            return invalid
+        return []
+
+    def validate_projection_repair_transition(
+        self,
+        changes: dict[str, tuple[bytes | None, bytes | None]],
+    ) -> list[str]:
+        invalid = ["CONTEXT_PROJECTION_REPAIR_INVALID"]
+        if set(changes) != {PROJECTION_REL}:
+            return invalid
+        _, projection_after = changes[PROJECTION_REL]
+        if projection_after is None:
+            return invalid
+
+        manifest = self.document(MANIFEST_REL, {})
+        validation = self.validate_manifest(
+            manifest,
+            verify_hashes=True,
+            verify_evidence=False,
+        )
+        repairable_codes = {
+            "CONTEXT_PROJECTION_MISSING_OR_UNSAFE",
+            "CONTEXT_PROJECTION_NON_CANONICAL",
+        }
+        errors = validation.get("errors", [])
+        if (
+            not errors
+            or any(error.get("code") not in repairable_codes for error in errors)
+            or validation.get("conflicts")
+            or validation.get("stale")
+        ):
+            return invalid
+        stores = validation.get("stores")
+        tasks = validation.get("tasks")
+        budgets = manifest.get("budgets") if isinstance(manifest, dict) else None
+        if (
+            not isinstance(stores, dict)
+            or not isinstance(tasks, dict)
+            or not isinstance(budgets, dict)
+            or type(budgets.get("projection_max_bytes")) is not int
+            or not all(
+                isinstance(stores.get(relative), dict)
+                for relative in (HOT_REL, WARM_REL, COLD_REL)
+            )
+        ):
+            return invalid
+        try:
+            expected_projection = self.render_projection(
+                str(self.binding().get("project_id", "")),
+                {
+                    "hot": stores[HOT_REL],
+                    "warm": stores[WARM_REL],
+                    "cold": stores[COLD_REL],
+                },
+                tasks,
+                budgets["projection_max_bytes"],
+            )
+        except (AttributeError, KeyError, TypeError, ValueError):
+            return invalid
+        return [] if projection_after == expected_projection else invalid
+
+    def validate_plan(self, plan: Any, plan_id: str) -> list[str]:
+        if not isinstance(plan, dict) or set(plan) != PLAN_FIELDS:
+            return ["CONTEXT_PLAN_FIELDS_INVALID"]
+        expected_plan_id = canonical_hash(
+            {
+                key: value
+                for key, value in plan.items()
+                if key not in {"plan_id", "content_sha256"}
+            }
+        )[:24]
+        try:
+            created_at = parse_time(str(plan.get("created_at")))
+            expires_at = parse_time(str(plan.get("expires_at")))
+        except (TypeError, ValueError):
+            return ["CONTEXT_PLAN_INVALID"]
+        if (
+            plan.get("schema_version") != 1
+            or plan.get("plan_id") != plan_id
+            or PLAN_ID.fullmatch(plan_id) is None
+            or expected_plan_id != plan_id
+            or plan.get("status") != "pending-approval"
+            or plan.get("operation") not in PLAN_OPERATIONS
+            or not valid_date_time(plan.get("created_at"))
+            or not valid_date_time(plan.get("expires_at"))
+            or expires_at <= created_at
+            or not 60 <= (expires_at - created_at).total_seconds() <= 3600
+            or not isinstance(plan.get("git_head"), str)
+            or FULL_COMMIT.fullmatch(plan["git_head"]) is None
+            or not self.valid_hash(plan.get("core_manifest_sha256"))
+            or plan.get("project_id") != self.binding().get("project_id")
+            or plan.get("commit_created") is not False
+            or plan.get("push_performed") is not False
+            or plan.get("content_sha256") != receipt_hash(plan)
+        ):
+            return ["CONTEXT_PLAN_INVALID"]
+        changes = plan.get("changes")
+        if not isinstance(changes, list) or not 1 <= len(changes) <= 7:
+            return ["CONTEXT_PLAN_CHANGES_INVALID"]
+        change_paths: list[str] = []
+        decoded_changes: dict[str, tuple[bytes | None, bytes | None]] = {}
+        for change in changes:
+            if not isinstance(change, dict) or set(change) != PLAN_CHANGE_FIELDS:
+                return ["CONTEXT_PLAN_CHANGES_INVALID"]
+            relative = change.get("path")
+            if (
+                not isinstance(relative, str)
+                or relative in change_paths
+                or not self.writable(relative)
+            ):
+                return ["CONTEXT_PLAN_CHANGES_INVALID"]
+            try:
+                path = self.path(relative)
+                before = decoded(change.get("before_base64"))
+                after = decoded(change.get("after_base64"))
+            except (TypeError, ValueError):
+                return ["CONTEXT_PLAN_CHANGES_INVALID"]
+            if (
+                path.is_symlink()
+                or not self.valid_hash(change.get("before_sha256"), nullable=True)
+                or not self.valid_hash(change.get("after_sha256"), nullable=True)
+                or (before is None) != (change.get("before_sha256") is None)
+                or (after is None) != (change.get("after_sha256") is None)
+                or (sha256_bytes(before) if before is not None else None)
+                != change.get("before_sha256")
+                or (sha256_bytes(after) if after is not None else None)
+                != change.get("after_sha256")
+                or after is None
+                or before == after
+            ):
+                return ["CONTEXT_PLAN_CHANGES_INVALID"]
+            change_paths.append(relative)
+            decoded_changes[relative] = (before, after)
+        if change_paths != sorted(change_paths):
+            return ["CONTEXT_PLAN_CHANGES_INVALID"]
+        try:
+            expected_diff = self.render_exact_diff(changes)
+        except (TypeError, ValueError):
+            return ["CONTEXT_PLAN_CHANGES_INVALID"]
+        if plan.get("exact_diff") != expected_diff:
+            return ["CONTEXT_PLAN_INVALID"]
+        metadata_errors = self.validate_plan_metadata(
+            str(plan["operation"]),
+            plan.get("metadata"),
+            set(change_paths),
+        )
+        if metadata_errors:
+            return metadata_errors
+        if plan["operation"] == "compact":
+            return self.validate_compaction_transition(plan, decoded_changes)
+        if plan["operation"] == "repair-projection":
+            return self.validate_projection_repair_transition(decoded_changes)
+        return []
+
     def refreshed_stores(self) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
         stores = deepcopy(self.current_stores())
         errors: list[dict[str, Any]] = []
@@ -1237,21 +1856,19 @@ class ContextMemoryService:
         head = self.head()
         if not head:
             return {"ok": False, "reason_codes": ["GIT_HEAD_UNAVAILABLE"]}
+        if operation not in PLAN_OPERATIONS:
+            return {"ok": False, "reason_codes": ["PLAN_OPERATION_INVALID"]}
         if not 60 <= expiry_seconds <= 3600:
             return {"ok": False, "reason_codes": ["PLAN_EXPIRY_INVALID"]}
         for relative in desired:
             if not self.writable(relative):
                 return {"ok": False, "reason_codes": ["MEMORY_WRITE_OUTSIDE_APPLICATION_SCOPE"], "path": relative}
         changes: list[dict[str, Any]] = []
-        exact_diff = ""
         for relative in sorted(desired):
             before = self.read_bytes(relative)
             after = desired[relative]
             if before == after:
                 continue
-            before_lines = (before or b"").decode("utf-8", errors="replace").splitlines(keepends=True)
-            after_lines = (after or b"").decode("utf-8", errors="replace").splitlines(keepends=True)
-            exact_diff += "".join(difflib.unified_diff(before_lines, after_lines, fromfile=f"a/.agents/{relative}", tofile=f"b/.agents/{relative}"))
             changes.append({
                 "path": relative,
                 "before_sha256": sha256_bytes(before) if before is not None else None,
@@ -1273,7 +1890,7 @@ class ContextMemoryService:
             "core_manifest_sha256": sha256_bytes(self.read_bytes(CORE_MANIFEST_REL) or b""),
             "project_id": self.binding().get("project_id"),
             "changes": changes,
-            "exact_diff": exact_diff,
+            "exact_diff": self.render_exact_diff(changes),
             "metadata": metadata or {},
             "commit_created": False,
             "push_performed": False,
@@ -1298,7 +1915,73 @@ class ContextMemoryService:
     def plan_refresh(self) -> dict[str, Any]:
         manifest = self.document(MANIFEST_REL, {})
         validation = self.validate_manifest(manifest, verify_hashes=False, verify_evidence=False)
-        if validation["errors"] or validation["conflicts"]:
+        repairable_projection_codes = {
+            "CONTEXT_PROJECTION_MISSING_OR_UNSAFE",
+            "CONTEXT_PROJECTION_NON_CANONICAL",
+        }
+        projection_errors = [
+            error
+            for error in validation["errors"]
+            if error.get("code") in repairable_projection_codes
+        ]
+        blocking_errors = [
+            error
+            for error in validation["errors"]
+            if error.get("code") not in repairable_projection_codes
+        ]
+        strict_validation = self.validate_manifest(
+            manifest,
+            verify_hashes=True,
+            verify_evidence=False,
+        )
+        strict_blocking_errors = [
+            error
+            for error in strict_validation["errors"]
+            if error.get("code") not in repairable_projection_codes
+        ]
+        if (
+            projection_errors
+            and not blocking_errors
+            and not validation["conflicts"]
+            and not strict_blocking_errors
+            and not strict_validation["conflicts"]
+            and not strict_validation["stale"]
+        ):
+            if self.path(PROJECTION_REL).is_symlink():
+                return {
+                    "ok": False,
+                    "reason_codes": ["CONTEXT_REFRESH_BLOCKED"],
+                    "errors": validation["errors"],
+                    "conflicts": validation["conflicts"],
+                }
+            budgets = manifest.get("budgets") if isinstance(manifest, dict) else None
+            if not isinstance(budgets, dict) or type(budgets.get("projection_max_bytes")) is not int:
+                return {
+                    "ok": False,
+                    "reason_codes": ["CONTEXT_REFRESH_BLOCKED"],
+                    "errors": validation["errors"],
+                    "conflicts": validation["conflicts"],
+                }
+            try:
+                projection = self.render_projection(
+                    str(self.binding().get("project_id", "")),
+                    self.current_stores(),
+                    self.document(TASKS_REL, {}),
+                    budgets["projection_max_bytes"],
+                )
+            except (AttributeError, KeyError, TypeError, ValueError):
+                return {
+                    "ok": False,
+                    "reason_codes": ["CONTEXT_REFRESH_BLOCKED"],
+                    "errors": validation["errors"],
+                    "conflicts": validation["conflicts"],
+                }
+            return self.create_plan(
+                "repair-projection",
+                {PROJECTION_REL: projection},
+                {"repair": "canonical-projection"},
+            )
+        if blocking_errors or validation["conflicts"]:
             return {"ok": False, "reason_codes": ["CONTEXT_REFRESH_BLOCKED"], "errors": validation["errors"], "conflicts": validation["conflicts"]}
         stores, refresh_errors = self.refreshed_stores()
         if refresh_errors:
@@ -1465,6 +2148,8 @@ class ContextMemoryService:
             return {"ok": False, "reason_codes": ["HANDOFF_TASK_NOT_ACTIVE"]}
         if task.get("owner") != proposal.get("from_owner"):
             return {"ok": False, "reason_codes": ["HANDOFF_OWNER_MISMATCH"]}
+        if proposal.get("to_owner") == task.get("owner"):
+            return {"ok": False, "reason_codes": ["HANDOFF_OWNER_UNCHANGED"]}
         if task.get("base_commit") != self.head():
             return {"ok": False, "reason_codes": ["TASK_BASE_COMMIT_STALE"], "base_commit": task.get("base_commit"), "current_head": self.head()}
         outcomes = proposal.get("verified_outcomes") if isinstance(proposal.get("verified_outcomes"), list) else []
@@ -1513,11 +2198,21 @@ class ContextMemoryService:
         allowed = {"record_ids", "summary"}
         if not isinstance(proposal, dict) or set(proposal) != allowed or not isinstance(proposal.get("record_ids"), list):
             return {"ok": False, "reason_codes": ["COMPACTION_PROPOSAL_INVALID"]}
-        record_ids = [str(item) for item in proposal["record_ids"]]
+        record_ids = proposal["record_ids"]
+        if (
+            not record_ids
+            or not all(
+                isinstance(item, str) and SAFE_ID.fullmatch(item) is not None
+                for item in record_ids
+            )
+            or len(record_ids) != len(set(record_ids))
+        ):
+            return {"ok": False, "reason_codes": ["COMPACTION_PROPOSAL_INVALID"]}
+        record_ids = sorted(record_ids)
         stores = self.current_stores()
         cold = stores.get("cold", {}).get("records", [])
         originals = [item for item in cold if item.get("id") in record_ids and item.get("status") == "active"]
-        if len(originals) != len(set(record_ids)) or not originals or any(item.get("kind") not in {"research", "historical"} for item in originals):
+        if len(originals) != len(record_ids) or any(item.get("kind") not in {"research", "historical"} for item in originals):
             return {"ok": False, "reason_codes": ["COMPACTION_ONLY_ACTIVE_COLD_HISTORY_OR_RESEARCH"]}
         summary_proposal = deepcopy(proposal.get("summary"))
         if not isinstance(summary_proposal, dict):
@@ -1525,7 +2220,17 @@ class ContextMemoryService:
         summary_proposal["tier"] = "cold"
         summary_proposal["supersedes"] = sorted(set(record_ids))
         summary, errors = self.build_record(summary_proposal, str(self.binding().get("project_id", "")))
-        if errors or summary is None:
+        cold_ids = {
+            item.get("id")
+            for item in cold
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        }
+        if (
+            errors
+            or summary is None
+            or summary.get("kind") not in {"research", "historical"}
+            or summary.get("id") in cold_ids
+        ):
             return {"ok": False, "reason_codes": ["COMPACTION_SUMMARY_INVALID"], "errors": errors}
         timestamp = iso_time(self.now())
         updated = []
@@ -1574,7 +2279,14 @@ class ContextMemoryService:
                 ok = False
         return ok
 
-    def apply(self, plan_id: str, confirm: bool, test_fail_after: int = 0) -> dict[str, Any]:
+    def apply(
+        self,
+        plan_id: str,
+        confirm: bool,
+        test_fail_after: int = 0,
+        test_fail_after_receipt: bool = False,
+        test_fail_receipt_cleanup: bool = False,
+    ) -> dict[str, Any]:
         if not confirm:
             return {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
         if not PLAN_ID.fullmatch(plan_id or ""):
@@ -1589,7 +2301,14 @@ class ContextMemoryService:
                 return {"ok": False, "reason_codes": ["PLAN_NOT_FOUND_OR_TAMPERED"]}
             if plan.get("status") != "pending-approval":
                 return {"ok": False, "reason_codes": ["PLAN_NOT_PENDING"]}
-            if self.now() > parse_time(str(plan.get("expires_at"))):
+            validation_errors = self.validate_plan(plan, plan_id)
+            if validation_errors:
+                return {
+                    "ok": False,
+                    "reason_codes": ["PLAN_NOT_FOUND_OR_TAMPERED"],
+                    "validation_errors": validation_errors,
+                }
+            if self.now() > parse_time(plan["expires_at"]):
                 return {"ok": False, "reason_codes": ["PLAN_EXPIRED"]}
             if self.head() != plan.get("git_head"):
                 return {"ok": False, "reason_codes": ["STALE_GIT_HEAD"]}
@@ -1601,6 +2320,8 @@ class ContextMemoryService:
             if not changes or not self.verify_changes(changes, after=False):
                 return {"ok": False, "reason_codes": ["STALE_TARGET_HASH"]}
             ordered = sorted(changes, key=lambda item: item.get("path") == MANIFEST_REL)
+            receipt_path: Path | None = None
+            receipt_written = False
             try:
                 for index, change in enumerate(ordered, start=1):
                     path = self.path(str(change["path"]))
@@ -1630,21 +2351,48 @@ class ContextMemoryService:
                 }
                 receipt["content_sha256"] = receipt_hash(receipt)
                 self.receipts.mkdir(parents=True, exist_ok=True)
-                atomic_bytes(self.receipts / f"{receipt['transaction_id']}.json", json_bytes(receipt))
+                receipt_path = self.receipts / f"{receipt['transaction_id']}.json"
+                atomic_bytes(receipt_path, json_bytes(receipt))
+                receipt_written = True
+                if test_fail_after_receipt and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                    raise RuntimeError("injected memory failure after receipt write")
                 plan["status"] = "applied"
                 plan["content_sha256"] = receipt_hash(plan)
                 atomic_bytes(plan_path, json_bytes(plan))
                 return {"ok": True, "receipt": receipt, "health": health}
             except Exception as exc:
+                receipt_removed = True
+                if receipt_written and receipt_path is not None:
+                    try:
+                        if (
+                            test_fail_receipt_cleanup
+                            and os.environ.get("AGENT_OS_TEST_MODE") == "1"
+                        ):
+                            raise OSError("injected receipt cleanup failure")
+                        receipt_path.unlink(missing_ok=True)
+                        receipt_removed = not receipt_path.exists()
+                    except OSError:
+                        receipt_removed = False
                 restored = self.restore(changes)
+                rollback_verified = (
+                    receipt_removed
+                    and restored
+                    and self.verify_changes(changes, after=False)
+                )
                 plan["status"] = "failed"
                 plan["content_sha256"] = receipt_hash(plan)
                 atomic_bytes(plan_path, json_bytes(plan))
                 return {
                     "ok": False,
-                    "reason_codes": ["MEMORY_APPLY_FAILED_ROLLED_BACK"],
+                    "reason_codes": [
+                        (
+                            "MEMORY_APPLY_FAILED_ROLLED_BACK"
+                            if rollback_verified
+                            else "MEMORY_APPLY_ROLLBACK_INCOMPLETE"
+                        )
+                    ],
                     "error": str(exc),
-                    "rollback_verified": restored and self.verify_changes(changes, after=False),
+                    "rollback_verified": rollback_verified,
                 }
         finally:
             self.release_lock(descriptor)

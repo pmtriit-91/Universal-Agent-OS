@@ -237,6 +237,14 @@ generated `skills/project-memory/SKILL.md` is a small hot/warm projection, not t
 database. MCP exposes diagnosis/load/tasks/handoffs read-only; CLI and Control Center
 own reviewed writes and never commit or push.
 
+Compaction is validated as a canonical semantic transition, not merely a self-hashed
+plan: selected active cold research/history records remain byte-equivalent except
+for archive status/time, all unselected records remain exact, one summary is added,
+and the manifest is re-derived from the resulting stores. The projection is excluded
+from compact changes and is independently re-rendered by the doctor. If projection
+bytes alone are missing or non-canonical, `memory refresh` returns a reviewable
+single-file `repair-projection` plan.
+
 After an explicitly approved binding edit, regenerate its fingerprint and verify
 the adapter. Then require a `FRESH` Context Memory diagnosis before treating Project
 Memory as authority:
@@ -250,6 +258,67 @@ Fingerprint generation validates root markers, workspaces, package-script eviden
 context paths, project association, timestamps, and secret/path hygiene before an
 atomic write. A fingerprint is freshness/integrity metadata, not project identity by
 itself.
+
+## Continuity retention and offline portability
+
+Continuity retention is policy-driven and fail-closed. `critical-active`, live
+required/state-aware references, dependency targets, completion evidence, and
+recovery-pinned artifacts are held automatically. Archive copies exact verified
+bytes into an application-owned deterministic artifact; it does not delete or
+replace the source and its summary is only a projection.
+
+Generation 1 implements retention inspection and explicitly selected archive only.
+It reports `prune_eligible=false` for every reference; declared `age` and `count`
+modes are future policy vocabulary, not active thresholds or automatic deletion.
+An archive receipt is `durable-verified` and must reopen the canonical archive,
+its exact file set, payload hashes, and reachable Git provenance.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py continuity retention
+python3 .agents/_tools/agent_os_cli.py continuity plan-archive /path/to/reference-ids.json
+python3 .agents/_tools/agent_os_cli.py continuity apply-archive --plan PLAN_ID --confirm
+```
+
+Offline export uses a deterministic directory bundle with a strict manifest,
+provider-driven transitive source closure reconstructed from an exact Git-reachable
+commit, byte hashes, portable paths, project Binding and Adapter fingerprint.
+Self-consistent manifest rehashing cannot add, omit, or rewrite that closure.
+Every closure byte must already be Git-durable. The destination itself must be
+absent; its parent must already exist and remain a real non-symlink directory through
+publish. Git provenance uses bounded literal path lookups plus bounded scoped-prefix
+enumeration; filesystem traversal counts every visited file, directory, and ignored
+entry, so non-JSON clutter or empty directory trees cannot bypass the policy budget.
+Inspect is integrity-only; authority is established only after a compatible target
+accepts and verifies a restore. An export receipt is `external-unverified`
+provenance and retains a bounded inline manifest snapshot so its exact Git closure can
+be reopened; it is not durable proof that the external directory still exists.
+If archive/export fails after publish, success is reported as rolled back only when
+both the false receipt and published artifact are verified absent. Partial cleanup has
+its own incomplete-rollback reason and state flags.
+
+```bash
+python3 .agents/_tools/agent_os_cli.py continuity plan-export --destination /path/to/bundle
+python3 .agents/_tools/agent_os_cli.py continuity apply-export --plan PLAN_ID --confirm
+python3 .agents/_tools/agent_os_cli.py continuity inspect-bundle --source /path/to/bundle
+python3 .agents/_tools/agent_os_cli.py continuity plan-restore --source /path/to/bundle
+python3 .agents/_tools/agent_os_cli.py continuity apply-restore --plan PLAN_ID --confirm
+```
+
+Restore rejects a wrong project, changed Binding/fingerprint/Core, tampered or extra
+payload, path escape, symlink, supported secret/prompt/reasoning signatures, stale
+target, and provider-mode escalation before write. These privacy fields attest to
+the defined scanner and structured-field contract; they are not a general secret or
+steganography detector. Core and identity entries are verify-only. Mutable
+application targets are backed up into an application-owned durable directory before
+atomic replacement. A successful receipt is `rollback_ready` and must reopen that
+backup through a non-symlink application-owned root and bind project identity plus all
+six contract hashes to exact reachable Git blobs. It does not claim a rollback already
+occurred. On failure, exact recovery is reported separately as `rollback_verified`;
+incomplete recovery fails with a distinct reason code and explicitly reports whether
+the false receipt was removed. Neither export nor restore
+commits or pushes. W5 exposes write adapters through CLI only; it does not add an MCP
+mutation surface. Reopening a successful receipt proves the retained before-image,
+not that restored targets have remained unchanged after the receipt was created.
 
 ## Cross-project clients and migrations
 

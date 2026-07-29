@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-w5-r3d-restore-verification",
+  "phase_id": "aos-15",
+  "workstream_id": "AOS15-W5",
+  "task_id": "aos15-w5-r3d-restore",
+  "base_commit": "13fe73d2105e3553f236629a4a39b5099cc891bb",
+  "verified_at": "2026-07-28T10:20:44Z",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "lifecycle_context": {
+    "state_before_verification": "DEGRADED",
+    "reason_codes": [
+      "CORE_MANIFEST_MISMATCH"
+    ],
+    "transaction_class": "owner-authorized W5 rescue repair",
+    "project_memory_used_as_authority": false,
+    "manifest_rebuilt": false,
+    "interpretation": "R3d preserves the R5 source-freeze and one-time manifest rebuild boundary"
+  },
+  "implementation": {
+    "canonical_facade": {
+      "path": ".agents/_tools/agent_os_continuity_portability.py",
+      "sha256": "4a2c0804de6a9ecd797609670791612775b3b321793e63ff6912076943d91718",
+      "bytes": 54440,
+      "lines": 1423,
+      "class": "ContinuityPortabilityService",
+      "class_module": "agent_os_continuity_portability",
+      "direct_methods": 18
+    },
+    "restore_mixin": {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "6172bce40038d012a5b45e3f52a476b55176871f2bc8b0ac6751c2af417156d0",
+      "bytes": 63389,
+      "lines": 1604,
+      "class": "ContinuityRestoreMixin",
+      "methods": 11,
+      "imports_canonical_facade": false
+    },
+    "export_mixin": {
+      "path": ".agents/_tools/agent_os_continuity_portability_export.py",
+      "sha256": "51cb773ffabdd4e4635ff6e4672967688f23d817a212cf5c2e6ea59d03867036",
+      "bytes": 61523,
+      "lines": 1493,
+      "methods": 14
+    },
+    "retention_archive_mixin": {
+      "path": ".agents/_tools/agent_os_continuity_portability_retention_archive.py",
+      "sha256": "73b89ba6cf04bbcb69b0203979142f94a135eabafb61176a52649ba8893df8d1",
+      "bytes": 39877,
+      "lines": 1020,
+      "methods": 9
+    },
+    "foundation": {
+      "path": ".agents/_tools/agent_os_continuity_portability_foundation.py",
+      "sha256": "a8c5f5914f0e95aef09b315d21957564af71b6a49586fbab31b2c0005479bd53",
+      "bytes": 48196,
+      "lines": 1268,
+      "methods": 28
+    },
+    "facade_inherits_restore_mixin": true,
+    "facade_lines_before_r3d": 2926,
+    "facade_line_reduction": 1503,
+    "combined_line_delta_from_r3c": 101,
+    "combined_line_delta_from_original_baseline": 390,
+    "extracted_concerns": [
+      "restore compatibility and project/Core admission",
+      "bounded staging and diff rendering",
+      "restore planning and drift validation",
+      "backup index and backup-before-write",
+      "restore apply and byte-exact rollback",
+      "restore receipt construction and validation",
+      "provisional and false-receipt cleanup"
+    ],
+    "shared_bundle_admission": {
+      "implementation_module": "agent_os_continuity_portability_export",
+      "reason": "export publish verification and restore admission share one canonical bundle validator",
+      "copied_into_restore": false,
+      "reverse_dependency_created": false
+    },
+    "budget_record": {
+      "restore_target_lines_approximate": 1600,
+      "restore_actual_lines": 1604,
+      "accepted_overage_lines": 4,
+      "rationale": "keep apply, rollback and receipt cleanup in one fail-closed transaction boundary",
+      "facade_final_target_lines_approximate": 800,
+      "facade_actual_lines": 1423,
+      "follow_up": "R4 reviews remaining shared orchestration without expanding R3d"
+    },
+    "public_contract": {
+      "canonical_service_import_unchanged": true,
+      "public_restore_constants_and_helpers_reexported": true,
+      "reason_codes_changed": false,
+      "json_shapes_changed": false,
+      "cli_or_mcp_surface_added": false,
+      "backup_before_write_changed": false,
+      "rollback_semantic_changed": false,
+      "false_receipt_cleanup_changed": false,
+      "circular_imports": false
+    }
+  },
+  "verification": [
+    {
+      "command": "python3 -m py_compile facade foundation retention_archive export restore",
+      "ok": true,
+      "files": 5
+    },
+    {
+      "command": "ruff check --select F821,F401,I001,UP035 --ignore EXE001 facade foundation retention_archive export restore",
+      "ok": true,
+      "diagnostics": 0
+    },
+    {
+      "command": "pyright --project temporary-exact-target-config --outputjson",
+      "ok": true,
+      "pyright_version": "1.1.411",
+      "files_analyzed": 5,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "temporary_config_persisted": false
+    },
+    {
+      "command": "facade/foundation/retention-archive/export/restore AST and import-boundary probe",
+      "ok": true,
+      "facade_direct_methods": 18,
+      "foundation_methods": 28,
+      "retention_archive_methods": 9,
+      "export_methods": 14,
+      "restore_methods": 11,
+      "internal_modules_import_facade": false
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability-restore.py",
+      "ok": true,
+      "passed": 23,
+      "total": 23,
+      "duration_seconds": 51.123,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability-export.py",
+      "ok": true,
+      "passed": 32,
+      "total": 32,
+      "duration_seconds": 26.936,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability-path-security.py",
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "duration_seconds": 16.272,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability-retention-archive.py",
+      "ok": true,
+      "passed": 17,
+      "total": 17,
+      "duration_seconds": 4.549,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability-cli-integration.py",
+      "ok": true,
+      "passed": 2,
+      "total": 2,
+      "duration_seconds": 4.169,
+      "timed_out": false,
+      "automatic_retries": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability.py",
+      "ok": true,
+      "passed": 83,
+      "total": 83,
+      "aggregate_parity": true,
+      "baseline_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "actual_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "ordered_case_registry_sha256": "c55ed233053776e5d4e62f8a58943c63bf3ceda1bfcd8de8f888b88b163b27f8",
+      "sum_shard_duration_seconds": 98.376,
+      "failed": [],
+      "harness_errors": [],
+      "timeouts": 0,
+      "automatic_retries": 0,
+      "shards": [
+        {
+          "id": "retention-archive",
+          "passed": 17,
+          "total": 17,
+          "duration_seconds": 3.807
+        },
+        {
+          "id": "path-security",
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 14.133
+        },
+        {
+          "id": "cli-integration",
+          "passed": 2,
+          "total": 2,
+          "duration_seconds": 3.869
+        },
+        {
+          "id": "export",
+          "passed": 32,
+          "total": 32,
+          "duration_seconds": 24.908
+        },
+        {
+          "id": "restore",
+          "passed": 23,
+          "total": 23,
+          "duration_seconds": 51.659
+        }
+      ]
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability.py --self-test-timeout",
+      "ok": true,
+      "leader_alive_duration_seconds": 1.082,
+      "leader_exited_descendant_holds_pipes_duration_seconds": 1.096,
+      "both_timed_out": true,
+      "both_streams_closed": true,
+      "automatic_retries": 0
+    },
+    {
+      "command": "git diff --check",
+      "ok": true
+    }
+  ],
+  "final_review": {
+    "findings": [
+      {
+        "id": "W5-R3D-F01",
+        "initial_severity": "material",
+        "status": "resolved",
+        "finding": "restore extraction made compatibility constants and helpers appear unused in the facade",
+        "resolution": "retain public symbols as explicit same-name re-exports, remove only genuinely unused stdlib imports and pass all static/runtime gates"
+      }
+    ],
+    "open_blockers": 0,
+    "open_material_findings": 0,
+    "follow_ups": [
+      {
+        "id": "W5-R3D-FU01",
+        "target": "aos15-w5-r4-integration-remediation",
+        "acceptance": "review the remaining 1423-line shared facade orchestration without moving cross-domain transaction behavior into restore"
+      },
+      {
+        "id": "W5-R3D-FU02",
+        "target": "aos15-w5-r5-closeout",
+        "acceptance": "rebuild the release manifest once after R4 freezes the complete W5 source"
+      }
+    ]
+  },
+  "task_state_after_review": {
+    "status": "complete",
+    "next_task": "aos15-w5-r4-integration-remediation",
+    "next_task_claimed": false,
+    "w5_overall_verdict": "REMEDIATION_REQUIRED",
+    "w6_opened": false
+  },
+  "privacy": {
+    "raw_conversation_stored": false,
+    "prompt_stored": false,
+    "chain_of_thought_stored": false,
+    "real_secret_stored": false,
+    "raw_command_log_persisted": false
+  }
+}

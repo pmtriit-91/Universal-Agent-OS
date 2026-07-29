@@ -353,9 +353,9 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1–W3 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W4 đã local-verify `PASS_AFTER_REMEDIATION`, chờ content
-checkpoint và durable handoff.**
+Trạng thái: **W1–W4 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
+PASS_AFTER_REMEDIATION; W5 R5b Final Review `PASS_AFTER_REMEDIATION`, đang chờ content
+checkpoint/handoff và W6 bị chặn.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -460,9 +460,32 @@ Context Memory `43/43`, Core working manifest `228/228` và aggregate `44/44`.
 Catalog application-owned đã được materialize bằng receipt
 `continuity-tx-88f803695e92cfc847a35a49`; topology `complete`, còn authority
 `unavailable` có chủ đích trong dirty pre-checkpoint state vì source canonical chưa
-ở content commit và Genesis vẫn `missing`. W4 chờ content checkpoint cùng durable
-handoff; W5 chưa được mở. AOS-14 vẫn là verified release gần nhất và không có hosted
-CI claim mới.
+ở content commit và Genesis vẫn `missing`. Sau đó W4 đã checkpoint content tại
+`551e6e8`, đóng bằng durable receipt `handoff-b2d23e2ee8d15b230c1297b7` và seal
+Continuity revision 3 tại `13fe73d`; topology `complete`, 6/6 required reference
+`available`, Genesis tiếp tục state-aware `missing`. W5 được claim ban đầu bằng task
+`aos15-w5-retention-portability`; task này sau đó được chuyển `cancelled` khi owner
+mở rescue vì source phình lớn, verification drift và review surface bỏ sót untracked
+files. Design/acceptance authority là
+[`w5-retention-portability-design.md`](evolution/aos-15/analysis/w5-retention-portability-design.md).
+Generation 1 chỉ inspect retention và archive explicit no-delete; age/count/prune
+chưa chạy. Export closure phải khớp exact Git commit reachable; archive receipt là
+durable, external export receipt chỉ là provenance. Restore giữ durable rollback
+backup và không đánh đồng `rollback_ready` với rollback đã xảy ra. Historical Final
+Review/evidence từng ghi focused executable `185/185`, nhưng không còn bind current
+engine/test hashes. Rescue decision
+[`w5-rescue-strategy.md`](evolution/aos-15/decisions/w5-rescue-strategy.md) và plan
+[`w5-rescue-plan.md`](evolution/aos-15/analysis/w5-rescue-plan.md) bắt buộc một task
+active, inventory/salvage gate, test sharding, modularization tuần tự và source freeze
+trước closeout. R1 đã trả `SALVAGE_SELECTIVE`. R2
+`aos15-w5-r2-test-harness` đã complete với `PASS_AFTER_REMEDIATION`: exact parity
+`83/83`, static module-boundary gate sạch và dual timeout probe đóng đường treo do
+descendant giữ pipe. R3a–R3d modularization, R4 integration và R4b static convergence
+đã đóng lần lượt. R5 attempt bị supersede sau static finding; R5b replacement
+manifest có 250/250 entry, Context Memory `FRESH`, aggregate `45/45` và Final Review
+`PASS_AFTER_REMEDIATION`. R5b đang chờ content checkpoint/handoff, vì vậy AOS15-W6
+chưa mở.
+AOS-14 vẫn là verified release gần nhất và không có hosted CI claim mới.
 
 Công việc:
 
@@ -476,6 +499,9 @@ Công việc:
   không bao giờ âm thầm xóa mission, decision, active work hoặc handoff.
 - Bổ sung clean-clone recovery, dựng lại sau mất dữ liệu một phần và fixture mô phỏng
   migration nhiều năm.
+- Trước release W6, khóa Windows reserved/case-fold/Unicode path collision,
+  dependency-ordered restore và stale-lock recovery; owner dự kiến là
+  `aos15-w6-release-proof`.
 
 Exit gate:
 

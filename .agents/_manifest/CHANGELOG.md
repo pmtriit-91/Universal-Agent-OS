@@ -1,5 +1,39 @@
 # Universal Agent OS changelog
 
+## Unreleased — AOS-15 Durable Context Continuity
+
+- Added a strict application-owned continuity catalog, release-owned record type
+  registry/recovery profile, provider-aware doctor, dependency/supersession graph,
+  and state-aware authority diagnostics.
+- Added reviewed continuity initialize/refresh/migrate/repair/rollback transactions,
+  exact source inventory, backup-before-write, atomic replacement, durable receipts,
+  and byte-exact failure rollback.
+- Hardened Context Memory plans with a derived plan ID, exact operation metadata,
+  target allowlists, payload hashes, and re-derived exact diff before apply. Compact
+  plans now prove the complete no-delete semantic transition, canonical manifest,
+  unchanged projection, unique creator inputs, and summary-ID separation. Context
+  Memory doctor verifies canonical Project Memory bytes, while `memory refresh`
+  provides an exact one-file `repair-projection` transaction when that projection
+  alone is missing or altered.
+- Added release-owned retention policy, deterministic no-delete archives,
+  exact Git-reachable provider closure for transitive export bundles, bounded
+  signature-based privacy/path/byte validation, same-project compatibility gates,
+  and transactional restore with Core `verify-only` enforcement.
+- Distinguished durable archive receipts from provenance-only external export
+  receipts with bounded inline Git-provenance manifests, and made successful restore
+  receipts reopen non-symlink durable application-owned backups while binding all
+  contracts to exact Git blobs as `rollback_ready`; actual failure recovery uses
+  `rollback_verified`, and partial receipt/artifact cleanup has a separate
+  incomplete-rollback reason.
+- Added executable wrong-project C23, CRLF/binary preservation, storage redirection,
+  path/symlink/secret, bounded literal/scoped Git provenance, all-entry directory
+  traversal, stale target, concurrent lock, partial-write, and post-receipt rollback
+  fixtures. Retention generation 1 remains inspect plus
+  explicit no-delete archive; age/count execution and prune are not implemented.
+  W5 keeps Windows path-collision hardening, dependency-ordered restore, stale-lock
+  recovery, clean-clone, multi-generation, and partial-loss release drills
+  explicitly gated to W6.
+
 ## V9.1.0 — Portable documentation governance
 
 - Made Project Genesis evidence, confirmation receipts, source guards, and

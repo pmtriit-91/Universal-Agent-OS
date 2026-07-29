@@ -18,7 +18,6 @@ from agent_os_genesis import doctor as genesis_doctor
 from agent_os_lifecycle import verify_release_tree
 from agent_os_paths import portable_relative
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 CATALOG_REL = "project/context/continuity.json"
@@ -1172,8 +1171,6 @@ def doctor(agent_root: Path = ROOT, catalog_path: Path | None = None) -> dict[st
                 structural.append(issue("CONTINUITY_SUPERSESSION_CROSS_TYPE", reference_id=reference_id))
             elif reference["lifecycle"] == "active":
                 active_successors[target_id].append(reference_id)
-        if reference["lifecycle"] in {"archived", "superseded"} and reference["requirement"] == "required":
-            incomplete.append(issue("CONTINUITY_REQUIRED_REFERENCE_NOT_ACTIVE", reference_id=reference_id))
         readiness, readiness_issues = provider_state(agent_root, reference, contract, path)
         if readiness == "missing" and reference["requirement"] == "required":
             incomplete.append(issue("CONTINUITY_REQUIRED_SOURCE_MISSING", reference_id=reference_id))
@@ -1233,6 +1230,18 @@ def doctor(agent_root: Path = ROOT, catalog_path: Path | None = None) -> dict[st
         target = by_id.get(target_id)
         if target is not None and target["lifecycle"] == "active":
             structural.append(issue("CONTINUITY_SUPERSEDED_TARGET_STILL_ACTIVE", reference_id=target_id))
+    for reference in references:
+        if (
+            reference["lifecycle"] in {"archived", "superseded"}
+            and reference["requirement"] == "required"
+            and reference["reference_id"] not in active_successors
+        ):
+            incomplete.append(
+                issue(
+                    "CONTINUITY_REQUIRED_REFERENCE_NOT_ACTIVE",
+                    reference_id=reference["reference_id"],
+                )
+            )
     verification_ids = {
         reference["reference_id"]
         for reference in references

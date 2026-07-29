@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "evidence_id": "aos15-w5-r2-test-harness-verification",
+  "phase_id": "aos-15",
+  "workstream_id": "AOS15-W5",
+  "task_id": "aos15-w5-r2-test-harness",
+  "base_commit": "13fe73d2105e3553f236629a4a39b5099cc891bb",
+  "verified_at": "2026-07-28T09:29:24Z",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "supersession": {
+    "supersedes_harness_version": "aos15-w5-r2-v1",
+    "reason": "v1 runtime verification did not detect dynamic supervisor namespace injection or an orphaned pipe-holder timeout path",
+    "historical_v1_verified_at": "2026-07-28T08:45:34Z"
+  },
+  "lifecycle_context": {
+    "state": "DEGRADED",
+    "reason_codes": [
+      "CORE_MANIFEST_MISMATCH"
+    ],
+    "changed_core_paths_reported_by_doctor": [
+      "_tools/agent_os_cli.py",
+      "_tools/agent_os_continuity_portability.py",
+      "_tools/test-continuity-portability.py"
+    ],
+    "extra_core_paths_reported_by_doctor": [
+      "_tools/test-continuity-portability-cli-integration.py",
+      "_tools/test-continuity-portability-export.py",
+      "_tools/test-continuity-portability-path-security.py",
+      "_tools/test-continuity-portability-restore.py",
+      "_tools/test-continuity-portability-retention-archive.py",
+      "_tools/test-continuity-portability.pyrightconfig.json",
+      "_tools/test_continuity_portability_support.py"
+    ],
+    "missing_core_paths_reported_by_doctor": [],
+    "unclassified_core_paths_reported_by_doctor": [],
+    "schema_errors_reported_by_doctor": [],
+    "adapter_state": "BOUND",
+    "transaction_class": "owner-authorized W5 rescue repair",
+    "project_memory_used_as_authority": false,
+    "manifest_rebuilt": false,
+    "interpretation": "DEGRADED is expected before the R5 source-freeze manifest rebuild; it does not invalidate this owner-authorized repair transaction"
+  },
+  "context_memory_context": {
+    "state": "DEGRADED",
+    "reason_codes": [
+      "CONTEXT_PROJECTION_NON_CANONICAL",
+      "TASK_LEDGER_STALE"
+    ],
+    "project_memory_used_as_authority": false,
+    "refresh_or_seal_performed": false,
+    "target_remediation_task": "aos15-w5-r5-closeout",
+    "interpretation": "R2 updates canonical task and documentation authorities only; Context Memory FRESH is an R5 closeout gate after source freeze and checkpoint"
+  },
+  "pre_split_baseline": {
+    "path": ".agents/_tools/test-continuity-portability.py",
+    "sha256": "69f479f1ead58de4483911f40a770e13bf21100ff156f407bf98377d5567cc39",
+    "bytes": 95456,
+    "lines": 2411,
+    "executable_case_count": 83,
+    "unique_case_count": 83,
+    "case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+    "extraction": "AST inventory of every cases.append/cases.extend plus literal loop expansion before the mechanical split",
+    "historical_verification_reported_case_count": 78,
+    "historical_verification_binds_current_source": false
+  },
+  "implementation": {
+    "harness_version": "aos15-w5-r2-v2",
+    "aggregate_entrypoint": ".agents/_tools/test-continuity-portability.py",
+    "groups": [
+      {
+        "id": "retention-archive",
+        "case_count": 17
+      },
+      {
+        "id": "path-security",
+        "case_count": 9
+      },
+      {
+        "id": "cli-integration",
+        "case_count": 2
+      },
+      {
+        "id": "export",
+        "case_count": 32
+      },
+      {
+        "id": "restore",
+        "case_count": 23
+      }
+    ],
+    "module_boundary": {
+      "explicit_imports": true,
+      "shared_support_module": ".agents/_tools/test_continuity_portability_support.py",
+      "supervisor_namespace_injection": false,
+      "representative_direct_module_calls": 5,
+      "representative_direct_module_passed": 5,
+      "name_errors": 0
+    },
+    "supervision": {
+      "process_isolation_per_shard": true,
+      "hard_timeout_seconds_maximum": 120,
+      "heartbeat_seconds": 5,
+      "scenario_and_case_ids_emitted_before_work": true,
+      "automatic_retries": 0,
+      "fail_fast": true,
+      "fixture_initialization_inside_worker_timeout": true,
+      "timeout_independent_of_leader_liveness": true,
+      "posix_process_group_termination": true,
+      "windows_process_tree_termination": "taskkill.exe /PID <pid> /T /F with bounded fallback",
+      "orphaned_pipe_holder_probe": true
+    },
+    "source_files": {
+      ".agents/_tools/test-continuity-portability.py": {
+        "sha256": "609ff5a45e96551b5e59842db0a26aeda249eeaf9d9cef81c2e66fe9a8d69207",
+        "bytes": 28845,
+        "lines": 880
+      },
+      ".agents/_tools/test-continuity-portability-cli-integration.py": {
+        "sha256": "b57bc4223ac4d2c3970c564685bccd4adf628447a5444f71ce29a8bf51d624b6",
+        "bytes": 2918,
+        "lines": 84
+      },
+      ".agents/_tools/test-continuity-portability-export.py": {
+        "sha256": "978337fa6552fb7a24ca80ec2e6857e63f47c73d24bd470cd5217a9e1a2c3872",
+        "bytes": 32518,
+        "lines": 776
+      },
+      ".agents/_tools/test-continuity-portability-path-security.py": {
+        "sha256": "5082efccbb53260553fd0513befa4280cbf71a5c237d711b52256c5cf366ed58",
+        "bytes": 13948,
+        "lines": 361
+      },
+      ".agents/_tools/test-continuity-portability-restore.py": {
+        "sha256": "b5fcfd04581f7509840a6842790fa3e1632e5c1bb76325874cc8aaa35e76627a",
+        "bytes": 30594,
+        "lines": 719
+      },
+      ".agents/_tools/test-continuity-portability-retention-archive.py": {
+        "sha256": "190521453eb1e343202116d67cc1b7156aa1d6b4ed510c7941c6ae3de8982112",
+        "bytes": 19357,
+        "lines": 486
+      },
+      ".agents/_tools/test_continuity_portability_support.py": {
+        "sha256": "d339fa37528cc8399694d4b7195d21fa33918342c293c573ba852e3ff2d42fbf",
+        "bytes": 8929,
+        "lines": 277
+      },
+      ".agents/_tools/test-continuity-portability.pyrightconfig.json": {
+        "sha256": "b789dda7699b7258b334c5b8cb29c53119bd1114bce7b03dc19e75542d93cf63",
+        "bytes": 403,
+        "lines": 17
+      }
+    }
+  },
+  "verification": [
+    {
+      "command": "python3 -m py_compile .agents/_tools/test-continuity-portability*.py .agents/_tools/test_continuity_portability_support.py",
+      "ok": true,
+      "python_files": 7
+    },
+    {
+      "command": "ruff check --select F821 .agents/_tools/test-continuity-portability*.py .agents/_tools/test_continuity_portability_support.py",
+      "ok": true,
+      "diagnostics": 0,
+      "baseline_diagnostics_before_f06_remediation": 285
+    },
+    {
+      "command": "ruff check --ignore EXE001 .agents/_tools/test-continuity-portability*.py .agents/_tools/test_continuity_portability_support.py",
+      "ok": true,
+      "diagnostics": 0,
+      "note": "EXE001 is intentionally excluded because repository test scripts retain shebangs with mode 0644"
+    },
+    {
+      "command": "pyright --project .agents/_tools/test-continuity-portability.pyrightconfig.json --outputjson",
+      "ok": true,
+      "pyright_version": "1.1.411",
+      "files_analyzed": 7,
+      "errors": 0,
+      "warnings": 0,
+      "information": 0,
+      "zero_file_pass_rejected": true
+    },
+    {
+      "command": "import each physical shard without supervisor injection and call one representative scenario",
+      "ok": true,
+      "modules_imported": 5,
+      "registry_case_count": 83,
+      "representative_scenarios_passed": 5,
+      "representative_scenarios_total": 5,
+      "supervisor_namespace_injection": false,
+      "name_errors": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability.py --list-shards",
+      "ok": true,
+      "harness_version": "aos15-w5-r2-v2",
+      "shards": 5,
+      "aggregate_case_count": 83,
+      "baseline_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "max_timeout_seconds": 120,
+      "heartbeat_seconds": 5,
+      "automatic_retries": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability.py --self-test-timeout",
+      "ok": true,
+      "timeout_seconds": 1,
+      "automatic_retries": 0,
+      "probes": [
+        {
+          "id": "leader-alive",
+          "duration_seconds": 1.084,
+          "timed_out": true,
+          "streams_closed": true,
+          "active_scenario": "intentional-sleep",
+          "pending_case_ids": [
+            "timeout-probe-must-be-terminated"
+          ],
+          "attempts": 1
+        },
+        {
+          "id": "orphaned-pipe-holder",
+          "duration_seconds": 1.096,
+          "timed_out": true,
+          "streams_closed": true,
+          "active_scenario": "spawn-descendant-and-exit",
+          "pending_case_ids": [
+            "orphaned-pipe-holder-must-be-terminated"
+          ],
+          "attempts": 1
+        }
+      ],
+      "surviving_sleepers": 0
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability-cli-integration.py --timeout 120",
+      "ok": true,
+      "passed": 2,
+      "total": 2,
+      "duration_seconds": 4.65,
+      "direct_shard_delegation": true
+    },
+    {
+      "command": "python3 .agents/_tools/test-continuity-portability.py --timeout 120",
+      "ok": true,
+      "harness_version": "aos15-w5-r2-v2",
+      "passed": 83,
+      "total": 83,
+      "aggregate_parity": true,
+      "baseline_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "actual_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "ordered_case_registry_sha256": "c55ed233053776e5d4e62f8a58943c63bf3ceda1bfcd8de8f888b88b163b27f8",
+      "failed": [],
+      "harness_errors": [],
+      "sum_shard_duration_seconds": 101.027,
+      "shards": [
+        {
+          "id": "retention-archive",
+          "passed": 17,
+          "total": 17,
+          "duration_seconds": 4.066,
+          "timed_out": false,
+          "attempts": 1,
+          "automatic_retries": 0
+        },
+        {
+          "id": "path-security",
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 15.601,
+          "timed_out": false,
+          "attempts": 1,
+          "automatic_retries": 0
+        },
+        {
+          "id": "cli-integration",
+          "passed": 2,
+          "total": 2,
+          "duration_seconds": 4.134,
+          "timed_out": false,
+          "attempts": 1,
+          "automatic_retries": 0
+        },
+        {
+          "id": "export",
+          "passed": 32,
+          "total": 32,
+          "duration_seconds": 23.953,
+          "timed_out": false,
+          "attempts": 1,
+          "automatic_retries": 0
+        },
+        {
+          "id": "restore",
+          "passed": 23,
+          "total": 23,
+          "duration_seconds": 53.273,
+          "timed_out": false,
+          "attempts": 1,
+          "automatic_retries": 0
+        }
+      ]
+    },
+    {
+      "command": "targeted selector replay for each shard on the exact final source",
+      "ok": true,
+      "shards": [
+        {
+          "id": "retention-archive",
+          "passed": 17,
+          "total": 17,
+          "duration_seconds": 4.223
+        },
+        {
+          "id": "path-security",
+          "passed": 9,
+          "total": 9,
+          "duration_seconds": 15.931
+        },
+        {
+          "id": "cli-integration",
+          "passed": 2,
+          "total": 2,
+          "duration_seconds": 5.151
+        },
+        {
+          "id": "export",
+          "passed": 32,
+          "total": 32,
+          "duration_seconds": 24.014
+        },
+        {
+          "id": "restore",
+          "passed": 23,
+          "total": 23,
+          "duration_seconds": 53.603
+        }
+      ],
+      "timeouts": 0,
+      "harness_errors": 0,
+      "automatic_retries": 0
+    },
+    {
+      "command": "ContextMemoryService.validate_tasks(active-tasks.json, universal-agent-os) after R2 completion",
+      "ok": true,
+      "errors": 0,
+      "stale": 0,
+      "scope_conflicts": 0,
+      "active_or_blocked_tasks": []
+    }
+  ],
+  "frozen_scope_hashes": {
+    ".agents/_tools/agent_os_continuity_portability.py": "5c9173492e7ff65417fd9736529762cdcee3f00eb3bd455fdd057e1b41de1566",
+    ".agents/_tools/agent_os_cli.py": "5320c855fa2c984ac5024ed2f967a4ac2631fe29dafbb3d17a70dd9a9498ccda",
+    ".agents/_tools/agent_os_context_memory.py": "2fd56457fbbd2883ca6cf61dab321a9dd808b9e54422c049386188b1da813454",
+    ".agents/_tools/agent_os_continuity.py": "8f0031fd8a4594a5cb8901286ceaac2ff69923247d26452bdf72166a60cc4195",
+    ".agents/core/contracts/context-memory-plan.schema.json": "787e40543e8284a6aa36b208563d0ecd596308543986194ddb1e47d73e0e0e40",
+    ".agents/core/contracts/continuity-retention-policy.schema.json": "b6845c16015ed528d1ec9cd13587be7ac2b2a4116d090685e3fcbde88c7d234d",
+    ".agents/core/contracts/continuity-archive-manifest.schema.json": "34ff90f03cd09599c4dd44a7bd6a511567c014dffcf4a7af854a5de03f74f988",
+    ".agents/core/contracts/continuity-export-manifest.schema.json": "c16a8e5aa64cad6a707cd7491b66256745aae4372eb2b683c99f38ab05f16f63",
+    ".agents/core/contracts/continuity-portability-plan.schema.json": "5675a8144fff6245922db2da7394c3223c4a2158e4a3d4914613344240084a1c",
+    ".agents/core/contracts/continuity-portability-receipt.schema.json": "d0cf4db1e544bbd5c6e8301edb11840e3158846ef72b5ddf74667e6527cb7ad7",
+    ".agents/core/contracts/continuity-restore-backup-index.schema.json": "1f56fa1e3690dd2b77a234605cdfe10ec2339224e724718ac3c55632b8d33c2a",
+    ".agents/core/contracts/continuity-restore-plan.schema.json": "7b31a20451004082ea819b53742532d7e06dce5df3db818def7b088397fd3984",
+    ".agents/core/contracts/continuity-restore-receipt.schema.json": "d6fdbdc87a1a91bbd0835d8570415f006ea04ed75b80459ee7a648de064ea27c",
+    ".agents/memory/continuity-retention-policy.json": "f496184bc1fd75899313f527adf3b8acfb63f24c6ac1d87a1baae1273f63099b",
+    ".agents/_manifest/base-release-manifest.json": "d46b091e23b4a296d3f34f757d0a4580b7833e540d467c37b18858a4eba97dbb",
+    "docs/evolution/aos-15/evidence/aos15-w5-retention-portability-verification.json": "d63765ea5d2d7d28e132b27b54b01296a035722da4016a80a0d026e5c787abe9"
+  },
+  "final_review": {
+    "findings": [
+      {
+        "id": "W5-R2-F01",
+        "initial_severity": "material",
+        "status": "resolved",
+        "resolution": "bind the sorted 83-case baseline SHA-256 and require exact aggregate match"
+      },
+      {
+        "id": "W5-R2-F02",
+        "initial_severity": "material",
+        "status": "resolved",
+        "resolution": "each shard delegates direct execution to the bounded supervisor"
+      },
+      {
+        "id": "W5-R2-F03",
+        "initial_severity": "material",
+        "status": "resolved",
+        "resolution": "use POSIX process-group termination and bounded Windows taskkill /T /F"
+      },
+      {
+        "id": "W5-R2-F04",
+        "initial_severity": "material",
+        "status": "resolved",
+        "resolution": "record explicit owner-authorized escalation to 17 predeclared physical paths without adding production, schema or manifest scope"
+      },
+      {
+        "id": "W5-R2-F05",
+        "initial_severity": "material",
+        "status": "resolved",
+        "resolution": "initialize the W4 fixture inside each supervised worker after worker_boot"
+      },
+      {
+        "id": "W5-R2-F06",
+        "initial_severity": "material",
+        "status": "resolved",
+        "resolution": "replace dynamic globals injection with explicit imports and shared support, then enforce Ruff F821, exact-target Pyright and direct-module calls"
+      },
+      {
+        "id": "W5-R2-F07",
+        "initial_severity": "blocker",
+        "status": "resolved",
+        "resolution": "enforce timeout independently of leader liveness and terminate the original process tree when descendants retain pipes"
+      }
+    ],
+    "independent_source_review": {
+      "performed": true,
+      "finding_contributed": "W5-R2-F07",
+      "post_remediation_source_assessment": "clean",
+      "final_authority_rerun": "unavailable because the assigned reviewer exhausted its service quota"
+    },
+    "open_blockers": 0,
+    "open_material_findings": 0,
+    "follow_ups": [
+      {
+        "id": "W5-R2-FU01",
+        "target": "aos15-w5-r5-closeout",
+        "acceptance": "witness the timeout self-test on hosted Windows before making a Windows runtime claim"
+      },
+      {
+        "id": "W5-R2-FU02",
+        "target": "aos15-w5-r5-closeout",
+        "acceptance": "rebuild the working manifest once on the frozen source and refresh/seal Context Memory only after the authorized content checkpoint"
+      }
+    ]
+  },
+  "task_state_after_review": {
+    "status": "complete",
+    "updated_at": "2026-07-28T09:25:31Z",
+    "next_task": "aos15-w5-r3a-portability-foundation",
+    "next_task_claimed": false,
+    "w5_overall_verdict": "REMEDIATION_REQUIRED",
+    "w6_opened": false
+  },
+  "environment": {
+    "os": "macOS 26.5.2",
+    "kernel": "Darwin 25.5.0 arm64",
+    "python": "3.14.6",
+    "ruff": "0.16.0",
+    "pyright": "1.1.411",
+    "hosted_ci_claimed": false,
+    "windows_runtime_claimed": false
+  },
+  "privacy": {
+    "raw_conversation_stored": false,
+    "prompt_stored": false,
+    "chain_of_thought_stored": false,
+    "real_secret_stored": false,
+    "synthetic_secret_fixture_preserved": true,
+    "raw_command_log_persisted": false
+  }
+}

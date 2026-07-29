@@ -12,10 +12,22 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_capability_lifecycle import CapabilityLifecycleService
-from agent_os_continuity import doctor as continuity_doctor
-from agent_os_continuity_transactions import ContinuityTransactionService
 from agent_os_context_memory import ContextMemoryService
-from agent_os_domain import lifecycle_snapshot, overview, research_snapshot, settings_snapshot, skill_show, skills_list, simulate, usage_review
+from agent_os_continuity import doctor as continuity_doctor
+from agent_os_continuity_portability import (
+    ContinuityPortabilityService,
+    read_regular_bounded,
+)
+from agent_os_continuity_transactions import ContinuityTransactionService
+from agent_os_domain import (
+    lifecycle_snapshot,
+    research_snapshot,
+    settings_snapshot,
+    simulate,
+    skill_show,
+    skills_list,
+    usage_review,
+)
 from agent_os_genesis import doctor as genesis_doctor
 from agent_os_genesis_transactions import GenesisService
 from agent_os_lifecycle import doctor
@@ -24,6 +36,7 @@ from agent_os_transactions import TransactionService
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
+JSON_INPUT_MAX_BYTES = 1048576
 
 
 def run_json(arguments: list[str]) -> dict[str, Any]:
@@ -36,8 +49,16 @@ def run_json(arguments: list[str]) -> dict[str, Any]:
 
 def read_json_input(path: str) -> tuple[Any | None, str | None]:
     try:
-        return json.loads(Path(path).expanduser().read_text(encoding="utf-8")), None
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        source = Path(path).expanduser()
+        content, read_error = read_regular_bounded(source, JSON_INPUT_MAX_BYTES)
+        if content is None:
+            if read_error == "PORTABILITY_FILE_BOUND_EXCEEDED":
+                raise ValueError("input exceeds 1048576-byte limit")
+            if read_error == "PORTABILITY_FILE_CHANGED_DURING_READ":
+                raise ValueError("input changed while being read")
+            raise ValueError("input must be a readable regular non-symlink file")
+        return json.loads(content.decode("utf-8")), None
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         return None, str(exc)
 
 
@@ -197,6 +218,25 @@ def main() -> None:
     continuity_apply.add_argument("--plan", required=True)
     continuity_apply.add_argument("--confirm", action="store_true")
     continuity.add_parser("transactions")
+    continuity.add_parser("retention")
+    continuity_plan_archive = continuity.add_parser("plan-archive")
+    continuity_plan_archive.add_argument("input")
+    continuity_apply_archive = continuity.add_parser("apply-archive")
+    continuity_apply_archive.add_argument("--plan", required=True)
+    continuity_apply_archive.add_argument("--confirm", action="store_true")
+    continuity_plan_export = continuity.add_parser("plan-export")
+    continuity_plan_export.add_argument("--destination", required=True)
+    continuity_apply_export = continuity.add_parser("apply-export")
+    continuity_apply_export.add_argument("--plan", required=True)
+    continuity_apply_export.add_argument("--confirm", action="store_true")
+    continuity_inspect_bundle = continuity.add_parser("inspect-bundle")
+    continuity_inspect_bundle.add_argument("--source", required=True)
+    continuity_plan_restore = continuity.add_parser("plan-restore")
+    continuity_plan_restore.add_argument("--source", required=True)
+    continuity_apply_restore = continuity.add_parser("apply-restore")
+    continuity_apply_restore.add_argument("--plan", required=True)
+    continuity_apply_restore.add_argument("--confirm", action="store_true")
+    continuity.add_parser("portability-receipts")
 
     args = parser.parse_args()
     if args.area == "doctor":
@@ -358,23 +398,83 @@ def main() -> None:
         else:
             result = service.list_handoffs()
     elif args.area == "continuity":
-        service = ContinuityTransactionService()
         if args.action == "doctor":
             result = continuity_doctor()
-        elif args.action == "initialize":
-            result = service.plan_initialize()
-        elif args.action == "refresh":
-            result = service.plan_refresh()
-        elif args.action == "migrate":
-            result = service.plan_migrate()
-        elif args.action == "repair":
-            result = service.plan_repair(args.backup)
-        elif args.action == "rollback":
-            result = service.plan_rollback(args.transaction)
-        elif args.action == "apply":
-            result = service.apply(args.plan, args.confirm)
+        elif args.action in {
+            "initialize",
+            "refresh",
+            "migrate",
+            "repair",
+            "rollback",
+            "apply",
+            "transactions",
+        }:
+            service = ContinuityTransactionService()
+            if args.action == "initialize":
+                result = service.plan_initialize()
+            elif args.action == "refresh":
+                result = service.plan_refresh()
+            elif args.action == "migrate":
+                result = service.plan_migrate()
+            elif args.action == "repair":
+                result = service.plan_repair(args.backup)
+            elif args.action == "rollback":
+                result = service.plan_rollback(args.transaction)
+            elif args.action == "apply":
+                result = service.apply(args.plan, args.confirm)
+            else:
+                result = service.list_transactions()
         else:
-            result = service.list_transactions()
+            working_agent_root = Path.cwd() / ".agents"
+            portability = ContinuityPortabilityService(
+                working_agent_root
+                if (
+                    working_agent_root.is_dir()
+                    and not working_agent_root.is_symlink()
+                )
+                else ROOT
+            )
+            if args.action == "retention":
+                result = portability.inspect_retention()
+            elif args.action == "plan-archive":
+                document, input_error = read_json_input(args.input)
+                if input_error:
+                    result = {
+                        "ok": False,
+                        "error": {
+                            "code": "PORTABILITY_INPUT_INVALID",
+                            "message": input_error,
+                        },
+                    }
+                else:
+                    reference_ids = (
+                        document.get("reference_ids")
+                        if isinstance(document, dict)
+                        else document
+                    )
+                    result = portability.plan_archive(reference_ids)
+            elif args.action == "apply-archive":
+                result = portability.apply_portability(
+                    args.plan,
+                    args.confirm,
+                    expected_operation="archive",
+                )
+            elif args.action == "plan-export":
+                result = portability.plan_export(args.destination)
+            elif args.action == "apply-export":
+                result = portability.apply_portability(
+                    args.plan,
+                    args.confirm,
+                    expected_operation="export",
+                )
+            elif args.action == "inspect-bundle":
+                result = portability.inspect_bundle(args.source)
+            elif args.action == "plan-restore":
+                result = portability.plan_restore(args.source)
+            elif args.action == "apply-restore":
+                result = portability.apply_restore(args.plan, args.confirm)
+            else:
+                result = portability.list_receipts()
     else:
         result = {"ok": False, "error": {"code": "COMMAND_NOT_IMPLEMENTED"}}
 

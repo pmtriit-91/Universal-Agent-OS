@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1–W3 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; AOS15-W4 local-verified `PASS_AFTER_REMEDIATION`, chờ
-checkpoint/handoff**
+Trạng thái: **W1–W4 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
+PASS_AFTER_REMEDIATION; AOS15-W5 R5b Final Review `PASS_AFTER_REMEDIATION`, đang chờ
+content checkpoint/handoff và W6 bị chặn**
 
 ## Mục đích
 
@@ -67,9 +67,9 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W1 | Inventory contract hiện tại, constitution review và challenge gate | Verified |
 | AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Verified |
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
-| AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Local verified — awaiting checkpoint/handoff |
-| AOS15-W5 | Retention, summarize/archive, offline export và restore | Planned |
-| AOS15-W6 | Multi-generation, partial-loss, clean-clone adversarial release | Planned |
+| AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
+| AOS15-W5 | Retention, summarize/archive, offline export và restore | Rescue active — R4b complete; R5 attempt cancelled; R5b active |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | Planned |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -198,7 +198,8 @@ timeout giữ tối thiểu 120 giây.
 - Compaction giữ source authority và archive nguyên bản; retention không âm thầm xóa
   mission, decision, active task hoặc handoff.
 - Offline export/restore có manifest hash, portable path, project binding, partial
-  failure recovery và không chứa raw conversation/chain-of-thought.
+  failure recovery và fail closed khi scanner contract phát hiện raw
+  conversation/chain-of-thought hoặc secret signature được hỗ trợ.
 - Clean-clone, multi-generation và partial-loss fixture pass trước release.
 
 ## Non-goal
@@ -277,7 +278,80 @@ authority tạm `unavailable` dù topology `complete`, không phải verified-re
 claim. Review nằm tại
 [`analysis/w4-final-review.md`](analysis/w4-final-review.md), evidence tại
 [`evidence/aos15-w4-continuity-transactions-verification.json`](evidence/aos15-w4-continuity-transactions-verification.json).
-W4 chờ content checkpoint và durable handoff; W5 chưa được mở.
+W4 content checkpoint là `551e6e8`; durable handoff
+`handoff-b2d23e2ee8d15b230c1297b7` đã đóng task. Continuity revision 3 được seal
+bằng transaction `continuity-tx-78ac761fa13a39d3c07b8f63` tại checkpoint
+`13fe73d`: topology `complete`, 6/6 required reference `available`, còn Genesis
+state-aware `missing` có chủ đích.
+
+W5 ban đầu được claim bằng task `aos15-w5-retention-portability` tại base `13fe73d`.
+Task này cùng `aos15-w5-review-remediation` đã được chuyển `cancelled` khi owner mở
+rescue; source chưa bị xóa hoặc reset. Thiết kế và acceptance contract nằm tại
+[`analysis/w5-retention-portability-design.md`](analysis/w5-retention-portability-design.md).
+Final Review nằm tại [`analysis/w5-final-review.md`](analysis/w5-final-review.md),
+với verification authority tại
+[`evidence/aos15-w5-retention-portability-verification.json`](evidence/aos15-w5-retention-portability-verification.json).
+Rescue decision và decomposition authority:
+[`decisions/w5-rescue-strategy.md`](decisions/w5-rescue-strategy.md) và
+[`analysis/w5-rescue-plan.md`](analysis/w5-rescue-plan.md).
+Implementation phải harden Context Memory compaction trước khi reuse, giữ no-delete
+critical boundary, dùng provider-driven transitive export closure và restore
+plan/apply có backup/rollback. W6 vẫn sở hữu clean-clone, multi-generation và
+partial-loss release proof.
+
+Historical snapshot từng đạt focused executable `185/185`, nhưng engine/test hiện
+không còn khớp evidence hash và lifecycle là `DEGRADED`. R1 inventory đã trả
+`SALVAGE_SELECTIVE`. R2 `aos15-w5-r2-test-harness` đã complete với
+`PASS_AFTER_REMEDIATION`: 5 shard có import tường minh, exact parity `83/83`, static
+gate sạch và dual timeout probe bounded. Review/evidence nằm tại
+[`analysis/w5-r2-test-harness-review.md`](analysis/w5-r2-test-harness-review.md) và
+[`evidence/aos15-w5-r2-test-harness-verification.json`](evidence/aos15-w5-r2-test-harness-verification.json).
+R3a sau đó tách foundation 1.268 dòng khỏi facade, chuyển 28 method bounded
+IO/path/Git sang dependency một chiều và giữ aggregate exact parity `83/83`; Final
+Review trả `PASS_AFTER_REMEDIATION`. Review/evidence:
+[`analysis/w5-r3a-portability-foundation-review.md`](analysis/w5-r3a-portability-foundation-review.md)
+và
+[`evidence/aos15-w5-r3a-portability-foundation-verification.json`](evidence/aos15-w5-r3a-portability-foundation-verification.json).
+R3b tiếp tục tách retention/archive mixin 1.020 dòng, giảm facade còn 4.313 dòng,
+giữ no-delete/holds/provenance và aggregate exact parity `83/83`; Final Review trả
+`PASS_AFTER_REMEDIATION`. Review/evidence:
+[`analysis/w5-r3b-retention-archive-review.md`](analysis/w5-r3b-retention-archive-review.md)
+và
+[`evidence/aos15-w5-r3b-retention-archive-verification.json`](evidence/aos15-w5-r3b-retention-archive-verification.json).
+R3c đã tách export mixin 1.493 dòng, giảm facade còn 2.926 dòng, giữ bundle
+byte/hash/project binding, `external-unverified` semantic và aggregate exact parity
+`83/83`; Final Review trả `PASS_AFTER_REMEDIATION`. Review/evidence:
+[`analysis/w5-r3c-export-review.md`](analysis/w5-r3c-export-review.md) và
+[`evidence/aos15-w5-r3c-export-verification.json`](evidence/aos15-w5-r3c-export-verification.json).
+R3d đã tách restore mixin 1.604 dòng, giảm facade còn 1.423 dòng, giữ
+backup-before-write, rollback byte-exact, false-receipt cleanup và aggregate exact
+parity `83/83`; Final Review trả `PASS_AFTER_REMEDIATION`. Review/evidence:
+[`analysis/w5-r3d-restore-review.md`](analysis/w5-r3d-restore-review.md) và
+[`evidence/aos15-w5-r3d-restore-verification.json`](evidence/aos15-w5-r3d-restore-verification.json).
+R4 integration/remediation đã pass Context Memory `55/55`, W3 `36/36`, W4 `16/16`,
+W5 exact parity `83/83` và đóng source freeze 32 path. Review/evidence:
+[`analysis/w5-r4-integration-remediation-review.md`](analysis/w5-r4-integration-remediation-review.md)
+và
+[`evidence/aos15-w5-r4-integration-remediation-verification.json`](evidence/aos15-w5-r4-integration-remediation-verification.json).
+R5 closeout attempt đã bị cancel sau khi post-manifest full-source static gate tìm
+thấy import hygiene debt ngoài focused scope cũ; manifest attempt không phải
+completion proof. R4b static convergence đã complete với `PASS_AFTER_REMEDIATION`:
+Ruff contract sạch trên 17 frozen Python path, Pyright sạch trên 7 harness và 3
+remediation path, Context Memory `55/55`, W3 `36/36`, W5 `83/83`. Source freeze mới
+bind 32 path bằng digest
+`bab298b31516f6ecaf920f742db19a79b8965ce98943fad8bc2ba958637153a5`.
+Review:
+[`analysis/w5-r4b-static-convergence-review.md`](analysis/w5-r4b-static-convergence-review.md).
+R5b đã claim exact 63-path content-closeout/handoff scope sau pre-apply correction và
+là W5 task active duy nhất; Continuity seal thuộc post-checkpoint sub-task. R5b Final
+Review đã trả `PASS_AFTER_REMEDIATION`: replacement manifest 250/250,
+Context Memory `FRESH`, aggregate `45/45`, source freeze replay đúng exact digest.
+Review/evidence:
+[`analysis/w5-r5b-closeout-review.md`](analysis/w5-r5b-closeout-review.md) và
+[`evidence/aos15-w5-r5b-closeout-verification.json`](evidence/aos15-w5-r5b-closeout-verification.json).
+Sáu gate vẫn thuộc W6: Windows path collision, dependency-ordered restore,
+stale-lock recovery, clean-clone, multi-generation và partial-loss release proof.
+W5 chưa checkpoint/handoff nên W6 chưa được claim.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.
