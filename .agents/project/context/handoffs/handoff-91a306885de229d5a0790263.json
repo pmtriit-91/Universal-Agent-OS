@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-91a306885de229d5a0790263",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1c-capacity-split",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "d6040c32d8b1634a09b9ce63a06c8c509aefc2f8",
+  "created_at": "2026-07-29T14:48:26Z",
+  "verified_outcomes": [
+    "Read-only inventory measured 10,732 direct owner and regression lines across the Context Memory, Continuity and portability stale-lock surface, so monolithic P1c requires STOP_AND_SPLIT before code.",
+    "Pre-commit scope review detected that the first planning claim omitted the working manifest path required by local Core verification.",
+    "All draft durable-document edits were reverted before commit; no production, schema, test or durable authority document bytes were changed by this claim."
+  ],
+  "unresolved_risks": [
+    "A corrected P1c planning claim must include the four durable documents, the working manifest and generated Context Memory paths before the split decision is persisted.",
+    "Stale-lock, multi-generation, partial-loss and clean-clone remain deferred W6 gates.",
+    "Hosted GitHub Actions remain unavailable until the expected 2026-08-01 reset."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then create a corrected planning-only P1c capacity-split claim including .agents/_manifest/base-release-manifest.json; persist the two bounded sub-plans without changing source or test bytes.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "d6040c32d8b1634a09b9ce63a06c8c509aefc2f8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "27e751e7423b1c89c6aa8ff47f326d21e42c06087e7dcb20ae63f9cee18c4bf8",
+      "git_commit": "d6040c32d8b1634a09b9ce63a06c8c509aefc2f8"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-014eaaad9d8d5fd463291993.json",
+      "sha256": "082e821fa1f3d7de88ceaf432feec257e5544538dd0ad13a231642729ea8edd8",
+      "git_commit": "d6040c32d8b1634a09b9ce63a06c8c509aefc2f8"
+    }
+  ],
+  "content_sha256": "16c8a6fd9d5a64cab333d4357377157e1c7f3fb82cf28648b735bbbc0dba8d5f"
+}

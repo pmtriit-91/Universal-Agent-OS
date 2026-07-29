@@ -2168,6 +2168,28 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1c-capacity-split",
+      "title": "Inventory and split P1c stale-lock recovery before implementation",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "d6040c32d8b1634a09b9ce63a06c8c509aefc2f8",
+      "status": "handed-off",
+      "claimed_at": "2026-07-29T14:44:19Z",
+      "updated_at": "2026-07-29T14:48:26Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-014eaaad9d8d5fd463291993.json"
+      ]
     }
   ]
 }
