@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2 HANDED_OFF; P1a SPLIT; P1a1 SUPERSEDED; P1a1r ACCEPTED/AWAITING HANDOFF**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a HANDED_OFF; P1a2b FINAL_REVIEW_PASS/AWAITING HANDOFF**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1a1r-scope-path-separation`
+Task hiện tại: `aos15-w6-p1a2b-archive-collision-admission`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -83,9 +83,9 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety | P1a | Parent index cho Windows portable-path contract; không claim nguyên khối | Split by Capacity Gate |
 | SP1 Safety | P1a1 | Shared primitive cho reserved/invalid/trailing và collision key | Superseded after continuation regression |
 | SP1 Safety | P1a1r | Tách file-path semantics khỏi task-scope-pattern semantics, rồi phục hồi primitive | Handed off at `304ca50` |
-| SP1 Safety | P1a2 | Parent index cho hai bounded sub-plan admission/integration; không claim nguyên khối | Split by Capacity Gate; planning checkpoint active |
-| SP1 Safety / P1a2-A | P1a2a | Export producer và manifest collision admission | Final Review PASS; awaiting handoff |
-| SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Blocked by P1a2a handoff |
+| SP1 Safety | P1a2 | Parent index cho hai bounded sub-plan admission/integration; không claim nguyên khối | Planning checkpoint handed off at `b0a2dd8` |
+| SP1 Safety / P1a2-A | P1a2a | Export producer và manifest collision admission | Handed off at `9b27351` |
+| SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Final Review PASS; awaiting handoff |
 | SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Blocked by P1a2b handoff |
 | SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Blocked by P1a2c handoff |
 | SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a2d |
@@ -672,6 +672,51 @@ Capacity/verification bind source hiện tại:
 Verdict: **PASS** cho export collision admission. W6 Windows-path behavior gate vẫn
 deferred; P1a2b chỉ mở sau content commit, Context Memory continuation và durable
 handoff P1a2a.
+
+## P1a2b Final Review checkpoint
+
+P1a2a đã content-checkpoint tại `857c05c`, handoff tại `9b27351` bằng receipt
+`handoff-15aa7c7d2ef4d68926ba55b0`, rồi refresh Context Memory `FRESH` tại `632c1ca`.
+P1a2b được claim trên đúng base này và chỉ mở retention/archive consumer, focused
+archive shard cùng bốn durable authority doc.
+
+Implementation giữ nguyên retention ownership boundary:
+
+- archive builder tính `portable_collision_key` sau source/privacy/hash admission và
+  trước entry construction; case-only hoặc NFC/NFD pair trả
+  `RETENTION_ARCHIVE_PATH_COLLISION` kèm hai path, không tạo archive plan;
+- `validate_archive_manifest()` giữ exact-string duplicate guard rồi reject hai path
+  khác chuỗi có cùng collision key bằng
+  `RETENTION_ARCHIVE_ENTRY_PATH_COLLISION`; forged manifest không thể tự rehash để
+  vượt admission;
+- hold, predecessor/successor, ordering, privacy, provenance, source-preservation và
+  distinct-path behavior không đổi; restore source và W6 registry/shard không bị sửa.
+
+Capacity/verification bind source hiện tại:
+
+- production diff 22 conservative line và focused shard 227 dòng, tổng source/test
+  churn `249/250`; focused executable case `8/8`;
+- focused P1a2b `8/8`, gồm builder/manifest case-only, NFC/NFD, distinct controls và
+  proof exact-path duplicate vẫn dùng mã invalid hiện hữu;
+- existing W5 retention/archive shard `17/17` trong `6.030s` outer supervisor, một
+  attempt, không timeout và zero retry; không chạy aggregate W5/W6;
+- W6 registry vẫn đúng sáu deferred case, `0 executable`, `0 pass`, case-set hash
+  `711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a`;
+- Pyright `0 errors`, `py_compile` sạch, Ruff behavior check sạch khi chỉ loại debt
+  lịch sử `EXE001` và `C401`; focused shard mới format sạch;
+- archive mixin giữ shebang/non-executable, hai `C401` và whole-file formatting debt
+  lịch sử. Không auto-format hoặc sửa unrelated hunk trong file 1.020+ dòng;
+- documentation-governance và phase-review contract đều `6/6`;
+- working manifest `aos15-w6-p1a2b-archive-collision-admission-working` có `262/262`
+  entry; lifecycle và Adapter đều `BOUND`; actual Genesis vẫn state-aware `missing`
+  đúng boundary và đây không phải verified release;
+- mọi test/static command dùng hard timeout tối đa `120s`, heartbeat, process-tree
+  kill và zero automatic retry;
+- `git diff --check` sạch.
+
+Verdict: **PASS** cho retention/archive collision admission. W6 Windows-path behavior
+gate vẫn deferred; P1a2c chỉ mở sau content commit, Context Memory continuation và
+durable handoff P1a2b.
 
 ## Stop conditions
 

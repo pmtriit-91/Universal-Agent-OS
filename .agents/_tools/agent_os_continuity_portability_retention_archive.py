@@ -31,7 +31,7 @@ from agent_os_continuity_portability_foundation import (
     scan_tree_bounded,
 )
 from agent_os_continuity_transactions import strict_document
-from agent_os_paths import portable_relative, safe_join
+from agent_os_paths import portable_collision_key, portable_relative, safe_join
 
 POLICY_AGENT_REL = "memory/continuity-retention-policy.json"
 ARCHIVE_DIR_AGENT_REL = "project/context/continuity-archives"
@@ -282,6 +282,7 @@ class ContinuityRetentionArchiveMixin:
         }
         entries: list[dict[str, Any]] = []
         issues: list[dict[str, Any]] = []
+        collision_paths: dict[str, str] = {}
         for reference_id in reference_ids:
             reference = by_reference[reference_id]
             path = reference["source"]["path"]
@@ -320,6 +321,19 @@ class ContinuityRetentionArchiveMixin:
                     {"code": "RETENTION_SOURCE_DRIFT", "reference_id": reference_id}
                 )
                 continue
+            collision_key = portable_collision_key(path, canonical=True)
+            colliding_path = collision_paths.get(collision_key)
+            if colliding_path is not None and colliding_path != path:
+                issues.append(
+                    {
+                        "code": "RETENTION_ARCHIVE_PATH_COLLISION",
+                        "reference_id": reference_id,
+                        "path": path,
+                        "collides_with": colliding_path,
+                    }
+                )
+                continue
+            collision_paths[collision_key] = path
             entry_id = (
                 "continuity-entry-"
                 + canonical_hash(
@@ -491,6 +505,7 @@ class ContinuityRetentionArchiveMixin:
         ):
             return ["RETENTION_ARCHIVE_INVENTORY_INVALID"]
         paths: list[str] = []
+        collision_paths: dict[str, str] = {}
         total = 0
         for entry in entries:
             if not isinstance(entry, dict) or set(entry) != ARCHIVE_ENTRY_FIELDS:
@@ -501,6 +516,10 @@ class ContinuityRetentionArchiveMixin:
                 )
             except ValueError:
                 return ["RETENTION_ARCHIVE_ENTRY_INVALID"]
+            collision_key = portable_collision_key(canonical, canonical=True)
+            colliding_path = collision_paths.get(collision_key)
+            if colliding_path is not None and colliding_path != canonical:
+                return ["RETENTION_ARCHIVE_ENTRY_PATH_COLLISION"]
             expected_id = (
                 "continuity-entry-"
                 + canonical_hash(
@@ -528,6 +547,7 @@ class ContinuityRetentionArchiveMixin:
             ):
                 return ["RETENTION_ARCHIVE_ENTRY_INVALID"]
             paths.append(canonical)
+            collision_paths[collision_key] = canonical
             total += entry["bytes"]
         if paths != sorted(paths):
             return ["RETENTION_ARCHIVE_INVENTORY_INVALID"]

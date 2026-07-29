@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1a2a-export-collision-admission-working",
-  "created_at": "2026-07-29T09:41:01Z",
+  "release_id": "aos15-w6-p1a2b-archive-collision-admission-working",
+  "created_at": "2026-07-29T09:54:09Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "910309584fbe4806f09a0408aabb2624b9ce01f5"
+    "created_from_repository_head": "632c1caa0d102bd42badf0bb4f71d7407789dbfd"
   },
   "excluded_scopes": [
     "project/**",
@@ -170,7 +170,7 @@
     {
       "path": "_tools/agent_os_continuity_portability_retention_archive.py",
       "type": "file",
-      "sha256": "73b89ba6cf04bbcb69b0203979142f94a135eabafb61176a52649ba8893df8d1"
+      "sha256": "59ac81a10713e432b00d5e33c85bd89c3bd8384b4495d450aac025aba0aa6015"
     },
     {
       "path": "_tools/agent_os_continuity_transactions.py",
@@ -331,6 +331,11 @@
       "path": "_tools/test-continuity-portability-w6-stale-lock.py",
       "type": "file",
       "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-windows-path-archive.py",
+      "type": "file",
+      "sha256": "735e5e483551618c5bccc19d3073db3ab3c1f44f7c31efbc7878116204999748"
     },
     {
       "path": "_tools/test-continuity-portability-w6-windows-path-export.py",
