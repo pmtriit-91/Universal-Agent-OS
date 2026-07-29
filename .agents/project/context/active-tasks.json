@@ -1573,16 +1573,21 @@
         "docs/roadmap.md",
         "docs/work-governance-contract.md"
       ],
-      "base_commit": "e9c386b96d63d7f2fd0edb87379d79d0fbc911de",
-      "status": "active",
+      "base_commit": "6bada65a0a6e53322211c69f72a723da8af49996",
+      "status": "handed-off",
       "claimed_at": "2026-07-29T07:06:01Z",
-      "updated_at": "2026-07-29T07:06:01Z",
+      "updated_at": "2026-07-29T07:16:47Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w5-rescue-inventory.md",
         "docs/evolution/aos-15/analysis/w5-rescue-plan.md",
         "docs/evolution/aos-15/analysis/w5-r5b-closeout-review.md",
-        ".agents/project/context/continuity-transactions/continuity-tx-9f8da7710427d9eb42e65569.json"
+        ".agents/project/context/continuity-transactions/continuity-tx-9f8da7710427d9eb42e65569.json",
+        "docs/evolution/aos-15/decisions/w6-bounded-execution-strategy.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ]

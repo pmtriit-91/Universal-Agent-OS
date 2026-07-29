@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f6cb726d0b03135331e38769",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p0a-bounded-opening-plan",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "6bada65a0a6e53322211c69f72a723da8af49996",
+  "created_at": "2026-07-29T07:16:47Z",
+  "verified_outcomes": [
+    "Commit 6bada65 records the mandatory Capacity Gate, W6 challenge decision and bounded parent plan without changing production or test behavior.",
+    "W6 is decomposed into four sub-plans with at most three executable nodes each; every implementation node requires an independent task claim, Final Review, checkpoint and handoff.",
+    "W5 final seal state is reconciled across roadmap, phase charter and current status using commit e9c386b and transaction continuity-tx-9f8da7710427d9eb42e65569.",
+    "Documentation-governance and phase-review focused fixtures each passed 6 of 6; lifecycle remained BOUND with 250 of 250 Core entries."
+  ],
+  "unresolved_risks": [
+    "Capacity Gate is normative but its release-owned boot/workflow behavioral enforcement is not implemented until P0b.",
+    "The six W6 behavior gates remain unclaimed and blocked until P0b enforcement and P0c bounded harness are handed off.",
+    "Actual Project Genesis remains state-aware missing by owner design.",
+    "No new hosted CI or cross-platform execution is claimed."
+  ],
+  "next_action": "Claim only aos15-w6-p0b-capacity-enforcement from commit 6bada65 or its handoff checkpoint; inventory exact release-owned projection and fixture paths, keep the non-generated diff within 500 lines and 12 paths, enforce STOP_AND_SPLIT, run focused bounded verification, then checkpoint and hand off before P0c.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+    },
+    {
+      "path": "docs/evolution/aos-15/decisions/w6-bounded-execution-strategy.md",
+      "sha256": "dfb90a51bd50d56fbd4e03953b936491445ba85c9e6f48b956e0d8d80fca2ec6",
+      "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "251aac8325df78e6130f065c1f4c728ab35796ed7091122d5eed69d8f08a12ea",
+      "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "1761ce425fb788ebadf01f7d5c6a3426a2c93907faa018e9ccd36db463078877",
+      "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "d2f91b604f1c0bd75157f8d59c596390f712302d2e29aa429ccc38aea69efc6b",
+      "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "f37585597e6e48f0d261db33eb4dd02285d728cb9ff40d3a2aae42d6554b15a8",
+      "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+    }
+  ],
+  "content_sha256": "dfb4f94e056d11da241da2718f2ebb75513574189d421b760614c3d8f124f335"
+}
