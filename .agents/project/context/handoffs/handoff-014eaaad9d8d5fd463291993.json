@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-014eaaad9d8d5fd463291993",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1b4-dependency-activation",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "81d2103123153910e13158a312f27fdc18bd83e0",
+  "created_at": "2026-07-29T14:37:12Z",
+  "verified_outcomes": [
+    "The W6 registry now marks only windows-path and dependency-order executable while stale-lock, multi-generation, partial-loss and clean-clone remain deferred.",
+    "The dependency-order selector passed 1 of 1 by replaying the handed-off primitive 10 of 10, plan-contract 10 of 10 and apply-boundary 8 of 8 proofs.",
+    "The six-shard mixed run returned the expected exit 2 with exactly 2 passed and 4 deferred, one attempt per worker, zero retry, closed streams and no timeout.",
+    "Working manifest and Core verified 267 of 267 entries; documentation and phase-review passed 6 of 6, Adapter remained BOUND, and all claimed CI evidence is local-only."
+  ],
+  "unresolved_risks": [
+    "P1c stale-lock recovery must be inventoried and split if necessary before any implementation byte changes.",
+    "Stale-lock, multi-generation, partial-loss and clean-clone remain four independent deferred W6 behavior gates.",
+    "GitHub-hosted Actions minutes are exhausted through 2026-07-31 and reset is expected on 2026-08-01; no hosted CI evidence is claimed for P1b4."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then inventory only P1c stale-lock recovery and apply STOP_AND_SPLIT before code if it exceeds the bounded task envelope; do not run hosted Actions before the 2026-08-01 reset.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "4f98eb4634f0fb71334a8289143623f957967a1b58d35077c5e1d60452ecd860",
+      "git_commit": "81d2103123153910e13158a312f27fdc18bd83e0"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
+      "sha256": "785e3e223b88436879383da8ff498de0fb261c81d3723745f079cb814fa45f28",
+      "git_commit": "81d2103123153910e13158a312f27fdc18bd83e0"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "27e751e7423b1c89c6aa8ff47f326d21e42c06087e7dcb20ae63f9cee18c4bf8",
+      "git_commit": "81d2103123153910e13158a312f27fdc18bd83e0"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "256ca42aea1b255a50caa34a388de137cad26e8833b6ce4abab42140fcba3b7f",
+      "git_commit": "81d2103123153910e13158a312f27fdc18bd83e0"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "86e94de622ca7a597d2d6b581730e2ad250e0bb9ccf6e4c2ca4f53c1e50327f3",
+      "git_commit": "81d2103123153910e13158a312f27fdc18bd83e0"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "fcde8dd2e3bfebb8ee56c0b929ea3c550bedbb27e0c9577488ea0e43c44215f8",
+      "git_commit": "81d2103123153910e13158a312f27fdc18bd83e0"
+    }
+  ],
+  "content_sha256": "edd39eda95ceecdea6f397871c9b5aba184ea0086fe9325977f48689e5df554a"
+}
