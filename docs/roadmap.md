@@ -355,8 +355,8 @@ Exit gate:
 
 Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
 PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a–P0c2 đã
-handoff; P1a bị tách thành P1a1 primitive và P1a2 consumer admission; P1a1 đã
-PASS_AFTER_REMEDIATION và đang chờ handoff.**
+handoff; P1a bị tách thành P1a1/P1a1r/P1a2; P1a1 đã supersede sau continuation
+regression và P1a1r đang chờ claim.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -507,10 +507,12 @@ trần 500, rồi handoff tại `dbb1c21`. P0c2 actual giữ 11 non-generated pa
 test-source và đúng sáu case non-executable; focused registry/selector fail closed,
 Final Review PASS_AFTER_REMEDIATION rồi handoff tại `8fdce61`. P1a inventory tiếp tục
 `STOP_AND_SPLIT` thành P1a1 shared portable-path primitive và P1a2 consumer
-admission/shard activation để tránh một checkpoint sát trần 500 dòng. P1a1 actual
-giữ sáu non-generated path/109 source-test churn, focused contract `12/12`, W6 shard
-vẫn deferred và Final Review PASS_AFTER_REMEDIATION; task đang chờ handoff. AOS-14
-vẫn là verified release gần nhất và chưa có hosted CI claim mới.
+admission/shard activation để tránh một checkpoint sát trần 500 dòng. P1a1 đã tạo
+strict primitive tại `fa10f89`, nhưng continuation phát hiện Context Memory đang
+dùng concrete-path validator cho historical task glob. P1a1 vì vậy được supersede;
+P1a1r tách riêng task-scope semantics trước khi phục hồi primitive, rồi P1a2 mới được
+mở. W6 shard vẫn deferred. AOS-14 vẫn là verified release gần nhất và chưa có hosted
+CI claim mới.
 
 Công việc:
 

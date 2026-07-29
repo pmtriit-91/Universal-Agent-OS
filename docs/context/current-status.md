@@ -77,9 +77,11 @@ tại `e27fb87` bằng receipt `handoff-f6cb726d0b03135331e38769`. P0b
 PASS_AFTER_REMEDIATION ở 11 non-generated path/427 test-source line, đúng sáu case
 non-executable, content `869a1d7` và handoff `8fdce61`. P1a inventory đã
 `STOP_AND_SPLIT` trước code thành P1a1 portable-path primitive và P1a2 consumer
-admission/shard activation. P1a1 đã PASS_AFTER_REMEDIATION với focused `12/12`, 109
-source-test churn và W6 shard vẫn deferred; task đang chờ handoff, chưa behavior gate
-nào được tính PASS. Decision
+admission/shard activation. Strict P1a1 bytes được bảo toàn tại `fa10f89`, nhưng
+Context Memory continuation phát hiện concrete-path validator đang được dùng sai cho
+historical task glob. P1a1 được supersede và P1a1r sẽ tách hai semantics trước khi
+phục hồi primitive; W6 shard vẫn deferred, chưa behavior gate nào được tính PASS.
+Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
 [`W6 decomposition plan`](../evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md)

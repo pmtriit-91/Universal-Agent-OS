@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from agent_os_paths import portable_collision_key, portable_relative, safe_join
+from agent_os_paths import portable_relative, safe_join
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,74 +47,6 @@ def main() -> None:
         "bad\x00path",
     ]
     results.append({"id": "cross-platform-absolute-and-traversal-blocked", "passed": all(rejected(item) for item in blocked)})
-    reserved = [
-        "CON",
-        "docs/nul.txt",
-        "AUX.tar.gz",
-        "devices/COM1",
-        "devices/com9.log",
-        "devices/LPT¹.txt",
-        "devices/CON .txt",
-    ]
-    results.append(
-        {
-            "id": "windows-reserved-device-names-blocked",
-            "passed": all(rejected(item, True) for item in reserved),
-        }
-    )
-    invalid = [
-        "docs/name<copy>.md",
-        'docs/name".md',
-        "docs/name:stream",
-        "docs/name|pipe.md",
-        "docs/name?.md",
-        "docs/name*.md",
-        "docs/control\x1f.md",
-    ]
-    results.append(
-        {
-            "id": "windows-invalid-and-control-characters-blocked",
-            "passed": all(rejected(item, True) for item in invalid),
-        }
-    )
-    boundary = [
-        "docs/name.",
-        "docs/name ",
-        " docs/name",
-        "docs/ name",
-        "folder./name",
-        "folder /name",
-    ]
-    results.append(
-        {
-            "id": "windows-boundary-dot-and-space-blocked",
-            "passed": all(rejected(item, True) for item in boundary),
-        }
-    )
-    results.append(
-        {
-            "id": "portable-components-and-distinct-keys-preserved",
-            "passed": (
-                accepted(".agents/docs/My Guide.md", ".agents/docs/My Guide.md", True)
-                and portable_collision_key("docs/alpha.md", canonical=True)
-                != portable_collision_key("docs/beta.md", canonical=True)
-            ),
-        }
-    )
-    results.append(
-        {
-            "id": "windows-case-only-collision-key",
-            "passed": portable_collision_key("Docs/Guide.md", canonical=True)
-            == portable_collision_key("docs/guide.MD", canonical=True),
-        }
-    )
-    results.append(
-        {
-            "id": "unicode-nfc-nfd-collision-key",
-            "passed": portable_collision_key("docs/café.md", canonical=True)
-            == portable_collision_key("docs/cafe\u0301.md", canonical=True),
-        }
-    )
     with tempfile.TemporaryDirectory(prefix="agent-os-portable-path-") as temporary:
         root = Path(temporary)
         inside = safe_join(root, "nested/file.txt")
