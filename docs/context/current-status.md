@@ -79,8 +79,9 @@ non-executable, content `869a1d7` và handoff `8fdce61`. P1a inventory đã
 `STOP_AND_SPLIT` trước code thành P1a1 portable-path primitive và P1a2 consumer
 admission/shard activation. Strict P1a1 bytes được bảo toàn tại `fa10f89`, nhưng
 Context Memory continuation phát hiện concrete-path validator đang được dùng sai cho
-historical task glob. P1a1 được supersede và P1a1r sẽ tách hai semantics trước khi
-phục hồi primitive; W6 shard vẫn deferred, chưa behavior gate nào được tính PASS.
+historical task glob. P1a1 đã supersede; P1a1r đã tách hai semantics, phục hồi strict
+primitive và PASS focused `12/12` + `8/8` trong 290 dòng source/test churn, hiện chờ
+handoff. W6 shard vẫn deferred, chưa behavior gate nào được tính PASS.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và

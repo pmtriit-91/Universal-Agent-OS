@@ -356,7 +356,7 @@ Exit gate:
 Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
 PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a–P0c2 đã
 handoff; P1a bị tách thành P1a1/P1a1r/P1a2; P1a1 đã supersede sau continuation
-regression và P1a1r đang chờ claim.**
+regression và P1a1r đã PASS_AFTER_REMEDIATION, đang chờ handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -510,9 +510,10 @@ Final Review PASS_AFTER_REMEDIATION rồi handoff tại `8fdce61`. P1a inventory
 admission/shard activation để tránh một checkpoint sát trần 500 dòng. P1a1 đã tạo
 strict primitive tại `fa10f89`, nhưng continuation phát hiện Context Memory đang
 dùng concrete-path validator cho historical task glob. P1a1 vì vậy được supersede;
-P1a1r tách riêng task-scope semantics trước khi phục hồi primitive, rồi P1a2 mới được
-mở. W6 shard vẫn deferred. AOS-14 vẫn là verified release gần nhất và chưa có hosted
-CI claim mới.
+P1a1r đã tách scope semantics, phục hồi strict primitive và PASS focused `12/12` +
+`8/8` trong 290 dòng source/test churn; task đang chờ handoff rồi P1a2 mới được mở.
+W6 shard vẫn deferred. AOS-14 vẫn là verified release gần nhất và chưa có hosted CI
+claim mới.
 
 Công việc:
 

@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from agent_os_paths import safe_join
+from agent_os_paths import portable_relative, safe_join
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_REL = "project/context/context-manifest.json"
@@ -60,6 +60,7 @@ FORBIDDEN_KEYS = {
     "scratchpad",
 }
 TRANSCRIPT_MARKERS = ("<|assistant|>", "<|user|>", "chain of thought:", "reasoning trace:")
+LEGACY_OPAQUE_TASK_SCOPE_PREFIXES = ("NotebookLM notebook: ",)
 HANDOFF_FIELDS = {
     "schema_version",
     "id",
@@ -174,6 +175,36 @@ def valid_bounded_string_list(
     )
 
 
+def valid_task_scope(value: str, *, allow_legacy: bool = False) -> bool:
+    """Validate a canonical repository scope expression without treating it as a file."""
+    if allow_legacy and any(
+        value.startswith(prefix) and len(value) > len(prefix)
+        for prefix in LEGACY_OPAQUE_TASK_SCOPE_PREFIXES
+    ):
+        return not any(ord(character) < 32 for character in value)
+    if not value or "\\" in value or any(ord(character) < 32 for character in value):
+        return False
+    parts = value.split("/")
+    if any(part in {"", ".", ".."} for part in parts):
+        return False
+    concrete_parts: list[str] = []
+    for index, part in enumerate(parts):
+        if "*" in part:
+            if part == "**" and index == len(parts) - 1:
+                concrete_parts.append("scope")
+                continue
+            if not allow_legacy or "**" in part:
+                return False
+        if any(character in part for character in "?[]"):
+            return False
+        concrete_parts.append(part.replace("*", "scope"))
+    try:
+        portable_relative("/".join(concrete_parts), canonical=True)
+    except ValueError:
+        return False
+    return True
+
+
 def sha256_bytes(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
@@ -244,12 +275,10 @@ class ContextMemoryService:
     @staticmethod
     def application_owned(relative: str) -> bool:
         return (
-            relative == "project"
-            or relative.startswith("project/")
-            or relative == "skills/project-memory"
-            or relative.startswith("skills/project-memory/")
-            or relative == "skills/project-local"
-            or relative.startswith("skills/project-local/")
+            relative in {"project", "skills/project-memory", "skills/project-local"}
+            or relative.startswith(
+                ("project/", "skills/project-memory/", "skills/project-local/")
+            )
         )
 
     def writable(self, relative: str) -> bool:
@@ -687,9 +716,10 @@ class ContextMemoryService:
                 errors.append({"code": "TASK_SCOPE_INVALID", "id": identifier})
             else:
                 for item in scope:
-                    try:
-                        self.evidence_path(item.removesuffix("/**"))
-                    except ValueError:
+                    if not valid_task_scope(
+                        item,
+                        allow_legacy=task.get("status") not in ACTIVE_TASK_STATES,
+                    ):
                         errors.append({"code": "TASK_SCOPE_UNSAFE", "id": identifier, "scope": item})
             base_commit = task.get("base_commit")
             if not isinstance(base_commit, str) or not FULL_COMMIT.fullmatch(base_commit):
@@ -2030,9 +2060,7 @@ class ContextMemoryService:
         ):
             return {"ok": False, "reason_codes": ["TASK_PROPOSAL_INVALID"]}
         for item in scope:
-            try:
-                self.evidence_path(item.removesuffix("/**"))
-            except ValueError:
+            if not valid_task_scope(item):
                 return {"ok": False, "reason_codes": ["TASK_SCOPE_UNSAFE"], "scope": item}
         ledger = deepcopy(self.document(TASKS_REL, {}))
         tasks = ledger.get("tasks") if isinstance(ledger.get("tasks"), list) else []
@@ -2360,7 +2388,7 @@ class ContextMemoryService:
                 plan["content_sha256"] = receipt_hash(plan)
                 atomic_bytes(plan_path, json_bytes(plan))
                 return {"ok": True, "receipt": receipt, "health": health}
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - rollback is the transaction boundary
                 receipt_removed = True
                 if receipt_written and receipt_path is not None:
                     try:

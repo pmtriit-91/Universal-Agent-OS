@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1a1-superseded-compatibility",
-  "created_at": "2026-07-29T08:37:35Z",
+  "release_id": "aos15-w6-p1a1r-scope-path-separation-working",
+  "created_at": "2026-07-29T08:53:05Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "fa10f89cc581eed016394016e07f6ecb1e5c25ce"
+    "created_from_repository_head": "400e3c1944e10cd5a9cc675d1e1efd4773ce0e4a"
   },
   "excluded_scopes": [
     "project/**",
@@ -140,7 +140,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "a0d5fd202e89f44238256e18313aa2b7ea8ee99d094942258da97e88510bd1c1"
+      "sha256": "b0ad75eca50ffe47b1314b58c1481926b690b9719e51410d5354dfb141372cdc"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -215,7 +215,7 @@
     {
       "path": "_tools/agent_os_paths.py",
       "type": "file",
-      "sha256": "9f1af01531d8861e2ef68c92ed32fb6e716a7a6f9e27fb1c62338431de6a1494"
+      "sha256": "5335716fd2ff1ca91a5ca6f5fc47edec733281bf6340499f022b17bf085eed3c"
     },
     {
       "path": "_tools/agent_os_publication.py",
@@ -271,6 +271,11 @@
       "path": "_tools/test-committed-whitespace.py",
       "type": "file",
       "sha256": "b16c6da3831a4cf5c231833883fd949e3d4419aadc120e60988094c547c285e0"
+    },
+    {
+      "path": "_tools/test-context-memory-task-scopes.py",
+      "type": "file",
+      "sha256": "500e57044301eb999ea64542b11f1ac95ca69926f3c33fc9e636a118b6bc22fe"
     },
     {
       "path": "_tools/test-context-memory.py",
@@ -395,7 +400,7 @@
     {
       "path": "_tools/test-portable-paths.py",
       "type": "file",
-      "sha256": "4f845a7e242dac7fceb7c493b7f0359c528df5b0fbf02b4cd28d9593f2719619"
+      "sha256": "9ed4fe357e865de9c4d3a42b8a19fd4d4d806fbfb99a78803fb5273e88f51366"
     },
     {
       "path": "_tools/test-project-genesis-adversarial.py",

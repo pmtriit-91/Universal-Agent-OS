@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2 HANDED_OFF; P1a SPLIT; P1a1 SUPERSEDED; P1a1r PENDING CLAIM**
+Trạng thái: **P0a–P0c2 HANDED_OFF; P1a SPLIT; P1a1 SUPERSEDED; P1a1r ACCEPTED/AWAITING HANDOFF**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1a1-portable-path-primitive` (supersession closeout)
+Task hiện tại: `aos15-w6-p1a1r-scope-path-separation`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -78,8 +78,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP0 Control plane | P0c2 | Registry và sáu shard W6 ở trạng thái non-executable | Handed off at `8fdce61` |
 | SP1 Safety | P1a | Parent index cho Windows portable-path contract; không claim nguyên khối | Split by Capacity Gate |
 | SP1 Safety | P1a1 | Shared primitive cho reserved/invalid/trailing và collision key | Superseded after continuation regression |
-| SP1 Safety | P1a1r | Tách file-path semantics khỏi task-scope-pattern semantics, rồi phục hồi primitive | Pending claim after P1a1 closeout |
-| SP1 Safety | P1a2 | Consumer admission cho export/archive/restore và activate `windows-path` | Blocked by P1a1r |
+| SP1 Safety | P1a1r | Tách file-path semantics khỏi task-scope-pattern semantics, rồi phục hồi primitive | Accepted; awaiting handoff |
+| SP1 Safety | P1a2 | Consumer admission cho export/archive/restore và activate `windows-path` | Blocked by P1a1r handoff |
 | SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a2 |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
@@ -163,11 +163,13 @@ source hash và next bounded diagnostic trước khi tiếp tục.
   `handoff-3219b23ea6fb9fc8125677e7`.
 - P0c2 content: `869a1d7`; handoff commit `8fdce61`, receipt
   `handoff-fde52094e412f5b3e4d11206`.
-- Active task: `aos15-w6-p1a1-portable-path-primitive`; content đã được bảo toàn tại
-  `fa10f89`, nhưng continuation phát hiện task-scope regression nên claim đang được
-  đóng theo lifecycle supersession.
-- Exact next action: handoff finding của P1a1, claim riêng P1a1r rồi mới cho phép
-  inventory/claim P1a2; chưa claim P1b–P3 hoặc implementation bundle nào.
+- P1a1 strict content được bảo toàn tại `fa10f89`; compatibility checkpoint
+  `ca1d507`, handoff commit `3cea11f`, receipt
+  `handoff-9e057eb97a64bceae71df0e0`.
+- Active task: `aos15-w6-p1a1r-scope-path-separation`; acceptance đã PASS, đang chờ
+  content commit, Context Memory continuation và durable handoff.
+- Exact next action sau handoff P1a1r: inventory/claim riêng P1a2; chưa claim P1b–P3
+  hoặc implementation bundle nào.
 
 ## P0c Capacity split
 
@@ -423,16 +425,58 @@ automatic retry.
 Acceptance P1a1r:
 
 - concrete path giữ đầy đủ Win32 invalid/reserved/boundary và NFC + case-fold key;
-- task scope chỉ chấp nhận canonical repository-relative path hoặc bounded glob
-  expression; traversal, absolute/home/drive/UNC và control character vẫn fail closed;
-- historical handed-off opaque scope được đọc tương thích nhưng proposal active mới
-  không thể tạo opaque scope;
+- task scope mới chỉ chấp nhận canonical repository-relative path hoặc terminal
+  recursive `/**`; traversal, absolute/home/drive/UNC, control character, filename
+  glob và ambiguous glob đều fail closed;
+- historical handed-off opaque scope và filename glob được đọc tương thích nhưng
+  proposal active mới không thể tạo các dạng legacy này;
 - Context Memory doctor/continuation không còn bị historical glob chặn;
 - W6 registry vẫn sáu deferred case, không behavior gate nào được tính PASS;
 - Final Review, content commit, Context Memory continuation và durable handoff độc lập
   hoàn tất trước P1a2.
 
 Verdict P1a1: **SUPERSEDED_AFTER_REGRESSION**. P1a2 bị chặn bởi P1a1r.
+
+## P1a1r Final Review checkpoint
+
+P1a1r giữ đúng tám non-generated path, bốn source/test path và conservative
+source/test churn `290`, dưới envelope `300`. Thay vì thêm case vào
+`test-context-memory.py` dài 1.640 dòng, task tạo shard focused riêng 127 dòng.
+
+Implementation tách concrete-path admission khỏi task-scope expression:
+
+- `portable_relative` tiếp tục reject Win32 invalid/control character,
+  reserved-device alias và unsafe boundary; `portable_collision_key` dùng NFC +
+  case-fold;
+- `valid_task_scope` chấp nhận exact repository-relative scope và terminal `/**`
+  cho claim mới;
+- filename glob và opaque NotebookLM label chỉ có compatibility path cho task lịch
+  sử đã đóng; active ledger hoặc proposal mới dùng chúng đều fail closed;
+- Context Memory không còn gọi `safe_join()` trên scope expression.
+
+Final Review phát hiện fixture âm tính ban đầu dùng `"Unknown opaque scope"`, vốn là
+một relative filename hợp lệ. Fixture được sửa thành label có `:`; production code
+không đổi. Review tiếp theo khóa filename glob về historical-only để tránh active
+scope conflict không thể chứng minh bằng prefix comparison. Kết quả exact source sau
+remediation:
+
+- portable-path `12/12`;
+- task-scope shard `8/8`, gồm current-ledger compatibility và continuation proof;
+- Ruff sạch, Pyright `0 errors`, `py_compile` sạch trên bốn focused source/test path;
+- Context Memory doctor `FRESH`, không error/conflict/stale;
+- W6 registry vẫn đúng sáu deferred case, `0 executable`, `0 pass`;
+- documentation-governance và phase-review contract đều `6/6`;
+- working manifest `aos15-w6-p1a1r-scope-path-separation-working` có `260/260`
+  entry; lifecycle và Adapter đều `BOUND`; đây không phải verified release;
+- một bundle state-check `60s` đã timeout và supervisor kill sạch process group,
+  zero retry; Context doctor sau đó được tách chạy trong declared `120s` budget và
+  hoàn tất `39.169s`;
+- chưa chạy aggregate `test-context-memory.py` hoặc W5/W6 integration; các run đó
+  thuộc integration checkpoint sau, không được dùng để làm phình P1a1r.
+- `git diff --check` sạch.
+
+Verdict: **PASS_AFTER_REMEDIATION**. P1a2 vẫn bị chặn cho đến khi content commit,
+continuation và handoff của P1a1r hoàn tất.
 
 ## Stop conditions
 

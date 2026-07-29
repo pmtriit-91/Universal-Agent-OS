@@ -1753,6 +1753,39 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1a1r-scope-path-separation",
+      "title": "Separate repository task-scope expressions from concrete portable file paths and restore the bounded P1a1 primitive",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory-task-scopes.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "400e3c1944e10cd5a9cc675d1e1efd4773ce0e4a",
+      "status": "active",
+      "claimed_at": "2026-07-29T08:42:41Z",
+      "updated_at": "2026-07-29T08:42:41Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-9e057eb97a64bceae71df0e0.json",
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/_tools/agent_os_context_memory.py"
+      ]
     }
   ]
 }
