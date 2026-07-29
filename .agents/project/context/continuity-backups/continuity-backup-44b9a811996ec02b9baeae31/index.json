@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "backup_id": "continuity-backup-44b9a811996ec02b9baeae31",
+  "project_id": "universal-agent-os",
+  "operation": "refresh",
+  "created_at": "2026-07-29T06:37:09Z",
+  "git_head": "1504b77adf82627a4799afa000a030cdfeece1fb",
+  "binding_sha256": "151dc28eb29fc46ef241f583906efd109be804530305f0f21107e00933091db5",
+  "files": [
+    {
+      "path": "project/context/continuity.json",
+      "present": true,
+      "sha256": "0d74af8ddd0f3fb453bf3f18e73f4d14e012dbdfada2cbc0a8583818db7cac5f",
+      "bytes": 7513,
+      "storage_path": "project/context/continuity-backups/continuity-backup-44b9a811996ec02b9baeae31/catalog.bin"
+    },
+    {
+      "path": "project/context/continuity-projection.json",
+      "present": true,
+      "sha256": "569d3410ce77eaa952b4f9608a1d54b36ede5f1026c4044555110f4f963997c3",
+      "bytes": 1272,
+      "storage_path": "project/context/continuity-backups/continuity-backup-44b9a811996ec02b9baeae31/projection.bin"
+    }
+  ],
+  "raw_conversation_stored": false,
+  "content_sha256": "6db580e0b58f3b8c9f1e5324b2f2fa35cf779693e5de6a1bc43b6303d8277d67"
+}

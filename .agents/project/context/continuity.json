@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project_id": "universal-agent-os",
   "catalog_id": "continuity-universal-agent-os",
-  "catalog_revision": 3,
+  "catalog_revision": 4,
   "record_type_registry": {
     "registry_id": "universal-continuity-record-types",
     "registry_version": 1,
@@ -27,7 +27,7 @@
       "source": {
         "path": ".agents/project/project-binding.json",
         "sha256": "151dc28eb29fc46ef241f583906efd109be804530305f0f21107e00933091db5",
-        "git_commit": "3233adef415733ef0e0f0e115b1b1fdc7a876fa5",
+        "git_commit": "1504b77adf82627a4799afa000a030cdfeece1fb",
         "schema_id": "project-binding",
         "schema_version": 1
       },
@@ -36,13 +36,13 @@
       "retention_class": "critical-active",
       "privacy_class": "project-internal",
       "created_at": "2026-07-27T16:02:14Z",
-      "updated_at": "2026-07-28T02:01:18Z"
+      "updated_at": "2026-07-29T06:36:36Z"
     },
     {
       "reference_id": "agent-os-release",
       "record_type": "agent-os-release",
       "profile_role": "agent-os-release",
-      "record_id": "aos15-w4-continuity-transactions-working",
+      "record_id": "aos15-w5-retention-portability-r5b-working",
       "record_revision": "9.1.0",
       "requirement": "required",
       "lifecycle": "active",
@@ -50,8 +50,8 @@
       "authority_provider": "core-manifest-validator",
       "source": {
         "path": ".agents/_manifest/base-release-manifest.json",
-        "sha256": "c97f4bd5faf455ea624c98e6fcefbce254ad4d990025ee2e386ba95893417588",
-        "git_commit": "3233adef415733ef0e0f0e115b1b1fdc7a876fa5",
+        "sha256": "3d2f7cba63cdc7ecd0c1043e58d6e3dc5e05baccdf1de399f3f31b047a1d3c86",
+        "git_commit": "1504b77adf82627a4799afa000a030cdfeece1fb",
         "schema_id": "base-release-manifest",
         "schema_version": 1
       },
@@ -65,7 +65,7 @@
       "retention_class": "critical-active",
       "privacy_class": "project-internal",
       "created_at": "2026-07-27T16:02:14Z",
-      "updated_at": "2026-07-28T02:01:18Z"
+      "updated_at": "2026-07-29T06:36:36Z"
     },
     {
       "reference_id": "project-genesis",
@@ -101,15 +101,15 @@
       "record_type": "context-manifest",
       "profile_role": "context-manifest",
       "record_id": "universal-agent-os",
-      "record_revision": "1aa03414fa142922c43896ca18eb35328ed798d4",
+      "record_revision": "5cdad5c81e39f1589ea1eda0e8372f6ea5b8c3d1",
       "requirement": "required",
       "lifecycle": "active",
       "load_policy": "boot",
       "authority_provider": "context-memory-doctor",
       "source": {
         "path": ".agents/project/context/context-manifest.json",
-        "sha256": "bccbbac7936a4d136fd86665b5695f47990cbf48ad35611b594c6b4b0af84743",
-        "git_commit": "3233adef415733ef0e0f0e115b1b1fdc7a876fa5",
+        "sha256": "e7aa891973018b70a9a4b4c96f4e72005fce056324a20343275d1e22d83cb8c5",
+        "git_commit": "1504b77adf82627a4799afa000a030cdfeece1fb",
         "schema_id": "context-manifest",
         "schema_version": 1
       },
@@ -123,22 +123,22 @@
       "retention_class": "critical-active",
       "privacy_class": "project-internal",
       "created_at": "2026-07-27T16:02:14Z",
-      "updated_at": "2026-07-28T02:01:18Z"
+      "updated_at": "2026-07-29T06:36:36Z"
     },
     {
       "reference_id": "roadmap",
       "record_type": "roadmap",
       "profile_role": "roadmap",
       "record_id": "master-roadmap",
-      "record_revision": "44ceb27366a37a65447837abd223d690939c44abcfb73b7eac1be8f940035407",
+      "record_revision": "4f1f8077d7f6089e473acda6a088447a5369d74895ce6a9914f2b4af5a23fbd0",
       "requirement": "required",
       "lifecycle": "active",
       "load_policy": "just-in-time",
       "authority_provider": "governance-document-validator",
       "source": {
         "path": "docs/roadmap.md",
-        "sha256": "44ceb27366a37a65447837abd223d690939c44abcfb73b7eac1be8f940035407",
-        "git_commit": "3233adef415733ef0e0f0e115b1b1fdc7a876fa5",
+        "sha256": "4f1f8077d7f6089e473acda6a088447a5369d74895ce6a9914f2b4af5a23fbd0",
+        "git_commit": "1504b77adf82627a4799afa000a030cdfeece1fb",
         "schema_id": null,
         "schema_version": null
       },
@@ -152,22 +152,22 @@
       "retention_class": "critical-active",
       "privacy_class": "project-internal",
       "created_at": "2026-07-27T16:02:14Z",
-      "updated_at": "2026-07-28T02:01:18Z"
+      "updated_at": "2026-07-29T06:36:36Z"
     },
     {
       "reference_id": "current-status",
       "record_type": "current-status",
       "profile_role": "current-status",
       "record_id": "current-status",
-      "record_revision": "8c7990dc8dd4f06ca83237eec23cb1231e74a2d8bf5450e90802f90e9a45db7f",
+      "record_revision": "30750a878e3fcfe6e654bae5b07ee85e54d4dc9c580d371573cd03e4bd9d2c14",
       "requirement": "required",
       "lifecycle": "active",
       "load_policy": "boot",
       "authority_provider": "governance-document-validator",
       "source": {
         "path": "docs/context/current-status.md",
-        "sha256": "8c7990dc8dd4f06ca83237eec23cb1231e74a2d8bf5450e90802f90e9a45db7f",
-        "git_commit": "3233adef415733ef0e0f0e115b1b1fdc7a876fa5",
+        "sha256": "30750a878e3fcfe6e654bae5b07ee85e54d4dc9c580d371573cd03e4bd9d2c14",
+        "git_commit": "1504b77adf82627a4799afa000a030cdfeece1fb",
         "schema_id": null,
         "schema_version": null
       },
@@ -181,7 +181,7 @@
       "retention_class": "critical-active",
       "privacy_class": "project-internal",
       "created_at": "2026-07-27T16:02:14Z",
-      "updated_at": "2026-07-28T02:01:18Z"
+      "updated_at": "2026-07-29T06:36:36Z"
     },
     {
       "reference_id": "active-task-ledger",
@@ -195,8 +195,8 @@
       "authority_provider": "task-ledger-validator",
       "source": {
         "path": ".agents/project/context/active-tasks.json",
-        "sha256": "9a2fa6e8f92e34f6970cadfc591035b5609d1149f2c3fa99e3240ad3d884e6d4",
-        "git_commit": "3233adef415733ef0e0f0e115b1b1fdc7a876fa5",
+        "sha256": "3bd061035d8f8da6c33d1ade50225beb2aed02e2d975fdbe3cd578c86d205e85",
+        "git_commit": "1504b77adf82627a4799afa000a030cdfeece1fb",
         "schema_id": "active-task-ledger",
         "schema_version": 1
       },
@@ -210,9 +210,9 @@
       "retention_class": "critical-active",
       "privacy_class": "project-internal",
       "created_at": "2026-07-27T16:02:14Z",
-      "updated_at": "2026-07-28T02:01:18Z"
+      "updated_at": "2026-07-29T06:36:36Z"
     }
   ],
   "created_at": "2026-07-27T16:02:14Z",
-  "updated_at": "2026-07-28T02:01:18Z"
+  "updated_at": "2026-07-29T06:36:36Z"
 }

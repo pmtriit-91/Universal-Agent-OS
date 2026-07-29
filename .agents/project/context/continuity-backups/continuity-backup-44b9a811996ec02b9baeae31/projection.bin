@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "catalog_id": "continuity-universal-agent-os",
+  "catalog_revision": 3,
+  "catalog_sha256": "0d74af8ddd0f3fb453bf3f18e73f4d14e012dbdfada2cbc0a8583818db7cac5f",
+  "registry_sha256": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
+  "profile_sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
+  "boot_references": [
+    {
+      "reference_id": "project-binding",
+      "record_type": "project-binding",
+      "profile_role": "project-binding",
+      "readiness": "available"
+    },
+    {
+      "reference_id": "agent-os-release",
+      "record_type": "agent-os-release",
+      "profile_role": "agent-os-release",
+      "readiness": "available"
+    },
+    {
+      "reference_id": "context-manifest",
+      "record_type": "context-manifest",
+      "profile_role": "context-manifest",
+      "readiness": "available"
+    },
+    {
+      "reference_id": "current-status",
+      "record_type": "current-status",
+      "profile_role": "current-status",
+      "readiness": "available"
+    },
+    {
+      "reference_id": "active-task-ledger",
+      "record_type": "active-task-ledger",
+      "profile_role": "active-task-ledger",
+      "readiness": "available"
+    }
+  ]
+}

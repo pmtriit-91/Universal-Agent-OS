@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project_id": "universal-agent-os",
   "catalog_id": "continuity-universal-agent-os",
-  "catalog_revision": 3,
-  "catalog_sha256": "0d74af8ddd0f3fb453bf3f18e73f4d14e012dbdfada2cbc0a8583818db7cac5f",
+  "catalog_revision": 4,
+  "catalog_sha256": "da383cfc532c78004ecda38ce718775f768108763f149c72b15e53b08ae19bdd",
   "registry_sha256": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
   "profile_sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
   "boot_references": [
