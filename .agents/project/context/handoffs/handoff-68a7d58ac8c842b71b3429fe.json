@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "id": "handoff-68a7d58ac8c842b71b3429fe",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p0b-capacity-enforcement",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540",
+  "created_at": "2026-07-29T07:32:21Z",
+  "verified_outcomes": [
+    "Content commit f72641d enforces repository-declared task Capacity Gates in Agent OS boot, bootstrap, runtime kernel, planner, reviewer and maintenance projections without owning project thresholds.",
+    "The focused capacity fixture passed 10 of 10 including normative-authority, stop-and-split, generated-scope, parent-subplan and threshold-boundary cases.",
+    "Phase-review and documentation-governance contracts each passed 6 of 6; skill validation passed 12 of 12; Ruff and Pyright were clean.",
+    "Working manifest aos15-w6-capacity-enforcement-p0b-working binds 251 of 251 release-owned entries and lifecycle/Adapter returned BOUND.",
+    "P0b stayed within one concern, 12 non-generated writable paths, 304 added and 30 removed non-generated lines, and a 10-case focused driver."
+  ],
+  "unresolved_risks": [
+    "One optional aggregate run ended before its outer timeout but tool-channel detachment lost the JSON and exit result; it is not claimed as PASS and was not automatically retried.",
+    "P0c bounded W6 harness/registry is not yet claimed; all six behavior gates remain blocked.",
+    "Actual Project Genesis remains state-aware missing by owner design.",
+    "No new hosted CI, cross-platform execution or verified release is claimed."
+  ],
+  "next_action": "Claim only aos15-w6-p0c-bounded-harness from the P0b handoff checkpoint. Inventory existing deferred-case registry and shard ownership before edits; keep one harness concern, no production behavior, no more than 12 non-generated paths, 500 changed lines or 20 cases per driver, and require timeout, heartbeat, process-tree kill and zero retry before checkpoint/handoff.",
+  "evidence": [
+    {
+      "path": ".agents/AGENTS.md",
+      "sha256": "32b533dc2ce217259120691680e6eefa6199b000e80fdd302b83dbbca9da54cc",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/core/bootstrap.md",
+      "sha256": "a36d48172cf2df3d2420c980d97a7cbb6b187d46d3408318ef72301b68ff90e9",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/core/runtime-kernel.md",
+      "sha256": "dab633c2f197557697c265eab7cec41ae1bd46f293ce18578963ed7bfe7eb5e9",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/workflows/planner.md",
+      "sha256": "ee70bd5704a30d0f091a3ed3e44020b5871d071d9e91ec710a93efb5a561bad6",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/workflows/reviewer.md",
+      "sha256": "07ccfa84802472ca8ebe53ca939203b642b01c5049c390d17080e4e66f91c5bb",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/skills/agent-os-maintenance/SKILL.md",
+      "sha256": "86ef22c363c3ae7c1451a5889fd348866ff4ef4e8d2b1a6c82adc0b607cae510",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "7c8eedc1bb00a93b40e6b703c044ed0a2f636375b57736a9a3eef84c960ae1af",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "13ef639968a679755f7078850aa348ff30b50bc62424d0f00de77bd63a18e9fe",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fe17a871a0d9e0554b5a7d7a5857f60363564ac9d83fe22bebe5eab413fa36de",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "867470e55fd4ad4b94f52dc35410bf94d7927d9496d627874fe273411bf42d95",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "b49c16afd2956951982b725af1935f25279f295f775ac6051a16c352a7ced5ad",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "ad8649e94b71575fc3f50946b8c9017c35aa489e4138eb9c78018aab2887a8b6",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "e94a1a4796349b5bd9fddb5894eab0e24f86e5dbae5efdbbc43562cab13b7fe3",
+      "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+    }
+  ],
+  "content_sha256": "6dfe5d361b500cc5ec588b61ef709e047c7c44f82b1b8f08ad90c9fcf6ab3a74"
+}

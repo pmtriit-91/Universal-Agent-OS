@@ -10,56 +10,66 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; W5 final Continuity seal nằm tại e9c386b với transaction continuity-tx-9f8da7710427d9eb42e65569. AOS15-W6 đã mở planning/control plane bằng task aos15-w6-p0a-bounded-opening-plan; chưa claim production/test implementation. Capacity Gate bắt buộc STOP_AND_SPLIT khi task vượt behavior, 500 LOC, 12 source path, 20 case/driver hoặc verification budget. W6 dùng bốn sub-plan; exact next action là P0b enforcement projection rồi P0c bounded harness trước sáu behavior gate. Current manifest là working-baseline, không phải verified release; actual Genesis vẫn state-aware missing.",
+      "summary": "AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1–W5 đã checkpoint/handoff; W5 Continuity seal ở e9c386b. W6 P0a bounded opening đã handoff tại e27fb87. P0b Capacity Gate enforcement đã checkpoint content f72641d với boot/planner/reviewer/maintenance projection, focused contract 10/10, phase-review 6/6, documentation 6/6, skill validation 12/12 và lifecycle BOUND 251/251. Một aggregate run bị mất JSON/exit result do tool-channel detach nên không được tính PASS và không auto-retry. Sáu W6 behavior gate vẫn chưa claim; exact next action là P0c bounded harness/registry. Current manifest là working-baseline; actual Genesis vẫn state-aware missing.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
-          "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
         },
         {
           "path": "docs/evolution/aos-15/decisions/w6-bounded-execution-strategy.md",
           "sha256": "dfb90a51bd50d56fbd4e03953b936491445ba85c9e6f48b956e0d8d80fca2ec6",
-          "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
         },
         {
           "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-          "sha256": "251aac8325df78e6130f065c1f4c728ab35796ed7091122d5eed69d8f08a12ea",
-          "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+          "sha256": "867470e55fd4ad4b94f52dc35410bf94d7927d9496d627874fe273411bf42d95",
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+        },
+        {
+          "path": ".agents/AGENTS.md",
+          "sha256": "32b533dc2ce217259120691680e6eefa6199b000e80fdd302b83dbbca9da54cc",
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+        },
+        {
+          "path": ".agents/_tools/test-task-capacity-contract.py",
+          "sha256": "7c8eedc1bb00a93b40e6b703c044ed0a2f636375b57736a9a3eef84c960ae1af",
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "sha256": "fe17a871a0d9e0554b5a7d7a5857f60363564ac9d83fe22bebe5eab413fa36de",
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
         },
         {
           "path": "docs/evolution/aos-15/phase-charter.md",
-          "sha256": "1761ce425fb788ebadf01f7d5c6a3426a2c93907faa018e9ccd36db463078877",
-          "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+          "sha256": "b49c16afd2956951982b725af1935f25279f295f775ac6051a16c352a7ced5ad",
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "d2f91b604f1c0bd75157f8d59c596390f712302d2e29aa429ccc38aea69efc6b",
-          "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+          "sha256": "ad8649e94b71575fc3f50946b8c9017c35aa489e4138eb9c78018aab2887a8b6",
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
         },
         {
           "path": "docs/context/current-status.md",
-          "sha256": "f37585597e6e48f0d261db33eb4dd02285d728cb9ff40d3a2aae42d6554b15a8",
-          "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
-        },
-        {
-          "path": ".agents/project/context/continuity-transactions/continuity-tx-9f8da7710427d9eb42e65569.json",
-          "sha256": "9974a6cb1b0d37c2b147a0cfe768494ddd703c809c899ad066320470710cb6b7",
-          "git_commit": "6bada65a0a6e53322211c69f72a723da8af49996"
+          "sha256": "e94a1a4796349b5bd9fddb5894eab0e24f86e5dbae5efdbbc43562cab13b7fe3",
+          "git_commit": "f72641d1f5cdcc6607de2745c992955a51bb1540"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-07-29T07:16:05Z",
+      "updated_at": "2026-07-29T07:31:19Z",
       "supersedes": [],
       "tags": [
         "aos-15",
         "context-continuity",
-        "w5-sealed",
-        "w6-planning-active",
-        "capacity-gate",
-        "stop-and-split",
+        "w6-control-plane",
+        "p0b-checkpoint",
+        "capacity-gate-enforced",
+        "p0c-next",
         "working-baseline"
       ]
     },
