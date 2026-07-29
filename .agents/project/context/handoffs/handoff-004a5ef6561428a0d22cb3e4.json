@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-004a5ef6561428a0d22cb3e4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1b1-dependency-order-primitive",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "f17f4843984815754bed45717f639ade6cab5d73",
+  "created_at": "2026-07-29T13:41:28Z",
+  "verified_outcomes": [
+    "Pure stable dependency-order primitive implemented without filesystem IO.",
+    "Focused dependency-order proof passed 10 of 10 cases under the bounded watchdog.",
+    "Working manifest verified 265 of 265 entries; governance, lifecycle, Adapter, lint, format and type checks passed.",
+    "Restore plan, apply behavior, schemas and W6 dependency-order registry remain unchanged and deferred."
+  ],
+  "unresolved_risks": [
+    "P1b2 must validate the staged catalog and hash-bind a separate order projection without changing canonical target inventory order.",
+    "The dependency-order W6 behavior gate remains deferred until P1b4 integration activation."
+  ],
+  "next_action": "Open only bounded task P1b2 for the staged-catalog restore-plan order contract after this handoff and Context Memory refresh are durable.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_dependency_order.py",
+      "sha256": "100a50fec3779e0e79e8874cd524ef21a2f87a8c3e1413b315d16780a0c70235",
+      "git_commit": "f17f4843984815754bed45717f639ade6cab5d73"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-dependency-order-primitive.py",
+      "sha256": "6f88d7d68d4514d7c2db366bb7cd7e7584f9aa2f19cdd88eb43c02f4f7b2e3df",
+      "git_commit": "f17f4843984815754bed45717f639ade6cab5d73"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "e8c7b7b604c3c7ef2379cb07a43eb7cdfee1b8c5b1d8b168201da9f595fb0495",
+      "git_commit": "f17f4843984815754bed45717f639ade6cab5d73"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "bc8bc8a774261e8edfbabd2ecccb250aeb304c9258df9247f41fa5399200295d",
+      "git_commit": "f17f4843984815754bed45717f639ade6cab5d73"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "342175d121c3a09eda97eb8b9fb13b866d525591794ef908401575692c4cb56e",
+      "git_commit": "f17f4843984815754bed45717f639ade6cab5d73"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "8fa0d5f1529b9ff8f4c91d425c7c4b404dda690d770d0687d93e3dce2acc2fbe",
+      "git_commit": "f17f4843984815754bed45717f639ade6cab5d73"
+    }
+  ],
+  "content_sha256": "a6dd51e96bf5b3d46bab8dbab4566ce6de33f8ffddc632b1d3205748e992052e"
+}
