@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-42f0d7b2bca30dd931111408",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1a1r-scope-path-separation",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3",
+  "created_at": "2026-07-29T08:55:00Z",
+  "verified_outcomes": [
+    "Concrete portable paths reject Windows-invalid components and produce host-independent NFC plus case-fold collision keys; focused contract passed 12 of 12.",
+    "New task claims accept exact repository-relative scopes and terminal recursive scopes while unsafe paths, filename globs, ambiguous globs, and opaque labels fail closed.",
+    "Historical filename globs and the bounded NotebookLM opaque label remain readable without blocking ledger validation or task continuation; focused scope shard passed 8 of 8.",
+    "P1a1r stayed within eight non-generated paths and 290 conservative source-test lines; working manifest has 260 of 260 entries and lifecycle plus Adapter are BOUND.",
+    "The W6 registry remains six deferred cases with zero executable and zero passed cases."
+  ],
+  "unresolved_risks": [
+    "Export, retention archive, and restore consumers do not yet apply the collision key before writes; this belongs only to bounded P1a2.",
+    "The windows-path W6 shard remains deliberately deferred until P1a2 acceptance.",
+    "Historical handoff reachability warnings predate this task and are not promoted to a P1a1r completion claim."
+  ],
+  "next_action": "Inventory P1a2 against the Capacity Gate, split again if consumer admission plus one-shard activation exceeds any threshold, and do not open P1b before the resulting P1a2 task has its own review, commit, and handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_paths.py",
+      "sha256": "5335716fd2ff1ca91a5ca6f5fc47edec733281bf6340499f022b17bf085eed3c",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": ".agents/_tools/test-portable-paths.py",
+      "sha256": "9ed4fe357e865de9c4d3a42b8a19fd4d4d806fbfb99a78803fb5273e88f51366",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "b0ad75eca50ffe47b1314b58c1481926b690b9719e51410d5354dfb141372cdc",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-task-scopes.py",
+      "sha256": "500e57044301eb999ea64542b11f1ac95ca69926f3c33fc9e636a118b6bc22fe",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "862aa1b8f8454d907d8942be1603e0dc480b0dbc0b46fc8d37ca612efb473e76",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "76cd1db05021f989a0b31ff53175257757c51e13f87db232ec445e1aadce5950",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "b7a3856e0153518fc7bafce3f1e07b0d345bf311e3d90f7cb4614bf2570b75e3",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "8b9d02d16eac9795c358b43694fd555a46ed4cd32ac88e44501942bc9994c454",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6fb8090c5048959383d82d2b2b1323761743f2cb4a35c6f35562be7354f8b5dc",
+      "git_commit": "17696230168d7aabf82bfcd94029549c1e8f36e3"
+    }
+  ],
+  "content_sha256": "cb59753eff015709196a721cd7d746125957907f0f8a9c29f83baf6aa7e4391d"
+}
