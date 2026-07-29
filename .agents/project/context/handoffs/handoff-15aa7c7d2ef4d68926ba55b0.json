@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "handoff-15aa7c7d2ef4d68926ba55b0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1a2a-export-collision-admission",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2",
+  "created_at": "2026-07-29T09:43:57Z",
+  "verified_outcomes": [
+    "Export inventory and export-manifest admission now reject case-only and NFC/NFD portable collision-key duplicates while preserving distinct portable paths.",
+    "The focused P1a2a shard passed 7 of 7 cases and the existing W5 export regression shard passed 32 of 32 cases in one supervised attempt without timeout or retry.",
+    "The implementation stayed at 232 of 250 permitted source/test churn and 7 of 8 cases; the W6 registry remains exactly six deferred cases with zero executable and zero passed cases.",
+    "Pyright and py_compile passed, Ruff behavior checks passed with the declared historical mixin formatting debt excluded, documentation governance and phase review passed 6 of 6, the working manifest matches 261 of 261 entries, and lifecycle plus Adapter remain BOUND."
+  ],
+  "unresolved_risks": [
+    "Archive and restore collision admission are not implemented, so the W6 Windows-path gate remains deferred.",
+    "P1a2b must stay inside retention-archive scope and must not mutate restore behavior or activate the W6 integration shard.",
+    "Historical EXE001 and whole-file Ruff formatting debt in the large portability mixins remains outside this behavior-scoped task."
+  ],
+  "next_action": "Commit this handoff, refresh Context Memory to FRESH, then claim only P1a2b archive collision admission under its independent 250-line and eight-case envelope.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "fad33e9afc21a4d8e56b00911186eec43448d287c76da34e456496b42e537351",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_export.py",
+      "sha256": "2b3e0e9576417103380d763d4706088595f3bc2e42cf435399ea81b6a312fea7",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
+      "sha256": "578f284c9d84e15dce601c32d5a340eb82cb92f5c1bc38489e5630c4e6202350",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c06da079328292f90c73be64e947792909a366dff29274a652461b7ff209cd5b",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "c1a74289a8ea0870e84992e552f7c4929b9af07007fb7a93227c475d990e1321",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "6345563f47bcdd88923c60889884ebf4ae024fa457f987df73b0d44ff8b59284",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "254f0d73fe2d9346e02c2b510edbaf5db99a231da579ad43996af7901ac8e8c2",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "39bfb86c4afb42a3965b4c0aa8a80658d47ce8af63aa27ea2713cb4769f18b2c",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "32639613dfe0865de57bc7d6ccc7228d18098f0d5fd230afecea0162020420ab",
+      "git_commit": "857c05c50b29dfcb876f90b4220ea1f32b919fe2"
+    }
+  ],
+  "content_sha256": "1cbf2e7c3ecdda1e7a4d0dc73011adbde841badc53c8042197e1b29b09e004e0"
+}
