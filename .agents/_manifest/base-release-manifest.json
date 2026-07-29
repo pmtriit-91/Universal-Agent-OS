@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1a2-capacity-split-working",
-  "created_at": "2026-07-29T09:29:07Z",
+  "release_id": "aos15-w6-p1a2a-export-collision-admission-working",
+  "created_at": "2026-07-29T09:41:01Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "07f108501f6c0daddebb7f1ccb8f17737c3d6e79"
+    "created_from_repository_head": "910309584fbe4806f09a0408aabb2624b9ce01f5"
   },
   "excluded_scopes": [
     "project/**",
@@ -155,7 +155,7 @@
     {
       "path": "_tools/agent_os_continuity_portability_export.py",
       "type": "file",
-      "sha256": "51cb773ffabdd4e4635ff6e4672967688f23d817a212cf5c2e6ea59d03867036"
+      "sha256": "2b3e0e9576417103380d763d4706088595f3bc2e42cf435399ea81b6a312fea7"
     },
     {
       "path": "_tools/agent_os_continuity_portability_foundation.py",
@@ -331,6 +331,11 @@
       "path": "_tools/test-continuity-portability-w6-stale-lock.py",
       "type": "file",
       "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-windows-path-export.py",
+      "type": "file",
+      "sha256": "578f284c9d84e15dce601c32d5a340eb82cb92f5c1bc38489e5630c4e6202350"
     },
     {
       "path": "_tools/test-continuity-portability-w6-windows-path.py",

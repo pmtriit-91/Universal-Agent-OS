@@ -38,7 +38,7 @@ from agent_os_continuity_portability_retention_archive import (
     RETENTION_CLASSES,
 )
 from agent_os_continuity_transactions import strict_document
-from agent_os_paths import portable_relative, safe_join
+from agent_os_paths import portable_collision_key, portable_relative, safe_join
 
 EXPORT_MANIFEST_NAME = "continuity-export-manifest.json"
 BUNDLE_ID = re.compile(r"^continuity-export-[0-9a-f]{24}$")
@@ -549,6 +549,24 @@ class ContinuityExportMixin:
                 policy["bounds"]["max_entries"],
             )
         )
+        collision_paths: dict[str, str] = {}
+        for path in sorted(inventory):
+            try:
+                collision_key = portable_collision_key(path, canonical=True)
+            except ValueError:
+                issues.append({"code": "PORTABILITY_SOURCE_PATH_UNSAFE", "path": path})
+                continue
+            previous = collision_paths.get(collision_key)
+            if previous is not None and previous != path:
+                issues.append(
+                    {
+                        "code": "PORTABILITY_SOURCE_PATH_COLLISION",
+                        "path": path,
+                        "collides_with": previous,
+                    }
+                )
+            else:
+                collision_paths[collision_key] = path
         entries: list[dict[str, Any]] = []
         total_bytes = 0
         bounds = policy["bounds"]
@@ -1195,6 +1213,7 @@ class ContinuityExportMixin:
         ):
             return ["PORTABILITY_MANIFEST_INVENTORY_INVALID"]
         paths: list[str] = []
+        collision_paths: dict[str, str] = {}
         storage_paths: set[str] = set()
         total_bytes = 0
         for entry in entries:
@@ -1207,6 +1226,11 @@ class ContinuityExportMixin:
                 return ["PORTABILITY_MANIFEST_ENTRY_PATH_INVALID"]
             if canonical != path or path in paths:
                 return ["PORTABILITY_MANIFEST_ENTRY_PATH_INVALID"]
+            collision_key = portable_collision_key(canonical, canonical=True)
+            previous = collision_paths.get(collision_key)
+            if previous is not None and previous != canonical:
+                return ["PORTABILITY_MANIFEST_ENTRY_PATH_COLLISION"]
+            collision_paths[collision_key] = canonical
             present = entry.get("present")
             digest = entry.get("sha256")
             size = entry.get("bytes")

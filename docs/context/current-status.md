@@ -85,7 +85,9 @@ primitive và PASS focused `12/12` + `8/8` trong 290 dòng source/test churn; co
 `FRESH` `07f1085` đã hoàn tất. P1a2 inventory đo ba consumer 1.493/1.020/1.604 dòng,
 trả `STOP_AND_SPLIT` trước code thành P1a2a export, P1a2b archive, P1a2c restore và
 P1a2d activation/integration. W6 shard vẫn deferred, chưa behavior gate nào được
-tính PASS.
+tính PASS. P1a2 planning đã content/handoff/refresh tại
+`5540c33`/`b0a2dd8`/`9103095`. P1a2a export admission giữ 232 dòng source/test churn,
+PASS focused `7/7` và existing export `32/32`; Final Review PASS, đang chờ handoff.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -291,9 +293,10 @@ static convergence đã complete và source freeze mới bind exact hash. R5b c�
 post-checkpoint Continuity seal đã handoff; W5 không còn task active.
 W6 planning/control plane P0a–P0b đã handoff. P0c bị tách thành P0c1 shared
 supervisor và P0c2 six-shard registry; cả hai đã handoff. P1a1r đã handoff; task
-planning-only `aos15-w6-p1a2-capacity-split` đang ghi bốn sub-task bounded trước khi
-claim P1a2a. Clean-clone/release proof, Windows path collision, dependency order và
-stale-lock recovery chưa được tính PASS implementation.
+planning-only `aos15-w6-p1a2-capacity-split` đã handoff; P1a2a export collision
+admission đang ở Final Review PASS trước content commit/handoff. Clean-clone/release
+proof, Windows path collision, dependency order và stale-lock recovery chưa được tính
+PASS implementation.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.

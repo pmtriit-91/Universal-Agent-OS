@@ -1826,6 +1826,37 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-p1a2a-export-collision-admission",
+      "title": "Reject portable collision-key duplicates at export inventory and manifest admission without activating W6",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_portability_export.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "910309584fbe4806f09a0408aabb2624b9ce01f5",
+      "status": "active",
+      "claimed_at": "2026-07-29T09:34:42Z",
+      "updated_at": "2026-07-29T09:34:42Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/_tools/agent_os_continuity_portability_export.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py"
+      ]
     }
   ]
 }

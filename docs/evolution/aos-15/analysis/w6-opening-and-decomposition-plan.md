@@ -84,7 +84,7 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety | P1a1 | Shared primitive cho reserved/invalid/trailing và collision key | Superseded after continuation regression |
 | SP1 Safety | P1a1r | Tách file-path semantics khỏi task-scope-pattern semantics, rồi phục hồi primitive | Handed off at `304ca50` |
 | SP1 Safety | P1a2 | Parent index cho hai bounded sub-plan admission/integration; không claim nguyên khối | Split by Capacity Gate; planning checkpoint active |
-| SP1 Safety / P1a2-A | P1a2a | Export producer và manifest collision admission | Blocked by P1a2 planning handoff |
+| SP1 Safety / P1a2-A | P1a2a | Export producer và manifest collision admission | Final Review PASS; awaiting handoff |
 | SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Blocked by P1a2a handoff |
 | SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Blocked by P1a2b handoff |
 | SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Blocked by P1a2c handoff |
@@ -628,6 +628,50 @@ production hoặc test byte nào bị sửa. Review xác nhận:
 Verdict: **PASS** cho capacity split planning-only. P1a2a vẫn bị chặn cho đến content
 commit, Context Memory continuation và durable handoff của task
 `aos15-w6-p1a2-capacity-split`.
+
+## P1a2a Final Review checkpoint
+
+P1a2 planning content đã checkpoint tại `5540c33`, handoff tại `b0a2dd8` bằng receipt
+`handoff-7566eb056ff99df796494fb3`, rồi refresh Context Memory `FRESH` tại `9103095`.
+P1a2a được claim trên đúng base này và giữ exact sáu non-generated writable path:
+một export consumer, một focused shard và bốn durable authority doc.
+
+Implementation chỉ đổi export ownership boundary:
+
+- producer tính `portable_collision_key` trên toàn inventory sau closure và trước
+  manifest construction; case-only hoặc NFC/NFD pair trả
+  `PORTABILITY_SOURCE_PATH_COLLISION` kèm hai path, nên không có write plan;
+- `validate_export_manifest()` giữ exact-string duplicate guard rồi reject path khác
+  chuỗi có cùng collision key bằng
+  `PORTABILITY_MANIFEST_ENTRY_PATH_COLLISION`; forged bundle không thể tự rehash để
+  vượt admission;
+- exact ordering, entry/storage ID, bounds, privacy, provenance và distinct path
+  behavior không đổi; archive/restore source và W6 registry/shard không bị sửa.
+
+Capacity/verification bind source hiện tại:
+
+- production diff 26 conservative line và focused shard 206 dòng, tổng source/test
+  churn `232/250`; focused executable case `7/8`;
+- focused P1a2a `7/7`, gồm producer/manifest case-only, NFC/NFD và distinct controls;
+- existing W5 export shard `32/32` trong `28.108s`, một attempt, không timeout và
+  zero retry; không chạy aggregate W5/W6;
+- W6 registry vẫn đúng sáu deferred case, `0 executable`, `0 pass`, case-set hash
+  `711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a`;
+- Pyright `0 errors`, `py_compile` sạch, Ruff rule check sạch khi chỉ loại debt
+  lịch sử `EXE001`; focused shard mới format sạch;
+- default Ruff format cho export mixin vẫn đề nghị reformat nhiều vùng cũ không thuộc
+  hunk P1a2a. Auto-format toàn file 1.493 dòng bị từ chối vì sẽ tạo unrelated churn;
+  ba mixin export/archive/restore đều có cùng shebang/non-executable debt lịch sử;
+- documentation-governance và phase-review contract đều `6/6`;
+- working manifest `aos15-w6-p1a2a-export-collision-admission-working` có `261/261`
+  entry; lifecycle và Adapter đều `BOUND`; đây không phải verified release;
+- mọi test/static command dùng hard timeout tối đa `120s`, heartbeat, process-tree
+  kill và zero automatic retry;
+- `git diff --check` sạch.
+
+Verdict: **PASS** cho export collision admission. W6 Windows-path behavior gate vẫn
+deferred; P1a2b chỉ mở sau content commit, Context Memory continuation và durable
+handoff P1a2a.
 
 ## Stop conditions
 
