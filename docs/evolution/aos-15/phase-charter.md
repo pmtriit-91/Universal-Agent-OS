@@ -75,7 +75,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4 handed off; Windows-path và dependency-order gate PASS; P1c capacity split active; four W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning handed off; P1c1 Final Review PASS; Windows-path và dependency-order gate PASS; four W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -456,6 +456,17 @@ Planning checkpoint có `0` source/test/schema churn và P1c1 bị chặn đến
 handoff planning. Claim đầu thiếu working manifest đã dừng trước durable-doc commit
 và handoff tại `0dfc449`; corrected claim `aos15-w6-p1c-capacity-split-r1` mở trên
 base `b558a7d` với exact manifest/generated scope.
+
+P1c planning đã content/handoff/refresh tại `a0e872e`/`3756cfd`/`d4dc025`, receipt
+`handoff-ada524619129329a5aee6bbc`. P1c1 trên base `d4dc025` chỉ thêm shared
+kernel-backed primitive và focused shard, giữ đúng 2 code/test owner + 4 durable
+doc, conservative churn `318/320`. Stable lock file không bị unlink; `flock`/`msvcrt`
+là liveness authority, metadata tối đa `1.024` byte chỉ diagnostic, live owner không
+thể bị cướp, crash cho phép reacquire, legacy empty/corrupt lock fail closed. Focused
+shard PASS `10/10`; compile/Ruff/Pyright PASS. Registry vẫn `6/2/4`, selector
+`stale-lock` expected exit `2` với `W6_CASE_DEFERRED`, zero retry và không timeout.
+Working manifest/Core `269/269`, documentation/phase-review `6/6`, Adapter `BOUND`;
+Final Review PASS. P1c2a chờ content commit/continuation/handoff P1c1.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

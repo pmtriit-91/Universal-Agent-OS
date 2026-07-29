@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c STOP_AND_SPLIT, corrected planning checkpoint active**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning HANDED_OFF; P1c1 FINAL_REVIEW_PASS, awaiting content commit**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1c-capacity-split-r1`
+Task hiện tại: `aos15-w6-p1c1-transaction-lock-primitive`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -1154,6 +1154,31 @@ Claim planning đầu tiên đã fail closed trước doc commit vì thiếu wor
 path; receipt `handoff-91a306885de229d5a0790263` xác nhận không source/test/schema
 hoặc durable doc byte nào bị đổi. Corrected claim `aos15-w6-p1c-capacity-split-r1`
 trên base `b558a7d` bao gồm exact working manifest và generated lifecycle scope.
+
+P1c planning sau đó đã content/handoff/refresh tại
+`a0e872e`/`3756cfd`/`d4dc025`, receipt
+`handoff-ada524619129329a5aee6bbc`. P1c1 được claim tại base `d4dc025` với đúng hai
+code/test owner mới và bốn durable authority doc, không chạm consumer Context
+Memory, Continuity hoặc portability coordinator.
+
+## P1c1 Final Review checkpoint
+
+Primitive mới giữ stable lock file, dùng kernel advisory exclusion làm liveness
+authority (`flock` trên POSIX, `msvcrt` trên Windows) và ghi metadata tối đa `1.024`
+byte chỉ để chẩn đoán. Live owner trả `TRANSACTION_LOCK_BUSY`; kernel lock tự rơi
+sau process crash nên valid stable file được reacquire và metadata được overwrite.
+Legacy empty/corrupt lock thiếu evidence trả
+`TRANSACTION_LOCK_LEGACY_UNVERIFIED`; không TTL/PID takeover và release không unlink
+stable file.
+
+Hai code/test owner có conservative churn `318/320` và focused shard PASS `10/10`
+trong một attempt, zero retry, không timeout. `py_compile`, Ruff format/check và
+Pyright exact-file PASS. W6 registry vẫn đúng `6 registered / 2 executable / 4
+deferred`; selector `stale-lock` kết thúc expected exit `2` với
+`W6_CASE_DEFERRED`, closed streams và không protocol error. Working manifest/Core
+PASS `269/269`, documentation/phase-review PASS `6/6`, Adapter `BOUND`, diff check
+sạch; Final Review toàn diff **PASS**. P1c2a vẫn bị chặn đến content commit,
+continuation và durable handoff P1c1; không hosted Actions nào được chạy hoặc claim.
 
 ## Stop conditions
 

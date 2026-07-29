@@ -168,8 +168,19 @@ watchdog `120s`/heartbeat `5s`/process-tree kill/zero retry, Final Review, commi
 handoff riêng. Kernel advisory lock là liveness authority; TTL/PID-only takeover bị
 cấm và legacy empty lock không có evidence phải fail closed. Claim đầu thiếu working
 manifest đã fail closed/handoff tại `0dfc449`; corrected planning task hiện tại là
-`aos15-w6-p1c-capacity-split-r1` trên base `b558a7d`. P1c1 bị chặn đến planning
-handoff.
+`aos15-w6-p1c-capacity-split-r1` trên base `b558a7d`. Planning đã
+content/handoff/refresh tại `a0e872e`/`3756cfd`/`d4dc025`, receipt
+`handoff-ada524619129329a5aee6bbc`.
+
+P1c1 trên base `d4dc025` chỉ thêm shared kernel-backed lock primitive và focused
+shard, đúng hai code/test owner + bốn durable doc, conservative churn `318/320`.
+Stable lock file không bị unlink; `flock`/`msvcrt` là liveness authority, metadata
+tối đa `1.024` byte chỉ diagnostic, live owner không thể bị takeover, crash cho phép
+reacquire và legacy empty/corrupt lock fail closed. Focused shard PASS `10/10`;
+compile/Ruff/Pyright PASS. Registry vẫn `6/2/4`; selector `stale-lock` expected exit
+`2` với `W6_CASE_DEFERRED`, zero retry, closed streams và không timeout. Working
+manifest/Core `269/269`, documentation/phase-review `6/6`, Adapter `BOUND`; Final
+Review PASS. P1c2a chờ content commit/continuation/handoff P1c1.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1c-capacity-split-working",
-  "created_at": "2026-07-29T14:53:43Z",
+  "release_id": "aos15-w6-p1c1-transaction-lock-primitive-working",
+  "created_at": "2026-07-29T15:06:22Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b558a7d4995d54904f17d852c4c85e57412f2781"
+    "created_from_repository_head": "d4dc0257c7dfe9048844fb1547f10991871205be"
   },
   "excluded_scopes": [
     "project/**",
@@ -238,6 +238,11 @@
       "sha256": "77442cd46d5ebfdda30c4bef4623e91de42ca0765bbd62ebfeddb11c1ef501ce"
     },
     {
+      "path": "_tools/agent_os_transaction_lock.py",
+      "type": "file",
+      "sha256": "549eed57cf6d43c69120d01290cbe02d15e7eea97639099b5889f30bc26cad4a"
+    },
+    {
       "path": "_tools/agent_os_transactions.py",
       "type": "file",
       "sha256": "049d44cb17878fcfa5fa438677c65f0e6fbf9243d0df9fe27eb2a871d870c854"
@@ -346,6 +351,11 @@
       "path": "_tools/test-continuity-portability-w6-partial-loss.py",
       "type": "file",
       "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+      "type": "file",
+      "sha256": "7cdf713b4b433ddd693fffcc5ccfa1359b1e03713dcb75858bdd9e07a71687dc"
     },
     {
       "path": "_tools/test-continuity-portability-w6-stale-lock.py",

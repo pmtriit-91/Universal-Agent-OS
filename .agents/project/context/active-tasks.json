@@ -2222,6 +2222,39 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-p1c1-transaction-lock-primitive",
+      "title": "Implement the bounded shared kernel-backed transaction-lock primitive and focused shard",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "d4dc0257c7dfe9048844fb1547f10991871205be",
+      "status": "active",
+      "claimed_at": "2026-07-29T15:02:05Z",
+      "updated_at": "2026-07-29T15:02:05Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-ada524619129329a5aee6bbc.json",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/agent_os_continuity_portability.py",
+        ".agents/_tools/agent_os_continuity_portability_foundation.py"
+      ]
     }
   ]
 }

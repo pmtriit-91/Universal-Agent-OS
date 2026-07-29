@@ -605,6 +605,17 @@ checkpoint chỉ sửa bốn durable doc, `0` source/test/schema churn; P1c1 ch�
 handoff planning. Claim đầu thiếu working manifest đã dừng trước durable-doc commit
 tại `0dfc449`; corrected claim mở tại `b558a7d` với exact manifest/generated scope.
 
+P1c planning đã content/handoff/refresh tại `a0e872e`/`3756cfd`/`d4dc025`, receipt
+`handoff-ada524619129329a5aee6bbc`. P1c1 trên base `d4dc025` giữ đúng hai
+code/test owner + bốn durable doc và conservative churn `318/320`: shared primitive
+giữ stable lock file, dùng `flock`/`msvcrt` làm liveness authority, giới hạn metadata
+diagnostic `1.024` byte, không TTL/PID takeover và fail closed legacy empty/corrupt
+lock. Focused shard PASS `10/10`; compile/Ruff/Pyright PASS. Registry vẫn `6
+registered / 2 executable / 4 deferred`, selector `stale-lock` expected exit `2`
+với `W6_CASE_DEFERRED`, zero retry và không timeout. Working manifest/Core
+`269/269`, documentation/phase-review `6/6`, Adapter `BOUND`; Final Review PASS.
+P1c2a chỉ mở sau content commit/continuation/handoff P1c1.
+
 Công việc:
 
 - Biến khái niệm Genesis thành context record hạng nhất và định nghĩa hợp đồng khôi
