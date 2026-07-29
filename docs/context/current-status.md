@@ -180,7 +180,21 @@ reacquire và legacy empty/corrupt lock fail closed. Focused shard PASS `10/10`;
 compile/Ruff/Pyright PASS. Registry vẫn `6/2/4`; selector `stale-lock` expected exit
 `2` với `W6_CASE_DEFERRED`, zero retry, closed streams và không timeout. Working
 manifest/Core `269/269`, documentation/phase-review `6/6`, Adapter `BOUND`; Final
-Review PASS. P1c2a chờ content commit/continuation/handoff P1c1.
+Review PASS.
+
+P1c1 đã content/handoff/refresh tại `65aa806`/`7a1d7e4`/`9667ff4`, receipt
+`handoff-f616322327fb46f33f234b13`. P1c2a được claim trên base `9667ff4`, chỉ
+migrate Context Memory acquire/release sang shared kernel-backed primitive và thêm
+focused shard riêng; không sửa monolith 1.640 dòng, Continuity hoặc portability.
+Stable lock file được giữ, live owner trả compatibility reason `TRANSACTION_BUSY`
+cùng `TRANSACTION_LOCK_BUSY`, legacy empty/corrupt fail closed trước write/receipt.
+Scope giữ 2 code/test owner + 4 durable doc, churn `199/260`; focused `6/6`, Context
+Memory `55/55`, compile/Ruff lint/Pyright PASS và shard mới PASS format check.
+Whole-file formatter drift của monolith là baseline pre-existing; auto-format ngoài
+capacity đã bị dừng và khôi phục. Supplemental task-scope `7/8` vì fixture P1a1r đã
+handed-off tại `HEAD`, out-of-scope. Registry vẫn `6/2/4`, stale selector expected
+deferred; working manifest/Core `270/270`, docs/phase `6/6`, Adapter `BOUND`; Final
+Review PASS. P1c2b chờ content commit/continuation/handoff P1c2a.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)

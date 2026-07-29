@@ -104,8 +104,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1b-A | P1b3 | Apply theo validated order, receipt/rollback giữ bằng chứng và fail closed | Handed off at `1696542` |
 | SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Handed off at `db4f624` |
 | SP1 Safety | P1c | Parent index cho stale-lock detection/recovery; không claim nguyên khối | Split by Capacity Gate |
-| SP1 Safety / P1c-L | P1c1 | Kernel-backed transaction-lock primitive và owner evidence | Blocked by P1c planning handoff |
-| SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Blocked by P1c1 |
+| SP1 Safety / P1c-L | P1c1 | Kernel-backed transaction-lock primitive và owner evidence | Handed off at `7a1d7e4` |
+| SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Final Review PASS; pending content commit/handoff |
 | SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Blocked by P1c2a |
 | SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Blocked by P1c2b |
 | SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Blocked by P1c3 |
@@ -1177,8 +1177,32 @@ Pyright exact-file PASS. W6 registry vẫn đúng `6 registered / 2 executable /
 deferred`; selector `stale-lock` kết thúc expected exit `2` với
 `W6_CASE_DEFERRED`, closed streams và không protocol error. Working manifest/Core
 PASS `269/269`, documentation/phase-review PASS `6/6`, Adapter `BOUND`, diff check
-sạch; Final Review toàn diff **PASS**. P1c2a vẫn bị chặn đến content commit,
-continuation và durable handoff P1c1; không hosted Actions nào được chạy hoặc claim.
+sạch; Final Review toàn diff **PASS**. P1c1 đã content/handoff/refresh tại
+`65aa806`/`7a1d7e4`/`9667ff4`, receipt
+`handoff-f616322327fb46f33f234b13`; không hosted Actions nào được chạy hoặc claim.
+
+## P1c2a Final Review checkpoint
+
+P1c2a được claim trên base `9667ff4` với đúng hai code/test owner và bốn durable
+authority doc. Context Memory `apply` dùng shared primitive với owner
+`context-memory-apply`, giữ stable `apply.lock`, release chỉ nhả kernel lock và không
+unlink file. Live owner giữ reason tương thích `TRANSACTION_BUSY` đồng thời trả
+kernel evidence `TRANSACTION_LOCK_BUSY`; legacy empty/corrupt metadata fail closed
+với `TRANSACTION_LOCK_LEGACY_UNVERIFIED` trước mọi target write hoặc receipt.
+
+Conservative source/test churn là `199/260`, focused shard `6/6`, Context Memory
+acceptance `55/55`; mọi invocation có watchdog `120s`, heartbeat `5s`, process-tree
+kill và zero retry. `py_compile`, Ruff lint và Pyright exact-file PASS; shard mới
+PASS Ruff format check. Whole-file format check của monolith phản ánh baseline cũ
+chưa được formatter hiện tại chuẩn hóa, nên auto-format gây scope explosion đã bị
+dừng và byte ngoài patch được khôi phục trước test. Supplemental task-scope suite
+trả `7/8` vì fixture cố continue task P1a1r đã `handed-off` ngay tại `HEAD`; đây là
+fixture lịch sử out-of-scope, không phải lock regression. W6 registry giữ `6/2/4`,
+selector `stale-lock` vẫn expected exit `2`/`W6_CASE_DEFERRED`, one attempt, closed
+streams và không timeout. Working manifest/Core `270/270`,
+documentation/phase-review `6/6`, Adapter `BOUND`, diff check sạch; Final Review
+toàn diff **PASS**. P1c2b chỉ mở sau content commit, continuation và durable handoff
+P1c2a; không hosted Actions nào được chạy hoặc claim.
 
 ## Stop conditions
 

@@ -466,7 +466,22 @@ thể bị cướp, crash cho phép reacquire, legacy empty/corrupt lock fail cl
 shard PASS `10/10`; compile/Ruff/Pyright PASS. Registry vẫn `6/2/4`, selector
 `stale-lock` expected exit `2` với `W6_CASE_DEFERRED`, zero retry và không timeout.
 Working manifest/Core `269/269`, documentation/phase-review `6/6`, Adapter `BOUND`;
-Final Review PASS. P1c2a chờ content commit/continuation/handoff P1c1.
+Final Review PASS. P1c1 đã content/handoff/refresh tại
+`65aa806`/`7a1d7e4`/`9667ff4`, receipt
+`handoff-f616322327fb46f33f234b13`.
+
+P1c2a trên base `9667ff4` chỉ migrate Context Memory acquire/release và thêm focused
+shard mới, không sửa acceptance monolith, Continuity hoặc portability. Shared
+primitive giữ stable file; live owner trả cả compatibility reason
+`TRANSACTION_BUSY` và kernel evidence `TRANSACTION_LOCK_BUSY`; empty/corrupt legacy
+lock fail closed trước write/receipt. Scope giữ 2 code/test owner + 4 durable doc,
+churn `199/260`, focused `6/6`, Context Memory `55/55`, compile/Ruff lint/Pyright
+PASS và shard mới PASS format check. Whole-file formatter drift của monolith là
+baseline pre-existing nên auto-format ngoài capacity đã bị khôi phục. Supplemental
+task-scope `7/8` do fixture tham chiếu task P1a1r đã handed-off tại `HEAD`, được ghi
+nhận out-of-scope. Registry vẫn `6/2/4`, stale selector expected deferred; working
+manifest/Core `270/270`, docs/phase `6/6`, Adapter `BOUND`, Final Review PASS. P1c2b
+chờ content commit/continuation/handoff P1c2a.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

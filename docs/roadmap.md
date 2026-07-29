@@ -614,7 +614,19 @@ lock. Focused shard PASS `10/10`; compile/Ruff/Pyright PASS. Registry vẫn `6
 registered / 2 executable / 4 deferred`, selector `stale-lock` expected exit `2`
 với `W6_CASE_DEFERRED`, zero retry và không timeout. Working manifest/Core
 `269/269`, documentation/phase-review `6/6`, Adapter `BOUND`; Final Review PASS.
-P1c2a chỉ mở sau content commit/continuation/handoff P1c1.
+P1c1 đã content/handoff/refresh tại `65aa806`/`7a1d7e4`/`9667ff4`, receipt
+`handoff-f616322327fb46f33f234b13`.
+
+P1c2a trên base `9667ff4` migrate riêng Context Memory sang shared primitive và một
+focused shard mới, giữ đúng 2 code/test owner + 4 durable doc, churn `199/260`.
+Stable file được giữ; live owner trả compatibility + kernel reason, legacy
+empty/corrupt fail closed trước write/receipt. Focused `6/6`, Context Memory
+acceptance `55/55`, compile/Ruff lint/Pyright PASS, shard mới PASS format check;
+whole-file formatter drift của monolith là baseline và không được hấp thụ. Task-scope
+supplemental `7/8` do fixture P1a1r đã handed-off tại `HEAD`, out-of-scope. Registry
+vẫn `6/2/4`, stale selector expected deferred, working manifest/Core `270/270`,
+docs/phase `6/6`, Adapter `BOUND`; Final Review PASS. P1c2b chỉ mở sau content
+commit/continuation/handoff P1c2a.
 
 Công việc:
 

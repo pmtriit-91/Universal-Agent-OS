@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1c1-transaction-lock-primitive-working",
-  "created_at": "2026-07-29T15:06:22Z",
+  "release_id": "aos15-w6-p1c2a-context-memory-lock-adoption-working",
+  "created_at": "2026-07-29T15:21:21Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "d4dc0257c7dfe9048844fb1547f10991871205be"
+    "created_from_repository_head": "9667ff4a971bdf36c85d7fcfa6c20ce971fca4e2"
   },
   "excluded_scopes": [
     "project/**",
@@ -140,7 +140,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "b0ad75eca50ffe47b1314b58c1481926b690b9719e51410d5354dfb141372cdc"
+      "sha256": "683335c79718d514f94c1a5a0fc09f18f7765ecc4a496c39ecfd2bc645f364ec"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -286,6 +286,11 @@
       "path": "_tools/test-context-memory-task-scopes.py",
       "type": "file",
       "sha256": "500e57044301eb999ea64542b11f1ac95ca69926f3c33fc9e636a118b6bc22fe"
+    },
+    {
+      "path": "_tools/test-context-memory-transaction-lock.py",
+      "type": "file",
+      "sha256": "377889686a7a6c29b5f05904c3c9f08347e465f300d323d44ff49ef991a413b6"
     },
     {
       "path": "_tools/test-context-memory.py",

@@ -2261,6 +2261,39 @@
         ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-p1c2a-context-memory-lock-adoption",
+      "title": "Migrate Context Memory apply locking to the bounded kernel-backed primitive",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory-transaction-lock.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "9667ff4a971bdf36c85d7fcfa6c20ce971fca4e2",
+      "status": "active",
+      "claimed_at": "2026-07-29T15:15:04Z",
+      "updated_at": "2026-07-29T15:15:04Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-f616322327fb46f33f234b13.json",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory.py"
+      ]
     }
   ]
 }

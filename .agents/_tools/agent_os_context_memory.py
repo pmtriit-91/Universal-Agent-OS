@@ -25,6 +25,12 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_paths import portable_relative, safe_join
+from agent_os_transaction_lock import (
+    TransactionLockError,
+    TransactionLockHandle,
+    acquire_transaction_lock,
+    release_transaction_lock,
+)
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_REL = "project/context/context-manifest.json"
@@ -2273,16 +2279,12 @@ class ContextMemoryService:
         desired = self.desired_with_manifest(stores, self.document(TASKS_REL, {}), self.document(MANIFEST_REL, {}))
         return self.create_plan("compact", desired, {"archived_record_ids": sorted(record_ids), "summary_id": summary["id"], "records_deleted": 0})
 
-    def acquire_lock(self) -> int | None:
+    def acquire_lock(self) -> TransactionLockHandle:
         self.runtime.mkdir(parents=True, exist_ok=True)
-        try:
-            return os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-        except FileExistsError:
-            return None
+        return acquire_transaction_lock(self.lock_path, "context-memory-apply")
 
-    def release_lock(self, descriptor: int) -> None:
-        os.close(descriptor)
-        self.lock_path.unlink(missing_ok=True)
+    def release_lock(self, handle: TransactionLockHandle) -> None:
+        release_transaction_lock(handle)
 
     def verify_changes(self, changes: list[dict[str, Any]], after: bool) -> bool:
         field = "after_sha256" if after else "before_sha256"
@@ -2319,9 +2321,13 @@ class ContextMemoryService:
             return {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
         if not PLAN_ID.fullmatch(plan_id or ""):
             return {"ok": False, "reason_codes": ["PLAN_ID_INVALID"]}
-        descriptor = self.acquire_lock()
-        if descriptor is None:
-            return {"ok": False, "reason_codes": ["TRANSACTION_BUSY"]}
+        try:
+            lock = self.acquire_lock()
+        except TransactionLockError as error:
+            reason_codes = [error.reason_code]
+            if error.reason_code == "TRANSACTION_LOCK_BUSY":
+                reason_codes.insert(0, "TRANSACTION_BUSY")
+            return {"ok": False, "reason_codes": reason_codes}
         try:
             plan_path = self.plans / f"{plan_id}.json"
             plan = load_json(plan_path, None)
@@ -2423,7 +2429,7 @@ class ContextMemoryService:
                     "rollback_verified": rollback_verified,
                 }
         finally:
-            self.release_lock(descriptor)
+            self.release_lock(lock)
 
     def list_tasks(self) -> dict[str, Any]:
         health = self.doctor()
