@@ -151,6 +151,52 @@ Nó không được trở thành roadmap hoặc task database thứ hai.
    update.
 8. Summary được sinh và UI view là projection, không phải authority mới.
 
+## Capacity Gate và phân rã bắt buộc
+
+Trước khi claim một implementation task, agent phải ghi một **capacity envelope**
+trong plan hoặc task authority:
+
+- đúng một outcome chính và một concern hành vi có thể review độc lập;
+- exact writable scope; file sinh tự động, manifest, projection và receipt phải được
+  liệt kê riêng, không dùng chúng để che độ lớn source;
+- ước lượng non-generated source/test diff; nếu chưa thể ước lượng thì task đầu tiên
+  chỉ được inventory;
+- verification budget, hard timeout, heartbeat và cách kill toàn bộ process tree;
+- checkpoint, Final Review và handoff boundary độc lập.
+
+Task phải **dừng trước production mutation và được tách thành sub-plan/sub-task** nếu
+chạm bất kỳ ngưỡng mặc định nào:
+
+1. chứa hơn một behavior domain hoặc hơn một ownership boundary độc lập;
+2. dự kiến thêm/sửa quá 500 dòng non-generated source/test, hoặc đồng thời đổi behavior
+   và tái cấu trúc một file trên 2.000 dòng;
+3. cần ghi quá 12 path non-generated; generated projection/manifest/receipt không tính
+   vào số này nhưng vẫn phải có exact scope;
+4. đặt quá 20 executable case trong một test driver, hoặc dùng driver trên 1.000 dòng
+   mà không có selector, progress và shard độc lập;
+5. có command dự kiến quá 120 giây mà thiếu hard timeout, heartbeat tối đa 15 giây,
+   process-tree kill và zero automatic retry; hoặc verification tổng dự kiến quá
+   10 phút mà không chia thành shard có thể chạy lại độc lập;
+6. gộp design, nhiều implementation concern, integration, manifest/release và
+   closeout/handoff vào cùng một task;
+7. không thể review, commit và handoff tại một checkpoint coherent mà task sau có thể
+   tiếp tục từ Git cùng durable authority, không cần lịch sử chat.
+
+Parent plan có hơn 8 executable node hoặc hơn 3 tầng dependency chỉ được làm index
+điều phối. Nó phải chia thành sub-plan tối đa 8 node; mỗi node implementation lại có
+task claim, scope, acceptance và verification budget riêng. Một claim không được sở
+hữu toàn bộ parent plan chỉ vì các node cùng phase.
+
+Nếu chỉ phát hiện vượt ngưỡng sau khi đã bắt đầu, agent không được “cố làm cho xong”.
+Agent phải bảo toàn byte hiện có, inventory/hash trạng thái, ghi finding, đóng hoặc
+supersede claim theo lifecycle phù hợp rồi mở task nhỏ hơn. Chỉ read-only inventory
+hoặc closeout không đổi behavior mới được vượt path-count; ngoại lệ phải ghi rõ
+freeze, exact scope và vẫn tách khỏi implementation.
+
+Mỗi sub-task phải có một active owner cho scope không chồng lấn, base commit có thật,
+acceptance gate hữu hạn, verification được watchdog bảo vệ, Final Review riêng và
+handoff độc lập. Chat hoặc quyền rộng của chủ sở hữu không miễn Capacity Gate.
+
 ## Challenge gate
 
 Trước khi activate major plan hoặc đổi thứ tự phase, phải ghi:

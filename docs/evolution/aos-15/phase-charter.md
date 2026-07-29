@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1–W4 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; AOS15-W5 R5b đã checkpoint/handoff sau Final Review
-`PASS_AFTER_REMEDIATION`; post-checkpoint Continuity seal đang active và W6 bị chặn**
+Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
+PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a
+opening/decomposition đang active, implementation bị chặn**
 
 ## Mục đích
 
@@ -68,8 +68,8 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Verified |
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
-| AOS15-W5 | Retention, summarize/archive, offline export và restore | R5b checkpoint/handoff complete; post-checkpoint Continuity seal active |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | Planned |
+| AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a opening/decomposition active; implementation blocked |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -299,8 +299,9 @@ critical boundary, dùng provider-driven transitive export closure và restore
 plan/apply có backup/rollback. W6 vẫn sở hữu clean-clone, multi-generation và
 partial-loss release proof.
 
-Historical snapshot từng đạt focused executable `185/185`, nhưng engine/test hiện
-không còn khớp evidence hash và lifecycle là `DEGRADED`. R1 inventory đã trả
+Historical pre-rescue snapshot từng đạt focused executable `185/185`, nhưng tại lúc
+mở rescue engine/test không còn khớp evidence hash và lifecycle là `DEGRADED`. R1
+inventory đã trả
 `SALVAGE_SELECTIVE`. R2 `aos15-w5-r2-test-harness` đã complete với
 `PASS_AFTER_REMEDIATION`: 5 shard có import tường minh, exact parity `83/83`, static
 gate sạch và dual timeout probe bounded. Review/evidence nằm tại
@@ -346,17 +347,24 @@ R5b đã hoàn tất exact 63-path content-closeout/handoff scope sau pre-apply 
 Final Review trả `PASS_AFTER_REMEDIATION`: replacement manifest 250/250, Context
 Memory `FRESH`, aggregate `45/45`, source freeze replay đúng exact digest. Content
 checkpoint là `e2c53a2`; durable handoff
-`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại commit `52d1d0e`. Task active duy
-nhất hiện tại là `aos15-w5-post-checkpoint-seal`; task này chỉ ổn định authority và
-tái sinh Continuity references từ clean checkpoint HEAD.
+`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại commit `52d1d0e`. Task
+`aos15-w5-post-checkpoint-seal` đã handoff bằng receipt
+`handoff-90dac2de4a44eb3255e373a5`; Continuity refresh cuối được commit tại `e9c386b`
+bằng transaction `continuity-tx-9f8da7710427d9eb42e65569`. Catalog revision 4 có
+topology `complete`, 6/6 required reference `available`, Genesis state-aware
+`missing` đúng boundary và rollback đã verified.
 Review/evidence:
 [`analysis/w5-r5b-closeout-review.md`](analysis/w5-r5b-closeout-review.md) và
 [`evidence/aos15-w5-r5b-closeout-verification.json`](evidence/aos15-w5-r5b-closeout-verification.json).
 Sáu gate vẫn thuộc W6: Windows path collision, dependency-ordered restore,
 stale-lock recovery, clean-clone, multi-generation và partial-loss release proof.
-W6 chưa được claim cho đến khi post-checkpoint seal hoàn tất và có một quyết định mở
-workstream riêng. Receipt runtime và Continuity doctor là authority cho kết quả seal
-cuối.
+W6 đã mở **planning/control plane** bằng decision
+[`AOS15-D-W6-BOUNDED-001`](decisions/w6-bounded-execution-strategy.md) và parent
+index
+[`analysis/w6-opening-and-decomposition-plan.md`](analysis/w6-opening-and-decomposition-plan.md).
+P0a không sở hữu production/test source; implementation chỉ được claim sau P0b
+capacity enforcement và P0c bounded harness. Mỗi gate có task, Final Review,
+checkpoint và handoff riêng; vượt Capacity Gate phải `STOP_AND_SPLIT`.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

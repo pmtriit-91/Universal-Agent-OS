@@ -22,7 +22,7 @@ AOS15-W3 sau đó được claim tại base `73f63b9`, đạt Final Review
 `handoff-7359d25602e5aa0599449819` đóng task W3. W4 được claim tại base `4870f74`,
 checkpoint content tại `551e6e8`, đóng bằng
 `handoff-b2d23e2ee8d15b230c1297b7` và seal Continuity revision 3 tại `13fe73d`.
-W5 hiện ở trạng thái rescue. Hai task cũ `aos15-w5-retention-portability` và
+W5 rescue đã hoàn tất. Hai task cũ `aos15-w5-retention-portability` và
 `aos15-w5-review-remediation` đã được chuyển `cancelled` để loại scope conflict; source
 được freeze, không bị reset hoặc xóa. R1 inventory đã trả `SALVAGE_SELECTIVE`; R2
 `aos15-w5-r2-test-harness` đã complete với `PASS_AFTER_REMEDIATION`: 83/83
@@ -49,9 +49,12 @@ R5b đã hoàn tất exact 63-path content-closeout/handoff scope sau pre-apply 
 Final Review trả `PASS_AFTER_REMEDIATION`: replacement working manifest 250/250,
 lifecycle/Adapter `BOUND`, Context Memory `FRESH`, aggregate `45/45` và source freeze
 replay đúng exact digest. Content checkpoint là `e2c53a2`; durable handoff
-`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại commit `52d1d0e`. Task active duy
-nhất hiện tại là `aos15-w5-post-checkpoint-seal`, chỉ có nhiệm vụ tái sinh
-Continuity reference trên clean checkpoint HEAD và không mở rộng source hoặc W6.
+`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại commit `52d1d0e`. Task
+`aos15-w5-post-checkpoint-seal` sau đó đã handoff bằng
+`handoff-90dac2de4a44eb3255e373a5`; final Continuity refresh được commit tại `e9c386b`
+bằng transaction `continuity-tx-9f8da7710427d9eb42e65569`. Catalog revision 4 có
+topology `complete`, 6/6 required reference `available`, Genesis state-aware
+`missing` và rollback verified.
 Rescue authority nằm tại
 [`w5-rescue-strategy.md`](../evolution/aos-15/decisions/w5-rescue-strategy.md) và
 [`w5-rescue-plan.md`](../evolution/aos-15/analysis/w5-rescue-plan.md). Review authority
@@ -63,9 +66,15 @@ Current W5 closeout review/evidence nằm tại
 [`w5-r5b-closeout-review.md`](../evolution/aos-15/analysis/w5-r5b-closeout-review.md)
 và
 [`aos15-w5-r5b-closeout-verification.json`](../evolution/aos-15/evidence/aos15-w5-r5b-closeout-verification.json).
-Post-checkpoint seal phải được tạo từ clean HEAD sau khi task ledger/handoff đã ổn
-định; receipt runtime và Continuity doctor là authority cho kết quả seal cuối.
-AOS15-W6 chưa mở và AOS-14 vẫn là verified release gần nhất.
+W6 đã mở lớp planning/control plane bằng task
+`aos15-w6-p0a-bounded-opening-plan`; chưa có production/test implementation nào
+được claim. Decision
+[`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
+và
+[`W6 decomposition plan`](../evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md)
+bắt buộc Capacity Gate, sub-plan/sub-task, watchdog verification và checkpoint/handoff
+riêng. P0b enforcement rồi P0c harness phải hoàn tất trước sáu behavior gate.
+AOS-14 vẫn là verified release gần nhất.
 
 AOS15-W1 xác minh Context Memory v1 khi đó có 4 hot, 2 warm, 0 cold record, 19 task
 đều `handed-off`, 20 handoff receipt và 24 fixture current-generation. Baseline tại
@@ -260,10 +269,10 @@ aggregate exact parity `83/83`. R3c đã tách export mixin 1.493 dòng, giảm 
 còn 1.423 dòng và tiếp tục giữ exact parity `83/83`.
 Production modularization R3 và integration R4 đã hoàn tất; source freeze 32 path
 đã bind exact hash. R5 attempt đã cancel sau post-manifest static finding; R4b
-static convergence đã complete và source freeze mới bind exact hash. R5b đã claim
-exact closeout scope và là W5 task active duy nhất.
-W6 clean-clone/release proof chưa mở; Windows
-path collision, dependency order và stale-lock recovery tiếp tục thuộc W6.
+static convergence đã complete và source freeze mới bind exact hash. R5b cùng
+post-checkpoint Continuity seal đã handoff; W5 không còn task active.
+W6 planning/control plane P0a hiện active; clean-clone/release proof, Windows path
+collision, dependency order và stale-lock recovery chưa được claim implementation.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.

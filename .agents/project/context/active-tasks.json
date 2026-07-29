@@ -1555,6 +1555,35 @@
         "docs/evolution/aos-15/phase-charter.md",
         "docs/roadmap.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p0a-bounded-opening-plan",
+      "title": "Define the mandatory capacity gate and bounded execution plan before AOS-15 W6 implementation",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/skills/project-memory/SKILL.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/decisions/w6-bounded-execution-strategy.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/work-governance-contract.md"
+      ],
+      "base_commit": "e9c386b96d63d7f2fd0edb87379d79d0fbc911de",
+      "status": "active",
+      "claimed_at": "2026-07-29T07:06:01Z",
+      "updated_at": "2026-07-29T07:06:01Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w5-rescue-inventory.md",
+        "docs/evolution/aos-15/analysis/w5-rescue-plan.md",
+        "docs/evolution/aos-15/analysis/w5-r5b-closeout-review.md",
+        ".agents/project/context/continuity-transactions/continuity-tx-9f8da7710427d9eb42e65569.json"
+      ]
     }
   ]
 }

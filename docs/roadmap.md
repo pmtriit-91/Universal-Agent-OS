@@ -353,10 +353,9 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1–W4 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W5 R5b đã checkpoint/handoff sau Final Review
-`PASS_AFTER_REMEDIATION`; post-checkpoint Continuity seal đang active và W6 bị
-chặn.**
+Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
+PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a
+opening/decomposition đang active, implementation bị chặn.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -472,9 +471,9 @@ files. Design/acceptance authority là
 Generation 1 chỉ inspect retention và archive explicit no-delete; age/count/prune
 chưa chạy. Export closure phải khớp exact Git commit reachable; archive receipt là
 durable, external export receipt chỉ là provenance. Restore giữ durable rollback
-backup và không đánh đồng `rollback_ready` với rollback đã xảy ra. Historical Final
-Review/evidence từng ghi focused executable `185/185`, nhưng không còn bind current
-engine/test hashes. Rescue decision
+backup và không đánh đồng `rollback_ready` với rollback đã xảy ra. Historical
+pre-rescue Final Review/evidence từng ghi focused executable `185/185`, nhưng không
+bind snapshot rescue lúc đó. Rescue decision
 [`w5-rescue-strategy.md`](evolution/aos-15/decisions/w5-rescue-strategy.md) và plan
 [`w5-rescue-plan.md`](evolution/aos-15/analysis/w5-rescue-plan.md) bắt buộc một task
 active, inventory/salvage gate, test sharding, modularization tuần tự và source freeze
@@ -485,10 +484,21 @@ descendant giữ pipe. R3a–R3d modularization, R4 integration và R4b static c
 đã đóng lần lượt. R5 attempt bị supersede sau static finding; R5b replacement
 manifest có 250/250 entry, Context Memory `FRESH`, aggregate `45/45` và Final Review
 `PASS_AFTER_REMEDIATION`. R5b content checkpoint là `e2c53a2`; durable handoff
-`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại `52d1d0e`. Task
-`aos15-w5-post-checkpoint-seal` đang tái sinh Continuity references trên clean
-checkpoint HEAD; AOS15-W6 chưa mở và cần một quyết định riêng sau khi seal hoàn tất.
-AOS-14 vẫn là verified release gần nhất và không có hosted CI claim mới.
+`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại `52d1d0e`. Post-checkpoint task đã
+handoff bằng `handoff-90dac2de4a44eb3255e373a5`; final Continuity refresh được
+commit tại `e9c386b` bằng transaction
+`continuity-tx-9f8da7710427d9eb42e65569`, topology complete, 6/6 required available
+và Genesis state-aware missing đúng boundary.
+
+W6 đã mở planning/control plane, chưa mở implementation. Decision
+[`AOS15-D-W6-BOUNDED-001`](evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
+và parent index
+[`w6-opening-and-decomposition-plan.md`](evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md)
+chia workstream thành control plane, safety contracts, recovery proofs và release.
+Capacity Gate bắt buộc dừng/tách khi scope, LOC, test case hoặc runtime vượt ngưỡng;
+mỗi executable node phải có task, Final Review, commit và handoff riêng. P0b
+enforcement và P0c bounded harness chặn sáu behavior gate. AOS-14 vẫn là verified
+release gần nhất và chưa có hosted CI claim mới.
 
 Công việc:
 
