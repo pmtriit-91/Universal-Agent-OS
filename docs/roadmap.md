@@ -358,7 +358,8 @@ PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a�
 handoff; P1a bị tách thành P1a1/P1a1r/P1a2; P1a1 đã supersede sau continuation
 regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành bốn node
 P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
-admission đã Final Review PASS, đang chờ handoff.**
+admission đã handoff; P1a2c restore admission đã Final Review PASS, đang chờ
+handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -523,9 +524,12 @@ và handoff riêng. P1a2 planning content/handoff/refresh nằm tại
 admission trong 232 dòng source/test churn, PASS focused `7/7` và export regression
 `32/32`; content/handoff/refresh tại `857c05c`/`9b27351`/`632c1ca`. P1a2b đã thêm
 archive builder/manifest collision admission trong 249 dòng source/test churn, PASS
-focused `8/8` và retention/archive regression `17/17`; Final Review PASS, đang chờ
-content commit/handoff. Shard W6 vẫn deferred cho đến P1a2d. AOS-14 vẫn là verified
-release gần nhất và chưa có hosted CI claim mới.
+focused `8/8` và retention/archive regression `17/17`; content/handoff/refresh tại
+`0e250ce`/`8ee9259`/`97d3ec6`. P1a2c đã thêm restore plan/backup/receipt collision
+admission trong 213 dòng source/test churn, PASS focused `10/10` và W5 restore
+regression `23/23`; Final Review PASS, đang chờ content commit/handoff. Shard W6 vẫn
+deferred cho đến P1a2d. AOS-14 vẫn là verified release gần nhất và chưa có hosted CI
+claim mới.
 
 Công việc:
 

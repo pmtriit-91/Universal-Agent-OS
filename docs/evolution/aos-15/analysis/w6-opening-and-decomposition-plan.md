@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a HANDED_OFF; P1a2b FINAL_REVIEW_PASS/AWAITING HANDOFF**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a/P1a2b HANDED_OFF; P1a2c FINAL_REVIEW_PASS/AWAITING HANDOFF**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1a2b-archive-collision-admission`
+Task hiện tại: `aos15-w6-p1a2c-restore-collision-admission`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -85,8 +85,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety | P1a1r | Tách file-path semantics khỏi task-scope-pattern semantics, rồi phục hồi primitive | Handed off at `304ca50` |
 | SP1 Safety | P1a2 | Parent index cho hai bounded sub-plan admission/integration; không claim nguyên khối | Planning checkpoint handed off at `b0a2dd8` |
 | SP1 Safety / P1a2-A | P1a2a | Export producer và manifest collision admission | Handed off at `9b27351` |
-| SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Final Review PASS; awaiting handoff |
-| SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Blocked by P1a2b handoff |
+| SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Handed off at `8ee9259` |
+| SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Final Review PASS; awaiting handoff |
 | SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Blocked by P1a2c handoff |
 | SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a2d |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b |
@@ -717,6 +717,56 @@ Capacity/verification bind source hiện tại:
 Verdict: **PASS** cho retention/archive collision admission. W6 Windows-path behavior
 gate vẫn deferred; P1a2c chỉ mở sau content commit, Context Memory continuation và
 durable handoff P1a2b.
+
+Sau verdict, P1a2b đã content-checkpoint tại `0e250ce`, handoff tại `8ee9259` bằng
+receipt `handoff-80d7d7dc9b2988b5a0833864`, rồi refresh Context Memory `FRESH` tại
+`97d3ec6`.
+
+## P1a2c Final Review checkpoint
+
+P1a2c được claim trên base `97d3ec6` và chỉ mở restore consumer, một focused restore
+shard cùng bốn durable authority doc. Inventory giữ ba admission point trong cùng
+một behavior concern và trả về 213 dòng conservative source/test churn, dưới envelope
+`300`; vì vậy không cần tách validator, nhưng trần vẫn là stop condition bắt buộc.
+
+Implementation giữ nguyên restore ownership và fail-closed boundary:
+
+- một pre-scan dùng `portable_collision_key(..., canonical=True)` chặn hai path khác
+  chuỗi nhưng cùng collision key trong restore plan, backup index và receipt;
+- ba artifact trả mã riêng
+  `PORTABILITY_RESTORE_TARGET_PATH_COLLISION`,
+  `PORTABILITY_RESTORE_BACKUP_PATH_COLLISION` và
+  `PORTABILITY_RESTORE_RECEIPT_TARGET_PATH_COLLISION` trước khi generic per-item
+  validation che khuất collision;
+- malformed item và exact-string duplicate vẫn đi qua guard invalid hiện hữu; export
+  bundle ingress, apply/rollback, provenance, bounded IO và W6 registry không đổi.
+
+Capacity/verification bind source hiện tại:
+
+- production diff 31 conservative line và focused shard 182 dòng, tổng source/test
+  churn `213/300`; focused executable case `10/10`;
+- focused P1a2c `10/10`, gồm current plan/backup/receipt validity, case-only và
+  NFC/NFD collision cho cả ba artifact, cùng distinct-path control;
+- final recorded W5 restore regression `23/23` trong `53.229s` outer supervisor,
+  harness attempt `1`, không timeout và zero automatic retry; không chạy aggregate
+  W5/W6;
+- W6 registry vẫn đúng sáu deferred case, `0 executable`, `0 pass`, case-set hash
+  `711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a`;
+- Pyright `0 errors`, `py_compile` sạch; focused shard Ruff/format sạch. Restore mixin
+  giữ shebang/non-executable, broad-exception/SIM/unused-local và whole-file format
+  debt lịch sử; scoped Ruff sạch khi loại đúng các rule ngoài hunk
+  `EXE001,C401,BLE001,SIM102,F841,SIM114`, không auto-format file 1.604+ dòng;
+- documentation-governance và phase-review contract đều `6/6`;
+- working manifest `aos15-w6-p1a2c-restore-collision-admission-working` có `263/263`
+  entry; lifecycle và Adapter đều `BOUND`; actual Genesis vẫn state-aware `missing`
+  đúng boundary và đây không phải verified release;
+- mọi test/static command dùng hard timeout tối đa `120s`, heartbeat, process-tree
+  kill và zero automatic retry;
+- `git diff --check` sạch.
+
+Verdict: **PASS** cho restore artifact collision admission. W6 Windows-path behavior
+gate vẫn deferred; P1a2d chỉ mở sau content commit, Context Memory continuation và
+durable handoff P1a2c.
 
 ## Stop conditions
 

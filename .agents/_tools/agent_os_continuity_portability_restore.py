@@ -41,7 +41,7 @@ from agent_os_continuity_portability_foundation import (
     scan_tree_bounded,
 )
 from agent_os_continuity_transactions import strict_document
-from agent_os_paths import portable_relative, safe_join
+from agent_os_paths import portable_collision_key, portable_relative, safe_join
 
 BACKUP_ID = re.compile(r"^continuity-restore-backup-[0-9a-f]{24}$")
 RESTORE_RECEIPT_ID = re.compile(r"^continuity-restore-[0-9a-f]{24}$")
@@ -152,6 +152,25 @@ def _valid_time(value: Any) -> bool:
     except (TypeError, ValueError):
         return False
     return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def _has_portable_path_collision(items: list[Any]) -> bool:
+    collision_paths: dict[str, str] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        path = item.get("path")
+        if not isinstance(path, str) or not 1 <= len(path) <= 512:
+            continue
+        try:
+            collision_key = portable_collision_key(path, canonical=True)
+        except ValueError:
+            continue
+        colliding_path = collision_paths.get(collision_key)
+        if colliding_path is not None and colliding_path != path:
+            return True
+        collision_paths[collision_key] = path
+    return False
 
 
 class ContinuityRestoreMixin:
@@ -632,6 +651,8 @@ class ContinuityRestoreMixin:
             or not 1 <= len(targets) <= policy["bounds"]["max_entries"]
         ):
             return ["PORTABILITY_RESTORE_TARGETS_INVALID"]
+        if _has_portable_path_collision(targets):
+            return ["PORTABILITY_RESTORE_TARGET_PATH_COLLISION"]
         paths: list[str] = []
         total_bytes = 0
         for target in targets:
@@ -733,6 +754,8 @@ class ContinuityRestoreMixin:
             or len(files) != len(plan.get("targets", []))
         ):
             return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
+        if _has_portable_path_collision(files):
+            return ["PORTABILITY_RESTORE_BACKUP_PATH_COLLISION"]
         target_by_id = {
             item["entry_id"]: item for item in plan.get("targets", [])
         }
@@ -745,6 +768,9 @@ class ContinuityRestoreMixin:
                 or set(item) != RESTORE_BACKUP_FILE_FIELDS
             ):
                 return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
+            path = item.get("path")
+            if not isinstance(path, str) or not 1 <= len(path) <= 512:
+                return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
             target = target_by_id.get(item.get("entry_id"))
             present = item.get("present")
             digest = item.get("sha256")
@@ -754,7 +780,6 @@ class ContinuityRestoreMixin:
                 target is None
                 or item.get("path") != target["path"]
                 or item["path"] in paths
-                or not 1 <= len(item["path"]) <= 512
                 or ENTRY_ID.fullmatch(str(item.get("entry_id", ""))) is None
                 or type(present) is not bool
                 or type(size) is not int
@@ -1504,6 +1529,8 @@ class ContinuityRestoreMixin:
             or not 1 <= len(targets) <= policy["bounds"]["max_entries"]
         ):
             return ["PORTABILITY_RESTORE_RECEIPT_INVALID"]
+        if _has_portable_path_collision(targets):
+            return ["PORTABILITY_RESTORE_RECEIPT_TARGET_PATH_COLLISION"]
         paths: list[str] = []
         total_bytes = 0
         for target in targets:

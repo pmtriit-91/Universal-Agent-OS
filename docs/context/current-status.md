@@ -89,8 +89,10 @@ tính PASS. P1a2 planning đã content/handoff/refresh tại
 `5540c33`/`b0a2dd8`/`9103095`. P1a2a export admission giữ 232 dòng source/test churn,
 PASS focused `7/7` và existing export `32/32`; content/handoff/refresh tại
 `857c05c`/`9b27351`/`632c1ca`. P1a2b archive admission giữ 249 dòng source/test
-churn, PASS focused `8/8` và existing retention/archive `17/17`; Final Review PASS,
-đang chờ content commit/handoff.
+churn, PASS focused `8/8` và existing retention/archive `17/17`;
+content/handoff/refresh tại `0e250ce`/`8ee9259`/`97d3ec6`. P1a2c restore admission
+giữ 213 dòng source/test churn, PASS focused `10/10` và existing restore `23/23`;
+Final Review PASS, đang chờ content commit/handoff.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -297,9 +299,10 @@ post-checkpoint Continuity seal đã handoff; W5 không còn task active.
 W6 planning/control plane P0a–P0b đã handoff. P0c bị tách thành P0c1 shared
 supervisor và P0c2 six-shard registry; cả hai đã handoff. P1a1r đã handoff; task
 planning-only `aos15-w6-p1a2-capacity-split` đã handoff; P1a2a export collision
-admission đã handoff; P1a2b archive collision admission đang ở Final Review PASS
-trước content commit/handoff. Clean-clone/release proof, Windows path collision,
-dependency order và stale-lock recovery chưa được tính PASS implementation.
+admission đã handoff; P1a2b archive collision admission đã handoff; P1a2c restore
+collision admission đang ở Final Review PASS trước content commit/handoff.
+Clean-clone/release proof, Windows path collision, dependency order và stale-lock
+recovery chưa được tính PASS implementation.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.

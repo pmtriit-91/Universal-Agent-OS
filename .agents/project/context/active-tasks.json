@@ -1900,6 +1900,40 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1a2c-restore-collision-admission",
+      "title": "Reject portable collision-key duplicates in restore-owned plan, backup-index, and receipt artifacts without activating W6",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-restore.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "97d3ec6531d5c1bcc3b960131b7db1595ff0253c",
+      "status": "active",
+      "claimed_at": "2026-07-29T10:00:47Z",
+      "updated_at": "2026-07-29T10:00:47Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-archive.py",
+        ".agents/project/context/handoffs/handoff-80d7d7dc9b2988b5a0833864.json",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py"
+      ]
     }
   ]
 }
