@@ -360,7 +360,8 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành b�
 P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
-và P1b1–P1b3 đã handoff; P1b4 Final Review PASS, đang chờ content commit.**
+và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan,
+corrected planning checkpoint đang active.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -588,6 +589,21 @@ Ruff/format/Pyright PASS; working manifest/Core `267/267`,
 documentation/phase-review `6/6`, Adapter `BOUND`, diff check sạch và Final Review
 toàn diff PASS. Dependency-order behavior gate được tính PASS; P1c chỉ mở sau
 content commit, continuation và handoff P1b4.
+
+P1b4 đã content/handoff/refresh tại `81d2103`/`db4f624`/`d6040c3`, receipt
+`handoff-014eaaad9d8d5fd463291993`. Read-only P1c inventory đo trực tiếp `10.732`
+dòng qua Context Memory, Continuity transaction, portability facade/foundation và
+các regression owner, vì vậy trả `STOP_AND_SPLIT` trước implementation. P1c trở
+thành parent index cho P1c-L (`P1c1` shared kernel-backed lock primitive → `P1c2a`
+Context Memory → `P1c2b` Continuity) và P1c-P (`P1c3` portability three-domain
+coordination → `P1c4` stale-lock activation). Mỗi node giữ 6–7 non-generated path,
+ceiling `260–340` dòng, case budget hữu hạn, watchdog
+`120s`/heartbeat `5s`/process-tree kill/zero retry, Final Review, commit và durable
+handoff riêng. Liveness phải dựa trên kernel advisory lock; TTL/PID-only takeover
+không được dùng, còn legacy empty lock thiếu evidence phải fail closed. Planning
+checkpoint chỉ sửa bốn durable doc, `0` source/test/schema churn; P1c1 chưa mở trước
+handoff planning. Claim đầu thiếu working manifest đã dừng trước durable-doc commit
+tại `0dfc449`; corrected claim mở tại `b558a7d` với exact manifest/generated scope.
 
 Công việc:
 

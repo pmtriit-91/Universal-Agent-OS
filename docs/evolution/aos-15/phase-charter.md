@@ -7,7 +7,8 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành
 P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
-và P1b1–P1b3 đã handoff; P1b4 Final Review PASS, đang chờ content commit**
+và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan,
+corrected planning checkpoint đang active**
 
 ## Mục đích
 
@@ -74,7 +75,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b3 handed off; Windows-path và dependency-order gate PASS; P1b4 Final Review PASS, awaiting content commit; four W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4 handed off; Windows-path và dependency-order gate PASS; P1c capacity split active; four W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -439,6 +440,22 @@ Ruff check/format và Pyright PASS; working manifest/Core `267/267`,
 documentation/phase-review `6/6`, Adapter `BOUND`, diff check sạch; Final Review
 toàn diff **PASS**. Dependency-order behavior gate được tính PASS; P1c còn chờ
 content commit, continuation và handoff P1b4.
+
+P1b4 đã content/handoff/refresh tại `81d2103`/`db4f624`/`d6040c3`, receipt
+`handoff-014eaaad9d8d5fd463291993`. Read-only P1c inventory trên base `d6040c3` đo
+`10.732` dòng owner/regression trực tiếp quanh Context Memory, Continuity và
+portability, nên trả `STOP_AND_SPLIT` trước code. P1c chỉ còn là parent index cho
+hai sub-plan: P1c-L gồm `P1c1` kernel-backed lock primitive, `P1c2a` Context Memory
+adoption, `P1c2b` Continuity adoption; P1c-P gồm `P1c3` portability three-domain
+coordination và `P1c4` stale-lock shard activation. Mỗi node có tối đa 6–7
+non-generated path, ceiling `260–340` dòng, tối đa `10` focused case hoặc `20`
+integration assertion, watchdog `120s`/heartbeat `5s`/process-tree kill/zero retry,
+Final Review, commit và handoff riêng. TTL/PID-only takeover bị cấm; kernel advisory
+lock là liveness authority, legacy empty lock không có evidence phải fail closed.
+Planning checkpoint có `0` source/test/schema churn và P1c1 bị chặn đến durable
+handoff planning. Claim đầu thiếu working manifest đã dừng trước durable-doc commit
+và handoff tại `0dfc449`; corrected claim `aos15-w6-p1c-capacity-split-r1` mở trên
+base `b558a7d` với exact manifest/generated scope.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

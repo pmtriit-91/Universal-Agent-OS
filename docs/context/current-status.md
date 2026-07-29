@@ -154,7 +154,23 @@ PASS `1/1`; mixed aggregate expected exit `2` báo đúng `2 passed / 4 deferred
 attempt, zero retry, closed streams và không timeout. Compile/Ruff/format/Pyright
 PASS; working manifest/Core `267/267`, documentation/phase-review `6/6`, Adapter
 `BOUND`, diff check sạch; Final Review toàn diff PASS. Dependency-order behavior
-gate được tính PASS; P1c còn chờ content commit, continuation và handoff P1b4.
+gate được tính PASS. P1b4 đã content/handoff/refresh tại
+`81d2103`/`db4f624`/`d6040c3`, receipt
+`handoff-014eaaad9d8d5fd463291993`.
+
+Read-only P1c inventory trên base `d6040c3` đo `10.732` dòng owner/regression trực
+tiếp và trả `STOP_AND_SPLIT` trước code. P1c chỉ là parent index cho P1c-L gồm
+`P1c1` kernel-backed lock primitive, `P1c2a` Context Memory adoption, `P1c2b`
+Continuity adoption; P1c-P gồm `P1c3` portability three-domain coordination và
+`P1c4` stale-lock shard activation. Mỗi node có scope 6–7 non-generated path,
+ceiling `260–340` dòng, tối đa `10` focused case hoặc `20` integration assertion,
+watchdog `120s`/heartbeat `5s`/process-tree kill/zero retry, Final Review, commit và
+handoff riêng. Kernel advisory lock là liveness authority; TTL/PID-only takeover bị
+cấm và legacy empty lock không có evidence phải fail closed. Claim đầu thiếu working
+manifest đã fail closed/handoff tại `0dfc449`; corrected planning task hiện tại là
+`aos15-w6-p1c-capacity-split-r1` trên base `b558a7d`. P1c1 bị chặn đến planning
+handoff.
+
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và

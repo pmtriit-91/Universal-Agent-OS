@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b3 HANDED_OFF; P1b4 FINAL_REVIEW_PASS/AWAITING_CONTENT_COMMIT**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c STOP_AND_SPLIT, corrected planning checkpoint active**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1b4-dependency-activation`
+Task hiện tại: `aos15-w6-p1c-capacity-split-r1`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -102,8 +102,13 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1b-A | P1b1 | Pure stable dependency-order primitive, missing/cycle/ambiguous fail closed | Handed off at `82117fb` |
 | SP1 Safety / P1b-A | P1b2 | Bind staged-catalog order vào restore-plan contract, giữ target inventory canonical | Handed off at `b11d983` |
 | SP1 Safety / P1b-A | P1b3 | Apply theo validated order, receipt/rollback giữ bằng chứng và fail closed | Handed off at `1696542` |
-| SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Final Review PASS; awaiting content commit |
-| SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b4 |
+| SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Handed off at `db4f624` |
+| SP1 Safety | P1c | Parent index cho stale-lock detection/recovery; không claim nguyên khối | Split by Capacity Gate |
+| SP1 Safety / P1c-L | P1c1 | Kernel-backed transaction-lock primitive và owner evidence | Blocked by P1c planning handoff |
+| SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Blocked by P1c1 |
+| SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Blocked by P1c2a |
+| SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Blocked by P1c2b |
+| SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Blocked by P1c3 |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
 | SP2 Recovery | P2b | Phục hồi partial loss theo criticality, không nâng incomplete state thành authority | Blocked by P2a |
 | SP2 Recovery | P2c | Clean clone khôi phục exact critical set không cần chat | Blocked by P2b |
@@ -1087,6 +1092,68 @@ zero retry, closed streams, không protocol error hoặc timeout.
 documentation-governance và phase-review PASS `6/6`; Adapter `BOUND`,
 `git diff --check` sạch. Final Review toàn diff **PASS**. P1c chỉ mở sau content
 commit, Context Memory continuation và durable handoff P1b4.
+
+P1b4 sau đó đã content/handoff/refresh tại
+`81d2103`/`db4f624`/`d6040c3`, receipt
+`handoff-014eaaad9d8d5fd463291993`; điều kiện inventory P1c đã được thỏa.
+
+## P1c Capacity Gate và sub-plan bắt buộc
+
+Read-only inventory tại base `d6040c3` trả **STOP_AND_SPLIT** trước mọi
+production/test mutation. Bốn owner trực tiếp dài `2.505` dòng Context Memory,
+`1.704` dòng Continuity transaction, `1.423` dòng portability facade và `1.268`
+dòng portability foundation. Sáu regression/registry owner liên quan dài thêm
+`3.832` dòng, đưa vùng đọc trực tiếp lên `10.732` dòng. Một task chung vừa phải đổi
+lock semantics của ba runtime domain, vừa chứng minh crash recovery, vừa activate
+integration shard; nó vượt một behavior concern và không thể review trong trần
+`500` dòng.
+
+Finding kiến trúc là các lock hiện tại chỉ dùng empty-file `O_EXCL`: file tồn tại
+không chứng minh owner còn sống, còn file stale không thể phân biệt an toàn với live
+legacy owner. TTL hoặc PID-only takeover bị loại vì có thể cướp live owner hoặc sai
+khi PID reuse/clock drift. P1c chọn stable lock file với kernel advisory exclusion
+(`fcntl` trên POSIX, `msvcrt` trên Windows) và bounded owner metadata chỉ để chẩn
+đoán. Kernel lock là liveness authority: file còn nhưng kernel lock đã rơi sau crash
+được acquire rồi overwrite metadata; live owner không thể bị takeover. Legacy empty
+lock không có kernel/owner evidence phải fail closed thay vì đoán stale. Transaction
+receipt/status vẫn là authority riêng; lock metadata không bao giờ được diễn giải
+thành apply complete.
+
+P1c trở thành parent index không executable, chia thành hai sub-plan ngắn:
+
+### P1c-L — lock contract, tối đa ba node
+
+1. `P1c1` tạo shared kernel-backed primitive và focused primitive shard. Exact
+   non-generated scope tối đa sáu path, conservative source/test churn tối đa `320`,
+   focused case tối đa `10`.
+2. `P1c2a` chỉ migrate Context Memory acquire/release và một focused shard mới;
+   không thêm case vào `test-context-memory.py` dài `1.640` dòng. Scope tối đa sáu
+   path, churn tối đa `260`, focused case tối đa `8`.
+3. `P1c2b` chỉ migrate Continuity transaction acquire/release và một focused shard
+   mới. Scope tối đa sáu path, churn tối đa `260`, focused case tối đa `8`.
+
+### P1c-P — portability integration, tối đa hai node
+
+1. `P1c3` bind portability coordinator vào ba kernel-backed domain lock theo fixed
+   order, release reverse order, fail closed path/link/runtime unsafe và chứng minh
+   crash-after-acquire không tạo receipt giả-complete. Scope tối đa bảy path, churn
+   tối đa `340`, focused case tối đa `10`.
+2. `P1c4` chỉ activate `stale-lock`, replay read-only proof từ P1c1/P1c2a/P1c2b/P1c3
+   và giữ `multi-generation`, `partial-loss`, `clean-clone` deferred. Conservative
+   test churn tối đa `300`, integration assertion tối đa `20`.
+
+Mỗi node dùng watchdog `120s`, heartbeat `5s`, process-tree kill và zero retry; có
+Final Review, content commit, durable handoff và Context Memory refresh riêng. Ba
+lock engine Control Center, Genesis và Capability Lifecycle không thuộc portability
+lock set của gate này nên không được hấp thụ vào P1c; adoption rộng hơn cần task khác
+thay vì nới scope. Planning checkpoint chỉ được sửa bốn durable authority doc, có
+`0` source/test/schema churn và `0` executable case; P1c1 chỉ mở sau planning
+handoff.
+
+Claim planning đầu tiên đã fail closed trước doc commit vì thiếu working-manifest
+path; receipt `handoff-91a306885de229d5a0790263` xác nhận không source/test/schema
+hoặc durable doc byte nào bị đổi. Corrected claim `aos15-w6-p1c-capacity-split-r1`
+trên base `b558a7d` bao gồm exact working manifest và generated lifecycle scope.
 
 ## Stop conditions
 
