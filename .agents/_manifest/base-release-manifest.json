@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1b1-dependency-order-primitive-working",
-  "created_at": "2026-07-29T13:39:37Z",
+  "release_id": "aos15-w6-p1b2-dependency-plan-contract-working",
+  "created_at": "2026-07-29T14:02:49Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "90e21fa23efad836375e883af0bf52b6af84a149"
+    "created_from_repository_head": "46703d24b6386159017aeb90de491cbec6cd655a"
   },
   "excluded_scopes": [
     "project/**",
@@ -170,7 +170,7 @@
     {
       "path": "_tools/agent_os_continuity_portability_restore.py",
       "type": "file",
-      "sha256": "7b61ccefcdeb9ccbaeedfea029089d9030085252bf681e69d74e31de0ab6b61a"
+      "sha256": "4c0360a082c070e76442e9e230fd9e3d44405b6b6ec896f1cc01891cf36b4144"
     },
     {
       "path": "_tools/agent_os_continuity_portability_retention_archive.py",
@@ -326,6 +326,11 @@
       "path": "_tools/test-continuity-portability-w6-dependency-order.py",
       "type": "file",
       "sha256": "a14940b54b6815e8fb2d3edab59703b533e66c68a3af822b5add0ffa13610117"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-dependency-plan.py",
+      "type": "file",
+      "sha256": "7a1b918b1897c2fecc80379350bdf9311e4bbb6debb5ea6d43a6c0750400f903"
     },
     {
       "path": "_tools/test-continuity-portability-w6-multi-generation.py",
@@ -670,7 +675,7 @@
     {
       "path": "core/contracts/continuity-restore-plan.schema.json",
       "type": "file",
-      "sha256": "7b31a20451004082ea819b53742532d7e06dce5df3db818def7b088397fd3984"
+      "sha256": "0e73818d7e8301942837607d5a325cd2425d8b4da0619cb815404477e3219683"
     },
     {
       "path": "core/contracts/continuity-restore-receipt.schema.json",

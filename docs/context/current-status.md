@@ -112,15 +112,29 @@ source/test/schema churn và `0` executable case; documentation/phase-review `6/
 working manifest `263/263`, lifecycle/Adapter `BOUND`; content/handoff/refresh tại
 `471216b`/`f74474d`/`90e21fa`, receipt
 `handoff-280cec118675567251b3cfd1`.
-P1b1 đang active với đúng hai source/test path, tổng `319/320` dòng. Primitive thuần
+P1b1 giữ đúng hai source/test path, tổng `319/320` dòng. Primitive thuần
 không filesystem IO tạo stable dependency-first order, canonical path + entry ID
 tie-break và fail closed cho missing/cycle/duplicate/ambiguous/permutation state.
 Focused proof PASS `10/10`; exact-file `py_compile`, Ruff check/format và Pyright đều
 PASS dưới watchdog `120s`/heartbeat `5s`/process-tree kill/zero retry. Restore
 plan/apply/schema/W6 registry chưa đổi; dependency-order vẫn deferred. Working
 manifest `265/265`, documentation/phase-review `6/6`, lifecycle/Adapter `BOUND`,
-`git diff --check` sạch và Final Review toàn diff PASS. P1b2 vẫn bị chặn đến content
-commit, continuation và durable handoff P1b1.
+`git diff --check` sạch và Final Review toàn diff PASS. P1b1 đã
+content/handoff/refresh tại `f17f484`/`82117fb`/`46703d2`, receipt
+`handoff-004a5ef6561428a0d22cb3e4`.
+
+P1b2 hiện đã bind projection `target_execution_order` vào restore plan từ staged
+catalog đã hash-bind, trong khi canonical `targets` và inventory digest không đổi.
+Focused proof PASS `10/10`; malformed/unbound catalog, dangling/cycle/ambiguous graph
+và forged/missing order đều fail closed trước write. Actual source/test/schema churn
+đúng `380/380` dòng; compile, test-file Ruff check/format, Pyright và schema JSON
+PASS dưới watchdog. Apply và W6 registry chưa đổi, dependency-order gate vẫn
+deferred. Working manifest `266/266`, documentation/phase-review `6/6`, Core PASS,
+Adapter `BOUND` và diff check sạch; Final Review toàn diff PASS. P1b3 chờ content
+commit/continuation/handoff P1b2. GitHub-hosted Actions tạm không
+khả dụng từ 2026-07-29 đến hết 2026-07-31 do monthly minutes đã cạn, dự kiến reset
+2026-08-01. Không kích hoạt hoặc claim hosted run trong cửa sổ này; failure chỉ do
+exhausted minutes được bỏ qua, còn failure tái lập cục bộ vẫn là product finding.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -331,9 +345,9 @@ admission đã handoff; P1a2b archive collision admission đã handoff; P1a2c re
 collision admission đã handoff; P1a2d Windows-path activation đã handoff tại
 `3d821f0` và refresh `66b9349`. Windows path collision là behavior gate W6 duy nhất
 đã PASS implementation. P1b planning-only đã handoff tại `f74474d`; P1b1 pure
-dependency-order primitive đã Final Review PASS và đang chờ content commit/handoff;
-clean-clone/release proof, dependency order, stale-lock, multi-generation và
-partial-loss vẫn deferred.
+dependency-order primitive đã handoff tại `82117fb`; P1b2 restore-plan contract đã
+Final Review PASS và đang chờ content commit; clean-clone/release proof, dependency
+order, stale-lock, multi-generation và partial-loss vẫn deferred.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.

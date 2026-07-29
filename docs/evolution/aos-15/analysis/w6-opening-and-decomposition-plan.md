@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT HANDED_OFF; P1b1 FINAL_REVIEW_PASS/AWAITING CONTENT COMMIT**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1 HANDED_OFF; P1b2 FINAL_REVIEW_PASS/AWAITING CONTENT COMMIT**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1b1-dependency-order-primitive`
+Task hiện tại: `aos15-w6-p1b2-dependency-plan-contract`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -20,6 +20,12 @@ W6 phải đóng đúng sáu gate còn lại của AOS-15:
 Non-goal: không mở AOS-16/AOS-17, không tạo actual Genesis, không refactor W5 ngoài
 nhu cầu trực tiếp của một gate, không xây generic backup product và không claim
 hosted/cross-platform result từ local simulation.
+
+Từ 2026-07-29 đến hết 2026-07-31, GitHub-hosted Actions không còn minutes trong chu
+kỳ tài khoản và dự kiến reset ngày 2026-08-01. Không task W6 nào được kích hoạt run
+hosted trong cửa sổ này; failure chỉ do exhausted minutes không phải product
+finding. Local watchdog evidence vẫn bắt buộc và không được diễn giải thành hosted
+CI claim; failure tái lập cục bộ vẫn là finding thực.
 
 ## Capacity envelope của parent plan
 
@@ -93,8 +99,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Handed off at `c30cc55` |
 | SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Handed off at `3d821f0` |
 | SP1 Safety | P1b | Parent index cho dependency-ordered restore; không claim nguyên khối | Capacity split handed off at `f74474d` |
-| SP1 Safety / P1b-A | P1b1 | Pure stable dependency-order primitive, missing/cycle/ambiguous fail closed | Final Review PASS; awaiting content commit |
-| SP1 Safety / P1b-A | P1b2 | Bind staged-catalog order vào restore-plan contract, giữ target inventory canonical | Blocked by P1b1 |
+| SP1 Safety / P1b-A | P1b1 | Pure stable dependency-order primitive, missing/cycle/ambiguous fail closed | Handed off at `82117fb` |
+| SP1 Safety / P1b-A | P1b2 | Bind staged-catalog order vào restore-plan contract, giữ target inventory canonical | Final Review PASS; awaiting content commit |
 | SP1 Safety / P1b-A | P1b3 | Apply theo validated order, receipt/rollback giữ bằng chứng và fail closed | Blocked by P1b2 |
 | SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Blocked by P1b3 |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b4 |
@@ -1001,7 +1007,31 @@ Toàn bộ command dùng watchdog `120s`, heartbeat `5s`, process-tree kill và 
 retry. Working manifest có `265/265` entry, không missing/extra/changed/unclassified;
 documentation-governance và phase-review đều PASS `6/6`; lifecycle và Adapter
 `BOUND`; `git diff --check` sạch. Final Review toàn diff không có blocking finding:
-**PASS**. P1b2 vẫn bị chặn đến content commit, continuation và durable handoff P1b1.
+**PASS**. Tại checkpoint này P1b2 còn bị chặn đến content commit, continuation và
+durable handoff P1b1.
+
+P1b1 sau đó đã content/handoff/refresh tại
+`f17f484`/`82117fb`/`46703d2`, receipt
+`handoff-004a5ef6561428a0d22cb3e4`; điều kiện mở P1b2 đã được thỏa.
+
+## P1b2 local verification checkpoint
+
+Restore plan đã bind projection `target_execution_order` tách khỏi canonical
+`targets`/`target_inventory_sha256`. Projection được dựng lại từ exact staged
+catalog entry đã hash-bind; catalog malformed/unbound, dangling edge, cycle,
+ambiguous reference mapping và forged/missing order đều fail closed trước write.
+Apply vẫn chưa đổi và W6 `dependency-order` vẫn deferred đến P1b4.
+
+Actual source/test/schema churn là đúng `380/380` dòng trên ba path; focused proof
+PASS `10/10` trong `7.024s` với watchdog `120s`, heartbeat `5s`, process-tree kill
+và zero retry. `py_compile`, test-file Ruff check/format, exact-file Pyright và JSON
+schema check đều PASS. Restore owner giữ nguyên đúng tám Ruff finding lịch sử của
+baseline, không có finding mới. Hosted Actions không được chạy hoặc claim vì minutes
+tạm hết đến ngày 2026-08-01. Working manifest có `266/266` entry, không
+missing/extra/changed/unclassified; documentation-governance và phase-review đều
+PASS `6/6`; Core PASS, Adapter `BOUND`, `git diff --check` sạch. Final Review xác
+nhận đúng bảy non-generated path, apply/receipt/rollback và W6 registry không đổi:
+**PASS**. P1b3 chỉ mở sau content commit, continuation và durable handoff P1b2.
 
 ## Stop conditions
 

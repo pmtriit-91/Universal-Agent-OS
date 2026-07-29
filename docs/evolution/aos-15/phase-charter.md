@@ -7,7 +7,7 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành
 P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
-đã handoff; P1b1 Final Review PASS, đang chờ content commit**
+và P1b1 đã handoff; P1b2 Final Review PASS, đang chờ content commit**
 
 ## Mục đích
 
@@ -74,7 +74,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning handed off; Windows-path gate PASS; P1b1 Final Review PASS, awaiting content commit; five W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1 handed off; Windows-path gate PASS; P1b2 Final Review PASS, awaiting content commit; five W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -406,7 +406,23 @@ IO và không sửa restore plan/apply/schema/W6 registry. Focused proof PASS `1
 `120s`, heartbeat `5s`, process-tree kill và zero retry. Dependency-order behavior
 gate vẫn deferred. Working manifest `265/265`, documentation/phase-review `6/6`,
 lifecycle/Adapter `BOUND`, `git diff --check` sạch; Final Review toàn diff **PASS**.
-P1b2 chưa mở trước content commit, continuation và handoff riêng của P1b1.
+P1b1 đã content/handoff/refresh tại `f17f484`/`82117fb`/`46703d2`, receipt
+`handoff-004a5ef6561428a0d22cb3e4`.
+
+P1b2 bind `target_execution_order` riêng vào restore plan từ staged catalog đã
+hash-bind và giữ `targets` cùng inventory digest theo canonical path. Focused proof
+PASS `10/10`; malformed/unbound catalog, dangling/cycle/ambiguous graph và
+forged/missing order đều fail closed trước write. Actual source/test/schema churn
+đúng `380/380` dòng; compile, test-file Ruff check/format, Pyright và schema JSON
+đều PASS dưới watchdog. Apply/W6 registry chưa đổi và dependency-order gate vẫn
+deferred. Working manifest `266/266`, documentation/phase-review `6/6`, Core PASS,
+Adapter `BOUND` và diff check sạch; Final Review toàn diff **PASS**. P1b3 chờ content
+commit, continuation và handoff riêng của P1b2.
+
+GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
+đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run
+hosted trong cửa sổ này, không claim hosted CI từ local proof và không coi failure
+chỉ do exhausted minutes là product finding; failure tái lập cục bộ vẫn chặn task.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

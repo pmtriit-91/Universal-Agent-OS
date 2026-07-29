@@ -360,7 +360,7 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành b�
 P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
-đã handoff; P1b1 Final Review PASS, đang chờ content commit.**
+và P1b1 đã handoff; P1b2 Final Review PASS, đang chờ content commit.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -550,8 +550,22 @@ missing/cycle/duplicate/ambiguous/permutation guards. Focused proof PASS `10/10`
 exact-file compile, Ruff check/format và Pyright đều PASS. Restore
 plan/apply/schema/W6 registry chưa đổi; dependency-order vẫn deferred. Working
 manifest `265/265`, documentation/phase-review `6/6`, lifecycle/Adapter `BOUND` và
-Final Review toàn diff PASS. P1b2 chờ content commit/continuation/handoff P1b1.
-AOS-14 vẫn là verified release gần nhất và chưa có hosted CI claim mới.
+Final Review toàn diff PASS. P1b1 đã content/handoff/refresh tại
+`f17f484`/`82117fb`/`46703d2`, receipt
+`handoff-004a5ef6561428a0d22cb3e4`.
+
+P1b2 giữ canonical target inventory và thêm restore-plan projection
+`target_execution_order` được recompute từ staged catalog đã hash-bind. Focused
+proof PASS `10/10`; malformed/unbound catalog, dangling/cycle/ambiguous graph và
+forged/missing order đều fail closed trước write. Actual source/test/schema churn
+đúng `380/380` dòng; compile, test-file Ruff/format, Pyright và schema JSON PASS.
+Apply/W6 registry chưa đổi; dependency-order vẫn deferred và repository Final Review
+PASS với working manifest `266/266`, documentation/phase-review `6/6`, Core PASS,
+Adapter `BOUND` và diff check sạch. P1b3 chờ content commit/continuation/handoff P1b2.
+GitHub-hosted Actions không được chạy hoặc claim từ 2026-07-29 đến hết 2026-07-31 vì
+monthly minutes đã cạn, dự kiến reset ngày 2026-08-01; failure chỉ do exhausted
+minutes không phải product finding, còn local failure vẫn chặn. AOS-14 vẫn là
+verified release gần nhất và chưa có hosted CI claim mới.
 
 Công việc:
 

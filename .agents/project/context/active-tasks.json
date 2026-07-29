@@ -2054,6 +2054,40 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1b2-dependency-plan-contract",
+      "title": "Bind staged continuity catalog dependency order into the restore-plan contract",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/core/contracts/continuity-restore-plan.schema.json",
+        ".agents/_tools/test-continuity-portability-w6-dependency-plan.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "46703d24b6386159017aeb90de491cbec6cd655a",
+      "status": "active",
+      "claimed_at": "2026-07-29T13:47:53Z",
+      "updated_at": "2026-07-29T13:47:53Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-004a5ef6561428a0d22cb3e4.json",
+        ".agents/_tools/agent_os_continuity_dependency_order.py",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/core/contracts/continuity-restore-plan.schema.json",
+        ".agents/core/contracts/continuity-catalog.schema.json"
+      ]
     }
   ]
 }
