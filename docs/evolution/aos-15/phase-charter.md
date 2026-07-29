@@ -5,8 +5,9 @@ PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a�
 handoff; P1a bị tách thành P1a1/P1a1r/P1a2; P1a1 đã supersede sau continuation
 regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành
 P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
-P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã Final Review
-PASS, đang chờ handoff**
+P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
+inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
+Final Review PASS, đang chờ handoff**
 
 ## Mục đích
 
@@ -73,7 +74,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2c handed off; P1a2d Windows-path activation Final Review PASS, awaiting handoff; five W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d handed off; Windows-path gate PASS; P1b split planning Final Review PASS, awaiting handoff; five W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -379,7 +380,25 @@ P1a2b archive admission đã content/handoff/refresh tại
 source/test churn, PASS focused `10/10` và W5 restore regression `23/23`;
 content/handoff/refresh tại `778b692`/`c30cc55`/`9f7be7e`. P1a2d giữ 215 dòng test
 churn, selector Windows-path PASS `1/1`; mixed aggregate giữ đúng một pass và năm
-deferred case. Final Review PASS, đang chờ content commit/handoff.
+deferred case; content/handoff/refresh tại `44bfb2d`/`3d821f0`/`66b9349`, receipt
+`handoff-d908ed52f1e4f6afe64bb9e2`.
+
+Read-only P1b inventory trên base `66b9349` đo restore owner `1.631` dòng,
+continuity doctor `1.364` dòng và W5 restore shard `719` dòng, đồng thời xác định
+dependency truth nằm trong staged catalog trong khi `targets`/backup/receipt hiện
+giữ canonical path order. P1b nguyên khối vì vậy trả `STOP_AND_SPLIT` trước mọi
+source/schema/test mutation. P1b chỉ còn là parent index cho P1b1 pure graph
+primitive, P1b2 restore-plan order contract, P1b3 ordered apply/receipt/rollback và
+P1b4 shard activation. Mỗi node có tối đa 6–7 non-generated path, ceiling
+`300–380` dòng, tối đa `10` focused case hoặc `20` integration assertion, watchdog
+`120s`/heartbeat `5s`/process-tree kill/zero retry, Final Review, commit và handoff
+riêng. P1c bị chặn đến khi P1b4 handoff.
+
+P1b planning Final Review PASS với đúng bốn durable doc path, `0` source/test/schema
+churn và `0` executable case; documentation/phase-review `6/6`, working manifest
+`263/263`, lifecycle/Adapter `BOUND`, mọi command có watchdog và zero retry. P1b1
+vẫn bị chặn đến content commit, Context Memory continuation và durable handoff của
+planning task.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

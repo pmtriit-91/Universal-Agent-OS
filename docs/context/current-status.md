@@ -84,8 +84,7 @@ primitive và PASS focused `12/12` + `8/8` trong 290 dòng source/test churn; co
 `1769623`, handoff `304ca50`, receipt `handoff-42f0d7b2bca30dd931111408` và refresh
 `FRESH` `07f1085` đã hoàn tất. P1a2 inventory đo ba consumer 1.493/1.020/1.604 dòng,
 trả `STOP_AND_SPLIT` trước code thành P1a2a export, P1a2b archive, P1a2c restore và
-P1a2d activation/integration. W6 shard vẫn deferred, chưa behavior gate nào được
-tính PASS. P1a2 planning đã content/handoff/refresh tại
+P1a2d activation/integration. P1a2 planning đã content/handoff/refresh tại
 `5540c33`/`b0a2dd8`/`9103095`. P1a2a export admission giữ 232 dòng source/test churn,
 PASS focused `7/7` và existing export `32/32`; content/handoff/refresh tại
 `857c05c`/`9b27351`/`632c1ca`. P1a2b archive admission giữ 249 dòng source/test
@@ -94,7 +93,24 @@ content/handoff/refresh tại `0e250ce`/`8ee9259`/`97d3ec6`. P1a2c restore admis
 giữ 213 dòng source/test churn, PASS focused `10/10` và existing restore `23/23`;
 content/handoff/refresh tại `778b692`/`c30cc55`/`9f7be7e`. P1a2d giữ 215 dòng test
 churn; selector Windows-path PASS `1/1`, mixed aggregate giữ đúng `1 pass / 5
-deferred`; Final Review PASS, đang chờ content commit/handoff.
+deferred`; content/handoff/refresh tại `44bfb2d`/`3d821f0`/`66b9349`, receipt
+`handoff-d908ed52f1e4f6afe64bb9e2`. Windows path collision là behavior gate W6 duy
+nhất đã PASS.
+
+Read-only P1b inventory trên base `66b9349` trả `STOP_AND_SPLIT` trước mọi
+production/schema/test mutation. Owner restore `1.631` dòng, continuity doctor
+`1.364` dòng và W5 restore shard `719` dòng; dependency truth nằm trong staged
+catalog, còn restore target/backup/receipt đang bind canonical path order. P1b từ
+đây chỉ là parent index cho P1b1 pure stable dependency-order primitive, P1b2 staged
+catalog + restore-plan order contract, P1b3 ordered apply/receipt/rollback và P1b4
+W6 activation. Mỗi node có 6–7 non-generated path, ceiling `300–380` dòng, tối đa
+`10` focused case hoặc `20` integration assertion, watchdog `120s`/heartbeat
+`5s`/process-tree kill/zero retry, Final Review, commit và handoff riêng. P1c bị
+chặn đến P1b4 handoff.
+Planning checkpoint đã Final Review PASS với đúng bốn durable doc path, `0`
+source/test/schema churn và `0` executable case; documentation/phase-review `6/6`,
+working manifest `263/263`, lifecycle/Adapter `BOUND`. P1b1 vẫn chờ content commit,
+Context Memory continuation và durable handoff của planning task.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -302,10 +318,12 @@ W6 planning/control plane P0a–P0b đã handoff. P0c bị tách thành P0c1 sha
 supervisor và P0c2 six-shard registry; cả hai đã handoff. P1a1r đã handoff; task
 planning-only `aos15-w6-p1a2-capacity-split` đã handoff; P1a2a export collision
 admission đã handoff; P1a2b archive collision admission đã handoff; P1a2c restore
-collision admission đã handoff; P1a2d Windows-path activation đang ở Final Review
-PASS trước content commit/handoff. Windows path collision là behavior gate W6 duy
-nhất đã PASS implementation; clean-clone/release proof, dependency order,
-stale-lock, multi-generation và partial-loss vẫn deferred.
+collision admission đã handoff; P1a2d Windows-path activation đã handoff tại
+`3d821f0` và refresh `66b9349`. Windows path collision là behavior gate W6 duy nhất
+đã PASS implementation. P1b planning-only đã Final Review PASS cho durable split
+P1b1–P1b4 và đang chờ content commit/handoff;
+clean-clone/release proof, dependency order, stale-lock, multi-generation và
+partial-loss vẫn deferred.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.

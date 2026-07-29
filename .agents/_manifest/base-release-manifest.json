@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1a2d-windows-path-activation-working",
-  "created_at": "2026-07-29T13:10:00Z",
+  "release_id": "aos15-w6-p1b-capacity-split-working",
+  "created_at": "2026-07-29T13:24:54Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "9f7be7e297e1f74b304b1a69d17319113d08ad7e"
+    "created_from_repository_head": "66b934963f973709c73b30071d5cebdc113a96ad"
   },
   "excluded_scopes": [
     "project/**",

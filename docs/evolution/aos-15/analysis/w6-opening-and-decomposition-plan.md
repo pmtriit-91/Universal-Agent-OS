@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2c HANDED_OFF; P1a2d FINAL_REVIEW_PASS/AWAITING HANDOFF**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT FINAL_REVIEW_PASS/AWAITING HANDOFF**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1a2d-windows-path-activation`
+Task hiện tại: `aos15-w6-p1b-capacity-split`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -56,8 +56,12 @@ SP0 Control plane
                                  P1a2a export -> P1a2b archive -> P1a2c restore
                                P1a2-I integration
                                  -> P1a2d activate windows-path shard
-                                   -> P1b dependency-ordered restore
-                                     -> P1c stale-lock recovery
+                                   -> P1b bounded parent index
+                                        P1b-A dependency-order contract
+                                          P1b1 primitive -> P1b2 plan -> P1b3 apply/rollback
+                                        P1b-I integration
+                                          -> P1b4 activate dependency-order shard
+                                            -> P1c stale-lock recovery
                -> SP2 Recovery proofs
                     P2a multi-generation portability
                     P2b partial-loss recovery
@@ -87,9 +91,13 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1a2-A | P1a2a | Export producer và manifest collision admission | Handed off at `9b27351` |
 | SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Handed off at `8ee9259` |
 | SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Handed off at `c30cc55` |
-| SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Final Review PASS; awaiting handoff |
-| SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a2d |
-| SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b |
+| SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Handed off at `3d821f0` |
+| SP1 Safety | P1b | Parent index cho dependency-ordered restore; không claim nguyên khối | Capacity split Final Review PASS; awaiting handoff |
+| SP1 Safety / P1b-A | P1b1 | Pure stable dependency-order primitive, missing/cycle/ambiguous fail closed | Ready after P1b planning handoff |
+| SP1 Safety / P1b-A | P1b2 | Bind staged-catalog order vào restore-plan contract, giữ target inventory canonical | Blocked by P1b1 |
+| SP1 Safety / P1b-A | P1b3 | Apply theo validated order, receipt/rollback giữ bằng chứng và fail closed | Blocked by P1b2 |
+| SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Blocked by P1b3 |
+| SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b4 |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
 | SP2 Recovery | P2b | Phục hồi partial loss theo criticality, không nâng incomplete state thành authority | Blocked by P2a |
 | SP2 Recovery | P2c | Clean clone khôi phục exact critical set không cần chat | Blocked by P2b |
@@ -97,8 +105,9 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP3 Release | P3b | Hosted evidence trên platform được roadmap yêu cầu | Blocked by P3a + external authority |
 | SP3 Release | P3c | Cumulative Phase Review Gate, release/closeout/handoff | Blocked by P3b |
 
-Mỗi bounded executable sequence tối đa ba node; P1a2 vì vậy dùng P1a2-A ba node và
-P1a2-I một node dưới một parent index không executable. Trước khi claim từng node,
+Mỗi bounded executable sequence tối đa ba node; P1a2 và P1b vì vậy đều dùng một
+sub-plan implementation ba node cùng một integration node dưới parent index không
+executable. Trước khi claim từng node,
 agent phải bổ sung
 exact path scope, LOC estimate, case budget, timeout budget và acceptance matrix.
 Nếu một node cần hơn một behavior domain, nó phải tách tiếp thành `a`, `b`, `c`;
@@ -816,6 +825,164 @@ Verdict: **PASS** cho Windows-path shard activation/integration. Behavior gate
 `windows-portable-path-collisions` được tính PASS; P1b chỉ mở sau content commit,
 Context Memory continuation và durable handoff P1a2d. Năm W6 gate còn lại vẫn
 deferred.
+
+Sau verdict, P1a2d đã content-checkpoint tại `44bfb2d`, handoff tại `3d821f0` bằng
+receipt `handoff-d908ed52f1e4f6afe64bb9e2`, rồi refresh Context Memory `FRESH` tại
+`66b9349`.
+
+## P1b Capacity Gate và sub-plan bắt buộc
+
+Read-only inventory tại base `66b9349` trả **STOP_AND_SPLIT** trước mọi
+production/test mutation:
+
+- restore behavior owner dài `1.631` dòng, continuity graph doctor `1.364` dòng và
+  W5 restore regression `719` dòng; vùng đọc trực tiếp đã `3.714` dòng trước khi
+  tính schema, W6 registry và fixture support;
+- `plan_restore()` giữ `targets` theo canonical path order, còn backup index,
+  receipt và validator đều hash hoặc kiểm thứ tự inventory đó. Đảo trực tiếp
+  `targets` sẽ trộn dependency execution với inventory/provenance và mở rộng
+  rollback surface;
+- dependency truth chỉ tồn tại trong staged payload
+  `.agents/project/context/continuity.json`; export manifest chỉ mang
+  `reference_ids` và catalog summary hash. Plan admission vì vậy phải đọc, kiểm và
+  project graph từ staged catalog trước apply;
+- P1b nguyên khối đi qua bốn concern review độc lập: graph primitive, restore-plan
+  contract, apply/receipt/rollback transaction và W6 activation. Nó đồng thời chạm
+  hai Core schema boundary cùng các test owner, nên vi phạm Capacity Gate dù từng
+  diff con có thể dưới 500 dòng;
+- không source, schema hoặc test byte P1b nào được đổi trong inventory checkpoint.
+
+P1b từ đây chỉ là parent index, không được claim làm một implementation task. Thiết
+kế chọn giữ `targets` sorted theo path làm canonical inventory và tạo một order
+projection riêng được plan hash bảo vệ. Alternative đảo `targets` bị loại vì làm
+backup/receipt order mang hai semantic; alternative tin order từ export manifest bị
+loại vì manifest không sở hữu dependency graph; alternative gọi continuity doctor
+trên live tree bị loại vì restore phải quyết định từ staged source trước write.
+
+Sub-plan P1b-A gồm ba node contract tuần tự; P1b-I chỉ activation/integration. Node
+sau chỉ mở sau content commit, Final Review, Context Memory continuation và durable
+handoff của node trước.
+
+### P1b1 — stable dependency-order primitive
+
+Outcome duy nhất: dựng deterministic topological order cho restore target từ staged
+catalog references; chỉ `requires` và `generated-from` tạo ordering edge; dangling
+reference, cycle, duplicate/ambiguous reference-to-target mapping hoặc output không
+phải exact permutation đều fail closed. Independent node dùng canonical path làm
+tie-break ổn định.
+
+Exact non-generated writable scope tối đa sáu path:
+
+1. `.agents/_tools/agent_os_continuity_dependency_order.py`;
+2. `.agents/_tools/test-continuity-portability-w6-dependency-order-primitive.py`;
+3. `docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md`;
+4. `docs/evolution/aos-15/phase-charter.md`;
+5. `docs/roadmap.md`;
+6. `docs/context/current-status.md`.
+
+Primitive không đọc/ghi filesystem và không sửa restore plan/apply. Conservative
+source/test churn tối đa `320` dòng, focused case tối đa `10`; W6
+`dependency-order` vẫn deferred. Verification dùng timeout tối đa `120s`, heartbeat
+`5s`, process-tree kill và zero retry; task có Final Review, commit và handoff riêng.
+
+### P1b2 — staged catalog và restore-plan order contract
+
+Outcome duy nhất: `plan_restore()` đọc catalog payload đã stage và đã hash-bind,
+project order qua primitive P1b1, rồi ghi order projection vào restore plan; validator
+recompute exact order và reject forged/missing/cycle/ambiguous state. `targets` và
+`target_inventory_sha256` tiếp tục giữ canonical path order; apply behavior chưa đổi
+ở node này.
+
+Exact non-generated writable scope tối đa bảy path:
+
+1. `.agents/_tools/agent_os_continuity_portability_restore.py`;
+2. `.agents/core/contracts/continuity-restore-plan.schema.json`;
+3. `.agents/_tools/test-continuity-portability-w6-dependency-plan.py`;
+4. `docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md`;
+5. `docs/evolution/aos-15/phase-charter.md`;
+6. `docs/roadmap.md`;
+7. `docs/context/current-status.md`.
+
+Conservative source/test/schema churn tối đa `380` dòng, focused case tối đa `10`.
+Schema/runtime required-field parity, stale/forged plan rejection và zero-write
+preflight là acceptance bắt buộc. W6 gate vẫn deferred; cùng watchdog budget
+`120s`/heartbeat `5s`/process-tree kill/zero retry và handoff riêng.
+
+### P1b3 — ordered apply, receipt và rollback boundary
+
+Outcome duy nhất: `apply_restore()` dereference đúng validated order projection;
+backup inventory vẫn path-sorted, receipt bind execution order, post-apply verify đủ
+target và injected mid-order failure rollback byte-for-byte. Order drift sau plan,
+unknown entry hoặc duplicate entry phải fail trước write.
+
+Exact non-generated writable scope tối đa bảy path:
+
+1. `.agents/_tools/agent_os_continuity_portability_restore.py`;
+2. `.agents/core/contracts/continuity-restore-receipt.schema.json`;
+3. `.agents/_tools/test-continuity-portability-w6-dependency-apply.py`;
+4. `docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md`;
+5. `docs/evolution/aos-15/phase-charter.md`;
+6. `docs/roadmap.md`;
+7. `docs/context/current-status.md`.
+
+Conservative source/test/schema churn tối đa `380` dòng, focused case tối đa `10`.
+Existing W5 restore regression phải chạy bằng shard/selector bounded, không được nạp
+aggregate W5/W6. W6 dependency case vẫn deferred cho đến P1b4; cùng watchdog và
+handoff boundary riêng.
+
+### P1b4 — dependency-order shard activation và integration
+
+Outcome duy nhất: replay ba focused proof đã handoff, activate đúng W6 case
+`dependency-ordered-restore`, và chứng minh bốn case còn lại tiếp tục fail closed
+`W6_CASE_DEFERRED`.
+
+Exact non-generated writable scope tối đa sáu path:
+
+1. `.agents/_tools/test-continuity-portability-w6.py`;
+2. `.agents/_tools/test-continuity-portability-w6-dependency-order.py`;
+3. `docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md`;
+4. `docs/evolution/aos-15/phase-charter.md`;
+5. `docs/roadmap.md`;
+6. `docs/context/current-status.md`.
+
+Ba focused proof module P1b1–P1b3 là read-only evidence. Conservative test churn tối
+đa `300` dòng và executable integration assertion budget tối đa `20`. Selector phải
+PASS đúng `1/1`; mixed aggregate phải báo `2 pass / 4 deferred` và expected exit `2`,
+không nâng shard khác. Mỗi worker tối đa `120s`, heartbeat `5s`, process-tree kill,
+zero retry; node có Final Review, content commit và handoff riêng. Chỉ P1b4 được tính
+là behavior gate dependency-order PASS và mới mở P1c.
+
+Generated/application scope chung của từng node gồm working manifest, active-task
+ledger, context manifest, hot/warm store, Project Memory projection và handoff
+receipt. Planning task `aos15-w6-p1b-capacity-split` chỉ ghi bốn durable doc path,
+`0` source/test/schema churn và `0` executable case; documentation/phase-review
+timeout tối đa `60s`, Context Memory timeout `120s`, rồi handoff độc lập trước P1b1.
+
+Risk còn lại: staged catalog validation phải dùng cùng shape/edge semantic với
+continuity doctor mà không chạy doctor trên live tree; P1b1/P1b2 sở hữu mitigation
+và parity acceptance này. Black-swan catalog lớn vẫn chịu policy bounds; không node
+nào được nâng max entry/byte hoặc timeout. Rollback là quay lại content commit gần
+nhất của từng child task; parent index không chứa production byte để rollback.
+
+## P1b capacity-split Final Review checkpoint
+
+Task planning-only giữ đúng bốn non-generated durable doc path, `0` source/test/schema
+churn và `0` executable case. Final Review đối chiếu toàn bộ diff với Capacity Gate,
+authority boundary và dependency sequence:
+
+- inventory bind base `66b9349`; không production, schema, W5 shard hoặc W6 shard
+  byte nào bị sửa;
+- contradiction search không còn trạng thái P1a2d “awaiting handoff”, không còn P1b
+  blocked bởi P1a2d, và bốn child node có outcome/scope/budget/handoff riêng;
+- documentation-governance và phase-review contract đều PASS `6/6`;
+- working manifest `aos15-w6-p1b-capacity-split-working` có `263/263` entry, không
+  missing/extra/changed/unclassified; lifecycle và Adapter đều `BOUND`;
+- mọi verification command dùng hard timeout tối đa `120s`, heartbeat `5s`,
+  process-tree kill và zero automatic retry; `git diff --check` sạch.
+
+Verdict: **PASS** cho planning/capacity split. Không behavior gate mới được tính
+PASS; dependency-order vẫn deferred. P1b1 chỉ được mở sau content commit, Context
+Memory continuation và durable handoff của task planning này.
 
 ## Stop conditions
 

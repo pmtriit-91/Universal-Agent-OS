@@ -358,7 +358,8 @@ PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a�
 handoff; P1a bị tách thành P1a1/P1a1r/P1a2; P1a1 đã supersede sau continuation
 regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành bốn node
 P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
-admission và P1a2c restore admission đã handoff; P1a2d Windows-path activation đã
+admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
+inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
 Final Review PASS, đang chờ handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
@@ -529,9 +530,20 @@ focused `8/8` và retention/archive regression `17/17`; content/handoff/refresh 
 admission trong 213 dòng source/test churn, PASS focused `10/10` và W5 restore
 regression `23/23`; content/handoff/refresh tại `778b692`/`c30cc55`/`9f7be7e`.
 P1a2d giữ 215 dòng test churn, activate đúng một Windows-path case, selector PASS
-`1/1`; mixed aggregate báo đúng `1 pass / 5 deferred` và vẫn fail closed. Final
-Review PASS, đang chờ content commit/handoff. AOS-14 vẫn là verified release gần nhất
-và chưa có hosted CI claim mới.
+`1/1`; mixed aggregate báo đúng `1 pass / 5 deferred` và vẫn fail closed;
+content/handoff/refresh tại `44bfb2d`/`3d821f0`/`66b9349`. Read-only P1b inventory
+trên base `66b9349` xác định restore owner `1.631` dòng, continuity doctor `1.364`
+dòng và W5 restore shard `719` dòng; plan/apply, graph validation, hai schema
+boundary và W6 integration là bốn concern độc lập. P1b nguyên khối vì vậy bị chặn
+trước code và trở thành parent index cho P1b1 stable graph primitive, P1b2 staged
+catalog + restore-plan order contract, P1b3 ordered apply/receipt/rollback và P1b4
+dependency-order activation. Mỗi node có exact 6–7 non-generated path, ceiling
+`300–380` dòng, case budget hữu hạn, watchdog `120s`/heartbeat `5s`/process-tree
+kill/zero retry, Final Review, commit và durable handoff riêng. P1c chỉ mở sau P1b4.
+Planning checkpoint PASS với đúng bốn durable doc path, `0` source/test/schema churn,
+documentation/phase-review `6/6`, working manifest `263/263` và
+lifecycle/Adapter `BOUND`; P1b1 vẫn chờ content commit + handoff của planning task.
+AOS-14 vẫn là verified release gần nhất và chưa có hosted CI claim mới.
 
 Công việc:
 
