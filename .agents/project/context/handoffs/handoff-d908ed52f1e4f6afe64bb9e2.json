@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d908ed52f1e4f6afe64bb9e2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1a2d-windows-path-activation",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "44bfb2da966e80c817cda75073c722857383f101",
+  "created_at": "2026-07-29T13:11:45Z",
+  "verified_outcomes": [
+    "The W6 registry now has exactly one executable case, windows-portable-path-collisions, while the other five registered cases remain deferred with unchanged case-set hash.",
+    "The Windows-path selector passed one of one W6 case by replaying the handed-off export 7 of 7, archive 8 of 8, and restore 10 of 10 proofs under bounded supervision.",
+    "The six-shard mixed aggregate remained fail closed with expected exit 2, one executable and passed case, five deferred cases, W6_CASE_DEFERRED, closed streams, no timeout, and zero retry.",
+    "The implementation stayed at 215 of 300 source/test churn with no production or consumer-shard mutation; static checks passed, governance checks passed 6 of 6, manifest matched 263 of 263, and lifecycle plus Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "Dependency-ordered restore, stale-lock recovery, multi-generation portability, partial-loss recovery, and clean-clone proof remain deferred and are not implementation PASS.",
+    "P1b must begin with read-only inventory and STOP_AND_SPLIT if dependency-DAG planning and apply ordering cannot fit one bounded behavior node; it must not absorb P1c stale-lock work.",
+    "The mixed W6 aggregate is intentionally blocked until every remaining shard is implemented and handed off; a selector PASS is not an AOS-15 release PASS."
+  ],
+  "next_action": "Commit this handoff, refresh Context Memory to FRESH, then inventory only P1b dependency-ordered restore and define bounded sub-plan(s) before any production or test mutation.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "8110e83b515046f477bfc546856a1274ca90750a1932d727f221c7463267d53a",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "16825a3d8376d9f928bd6042e59da3227580599257e7e05f96085b797a9d638e",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "86a88dfe4fc508f8668acb504e2959e994e5799dee37fd687fd7451e0f4e8fa6",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
+      "sha256": "578f284c9d84e15dce601c32d5a340eb82cb92f5c1bc38489e5630c4e6202350",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path-archive.py",
+      "sha256": "735e5e483551618c5bccc19d3073db3ab3c1f44f7c31efbc7878116204999748",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path-restore.py",
+      "sha256": "2da3f41a24917a7017965c9b0622e6af890bc76c1ce7e8465cf709ab83f20c5f",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "96236ec0b2957cc184c9fdb1ea07053ccb5979033f2bc94b38095b3eceae98bd",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "07df33460e1f0ef185bace5ab7a33fe1ee8a41af186c5d2eb7d04f6b2ebd893d",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "ec42489d089778ad2012416099af6b362049be083ad1e0ae41197c24c0ac928a",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "b1a796df92588a1b662b48a7e44c58c1c241874f0c5c97b0a7fcaba06c2b553b",
+      "git_commit": "44bfb2da966e80c817cda75073c722857383f101"
+    }
+  ],
+  "content_sha256": "fd05ed2b58217f67813feeca1eb0ca746b6a678ab1d245b86538978273bcb14f"
+}
