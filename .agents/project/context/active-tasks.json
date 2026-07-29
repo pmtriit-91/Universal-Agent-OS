@@ -1738,16 +1738,20 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "8fdce61a733b526e4ed0e875595041ba2c337174",
-      "status": "active",
+      "base_commit": "ca1d50712d3b0842ed081afa4bb6622b9e5d5d1d",
+      "status": "handed-off",
       "claimed_at": "2026-07-29T08:27:05Z",
-      "updated_at": "2026-07-29T08:27:05Z",
+      "updated_at": "2026-07-29T08:38:56Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
         ".agents/project/context/handoffs/handoff-fde52094e412f5b3e4d11206.json",
         ".agents/_tools/agent_os_paths.py",
-        ".agents/_tools/test-portable-paths.py"
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ]
