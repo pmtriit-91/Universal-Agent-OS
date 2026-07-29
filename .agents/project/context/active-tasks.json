@@ -1506,17 +1506,19 @@
         "docs/evolution/aos-15/phase-charter.md",
         "docs/roadmap.md"
       ],
-      "base_commit": "13fe73d2105e3553f236629a4a39b5099cc891bb",
-      "status": "active",
+      "base_commit": "e2c53a2fcff68cb360be8a7575e0e713bb33e191",
+      "status": "handed-off",
       "claimed_at": "2026-07-29T02:58:22Z",
-      "updated_at": "2026-07-29T02:58:22Z",
+      "updated_at": "2026-07-29T03:17:21Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/decisions/w5-rescue-strategy.md",
         "docs/evolution/aos-15/analysis/w5-rescue-plan.md",
         "docs/evolution/aos-15/analysis/w5-rescue-inventory.md",
         "docs/evolution/aos-15/analysis/w5-retention-portability-design.md",
-        "docs/evolution/aos-15/analysis/w5-r4b-static-convergence-review.md"
+        "docs/evolution/aos-15/analysis/w5-r4b-static-convergence-review.md",
+        "docs/evolution/aos-15/analysis/w5-r5b-closeout-review.md",
+        "docs/evolution/aos-15/evidence/aos15-w5-r5b-closeout-verification.json"
       ]
     }
   ]
