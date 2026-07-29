@@ -354,9 +354,9 @@ Exit gate:
 ### AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a–P0c1 đã
-handoff; P0c2 six-shard deferred registry đã PASS_AFTER_REMEDIATION và đang chờ
-handoff; behavior implementation bị chặn.**
+PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a–P0c2 đã
+handoff; P1a bị tách thành P1a1 primitive và P1a2 consumer admission; P1a1 đã
+PASS_AFTER_REMEDIATION và đang chờ handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -505,8 +505,12 @@ và P0c2 six-shard registry. P0c1 giữ exact W5 parity `83/83`, đã
 PASS_AFTER_REMEDIATION sau khi conservative source/test churn được hạ từ 527 về đúng
 trần 500, rồi handoff tại `dbb1c21`. P0c2 actual giữ 11 non-generated path, 427 dòng
 test-source và đúng sáu case non-executable; focused registry/selector fail closed,
-Final Review PASS_AFTER_REMEDIATION và task đang chờ handoff, chưa mở behavior gate.
-AOS-14 vẫn là verified release gần nhất và chưa có hosted CI claim mới.
+Final Review PASS_AFTER_REMEDIATION rồi handoff tại `8fdce61`. P1a inventory tiếp tục
+`STOP_AND_SPLIT` thành P1a1 shared portable-path primitive và P1a2 consumer
+admission/shard activation để tránh một checkpoint sát trần 500 dòng. P1a1 actual
+giữ sáu non-generated path/109 source-test churn, focused contract `12/12`, W6 shard
+vẫn deferred và Final Review PASS_AFTER_REMEDIATION; task đang chờ handoff. AOS-14
+vẫn là verified release gần nhất và chưa có hosted CI claim mới.
 
 Công việc:
 

@@ -1,6 +1,6 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c1 HANDED_OFF; P0c2 ACCEPTED/AWAITING HANDOFF; behavior implementation BLOCKED**
+Trạng thái: **P0a–P0c2 HANDED_OFF; P1a SPLIT; P1a1 ACCEPTED/AWAITING HANDOFF**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
 Task hiện tại: `aos15-w6-p0c1-supervisor-extraction`
@@ -48,8 +48,10 @@ SP0 Control plane
            P0c1 shared supervisor extraction
              -> P0c2 six-shard deferred registry
                -> SP1 Safety contracts
-                    P1a Windows path collision
-                    P1b dependency-ordered restore
+                    P1a Windows path collision parent
+                      -> P1a1 portable-path primitive
+                        -> P1a2 consumer admission + shard activation
+                          -> P1b dependency-ordered restore
                     P1c stale-lock recovery
                -> SP2 Recovery proofs
                     P2a multi-generation portability
@@ -72,9 +74,11 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP0 Control plane | P0b | Boot/planner/reviewer projection và focused drift fixture | Handed off at `398e6f9` |
 | SP0 Control plane | P0c | Parent index cho bounded harness; không được claim nguyên khối | Split by Capacity Gate |
 | SP0 Control plane | P0c1 | Tách shared process supervisor, giữ W5 83-case parity | Handed off at `dbb1c21` |
-| SP0 Control plane | P0c2 | Registry và sáu shard W6 ở trạng thái non-executable | Accepted; awaiting handoff |
-| SP1 Safety | P1a | Fail closed cho Windows reserved/case-fold/Unicode collision | Blocked by P0c2 |
-| SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a |
+| SP0 Control plane | P0c2 | Registry và sáu shard W6 ở trạng thái non-executable | Handed off at `8fdce61` |
+| SP1 Safety | P1a | Parent index cho Windows portable-path contract; không claim nguyên khối | Split by Capacity Gate |
+| SP1 Safety | P1a1 | Shared primitive cho reserved/invalid/trailing và collision key | Accepted; awaiting handoff |
+| SP1 Safety | P1a2 | Consumer admission cho export/archive/restore và activate `windows-path` | Blocked by P1a1 |
+| SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a2 |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
 | SP2 Recovery | P2b | Phục hồi partial loss theo criticality, không nâng incomplete state thành authority | Blocked by P2a |
@@ -103,8 +107,10 @@ không sửa parent scope để hấp thụ phần phát sinh.
 
 ### SP1 — Safety contracts
 
-- P1a: collision được normalize theo target Windows semantics trước mọi write; không
-  làm yếu POSIX path containment.
+- P1a1: shared path primitive reject Windows reserved/invalid/trailing component và
+  sinh NFC + case-fold collision key độc lập host; chưa claim end-to-end gate.
+- P1a2: export/archive/restore admission dùng collision key trước mọi write; chỉ
+  `windows-path` shard được activate, không làm yếu POSIX containment.
 - P1b: restore order xuất phát từ dependency graph; missing/cycle/ambiguous edge fail
   closed trước apply; rollback boundary giữ nguyên.
 - P1c: lock live không bị chiếm; stale lock chỉ recover bằng evidence bounded; crash
@@ -153,10 +159,12 @@ source hash và next bounded diagnostic trước khi tiếp tục.
   `handoff-68a7d58ac8c842b71b3429fe`.
 - P0c1 content: `7f5dd8e`; handoff commit `dbb1c21`, receipt
   `handoff-3219b23ea6fb9fc8125677e7`.
-- Active task: `aos15-w6-p0c2-six-shard-deferred-registry`; acceptance đã PASS, đang
-  chờ content commit và durable handoff.
-- Exact next action sau handoff P0c2: claim riêng P1a Windows path collision; chưa
-  claim P1b–P3 hoặc bất kỳ implementation bundle nào.
+- P0c2 content: `869a1d7`; handoff commit `8fdce61`, receipt
+  `handoff-fde52094e412f5b3e4d11206`.
+- Active task: `aos15-w6-p1a1-portable-path-primitive`; acceptance đã PASS, đang chờ
+  content commit và durable handoff.
+- Exact next action sau handoff P1a1: inventory/claim riêng P1a2; chưa claim P1b–P3
+  hoặc implementation bundle nào.
 
 ## P0c Capacity split
 
@@ -295,6 +303,87 @@ trị khớp registry trước khi công nhận trạng thái deferred. Kết qu
 - `git diff --check` sạch.
 
 Verdict: **PASS_AFTER_REMEDIATION**. P1a vẫn bị chặn cho đến khi P0c2 có working
+manifest, lifecycle/Adapter proof, content commit, Context Memory refresh và durable
+handoff độc lập.
+
+## P1a Capacity split và P1a1 envelope
+
+Inventory tại base `8fdce61a733b526e4ed0e875595041ba2c337174` cho thấy P1a
+nguyên khối sẽ gộp shared path primitive, ba portability consumer, end-to-end shard
+activation và closeout trong một checkpoint; conservative diff có thể sát trần 500
+dòng. Không production byte P1a nào được sửa trước quyết định `STOP_AND_SPLIT`:
+
+- P1a1 chỉ sở hữu primitive host-independent và pure contract cases;
+- P1a2 chỉ áp primitive vào export/archive/restore admission rồi activate đúng một
+  shard sau handoff P1a1.
+
+Nguồn semantics: Microsoft yêu cầu không giả định case sensitivity, cấm các ký tự và
+device name reserved, không kết thúc component bằng period/space; Windows mặc định
+coi tên khác casing là tương đương. Unicode NFC tạo một representation ổn định cho
+canonical-equivalent string; contract dùng NFC rồi case-fold làm conservative
+cross-platform collision key, không claim mô phỏng byte-for-byte NTFS internals.
+
+P1a1 có đúng một outcome và sáu non-generated writable path:
+
+1. `.agents/_tools/agent_os_paths.py`;
+2. `.agents/_tools/test-portable-paths.py`;
+3. `docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md`;
+4. `docs/evolution/aos-15/phase-charter.md`;
+5. `docs/roadmap.md`;
+6. `docs/context/current-status.md`.
+
+Generated/application state gồm working manifest, active task ledger, context
+manifest, hot/warm store, Project Memory projection và handoff receipt. Conservative
+source/test churn tối đa 250 dòng; focused driver tối đa 12 case. Verification command
+có outer timeout `60s`, heartbeat tối đa `10s`, process-tree kill và zero retry.
+Acceptance:
+
+- `portable_relative` vẫn giữ POSIX containment/backslash-canonical behavior;
+- mọi component reject Win32 invalid/control character, reserved device name kể cả
+  extension, space-before-extension và superscript COM/LPT digit, cùng boundary
+  ASCII space/trailing dot;
+- collision key bằng nhau cho case-only và NFC/NFD equivalent path, khác nhau cho
+  path thực sự khác;
+- không W6 shard nào được đổi khỏi deferred trong P1a1;
+- Ruff/Pyright, focused path fixture, documentation gate, manifest và
+  lifecycle/Adapter đều sạch trước commit/handoff.
+
+Tham chiếu:
+
+- [Microsoft — Naming Files, Paths, and Namespaces](https://learn.microsoft.com/windows/win32/fileio/naming-a-file)
+- [Microsoft — Case Sensitivity](https://learn.microsoft.com/windows/wsl/case-sensitivity)
+- [Microsoft — Unicode normalization](https://learn.microsoft.com/windows/win32/intl/using-unicode-normalization-to-represent-strings)
+- [Unicode Standard Annex #15](https://unicode.org/reports/tr15/)
+
+## P1a1 Final Review checkpoint
+
+P1a1 giữ đúng primitive concern với sáu non-generated path và 109 dòng conservative
+source/test churn. Shared helper vẫn normalize input separator theo contract cũ,
+giữ canonical forward-slash/containment guard, đồng thời reject component không
+portable trên Windows và sinh NFC + case-fold collision key độc lập host.
+
+Final Review tìm thấy hai alias edge bị thiếu: Windows Object Manager loại ASCII space
+ở đầu component, và device stem có space trước extension như `CON .txt` vẫn cần
+fail closed. Primitive cùng fixture đã được mở rộng mà không tăng case budget. Kết
+quả sau remediation:
+
+- focused portable-path fixture `12/12`;
+- reserved `CON/PRN/AUX/NUL`, `COM1–9`, `LPT1–9`, superscript `¹/²/³`, extension và
+  space-before-extension đều bị chặn;
+- Win32 invalid/control character, leading/trailing ASCII space và trailing period
+  bị chặn;
+- case-only và NFC/NFD pair có cùng collision key; distinct path không collision;
+- existing POSIX relative, backslash input normalization, canonical rejection,
+  traversal/drive/UNC, safe-join và Windows-checkout vendor-byte case vẫn PASS;
+- Ruff sạch, Pyright `0 errors`, `py_compile` sạch;
+- W6 registry vẫn sáu deferred case, `executable_cases=0`, `passed_cases=0`; không
+  shard nào được activate;
+- documentation-governance và phase-review contract đều `6/6`;
+- working manifest `aos15-w6-p1a1-portable-path-primitive-working` có `259/259`
+  entry; lifecycle và Adapter đều `BOUND`; đây không phải verified release;
+- `git diff --check` sạch.
+
+Verdict: **PASS_AFTER_REMEDIATION**. P1a2 vẫn bị chặn cho đến khi P1a1 có working
 manifest, lifecycle/Adapter proof, content commit, Context Memory refresh và durable
 handoff độc lập.
 

@@ -1718,6 +1718,37 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1a1-portable-path-primitive",
+      "title": "Implement the host-independent Windows portable-path primitive and pure contract cases without activating W6 behavior",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "8fdce61a733b526e4ed0e875595041ba2c337174",
+      "status": "active",
+      "claimed_at": "2026-07-29T08:27:05Z",
+      "updated_at": "2026-07-29T08:27:05Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-fde52094e412f5b3e4d11206.json",
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/_tools/test-portable-paths.py"
+      ]
     }
   ]
 }

@@ -75,8 +75,11 @@ tại `e27fb87` bằng receipt `handoff-f6cb726d0b03135331e38769`. P0b
 `aos15-w6-p0c1-supervisor-extraction` đã PASS_AFTER_REMEDIATION với exact W5 parity
 `83/83`, content `7f5dd8e` và handoff `dbb1c21`. P0c2 six-shard deferred registry đã
 PASS_AFTER_REMEDIATION ở 11 non-generated path/427 test-source line, đúng sáu case
-non-executable và đang chờ handoff; chưa có sáu behavior implementation gate nào
-được claim. Decision
+non-executable, content `869a1d7` và handoff `8fdce61`. P1a inventory đã
+`STOP_AND_SPLIT` trước code thành P1a1 portable-path primitive và P1a2 consumer
+admission/shard activation. P1a1 đã PASS_AFTER_REMEDIATION với focused `12/12`, 109
+source-test churn và W6 shard vẫn deferred; task đang chờ handoff, chưa behavior gate
+nào được tính PASS. Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
 [`W6 decomposition plan`](../evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md)

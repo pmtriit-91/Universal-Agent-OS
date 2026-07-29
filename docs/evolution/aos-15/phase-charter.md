@@ -1,9 +1,9 @@
 # AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a–P0c1 đã
-handoff; P0c2 six-shard deferred registry đã PASS_AFTER_REMEDIATION và đang chờ
-handoff; behavior implementation bị chặn**
+PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a–P0c2 đã
+handoff; P1a bị tách thành P1a1 primitive và P1a2 consumer admission; P1a1 đã
+PASS_AFTER_REMEDIATION và đang chờ handoff**
 
 ## Mục đích
 
@@ -70,7 +70,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c1 handed off; P0c2 accepted/awaiting handoff; behavior implementation blocked |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2 handed off; P1a split; P1a1 accepted/awaiting handoff |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
