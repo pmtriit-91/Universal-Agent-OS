@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-075c8297164c8ba80c3bb679",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1b2-dependency-plan-contract",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02",
+  "created_at": "2026-07-29T14:05:35Z",
+  "verified_outcomes": [
+    "Restore plans now hash-bind a separate dependency-first target_execution_order recomputed from the exact staged continuity catalog.",
+    "Focused P1b2 proof passed 10 of 10 cases under the bounded watchdog; forged, malformed, dangling, cyclic and ambiguous states fail closed before write.",
+    "Working manifest and Core verified 266 of 266 entries; documentation, phase-review, Adapter, compile, lint, format, type and schema checks passed locally.",
+    "Canonical target inventory, apply behavior, receipt and rollback behavior, and the W6 dependency-order registry remain unchanged and deferred."
+  ],
+  "unresolved_risks": [
+    "P1b3 must apply targets through the validated order projection while preserving path-sorted backup inventory and byte-exact rollback.",
+    "The dependency-order W6 behavior gate remains deferred until P1b4 integration activation.",
+    "GitHub-hosted Actions minutes are exhausted through 2026-07-31 and reset is expected on 2026-08-01; no hosted CI evidence is claimed for P1b2."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then inventory and claim only aos15-w6-p1b3-dependency-apply within its declared seven-path and 380-line ceiling; do not run hosted Actions before the 2026-08-01 reset.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "4c0360a082c070e76442e9e230fd9e3d44405b6b6ec896f1cc01891cf36b4144",
+      "git_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02"
+    },
+    {
+      "path": ".agents/core/contracts/continuity-restore-plan.schema.json",
+      "sha256": "0e73818d7e8301942837607d5a325cd2425d8b4da0619cb815404477e3219683",
+      "git_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-dependency-plan.py",
+      "sha256": "7a1b918b1897c2fecc80379350bdf9311e4bbb6debb5ea6d43a6c0750400f903",
+      "git_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "5c28e4fd3d1692a07770148c85b9ca92b4d4294b9baf058f04177aaa57cdde8c",
+      "git_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "b119f6d8af0036629ef26b870a24776005233a2c0ecd8f8fc35b61c490d9e90a",
+      "git_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "0ae58ebdae39396613e03ba697161852ef5f9b32f0a4f232a69b79d3e9206c23",
+      "git_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "39f324daf44aff0b0a6dd3b2ea89f5da96ce18207220d0034dac6496d32c7613",
+      "git_commit": "76f3372e76d81846a70f11c6969aa3a9ec631f02"
+    }
+  ],
+  "content_sha256": "48a55c16debc56b1f1da445366095c67aeeaeb85d58570b4c64c22685082c8d7"
+}
