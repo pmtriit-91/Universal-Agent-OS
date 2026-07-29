@@ -128,6 +128,7 @@ RESTORE_RECEIPT_FIELDS = {
     "bundle",
     "targets",
     "target_inventory_sha256",
+    "target_execution_order",
     "backup",
     "post_apply",
     "backup_verified",
@@ -1061,8 +1062,10 @@ class ContinuityRestoreMixin:
         target_by_id = {
             target["entry_id"]: target for target in plan["targets"]
         }
+        indexed_by_id = {item["entry_id"]: item for item in index["files"]}
         ok = True
-        for item in reversed(index["files"]):
+        for entry_id in reversed(plan["target_execution_order"]):
+            item = indexed_by_id[entry_id]
             if (
                 self.verified_restore_backup_root() != backup_root
                 or self._safe_directory_stat(backup_path) is None
@@ -1182,6 +1185,7 @@ class ContinuityRestoreMixin:
             },
             "targets": targets,
             "target_inventory_sha256": canonical_hash(targets),
+            "target_execution_order": list(plan["target_execution_order"]),
             "backup": {
                 "backup_id": plan["backup_id"],
                 "index_path": (
@@ -1324,8 +1328,14 @@ class ContinuityRestoreMixin:
             entry_by_id = {
                 entry["entry_id"]: entry for entry in manifest["entries"]
             }
-            for index, target in enumerate(plan["targets"], start=1):
-                entry = entry_by_id[target["entry_id"]]
+            target_by_id = {
+                target["entry_id"]: target for target in plan["targets"]
+            }
+            for index, entry_id in enumerate(
+                plan["target_execution_order"], start=1
+            ):
+                target = target_by_id[entry_id]
+                entry = entry_by_id[entry_id]
                 payload, _payload_error = read_regular_bounded(
                     safe_join(
                         staged_path,
@@ -1688,6 +1698,20 @@ class ContinuityRestoreMixin:
             paths != sorted(paths)
             or receipt.get("target_inventory_sha256") != canonical_hash(targets)
             or total_bytes > policy["bounds"]["max_total_bytes"]
+        ):
+            return ["PORTABILITY_RESTORE_RECEIPT_INVALID"]
+        target_ids = [target["entry_id"] for target in targets]
+        execution_order = receipt.get("target_execution_order")
+        if (
+            not isinstance(execution_order, list)
+            or len(execution_order) != len(target_ids)
+            or any(
+                not isinstance(entry_id, str)
+                or ENTRY_ID.fullmatch(entry_id) is None
+                for entry_id in execution_order
+            )
+            or len(execution_order) != len(set(execution_order))
+            or set(execution_order) != set(target_ids)
         ):
             return ["PORTABILITY_RESTORE_RECEIPT_INVALID"]
         try:

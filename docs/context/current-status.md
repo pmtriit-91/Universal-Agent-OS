@@ -130,11 +130,22 @@ và forged/missing order đều fail closed trước write. Actual source/test/s
 đúng `380/380` dòng; compile, test-file Ruff check/format, Pyright và schema JSON
 PASS dưới watchdog. Apply và W6 registry chưa đổi, dependency-order gate vẫn
 deferred. Working manifest `266/266`, documentation/phase-review `6/6`, Core PASS,
-Adapter `BOUND` và diff check sạch; Final Review toàn diff PASS. P1b3 chờ content
-commit/continuation/handoff P1b2. GitHub-hosted Actions tạm không
+Adapter `BOUND` và diff check sạch; Final Review toàn diff PASS. Tại checkpoint đó
+P1b3 còn chờ content/continuation/handoff P1b2. GitHub-hosted Actions tạm không
 khả dụng từ 2026-07-29 đến hết 2026-07-31 do monthly minutes đã cạn, dự kiến reset
 2026-08-01. Không kích hoạt hoặc claim hosted run trong cửa sổ này; failure chỉ do
 exhausted minutes được bỏ qua, còn failure tái lập cục bộ vẫn là product finding.
+
+P1b2 đã content/handoff/refresh tại `76f3372`/`b11d983`/`9d0c391`, receipt
+`handoff-075c8297164c8ba80c3bb679`. P1b3 hiện apply theo validated dependency order,
+giữ backup/receipt target inventory path-sorted, bind receipt order riêng và rollback
+reverse execution order. Actual churn `268/380` dòng; focused PASS `8/8`, W5 restore
+shard PASS `23/23`, compile/Ruff/format/Pyright/schema PASS. Forged order fail trước
+backup/write, malformed receipt order fail closed; injected mid-order failure
+rollback byte-for-byte. Working manifest và Core PASS `267/267`;
+documentation-governance/phase-review PASS `6/6`; Adapter `BOUND`, diff check sạch;
+Final Review toàn diff PASS. W6 registry và dependency-order gate vẫn deferred;
+P1b4 bị chặn đến content commit, continuation và handoff P1b3.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -346,8 +357,9 @@ collision admission đã handoff; P1a2d Windows-path activation đã handoff t�
 `3d821f0` và refresh `66b9349`. Windows path collision là behavior gate W6 duy nhất
 đã PASS implementation. P1b planning-only đã handoff tại `f74474d`; P1b1 pure
 dependency-order primitive đã handoff tại `82117fb`; P1b2 restore-plan contract đã
-Final Review PASS và đang chờ content commit; clean-clone/release proof, dependency
-order, stale-lock, multi-generation và partial-loss vẫn deferred.
+handoff tại `b11d983`; P1b3 ordered apply Final Review PASS và đang chờ content
+commit; clean-clone/release proof, dependency order, stale-lock, multi-generation và
+partial-loss vẫn deferred.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.

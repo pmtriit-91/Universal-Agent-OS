@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1 HANDED_OFF; P1b2 FINAL_REVIEW_PASS/AWAITING CONTENT COMMIT**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1/P1b2 HANDED_OFF; P1b3 FINAL_REVIEW_PASS/AWAITING_CONTENT_COMMIT**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1b2-dependency-plan-contract`
+Task hiện tại: `aos15-w6-p1b3-dependency-apply`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -100,8 +100,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Handed off at `3d821f0` |
 | SP1 Safety | P1b | Parent index cho dependency-ordered restore; không claim nguyên khối | Capacity split handed off at `f74474d` |
 | SP1 Safety / P1b-A | P1b1 | Pure stable dependency-order primitive, missing/cycle/ambiguous fail closed | Handed off at `82117fb` |
-| SP1 Safety / P1b-A | P1b2 | Bind staged-catalog order vào restore-plan contract, giữ target inventory canonical | Final Review PASS; awaiting content commit |
-| SP1 Safety / P1b-A | P1b3 | Apply theo validated order, receipt/rollback giữ bằng chứng và fail closed | Blocked by P1b2 |
+| SP1 Safety / P1b-A | P1b2 | Bind staged-catalog order vào restore-plan contract, giữ target inventory canonical | Handed off at `b11d983` |
+| SP1 Safety / P1b-A | P1b3 | Apply theo validated order, receipt/rollback giữ bằng chứng và fail closed | Final Review PASS; awaiting content commit |
 | SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Blocked by P1b3 |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b4 |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
@@ -1032,6 +1032,31 @@ missing/extra/changed/unclassified; documentation-governance và phase-review đ
 PASS `6/6`; Core PASS, Adapter `BOUND`, `git diff --check` sạch. Final Review xác
 nhận đúng bảy non-generated path, apply/receipt/rollback và W6 registry không đổi:
 **PASS**. P1b3 chỉ mở sau content commit, continuation và durable handoff P1b2.
+
+P1b2 sau đó đã content/handoff/refresh tại
+`76f3372`/`b11d983`/`9d0c391`, receipt
+`handoff-075c8297164c8ba80c3bb679`; điều kiện mở P1b3 đã được thỏa.
+
+## P1b3 Final Review checkpoint
+
+Apply dereference `target_execution_order` đã validate thay vì canonical target
+inventory. Backup index và receipt target inventory vẫn path-sorted; receipt bind
+order projection riêng, còn rollback đi reverse execution order. Forged reversed,
+duplicate hoặc unknown plan order bị chặn trước backup/write; receipt thiếu,
+duplicate hoặc unknown order entry fail closed.
+
+Actual source/test/schema churn là `268/380` dòng trên ba path với `8/10` focused
+case. Focused proof PASS `8/8` trong `12.055s`; injected failure quan sát đúng chuỗi
+forward `roadmap → current-status`, rollback `current-status → roadmap` và phục hồi
+byte-for-byte. Receipt malformed object cũng fail closed bằng reason code. Existing
+W5 restore shard PASS `23/23` trong `51.209s`, một attempt, zero retry. `py_compile`,
+test-file Ruff check/format, Pyright và receipt schema JSON đều PASS; restore owner
+giữ đúng tám Ruff finding lịch sử của baseline. Hosted Actions không được chạy hoặc
+claim đến reset 2026-08-01. Working manifest và Core PASS `267/267`;
+documentation-governance và phase-review PASS `6/6`; Adapter `BOUND`,
+`git diff --check` sạch. Final Review toàn diff **PASS**. P1b4 vẫn bị chặn đến khi
+P1b3 có content commit, Context Memory continuation và durable handoff; W6
+dependency-order vẫn deferred đến P1b4.
 
 ## Stop conditions
 
