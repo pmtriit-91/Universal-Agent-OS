@@ -1792,6 +1792,36 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1a2-capacity-split",
+      "title": "Inventory P1a2 consumers and record the mandatory bounded sub-plan before implementation",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "07f108501f6c0daddebb7f1ccb8f17737c3d6e79",
+      "status": "active",
+      "claimed_at": "2026-07-29T09:24:08Z",
+      "updated_at": "2026-07-29T09:24:08Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/_tools/agent_os_continuity_portability_export.py",
+        ".agents/_tools/agent_os_continuity_portability_retention_archive.py",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py"
+      ]
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1a1r-scope-path-separation-working",
-  "created_at": "2026-07-29T08:53:05Z",
+  "release_id": "aos15-w6-p1a2-capacity-split-working",
+  "created_at": "2026-07-29T09:29:07Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "400e3c1944e10cd5a9cc675d1e1efd4773ce0e4a"
+    "created_from_repository_head": "07f108501f6c0daddebb7f1ccb8f17737c3d6e79"
   },
   "excluded_scopes": [
     "project/**",
