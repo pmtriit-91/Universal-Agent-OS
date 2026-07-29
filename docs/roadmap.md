@@ -360,7 +360,7 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành b�
 P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
-Final Review PASS, đang chờ handoff.**
+đã handoff; P1b1 Final Review PASS, đang chờ content commit.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -542,7 +542,15 @@ dependency-order activation. Mỗi node có exact 6–7 non-generated path, ceil
 kill/zero retry, Final Review, commit và durable handoff riêng. P1c chỉ mở sau P1b4.
 Planning checkpoint PASS với đúng bốn durable doc path, `0` source/test/schema churn,
 documentation/phase-review `6/6`, working manifest `263/263` và
-lifecycle/Adapter `BOUND`; P1b1 vẫn chờ content commit + handoff của planning task.
+lifecycle/Adapter `BOUND`; content/handoff/refresh tại
+`471216b`/`f74474d`/`90e21fa`, receipt
+`handoff-280cec118675567251b3cfd1`. P1b1 giữ đúng hai source/test path với
+`319/320` dòng, pure filesystem-free stable topological order và fail-closed
+missing/cycle/duplicate/ambiguous/permutation guards. Focused proof PASS `10/10`;
+exact-file compile, Ruff check/format và Pyright đều PASS. Restore
+plan/apply/schema/W6 registry chưa đổi; dependency-order vẫn deferred. Working
+manifest `265/265`, documentation/phase-review `6/6`, lifecycle/Adapter `BOUND` và
+Final Review toàn diff PASS. P1b2 chờ content commit/continuation/handoff P1b1.
 AOS-14 vẫn là verified release gần nhất và chưa có hosted CI claim mới.
 
 Công việc:

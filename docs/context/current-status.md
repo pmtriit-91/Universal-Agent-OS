@@ -109,8 +109,18 @@ W6 activation. Mỗi node có 6–7 non-generated path, ceiling `300–380` dòn
 chặn đến P1b4 handoff.
 Planning checkpoint đã Final Review PASS với đúng bốn durable doc path, `0`
 source/test/schema churn và `0` executable case; documentation/phase-review `6/6`,
-working manifest `263/263`, lifecycle/Adapter `BOUND`. P1b1 vẫn chờ content commit,
-Context Memory continuation và durable handoff của planning task.
+working manifest `263/263`, lifecycle/Adapter `BOUND`; content/handoff/refresh tại
+`471216b`/`f74474d`/`90e21fa`, receipt
+`handoff-280cec118675567251b3cfd1`.
+P1b1 đang active với đúng hai source/test path, tổng `319/320` dòng. Primitive thuần
+không filesystem IO tạo stable dependency-first order, canonical path + entry ID
+tie-break và fail closed cho missing/cycle/duplicate/ambiguous/permutation state.
+Focused proof PASS `10/10`; exact-file `py_compile`, Ruff check/format và Pyright đều
+PASS dưới watchdog `120s`/heartbeat `5s`/process-tree kill/zero retry. Restore
+plan/apply/schema/W6 registry chưa đổi; dependency-order vẫn deferred. Working
+manifest `265/265`, documentation/phase-review `6/6`, lifecycle/Adapter `BOUND`,
+`git diff --check` sạch và Final Review toàn diff PASS. P1b2 vẫn bị chặn đến content
+commit, continuation và durable handoff P1b1.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -320,8 +330,8 @@ planning-only `aos15-w6-p1a2-capacity-split` đã handoff; P1a2a export collisio
 admission đã handoff; P1a2b archive collision admission đã handoff; P1a2c restore
 collision admission đã handoff; P1a2d Windows-path activation đã handoff tại
 `3d821f0` và refresh `66b9349`. Windows path collision là behavior gate W6 duy nhất
-đã PASS implementation. P1b planning-only đã Final Review PASS cho durable split
-P1b1–P1b4 và đang chờ content commit/handoff;
+đã PASS implementation. P1b planning-only đã handoff tại `f74474d`; P1b1 pure
+dependency-order primitive đã Final Review PASS và đang chờ content commit/handoff;
 clean-clone/release proof, dependency order, stale-lock, multi-generation và
 partial-loss vẫn deferred.
 Evidence W3:

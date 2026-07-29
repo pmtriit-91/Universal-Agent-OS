@@ -7,7 +7,7 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành
 P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
-Final Review PASS, đang chờ handoff**
+đã handoff; P1b1 Final Review PASS, đang chờ content commit**
 
 ## Mục đích
 
@@ -74,7 +74,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d handed off; Windows-path gate PASS; P1b split planning Final Review PASS, awaiting handoff; five W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning handed off; Windows-path gate PASS; P1b1 Final Review PASS, awaiting content commit; five W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -396,9 +396,17 @@ riêng. P1c bị chặn đến khi P1b4 handoff.
 
 P1b planning Final Review PASS với đúng bốn durable doc path, `0` source/test/schema
 churn và `0` executable case; documentation/phase-review `6/6`, working manifest
-`263/263`, lifecycle/Adapter `BOUND`, mọi command có watchdog và zero retry. P1b1
-vẫn bị chặn đến content commit, Context Memory continuation và durable handoff của
-planning task.
+`263/263`, lifecycle/Adapter `BOUND`. Planning task đã content/handoff/refresh tại
+`471216b`/`f74474d`/`90e21fa`, receipt
+`handoff-280cec118675567251b3cfd1`.
+
+P1b1 giữ đúng primitive + focused proof, tổng `319/320` dòng, không filesystem
+IO và không sửa restore plan/apply/schema/W6 registry. Focused proof PASS `10/10`;
+`py_compile`, Ruff check/format và Pyright exact-file đều PASS dưới watchdog
+`120s`, heartbeat `5s`, process-tree kill và zero retry. Dependency-order behavior
+gate vẫn deferred. Working manifest `265/265`, documentation/phase-review `6/6`,
+lifecycle/Adapter `BOUND`, `git diff --check` sạch; Final Review toàn diff **PASS**.
+P1b2 chưa mở trước content commit, continuation và handoff riêng của P1b1.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

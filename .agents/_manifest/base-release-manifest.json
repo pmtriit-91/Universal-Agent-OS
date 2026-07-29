@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1b-capacity-split-working",
-  "created_at": "2026-07-29T13:24:54Z",
+  "release_id": "aos15-w6-p1b1-dependency-order-primitive-working",
+  "created_at": "2026-07-29T13:39:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "66b934963f973709c73b30071d5cebdc113a96ad"
+    "created_from_repository_head": "90e21fa23efad836375e883af0bf52b6af84a149"
   },
   "excluded_scopes": [
     "project/**",
@@ -146,6 +146,11 @@
       "path": "_tools/agent_os_continuity.py",
       "type": "file",
       "sha256": "f3875a309c3fd668a0c83acfb1a6d84f4b4bce12525582bf27386a67b8ca9ca0"
+    },
+    {
+      "path": "_tools/agent_os_continuity_dependency_order.py",
+      "type": "file",
+      "sha256": "100a50fec3779e0e79e8874cd524ef21a2f87a8c3e1413b315d16780a0c70235"
     },
     {
       "path": "_tools/agent_os_continuity_portability.py",
@@ -311,6 +316,11 @@
       "path": "_tools/test-continuity-portability-w6-clean-clone.py",
       "type": "file",
       "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-dependency-order-primitive.py",
+      "type": "file",
+      "sha256": "6f88d7d68d4514d7c2db366bb7cd7e7584f9aa2f19cdd88eb43c02f4f7b2e3df"
     },
     {
       "path": "_tools/test-continuity-portability-w6-dependency-order.py",

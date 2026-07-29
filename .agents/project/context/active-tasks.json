@@ -2016,6 +2016,39 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-p1b1-dependency-order-primitive",
+      "title": "Implement the bounded pure dependency-order primitive for staged continuity restore targets",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_dependency_order.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-order-primitive.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "90e21fa23efad836375e883af0bf52b6af84a149",
+      "status": "active",
+      "claimed_at": "2026-07-29T13:31:31Z",
+      "updated_at": "2026-07-29T13:31:31Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-280cec118675567251b3cfd1.json",
+        ".agents/_tools/agent_os_continuity.py",
+        ".agents/_tools/agent_os_continuity_portability_export.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
+        ".agents/core/contracts/continuity-catalog.schema.json"
+      ]
     }
   ]
 }

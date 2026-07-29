@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT FINAL_REVIEW_PASS/AWAITING HANDOFF**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT HANDED_OFF; P1b1 FINAL_REVIEW_PASS/AWAITING CONTENT COMMIT**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1b-capacity-split`
+Task hiện tại: `aos15-w6-p1b1-dependency-order-primitive`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -92,8 +92,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Handed off at `8ee9259` |
 | SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Handed off at `c30cc55` |
 | SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Handed off at `3d821f0` |
-| SP1 Safety | P1b | Parent index cho dependency-ordered restore; không claim nguyên khối | Capacity split Final Review PASS; awaiting handoff |
-| SP1 Safety / P1b-A | P1b1 | Pure stable dependency-order primitive, missing/cycle/ambiguous fail closed | Ready after P1b planning handoff |
+| SP1 Safety | P1b | Parent index cho dependency-ordered restore; không claim nguyên khối | Capacity split handed off at `f74474d` |
+| SP1 Safety / P1b-A | P1b1 | Pure stable dependency-order primitive, missing/cycle/ambiguous fail closed | Final Review PASS; awaiting content commit |
 | SP1 Safety / P1b-A | P1b2 | Bind staged-catalog order vào restore-plan contract, giữ target inventory canonical | Blocked by P1b1 |
 | SP1 Safety / P1b-A | P1b3 | Apply theo validated order, receipt/rollback giữ bằng chứng và fail closed | Blocked by P1b2 |
 | SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Blocked by P1b3 |
@@ -983,6 +983,25 @@ authority boundary và dependency sequence:
 Verdict: **PASS** cho planning/capacity split. Không behavior gate mới được tính
 PASS; dependency-order vẫn deferred. P1b1 chỉ được mở sau content commit, Context
 Memory continuation và durable handoff của task planning này.
+
+Planning task đã content/handoff/refresh tại
+`471216b`/`f74474d`/`90e21fa`, receipt
+`handoff-280cec118675567251b3cfd1`; điều kiện mở P1b1 đã được thỏa.
+
+## P1b1 Final Review checkpoint
+
+Primitive và focused proof giữ đúng hai source/test path, tổng `319/320` dòng và
+không đọc/ghi filesystem. Stable Kahn order chỉ nhận `requires`/`generated-from` làm
+edge; canonical path + entry ID là tie-break. Dangling reference, cycle toàn graph,
+duplicate catalog identity, ambiguous mapping, unknown target reference hoặc output
+không phải exact permutation đều fail closed. Focused proof PASS `10/10`;
+`py_compile`, Ruff check/format và Pyright trên đúng hai file đều PASS. Restore
+plan/apply/schema và W6 registry chưa đổi; `dependency-order` vẫn deferred đến P1b4.
+Toàn bộ command dùng watchdog `120s`, heartbeat `5s`, process-tree kill và zero
+retry. Working manifest có `265/265` entry, không missing/extra/changed/unclassified;
+documentation-governance và phase-review đều PASS `6/6`; lifecycle và Adapter
+`BOUND`; `git diff --check` sạch. Final Review toàn diff không có blocking finding:
+**PASS**. P1b2 vẫn bị chặn đến content commit, continuation và durable handoff P1b1.
 
 ## Stop conditions
 
