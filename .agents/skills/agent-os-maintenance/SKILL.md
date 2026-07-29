@@ -25,9 +25,14 @@ changing Agent OS.
    resolve the reviewer workflow and apply the cumulative phase review gate declared
    by project governance. Do not treat the skill, report presence, or a prior
    workstep review as gate authority.
-7. Validate changed skills and routing, then rebuild and verify the release
+7. Before release-owned mutation, apply the repository Capacity Gate. Keep one
+   behavior concern per task, list exact release-owned paths, and count generated
+   manifest/projection/receipt paths separately from source. If the declared scope,
+   size, case, runtime, or checkpoint ceiling is crossed, return `STOP_AND_SPLIT`,
+   preserve/inventory current bytes, and hand off or supersede the oversized claim.
+8. Validate changed skills and routing, then rebuild and verify the release
    manifest only after the tree passes a purity audit.
-8. Report the exact Git diff. Never stage, commit, push, deploy, or use
+9. Report the exact Git diff. Never stage, commit, push, deploy, or use
    destructive Git cleanup without a separate explicit user request.
 
 ## Vendor import gate

@@ -37,6 +37,10 @@ sacrificing evidence, human control, project isolation, or safe transactions.
     declared cumulative phase review gate is missing or
     `REMEDIATION_REQUIRED`. The project work-governance record remains normative;
     boot and reviewer workflow are enforcement projections, not competing authority.
+16. An implementation task governed by a repository Capacity Gate cannot mutate
+    source without a bounded task envelope. Crossing a declared scope, size, case,
+    runtime, or checkpoint threshold requires `STOP_AND_SPLIT`; boot, planning, and
+    review only enforce the project authority and never create a competing threshold.
 
 ## Derived states
 

@@ -14,11 +14,15 @@ Use the smallest safe boot sequence.
    the declared work-governance authority and verified hot context. If cumulative
    review is due, missing, or `REMEDIATION_REQUIRED`, select the reviewer workflow and
    block the transition until `PASS` or `PASS_AFTER_REMEDIATION`.
-7. Resolve one internal workflow if a workflow is needed.
-8. Resolve one primary capability if specialized guidance is needed.
-9. Inspect current source and direct dependencies.
-10. Execute only work authorized by the user.
-11. Validate in proportion to risk and report evidence.
+7. Before implementation mutation, inspect any repository-declared Capacity Gate and
+   require a bounded envelope for outcome, writable scope, source/test size, cases,
+   runtime/watchdog, checkpoint, and handoff. A crossed threshold returns
+   `STOP_AND_SPLIT`; it never authorizes a larger implicit claim.
+8. Resolve one internal workflow if a workflow is needed.
+9. Resolve one primary capability if specialized guidance is needed.
+10. Inspect current source and direct dependencies.
+11. Execute only work authorized by the user.
+12. Validate in proportion to risk and report evidence.
 
 Do not scan all workflows or vendor skills. Do not load Project Memory before a
 valid `BOUND` state and a `FRESH` Context Memory diagnosis. Never use a missing,

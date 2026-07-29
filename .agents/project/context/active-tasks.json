@@ -1589,6 +1589,41 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p0b-capacity-enforcement",
+      "title": "Enforce the mandatory task Capacity Gate across Agent OS boot, planning and review projections",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/AGENTS.md",
+        ".agents/core/bootstrap.md",
+        ".agents/core/runtime-kernel.md",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/_tools/test-task-capacity-contract.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/skills/project-memory/SKILL.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "e27fb876ea2ce5fedefacc61ecf3bc497caab2e2",
+      "status": "active",
+      "claimed_at": "2026-07-29T07:19:07Z",
+      "updated_at": "2026-07-29T07:19:07Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/decisions/w6-bounded-execution-strategy.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-f6cb726d0b03135331e38769.json"
+      ]
     }
   ]
 }

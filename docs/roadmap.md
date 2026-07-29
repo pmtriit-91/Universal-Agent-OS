@@ -354,8 +354,8 @@ Exit gate:
 ### AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a
-opening/decomposition đang active, implementation bị chặn.**
+PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a đã
+handoff, P0b capacity enforcement đang active, behavior implementation bị chặn.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -497,8 +497,9 @@ và parent index
 chia workstream thành control plane, safety contracts, recovery proofs và release.
 Capacity Gate bắt buộc dừng/tách khi scope, LOC, test case hoặc runtime vượt ngưỡng;
 mỗi executable node phải có task, Final Review, commit và handoff riêng. P0b
-enforcement và P0c bounded harness chặn sáu behavior gate. AOS-14 vẫn là verified
-release gần nhất và chưa có hosted CI claim mới.
+enforcement và P0c bounded harness chặn sáu behavior gate. P0a đã checkpoint tại
+`6bada65`, handoff tại `e27fb87`; P0b hiện active với exact enforcement scope.
+AOS-14 vẫn là verified release gần nhất và chưa có hosted CI claim mới.
 
 Công việc:
 

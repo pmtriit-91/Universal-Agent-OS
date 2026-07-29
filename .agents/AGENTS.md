@@ -24,10 +24,18 @@ It must remain reusable across unrelated projects and supported clients.
    reviewer workflow before any executor workflow. Block the transition until the
    gate is `PASS` or `PASS_AFTER_REMEDIATION`; document presence alone is not a
    completed gate.
-6. Resolve one workflow from `routing/workflow-registry.json` and at most one
+6. Before claiming or mutating an implementation task, inspect the repository's
+   declared work-governance authority for its Capacity Gate. Record one outcome,
+   exact writable scope, expected non-generated source/test size, case and runtime
+   budgets, watchdog strategy, and independent checkpoint. When any declared
+   threshold is crossed, return `STOP_AND_SPLIT` and create bounded
+   sub-plan/sub-task scopes before mutation. If the overrun is discovered after
+   work starts, preserve the current bytes, inventory/hash them, and supersede or
+   hand off the oversized claim instead of finishing through the limit.
+7. Resolve one workflow from `routing/workflow-registry.json` and at most one
    primary capability from `routing/capability-registry.json` when needed.
-7. Load only files and skills required by the current task.
-8. Apply the derived states before using project-specific context.
+8. Load only files and skills required by the current task.
+9. Apply the derived states before using project-specific context.
 
 `UNBOUND` and `DEGRADED` permit read-only audit, `doctor`, `verify-core`, and
 `verify-adapter`. They block Project Memory authority, Adapter commands, and

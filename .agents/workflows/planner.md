@@ -18,6 +18,30 @@ The plan's output should include:
 
 If the task is small, the plan can be very brief but must still demonstrate scoping awareness.
 
+## Task Capacity Gate
+
+Before an implementation claim or source mutation:
+
+1. inspect the repository-declared durable-work governance and use its Capacity Gate
+   as normative authority;
+2. declare one primary outcome and one independently reviewable behavior domain;
+3. list exact writable paths, separating generated manifest/projection/receipt paths
+   from non-generated source and tests;
+4. estimate the non-generated source/test diff; if it cannot be estimated, plan an
+   inventory-only task first;
+5. state the executable-case budget and every potentially long command's timeout,
+   heartbeat, process-tree termination, and retry policy;
+6. name the independent Final Review, checkpoint, and handoff boundary.
+
+If any declared threshold is crossed, output `STOP_AND_SPLIT` and make the
+current plan an index of bounded sub-plans/sub-tasks. Do not code first and decompose
+later. If an unexpected overrun appears during execution, preserve and inventory the
+current bytes, then close, hand off, or supersede the oversized claim before opening
+smaller scopes.
+
+When no repository Capacity Gate is declared, still produce the bounded fields above
+but do not invent project thresholds or a second governance authority.
+
 ## Durable documentation routing
 
 When the task will create, rename, move, or materially restructure durable project

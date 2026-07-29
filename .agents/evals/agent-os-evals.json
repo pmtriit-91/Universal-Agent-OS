@@ -161,6 +161,12 @@
       "expected_ok": true
     },
     {
+      "id": "task-capacity-decomposition-enforcement",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/test-task-capacity-contract.py"],
+      "expected_ok": true
+    },
+    {
       "id": "portable-documentation-governance",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-documentation-governance.py"],

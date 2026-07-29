@@ -12,6 +12,24 @@ After any significant change, self-review in the following order:
 
 If risks are detected, report them clearly before continuing to expand the changes.
 
+## Task capacity review
+
+When the repository declares a Capacity Gate:
+
+1. compare the whole workstep diff and executed verification with its original
+   capacity envelope;
+2. reject hidden extra behavior domains, writable paths, source/test size, case count,
+   runtime, retry, or checkpoint expansion;
+3. verify generated manifest/projection/receipt paths were listed separately and did
+   not conceal non-generated scope;
+4. require watchdog evidence for long commands and confirm descendant processes
+   cannot keep the terminal open after timeout;
+5. classify an exceeded threshold without `STOP_AND_SPLIT` as a blocker.
+
+The remedy for a capacity blocker is to preserve/inventory current bytes and create
+bounded sub-plan/sub-task claims. Review must not waive or raise project thresholds
+merely because implementation is already in progress.
+
 ## Documentation integrity review
 
 When durable project documentation changed, verify:

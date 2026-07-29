@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a ACTIVE; implementation BLOCKED**
+Trạng thái: **P0a HANDED_OFF; P0b ACTIVE; behavior implementation BLOCKED**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p0a-bounded-opening-plan`  
+Task hiện tại: `aos15-w6-p0b-capacity-enforcement`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -66,8 +66,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 
 | Sub-plan | Executable node | Outcome hữu hạn | Trạng thái |
 | --- | --- | --- | --- |
-| SP0 Control plane | P0a | Capacity Gate, challenge decision, parent index | Active |
-| SP0 Control plane | P0b | Boot/planner/reviewer projection và focused drift fixture | Blocked by P0a |
+| SP0 Control plane | P0a | Capacity Gate, challenge decision, parent index | Handed off at `e27fb87` |
+| SP0 Control plane | P0b | Boot/planner/reviewer projection và focused drift fixture | Active |
 | SP0 Control plane | P0c | Registry cho đúng sáu deferred case, shard/timeout baseline; không đổi behavior | Blocked by P0b |
 | SP1 Safety | P1a | Fail closed cho Windows reserved/case-fold/Unicode collision | Blocked by P0c |
 | SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a |
@@ -141,10 +141,38 @@ source hash và next bounded diagnostic trước khi tiếp tục.
 - W5 final seal: commit `e9c386b`, transaction
   `continuity-tx-9f8da7710427d9eb42e65569`; topology complete, 6/6 required
   available, Genesis state-aware missing.
-- Active task: `aos15-w6-p0a-bounded-opening-plan`.
-- Production/test mutation: **chưa được phép trong P0a**.
-- Exact next action sau handoff P0a: claim P0b chỉ cho enforcement projection và
-  focused fixture; chưa claim sáu implementation gate.
+- P0a content: `6bada65`; handoff commit `e27fb87`, receipt
+  `handoff-f6cb726d0b03135331e38769`.
+- Active task: `aos15-w6-p0b-capacity-enforcement`.
+- Mutation chỉ được phép trong exact enforcement projection/fixture scope của P0b;
+  sáu W6 behavior gate vẫn chưa được claim.
+- Exact next action sau handoff P0b: claim P0c bounded harness/registry; chưa claim
+  sáu implementation gate.
+
+## P0b Final Review checkpoint
+
+Capacity envelope thực tế giữ đúng một concern, 12 non-generated writable path và
+dưới 500 dòng source/test diff; focused driver có 10 case. Generated task projection
+và working manifest được liệt kê riêng.
+
+Final Review tìm thấy một material off-by-one: projection ban đầu dùng “met or
+exceeded”, chặt hơn normative rule chỉ dừng khi vượt trần. Wording đã đổi thành
+“crossed” và fixture thêm case chống tái diễn. Kết quả sau remediation:
+
+- Capacity enforcement `10/10`;
+- phase-review contract `6/6`;
+- documentation governance `6/6`;
+- Ruff và Pyright sạch trên focused fixture;
+- skill validation `12/12`;
+- working manifest `251/251`, lifecycle/Adapter `BOUND`.
+
+Một aggregate run có watchdog đã kết thúc trước outer timeout và không để process con,
+nhưng tool channel detach trước khi trả JSON/exit code. P0b không dùng run đó làm
+evidence PASS và không auto-retry. Focused acceptance ở trên vẫn đủ cho concern P0b;
+aggregate bounded đầy đủ tiếp tục thuộc integration checkpoint P3a.
+
+Verdict pre-checkpoint: **PASS_AFTER_REMEDIATION**. Context Memory sẽ được refresh từ
+content commit trước durable handoff.
 
 ## Stop conditions
 
