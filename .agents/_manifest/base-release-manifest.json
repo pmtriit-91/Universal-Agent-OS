@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1a2c-restore-collision-admission-working",
-  "created_at": "2026-07-29T10:11:58Z",
+  "release_id": "aos15-w6-p1a2d-windows-path-activation-working",
+  "created_at": "2026-07-29T13:10:00Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "97d3ec6531d5c1bcc3b960131b7db1595ff0253c"
+    "created_from_repository_head": "9f7be7e297e1f74b304b1a69d17319113d08ad7e"
   },
   "excluded_scopes": [
     "project/**",
@@ -350,12 +350,12 @@
     {
       "path": "_tools/test-continuity-portability-w6-windows-path.py",
       "type": "file",
-      "sha256": "32639613dfe0865de57bc7d6ccc7228d18098f0d5fd230afecea0162020420ab"
+      "sha256": "86a88dfe4fc508f8668acb504e2959e994e5799dee37fd687fd7451e0f4e8fa6"
     },
     {
       "path": "_tools/test-continuity-portability-w6.py",
       "type": "file",
-      "sha256": "39bfb86c4afb42a3965b4c0aa8a80658d47ce8af63aa27ea2713cb4769f18b2c"
+      "sha256": "16825a3d8376d9f928bd6042e59da3227580599257e7e05f96085b797a9d638e"
     },
     {
       "path": "_tools/test-continuity-portability.py",

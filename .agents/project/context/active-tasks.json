@@ -1939,6 +1939,42 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p1a2d-windows-path-activation",
+      "title": "Activate only the W6 Windows portable-path collision shard from three handed-off consumer proofs while keeping five W6 cases deferred",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "9f7be7e297e1f74b304b1a69d17319113d08ad7e",
+      "status": "active",
+      "claimed_at": "2026-07-29T13:03:33Z",
+      "updated_at": "2026-07-29T13:03:33Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-archive.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-restore.py",
+        ".agents/project/context/handoffs/handoff-15aa7c7d2ef4d68926ba55b0.json",
+        ".agents/project/context/handoffs/handoff-80d7d7dc9b2988b5a0833864.json",
+        ".agents/project/context/handoffs/handoff-0a7d485ffab3c1af4d89eb01.json"
+      ]
     }
   ]
 }

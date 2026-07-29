@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a/P1a2b HANDED_OFF; P1a2c FINAL_REVIEW_PASS/AWAITING HANDOFF**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2c HANDED_OFF; P1a2d FINAL_REVIEW_PASS/AWAITING HANDOFF**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1a2c-restore-collision-admission`
+Task hiện tại: `aos15-w6-p1a2d-windows-path-activation`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -86,8 +86,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety | P1a2 | Parent index cho hai bounded sub-plan admission/integration; không claim nguyên khối | Planning checkpoint handed off at `b0a2dd8` |
 | SP1 Safety / P1a2-A | P1a2a | Export producer và manifest collision admission | Handed off at `9b27351` |
 | SP1 Safety / P1a2-A | P1a2b | Retention/archive builder và manifest collision admission | Handed off at `8ee9259` |
-| SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Final Review PASS; awaiting handoff |
-| SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Blocked by P1a2c handoff |
+| SP1 Safety / P1a2-A | P1a2c | Restore plan/backup/receipt collision admission | Handed off at `c30cc55` |
+| SP1 Safety / P1a2-I | P1a2d | Activate đúng `windows-path`, giữ năm shard còn lại deferred | Final Review PASS; awaiting handoff |
 | SP1 Safety | P1b | Restore plan/apply theo dependency DAG, cycle/missing edge fail closed | Blocked by P1a2d |
 | SP1 Safety | P1c | Stale-lock detection/recovery không phá live owner | Blocked by P1b |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
@@ -767,6 +767,55 @@ Capacity/verification bind source hiện tại:
 Verdict: **PASS** cho restore artifact collision admission. W6 Windows-path behavior
 gate vẫn deferred; P1a2d chỉ mở sau content commit, Context Memory continuation và
 durable handoff P1a2c.
+
+Sau verdict, P1a2c đã content-checkpoint tại `778b692`, handoff tại `c30cc55` bằng
+receipt `handoff-0a7d485ffab3c1af4d89eb01`, rồi refresh Context Memory `FRESH` tại
+`9f7be7e`.
+
+## P1a2d Final Review checkpoint
+
+P1a2d được inventory/claim trên base `9f7be7e` với đúng hai test-owner file và bốn
+durable authority doc. Ba focused consumer shard đã handoff chỉ là read-only proof;
+không production mixin hoặc deferred shard nào bị mở lại.
+
+Implementation chuyển registry từ all-deferred sang mixed-state có kiểm soát:
+
+- `windows-path` là case executable duy nhất và replay tuần tự export `7/7`, archive
+  `8/8`, restore `10/10` trong một worker được supervisor bảo vệ;
+- registry chỉ công nhận PASS khi worker trả đúng một executable/passed case, đủ ba
+  proof, exact case metadata, closed streams, một attempt, zero retry và không có
+  protocol error;
+- năm shard còn lại giữ metadata deferred và tiếp tục trả `W6_CASE_DEFERRED`;
+  selector riêng có thể PASS nhưng aggregate sáu shard bắt buộc vẫn blocked.
+
+Capacity/verification bind source hiện tại:
+
+- hai test-owner diff có tổng conservative churn `215/300`; không có production
+  churn hoặc consumer-shard churn;
+- P1a2d thêm 15 executable validation predicate, dưới budget `20`. Ba read-only
+  shard replay 25 case đã được budget/Final Review/handoff riêng ở P1a2a–P1a2c;
+  chúng không bị đếm lại thành assertion mới, nhưng vẫn chịu chung worker timeout;
+- registry list đúng `6 registered / 1 executable / 5 deferred`, giữ case-set hash
+  `711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a`;
+- selector `windows-path` PASS `1/1`, đủ ba proof và 25/25 handed-off case trong
+  `12.056s` outer supervisor, không timeout, streams đóng sạch và zero retry;
+- mixed aggregate kết thúc expected exit `2` trong `12.051s`, báo đúng
+  `1 executable / 1 passed / 5 deferred` với reason `W6_CASE_DEFERRED`; không shard
+  deferred nào bị nâng thành pass;
+- Pyright `0 errors`, `py_compile`, Ruff rule và Ruff format đều sạch trên exact hai
+  test-owner file;
+- documentation-governance và phase-review contract đều `6/6`;
+- working manifest `aos15-w6-p1a2d-windows-path-activation-working` có `263/263`
+  entry; lifecycle và Adapter đều `BOUND`; actual Genesis vẫn state-aware `missing`
+  đúng boundary và đây không phải verified release;
+- mọi command có outer hard timeout tối đa `120s`; worker dùng timeout `110s`,
+  heartbeat `5s`, process-tree kill và zero automatic retry;
+- `git diff --check` sạch.
+
+Verdict: **PASS** cho Windows-path shard activation/integration. Behavior gate
+`windows-portable-path-collisions` được tính PASS; P1b chỉ mở sau content commit,
+Context Memory continuation và durable handoff P1a2d. Năm W6 gate còn lại vẫn
+deferred.
 
 ## Stop conditions
 

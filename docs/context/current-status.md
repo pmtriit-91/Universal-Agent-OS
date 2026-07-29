@@ -92,7 +92,9 @@ PASS focused `7/7` và existing export `32/32`; content/handoff/refresh tại
 churn, PASS focused `8/8` và existing retention/archive `17/17`;
 content/handoff/refresh tại `0e250ce`/`8ee9259`/`97d3ec6`. P1a2c restore admission
 giữ 213 dòng source/test churn, PASS focused `10/10` và existing restore `23/23`;
-Final Review PASS, đang chờ content commit/handoff.
+content/handoff/refresh tại `778b692`/`c30cc55`/`9f7be7e`. P1a2d giữ 215 dòng test
+churn; selector Windows-path PASS `1/1`, mixed aggregate giữ đúng `1 pass / 5
+deferred`; Final Review PASS, đang chờ content commit/handoff.
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
 và
@@ -300,9 +302,10 @@ W6 planning/control plane P0a–P0b đã handoff. P0c bị tách thành P0c1 sha
 supervisor và P0c2 six-shard registry; cả hai đã handoff. P1a1r đã handoff; task
 planning-only `aos15-w6-p1a2-capacity-split` đã handoff; P1a2a export collision
 admission đã handoff; P1a2b archive collision admission đã handoff; P1a2c restore
-collision admission đang ở Final Review PASS trước content commit/handoff.
-Clean-clone/release proof, Windows path collision, dependency order và stale-lock
-recovery chưa được tính PASS implementation.
+collision admission đã handoff; P1a2d Windows-path activation đang ở Final Review
+PASS trước content commit/handoff. Windows path collision là behavior gate W6 duy
+nhất đã PASS implementation; clean-clone/release proof, dependency order,
+stale-lock, multi-generation và partial-loss vẫn deferred.
 Evidence W3:
 `docs/evolution/aos-15/evidence/aos15-w3-continuity-doctor-verification.json`; review:
 `docs/evolution/aos-15/analysis/w3-final-review.md`.
