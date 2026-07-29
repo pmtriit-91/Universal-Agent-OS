@@ -1,6 +1,7 @@
 # AOS15-W5 — Rescue plan và task decomposition
 
-Trạng thái: **ACTIVE — R0–R4b complete; R5 attempt cancelled; R5b active**
+Trạng thái: **ACTIVE — R0–R4b complete; R5 attempt cancelled; R5b
+checkpoint/handoff complete; post-checkpoint seal active**
 
 Plan ID: `aos15-w5-rescue-plan`
 
@@ -360,7 +361,7 @@ không âm thầm sửa source hoặc rebuild lần hai trong cùng task.
 
 ### Task `aos15-w5-r5b-closeout`
 
-Trạng thái: **ACTIVE**
+Trạng thái: **COMPLETE — PASS_AFTER_REMEDIATION; HANDED_OFF**
 
 R5b chỉ được claim sau Final Review R4b. Write scope ngoại lệ phải enumerate lại toàn
 dirty surface và exact regeneration/handoff path. R5b được phép tạo đúng một
@@ -416,6 +417,8 @@ Final Review R5b: **PASS_AFTER_REMEDIATION**.
   [`w5-r5b-closeout-review.md`](w5-r5b-closeout-review.md);
 - evidence:
   [`aos15-w5-r5b-closeout-verification.json`](../evidence/aos15-w5-r5b-closeout-verification.json).
+- content checkpoint: `e2c53a2`;
+- durable handoff: `handoff-6bbc34c31e47dc7c5c414d34`, commit `52d1d0e`.
 
 ## Agent boot card cho W5 rescue
 
@@ -431,7 +434,9 @@ Agent mới chỉ làm theo thứ tự:
 
 ## Current next action
 
-Task active duy nhất là `aos15-w5-r5b-closeout`, scope đúng 63 path. Exact next
-action là final hash replay và local content checkpoint đã được owner cho phép; sau
-đó continue/rebase task, tạo durable handoff và mở post-checkpoint Continuity seal
-sub-task. Không push; W6 tiếp tục bị chặn.
+Task active duy nhất là `aos15-w5-post-checkpoint-seal`. Exact next action là
+checkpoint authority/task state, handoff task seal, rồi tạo và apply một Continuity
+refresh plan mới từ clean HEAD. Plan `fc0d41494362ee73800b36ac` đã sinh khi task
+ledger còn dirty nên bị stale và tuyệt đối không được reuse. Receipt runtime cùng
+Continuity doctor là authority cho seal cuối. Không push; W6 tiếp tục bị chặn cho đến
+khi có quyết định mở workstream riêng.

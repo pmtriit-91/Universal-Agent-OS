@@ -354,8 +354,9 @@ Exit gate:
 ### AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1–W4 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W5 R5b Final Review `PASS_AFTER_REMEDIATION`, đang chờ content
-checkpoint/handoff và W6 bị chặn.**
+PASS_AFTER_REMEDIATION; W5 R5b đã checkpoint/handoff sau Final Review
+`PASS_AFTER_REMEDIATION`; post-checkpoint Continuity seal đang active và W6 bị
+chặn.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -483,8 +484,10 @@ trước closeout. R1 đã trả `SALVAGE_SELECTIVE`. R2
 descendant giữ pipe. R3a–R3d modularization, R4 integration và R4b static convergence
 đã đóng lần lượt. R5 attempt bị supersede sau static finding; R5b replacement
 manifest có 250/250 entry, Context Memory `FRESH`, aggregate `45/45` và Final Review
-`PASS_AFTER_REMEDIATION`. R5b đang chờ content checkpoint/handoff, vì vậy AOS15-W6
-chưa mở.
+`PASS_AFTER_REMEDIATION`. R5b content checkpoint là `e2c53a2`; durable handoff
+`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại `52d1d0e`. Task
+`aos15-w5-post-checkpoint-seal` đang tái sinh Continuity references trên clean
+checkpoint HEAD; AOS15-W6 chưa mở và cần một quyết định riêng sau khi seal hoàn tất.
 AOS-14 vẫn là verified release gần nhất và không có hosted CI claim mới.
 
 Công việc:

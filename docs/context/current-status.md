@@ -45,11 +45,14 @@ supersede trước checkpoint. R4b static convergence đã complete với
 trên 7 harness và 3 remediation path, Context Memory `55/55`, W3 `36/36`, W5
 `83/83`. Source freeze mới bind 32 path bằng digest
 `bab298b31516f6ecaf920f742db19a79b8965ce98943fad8bc2ba958637153a5`.
-R5b đã claim exact 63-path content-closeout/handoff scope sau pre-apply correction và
-là W5 task active duy nhất; Continuity seal thuộc post-checkpoint sub-task. R5b Final
-Review đã trả `PASS_AFTER_REMEDIATION`: replacement working manifest 250/250,
+R5b đã hoàn tất exact 63-path content-closeout/handoff scope sau pre-apply correction.
+Final Review trả `PASS_AFTER_REMEDIATION`: replacement working manifest 250/250,
 lifecycle/Adapter `BOUND`, Context Memory `FRESH`, aggregate `45/45` và source freeze
-replay đúng exact digest. Rescue authority nằm tại
+replay đúng exact digest. Content checkpoint là `e2c53a2`; durable handoff
+`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại commit `52d1d0e`. Task active duy
+nhất hiện tại là `aos15-w5-post-checkpoint-seal`, chỉ có nhiệm vụ tái sinh
+Continuity reference trên clean checkpoint HEAD và không mở rộng source hoặc W6.
+Rescue authority nằm tại
 [`w5-rescue-strategy.md`](../evolution/aos-15/decisions/w5-rescue-strategy.md) và
 [`w5-rescue-plan.md`](../evolution/aos-15/analysis/w5-rescue-plan.md). Review authority
 R2/evidence nằm tại
@@ -60,10 +63,9 @@ Current W5 closeout review/evidence nằm tại
 [`w5-r5b-closeout-review.md`](../evolution/aos-15/analysis/w5-r5b-closeout-review.md)
 và
 [`aos15-w5-r5b-closeout-verification.json`](../evolution/aos-15/evidence/aos15-w5-r5b-closeout-verification.json).
-Content checkpoint và durable handoff chưa được tạo.
-Continuity topology `complete` nhưng authority `unavailable` đúng dirty
-pre-checkpoint/Genesis-missing boundary. AOS15-W6 chưa mở và AOS-14 vẫn là verified
-release gần nhất.
+Post-checkpoint seal phải được tạo từ clean HEAD sau khi task ledger/handoff đã ổn
+định; receipt runtime và Continuity doctor là authority cho kết quả seal cuối.
+AOS15-W6 chưa mở và AOS-14 vẫn là verified release gần nhất.
 
 AOS15-W1 xác minh Context Memory v1 khi đó có 4 hot, 2 warm, 0 cold record, 19 task
 đều `handed-off`, 20 handoff receipt và 24 fixture current-generation. Baseline tại

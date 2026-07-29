@@ -1,8 +1,8 @@
 # AOS-15 — Context Continuity dài hạn
 
 Trạng thái: **W1–W4 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; AOS15-W5 R5b Final Review `PASS_AFTER_REMEDIATION`, đang chờ
-content checkpoint/handoff và W6 bị chặn**
+PASS_AFTER_REMEDIATION; AOS15-W5 R5b đã checkpoint/handoff sau Final Review
+`PASS_AFTER_REMEDIATION`; post-checkpoint Continuity seal đang active và W6 bị chặn**
 
 ## Mục đích
 
@@ -68,7 +68,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W2 | Thiết kế versioned critical set, durable reference envelope và type registry | Verified |
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
-| AOS15-W5 | Retention, summarize/archive, offline export và restore | Rescue active — R4b complete; R5 attempt cancelled; R5b active |
+| AOS15-W5 | Retention, summarize/archive, offline export và restore | R5b checkpoint/handoff complete; post-checkpoint Continuity seal active |
 | AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | Planned |
 
 W1 authority:
@@ -342,16 +342,21 @@ bind 32 path bằng digest
 `bab298b31516f6ecaf920f742db19a79b8965ce98943fad8bc2ba958637153a5`.
 Review:
 [`analysis/w5-r4b-static-convergence-review.md`](analysis/w5-r4b-static-convergence-review.md).
-R5b đã claim exact 63-path content-closeout/handoff scope sau pre-apply correction và
-là W5 task active duy nhất; Continuity seal thuộc post-checkpoint sub-task. R5b Final
-Review đã trả `PASS_AFTER_REMEDIATION`: replacement manifest 250/250,
-Context Memory `FRESH`, aggregate `45/45`, source freeze replay đúng exact digest.
+R5b đã hoàn tất exact 63-path content-closeout/handoff scope sau pre-apply correction.
+Final Review trả `PASS_AFTER_REMEDIATION`: replacement manifest 250/250, Context
+Memory `FRESH`, aggregate `45/45`, source freeze replay đúng exact digest. Content
+checkpoint là `e2c53a2`; durable handoff
+`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại commit `52d1d0e`. Task active duy
+nhất hiện tại là `aos15-w5-post-checkpoint-seal`; task này chỉ ổn định authority và
+tái sinh Continuity references từ clean checkpoint HEAD.
 Review/evidence:
 [`analysis/w5-r5b-closeout-review.md`](analysis/w5-r5b-closeout-review.md) và
 [`evidence/aos15-w5-r5b-closeout-verification.json`](evidence/aos15-w5-r5b-closeout-verification.json).
 Sáu gate vẫn thuộc W6: Windows path collision, dependency-ordered restore,
 stale-lock recovery, clean-clone, multi-generation và partial-loss release proof.
-W5 chưa checkpoint/handoff nên W6 chưa được claim.
+W6 chưa được claim cho đến khi post-checkpoint seal hoàn tất và có một quyết định mở
+workstream riêng. Receipt runtime và Continuity doctor là authority cho kết quả seal
+cuối.
 
 Trigger cumulative kế tiếp: sau AOS-15 release/handoff và trước khi mở AOS-16. Agent
 phải tự thực hiện theo work governance contract, không chờ chủ sở hữu nhắc lại.

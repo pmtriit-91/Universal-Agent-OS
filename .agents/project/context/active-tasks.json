@@ -1520,6 +1520,38 @@
         "docs/evolution/aos-15/analysis/w5-r5b-closeout-review.md",
         "docs/evolution/aos-15/evidence/aos15-w5-r5b-closeout-verification.json"
       ]
+    },
+    {
+      "id": "aos15-w5-post-checkpoint-seal",
+      "title": "Seal AOS-15 W5 Continuity references after the content and handoff checkpoints",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/continuity-backups",
+        ".agents/project/context/continuity-projection.json",
+        ".agents/project/context/continuity-transactions",
+        ".agents/project/context/continuity.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/skills/project-memory/SKILL.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w5-post-checkpoint-seal-review.md",
+        "docs/evolution/aos-15/analysis/w5-rescue-plan.md",
+        "docs/evolution/aos-15/evidence/aos15-w5-post-checkpoint-seal-verification.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md"
+      ],
+      "base_commit": "52d1d0ebaa5717cc6fca2a8d0e2b9643af10fea6",
+      "status": "active",
+      "claimed_at": "2026-07-29T03:20:27Z",
+      "updated_at": "2026-07-29T03:20:27Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6bbc34c31e47dc7c5c414d34.json",
+        "docs/evolution/aos-15/analysis/w5-r5b-closeout-review.md",
+        "docs/evolution/aos-15/evidence/aos15-w5-r5b-closeout-verification.json",
+        "docs/evolution/aos-15/analysis/w5-rescue-plan.md"
+      ]
     }
   ]
 }
