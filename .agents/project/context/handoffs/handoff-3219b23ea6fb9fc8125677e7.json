@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3219b23ea6fb9fc8125677e7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p0c1-supervisor-extraction",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878",
+  "created_at": "2026-07-29T08:01:20Z",
+  "verified_outcomes": [
+    "Content commit 7f5dd8e extracts the proven bounded W5 process supervisor into a 246-line shared module and reduces the W5 driver from 880 to 648 lines without changing its case registry or behavior.",
+    "Final W5 acceptance passed exact parity 83 of 83 with the baseline case-set SHA-256 a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be; all five shards used one attempt with no timeout or retry.",
+    "Dual timeout self-test passed for a live leader and an exited leader whose descendant retained pipes; both process trees were terminated within 1.164 seconds and streams closed cleanly.",
+    "Ruff and Pyright were clean; documentation-governance and phase-review contracts each passed 6 of 6.",
+    "Working manifest aos15-w6-p0c1-shared-supervisor-working binds 252 of 252 release-owned entries and lifecycle plus Adapter returned BOUND.",
+    "P0c1 stayed within one concern and six non-generated writable paths. Final Review caught 527 conservative source/test churn lines and remediated the presentation to exactly the 500-line ceiling before final acceptance."
+  ],
+  "unresolved_risks": [
+    "P0c2 six-shard W6 registry is not yet claimed and all six W6 behavior implementation gates remain blocked.",
+    "The next task must register deferred cases as non-executable and must not claim behavior PASS before the corresponding bounded implementation task.",
+    "The current manifest is a working-baseline, not a verified release.",
+    "Actual Project Genesis remains state-aware missing by owner design.",
+    "No new hosted CI or cross-platform execution is claimed."
+  ],
+  "next_action": "Claim only aos15-w6-p0c2-six-shard-deferred-registry from content checkpoint 7f5dd8e after this handoff is committed. Inventory exact registry and six physical shard paths before mutation, keep every W6 case non-executable, preserve the shared supervisor timeout heartbeat process-tree-kill and zero-retry contract, and STOP_AND_SPLIT again if any Capacity Gate threshold is crossed.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "c86a322401992692742d88e783d5377666fdff705aed30d988d192fc7c07f7f0",
+      "git_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878"
+    },
+    {
+      "path": ".agents/_tools/test_continuity_portability_supervisor.py",
+      "sha256": "660413ac8559e35aca19560a8d02de8e3e12dd553e009564b9b26f800907d9fb",
+      "git_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b3aa8f60ffba30e0663107e2bc55e06c669de26f1d38ff285caa7fb52677db3f",
+      "git_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "55a5777c3da79e5032d9d562d8b8c763f7bcccdb0f890d09554e7efb17190129",
+      "git_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "7fe314a5ad5ea3fdc7c67656ac8d300232204761eb9dad9f915ad6bd77eaac36",
+      "git_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "6ab2c622ec0e080708f4afbbb3b4f3623fa2c188208cbc35c4c792788855680e",
+      "git_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "98e89590f3e5ab0062506ea4e2b70866c6d85527a6cd06c818b524bafe8d6764",
+      "git_commit": "7f5dd8e1ac6a8a7278f4e1763bb15622653c3878"
+    }
+  ],
+  "content_sha256": "9ba30d101018c685fc0e8d190af72dfe0119958d6f367a9ca689181fe171a1e6"
+}
