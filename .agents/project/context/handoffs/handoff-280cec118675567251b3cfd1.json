@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-280cec118675567251b3cfd1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1b-capacity-split",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "471216b0f3d545a2e48522f5f59da22a8035bb12",
+  "created_at": "2026-07-29T13:26:45Z",
+  "verified_outcomes": [
+    "P1b was stopped before production, schema, or test mutation and converted to a non-executable parent index.",
+    "P1b1 through P1b4 each have one reviewable concern, exact writable scope, bounded churn and case budgets, watchdog verification, Final Review, commit, and handoff boundaries.",
+    "The plan preserves canonical path-sorted restore targets and separates the dependency execution-order projection from backup and receipt inventory semantics.",
+    "Documentation governance and phase review passed 6/6; the working manifest matched 263/263 entries and lifecycle plus Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "P1b1 and P1b2 must keep staged-catalog dependency semantics in parity with the continuity doctor without running the doctor against the live tree.",
+    "The dependency-order W6 case remains deferred; only the Windows-path case is executable and passed."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then inventory and claim only aos15-w6-p1b1-dependency-order-primitive within its declared six-path and 320-line ceiling.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "c5d557e33e57e9986000b6c39efecfbdbf79ff463778f83b8cc8290091dd3c0c",
+      "git_commit": "471216b0f3d545a2e48522f5f59da22a8035bb12"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "ab3c9494b0d59f21902eba35c7498413ebfca05b20bc0fa9a38b9a4726874091",
+      "git_commit": "471216b0f3d545a2e48522f5f59da22a8035bb12"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "15e936975a9381d0bf9390b0ca3b3065cdb3cfa0ef3e6e56e4cc579295cdaeed",
+      "git_commit": "471216b0f3d545a2e48522f5f59da22a8035bb12"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6f1c0be80a338298c9c1b96794e5595e7baa7967f7986d3aaf9fea0a72e77838",
+      "git_commit": "471216b0f3d545a2e48522f5f59da22a8035bb12"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6c3a5aa4692293afcc4b6c47526247d2febf9e7530b86942ae45de843809187e",
+      "git_commit": "471216b0f3d545a2e48522f5f59da22a8035bb12"
+    }
+  ],
+  "content_sha256": "8be0d7d9bd97fd252b48e332550f6e0334367b97c6b80283b34d98454238ae56"
+}
