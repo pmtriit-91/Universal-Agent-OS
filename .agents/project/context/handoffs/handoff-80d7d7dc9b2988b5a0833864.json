@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "handoff-80d7d7dc9b2988b5a0833864",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1a2b-archive-collision-admission",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff",
+  "created_at": "2026-07-29T09:55:52Z",
+  "verified_outcomes": [
+    "Retention archive builder and archive-manifest admission now reject case-only and NFC/NFD portable collision-key duplicates while preserving distinct paths and the existing exact-duplicate error contract.",
+    "The focused P1a2b shard passed 8 of 8 cases and the existing W5 retention/archive regression shard passed 17 of 17 cases in one supervised attempt without timeout or retry.",
+    "The implementation stayed at 249 of 250 permitted source/test churn and 8 of 8 cases; the W6 registry remains exactly six deferred cases with zero executable and zero passed cases.",
+    "Pyright and py_compile passed, scoped Ruff checks passed with declared historical debt excluded, documentation governance and phase review passed 6 of 6, the working manifest matches 262 of 262 entries, and lifecycle plus Adapter remain BOUND."
+  ],
+  "unresolved_risks": [
+    "Restore-owned plan, backup-index, and receipt collision admission are not implemented, so the W6 Windows-path gate remains deferred.",
+    "P1a2c must stay inside restore-artifact scope and must STOP_AND_SPLIT if its three validators cannot fit the declared 300-line and ten-case envelope.",
+    "Historical EXE001, C401, and whole-file Ruff formatting debt in the large portability mixins remains outside this behavior-scoped task."
+  ],
+  "next_action": "Commit this handoff, refresh Context Memory to FRESH, then claim only P1a2c restore-artifact collision admission without activating the W6 integration shard.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "cb530c5b38333d38834ea9ed8f0bcfb3e7bf201d5a59db1eb91266138c72f1c7",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_retention_archive.py",
+      "sha256": "59ac81a10713e432b00d5e33c85bd89c3bd8384b4495d450aac025aba0aa6015",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path-archive.py",
+      "sha256": "735e5e483551618c5bccc19d3073db3ab3c1f44f7c31efbc7878116204999748",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "55027eb62ab1ed19cd96ad989bb4e93b905ff9951e8c948fe08ba8311c884438",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "6c182810de71a188d9d85bdb5772bde10068364a3b5db81da579ec1e30fc9b11",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "94a04268f1070758b15a1602e1c3eae4050d3b38ee26ed0ec85520fd91c3d339",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c5ec504b6f566462fe00a427e5c6c59766b446f0432e59636a8b641f16a8a653",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "39bfb86c4afb42a3965b4c0aa8a80658d47ce8af63aa27ea2713cb4769f18b2c",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "32639613dfe0865de57bc7d6ccc7228d18098f0d5fd230afecea0162020420ab",
+      "git_commit": "0e250ce5ff59da58374b7e93fecf3c9fdbc944ff"
+    }
+  ],
+  "content_sha256": "a3c653a090e6cef6e58dc23fd2a7f76e41eb4bc68f77ee9ccb837a20c7d707dc"
+}
