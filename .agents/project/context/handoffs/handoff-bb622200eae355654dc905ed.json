@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bb622200eae355654dc905ed",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1-capacity-split",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b",
+  "created_at": "2026-07-30T09:37:56Z",
+  "verified_outcomes": [
+    "Read-only inventory at d5d5b65 separated BR1 into two independently reviewable ownership boundaries before behavior mutation.",
+    "BR1a now owns the dependency-free Git/worktree growth-ratchet primitive, focused fixture, stale Capacity Gate assertion remediation and aggregate registration within five non-generated paths, 480 source/test lines and ten focused cases.",
+    "BR1b now owns preflight and planner/reviewer/maintenance admission integration only after BR1a durable handoff, within five non-generated paths, 260 source/test lines and fourteen total contract cases.",
+    "The planning checkpoint changed one non-generated document with 57 lines of churn and zero source, test, schema, template or executable-case changes.",
+    "Documentation governance and phase review passed 6 of 6, Core verified 275 of 275 entries, Adapter remained BOUND and every command used a 120-second watchdog with heartbeat, process-tree kill and zero retry."
+  ],
+  "unresolved_risks": [
+    "The existing task Capacity Gate fixture has one stale historical assertion requiring three executable nodes per sub-plan; BR1a must replace it with the current repository authority semantics before aggregate verification can pass.",
+    "BR1a and BR1b are planned but not implemented; the repository does not yet automatically reject oversized file growth.",
+    "Historical Context Memory validation still reports 23 legacy unrecoverable evidence references as warnings.",
+    "GitHub-hosted Actions remain unavailable until the expected 2026-08-01 reset; this checkpoint uses local evidence only."
+  ],
+  "next_action": "Refresh Context Memory from the BR1 capacity-split handoff, then inventory and claim only aos15-w6-br1a-growth-ratchet-primitive with the exact five non-generated paths and 480-line budget in the plan. Do not modify preflight, planner, reviewer, maintenance projections, BR2 or P2a2b.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "f0ce586d7fac06f5d1488633cb2f4d1526483a328000e5fbab4b0fe4b0a5712d",
+      "git_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "d9d9a72a6430ec9b1509ac2cf6b51cd971315bb46cd8992aa35826f167c77558",
+      "git_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "7c8eedc1bb00a93b40e6b703c044ed0a2f636375b57736a9a3eef84c960ae1af",
+      "git_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b"
+    },
+    {
+      "path": ".agents/workflows/planner.md",
+      "sha256": "ee70bd5704a30d0f091a3ed3e44020b5871d071d9e91ec710a93efb5a561bad6",
+      "git_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b"
+    },
+    {
+      "path": ".agents/workflows/reviewer.md",
+      "sha256": "07ccfa84802472ca8ebe53ca939203b642b01c5049c390d17080e4e66f91c5bb",
+      "git_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b"
+    },
+    {
+      "path": ".agents/skills/agent-os-maintenance/SKILL.md",
+      "sha256": "86ef22c363c3ae7c1451a5889fd348866ff4ef4e8d2b1a6c82adc0b607cae510",
+      "git_commit": "7685b26e21b8f9f66b4710a8e548f150acf81a6b"
+    }
+  ],
+  "content_sha256": "8df45b22a2ff6e34f8336bb71346cd12706faad160bfbb85d077ed2e3f56edd9"
+}
