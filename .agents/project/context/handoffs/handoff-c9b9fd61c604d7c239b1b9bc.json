@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c9b9fd61c604d7c239b1b9bc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a-capacity-split",
+  "from_owner": "codex-maintainer",
+  "to_owner": "",
+  "base_commit": "5eb6c46ea916f2baa3404e52736093370269c81f",
+  "created_at": "2026-07-30T03:11:04Z",
+  "verified_outcomes": [
+    "P2a inventory đo 14 direct owner/regression path với 9.631 dòng và trả STOP_AND_SPLIT trước mọi source/test/schema mutation.",
+    "Parent P2a không executable, được chia thành P2a-G, P2a-T, P2a-P và P2a-I với tám bounded node, mỗi node có ceiling path/churn/case và handoff độc lập.",
+    "Explicit generation-2 contract, pure unique acyclic chain, atomic no-intermediate apply, ordered receipt evidence, bounded non-authoritative unknown extension và unsupported-future fail-closed đã được khóa làm guard.",
+    "Planning diff giữ đúng 8 path đã claim và 0 source/test/schema churn; diff/JSON PASS, manifest/Core 272/272, documentation/phase-review 6/6, lifecycle/Adapter BOUND; Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "Generation-2 schema, unknown-extension envelope và ordered receipt mới là planning contract, chưa được implementation chứng minh.",
+    "P2a1 phải inventory exact source/test pair và STOP_AND_SPLIT tiếp nếu vượt 8 non-generated path, 300 source/test line hoặc 10 focused case.",
+    "GitHub-hosted Actions chưa được chạy hoặc claim vì monthly minutes chỉ reset ngày 2026-08-01."
+  ],
+  "next_action": "Trên clean P2a planning handoff base, inventory exact P2a1 pure migration-chain primitive scope rồi chỉ claim P2a1; không sửa current schema, transaction apply, export, restore hoặc deferred W6 shard trong node này.",
+  "evidence": [
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "cedda9d19599047090678fd467c4d1e35f241b75fdfdcf158d0f98163f8453a1",
+      "git_commit": "5eb6c46ea916f2baa3404e52736093370269c81f"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "af96eea012eeb919acd839b95d057bcea7624729381b199426011e8fae4d56a8",
+      "git_commit": "5eb6c46ea916f2baa3404e52736093370269c81f"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "1da4aa36e966526dae9d75065d31a647806563f59ecedfe639b6d8abbba98ff2",
+      "git_commit": "5eb6c46ea916f2baa3404e52736093370269c81f"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "4440446a77c630de37b17716ac1f377b641089433ef116e6b672c5610b46c32c",
+      "git_commit": "5eb6c46ea916f2baa3404e52736093370269c81f"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "70dcac3e9fdeb7e51e6b5f20413e66ba563a795e295ca34828e8472b03b3dadf",
+      "git_commit": "5eb6c46ea916f2baa3404e52736093370269c81f"
+    }
+  ],
+  "content_sha256": "affee0b6f0b752719f5b39902d5cdebf166a977762e7642360a5f423cb7af0a3"
+}
