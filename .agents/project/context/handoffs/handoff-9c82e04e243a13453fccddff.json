@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9c82e04e243a13453fccddff",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1c4-stale-lock-activation",
+  "from_owner": "codex-maintainer",
+  "to_owner": "",
+  "base_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29",
+  "created_at": "2026-07-30T02:52:45Z",
+  "verified_outcomes": [
+    "W6 stale-lock được activate bằng bốn read-only proof đã handoff, không sửa production và không đổi ba recovery shard còn deferred.",
+    "Selector stale-lock PASS 1/1 với 4/4 proof và 29/29 handed-off case; mixed aggregate báo đúng 3 passed, 3 deferred và W6_CASE_DEFERRED.",
+    "Conservative test churn 147/300; compile, Ruff check/format và Pyright exact-file PASS; mọi worker một attempt, zero retry, closed streams và không timeout.",
+    "Working manifest/Core PASS 272/272; documentation/phase-review PASS 6/6; lifecycle và Adapter BOUND; Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "Multi-generation, partial-loss và clean-clone vẫn là ba task recovery độc lập, giữ deferred cho tới Capacity Gate và handoff riêng.",
+    "GitHub-hosted Actions chưa được chạy hoặc claim vì monthly minutes chỉ reset ngày 2026-08-01."
+  ],
+  "next_action": "Inventory-only P2a multi-generation portability trên clean P1c4 handoff base; nếu vượt bất kỳ capacity threshold nào thì STOP_AND_SPLIT trước code.",
+  "evidence": [
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b7dc70c96ccf6c950bedeabd4f6ae407af4422bdbf11b9646dba377d2180b344",
+      "git_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "9d9f002d24b634959cdc541fe129c484d5c9e5db642c79a16b969c6fdb70894c",
+      "git_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+      "sha256": "b730a229a3c98b7acc47d138cfaed2fd82b428e085fc6d023c23c93d0d304f94",
+      "git_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "a81487820b98e2ee33c38e9582b2b75e8a55f2ba2d62e111c7101eab85f76749",
+      "git_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "1a2b5dcc81927efcd3ada20e14ebc6665f84a7d9bc08c3e8d5e4aaf91f37c6f6",
+      "git_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "498107e8e0b6ea3b55439429b73315b6da8f42a4659b724ec4653c8ee7376882",
+      "git_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "004458c5b927a6a3c2a48bd1f0297cd2c8d0139332dcb93530a6bb9c89484a91",
+      "git_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29"
+    }
+  ],
+  "content_sha256": "d04e84db1a10ea3d9d0dc40b6a450cac583bb471f5245b11ef32d0234b54ef1b"
+}

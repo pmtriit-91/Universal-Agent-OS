@@ -2397,10 +2397,10 @@
         ".agents/project/context/warm.json",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "712b31170b1ff6f0363e3943be2b894408d3542d",
-      "status": "active",
+      "base_commit": "320e47bd768baaaa1d78e1c01faa471d6a0a1e29",
+      "status": "handed-off",
       "claimed_at": "2026-07-30T02:45:06Z",
-      "updated_at": "2026-07-30T02:45:06Z",
+      "updated_at": "2026-07-30T02:52:45Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
@@ -2409,7 +2409,12 @@
         ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py",
         ".agents/_tools/test-context-memory-transaction-lock.py",
         ".agents/_tools/test-continuity-transaction-lock.py",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock-coordination.py"
+        ".agents/_tools/test-continuity-portability-w6-stale-lock-coordination.py",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ]
