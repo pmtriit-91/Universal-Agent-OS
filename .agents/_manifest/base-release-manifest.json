@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1c2b-continuity-lock-adoption-working",
-  "created_at": "2026-07-30T02:15:35Z",
+  "release_id": "aos15-w6-p1c3-portability-lock-coordination-working",
+  "created_at": "2026-07-30T02:35:09Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ced55fbe4c7237efba72a31009af53058505a254"
+    "created_from_repository_head": "5922e12faac8aad8d056963875a2b80a999a9005"
   },
   "excluded_scopes": [
     "project/**",
@@ -155,7 +155,7 @@
     {
       "path": "_tools/agent_os_continuity_portability.py",
       "type": "file",
-      "sha256": "4a2c0804de6a9ecd797609670791612775b3b321793e63ff6912076943d91718"
+      "sha256": "81fe1444a2221377dbaf20939fd159745a11a7c2d6c504911d4cbeaa96b4b6b4"
     },
     {
       "path": "_tools/agent_os_continuity_portability_export.py",
@@ -356,6 +356,11 @@
       "path": "_tools/test-continuity-portability-w6-partial-loss.py",
       "type": "file",
       "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a"
+    },
+    {
+      "path": "_tools/test-continuity-portability-w6-stale-lock-coordination.py",
+      "type": "file",
+      "sha256": "ba1cdc60046bf644bd2e1f0517dfaf6a6dd415af678c599186426d0adb1fc59a"
     },
     {
       "path": "_tools/test-continuity-portability-w6-stale-lock-primitive.py",

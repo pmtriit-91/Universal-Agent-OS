@@ -210,6 +210,23 @@ compile/Ruff import lint/Pyright và shard Ruff check/format PASS, production
 `F401`/`BLE001` là debt có sẵn không hấp thụ. Registry vẫn `6/2/4`, stale selector
 expected deferred; working manifest/Core `271/271`, docs/phase `6/6`, Adapter
 `BOUND`; Final Review PASS. P1c3 chờ content commit/continuation/handoff P1c2b.
+P1c2b đã content/handoff/refresh tại `a9ab638`/`44d1aea`/`5922e12`, receipt
+`handoff-352283139e2695d34888e9da`.
+
+P1c3 trên base `5922e12` chỉ bind portability coordinator vào ba stable kernel lock
+theo fixed order portability → Context Memory → Continuity, release reverse order
+và preflight đủ ba owned parent trước lock write. Stable owner metadata được giữ;
+live owner trả `PORTABILITY_TRANSACTION_BUSY`, legacy empty/corrupt fail closed với
+`TRANSACTION_LOCK_LEGACY_UNVERIFIED`, path/link/runtime unsafe giữ
+`PORTABILITY_RUNTIME_UNSAFE`; process crash không tạo receipt giả. Scope giữ 2
+code/test owner + 4 durable doc, conservative churn `304/340`; focused PASS `7/7`.
+Path-security ban đầu `8/9` do downstream symlink được phát hiện sau portability
+lock write; production được siết, không nới test, remediation PASS `9/9`. Export
+PASS `32/32`, retention/archive PASS `17/17`; compile/Ruff import lint/Pyright và
+shard Ruff check/format PASS. Registry giữ `6/2/4`, stale selector expected
+deferred; working manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter
+`BOUND`; Final Review **PASS_AFTER_REMEDIATION**. P1c4 chờ content
+commit/continuation/handoff P1c3.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)

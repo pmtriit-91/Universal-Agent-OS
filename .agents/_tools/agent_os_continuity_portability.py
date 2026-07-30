@@ -144,6 +144,12 @@ from agent_os_continuity_portability_retention_archive import (
 from agent_os_continuity_transactions import strict_document
 from agent_os_paths import portable_relative as portable_relative
 from agent_os_paths import safe_join as safe_join
+from agent_os_transaction_lock import (
+    TransactionLockError,
+    TransactionLockHandle,
+    acquire_transaction_lock,
+    release_transaction_lock,
+)
 
 CATALOG_AGENT_REL = "project/context/continuity.json"
 PROJECTION_AGENT_REL = "project/context/continuity-projection.json"
@@ -711,38 +717,49 @@ class ContinuityPortabilityService(
 
     def acquire_domain_locks(
         self,
-    ) -> tuple[list[tuple[int, Path]] | None, str | None]:
-        acquired: list[tuple[int, Path]] = []
-        for relative in (
-            "_runtime/continuity-portability/apply.lock",
-            "_runtime/context-memory/apply.lock",
-            "_runtime/continuity/apply.lock",
+    ) -> tuple[list[TransactionLockHandle] | None, str | None]:
+        acquired: list[TransactionLockHandle] = []
+        prepared: list[tuple[Path, str, os.stat_result]] = []
+        for relative, owner in (
+            (
+                "_runtime/continuity-portability/apply.lock",
+                "continuity-portability-apply",
+            ),
+            ("_runtime/context-memory/apply.lock", "context-memory-apply"),
+            ("_runtime/continuity/apply.lock", "continuity-apply"),
         ):
+            relative_path = Path(relative)
+            parent_relative = relative_path.parent.as_posix()
+            parent = self.verified_owned_directory(parent_relative, create=True)
+            expected_parent = self.root.joinpath(*relative_path.parent.parts)
+            before = self._safe_directory_stat(parent) if parent is not None else None
+            if parent != expected_parent or before is None:
+                return None, "PORTABILITY_RUNTIME_UNSAFE"
+            prepared.append((parent / relative_path.name, owner, before))
+        for path, owner, before in prepared:
             try:
-                created = self._create_scoped_lock(relative)
-            except FileExistsError:
+                handle = acquire_transaction_lock(path, owner)
+            except TransactionLockError as error:
                 self.release_domain_locks(acquired)
-                return None, "PORTABILITY_TRANSACTION_BUSY"
-            except OSError:
+                if error.reason_code == "TRANSACTION_LOCK_BUSY":
+                    return None, "PORTABILITY_TRANSACTION_BUSY"
+                if error.reason_code == "TRANSACTION_LOCK_LEGACY_UNVERIFIED":
+                    return None, error.reason_code
+                return None, "PORTABILITY_RUNTIME_UNSAFE"
+            after = self._safe_directory_stat(path.parent)
+            if after is None or not self._same_entry(before, after):
+                release_transaction_lock(handle)
                 self.release_domain_locks(acquired)
                 return None, "PORTABILITY_RUNTIME_UNSAFE"
-            if created is None:
-                self.release_domain_locks(acquired)
-                return None, "PORTABILITY_RUNTIME_UNSAFE"
-            acquired.append(created)
+            acquired.append(handle)
         return acquired, None
 
-    def release_domain_locks(self, acquired: list[tuple[int, Path]]) -> None:
-        for descriptor, path in reversed(acquired):
-            os.close(descriptor)
-            try:
-                relative = path.relative_to(self.root).as_posix()
-            except ValueError:
-                continue
-            try:
-                self._unlink_scoped_file(self.root, relative)
-            except (OSError, ValueError):
-                pass
+    def release_domain_locks(
+        self,
+        acquired: list[TransactionLockHandle],
+    ) -> None:
+        for handle in reversed(acquired):
+            release_transaction_lock(handle)
 
     def publish_artifact(
         self,

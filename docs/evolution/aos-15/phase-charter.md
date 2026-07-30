@@ -75,7 +75,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning handed off; P1c1 Final Review PASS; Windows-path và dependency-order gate PASS; four W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c2b handed off; P1c3 Final Review PASS_AFTER_REMEDIATION; Windows-path và dependency-order gate PASS; four W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -497,7 +497,24 @@ baseline/post-change `16/16`; compile/Ruff import lint/Pyright và shard Ruff
 check/format PASS, còn production `F401`/`BLE001` là debt có sẵn không hấp thụ.
 Registry vẫn `6/2/4`, stale selector expected deferred; working manifest/Core
 `271/271`, docs/phase `6/6`, Adapter `BOUND`, Final Review PASS. P1c3 chờ content
-commit/continuation/handoff P1c2b.
+commit/continuation/handoff P1c2b. P1c2b đã content/handoff/refresh tại
+`a9ab638`/`44d1aea`/`5922e12`, receipt
+`handoff-352283139e2695d34888e9da`.
+
+P1c3 trên base `5922e12` bind portability coordinator vào ba stable kernel lock theo
+fixed order portability → Context Memory → Continuity, release reverse order và
+preflight cả ba owned parent trước lock write. Stable file/owner evidence được giữ;
+live owner trả `PORTABILITY_TRANSACTION_BUSY`, legacy empty/corrupt trả
+`TRANSACTION_LOCK_LEGACY_UNVERIFIED`, path/link/runtime unsafe giữ
+`PORTABILITY_RUNTIME_UNSAFE`. Process crash nhả cả ba kernel ownership mà không tạo
+receipt giả. Scope giữ 2 code/test owner + 4 durable doc, conservative churn
+`304/340`; focused PASS `7/7`. Path-security ban đầu `8/9` do downstream symlink chỉ
+được phát hiện sau portability lock write; production được siết bằng three-parent
+preflight, không nới test, lượt remediation PASS `9/9`. Export PASS `32/32`,
+retention/archive PASS `17/17`; compile/Ruff import lint/Pyright và shard Ruff
+check/format PASS. Registry giữ `6/2/4`, stale selector expected deferred; working
+manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, Final Review
+**PASS_AFTER_REMEDIATION**. P1c4 chờ content commit/continuation/handoff P1c3.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

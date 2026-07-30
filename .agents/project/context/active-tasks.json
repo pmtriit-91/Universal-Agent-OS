@@ -2336,6 +2336,42 @@
         ".agents/_tools/test-continuity-transaction-lock.py",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-p1c3-portability-lock-coordination",
+      "title": "Coordinate the three portability lock domains with kernel-backed ownership",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_portability.py",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock-coordination.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "5922e12faac8aad8d056963875a2b80a999a9005",
+      "status": "active",
+      "claimed_at": "2026-07-30T02:26:44Z",
+      "updated_at": "2026-07-30T02:26:44Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-352283139e2695d34888e9da.json",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/agent_os_continuity_portability.py",
+        ".agents/_tools/test-continuity-portability-path-security.py",
+        ".agents/_tools/test-continuity-portability-retention-archive.py",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py"
+      ]
     }
   ]
 }

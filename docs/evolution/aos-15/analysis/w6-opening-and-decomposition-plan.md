@@ -106,8 +106,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety | P1c | Parent index cho stale-lock detection/recovery; không claim nguyên khối | Split by Capacity Gate |
 | SP1 Safety / P1c-L | P1c1 | Kernel-backed transaction-lock primitive và owner evidence | Handed off at `7a1d7e4` |
 | SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Handed off at `0ad9b44` |
-| SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Final Review PASS; pending content commit/handoff |
-| SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Blocked by P1c2b |
+| SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Handed off at `44d1aea` |
+| SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Final Review PASS_AFTER_REMEDIATION; pending content commit/handoff |
 | SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Blocked by P1c3 |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
 | SP2 Recovery | P2b | Phục hồi partial loss theo criticality, không nâng incomplete state thành authority | Blocked by P2a |
@@ -1227,6 +1227,31 @@ kill và zero retry. W6 registry giữ `6/2/4`; selector `stale-lock` expected e
 manifest/Core `271/271`, documentation/phase-review `6/6`, Adapter `BOUND`, diff
 check sạch; Final Review toàn diff **PASS**. P1c3 chỉ mở sau content commit,
 continuation và durable handoff P1c2b; không hosted Actions nào được chạy hoặc claim.
+
+## P1c3 Final Review checkpoint
+
+P1c3 được claim trên base `5922e12` với đúng hai code/test owner và bốn durable
+authority doc. Portability coordinator preflight đủ ba owned lock root rồi acquire
+kernel-backed stable lock theo thứ tự portability → Context Memory → Continuity và
+release theo chiều ngược lại. Owner metadata giữ đúng domain; live owner vẫn trả
+compatibility reason `PORTABILITY_TRANSACTION_BUSY`, legacy empty/corrupt fail closed
+với `TRANSACTION_LOCK_LEGACY_UNVERIFIED`, còn path/link/runtime unsafe giữ
+`PORTABILITY_RUNTIME_UNSAFE`. Stable lock file không bị unlink và process crash giải
+phóng kernel ownership mà không tạo receipt giả-complete.
+
+Conservative source/test churn là `304/340`; focused shard PASS `7/7`. Path-security
+lần đầu `8/9` vì portability stable file được tạo trước khi phát hiện downstream
+Context Memory root là symlink. Production được siết bằng preflight cả ba parent
+trước lock write; không nới test, lượt remediation PASS `9/9`. Export regression
+PASS `32/32`, retention/archive PASS `17/17`; `py_compile`, Ruff import lint, Pyright
+`0 errors` và shard mới Ruff check/format đều PASS. Mọi invocation có watchdog
+`120s`, heartbeat `5s`, process-tree kill và zero retry. W6 registry giữ
+`6 registered / 2 executable / 4 deferred`; selector `stale-lock` trả đúng exit `2`
+với `W6_CASE_DEFERRED`, one attempt, closed streams và không timeout. Working
+manifest/Core PASS `272/272`, documentation/phase-review PASS `6/6`, lifecycle và
+Adapter `BOUND`, diff check sạch; Final Review toàn diff
+**PASS_AFTER_REMEDIATION**. P1c4 vẫn bị chặn đến content commit, continuation và
+durable handoff P1c3; không hosted Actions nào được chạy hoặc claim.
 
 ## Stop conditions
 
