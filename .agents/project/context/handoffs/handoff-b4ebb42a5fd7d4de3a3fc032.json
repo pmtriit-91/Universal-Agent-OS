@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b4ebb42a5fd7d4de3a3fc032",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a2-capacity-split",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2",
+  "created_at": "2026-07-30T06:41:02Z",
+  "verified_outcomes": [
+    "P2a2 inventory measured nine required non-generated paths and two independent ownership boundaries, so STOP_AND_SPLIT occurred before product mutation.",
+    "P2a2 is now a non-executable parent replaced by bounded P2a2a generation-contract and P2a2b doctor-admission nodes with exact path, churn, case, watchdog, review, commit, and handoff limits.",
+    "The planning checkpoint changed exactly eight claimed paths, only four non-generated documentation paths, with zero source, test, schema, or template churn.",
+    "Working Core manifest verified 274 of 274 entries; documentation governance and phase review each passed 6 of 6; lifecycle and Adapter remained BOUND.",
+    "All verification commands completed in one watchdog-protected attempt with zero timeout and zero automatic retry; no GitHub-hosted Actions were run or claimed."
+  ],
+  "unresolved_risks": [
+    "P2a2b intentionally makes the canonical generation-1 catalog migration-required, so transaction and portability consumers remain fail-closed until the dependent P2a3 transaction path migrates the catalog.",
+    "GitHub-hosted Actions minutes remain exhausted until the expected 2026-08-01 reset; only local evidence is available in this checkpoint."
+  ],
+  "next_action": "On the clean P2a2 planning handoff base, inventory and claim only P2a2a: generation-2 catalog schema, bounded migration_extensions envelope, project template, one focused schema-contract shard, and four durable authority documents. Keep the doctor, legacy regression, transaction, portability, canonical catalog, and deferred W6 shards read-only.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "3cbf8dd607c400c91647a3aca26402739ad095b23d8776fc66d7524b23bc1e08",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "4c73c2f6fbbcd9d8bc570528187b82c0606bf2af44b3d5cd7d3f08d4e4d472f4",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "0d6bd5b787f35018828cac335a192b252d816c290220126785b16527dd70c0db",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "53688199041f6db0c4007701fc790531e11831acff4cf384217e0b213468e7a7",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "de198baa44d62cfe0d15b7b3a8b44ee2e24dee663360f271e4f61d99daa75616",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": ".agents/core/contracts/continuity-catalog.schema.json",
+      "sha256": "fb634a16b9c11d8eb19b559c9d02ad973f0a0aa9311e29900b1ed8cf964cfd7f",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": ".agents/project-template/context/continuity.json",
+      "sha256": "eacf005115b3974bf2c02a8aef4c42b1458623038f76e8b4d3bed81139c143c9",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity.py",
+      "sha256": "f3875a309c3fd668a0c83acfb1a6d84f4b4bce12525582bf27386a67b8ca9ca0",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    },
+    {
+      "path": ".agents/_tools/test-continuity.py",
+      "sha256": "093e2b25ff6dffd29623ed19325e507dae3983ddc0845d0396be012d5cf79a74",
+      "git_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2"
+    }
+  ],
+  "content_sha256": "7247bbf4f2c79bca5ee38e4a6e9b3955f79b785550c91fc87ab74361aa89112a"
+}

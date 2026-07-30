@@ -2513,10 +2513,10 @@
         ".agents/project/context/warm.json",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "d6f80883a126bbb5b6c293c90e6af210777b7de0",
-      "status": "active",
+      "base_commit": "d9526ce279f38a5a350d1a06aa5d4e38a259dff2",
+      "status": "handed-off",
       "claimed_at": "2026-07-30T06:33:22Z",
-      "updated_at": "2026-07-30T06:33:22Z",
+      "updated_at": "2026-07-30T06:41:02Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
