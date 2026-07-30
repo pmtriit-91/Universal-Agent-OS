@@ -16,13 +16,19 @@
     "updated_at"
   ],
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 2},
     "project_id": {"type": "string", "minLength": 1, "maxLength": 128},
     "catalog_id": {"type": "string", "pattern": "^continuity-[a-z0-9][a-z0-9._-]{1,119}$"},
     "catalog_revision": {"type": "integer", "minimum": 1},
     "record_type_registry": {"$ref": "#/$defs/coreRegistryReference"},
     "recovery_profile": {"$ref": "#/$defs/profileReference"},
     "project_record_type_registry": {"$ref": "#/$defs/projectRegistryReference"},
+    "migration_extensions": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/migrationExtension"}
+    },
     "references": {
       "type": "array",
       "maxItems": 1024,
@@ -39,6 +45,66 @@
     "gitCommit": {
       "type": "string",
       "pattern": "^[0-9a-f]{40}$"
+    },
+    "migrationExtensionScalar": {
+      "oneOf": [
+        {"type": "string", "maxLength": 4096},
+        {"type": "number", "minimum": -1000000000000, "maximum": 1000000000000},
+        {"type": "boolean"},
+        {"type": "null"}
+      ]
+    },
+    "migrationExtensionValue": {
+      "oneOf": [
+        {"$ref": "#/$defs/migrationExtensionScalar"},
+        {
+          "type": "array",
+          "maxItems": 32,
+          "items": {"$ref": "#/$defs/migrationExtensionScalar"}
+        },
+        {
+          "type": "object",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9._-]{1,127}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/migrationExtensionScalar"
+          }
+        }
+      ]
+    },
+    "migrationExtension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_generation",
+        "migration_id",
+        "unknown_fields_sha256",
+        "fields"
+      ],
+      "properties": {
+        "source_generation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "migration_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+        },
+        "unknown_fields_sha256": {"$ref": "#/$defs/sha256"},
+        "fields": {
+          "type": "object",
+          "maxProperties": 32,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9._-]{1,127}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/migrationExtensionValue"
+          }
+        }
+      }
     },
     "coreRegistryReference": {
       "type": "object",

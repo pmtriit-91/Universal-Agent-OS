@@ -280,7 +280,7 @@ Review **PASS_AFTER_REMEDIATION**. P2a1 đã content/handoff/refresh tại
 `bae458d`/`2c388a0`/`d6f8088`, receipt
 `handoff-ce7df590c599a6d0209f2ce9`; mọi invocation dùng watchdog và zero retry.
 
-Task hiện tại `aos15-w6-p2a2-capacity-split` inventory P2a2 trên clean base
+Task `aos15-w6-p2a2-capacity-split` đã inventory P2a2 trên clean base
 `d6f8088`. Direct surface tối thiểu có `9` non-generated path: catalog schema,
 Continuity doctor, project template, legacy doctor regression, focused shard mới và
 bốn authority doc. Phạm vi vượt ceiling riêng `8` path và trộn generation contract
@@ -299,8 +299,26 @@ handoff riêng. Planning task chỉ sửa bốn authority doc cùng working
 manifest/generated Context Memory, giữ `0` product churn. Diff đúng `8` claimed
 path/`4` non-generated path; diff/JSON/path gate PASS, working manifest/Core
 `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, mọi command một attempt và
-zero timeout/retry; Final Review **PASS**, đang chờ content/continuation/handoff
-trước P2a2a.
+zero timeout/retry; Final Review **PASS**. Planning đã content/handoff/refresh tại
+`d9526ce`/`c899bef`/`d3bfff0`, receipt
+`handoff-b4ebb42a5fd7d4de3a3fc032`.
+
+Task hiện tại `aos15-w6-p2a2a-generation-contract` trên base `d3bfff0` chỉ sở hữu
+catalog schema, project template, focused generation-contract shard và bốn authority
+doc. Schema explicit generation `2`; optional `migration_extensions` có tối đa `8`
+strict envelope mang SHA-256 evidence, mỗi envelope tối đa `32` field và chỉ nhận scalar hoặc
+shallow bounded scalar collection. Template dùng generation `2` với envelope rỗng.
+Doctor, legacy regression, transaction, portability, canonical catalog và deferred
+W6 shard không đổi. Contract/test churn `181/320`, focused PASS `8/8`, official Draft
+2020-12 schema/instance gate PASS, legacy Continuity PASS `36/36`,
+compile/Pyright PASS. Ruff import-order lần đầu fail, đã remediation cơ học và clean
+check/format PASS. Final Review sửa overclaim “self-hashed” thành SHA-256 evidence
+field và nhãn planning task lịch sử. Whole diff đúng `11` claimed path/`7`
+non-generated path; focused `8/8`, schema gate, legacy `36/36`, static exact-file,
+docs/phase `6/6`, Core `275/275`, lifecycle/Adapter `BOUND` đều clean; ba deferred
+hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**, đang chờ
+content/continuation/handoff. Mọi command có watchdog
+`120s`/heartbeat `5s`/kill-tree/zero-retry.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)

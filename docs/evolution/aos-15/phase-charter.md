@@ -8,8 +8,8 @@ P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1 đã handoff; P2a2 inventory
-trả `STOP_AND_SPLIT`, capacity planning Final Review PASS awaiting content/handoff**
+planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1/P2a2 planning đã handoff;
+P2a2a Final Review PASS_AFTER_REMEDIATION, awaiting content/handoff**
 
 ## Mục đích
 
@@ -76,7 +76,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4/P2a capacity split/P2a1 handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a2 capacity planning active; three W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4/P2a capacity split/P2a1/P2a2 planning handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a2a Final Review PASS_AFTER_REMEDIATION, pending content/handoff; three W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -583,7 +583,25 @@ Context Memory/manifest, source/test/schema/template churn `0`. Planning diff đ
 `8` claimed path/`4` non-generated path; diff/JSON/path gate PASS, working
 manifest/Core `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, mọi command một
 attempt và zero timeout/retry; Final Review **PASS**, đang chờ
-content/continuation/handoff trước P2a2a.
+content/continuation/handoff trước P2a2a. Planning đã
+content/handoff/refresh tại `d9526ce`/`c899bef`/`d3bfff0`, receipt
+`handoff-b4ebb42a5fd7d4de3a3fc032`.
+
+P2a2a trên base `d3bfff0` chỉ sửa catalog schema, project template và focused
+generation-contract shard cùng bốn authority doc; doctor/legacy regression/
+transaction/portability/canonical catalog/deferred shard không đổi. Generation `2`
+explicit; optional `migration_extensions` tối đa `8` envelope, mỗi envelope strict,
+mang SHA-256 evidence, tối đa `32` field và chỉ nhận scalar hoặc shallow scalar collection có
+bound. Template dùng generation `2` với envelope rỗng. Contract/test churn
+`181/320`, focused PASS `8/8`, official Draft 2020-12 schema + instance gate PASS,
+legacy Continuity PASS `36/36`, compile/Pyright PASS. Ruff import-order lần đầu fail,
+đã remediation cơ học và clean check/format PASS; verification
+**PASS_AFTER_REMEDIATION**. Final Review sửa overclaim “self-hashed” thành
+SHA-256 evidence field và nhãn planning task lịch sử. Whole diff đúng `11` claimed
+path/`7` non-generated path; focused `8/8`, schema gate, legacy `36/36`, static,
+docs/phase `6/6`, Core `275/275`, lifecycle/Adapter `BOUND` đều clean; ba deferred
+hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**, đang chờ
+content/continuation/handoff. Mọi command có watchdog và zero retry.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

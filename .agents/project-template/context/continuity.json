@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project_id": "unbound-consumer",
   "catalog_id": "continuity-unbound-consumer",
   "catalog_revision": 1,
@@ -13,6 +13,7 @@
     "profile_version": 1,
     "profile_sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d"
   },
+  "migration_extensions": [],
   "references": [],
   "created_at": "1970-01-01T00:00:00Z",
   "updated_at": "1970-01-01T00:00:00Z"

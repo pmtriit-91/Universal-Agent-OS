@@ -2535,6 +2535,48 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p2a2a-generation-contract",
+      "title": "Define the explicit generation-2 continuity catalog and bounded migration extension contract",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/core/contracts/continuity-catalog.schema.json",
+        ".agents/project-template/context/continuity.json",
+        ".agents/_tools/test-continuity-portability-w6-generation-contract.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "d3bfff0db3baea69b93fac73285800e87c11e829",
+      "status": "active",
+      "claimed_at": "2026-07-30T06:45:20Z",
+      "updated_at": "2026-07-30T06:45:20Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-b4ebb42a5fd7d4de3a3fc032.json",
+        ".agents/core/contracts/continuity-catalog.schema.json",
+        ".agents/project-template/context/continuity.json",
+        ".agents/_tools/agent_os_continuity.py",
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/agent_os_continuity_portability.py",
+        ".agents/_tools/agent_os_continuity_portability_export.py",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
     }
   ]
 }

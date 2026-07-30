@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a2-capacity-split-working",
-  "created_at": "2026-07-30T06:39:14Z",
+  "release_id": "aos15-w6-p2a2a-generation-contract-working",
+  "created_at": "2026-07-30T06:52:26Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "d6f80883a126bbb5b6c293c90e6af210777b7de0"
+    "created_from_repository_head": "d3bfff0db3baea69b93fac73285800e87c11e829"
   },
   "excluded_scopes": [
     "project/**",
@@ -353,6 +353,11 @@
       "sha256": "7a1b918b1897c2fecc80379350bdf9311e4bbb6debb5ea6d43a6c0750400f903"
     },
     {
+      "path": "_tools/test-continuity-portability-w6-generation-contract.py",
+      "type": "file",
+      "sha256": "1569d605606c354189a5478b23388dca2f6065820123713665ea583cf80d0daf"
+    },
+    {
       "path": "_tools/test-continuity-portability-w6-migration-chain.py",
       "type": "file",
       "sha256": "192b80f38639374c5bcb76ba20b833558899310ea677fd23bb689b99291f4654"
@@ -690,7 +695,7 @@
     {
       "path": "core/contracts/continuity-catalog.schema.json",
       "type": "file",
-      "sha256": "fb634a16b9c11d8eb19b559c9d02ad973f0a0aa9311e29900b1ed8cf964cfd7f"
+      "sha256": "78707f7053285b8e3589118f50906dea54102635deee380924cf85a14602d3a3"
     },
     {
       "path": "core/contracts/continuity-export-manifest.schema.json",
@@ -1015,7 +1020,7 @@
     {
       "path": "project-template/context/continuity.json",
       "type": "file",
-      "sha256": "eacf005115b3974bf2c02a8aef4c42b1458623038f76e8b4d3bed81139c143c9"
+      "sha256": "677b8f34bb217eac607a7a87bb4f90b4f09dc6aa14d041105a09a1d41d765d49"
     },
     {
       "path": "project-template/context/hot.json",

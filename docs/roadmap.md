@@ -361,9 +361,8 @@ P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b arc
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1 đã handoff; P2a2 inventory
-trả `STOP_AND_SPLIT`, capacity planning Final Review PASS awaiting
-content/handoff.**
+planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1/P2a2 planning đã handoff;
+P2a2a Final Review PASS_AFTER_REMEDIATION, awaiting content/handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -722,7 +721,23 @@ Final Review và handoff riêng; planning checkpoint có `0`
 source/test/schema/template churn. Diff đúng `8` claimed path/`4` non-generated
 path; diff/JSON/path gate PASS, working manifest/Core `274/274`, docs/phase `6/6`,
 lifecycle/Adapter `BOUND`, mọi command một attempt và zero timeout/retry; Final
-Review **PASS**, đang chờ content/continuation/handoff trước P2a2a.
+Review **PASS**. Planning đã content/handoff/refresh tại
+`d9526ce`/`c899bef`/`d3bfff0`, receipt
+`handoff-b4ebb42a5fd7d4de3a3fc032`.
+
+P2a2a trên base `d3bfff0` chỉ đổi catalog schema, project template và focused
+generation-contract shard cùng bốn authority doc. Generation `2` explicit;
+`migration_extensions` optional/non-authoritative, tối đa `8` strict envelope mang SHA-256 evidence,
+envelope, mỗi envelope tối đa `32` field và chỉ giữ scalar hoặc shallow bounded
+scalar collection. Doctor, legacy regression, transaction, portability, canonical
+catalog và deferred shard đều read-only. Contract/test churn `181/320`, focused
+PASS `8/8`, official Draft 2020-12 schema/instance gate PASS, legacy Continuity
+`36/36`, compile/Pyright PASS. Ruff import-order lần đầu fail, đã remediation cơ học;
+clean check/format PASS. Final Review sửa overclaim “self-hashed” thành SHA-256
+evidence field và nhãn planning task lịch sử. Whole diff đúng `11` claimed path/`7`
+non-generated path; focused/schema/legacy/static/docs/phase/Core/lifecycle đều clean,
+ba deferred hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**, đang chờ
+content/continuation/handoff; mọi command có watchdog và zero retry.
 
 Công việc:
 
