@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a1-migration-chain-working",
-  "created_at": "2026-07-30T03:30:12Z",
+  "release_id": "aos15-w6-p2a2-capacity-split-working",
+  "created_at": "2026-07-30T06:39:14Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2ef68cc4d992a59047df0b1f2b154b53a809dfa6"
+    "created_from_repository_head": "d6f80883a126bbb5b6c293c90e6af210777b7de0"
   },
   "excluded_scopes": [
     "project/**",

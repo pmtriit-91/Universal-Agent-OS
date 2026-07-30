@@ -8,8 +8,8 @@ P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a capacity split đã handoff; P2a1 Final Review
-PASS_AFTER_REMEDIATION, awaiting content/handoff**
+planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1 đã handoff; P2a2 inventory
+trả `STOP_AND_SPLIT`, capacity planning Final Review PASS awaiting content/handoff**
 
 ## Mục đích
 
@@ -76,7 +76,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4/P2a capacity split handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a1 Final Review PASS_AFTER_REMEDIATION, pending content/handoff; three W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4/P2a capacity split/P2a1 handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a2 capacity planning active; three W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -561,8 +561,29 @@ check+format/Pyright exact-file PASS sau remediation executable bit + format cơ
 Final Review thay path enumeration có nguy cơ tổ hợp bằng bounded dynamic counting;
 clean rerun vẫn PASS. Whole diff đúng `10` claimed path/`6` non-generated path;
 working manifest/Core `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, ba
-deferred shard giữ nguyên hash. Final Review **PASS_AFTER_REMEDIATION**; P2a1 chờ
-content/continuation/handoff, mọi command dùng watchdog và zero retry.
+deferred shard giữ nguyên hash. Final Review **PASS_AFTER_REMEDIATION**. P2a1 đã
+content/handoff/refresh tại `bae458d`/`2c388a0`/`d6f8088`, receipt
+`handoff-ce7df590c599a6d0209f2ce9`; mọi command dùng watchdog và zero retry.
+
+P2a2 inventory trên clean base `d6f8088` đo tối thiểu `9` non-generated path:
+schema, doctor, template, legacy doctor regression, focused shard mới và bốn durable
+authority doc. Scope vượt ceiling riêng `8` path và trộn contract ownership với
+runtime admission, nên trả **STOP_AND_SPLIT** trước mọi product mutation. Parent
+P2a2 không executable; `P2a2a` chỉ sở hữu generation-2 schema, bounded
+non-authoritative `migration_extensions` envelope, project template và focused
+schema shard (`7` path, churn tối đa `320`, tối đa `8` case). `P2a2b` chỉ sở hữu
+doctor admission, legacy doctor fixture và focused admission shard (`7` path, churn
+tối đa `380`, tối đa `10` case): generation `1` migration-required/không có
+authority, generation `2` current, future generation unsupported và giữ exact source
+hash; secret/forbidden-payload/byte-budget guard giữ fail closed. Transaction,
+portability, canonical catalog và deferred W6 shard bị freeze đến node phụ thuộc.
+Mỗi node có watchdog `120s`/heartbeat `5s`/kill-tree/zero-retry, Final Review,
+commit/handoff riêng. Planning task hiện tại chỉ sửa bốn authority doc cùng generated
+Context Memory/manifest, source/test/schema/template churn `0`. Planning diff đúng
+`8` claimed path/`4` non-generated path; diff/JSON/path gate PASS, working
+manifest/Core `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, mọi command một
+attempt và zero timeout/retry; Final Review **PASS**, đang chờ
+content/continuation/handoff trước P2a2a.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

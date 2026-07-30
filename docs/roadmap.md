@@ -361,8 +361,9 @@ P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b arc
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a capacity split đã handoff; P2a1 Final Review
-PASS_AFTER_REMEDIATION, awaiting content/handoff.**
+planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1 đã handoff; P2a2 inventory
+trả `STOP_AND_SPLIT`, capacity planning Final Review PASS awaiting
+content/handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -700,8 +701,28 @@ check+format/Pyright exact-file PASS sau remediation executable bit + format cơ
 Final Review thay path enumeration có nguy cơ tổ hợp bằng bounded dynamic counting;
 clean rerun vẫn PASS. Whole diff đúng `10` claimed path/`6` non-generated path;
 working manifest/Core `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, ba
-deferred shard giữ nguyên hash. Final Review **PASS_AFTER_REMEDIATION**; P2a1 chờ
-content/continuation/handoff, mọi invocation dùng watchdog và zero retry.
+deferred shard giữ nguyên hash. Final Review **PASS_AFTER_REMEDIATION**. P2a1 đã
+content/handoff/refresh tại `bae458d`/`2c388a0`/`d6f8088`, receipt
+`handoff-ce7df590c599a6d0209f2ce9`; mọi invocation dùng watchdog và zero retry.
+
+P2a2 inventory trên clean base `d6f8088` xác nhận tối thiểu `9` non-generated path
+(schema, doctor, template, legacy regression, focused shard mới và bốn authority
+doc), vượt ceiling riêng `8` và trộn hai ownership boundary. Quyết định bắt buộc là
+**STOP_AND_SPLIT** trước source/test/schema/template mutation. Parent P2a2 không
+executable: `P2a2a` giữ generation-2 schema, bounded non-authoritative
+`migration_extensions` envelope, template và focused schema shard (`7` path,
+contract/test churn tối đa `320`, tối đa `8` case); `P2a2b` giữ doctor admission,
+legacy fixture và focused admission shard (`7` path, source/test churn tối đa `380`,
+tối đa `10` case). P2a2b phải trả generation `1` thành migration-required/authority
+unavailable, nhận generation `2`, và giữ future generation unsupported với exact
+source hash; envelope qua recursive secret/forbidden-payload scan và byte budget.
+Transaction, portability, canonical catalog và deferred W6 shard giữ read-only đến
+node phụ thuộc. Mỗi node dùng watchdog `120s`/heartbeat `5s`/kill-tree/zero-retry,
+Final Review và handoff riêng; planning checkpoint có `0`
+source/test/schema/template churn. Diff đúng `8` claimed path/`4` non-generated
+path; diff/JSON/path gate PASS, working manifest/Core `274/274`, docs/phase `6/6`,
+lifecycle/Adapter `BOUND`, mọi command một attempt và zero timeout/retry; Final
+Review **PASS**, đang chờ content/continuation/handoff trước P2a2a.
 
 Công việc:
 

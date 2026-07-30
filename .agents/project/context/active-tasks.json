@@ -2495,6 +2495,46 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p2a2-capacity-split",
+      "title": "Split P2a2 generation contract and doctor admission before implementation",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "d6f80883a126bbb5b6c293c90e6af210777b7de0",
+      "status": "active",
+      "claimed_at": "2026-07-30T06:33:22Z",
+      "updated_at": "2026-07-30T06:33:22Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-ce7df590c599a6d0209f2ce9.json",
+        ".agents/core/contracts/continuity-catalog.schema.json",
+        ".agents/project-template/context/continuity.json",
+        ".agents/_tools/agent_os_continuity.py",
+        ".agents/_tools/test-continuity.py",
+        ".agents/core/contracts/continuity-transaction-receipt.schema.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/agent_os_continuity_portability.py",
+        ".agents/_tools/agent_os_continuity_portability_export.py",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
     }
   ]
 }

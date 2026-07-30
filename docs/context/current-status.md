@@ -266,7 +266,7 @@ lifecycle/Adapter `BOUND`, mọi gate một attempt, zero timeout/retry; Final R
 `5eb6c46`/`7c46830`/`2ef68cc`, receipt
 `handoff-c9b9fd61c604d7c239b1b9bc`.
 
-Task hiện tại `aos15-w6-p2a1-migration-chain-primitive` trên base `2ef68cc` chỉ thêm
+Task `aos15-w6-p2a1-migration-chain-primitive` trên base `2ef68cc` chỉ thêm
 pure migration-chain resolver và focused shard riêng; registry, schema, transaction,
 export, restore và deferred W6 shard giữ nguyên. Resolver trả unique stable path,
 fail closed registry cycle/non-monotonic và requested path missing/ambiguous, hard
@@ -276,8 +276,31 @@ sau remediation executable bit + format cơ học. Final Review thay path enumer
 có nguy cơ tổ hợp bằng bounded dynamic counting; clean rerun vẫn PASS. Whole diff
 đúng `10` claimed path/`6` non-generated path; working manifest/Core `274/274`,
 docs/phase `6/6`, lifecycle/Adapter `BOUND`, ba deferred shard giữ nguyên hash. Final
-Review **PASS_AFTER_REMEDIATION**; P2a1 chờ content/continuation/handoff, mọi
-invocation dùng watchdog và zero retry.
+Review **PASS_AFTER_REMEDIATION**. P2a1 đã content/handoff/refresh tại
+`bae458d`/`2c388a0`/`d6f8088`, receipt
+`handoff-ce7df590c599a6d0209f2ce9`; mọi invocation dùng watchdog và zero retry.
+
+Task hiện tại `aos15-w6-p2a2-capacity-split` inventory P2a2 trên clean base
+`d6f8088`. Direct surface tối thiểu có `9` non-generated path: catalog schema,
+Continuity doctor, project template, legacy doctor regression, focused shard mới và
+bốn authority doc. Phạm vi vượt ceiling riêng `8` path và trộn generation contract
+với runtime admission, nên quyết định **STOP_AND_SPLIT** trước mọi
+source/test/schema/template mutation. Parent P2a2 không executable và được thay bằng
+`P2a2a→P2a2b`: P2a2a chỉ sửa schema/template/focused schema shard (`7` path, churn
+tối đa `320`, tối đa `8` case); P2a2b chỉ sửa doctor/legacy fixture/focused admission
+shard (`7` path, churn tối đa `380`, tối đa `10` case). Generation `2` phải explicit;
+`migration_extensions` là bounded non-authoritative envelope qua recursive
+secret/forbidden-payload scan và byte budget; generation `1` trở thành
+migration-required/authority unavailable, còn future generation giữ exact source
+hash và fail closed. Transaction, portability, canonical catalog và deferred W6
+shard bị freeze đến node phụ thuộc. Mọi command dùng watchdog
+`120s`/heartbeat `5s`/kill-tree/zero-retry; mỗi node có Final Review, commit và
+handoff riêng. Planning task chỉ sửa bốn authority doc cùng working
+manifest/generated Context Memory, giữ `0` product churn. Diff đúng `8` claimed
+path/`4` non-generated path; diff/JSON/path gate PASS, working manifest/Core
+`274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, mọi command một attempt và
+zero timeout/retry; Final Review **PASS**, đang chờ content/continuation/handoff
+trước P2a2a.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
