@@ -481,7 +481,23 @@ baseline pre-existing nên auto-format ngoài capacity đã bị khôi phục. S
 task-scope `7/8` do fixture tham chiếu task P1a1r đã handed-off tại `HEAD`, được ghi
 nhận out-of-scope. Registry vẫn `6/2/4`, stale selector expected deferred; working
 manifest/Core `270/270`, docs/phase `6/6`, Adapter `BOUND`, Final Review PASS. P1c2b
-chờ content commit/continuation/handoff P1c2a.
+chỉ mở sau content commit/continuation/handoff P1c2a. P1c2a đã
+content/handoff/refresh tại `09df4e2`/`0ad9b44`/`ced55fb`, receipt
+`handoff-a80baac58276abca14c21a04`.
+
+P1c2b trên base `ced55fb` chỉ migrate Continuity acquire/release sang shared
+primitive và thêm focused shard riêng, không sửa regression owner hoặc portability.
+Owner `continuity-apply` giữ stable `apply.lock`; live owner trả
+`CONTINUITY_TRANSACTION_BUSY` cùng `TRANSACTION_LOCK_BUSY`, legacy empty/corrupt
+fail closed trước write/receipt. Rollback giữ verified backup evidence, xóa false
+catalog/projection/receipt và nhả kernel lock. Scope giữ 2 code/test owner + 4 durable
+doc, churn `204/260`. Focused ban đầu `5/6` do assertion test hiểu sai backup
+retention; production không đổi, remediation test PASS `6/6`. Continuity regression
+baseline/post-change `16/16`; compile/Ruff import lint/Pyright và shard Ruff
+check/format PASS, còn production `F401`/`BLE001` là debt có sẵn không hấp thụ.
+Registry vẫn `6/2/4`, stale selector expected deferred; working manifest/Core
+`271/271`, docs/phase `6/6`, Adapter `BOUND`, Final Review PASS. P1c3 chờ content
+commit/continuation/handoff P1c2b.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

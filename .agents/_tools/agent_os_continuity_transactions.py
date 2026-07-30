@@ -10,10 +10,11 @@ import os
 import re
 import subprocess
 import tempfile
+from collections.abc import Callable
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from agent_os_context_memory import (
     atomic_bytes,
@@ -36,7 +37,12 @@ from agent_os_continuity import (
     validate_reference_shape,
 )
 from agent_os_paths import safe_join
-
+from agent_os_transaction_lock import (
+    TransactionLockError,
+    TransactionLockHandle,
+    acquire_transaction_lock,
+    release_transaction_lock,
+)
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 CATALOG_REL = "project/context/continuity.json"
@@ -1375,16 +1381,12 @@ class ContinuityTransactionService:
             metadata={"rolled_back_transaction_id": transaction_id},
         )
 
-    def acquire_lock(self) -> int | None:
+    def acquire_lock(self) -> TransactionLockHandle:
         self.runtime.mkdir(parents=True, exist_ok=True)
-        try:
-            return os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-        except FileExistsError:
-            return None
+        return acquire_transaction_lock(self.lock_path, "continuity-apply")
 
-    def release_lock(self, descriptor: int) -> None:
-        os.close(descriptor)
-        self.lock_path.unlink(missing_ok=True)
+    def release_lock(self, handle: TransactionLockHandle) -> None:
+        release_transaction_lock(handle)
 
     def verify_change_hashes(self, changes: list[dict[str, Any]], *, after: bool) -> bool:
         field = "after_sha256" if after else "before_sha256"
@@ -1473,9 +1475,13 @@ class ContinuityTransactionService:
             return {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
         if not PLAN_ID.fullmatch(plan_id or ""):
             return {"ok": False, "reason_codes": ["CONTINUITY_PLAN_ID_INVALID"]}
-        descriptor = self.acquire_lock()
-        if descriptor is None:
-            return {"ok": False, "reason_codes": ["CONTINUITY_TRANSACTION_BUSY"]}
+        try:
+            lock = self.acquire_lock()
+        except TransactionLockError as error:
+            reason_codes = [error.reason_code]
+            if error.reason_code == "TRANSACTION_LOCK_BUSY":
+                reason_codes.insert(0, "CONTINUITY_TRANSACTION_BUSY")
+            return {"ok": False, "reason_codes": reason_codes}
         try:
             plan_path = self.plans / f"{plan_id}.json"
             try:
@@ -1645,7 +1651,7 @@ class ContinuityTransactionService:
                     "backup": backup,
                 }
         finally:
-            self.release_lock(descriptor)
+            self.release_lock(lock)
 
     def list_transactions(self) -> dict[str, Any]:
         directory = self.path(TRANSACTION_DIR_REL)

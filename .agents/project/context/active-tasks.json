@@ -2299,6 +2299,38 @@
         ".agents/_tools/test-context-memory-transaction-lock.py",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-p1c2b-continuity-lock-adoption",
+      "title": "Migrate Continuity transaction locking to the bounded kernel-backed primitive",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/test-continuity-transaction-lock.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "ced55fbe4c7237efba72a31009af53058505a254",
+      "status": "active",
+      "claimed_at": "2026-07-29T15:29:41Z",
+      "updated_at": "2026-07-29T15:29:41Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-a80baac58276abca14c21a04.json",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/test-continuity-transactions.py"
+      ]
     }
   ]
 }

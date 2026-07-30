@@ -626,7 +626,21 @@ whole-file formatter drift của monolith là baseline và không được hấp
 supplemental `7/8` do fixture P1a1r đã handed-off tại `HEAD`, out-of-scope. Registry
 vẫn `6/2/4`, stale selector expected deferred, working manifest/Core `270/270`,
 docs/phase `6/6`, Adapter `BOUND`; Final Review PASS. P1c2b chỉ mở sau content
-commit/continuation/handoff P1c2a.
+commit/continuation/handoff P1c2a. P1c2a đã content/handoff/refresh tại
+`09df4e2`/`0ad9b44`/`ced55fb`, receipt
+`handoff-a80baac58276abca14c21a04`.
+
+P1c2b trên base `ced55fb` migrate riêng Continuity sang shared primitive và một
+focused shard mới, giữ đúng 2 code/test owner + 4 durable doc, churn `204/260`.
+Stable `apply.lock` được giữ; live owner trả compatibility + kernel reason, legacy
+empty/corrupt fail closed trước write/receipt. Rollback giữ verified backup evidence,
+xóa false catalog/projection/receipt và nhả kernel lock. Focused ban đầu `5/6` do
+assertion test sai về backup retention; production không đổi, lượt remediation PASS
+`6/6`. Continuity regression baseline/post-change `16/16`; compile/Ruff import
+lint/Pyright và shard Ruff check/format PASS, production `F401`/`BLE001` là debt có
+sẵn không hấp thụ. Registry vẫn `6/2/4`, stale selector expected deferred, working
+manifest/Core `271/271`, docs/phase `6/6`, Adapter `BOUND`; Final Review PASS. P1c3
+chỉ mở sau content commit/continuation/handoff P1c2b.
 
 Công việc:
 

@@ -105,8 +105,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1b-I | P1b4 | Activate đúng `dependency-order`, giữ bốn shard còn lại deferred | Handed off at `db4f624` |
 | SP1 Safety | P1c | Parent index cho stale-lock detection/recovery; không claim nguyên khối | Split by Capacity Gate |
 | SP1 Safety / P1c-L | P1c1 | Kernel-backed transaction-lock primitive và owner evidence | Handed off at `7a1d7e4` |
-| SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Final Review PASS; pending content commit/handoff |
-| SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Blocked by P1c2a |
+| SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Handed off at `0ad9b44` |
+| SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Final Review PASS; pending content commit/handoff |
 | SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Blocked by P1c2b |
 | SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Blocked by P1c3 |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
@@ -1201,8 +1201,32 @@ fixture lịch sử out-of-scope, không phải lock regression. W6 registry gi�
 selector `stale-lock` vẫn expected exit `2`/`W6_CASE_DEFERRED`, one attempt, closed
 streams và không timeout. Working manifest/Core `270/270`,
 documentation/phase-review `6/6`, Adapter `BOUND`, diff check sạch; Final Review
-toàn diff **PASS**. P1c2b chỉ mở sau content commit, continuation và durable handoff
-P1c2a; không hosted Actions nào được chạy hoặc claim.
+toàn diff **PASS**. P1c2a đã content/handoff/refresh tại
+`09df4e2`/`0ad9b44`/`ced55fb`, receipt
+`handoff-a80baac58276abca14c21a04`; không hosted Actions nào được chạy hoặc claim.
+
+## P1c2b Final Review checkpoint
+
+P1c2b được claim trên base `ced55fb` với đúng hai code/test owner và bốn durable
+authority doc. Continuity `apply` dùng shared primitive với owner
+`continuity-apply`, giữ stable `apply.lock`, release chỉ nhả kernel lock và không
+unlink file. Live owner giữ reason tương thích `CONTINUITY_TRANSACTION_BUSY` đồng
+thời trả kernel evidence `TRANSACTION_LOCK_BUSY`; legacy empty/corrupt metadata fail
+closed với `TRANSACTION_LOCK_LEGACY_UNVERIFIED` trước mọi target write hoặc receipt.
+Rollback vẫn xóa catalog/projection/receipt chưa hoàn tất, giữ verified backup
+evidence và nhả kernel lock để lần apply kế tiếp có thể acquire.
+
+Conservative source/test churn là `204/260`. Focused shard lần đầu `5/6` do assertion
+test hiểu sai contract giữ verified backup; chỉ test được sửa, production không bị
+nới, và lượt sạch sau remediation PASS `6/6`. Continuity regression giữ baseline và
+post-change `16/16`; `py_compile`, Ruff import lint, Pyright `0 errors` và shard mới
+Ruff check/format đều PASS. Hai debt whole-file production `F401`/`BLE001` có sẵn
+không bị hấp thụ. Mọi invocation có watchdog `120s`, heartbeat `5s`, process-tree
+kill và zero retry. W6 registry giữ `6/2/4`; selector `stale-lock` expected exit
+`2`/`W6_CASE_DEFERRED`, one attempt, closed streams và không timeout. Working
+manifest/Core `271/271`, documentation/phase-review `6/6`, Adapter `BOUND`, diff
+check sạch; Final Review toàn diff **PASS**. P1c3 chỉ mở sau content commit,
+continuation và durable handoff P1c2b; không hosted Actions nào được chạy hoặc claim.
 
 ## Stop conditions
 
