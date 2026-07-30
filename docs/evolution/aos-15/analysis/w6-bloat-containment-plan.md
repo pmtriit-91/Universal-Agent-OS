@@ -217,6 +217,35 @@ snapshot. BR1a trở thành parent index của hai node:
 - **Acceptance:** cả ba shard xanh, union bằng exact canonical case set và kết quả
   tổng hợp không overclaim hosted CI. Shard nào chạm watchdog phải `STOP_AND_SPLIT`
   tiếp, không tăng timeout hoặc rerun nguyên full registry.
+- **Kết quả:** registry hash
+  `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`
+  được chiếu đúng `16/16/15`; union `47/47`, unique `47`, không gap/duplicate.
+  Shard 1 PASS `16/16`, shard 2 PASS `16/16`; shard 3 chạm watchdog `120s`,
+  kill-tree và zero retry. BR1a2b chỉ checkpoint partial proof `32/47`, không claim
+  full aggregate PASS. Shard 3 hash
+  `26ec3d36090733a45cb4f969b826b1b2e6d088f3a45f0df3802321c346d61e2f`
+  được tách tiếp trước execution.
+
+##### BR1a2b1 — Release and migration proof
+
+- **Dependency:** chỉ mở sau BR1a2b partial-proof durable handoff.
+- **Read-only case range:** canonical case `33..40`, từ `client-bridge-registry`
+  đến `release-manifest-provenance`, đúng `8` case.
+- **Writable/budget:** chỉ file plan và generated Context Memory state; source/test
+  churn `0`, documentation churn tối đa `80`, một executable shard.
+- **Acceptance:** exact range/registry-hash parity và aggregate runner PASS `8/8`
+  dưới watchdog chuẩn; không chạy lại shard 3 cũ.
+
+##### BR1a2b2 — Publication, continuity and MCP proof
+
+- **Dependency:** chỉ mở sau BR1a2b1 durable handoff.
+- **Read-only case range:** canonical case `41..47`, từ
+  `publication-readiness-gates` đến `mcp-lifecycle-and-transaction-tools`, đúng
+  `7` case.
+- **Writable/budget:** chỉ file plan và generated Context Memory state; source/test
+  churn `0`, documentation churn tối đa `80`, một executable shard.
+- **Acceptance:** exact range/registry-hash parity, aggregate runner PASS `7/7`,
+  và union của BR1a2b `32` + BR1a2b1 `8` + BR1a2b2 `7` bằng canonical `47/47`.
 
 BR1a1/BR1a2 đều chạy `py_compile`, Ruff check/format, Pyright exact-file, focused
 fixture và working manifest với timeout `120s`, heartbeat `5s`, kill-tree, zero retry.
@@ -224,7 +253,7 @@ Mỗi node có Final Review, content commit, continuation, handoff và refresh r
 
 #### BR1b — Capacity admission integration
 
-- **Dependency:** chỉ mở sau BR1a2b durable handoff.
+- **Dependency:** chỉ mở sau BR1a2b2 durable handoff.
 - **Outcome:** bind primitive đã verify vào preflight cùng planner/reviewer/maintenance
   projections; không tạo threshold universal cạnh tranh với project authority.
 - **Non-generated writable path:** `_tools/preflight.py`,

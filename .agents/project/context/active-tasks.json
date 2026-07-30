@@ -2727,6 +2727,30 @@
         ".agents/_tools/test-task-capacity-contract.py",
         ".agents/evals/agent-os-evals.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br1a2b-bounded-full-registry-proof",
+      "title": "Prove the canonical aggregate registry through three bounded runtime shards",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "cf08aa6e1232cbd4f7fb95b4c0fddd94ab1a47c9",
+      "status": "active",
+      "claimed_at": "2026-07-30T10:21:33Z",
+      "updated_at": "2026-07-30T10:21:33Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-4ba913390b07e5fb496d24ff.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
     }
   ]
 }
