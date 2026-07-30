@@ -8,7 +8,8 @@ P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c3 đã handoff; P1c4 Final Review PASS, awaiting content commit**
+planning/P1c1–P1c4 đã handoff; P2a inventory trả `STOP_AND_SPLIT`, capacity
+planning Final Review PASS, awaiting content/transition**
 
 ## Mục đích
 
@@ -75,7 +76,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c3 handed off; P1c4 Final Review PASS; Windows-path, dependency-order và stale-lock gate PASS; three W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4 handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a capacity planning Final Review PASS, pending transition; three W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -525,8 +526,29 @@ PASS `1/1`. Registry chuyển đúng một gate thành executable và hiện gi�
 đúng `3 passed / 3 deferred`, zero retry và không timeout. Compile, Ruff
 check/format và Pyright exact-file PASS; ba deferred shard còn lại giữ nguyên byte
 hash. Working manifest/Core `272/272`, documentation/phase-review `6/6`,
-lifecycle/Adapter `BOUND`, diff check sạch; Final Review **PASS**. P1c4 chờ content
-commit/continuation/handoff; không hosted Actions nào được chạy hoặc claim.
+lifecycle/Adapter `BOUND`, diff check sạch; Final Review **PASS**. P1c4 đã
+content/handoff/refresh tại `320e47b`/`9f562ee`/`cf7cbce`, receipt
+`handoff-9c82e04e243a13453fccddff`; không hosted Actions nào được chạy hoặc claim.
+
+P2a inventory trên base `cf7cbce` đo direct owner/regression surface `14` path và
+`9.631` dòng, vượt cả ceiling `12` path và `500` diff line nên trả
+**STOP_AND_SPLIT** trước source/test/schema mutation. Contract hiện tại chỉ có
+migration `0→1`, current catalog generation `1`, export pin generation `1` và
+receipt chỉ giữ một migration ID; do đó two-hop acceptance cần explicit generation
+`2`, không được fake hop hoặc nới test. Parent P2a không executable và chia thành
+bốn sub-plan bounded: `P2a-G` (`P2a1→P2a2`) cho pure chain + generation-2 contract;
+`P2a-T` (`P2a3a→P2a3b→P2a3c`) cho planning, atomic apply/rollback và canonical
+materialization; `P2a-P` (`P2a4a→P2a4b`) cho export/restore; `P2a-I` (`P2a5`) chỉ
+activate multi-generation shard. Mỗi node tối đa `8` non-generated path, churn
+`300–380`, focused case tối đa `10` hoặc integration assertion tối đa `20`, watchdog
+`120s`/heartbeat `5s`/kill-tree/zero-retry, Final Review và handoff riêng. Bounded
+unknown extension phải non-authoritative, qua byte-budget và recursive
+secret/forbidden-payload guard; unsupported future generation giữ source bytes và
+fail closed. Planning checkpoint hiện có `0` source/test/schema churn; P2a1 bị chặn
+đến planning content/continuation/handoff/refresh. Planning diff giữ đúng `8` path đã
+claim; diff/JSON PASS, working manifest/Core `272/272`, docs/phase `6/6`,
+lifecycle/Adapter `BOUND`, mọi gate một attempt, zero timeout/retry; Final Review
+**PASS**.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

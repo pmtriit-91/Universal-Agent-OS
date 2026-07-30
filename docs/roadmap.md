@@ -361,7 +361,8 @@ P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b arc
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c3 đã handoff; P1c4 Final Review PASS, awaiting content commit.**
+planning/P1c1–P1c4 đã handoff; P2a inventory trả `STOP_AND_SPLIT`, capacity planning
+Final Review PASS, awaiting content/transition.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -666,8 +667,27 @@ PASS `1/1`, static exact-file PASS. Registry hiện đúng `6/3/3`; mixed aggreg
 expected exit `2` báo `3 passed / 3 deferred`, mọi worker một attempt, zero retry,
 closed streams và không timeout. Ba shard P2a/P2b/P2c giữ nguyên byte hash; working
 manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, diff check
-sạch; Final Review **PASS**. P1c4 chờ content commit/continuation/handoff. Không
-hosted Actions nào được chạy hoặc claim.
+sạch; Final Review **PASS**. P1c4 đã content/handoff/refresh tại
+`320e47b`/`9f562ee`/`cf7cbce`, receipt
+`handoff-9c82e04e243a13453fccddff`. Không hosted Actions nào được chạy hoặc claim.
+
+P2a inventory tại base `cf7cbce` đo `14` direct owner/regression path với `9.631`
+dòng; phạm vi vượt `12` path và `500` diff line nên bắt buộc **STOP_AND_SPLIT**
+trước code/schema/test. Current generation `1` và registry chỉ có hop `0→1`, vì vậy
+acceptance two-hop cần explicit generation-2 contract; không fake hop, silent
+downgrade hoặc nới assertion. Parent P2a không executable, chia bốn sub-plan:
+`P2a-G` (`P2a1→P2a2`) cho pure bounded chain và generation contract; `P2a-T`
+(`P2a3a→P2a3b→P2a3c`) cho plan, atomic apply/rollback và canonical
+materialization; `P2a-P` (`P2a4a→P2a4b`) cho export/restore; `P2a-I` (`P2a5`) chỉ
+activate multi-generation shard. Mỗi node giữ tối đa `8` non-generated path,
+source/test churn `300–380`, focused case tối đa `10` hoặc integration assertion
+tối đa `20`, watchdog `120s`/heartbeat `5s`/kill-tree/zero-retry và handoff riêng.
+Unknown extension chỉ được preserve trong bounded non-authoritative envelope qua
+secret/payload/budget guard; future generation unsupported giữ source bytes và fail
+closed. Planning checkpoint có `0` source/test/schema churn; P2a1 chỉ mở sau planning
+handoff/refresh. Planning diff giữ đúng `8` path đã claim; diff/JSON PASS, working
+manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, mọi gate một
+attempt, zero timeout/retry; Final Review **PASS**.
 
 Công việc:
 

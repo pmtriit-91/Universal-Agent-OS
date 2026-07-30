@@ -239,8 +239,31 @@ attempt mỗi worker, zero retry, closed streams, không protocol error và khô
 timeout. Compile, Ruff check/format, Pyright exact-file PASS; multi-generation,
 partial-loss và clean-clone giữ nguyên byte hash. Working manifest/Core `272/272`,
 documentation/phase-review `6/6`, lifecycle/Adapter `BOUND`, diff check sạch; Final
-Review **PASS**. P1c4 chờ content commit/continuation/handoff; không hosted Actions
-nào được chạy hoặc claim.
+Review **PASS**; không hosted Actions nào được chạy hoặc claim.
+
+P1c4 đã content/handoff/refresh tại `320e47b`/`9f562ee`/`cf7cbce`, receipt
+`handoff-9c82e04e243a13453fccddff`; stale-lock gate đã đóng và ba recovery shard còn
+lại vẫn deferred đúng byte hash.
+
+P2a inventory trên base `cf7cbce` đo `14` direct owner/regression path với `9.631`
+dòng, vượt ceiling `12` path và `500` diff line nên trả **STOP_AND_SPLIT** trước mọi
+source/test/schema mutation. Contract hiện tại chỉ có hop `0→1` với current
+generation `1`; two-hop acceptance cần explicit generation-2 contract, ordered
+path/receipt và bounded unknown-extension evidence, không được fake hop hoặc silent
+downgrade. Parent P2a không executable và chia `P2a-G` (`P2a1→P2a2`), `P2a-T`
+(`P2a3a→P2a3b→P2a3c`), `P2a-P` (`P2a4a→P2a4b`) và `P2a-I` (`P2a5`). Mỗi node tối
+đa `8` non-generated path, source/test churn `300–380`, focused case tối đa `10`
+hoặc integration assertion tối đa `20`, watchdog `120s`/heartbeat
+`5s`/kill-tree/zero-retry, Final Review và handoff độc lập. Unknown extension chỉ
+được giữ trong bounded non-authoritative envelope qua byte-budget và recursive
+secret/forbidden-payload guard; unsupported future generation giữ source bytes và
+fail closed. Task hiện tại `aos15-w6-p2a-capacity-split` chỉ sửa bốn durable
+authority doc cùng working manifest/generated Context Memory, giữ
+`0` source/test/schema churn; P2a1 bị chặn đến planning
+content/continuation/handoff/refresh. Planning diff giữ đúng `8` path đã claim;
+diff/JSON PASS, working manifest/Core `272/272`, docs/phase `6/6`,
+lifecycle/Adapter `BOUND`, mọi gate một attempt, zero timeout/retry; Final Review
+**PASS**, đang chờ content/transition.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)

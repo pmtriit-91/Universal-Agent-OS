@@ -2416,6 +2416,41 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p2a-capacity-split",
+      "title": "Inventory and split P2a multi-generation portability before implementation",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "cf7cbce2659cf4ec0f7a9ed2b5a0ab6133bdd611",
+      "status": "active",
+      "claimed_at": "2026-07-30T03:00:39Z",
+      "updated_at": "2026-07-30T03:00:39Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/analysis/w4-migration-recovery-design.md",
+        "docs/evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md",
+        ".agents/project/context/handoffs/handoff-9c82e04e243a13453fccddff.json",
+        ".agents/_tools/agent_os_continuity.py",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/agent_os_continuity_portability_export.py",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/memory/continuity-migrations.json",
+        ".agents/core/contracts/continuity-catalog.schema.json"
+      ]
     }
   ]
 }

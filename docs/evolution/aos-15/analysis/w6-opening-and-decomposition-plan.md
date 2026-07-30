@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning/P1c1–P1c3 HANDED_OFF; P1c4 FINAL_REVIEW_PASS, awaiting content commit**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning/P1c1–P1c4 HANDED_OFF; P2a CAPACITY_SPLIT FINAL_REVIEW_PASS, awaiting content/transition**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1c4-stale-lock-activation`
+Task hiện tại: `aos15-w6-p2a-capacity-split`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -108,8 +108,16 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Handed off at `0ad9b44` |
 | SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Handed off at `44d1aea` |
 | SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Handed off at `8293ed6` |
-| SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Final Review PASS; pending content commit/handoff |
-| SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
+| SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Handed off at `9f562ee` |
+| SP2 Recovery | P2a | Parent index cho multi-generation portability; không claim nguyên khối | Final Review PASS; pending content/transition |
+| SP2 Recovery / P2a-G | P2a1 | Pure bounded migration-chain primitive và focused test | Blocked by P2a planning handoff |
+| SP2 Recovery / P2a-G | P2a2 | Explicit generation-2 catalog contract và doctor compatibility | Blocked by P2a1 |
+| SP2 Recovery / P2a-T | P2a3a | Bind registered chain vào transaction planning, chưa apply | Blocked by P2a2 |
+| SP2 Recovery / P2a-T | P2a3b | Atomic multi-hop apply/rollback và ordered receipt evidence | Blocked by P2a3a |
+| SP2 Recovery / P2a-T | P2a3c | Migrate canonical application-owned catalog bằng reviewed plan/apply | Blocked by P2a3b |
+| SP2 Recovery / P2a-P | P2a4a | Export admission bảo toàn catalog generation/extension | Blocked by P2a2+P2a3b |
+| SP2 Recovery / P2a-P | P2a4b | Restore validation cho generation/path/extension | Blocked by P2a4a |
+| SP2 Recovery / P2a-I | P2a5 | Activate đúng `multi-generation`, giữ hai recovery shard còn lại deferred | Blocked by P2a3c+P2a4b |
 | SP2 Recovery | P2b | Phục hồi partial loss theo criticality, không nâng incomplete state thành authority | Blocked by P2a |
 | SP2 Recovery | P2c | Clean clone khôi phục exact critical set không cần chat | Blocked by P2b |
 | SP3 Release | P3a | Local integration, exact source freeze và bounded aggregate | Blocked by SP1+SP2 |
@@ -1266,8 +1274,119 @@ timeout. Conservative test churn `147/300`; `py_compile`, Ruff check/format và
 Pyright exact-file đều PASS. Ba deferred shard multi-generation, partial-loss và
 clean-clone giữ nguyên byte hash. Working manifest/Core PASS `272/272`,
 documentation/phase-review PASS `6/6`, lifecycle và Adapter `BOUND`, diff check
-sạch; Final Review toàn diff **PASS**. P1c4 chờ content commit, continuation và
-durable handoff; không hosted Actions nào được chạy hoặc claim.
+sạch; Final Review toàn diff **PASS**; không hosted Actions nào được chạy hoặc
+claim.
+
+P1c4 đã content/handoff/refresh tại `320e47b`/`9f562ee`/`cf7cbce`, receipt
+`handoff-9c82e04e243a13453fccddff`. Stale-lock gate vì vậy đã đóng; ba shard
+`multi-generation`, `partial-loss` và `clean-clone` vẫn deferred đúng byte hash.
+
+## P2a Capacity Gate và sub-plan bắt buộc
+
+### Inventory và quyết định
+
+P2a được mở inventory-only tại base
+`cf7cbce2659cf4ec0f7a9ed2b5a0ab6133bdd611`. Direct owner/regression surface gồm
+`14` path với `9.631` dòng: Continuity doctor `1.364`, transaction service `1.710`,
+export `1.517`, restore `1.772`, bốn regression owner `736/423/776/719`, catalog
+schema `198`, transaction receipt schema `116`, migration registry `26`, project
+template `19`, application-owned catalog `218` và deferred integration shard `37`.
+Phạm vi này vượt cả ceiling `12` writable path lẫn `500` non-generated diff line;
+quyết định bắt buộc là **STOP_AND_SPLIT**, trước mọi source/test/schema mutation.
+
+Contract hiện tại chỉ có provider
+`builtin:continuity-catalog-draft-v0-to-v1`, current catalog generation là `1` và
+transaction lookup trực tiếp hop `(source_generation, 1)`. Vì generation phải tăng
+đơn điệu, không thể chứng minh trung thực “ít nhất hai registered hop” khi target vẫn
+là generation `1`. Export còn pin catalog generation `1`; receipt chỉ giữ một
+`migration_id`, còn `unknown_fields_sha256` chưa được tạo từ payload thực. Do đó P2a
+phải có explicit generation-2 contract; không được fake hop, relabel generation
+hoặc nới assertion để làm shard xanh.
+
+Constitution First giữ owner/maintainer dài hạn làm primary user. Observable success
+là một registered two-hop path bảo toàn exact critical set, provenance và bounded
+unknown extension; future generation không hỗ trợ phải fail closed mà giữ nguyên
+source bytes; rollback phải phục hồi exact pre-apply state. W4 one-hop là capability
+nền, chưa đạt gate này. Generic migration framework, payload database hoặc duplicate
+authority là mission drift và nằm ngoài P2a.
+
+Architecture challenge khóa các guard sau:
+
+- generation `2` phải là contract explicit, không suy diễn ngầm từ registry;
+- provider là pure, deterministic; path phải unique, acyclic, tối đa `8` hop và
+  ambiguous/missing/cycle/unsupported đều fail closed;
+- toàn chain được tính trong memory trước write; apply dùng một verified backup, một
+  atomic catalog+projection transaction và một receipt, không ghi intermediate
+  generation;
+- plan/receipt giữ ordered migration path và evidence cho bounded unknown extension;
+- unknown field chỉ được bảo toàn trong non-authoritative migration extension
+  envelope có catalog byte budget và recursive secret/forbidden-payload scan; field
+  tùy ý unsafe hoặc over-budget fail closed, source bytes vẫn còn trong backup;
+- future unsupported generation không bị downgrade hoặc rewrite.
+
+Planning checkpoint `aos15-w6-p2a-capacity-split` chỉ được sửa bốn durable authority
+doc cùng working manifest/generated Context Memory; source/test/schema churn là `0`,
+executable case là `0`. P2a1 chỉ được claim sau content commit, continuation,
+durable handoff và Context Memory refresh của planning checkpoint.
+
+### P2a-G — generation contract, tối đa hai node
+
+1. `P2a1` tạo pure migration-chain primitive và focused test riêng; chỉ dùng
+   registry fixture, chưa đổi current schema hoặc apply. Unique acyclic path,
+   deterministic selection/fail-closed và max `8` hop. Scope tối đa `8`
+   non-generated path, conservative source/test churn `300`, focused case tối đa
+   `10`.
+2. `P2a2` tạo explicit catalog generation-2 contract và doctor compatibility; scope
+   gồm catalog schema, doctor, focused generation-contract shard, project template
+   và durable authority doc. Known generation `1` trở thành migration-required chứ
+   không phải authority; future generation vẫn unsupported/preserve-hash. Node này
+   đặc tả bounded non-authoritative migration extension envelope cùng
+   secret/payload/budget guard. Scope tối đa `8` path, churn tối đa `380`, focused
+   case tối đa `10`.
+
+### P2a-T — transaction path, tối đa ba node
+
+1. `P2a3a` bind registered multi-hop chain/provider planning vào transaction service
+   và focused planner shard; chưa apply, chưa sửa receipt và chưa materialize
+   canonical catalog. Scope tối đa `8` path, churn tối đa `340`, focused case tối đa
+   `10`.
+2. `P2a3b` thực thi atomic multi-hop apply/rollback và mở rộng receipt schema cho
+   ordered path cùng unknown-extension evidence. Full chain phải được compute trước
+   write; đúng một backup, một transaction, không intermediate state. Scope tối đa
+   `8` path, churn tối đa `380`, focused case tối đa `10`.
+3. `P2a3c` dùng reviewed plan/apply từ hai node trước để migrate riêng
+   application-owned canonical catalog. Đây là project/context mutation task; không
+   sửa source code và không giấu materialization trong implementation commit.
+
+### P2a-P — portability consumers, tối đa hai node
+
+1. `P2a4a` bỏ pin generation `1` ở export bằng generation-aware admission, giữ exact
+   manifest/catalog generation và bounded extension evidence. Chỉ một source owner
+   cùng focused test; scope tối đa `8` path, churn tối đa `300`, focused case tối đa
+   `10`.
+2. `P2a4b` validate restore generation/path/extension trước write và giữ unsupported
+   source fail closed. Chỉ một source owner cùng focused test; scope tối đa `8` path,
+   churn tối đa `320`, focused case tối đa `10`.
+
+### P2a-I — integration activation, một node
+
+`P2a5` chỉ activate shard `multi-generation` bằng replay các proof đã handoff, giữ
+`partial-loss` và `clean-clone` deferred. Scope implementation chỉ gồm hai test-owner
+file, test churn tối đa `300`, integration assertion tối đa `20`. P2b vẫn bị chặn
+đến handoff P2a5; P2c vẫn bị chặn bởi P2b.
+
+Mọi node P2a dùng watchdog `120s`, heartbeat `5s`, process-tree kill, zero retry;
+có Final Review, content commit và durable handoff độc lập. Vượt bất kỳ ceiling nào
+phải `STOP_AND_SPLIT` tiếp; parent P2a không bao giờ trở thành mega-claim. Không chạy
+hoặc claim GitHub-hosted Actions trong cửa sổ exhausted-minutes.
+
+Planning diff giữ đúng `8` path đã claim: bốn durable authority doc, working
+manifest và ba generated Context Memory projection; không có source/test/schema
+path. `git diff --check` và JSON parse PASS; working manifest/Core `272/272`,
+documentation-governance `6/6`, phase-review `6/6`, lifecycle/Adapter `BOUND`.
+Mọi gate một attempt, watchdog không timeout và không retry. Final Review toàn
+planning diff **PASS**; đang chờ content commit, continuation và durable handoff
+trước khi inventory/claim P2a1.
 
 ## Stop conditions
 
