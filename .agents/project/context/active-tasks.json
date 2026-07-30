@@ -2696,6 +2696,34 @@
         ".agents/_tools/agent_os_capacity.py",
         ".agents/_tools/test-task-growth-ratchet.py"
       ]
+    },
+    {
+      "id": "aos15-w6-br1a2-growth-ratchet-activation",
+      "title": "Add bounded adversarial growth-ratchet proofs and activate the aggregate gate",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/test-task-capacity-contract.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "16518720956233b2d02f6746dc03802b2bd1f926",
+      "status": "active",
+      "claimed_at": "2026-07-30T10:13:22Z",
+      "updated_at": "2026-07-30T10:13:22Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-d015c2e0aee7b39190c27267.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
     }
   ]
 }

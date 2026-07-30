@@ -27,12 +27,13 @@ def main() -> None:
     planner = read(".agents/workflows/planner.md")
     reviewer = read(".agents/workflows/reviewer.md")
     maintenance = read(".agents/skills/agent-os-maintenance/SKILL.md")
-    w6_plan = read("docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md")
+    w6_plan = read(
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md"
+    )
     evals = json.loads(read(".agents/evals/agent-os-evals.json"))
 
     projection_text = (
-        f"{core_agents}\n{bootstrap}\n{kernel}\n"
-        f"{planner}\n{reviewer}\n{maintenance}"
+        f"{core_agents}\n{bootstrap}\n{kernel}\n{planner}\n{reviewer}\n{maintenance}"
     )
     cases = [
         {
@@ -125,18 +126,32 @@ def main() -> None:
                     "SP1 Safety",
                     "SP2 Recovery",
                     "SP3 Release",
-                    "Mỗi sub-plan tối đa ba executable node",
+                    "Mỗi task có đúng một behavior concern",
+                    "tối đa 12 non-generated writable path",
+                    "non-generated diff tối đa 500 dòng",
+                    "Test driver tối đa 20 case",
                 ],
             ),
         },
         {
             "id": "aggregate-registers-capacity-fixture",
-            "passed": any(
-                case.get("id") == "task-capacity-decomposition-enforcement"
-                and case.get("argv")
-                == ["python3", ".agents/_tools/test-task-capacity-contract.py"]
-                for case in evals.get("cases", [])
-                if isinstance(case, dict)
+            "passed": all(
+                any(
+                    case.get("id") == identifier
+                    and case.get("argv") == ["python3", path]
+                    for case in evals.get("cases", [])
+                    if isinstance(case, dict)
+                )
+                for identifier, path in (
+                    (
+                        "task-capacity-decomposition-enforcement",
+                        ".agents/_tools/test-task-capacity-contract.py",
+                    ),
+                    (
+                        "task-file-growth-ratchet",
+                        ".agents/_tools/test-task-growth-ratchet.py",
+                    ),
+                )
             ),
         },
         {

@@ -189,6 +189,34 @@ snapshot. BR1a trở thành parent index của hai node:
 - **Acceptance:** bổ sung CLI/invalid-base/non-regular/byte-bound cases; sửa assertion
   stale “ba executable node” thành current `12` path/`500` dòng/`20` case semantic;
   đăng ký aggregate eval và chứng minh fixture/aggregate xanh.
+- **Kết quả implementation:** giữ nguyên sáu core case, bổ sung đúng CLI,
+  invalid-base và byte-bound để driver đạt `9/10`; non-regular proof hiện hữu vẫn
+  PASS. Conservative test-source churn là `75/180`; Capacity fixture từ baseline
+  `9/10` lên `10/10`, growth fixture `9/9`; primitive source không đổi. Targeted
+  aggregate projection của đúng hai registered case PASS `2/2`; working
+  manifest/Core `277/277`, docs/phase `6/6`, lifecycle/Adapter `BOUND`.
+- **Verification overrun:** full `run-agent-os-evals.py` chạm watchdog `120s` và bị
+  kill-tree, zero retry, trước khi in aggregate result. Không claim aggregate PASS.
+  Bytes tại điểm dừng được giữ ở `/tmp/aos15-br1a2-overrun.MWB9IZ`; SHA-256 của
+  growth fixture là `a94f71a18cf0afb08e54b3f8a925bfa6863bc1bd9b959c6d0c56a5fe8efdabfc`,
+  Capacity fixture `c77f10a8d6b75f3875a873f0ba1929b2e81d7038fb4ab3def478c6ea8a55f680`
+  và eval registry `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`.
+  BR1a2 chỉ được checkpoint focused activation; full-registry proof chuyển sang
+  BR1a2b, không retry nguyên lệnh.
+
+##### BR1a2b — Bounded full-registry proof
+
+- **Dependency:** chỉ mở sau BR1a2 focused-activation durable handoff; source,
+  fixtures, registry và primitive đều read-only.
+- **Outcome:** chiếu canonical registry thành đúng ba temporary runtime shard,
+  mỗi shard tối đa `20` case, union không thiếu/trùng ID; chạy từng shard bằng
+  aggregate runner với watchdog `120s`, heartbeat `5s`, kill-tree, zero retry.
+- **Non-generated writable path:** chỉ file plan hiện tại; Context Memory
+  application state được báo riêng. Source/test churn `0`, documentation churn
+  tối đa `100`, đúng ba executable shard.
+- **Acceptance:** cả ba shard xanh, union bằng exact canonical case set và kết quả
+  tổng hợp không overclaim hosted CI. Shard nào chạm watchdog phải `STOP_AND_SPLIT`
+  tiếp, không tăng timeout hoặc rerun nguyên full registry.
 
 BR1a1/BR1a2 đều chạy `py_compile`, Ruff check/format, Pyright exact-file, focused
 fixture và working manifest với timeout `120s`, heartbeat `5s`, kill-tree, zero retry.
@@ -196,7 +224,7 @@ Mỗi node có Final Review, content commit, continuation, handoff và refresh r
 
 #### BR1b — Capacity admission integration
 
-- **Dependency:** chỉ mở sau BR1a2 durable handoff.
+- **Dependency:** chỉ mở sau BR1a2b durable handoff.
 - **Outcome:** bind primitive đã verify vào preflight cùng planner/reviewer/maintenance
   projections; không tạo threshold universal cạnh tranh với project authority.
 - **Non-generated writable path:** `_tools/preflight.py`,

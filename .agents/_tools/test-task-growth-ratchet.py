@@ -6,11 +6,14 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
 from agent_os_capacity import check_growth
+
+TOOL = Path(__file__).with_name("agent_os_capacity.py")
 
 
 def git(root: Path, *arguments: str) -> str:
@@ -76,6 +79,27 @@ def main() -> None:
         check(
             "clean-baseline-is-admitted", result["ok"] and len(result["generated"]) == 1
         )
+        input_path = root / ".git" / "growth-envelope.json"
+        input_path.write_text(json.dumps(envelope), encoding="utf-8")
+        cli = subprocess.run(
+            [
+                sys.executable,
+                str(TOOL),
+                "check-growth",
+                "--input",
+                str(input_path),
+                "--root",
+                str(root),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        check(
+            "cli-admits-clean-baseline",
+            cli.returncode == 0 and json.loads(cli.stdout)["state"] == "ADMITTED",
+        )
 
         write(root, "src/small.py", baseline["src/small.py"] + b"x\n")
         write(root, "docs/status.md", baseline["docs/status.md"] + b"x\n")
@@ -124,6 +148,22 @@ def main() -> None:
             "invalid-envelope-and-nonregular-path-block",
             invalid["reason_codes"] == ["CAPACITY_ENVELOPE_INVALID"]
             and nonregular["reason_codes"] == ["CAPACITY_PATH_NOT_REGULAR"],
+        )
+        restore()
+
+        invalid_base = {**envelope, "base_commit": "not-a-commit"}
+        result = check_growth(root, invalid_base)
+        check(
+            "invalid-base-is-blocked",
+            result["reason_codes"] == ["CAPACITY_BASE_COMMIT_INVALID"],
+        )
+
+        write(root, "data/state.bin", b"x" * 200001)
+        result = check_growth(root, envelope)
+        check(
+            "byte-bound-is-enforced",
+            result["reason_codes"] == ["CAPACITY_FILE_BYTE_LIMIT_EXCEEDED"]
+            and result["offending_paths"] == ["data/state.bin"],
         )
 
     done = sum(1 for item in cases if item["passed"])
