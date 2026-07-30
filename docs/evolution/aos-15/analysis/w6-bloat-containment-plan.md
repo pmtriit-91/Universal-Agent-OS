@@ -172,6 +172,12 @@ snapshot. BR1a trở thành parent index của hai node:
   non-growth; docs/data class budget; generated report riêng; undeclared/non-regular
   path và invalid envelope fail closed với exact path.
 - **Non-goal:** không sửa Capacity fixture, eval registry, preflight hoặc workflow.
+- **Kết quả implementation:** primitive `327` dòng, core fixture `137` dòng, tổng
+  `464/470`; đúng `6/6` case PASS. `py_compile`, Ruff check/format và Pyright
+  exact-file đều PASS dưới supervisor `120s`, heartbeat `5s`, zero retry. BR1a2 vẫn
+  giữ riêng adversarial/activation scope; kết quả này không claim các case đó.
+  Final Review giữ đúng `7` changed path; self-ratchet `ADMITTED`, docs/phase
+  `6/6`, working manifest/Core `277/277`, lifecycle/Adapter `BOUND`.
 
 ##### BR1a2 — Adversarial fixture và activation
 

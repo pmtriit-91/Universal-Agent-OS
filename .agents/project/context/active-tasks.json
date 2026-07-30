@@ -2667,6 +2667,33 @@
         ".agents/evals/agent-os-evals.json",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br1a1-growth-ratchet-core",
+      "title": "Implement the bounded file-growth ratchet primitive and six-case core fixture",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "32239199561f8f72514a44812fb0f53e8d04d5bf",
+      "status": "active",
+      "claimed_at": "2026-07-30T10:02:29Z",
+      "updated_at": "2026-07-30T10:02:29Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-7c7e3a865843d1b69abc446e.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
     }
   ]
 }
