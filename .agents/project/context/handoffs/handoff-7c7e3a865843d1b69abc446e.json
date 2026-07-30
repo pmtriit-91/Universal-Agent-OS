@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7c7e3a865843d1b69abc446e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a-growth-ratchet-primitive",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "a357d5545bff48a2beb13e303b1211f2c758ce90",
+  "created_at": "2026-07-30T10:00:04Z",
+  "verified_outcomes": [
+    "BR1a stopped after Ruff formatting measured 567 conservative source/test churn against the declared 480-line ceiling; no product test, content commit or PASS claim was made from the oversized bytes.",
+    "The oversized tool, focused fixture, Capacity fixture and eval registry bytes were preserved owner-local with exact line counts and SHA-256 inventory, then repository source/eval paths were restored byte-for-byte to 1712c88.",
+    "BR1a is now a non-executable parent replaced by BR1a1 primitive plus six-case core fixture and BR1a2 adversarial fixture plus eval activation, each with independent path, line, case, watchdog, review, commit and handoff bounds.",
+    "An interrupted claim apply was forensically verified as post-write/pre-receipt, restored from the signed plan before bytes, marked failed and left the repository clean before a new cache-bound claim transaction succeeded.",
+    "The planning-only diff changed one non-generated document with 64 lines of churn and zero source, test, schema, eval or executable-case changes; documentation and phase review passed 6 of 6, Core verified 275 of 275 and Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "BR1a1 and BR1a2 are not implemented; the preserved owner-local snapshot is recovery input only and is not authoritative source or PASS evidence.",
+    "Uncached Context Memory claim exceeded the 120-second command ceiling; the temporary process-local cache is bound to immutable Git HEAD plus handoff-tree SHA-256, while the durable quick/deep doctor correction remains BR3 work.",
+    "The existing task Capacity Gate fixture remains red on its stale three-node wording until bounded BR1a2 remediation.",
+    "Historical Context Memory validation still reports 23 legacy unrecoverable evidence references as warnings, and GitHub-hosted Actions remain unavailable until the expected 2026-08-01 reset."
+  ],
+  "next_action": "Refresh Context Memory from this handoff, then inventory and claim only aos15-w6-br1a1-growth-ratchet-core with agent_os_capacity.py, test-task-growth-ratchet.py and the bloat plan as its three non-generated paths. Keep the formatted tool at or below 330 lines, the six-case core fixture at or below 140 lines and total source/test churn at or below 470; keep Capacity fixture, eval registry, preflight, workflows, BR2 and P2a2b read-only.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "a357d5545bff48a2beb13e303b1211f2c758ce90"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "43ef0e77d8292b6e8e3e174f3c230b44d8d9d1230490e23491224a61c53f8024",
+      "git_commit": "a357d5545bff48a2beb13e303b1211f2c758ce90"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-bb622200eae355654dc905ed.json",
+      "sha256": "ccbb94dd8108bdc19cc62ac23faa8ebfb8e8ac59c362f6fcd1147522a28071d6",
+      "git_commit": "a357d5545bff48a2beb13e303b1211f2c758ce90"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "7c8eedc1bb00a93b40e6b703c044ed0a2f636375b57736a9a3eef84c960ae1af",
+      "git_commit": "a357d5545bff48a2beb13e303b1211f2c758ce90"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "13ef639968a679755f7078850aa348ff30b50bc62424d0f00de77bd63a18e9fe",
+      "git_commit": "a357d5545bff48a2beb13e303b1211f2c758ce90"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2f7d3b9b47a51fbcdf58ed6c8d8cdb2fcf7c70864a85338fbd2270989462075f",
+      "git_commit": "a357d5545bff48a2beb13e303b1211f2c758ce90"
+    }
+  ],
+  "content_sha256": "10bfb79b0290427d5f1879f6f44c1d65b93931cde5b1df37d6d71a45917f321f"
+}
