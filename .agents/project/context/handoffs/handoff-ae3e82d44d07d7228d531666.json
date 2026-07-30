@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ae3e82d44d07d7228d531666",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1c3-portability-lock-coordination",
+  "from_owner": "codex-maintainer",
+  "to_owner": "",
+  "base_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae",
+  "created_at": "2026-07-30T02:39:00Z",
+  "verified_outcomes": [
+    "Portability preflight đủ ba owned parent, acquire stable kernel lock theo fixed order và release reverse order.",
+    "Focused shard PASS 7/7; path-security PASS 9/9 sau remediation; export PASS 32/32; retention/archive PASS 17/17.",
+    "Working manifest và Core PASS 272/272; documentation và phase-review PASS 6/6; lifecycle và Adapter BOUND.",
+    "W6 registry giữ 6 registered, 2 executable, 4 deferred; stale-lock selector fail closed đúng W6_CASE_DEFERRED."
+  ],
+  "unresolved_risks": [
+    "P1c4 stale-lock activation vẫn là task riêng và chưa được phép hấp thụ vào P1c3.",
+    "GitHub-hosted Actions chưa được chạy hoặc claim vì monthly minutes chỉ reset ngày 2026-08-01."
+  ],
+  "next_action": "Mở riêng P1c4 bằng Capacity Gate để activate đúng stale-lock shard, giữ ba recovery shard còn lại deferred.",
+  "evidence": [
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "bb4c40017471e6e74ff93d875021fbae22a614eb2ce26efa5d390e71de4393f7",
+      "git_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability.py",
+      "sha256": "81fe1444a2221377dbaf20939fd159745a11a7c2d6c504911d4cbeaa96b4b6b4",
+      "git_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock-coordination.py",
+      "sha256": "ba1cdc60046bf644bd2e1f0517dfaf6a6dd415af678c599186426d0adb1fc59a",
+      "git_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "142fed530d776d34e8c55169795582d40e7277b0496b6e8d43248db4af2f5a17",
+      "git_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "416074ffd9472bbfba5ab52b9f8f7fa558925fa7812dbd3936f17149ae19957d",
+      "git_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "49827840a61fe555a11081da999330dca255e8833567e559c2fea92379bd4087",
+      "git_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d343c1c6224e113ae385506f5c4c604e79fbfbb0fa6e7c227095066275537511",
+      "git_commit": "167f5fa9b20c39d9e5ac780537bd0d58bf2ec0ae"
+    }
+  ],
+  "content_sha256": "b86042b1378e436235711e70395628eb7adeb92b09fa36d9c6037b6a9a0a7dae"
+}
