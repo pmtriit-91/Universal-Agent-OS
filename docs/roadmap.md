@@ -360,8 +360,8 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành b�
 P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
-và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan,
-corrected planning checkpoint đang active.**
+và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
+planning/P1c1–P1c3 đã handoff; P1c4 Final Review PASS, awaiting content commit.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -657,6 +657,17 @@ shard Ruff check/format PASS. Registry giữ `6/2/4`, stale selector expected
 deferred; working manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter
 `BOUND`; Final Review **PASS_AFTER_REMEDIATION**. P1c4 chỉ mở sau content
 commit/continuation/handoff P1c3.
+
+P1c3 đã content/handoff/refresh tại `167f5fa`/`8293ed6`/`712b311`, receipt
+`handoff-ae3e82d44d07d7228d531666`. P1c4 trên base `712b311` chỉ kích hoạt
+`stale-lock` trong hai test-owner file, không sửa production. Conservative churn
+`147/300`; bốn proof đã handoff replay PASS `10/10 + 6/6 + 6/6 + 7/7`, selector
+PASS `1/1`, static exact-file PASS. Registry hiện đúng `6/3/3`; mixed aggregate
+expected exit `2` báo `3 passed / 3 deferred`, mọi worker một attempt, zero retry,
+closed streams và không timeout. Ba shard P2a/P2b/P2c giữ nguyên byte hash; working
+manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, diff check
+sạch; Final Review **PASS**. P1c4 chờ content commit/continuation/handoff. Không
+hosted Actions nào được chạy hoặc claim.
 
 Công việc:
 

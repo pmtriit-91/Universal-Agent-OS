@@ -7,8 +7,8 @@ regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành
 P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
-và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan,
-corrected planning checkpoint đang active**
+và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
+planning/P1c1–P1c3 đã handoff; P1c4 Final Review PASS, awaiting content commit**
 
 ## Mục đích
 
@@ -75,7 +75,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c2b handed off; P1c3 Final Review PASS_AFTER_REMEDIATION; Windows-path và dependency-order gate PASS; four W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c3 handed off; P1c4 Final Review PASS; Windows-path, dependency-order và stale-lock gate PASS; three W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -515,6 +515,18 @@ retention/archive PASS `17/17`; compile/Ruff import lint/Pyright và shard Ruff
 check/format PASS. Registry giữ `6/2/4`, stale selector expected deferred; working
 manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, Final Review
 **PASS_AFTER_REMEDIATION**. P1c4 chờ content commit/continuation/handoff P1c3.
+
+P1c3 đã content/handoff/refresh tại `167f5fa`/`8293ed6`/`712b311`, receipt
+`handoff-ae3e82d44d07d7228d531666`. P1c4 trên base `712b311` chỉ sửa W6 registry
+driver và stale-lock shard, không sửa production. Conservative test churn `147/300`;
+bốn proof đã handoff replay PASS `10/10 + 6/6 + 6/6 + 7/7`, selector stale-lock
+PASS `1/1`. Registry chuyển đúng một gate thành executable và hiện giữ
+`6 registered / 3 executable / 3 deferred`; mixed aggregate expected exit `2` báo
+đúng `3 passed / 3 deferred`, zero retry và không timeout. Compile, Ruff
+check/format và Pyright exact-file PASS; ba deferred shard còn lại giữ nguyên byte
+hash. Working manifest/Core `272/272`, documentation/phase-review `6/6`,
+lifecycle/Adapter `BOUND`, diff check sạch; Final Review **PASS**. P1c4 chờ content
+commit/continuation/handoff; không hosted Actions nào được chạy hoặc claim.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

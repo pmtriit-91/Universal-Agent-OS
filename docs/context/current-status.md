@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-07-29
+Cập nhật: 2026-07-30
 
 ## Phase hiện tại
 
@@ -227,6 +227,20 @@ shard Ruff check/format PASS. Registry giữ `6/2/4`, stale selector expected
 deferred; working manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter
 `BOUND`; Final Review **PASS_AFTER_REMEDIATION**. P1c4 chờ content
 commit/continuation/handoff P1c3.
+
+P1c3 đã content/handoff/refresh tại `167f5fa`/`8293ed6`/`712b311`, receipt
+`handoff-ae3e82d44d07d7228d531666`. P1c4 được claim trên base `712b311`, chỉ sửa
+W6 registry driver và stale-lock shard; production giữ nguyên. Conservative test
+churn `147/300`; bốn proof đã handoff replay PASS `10/10 + 6/6 + 6/6 + 7/7`.
+Selector stale-lock PASS `1/1` với `4/4` proof; registry chuyển đúng gate này thành
+executable và hiện là `6 registered / 3 executable / 3 deferred`. Mixed aggregate
+trả expected exit `2` với `3 passed / 3 deferred`, reason `W6_CASE_DEFERRED`, một
+attempt mỗi worker, zero retry, closed streams, không protocol error và không
+timeout. Compile, Ruff check/format, Pyright exact-file PASS; multi-generation,
+partial-loss và clean-clone giữ nguyên byte hash. Working manifest/Core `272/272`,
+documentation/phase-review `6/6`, lifecycle/Adapter `BOUND`, diff check sạch; Final
+Review **PASS**. P1c4 chờ content commit/continuation/handoff; không hosted Actions
+nào được chạy hoặc claim.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)

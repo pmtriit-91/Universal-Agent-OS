@@ -14,13 +14,13 @@ from typing import Any
 
 from test_continuity_portability_supervisor import supervise_command
 
-HARNESS_VERSION = "aos15-w6-p1b4-v1"
+HARNESS_VERSION = "aos15-w6-p1c4-v1"
 DEFAULT_TIMEOUT_SECONDS = 30
 MAX_TIMEOUT_SECONDS = 120
 HEARTBEAT_SECONDS = 5
 AUTOMATIC_RETRIES = 0
 DEFERRED_REASON_CODE = "W6_CASE_DEFERRED"
-EXECUTABLE_SHARD_IDS = {"windows-path", "dependency-order"}
+EXECUTABLE_SHARD_IDS = {"windows-path", "dependency-order", "stale-lock"}
 BASELINE_CASE_SET_SHA256 = (
     "711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a"
 )
@@ -141,6 +141,7 @@ def run_selected(
         )
         worker = result.get("worker_result")
         executable = entry["case"]["executable"] is True
+        expected_proofs = 4 if shard_id == "stale-lock" else 3
         passed = (
             executable
             and isinstance(worker, dict)
@@ -148,8 +149,8 @@ def run_selected(
             and worker.get("shard_id") == shard_id
             and worker.get("executable_cases") == 1
             and worker.get("passed_cases") == 1
-            and worker.get("proofs_total") == 3
-            and worker.get("proofs_passed") == 3
+            and worker.get("proofs_total") == expected_proofs
+            and worker.get("proofs_passed") == expected_proofs
             and worker.get("case") == registry_by_id[shard_id]["case"]
         )
         deferred = (

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p1c3-portability-lock-coordination-working",
-  "created_at": "2026-07-30T02:35:09Z",
+  "release_id": "aos15-w6-p1c4-stale-lock-activation-working",
+  "created_at": "2026-07-30T02:51:03Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5922e12faac8aad8d056963875a2b80a999a9005"
+    "created_from_repository_head": "712b31170b1ff6f0363e3943be2b894408d3542d"
   },
   "excluded_scopes": [
     "project/**",
@@ -370,7 +370,7 @@
     {
       "path": "_tools/test-continuity-portability-w6-stale-lock.py",
       "type": "file",
-      "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142"
+      "sha256": "b730a229a3c98b7acc47d138cfaed2fd82b428e085fc6d023c23c93d0d304f94"
     },
     {
       "path": "_tools/test-continuity-portability-w6-windows-path-archive.py",
@@ -395,7 +395,7 @@
     {
       "path": "_tools/test-continuity-portability-w6.py",
       "type": "file",
-      "sha256": "4f98eb4634f0fb71334a8289143623f957967a1b58d35077c5e1d60452ecd860"
+      "sha256": "9d9f002d24b634959cdc541fe129c484d5c9e5db642c79a16b969c6fdb70894c"
     },
     {
       "path": "_tools/test-continuity-portability.py",

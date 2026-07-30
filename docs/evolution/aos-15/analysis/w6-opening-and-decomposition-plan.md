@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning HANDED_OFF; P1c1 FINAL_REVIEW_PASS, awaiting content commit**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning/P1c1–P1c3 HANDED_OFF; P1c4 FINAL_REVIEW_PASS, awaiting content commit**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p1c1-transaction-lock-primitive`
+Task hiện tại: `aos15-w6-p1c4-stale-lock-activation`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -107,8 +107,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1c-L | P1c1 | Kernel-backed transaction-lock primitive và owner evidence | Handed off at `7a1d7e4` |
 | SP1 Safety / P1c-L | P1c2a | Context Memory dùng primitive mới, giữ live-owner exclusion | Handed off at `0ad9b44` |
 | SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Handed off at `44d1aea` |
-| SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Final Review PASS_AFTER_REMEDIATION; pending content commit/handoff |
-| SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Blocked by P1c3 |
+| SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Handed off at `8293ed6` |
+| SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Final Review PASS; pending content commit/handoff |
 | SP2 Recovery | P2a | Migrate nhiều generation mà không mất semantic/unknown field | Blocked by SP1 |
 | SP2 Recovery | P2b | Phục hồi partial loss theo criticality, không nâng incomplete state thành authority | Blocked by P2a |
 | SP2 Recovery | P2c | Clean clone khôi phục exact critical set không cần chat | Blocked by P2b |
@@ -1252,6 +1252,22 @@ manifest/Core PASS `272/272`, documentation/phase-review PASS `6/6`, lifecycle v
 Adapter `BOUND`, diff check sạch; Final Review toàn diff
 **PASS_AFTER_REMEDIATION**. P1c4 vẫn bị chặn đến content commit, continuation và
 durable handoff P1c3; không hosted Actions nào được chạy hoặc claim.
+
+P1c3 đã content/handoff/refresh tại `167f5fa`/`8293ed6`/`712b311`, receipt
+`handoff-ae3e82d44d07d7228d531666`. P1c4 được claim trên base `712b311` với đúng hai
+test-owner file và bốn durable authority doc; không sửa production. Shard
+`stale-lock` replay bốn proof đã handoff: kernel primitive `10/10`, Context Memory
+adoption `6/6`, Continuity adoption `6/6` và portability coordination `7/7`.
+Selector PASS `1/1` với `4/4` proof; registry giữ đúng sáu case và chuyển duy nhất
+stale-lock thành executable, thành `3 executable / 3 deferred`. Mixed aggregate trả
+expected exit `2` với `3 passed / 3 deferred` và reason `W6_CASE_DEFERRED`; mọi
+worker một attempt, zero retry, closed streams, không protocol error và không
+timeout. Conservative test churn `147/300`; `py_compile`, Ruff check/format và
+Pyright exact-file đều PASS. Ba deferred shard multi-generation, partial-loss và
+clean-clone giữ nguyên byte hash. Working manifest/Core PASS `272/272`,
+documentation/phase-review PASS `6/6`, lifecycle và Adapter `BOUND`, diff check
+sạch; Final Review toàn diff **PASS**. P1c4 chờ content commit, continuation và
+durable handoff; không hosted Actions nào được chạy hoặc claim.
 
 ## Stop conditions
 
