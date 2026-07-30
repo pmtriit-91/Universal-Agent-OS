@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4ba913390b07e5fb496d24ff",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a2-growth-ratchet-activation",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "80453efa85b6517cb95206d341a2cbd1e63706aa",
+  "created_at": "2026-07-30T10:19:22Z",
+  "verified_outcomes": [
+    "BR1a2 preserved the handed-off primitive byte-for-byte, retained all six core cases and added only CLI, invalid-base and byte-bound proofs, producing a nine-case growth fixture.",
+    "The stale W6 three-node assertion now checks the current one-concern, twelve-path, five-hundred-line and twenty-case semantics; the Capacity fixture improved from the recorded 9 of 10 baseline to 10 of 10.",
+    "The canonical eval registry now contains task-file-growth-ratchet and the existing Capacity fixture verifies both exact command registrations.",
+    "Conservative test-source churn is 75 of 180 lines; growth passed 9 of 9, Capacity passed 10 of 10 and the targeted two-case aggregate projection passed 2 of 2.",
+    "Self-ratchet admitted exactly eight paths with 55 net source/test lines, 28 documentation lines and 177 data bytes; static checks, docs, phase review, working manifest and Core 277 of 277, lifecycle and Adapter passed locally."
+  ],
+  "unresolved_risks": [
+    "The full canonical aggregate command reached its 120-second watchdog and was kill-tree terminated with zero retry before emitting a result; no full aggregate PASS is claimed.",
+    "BR1a2b must prove the exact canonical registry through three disjoint temporary shards of at most twenty cases each before BR1b may open.",
+    "Preflight and workflow admission remain unchanged and blocked behind the BR1a2b durable handoff.",
+    "GitHub-hosted Actions minutes remain exhausted until 2026-08-01; no hosted CI evidence is claimed."
+  ],
+  "next_action": "Commit this handoff and refresh Context Memory to FRESH, then claim only aos15-w6-br1a2b-bounded-full-registry-proof. Keep source, fixtures, eval registry and primitive read-only; project the exact canonical case set into three temporary shards of at most twenty cases, prove union parity with no gaps or duplicates, run each once under the 120-second watchdog, and STOP_AND_SPLIT any shard that reaches the watchdog.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test-task-growth-ratchet.py",
+      "sha256": "a94f71a18cf0afb08e54b3f8a925bfa6863bc1bd9b959c6d0c56a5fe8efdabfc",
+      "git_commit": "80453efa85b6517cb95206d341a2cbd1e63706aa"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "c77f10a8d6b75f3875a873f0ba1929b2e81d7038fb4ab3def478c6ea8a55f680",
+      "git_commit": "80453efa85b6517cb95206d341a2cbd1e63706aa"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "80453efa85b6517cb95206d341a2cbd1e63706aa"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "0469c2c118eea66cf09650585a2ecd0269c783d1dbc04cf816a9e70c241dbf40",
+      "git_commit": "80453efa85b6517cb95206d341a2cbd1e63706aa"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b3913418adc057d221a6d18c7354c19e09b06162b487cf4493c1e65af248c161",
+      "git_commit": "80453efa85b6517cb95206d341a2cbd1e63706aa"
+    }
+  ],
+  "content_sha256": "f952b21b7936da1d7474ad175ae19554990622fc6a3b63c27fc24690cf703af5"
+}
