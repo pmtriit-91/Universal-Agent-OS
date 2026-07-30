@@ -2609,6 +2609,33 @@
         "docs/context/current-status.md",
         "docs/roadmap.md"
       ]
+    },
+    {
+      "id": "aos15-w6-br1-capacity-split",
+      "title": "Split BR1 growth ratchet primitive from capacity admission projections",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "d5d5b65de73f284719c8d952e8d1f9518e538055",
+      "status": "active",
+      "claimed_at": "2026-07-30T09:33:22Z",
+      "updated_at": "2026-07-30T09:33:22Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-caa91b358533d5d5d1c64774.json",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/_tools/test-task-capacity-contract.py"
+      ]
     }
   ]
 }

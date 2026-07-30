@@ -1,8 +1,8 @@
 # AOS-15 W6 — Bloat containment audit và remediation lane
 
-Trạng thái: **BR0 active; owner đã chấp nhận containment trước P2a2b**
+Trạng thái: **BR0 HANDED_OFF; BR1 trả STOP_AND_SPLIT trước behavior mutation**
 
-Task authority: `aos15-w6-br0-bloat-containment-plan`
+Task authority hiện tại: `aos15-w6-br1-capacity-split`
 
 ## Mục đích và điểm đóng băng
 
@@ -119,8 +119,8 @@ trỏ Git commit/path cũ; move hiện tại cần migration map và compatibili
 
 | Node | Outcome | Trạng thái/Dependency |
 | --- | --- | --- |
-| BR0 | Audit, challenge, freeze/resume authority | Active tại `b6473c9` |
-| BR1 | File-growth ratchet và capacity admission | Blocked by BR0 handoff |
+| BR0 | Audit, challenge, freeze/resume authority | Handed off tại `7ca39a7`; refresh `d5d5b65` |
+| BR1 | File-growth ratchet và capacity admission | Capacity split active; chưa đổi behavior |
 | BR2 | Task Ledger v2 parent index | Blocked by BR1 |
 | BR3 | Bounded load và quick/deep doctor | Blocked by BR2 |
 | BR4 | Governance authority compaction | Blocked by BR3 |
@@ -137,6 +137,55 @@ scope, Final Review, content commit và handoff riêng.
   tăng; phải extract-first hoặc chứng minh net non-growth.
 - Data/docs có budget theo artifact class; generated artifact được báo riêng.
 - Gate fail closed trước mutation và trả exact offending path.
+
+Read-only inventory tại `d5d5b65` xác nhận BR1 chứa hai behavior/ownership boundary:
+primitive đo Git/worktree và admission projection vào workflow. Gộp chúng làm một
+task sẽ đặt source/test estimate sát hoặc vượt ceiling `500` dòng và khiến primitive
+không có checkpoint độc lập. BR1 vì vậy là parent index, thay bằng đúng hai node:
+
+#### BR1a — Growth-ratchet primitive
+
+- **Outcome:** một dependency-free command nhận explicit envelope rồi đo task
+  base/current tree, không lưu size snapshot cạnh tranh.
+- **Non-generated writable path:** `_tools/agent_os_capacity.py`,
+  `_tools/test-task-growth-ratchet.py`, `_tools/test-task-capacity-contract.py`,
+  `evals/agent-os-evals.json` và file plan hiện tại.
+- **Generated/release state:** working manifest và application-owned
+  task/context/projection/receipt được báo riêng.
+- **Budget:** tối đa `480` source/test line, `120` documentation churn, `10` focused
+  case; không sửa planner/reviewer/preflight hoặc module lớn hiện hữu.
+- **Acceptance:** envelope khai báo base, exact path, artifact class và class budget;
+  oversized source/test chỉ được net non-growth; docs/data dùng budget riêng;
+  generated chỉ report; invalid base, undeclared path, symlink/non-regular input,
+  byte bound hoặc budget overrun đều fail closed với exact offending path và
+  `STOP_AND_SPLIT`.
+- **Verification:** `py_compile`, Ruff check/format, Pyright exact-file, focused
+  fixture, registered eval và working manifest; timeout `120s`, heartbeat `5s`,
+  process-tree kill, zero retry.
+- **Baseline remediation:** fixture Capacity Gate hiện còn assertion lịch sử “mỗi
+  sub-plan tối đa ba executable node” từ trước khi normative contract đổi sang parent
+  index tối đa `8` node và per-task ceiling. BR1a phải thay assertion này bằng semantic
+  hiện hành (`12` path, `500` dòng, `20` case) rồi chứng minh aggregate trở lại xanh;
+  không sửa W6 behavior để chiều theo fixture stale.
+
+#### BR1b — Capacity admission integration
+
+- **Dependency:** chỉ mở sau BR1a durable handoff.
+- **Outcome:** bind primitive đã verify vào preflight cùng planner/reviewer/maintenance
+  projections; không tạo threshold universal cạnh tranh với project authority.
+- **Non-generated writable path:** `_tools/preflight.py`,
+  `workflows/planner.md`, `workflows/reviewer.md`,
+  `skills/agent-os-maintenance/SKILL.md` và file plan hiện tại.
+- **Generated/release state:** working manifest và application-owned
+  task/context/projection/receipt được báo riêng.
+- **Budget:** tối đa `260` source/test line, `120` instruction/documentation churn,
+  tổng driver không quá `14` case; không sửa primitive behavior hoặc P2a2b.
+- **Acceptance:** preflight nhận explicit envelope, trả nguyên fail-closed reason/path;
+  workflow bắt buộc admission trước mutation và ratchet replay trong Final Review;
+  thiếu envelope không tự phát minh threshold. Verification và watchdog giống BR1a.
+
+Mỗi node có claim, Final Review, content commit, continuation, handoff và refresh độc
+lập. GitHub-hosted Actions vẫn không được gọi trước ngày reset `2026-08-01`.
 
 ### BR2 — Task Ledger v2
 
