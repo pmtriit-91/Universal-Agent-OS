@@ -257,13 +257,27 @@ hoặc integration assertion tối đa `20`, watchdog `120s`/heartbeat
 `5s`/kill-tree/zero-retry, Final Review và handoff độc lập. Unknown extension chỉ
 được giữ trong bounded non-authoritative envelope qua byte-budget và recursive
 secret/forbidden-payload guard; unsupported future generation giữ source bytes và
-fail closed. Task hiện tại `aos15-w6-p2a-capacity-split` chỉ sửa bốn durable
+fail closed. Planning task `aos15-w6-p2a-capacity-split` chỉ sửa bốn durable
 authority doc cùng working manifest/generated Context Memory, giữ
-`0` source/test/schema churn; P2a1 bị chặn đến planning
-content/continuation/handoff/refresh. Planning diff giữ đúng `8` path đã claim;
+`0` source/test/schema churn. Planning diff giữ đúng `8` path đã claim;
 diff/JSON PASS, working manifest/Core `272/272`, docs/phase `6/6`,
 lifecycle/Adapter `BOUND`, mọi gate một attempt, zero timeout/retry; Final Review
-**PASS**, đang chờ content/transition.
+**PASS**. Planning đã content/handoff/refresh tại
+`5eb6c46`/`7c46830`/`2ef68cc`, receipt
+`handoff-c9b9fd61c604d7c239b1b9bc`.
+
+Task hiện tại `aos15-w6-p2a1-migration-chain-primitive` trên base `2ef68cc` chỉ thêm
+pure migration-chain resolver và focused shard riêng; registry, schema, transaction,
+export, restore và deferred W6 shard giữ nguyên. Resolver trả unique stable path,
+fail closed registry cycle/non-monotonic và requested path missing/ambiguous, hard
+cap `8` hop; chưa có production binding hoặc generation-2 claim. Source/test churn
+`276/300`, focused PASS `10/10`, compile/Ruff check+format/Pyright exact-file PASS
+sau remediation executable bit + format cơ học. Final Review thay path enumeration
+có nguy cơ tổ hợp bằng bounded dynamic counting; clean rerun vẫn PASS. Whole diff
+đúng `10` claimed path/`6` non-generated path; working manifest/Core `274/274`,
+docs/phase `6/6`, lifecycle/Adapter `BOUND`, ba deferred shard giữ nguyên hash. Final
+Review **PASS_AFTER_REMEDIATION**; P2a1 chờ content/continuation/handoff, mọi
+invocation dùng watchdog và zero retry.
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)

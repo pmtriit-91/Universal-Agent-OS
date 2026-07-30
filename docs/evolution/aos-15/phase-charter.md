@@ -8,8 +8,8 @@ P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a inventory trả `STOP_AND_SPLIT`, capacity
-planning Final Review PASS, awaiting content/transition**
+planning/P1c1–P1c4 đã handoff; P2a capacity split đã handoff; P2a1 Final Review
+PASS_AFTER_REMEDIATION, awaiting content/handoff**
 
 ## Mục đích
 
@@ -76,7 +76,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4 handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a capacity planning Final Review PASS, pending transition; three W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4/P2a capacity split handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a1 Final Review PASS_AFTER_REMEDIATION, pending content/handoff; three W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -548,7 +548,21 @@ fail closed. Planning checkpoint hiện có `0` source/test/schema churn; P2a1 b
 đến planning content/continuation/handoff/refresh. Planning diff giữ đúng `8` path đã
 claim; diff/JSON PASS, working manifest/Core `272/272`, docs/phase `6/6`,
 lifecycle/Adapter `BOUND`, mọi gate một attempt, zero timeout/retry; Final Review
-**PASS**.
+**PASS**. Planning đã content/handoff/refresh tại
+`5eb6c46`/`7c46830`/`2ef68cc`, receipt
+`handoff-c9b9fd61c604d7c239b1b9bc`.
+
+P2a1 trên base `2ef68cc` chỉ thêm pure migration-chain resolver và focused shard
+riêng; registry/schema/transaction/export/restore/deferred shard không đổi. Resolver
+khóa unique stable path, registry-wide cycle/non-monotonic validation, missing và
+ambiguous fail-closed cùng hard cap `8` hop; chưa claim generation-2 support hoặc
+production binding. Source/test churn `276/300`, focused PASS `10/10`, compile/Ruff
+check+format/Pyright exact-file PASS sau remediation executable bit + format cơ học.
+Final Review thay path enumeration có nguy cơ tổ hợp bằng bounded dynamic counting;
+clean rerun vẫn PASS. Whole diff đúng `10` claimed path/`6` non-generated path;
+working manifest/Core `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, ba
+deferred shard giữ nguyên hash. Final Review **PASS_AFTER_REMEDIATION**; P2a1 chờ
+content/continuation/handoff, mọi command dùng watchdog và zero retry.
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

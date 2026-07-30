@@ -2455,6 +2455,40 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ]
+    },
+    {
+      "id": "aos15-w6-p2a1-migration-chain-primitive",
+      "title": "Implement the bounded pure continuity migration-chain primitive and focused fixture",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_migration_chain.py",
+        ".agents/_tools/test-continuity-portability-w6-migration-chain.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "2ef68cc4d992a59047df0b1f2b154b53a809dfa6",
+      "status": "active",
+      "claimed_at": "2026-07-30T03:16:05Z",
+      "updated_at": "2026-07-30T03:16:05Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-c9b9fd61c604d7c239b1b9bc.json",
+        ".agents/memory/continuity-migrations.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/agent_os_continuity_dependency_order.py",
+        ".agents/_tools/test-continuity-portability-w6-dependency-order-primitive.py"
+      ]
     }
   ]
 }

@@ -361,8 +361,8 @@ P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b arc
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a inventory trả `STOP_AND_SPLIT`, capacity planning
-Final Review PASS, awaiting content/transition.**
+planning/P1c1–P1c4 đã handoff; P2a capacity split đã handoff; P2a1 Final Review
+PASS_AFTER_REMEDIATION, awaiting content/handoff.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -687,7 +687,21 @@ secret/payload/budget guard; future generation unsupported giữ source bytes v�
 closed. Planning checkpoint có `0` source/test/schema churn; P2a1 chỉ mở sau planning
 handoff/refresh. Planning diff giữ đúng `8` path đã claim; diff/JSON PASS, working
 manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, mọi gate một
-attempt, zero timeout/retry; Final Review **PASS**.
+attempt, zero timeout/retry; Final Review **PASS**. Planning đã
+content/handoff/refresh tại `5eb6c46`/`7c46830`/`2ef68cc`, receipt
+`handoff-c9b9fd61c604d7c239b1b9bc`.
+
+P2a1 trên base `2ef68cc` chỉ thêm pure migration-chain resolver và focused shard;
+không sửa registry/schema/transaction/export/restore hoặc deferred W6 shard. Contract
+khóa unique stable path, registry-wide cycle/non-monotonic validation, missing và
+ambiguous fail-closed cùng hard cap `8` hop; chưa claim generation-2 support hay
+production binding. Source/test churn `276/300`, focused PASS `10/10`, compile/Ruff
+check+format/Pyright exact-file PASS sau remediation executable bit + format cơ học.
+Final Review thay path enumeration có nguy cơ tổ hợp bằng bounded dynamic counting;
+clean rerun vẫn PASS. Whole diff đúng `10` claimed path/`6` non-generated path;
+working manifest/Core `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, ba
+deferred shard giữ nguyên hash. Final Review **PASS_AFTER_REMEDIATION**; P2a1 chờ
+content/continuation/handoff, mọi invocation dùng watchdog và zero retry.
 
 Công việc:
 

@@ -1,9 +1,9 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning/P1c1–P1c4 HANDED_OFF; P2a CAPACITY_SPLIT FINAL_REVIEW_PASS, awaiting content/transition**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning/P1c1–P1c4 HANDED_OFF; P2a CAPACITY_SPLIT HANDED_OFF; P2a1 FINAL_REVIEW_PASS_AFTER_REMEDIATION, awaiting content/handoff**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
-Task hiện tại: `aos15-w6-p2a-capacity-split`
+Task hiện tại: `aos15-w6-p2a1-migration-chain-primitive`
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
 ## Outcome và boundary
@@ -109,8 +109,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP1 Safety / P1c-L | P1c2b | Continuity transaction dùng primitive mới, giữ rollback boundary | Handed off at `44d1aea` |
 | SP1 Safety / P1c-P | P1c3 | Portability coordinator thu hồi stale lock của ba domain bằng kernel evidence | Handed off at `8293ed6` |
 | SP1 Safety / P1c-P | P1c4 | Activate đúng `stale-lock`, giữ ba recovery shard còn lại deferred | Handed off at `9f562ee` |
-| SP2 Recovery | P2a | Parent index cho multi-generation portability; không claim nguyên khối | Final Review PASS; pending content/transition |
-| SP2 Recovery / P2a-G | P2a1 | Pure bounded migration-chain primitive và focused test | Blocked by P2a planning handoff |
+| SP2 Recovery | P2a | Parent index cho multi-generation portability; không claim nguyên khối | Handed off at `7c46830` |
+| SP2 Recovery / P2a-G | P2a1 | Pure bounded migration-chain primitive và focused test | Final Review PASS_AFTER_REMEDIATION; pending content/handoff |
 | SP2 Recovery / P2a-G | P2a2 | Explicit generation-2 catalog contract và doctor compatibility | Blocked by P2a1 |
 | SP2 Recovery / P2a-T | P2a3a | Bind registered chain vào transaction planning, chưa apply | Blocked by P2a2 |
 | SP2 Recovery / P2a-T | P2a3b | Atomic multi-hop apply/rollback và ordered receipt evidence | Blocked by P2a3a |
@@ -1385,8 +1385,37 @@ manifest và ba generated Context Memory projection; không có source/test/sche
 path. `git diff --check` và JSON parse PASS; working manifest/Core `272/272`,
 documentation-governance `6/6`, phase-review `6/6`, lifecycle/Adapter `BOUND`.
 Mọi gate một attempt, watchdog không timeout và không retry. Final Review toàn
-planning diff **PASS**; đang chờ content commit, continuation và durable handoff
-trước khi inventory/claim P2a1.
+planning diff **PASS**. Planning đã content/handoff/refresh tại
+`5eb6c46`/`7c46830`/`2ef68cc`, receipt
+`handoff-c9b9fd61c604d7c239b1b9bc`.
+
+## P2a1 implementation checkpoint
+
+P2a1 được claim trên clean base `2ef68cc` với đúng hai code/test owner mới và bốn
+durable authority doc; migration registry, current schema, transaction service,
+export, restore và W6 deferred shard đều read-only. Pure resolver nhận registry
+fixture, trả unique source-to-target path theo stable hop order và giữ nguyên field
+của entry. Toàn registry fail closed khi input/entry/ID invalid, cycle hoặc
+non-monotonic; requested path fail closed khi missing, ambiguous hoặc dài hơn hard
+cap `8` hop. Node này chưa bind resolver vào production consumer và không claim
+generation-2 support.
+
+Conservative source/test churn hiện `276/300`; focused shard PASS `10/10`.
+`py_compile`, Ruff check/format và Pyright exact-file đều PASS sau remediation cơ
+học executable bit + một format line. Final Review sau đó thay path enumeration có
+nguy cơ tổ hợp bằng bounded dynamic path counting tuyến tính theo graph; clean
+focused/static rerun tiếp tục PASS. Mọi invocation có watchdog `120s`, heartbeat
+`5s`, process-tree kill và zero retry.
+
+Whole diff giữ đúng `10` path đã claim, tương ứng `6` non-generated path; không có
+unexpected path và registry/schema/consumer/deferred shard đều giữ nguyên. Ba shard
+deferred còn lại giữ byte hash
+`fc31207bd2d1ffff9b5bda7f98b1f0e0cb90907f`,
+`627c3e939cc0345f60dc6edcd3e3d00d993ae90b` và
+`be6c60431f2ebf6d635a872c92b9fcca0a392ba5`. Working manifest/Core PASS `274/274`,
+documentation/phase-review PASS `6/6`, lifecycle/Adapter `BOUND`, diff/JSON check
+sạch; Final Review toàn diff **PASS_AFTER_REMEDIATION**. P2a1 chờ content commit,
+continuation và durable handoff; không hosted Actions nào được chạy hoặc claim.
 
 ## Stop conditions
 
