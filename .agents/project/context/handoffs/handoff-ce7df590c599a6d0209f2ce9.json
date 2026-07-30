@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ce7df590c599a6d0209f2ce9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a1-migration-chain-primitive",
+  "from_owner": "codex-maintainer",
+  "to_owner": "",
+  "base_commit": "bae458dd912715ecde62be7738b82c35b02508b0",
+  "created_at": "2026-07-30T03:31:50Z",
+  "verified_outcomes": [
+    "Pure migration-chain resolver trả unique source-to-target path theo stable hop order và không bind vào production consumer trong P2a1.",
+    "Registry fixture fail closed cho invalid input/entry/duplicate ID/cycle/non-monotonic; requested path fail closed cho missing/ambiguous và hard cap 8 hop.",
+    "Path enumeration có nguy cơ tổ hợp đã được thay bằng bounded dynamic path counting tuyến tính; source/test churn 276/300 và focused shard PASS 10/10.",
+    "Compile, Ruff check/format và Pyright exact-file PASS; working manifest/Core 274/274, documentation/phase-review 6/6, lifecycle/Adapter BOUND; Final Review PASS_AFTER_REMEDIATION."
+  ],
+  "unresolved_risks": [
+    "Resolver chưa được bind vào migration registry hoặc transaction planning; generation-2 support chưa tồn tại và không được claim.",
+    "P2a2 phải inventory exact catalog schema/doctor/template/test scope và STOP_AND_SPLIT tiếp nếu vượt 8 non-generated path, 380 source/test line hoặc 10 focused case.",
+    "GitHub-hosted Actions chưa được chạy hoặc claim vì monthly minutes chỉ reset ngày 2026-08-01."
+  ],
+  "next_action": "Trên clean P2a1 handoff base, inventory-only P2a2 explicit generation-2 catalog contract và doctor compatibility; không sửa transaction planning/apply, export, restore hoặc deferred W6 shard.",
+  "evidence": [
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ba6b06024c4b1f0384459c922fdac167c4ca11b2220d8a805f8ed3fd2e486e97",
+      "git_commit": "bae458dd912715ecde62be7738b82c35b02508b0"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_migration_chain.py",
+      "sha256": "f9d795333e844a99bb2ce9242fcb6badfc2e1a89202c7c8821f163ee347e25d6",
+      "git_commit": "bae458dd912715ecde62be7738b82c35b02508b0"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-migration-chain.py",
+      "sha256": "192b80f38639374c5bcb76ba20b833558899310ea677fd23bb689b99291f4654",
+      "git_commit": "bae458dd912715ecde62be7738b82c35b02508b0"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "b4aca5ffec34ff247710a3ce17df43af3840f65733ed329ba12ecd5fbf3244f9",
+      "git_commit": "bae458dd912715ecde62be7738b82c35b02508b0"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "568fd8e836e3430790ffbc0da4a8f50709314cd4845f5229f2de126ccd02ed33",
+      "git_commit": "bae458dd912715ecde62be7738b82c35b02508b0"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "aa768627a4a9a36dcc424d169bb6726bd83e61dcecc7e42cbd22c70fd0147e84",
+      "git_commit": "bae458dd912715ecde62be7738b82c35b02508b0"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "cb74e9e943038ee4ebb2f161d7d31258cef7b5529b05e393ec7191bf1169150f",
+      "git_commit": "bae458dd912715ecde62be7738b82c35b02508b0"
+    }
+  ],
+  "content_sha256": "89812bb4474ca62c62a7945be52995837aaf47e18da7a767645cc21dcaa0b116"
+}
