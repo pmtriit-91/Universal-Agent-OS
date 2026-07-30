@@ -1,6 +1,6 @@
 # AOS-15 W6 — Opening và decomposition plan
 
-Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning/P1c1–P1c4 HANDED_OFF; P2a CAPACITY_SPLIT/P2a1/P2a2 planning HANDED_OFF; P2a2a FINAL_REVIEW_PASS_AFTER_REMEDIATION awaiting content/handoff**
+Trạng thái: **P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d HANDED_OFF; P1b CAPACITY_SPLIT/P1b1–P1b4 HANDED_OFF; P1c planning/P1c1–P1c4 HANDED_OFF; P2a CAPACITY_SPLIT/P2a1/P2a2 planning/P2a2a HANDED_OFF; P2a2b frozen bởi BR remediation lane**
 
 Base mở plan: `e9c386b96d63d7f2fd0edb87379d79d0fbc911de`  
 Task hiện tại: `aos15-w6-p2a2a-generation-contract`
@@ -112,8 +112,8 @@ thuộc P2a và P2b. SP3 chỉ mở khi cả SP1 và SP2 đã handoff.
 | SP2 Recovery | P2a | Parent index cho multi-generation portability; không claim nguyên khối | Handed off at `7c46830` |
 | SP2 Recovery / P2a-G | P2a1 | Pure bounded migration-chain primitive và focused test | Handed off at `2c388a0` |
 | SP2 Recovery / P2a-G | P2a2 | Parent index cho generation-2 contract và doctor admission; không claim nguyên khối | Planning handed off at `c899bef` |
-| SP2 Recovery / P2a-G | P2a2a | Generation-2 schema, bounded extension envelope và project template | Final Review PASS_AFTER_REMEDIATION; pending content/handoff |
-| SP2 Recovery / P2a-G | P2a2b | Doctor admission/migration-required semantics và focused regression | Blocked by P2a2a |
+| SP2 Recovery / P2a-G | P2a2a | Generation-2 schema, bounded extension envelope và project template | Handed off at `6bff064`; refreshed at `b6473c9` |
+| SP2 Recovery / P2a-G | P2a2b | Doctor admission/migration-required semantics và focused regression | Frozen by BR0–BR5 after P2a2a |
 | SP2 Recovery / P2a-T | P2a3a | Bind registered chain vào transaction planning, chưa apply | Blocked by P2a2b |
 | SP2 Recovery / P2a-T | P2a3b | Atomic multi-hop apply/rollback và ordered receipt evidence | Blocked by P2a3a |
 | SP2 Recovery / P2a-T | P2a3c | Migrate canonical application-owned catalog bằng reviewed plan/apply | Blocked by P2a3b |
@@ -1506,7 +1506,21 @@ nguyên; ba deferred blob hash vẫn
 `8/8`, schema/instance gate PASS, legacy `36/36`, static exact-file PASS,
 documentation/phase `6/6`, working manifest/Core `275/275`, lifecycle/Adapter
 `BOUND`, diff/JSON/scope gate sạch. Final Review toàn diff
-**PASS_AFTER_REMEDIATION**; P2a2a chờ content/continuation/handoff.
+**PASS_AFTER_REMEDIATION**. P2a2a đã content/handoff/refresh tại
+`da3349a`/`6bff064`/`b6473c9`, receipt
+`handoff-33089512f004989c8ba8ef41`.
+
+## BR bloat-containment interruption
+
+Owner đã ngắt W6 có chủ đích tại exact refresh `b6473c9` vì task ledger, W6 plan,
+roadmap, current status và phase charter đang tăng append-only; `load hot` còn trả
+toàn bộ terminal task và full doctor lặp Git validation theo evidence reference.
+P2a2b chưa được claim và bị freeze đến khi BR0–BR5 handoff.
+
+Audit, challenge, sub-plan registry và exact resume contract thuộc
+[`w6-bloat-containment-plan.md`](w6-bloat-containment-plan.md). Lane này không đổi
+semantic hoặc writable scope P2a2b; mỗi node có claim, capacity envelope, Final
+Review, content commit và handoff riêng.
 
 ## Stop conditions
 

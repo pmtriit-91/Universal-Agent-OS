@@ -361,8 +361,8 @@ P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b arc
 admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1/P2a2 planning đã handoff;
-P2a2a Final Review PASS_AFTER_REMEDIATION, awaiting content/handoff.**
+planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1/P2a2 planning/P2a2a đã
+handoff; P2a2b frozen bởi BR bloat-containment lane tại `b6473c9`.**
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động.
@@ -736,8 +736,15 @@ PASS `8/8`, official Draft 2020-12 schema/instance gate PASS, legacy Continuity
 clean check/format PASS. Final Review sửa overclaim “self-hashed” thành SHA-256
 evidence field và nhãn planning task lịch sử. Whole diff đúng `11` claimed path/`7`
 non-generated path; focused/schema/legacy/static/docs/phase/Core/lifecycle đều clean,
-ba deferred hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**, đang chờ
-content/continuation/handoff; mọi command có watchdog và zero retry.
+ba deferred hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**. P2a2a đã
+content/handoff/refresh tại `da3349a`/`6bff064`/`b6473c9`, receipt
+`handoff-33089512f004989c8ba8ef41`; mọi command có watchdog và zero retry.
+
+W6 được ngắt có chủ đích tại exact refresh `b6473c9` trước khi claim P2a2b để
+contain task-ledger, governance-document và oversized-module growth. BR0–BR5 là lane
+độc lập; nó không thay P2a2b semantics hoặc mở transaction/portability sớm. Audit,
+sub-plan registry và resume contract nằm tại
+[`w6-bloat-containment-plan.md`](evolution/aos-15/analysis/w6-bloat-containment-plan.md).
 
 Công việc:
 

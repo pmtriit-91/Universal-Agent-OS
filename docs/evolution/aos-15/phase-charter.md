@@ -8,8 +8,8 @@ P1a2a/P1a2b/P1a2c/P1a2d; planning index và P1a2a export admission đã handoff;
 P1a2b/P1a2c admission đã handoff; P1a2d Windows-path activation đã handoff; P1b
 inventory trả `STOP_AND_SPLIT` thành P1b1/P1b2/P1b3/P1b4 trước code; capacity split
 và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1/P2a2 planning đã handoff;
-P2a2a Final Review PASS_AFTER_REMEDIATION, awaiting content/handoff**
+planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1/P2a2 planning/P2a2a đã
+handoff; P2a2b frozen bởi BR bloat-containment lane tại `b6473c9`**
 
 ## Mục đích
 
@@ -76,7 +76,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified, checkpoint/handoff và Continuity seal complete |
-| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4/P2a capacity split/P2a1/P2a2 planning handed off; Windows-path, dependency-order và stale-lock gate PASS; P2a2a Final Review PASS_AFTER_REMEDIATION, pending content/handoff; three W6 gates deferred |
+| AOS15-W6 | Windows path collision, dependency order, stale-lock recovery, multi-generation, partial-loss và clean-clone release proof | P0a–P0c2/P1a1r/P1a2 planning/P1a2a–P1a2d/P1b planning/P1b1–P1b4/P1c planning/P1c1–P1c4/P2a capacity split/P2a1/P2a2 planning/P2a2a handed off; Windows-path, dependency-order và stale-lock gate PASS; BR0–BR5 chặn P2a2b để contain bloat; three W6 gates deferred |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -600,8 +600,13 @@ legacy Continuity PASS `36/36`, compile/Pyright PASS. Ruff import-order lần đ
 SHA-256 evidence field và nhãn planning task lịch sử. Whole diff đúng `11` claimed
 path/`7` non-generated path; focused `8/8`, schema gate, legacy `36/36`, static,
 docs/phase `6/6`, Core `275/275`, lifecycle/Adapter `BOUND` đều clean; ba deferred
-hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**, đang chờ
-content/continuation/handoff. Mọi command có watchdog và zero retry.
+hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**. P2a2a đã
+content/handoff/refresh tại `da3349a`/`6bff064`/`b6473c9`, receipt
+`handoff-33089512f004989c8ba8ef41`; mọi command có watchdog và zero retry.
+
+W6 được ngắt có chủ đích tại refresh này; P2a2b chưa được claim. BR0–BR5
+containment/remediation authority và exact resume contract nằm tại
+[`analysis/w6-bloat-containment-plan.md`](analysis/w6-bloat-containment-plan.md).
 
 GitHub-hosted Actions tạm unavailable từ 2026-07-29 đến hết 2026-07-31 do tài khoản
 đã dùng hết monthly minutes và dự kiến reset ngày 2026-08-01. Không kích hoạt run

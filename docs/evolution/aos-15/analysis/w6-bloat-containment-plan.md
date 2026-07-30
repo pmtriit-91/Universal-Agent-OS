@@ -1,0 +1,200 @@
+# AOS-15 W6 — Bloat containment audit và remediation lane
+
+Trạng thái: **BR0 active; owner đã chấp nhận containment trước P2a2b**
+
+Task authority: `aos15-w6-br0-bloat-containment-plan`
+
+## Mục đích và điểm đóng băng
+
+W6 bị ngắt có chủ đích sau khi P2a2a đóng bền vững để ngăn task ledger, tài liệu
+điều phối và owner module lớn tiếp tục tăng không kiểm soát. Baseline bất biến là
+`b6473c950f753fda56b7a9f66cf6b7d1081a4995`:
+
+- content P2a2a `da3349a`;
+- handoff `6bff064`;
+- refresh `b6473c9`;
+- receipt `handoff-33089512f004989c8ba8ef41`.
+
+P2a2b chưa được claim. `MIGRATION_REQUIRED`, content-hash matching, byte budget và
+transaction/portability boundary của P2a2b không bị thay đổi bởi remediation lane.
+
+## Capacity envelope BR0
+
+- **Outcome duy nhất:** lưu audit, challenge và parent remediation plan có thể phục
+  hồi mà không cần lịch sử chat.
+- **Năm non-generated writable path:** file hiện tại, W6 parent plan, phase charter,
+  roadmap và current status.
+- **Application-generated state:** task ledger, context manifest, hot/warm state,
+  Project Memory projection và handoff receipt được tính riêng.
+- **Budget:** tối đa `300` dòng tài liệu churn; `0` source/test/schema line; `0`
+  executable case.
+- **Watchdog:** timeout `120s`, heartbeat `5s`, process-tree kill, zero retry.
+- **Boundary:** Final Review, content commit, continuation, handoff và refresh độc
+  lập trước BR1.
+- **Stop:** behavior mutation, path tài liệu thứ sáu hoặc vượt budget đều trả
+  `STOP_AND_SPLIT`.
+
+## Bằng chứng định lượng tại baseline
+
+| Artifact | AOS-14 | W5 seal `e9c386b` | Baseline `b6473c9` |
+| --- | ---: | ---: | ---: |
+| `project/context/active-tasks.json` | 494 dòng / 20.621 byte | 1.560 / 72.418 | 2.583 / 121.778 |
+| `_tools/agent_os_context_memory.py` | 1.094 / 57.797 | 2.477 / 114.290 | 2.511 / 115.751 |
+| `_tools/agent_os_lifecycle.py` | 1.581 / 65.859 | 1.790 / 74.294 | 1.790 / 74.294 |
+| `_tools/agent_os_continuity_portability_restore.py` | chưa có | 1.604 / 63.389 | 1.772 / 70.386 |
+| W6 decomposition plan | chưa có | chưa có | 1.516 / 93.037 |
+| Roadmap | 539 / 31.925 | 684 / 42.721 | 933 / 61.930 |
+| Current status | 283 / 19.417 | 554 / 39.744 | 824 / 59.859 |
+| AOS-15 phase charter | chưa có | 362 / 24.147 | 612 / 43.192 |
+
+Baseline ledger có `77` task: `65 handed-off`, `9 complete`, `3 cancelled`, `0`
+active. Từ W5 seal đến baseline, `27` terminal task làm ledger tăng `1.023` dòng.
+Ledger đã bị chạm bởi `110` commit; W6 plan `27`, roadmap `75`, current status `80`
+và phase charter `48` commit.
+
+## Runtime và đối chiếu nguồn tư vấn
+
+Owner-local `tpm_active_tasks_bloat_report.md` chỉ là advisory input. Source/Git bác
+bỏ hoặc giới hạn các claim:
+
+1. Claim `1 active task` đã stale; baseline có `0`.
+2. Parse JSON không phải bottleneck: `100` lượt `jq empty` mất khoảng `0,42s`.
+3. Project Memory projection chỉ render task `active/blocked`.
+4. `load --tier hot` gọi full doctor rồi trả toàn bộ `77` task, nên client dùng bề
+   mặt này có thể nhận payload tương đương toàn ledger.
+5. Full doctor kiểm `67` receipt, `523` evidence reference và mất khoảng `43s`. BR0
+   claim/apply có watchdog lần lượt mất `51,187s` và `49,199s`.
+6. Nút thắt là repeated Git subprocess cho evidence durability, không phải đọc JSON.
+7. Chuyển terminal task thủ công sang một `archived-tasks.json` thiếu schema, index,
+   dual-read, duplicate guard và rollback là không an toàn.
+
+## Root cause và quyết định
+
+Ba nguồn tăng nóng phải xử lý trước:
+
+1. `active-tasks.json` giữ cả terminal record vô thời hạn;
+2. `load hot` trả lịch sử đầy đủ và doctor revalidate từng Git reference;
+3. roadmap, current status, phase charter và W6 plan cùng lặp checkpoint detail.
+
+Các engine 1.000–2.500 dòng là material debt nhưng đa số không tăng nhanh trong W6.
+Mass refactor ngay bị bác bỏ vì trộn owner, tăng regression risk và có thể chỉ di
+chuyển complexity.
+
+Thứ tự được chọn:
+
+```text
+contain growth
+  -> task ledger v2
+  -> bounded load + quick/deep doctor
+  -> compact governance authorities
+  -> extract oversized owners theo dependency
+  -> resume inventory-only P2a2b
+```
+
+Không chọn mega-refactor, một archive JSON vô hạn, một file cho mỗi terminal task,
+move thẳng 90 flat tool file hoặc dùng Git history làm archive duy nhất.
+
+## Folder và discoverability contract
+
+Public path giữ ổn định như facade/CLI. Implementation được gom theo domain ở độ sâu
+tối đa hai tầng:
+
+```text
+.agents/_tools/
+├── agent_os_context_memory.py
+├── context_memory/
+│   ├── task_ledger.py
+│   ├── handoff_validation.py
+│   ├── evidence.py
+│   ├── stores.py
+│   └── transactions.py
+└── module-topology.json
+```
+
+Facade re-export public API/CLI. Topology map phải ghi entrypoint, owner, dependency
+direction và focused shard. Không tạo file vụn thiếu owner. Historical receipt vẫn
+trỏ Git commit/path cũ; move hiện tại cần migration map và compatibility proof.
+
+## Remediation parent registry
+
+| Node | Outcome | Trạng thái/Dependency |
+| --- | --- | --- |
+| BR0 | Audit, challenge, freeze/resume authority | Active tại `b6473c9` |
+| BR1 | File-growth ratchet và capacity admission | Blocked by BR0 handoff |
+| BR2 | Task Ledger v2 parent index | Blocked by BR1 |
+| BR3 | Bounded load và quick/deep doctor | Blocked by BR2 |
+| BR4 | Governance authority compaction | Blocked by BR3 |
+| BR5 | Oversized module decomposition + integration | Blocked by BR4 |
+| Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
+
+Parent registry chỉ là index. Mỗi node implementation phải có task claim, exact
+scope, Final Review, content commit và handoff riêng.
+
+### BR1 — Growth ratchet
+
+- Derive size ở task base/current tree; không tạo database kích thước cạnh tranh.
+- Source/test trên `1.000` dòng là oversized baseline: feature mới không được làm nó
+  tăng; phải extract-first hoặc chứng minh net non-growth.
+- Data/docs có budget theo artifact class; generated artifact được báo riêng.
+- Gate fail closed trước mutation và trả exact offending path.
+
+### BR2 — Task Ledger v2
+
+BR2 phải tách tiếp thành schema/index/segment contract, dual-reader cùng terminal
+transaction, canonical v1→v2 migration/rollback và clean-clone integrity proof.
+`active-tasks.json` chỉ giữ `active/blocked`. Terminal record đi vào immutable
+bounded segment trong folder cùng domain, có index/hash và rollover theo record/byte
+ceiling. History query phải filter/paginate; không load mặc định.
+
+### BR3 — Load và doctor
+
+- `load hot` mặc định chỉ trả active/blocked; history cần explicit filter/page.
+- Quick doctor phục vụ boot và vẫn fail closed current authority.
+- Deep doctor kiểm historical Git durability dưới watchdog.
+- Cache/deep receipt bind HEAD cùng handoff/archive tree digest.
+- Reuse/batch Git object access thay vì spawn theo từng evidence reference.
+
+### BR4 — Governance compaction
+
+- Roadmap chỉ giữ phase order/purpose/exit gate.
+- Current status chỉ giữ trạng thái đã verify hiện tại.
+- Phase charter chỉ giữ boundary/workstream/dependency/risk.
+- W6 plan trở lại parent registry/current boot card.
+- Completed detail link tới task/handoff/evidence; không sao chép bốn lần.
+- Compaction có supersession/link review và không xóa receipt/evidence.
+
+### BR5 — Oversized owner decomposition
+
+BR5 là parent index, không claim nguyên khối. Thứ tự: Context Memory; Continuity
+restore; Continuity transactions; lifecycle/capability lifecycle; test owner trên
+`1.000` dòng khi domain được chạm. Mỗi extraction giữ facade, one-way dependency,
+focused parity và topology entry. Một task không vừa refactor vừa thêm behavior.
+
+## Challenge findings
+
+| Vector | Finding | Class | Control |
+| --- | --- | --- | --- |
+| Product | Bloat làm tốn quota và khó continuation | Blocker | BR1–BR4 trước P2a2b |
+| UX | Nhiều file có thể mất discoverability | Material | Facade + topology index |
+| Architecture | Move flat imports phá API/manifest | Blocker | Compatibility-first |
+| Scale | Doctor tăng theo receipt × evidence × Git process | Blocker | BR3 |
+| Operations | Partial archive migration có thể mất task | Blocker | BR2 rollback |
+| Cost | Mass refactor tạo regression surface lớn | Material | Extract theo owner |
+| Privacy | Archive không được nhận transcript/reasoning | Blocker | Payload guard |
+| Black swan | Corrupt index, duplicate ID, stale cache | Material | Fail closed |
+
+Genesis canonical đang `missing`, nên không suy diễn product truth mới. Direction vẫn
+phù hợp Runtime Kernel: giảm orchestration overhead nhưng giữ evidence, human
+control, project isolation và safe transaction.
+
+## Resume contract
+
+P2a2b chỉ được inventory/claim lại sau BR5 handoff khi:
+
+- ledger/load/doctor không trả terminal history mặc định;
+- governance authority không append cùng checkpoint ở bốn nơi;
+- target oversized owner có ratchet hoặc extraction boundary;
+- lifecycle/Core/Adapter và Context Memory hợp lệ;
+- checkpoint cuối ghi exact resume base và giữ ba deferred W6 blob hash.
+
+Không remediation node nào được claim transaction/portability behavior của P2a2b.

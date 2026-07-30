@@ -2578,6 +2578,33 @@
         "docs/context/current-status.md",
         ".agents/_tools/test-continuity-portability-w6-generation-contract.py"
       ]
+    },
+    {
+      "id": "aos15-w6-br0-bloat-containment-plan",
+      "title": "Persist the bounded W6 bloat-containment audit and remediation lane",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "b6473c950f753fda56b7a9f66cf6b7d1081a4995",
+      "status": "active",
+      "claimed_at": "2026-07-30T08:01:03Z",
+      "updated_at": "2026-07-30T08:01:03Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md"
+      ]
     }
   ]
 }

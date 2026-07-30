@@ -303,7 +303,7 @@ zero timeout/retry; Final Review **PASS**. Planning đã content/handoff/refresh
 `d9526ce`/`c899bef`/`d3bfff0`, receipt
 `handoff-b4ebb42a5fd7d4de3a3fc032`.
 
-Task hiện tại `aos15-w6-p2a2a-generation-contract` trên base `d3bfff0` chỉ sở hữu
+Task `aos15-w6-p2a2a-generation-contract` trên base `d3bfff0` chỉ sở hữu
 catalog schema, project template, focused generation-contract shard và bốn authority
 doc. Schema explicit generation `2`; optional `migration_extensions` có tối đa `8`
 strict envelope mang SHA-256 evidence, mỗi envelope tối đa `32` field và chỉ nhận scalar hoặc
@@ -316,9 +316,16 @@ check/format PASS. Final Review sửa overclaim “self-hashed” thành SHA-256
 field và nhãn planning task lịch sử. Whole diff đúng `11` claimed path/`7`
 non-generated path; focused `8/8`, schema gate, legacy `36/36`, static exact-file,
 docs/phase `6/6`, Core `275/275`, lifecycle/Adapter `BOUND` đều clean; ba deferred
-hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**, đang chờ
-content/continuation/handoff. Mọi command có watchdog
+hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**; content/handoff/refresh đã
+đóng tại `da3349a`/`6bff064`/`b6473c9`, receipt
+`handoff-33089512f004989c8ba8ef41`. Mọi command có watchdog
 `120s`/heartbeat `5s`/kill-tree/zero-retry.
+
+Owner đã ngắt W6 có chủ đích tại `b6473c9` trước P2a2b để xử lý tăng trưởng
+append-only của task ledger và governance authority cùng chi phí full doctor/load.
+P2a2b chưa được claim; BR0–BR5 là remediation lane độc lập, giữ nguyên semantic và
+transaction/portability boundary của P2a2b. Audit, sub-plan và exact resume contract:
+[`w6-bloat-containment-plan.md`](../evolution/aos-15/analysis/w6-bloat-containment-plan.md).
 
 Decision
 [`AOS15-D-W6-BOUNDED-001`](../evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
