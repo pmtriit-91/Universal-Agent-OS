@@ -2636,6 +2636,37 @@
         ".agents/skills/agent-os-maintenance/SKILL.md",
         ".agents/_tools/test-task-capacity-contract.py"
       ]
+    },
+    {
+      "id": "aos15-w6-br1a-growth-ratchet-primitive",
+      "title": "Implement the bounded Git and worktree file-growth ratchet primitive",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/test-task-capacity-contract.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "1712c885aaaa58fd74aa78cfb3f1d17a1e427032",
+      "status": "active",
+      "claimed_at": "2026-07-30T09:53:14Z",
+      "updated_at": "2026-07-30T09:53:14Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-bb622200eae355654dc905ed.json",
+        ".agents/_tools/test-task-capacity-contract.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
     }
   ]
 }

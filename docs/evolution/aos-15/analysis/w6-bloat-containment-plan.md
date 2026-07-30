@@ -120,7 +120,7 @@ trỏ Git commit/path cũ; move hiện tại cần migration map và compatibili
 | Node | Outcome | Trạng thái/Dependency |
 | --- | --- | --- |
 | BR0 | Audit, challenge, freeze/resume authority | Handed off tại `7ca39a7`; refresh `d5d5b65` |
-| BR1 | File-growth ratchet và capacity admission | Capacity split active; chưa đổi behavior |
+| BR1 | File-growth ratchet và capacity admission | BR1a STOP_AND_SPLIT; chưa đổi behavior |
 | BR2 | Task Ledger v2 parent index | Blocked by BR1 |
 | BR3 | Bounded load và quick/deep doctor | Blocked by BR2 |
 | BR4 | Governance authority compaction | Blocked by BR3 |
@@ -143,34 +143,54 @@ primitive đo Git/worktree và admission projection vào workflow. Gộp chúng 
 task sẽ đặt source/test estimate sát hoặc vượt ceiling `500` dòng và khiến primitive
 không có checkpoint độc lập. BR1 vì vậy là parent index, thay bằng đúng hai node:
 
-#### BR1a — Growth-ratchet primitive
+#### BR1a — Growth-ratchet primitive parent
 
-- **Outcome:** một dependency-free command nhận explicit envelope rồi đo task
-  base/current tree, không lưu size snapshot cạnh tranh.
+Task `aos15-w6-br1a-growth-ratchet-primitive` đã dừng sau format, trước test và trước
+content commit: tool `326` dòng + focused fixture `206` + Capacity fixture churn
+`25/10` tạo conservative source/test churn `567`, vượt ceiling `480`. Bytes được giữ
+owner-local tại `/tmp/aos15-br1a-overrun.cBnecX`; SHA-256 lần lượt:
+
+- tool `959e610f910d25bc1ccb3c7b3ffddd3f8fd813039d0e68d6c3e7fb2c25f0c95d`;
+- focused fixture `9d11a108cd35e612b025597e90bc944672d85337337a265600c0de9d4e76f216`;
+- Capacity fixture `c77f10a8d6b75f3875a873f0ba1929b2e81d7038fb4ab3def478c6ea8a55f680`;
+- eval registry `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`.
+
+Repository source/eval bytes đã được trả về exact `1712c88`; không claim PASS từ
+snapshot. BR1a trở thành parent index của hai node:
+
+##### BR1a1 — Primitive và core fixture
+
+- **Outcome:** dependency-free command nhận explicit envelope rồi đo Git base/current
+  tree; không lưu size snapshot cạnh tranh.
 - **Non-generated writable path:** `_tools/agent_os_capacity.py`,
-  `_tools/test-task-growth-ratchet.py`, `_tools/test-task-capacity-contract.py`,
-  `evals/agent-os-evals.json` và file plan hiện tại.
+  `_tools/test-task-growth-ratchet.py` và file plan hiện tại.
 - **Generated/release state:** working manifest và application-owned
   task/context/projection/receipt được báo riêng.
-- **Budget:** tối đa `480` source/test line, `120` documentation churn, `10` focused
-  case; không sửa planner/reviewer/preflight hoặc module lớn hiện hữu.
-- **Acceptance:** envelope khai báo base, exact path, artifact class và class budget;
-  oversized source/test chỉ được net non-growth; docs/data dùng budget riêng;
-  generated chỉ report; invalid base, undeclared path, symlink/non-regular input,
-  byte bound hoặc budget overrun đều fail closed với exact offending path và
-  `STOP_AND_SPLIT`.
-- **Verification:** `py_compile`, Ruff check/format, Pyright exact-file, focused
-  fixture, registered eval và working manifest; timeout `120s`, heartbeat `5s`,
-  process-tree kill, zero retry.
-- **Baseline remediation:** fixture Capacity Gate hiện còn assertion lịch sử “mỗi
-  sub-plan tối đa ba executable node” từ trước khi normative contract đổi sang parent
-  index tối đa `8` node và per-task ceiling. BR1a phải thay assertion này bằng semantic
-  hiện hành (`12` path, `500` dòng, `20` case) rồi chứng minh aggregate trở lại xanh;
-  không sửa W6 behavior để chiều theo fixture stale.
+- **Budget:** tối đa `470` source/test line, `100` documentation churn, `6` focused
+  case. Tool formatted không quá `330` dòng; core fixture không quá `140`.
+- **Acceptance:** explicit base/path/class/budget; oversized source/test net
+  non-growth; docs/data class budget; generated report riêng; undeclared/non-regular
+  path và invalid envelope fail closed với exact path.
+- **Non-goal:** không sửa Capacity fixture, eval registry, preflight hoặc workflow.
+
+##### BR1a2 — Adversarial fixture và activation
+
+- **Dependency:** chỉ mở sau BR1a1 durable handoff; primitive source read-only.
+- **Non-generated writable path:** `_tools/test-task-growth-ratchet.py`,
+  `_tools/test-task-capacity-contract.py`, `evals/agent-os-evals.json` và file plan.
+- **Budget:** tối đa `180` test-source line churn, test driver tối đa `10` case,
+  documentation churn `100`.
+- **Acceptance:** bổ sung CLI/invalid-base/non-regular/byte-bound cases; sửa assertion
+  stale “ba executable node” thành current `12` path/`500` dòng/`20` case semantic;
+  đăng ký aggregate eval và chứng minh fixture/aggregate xanh.
+
+BR1a1/BR1a2 đều chạy `py_compile`, Ruff check/format, Pyright exact-file, focused
+fixture và working manifest với timeout `120s`, heartbeat `5s`, kill-tree, zero retry.
+Mỗi node có Final Review, content commit, continuation, handoff và refresh riêng.
 
 #### BR1b — Capacity admission integration
 
-- **Dependency:** chỉ mở sau BR1a durable handoff.
+- **Dependency:** chỉ mở sau BR1a2 durable handoff.
 - **Outcome:** bind primitive đã verify vào preflight cùng planner/reviewer/maintenance
   projections; không tạo threshold universal cạnh tranh với project authority.
 - **Non-generated writable path:** `_tools/preflight.py`,
