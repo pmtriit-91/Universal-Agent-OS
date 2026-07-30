@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "id": "handoff-352283139e2695d34888e9da",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p1c2b-continuity-lock-adoption",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692",
+  "created_at": "2026-07-30T02:19:04Z",
+  "verified_outcomes": [
+    "P1c2b changed only Continuity transaction lock adoption and one focused shard across the exact six non-generated paths; it did not modify the existing Continuity regression owner or portability coordination.",
+    "Continuity apply now retains a stable apply.lock and uses the shared kernel-backed primitive with owner continuity-apply; release drops kernel ownership without unlinking the file.",
+    "Live-owner exclusion preserves CONTINUITY_TRANSACTION_BUSY compatibility while returning TRANSACTION_LOCK_BUSY evidence, and legacy empty or corrupt metadata fails closed with TRANSACTION_LOCK_LEGACY_UNVERIFIED before target writes or receipts.",
+    "Rollback removes incomplete catalog, projection, and receipt state, retains verified backup evidence, and releases the kernel lock for the next acquire.",
+    "Conservative source and test churn is 204 of 260 lines; after correcting one test-only backup-retention assertion, the focused shard passed 6 of 6 and the Continuity regression passed 16 of 16 under a 120-second watchdog, five-second heartbeat, process-tree kill, and zero retry.",
+    "py_compile, Ruff import lint, exact-file Pyright, new-shard Ruff check and format check passed; the existing production F401 and BLE001 debt was not absorbed.",
+    "W6 remains six registered, two executable, and four deferred; stale-lock selector returned expected exit 2 with W6_CASE_DEFERRED, one attempt, closed streams, and no timeout or protocol error.",
+    "Working manifest and Core match 271 of 271 entries, documentation governance and phase review each pass 6 of 6, Adapter is BOUND, diff check is clean, Final Review is PASS_AFTER_REMEDIATION, and no hosted Actions run was triggered or claimed."
+  ],
+  "unresolved_risks": [
+    "P1c2b adopts the primitive only in Continuity and intentionally leaves the W6 stale-lock integration gate deferred.",
+    "P1c3 must coordinate only the three declared portability lock domains in fixed acquire and reverse release order within seven non-generated paths, 340 source/test lines, and ten focused cases; it must not absorb P1c4 shard activation.",
+    "Windows msvcrt behavior remains locally static through the shared primitive until authorized cross-platform evidence is available after hosted minutes reset.",
+    "The existing production Continuity file still has pre-existing F401 and BLE001 lint debt; future cleanup requires a separate bounded maintenance task."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then perform read-only exact-scope inventory for P1c3 portability three-domain coordination; return STOP_AND_SPLIT before mutation if the seven-path, 340-line, or ten-case envelope cannot hold.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "cff76b64f9560a95dc053ab9d3581d6535f262e86ba8a06749bcb05d85cf0131",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "e0b950523b98362f51c796a585bd96958dff30867480cf89d43348aad56cd380",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "55af27bde7b08eb2bccde4d8642e0d87d44d41d965eaec54e5c340d84818324e",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "b0e14997f49a7c25c99c712cf4a66842a4ac815663bc18161580ff0a2d5d8da2",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "549eed57cf6d43c69120d01290cbe02d15e7eea97639099b5889f30bc26cad4a",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_transactions.py",
+      "sha256": "7756fb15f9ae127165f72e4afda5c7036896ad567e1b143b2c64e5406e90c056",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-transaction-lock.py",
+      "sha256": "e5154d8068abb3dcd8238e445bdcc00ec2bdc20ade1e678361d3c214e0c194ec",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-transactions.py",
+      "sha256": "d15c9adc631a17d8f330732af0a280a497a6a3252b91a051e4541701b581dc81",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "4f98eb4634f0fb71334a8289143623f957967a1b58d35077c5e1d60452ecd860",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+      "sha256": "31f97de838ce21e9863fd19a8b59bcb596aeb451e9775b2e0ebbbc0b20991142",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "64ff5aff1b94f9848e028c44e7d728ad2c2786b4a27a0017942cee720b35c8e4",
+      "git_commit": "a9ab6388b1597069b1cd48ae1b75f61420ec9692"
+    }
+  ],
+  "content_sha256": "62234861f17e855380cedfb565c254917ad5f41f2709ae5d34193334957c8a49"
+}
