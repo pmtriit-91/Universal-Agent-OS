@@ -2684,15 +2684,17 @@
         ".agents/project/context/warm.json",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "32239199561f8f72514a44812fb0f53e8d04d5bf",
-      "status": "active",
+      "base_commit": "24ec0b8ac5c9eaa04028740218995021477dddd3",
+      "status": "handed-off",
       "claimed_at": "2026-07-30T10:02:29Z",
-      "updated_at": "2026-07-30T10:02:29Z",
+      "updated_at": "2026-07-30T10:10:31Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
         ".agents/project/context/handoffs/handoff-7c7e3a865843d1b69abc446e.json",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/test-task-growth-ratchet.py"
       ]
     }
   ]

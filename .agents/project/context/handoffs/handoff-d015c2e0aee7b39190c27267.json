@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d015c2e0aee7b39190c27267",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a1-growth-ratchet-core",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "24ec0b8ac5c9eaa04028740218995021477dddd3",
+  "created_at": "2026-07-30T10:10:31Z",
+  "verified_outcomes": [
+    "BR1a1 added a dependency-free Git/worktree growth-ratchet primitive and only its six-case core fixture; preflight, workflows, eval registry and the existing Capacity fixture remain unchanged.",
+    "The primitive enforces an explicit base/path/class/budget envelope, fail-closes undeclared and non-regular paths, forbids growth in oversized source/test files, budgets source/test, documentation and data separately, and reports generated artifacts without charging their growth.",
+    "The formatted primitive is 327 lines and the focused fixture is 137 lines, for 464 of the 470-line source/test ceiling; all six core cases passed.",
+    "py_compile, Ruff check and format, exact-file Pyright, documentation governance and phase review passed locally under a 120-second watchdog with five-second heartbeat, process-tree kill and zero retry.",
+    "The self-ratchet admitted exactly seven changed paths with 464 source/test lines and six documentation lines; working manifest and Core matched 277 of 277 entries and lifecycle plus Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "BR1a1 is a primitive checkpoint only; CLI, invalid-base, byte-bound and additional adversarial proofs remain owned by BR1a2.",
+    "The existing task-capacity fixture still carries its known stale three-node assertion; BR1a2 owns that repair and eval registration.",
+    "Preflight and workflow admission are not wired until BR1b after the BR1a2 durable handoff.",
+    "GitHub-hosted Actions minutes remain exhausted until 2026-08-01; no hosted CI evidence is claimed."
+  ],
+  "next_action": "Commit this handoff and refresh Context Memory to FRESH, then inventory and claim only aos15-w6-br1a2-growth-ratchet-activation. Keep agent_os_capacity.py read-only, limit test-source churn to 180 lines and the driver to at most ten cases, repair only the stale Capacity assertion, register the aggregate eval, and leave preflight, workflows, BR2 and P2a2b untouched.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_capacity.py",
+      "sha256": "73ee8783bab4608478f22d4326a032aac1ecf00fc8cc5d9473676d9338803878",
+      "git_commit": "24ec0b8ac5c9eaa04028740218995021477dddd3"
+    },
+    {
+      "path": ".agents/_tools/test-task-growth-ratchet.py",
+      "sha256": "dabdc2d2bb6386c4db039e7d899f1f7fa4b828ce622cddea47790f537a7f7a11",
+      "git_commit": "24ec0b8ac5c9eaa04028740218995021477dddd3"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "e0dbbc9a4818c6a2e5929f4f04f17b76781094e5955eefd804145ff5c2b98fd9",
+      "git_commit": "24ec0b8ac5c9eaa04028740218995021477dddd3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d852c4672b20fda5a0cf23dab4bc8bcb5a373b6262977bb26d5471e59d2c006f",
+      "git_commit": "24ec0b8ac5c9eaa04028740218995021477dddd3"
+    }
+  ],
+  "content_sha256": "4ab6bf9ca0d8af0e9cea47a23328294fed970290e3bd18d46f24b784f135542d"
+}
