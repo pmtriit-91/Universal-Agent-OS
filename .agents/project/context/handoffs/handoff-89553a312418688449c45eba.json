@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-89553a312418688449c45eba",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a2b2b-continuity-core-proof",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "9438ead2b3e110d268394e68d0d161ebc499e89b",
+  "created_at": "2026-07-31T02:07:21Z",
+  "verified_outcomes": [
+    "Canonical eval registry remained byte-identical at SHA-256 00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d.",
+    "The runtime projection contained exactly canonical cases 44 through 45, from continuity-catalog-lifecycle through continuity-transaction-recovery, with SHA-256 7ad25adb5bbbaa88617fa1b42ee6f528d04743624ddaa74e09dd2dbcae983dd5.",
+    "The bounded aggregate shard passed 2 of 2 in about 30.12 seconds on one attempt under the 120-second watchdog, with no timeout or retry.",
+    "Cumulative bounded aggregate coverage is now 45 of 47; source, fixtures, registry and release state were not changed.",
+    "Final Review passed: growth ratchet ADMITTED with zero source or test growth, documentation and phase-review each passed 6 of 6, working manifest and Core matched 277 of 277, and lifecycle plus Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "BR1a2b2c cases 46 through 47 remain unexecuted and retain an independent claim and handoff boundary.",
+    "Any child shard overrun must split into single-case proof without retry or timeout increase.",
+    "BR1b remains blocked until BR1a2b2c is durably handed off.",
+    "No GitHub-hosted Actions evidence is claimed because the account minutes remain exhausted through 2026-07-31."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then claim only BR1a2b2c and execute canonical portability and MCP cases 46 through 47 exactly once under the standard watchdog; STOP_AND_SPLIT to single-case proofs without retry if it overruns.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "0b9ae61d46975a6183b7acafb3117daed81b16deef3f382a2ac33e9a4c6ca15b",
+      "git_commit": "9438ead2b3e110d268394e68d0d161ebc499e89b"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "9438ead2b3e110d268394e68d0d161ebc499e89b"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-8be634373df69062d9499876.json",
+      "sha256": "2f5a9b78f10a09901c06913bc7737e16706383988aa1babea481379b605e2aa8",
+      "git_commit": "9438ead2b3e110d268394e68d0d161ebc499e89b"
+    }
+  ],
+  "content_sha256": "43b68ff0c9a7d01226c4e93207ca210fb260d7e4356b60b02fc74ea8f04edf31"
+}
