@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b35a9640ea8d60d5e423d3c7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a2b1-release-migration-proof",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "ffb54768912d303bdcf15c9f7bb4a637d4237332",
+  "created_at": "2026-07-31T01:43:37Z",
+  "verified_outcomes": [
+    "Canonical eval registry remained byte-identical at SHA-256 00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d.",
+    "The runtime projection contained exactly canonical cases 33 through 40, from client-bridge-registry through release-manifest-provenance, with SHA-256 fdadcddc2983aeec7773edacc76e4fae7665e252baa08a6f619989fce7e1ac27.",
+    "The bounded aggregate shard passed 8 of 8 in about 14.06 seconds on one attempt under the 120-second watchdog, with no timeout or retry.",
+    "The cumulative bounded aggregate proof is now 40 of 47; source, fixtures, registry and release state were not changed.",
+    "Final Review passed: growth ratchet ADMITTED with zero source or test growth, documentation and phase-review each passed 6 of 6, working manifest and Core matched 277 of 277, and lifecycle plus Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "BR1a2b2 canonical cases 41 through 47 remain unexecuted and require their own claim, watchdog-protected run, Final Review and handoff.",
+    "BR1b capacity admission integration remains blocked until the BR1a2b2 durable handoff.",
+    "No GitHub-hosted Actions evidence is claimed because the account minutes remain exhausted through 2026-07-31."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then claim only BR1a2b2 and execute canonical cases 41 through 47 exactly once under the standard watchdog; STOP_AND_SPLIT without retry if that bounded shard overruns.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "396d6a02d3423a5d98139c0fc5f954b16d9a5b808678dc9cade053ce698693f8",
+      "git_commit": "ffb54768912d303bdcf15c9f7bb4a637d4237332"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "ffb54768912d303bdcf15c9f7bb4a637d4237332"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-298878de5443e09862678aff.json",
+      "sha256": "458d971d0dcfc65aeac50babd5f46f1f40c8e57e181205637dbc7c0caab3442a",
+      "git_commit": "ffb54768912d303bdcf15c9f7bb4a637d4237332"
+    }
+  ],
+  "content_sha256": "ab0e44ce376ac2f179fedb76e468e2e5c6d6885a1d07353ac95a943fb611ba20"
+}
