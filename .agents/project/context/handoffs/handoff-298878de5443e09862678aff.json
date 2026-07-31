@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-298878de5443e09862678aff",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a2b-bounded-full-registry-proof",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "1cc7e4352b7f05981ba556b6a6a95b674a86a54c",
+  "created_at": "2026-07-31T01:36:34Z",
+  "verified_outcomes": [
+    "The canonical registry at SHA-256 00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d was projected in order into runtime shards of 16, 16 and 15 cases.",
+    "Pre-execution parity proved a 47-case canonical set, a 47-case projected set, 47 unique IDs, exact ordered union and no shard above twenty cases.",
+    "Shard 1 passed 16 of 16 in about one second and shard 2 passed 16 of 16 in about fifty-five seconds, each on its only attempt under the bounded supervisor.",
+    "Shard 3 reached the 120-second watchdog and was process-tree terminated with zero retry; no shard-3 or full-registry PASS is claimed.",
+    "The verification-only diff changed no source, test, registry or release bytes; self-ratchet admitted one 29-line planning document plus generated Context Memory state, while docs, phase review, working manifest and lifecycle remained green."
+  ],
+  "unresolved_risks": [
+    "Canonical cases 33 through 47 remain unproved because the fifteen-case third shard exceeded the runtime envelope.",
+    "BR1a2b1 must run only cases 33 through 40 once; BR1a2b2 must then run only cases 41 through 47 once and prove the final 32 plus 8 plus 7 union.",
+    "BR1b remains blocked until BR1a2b2 has a durable handoff; source, fixtures, registry and primitive must stay read-only throughout both proof nodes.",
+    "GitHub-hosted Actions minutes remain exhausted until 2026-08-01; no hosted CI evidence is claimed."
+  ],
+  "next_action": "Commit this partial-proof handoff and refresh Context Memory to FRESH, then claim only aos15-w6-br1a2b1-release-migration-proof. Project exact canonical cases 33 through 40 from the unchanged registry, verify range and hash parity, run the eight-case shard once under the 120-second watchdog, and do not run cases 41 through 47 or reopen BR1b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "4a3f56cef95eaf70215cc026b8fe9c7f4113bccb99501c32c5c6d9e655f22fa9",
+      "git_commit": "1cc7e4352b7f05981ba556b6a6a95b674a86a54c"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "1cc7e4352b7f05981ba556b6a6a95b674a86a54c"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-4ba913390b07e5fb496d24ff.json",
+      "sha256": "b0efc51120abb5ede17f9fb3fa72170f6e67b946ce4d5a1e3ff9eafbd2850ccd",
+      "git_commit": "1cc7e4352b7f05981ba556b6a6a95b674a86a54c"
+    }
+  ],
+  "content_sha256": "4ac5d4c9118a9725d092eb04f1678f5f9d2dbc870690091dc8522679cdb13ce3"
+}
