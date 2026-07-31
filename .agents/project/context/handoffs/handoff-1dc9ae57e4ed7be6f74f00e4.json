@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1dc9ae57e4ed7be6f74f00e4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a2b2-publication-continuity-mcp-proof",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "af68c8509475d8636cc8487e670b13fd7ae21fc1",
+  "created_at": "2026-07-31T01:49:58Z",
+  "verified_outcomes": [
+    "Canonical eval registry remained byte-identical at SHA-256 00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d.",
+    "The runtime projection contained exactly canonical cases 41 through 47, from publication-readiness-gates through mcp-lifecycle-and-transaction-tools, with SHA-256 bcb8542a52ef31cf0af7e9247edf3579a0b043051218b122f5719c6fc91b72f8.",
+    "The only execution reached the 120-second watchdog; the supervisor terminated the full process group with zero retry, and no aggregate PASS is claimed.",
+    "STOP_AND_SPLIT preserved source, fixtures, registry and release state byte-for-byte and decomposed the remaining proof into BR1a2b2a cases 41 through 43, BR1a2b2b cases 44 through 45, and BR1a2b2c cases 46 through 47.",
+    "Final Review passed for the overrun checkpoint: growth ratchet ADMITTED with zero source or test growth, documentation and phase-review each passed 6 of 6, working manifest and Core matched 277 of 277, and lifecycle plus Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "No result exists yet for canonical cases 41 through 47; aggregate coverage remains 40 of 47.",
+    "Each child shard must split to single-case proof if it overruns; timeout must not be increased and the failed shard must not be retried.",
+    "BR1b capacity admission integration remains blocked until BR1a2b2c or its final single-case successor is durably handed off.",
+    "No GitHub-hosted Actions evidence is claimed because the account minutes remain exhausted through 2026-07-31."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then claim only BR1a2b2a and execute canonical cases 41 through 43 exactly once under the standard watchdog; STOP_AND_SPLIT to single-case proofs without retry if it overruns.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "bc9b3fa900322827df2ce920eedd9b3c612af2cffabe5735c8a7fd94586e70d5",
+      "git_commit": "af68c8509475d8636cc8487e670b13fd7ae21fc1"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "af68c8509475d8636cc8487e670b13fd7ae21fc1"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-b35a9640ea8d60d5e423d3c7.json",
+      "sha256": "e7f8bfe32172c383100663e0549fcfc1b865a2a29acb9b1a727ea44a624afa45",
+      "git_commit": "af68c8509475d8636cc8487e670b13fd7ae21fc1"
+    }
+  ],
+  "content_sha256": "b4de8589d000fe71c3ceb3fafaf113d744a5889c416fc089d0010ba80f41b90c"
+}
