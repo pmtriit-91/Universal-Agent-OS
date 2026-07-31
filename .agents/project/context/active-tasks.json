@@ -2895,6 +2895,30 @@
         ".agents/project/context/handoffs/handoff-5ca0e1adec6a7d66ecf5d55c.json",
         ".agents/evals/agent-os-evals.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br1a2b2c2-mcp-lifecycle-proof",
+      "title": "Prove canonical case 47 MCP lifecycle in one bounded shard",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "7261c15c4f74bc2493b35fe04c3cde64e0a78a3e",
+      "status": "active",
+      "claimed_at": "2026-07-31T02:21:55Z",
+      "updated_at": "2026-07-31T02:21:55Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-6b9baa0efe8898a08f927630.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
     }
   ]
 }

@@ -359,6 +359,18 @@ snapshot. BR1a trở thành parent index của hai node:
 - **Acceptance:** exact case/registry-hash parity, aggregate runner PASS `1/1`, và
   union của các bounded proof `32+8+3+2+1+1` bằng canonical `47/47`. Nếu single
   case overrun thì áp dụng cùng diagnostic-only split, không retry.
+- **Kết quả:** canonical registry giữ nguyên SHA-256
+  `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`;
+  projection runtime chỉ case `47` có SHA-256
+  `9d1edc1916c72ae9b4f6050091b9718bb41c41574c5a9061cba1c5feef3f04b9`.
+  Aggregate runner PASS `1/1` sau khoảng `1.007s` trong đúng một lần chạy, không
+  timeout/retry. Union chỉ của các shard đã PASS độc lập có SHA-256
+  `de32d90346eef61856f2c1c2cab904439d346c4224c62a1ecc0ce2c4a9c8813d`,
+  chứa đúng `47` ID duy nhất và đúng thứ tự canonical; bounded full-registry
+  evidence vì vậy đạt `47/47` mà không retry full command hoặc shard đã overrun.
+  Source, fixture, registry và release state không đổi. Final Review `PASS`: growth
+  ratchet `ADMITTED`, docs/phase `6/6`, working manifest/Core `277/277`,
+  lifecycle/Adapter `BOUND`; không có finding mở.
 
 BR1a1/BR1a2 đều chạy `py_compile`, Ruff check/format, Pyright exact-file, focused
 fixture và working manifest với timeout `120s`, heartbeat `5s`, kill-tree, zero retry.
