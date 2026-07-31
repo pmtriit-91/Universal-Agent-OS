@@ -340,6 +340,15 @@ snapshot. BR1a trở thành parent index của hai node:
 - **Acceptance:** exact case/registry-hash parity và aggregate runner PASS `1/1`
   dưới watchdog chuẩn. Nếu single case vẫn overrun thì không retry hoặc tăng timeout;
   phải mở diagnostic-only decomposition của case này.
+- **Kết quả:** canonical registry giữ nguyên SHA-256
+  `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`;
+  projection runtime chỉ case `46` có SHA-256
+  `d70d782a01f39e0368e5b60cba6f9638f69fb9f93247aeb2cc2d8267f50c8f15`.
+  Aggregate runner PASS `1/1` sau khoảng `107.43s` trong đúng một lần chạy dưới
+  watchdog `120s`; không timeout/retry. Source, fixture, registry và release state
+  không đổi; bounded aggregate hiện đạt `46/47`, case cuối chỉ thuộc BR1a2b2c2.
+  Final Review `PASS`: growth ratchet `ADMITTED`, docs/phase `6/6`, working
+  manifest/Core `277/277`, lifecycle/Adapter `BOUND`; không có finding mở.
 
 ##### BR1a2b2c2 — MCP lifecycle proof
 
