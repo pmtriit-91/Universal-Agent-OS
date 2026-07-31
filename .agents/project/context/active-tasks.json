@@ -2775,6 +2775,30 @@
         ".agents/project/context/handoffs/handoff-298878de5443e09862678aff.json",
         ".agents/evals/agent-os-evals.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br1a2b2-publication-continuity-mcp-proof",
+      "title": "Prove canonical aggregate cases 41 through 47 in one bounded shard",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "5cbab9f1d76238048acb09e771fc0c16d7988cdf",
+      "status": "active",
+      "claimed_at": "2026-07-31T01:45:23Z",
+      "updated_at": "2026-07-31T01:45:23Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-b35a9640ea8d60d5e423d3c7.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
     }
   ]
 }
