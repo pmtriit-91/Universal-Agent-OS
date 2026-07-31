@@ -317,6 +317,39 @@ snapshot. BR1a trở thành parent index của hai node:
 - **Acceptance:** exact range/registry-hash parity, aggregate runner PASS `2/2`, và
   union của BR1a2b `32` + BR1a2b1 `8` + ba child shard `3+2+2` bằng canonical
   `47/47`. Overrun phải tách thành single-case, không retry shard này.
+- **Verification overrun:** canonical registry vẫn giữ SHA-256
+  `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`.
+  Projection runtime chứa đúng case `46..47`, từ
+  `continuity-offline-portability` đến `mcp-lifecycle-and-transaction-tools`, có
+  SHA-256 `fa1146914c6b3c90753758487ce9fd32b4837c236c2b499b4cfacfa3f9114699`.
+  Lần chạy duy nhất chạm watchdog `120s`; supervisor kill toàn bộ process group và
+  zero retry. Không có aggregate result nên BR1a2b2c không claim PASS hoặc
+  canonical `47/47`, và dừng theo `STOP_AND_SPLIT`. Source, fixture, registry và
+  release state không đổi. Final Review của checkpoint `PASS`: growth ratchet
+  `ADMITTED`, docs/phase `6/6`, working manifest/Core `277/277`,
+  lifecycle/Adapter `BOUND`; overrun đã được phân rã thành hai owner boundary hữu
+  hạn bên dưới.
+
+##### BR1a2b2c1 — Offline portability proof
+
+- **Dependency:** chỉ mở sau BR1a2b2c overrun durable handoff.
+- **Read-only case range:** chỉ canonical case `46`,
+  `continuity-offline-portability`.
+- **Writable/budget:** chỉ file plan và generated Context Memory state; source/test
+  churn `0`, documentation churn tối đa `80`, một executable case.
+- **Acceptance:** exact case/registry-hash parity và aggregate runner PASS `1/1`
+  dưới watchdog chuẩn. Nếu single case vẫn overrun thì không retry hoặc tăng timeout;
+  phải mở diagnostic-only decomposition của case này.
+
+##### BR1a2b2c2 — MCP lifecycle proof
+
+- **Dependency:** chỉ mở sau BR1a2b2c1 durable handoff.
+- **Read-only case range:** chỉ canonical case `47`,
+  `mcp-lifecycle-and-transaction-tools`.
+- **Writable/budget:** giống BR1a2b2c1, một executable case.
+- **Acceptance:** exact case/registry-hash parity, aggregate runner PASS `1/1`, và
+  union của các bounded proof `32+8+3+2+1+1` bằng canonical `47/47`. Nếu single
+  case overrun thì áp dụng cùng diagnostic-only split, không retry.
 
 BR1a1/BR1a2 đều chạy `py_compile`, Ruff check/format, Pyright exact-file, focused
 fixture và working manifest với timeout `120s`, heartbeat `5s`, kill-tree, zero retry.
@@ -324,7 +357,7 @@ Mỗi node có Final Review, content commit, continuation, handoff và refresh r
 
 #### BR1b — Capacity admission integration
 
-- **Dependency:** chỉ mở sau BR1a2b2c durable handoff.
+- **Dependency:** chỉ mở sau BR1a2b2c2 durable handoff.
 - **Outcome:** bind primitive đã verify vào preflight cùng planner/reviewer/maintenance
   projections; không tạo threshold universal cạnh tranh với project authority.
 - **Non-generated writable path:** `_tools/preflight.py`,
