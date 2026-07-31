@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-cbd3d0abd334d67ef9d3504f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1a2b2c2-mcp-lifecycle-proof",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "1cfc4653f57b7ef302ba5ade8e45531807d0436d",
+  "created_at": "2026-07-31T02:24:25Z",
+  "verified_outcomes": [
+    "Canonical eval registry remained byte-identical at SHA-256 00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d.",
+    "The runtime projection contained exactly canonical case 47 mcp-lifecycle-and-transaction-tools, with SHA-256 9d1edc1916c72ae9b4f6050091b9718bb41c41574c5a9061cba1c5feef3f04b9.",
+    "The bounded single-case aggregate passed 1 of 1 in about 1.007 seconds on one attempt under the 120-second watchdog, with no timeout or retry.",
+    "The union of independently passed shards contained exactly 47 unique IDs in canonical order, with SHA-256 de32d90346eef61856f2c1c2cab904439d346c4224c62a1ecc0ce2c4a9c8813d, completing bounded full-registry evidence 47 of 47 without retrying an overrun command.",
+    "Source, fixtures, registry and release state were not changed; Final Review passed with growth ratchet ADMITTED, documentation and phase-review 6 of 6, working manifest and Core 277 of 277, and lifecycle plus Adapter BOUND."
+  ],
+  "unresolved_risks": [
+    "BR1b capacity admission integration remains unclaimed and must retain its independent implementation, Final Review and handoff boundary.",
+    "Bounded 47-of-47 evidence does not claim that the previously overrun monolithic full-registry command completed.",
+    "The current release manifest remains a working baseline rather than a verified release.",
+    "No GitHub-hosted Actions evidence is claimed because the account minutes remain exhausted through 2026-07-31."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then inventory and claim only BR1b capacity admission integration with its exact declared scope and budget; do not open P2a2b or merge BR1b into this proof checkpoint.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "7e0a2afe46b08891c84c8a10090d5667004a19b8a9b1e782bafc607145686a2e",
+      "git_commit": "1cfc4653f57b7ef302ba5ade8e45531807d0436d"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "1cfc4653f57b7ef302ba5ade8e45531807d0436d"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-6b9baa0efe8898a08f927630.json",
+      "sha256": "e4eb82d0630604a143fa725466b41319969089294224ebae7bd4e3793d7beb0e",
+      "git_commit": "1cfc4653f57b7ef302ba5ade8e45531807d0436d"
+    }
+  ],
+  "content_sha256": "4b5a3cfb92d42af6f767b720b09202084c6596015d7fe6ac5ed8666839c5be03"
+}
