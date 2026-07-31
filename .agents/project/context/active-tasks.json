@@ -2813,10 +2813,10 @@
         ".agents/project/context/warm.json",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "2c7388fbeb159ea4c1e2096e69cd76c984565812",
-      "status": "active",
+      "base_commit": "9e8fff89b1cfb7d64075f6d0e5538bbc533e723b",
+      "status": "handed-off",
       "claimed_at": "2026-07-31T01:53:14Z",
-      "updated_at": "2026-07-31T01:53:14Z",
+      "updated_at": "2026-07-31T01:55:57Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
