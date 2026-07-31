@@ -278,6 +278,15 @@ snapshot. BR1a trở thành parent index của hai node:
   churn `0`, documentation churn tối đa `80`, một executable shard.
 - **Acceptance:** exact range/registry-hash parity và aggregate runner PASS `3/3`
   dưới watchdog chuẩn. Overrun phải tách thành single-case, không retry shard này.
+- **Kết quả:** canonical registry giữ nguyên SHA-256
+  `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`;
+  projection runtime case `41..43` có SHA-256
+  `74eca7c03fbe04bf7aeaf15da238febcdf8c21d4e2bc919d3a7d13220f69c643`.
+  Aggregate runner PASS `3/3` sau khoảng `4.02s` trong đúng một lần chạy, không
+  timeout/retry. Source, fixture, registry và release state không đổi; bounded
+  aggregate hiện đạt `43/47`, bốn case còn lại thuộc BR1a2b2b/c.
+  Final Review `PASS`: growth ratchet `ADMITTED`, docs/phase `6/6`, working
+  manifest/Core `277/277`, lifecycle/Adapter `BOUND`; không có finding mở.
 
 ##### BR1a2b2b — Continuity core proof
 
