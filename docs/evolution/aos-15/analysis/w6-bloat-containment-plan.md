@@ -296,6 +296,16 @@ snapshot. BR1a trở thành parent index của hai node:
 - **Writable/budget:** giống BR1a2b2a, một executable shard.
 - **Acceptance:** exact range/registry-hash parity và aggregate runner PASS `2/2`.
   Overrun phải tách thành single-case, không retry shard này.
+- **Kết quả:** canonical registry giữ nguyên SHA-256
+  `00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d`;
+  projection runtime case `44..45` có SHA-256
+  `7ad25adb5bbbaa88617fa1b42ee6f528d04743624ddaa74e09dd2dbcae983dd5`.
+  Aggregate runner PASS `2/2` sau khoảng `30.12s` trong đúng một lần chạy dưới
+  watchdog `120s`; không timeout/retry. Source, fixture, registry và release state
+  không đổi; bounded aggregate hiện đạt `45/47`, hai case còn lại chỉ thuộc
+  BR1a2b2c.
+  Final Review `PASS`: growth ratchet `ADMITTED`, docs/phase `6/6`, working
+  manifest/Core `277/277`, lifecycle/Adapter `BOUND`; không có finding mở.
 
 ##### BR1a2b2c — Portability and MCP proof
 

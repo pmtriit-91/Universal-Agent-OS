@@ -2823,6 +2823,30 @@
         ".agents/project/context/handoffs/handoff-1dc9ae57e4ed7be6f74f00e4.json",
         ".agents/evals/agent-os-evals.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br1a2b2b-continuity-core-proof",
+      "title": "Prove canonical aggregate cases 44 through 45 in one bounded shard",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "50915daf249569f3993bc0394978ca1521b80913",
+      "status": "active",
+      "claimed_at": "2026-07-31T02:03:39Z",
+      "updated_at": "2026-07-31T02:03:39Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-8be634373df69062d9499876.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
     }
   ]
 }
