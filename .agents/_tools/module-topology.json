@@ -7,14 +7,16 @@
       "owner": "context-memory",
       "role": "public-facade-and-transaction-engine",
       "depends_on": ["_tools/context_memory/task_ledger.py"],
-      "focused_shard": "_tools/test-context-memory-task-ledger.py"
+      "focused_shard": "_tools/test-context-memory-task-ledger.py",
+      "transition_shard": "_tools/test-context-memory-task-ledger-v2-transition.py"
     },
     {
       "entrypoint": "_tools/context_memory/task_ledger.py",
       "owner": "task-ledger",
       "role": "v1-validation-and-plan-builder",
       "depends_on": ["_tools/agent_os_paths.py"],
-      "focused_shard": "_tools/test-context-memory-task-ledger.py"
+      "focused_shard": "_tools/test-context-memory-task-ledger.py",
+      "transition_shard": "_tools/test-context-memory-task-ledger-v2-transition.py"
     }
   ]
 }

@@ -574,6 +574,32 @@ Memory `55/55`, py_compile và import facade pass. Task-scope fixture cũ còn m
 `handed-off` tại baseline; không phải regression của extraction và không đổi fixture
 ngoài scope. BR2b0 bàn giao trước khi mở dual-reader/writer BR2b.
 
+#### BR2b — dual-reader và immutable terminal segment
+
+Task `aos15-w6-br2b-task-ledger-v2-transition` mở tại base `dd92100`. Đây là behavior
+node bounded duy nhất cho cửa sổ chuyển tiếp v1/v2: v1 vẫn đọc/ghi nguyên semantics;
+v2 active facade đọc index và SHA-256 nhưng không tự tải history; chỉ terminal handoff
+explicit mới đọc segment để chống duplicate và tạo một segment mới bất biến. Segment
+không bị rewrite, index ghi predecessor/successor, sequence và byte/record ceiling;
+rollover tạo segment kế tiếp khi boundary cũ đầy. Không có migration, rollback,
+clean-clone proof, transaction/portability, P2a2b hay hosted CI trong node này.
+
+- `task_ledger.py` giữ facade-compatible v1 validator và thêm v2 index/history
+  boundary; `agent_os_context_memory.py` chỉ nới metadata allow-list cho handoff
+  v2, còn transaction engine và apply rollback giữ nguyên.
+- Focused shard mới có đúng `10` case: v1 parity, v2 hash/status guard, explicit-only
+  read, immutable append, duplicate rejection, rollover predecessor, corrupt history
+  và plan-path admission. Watchdog `120s`, heartbeat `5s`, process-tree kill và zero
+  retry được dùng cho shard.
+- Exact non-generated scope là năm path: facade engine, task-ledger module,
+  transition shard, topology map và W6 plan; generated Context Memory/release state
+  chỉ được cập nhật qua plan/apply. Source/test growth ceiling `380`, documentation
+  ceiling `80`, data `0`, oversized source/test ceiling `2511` dòng.
+
+BR2b chỉ được handoff sau khi focused shard đạt `10/10`, v1 full regression, doctor,
+manifest/Core/Adapter, static checks và phase review đều pass; nếu growth hoặc path
+count vượt envelope thì `STOP_AND_SPLIT` trước behavior tiếp theo.
+
 ### BR3 — Load và doctor
 
 - `load hot` mặc định chỉ trả active/blocked; history cần explicit filter/page.

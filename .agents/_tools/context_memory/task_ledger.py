@@ -1,4 +1,4 @@
-"""V1 task-ledger validation and mutation boundary.
+"""Task-ledger validation and bounded v1/v2 mutation boundary.
 
 This module owns task-specific rules while ``agent_os_context_memory`` remains the
 stable facade and transaction engine.  It intentionally contains no v2 behavior.
@@ -6,6 +6,7 @@ stable facade and transaction engine.  It intentionally contains no v2 behavior.
 
 from __future__ import annotations
 
+import json
 import re
 from copy import deepcopy
 from typing import Any
@@ -16,6 +17,10 @@ SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{2,95}$")
 LEGACY_OPAQUE_TASK_SCOPE_PREFIXES = ("NotebookLM notebook: ",)
 ACTIVE_TASK_STATES = {"active", "blocked"}
 TASK_STATES = ACTIVE_TASK_STATES | {"handed-off", "complete", "cancelled"}
+V2_INDEX_REL = "project/context/task-ledger/index.json"
+V2_SEGMENTS_REL = "project/context/task-ledger/segments"
+V2_RECORD_LIMIT = 256
+V2_BYTE_LIMIT = 65536
 
 
 def _engine() -> Any:
@@ -73,8 +78,111 @@ def scopes_overlap(left: list[str], right: list[str]) -> bool:
     return False
 
 
+def _v2_index(service: Any, ledger: dict[str, Any], project_id: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+    engine = _engine()
+    errors: list[dict[str, Any]] = []
+    if set(ledger) != {"schema_version", "project_id", "tasks", "index"}:
+        return None, [{"code": "TASK_LEDGER_V2_FIELDS_INVALID"}]
+    reference = ledger.get("index")
+    if not isinstance(reference, dict) or set(reference) != {"schema_version", "path", "sha256"} or reference.get("schema_version") != 2 or reference.get("path") != "task-ledger/index.json" or not engine.SHA256.fullmatch(str(reference.get("sha256", ""))):
+        errors.append({"code": "TASK_LEDGER_V2_INDEX_REFERENCE_INVALID"})
+        return None, errors
+    content = service.read_bytes(V2_INDEX_REL)
+    if content is None:
+        return None, [{"code": "TASK_LEDGER_V2_INDEX_MISSING"}]
+    if engine.sha256_bytes(content) != reference["sha256"]:
+        errors.append({"code": "TASK_LEDGER_V2_INDEX_HASH_MISMATCH"})
+    try:
+        index = json.loads(content.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None, [*errors, {"code": "TASK_LEDGER_V2_INDEX_INVALID"}]
+    required = {"schema_version", "project_id", "active_facade", "history_policy", "segment_record_limit", "segment_byte_limit", "entries"}
+    if not isinstance(index, dict) or set(index) != required or index.get("schema_version") != 2 or index.get("project_id") != project_id or index.get("active_facade") != "active-tasks.json" or index.get("history_policy") != "explicit-only" or index.get("segment_record_limit") != V2_RECORD_LIMIT or index.get("segment_byte_limit") != V2_BYTE_LIMIT:
+        errors.append({"code": "TASK_LEDGER_V2_INDEX_FIELDS_INVALID"})
+        return None, errors
+    entries = index.get("entries")
+    if not isinstance(entries, list) or len(entries) > 4096:
+        return None, [*errors, {"code": "TASK_LEDGER_V2_INDEX_ENTRIES_INVALID"}]
+    seen: set[str] = set()
+    sequences: set[int] = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) != {"segment_id", "sequence", "record_count", "byte_count", "sha256", "project_id", "predecessor", "successor"}:
+            errors.append({"code": "TASK_LEDGER_V2_INDEX_ENTRY_INVALID"})
+            continue
+        segment_id = entry.get("segment_id")
+        sequence = entry.get("sequence")
+        if not isinstance(segment_id, str) or SAFE_ID.fullmatch(segment_id) is None or segment_id in seen or type(sequence) is not int or sequence < 0 or sequence in sequences or entry.get("project_id") != project_id or type(entry.get("record_count")) is not int or not 0 <= entry["record_count"] <= V2_RECORD_LIMIT or type(entry.get("byte_count")) is not int or not 0 <= entry["byte_count"] <= V2_BYTE_LIMIT or not engine.SHA256.fullmatch(str(entry.get("sha256", ""))) or (entry.get("predecessor") is not None and not isinstance(entry.get("predecessor"), str)) or (entry.get("successor") is not None and not isinstance(entry.get("successor"), str)):
+            errors.append({"code": "TASK_LEDGER_V2_INDEX_ENTRY_INVALID", "segment_id": segment_id})
+        seen.add(str(segment_id))
+        if type(sequence) is int:
+            sequences.add(sequence)
+    return index, errors
+
+
+def _v2_history(service: Any, index: dict[str, Any], project_id: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    records: list[dict[str, Any]] = []
+    errors: list[dict[str, Any]] = []
+    for entry in index.get("entries", []):
+        segment_id = entry["segment_id"]
+        relative = f"{V2_SEGMENTS_REL}/{segment_id}.json"
+        content = service.read_bytes(relative)
+        if content is None:
+            errors.append({"code": "TASK_LEDGER_V2_SEGMENT_MISSING", "segment_id": segment_id})
+            continue
+        engine = _engine()
+        if engine.sha256_bytes(content) != entry["sha256"] or len(content) != entry["byte_count"]:
+            errors.append({"code": "TASK_LEDGER_V2_SEGMENT_HASH_OR_SIZE_MISMATCH", "segment_id": segment_id})
+            continue
+        try:
+            segment = json.loads(content.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            errors.append({"code": "TASK_LEDGER_V2_SEGMENT_INVALID", "segment_id": segment_id})
+            continue
+        if not isinstance(segment, dict) or set(segment) != {"schema_version", "project_id", "segment_id", "sequence", "records", "predecessor", "successor"} or segment.get("schema_version") != 2 or segment.get("project_id") != project_id or segment.get("segment_id") != segment_id or segment.get("sequence") != entry["sequence"] or not isinstance(segment.get("records"), list) or len(segment["records"]) != entry["record_count"]:
+            errors.append({"code": "TASK_LEDGER_V2_SEGMENT_FIELDS_INVALID", "segment_id": segment_id})
+            continue
+        records.extend(item for item in segment["records"] if isinstance(item, dict))
+    return records, errors
+
+
+def build_v2_terminal_append(service: Any, ledger: dict[str, Any], task: dict[str, Any]) -> dict[str, Any]:
+    """Build one new immutable terminal segment; never rewrites an old segment."""
+    project_id = str(service.binding().get("project_id", ""))
+    index, errors = _v2_index(service, ledger, project_id)
+    if errors or index is None:
+        return {"ok": False, "reason_codes": [item["code"] for item in errors] or ["TASK_LEDGER_V2_INDEX_INVALID"]}
+    history, history_errors = _v2_history(service, index, project_id)
+    if history_errors:
+        return {"ok": False, "reason_codes": [item["code"] for item in history_errors]}
+    if any(item.get("id") == task.get("id") for item in history):
+        return {"ok": False, "reason_codes": ["TASK_LEDGER_V2_TERMINAL_DUPLICATE"]}
+    entries = index["entries"]
+    sequence = max((item["sequence"] for item in entries), default=-1) + 1
+    predecessor = max(entries, key=lambda item: item["sequence"])["segment_id"] if entries else None
+    segment_id = f"segment-{sequence:08d}"
+    segment = {"schema_version": 2, "project_id": project_id, "segment_id": segment_id, "sequence": sequence, "records": [task], "predecessor": predecessor, "successor": None}
+    segment_bytes = _engine().json_bytes(segment)
+    if len(segment_bytes) > V2_BYTE_LIMIT or len(entries) >= 4096:
+        return {"ok": False, "reason_codes": ["TASK_LEDGER_V2_SEGMENT_LIMIT"]}
+    if entries:
+        entries[-1]["successor"] = segment_id
+    entry = {"segment_id": segment_id, "sequence": sequence, "record_count": 1, "byte_count": len(segment_bytes), "sha256": _engine().sha256_bytes(segment_bytes), "project_id": project_id, "predecessor": predecessor, "successor": None}
+    index["entries"] = [*entries, entry]
+    index_bytes = _engine().json_bytes(index)
+    return {"ok": True, "index_bytes": index_bytes, "segment_bytes": segment_bytes, "segment_path": f"{V2_SEGMENTS_REL}/{segment_id}.json", "segment_id": segment_id, "index_sha256": _engine().sha256_bytes(index_bytes)}
+
+
 def validate_tasks(service: Any, ledger: Any, project_id: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     engine = _engine()
+    if isinstance(ledger, dict) and ledger.get("schema_version") == 2:
+        index, index_errors = _v2_index(service, ledger, project_id)
+        if set(ledger) != {"schema_version", "project_id", "tasks", "index"}:
+            return [{"code": "TASK_LEDGER_V2_FIELDS_INVALID"}], [], []
+        normalized = {"schema_version": 1, "project_id": ledger.get("project_id"), "tasks": ledger.get("tasks")}
+        errors, stale, conflicts = validate_tasks(service, normalized, project_id)
+        errors.extend(index_errors)
+        errors.extend({"code": "TASK_LEDGER_V2_ACTIVE_STATUS_INVALID", "id": item.get("id")} for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("status") not in ACTIVE_TASK_STATES)
+        return errors, stale, conflicts
     errors: list[dict[str, Any]] = []
     stale: list[dict[str, Any]] = []
     conflicts: list[dict[str, Any]] = []
@@ -251,8 +359,18 @@ def plan_handoff(service: Any, proposal: Any) -> dict[str, Any]:
         task["status"] = "handed-off"
     task["updated_at"] = created
     handoff_relative = f"{engine.HANDOFF_DIR_REL}/{receipt['id']}.json"
-    desired = service.desired_with_manifest(service.current_stores(), ledger, service.document(engine.MANIFEST_REL, {}), {handoff_relative: engine.json_bytes(receipt)})
-    return service.create_plan("handoff", desired, {"task_id": task["id"], "handoff_id": receipt["id"]})
+    extra = {handoff_relative: engine.json_bytes(receipt)}
+    metadata = {"task_id": task["id"], "handoff_id": receipt["id"]}
+    if ledger.get("schema_version") == 2 and not (isinstance(to_owner, str) and to_owner):
+        terminal = build_v2_terminal_append(service, ledger, task)
+        if not terminal.get("ok"):
+            return terminal
+        ledger["tasks"] = [item for item in ledger.get("tasks", []) if item.get("id") != task["id"]]
+        ledger["index"]["sha256"] = terminal["index_sha256"]
+        extra.update({V2_INDEX_REL: terminal["index_bytes"], terminal["segment_path"]: terminal["segment_bytes"]})
+        metadata.update({"ledger_mode": "v2-terminal-segment", "segment_id": terminal["segment_id"], "segment_path": terminal["segment_path"], "index_path": V2_INDEX_REL})
+    desired = service.desired_with_manifest(service.current_stores(), ledger, service.document(engine.MANIFEST_REL, {}), extra)
+    return service.create_plan("handoff", desired, metadata)
 
 
 def list_tasks(service: Any) -> dict[str, Any]:

@@ -1337,18 +1337,35 @@ class ContextMemoryService:
             task_id = metadata.get("task_id")
             handoff_id = metadata.get("handoff_id")
             handoff_path = f"{HANDOFF_DIR_REL}/{handoff_id}.json"
-            if (
-                fields != {"task_id", "handoff_id"}
-                or not isinstance(task_id, str)
-                or SAFE_ID.fullmatch(task_id) is None
-                or not isinstance(handoff_id, str)
-                or HANDOFF_ID.fullmatch(handoff_id) is None
-                or not {TASKS_REL, MANIFEST_REL, handoff_path} <= change_paths
-                or not change_paths
-                <= {TASKS_REL, MANIFEST_REL, PROJECTION_REL, handoff_path}
-            ):
-                return ["CONTEXT_PLAN_METADATA_INVALID"]
-            return []
+            base_paths = {TASKS_REL, MANIFEST_REL, PROJECTION_REL, handoff_path}
+            if fields == {"task_id", "handoff_id"}:
+                return [] if (
+                    isinstance(task_id, str)
+                    and SAFE_ID.fullmatch(task_id) is not None
+                    and isinstance(handoff_id, str)
+                    and HANDOFF_ID.fullmatch(handoff_id) is not None
+                    and {TASKS_REL, MANIFEST_REL, handoff_path} <= change_paths
+                    and change_paths <= base_paths
+                ) else ["CONTEXT_PLAN_METADATA_INVALID"]
+            if fields == {"task_id", "handoff_id", "ledger_mode", "segment_id", "segment_path", "index_path"}:
+                segment_id = metadata.get("segment_id")
+                segment_path = metadata.get("segment_path")
+                index_path = metadata.get("index_path")
+                allowed = base_paths | {index_path, segment_path}
+                return [] if (
+                    isinstance(task_id, str)
+                    and SAFE_ID.fullmatch(task_id) is not None
+                    and isinstance(handoff_id, str)
+                    and HANDOFF_ID.fullmatch(handoff_id) is not None
+                    and metadata.get("ledger_mode") == "v2-terminal-segment"
+                    and isinstance(segment_id, str)
+                    and SAFE_ID.fullmatch(segment_id) is not None
+                    and index_path == "project/context/task-ledger/index.json"
+                    and segment_path == f"project/context/task-ledger/segments/{segment_id}.json"
+                    and {TASKS_REL, MANIFEST_REL, index_path, segment_path, handoff_path} <= change_paths
+                    and change_paths <= allowed
+                ) else ["CONTEXT_PLAN_METADATA_INVALID"]
+            return ["CONTEXT_PLAN_METADATA_INVALID"]
         if operation == "compact":
             archived = metadata.get("archived_record_ids")
             summary_id = metadata.get("summary_id")

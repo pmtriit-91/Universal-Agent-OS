@@ -3087,6 +3087,31 @@
         ".agents/_tools/test-context-memory-task-ledger.py",
         ".agents/_tools/module-topology.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br2b-task-ledger-v2-transition",
+      "title": "Add bounded v1/v2 task-ledger reader and immutable terminal segments",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/test-context-memory-task-ledger-v2-transition.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "dd921006c47703ca0f8e18e7f62a608da197d7e3",
+      "status": "active",
+      "claimed_at": "2026-08-03T03:05:57Z",
+      "updated_at": "2026-08-03T03:05:57Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/core/contracts/task-ledger-v2.schema.json",
+        ".agents/core/contracts/task-ledger-v2-index.schema.json",
+        ".agents/core/contracts/task-ledger-v2-segment.schema.json",
+        ".agents/project/context/handoffs/handoff-2aeb44bef7cb0a08a641cdf8.json"
+      ]
     }
   ]
 }
