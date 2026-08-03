@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "domain": "continuity-portability-restore",
+  "public_facade": "_tools/agent_os_continuity_portability_restore.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/agent_os_continuity_portability_restore.py",
+      "owner": "continuity-portability-restore",
+      "role": "public-compatibility-mixin",
+      "depends_on": [
+        "_tools/continuity_portability_restore/target_analysis.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-restore-target-analysis.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_portability_restore/target_analysis.py",
+      "owner": "continuity-portability-restore-target-analysis",
+      "role": "dependency-order-compatibility-and-bounded-diff",
+      "depends_on": [
+        "_tools/agent_os_continuity_dependency_order.py",
+        "_tools/agent_os_continuity_portability_foundation.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-restore-target-analysis.py"
+    }
+  ]
+}

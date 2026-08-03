@@ -1060,6 +1060,19 @@ parity cho dependency order, compatibility issue và exact diff, one-way import,
 facade net giảm, source/test không quá `480` dòng và tối đa `10` case. Stage, plan,
 backup, receipt, apply, P2a2b và hosted CI đều ngoài scope RS1.
 
+RS1 Final Review: **PASS_AFTER_REMEDIATION**. Review phát hiện bản nháp còn giữ
+`render_restore_diff` trong facade và capacity đầu tiên đạt `486/480`; bản trùng đã
+được loại, hai file mới được canonical formatter chuẩn hóa và không tăng threshold.
+Diff cuối `ADMITTED` ở `478/480` source/test, tối đa `8/10` focused case và đúng sáu
+non-generated path. Facade giảm `1.772 -> 1.551` dòng; target-analysis `235` dòng,
+focused shard `202` dòng, dependency direction một chiều và public method
+identity/MRO/instance monkeypatch đều giữ nguyên. Focused parity `8/8`, dependency
+plan `10/10`, restore regression `23/23` trong `91s`; `py_compile`, focused Ruff và
+Pyright exact-file đều sạch. Working manifest/Core `305/305`, lifecycle/Adapter
+`BOUND`, documentation/phase-review `6/6`, portable paths `12/12`; hosted CI không
+được gọi. Tám Ruff finding hiện hữu trong facade thuộc baseline và không bị mở rộng.
+RS2 vẫn chưa claim và chỉ được mở sau RS1 terminal handoff/refresh.
+
 BR5a Final Review: **PASS_AFTER_REMEDIATION**. Review đã sửa registry BR4f stale và
 thay method count ước lượng bằng AST count; không còn blocker/material finding trong
 scope. Capacity `ADMITTED` ở `0/0` source-test, `83/120` documentation và `0` data;

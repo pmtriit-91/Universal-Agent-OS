@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "domains": [
+    {
+      "domain": "context-memory",
+      "public_facade": "_tools/agent_os_context_memory.py",
+      "topology": "_tools/module-topology.json"
+    },
+    {
+      "domain": "continuity-portability-restore",
+      "public_facade": "_tools/agent_os_continuity_portability_restore.py",
+      "topology": "_tools/continuity_portability_restore/topology.json"
+    }
+  ]
+}
