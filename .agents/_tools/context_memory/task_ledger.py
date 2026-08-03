@@ -1,7 +1,7 @@
 """Task-ledger validation and bounded v1/v2 mutation boundary.
 
 This module owns task-specific rules while ``agent_os_context_memory`` remains the
-stable facade and transaction engine.  It intentionally contains no v2 behavior.
+stable facade and transaction engine, including bounded v1/v2 transitions.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ V2_INDEX_REL = "project/context/task-ledger/index.json"
 V2_SEGMENTS_REL = "project/context/task-ledger/segments"
 V2_RECORD_LIMIT = 256
 V2_BYTE_LIMIT = 65536
+MIGRATION_MAX_SEGMENTS = 3
 
 
 def _engine() -> Any:
@@ -170,6 +171,120 @@ def build_v2_terminal_append(service: Any, ledger: dict[str, Any], task: dict[st
     index["entries"] = [*entries, entry]
     index_bytes = _engine().json_bytes(index)
     return {"ok": True, "index_bytes": index_bytes, "segment_bytes": segment_bytes, "segment_path": f"{V2_SEGMENTS_REL}/{segment_id}.json", "segment_id": segment_id, "index_sha256": _engine().sha256_bytes(index_bytes)}
+
+
+def _migration_bundle(service: Any, ledger: Any) -> dict[str, Any]:
+    """Build a deterministic v2 facade/index/segment bundle from a valid v1 ledger."""
+    engine = _engine()
+    project_id = str(service.binding().get("project_id", ""))
+    errors, stale, conflicts = validate_tasks(service, ledger, project_id)
+    if errors or conflicts or not isinstance(ledger, dict) or ledger.get("schema_version") != 1:
+        return {"ok": False, "reason_codes": ["TASK_LEDGER_MIGRATION_SOURCE_INVALID"], "errors": errors, "stale": stale, "conflicts": conflicts}
+    tasks = ledger["tasks"]
+    active = [deepcopy(item) for item in tasks if item["status"] in ACTIVE_TASK_STATES]
+    terminal = [deepcopy(item) for item in tasks if item["status"] not in ACTIVE_TASK_STATES]
+    segments: list[tuple[str, bytes]] = []
+    entries: list[dict[str, Any]] = []
+    offset = 0
+    while offset < len(terminal):
+        sequence = len(segments)
+        if sequence >= MIGRATION_MAX_SEGMENTS:
+            return {"ok": False, "reason_codes": ["TASK_LEDGER_MIGRATION_CAPACITY_EXCEEDED"]}
+        segment_id = f"segment-{sequence:08d}"
+        predecessor = f"segment-{sequence - 1:08d}" if sequence else None
+        records: list[dict[str, Any]] = []
+        while offset < len(terminal) and len(records) < V2_RECORD_LIMIT:
+            candidate = [*records, terminal[offset]]
+            successor = f"segment-{sequence + 1:08d}" if offset + 1 < len(terminal) else None
+            payload = {"schema_version": 2, "project_id": project_id, "segment_id": segment_id, "sequence": sequence, "records": candidate, "predecessor": predecessor, "successor": successor}
+            if len(engine.json_bytes(payload)) > V2_BYTE_LIMIT:
+                if not records:
+                    return {"ok": False, "reason_codes": ["TASK_LEDGER_MIGRATION_RECORD_TOO_LARGE"]}
+                break
+            records = candidate
+            offset += 1
+        successor = f"segment-{sequence + 1:08d}" if offset < len(terminal) else None
+        segment = {"schema_version": 2, "project_id": project_id, "segment_id": segment_id, "sequence": sequence, "records": records, "predecessor": predecessor, "successor": successor}
+        content = engine.json_bytes(segment)
+        path = f"{V2_SEGMENTS_REL}/{segment_id}.json"
+        segments.append((path, content))
+        entries.append({"segment_id": segment_id, "sequence": sequence, "record_count": len(records), "byte_count": len(content), "sha256": engine.sha256_bytes(content), "project_id": project_id, "predecessor": predecessor, "successor": successor})
+    index = {"schema_version": 2, "project_id": project_id, "active_facade": "active-tasks.json", "history_policy": "explicit-only", "segment_record_limit": V2_RECORD_LIMIT, "segment_byte_limit": V2_BYTE_LIMIT, "entries": entries}
+    index_bytes = engine.json_bytes(index)
+    facade = {"schema_version": 2, "project_id": project_id, "tasks": active, "index": {"schema_version": 2, "path": "task-ledger/index.json", "sha256": engine.sha256_bytes(index_bytes)}}
+    return {"ok": True, "facade": facade, "index_bytes": index_bytes, "segments": segments}
+
+
+def _transition_metadata(source: bytes, target: bytes, index: bytes, segments: list[tuple[str, bytes]], rollback_result: str, source_plan_id: str | None = None) -> dict[str, Any]:
+    engine = _engine()
+    metadata: dict[str, Any] = {
+        "source_ledger_sha256": engine.sha256_bytes(source),
+        "target_ledger_sha256": engine.sha256_bytes(target),
+        "index_sha256": engine.sha256_bytes(index),
+        "segments": [{"path": path, "sha256": engine.sha256_bytes(content), "byte_count": len(content)} for path, content in segments],
+        "rollback_result": rollback_result,
+    }
+    if source_plan_id is not None:
+        metadata["source_plan_id"] = source_plan_id
+    return metadata
+
+
+def plan_migrate(service: Any) -> dict[str, Any]:
+    engine = _engine()
+    source = service.read_bytes(engine.TASKS_REL)
+    if source is None:
+        return {"ok": False, "reason_codes": ["TASK_LEDGER_MIGRATION_SOURCE_MISSING"]}
+    bundle = _migration_bundle(service, service.document(engine.TASKS_REL, {}))
+    if not bundle.get("ok"):
+        return bundle
+    target = engine.json_bytes(bundle["facade"])
+    segments = bundle["segments"]
+    extra = {V2_INDEX_REL: bundle["index_bytes"], **dict(segments)}
+    desired = service.desired_with_manifest(service.current_stores(), bundle["facade"], service.document(engine.MANIFEST_REL, {}), extra)
+    metadata = _transition_metadata(source, target, bundle["index_bytes"], segments, "not-required")
+    return service.create_plan("migrate-task-ledger", desired, metadata)
+
+
+def plan_rollback(service: Any, source_plan_id: str) -> dict[str, Any]:
+    engine = _engine()
+    if not isinstance(source_plan_id, str) or engine.PLAN_ID.fullmatch(source_plan_id) is None:
+        return {"ok": False, "reason_codes": ["TASK_LEDGER_ROLLBACK_PLAN_INVALID"]}
+    plan = engine.load_json(service.plans / f"{source_plan_id}.json", None)
+    if not isinstance(plan, dict) or plan.get("operation") != "migrate-task-ledger" or plan.get("status") != "applied" or plan.get("project_id") != service.binding().get("project_id") or plan.get("content_sha256") != engine.receipt_hash(plan):
+        return {"ok": False, "reason_codes": ["TASK_LEDGER_ROLLBACK_PLAN_INVALID"]}
+    pending = deepcopy(plan)
+    pending["status"] = "pending-approval"
+    pending["content_sha256"] = engine.receipt_hash(pending)
+    if service.validate_plan(pending, source_plan_id) or not service.verify_changes(plan["changes"], after=True):
+        return {"ok": False, "reason_codes": ["TASK_LEDGER_ROLLBACK_TARGET_DIVERGED"]}
+    desired = {item["path"]: engine.decoded(item["before_base64"]) for item in plan["changes"]}
+    metadata = {**plan["metadata"], "rollback_result": "byte-exact-restored", "source_plan_id": source_plan_id}
+    return service.create_plan("rollback-task-ledger", desired, metadata)
+
+
+def validate_transition_metadata(operation: str, metadata: Any, change_paths: set[str]) -> list[str]:
+    engine = _engine()
+    required = {"source_ledger_sha256", "target_ledger_sha256", "index_sha256", "segments", "rollback_result"}
+    if operation == "rollback-task-ledger":
+        required.add("source_plan_id")
+    if not isinstance(metadata, dict) or set(metadata) != required:
+        return ["CONTEXT_PLAN_METADATA_INVALID"]
+    hashes = (metadata.get("source_ledger_sha256"), metadata.get("target_ledger_sha256"), metadata.get("index_sha256"))
+    segments = metadata.get("segments")
+    expected_result = "byte-exact-restored" if operation == "rollback-task-ledger" else "not-required"
+    if not all(isinstance(item, str) and engine.SHA256.fullmatch(item) for item in hashes) or hashes[0] == hashes[1] or not isinstance(segments, list) or len(segments) > MIGRATION_MAX_SEGMENTS or metadata.get("rollback_result") != expected_result:
+        return ["CONTEXT_PLAN_METADATA_INVALID"]
+    if operation == "rollback-task-ledger" and (not isinstance(metadata.get("source_plan_id"), str) or engine.PLAN_ID.fullmatch(metadata["source_plan_id"]) is None):
+        return ["CONTEXT_PLAN_METADATA_INVALID"]
+    segment_paths: set[str] = set()
+    for sequence, item in enumerate(segments):
+        path = f"{V2_SEGMENTS_REL}/segment-{sequence:08d}.json"
+        if not isinstance(item, dict) or set(item) != {"path", "sha256", "byte_count"} or item.get("path") != path or not isinstance(item.get("sha256"), str) or engine.SHA256.fullmatch(item["sha256"]) is None or type(item.get("byte_count")) is not int or not 1 <= item["byte_count"] <= V2_BYTE_LIMIT:
+            return ["CONTEXT_PLAN_METADATA_INVALID"]
+        segment_paths.add(path)
+    required_paths = {engine.TASKS_REL, engine.MANIFEST_REL, V2_INDEX_REL, *segment_paths}
+    allowed_paths = {engine.PROJECTION_REL, *required_paths}
+    return [] if required_paths <= change_paths <= allowed_paths else ["CONTEXT_PLAN_METADATA_INVALID"]
 
 
 def validate_tasks(service: Any, ledger: Any, project_id: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:

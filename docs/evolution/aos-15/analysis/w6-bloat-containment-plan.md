@@ -618,6 +618,27 @@ clean-clone BR2d hoặc hosted CI. BR2c1 phải chứng minh source/target/index
 hash receipt, semantic/project/privacy preservation và injected fault khôi phục byte
 v1 exact mà không để lại index/segment history một phần.
 
+#### BR2c1 — bounded migration và byte-exact rollback
+
+Task `aos15-w6-br2c1-task-ledger-migration-rollback` mở tại base `82755ca` đúng sáu
+non-generated path đã khóa ở BR2c0. Facade chỉ thêm hai operation/CLI entrypoint;
+task-ledger module sở hữu partition deterministic, metadata/path validation và
+rollback-plan reconstruction. Migration giữ `active/blocked` trong facade, chuyển
+terminal record theo đúng thứ tự sang tối đa ba segment, mỗi segment tuân thủ trần
+`256` record/`65536` byte; vượt capacity hoặc privacy guard thì fail closed.
+
+Receipt transition bind source/target ledger hash, index hash, từng segment hash/byte
+count và rollback result. Explicit rollback chỉ nhận migration plan đã apply, còn
+khớp byte target và project binding; nó dùng exact `before_base64` của transaction
+plan để phục hồi cả formatting v1 và xóa index/segment. Injected failure giữa các
+write tái sử dụng rollback boundary hiện hữu, không để lại partial history.
+
+**BR2c1 Final Review:** PASS cho implementation boundary. Focused migration `10/10`,
+v2 transition `10/10`, extraction parity `8/8`, full Context Memory `55/55`, v2
+contract `8/8`, Ruff/Pyright/py_compile đều đạt. Growth replay và release manifest
+được khóa trước content commit; migration dữ liệu project thật là checkpoint riêng
+sau content commit để plan bind đúng Git HEAD, không được gộp vào source mutation.
+
 ### BR3 — Load và doctor
 
 - `load hot` mặc định chỉ trả active/blocked; history cần explicit filter/page.

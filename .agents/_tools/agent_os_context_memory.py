@@ -119,6 +119,8 @@ PLAN_OPERATIONS = {
     "continue-task",
     "handoff",
     "compact",
+    "migrate-task-ledger",
+    "rollback-task-ledger",
 }
 CONTEXT_STATE_PATHS = {
     HOT_REL,
@@ -1390,6 +1392,8 @@ class ContextMemoryService:
             ):
                 return ["CONTEXT_PLAN_METADATA_INVALID"]
             return []
+        if operation in {"migrate-task-ledger", "rollback-task-ledger"}:
+            return task_ledger.validate_transition_metadata(operation, metadata, change_paths)
         return ["CONTEXT_PLAN_METADATA_INVALID"]
 
     def validate_compaction_transition(
@@ -1752,7 +1756,7 @@ class ContextMemoryService:
                 != change.get("before_sha256")
                 or (sha256_bytes(after) if after is not None else None)
                 != change.get("after_sha256")
-                or after is None
+                or (after is None and plan.get("operation") != "rollback-task-ledger")
                 or before == after
             ):
                 return ["CONTEXT_PLAN_CHANGES_INVALID"]
@@ -1961,6 +1965,12 @@ class ContextMemoryService:
     def plan_handoff(self, proposal: Any) -> dict[str, Any]:
         return task_ledger.plan_handoff(self, proposal)
 
+    def plan_migrate_task_ledger(self) -> dict[str, Any]:
+        return task_ledger.plan_migrate(self)
+
+    def plan_rollback_task_ledger(self, source_plan_id: str) -> dict[str, Any]:
+        return task_ledger.plan_rollback(self, source_plan_id)
+
     def plan_compact(self, proposal: Any) -> dict[str, Any]:
         allowed = {"record_ids", "summary"}
         if not isinstance(proposal, dict) or set(proposal) != allowed or not isinstance(proposal.get("record_ids"), list):
@@ -2116,6 +2126,8 @@ class ContextMemoryService:
                     "commit_created": False,
                     "push_performed": False,
                 }
+                if plan.get("operation") in {"migrate-task-ledger", "rollback-task-ledger"}:
+                    receipt["transition"] = plan.get("metadata")
                 receipt["content_sha256"] = receipt_hash(receipt)
                 self.receipts.mkdir(parents=True, exist_ok=True)
                 receipt_path = self.receipts / f"{receipt['transaction_id']}.json"
@@ -2200,6 +2212,9 @@ def main() -> None:
     handoff.add_argument("--input", required=True)
     compact = commands.add_parser("plan-compact")
     compact.add_argument("--input", required=True)
+    commands.add_parser("plan-migrate-task-ledger")
+    rollback = commands.add_parser("plan-rollback-task-ledger")
+    rollback.add_argument("--plan", required=True)
     apply = commands.add_parser("apply")
     apply.add_argument("--plan", required=True)
     apply.add_argument("--confirm", action="store_true")
@@ -2226,6 +2241,10 @@ def main() -> None:
             result = service.plan_handoff(read_input(args.input))
         elif args.command == "plan-compact":
             result = service.plan_compact(read_input(args.input))
+        elif args.command == "plan-migrate-task-ledger":
+            result = service.plan_migrate_task_ledger()
+        elif args.command == "plan-rollback-task-ledger":
+            result = service.plan_rollback_task_ledger(args.plan)
         elif args.command == "apply":
             result = service.apply(args.plan, args.confirm)
         elif args.command == "tasks":

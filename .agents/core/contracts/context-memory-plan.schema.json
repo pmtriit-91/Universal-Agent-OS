@@ -9,7 +9,7 @@
     "schema_version": {"const": 1},
     "plan_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
     "status": {"enum": ["pending-approval", "applied", "failed", "expired"]},
-    "operation": {"enum": ["initialize", "refresh", "repair-projection", "upsert-record", "claim-task", "continue-task", "handoff", "compact"]},
+    "operation": {"enum": ["initialize", "refresh", "repair-projection", "upsert-record", "claim-task", "continue-task", "handoff", "compact", "migrate-task-ledger", "rollback-task-ledger"]},
     "created_at": {"type": "string", "format": "date-time"},
     "expires_at": {"type": "string", "format": "date-time"},
     "git_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
@@ -113,6 +113,18 @@
             "summary_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,95}$"},
             "records_deleted": {"const": 0}
           }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["source_ledger_sha256", "target_ledger_sha256", "index_sha256", "segments", "rollback_result"],
+          "properties": {
+            "source_ledger_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "target_ledger_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "index_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "segments": {"type": "array", "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["path", "sha256", "byte_count"], "properties": {"path": {"type": "string", "pattern": "^project/context/task-ledger/segments/segment-[0-9]{8}\\.json$"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "byte_count": {"type": "integer", "minimum": 1, "maximum": 65536}}}},
+            "rollback_result": {"enum": ["not-required", "byte-exact-restored"]},
+            "source_plan_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"}
+          }
         }
       ]
     },
@@ -152,6 +164,14 @@
     {
       "if": {"properties": {"operation": {"const": "compact"}}, "required": ["operation"]},
       "then": {"properties": {"metadata": {"required": ["archived_record_ids", "summary_id", "records_deleted"]}}}
+    },
+    {
+      "if": {"properties": {"operation": {"const": "migrate-task-ledger"}}, "required": ["operation"]},
+      "then": {"properties": {"metadata": {"required": ["source_ledger_sha256", "target_ledger_sha256", "index_sha256", "segments", "rollback_result"]}}}
+    },
+    {
+      "if": {"properties": {"operation": {"const": "rollback-task-ledger"}}, "required": ["operation"]},
+      "then": {"properties": {"metadata": {"required": ["source_ledger_sha256", "target_ledger_sha256", "index_sha256", "segments", "rollback_result", "source_plan_id"]}}}
     }
   ]
 }

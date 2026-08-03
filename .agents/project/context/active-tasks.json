@@ -3164,6 +3164,33 @@
         ".agents/project/context/handoffs/handoff-85a9dfa376adba8831b923c2.json",
         ".agents/_manifest/base-release-manifest.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br2c1-task-ledger-migration-rollback",
+      "title": "Implement bounded task-ledger migration and rollback operations",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/core/contracts/context-memory-plan.schema.json",
+        ".agents/_tools/test-context-memory-task-ledger-v2-migration.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "82755caece301966a5b5d5fc3624851337ba5c10",
+      "status": "active",
+      "claimed_at": "2026-08-03T04:05:33Z",
+      "updated_at": "2026-08-03T04:05:33Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/core/contracts/context-memory-plan.schema.json",
+        ".agents/core/contracts/task-ledger-v2.schema.json",
+        ".agents/core/contracts/task-ledger-v2-index.schema.json",
+        ".agents/core/contracts/task-ledger-v2-segment.schema.json",
+        ".agents/project/context/handoffs/handoff-b6ae5944e94b22a1d562d14b.json"
+      ]
     }
   ]
 }
