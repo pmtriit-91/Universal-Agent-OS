@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br3b0-git-evidence-extraction-working",
-  "created_at": "2026-08-03T07:33:42Z",
+  "release_id": "aos15-w6-br3b1-stop-and-split-working",
+  "created_at": "2026-08-03T08:58:39Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "591c2c164b4a054dd10912f91c27cd435cc51daa"
+    "created_from_repository_head": "e9625de5a8c8e2d61a7a18410632fc4569404c7f"
   },
   "excluded_scopes": [
     "project/**",
@@ -265,7 +265,7 @@
     {
       "path": "_tools/context_memory/evidence.py",
       "type": "file",
-      "sha256": "c115388815a339470859313114c44647555a294aa72958848624e77fade046f7"
+      "sha256": "6f98f0dd5b6d6ebe9aab62e0038c6d87320c84f893095c957d48505564802028"
     },
     {
       "path": "_tools/context_memory/health.py",
@@ -280,7 +280,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "78d386f82822a7e2c11c948677fcd8feeb3211bb1b2e3e1c4e0ef4c44f88ec38"
+      "sha256": "2467422a3ab7314c044cc3cc411ef948886e5438dc996843553bf91a11c371b4"
     },
     {
       "path": "_tools/package-release.py",
@@ -316,6 +316,11 @@
       "path": "_tools/test-context-memory-bounded-load.py",
       "type": "file",
       "sha256": "bb184d16109b5cab8f3a81d34d912b6d1b4ab8c36a591747d8b886f7cffdce98"
+    },
+    {
+      "path": "_tools/test-context-memory-evidence-batch.py",
+      "type": "file",
+      "sha256": "85452433d3deeae7dcad8b84c5ac9e9ec20f2fb86f31be674b55d0917559b40f"
     },
     {
       "path": "_tools/test-context-memory-evidence-extraction.py",

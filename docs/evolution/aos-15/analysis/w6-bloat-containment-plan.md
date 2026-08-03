@@ -763,6 +763,25 @@ regression. Facade giảm `2.217 -> 2.073` dòng; capacity replay là `510/520`
 source/test và `10/80` docs. Deep doctor thật vẫn `FRESH`, đủ `94` receipt và `639`
 evidence reference trong `52,98s`, xác nhận extraction chưa tối ưu runtime/verdict.
 
+##### BR3b1 — STOP_AND_SPLIT checkpoint
+
+Task `aos15-w6-br3b1-batched-git-reader` mở tại base `e9625de` nhưng capacity replay
+sau prototype đạt `331/320` source-test line. Claim phải dừng với
+`CAPACITY_SOURCE_TEST_GROWTH_BUDGET_EXCEEDED`; byte hiện tại chỉ là WIP được bảo toàn,
+không phải implementation hoàn tất và chưa được tích hợp vào deep doctor.
+
+Inventory WIP: `evidence.py` hash `6f98f0dd5b6d6ebe9aab62e0038c6d87320c84f893095c957d48505564802028`,
+focused shard hash `85452433d3deeae7dcad8b84c5ac9e9ec20f2fb86f31be674b55d0917559b40f`,
+topology hash `2467422a3ab7314c044cc3cc411ef948886e5438dc996843553bf91a11c371b4`.
+`py_compile`, Ruff, Pyright và focused prototype `5/5` sạch dưới watchdog; kết quả này
+chỉ chứng minh checkpoint có thể tiếp tục, không miễn Final Review của child.
+
+BR3b1 được tách tuần tự: **BR3b1a** sở hữu bounded `cat-file --batch` session trong
+module riêng, protocol/size bound/process-tree kill/zero retry và focused proof;
+**BR3b1b** chỉ thêm HEAD-bound ancestry memoization theo lifetime của một deep run.
+Mỗi child có claim, envelope, checkpoint, Final Review và handoff riêng; BR3c1 vẫn là
+nơi duy nhất được tích hợp primitive vào deep doctor.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

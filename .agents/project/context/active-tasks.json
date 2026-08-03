@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br3b1-batched-git-reader",
+      "title": "Add bounded batched Git object reader with per-run memoization",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/context_memory/evidence.py",
+        ".agents/_tools/test-context-memory-evidence-batch.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "e9625de5a8c8e2d61a7a18410632fc4569404c7f",
+      "status": "active",
+      "claimed_at": "2026-08-03T08:52:06Z",
+      "updated_at": "2026-08-03T08:52:06Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-e5e4cefda187c564ff2d4d3f.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
