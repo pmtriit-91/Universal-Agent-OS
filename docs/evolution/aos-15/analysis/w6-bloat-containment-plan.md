@@ -439,6 +439,16 @@ cho đến khi BR1b1 durable.
   numeric ceiling, không waive threshold, và contract fixture chứng minh admission
   wording có thể enforce/review. Handoff BR1b2 mới mở BR2.
 
+**BR1b2 Final Review / result:** PASS. Planner, reviewer và maintenance đều yêu cầu
+caller-supplied capacity envelope cùng primitive admission trước source mutation;
+reviewer phải replay cùng envelope và đối chiếu `reason_codes`/`offending_paths`,
+không có inferred hoặc waived threshold. Contract fixture giữ nguyên `10` case và
+pass `10/10`; source/test growth `10/70`, documentation growth sau review `9/110`,
+data `0`. `py_compile`, Ruff check/format và Pyright exact-file pass; documentation
+và phase review `6/6`, working manifest/Core `278/278`, lifecycle/Adapter `BOUND`.
+Không sửa preflight/primitive behavior, P2a2b, registry aggregate hay MCP schema;
+BR2 vẫn blocked cho tới durable handoff.
+
 Mỗi node có claim, Final Review, content commit, continuation, handoff và refresh độc
 lập. GitHub-hosted Actions vẫn không được gọi trước ngày reset `2026-08-01`.
 

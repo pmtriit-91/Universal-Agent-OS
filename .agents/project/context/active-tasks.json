@@ -2971,6 +2971,37 @@
         ".agents/_tools/preflight.py",
         ".agents/_tools/test-preflight-capacity-admission.py"
       ]
+    },
+    {
+      "id": "aos15-w6-br1b2-admission-policy-projections",
+      "title": "Require caller-supplied capacity envelope in policy projections",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/_tools/test-task-capacity-contract.py",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "a48d9cf21febce67fe68de18d1cc87c6a1d9b358",
+      "status": "active",
+      "claimed_at": "2026-08-03T02:02:16Z",
+      "updated_at": "2026-08-03T02:02:16Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-9bc3876a78e75f95a6ef5bdc.json",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/_tools/test-task-capacity-contract.py"
+      ]
     }
   ]
 }

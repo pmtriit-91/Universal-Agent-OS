@@ -30,6 +30,9 @@ changing Agent OS.
    manifest/projection/receipt paths separately from source. If the declared scope,
    size, case, runtime, or checkpoint ceiling is crossed, return `STOP_AND_SPLIT`,
    preserve/inventory current bytes, and hand off or supersede the oversized claim.
+   Require a caller-supplied capacity envelope and primitive admission before source
+   mutation; missing or invalid admission is `STOP_AND_SPLIT`, with no inferred or
+   waived threshold.
 8. Validate changed skills and routing, then rebuild and verify the release
    manifest only after the tree passes a purity audit.
 9. Report the exact Git diff. Never stage, commit, push, deploy, or use

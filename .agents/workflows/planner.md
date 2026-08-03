@@ -32,6 +32,9 @@ Before an implementation claim or source mutation:
 5. state the executable-case budget and every potentially long command's timeout,
    heartbeat, process-tree termination, and retry policy;
 6. name the independent Final Review, checkpoint, and handoff boundary.
+7. require a caller-supplied capacity envelope (base commit, exact paths, artifact
+   classes, and budgets) and record the primitive admission before source mutation;
+   missing or invalid admission is `STOP_AND_SPLIT`, never an inferred threshold.
 
 If any declared threshold is crossed, output `STOP_AND_SPLIT` and make the
 current plan an index of bounded sub-plans/sub-tasks. Do not code first and decompose

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br1b1-preflight-capacity-admission-working",
-  "created_at": "2026-08-03T01:56:42Z",
+  "release_id": "aos15-w6-br1b2-admission-policy-projections-working",
+  "created_at": "2026-08-03T02:05:17Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "03f0f14867639c90731d9138ac1e61441589b6b0"
+    "created_from_repository_head": "a48d9cf21febce67fe68de18d1cc87c6a1d9b358"
   },
   "excluded_scopes": [
     "project/**",
@@ -530,7 +530,7 @@
     {
       "path": "_tools/test-task-capacity-contract.py",
       "type": "file",
-      "sha256": "c77f10a8d6b75f3875a873f0ba1929b2e81d7038fb4ab3def478c6ea8a55f680"
+      "sha256": "78aea0bd629481ed259edfce657d5ff276b4fa8a90f6a67dea5ffafdf49a9de9"
     },
     {
       "path": "_tools/test-task-growth-ratchet.py",
@@ -1250,7 +1250,7 @@
     {
       "path": "skills/agent-os-maintenance/SKILL.md",
       "type": "file",
-      "sha256": "86ef22c363c3ae7c1451a5889fd348866ff4ef4e8d2b1a6c82adc0b607cae510"
+      "sha256": "28b7cd85809eca8a191b6d65fef00fba4497fd7baf0db716fa80cd7af79f9fd7"
     },
     {
       "path": "skills/agent-os-maintenance/agents/openai.yaml",
@@ -1400,7 +1400,7 @@
     {
       "path": "workflows/planner.md",
       "type": "file",
-      "sha256": "ee70bd5704a30d0f091a3ed3e44020b5871d071d9e91ec710a93efb5a561bad6"
+      "sha256": "8a6d149292f3c0268ef1881e1da2c10794b1accf5f62038ebab95ee7f50111ae"
     },
     {
       "path": "workflows/refactoring.md",
@@ -1410,7 +1410,7 @@
     {
       "path": "workflows/reviewer.md",
       "type": "file",
-      "sha256": "07ccfa84802472ca8ebe53ca939203b642b01c5049c390d17080e4e66f91c5bb"
+      "sha256": "f1854561da1964e1bd229eec97d3d11a1388820f890a5b15957db0c649353fbb"
     }
   ]
 }
