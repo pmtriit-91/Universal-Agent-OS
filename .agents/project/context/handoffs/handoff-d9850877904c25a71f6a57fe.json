@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d9850877904c25a71f6a57fe",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br3d1-deep-cache-runtime",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "8b40dc21b1afb107967e609c4fc62546dfb7c652",
+  "created_at": "2026-08-03T12:45:44Z",
+  "verified_outcomes": [
+    "BR3d1 thêm fail-closed deep doctor cache bind project, HEAD, handoff tree và task-ledger tree; public handoffs vẫn full traversal và trả đủ receipt.",
+    "Doctor thật giữ exact FRESH và durability 103 receipt/661 evidence reference: cold 16,78s, cache hit 2,16s; cache application-owned được Git ignore.",
+    "Focused 8/8, BR3d0 5/5, BR3c1/BR3c0 8/8, evidence 10/10 + 8/8, ledger/topology 8/8, bounded-load 10/10, full Context Memory 55/55 và static checks đều sạch dưới watchdog.",
+    "Capacity đóng ở 302/360 source-test và 18/80 docs; content commit 8b40dc2, working manifest/Core 301/301 và lifecycle/Adapter BOUND."
+  ],
+  "unresolved_risks": [
+    "Cache TTL tối đa 300s là tối ưu runtime, không phải authority; mọi mismatch/corrupt/expired/race/write failure vẫn phải fallback deep.",
+    "Hosted GitHub Actions không được chạy vì CI đang ở workflow_dispatch thủ công theo quyết định của owner."
+  ],
+  "next_action": "Refresh Context Memory sau terminal handoff, rồi đánh giá checkpoint BR3 trước khi claim BR4 governance compaction bằng task và capacity envelope riêng.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/deep_receipt.py",
+      "sha256": "aa00de9e8bf0fef182175c38289e83ab23192f21c80e3d0290d837ed70550325",
+      "git_commit": "8b40dc21b1afb107967e609c4fc62546dfb7c652"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-deep-cache.py",
+      "sha256": "84c41c36212c901cec48ded198d47a1fb8e96d5747b751373ffbe7ee8324deec",
+      "git_commit": "8b40dc21b1afb107967e609c4fc62546dfb7c652"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "fcbd8161bf5ca7474d6b3f628527644c61bd9c7a5a9a890d2a493ccb1f27b85c",
+      "git_commit": "8b40dc21b1afb107967e609c4fc62546dfb7c652"
+    }
+  ],
+  "content_sha256": "d8d40f7b18844a51ba1ab708916b457d7a088b6a368b55c25e4f0c26da9e82f8"
+}
