@@ -3149,10 +3149,10 @@
         ".agents/_tools/module-topology.json",
         "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
       ],
-      "base_commit": "e0eb2e531f26e8591ca1a28b1e1019cfe4aa1c14",
-      "status": "active",
+      "base_commit": "8e9337062378de9d15119153b4ef6f8af6d6cc6b",
+      "status": "handed-off",
       "claimed_at": "2026-08-03T03:56:30Z",
-      "updated_at": "2026-08-03T03:56:30Z",
+      "updated_at": "2026-08-03T04:00:31Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/README.md",
@@ -3161,7 +3161,8 @@
         ".agents/core/contracts/task-ledger-v2-index.schema.json",
         ".agents/core/contracts/task-ledger-v2-segment.schema.json",
         ".agents/project/context/handoffs/handoff-57b31507b24307b1ed2f92aa.json",
-        ".agents/project/context/handoffs/handoff-85a9dfa376adba8831b923c2.json"
+        ".agents/project/context/handoffs/handoff-85a9dfa376adba8831b923c2.json",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ]

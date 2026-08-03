@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b6ae5944e94b22a1d562d14b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br2c-task-ledger-migration-rollback",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "8e9337062378de9d15119153b4ef6f8af6d6cc6b",
+  "created_at": "2026-08-03T04:00:31Z",
+  "verified_outcomes": [
+    "BR2c0 hoàn tất inventory trước mutation và không thay đổi source, test hoặc schema.",
+    "Migration/rollback được khóa vào Context Memory plan/apply transaction để kế thừa exact-byte restore và process guard hiện hữu.",
+    "Dependency context-memory-plan.schema.json được phát hiện trước code và kích hoạt STOP_AND_SPLIT thay vì mở rộng claim ngầm.",
+    "Capacity replay ADMITTED với 0 source/test line, 18 documentation line; documentation và phase contract cùng đạt 6/6."
+  ],
+  "unresolved_risks": [
+    "BR2c migration/rollback chưa được triển khai; BR2c1 phải nhận đủ sáu non-generated path gồm Context Memory plan schema.",
+    "Actual v1 application ledger vẫn chưa được migrate và không được thay đổi trước khi BR2c1 pass Final Review."
+  ],
+  "next_action": "Sau handoff và refresh, claim BR2c1 với đúng sáu path đã ghi trong W6 plan; giữ ceiling 420 source/test line, 80 documentation line và tối đa 10 case.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "a7c12fa6a2e416dabbf200652a93176284d799c6304d0e47e8d51e8f5602bbbf",
+      "git_commit": "8e9337062378de9d15119153b4ef6f8af6d6cc6b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "22fda0cc395f6e84d7d8b4da417f72765ee3eb1e2d7d65fc1519d9dd45cdabde",
+      "git_commit": "8e9337062378de9d15119153b4ef6f8af6d6cc6b"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-57b31507b24307b1ed2f92aa.json",
+      "sha256": "3b4b7ed078b509a74bfd132487b71de0b1a17529cb1da300af5211612c6eae2d",
+      "git_commit": "8e9337062378de9d15119153b4ef6f8af6d6cc6b"
+    }
+  ],
+  "content_sha256": "3bd93658b0c4b4332975d684d1664551699e87827280af6a982bf593ee88dc28"
+}
