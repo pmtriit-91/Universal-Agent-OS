@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br3a0-health-load-extraction",
-      "title": "Extract Context Memory health and load boundary with parity",
-      "owner": "codex-maintainer",
-      "scope": [
-        ".agents/_tools/agent_os_context_memory.py",
-        ".agents/_tools/context_memory/health.py",
-        ".agents/_tools/test-context-memory-health-extraction.py",
-        ".agents/_tools/module-topology.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
-      ],
-      "base_commit": "47497fb1178d83aa94af42fda24a007b431a6dca",
-      "status": "active",
-      "claimed_at": "2026-08-03T07:03:52Z",
-      "updated_at": "2026-08-03T07:03:52Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/project/context/handoffs/handoff-bad5d7b2449a160056f4b24a.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "fdd1ca640fbf0fabdaa87ce644b6f922a888663b7bf790c4593e18524f7d4272"
+    "sha256": "5c280b0c639fd77250e1e153d69d8d0e3865038d932caedd510ae73ab3db10c6"
   }
 }
