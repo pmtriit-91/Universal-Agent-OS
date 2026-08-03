@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br1a2-growth-ratchet-activation-working",
-  "created_at": "2026-07-30T10:14:27Z",
+  "release_id": "aos15-w6-br1b1-preflight-capacity-admission-working",
+  "created_at": "2026-08-03T01:56:42Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "16518720956233b2d02f6746dc03802b2bd1f926"
+    "created_from_repository_head": "03f0f14867639c90731d9138ac1e61441589b6b0"
   },
   "excluded_scopes": [
     "project/**",
@@ -270,7 +270,7 @@
     {
       "path": "_tools/preflight.py",
       "type": "file",
-      "sha256": "135e72f7db3c78d1c069450876d3656ac7c293e26075495c0d09e61cfa6792ab"
+      "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574"
     },
     {
       "path": "_tools/run-agent-os-evals.py",
@@ -481,6 +481,11 @@
       "path": "_tools/test-portable-paths.py",
       "type": "file",
       "sha256": "9ed4fe357e865de9c4d3a42b8a19fd4d4d806fbfb99a78803fb5273e88f51366"
+    },
+    {
+      "path": "_tools/test-preflight-capacity-admission.py",
+      "type": "file",
+      "sha256": "3517061e2fef9ed167cb35bc89109da85330c5d6dd9f06491b3f8da6ea800017"
     },
     {
       "path": "_tools/test-project-genesis-adversarial.py",

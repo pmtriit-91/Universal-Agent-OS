@@ -6,14 +6,16 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import stat
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 from agent_os_capabilities import validate_catalog
-from agent_os_research import validate_registry as validate_research_registry
+from agent_os_capacity import INPUT_MAX_BYTES, check_growth
 from agent_os_domain import settings_snapshot
+from agent_os_research import validate_registry as validate_research_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -171,6 +173,35 @@ def check_mode(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def check_capacity_envelope(path: Path) -> dict[str, Any]:
+    """Run the canonical growth primitive against a caller-supplied envelope."""
+    try:
+        metadata = path.lstat()
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > INPUT_MAX_BYTES:
+            raise OSError("capacity envelope must be a bounded regular file")
+        envelope = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return {
+            "ok": False,
+            "state": "BLOCKED",
+            "reason_codes": ["CAPACITY_ENVELOPE_INVALID"],
+            "offending_paths": [],
+            "measurements": [],
+            "generated": [],
+        }
+    return check_growth(PROJECT_ROOT, envelope)
+
+
+def merge_capacity_admission(result: dict[str, Any], capacity: dict[str, Any]) -> dict[str, Any]:
+    """Attach primitive admission without changing its reason/path semantics."""
+    result["capacity_admission"] = capacity
+    result["ok"] = bool(result.get("ok")) and bool(capacity.get("ok"))
+    if not capacity.get("ok"):
+        result["reason_codes"] = list(capacity.get("reason_codes", []))
+        result["offending_paths"] = list(capacity.get("offending_paths", []))
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Universal Agent OS preflight")
     parser.add_argument("--mode", choices=["FAST", "STANDARD", "DEEP"])
@@ -178,13 +209,20 @@ def main() -> None:
     parser.add_argument("--capability", default="")
     parser.add_argument("--scan-git-staged", action="store_true")
     parser.add_argument("--validate-paths", action="store_true")
+    parser.add_argument("--capacity-envelope", type=Path)
     args = parser.parse_args()
     if args.validate_paths:
         result = validate_paths()
     elif args.mode:
         result = check_mode(args)
+    elif args.capacity_envelope:
+        result = {"ok": True, "version": VERSION, "errors": [], "warnings": []}
     else:
         result = {"ok": False, "version": VERSION, "errors": ["--mode or --validate-paths is required"]}
+    if args.capacity_envelope:
+        result = merge_capacity_admission(
+            result, check_capacity_envelope(args.capacity_envelope)
+        )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     sys.exit(0 if result.get("ok") else 2)
 

@@ -2943,6 +2943,33 @@
         ".agents/project/context/handoffs/handoff-cbd3d0abd334d67ef9d3504f.json",
         ".agents/_tools/preflight.py"
       ]
+    },
+    {
+      "id": "aos15-w6-br1b1-preflight-capacity-admission",
+      "title": "Bind explicit capacity envelope to the preflight CLI",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/preflight.py",
+        ".agents/_tools/test-preflight-capacity-admission.py",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "03f0f14867639c90731d9138ac1e61441589b6b0",
+      "status": "active",
+      "claimed_at": "2026-08-03T01:50:36Z",
+      "updated_at": "2026-08-03T01:50:36Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-149dc581669c5f8728ed851b.json",
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/preflight.py"
+      ]
     }
   ]
 }

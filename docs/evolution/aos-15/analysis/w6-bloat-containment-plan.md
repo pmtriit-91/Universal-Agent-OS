@@ -411,6 +411,16 @@ Mỗi node có Final Review, content commit, continuation, handoff và refresh r
   `py_compile`, Ruff check/format, Pyright exact-file, documentation/phase review,
   working manifest/Core và lifecycle/Adapter phải pass trước handoff.
 
+**BR1b1 Final Review / result:** PASS. Adapter chỉ gọi `check_growth` và giữ nguyên
+`reason_codes`/`offending_paths`; envelope thiếu hoặc không đọc được trả
+`CAPACITY_ENVELOPE_INVALID`, không có threshold nội suy. Focused fixture pass `6/6`
+trong `0.58s`; `py_compile`, Pyright exact-file và Ruff scoped contract pass; fixture
+đã format sạch. Growth ratchet `ADMITTED`: source/test `189/190`, documentation
+`0/70`, data `0`; manifest/Core `278/278`, documentation/phase review `6/6`,
+lifecycle/Adapter `BOUND`. Không sửa primitive, P2a2b, registry aggregate hay MCP
+schema. Content checkpoint đủ điều kiện; handoff tiếp theo phải giữ BR1b2 blocked
+cho đến khi BR1b1 durable.
+
 ##### BR1b2 — Admission policy projections
 
 - **Dependency:** chỉ mở sau BR1b1 durable handoff; adapter và fixture của BR1b1 chỉ
