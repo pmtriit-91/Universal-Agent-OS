@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c1adf0d2e5a7a1f5cfea04d9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs2-decomposition-inventory",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "0f30cf7c0f84e5f21b41689aadd80730568eda8f",
+  "created_at": "2026-08-03T15:08:07Z",
+  "verified_outcomes": [
+    "RS2 inventory-only đo stage_bundle 104 dòng, plan_restore 163 và validate_restore_plan 161, tổng 428; cả family được STOP_AND_SPLIT trước source mutation.",
+    "RS2 là nested parent không executable gồm RS2a stage-plan, RS2b0 shared restore contracts và RS2b1 plan validation; RS vẫn giữ năm top-level child, nested RS2 chỉ ba child.",
+    "RS2b0 tách riêng vì validator dùng field/ID/hash/time/collision primitives chung với backup và receipt; boundary này tránh cả reverse facade import lẫn duplicate contract.",
+    "Mỗi child có đúng năm non-generated path, source/test/module/shard/topology/case ceiling riêng; outer facade, driver lớn, schema, backup/receipt/apply, P2a2b và hosted CI read-only.",
+    "Final Review PASS: capacity ADMITTED 0/0 source-test, 29/100 documentation, 0 data; docs/phase 6/6, portable paths 12/12, source/test/schema/topology/release state không đổi. Content commit là 0f30cf7c0f84e5f21b41689aadd80730568eda8f."
+  ],
+  "unresolved_risks": [
+    "RS2a projected module và parity shard nằm sát ceiling 480; phải replay caller-supplied envelope trước Final Review và STOP_AND_SPLIT nếu vượt, không tăng ceiling hoặc giảm proof.",
+    "Shared contracts chỉ được chuyển ở RS2b0 sau RS2a handoff; RS2a không được kéo plan-validator primitives vào scope.",
+    "GitHub Actions vẫn workflow_dispatch thủ công; local proof không được overclaim hosted cross-platform evidence."
+  ],
+  "next_action": "Refresh Context Memory rồi claim riêng BR5-RS2a stage-plan extraction trên exact refreshed base: chỉ stage_bundle và plan_restore vào continuity_portability_restore/stage_plan.py, tối đa năm non-generated path, 480 source/test dòng và 7 focused case. RS2b0/RS2b1, RS3-RS5, TX/LC/CL/X và P2a2b tiếp tục blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "0d729d4757dfd8cc8bad9894135f7f9776b358fced18bd71be9ec60101ebc237",
+      "git_commit": "0f30cf7c0f84e5f21b41689aadd80730568eda8f"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-2ab01a98182ba6c965683563.json",
+      "sha256": "f03671d8b88b8714f62eb4c827bd87a288f289fb9afb25c0f27decbf0abd8963",
+      "git_commit": "0f30cf7c0f84e5f21b41689aadd80730568eda8f"
+    }
+  ],
+  "content_sha256": "ec9444dba866d0c811419516b6df69bcb71b937b0867936bdc498055bb733cc5"
+}
