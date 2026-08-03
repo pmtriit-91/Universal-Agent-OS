@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "handoff-293c6e7d6c13ca7654eb0e7c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1b2-admission-policy-projections",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10",
+  "created_at": "2026-08-03T02:07:30Z",
+  "verified_outcomes": [
+    "BR1b2 requires a caller-supplied capacity envelope and primitive admission before source mutation in planner, reviewer and Agent OS maintenance projections.",
+    "Reviewer policy replays the same envelope and compares primitive reason_codes and offending_paths; missing, invalid or mismatched admission is STOP_AND_SPLIT.",
+    "Focused capacity contract fixture passed 10/10 cases without expanding its bounded case budget.",
+    "Self-ratchet is ADMITTED from BR1b1 base: source/test growth 10/70, documentation growth 19/110 and data growth 0; no oversized path was introduced.",
+    "py_compile, Ruff check/format, Pyright exact-file, documentation and phase review 6/6, working manifest/Core 278/278 and lifecycle/Adapter BOUND all passed locally under the bounded watchdog.",
+    "No primitive, preflight behavior, P2a2b, registry aggregate or MCP schema was changed; hosted GitHub Actions were not run."
+  ],
+  "unresolved_risks": [
+    "BR2 remains blocked until this BR1b2 handoff and Context Memory refresh are durable.",
+    "The working manifest is a working-baseline for this local checkpoint, not a hosted release proof.",
+    "Historical Context Memory validation retains 23 unrecoverable legacy evidence warnings; no new warning was introduced.",
+    "Hosted GitHub Actions evidence remains intentionally absent while the account credit constraint is in effect."
+  ],
+  "next_action": "Refresh Context Memory from this handoff, then inventory and claim BR2 only as a bounded schema/index/segment sub-plan; keep BR1b1 adapter/fixture and all P2a2b/MCP surfaces read-only.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "727f1a37f55bceff0c3114142cfd5c0784b9a874e07ebe403504806b61f6edd3",
+      "git_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10"
+    },
+    {
+      "path": ".agents/workflows/planner.md",
+      "sha256": "8a6d149292f3c0268ef1881e1da2c10794b1accf5f62038ebab95ee7f50111ae",
+      "git_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10"
+    },
+    {
+      "path": ".agents/workflows/reviewer.md",
+      "sha256": "f1854561da1964e1bd229eec97d3d11a1388820f890a5b15957db0c649353fbb",
+      "git_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10"
+    },
+    {
+      "path": ".agents/skills/agent-os-maintenance/SKILL.md",
+      "sha256": "28b7cd85809eca8a191b6d65fef00fba4497fd7baf0db716fa80cd7af79f9fd7",
+      "git_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "78aea0bd629481ed259edfce657d5ff276b4fa8a90f6a67dea5ffafdf49a9de9",
+      "git_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "16cbe2ca1bbc60392b653fc616d1065e28bc0d1f9fa6d7d89de0bebb9cd3cc50",
+      "git_commit": "84b1a1136c5c9d7ba20d69ba98f2b72d1dda2e10"
+    }
+  ],
+  "content_sha256": "230900afa5c27760b7dd6724f2d4b2777e1ac8d87fbd3c7ab10a614e82407975"
+}
