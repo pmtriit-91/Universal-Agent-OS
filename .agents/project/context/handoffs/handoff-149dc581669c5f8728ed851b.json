@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "handoff-149dc581669c5f8728ed851b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1b-capacity-admission-split",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "669fc435acdbcaed7deec5c924b5fda7cc6c13b3",
+  "created_at": "2026-08-03T01:48:29Z",
+  "verified_outcomes": [
+    "Read-only inventory found that the original BR1b scope combined an executable CLI adapter, three independent policy projections, and release closeout while omitting its focused verification path.",
+    "STOP_AND_SPLIT replaced BR1b with BR1b1 explicit preflight admission adapter and BR1b2 admission policy projections; each child has exact writable scope, budget, Final Review and handoff boundary.",
+    "No source or test behavior was changed in the inventory checkpoint.",
+    "Final Review passed: growth ratchet ADMITTED with zero source or test growth, documentation and phase-review each passed 6 of 6, working manifest and Core matched 277 of 277, and lifecycle plus Adapter remained BOUND."
+  ],
+  "unresolved_risks": [
+    "BR1b1 and BR1b2 remain unclaimed and must not be merged back into one implementation task.",
+    "BR1b1 must keep the preflight adapter compatible when no envelope is supplied and must not create a competing universal threshold.",
+    "BR1b2 must remain a projection of project governance; it cannot redefine numeric Capacity Gate ceilings.",
+    "No hosted CI evidence is claimed for this inventory-only checkpoint."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then claim only BR1b1 explicit preflight admission adapter; preserve BR1b2 as a separate dependency and do not open BR2 or P2a2b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "b667e5d741664f9c03c6d5ebb83edb8cce373a26f3fcfac968092159f7f64cb2",
+      "git_commit": "669fc435acdbcaed7deec5c924b5fda7cc6c13b3"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "669fc435acdbcaed7deec5c924b5fda7cc6c13b3"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-cbd3d0abd334d67ef9d3504f.json",
+      "sha256": "30da9b88103e9c015a59c9dcaa934d8d7337badfd6bf2024698363f258775704",
+      "git_commit": "669fc435acdbcaed7deec5c924b5fda7cc6c13b3"
+    }
+  ],
+  "content_sha256": "5a9602daf8c01799fee50c44f347226e5bd3f48400f65be542bba62331fb204c"
+}
