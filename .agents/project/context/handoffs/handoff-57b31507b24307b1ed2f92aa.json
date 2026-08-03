@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-57b31507b24307b1ed2f92aa",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br2b-task-ledger-v2-transition",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "059d1c4fb61c0b35ae7549f1a8eebed7ccc8967d",
+  "created_at": "2026-08-03T03:21:41Z",
+  "verified_outcomes": [
+    "BR2b bounded v1/v2 reader and immutable terminal segment boundary is implemented behind the existing Context Memory facade.",
+    "v1 validation and plan behavior remains compatible; v2 active reads verify the index reference and SHA-256 without loading explicit-only history.",
+    "Explicit terminal handoff builds one new bounded segment, records predecessor/successor and hash metadata, rejects duplicate terminal IDs and corrupt history, and never rewrites an old segment.",
+    "Focused transition shard passes 10/10; v1 parity passes 8/8; full Context Memory regression passes 55/55.",
+    "Ruff, Pyright, py_compile, Capacity Gate, documentation review 6/6, phase review 6/6, Core 286/286 and lifecycle Adapter BOUND pass locally."
+  ],
+  "unresolved_risks": [
+    "The repository's live application ledger remains v1; no migration was performed and BR2c owns canonical v1-to-v2 migration and rollback.",
+    "BR2b does not provide clean-clone integrity or explicit history query pagination; BR2d owns that proof.",
+    "Context Memory doctor still reports 23 known historical unrecoverable evidence warnings; they predate BR2b.",
+    "Hosted GitHub Actions remain out of scope while the user's quota is exhausted."
+  ],
+  "next_action": "Commit and refresh this handoff to FRESH, then claim only aos15-w6-br2c-task-ledger-v1-v2-migration-rollback with a new bounded envelope; keep BR2d, BR3-BR5, P2a2b, transaction/portability and MCP behavior read-only.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "059d1c4fb61c0b35ae7549f1a8eebed7ccc8967d"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "ce9c418bacc6cd7982dc52dfe3153917affd919fa1ce89b9a4ca9f6c0b6c80df",
+      "git_commit": "059d1c4fb61c0b35ae7549f1a8eebed7ccc8967d"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "1013a4539294caf4598c3c9a9eb6e4cac2bf5f03b9ba794232c97a20b1523003",
+      "git_commit": "059d1c4fb61c0b35ae7549f1a8eebed7ccc8967d"
+    },
+    {
+      "path": ".agents/_tools/context_memory/task_ledger.py",
+      "sha256": "149846d9374e26dcfb1725d85d5579236b5fc69e5a919abdb194f30378ea4dd8",
+      "git_commit": "059d1c4fb61c0b35ae7549f1a8eebed7ccc8967d"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-task-ledger-v2-transition.py",
+      "sha256": "7bce86665a953699313ab1921d2184f426d15c351533f554ba37c2ff18be6dd0",
+      "git_commit": "059d1c4fb61c0b35ae7549f1a8eebed7ccc8967d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e793fd784a26faef25f7fe495528b422e6555427669b74ffbce234180f314638",
+      "git_commit": "059d1c4fb61c0b35ae7549f1a8eebed7ccc8967d"
+    }
+  ],
+  "content_sha256": "098d2564ff66b99d0432fc1bbc9b21fd2ef0c570f6d12b320c1baa96e55ee919"
+}
