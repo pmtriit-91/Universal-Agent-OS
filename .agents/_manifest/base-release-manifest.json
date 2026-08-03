@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br3c0-handoff-validation-working",
-  "created_at": "2026-08-03T09:50:23Z",
+  "release_id": "aos15-w6-lock-platform-binding-working",
+  "created_at": "2026-08-03T10:05:57Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c586f6f4ceb4a42dc01154c81255ceeb476dc291"
+    "created_from_repository_head": "175aba754c9947184920fcae0d74019219ae3943"
   },
   "excluded_scopes": [
     "project/**",
@@ -250,7 +250,7 @@
     {
       "path": "_tools/agent_os_transaction_lock.py",
       "type": "file",
-      "sha256": "549eed57cf6d43c69120d01290cbe02d15e7eea97639099b5889f30bc26cad4a"
+      "sha256": "e2fa2846fc8cb953d285c1a3807ff0db20aa43db461d1e1199ac1f1476624507"
     },
     {
       "path": "_tools/agent_os_transactions.py",

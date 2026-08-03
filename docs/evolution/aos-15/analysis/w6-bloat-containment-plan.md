@@ -823,6 +823,17 @@ evidence/batch và task-ledger/topology regression đều sạch; `py_compile`, 
 Pyright qua dưới watchdog. Facade giảm `2.073 -> 1.886` dòng; capacity replay dùng
 `441/520` source-test line và nằm trong documentation budget `80` dòng.
 
+##### Transaction-lock platform binding remediation
+
+Child `aos15-w6-lock-platform-binding-diagnostic` sửa editor portability diagnostic
+trước BR3c1. Backend chuẩn `msvcrt`/`fcntl` được bind động theo platform qua một tên
+module duy nhất, nên Pylance không còn tham chiếu tên chỉ tồn tại ở nhánh OS khác;
+kernel lock, stable metadata, fail-closed và release semantics không đổi.
+
+Final Review `PASS`: Pyright sạch trên current/Windows/Darwin, Ruff và `py_compile`
+sạch; primitive `10/10`, coordination `7/7` và aggregate stale-lock `4/4` qua dưới
+watchdog. Capacity replay là `0/30` source-test growth và `11/30` documentation.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

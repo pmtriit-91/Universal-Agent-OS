@@ -9,13 +9,11 @@ import os
 import secrets
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from importlib import import_module
 from pathlib import Path
 from typing import NoReturn
 
-if os.name == "nt":
-    import msvcrt
-else:
-    import fcntl
+_LOCK_API = import_module("msvcrt" if os.name == "nt" else "fcntl")
 
 LOCK_FORMAT = "agent-os-transaction-lock-v1"
 MAX_METADATA_BYTES = 1024
@@ -96,9 +94,9 @@ def _kernel_lock(descriptor: int) -> str:
     try:
         if os.name == "nt":
             os.lseek(descriptor, 0, os.SEEK_SET)
-            msvcrt.locking(descriptor, msvcrt.LK_NBLCK, 1)
+            _LOCK_API.locking(descriptor, _LOCK_API.LK_NBLCK, 1)
             return "windows-msvcrt"
-        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _LOCK_API.flock(descriptor, _LOCK_API.LOCK_EX | _LOCK_API.LOCK_NB)
         return "posix-flock"
     except OSError as error:
         if error.errno in BUSY_ERRNOS:
@@ -147,8 +145,8 @@ def release_transaction_lock(handle: TransactionLockHandle) -> None:
         return
     if handle.backend == "windows-msvcrt":
         os.lseek(handle.descriptor, 0, os.SEEK_SET)
-        msvcrt.locking(handle.descriptor, msvcrt.LK_UNLCK, 1)
+        _LOCK_API.locking(handle.descriptor, _LOCK_API.LK_UNLCK, 1)
     else:
-        fcntl.flock(handle.descriptor, fcntl.LOCK_UN)
+        _LOCK_API.flock(handle.descriptor, _LOCK_API.LOCK_UN)
     os.close(handle.descriptor)
     handle.released = True

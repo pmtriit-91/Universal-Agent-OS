@@ -1,7 +1,25 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-lock-platform-binding-diagnostic",
+      "title": "Bind transaction lock backend without platform-undefined names",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_transaction_lock.py",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "175aba754c9947184920fcae0d74019219ae3943",
+      "status": "active",
+      "claimed_at": "2026-08-03T10:03:22Z",
+      "updated_at": "2026-08-03T10:03:22Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-d452590697a11d97011fdc19.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
