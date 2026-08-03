@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6bc64d8eb39d85ff317a6b8b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br3b1b-head-ancestry-memoization",
+  "from_owner": "codex-next-maintainer",
+  "to_owner": null,
+  "base_commit": "e829eb1168d6321df6b678a9dc8bca5c295790b9",
+  "created_at": "2026-08-03T09:36:42Z",
+  "verified_outcomes": [
+    "BR3b1b đã hoàn tất tại content commit 9c98082 và handoff receipt f14e99f98d846f42d620b771 đã được commit bền vững.",
+    "Remediation này chỉ terminalize child đã hoàn tất để active ledger trở về 0; không thay đổi source hoặc mở BR3c0."
+  ],
+  "unresolved_risks": [
+    "Deep doctor integration vẫn deferred cho BR3c1 theo decomposition đã khóa."
+  ],
+  "next_action": "Claim BR3c0 handoff validation extraction parity bằng task và capacity envelope riêng; giữ BR3c1 pending.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-f14e99f98d846f42d620b771.json",
+      "sha256": "df52d50b85c6cced9e91cc6e0f50932dfbf829632915efd31f4f411f39fdbee6",
+      "git_commit": "e829eb1168d6321df6b678a9dc8bca5c295790b9"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "b36a0103a13617ab6b9b6cfa8d0cb8016fea54a9bbfb5213777347ae9fde80c6",
+      "git_commit": "e829eb1168d6321df6b678a9dc8bca5c295790b9"
+    }
+  ],
+  "content_sha256": "ab5d8daecf7bcaee20e9cc18c1b0831c1eb832526cfa33f1dcb1421be7d6e741"
+}

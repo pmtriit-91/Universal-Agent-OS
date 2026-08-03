@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000011",
+  "sequence": 11,
+  "records": [
+    {
+      "id": "aos15-w6-br3b1b-head-ancestry-memoization",
+      "title": "Add per-run HEAD and ancestry memoization",
+      "owner": "codex-next-maintainer",
+      "scope": [
+        ".agents/_tools/context_memory/git_batch.py",
+        ".agents/_tools/test-context-memory-evidence-batch.py",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "e829eb1168d6321df6b678a9dc8bca5c295790b9",
+      "status": "handed-off",
+      "claimed_at": "2026-08-03T09:24:11Z",
+      "updated_at": "2026-08-03T09:36:42Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-5eb631177a418bf8b9010b86.json",
+        ".agents/project/context/handoffs/handoff-f14e99f98d846f42d620b771.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000010",
+  "successor": null
+}
