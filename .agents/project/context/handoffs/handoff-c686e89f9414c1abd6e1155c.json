@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c686e89f9414c1abd6e1155c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br2d-task-ledger-clean-clone-proof",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "03e38e2a01c9535968ad7ad57ae85fbea3d6fa87",
+  "created_at": "2026-08-03T06:47:24Z",
+  "verified_outcomes": [
+    "Clean-clone proof reconstructs bounded v2 history and keeps default reads index-only.",
+    "Reader fails closed for missing/hash/project/duplicate-ID/duplicate-sequence/rollover corruption.",
+    "Focused 8/8, transition 10/10, migration 10/10, parity 8/8, and full Context Memory 55/55 passed.",
+    "Capacity replay admitted 178/260 source-test lines and 22/80 documentation lines."
+  ],
+  "unresolved_risks": [
+    "Hosted GitHub Actions verification remains manual and was not triggered.",
+    "BR3 load/doctor performance and explicit product history UX remain unopened."
+  ],
+  "next_action": "Refresh Context Memory, then inventory BR3 load and doctor only; STOP_AND_SPLIT before behavior mutation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test-context-memory-task-ledger-v2-clean-clone.py",
+      "sha256": "3025ed17a020de1150d03845a6f4ff5236d3d462e1469295abde355fa5128f06",
+      "git_commit": "03e38e2a01c9535968ad7ad57ae85fbea3d6fa87"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "28840891df664c84fb4b5a3bd834e5f3952de5cdb90c8add21235452f24602d4",
+      "git_commit": "03e38e2a01c9535968ad7ad57ae85fbea3d6fa87"
+    },
+    {
+      "path": ".agents/project/context/task-ledger/index.json",
+      "sha256": "a1733938fcad33198db6843c3b108018f71f25082168d8af480592bd6834c33b",
+      "git_commit": "03e38e2a01c9535968ad7ad57ae85fbea3d6fa87"
+    }
+  ],
+  "content_sha256": "5d7bf62d8810f04308447e3f1809083c25c8ed120e95e997959b49b6cafcf612"
+}
