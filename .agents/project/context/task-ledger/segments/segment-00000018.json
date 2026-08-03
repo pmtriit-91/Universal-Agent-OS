@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000018",
+  "sequence": 18,
+  "records": [
+    {
+      "id": "aos15-w6-br4b-w6-plan-compaction",
+      "title": "Compact W6 plan into parent registry and current boot card",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md"
+      ],
+      "base_commit": "96a3f95d847e08eaabe86721cb093978fde45297",
+      "status": "handed-off",
+      "claimed_at": "2026-08-03T14:13:06Z",
+      "updated_at": "2026-08-03T14:16:21Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-11f6515327758a311025d8bc.json",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000017",
+  "successor": null
+}
