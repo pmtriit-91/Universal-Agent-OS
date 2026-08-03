@@ -3019,10 +3019,10 @@
         ".agents/project/context/context-manifest.json",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "1649a86e6f50eed33f8b1b3ff715ad5591f3f6f5",
-      "status": "active",
+      "base_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28",
+      "status": "handed-off",
       "claimed_at": "2026-08-03T02:17:50Z",
-      "updated_at": "2026-08-03T02:17:50Z",
+      "updated_at": "2026-08-03T02:20:54Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/README.md",

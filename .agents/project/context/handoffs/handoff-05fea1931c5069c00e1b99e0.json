@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-05fea1931c5069c00e1b99e0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br2-task-ledger-v2-inventory",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28",
+  "created_at": "2026-08-03T02:20:54Z",
+  "verified_outcomes": [
+    "BR2 inventory is a parent index with zero source/test/schema mutation and zero executable case; the durable W6 plan now records five bounded children.",
+    "Inventory at base 1649a86 found 93 task records (81 handed-off, 9 complete, 3 cancelled, 0 active), a 140277-byte ledger, 83 handoff receipts, a 288191-byte handoff tree, a 2511-line Context Memory engine, a 1640-line 55-case driver and a 1710-line continuity transaction owner.",
+    "BR2a covers v2 contract plus topology/index schema; BR2b0 is extraction-first v1 compatibility parity; BR2b covers dual-reader and immutable terminal segments; BR2c covers canonical migration/rollback; BR2d covers clean-clone integrity proof.",
+    "Public active-tasks.json remains the stable facade; proposed application-owned task-ledger segments are bounded by deterministic index/hash/rollover metadata and history is never loaded by default.",
+    "Constitution-first and architecture challenge resolved the oversized-owner sequencing blocker by requiring BR2b0 before behavior mutation; no new cases may be added to test-context-memory.py.",
+    "Growth ratchet is ADMITTED with source/test 0/0, documentation 64/90 and data 0; documentation/phase review passed 6/6 and py_compile passed for exact inventory owners."
+  ],
+  "unresolved_risks": [
+    "BR2a implementation remains unopened; its schema/index/segment contract must receive a fresh capacity envelope and independent focused shard.",
+    "BR2b0 must prove engine net non-growth and exact v1 parity before dual-reader behavior is allowed.",
+    "Historical Context Memory validation retains 23 unrecoverable legacy evidence warnings; no new warning was introduced.",
+    "Hosted GitHub Actions evidence is intentionally absent and P2a2b remains frozen until the W6 remediation lane completes."
+  ],
+  "next_action": "Refresh Context Memory from this handoff, then claim only BR2a as a bounded schema/index/segment contract task; keep BR2b0/BR2b/BR2c/BR2d, BR3-BR5, P2a2b, transaction/portability and MCP surfaces read-only until their predecessor handoff.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "ce9c418bacc6cd7982dc52dfe3153917affd919fa1ce89b9a4ca9f6c0b6c80df",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "54b1cc7cc69c13cee6ac05c7e12930e0ac88467836d4f694f39904c6ac736db9",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": ".agents/core/contracts/active-task-ledger.schema.json",
+      "sha256": "ff442ad473d9e5ad3d16814e5b0f75bf32409202349909bd235e21f1aebb73dd",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": ".agents/core/contracts/context-memory-plan.schema.json",
+      "sha256": "787e40543e8284a6aa36b208563d0ecd596308543986194ddb1e47d73e0e0e40",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": ".agents/core/contracts/context-manifest.schema.json",
+      "sha256": "1eab64c4108d55e7e8ace89cabe6c119d9ee06056c270c284b23148ca2905b2d",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "683335c79718d514f94c1a5a0fc09f18f7765ecc4a496c39ecfd2bc645f364ec",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory.py",
+      "sha256": "99afbb367534afbbf953dad06b318b64521bf5d722deff53371407af28b47657",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_transactions.py",
+      "sha256": "7756fb15f9ae127165f72e4afda5c7036896ad567e1b143b2c64e5406e90c056",
+      "git_commit": "edcdc9cd96292b38ce277c600aadafcc238f8d28"
+    }
+  ],
+  "content_sha256": "c734d3987ff7e5cbb717c25abf0d1c6287ec0f2cf9acf55e81339ece070bb33c"
+}
