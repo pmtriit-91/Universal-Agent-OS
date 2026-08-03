@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br3b1a-bounded-cat-file-working",
-  "created_at": "2026-08-03T09:11:33Z",
+  "release_id": "aos15-w6-br3b1b-head-ancestry-working",
+  "created_at": "2026-08-03T09:28:46Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "823ea94a766ede511d02806617ff228c20d92df3"
+    "created_from_repository_head": "ff959267363e8b692c31f88c7b89e58387b8ab3f"
   },
   "excluded_scopes": [
     "project/**",
@@ -270,7 +270,7 @@
     {
       "path": "_tools/context_memory/git_batch.py",
       "type": "file",
-      "sha256": "d7a4ab4ead2aeeccfeaa1a895c31f879514e180b104ad7b1ee934dabe20d5328"
+      "sha256": "cb89c66e56fffe544da23d6d8def2b78c4ebafa33219b94852f3dc791d78a93a"
     },
     {
       "path": "_tools/context_memory/health.py",
@@ -325,7 +325,7 @@
     {
       "path": "_tools/test-context-memory-evidence-batch.py",
       "type": "file",
-      "sha256": "bfc9be0c43fdd32199f627e0ff4bee23e325372734e44e9571a3ece27c6fc389"
+      "sha256": "6a06623961ffc23a5bc38d23ad2e379f157ea05a1b1e5537703d8af748fbfacb"
     },
     {
       "path": "_tools/test-context-memory-evidence-extraction.py",

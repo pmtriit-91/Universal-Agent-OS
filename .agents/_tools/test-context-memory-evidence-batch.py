@@ -98,6 +98,9 @@ class HangingProcess:
     def kill(self) -> None:
         return None
 
+    def communicate(self, *, timeout: float) -> tuple[bytes, bytes]:
+        raise subprocess.TimeoutExpired("git", timeout)
+
 
 def case_timeout_kills_once(base: Path) -> bool:
     service, process, starts, killed = Service(base), HangingProcess(), [], []
@@ -131,10 +134,62 @@ def case_unsafe_and_invalid_do_not_spawn(base: Path) -> bool:
     return batch.blob_bytes("bad", "a") is None and batch.blob_bytes("a" * 40, "../a") is None and batch._process is None
 
 
+def case_memoizes_head_and_ancestry(base: Path) -> bool:
+    service, commit, _payload = repository(base)
+    original, calls = git_batch.subprocess.Popen, []
+
+    def observed(command: list[str], **options: Any) -> Any:
+        calls.append(command)
+        return original(command, **options)
+
+    git_batch.subprocess.Popen = observed
+    try:
+        reader = git_batch.GitBatchObjectReader(service)
+        captured = reader.head()
+        (base / "evidence.bin").write_bytes(b"next")
+        for command in (["git", "add", "evidence.bin"], ["git", "commit", "-qm", "next"]):
+            subprocess.run(command, cwd=base, check=True, capture_output=True)
+        next_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=base, check=True,
+                                     capture_output=True, text=True).stdout.strip()
+        valid = captured == commit == reader.head() and not reader.commit_is_ancestor(next_commit) \
+            and not reader.commit_is_ancestor(next_commit)
+        return valid and sum(command[1:3] == ["rev-parse", "--verify"] for command in calls) == 1 \
+            and sum("merge-base" in command for command in calls) == 1
+    finally:
+        git_batch.subprocess.Popen = original
+
+
+def case_cache_is_reader_local(base: Path) -> bool:
+    service, commit, _payload = repository(base)
+    original, calls = git_batch.subprocess.Popen, []
+    git_batch.subprocess.Popen = lambda command, **options: (calls.append(command) or original(command, **options))
+    try:
+        valid = all(git_batch.GitBatchObjectReader(service).commit_is_ancestor(commit) for _ in range(2))
+        return valid and sum("rev-parse" in command for command in calls) == 2 \
+            and sum("merge-base" in command for command in calls) == 2
+    finally:
+        git_batch.subprocess.Popen = original
+
+
+def case_head_timeout_is_cached(base: Path) -> bool:
+    process, starts, killed = HangingProcess(), [], []
+    original_popen, original_kill = git_batch.subprocess.Popen, git_batch._terminate_process_tree
+    git_batch.subprocess.Popen = lambda *args, **options: (starts.append((args, options)) or process)
+    git_batch._terminate_process_tree = lambda received: killed.append(received)
+    try:
+        reader = git_batch.GitBatchObjectReader(Service(base), timeout_seconds=0.01)
+        return reader.head() is None and reader.head() is None and len(starts) == 1 and killed == [process]
+    finally:
+        git_batch.subprocess.Popen, git_batch._terminate_process_tree = original_popen, original_kill
+
+
 CASES = [("reuse-session", case_reuses_batch_session), ("oversize-fail-closed", case_oversize_fails_closed),
          ("timeout-kill-zero-retry", case_timeout_kills_once),
          ("kill-group-after-leader-exit", case_kill_reaches_group_after_leader_exit),
-         ("unsafe-invalid", case_unsafe_and_invalid_do_not_spawn)]
+         ("unsafe-invalid", case_unsafe_and_invalid_do_not_spawn),
+         ("memoize-head-ancestry", case_memoizes_head_and_ancestry),
+         ("reader-local-cache", case_cache_is_reader_local),
+         ("head-timeout-zero-retry", case_head_timeout_is_cached)]
 
 
 def main() -> None:

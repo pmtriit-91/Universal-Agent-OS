@@ -796,6 +796,20 @@ sót descendant sau leader exit; helper và case hồi quy đã được sửa. 
 sạch dưới watchdog. Capacity replay `168/260` source-test và `14/80` documentation.
 Child này không chứa HEAD/ancestry memoization và không tích hợp deep doctor.
 
+##### BR3b1b — per-run HEAD/ancestry memoization
+
+Task `aos15-w6-br3b1b-head-ancestry-memoization` mở tại base `ff95926` và chỉ thêm
+cache theo lifetime của một `GitBatchObjectReader`. HEAD được chụp đúng một lần;
+ancestry dùng commit HEAD đã chụp thay vì literal `HEAD`, memoize cả verdict true/false
+theo cặp `(head, commit)`. Reader mới luôn chạy lại Git, nên không có cache qua run,
+instance hoặc khi HEAD thay đổi. One-shot subprocess vẫn có timeout, process-tree
+kill, fail closed và zero retry; BR3c1 tiếp tục là nơi duy nhất được tích hợp doctor.
+
+Final Review `PASS`: focused shard `8/8`, BR3b0 parity `10/10`, task-ledger/topology
+`8/8`, full Context Memory `55/55`; `py_compile`, Ruff và Pyright sạch dưới watchdog.
+Capacity replay dùng `97/150` source-test line và nằm trong docs
+budget `80` dòng.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

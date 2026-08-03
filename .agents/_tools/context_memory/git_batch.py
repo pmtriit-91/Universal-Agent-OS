@@ -11,6 +11,7 @@ import threading
 from typing import Any
 
 FULL_COMMIT = re.compile(r"[0-9a-f]{40}")
+_UNSET = object()
 
 
 def _process_options() -> dict[str, Any]:
@@ -66,6 +67,8 @@ class GitBatchObjectReader:
         self._process: subprocess.Popen[bytes] | None = None
         self._closed = False
         self._lock = threading.Lock()
+        self._head: str | None | object = _UNSET
+        self._ancestry: dict[tuple[str, str], bool] = {}
 
     def __enter__(self) -> GitBatchObjectReader:  # noqa: PYI034 - Python 3.10 compatible
         return self
@@ -118,6 +121,45 @@ class GitBatchObjectReader:
         self._closed = True
         if self._process is not None:
             _terminate_process_tree(self._process)
+
+    def _run_git(self, arguments: list[str]) -> tuple[int, bytes] | None:
+        try:
+            process = subprocess.Popen(
+                ["git", *arguments], cwd=self.service.project_root,
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                **_process_options(),
+            )
+        except OSError:
+            return None
+        try:
+            stdout, _stderr = process.communicate(timeout=self.timeout_seconds)
+        except subprocess.TimeoutExpired:
+            _terminate_process_tree(process)
+            return None
+        return process.returncode, stdout
+
+    def head(self) -> str | None:
+        """Return one immutable HEAD snapshot for this reader lifetime."""
+        with self._lock:
+            if self._head is _UNSET:
+                result = self._run_git(["rev-parse", "--verify", "HEAD"])
+                candidate = result[1].decode(errors="replace").strip() if result and result[0] == 0 else ""
+                self._head = candidate if FULL_COMMIT.fullmatch(candidate) else None
+            return self._head if isinstance(self._head, str) else None
+
+    def commit_is_ancestor(self, commit: str) -> bool:
+        """Memoize ancestry against this reader's captured HEAD only."""
+        if FULL_COMMIT.fullmatch(commit) is None:
+            return False
+        head = self.head()
+        if head is None:
+            return False
+        key = (head, commit)
+        with self._lock:
+            if key not in self._ancestry:
+                result = self._run_git(["merge-base", "--is-ancestor", commit, head])
+                self._ancestry[key] = result is not None and result[0] == 0
+            return self._ancestry[key]
 
     def blob_bytes(self, commit: str, relative: str) -> bytes | None:
         if FULL_COMMIT.fullmatch(commit) is None:
