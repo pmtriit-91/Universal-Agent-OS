@@ -3,5 +3,6 @@
 **/*.pyc
 .agents/_runtime/
 .agents/_telemetry/*.jsonl
+.agents/project/context/cache/
 dist/
 build/

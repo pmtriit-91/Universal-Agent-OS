@@ -862,6 +862,24 @@ watchdog. Capacity replay dùng đúng `220/220` source-test line và `14/80` do
 BR3d1 phải sở hữu riêng tree-digest I/O, atomic cache persistence và deep fallback;
 không được nới contract hoặc biến cache thành authority.
 
+##### BR3d1 — fail-closed deep doctor cache runtime
+
+Task `aos15-w6-br3d1-deep-cache-runtime` chỉ cho deep doctor reuse verdict đã bind
+đúng project, HEAD, handoff tree và task-ledger tree; `handoffs` public vẫn luôn chạy
+full traversal và trả đủ receipt. Cache application-owned nằm dưới
+`project/context/cache`, bị Git ignore, ghi atomic và có TTL `300s`. Missing, corrupt,
+expired, foreign, tree/HEAD mismatch, binding race hoặc write failure đều fallback
+deep; write failure không được đổi verdict. Tree digest tự chặn ở `8.192` entry,
+`16 MiB` tổng và `1 MiB` mỗi JSON để cache không tạo một unbounded traversal mới.
+
+Final Review `PASS`: focused `8/8`, BR3d0 `5/5`, BR3c1/BR3c0 `8/8`, evidence
+`10/10` + `8/8`, task-ledger/topology `8/8`, bounded-load `10/10` và full Context
+Memory `55/55`; `py_compile`, Ruff và Pyright sạch dưới watchdog. Doctor thật giữ
+exact `FRESH`, `103` receipt/`661` evidence reference: cold `16,78s`, cache hit
+`2,16s`. Public `handoffs` vẫn trả đủ `103` receipt, `0` error và `23` historical
+warning. Capacity replay dùng `302/360` source-test line và nằm trong docs budget
+`80` dòng; không chạy GitHub Actions.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

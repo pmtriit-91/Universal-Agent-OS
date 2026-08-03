@@ -660,7 +660,7 @@ class ContextMemoryService:
         if refreshed_commit is not None and not self.commit_is_ancestor(str(refreshed_commit)):
             stale.append({"code": "CONTEXT_MANIFEST_COMMIT_STALE", "refreshed_commit": refreshed_commit, "current_head": self.head()})
         handoff_validation = (
-            self.validate_handoffs()
+            context_handoffs.validate_for_doctor(self)
             if verify_handoffs
             else {"errors": [], "warnings": [], "summary": {}}
         )

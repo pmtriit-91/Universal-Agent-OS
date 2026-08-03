@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from context_memory import deep_receipt
 from context_memory import evidence as context_evidence
 
 
@@ -16,6 +17,21 @@ def _engine() -> Any:
 def validate_handoffs(service: Any) -> dict[str, Any]:
     with context_evidence.deep_batch_reader(service):
         return _validate_handoffs(service)
+
+
+def validate_for_doctor(service: Any) -> dict[str, Any]:
+    """Reuse only a current deep verdict; every cache fault falls back to traversal."""
+    before = deep_receipt.current_bindings(service)
+    if before is not None:
+        cached = deep_receipt.load_cached(service, before, service.now())
+        if cached is not None and deep_receipt.current_bindings(service) == before:
+            return cached
+    result = validate_handoffs(service)
+    verdict = {field: result[field] for field in ("errors", "warnings", "summary")}
+    after = deep_receipt.current_bindings(service)
+    if before is not None and after == before:
+        deep_receipt.write_cached(service, before, verdict, service.now())
+    return verdict
 
 
 def _validate_handoffs(service: Any) -> dict[str, Any]:

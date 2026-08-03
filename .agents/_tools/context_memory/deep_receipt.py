@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 FIELDS = {
@@ -16,6 +18,13 @@ SUMMARY_FIELDS = {
 }
 MAX_TTL_SECONDS = 300
 MAX_RECEIPT_BYTES = 1_048_576
+MAX_TREE_ENTRIES = 8192
+MAX_TREE_BYTES = 16_777_216
+CACHE_REL = "project/context/cache/deep-handoff-receipt.json"
+TREE_RELS = {
+    "handoff_tree_sha256": "project/context/handoffs",
+    "task_ledger_tree_sha256": "project/context/task-ledger",
+}
 
 
 def _engine() -> Any:
@@ -106,3 +115,91 @@ def validate_receipt(
     ):
         return None
     return deepcopy(value["verdict"])
+
+
+def _tree_digest(root: Path) -> str | None:
+    """Hash a bounded JSON-only tree; unsafe entries invalidate the cache."""
+    engine = _engine()
+    if not root.is_dir() or root.is_symlink():
+        return None
+    entries: list[dict[str, str]] = []
+    seen = total_bytes = 0
+    try:
+        for path in root.rglob("*"):
+            seen += 1
+            if seen > MAX_TREE_ENTRIES:
+                return None
+            if path.is_symlink() or (not path.is_dir() and not path.is_file()):
+                return None
+            if path.is_dir():
+                continue
+            size = path.stat().st_size
+            total_bytes += size
+            if (
+                path.suffix != ".json" or size > MAX_RECEIPT_BYTES
+                or total_bytes > MAX_TREE_BYTES
+            ):
+                return None
+            with path.open("rb") as handle:
+                content = handle.read(size + 1)
+            if len(content) != size or path.is_symlink():
+                return None
+            entries.append({
+                "path": path.relative_to(root).as_posix(),
+                "sha256": engine.sha256_bytes(content),
+            })
+    except (OSError, ValueError):
+        return None
+    entries.sort(key=lambda item: item["path"])
+    return engine.canonical_hash(entries)
+
+
+def current_bindings(service: Any) -> dict[str, str] | None:
+    engine = _engine()
+    binding, head = service.binding(), service.head()
+    project_id = binding.get("project_id") if isinstance(binding, dict) else None
+    if (
+        not isinstance(project_id, str) or not 1 <= len(project_id) <= 128
+        or any(ord(char) < 32 for char in project_id)
+        or not isinstance(head, str) or engine.FULL_COMMIT.fullmatch(head) is None
+    ):
+        return None
+    result = {"project_id": project_id, "head": head}
+    for field, relative in TREE_RELS.items():
+        digest = _tree_digest(service.path(relative))
+        if digest is None:
+            return None
+        result[field] = digest
+    return result
+
+
+def load_cached(
+    service: Any, bindings: dict[str, str], now: datetime,
+) -> dict[str, Any] | None:
+    path = service.path(CACHE_REL)
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_RECEIPT_BYTES:
+            return None
+        with path.open("rb") as handle:
+            content = handle.read(MAX_RECEIPT_BYTES + 1)
+        value = json.loads(content)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return validate_receipt(value, now=now, **bindings)
+
+
+def write_cached(
+    service: Any, bindings: dict[str, str], verdict: dict[str, Any], now: datetime,
+) -> bool:
+    engine = _engine()
+    try:
+        receipt = build_receipt(
+            **bindings,
+            created_at=engine.iso_time(now),
+            expires_at=engine.iso_time(now + timedelta(seconds=MAX_TTL_SECONDS)),
+            verdict=verdict,
+        )
+        engine.atomic_bytes(service.path(CACHE_REL), engine.json_bytes(receipt))
+    except (OSError, TypeError, ValueError):
+        return False
+    return True

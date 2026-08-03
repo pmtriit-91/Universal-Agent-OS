@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br3d1-deep-cache-runtime",
+      "title": "Add fail-closed deep doctor cache runtime",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/context_memory/deep_receipt.py",
+        ".agents/_tools/context_memory/handoff_validation.py",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory-deep-cache.py",
+        ".gitignore",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "588325f774f872fd89c8a9af2fee8edd4db0645b",
+      "status": "active",
+      "claimed_at": "2026-08-03T12:37:45Z",
+      "updated_at": "2026-08-03T12:37:45Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-c624999c7c720851bb8bb107.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
