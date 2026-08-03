@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-85a9dfa376adba8831b923c2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-ci-manual-dispatch-gate",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "f5336497a2bb9567bd31342202af3d82739f4d4f",
+  "created_at": "2026-08-03T03:48:55Z",
+  "verified_outcomes": [
+    "Agent OS CI chỉ còn trigger workflow_dispatch; push và pull_request không còn tự động tiêu thụ hosted minutes.",
+    "Mỗi lần chạy thủ công bắt buộc nhận full SHA base_commit và truyền trực tiếp vào whitespace range checker.",
+    "Ma trận Ubuntu, macOS và Windows cùng toàn bộ gate hiện hữu được giữ nguyên.",
+    "Contract test 7/7, publication readiness 4/4, documentation governance 6/6, phase review contract 6/6, Ruff, Pyright, py_compile và lifecycle BOUND đều đạt.",
+    "Không chạy hoặc tuyên bố kết quả GitHub Actions trong checkpoint này."
+  ],
+  "unresolved_risks": [
+    "Phản hồi tự động trên push và pull request đã được tắt có chủ đích; maintainer phải chủ động dispatch trước claim release.",
+    "Maintainer phải cung cấp đúng full SHA của commit đã xác minh gần nhất làm base_commit.",
+    "Nếu branch protection yêu cầu check này, merge có thể chờ đến khi workflow được dispatch thủ công và hoàn tất."
+  ],
+  "next_action": "Sau khi commit handoff và refresh context, claim riêng BR2c migration/rollback theo capacity envelope; trước mọi hosted-CI release claim phải dispatch Agent OS CI thủ công với base_commit chính xác.",
+  "evidence": [
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "2be95ab67c84aa97ce0edad42b878538defc1f2212e2f350954b3417b3b7bffe",
+      "git_commit": "f5336497a2bb9567bd31342202af3d82739f4d4f"
+    },
+    {
+      "path": ".agents/_tools/test-committed-whitespace.py",
+      "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5",
+      "git_commit": "f5336497a2bb9567bd31342202af3d82739f4d4f"
+    },
+    {
+      "path": "docs/release-policy.md",
+      "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
+      "git_commit": "f5336497a2bb9567bd31342202af3d82739f4d4f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d92b5750f0c967db0cd660b238c58ce341c0ea2d49103e3972abfd89cac08d2b",
+      "git_commit": "f5336497a2bb9567bd31342202af3d82739f4d4f"
+    }
+  ],
+  "content_sha256": "053fbec63e145688d7f89f6af148f56b5f7465ef01739cd246e0b16cd2311bc4"
+}

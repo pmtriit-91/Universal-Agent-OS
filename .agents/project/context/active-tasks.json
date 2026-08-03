@@ -3124,16 +3124,18 @@
         ".agents/_tools/test-committed-whitespace.py",
         "docs/release-policy.md"
       ],
-      "base_commit": "0eb66ad30b1d4aad46e42eb7836ad162a7598bee",
-      "status": "active",
+      "base_commit": "f5336497a2bb9567bd31342202af3d82739f4d4f",
+      "status": "handed-off",
       "claimed_at": "2026-08-03T03:37:44Z",
-      "updated_at": "2026-08-03T03:37:44Z",
+      "updated_at": "2026-08-03T03:48:55Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/README.md",
         "docs/release-policy.md",
         ".github/workflows/agent-os-ci.yml",
-        ".agents/project/context/handoffs/handoff-57b31507b24307b1ed2f92aa.json"
+        ".agents/project/context/handoffs/handoff-57b31507b24307b1ed2f92aa.json",
+        ".agents/_tools/test-committed-whitespace.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ]
