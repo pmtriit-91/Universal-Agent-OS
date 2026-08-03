@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br4c-phase-charter-compaction-working",
-  "created_at": "2026-08-03T14:19:51Z",
+  "release_id": "aos15-w6-br4d-roadmap-section-compaction-working",
+  "created_at": "2026-08-03T14:26:58Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a19b63da33c7dfca30930969abe113262a4a9f8c"
+    "created_from_repository_head": "04cc5ff33dacfa43b325ed3791588d1a4039b9d4"
   },
   "excluded_scopes": [
     "project/**",

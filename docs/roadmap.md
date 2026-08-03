@@ -353,414 +353,44 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái: **W1–W5 và CR-F01–CR-F10 đã checkpoint/handoff; cumulative gate
-PASS_AFTER_REMEDIATION; W5 Continuity seal hoàn tất tại `e9c386b`; W6 P0a–P0c2 đã
-handoff; P1a bị tách thành P1a1/P1a1r/P1a2; P1a1 đã supersede sau continuation
-regression; P1a1r đã handoff; P1a2 inventory trả `STOP_AND_SPLIT` thành bốn node
-P1a2a–P1a2d; planning index và P1a2a export admission đã handoff; P1a2b archive
-admission, P1a2c restore admission và P1a2d Windows-path activation đã handoff; P1b
-inventory trả `STOP_AND_SPLIT` thành bốn node P1b1–P1b4 trước code; capacity split
-và P1b1–P1b4 đã handoff; P1c inventory trả `STOP_AND_SPLIT` thành hai sub-plan;
-planning/P1c1–P1c4 đã handoff; P2a capacity split/P2a1/P2a2 planning/P2a2a đã
-handoff; P2a2b frozen bởi BR bloat-containment lane tại `b6473c9`.**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE; P2a2b FROZEN bởi BR remediation**.
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
-gian dài không hoạt động.
+gian dài không hoạt động mà không cần raw conversation. State sai project, stale,
+corrupt, contradictory hoặc incomplete không được trở thành authority.
 
-Phase charter:
-[`aos-15/phase-charter.md`](evolution/aos-15/phase-charter.md).
-W1 authority:
-[`durable-context-contract-inventory.md`](evolution/aos-15/analysis/durable-context-contract-inventory.md).
-W1 chọn versioned critical-set declaration, shared durable reference envelope và
-type-specific schema/authority. Không copy Genesis, roadmap, phase dossier, task hoặc
-handoff vào một memory database cạnh tranh; không tạo universal event journal.
-W1 checkpoint tại `f0ee4d8`, handoff tại `b459fb9`.
-W2 proposal:
-[`critical-set-reference-envelope-proposal.md`](evolution/aos-15/analysis/critical-set-reference-envelope-proposal.md).
-W2 chọn application-owned continuity catalog cùng Core type registry/recovery
-profile, giữ payload tại canonical authority và tách topology completeness khỏi
-authority readiness. Compatibility overlay không rewrite Context Memory/Genesis v1;
-29 adversarial case khóa boundary trước W3. Final Review Gate đã sửa Core ownership,
-registry/profile hash binding, role/cardinality, lifecycle và application-extension
-boundary; evidence nằm tại
-[`w2-final-review.md`](evolution/aos-15/analysis/w2-final-review.md).
-W2 content checkpoint: `b085bdb4852c3729e6e426732f51739d261b510d`.
-Cumulative review từ roadmap baseline đến W2:
-[`cumulative-roadmap-code-review.md`](evolution/aos-15/analysis/cumulative-roadmap-code-review.md).
-Review xác minh các release checkpoint lịch sử replay PASS nhưng tìm thấy blocker về
-durable handoff evidence, verified-release provenance, telemetry privacy và Genesis
-Windows fresh-clone. Repair gate phải PASS trước khi mở W3.
-Gate hiện được enforce qua `.agents` boot/runtime/routing/reviewer projection và
-focused fixture, trong khi governance contract vẫn là normative authority. Working
-manifest cho projection này không phải verified release mới.
-CR-F01 đã checkpoint exact reachable Git-blob binding tại content `1e4939f` và
-handoff `273180a`. CR-F02 đã checkpoint verified builder proof tại content `87611bc`
-và handoff `8154279`, khóa existing
-exact HEAD, configured remote và exact release-owned snapshot, cùng consumer equality
-guard. CR-F03 đã checkpoint receipt v2 HMAC-only tại content `850af15d` và handoff
-`ae5ebd1`, với strict
-runtime/read validation và legacy privacy disclosure; focused privacy PASS 9/9,
-Core 214/214, aggregate 40/40 và Final Review PASS sau remediation. CR-F04 đã
-đạt `PASS_AFTER_REMEDIATION` với Git-canonical Genesis evidence, exact-blob Context
-Memory fixture và POSIX/Windows-native telemetry key protection; focused local PASS
-Genesis 7/7, Context Memory 32/32 và telemetry 10/10. Working head `f8294b9` PASS
-Core 215/215, aggregate 41/41 và hosted run `30016001782` PASS Ubuntu, macOS lẫn
-Windows. CR-F05–CR-F08 đã checkpoint/handoff; cumulative gate đã được rerun trên
-source hợp nhất và kết quả được mô tả dưới đây.
+Dependency:
 
-CR-F05 đã đạt `PASS_AFTER_REMEDIATION`: Context Memory doctor validation
-nested manifest shape trước semantic và luôn trả `DEGRADED` + reason code có cấu
-trúc cho repository, sources, source field hoặc budgets sai type. Corruption matrix
-PASS 33/33; working baseline PASS Core 215/215 và aggregate 41/41. Hosted
-[`run #44`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/30059654882)
-tại commit `fb10e87` PASS Ubuntu, macOS và Windows. CR-F05 chờ durable
-checkpoint/handoff tại thời điểm scope verification.
+- mở sau verified release AOS-14;
+- W1–W5 đã verified, W5 Continuity seal tại `e9c386b`;
+- W6 safety gates phải đóng trước recovery proofs;
+- multi-generation phải đóng trước partial-loss, và partial-loss trước clean-clone;
+- AOS-16 chỉ mở sau AOS-15 release/handoff cùng Cumulative Phase Review Gate hợp lệ.
 
-CR-F05 sau đó đã checkpoint/handoff tại `28b38b3`. CR-F06 đã đạt
-`PASS_AFTER_REMEDIATION` cục bộ: validator task ledger thực thi đủ status enum,
-string/list bound, full commit, timezone-aware timestamp, evidence shape và privacy
-scan; transaction writer từ chối proposal không thể tạo ledger hợp lệ. Focused
-Context Memory PASS 35/35, Core 215/215 và aggregate 41/41 trên working baseline
-`aos15-cr-f06-task-ledger-parity-working`. Việc quan sát hosted CI thông thường được
-giao cho chủ sở hữu; CR-F06 chờ durable checkpoint/handoff, còn CR-F07–CR-F08 tiếp
-tục giữ W3 bị chặn.
+Phase authority và điều hướng:
 
-CR-F06 sau đó đã checkpoint/handoff tại `e53aba7`. CR-F07 đã đạt
-`PASS_AFTER_REMEDIATION` cục bộ: CI checker dùng push/PR base-to-HEAD committed
-range, fail closed khi base không hợp lệ/không có object, fallback kiểm root/merge
-HEAD và vẫn kiểm working/staged diff. Checkout dùng full history để range evidence
-có sẵn. Git fixture tái hiện working-tree no-op, committed defect ở HEAD và defect
-nằm sau clean tip; focused PASS 5/5. Working baseline PASS Core 217/217 và aggregate
-42/42. Hosted CI observation được giao cho chủ sở hữu; CR-F07 đã checkpoint content
-`4b1e05e` và handoff `bf9d4dd`.
-
-CR-F08 đã gia cố implementation aggregate diagnostic hiện hữu: partial timeout bytes
-được decode, secret được redaction trước khi cắt bounded tail, JSON key/bearer được
-che, shape lạ fallback về stdout an toàn và chỉ tối đa 20 failed child được project.
-Focused end-to-end fixture PASS 7/7; working baseline
-`aos15-cr-f08-bounded-child-diagnostics-working` PASS Core 217/217 và aggregate
-42/42. Hosted CI observation thuộc chủ sở hữu, integration timeout giữ tối thiểu 120
-giây. CR-F08 đã checkpoint tại content `c4b8790` và handoff `75753e3`.
-
-Cumulative rerun trên base `5f44fd4` phát hiện rồi remediate thêm CR-F09 và CR-F10.
-CR-F09 khóa parity giữa handoff schema, project binding, privacy validator và list
-surface; focused Context Memory PASS 39/39, 35/35 live receipt hợp lệ và 23 legacy
-unrecoverable evidence reference vẫn được disclosure. CR-F10 che sensitive key có
-namespace prefix trong bounded child diagnostic và giữ false-positive guard; focused
-fixture PASS 15/15. Integrated lifecycle `BOUND`, Core 217/217, aggregate 42/42 trên
-working manifest `aos15-cumulative-security-remediation-working`.
-
-Cumulative gate trả `PASS_AFTER_REMEDIATION`, 0 blocker/material finding còn mở.
-CR-F09/CR-F10 được checkpoint tại content `0b825ce` và handoff `eec3a21`. W3 hiện
-đã được claim tại base `73f63b9` và implement contract read-only cho catalog schema
-v1, Core type registry/recovery profile, unbound template, topology/authority doctor
-cùng CLI/MCP surface. Final Review W3 trả `PASS_AFTER_REMEDIATION` sau khi sửa
-identity tuple, revision rule, task-ledger mapping và bounded failure path. Focused
-continuity PASS `36/36`, Context Memory `39/39`, Core working manifest `223/223` và
-aggregate `43/43`. Canonical application catalog chưa được materialize đúng non-goal
-W3. Content checkpoint là `8cb40e4`; durable receipt
-`handoff-7359d25602e5aa0599449819` đã đóng task. W4 được claim tại base `4870f74`,
-implement continuity transaction service cùng task continuation, backup/rollback,
-repair và migration v0→v1 đã đăng ký. Final Review W4 trả
-`PASS_AFTER_REMEDIATION`: transaction fixture `16/16`, Continuity W3 `36/36`,
-Context Memory `43/43`, Core working manifest `228/228` và aggregate `44/44`.
-Catalog application-owned đã được materialize bằng receipt
-`continuity-tx-88f803695e92cfc847a35a49`; topology `complete`, còn authority
-`unavailable` có chủ đích trong dirty pre-checkpoint state vì source canonical chưa
-ở content commit và Genesis vẫn `missing`. Sau đó W4 đã checkpoint content tại
-`551e6e8`, đóng bằng durable receipt `handoff-b2d23e2ee8d15b230c1297b7` và seal
-Continuity revision 3 tại `13fe73d`; topology `complete`, 6/6 required reference
-`available`, Genesis tiếp tục state-aware `missing`. W5 được claim ban đầu bằng task
-`aos15-w5-retention-portability`; task này sau đó được chuyển `cancelled` khi owner
-mở rescue vì source phình lớn, verification drift và review surface bỏ sót untracked
-files. Design/acceptance authority là
-[`w5-retention-portability-design.md`](evolution/aos-15/analysis/w5-retention-portability-design.md).
-Generation 1 chỉ inspect retention và archive explicit no-delete; age/count/prune
-chưa chạy. Export closure phải khớp exact Git commit reachable; archive receipt là
-durable, external export receipt chỉ là provenance. Restore giữ durable rollback
-backup và không đánh đồng `rollback_ready` với rollback đã xảy ra. Historical
-pre-rescue Final Review/evidence từng ghi focused executable `185/185`, nhưng không
-bind snapshot rescue lúc đó. Rescue decision
-[`w5-rescue-strategy.md`](evolution/aos-15/decisions/w5-rescue-strategy.md) và plan
-[`w5-rescue-plan.md`](evolution/aos-15/analysis/w5-rescue-plan.md) bắt buộc một task
-active, inventory/salvage gate, test sharding, modularization tuần tự và source freeze
-trước closeout. R1 đã trả `SALVAGE_SELECTIVE`. R2
-`aos15-w5-r2-test-harness` đã complete với `PASS_AFTER_REMEDIATION`: exact parity
-`83/83`, static module-boundary gate sạch và dual timeout probe đóng đường treo do
-descendant giữ pipe. R3a–R3d modularization, R4 integration và R4b static convergence
-đã đóng lần lượt. R5 attempt bị supersede sau static finding; R5b replacement
-manifest có 250/250 entry, Context Memory `FRESH`, aggregate `45/45` và Final Review
-`PASS_AFTER_REMEDIATION`. R5b content checkpoint là `e2c53a2`; durable handoff
-`handoff-6bbc34c31e47dc7c5c414d34` được ghi tại `52d1d0e`. Post-checkpoint task đã
-handoff bằng `handoff-90dac2de4a44eb3255e373a5`; final Continuity refresh được
-commit tại `e9c386b` bằng transaction
-`continuity-tx-9f8da7710427d9eb42e65569`, topology complete, 6/6 required available
-và Genesis state-aware missing đúng boundary.
-
-W6 đã mở planning/control plane, chưa mở implementation. Decision
-[`AOS15-D-W6-BOUNDED-001`](evolution/aos-15/decisions/w6-bounded-execution-strategy.md)
-và parent index
-[`w6-opening-and-decomposition-plan.md`](evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md)
-chia workstream thành control plane, safety contracts, recovery proofs và release.
-Capacity Gate bắt buộc dừng/tách khi scope, LOC, test case hoặc runtime vượt ngưỡng;
-mỗi executable node phải có task, Final Review, commit và handoff riêng. P0b
-enforcement và P0c bounded harness chặn sáu behavior gate. P0a đã checkpoint tại
-`6bada65`, handoff tại `e27fb87`; P0b checkpoint tại `f72641d`, handoff tại
-`398e6f9`. P0c inventory vượt 12-path ceiling nên đã tách thành P0c1 shared supervisor
-và P0c2 six-shard registry. P0c1 giữ exact W5 parity `83/83`, đã
-PASS_AFTER_REMEDIATION sau khi conservative source/test churn được hạ từ 527 về đúng
-trần 500, rồi handoff tại `dbb1c21`. P0c2 actual giữ 11 non-generated path, 427 dòng
-test-source và đúng sáu case non-executable; focused registry/selector fail closed,
-Final Review PASS_AFTER_REMEDIATION rồi handoff tại `8fdce61`. P1a inventory tiếp tục
-`STOP_AND_SPLIT` thành P1a1 shared portable-path primitive và P1a2 consumer
-admission/shard activation để tránh một checkpoint sát trần 500 dòng. P1a1 đã tạo
-strict primitive tại `fa10f89`, nhưng continuation phát hiện Context Memory đang
-dùng concrete-path validator cho historical task glob. P1a1 vì vậy được supersede;
-P1a1r đã tách scope semantics, phục hồi strict primitive và PASS focused `12/12` +
-`8/8` trong 290 dòng source/test churn, content tại `1769623`, handoff tại `304ca50`
-và refresh `FRESH` tại `07f1085`. Read-only P1a2 inventory đo ba consumer là
-1.493/1.020/1.604 dòng và trả `STOP_AND_SPLIT`: P1a2 chỉ còn là index cho P1a2a export
-admission, P1a2b archive admission, P1a2c restore-artifact admission và P1a2d shard
-activation/integration. Mỗi node có scope, case/runtime budget, Final Review, commit
-và handoff riêng. P1a2 planning content/handoff/refresh nằm tại
-`5540c33`/`b0a2dd8`/`9103095`. P1a2a đã thêm export inventory/manifest collision
-admission trong 232 dòng source/test churn, PASS focused `7/7` và export regression
-`32/32`; content/handoff/refresh tại `857c05c`/`9b27351`/`632c1ca`. P1a2b đã thêm
-archive builder/manifest collision admission trong 249 dòng source/test churn, PASS
-focused `8/8` và retention/archive regression `17/17`; content/handoff/refresh tại
-`0e250ce`/`8ee9259`/`97d3ec6`. P1a2c đã thêm restore plan/backup/receipt collision
-admission trong 213 dòng source/test churn, PASS focused `10/10` và W5 restore
-regression `23/23`; content/handoff/refresh tại `778b692`/`c30cc55`/`9f7be7e`.
-P1a2d giữ 215 dòng test churn, activate đúng một Windows-path case, selector PASS
-`1/1`; mixed aggregate báo đúng `1 pass / 5 deferred` và vẫn fail closed;
-content/handoff/refresh tại `44bfb2d`/`3d821f0`/`66b9349`. Read-only P1b inventory
-trên base `66b9349` xác định restore owner `1.631` dòng, continuity doctor `1.364`
-dòng và W5 restore shard `719` dòng; plan/apply, graph validation, hai schema
-boundary và W6 integration là bốn concern độc lập. P1b nguyên khối vì vậy bị chặn
-trước code và trở thành parent index cho P1b1 stable graph primitive, P1b2 staged
-catalog + restore-plan order contract, P1b3 ordered apply/receipt/rollback và P1b4
-dependency-order activation. Mỗi node có exact 6–7 non-generated path, ceiling
-`300–380` dòng, case budget hữu hạn, watchdog `120s`/heartbeat `5s`/process-tree
-kill/zero retry, Final Review, commit và durable handoff riêng. P1c chỉ mở sau P1b4.
-Planning checkpoint PASS với đúng bốn durable doc path, `0` source/test/schema churn,
-documentation/phase-review `6/6`, working manifest `263/263` và
-lifecycle/Adapter `BOUND`; content/handoff/refresh tại
-`471216b`/`f74474d`/`90e21fa`, receipt
-`handoff-280cec118675567251b3cfd1`. P1b1 giữ đúng hai source/test path với
-`319/320` dòng, pure filesystem-free stable topological order và fail-closed
-missing/cycle/duplicate/ambiguous/permutation guards. Focused proof PASS `10/10`;
-exact-file compile, Ruff check/format và Pyright đều PASS. Restore
-plan/apply/schema/W6 registry chưa đổi; dependency-order vẫn deferred. Working
-manifest `265/265`, documentation/phase-review `6/6`, lifecycle/Adapter `BOUND` và
-Final Review toàn diff PASS. P1b1 đã content/handoff/refresh tại
-`f17f484`/`82117fb`/`46703d2`, receipt
-`handoff-004a5ef6561428a0d22cb3e4`.
-
-P1b2 giữ canonical target inventory và thêm restore-plan projection
-`target_execution_order` được recompute từ staged catalog đã hash-bind. Focused
-proof PASS `10/10`; malformed/unbound catalog, dangling/cycle/ambiguous graph và
-forged/missing order đều fail closed trước write. Actual source/test/schema churn
-đúng `380/380` dòng; compile, test-file Ruff/format, Pyright và schema JSON PASS.
-Apply/W6 registry chưa đổi; dependency-order vẫn deferred và repository Final Review
-PASS với working manifest `266/266`, documentation/phase-review `6/6`, Core PASS,
-Adapter `BOUND` và diff check sạch. Tại checkpoint đó P1b3 còn chờ
-content commit/continuation/handoff P1b2.
-GitHub-hosted Actions không được chạy hoặc claim từ 2026-07-29 đến hết 2026-07-31 vì
-monthly minutes đã cạn, dự kiến reset ngày 2026-08-01; failure chỉ do exhausted
-minutes không phải product finding, còn local failure vẫn chặn. AOS-14 vẫn là
-verified release gần nhất và chưa có hosted CI claim mới.
-
-P1b2 đã content/handoff/refresh tại `76f3372`/`b11d983`/`9d0c391`, receipt
-`handoff-075c8297164c8ba80c3bb679`. P1b3 apply theo validated dependency order,
-giữ backup/receipt target inventory path-sorted, bind receipt order và rollback
-reverse execution order. Actual source/test/schema churn `268/380`; focused PASS
-`8/8`, W5 restore shard PASS `23/23`, compile/Ruff/format/Pyright/schema PASS.
-Forged/malformed order fail closed trước backup/write hoặc receipt admission;
-injected failure rollback byte-for-byte. Working manifest và Core PASS `267/267`;
-documentation-governance/phase-review PASS `6/6`; Adapter `BOUND`, diff check sạch;
-Final Review toàn diff PASS. W6 registry và dependency-order gate vẫn deferred; tại
-checkpoint đó P1b4 còn chờ content commit, continuation và handoff P1b3.
-
-P1b3 đã content/handoff/refresh tại `37169d0`/`1696542`/`6794ec7`, receipt
-`handoff-a5027f2a02a2604855baf4dd`. P1b4 activation chỉ sửa hai test-owner file với
-conservative churn `137/300`, replay ba proof `10/10 + 10/10 + 8/8`. Selector
-dependency-order PASS `1/1`; mixed aggregate expected exit `2` báo đúng `2 passed /
-4 deferred`, một attempt, zero retry, closed streams và không timeout. Compile,
-Ruff/format/Pyright PASS; working manifest/Core `267/267`,
-documentation/phase-review `6/6`, Adapter `BOUND`, diff check sạch và Final Review
-toàn diff PASS. Dependency-order behavior gate được tính PASS; P1c chỉ mở sau
-content commit, continuation và handoff P1b4.
-
-P1b4 đã content/handoff/refresh tại `81d2103`/`db4f624`/`d6040c3`, receipt
-`handoff-014eaaad9d8d5fd463291993`. Read-only P1c inventory đo trực tiếp `10.732`
-dòng qua Context Memory, Continuity transaction, portability facade/foundation và
-các regression owner, vì vậy trả `STOP_AND_SPLIT` trước implementation. P1c trở
-thành parent index cho P1c-L (`P1c1` shared kernel-backed lock primitive → `P1c2a`
-Context Memory → `P1c2b` Continuity) và P1c-P (`P1c3` portability three-domain
-coordination → `P1c4` stale-lock activation). Mỗi node giữ 6–7 non-generated path,
-ceiling `260–340` dòng, case budget hữu hạn, watchdog
-`120s`/heartbeat `5s`/process-tree kill/zero retry, Final Review, commit và durable
-handoff riêng. Liveness phải dựa trên kernel advisory lock; TTL/PID-only takeover
-không được dùng, còn legacy empty lock thiếu evidence phải fail closed. Planning
-checkpoint chỉ sửa bốn durable doc, `0` source/test/schema churn; P1c1 chưa mở trước
-handoff planning. Claim đầu thiếu working manifest đã dừng trước durable-doc commit
-tại `0dfc449`; corrected claim mở tại `b558a7d` với exact manifest/generated scope.
-
-P1c planning đã content/handoff/refresh tại `a0e872e`/`3756cfd`/`d4dc025`, receipt
-`handoff-ada524619129329a5aee6bbc`. P1c1 trên base `d4dc025` giữ đúng hai
-code/test owner + bốn durable doc và conservative churn `318/320`: shared primitive
-giữ stable lock file, dùng `flock`/`msvcrt` làm liveness authority, giới hạn metadata
-diagnostic `1.024` byte, không TTL/PID takeover và fail closed legacy empty/corrupt
-lock. Focused shard PASS `10/10`; compile/Ruff/Pyright PASS. Registry vẫn `6
-registered / 2 executable / 4 deferred`, selector `stale-lock` expected exit `2`
-với `W6_CASE_DEFERRED`, zero retry và không timeout. Working manifest/Core
-`269/269`, documentation/phase-review `6/6`, Adapter `BOUND`; Final Review PASS.
-P1c1 đã content/handoff/refresh tại `65aa806`/`7a1d7e4`/`9667ff4`, receipt
-`handoff-f616322327fb46f33f234b13`.
-
-P1c2a trên base `9667ff4` migrate riêng Context Memory sang shared primitive và một
-focused shard mới, giữ đúng 2 code/test owner + 4 durable doc, churn `199/260`.
-Stable file được giữ; live owner trả compatibility + kernel reason, legacy
-empty/corrupt fail closed trước write/receipt. Focused `6/6`, Context Memory
-acceptance `55/55`, compile/Ruff lint/Pyright PASS, shard mới PASS format check;
-whole-file formatter drift của monolith là baseline và không được hấp thụ. Task-scope
-supplemental `7/8` do fixture P1a1r đã handed-off tại `HEAD`, out-of-scope. Registry
-vẫn `6/2/4`, stale selector expected deferred, working manifest/Core `270/270`,
-docs/phase `6/6`, Adapter `BOUND`; Final Review PASS. P1c2b chỉ mở sau content
-commit/continuation/handoff P1c2a. P1c2a đã content/handoff/refresh tại
-`09df4e2`/`0ad9b44`/`ced55fb`, receipt
-`handoff-a80baac58276abca14c21a04`.
-
-P1c2b trên base `ced55fb` migrate riêng Continuity sang shared primitive và một
-focused shard mới, giữ đúng 2 code/test owner + 4 durable doc, churn `204/260`.
-Stable `apply.lock` được giữ; live owner trả compatibility + kernel reason, legacy
-empty/corrupt fail closed trước write/receipt. Rollback giữ verified backup evidence,
-xóa false catalog/projection/receipt và nhả kernel lock. Focused ban đầu `5/6` do
-assertion test sai về backup retention; production không đổi, lượt remediation PASS
-`6/6`. Continuity regression baseline/post-change `16/16`; compile/Ruff import
-lint/Pyright và shard Ruff check/format PASS, production `F401`/`BLE001` là debt có
-sẵn không hấp thụ. Registry vẫn `6/2/4`, stale selector expected deferred, working
-manifest/Core `271/271`, docs/phase `6/6`, Adapter `BOUND`; Final Review PASS. P1c3
-chỉ mở sau content commit/continuation/handoff P1c2b. P1c2b đã
-content/handoff/refresh tại `a9ab638`/`44d1aea`/`5922e12`, receipt
-`handoff-352283139e2695d34888e9da`.
-
-P1c3 trên base `5922e12` bind portability coordinator vào ba stable kernel lock theo
-fixed order portability → Context Memory → Continuity và release reverse order.
-Three-parent preflight giữ nguyên path/link/runtime guard trước mọi lock write;
-stable owner metadata được giữ, live owner trả `PORTABILITY_TRANSACTION_BUSY`,
-legacy empty/corrupt fail closed và crash không tạo receipt giả. Scope giữ 2
-code/test owner + 4 durable doc, conservative churn `304/340`; focused PASS `7/7`.
-Path-security ban đầu `8/9` phơi ra downstream symlink được phát hiện sau portability
-lock write; production được siết, không nới test, remediation PASS `9/9`. Export
-PASS `32/32`, retention/archive PASS `17/17`; compile/Ruff import lint/Pyright và
-shard Ruff check/format PASS. Registry giữ `6/2/4`, stale selector expected
-deferred; working manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter
-`BOUND`; Final Review **PASS_AFTER_REMEDIATION**. P1c4 chỉ mở sau content
-commit/continuation/handoff P1c3.
-
-P1c3 đã content/handoff/refresh tại `167f5fa`/`8293ed6`/`712b311`, receipt
-`handoff-ae3e82d44d07d7228d531666`. P1c4 trên base `712b311` chỉ kích hoạt
-`stale-lock` trong hai test-owner file, không sửa production. Conservative churn
-`147/300`; bốn proof đã handoff replay PASS `10/10 + 6/6 + 6/6 + 7/7`, selector
-PASS `1/1`, static exact-file PASS. Registry hiện đúng `6/3/3`; mixed aggregate
-expected exit `2` báo `3 passed / 3 deferred`, mọi worker một attempt, zero retry,
-closed streams và không timeout. Ba shard P2a/P2b/P2c giữ nguyên byte hash; working
-manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, diff check
-sạch; Final Review **PASS**. P1c4 đã content/handoff/refresh tại
-`320e47b`/`9f562ee`/`cf7cbce`, receipt
-`handoff-9c82e04e243a13453fccddff`. Không hosted Actions nào được chạy hoặc claim.
-
-P2a inventory tại base `cf7cbce` đo `14` direct owner/regression path với `9.631`
-dòng; phạm vi vượt `12` path và `500` diff line nên bắt buộc **STOP_AND_SPLIT**
-trước code/schema/test. Current generation `1` và registry chỉ có hop `0→1`, vì vậy
-acceptance two-hop cần explicit generation-2 contract; không fake hop, silent
-downgrade hoặc nới assertion. Parent P2a không executable, chia bốn sub-plan:
-`P2a-G` (`P2a1→P2a2`) cho pure bounded chain và generation contract; `P2a-T`
-(`P2a3a→P2a3b→P2a3c`) cho plan, atomic apply/rollback và canonical
-materialization; `P2a-P` (`P2a4a→P2a4b`) cho export/restore; `P2a-I` (`P2a5`) chỉ
-activate multi-generation shard. Mỗi node giữ tối đa `8` non-generated path,
-source/test churn `300–380`, focused case tối đa `10` hoặc integration assertion
-tối đa `20`, watchdog `120s`/heartbeat `5s`/kill-tree/zero-retry và handoff riêng.
-Unknown extension chỉ được preserve trong bounded non-authoritative envelope qua
-secret/payload/budget guard; future generation unsupported giữ source bytes và fail
-closed. Planning checkpoint có `0` source/test/schema churn; P2a1 chỉ mở sau planning
-handoff/refresh. Planning diff giữ đúng `8` path đã claim; diff/JSON PASS, working
-manifest/Core `272/272`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, mọi gate một
-attempt, zero timeout/retry; Final Review **PASS**. Planning đã
-content/handoff/refresh tại `5eb6c46`/`7c46830`/`2ef68cc`, receipt
-`handoff-c9b9fd61c604d7c239b1b9bc`.
-
-P2a1 trên base `2ef68cc` chỉ thêm pure migration-chain resolver và focused shard;
-không sửa registry/schema/transaction/export/restore hoặc deferred W6 shard. Contract
-khóa unique stable path, registry-wide cycle/non-monotonic validation, missing và
-ambiguous fail-closed cùng hard cap `8` hop; chưa claim generation-2 support hay
-production binding. Source/test churn `276/300`, focused PASS `10/10`, compile/Ruff
-check+format/Pyright exact-file PASS sau remediation executable bit + format cơ học.
-Final Review thay path enumeration có nguy cơ tổ hợp bằng bounded dynamic counting;
-clean rerun vẫn PASS. Whole diff đúng `10` claimed path/`6` non-generated path;
-working manifest/Core `274/274`, docs/phase `6/6`, lifecycle/Adapter `BOUND`, ba
-deferred shard giữ nguyên hash. Final Review **PASS_AFTER_REMEDIATION**. P2a1 đã
-content/handoff/refresh tại `bae458d`/`2c388a0`/`d6f8088`, receipt
-`handoff-ce7df590c599a6d0209f2ce9`; mọi invocation dùng watchdog và zero retry.
-
-P2a2 inventory trên clean base `d6f8088` xác nhận tối thiểu `9` non-generated path
-(schema, doctor, template, legacy regression, focused shard mới và bốn authority
-doc), vượt ceiling riêng `8` và trộn hai ownership boundary. Quyết định bắt buộc là
-**STOP_AND_SPLIT** trước source/test/schema/template mutation. Parent P2a2 không
-executable: `P2a2a` giữ generation-2 schema, bounded non-authoritative
-`migration_extensions` envelope, template và focused schema shard (`7` path,
-contract/test churn tối đa `320`, tối đa `8` case); `P2a2b` giữ doctor admission,
-legacy fixture và focused admission shard (`7` path, source/test churn tối đa `380`,
-tối đa `10` case). P2a2b phải trả generation `1` thành migration-required/authority
-unavailable, nhận generation `2`, và giữ future generation unsupported với exact
-source hash; envelope qua recursive secret/forbidden-payload scan và byte budget.
-Transaction, portability, canonical catalog và deferred W6 shard giữ read-only đến
-node phụ thuộc. Mỗi node dùng watchdog `120s`/heartbeat `5s`/kill-tree/zero-retry,
-Final Review và handoff riêng; planning checkpoint có `0`
-source/test/schema/template churn. Diff đúng `8` claimed path/`4` non-generated
-path; diff/JSON/path gate PASS, working manifest/Core `274/274`, docs/phase `6/6`,
-lifecycle/Adapter `BOUND`, mọi command một attempt và zero timeout/retry; Final
-Review **PASS**. Planning đã content/handoff/refresh tại
-`d9526ce`/`c899bef`/`d3bfff0`, receipt
-`handoff-b4ebb42a5fd7d4de3a3fc032`.
-
-P2a2a trên base `d3bfff0` chỉ đổi catalog schema, project template và focused
-generation-contract shard cùng bốn authority doc. Generation `2` explicit;
-`migration_extensions` optional/non-authoritative, tối đa `8` strict envelope mang SHA-256 evidence,
-envelope, mỗi envelope tối đa `32` field và chỉ giữ scalar hoặc shallow bounded
-scalar collection. Doctor, legacy regression, transaction, portability, canonical
-catalog và deferred shard đều read-only. Contract/test churn `181/320`, focused
-PASS `8/8`, official Draft 2020-12 schema/instance gate PASS, legacy Continuity
-`36/36`, compile/Pyright PASS. Ruff import-order lần đầu fail, đã remediation cơ học;
-clean check/format PASS. Final Review sửa overclaim “self-hashed” thành SHA-256
-evidence field và nhãn planning task lịch sử. Whole diff đúng `11` claimed path/`7`
-non-generated path; focused/schema/legacy/static/docs/phase/Core/lifecycle đều clean,
-ba deferred hash giữ nguyên. Final Review **PASS_AFTER_REMEDIATION**. P2a2a đã
-content/handoff/refresh tại `da3349a`/`6bff064`/`b6473c9`, receipt
-`handoff-33089512f004989c8ba8ef41`; mọi command có watchdog và zero retry.
-
-W6 được ngắt có chủ đích tại exact refresh `b6473c9` trước khi claim P2a2b để
-contain task-ledger, governance-document và oversized-module growth. BR0–BR5 là lane
-độc lập; nó không thay P2a2b semantics hoặc mở transaction/portability sớm. Audit,
-sub-plan registry và resume contract nằm tại
-[`w6-bloat-containment-plan.md`](evolution/aos-15/analysis/w6-bloat-containment-plan.md).
+- [phase charter](evolution/aos-15/phase-charter.md);
+- [W6 parent registry/current boot card](evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md);
+- [BR bloat-containment lane và resume contract](evolution/aos-15/analysis/w6-bloat-containment-plan.md);
+- [cumulative review authority](evolution/aos-15/analysis/cumulative-roadmap-code-review.md).
 
 Công việc:
 
-- Biến khái niệm Genesis thành context record hạng nhất và định nghĩa hợp đồng khôi
-  phục critical record.
-- Biến tham chiếu phase, plan, challenge, decision, task graph, verification và
-  handoff thành durable-work record hạng nhất với authority và supersession rõ ràng.
-- Bổ sung schema evolution, migration, durable reference, retention, archival,
-  repair, offline export/restore, phát hiện corruption và chẩn đoán dangling reference.
-- Bảo toàn source authority và supersession qua compaction summarize-and-archive;
-  không bao giờ âm thầm xóa mission, decision, active work hoặc handoff.
-- Bổ sung clean-clone recovery, dựng lại sau mất dữ liệu một phần và fixture mô phỏng
-  migration nhiều năm.
-- Trước release W6, khóa Windows reserved/case-fold/Unicode path collision,
-  dependency-ordered restore và stale-lock recovery; owner dự kiến là
-  `aos15-w6-release-proof`.
+- định nghĩa versioned critical set và durable reference envelope cho Genesis,
+  roadmap, phase, task, verification và handoff mà không copy canonical payload;
+- phát hiện completeness, corruption, dangling reference, wrong-project và
+  content-hash drift trước khi trả authority;
+- hỗ trợ reviewed schema migration, continuation/rebase, backup, rollback, repair,
+  retention, archive và offline export/restore;
+- bảo toàn source authority và supersession qua compaction; không âm thầm xóa
+  mission, decision, active work hoặc handoff;
+- chứng minh sáu W6 gate: portable Windows path, dependency-ordered restore,
+  stale-lock recovery, multi-generation, partial-loss và clean-clone.
+
+Ba W6 safety gate đầu và P2a2a generation-2 contract đã handoff. P2a2b chưa được
+resume trước BR5 handoff; BR lane không được thay semantics doctor admission hoặc
+mở transaction/portability sớm. Trạng thái task, commit và receipt chi tiết thuộc
+W6 registry, Context Memory và current status, không thuộc roadmap.
 
 Exit gate:
 
@@ -768,6 +398,14 @@ Exit gate:
 - Schema cũ migrate mà không mất ngữ nghĩa âm thầm.
 - Memory sai project, stale, corrupt, contradictory hoặc incomplete không thể trở
   thành authority.
+- Multi-generation, partial-loss và clean-clone proof đều pass trên exact frozen
+  source trước release.
+- Cumulative Phase Review Gate trả `PASS` hoặc `PASS_AFTER_REMEDIATION`, AOS-15
+  handoff hoàn chỉnh trước khi mở AOS-16.
+
+Final Review BR4d: **PASS_AFTER_REMEDIATION** — phase order, purpose, dependency và
+exit gate được bảo toàn; execution diary và task-level receipt đã được trả về đúng
+authority, các phase ngoài AOS-15 không thay đổi.
 
 ### AOS-16 — Suy luận tự chủ có quản trị
 
