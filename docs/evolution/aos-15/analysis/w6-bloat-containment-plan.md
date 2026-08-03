@@ -1,8 +1,8 @@
 # AOS-15 W6 — Bloat containment audit và remediation lane
 
-Trạng thái: **BR0 HANDED_OFF; BR1 trả STOP_AND_SPLIT trước behavior mutation**
+Trạng thái: **BR0–BR3 HANDED_OFF; BR4a inventory/decomposition ACTIVE**
 
-Task authority hiện tại: `aos15-w6-br1-capacity-split`
+Task authority hiện tại: `aos15-w6-br4a-governance-inventory`
 
 ## Mục đích và điểm đóng băng
 
@@ -120,10 +120,10 @@ trỏ Git commit/path cũ; move hiện tại cần migration map và compatibili
 | Node | Outcome | Trạng thái/Dependency |
 | --- | --- | --- |
 | BR0 | Audit, challenge, freeze/resume authority | Handed off tại `7ca39a7`; refresh `d5d5b65` |
-| BR1 | File-growth ratchet và capacity admission | BR1a STOP_AND_SPLIT; chưa đổi behavior |
-| BR2 | Task Ledger v2 parent index | Blocked by BR1 |
-| BR3 | Bounded load và quick/deep doctor | Blocked by BR2 |
-| BR4 | Governance authority compaction | Blocked by BR3 |
+| BR1 | File-growth ratchet và capacity admission | Handed off; refresh cuối `1649a86` |
+| BR2 | Task Ledger v2 parent index | Handed off; refresh cuối `ab700c3` |
+| BR3 | Bounded load và quick/deep doctor | Handed off; refresh cuối `9b08e81` |
+| BR4 | Governance authority compaction | BR4a inventory/decomposition active |
 | BR5 | Oversized module decomposition + integration | Blocked by BR4 |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
 
@@ -882,12 +882,75 @@ warning. Capacity replay dùng `302/360` source-test line và nằm trong docs b
 
 ### BR4 — Governance compaction
 
-- Roadmap chỉ giữ phase order/purpose/exit gate.
-- Current status chỉ giữ trạng thái đã verify hiện tại.
-- Phase charter chỉ giữ boundary/workstream/dependency/risk.
-- W6 plan trở lại parent registry/current boot card.
-- Completed detail link tới task/handoff/evidence; không sao chép bốn lần.
-- Compaction có supersession/link review và không xóa receipt/evidence.
+BR4 là parent index, không được claim như một đợt rewrite bốn authority. Inventory
+tại base `9b08e81` xác nhận năm tài liệu điều phối đang mang tổng cộng `4.844` dòng:
+
+| Authority | Dòng hiện tại | Nội dung duy nhất được giữ ở current projection |
+| --- | ---: | --- |
+| `docs/roadmap.md` | 940 | Phase order, purpose và exit gate |
+| `docs/context/current-status.md` | 831 | Trạng thái hiện tại đã verify và next action |
+| `docs/evolution/aos-15/phase-charter.md` | 617 | Boundary, workstream, dependency và risk |
+| W6 opening/decomposition plan | 1.530 | Parent registry và current boot card của W6 |
+| W6 bloat-containment plan | 926 | Remediation lane, decomposition và resume contract |
+
+Genesis canonical đang `missing`; BR4 không tạo product truth hay success criterion
+mới. Người dùng trực tiếp là maintainer/agent phiên sau; giá trị quan sát được là
+boot surface ngắn hơn, một checkpoint chỉ có một current authority và lịch sử vẫn
+truy xuất được từ receipt/Git evidence.
+
+#### Authority và supersession contract
+
+- Roadmap không giữ execution diary hoặc test transcript.
+- Current status không giữ lịch sử checkpoint đã terminal.
+- Phase charter không làm task ledger hoặc handoff registry thứ hai.
+- W6 plan chỉ giữ parent registry/current boot card và link tới authority chi tiết.
+- Bloat plan hiện tại là authority riêng cho BR remediation và điều kiện resume.
+- Completed detail trỏ task, handoff, evidence hoặc exact historical commit; không
+  sao chép lại giữa bốn current authority.
+- Không move/rename path trong BR4. Blob cũ được giữ trong Git và receipt hiện hữu;
+  current path trở thành bounded projection/navigation surface, không tạo thêm một
+  archive Markdown cạnh tranh.
+- Không xóa hoặc rewrite receipt/evidence. Link và historical reachability phải được
+  review trước khi một child được handoff.
+
+#### Challenge gate trước implementation
+
+| Vector | Class | Control bắt buộc |
+| --- | --- | --- |
+| Xóa nhầm authority hoặc làm mất historical reference | Blocker | Giữ path; proof blob/receipt reachable trước handoff |
+| Mất current boot state giữa các child | Blocker | Mỗi child giữ current card và next-child link |
+| Cross-document tạm lệch trong chuỗi compaction | Material | Thứ tự tuần tự và BR4f reconciliation cuối |
+| Mass deletion tạo review surface không kiểm soát | Material | Một non-generated authority/child, exact diff budget |
+| Tài liệu lớn ngoài AOS-15 | Follow-up | Không mở rộng scope của BR4 |
+
+Kết luận challenge là `STOP_AND_SPLIT`: triển khai theo đúng chuỗi sau, mỗi child có
+claim, capacity envelope, Final Review, content commit và terminal handoff/refresh
+riêng. Child sau chỉ dùng content/handoff đã bền vững của child trước làm base.
+
+| Child | Outcome duy nhất | Exact non-generated scope | Stop condition |
+| --- | --- | --- | --- |
+| BR4a | Inventory, authority map và decomposition | Bloat plan hiện tại | Chạm authority thứ hai hoặc vượt `140` dòng docs growth |
+| BR4b | Compact W6 plan thành parent registry/current boot card | `w6-opening-and-decomposition-plan.md` | Thay đổi phase truth hoặc evidence payload |
+| BR4c | Compact AOS-15 phase charter | `phase-charter.md` | Thay đổi boundary/workstream/dependency/risk |
+| BR4d | Compact riêng section AOS-15 của roadmap | `docs/roadmap.md` | Chạm phase khác hoặc đổi order/exit gate |
+| BR4e | Compact current status thành verified present state | `docs/context/current-status.md` | Mất next action hoặc claim trạng thái chưa verify |
+| BR4f | Reconcile authority, link và duplication proof | Chỉ các authority còn mismatch đã inventory chính xác | Behavior/schema change hoặc mở archive mới |
+
+Thứ tự cứng là `BR4a -> BR4b -> BR4c -> BR4d -> BR4e -> BR4f`. BR4 không được
+claim code, schema, transaction/portability, P2a2b, BR5 extraction hoặc GitHub
+Actions. Mỗi child dùng watchdog `120s`, heartbeat `5s`, zero retry; vượt exact
+scope/budget phải trả `STOP_AND_SPLIT`, không được nới ngưỡng giữa chừng.
+
+BR4a chỉ hoàn tất khi documentation/phase-review checks, link/path review,
+`git diff --check`, capacity replay và Context Memory health đều sạch. Kết quả của
+BR4a chỉ mở BR4b; không tự claim các child còn lại và không claim governance
+compaction đã hoàn tất.
+
+Final Review BR4a `PASS`: objective/scope/non-goal khớp; không có blocker hoặc
+material finding. Documentation và phase-review `6/6`, portable paths `12/12`,
+path/commit reachability và `git diff --check` sạch. Capacity replay dùng `63/140`
+dòng documentation growth, `0` source/test line; tài liệu lớn ngoài AOS-15 vẫn là
+follow-up bị chặn khỏi scope BR4.
 
 ### BR5 — Oversized owner decomposition
 

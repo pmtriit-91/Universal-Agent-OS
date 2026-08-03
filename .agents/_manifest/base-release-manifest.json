@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br3d1-deep-cache-working",
-  "created_at": "2026-08-03T12:44:20Z",
+  "release_id": "aos15-w6-br4a-governance-inventory-working",
+  "created_at": "2026-08-03T14:09:01Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "588325f774f872fd89c8a9af2fee8edd4db0645b"
+    "created_from_repository_head": "9b08e813184ab3e2e6f098a621272d93bdd675ac"
   },
   "excluded_scopes": [
     "project/**",

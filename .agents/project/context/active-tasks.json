@@ -1,7 +1,24 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br4a-governance-inventory",
+      "title": "Inventory and decompose BR4 governance compaction",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "9b08e813184ab3e2e6f098a621272d93bdd675ac",
+      "status": "active",
+      "claimed_at": "2026-08-03T14:06:59Z",
+      "updated_at": "2026-08-03T14:06:59Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-d9850877904c25a71f6a57fe.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
