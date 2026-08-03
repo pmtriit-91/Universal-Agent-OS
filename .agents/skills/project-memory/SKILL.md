@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br3b1b-head-ancestry-memoization` — Add per-run HEAD and ancestry memoization (owner: `codex-maintainer`, base: `ff959267363e`)
+- `aos15-w6-br3b1b-head-ancestry-memoization` — Add per-run HEAD and ancestry memoization (owner: `codex-next-maintainer`, base: `9c98082e7102`)

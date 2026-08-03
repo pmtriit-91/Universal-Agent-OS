@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f14e99f98d846f42d620b771",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br3b1b-head-ancestry-memoization",
+  "from_owner": "codex-maintainer",
+  "to_owner": "codex-next-maintainer",
+  "base_commit": "9c98082e7102ea232824da6212667e50161bfca7",
+  "created_at": "2026-08-03T09:33:17Z",
+  "verified_outcomes": [
+    "GitBatchObjectReader chụp HEAD một lần và memoize ancestry theo cặp head/commit trong đúng lifetime của reader.",
+    "Reader mới không dùng lại cache; one-shot Git timeout kill toàn process tree, fail closed và zero retry.",
+    "Focused shard 8/8, BR3b0 parity 10/10, ledger/topology 8/8 và full Context Memory 55/55 đều pass dưới watchdog.",
+    "Capacity đóng ở 97/150 dòng source-test và 14/80 dòng documentation; lifecycle Core/Adapter BOUND 295/295."
+  ],
+  "unresolved_risks": [
+    "Primitive chưa được tích hợp vào deep doctor; boundary này được giữ có chủ ý cho BR3c1."
+  ],
+  "next_action": "Mở claim và capacity envelope riêng cho BR3c0 handoff validation extraction parity; không tích hợp doctor hoặc mở rộng sang BR3c1 trong cùng task.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/git_batch.py",
+      "sha256": "cb89c66e56fffe544da23d6d8def2b78c4ebafa33219b94852f3dc791d78a93a",
+      "git_commit": "9c98082e7102ea232824da6212667e50161bfca7"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-evidence-batch.py",
+      "sha256": "6a06623961ffc23a5bc38d23ad2e379f157ea05a1b1e5537703d8af748fbfacb",
+      "git_commit": "9c98082e7102ea232824da6212667e50161bfca7"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "b36a0103a13617ab6b9b6cfa8d0cb8016fea54a9bbfb5213777347ae9fde80c6",
+      "git_commit": "9c98082e7102ea232824da6212667e50161bfca7"
+    }
+  ],
+  "content_sha256": "a03574d4253cac3c8864716b78a3a190bc2c2b3734c9f5e1a83c2215b37fb4e4"
+}
