@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000023",
+  "sequence": 23,
+  "records": [
+    {
+      "id": "aos15-w6-br5a-oversized-owner-inventory",
+      "title": "Inventory BR5 oversized owners and split dependency graph",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "614f5302739b93c2bbc6eeecf218956ae7ef454b",
+      "status": "handed-off",
+      "claimed_at": "2026-08-03T14:42:15Z",
+      "updated_at": "2026-08-03T14:49:02Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-ed4751a21a81e8c5bfd421e2.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000022",
+  "successor": null
+}
