@@ -454,11 +454,75 @@ lập. GitHub-hosted Actions vẫn không được gọi trước ngày reset `2
 
 ### BR2 — Task Ledger v2
 
-BR2 phải tách tiếp thành schema/index/segment contract, dual-reader cùng terminal
-transaction, canonical v1→v2 migration/rollback và clean-clone integrity proof.
-`active-tasks.json` chỉ giữ `active/blocked`. Terminal record đi vào immutable
-bounded segment trong folder cùng domain, có index/hash và rollover theo record/byte
-ceiling. History query phải filter/paginate; không load mặc định.
+**Inventory-only checkpoint:** BR2 là parent index, chưa có source/test/schema
+mutation. Base inventory tại `1649a86e6f50eed33f8b1b3ff715ad5591f3f6f5` ghi nhận
+`active-tasks.json` có `93` task (`81` handed-off, `9` complete, `3` cancelled,
+`0` active) và `140277` byte; handoff tree có `83` receipt/`288191` byte.
+`agent_os_context_memory.py` đang `2511` dòng, `test-context-memory.py` `1640`
+dòng với `55` case, còn `agent_os_continuity_transactions.py` `1710` dòng. Vì
+engine/test driver đã vượt Capacity Gate, không được thêm case vào driver hiện hữu
+và không được vừa đổi behavior vừa refactor oversized owner trong cùng một claim.
+
+BR2 được chia thành đúng năm bounded child, theo thứ tự sau:
+
+1. **BR2a — v2 contract và topology/index schema.** Giữ facade public
+   `.agents/project/context/active-tasks.json` ổn định nhưng quy định terminal record
+   nằm trong application-owned
+   `.agents/project/context/task-ledger/segments/`; một index deterministic giữ
+   segment ID, sequence, record count, byte count, SHA-256, project binding và
+   rollover predecessor/successor. Active facade chỉ giữ `active/blocked` và tham
+   chiếu index; history không được load mặc định. Scope tương lai tối đa `5` path
+   (ledger schema, index schema, segment schema, focused contract shard và plan),
+   tối đa `240` source/test line, `8` case, không đổi runtime writer.
+2. **BR2b0 — extraction boundary và compatibility facade.** Tách ledger-specific
+   validation/writer helpers khỏi `agent_os_context_memory.py` sang
+   `context_memory/task_ledger.py`, giữ exact v1 semantics và public CLI/API parity;
+   không thêm v2 behavior. Focused parity shard mới độc lập, không chạm
+   `test-context-memory.py`. Scope tối đa `7` path, `480` source/test line,
+   `8` case; engine hiện hữu phải net non-growth. Đây là dependency bắt buộc trước
+   dual-reader vì nếu không, behavior mutation sẽ tiếp tục làm oversized owner phình.
+3. **BR2b — dual-reader và terminal transaction.** Trên boundary BR2b0, reader hỗ trợ
+   v1/v2 trong cửa sổ chuyển tiếp; writer đưa terminal record vào immutable bounded
+   segment, cập nhật index/hash và rollover theo record/byte ceiling; facade vẫn chỉ
+   expose `active/blocked`. Scope tối đa `7` path, `380` source/test line, `10`
+   focused case; không sửa migration semantics hoặc clean-clone proof trong node này.
+4. **BR2c — canonical v1→v2 migration/rollback.** Migration phải giữ semantic
+   fields, project binding, task ID và privacy guard; receipt ghi source/target hash,
+   segment/index hashes và rollback result. Fault giữa index/segment write phải
+   khôi phục byte v1 exact, không tạo partial terminal history. Scope tối đa `7`
+   path, `420` source/test line, `10` case; chỉ mở sau BR2b handoff.
+5. **BR2d — clean-clone integrity proof.** Focused shard dựng clone sạch từ active
+   facade + segment/index tree và fail closed khi thiếu, hash mismatch, duplicate
+   ID/sequence, sai project hoặc corrupt rollover; history query có filter/page
+   explicit. Scope tối đa `6` path, `260` source/test line, `8` case; chỉ là proof,
+   không mở thêm runtime feature.
+
+Mỗi child có claim, caller-supplied capacity envelope, Final Review, content commit,
+handoff và refresh riêng; watchdog là `120s`, heartbeat `5s`, process-tree kill và
+zero retry. Không child nào được thêm case vào `test-context-memory.py`, sửa
+transaction/portability/P2a2b/MCP semantics hoặc gọi hosted Actions.
+
+**Constitution/architecture challenge:** primary user là maintainer cần agent mới
+resume đúng task state mà không tải toàn terminal history; success là active boot
+nhẹ, terminal history có index/hash và migration/rollback/clean-clone fail closed.
+Giải pháp giữ public facade + domain folder không tạo authority thứ hai: topology map
+và compatibility import giữ discoverability, còn index/segments là application-owned
+storage. Các blocker đã resolve bằng extraction-first BR2b0, immutable segment/index,
+no-default-history và exact rollback; material follow-up là cross-platform clean
+clone và bounded query UX. BR5 sau này chỉ xử lý oversized owners còn lại; Context
+Memory extraction của BR5 được supersede bởi BR2b0 để tránh vòng dependency.
+
+Inventory parent này có `0` source/test/schema churn và `0` executable case. BR2 chỉ
+được mở child đầu tiên sau khi parent inventory được handoff durable; P2a2b vẫn
+frozen cho tới BR5 handoff.
+
+**BR2 inventory Final Review / result:** PASS. Scope/ownership, folder discoverability,
+oversized-owner sequencing, privacy boundary và rollback risk đã được challenge trước
+mutation; không có blocker mở trong inventory scope. Growth ratchet `ADMITTED`:
+source/test `0/0`, documentation `56/90`, data `0`; documentation/phase review đều
+`6/6`, `py_compile` exact inventory owners pass. Không sửa schema, runtime, test
+driver, transaction/portability, P2a2b hoặc hosted CI. Child đầu tiên được handoff
+để phiên sau chỉ claim BR2a sau khi đọc lại exact base và capacity envelope.
 
 ### BR3 — Load và doctor
 
