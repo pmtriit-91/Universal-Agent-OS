@@ -669,6 +669,54 @@ mở history product feature.
 - Cache/deep receipt bind HEAD cùng handoff/archive tree digest.
 - Reuse/batch Git object access thay vì spawn theo từng evidence reference.
 
+#### BR3 inventory và STOP_AND_SPLIT
+
+Task `aos15-w6-br3-inventory-load-doctor-decomposition` mở tại base `ab700c3` chỉ
+đo runtime/call graph và chia ownership, không sửa source. Workspace v2 hiện có `91`
+handoff receipt và `634` evidence reference. Một `doctor()` `FRESH` mất `55,332s`,
+trong đó `54,226s` nằm ở `4.743` subprocess: `3.642 cat-file`, `719 merge-base`,
+`195 rev-parse`, `138 log`, `48 diff` và một `remote`. `load()` luôn gọi full doctor,
+nên boot/read path đang trả giá của toàn historical durability dù facade v2 không
+load terminal task mặc định.
+
+BR3 nguyên khối bị bác bỏ: nó trộn boot semantics, module extraction, Git process
+lifetime, historical verdict và durable cache receipt; đồng thời facade
+`agent_os_context_memory.py` đang `2.261` dòng nên không được feature-growth. BR3
+kích hoạt `STOP_AND_SPLIT` thành đúng các child tuần tự sau:
+
+1. **BR3a0 — health/load extraction parity.** Chuyển facade-compatible doctor/load
+   orchestration sang `context_memory/health.py`, giữ exact deep behavior và CLI/API;
+   engine phải net non-growth. Tối đa `7` path, `480` source/test line, `10` case.
+2. **BR3a1 — bounded load + quick doctor.** `load hot` chỉ trả active/blocked và gọi
+   quick current-authority validation; deep history không chạy ngầm. Quick fail closed
+   manifest/store/task/index/project/projection hiện tại. Tối đa `6` path, `340`
+   source/test line, `10` case; không đổi historical verdict.
+3. **BR3b0 — Git evidence extraction parity.** Chuyển Git/ref helpers sang
+   `context_memory/evidence.py` bằng one-way dependency và parity trước optimization;
+   engine tiếp tục net shrink. Tối đa `7` path, `520` source/test line, `10` case.
+4. **BR3b1 — batched Git object reader.** Reuse một bounded `cat-file --batch`
+   session cho `(commit,path)` và memoize commit ancestry/head trong một deep run;
+   timeout phải kill cả process tree, zero retry. Tối đa `6` path, `320` source/test
+   line, `8` case; không cache verdict qua HEAD.
+5. **BR3c0 — handoff validation extraction parity.** Chuyển receipt traversal sang
+   `context_memory/handoff_validation.py`, giữ exact warning/error/summary và facade;
+   tối đa `7` path, `520` source/test line, `10` case, engine net non-growth.
+6. **BR3c1 — deep doctor integration.** Deep mode dùng batch reader, giữ đầy đủ v1/v2
+   durability disclosure và chạy dưới watchdog `120s`; focused proof khóa subprocess
+   ceiling thay vì wall-clock máy cụ thể. Tối đa `6` path, `300` source/test line,
+   `8` case.
+7. **BR3d0/BR3d1 — deep receipt contract rồi cache runtime.** Contract child khóa
+   HEAD, handoff-tree digest, task-ledger index/segment-tree digest, verdict và expiry;
+   runtime child chỉ reuse receipt khi mọi binding khớp, stale/corrupt/missing đều
+   chạy deep lại. Mỗi child tối đa `6` path, lần lượt `220/360` source/test line và
+   `8/10` case; cache là application-owned generated state, không là authority.
+
+Mọi child dùng documentation ceiling `80`, data `0`, max file `1 MiB`, watchdog
+`120s`, heartbeat `5s`, process-tree kill và zero retry; có claim, capacity replay,
+Final Review, content commit, handoff và refresh riêng. Không child nào gọi hosted
+CI, sửa transaction/portability/P2a2b, mở history product feature hoặc gộp BR4/BR5.
+Child đầu tiên chỉ được claim sau inventory handoff durable này.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

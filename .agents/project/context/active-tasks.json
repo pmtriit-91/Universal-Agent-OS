@@ -1,7 +1,25 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br3-inventory-load-doctor-decomposition",
+      "title": "Inventory and decompose bounded load and doctor remediation",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "ab700c313c65da9aeb427eb931ccb721d2285c11",
+      "status": "active",
+      "claimed_at": "2026-08-03T06:55:41Z",
+      "updated_at": "2026-08-03T06:55:41Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-c686e89f9414c1abd6e1155c.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
