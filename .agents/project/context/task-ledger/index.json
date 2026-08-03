@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "active_facade": "active-tasks.json",
+  "history_policy": "explicit-only",
+  "segment_record_limit": 256,
+  "segment_byte_limit": 65536,
+  "entries": [
+    {
+      "segment_id": "segment-00000000",
+      "sequence": 0,
+      "record_count": 47,
+      "byte_count": 64559,
+      "sha256": "c7d13177563eee42af8e3cb5436dd68a1ac367025f751fbfc6c71a1cfe1e46ae",
+      "project_id": "universal-agent-os",
+      "predecessor": null,
+      "successor": "segment-00000001"
+    },
+    {
+      "segment_id": "segment-00000001",
+      "sequence": 1,
+      "record_count": 36,
+      "byte_count": 65199,
+      "sha256": "f37b780c7e03a28da7b6924b05ea07b05cf7fc96a1cf97c498ae24601e325e49",
+      "project_id": "universal-agent-os",
+      "predecessor": "segment-00000000",
+      "successor": "segment-00000002"
+    },
+    {
+      "segment_id": "segment-00000002",
+      "sequence": 2,
+      "record_count": 16,
+      "byte_count": 18365,
+      "sha256": "c9525c456f6d9c54f93c090f616bbbad3a26298f0353b791579d73bc39566042",
+      "project_id": "universal-agent-os",
+      "predecessor": "segment-00000001",
+      "successor": null
+    }
+  ]
+}
