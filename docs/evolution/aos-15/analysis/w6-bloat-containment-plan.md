@@ -600,6 +600,24 @@ BR2b chỉ được handoff sau khi focused shard đạt `10/10`, v1 full regres
 manifest/Core/Adapter, static checks và phase review đều pass; nếu growth hoặc path
 count vượt envelope thì `STOP_AND_SPLIT` trước behavior tiếp theo.
 
+#### BR2c0 — inventory operation contract và STOP_AND_SPLIT
+
+Task `aos15-w6-br2c-task-ledger-migration-rollback` mở tại base `e0eb2e5` chỉ hoàn
+tất inventory trước mutation. Migration/rollback phải đi qua Context Memory
+plan/apply transaction hiện hữu để giữ exact-byte restore, nhưng việc thêm hai
+operation mới đồng thời bắt buộc cập nhật contract
+`core/contracts/context-memory-plan.schema.json`. Path contract này chưa có trong
+claim BR2c0, nên không được mở rộng scope ngầm dù tổng dự kiến vẫn dưới ceiling.
+
+BR2c0 kích hoạt `STOP_AND_SPLIT` trước source mutation. Child kế tiếp BR2c1 nhận đúng
+sáu non-generated path: facade/transaction engine, task-ledger module, Context Memory
+plan schema, focused migration shard mới, topology map và plan này. Envelope giữ
+nguyên tối đa `420` source/test line, `80` documentation line, `0` data byte và `10`
+case; không sửa schema v2 đã khóa, full driver, transaction/portability, P2a2b,
+clean-clone BR2d hoặc hosted CI. BR2c1 phải chứng minh source/target/index/segment
+hash receipt, semantic/project/privacy preservation và injected fault khôi phục byte
+v1 exact mà không để lại index/segment history một phần.
+
 ### BR3 — Load và doctor
 
 - `load hot` mặc định chỉ trả active/blocked; history cần explicit filter/page.

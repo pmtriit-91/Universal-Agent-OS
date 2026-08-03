@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-ci-manual-dispatch-gate-working",
-  "created_at": "2026-08-03T03:41:44Z",
+  "release_id": "aos15-w6-br2c0-operation-contract-inventory-working",
+  "created_at": "2026-08-03T03:58:54Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "0eb66ad30b1d4aad46e42eb7836ad162a7598bee"
+    "created_from_repository_head": "e0eb2e531f26e8591ca1a28b1e1019cfe4aa1c14"
   },
   "excluded_scopes": [
     "project/**",
