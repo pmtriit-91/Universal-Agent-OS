@@ -19,6 +19,7 @@
       "role": "doctor-and-load-orchestration",
       "depends_on": [],
       "focused_shard": "_tools/test-context-memory-health-extraction.py",
+      "bounded_load_shard": "_tools/test-context-memory-bounded-load.py",
       "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
       "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
     },

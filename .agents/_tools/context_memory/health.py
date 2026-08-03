@@ -11,7 +11,7 @@ def _engine() -> Any:
     return engine
 
 
-def doctor(service: Any) -> dict[str, Any]:
+def _doctor(service: Any, *, quick: bool) -> dict[str, Any]:
     engine = _engine()
     if not service.path(engine.MANIFEST_REL).is_file():
         return {
@@ -22,7 +22,11 @@ def doctor(service: Any) -> dict[str, Any]:
             "allowed": ["memory initialize plan", "read-only repository evidence"],
         }
     manifest = service.document(engine.MANIFEST_REL, {})
-    validation = service.validate_manifest(manifest)
+    validation = (
+        service.validate_current_authority(manifest)
+        if quick and hasattr(service, "validate_current_authority")
+        else service.validate_manifest(manifest)
+    )
     manifest_fields = manifest if isinstance(manifest, dict) else {}
     errors = validation["errors"]
     stale = validation["stale"]
@@ -52,17 +56,30 @@ def doctor(service: Any) -> dict[str, Any]:
     }
 
 
+def doctor(service: Any) -> dict[str, Any]:
+    return _doctor(service, quick=False)
+
+
+def quick_doctor(service: Any) -> dict[str, Any]:
+    return _doctor(service, quick=True)
+
+
 def load(service: Any, tier: str = "hot") -> dict[str, Any]:
     engine = _engine()
     if tier not in engine.TIERS:
         return {"ok": False, "reason_codes": ["CONTEXT_TIER_INVALID"]}
-    health = service.doctor()
+    health = quick_doctor(service)
     if health.get("state") in {"UNCONFIGURED", "DEGRADED"}:
         return {"ok": False, "authoritative": False, "health": health, "records": [], "tasks": []}
     manifest = service.document(engine.MANIFEST_REL, {})
     source = next((item for item in manifest.get("sources", []) if item.get("tier") == tier), None)
     store = service.document(str(source.get("path")), {}) if isinstance(source, dict) else {}
-    tasks = service.document(engine.TASKS_REL, {}).get("tasks", []) if tier == "hot" else []
+    raw_tasks = service.document(engine.TASKS_REL, {}).get("tasks", []) if tier == "hot" else []
+    tasks = [
+        task
+        for task in raw_tasks
+        if isinstance(task, dict) and task.get("status") in engine.ACTIVE_TASK_STATES
+    ]
     return {
         "ok": True,
         "tier": tier,

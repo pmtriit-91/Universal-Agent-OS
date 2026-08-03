@@ -839,6 +839,7 @@ class ContextMemoryService:
         manifest: Any,
         verify_hashes: bool = True,
         verify_evidence: bool = True,
+        verify_handoffs: bool = True,
     ) -> dict[str, Any]:
         binding = self.binding()
         project_id = binding.get("project_id")
@@ -989,7 +990,11 @@ class ContextMemoryService:
         refreshed_commit = manifest.get("refreshed_commit")
         if refreshed_commit is not None and not self.commit_is_ancestor(str(refreshed_commit)):
             stale.append({"code": "CONTEXT_MANIFEST_COMMIT_STALE", "refreshed_commit": refreshed_commit, "current_head": self.head()})
-        handoff_validation = self.validate_handoffs()
+        handoff_validation = (
+            self.validate_handoffs()
+            if verify_handoffs
+            else {"errors": [], "warnings": [], "summary": {}}
+        )
         errors.extend(handoff_validation["errors"])
         raw_budgets = manifest.get("budgets")
         budget_fields = {
@@ -1058,6 +1063,13 @@ class ContextMemoryService:
 
     def doctor(self) -> dict[str, Any]:
         return context_health.doctor(self)
+
+    def validate_current_authority(self, manifest: Any) -> dict[str, Any]:
+        return self.validate_manifest(
+            manifest,
+            verify_evidence=False,
+            verify_handoffs=False,
+        )
 
     def load(self, tier: str = "hot") -> dict[str, Any]:
         return context_health.load(self, tier)

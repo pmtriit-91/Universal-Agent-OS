@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br3a0-health-load-extraction-working",
-  "created_at": "2026-08-03T07:07:38Z",
+  "release_id": "aos15-w6-br3a1-bounded-load-quick-doctor-working",
+  "created_at": "2026-08-03T07:20:22Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "47497fb1178d83aa94af42fda24a007b431a6dca"
+    "created_from_repository_head": "770366f5db83176d67cbc9c137dd1e34b7437d80"
   },
   "excluded_scopes": [
     "project/**",
@@ -145,7 +145,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "2fab37817e19f31b4c683c4b52817704f148c4ec8e52339205e88a95a8cf5414"
+      "sha256": "ac52d634ce3169baf29404b4ed35cdea312f24f3b0667c74e41dc31ccd2a2f43"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -265,7 +265,7 @@
     {
       "path": "_tools/context_memory/health.py",
       "type": "file",
-      "sha256": "c03334f4cf3b4b5b1d32d1a0f88a7ecd97339cc693a86368cdadd14c43dc6b54"
+      "sha256": "9d723d87c06aa5d8a89f5cd5490ecac3960599a362908c76cb61b08664da7335"
     },
     {
       "path": "_tools/context_memory/task_ledger.py",
@@ -275,7 +275,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "160e157d6c7252da4b7ae98630b5ac8f5007fb1175fb5f2d5ed24db5c461235e"
+      "sha256": "09c5931ba47f8b084dc41c8f12d49aa44af669d36c7c93f89115a313b1fb5e39"
     },
     {
       "path": "_tools/package-release.py",
@@ -306,6 +306,11 @@
       "path": "_tools/test-committed-whitespace.py",
       "type": "file",
       "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5"
+    },
+    {
+      "path": "_tools/test-context-memory-bounded-load.py",
+      "type": "file",
+      "sha256": "bb184d16109b5cab8f3a81d34d912b6d1b4ab8c36a591747d8b886f7cffdce98"
     },
     {
       "path": "_tools/test-context-memory-health-extraction.py",

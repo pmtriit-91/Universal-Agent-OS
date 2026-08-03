@@ -733,6 +733,21 @@ dòng; final growth replay dưới `480` source/test và `80` docs. Node này kh
 quick mode, batch Git, cache/receipt hay thay đổi subprocess count; BR3a1 chỉ được
 mở sau content/handoff/refresh riêng của extraction checkpoint.
 
+##### BR3a1 — bounded load + quick doctor
+
+Task `aos15-w6-br3a1-bounded-load-quick-doctor` mở tại base `770366f` với năm
+non-generated path. `doctor()` mặc định tiếp tục deep và giữ historical verdict;
+`load()` dùng quick current-authority validation, bỏ traversal handoff và Git evidence
+lịch sử nhưng vẫn fail closed manifest/store hash, project binding, active task/index
+và canonical projection. Hot load lọc phòng thủ chỉ còn task `active/blocked`; warm và
+cold không trả task. Scope này không batch Git, không cache verdict và không đổi
+historical handoff validation; các việc đó thuộc BR3b/BR3c/BR3d.
+
+Focused shard đạt `10/10`; BR3a0 parity `10/10`, full Context Memory `55/55`,
+ledger `8/8`, transition/migration `10/10` và clean-clone `8/8`. Một `load hot`
+thật tại working tree hoàn tất trong `0,12s`, thay vì trả giá đường deep khoảng
+`55s`; kết quả vẫn `FRESH`, authoritative và không lộ terminal history.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.
