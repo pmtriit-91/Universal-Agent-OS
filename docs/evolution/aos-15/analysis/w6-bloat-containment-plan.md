@@ -848,6 +848,20 @@ Final Review `PASS`: focused subprocess-ceiling shard `8/8`, BR3c0 `8/8`, BR3b0
 `101` receipt/`655` evidence reference và hoàn tất `17,30s < 120s`. Capacity replay
 dùng `253/300` source-test line và `14/80` documentation.
 
+##### BR3d0 — deep receipt contract
+
+Task `aos15-w6-br3d0-deep-receipt-contract` chỉ định nghĩa receipt bất biến cho
+deep verdict; chưa đọc, ghi hoặc reuse cache runtime. Contract bind exact project,
+HEAD, handoff-tree digest, task-ledger index/segment-tree digest, created/expiry với
+TTL tối đa `300s`, verdict shape, privacy guard, byte ceiling `1 MiB` và content hash.
+Sai, thiếu, stale, expired, foreign hoặc tampered đều trả cache miss fail closed.
+
+Final Review `PASS`: focused `5/5`, BR3c1 integration `8/8`, task-ledger/topology
+`8/8` và full Context Memory `55/55`; `py_compile`, Ruff và Pyright sạch dưới
+watchdog. Capacity replay dùng đúng `220/220` source-test line và `14/80` docs.
+BR3d1 phải sở hữu riêng tree-digest I/O, atomic cache persistence và deep fallback;
+không được nới contract hoặc biến cache thành authority.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

@@ -14,6 +14,12 @@
       "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
     },
     {
+      "entrypoint": "_tools/context_memory/deep_receipt.py",
+      "owner": "context-memory-deep-receipt",
+      "role": "bounded-deep-verdict-receipt-contract",
+      "depends_on": [], "focused_shard": "_tools/test-context-memory-deep-receipt.py"
+    },
+    {
       "entrypoint": "_tools/context_memory/evidence.py",
       "owner": "context-memory-evidence",
       "role": "git-evidence-and-repository-reference-helpers",
