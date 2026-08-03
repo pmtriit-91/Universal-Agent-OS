@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9bc3876a78e75f95a6ef5bdc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br1b1-preflight-capacity-admission",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609",
+  "created_at": "2026-08-03T01:58:53Z",
+  "verified_outcomes": [
+    "BR1b1 binds an explicit --capacity-envelope preflight option to the canonical agent_os_capacity.check_growth primitive; absent envelope keeps existing mode/validate behavior and does not infer a threshold.",
+    "The focused adapter fixture passed 6 of 6 cases in 0.58 seconds: explicit admission, normal-mode compatibility, missing envelope, invalid base, undeclared path and source/test budget parity.",
+    "Failure results preserve the primitive reason_codes and offending_paths; the adapter does not alter primitive, P2a2b, aggregate registry or MCP schema behavior.",
+    "Self-ratchet is ADMITTED at 189 of 190 source/test lines, 10 of 70 documentation lines and 0 data bytes; manifest/Core verify 278 of 278, documentation and phase review pass 6 of 6, and lifecycle plus Adapter remain BOUND.",
+    "Content checkpoint aa4e217 contains the bounded preflight adapter, one 151-line focused fixture, updated working manifest and the BR1b1 Final Review; all evidence is local and watchdog-protected."
+  ],
+  "unresolved_risks": [
+    "BR1b1 does not enforce policy projections: planner, reviewer and maintenance admission remain deferred to BR1b2.",
+    "The manifest is a working-baseline checkpoint, not a verified release; historical Context Memory evidence still has 23 unrecoverable references as warnings.",
+    "GitHub-hosted Actions were not run or claimed; current evidence is local-only."
+  ],
+  "next_action": "Refresh Context Memory to FRESH from aa4e217, then inventory and claim only aos15-w6-br1b2 admission policy projections. Keep preflight.py and its focused fixture read-only, require caller-supplied envelope wording in planner/reviewer/maintenance, and STOP_AND_SPLIT if the declared path, documentation, source/test or case ceiling cannot hold.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "4677141a9a20de71efc073e6ba981cd9fe7ba23390cedc01cb2b5cad7d230443",
+      "git_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capacity.py",
+      "sha256": "73ee8783bab4608478f22d4326a032aac1ecf00fc8cc5d9473676d9338803878",
+      "git_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609"
+    },
+    {
+      "path": ".agents/_tools/preflight.py",
+      "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574",
+      "git_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609"
+    },
+    {
+      "path": ".agents/_tools/test-preflight-capacity-admission.py",
+      "sha256": "3517061e2fef9ed167cb35bc89109da85330c5d6dd9f06491b3f8da6ea800017",
+      "git_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e6d6eb7db0f990dac127fac81cf47937435166dde7923cea9041030c785cc676",
+      "git_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609"
+    }
+  ],
+  "content_sha256": "63a2a0d515b53e582b85331e5a3b0fa994720c616acd6682e4141b5a7a80ae59"
+}

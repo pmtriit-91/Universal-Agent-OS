@@ -2959,16 +2959,17 @@
         ".agents/project/context/warm.json",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "03f0f14867639c90731d9138ac1e61441589b6b0",
-      "status": "active",
+      "base_commit": "aa4e21761e34aec5f14c3fc25084c0a6b076b609",
+      "status": "handed-off",
       "claimed_at": "2026-08-03T01:50:36Z",
-      "updated_at": "2026-08-03T01:50:36Z",
+      "updated_at": "2026-08-03T01:58:53Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
         ".agents/project/context/handoffs/handoff-149dc581669c5f8728ed851b.json",
         ".agents/_tools/agent_os_capacity.py",
-        ".agents/_tools/preflight.py"
+        ".agents/_tools/preflight.py",
+        ".agents/_tools/test-preflight-capacity-admission.py"
       ]
     }
   ]
