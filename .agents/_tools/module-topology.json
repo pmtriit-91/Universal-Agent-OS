@@ -17,8 +17,9 @@
       "entrypoint": "_tools/context_memory/evidence.py",
       "owner": "context-memory-evidence",
       "role": "git-evidence-and-repository-reference-helpers",
-      "depends_on": [],
+      "depends_on": ["_tools/context_memory/git_batch.py"],
       "focused_shard": "_tools/test-context-memory-evidence-extraction.py",
+      "deep_batch_shard": "_tools/test-context-memory-deep-batch.py",
       "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
       "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
     },
@@ -43,8 +44,9 @@
       "entrypoint": "_tools/context_memory/handoff_validation.py",
       "owner": "context-memory-handoff-validation",
       "role": "handoff-receipt-traversal-and-durability-validation",
-      "depends_on": [],
-      "focused_shard": "_tools/test-context-memory-handoff-validation.py"
+      "depends_on": ["_tools/context_memory/evidence.py"],
+      "focused_shard": "_tools/test-context-memory-handoff-validation.py",
+      "deep_batch_shard": "_tools/test-context-memory-deep-batch.py"
     },
     {
       "entrypoint": "_tools/context_memory/task_ledger.py",

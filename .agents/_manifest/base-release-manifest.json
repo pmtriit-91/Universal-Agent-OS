@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-lock-platform-binding-working",
-  "created_at": "2026-08-03T10:05:57Z",
+  "release_id": "aos15-w6-br3c1-deep-doctor-batch-working",
+  "created_at": "2026-08-03T10:18:54Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "175aba754c9947184920fcae0d74019219ae3943"
+    "created_from_repository_head": "40e7f9574789d822a3aa5ae2b7bf680e91881a8f"
   },
   "excluded_scopes": [
     "project/**",
@@ -265,7 +265,7 @@
     {
       "path": "_tools/context_memory/evidence.py",
       "type": "file",
-      "sha256": "c115388815a339470859313114c44647555a294aa72958848624e77fade046f7"
+      "sha256": "217e08c387a1a1096dd9971083303bd7a6933b89df99d354be1a10ba96c20077"
     },
     {
       "path": "_tools/context_memory/git_batch.py",
@@ -275,7 +275,7 @@
     {
       "path": "_tools/context_memory/handoff_validation.py",
       "type": "file",
-      "sha256": "d074aef98cf654f3f843546565dd4d3666ac0d8b0e87d0ca4a02d7b6cc79463f"
+      "sha256": "39076f13f0964b928a984b7175a4a0980089630200abe1cf61bb34273813a453"
     },
     {
       "path": "_tools/context_memory/health.py",
@@ -290,7 +290,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "558167f1a75340e58b33860254a9ed4c53cce775a150b463e00676d825be9adb"
+      "sha256": "ad630ff92c0b5d2d49040aa93e09e7e212428349c7566813b02d35795411fe88"
     },
     {
       "path": "_tools/package-release.py",
@@ -326,6 +326,11 @@
       "path": "_tools/test-context-memory-bounded-load.py",
       "type": "file",
       "sha256": "bb184d16109b5cab8f3a81d34d912b6d1b4ab8c36a591747d8b886f7cffdce98"
+    },
+    {
+      "path": "_tools/test-context-memory-deep-batch.py",
+      "type": "file",
+      "sha256": "9ccd5ac63fb92a2378231254f9ccb43fc7290c3ffd1b9238c837042a202158ec"
     },
     {
       "path": "_tools/test-context-memory-evidence-batch.py",

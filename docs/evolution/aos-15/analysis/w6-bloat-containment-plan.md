@@ -834,6 +834,20 @@ Final Review `PASS`: Pyright sạch trên current/Windows/Darwin, Ruff và `py_c
 sạch; primitive `10/10`, coordination `7/7` và aggregate stale-lock `4/4` qua dưới
 watchdog. Capacity replay là `0/30` source-test growth và `11/30` documentation.
 
+##### BR3c1 — deep doctor batch integration
+
+Task `aos15-w6-br3c1-deep-doctor-batch-integration` bind đúng một
+`GitBatchObjectReader` vào scope của mỗi handoff traversal. HEAD, ancestry và blob
+được route qua reader chỉ khi service identity khớp; quick/legacy path ngoài scope
+không đổi. Context-local token được reset và process luôn đóng ở normal/exception;
+không cache reader hoặc verdict qua deep run, service hay HEAD.
+
+Final Review `PASS`: focused subprocess-ceiling shard `8/8`, BR3c0 `8/8`, BR3b0
+`10/10`, BR3b1 `8/8`, task-ledger/topology `8/8` và full Context Memory `55/55`;
+`py_compile`, Ruff, Pyright sạch dưới watchdog. Deep doctor thật giữ `FRESH`, đủ
+`101` receipt/`655` evidence reference và hoàn tất `17,30s < 120s`. Capacity replay
+dùng `253/300` source-test line và `14/80` documentation.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

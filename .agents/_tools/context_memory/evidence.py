@@ -3,7 +3,15 @@
 from __future__ import annotations
 
 import subprocess
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import Any
+
+from context_memory.git_batch import GitBatchObjectReader
+
+_ACTIVE_READER: ContextVar[tuple[Any, GitBatchObjectReader] | None] = ContextVar(
+    "context_memory_active_git_reader", default=None,
+)
 
 
 def _engine() -> Any:
@@ -23,7 +31,27 @@ def git(service: Any, *arguments: str) -> str | None:
     return result.stdout.strip() if result.returncode == 0 else None
 
 
+def _reader_for(service: Any) -> GitBatchObjectReader | None:
+    active = _ACTIVE_READER.get()
+    return active[1] if active is not None and active[0] is service else None
+
+
+@contextmanager
+def deep_batch_reader(service: Any) -> Any:
+    """Bind one reader to one deep traversal and always release its process."""
+    reader = GitBatchObjectReader(service)
+    token = _ACTIVE_READER.set((service, reader))
+    try:
+        yield reader
+    finally:
+        _ACTIVE_READER.reset(token)
+        reader.close()
+
+
 def head(service: Any) -> str | None:
+    reader = _reader_for(service)
+    if reader is not None:
+        return reader.head()
     engine = _engine()
     value = service.git("rev-parse", "HEAD")
     return value if isinstance(value, str) and engine.FULL_COMMIT.fullmatch(value) else None
@@ -33,6 +61,9 @@ def commit_is_ancestor(service: Any, commit: str) -> bool:
     engine = _engine()
     if not engine.FULL_COMMIT.fullmatch(commit):
         return False
+    reader = _reader_for(service)
+    if reader is not None:
+        return reader.commit_is_ancestor(commit)
     try:
         result = subprocess.run(
             ["git", "merge-base", "--is-ancestor", commit, "HEAD"],
@@ -61,6 +92,9 @@ def git_blob_bytes(service: Any, commit: str, relative: str) -> bytes | None:
     engine = _engine()
     if not engine.FULL_COMMIT.fullmatch(commit):
         return None
+    reader = _reader_for(service)
+    if reader is not None:
+        return reader.blob_bytes(commit, relative)
     try:
         path = service.evidence_path(relative)
         canonical = path.relative_to(service.project_root).as_posix()

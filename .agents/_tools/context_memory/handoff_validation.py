@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from context_memory import evidence as context_evidence
+
 
 def _engine() -> Any:
     import agent_os_context_memory as engine
@@ -12,6 +14,11 @@ def _engine() -> Any:
 
 
 def validate_handoffs(service: Any) -> dict[str, Any]:
+    with context_evidence.deep_batch_reader(service):
+        return _validate_handoffs(service)
+
+
+def _validate_handoffs(service: Any) -> dict[str, Any]:
     engine = _engine()
     errors: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
