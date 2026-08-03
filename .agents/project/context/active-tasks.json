@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br3a1-bounded-load-quick-doctor",
-      "title": "Add bounded hot load and quick current-authority doctor",
-      "owner": "codex-maintainer",
-      "scope": [
-        ".agents/_tools/agent_os_context_memory.py",
-        ".agents/_tools/context_memory/health.py",
-        ".agents/_tools/test-context-memory-bounded-load.py",
-        ".agents/_tools/module-topology.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
-      ],
-      "base_commit": "770366f5db83176d67cbc9c137dd1e34b7437d80",
-      "status": "active",
-      "claimed_at": "2026-08-03T07:16:08Z",
-      "updated_at": "2026-08-03T07:16:08Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/project/context/handoffs/handoff-f1dd355abe34adc0d206f29e.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "5c280b0c639fd77250e1e153d69d8d0e3865038d932caedd510ae73ab3db10c6"
+    "sha256": "63f3ce824f99f9c141e17eb2ebe009ef26dd830fffcef85ccf84a68968fb857b"
   }
 }
