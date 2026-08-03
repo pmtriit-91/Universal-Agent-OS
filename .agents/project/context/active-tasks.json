@@ -1,27 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br4e-current-status-compaction",
-      "title": "Compact current status to verified present state",
-      "owner": "codex-maintainer",
-      "scope": [
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "556537b117b05605ecfc390763c1cd2050faf1b4",
-      "status": "active",
-      "claimed_at": "2026-08-03T14:30:39Z",
-      "updated_at": "2026-08-03T14:30:39Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/project/context/handoffs/handoff-c4bbb13606fb0fdaf6eb598e.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9c8b8d0dfb1246391fc6bb487912d3f5d7c3deab7ce2a3c8b6f6a18013ed564f"
+    "sha256": "b549ca4f53e02728b81c2a4438e827433241c91b4f5a4360d80b9eb7022e77aa"
   }
 }

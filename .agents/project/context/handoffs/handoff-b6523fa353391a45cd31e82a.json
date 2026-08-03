@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b6523fa353391a45cd31e82a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br4e-current-status-compaction",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "c4dcbd9fb1b8744508ac8f11e743906dd9dda4b3",
+  "created_at": "2026-08-03T14:33:17Z",
+  "verified_outcomes": [
+    "docs/context/current-status.md được compact từ 831 xuống 99 dòng thành present-state surface; giữ verified release baseline, AOS-15/W6/BR state, next action, authority routing, boundary, admission và stop conditions.",
+    "Final Review PASS_AFTER_REMEDIATION: câu trạng thái phụ thuộc thời điểm được thay bằng resume algorithm dựa trên Context Memory, nên projection đúng cả trước và sau terminal handoff; terminal diary không còn cạnh tranh authority.",
+    "Projection cũ vẫn reachable tại commit 556537b117b05605ecfc390763c1cd2050faf1b4, Git blob 87e9277c677310b5a2aadb1acf5f1d5ec49cc332 và SHA-256 7924db56c339f89c007d2d2c1f67276469bada2f23ceb79026dbcb28c6d26b5a; không tạo archive mới hoặc rewrite receipt/evidence.",
+    "Sáu local link đều tồn tại; capacity ADMITTED, documentation/phase-review 6/6, portable paths 12/12, invariant/reachability và diff sạch; content commit c4dcbd9, Core 301/301 và lifecycle/Adapter BOUND."
+  ],
+  "unresolved_risks": [
+    "BR4f phải reconcile link/authority/duplication và các static BR child label còn stale giữa current projections; không sửa behavior/schema.",
+    "BR5 oversized-owner decomposition vẫn bị chặn đến BR4f handoff; P2a2b vẫn frozen đến BR5 handoff.",
+    "GitHub Actions không được chạy tự động; CI giữ workflow_dispatch thủ công theo quyết định của owner."
+  ],
+  "next_action": "Refresh Context Memory sau terminal handoff, rồi claim riêng BR4f để inventory chính xác các authority/link/duplication mismatch còn lại và chỉ sửa path đã chứng minh cần reconciliation; dừng nếu scope lan sang behavior/schema, archive mới hoặc vượt capacity.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "90d06f2589295496480e25d8323a1cdf30c1cc58aec897310d115aa3cdba78d5",
+      "git_commit": "c4dcbd9fb1b8744508ac8f11e743906dd9dda4b3"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "400263debb19c702fbc0a384abfba485f609b332ebdd334e0e75dd4cea48a736",
+      "git_commit": "c4dcbd9fb1b8744508ac8f11e743906dd9dda4b3"
+    }
+  ],
+  "content_sha256": "064a1ef309154bf823627cdad7717af854e410afee1d5c463989441bc04bc570"
+}
