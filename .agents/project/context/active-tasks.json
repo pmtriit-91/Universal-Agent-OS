@@ -1,30 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br3d0-deep-receipt-contract",
-      "title": "Define bounded deep doctor receipt contract",
-      "owner": "codex-maintainer",
-      "scope": [
-        ".agents/_tools/context_memory/deep_receipt.py",
-        ".agents/_tools/test-context-memory-deep-receipt.py",
-        ".agents/_tools/module-topology.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
-      ],
-      "base_commit": "7200224e1055bb79984d428834dd525584dcce48",
-      "status": "active",
-      "claimed_at": "2026-08-03T12:30:25Z",
-      "updated_at": "2026-08-03T12:30:25Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/project/context/handoffs/handoff-f41c0967bf9c4aa5f1bd1ff8.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "c2600eaba70183cd96c6cdd128280bb2f31dcf8185d199f03a715899009c4f4b"
+    "sha256": "66fdcf0d520089b810a7786fbe21559023d7e1073245ad7aad17e6960e6dbc31"
   }
 }

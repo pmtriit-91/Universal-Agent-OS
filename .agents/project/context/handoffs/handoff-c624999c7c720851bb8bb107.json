@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c624999c7c720851bb8bb107",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br3d0-deep-receipt-contract",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "19b6621b27738fda4eaee350d51b800bc5b17e03",
+  "created_at": "2026-08-03T12:34:55Z",
+  "verified_outcomes": [
+    "BR3d0 định nghĩa receipt contract bất biến bind project, HEAD, handoff tree, task-ledger tree, TTL 300s, verdict shape, privacy, byte ceiling và content hash.",
+    "Focused 5/5, BR3c1 8/8, ledger/topology 8/8, full Context Memory 55/55 và static checks đều sạch dưới watchdog.",
+    "Capacity replay đúng 220/220 source-test, 14/80 docs; content commit 19b6621 và lifecycle BOUND 300/300."
+  ],
+  "unresolved_risks": [
+    "BR3d0 chưa đọc/ghi/reuse cache; BR3d1 phải implement tree digest, atomic application-owned persistence và deep fallback trong claim riêng."
+  ],
+  "next_action": "Refresh Context Memory sau terminal handoff, rồi claim BR3d1 cache runtime với capacity envelope riêng; mọi cache miss/corrupt/stale phải chạy deep lại.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/deep_receipt.py",
+      "sha256": "2ecc1a85338ca207ad9e3cf0cc5dd7e926800fcd2d7bfda2f8fd0d0986952390",
+      "git_commit": "19b6621b27738fda4eaee350d51b800bc5b17e03"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-deep-receipt.py",
+      "sha256": "47ee3e85219799bfd8a56846ae90a96a935c0a45cd769c9eda182f0a8b29eb46",
+      "git_commit": "19b6621b27738fda4eaee350d51b800bc5b17e03"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "9e1ca9c7a91b16cce77a458286393fefc80111a9f48ee9612dc265be160593d8",
+      "git_commit": "19b6621b27738fda4eaee350d51b800bc5b17e03"
+    }
+  ],
+  "content_sha256": "e7b33657c488ca8041ad9175fe0461b68d86b1360e4805ba50449d1a131e9ca9"
+}
