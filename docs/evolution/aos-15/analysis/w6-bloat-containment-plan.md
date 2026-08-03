@@ -1032,7 +1032,7 @@ content commit và handoff riêng. Không child nào vừa extraction vừa thê
 | Sub-plan | Child tuần tự | Concern được sở hữu |
 | --- | --- | --- |
 | CM0 | predecessor audit | Verify six Context Memory boundaries/topology và no-growth; không production mutation |
-| RS | RS1–RS5 | target analysis; stage/plan validation; backup lifecycle; receipt contract; apply orchestration |
+| RS | RS1, RS2 parent, RS3–RS5 | target analysis; nested stage/plan split; backup lifecycle; receipt contract; apply orchestration |
 | TX | TX1–TX5 | contract validation; catalog inventory/init; transition planning; backup/repair/rollback; apply engine |
 | LC | LC1–LC5 | release tree/provenance; update transaction; vendor/Core/skills; binding/Adapter/doctor; builders/CLI integration |
 | CL | CL1–CL5 | platform crypto/telemetry; candidate validation/assembly; integration builder; state planning; apply/recover/rollback |
@@ -1072,6 +1072,35 @@ Pyright exact-file đều sạch. Working manifest/Core `305/305`, lifecycle/Ada
 `BOUND`, documentation/phase-review `6/6`, portable paths `12/12`; hosted CI không
 được gọi. Tám Ruff finding hiện hữu trong facade thuộc baseline và không bị mở rộng.
 RS2 vẫn chưa claim và chỉ được mở sau RS1 terminal handoff/refresh.
+
+RS2 inventory-only tại base `f84ca1609034980bd5dbf3968eed2657548df3df`
+trả `STOP_AND_SPLIT`. `stage_bundle` là `104` dòng, `plan_restore` `163` và
+`validate_restore_plan` `161`, tổng `428`; move cả family không còn chỗ cho topology
+và parity proof trong ceiling `480`. `stage_bundle` chỉ là dependency nội bộ của
+`plan_restore`; `plan_restore` là CLI/public surface, còn validator được gọi từ cả
+plan và apply cùng các W6 shard. Không có direct defining-module import hoặc
+monkeypatch mới cần migration.
+
+RS2 trở thành parent index không executable gồm ba child tuần tự; như vậy RS vẫn có
+năm top-level child `RS1 -> RS2(parent) -> RS3 -> RS4 -> RS5`, còn nested sub-plan
+RS2 chỉ có ba child:
+
+| Child | Boundary | Capacity và acceptance |
+| --- | --- | --- |
+| RS2a | chuyển `stage_bundle` + `plan_restore` (`267` dòng) sang `continuity_portability_restore/stage_plan.py` | đúng 5 non-generated path; tối đa `480` source/test, module `300`, shard `160`, topology growth `12`, `7` case; public identity/CLI và failure result giữ nguyên |
+| RS2b0 | chuyển shared restore field/ID/hash/time/collision primitives (`130` dòng baseline) sang `continuity_portability_restore/contracts.py` | đúng 5 path; tối đa `380` source/test, module `155`, shard `190`, topology growth `12`, `8` case; facade re-export giữ nguyên và không duplicate/reverse import |
+| RS2b1 | chuyển `validate_restore_plan` (`161` dòng) sang `continuity_portability_restore/plan_validation.py` | đúng 5 path; tối đa `420` source/test, module `190`, shard `200`, topology growth `12`, `8` case; exact reason/order/diff parity và apply caller giữ nguyên |
+
+Mỗi child chỉ sở hữu facade, một internal module, domain topology, một focused shard
+và file plan này; working manifest cùng Context Memory state là generated. Outer
+`agent_os_continuity_portability.py`, test driver lớn, schema, backup/receipt/apply,
+P2a2b và hosted CI đều read-only. Exact next sau terminal handoff của inventory là
+**RS2a**; RS2b0/RS2b1 và RS3–RS5 vẫn blocked.
+
+RS2 inventory Final Review: **PASS**. Capacity `ADMITTED` ở `0/0` source-test,
+`29/100` documentation và `0` data; documentation/phase-review `6/6`, portable
+paths `12/12`, diff sạch. Source, test, schema, topology và release state không đổi;
+nested split loại cả reverse import lẫn duplicated restore contract.
 
 BR5a Final Review: **PASS_AFTER_REMEDIATION**. Review đã sửa registry BR4f stale và
 thay method count ước lượng bằng AST count; không còn blocker/material finding trong

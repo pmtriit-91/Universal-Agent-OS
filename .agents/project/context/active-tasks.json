@@ -1,7 +1,24 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-rs2-decomposition-inventory",
+      "title": "Inventory and split BR5 restore stage-plan validation family",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "f84ca1609034980bd5dbf3968eed2657548df3df",
+      "status": "active",
+      "claimed_at": "2026-08-03T15:05:07Z",
+      "updated_at": "2026-08-03T15:05:07Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-2ab01a98182ba6c965683563.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
