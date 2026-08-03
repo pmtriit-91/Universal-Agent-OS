@@ -1,6 +1,6 @@
 # AOS-15 W6 — Bloat containment audit và remediation lane
 
-Trạng thái: **BR0–BR3 HANDED_OFF; BR4a–BR4e HANDED_OFF; BR4f RECONCILIATION PROJECTION CURRENT**
+Trạng thái: **BR0–BR4 HANDED_OFF; BR5 DECOMPOSITION CURRENT; exact task state thuộc Context Memory**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -124,7 +124,7 @@ trỏ Git commit/path cũ; move hiện tại cần migration map và compatibili
 | BR2 | Task Ledger v2 parent index | Handed off; refresh cuối `ab700c3` |
 | BR3 | Bounded load và quick/deep doctor | Handed off; refresh cuối `9b08e81` |
 | BR4 | Governance authority compaction | BR4f reconciliation projection hiện tại; terminal state thuộc Context Memory |
-| BR5 | Oversized module decomposition + integration | Blocked by BR4 |
+| BR5 | Oversized module decomposition + integration | BR4f đã handoff; exact BR5 child state thuộc Context Memory |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
 
 Parent registry chỉ là index. Mỗi node implementation phải có task claim, exact
@@ -978,10 +978,93 @@ source/test growth `0`.
 
 ### BR5 — Oversized owner decomposition
 
-BR5 là parent index, không claim nguyên khối. Thứ tự: Context Memory; Continuity
-restore; Continuity transactions; lifecycle/capability lifecycle; test owner trên
-`1.000` dòng khi domain được chạm. Mỗi extraction giữ facade, one-way dependency,
-focused parity và topology entry. Một task không vừa refactor vừa thêm behavior.
+BR5 là parent index, không claim nguyên khối. Inventory-only BR5a tại base
+`5ab0b8a59e81e907a910d4df070edcb9352d8a1b` trả `STOP_AND_SPLIT`: các owner ưu
+tiên chứa nhiều concern độc lập và không thể nằm trong một capacity envelope. Mọi
+line count dưới đây là physical line tại base; BR5 không thêm behavior, schema hoặc
+transaction/portability semantics của P2a2b.
+
+#### Inventory, disposition và ratchet
+
+| Owner | Dòng | Callable unit | Disposition |
+| --- | ---: | ---: | --- |
+| `agent_os_context_memory.py` | 1.886 | 79 | `SATISFIED_BY_PREDECESSOR`: BR2b0/BR3 đã tạo sáu module, facade và topology một chiều; BR5 không refactor lại |
+| `test-context-memory.py` | 1.640 | 55 case | `NO_APPEND`: chỉ shard mới; không chạm vì Context Memory không còn implementation BR5 |
+| `agent_os_continuity_portability_restore.py` | 1.772 | 15 | Target `BR5-RS` |
+| `agent_os_continuity_transactions.py` | 1.710 | 50 | Target `BR5-TX` |
+| `agent_os_lifecycle.py` | 1.790 | 50 | Target `BR5-LC` |
+| `agent_os_capability_lifecycle.py` | 1.710 | 64 | Target `BR5-CL` |
+
+Các baseline trên `1.000` dòng ngoài dependency chain hiện tại — portability export
+`1.517`, portability facade `1.440`, continuity `1.364`, genesis transactions
+`1.305`, portability foundation `1.268` và retention/archive `1.040` — không được
+kéo vào scope. Chúng nhận zero-growth ratchet: task tương lai chạm domain phải
+inventory riêng và `STOP_AND_SPLIT` trước khi append. Đây là registry nợ, không phải
+quyền refactor ngầm.
+
+Context Memory đã giảm từ `2.511` xuống `1.886` qua task-ledger, health, evidence,
+handoff-validation, deep-receipt và Git-batch boundary. Lặp extraction trong BR5 sẽ
+phá predecessor contract và tạo vòng dependency; acceptance của BR5 đối với owner
+này là facade/API parity, topology còn đúng và cả facade lẫn driver `1.640` dòng
+không tăng.
+
+#### Folder và discoverability contract
+
+- Public flat entrypoint, class/function import và CLI giữ nguyên. Implementation
+  mới nằm đúng một tầng trong `continuity_portability_restore/`,
+  `continuity_transactions/`, `lifecycle/` hoặc `capability_lifecycle/`.
+- Internal module không import ngược public facade; facade chỉ import helper/mixin
+  theo một chiều. Không tạo package sâu hơn hoặc broad wildcard re-export.
+- Mỗi folder có topology khai owner, role, dependency và focused shard. Root index
+  trỏ một hop đến topology domain; không tái sử dụng
+  `module-topology.json` đang thuộc Context Memory cho entry không liên quan.
+- Facade docstring và topology là navigation surface; source file vẫn là authority
+  hành vi. Chia folder theo concern không làm giảm khả năng agent tìm file đích:
+  entrypoint ổn định cộng one-hop index giảm search surface, còn tên folder tùy ý,
+  nhiều tầng hoặc duplicate facade mới là failure mode bị cấm.
+
+#### Parent graph và sub-plan hữu hạn
+
+BR5 chỉ điều phối sáu node: `CM0 predecessor audit -> RS -> TX -> LC -> CL -> X`.
+Mỗi sub-plan dưới tám executable node, mỗi child có claim, base, Final Review,
+content commit và handoff riêng. Không child nào vừa extraction vừa thêm behavior.
+
+| Sub-plan | Child tuần tự | Concern được sở hữu |
+| --- | --- | --- |
+| CM0 | predecessor audit | Verify six Context Memory boundaries/topology và no-growth; không production mutation |
+| RS | RS1–RS5 | target analysis; stage/plan validation; backup lifecycle; receipt contract; apply orchestration |
+| TX | TX1–TX5 | contract validation; catalog inventory/init; transition planning; backup/repair/rollback; apply engine |
+| LC | LC1–LC5 | release tree/provenance; update transaction; vendor/Core/skills; binding/Adapter/doctor; builders/CLI integration |
+| CL | CL1–CL5 | platform crypto/telemetry; candidate validation/assembly; integration builder; state planning; apply/recover/rollback |
+| X | X1 | Aggregate facade/import parity, topology reachability, line ratchet và local bounded suite trước BR5 handoff |
+
+Trong từng sub-plan, child chỉ chuyển đúng method family đã liệt kê sang module cùng
+concern; child sau mới được claim khi predecessor handoff. Default envelope mỗi
+extraction là tối đa `7` non-generated path, `480` dòng source/test churn và `10`
+focused case. Nếu move + parity proof không vừa envelope, child phải tách thêm thành
+inventory/implementation pair; không tăng ceiling. Test driver trên `1.000` dòng
+không được sửa: parity đi vào shard độc lập có selector, progress và watchdog.
+
+Mọi executable verification dùng timeout `120s`, heartbeat hữu hạn, process-tree
+kill và zero retry. Hosted Actions vẫn chỉ `workflow_dispatch` do owner chủ động;
+BR5 không gọi CI. Exact next child sau durable BR5a handoff là **RS1 target-analysis
+extraction**; TX/LC/CL/X và P2a2b tiếp tục blocked.
+
+RS1 chỉ sở hữu `restore_target_execution_order`, `restore_compatibility` và
+`render_restore_diff` (tổng baseline `210` dòng) trong module
+`continuity_portability_restore/target_analysis.py`; public
+`ContinuityRestoreMixin` và import path giữ nguyên. Exact non-generated scope tối đa
+sáu path: facade restore, package/module target-analysis, topology root/domain và
+focused parity shard; BR plan chỉ là authority document. Acceptance là byte/return
+parity cho dependency order, compatibility issue và exact diff, one-way import,
+facade net giảm, source/test không quá `480` dòng và tối đa `10` case. Stage, plan,
+backup, receipt, apply, P2a2b và hosted CI đều ngoài scope RS1.
+
+BR5a Final Review: **PASS_AFTER_REMEDIATION**. Review đã sửa registry BR4f stale và
+thay method count ước lượng bằng AST count; không còn blocker/material finding trong
+scope. Capacity `ADMITTED` ở `0/0` source-test, `83/120` documentation và `0` data;
+documentation/phase-review `6/6`, portable paths `12/12`, Context Memory topology
+parity `8/8`, diff sạch. Inventory không sửa source, test, schema hoặc runtime.
 
 ## Challenge findings
 
