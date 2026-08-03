@@ -1,27 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br4d-roadmap-section-compaction",
-      "title": "Compact only the AOS-15 roadmap section",
-      "owner": "codex-maintainer",
-      "scope": [
-        "docs/roadmap.md"
-      ],
-      "base_commit": "04cc5ff33dacfa43b325ed3791588d1a4039b9d4",
-      "status": "active",
-      "claimed_at": "2026-08-03T14:24:46Z",
-      "updated_at": "2026-08-03T14:24:46Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/project/context/handoffs/handoff-479275485a99615d69a967c6.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e597cfebb502f7fa8cea4ae154b72768066711bbb960b5bd42c8bcb477acbefc"
+    "sha256": "9c8b8d0dfb1246391fc6bb487912d3f5d7c3deab7ce2a3c8b6f6a18013ed564f"
   }
 }

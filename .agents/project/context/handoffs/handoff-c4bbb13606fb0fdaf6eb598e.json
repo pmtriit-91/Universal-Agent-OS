@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c4bbb13606fb0fdaf6eb598e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br4d-roadmap-section-compaction",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "92680601c79a28829954b5053d03e4bc913ada7d",
+  "created_at": "2026-08-03T14:28:21Z",
+  "verified_outcomes": [
+    "Chỉ section AOS-15 trong docs/roadmap.md được compact: toàn roadmap giảm từ 940 xuống 578 dòng và section AOS-15 còn 56 dòng; phase order, purpose, dependency, authority links, work scope và exit gate được giữ.",
+    "Final Review PASS_AFTER_REMEDIATION: hash/receipt cấp task đã được trả về W6 registry, Context Memory và current status; mọi byte trước AOS-15 và từ AOS-16 đến EOF giống hệt base 04cc5ff.",
+    "Projection cũ vẫn reachable tại commit 04cc5ff33dacfa43b325ed3791588d1a4039b9d4, Git blob d2e643cac916d625831b0552d508abeb87d3253b, full SHA-256 1c67a006a148c945026363e491dda64ccdaee666a67d6c057c40f5168124ab7a và old AOS-15 section SHA-256 9a45914376ce2abb607ea0b77bde249758ad01c731b8c79fca3c0472e28e7b23; không tạo archive mới.",
+    "Capacity ADMITTED; documentation/phase-review 6/6, portable paths 12/12, invariant/reachability và diff sạch; content commit 9268060, Core 301/301 và lifecycle/Adapter BOUND."
+  ],
+  "unresolved_risks": [
+    "docs/context/current-status.md vẫn chứa checkpoint diary; BR4e phải compact riêng và chỉ giữ verified present state.",
+    "BR4f phải reconcile links và authority sau khi current status được compact; P2a2b vẫn frozen đến BR5 handoff.",
+    "GitHub Actions không được chạy tự động; CI giữ workflow_dispatch thủ công theo quyết định của owner."
+  ],
+  "next_action": "Refresh Context Memory sau terminal handoff, rồi claim riêng BR4e để compact docs/context/current-status.md thành verified present-state surface; giữ freeze/resume truth và dừng nếu chạm roadmap/phase authority hoặc vượt capacity ceiling.",
+  "evidence": [
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "fc506c7c9edc645ef7c541c04c060f54aff243c75e13770037d057a3f598e65b",
+      "git_commit": "92680601c79a28829954b5053d03e4bc913ada7d"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "400263debb19c702fbc0a384abfba485f609b332ebdd334e0e75dd4cea48a736",
+      "git_commit": "92680601c79a28829954b5053d03e4bc913ada7d"
+    }
+  ],
+  "content_sha256": "654f5452434ccb2b5931f34972f7a51701edfe514d66de0b608de646b94a3f1a"
+}
