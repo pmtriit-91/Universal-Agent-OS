@@ -1,7 +1,24 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-rs2ad-stage-plan-closeout",
+      "title": "Close out BR5 restore stage-plan extraction evidence",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "29136ebb39121c0506a896daa873eb05e600212a",
+      "status": "active",
+      "claimed_at": "2026-08-03T15:27:56Z",
+      "updated_at": "2026-08-03T15:27:56Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c235f700a8f7d35f04d31326.json",
+        ".agents/_tools/continuity_portability_restore/stage_plan.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
