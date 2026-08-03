@@ -117,12 +117,18 @@ def _v2_index(service: Any, ledger: dict[str, Any], project_id: str) -> tuple[di
         seen.add(str(segment_id))
         if type(sequence) is int:
             sequences.add(sequence)
+    for position, entry in enumerate(entries):
+        expected_predecessor = entries[position - 1].get("segment_id") if position else None
+        expected_successor = entries[position + 1].get("segment_id") if position + 1 < len(entries) else None
+        if entry.get("sequence") != position or entry.get("predecessor") != expected_predecessor or entry.get("successor") != expected_successor:
+            errors.append({"code": "TASK_LEDGER_V2_ROLLOVER_INVALID", "segment_id": entry.get("segment_id")})
     return index, errors
 
 
 def _v2_history(service: Any, index: dict[str, Any], project_id: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     records: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
+    identifiers: set[str] = set()
     for entry in index.get("entries", []):
         segment_id = entry["segment_id"]
         relative = f"{V2_SEGMENTS_REL}/{segment_id}.json"
@@ -142,7 +148,13 @@ def _v2_history(service: Any, index: dict[str, Any], project_id: str) -> tuple[l
         if not isinstance(segment, dict) or set(segment) != {"schema_version", "project_id", "segment_id", "sequence", "records", "predecessor", "successor"} or segment.get("schema_version") != 2 or segment.get("project_id") != project_id or segment.get("segment_id") != segment_id or segment.get("sequence") != entry["sequence"] or not isinstance(segment.get("records"), list) or len(segment["records"]) != entry["record_count"]:
             errors.append({"code": "TASK_LEDGER_V2_SEGMENT_FIELDS_INVALID", "segment_id": segment_id})
             continue
-        records.extend(item for item in segment["records"] if isinstance(item, dict))
+        for item in segment["records"]:
+            identifier = item.get("id") if isinstance(item, dict) else None
+            if not isinstance(identifier, str) or identifier in identifiers:
+                errors.append({"code": "TASK_LEDGER_V2_HISTORY_DUPLICATE_OR_INVALID_ID", "id": identifier})
+                continue
+            identifiers.add(identifier)
+            records.append(item)
     return records, errors
 
 

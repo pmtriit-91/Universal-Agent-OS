@@ -639,6 +639,28 @@ contract `8/8`, Ruff/Pyright/py_compile đều đạt. Growth replay và release
 được khóa trước content commit; migration dữ liệu project thật là checkpoint riêng
 sau content commit để plan bind đúng Git HEAD, không được gộp vào source mutation.
 
+#### BR2d — clean-clone integrity proof
+
+Task `aos15-w6-br2d-task-ledger-clean-clone-proof` mở tại base `1aea667` với bốn
+non-generated path. Node này không thêm CLI, writer hoặc history API: reader hiện
+hữu chỉ được siết fail-closed cho sequence/predecessor/successor chain và terminal
+task ID trùng/không hợp lệ. Focused shard tự materialize active facade + index +
+segment tree trong clone rỗng; default validation chỉ đọc index, còn history được
+đọc bằng lời gọi explicit rồi consumer mới áp filter/offset/limit.
+
+Đúng `8` case khóa clean-clone recovery, no-default-history, explicit filter/page,
+missing segment, hash mismatch, duplicate ID, duplicate sequence, foreign project
+và corrupt rollover. Scope không chạm facade/transaction, migration/rollback,
+portability, P2a2b hoặc hosted CI; envelope là `260` source/test line, `80` docs,
+`0` data byte với watchdog `120s`, heartbeat `5s`, process-tree kill và zero retry.
+
+**BR2d Final Review:** PASS. Clean-clone `8/8`, transition `10/10`, migration
+`10/10`, extraction parity `8/8`, full Context Memory `55/55`, Ruff/Pyright và
+py_compile đạt; final growth replay `178/260` source-test và documentation dưới
+`80`. BR2 hoàn tất dependency chain contract → extraction → transition → migration
+→ clean-clone proof; bước kế tiếp phải quay về W6 parent để inventory BR3, không tự
+mở history product feature.
+
 ### BR3 — Load và doctor
 
 - `load hot` mặc định chỉ trả active/blocked; history cần explicit filter/page.

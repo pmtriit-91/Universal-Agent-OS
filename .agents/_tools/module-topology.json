@@ -9,7 +9,8 @@
       "depends_on": ["_tools/context_memory/task_ledger.py"],
       "focused_shard": "_tools/test-context-memory-task-ledger.py",
       "transition_shard": "_tools/test-context-memory-task-ledger-v2-transition.py",
-      "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py"
+      "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
+      "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
     },
     {
       "entrypoint": "_tools/context_memory/task_ledger.py",
@@ -18,7 +19,8 @@
       "depends_on": ["_tools/agent_os_paths.py"],
       "focused_shard": "_tools/test-context-memory-task-ledger.py",
       "transition_shard": "_tools/test-context-memory-task-ledger-v2-transition.py",
-      "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py"
+      "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
+      "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
     }
   ]
 }

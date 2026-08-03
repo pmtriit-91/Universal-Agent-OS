@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br2d-task-ledger-clean-clone-proof",
+      "title": "Prove clean-clone task-ledger v2 integrity",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/test-context-memory-task-ledger-v2-clean-clone.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "1aea667b3253a1038e783c6b52f331674505901a",
+      "status": "active",
+      "claimed_at": "2026-08-03T06:43:02Z",
+      "updated_at": "2026-08-03T06:43:02Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-77e6ed68e5f9c323836d55b1.json",
+        ".agents/core/contracts/task-ledger-v2-index.schema.json",
+        ".agents/core/contracts/task-ledger-v2-segment.schema.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

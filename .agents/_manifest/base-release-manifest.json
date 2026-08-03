@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br2c1-task-ledger-migration-working",
-  "created_at": "2026-08-03T04:13:18Z",
+  "release_id": "aos15-w6-br2d-clean-clone-working",
+  "created_at": "2026-08-03T06:46:03Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "82755caece301966a5b5d5fc3624851337ba5c10"
+    "created_from_repository_head": "1aea667b3253a1038e783c6b52f331674505901a"
   },
   "excluded_scopes": [
     "project/**",
@@ -265,12 +265,12 @@
     {
       "path": "_tools/context_memory/task_ledger.py",
       "type": "file",
-      "sha256": "af17864ae0630b98a8bc45da1e445e2a372940e264402fd831a79a7379778417"
+      "sha256": "453b7b9bd59f6bc84916b4fe96976b0428b57a74379cb16e2dd00773e3c51925"
     },
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "1e9b70a95a70241f1d410d787b9a2473300a4617b6f40ea312dd1660aa88f48c"
+      "sha256": "c03b42ffedbebd44e463effc8291907c5473b59ce4bd3d844f23feef0667ed73"
     },
     {
       "path": "_tools/package-release.py",
@@ -301,6 +301,11 @@
       "path": "_tools/test-committed-whitespace.py",
       "type": "file",
       "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5"
+    },
+    {
+      "path": "_tools/test-context-memory-task-ledger-v2-clean-clone.py",
+      "type": "file",
+      "sha256": "3025ed17a020de1150d03845a6f4ff5236d3d462e1469295abde355fa5128f06"
     },
     {
       "path": "_tools/test-context-memory-task-ledger-v2-migration.py",
