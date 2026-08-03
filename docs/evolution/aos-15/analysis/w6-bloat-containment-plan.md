@@ -810,6 +810,19 @@ Final Review `PASS`: focused shard `8/8`, BR3b0 parity `10/10`, task-ledger/topo
 Capacity replay dùng `97/150` source-test line và nằm trong docs
 budget `80` dòng.
 
+##### BR3c0 — handoff validation extraction parity
+
+Task `aos15-w6-br3c0-handoff-validation-extraction` chuyển nguyên receipt traversal
+sang `context_memory/handoff_validation.py`; facade public chỉ delegate và topology
+khai báo owner/shard mới. Thứ tự traversal, error/warning code, summary, legacy v1
+disclosure và v2 Git-durability verdict không đổi; batch reader/deep optimization vẫn
+thuộc riêng BR3c1.
+
+Final Review `PASS`: focused shard `8/8`, full Context Memory `55/55`, health/load,
+evidence/batch và task-ledger/topology regression đều sạch; `py_compile`, Ruff và
+Pyright qua dưới watchdog. Facade giảm `2.073 -> 1.886` dòng; capacity replay dùng
+`441/520` source-test line và nằm trong documentation budget `80` dòng.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

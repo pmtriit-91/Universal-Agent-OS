@@ -7,7 +7,7 @@
       "owner": "context-memory",
       "role": "public-facade-and-transaction-engine",
       "depends_on": ["_tools/context_memory/task_ledger.py"],
-      "orchestration_depends_on": ["_tools/context_memory/health.py", "_tools/context_memory/evidence.py"],
+      "orchestration_depends_on": ["_tools/context_memory/health.py", "_tools/context_memory/evidence.py", "_tools/context_memory/handoff_validation.py"],
       "focused_shard": "_tools/test-context-memory-task-ledger.py",
       "transition_shard": "_tools/test-context-memory-task-ledger-v2-transition.py",
       "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
@@ -38,6 +38,13 @@
       "bounded_load_shard": "_tools/test-context-memory-bounded-load.py",
       "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
       "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
+    },
+    {
+      "entrypoint": "_tools/context_memory/handoff_validation.py",
+      "owner": "context-memory-handoff-validation",
+      "role": "handoff-receipt-traversal-and-durability-validation",
+      "depends_on": [],
+      "focused_shard": "_tools/test-context-memory-handoff-validation.py"
     },
     {
       "entrypoint": "_tools/context_memory/task_ledger.py",

@@ -1,7 +1,28 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br3c0-handoff-validation-extraction",
+      "title": "Extract handoff validation with exact parity",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/handoff_validation.py",
+        ".agents/_tools/test-context-memory-handoff-validation.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "c586f6f4ceb4a42dc01154c81255ceeb476dc291",
+      "status": "active",
+      "claimed_at": "2026-08-03T09:43:59Z",
+      "updated_at": "2026-08-03T09:43:59Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-6bc64d8eb39d85ff317a6b8b.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
