@@ -1087,15 +1087,32 @@ RS2 chỉ có ba child:
 
 | Child | Boundary | Capacity và acceptance |
 | --- | --- | --- |
-| RS2a | chuyển `stage_bundle` + `plan_restore` (`267` dòng) sang `continuity_portability_restore/stage_plan.py` | đúng 5 non-generated path; tối đa `480` source/test, module `300`, shard `160`, topology growth `12`, `7` case; public identity/CLI và failure result giữ nguyên |
+| RS2a parent | chuyển `stage_bundle` + `plan_restore` (`267` dòng) sang `continuity_portability_restore/stage_plan.py` | non-executable; điều phối RS2a-I implementation/parity rồi RS2a-D documentation closeout |
 | RS2b0 | chuyển shared restore field/ID/hash/time/collision primitives (`130` dòng baseline) sang `continuity_portability_restore/contracts.py` | đúng 5 path; tối đa `380` source/test, module `155`, shard `190`, topology growth `12`, `8` case; facade re-export giữ nguyên và không duplicate/reverse import |
 | RS2b1 | chuyển `validate_restore_plan` (`161` dòng) sang `continuity_portability_restore/plan_validation.py` | đúng 5 path; tối đa `420` source/test, module `190`, shard `200`, topology growth `12`, `8` case; exact reason/order/diff parity và apply caller giữ nguyên |
 
-Mỗi child chỉ sở hữu facade, một internal module, domain topology, một focused shard
-và file plan này; working manifest cùng Context Memory state là generated. Outer
+RS2a implementation preflight tại base `33627886730cc170453e3b8e165e07eff73b1dff`
+trả `STOP_AND_SPLIT`: topology hợp lệ phải thêm `stage_plan.py` vào exact
+`facade.depends_on`, nhưng shard RS1 read-only đang khóa list cũ bằng equality. Sửa
+shard đó trong claim ban đầu sẽ thành path thứ sáu, vượt exact scope năm path; không
+được khai báo topology thiếu dependency hoặc tự tăng ceiling. Byte WIP được giữ ở
+hash facade `a08dad78f127`, stage-plan `85e408794385`, topology `f69116bdfe42` và
+focused shard mới `8c0b86eaef09`; AST của hai method bằng base, focused `7/7`, còn
+RS1 target-analysis `7/8` chỉ fail case topology kể trên.
+
+RS2a do đó là nested parent hai child tuần tự:
+
+| Child | Exact writable scope và capacity | Acceptance |
+| --- | --- | --- |
+| RS2a-I | đúng 5 code/test path: facade, `stage_plan.py`, domain topology, focused stage-plan shard và shard target-analysis bị tác động; tối đa `480` source/test, module `300`, shard mới `160`, topology growth `12`, tổng focused case mới `7` | topology phản ánh đủ direct dependency; cả shard mới và RS1 đều xanh; public identity/MRO/monkeypatch, CLI và failure result giữ nguyên |
+| RS2a-D | chỉ file plan này; tối đa `100` documentation line, không source/test/data mutation | ghi Final Review, content commit, bounded local evidence và terminal handoff của RS2a-I trước khi mở RS2b0 |
+
+RS2b0/RS2b1 tiếp tục chỉ sở hữu facade, một internal module, domain topology, một
+focused shard và file plan này; working manifest cùng Context Memory state là generated. Outer
 `agent_os_continuity_portability.py`, test driver lớn, schema, backup/receipt/apply,
 P2a2b và hosted CI đều read-only. Exact next sau terminal handoff của inventory là
-**RS2a**; RS2b0/RS2b1 và RS3–RS5 vẫn blocked.
+**RS2a-I** sau khi claim RS2a cũ được đóng bằng split handoff; RS2a-D, RS2b0/RS2b1
+và RS3–RS5 vẫn blocked.
 
 RS2 inventory Final Review: **PASS**. Capacity `ADMITTED` ở `0/0` source-test,
 `29/100` documentation và `0` data; documentation/phase-review `6/6`, portable
