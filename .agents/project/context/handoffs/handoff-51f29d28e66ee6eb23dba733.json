@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "handoff-51f29d28e66ee6eb23dba733",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs2ad-stage-plan-closeout",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "648149ec8495cd3c1e48d2ffbd25573ef4adabc5",
+  "created_at": "2026-08-03T15:29:14Z",
+  "verified_outcomes": [
+    "RS2a-D recorded the complete RS2a-I Final Review, content commit, terminal handoff receipt, capacity, diagnostics, bounded runtime evidence, manifest/Core state, and hosted-CI limitation in the canonical BR5 plan.",
+    "Documentation-only capacity is 11/100 lines with zero source/test/data mutation; documentation governance and phase-review contract both passed 6/6.",
+    "RS2a parent is complete through implementation and documentation closeout. Content commit is 648149e; implementation content is 94e12fc and implementation handoff is 7414ed0."
+  ],
+  "unresolved_risks": [
+    "RS2b0 must extract only shared restore contracts on a fresh exact base; RS2b1, RS3-RS5, P2a2b, and hosted CI remain blocked.",
+    "The large restore facade retains pre-existing formatting debt outside completed extraction boundaries."
+  ],
+  "next_action": "Commit this RS2a-D handoff and refresh Context Memory. The exact next executable child is RS2b0 shared restore contracts, subject to its existing five-path and 380-line envelope.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "cedfacfc7587f364f5a53ba289d5effdf57e392d725594e3266f38abc58b051e",
+      "git_commit": "648149ec8495cd3c1e48d2ffbd25573ef4adabc5"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-c235f700a8f7d35f04d31326.json",
+      "sha256": "ac3c848e6067a80bbea1277f6fba3b300c83b73c1c0123af577d58e6a9b69474",
+      "git_commit": "648149ec8495cd3c1e48d2ffbd25573ef4adabc5"
+    }
+  ],
+  "content_sha256": "662c34f0118bef47aa9c8ad6ca20765bdf0a0814203ea4e80ac7077b2dbb70d8"
+}
