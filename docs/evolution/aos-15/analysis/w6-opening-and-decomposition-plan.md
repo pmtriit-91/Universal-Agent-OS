@@ -137,11 +137,11 @@ P2a2b.
 | BR2 | Task Ledger v2, migration và clean-clone proof | Handed off; refresh `ab700c3` |
 | BR3 | Bounded load, deep doctor và fail-closed cache | Handed off; refresh `9b08e81` |
 | BR4a | Governance inventory và decomposition | Content `018b55a`; handoff `9b77d3d`; refresh `b6201e0` |
-| BR4b | Compact W6 plan thành registry/boot card hiện tại | Projection hiện tại; terminal state đọc từ Context Memory |
-| BR4c | Compact AOS-15 phase charter | Blocked by BR4b handoff |
-| BR4d | Compact riêng section AOS-15 của roadmap | Blocked by BR4c handoff |
-| BR4e | Compact current status | Blocked by BR4d handoff |
-| BR4f | Reconcile authority/link/duplication | Blocked by BR4e handoff |
+| BR4b | Compact W6 plan thành registry/boot card hiện tại | Content `96a3f95`; handoff `5dd431b`; refresh `a19b63d` |
+| BR4c | Compact AOS-15 phase charter | Content `5610c7a`; handoff `d9b0fe7`; refresh `04cc5ff` |
+| BR4d | Compact riêng section AOS-15 của roadmap | Content `9268060`; handoff `e8c5159`; refresh `556537b` |
+| BR4e | Compact current status | Content `c4dcbd9`; handoff `36244a7`; refresh `260dcb5` |
+| BR4f | Reconcile authority/link/duplication | Reconciliation projection hiện tại; exact terminal state đọc từ Context Memory |
 | BR5 | Oversized owner decomposition | Blocked by BR4f handoff |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
 
@@ -157,11 +157,11 @@ không sao chép checkpoint detail vào đây.
   receipt `handoff-33089512f004989c8ba8ef41`.
 - BR3d1 đã đóng bền vững: content `8b40dc2`, handoff `b019f76`, refresh `9b08e81`,
   receipt `handoff-d9850877904c25a71f6a57fe`.
-- BR4a đã đóng bền vững: content `018b55a`, handoff `9b77d3d`, refresh `b6201e0`,
-  receipt `handoff-11f6515327758a311025d8bc`.
-- BR4b projection được claim trên base `b6201e0`; non-generated writable scope duy
-  nhất là file này. Nếu task còn active, chỉ đóng BR4b; nếu terminal handoff/refresh
-  đã tồn tại, exact next child là BR4c. Không claim BR4d–BR5 hoặc P2a2b cùng task.
+- BR4a–BR4e đã đóng bền vững; checkpoint registry phía trên là navigation surface,
+  exact receipt/task state thuộc Context Memory và BR plan.
+- BR4f chỉ reconcile ba path đã inventory: current status, W6 registry và BR plan.
+  Nếu task còn active, chỉ đóng BR4f; nếu terminal handoff/refresh đã tồn tại, exact
+  next child là BR5. Không claim BR5 hoặc P2a2b cùng task.
 - P2a2b vẫn frozen. Điểm phải khóa khi resume là exact `MIGRATION_REQUIRED`,
   content-hash matching, recursive forbidden-payload scan và byte budget; không lấn
   transaction/portability.

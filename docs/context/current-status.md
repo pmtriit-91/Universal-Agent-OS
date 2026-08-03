@@ -25,21 +25,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   partial-loss và clean-clone vẫn thuộc dependency chain SP2.
 - P2a2a generation-2 contract đã handoff. P2a2b chưa được claim lại và đang
   **FROZEN** đến khi BR remediation lane hoàn tất.
-- BR0–BR3 đã handoff. BR4a inventory, BR4b W6 registry, BR4c phase charter và BR4d
-  roadmap section compaction đã đóng bền vững. Projection BR4e hiện tại đã compact
-  file này; terminal state chính xác đọc từ Context Memory.
-- Checkpoint BR4d gần nhất giữ Context Memory `FRESH`, lifecycle/Adapter `BOUND`,
+- BR0–BR3 và BR4a–BR4e đã handoff. Projection BR4f hiện tại reconcile đúng ba
+  authority đã inventory: current status, W6 registry và BR plan; terminal state
+  chính xác đọc từ Context Memory.
+- Checkpoint BR4e gần nhất giữ Context Memory `FRESH`, lifecycle/Adapter `BOUND`,
   Core `301/301`, documentation/phase-review `6/6` và portable paths `12/12`.
 
 ## Next action bắt buộc
 
-1. Nếu Context Memory còn task BR4e active, chỉ hoàn tất Final Review, content
-   commit, terminal handoff và refresh; không mở authority khác trong cùng task.
-2. Khi BR4e đã terminal, claim riêng BR4f để reconcile link, authority và
-   duplication proof giữa roadmap, current status, phase charter, W6 registry và
-   BR plan.
-3. Chỉ sau BR4f handoff mới mở BR5 oversized-owner decomposition.
-4. Chỉ sau BR5 handoff mới inventory/claim lại P2a2b.
+1. Nếu Context Memory còn task BR4f active, chỉ hoàn tất reconciliation, Final
+   Review, content commit, terminal handoff và refresh.
+2. Khi BR4f đã terminal, claim riêng BR5 oversized-owner decomposition.
+3. Chỉ sau BR5 handoff mới inventory/claim lại P2a2b.
 
 Khi resume P2a2b phải khóa exact `MIGRATION_REQUIRED`, content-hash matching,
 recursive forbidden-payload scan và byte budget. Scope không được lấn sang
@@ -93,7 +90,3 @@ Dừng và bàn giao thay vì tiếp tục nếu base drift, scope overlap, pres
 chưa được verify, next action bị mất, authority mâu thuẫn, historical blob không còn
 reachable, capacity vượt trần hoặc watchdog không kill được descendant. Full quyền
 của owner cho phép thực thi trong scope, không cho phép bỏ các stop condition này.
-
-Final Review BR4e: **PASS_AFTER_REMEDIATION** — present state, resume algorithm,
-boundary và admission được giữ; terminal diary đã trả về Git/receipt authority và
-câu trạng thái phụ thuộc thời điểm đã được thay bằng Context Memory routing.

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br4e-current-status-compaction-working",
-  "created_at": "2026-08-03T14:32:20Z",
+  "release_id": "aos15-w6-br4f-authority-reconciliation-working",
+  "created_at": "2026-08-03T14:36:59Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "556537b117b05605ecfc390763c1cd2050faf1b4"
+    "created_from_repository_head": "260dcb59da5078ccbefb4fb8444bef58ea8aa16c"
   },
   "excluded_scopes": [
     "project/**",

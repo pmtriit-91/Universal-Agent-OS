@@ -1,8 +1,8 @@
 # AOS-15 W6 — Bloat containment audit và remediation lane
 
-Trạng thái: **BR0–BR3 HANDED_OFF; BR4a inventory/decomposition ACTIVE**
+Trạng thái: **BR0–BR3 HANDED_OFF; BR4a–BR4e HANDED_OFF; BR4f RECONCILIATION PROJECTION CURRENT**
 
-Task authority hiện tại: `aos15-w6-br4a-governance-inventory`
+Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
 ## Mục đích và điểm đóng băng
 
@@ -123,7 +123,7 @@ trỏ Git commit/path cũ; move hiện tại cần migration map và compatibili
 | BR1 | File-growth ratchet và capacity admission | Handed off; refresh cuối `1649a86` |
 | BR2 | Task Ledger v2 parent index | Handed off; refresh cuối `ab700c3` |
 | BR3 | Bounded load và quick/deep doctor | Handed off; refresh cuối `9b08e81` |
-| BR4 | Governance authority compaction | BR4a inventory/decomposition active |
+| BR4 | Governance authority compaction | BR4f reconciliation projection hiện tại; terminal state thuộc Context Memory |
 | BR5 | Oversized module decomposition + integration | Blocked by BR4 |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
 
@@ -885,7 +885,7 @@ warning. Capacity replay dùng `302/360` source-test line và nằm trong docs b
 BR4 là parent index, không được claim như một đợt rewrite bốn authority. Inventory
 tại base `9b08e81` xác nhận năm tài liệu điều phối đang mang tổng cộng `4.844` dòng:
 
-| Authority | Dòng hiện tại | Nội dung duy nhất được giữ ở current projection |
+| Authority | Dòng tại base inventory | Nội dung duy nhất được giữ ở current projection |
 | --- | ---: | --- |
 | `docs/roadmap.md` | 940 | Phase order, purpose và exit gate |
 | `docs/context/current-status.md` | 831 | Trạng thái hiện tại đã verify và next action |
@@ -951,6 +951,30 @@ material finding. Documentation và phase-review `6/6`, portable paths `12/12`,
 path/commit reachability và `git diff --check` sạch. Capacity replay dùng `63/140`
 dòng documentation growth, `0` source/test line; tài liệu lớn ngoài AOS-15 vẫn là
 follow-up bị chặn khỏi scope BR4.
+
+#### BR4 checkpoint registry và BR4f reconciliation
+
+| Child | Content | Handoff | Refresh | Durable receipt |
+| --- | --- | --- | --- | --- |
+| BR4a | `018b55a` | `9b77d3d` | `b6201e0` | `handoff-11f6515327758a311025d8bc` |
+| BR4b | `96a3f95` | `5dd431b` | `a19b63d` | `handoff-5ec3521ffcfd5bfab67bde23` |
+| BR4c | `5610c7a` | `d9b0fe7` | `04cc5ff` | `handoff-479275485a99615d69a967c6` |
+| BR4d | `9268060` | `e8c5159` | `556537b` | `handoff-c4bbb13606fb0fdaf6eb598e` |
+| BR4e | `c4dcbd9` | `36244a7` | `260dcb5` | `handoff-b6523fa353391a45cd31e82a` |
+
+BR4f inventory xác định đúng ba writable authority còn mismatch: current status còn
+resume routing tại BR4e, W6 registry còn child label blocked/boot card BR4b và BR
+plan còn nhãn BR4a active. Roadmap cùng phase charter không mâu thuẫn nên bị loại
+khỏi writable scope. BR4f chỉ cập nhật routing/registry và duplication proof; không
+đổi phase truth, behavior, schema, receipt/evidence hoặc tạo archive mới. Khi BR4f
+terminal handoff, child kế tiếp duy nhất là BR5; P2a2b vẫn frozen đến BR5 handoff.
+
+Final Review BR4f: **PASS_AFTER_REMEDIATION**. Review đã loại hard-coded BR4a task
+authority và các label phụ thuộc thời điểm, thay bằng Context Memory routing. Năm
+authority có `33` relative link hợp lệ, không còn blocked label BR4b–BR4e hoặc
+duplication authority material; roadmap/phase charter giữ byte nguyên vẹn. Capacity
+`ADMITTED`, documentation/phase-review `6/6`, portable paths `12/12`, diff sạch và
+source/test growth `0`.
 
 ### BR5 — Oversized owner decomposition
 
