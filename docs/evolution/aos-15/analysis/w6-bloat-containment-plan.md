@@ -524,6 +524,33 @@ source/test `0/0`, documentation `56/90`, data `0`; documentation/phase review �
 driver, transaction/portability, P2a2b hoặc hosted CI. Child đầu tiên được handoff
 để phiên sau chỉ claim BR2a sau khi đọc lại exact base và capacity envelope.
 
+#### BR2a — v2 contract và topology/index schema
+
+Task `aos15-w6-br2a-task-ledger-v2-contract` mở tại base `c959f88`. Đây là một
+contract-only child: không đổi Context Memory writer/reader, không migrate dữ liệu,
+không thêm history query và không sửa `test-context-memory.py`.
+
+- Exact non-generated scope: ba schema Core, một focused contract shard và plan này;
+  release manifest cùng Context Memory projections là generated state riêng.
+- `task-ledger-v2.schema.json` giữ public `active-tasks.json` facade, chỉ cho
+  `active/blocked` và bắt buộc reference tới index.
+- `task-ledger-v2-index.schema.json` khóa project binding, explicit-only history,
+  sequence/record/byte ceiling, SHA-256 và predecessor/successor rollover metadata.
+- `task-ledger-v2-segment.schema.json` khóa immutable terminal statuses và không cho
+  transcript/reasoning field lọt vào segment.
+- Focused shard có đúng `8` case, không gọi writer hay hosted CI. Capacity envelope là
+  `240` source/test lines, `80` documentation lines, `0` data bytes; watchdog `120s`,
+  heartbeat `5s`, process-tree kill và zero retry.
+
+Acceptance chỉ chứng minh contract shape, active-vs-terminal boundary, explicit
+history, hash/byte bounds, duplicate sequence fail-closed, privacy guard và rollover
+binding. BR2b0 vẫn là dependency bắt buộc trước mọi dual-reader hoặc writer change.
+
+**BR2a Final Review:** PASS. Exact five non-generated path, `8/8` focused case,
+growth `183/240` source-test và `22/80` documentation đều dưới envelope; manifest
+`282/282`, JSON parse, documentation governance và phase review đạt. Không có
+runtime/schema migration, terminal write, P2a2b hay hosted CI scope nào được mở.
+
 ### BR3 — Load và doctor
 
 - `load hot` mặc định chỉ trả active/blocked; history cần explicit filter/page.
