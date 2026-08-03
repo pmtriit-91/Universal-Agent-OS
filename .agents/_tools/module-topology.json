@@ -19,9 +19,15 @@
       "role": "git-evidence-and-repository-reference-helpers",
       "depends_on": [],
       "focused_shard": "_tools/test-context-memory-evidence-extraction.py",
-      "batch_reader_shard": "_tools/test-context-memory-evidence-batch.py",
       "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
       "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
+    },
+    {
+      "entrypoint": "_tools/context_memory/git_batch.py",
+      "owner": "context-memory-git-batch",
+      "role": "bounded-cat-file-batch-session",
+      "depends_on": [],
+      "focused_shard": "_tools/test-context-memory-evidence-batch.py"
     },
     {
       "entrypoint": "_tools/context_memory/health.py",

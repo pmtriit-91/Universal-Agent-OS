@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br3b1-stop-and-split-working",
-  "created_at": "2026-08-03T08:58:39Z",
+  "release_id": "aos15-w6-br3b1a-bounded-cat-file-working",
+  "created_at": "2026-08-03T09:11:33Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e9625de5a8c8e2d61a7a18410632fc4569404c7f"
+    "created_from_repository_head": "823ea94a766ede511d02806617ff228c20d92df3"
   },
   "excluded_scopes": [
     "project/**",
@@ -265,7 +265,12 @@
     {
       "path": "_tools/context_memory/evidence.py",
       "type": "file",
-      "sha256": "6f98f0dd5b6d6ebe9aab62e0038c6d87320c84f893095c957d48505564802028"
+      "sha256": "c115388815a339470859313114c44647555a294aa72958848624e77fade046f7"
+    },
+    {
+      "path": "_tools/context_memory/git_batch.py",
+      "type": "file",
+      "sha256": "d7a4ab4ead2aeeccfeaa1a895c31f879514e180b104ad7b1ee934dabe20d5328"
     },
     {
       "path": "_tools/context_memory/health.py",
@@ -280,7 +285,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "2467422a3ab7314c044cc3cc411ef948886e5438dc996843553bf91a11c371b4"
+      "sha256": "b6fb160b07906fa4b88cc0bc0d4f6de2f255bcaeea089327812cce3073967d86"
     },
     {
       "path": "_tools/package-release.py",
@@ -320,7 +325,7 @@
     {
       "path": "_tools/test-context-memory-evidence-batch.py",
       "type": "file",
-      "sha256": "85452433d3deeae7dcad8b84c5ac9e9ec20f2fb86f31be674b55d0917559b40f"
+      "sha256": "bfc9be0c43fdd32199f627e0ff4bee23e325372734e44e9571a3ece27c6fc389"
     },
     {
       "path": "_tools/test-context-memory-evidence-extraction.py",

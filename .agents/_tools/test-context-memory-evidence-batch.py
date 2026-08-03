@@ -14,7 +14,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "_tools"))
 
-from context_memory import evidence
+from context_memory import git_batch
 
 
 class Service:
@@ -39,41 +39,28 @@ def repository(base: Path) -> tuple[Service, str, bytes]:
     return Service(base), commit, payload
 
 
-def case_reuses_batch_and_memoizes(base: Path) -> bool:
+def case_reuses_batch_session(base: Path) -> bool:
     service, commit, payload = repository(base)
-    original, calls = evidence.subprocess.Popen, []
+    original, calls = git_batch.subprocess.Popen, []
 
     def observed(command: list[str], **options: Any) -> Any:
         calls.append(command)
         return original(command, **options)
 
-    evidence.subprocess.Popen = observed
+    git_batch.subprocess.Popen = observed
     try:
-        with evidence.GitEvidenceBatch(service) as batch:
-            valid = (batch.head() == commit == batch.head() and batch.commit_is_ancestor(commit)
-                     and batch.commit_is_ancestor(commit) and batch.blob_bytes(commit, "evidence.bin") == payload
+        with git_batch.GitBatchObjectReader(service) as batch:
+            valid = (batch.blob_bytes(commit, "evidence.bin") == payload
                      and batch.blob_bytes(commit, "missing.bin") is None
                      and batch.blob_bytes(commit, "evidence.bin") == payload)
-        return valid and sum(command[-2:] == ["cat-file", "--batch"] for command in calls) == 1 \
-            and sum(command[-2:] == ["rev-parse", "HEAD"] for command in calls) == 1 \
-            and sum("merge-base" in command for command in calls) == 1
+        return valid and sum(command[-2:] == ["cat-file", "--batch"] for command in calls) == 1
     finally:
-        evidence.subprocess.Popen = original
-
-
-def case_head_bound_per_run(base: Path) -> bool:
-    service = Service(base)
-    first, second = "a" * 40, "b" * 40
-    runs = [evidence.GitEvidenceBatch(service), evidence.GitEvidenceBatch(service)]
-    calls: list[list[str]] = []
-    for batch, current in zip(runs, (first, second), strict=True):
-        batch._run_git = lambda args, value=current: (calls.append(args) or (0, value.encode()))  # type: ignore[method-assign]
-    return runs[0].head() == first == runs[0].head() and runs[1].head() == second and len(calls) == 2
+        git_batch.subprocess.Popen = original
 
 
 def case_oversize_fails_closed(base: Path) -> bool:
     service, commit, _payload = repository(base)
-    batch = evidence.GitEvidenceBatch(service, max_blob_bytes=3)
+    batch = git_batch.GitBatchObjectReader(service, max_blob_bytes=3)
     first = batch.blob_bytes(commit, "evidence.bin")
     process = batch._process
     second = batch.blob_bytes(commit, "evidence.bin")
@@ -114,24 +101,39 @@ class HangingProcess:
 
 def case_timeout_kills_once(base: Path) -> bool:
     service, process, starts, killed = Service(base), HangingProcess(), [], []
-    original_popen, original_kill = evidence.subprocess.Popen, evidence._terminate_process_tree
-    evidence.subprocess.Popen = lambda *args, **options: (starts.append((args, options)) or process)
-    evidence._terminate_process_tree = lambda received: killed.append(received)
+    original_popen, original_kill = git_batch.subprocess.Popen, git_batch._terminate_process_tree
+    git_batch.subprocess.Popen = lambda *args, **options: (starts.append((args, options)) or process)
+    git_batch._terminate_process_tree = lambda received: killed.append(received)
     try:
-        batch = evidence.GitEvidenceBatch(service, timeout_seconds=0.01)
+        batch = git_batch.GitBatchObjectReader(service, timeout_seconds=0.01)
         return batch.blob_bytes("a" * 40, "a") is None and batch.blob_bytes("a" * 40, "a") is None \
             and len(starts) == 1 and killed == [process]
     finally:
-        evidence.subprocess.Popen, evidence._terminate_process_tree = original_popen, original_kill
+        git_batch.subprocess.Popen, git_batch._terminate_process_tree = original_popen, original_kill
+
+
+def case_kill_reaches_group_after_leader_exit(base: Path) -> bool:
+    del base
+    if git_batch.os.name == "nt":
+        return True
+    process, signals = HangingProcess(), []
+    original = git_batch.os.killpg
+    git_batch.os.killpg = lambda pid, command: signals.append((pid, command))
+    try:
+        git_batch._terminate_process_tree(process)
+        return signals == [(process.pid, git_batch.signal.SIGTERM), (process.pid, git_batch.signal.SIGKILL)]
+    finally:
+        git_batch.os.killpg = original
 
 
 def case_unsafe_and_invalid_do_not_spawn(base: Path) -> bool:
-    batch = evidence.GitEvidenceBatch(Service(base))
+    batch = git_batch.GitBatchObjectReader(Service(base))
     return batch.blob_bytes("bad", "a") is None and batch.blob_bytes("a" * 40, "../a") is None and batch._process is None
 
 
-CASES = [("reuse-memoize", case_reuses_batch_and_memoizes), ("head-bound", case_head_bound_per_run),
-         ("oversize-fail-closed", case_oversize_fails_closed), ("timeout-kill-zero-retry", case_timeout_kills_once),
+CASES = [("reuse-session", case_reuses_batch_session), ("oversize-fail-closed", case_oversize_fails_closed),
+         ("timeout-kill-zero-retry", case_timeout_kills_once),
+         ("kill-group-after-leader-exit", case_kill_reaches_group_after_leader_exit),
          ("unsafe-invalid", case_unsafe_and_invalid_do_not_spawn)]
 
 

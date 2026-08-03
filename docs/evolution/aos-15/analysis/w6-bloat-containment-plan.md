@@ -782,6 +782,20 @@ module riêng, protocol/size bound/process-tree kill/zero retry và focused proo
 Mỗi child có claim, envelope, checkpoint, Final Review và handoff riêng; BR3c1 vẫn là
 nơi duy nhất được tích hợp primitive vào deep doctor.
 
+##### BR3b1a — bounded cat-file session
+
+Task `aos15-w6-br3b1a-bounded-cat-file-session` mở tại base `823ea94` và chỉ sở hữu
+process/session primitive. `GitBatchObjectReader` nằm trong module riêng
+`context_memory/git_batch.py`; `evidence.py` trở lại `226` dòng. Reader reuse đúng
+một `cat-file --batch`, giới hạn blob `1 MiB`, fail closed khi protocol/pipe/timeout
+lỗi, kill toàn process group kể cả khi leader đã thoát và không tự retry.
+
+Final Review là `PASS_AFTER_REMEDIATION`: review phát hiện nhánh POSIX từng có thể bỏ
+sót descendant sau leader exit; helper và case hồi quy đã được sửa. Focused shard đạt
+`5/5`, BR3b0 parity `10/10`, topology/task-ledger `8/8`; `py_compile`, Ruff và Pyright
+sạch dưới watchdog. Capacity replay `168/260` source-test và `14/80` documentation.
+Child này không chứa HEAD/ancestry memoization và không tích hợp deep doctor.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.
