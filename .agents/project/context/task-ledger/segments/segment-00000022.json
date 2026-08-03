@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000022",
+  "sequence": 22,
+  "records": [
+    {
+      "id": "aos15-w6-br4f-authority-reconciliation",
+      "title": "Reconcile BR4 authority links and current routing",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "07daf989d76128ede2da02ea9db3264f7fe70878",
+      "status": "handed-off",
+      "claimed_at": "2026-08-03T14:35:24Z",
+      "updated_at": "2026-08-03T14:37:58Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-b6523fa353391a45cd31e82a.json",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000021",
+  "successor": null
+}
