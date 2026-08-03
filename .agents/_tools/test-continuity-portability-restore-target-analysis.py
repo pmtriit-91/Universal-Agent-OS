@@ -41,11 +41,12 @@ def main() -> None:
     entries = {item["entrypoint"]: item for item in topology["entries"]}
     facade_path = "_tools/agent_os_continuity_portability_restore.py"
     analysis_path = "_tools/continuity_portability_restore/target_analysis.py"
+    stage_path = "_tools/continuity_portability_restore/stage_plan.py"
     shard_path = "_tools/test-continuity-portability-restore-target-analysis.py"
     check(
         "restore-topology-declares-facade-analysis-and-shard",
         topology["public_facade"] == facade_path
-        and entries[facade_path]["depends_on"] == [analysis_path]
+        and set(entries[facade_path]["depends_on"]) == {analysis_path, stage_path}
         and entries[analysis_path]["focused_shard"] == shard_path,
     )
 
