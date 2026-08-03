@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d22fa819f44bb734c20c7d5a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-lock-platform-binding-diagnostic",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "969e2a8238fbc4ec6bfcbbbe0bec2c6cc8479441",
+  "created_at": "2026-08-03T10:07:29Z",
+  "verified_outcomes": [
+    "Transaction lock backend được bind qua một module name chung, loại bỏ Pylance unknown-name cho msvcrt trên macOS mà không đổi semantics.",
+    "Pyright current/Windows/Darwin, Ruff và py_compile sạch; primitive 10/10, coordination 7/7 và aggregate stale-lock 4/4 đều qua.",
+    "Content commit 969e2a8 bền vững; capacity replay 0/30 source-test growth và 11/30 documentation."
+  ],
+  "unresolved_risks": [],
+  "next_action": "Refresh Context Memory rồi tiếp tục BR3c1 deep doctor integration bằng task và envelope riêng.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "e2fa2846fc8cb953d285c1a3807ff0db20aa43db461d1e1199ac1f1476624507",
+      "git_commit": "969e2a8238fbc4ec6bfcbbbe0bec2c6cc8479441"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "51f29d86392fe6ec5e115a5d8f9ff54d3075687cd87f166e5e69005b413328c1",
+      "git_commit": "969e2a8238fbc4ec6bfcbbbe0bec2c6cc8479441"
+    }
+  ],
+  "content_sha256": "cef54885880a425269fdc76381bf75a17ba26e07c7e65b32382f9b459b5de0d5"
+}
