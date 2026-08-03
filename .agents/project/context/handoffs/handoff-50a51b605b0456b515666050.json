@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-50a51b605b0456b515666050",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs2a-stage-plan-extraction",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "3b13274227f59b10758633e934ebf04790a223ed",
+  "created_at": "2026-08-03T15:18:27Z",
+  "verified_outcomes": [
+    "RS2a preflight returned STOP_AND_SPLIT because valid topology growth makes the read-only RS1 target-analysis shard fail its exact facade dependency assertion; changing it would exceed the original exact five-path scope.",
+    "RS2a is now a non-executable parent with RS2a-I owning exactly five code/test paths and RS2a-D owning documentation-only closeout; ceilings were not raised and topology was not falsified.",
+    "Preserved WIP hashes are recorded in the plan; moved stage_bundle and plan_restore ASTs match base, the new focused shard is 7/7, and the RS1 shard is 7/8 only at the discovered topology assertion.",
+    "Split authority passed documentation governance 6/6 and phase-review contract 6/6; content commit is 3b13274."
+  ],
+  "unresolved_risks": [
+    "Four code/test WIP paths remain intentionally uncommitted at their recorded hashes until RS2a-I claims them; do not discard, reformat the large facade, or add plan documentation to that implementation scope.",
+    "RS2a-I must add the legacy target-analysis shard as its fifth code/test path and keep total source/test at or below 480, module at or below 300, new shard at or below 160, topology growth at or below 12, and seven new cases.",
+    "RS2a-D, RS2b0/RS2b1, RS3-RS5, P2a2b, and hosted CI remain blocked."
+  ],
+  "next_action": "Commit this split handoff, refresh Context Memory, then claim RS2a-I on the exact refreshed base with only facade, stage_plan.py, restore topology, stage-plan shard, and target-analysis shard writable.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "842a17f59d5955fdf8063f5b77c0ba9141494c6bbd70d1dd6783e3bbd9837fdd",
+      "git_commit": "3b13274227f59b10758633e934ebf04790a223ed"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-c1adf0d2e5a7a1f5cfea04d9.json",
+      "sha256": "063c5c03f9f67c16974de83822e83e48370de9432e7ebc84eff072d1192acfb2",
+      "git_commit": "3b13274227f59b10758633e934ebf04790a223ed"
+    }
+  ],
+  "content_sha256": "9abda5823c15baa268d6fc100ffa9608d0a24d67aa37e7a0d7a00b0419b3db45"
+}
