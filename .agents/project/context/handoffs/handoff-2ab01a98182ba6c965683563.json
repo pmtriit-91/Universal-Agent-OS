@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2ab01a98182ba6c965683563",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs1-target-analysis-extraction",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "cb5425287de2911e195d367ec15b7b8831f23375",
+  "created_at": "2026-08-03T15:01:57Z",
+  "verified_outcomes": [
+    "RS1 đã chuyển restore_target_execution_order, restore_compatibility và render_restore_diff sang continuity_portability_restore/target_analysis.py mà không đổi public ContinuityRestoreMixin, method identity, MRO hoặc instance monkeypatch contract.",
+    "Facade restore giảm từ 1772 xuống 1551 dòng; module target-analysis 235 dòng, focused shard 202 dòng và topology root/domain giữ dependency một chiều, one-hop discoverability.",
+    "Final Review PASS_AFTER_REMEDIATION: bản trùng render_restore_diff và draft capacity 486/480 đã được sửa mà không tăng threshold; replay cuối ADMITTED 478/480 source-test, 13/80 documentation, 8/10 focused case và đúng sáu non-generated path.",
+    "Focused parity PASS 8/8, dependency-plan PASS 10/10, restore regression PASS 23/23 trong 91 giây; py_compile, focused Ruff/format và Pyright exact-file đều sạch dưới watchdog 120 giây, zero retry.",
+    "Working manifest/Core khớp 305/305, lifecycle/Adapter BOUND, documentation/phase-review 6/6 và portable paths 12/12; GitHub Actions không được gọi. Content commit là cb5425287de2911e195d367ec15b7b8831f23375."
+  ],
+  "unresolved_risks": [
+    "Facade còn tám Ruff finding thuộc baseline ngoài RS1; child sau không được mở rộng scope để dọn tiện nếu không có claim riêng.",
+    "RS2 family hiện đo được stage_bundle 104 dòng, plan_restore 163 và validate_restore_plan 161, tổng 428; không thể giả định vừa 480 dòng cùng topology/parity proof. Phải inventory-only và tách RS2a/RS2b trước source mutation, không tăng ceiling.",
+    "Context Memory có 23 historical unrecoverable warnings đã biết và Genesis canonical vẫn missing; không được suy diễn product truth hoặc coi chúng là regression RS1."
+  ],
+  "next_action": "Sau terminal handoff và refresh, claim riêng inventory-only BR5-RS2 decomposition trên exact refreshed base; giữ source read-only, khóa RS2a stage/plan và RS2b plan-validation thành hai checkpoint có envelope/test/handoff riêng trước mọi extraction. TX/LC/CL/X, P2a2b và hosted CI tiếp tục blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "8d168c789de790813bf3587ed2dc3b1fa33b75dccd7b88010bcdc41270d93ad9",
+      "git_commit": "cb5425287de2911e195d367ec15b7b8831f23375"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e07d6d72dbd46f9ac8b79052e35a608b56d7c577ff798e8d50d78da4aa828f6e",
+      "git_commit": "cb5425287de2911e195d367ec15b7b8831f23375"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/target_analysis.py",
+      "sha256": "bbadb4779c75774a92e0acb60062201565ffdfbc9eba51b2926539cba24d8f02",
+      "git_commit": "cb5425287de2911e195d367ec15b7b8831f23375"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "bcffbf503ac7847a45a5f0a77baa67eb63153638327ea8338c6cc4962947cbc7",
+      "git_commit": "cb5425287de2911e195d367ec15b7b8831f23375"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "3c6de93235ea329d7ed893a94cc6765dc3977486e01be4077c3b3d22a2755670",
+      "git_commit": "cb5425287de2911e195d367ec15b7b8831f23375"
+    }
+  ],
+  "content_sha256": "08545189c43276af7c9b064e2dd81d102bc50c7fb923d6def34ef2a8abc41a16"
+}
