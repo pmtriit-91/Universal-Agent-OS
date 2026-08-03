@@ -7,9 +7,18 @@
       "owner": "context-memory",
       "role": "public-facade-and-transaction-engine",
       "depends_on": ["_tools/context_memory/task_ledger.py"],
-      "orchestration_depends_on": ["_tools/context_memory/health.py"],
+      "orchestration_depends_on": ["_tools/context_memory/health.py", "_tools/context_memory/evidence.py"],
       "focused_shard": "_tools/test-context-memory-task-ledger.py",
       "transition_shard": "_tools/test-context-memory-task-ledger-v2-transition.py",
+      "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
+      "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
+    },
+    {
+      "entrypoint": "_tools/context_memory/evidence.py",
+      "owner": "context-memory-evidence",
+      "role": "git-evidence-and-repository-reference-helpers",
+      "depends_on": [],
+      "focused_shard": "_tools/test-context-memory-evidence-extraction.py",
       "migration_shard": "_tools/test-context-memory-task-ledger-v2-migration.py",
       "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
     },

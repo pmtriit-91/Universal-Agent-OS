@@ -748,6 +748,21 @@ ledger `8/8`, transition/migration `10/10` và clean-clone `8/8`. Một `load ho
 thật tại working tree hoàn tất trong `0,12s`, thay vì trả giá đường deep khoảng
 `55s`; kết quả vẫn `FRESH`, authoritative và không lộ terminal history.
 
+##### BR3b0 — Git evidence extraction parity
+
+Task `aos15-w6-br3b0-git-evidence-extraction` mở tại base `591c2c1` với năm
+non-generated path. Mười một Git/ref helper từ raw command, HEAD/ancestry/blob,
+committed/current evidence, legacy reachable lookup đến remote aliases chuyển sang
+`context_memory/evidence.py`; facade giữ nguyên method/API và dependency một chiều.
+Node này phải giữ exact command, timeout `10s`, cache key và fail-closed verdict;
+không được thêm batch session, memoization mới hoặc thay subprocess count của deep
+doctor. Tối ưu đó chỉ được mở trong BR3b1 sau handoff/refresh riêng.
+
+Focused shard đạt `10/10`, full Context Memory `55/55` cùng toàn bộ BR3a/ledger
+regression. Facade giảm `2.217 -> 2.073` dòng; capacity replay là `510/520`
+source/test và `10/80` docs. Deep doctor thật vẫn `FRESH`, đủ `94` receipt và `639`
+evidence reference trong `52,98s`, xác nhận extraction chưa tối ưu runtime/verdict.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.

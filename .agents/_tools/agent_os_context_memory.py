@@ -16,7 +16,6 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import tempfile
 from collections.abc import Callable
 from copy import deepcopy
@@ -31,6 +30,7 @@ from agent_os_transaction_lock import (
     acquire_transaction_lock,
     release_transaction_lock,
 )
+from context_memory import evidence as context_evidence
 from context_memory import health as context_health
 from context_memory import task_ledger
 from context_memory.task_ledger import ACTIVE_TASK_STATES
@@ -275,92 +275,25 @@ class ContextMemoryService:
         return load_json(self.path(relative), default)
 
     def git(self, *arguments: str) -> str | None:
-        try:
-            result = subprocess.run(
-                ["git", *arguments], cwd=self.project_root, capture_output=True,
-                text=True, timeout=10, check=False,
-            )
-        except (OSError, subprocess.TimeoutExpired):
-            return None
-        return result.stdout.strip() if result.returncode == 0 else None
+        return context_evidence.git(self, *arguments)
 
     def head(self) -> str | None:
-        value = self.git("rev-parse", "HEAD")
-        return value if isinstance(value, str) and FULL_COMMIT.fullmatch(value) else None
+        return context_evidence.head(self)
 
     def commit_is_ancestor(self, commit: str) -> bool:
-        if not FULL_COMMIT.fullmatch(commit):
-            return False
-        try:
-            result = subprocess.run(
-                ["git", "merge-base", "--is-ancestor", commit, "HEAD"],
-                cwd=self.project_root, capture_output=True, text=True, timeout=10, check=False,
-            )
-        except (OSError, subprocess.TimeoutExpired):
-            return False
-        return result.returncode == 0
+        return context_evidence.commit_is_ancestor(self, commit)
 
     def commit_exists(self, commit: str) -> bool:
-        if not FULL_COMMIT.fullmatch(commit):
-            return False
-        try:
-            result = subprocess.run(
-                ["git", "cat-file", "-e", f"{commit}^{{commit}}"],
-                cwd=self.project_root, capture_output=True, timeout=10, check=False,
-            )
-        except (OSError, subprocess.TimeoutExpired):
-            return False
-        return result.returncode == 0
+        return context_evidence.commit_exists(self, commit)
 
     def git_blob_bytes(self, commit: str, relative: str) -> bytes | None:
-        if not FULL_COMMIT.fullmatch(commit):
-            return None
-        try:
-            path = self.evidence_path(relative)
-            canonical = path.relative_to(self.project_root).as_posix()
-            result = subprocess.run(
-                ["git", "cat-file", "blob", f"{commit}:{canonical}"],
-                cwd=self.project_root, capture_output=True, timeout=10, check=False,
-            )
-        except (OSError, subprocess.TimeoutExpired, ValueError):
-            return None
-        return result.stdout if result.returncode == 0 else None
+        return context_evidence.git_blob_bytes(self, commit, relative)
 
     def git_path_is_clean(self, relative: str) -> bool:
-        try:
-            path = self.evidence_path(relative)
-            canonical = path.relative_to(self.project_root).as_posix()
-            checks = (
-                ["git", "diff", "--quiet", "--no-ext-diff", "--", canonical],
-                ["git", "diff", "--cached", "--quiet", "--no-ext-diff", "--", canonical],
-            )
-            for command in checks:
-                result = subprocess.run(
-                    command, cwd=self.project_root, capture_output=True, timeout=10, check=False,
-                )
-                if result.returncode != 0:
-                    return False
-        except (OSError, subprocess.TimeoutExpired, ValueError):
-            return False
-        return True
+        return context_evidence.git_path_is_clean(self, relative)
 
     def committed_evidence_ref(self, relative: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
-        try:
-            path = self.evidence_path(relative)
-            canonical = path.relative_to(self.project_root).as_posix()
-        except ValueError:
-            return None, [{"code": "CONTEXT_EVIDENCE_PATH_UNSAFE", "path": relative}]
-        if not path.is_file() or path.is_symlink():
-            return None, [{"code": "CONTEXT_EVIDENCE_MISSING", "path": canonical}]
-        head = self.head()
-        if not head:
-            return None, [{"code": "CONTEXT_EVIDENCE_COMMIT_UNAVAILABLE", "path": canonical}]
-        blob = self.git_blob_bytes(head, canonical)
-        if blob is None:
-            return None, [{"code": "CONTEXT_EVIDENCE_NOT_COMMITTED", "path": canonical, "git_commit": head}]
-        if not self.git_path_is_clean(canonical):
-            return None, [{"code": "CONTEXT_EVIDENCE_UNCOMMITTED", "path": canonical, "git_commit": head}]
-        return {"path": canonical, "sha256": sha256_bytes(blob), "git_commit": head}, []
+        return context_evidence.committed_evidence_ref(self, relative)
 
     def validate_git_evidence_ref(
         self,
@@ -368,52 +301,11 @@ class ContextMemoryService:
         *,
         require_current: bool,
     ) -> list[dict[str, Any]]:
-        relative = str(ref.get("path", ""))
-        expected = str(ref.get("sha256", ""))
-        commit = ref.get("git_commit")
-        try:
-            path = self.evidence_path(relative)
-            canonical = path.relative_to(self.project_root).as_posix()
-        except ValueError:
-            return [{"code": "CONTEXT_EVIDENCE_PATH_UNSAFE", "path": relative}]
-        if not SHA256.fullmatch(expected):
-            return [{"code": "CONTEXT_EVIDENCE_HASH_INVALID", "path": canonical}]
-        if not isinstance(commit, str) or not FULL_COMMIT.fullmatch(commit):
-            return [{"code": "CONTEXT_EVIDENCE_COMMIT_REQUIRED", "path": canonical}]
-        if not self.commit_exists(commit):
-            return [{"code": "CONTEXT_EVIDENCE_COMMIT_MISSING", "path": canonical, "git_commit": commit}]
-        if not self.commit_is_ancestor(commit):
-            return [{"code": "CONTEXT_EVIDENCE_COMMIT_UNREACHABLE", "path": canonical, "git_commit": commit}]
-        blob = self.git_blob_bytes(commit, canonical)
-        if blob is None:
-            return [{"code": "CONTEXT_EVIDENCE_PATH_NOT_IN_COMMIT", "path": canonical, "git_commit": commit}]
-        actual = sha256_bytes(blob)
-        if actual != expected:
-            return [{
-                "code": "CONTEXT_EVIDENCE_GIT_HASH_MISMATCH",
-                "path": canonical,
-                "git_commit": commit,
-                "expected": expected,
-                "actual": actual,
-            }]
-        if not require_current:
-            return []
-        head = self.head()
-        head_blob = self.git_blob_bytes(head, canonical) if head else None
-        if head_blob is None or not path.is_file() or path.is_symlink():
-            return [{"code": "CONTEXT_EVIDENCE_MISSING", "path": canonical}]
-        if not self.git_path_is_clean(canonical):
-            return [{"code": "CONTEXT_EVIDENCE_UNCOMMITTED", "path": canonical, "git_commit": head}]
-        current = sha256_bytes(head_blob)
-        if current != expected:
-            return [{
-                "code": "CONTEXT_EVIDENCE_STALE",
-                "path": canonical,
-                "git_commit": commit,
-                "expected": expected,
-                "actual": current,
-            }]
-        return []
+        return context_evidence.validate_git_evidence_ref(
+            self,
+            ref,
+            require_current=require_current,
+        )
 
     def find_reachable_evidence_commit(
         self,
@@ -421,33 +313,12 @@ class ContextMemoryService:
         expected_sha256: str,
         preferred_commit: str | None = None,
     ) -> str | None:
-        try:
-            path = self.evidence_path(relative)
-            canonical = path.relative_to(self.project_root).as_posix()
-        except ValueError:
-            return None
-        head = self.head()
-        if not head or not SHA256.fullmatch(expected_sha256):
-            return None
-        cache_key = (canonical, expected_sha256, head)
-        if cache_key in self._legacy_evidence_cache:
-            return self._legacy_evidence_cache[cache_key]
-        candidates: list[str] = []
-        if (
-            isinstance(preferred_commit, str)
-            and FULL_COMMIT.fullmatch(preferred_commit)
-            and self.commit_is_ancestor(preferred_commit)
-        ):
-            candidates.append(preferred_commit)
-        history = self.git("log", "--format=%H", "HEAD", "--", canonical) or ""
-        candidates.extend(commit for commit in history.splitlines() if commit not in candidates)
-        for commit in candidates:
-            blob = self.git_blob_bytes(commit, canonical)
-            if blob is not None and sha256_bytes(blob) == expected_sha256:
-                self._legacy_evidence_cache[cache_key] = commit
-                return commit
-        self._legacy_evidence_cache[cache_key] = None
-        return None
+        return context_evidence.find_reachable_evidence_commit(
+            self,
+            relative,
+            expected_sha256,
+            preferred_commit,
+        )
 
     def binding(self) -> dict[str, Any]:
         return self.document(BINDING_REL, {})
@@ -457,25 +328,10 @@ class ContextMemoryService:
 
     @staticmethod
     def normalize_remote(value: str) -> str:
-        normalized = value.strip().lower().removesuffix(".git")
-        if normalized.startswith("git@github.com:"):
-            return normalized.split(":", 1)[1]
-        if "github.com/" in normalized:
-            return normalized.split("github.com/", 1)[1]
-        return normalized
+        return context_evidence.normalize_remote(value)
 
     def current_remote_aliases(self) -> set[str]:
-        aliases = {
-            self.normalize_remote(str(item))
-            for item in self.binding().get("repository", {}).get("remote_aliases", [])
-            if isinstance(item, str) and item
-        }
-        remotes = self.git("remote", "-v") or ""
-        for line in remotes.splitlines():
-            parts = line.split()
-            if len(parts) >= 2:
-                aliases.add(self.normalize_remote(parts[1]))
-        return aliases
+        return context_evidence.current_remote_aliases(self)
 
     def default_stores(self, project_id: str) -> dict[str, dict[str, Any]]:
         return {

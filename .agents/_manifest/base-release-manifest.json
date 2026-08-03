@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br3a1-bounded-load-quick-doctor-working",
-  "created_at": "2026-08-03T07:20:22Z",
+  "release_id": "aos15-w6-br3b0-git-evidence-extraction-working",
+  "created_at": "2026-08-03T07:33:42Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "770366f5db83176d67cbc9c137dd1e34b7437d80"
+    "created_from_repository_head": "591c2c164b4a054dd10912f91c27cd435cc51daa"
   },
   "excluded_scopes": [
     "project/**",
@@ -145,7 +145,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "ac52d634ce3169baf29404b4ed35cdea312f24f3b0667c74e41dc31ccd2a2f43"
+      "sha256": "f61312a8fa90e358eb4d8b14b223968eadfbc2acf5a4b9f43d06c27b32785840"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -263,6 +263,11 @@
       "sha256": "678e5873c7d2d84873cc076d7deed6423fd34a43f5d9f1479bc6eea6f9ff7087"
     },
     {
+      "path": "_tools/context_memory/evidence.py",
+      "type": "file",
+      "sha256": "c115388815a339470859313114c44647555a294aa72958848624e77fade046f7"
+    },
+    {
       "path": "_tools/context_memory/health.py",
       "type": "file",
       "sha256": "9d723d87c06aa5d8a89f5cd5490ecac3960599a362908c76cb61b08664da7335"
@@ -275,7 +280,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "09c5931ba47f8b084dc41c8f12d49aa44af669d36c7c93f89115a313b1fb5e39"
+      "sha256": "78d386f82822a7e2c11c948677fcd8feeb3211bb1b2e3e1c4e0ef4c44f88ec38"
     },
     {
       "path": "_tools/package-release.py",
@@ -311,6 +316,11 @@
       "path": "_tools/test-context-memory-bounded-load.py",
       "type": "file",
       "sha256": "bb184d16109b5cab8f3a81d34d912b6d1b4ab8c36a591747d8b886f7cffdce98"
+    },
+    {
+      "path": "_tools/test-context-memory-evidence-extraction.py",
+      "type": "file",
+      "sha256": "08ef681996b962626f9aa839bf7d46feabbb79ff4b9687887ddd5188392f7769"
     },
     {
       "path": "_tools/test-context-memory-health-extraction.py",
