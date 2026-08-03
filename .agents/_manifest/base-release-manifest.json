@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br2d-clean-clone-working",
-  "created_at": "2026-08-03T06:46:03Z",
+  "release_id": "aos15-w6-br3a0-health-load-extraction-working",
+  "created_at": "2026-08-03T07:07:38Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1aea667b3253a1038e783c6b52f331674505901a"
+    "created_from_repository_head": "47497fb1178d83aa94af42fda24a007b431a6dca"
   },
   "excluded_scopes": [
     "project/**",
@@ -145,7 +145,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "5bf4d4e10dd45f4ede0a48006624f4d11cd1bc36785567e45d20fe10b968264e"
+      "sha256": "2fab37817e19f31b4c683c4b52817704f148c4ec8e52339205e88a95a8cf5414"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -263,6 +263,11 @@
       "sha256": "678e5873c7d2d84873cc076d7deed6423fd34a43f5d9f1479bc6eea6f9ff7087"
     },
     {
+      "path": "_tools/context_memory/health.py",
+      "type": "file",
+      "sha256": "c03334f4cf3b4b5b1d32d1a0f88a7ecd97339cc693a86368cdadd14c43dc6b54"
+    },
+    {
       "path": "_tools/context_memory/task_ledger.py",
       "type": "file",
       "sha256": "453b7b9bd59f6bc84916b4fe96976b0428b57a74379cb16e2dd00773e3c51925"
@@ -270,7 +275,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "c03b42ffedbebd44e463effc8291907c5473b59ce4bd3d844f23feef0667ed73"
+      "sha256": "160e157d6c7252da4b7ae98630b5ac8f5007fb1175fb5f2d5ed24db5c461235e"
     },
     {
       "path": "_tools/package-release.py",
@@ -301,6 +306,11 @@
       "path": "_tools/test-committed-whitespace.py",
       "type": "file",
       "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5"
+    },
+    {
+      "path": "_tools/test-context-memory-health-extraction.py",
+      "type": "file",
+      "sha256": "edbc8c9e512cd1cc3c3da3209b063e726b06b74c16bac3c1e5d52560ed4e62bc"
     },
     {
       "path": "_tools/test-context-memory-task-ledger-v2-clean-clone.py",

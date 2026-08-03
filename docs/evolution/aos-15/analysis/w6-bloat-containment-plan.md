@@ -717,6 +717,22 @@ Final Review, content commit, handoff và refresh riêng. Không child nào gọ
 CI, sửa transaction/portability/P2a2b, mở history product feature hoặc gộp BR4/BR5.
 Child đầu tiên chỉ được claim sau inventory handoff durable này.
 
+##### BR3a0 — health/load extraction parity
+
+Task `aos15-w6-br3a0-health-load-extraction` mở tại base `47497fb` đúng năm
+non-generated path. `ContextMemoryService.doctor/load` vẫn là public facade nhưng
+chỉ delegate sang `context_memory/health.py`; deep manifest/handoff validation,
+return shape, tier behavior và CLI không đổi. Topology giữ legacy task-ledger
+dependency field, đồng thời khai orchestration dependency và focused health shard.
+
+Focused shard có đúng `10` case cho delegation, unconfigured/fresh/stale/degraded,
+reason precedence, invalid tier, degraded empty load, hot tasks và non-hot exclusion.
+Full Context Memory `55/55`, ledger parity `8/8`, transition/migration `10/10`,
+clean-clone `8/8`, Ruff/Pyright/py_compile đều đạt. Facade giảm `2.261 -> 2.205`
+dòng; final growth replay dưới `480` source/test và `80` docs. Node này không tạo
+quick mode, batch Git, cache/receipt hay thay đổi subprocess count; BR3a1 chỉ được
+mở sau content/handoff/refresh riêng của extraction checkpoint.
+
 ### BR4 — Governance compaction
 
 - Roadmap chỉ giữ phase order/purpose/exit gate.
