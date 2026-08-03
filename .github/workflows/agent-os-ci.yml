@@ -1,8 +1,12 @@
 name: Agent OS CI
 
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
+    inputs:
+      base_commit:
+        description: Full SHA of the last verified commit used as the CI range base
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -37,7 +41,4 @@ jobs:
       - name: Run behavioral evals
         run: python .agents/_tools/run-agent-os-evals.py
       - name: Check whitespace
-        env:
-          AGENT_OS_CI_PR_BASE: ${{ github.event.pull_request.base.sha }}
-          AGENT_OS_CI_PUSH_BASE: ${{ github.event.before }}
-        run: python .agents/_tools/check-committed-whitespace.py
+        run: python .agents/_tools/check-committed-whitespace.py --base "${{ inputs.base_commit }}"

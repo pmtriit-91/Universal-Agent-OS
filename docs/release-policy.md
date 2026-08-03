@@ -44,6 +44,15 @@ Before a manifest is built:
 9. Client bridge documentation is generated from its registry, and non-Codex shims
    do not claim auto-discovery without client-specific evidence.
 
+## Hosted CI operating mode
+
+`Agent OS CI` is triggered only through `workflow_dispatch`; ordinary `push` and
+`pull_request` events do not consume hosted minutes automatically. The maintainer
+must provide the full SHA of the last verified commit as `base_commit`, and the
+manual run must pass Ubuntu, macOS, and Windows before a hosted-CI release claim is
+made. Local verification does not substitute for that manual hosted run. Changing
+back to automatic triggers is a separate owner-approved operating-policy decision.
+
 ## Public publication gates
 
 Public publication is a separate state transition after a verified release. The

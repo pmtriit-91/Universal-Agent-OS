@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br2b-task-ledger-v2-transition-working",
-  "created_at": "2026-08-03T03:16:37Z",
+  "release_id": "aos15-ci-manual-dispatch-gate-working",
+  "created_at": "2026-08-03T03:41:44Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "dd921006c47703ca0f8e18e7f62a608da197d7e3"
+    "created_from_repository_head": "0eb66ad30b1d4aad46e42eb7836ad162a7598bee"
   },
   "excluded_scopes": [
     "project/**",
@@ -300,7 +300,7 @@
     {
       "path": "_tools/test-committed-whitespace.py",
       "type": "file",
-      "sha256": "b16c6da3831a4cf5c231833883fd949e3d4419aadc120e60988094c547c285e0"
+      "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5"
     },
     {
       "path": "_tools/test-context-memory-task-ledger-v2-transition.py",

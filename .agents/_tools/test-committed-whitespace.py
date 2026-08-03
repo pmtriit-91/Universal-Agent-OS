@@ -9,9 +9,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 CHECKER = ROOT / "_tools" / "check-committed-whitespace.py"
+WORKFLOW = ROOT.parent / ".github" / "workflows" / "agent-os-ci.yml"
 
 
 def run(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
@@ -40,6 +40,28 @@ def check(repository: Path, base: str | None = None) -> subprocess.CompletedProc
 
 def main() -> None:
     results: list[dict[str, object]] = []
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    trigger = workflow.split("\npermissions:", 1)[0]
+    results.extend(
+        [
+            {
+                "id": "hosted-ci-is-manual-dispatch-only",
+                "passed": (
+                    "\n  workflow_dispatch:" in trigger
+                    and "\n  push:" not in trigger
+                    and "\n  pull_request:" not in trigger
+                ),
+            },
+            {
+                "id": "manual-dispatch-requires-explicit-range-base",
+                "passed": (
+                    "base_commit:" in trigger
+                    and "required: true" in trigger
+                    and '--base "${{ inputs.base_commit }}"' in workflow
+                ),
+            },
+        ]
+    )
     with tempfile.TemporaryDirectory(prefix="agent-os-whitespace-") as temporary:
         repository = Path(temporary)
         for arguments in (
