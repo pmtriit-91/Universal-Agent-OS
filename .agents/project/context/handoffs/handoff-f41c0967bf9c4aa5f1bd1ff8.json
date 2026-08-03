@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f41c0967bf9c4aa5f1bd1ff8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br3c1-deep-doctor-batch-integration",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "312a21c42dfa68407090dd8c8c533a7edcee2191",
+  "created_at": "2026-08-03T10:19:58Z",
+  "verified_outcomes": [
+    "BR3c1 bind đúng một GitBatchObjectReader theo mỗi deep handoff traversal; reader luôn đóng/reset và không rò cache qua service, run hoặc HEAD.",
+    "Focused 8/8, full Context Memory 55/55, parity/regression và static checks đều sạch; capacity replay 253/300 source-test và 14/80 docs.",
+    "Deep doctor thật giữ FRESH với 101 receipt/655 evidence reference trong 17,30s dưới watchdog 120s; content commit 312a21c và lifecycle BOUND 298/298."
+  ],
+  "unresolved_risks": [
+    "Deep verdict cache vẫn deferred sang BR3d0/BR3d1; BR3c1 không persist hoặc reuse verdict."
+  ],
+  "next_action": "Refresh Context Memory sau terminal handoff, rồi mở BR3d0 deep receipt contract bằng claim và capacity envelope riêng trước khi triển khai cache runtime.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/evidence.py",
+      "sha256": "217e08c387a1a1096dd9971083303bd7a6933b89df99d354be1a10ba96c20077",
+      "git_commit": "312a21c42dfa68407090dd8c8c533a7edcee2191"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-deep-batch.py",
+      "sha256": "9ccd5ac63fb92a2378231254f9ccb43fc7290c3ffd1b9238c837042a202158ec",
+      "git_commit": "312a21c42dfa68407090dd8c8c533a7edcee2191"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "61a7682e4ead24cd8e35d477a4dba77fd268f340c7bacc54af501b020b18ef41",
+      "git_commit": "312a21c42dfa68407090dd8c8c533a7edcee2191"
+    }
+  ],
+  "content_sha256": "083829d95709f628a6cccdf0e83e95942a2babbfbfd761de7d1635803b67afa0"
+}

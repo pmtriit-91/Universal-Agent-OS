@@ -1,32 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br3c1-deep-doctor-batch-integration",
-      "title": "Integrate bounded Git batch reader into deep doctor",
-      "owner": "codex-maintainer",
-      "scope": [
-        ".agents/_tools/context_memory/evidence.py",
-        ".agents/_tools/context_memory/handoff_validation.py",
-        ".agents/_tools/test-context-memory-deep-batch.py",
-        ".agents/_tools/module-topology.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
-      ],
-      "base_commit": "40e7f9574789d822a3aa5ae2b7bf680e91881a8f",
-      "status": "active",
-      "claimed_at": "2026-08-03T10:13:28Z",
-      "updated_at": "2026-08-03T10:13:28Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/project/context/handoffs/handoff-d452590697a11d97011fdc19.json",
-        ".agents/project/context/handoffs/handoff-d22fa819f44bb734c20c7d5a.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "4249756db9ca703dbdca37de14bad44a953a66d67f57a751bd4caf251a7b8727"
+    "sha256": "c2600eaba70183cd96c6cdd128280bb2f31dcf8185d199f03a715899009c4f4b"
   }
 }
