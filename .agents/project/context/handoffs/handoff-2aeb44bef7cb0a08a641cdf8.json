@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2aeb44bef7cb0a08a641cdf8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br2b0-task-ledger-v1-extraction",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "ab348304e8edc45e174167fcb35f760d0a044016",
+  "created_at": "2026-08-03T02:52:25Z",
+  "verified_outcomes": [
+    "ContextMemoryService remains the stable v1 public facade and transaction engine; task-ledger-specific validation and plan builders now live in context_memory/task_ledger.py.",
+    "v1 symbols valid_task_scope, ACTIVE_TASK_STATES, TASK_STATES and legacy scope compatibility remain import-compatible from agent_os_context_memory.",
+    "Claim, continuation, handoff and list_tasks CLI/API entrypoints delegate through the facade without v2 behavior or terminal segment/index writes.",
+    "module-topology.json records the one-way facade to task-ledger dependency and focused parity shard.",
+    "Focused parity shard passes 8/8; existing full test-context-memory.py passes 55/55 without modification.",
+    "Ruff check, Pyright, py_compile, manifest/Core and Adapter all pass; manifest is 285/285.",
+    "Capacity envelope is ADMITTED at 378/480 source-test lines, 23/80 documentation lines and 0 data bytes; engine reduced from 2511 to 2225 lines.",
+    "Content commit ab34830 contains the extraction, topology, parity shard, plan and generated release/context state."
+  ],
+  "unresolved_risks": [
+    "BR2b0 does not implement v2 dual-reader, terminal writer, migration, rollback or clean-clone behavior.",
+    "The legacy task-scope fixture has one non-applicable continuation case because its historical target is already handed-off at baseline; no fixture or old driver was changed.",
+    "Historical Context Memory doctor still reports 23 known unrecoverable legacy evidence references.",
+    "Hosted GitHub Actions remain out of scope while the user's quota is exhausted."
+  ],
+  "next_action": "Refresh Context Memory, then claim only BR2b dual-reader/terminal transaction with a new bounded envelope; retain BR2c/BR2d, BR3-BR5, P2a2b, transaction/portability and MCP behavior read-only.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "ce9c418bacc6cd7982dc52dfe3153917affd919fa1ce89b9a4ca9f6c0b6c80df",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "e2de79b1bf54e5bbb90076489afcaf720272ab9b2ddbf7686e18692570164a27",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    },
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "efcf76d167465203673d8a833518e342ad9490247f645f851e3d9b49db8ab042",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    },
+    {
+      "path": ".agents/_tools/context_memory/task_ledger.py",
+      "sha256": "3556e030f83a325aac2440ff0917be02600ba7f68e53267c2b9ad82f1692ac16",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-task-ledger.py",
+      "sha256": "21e256148ed2d1711d905bf00e5f1d59bf99bffe96ada0a7d205dd4be65135b8",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    },
+    {
+      "path": ".agents/_tools/module-topology.json",
+      "sha256": "bca365c05b74b60caf835fd2fee51d6347f6a6587a6a6ea09092eccf2ddf3dce",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "24206a3a38659bf8087c0d94985c22a7f36c4ed8452c7c0cb61c4922ffe4abaa",
+      "git_commit": "ab348304e8edc45e174167fcb35f760d0a044016"
+    }
+  ],
+  "content_sha256": "a2fe1d1a2594c055e3af0956d993cc88e17e93363455095bd3ca9dc4d7c18338"
+}
