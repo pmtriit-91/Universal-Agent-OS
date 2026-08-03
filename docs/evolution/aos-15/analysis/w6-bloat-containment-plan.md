@@ -376,21 +376,58 @@ BR1a1/BR1a2 đều chạy `py_compile`, Ruff check/format, Pyright exact-file, f
 fixture và working manifest với timeout `120s`, heartbeat `5s`, kill-tree, zero retry.
 Mỗi node có Final Review, content commit, continuation, handoff và refresh riêng.
 
-#### BR1b — Capacity admission integration
+#### BR1b — Capacity admission integration parent
 
 - **Dependency:** chỉ mở sau BR1a2b2c2 durable handoff.
-- **Outcome:** bind primitive đã verify vào preflight cùng planner/reviewer/maintenance
-  projections; không tạo threshold universal cạnh tranh với project authority.
-- **Non-generated writable path:** `_tools/preflight.py`,
-  `workflows/planner.md`, `workflows/reviewer.md`,
-  `skills/agent-os-maintenance/SKILL.md` và file plan hiện tại.
+- **Inventory finding:** scope cũ gộp một adapter CLI có thể thực thi,
+  ba policy projection độc lập và release closeout; đồng thời không liệt kê focused
+  fixture cần để chứng minh adapter. Đây là nhiều behavior/ownership boundary trong
+  một claim, nên không được code theo envelope cũ.
+- **STOP_AND_SPLIT:** BR1b là parent index. Mỗi child dưới đây có claim, Final Review,
+  content commit, handoff và refresh độc lập. Không child nào sửa primitive behavior,
+  P2a2b, registry aggregate hoặc MCP schema; working manifest và application-owned
+  state luôn được báo riêng.
+- **Kết quả inventory:** không có source/test mutation. Growth ratchet `ADMITTED`
+  với source/test growth `0`; documentation/phase review đều `6/6`, working
+  manifest/Core `277/277`, lifecycle/Adapter `BOUND`. Final Review `PASS`: finding
+  multi-boundary đã được xử lý bằng child scope hữu hạn, không còn blocker mở tại
+  inventory checkpoint.
+
+##### BR1b1 — Explicit preflight admission adapter
+
+- **Outcome:** preflight CLI nhận một capacity envelope do caller cung cấp rõ ràng và
+  trả nguyên fail-closed reason/path của primitive; preflight không tự suy diễn hay
+  tạo numeric threshold mới khi envelope không được cung cấp.
+- **Non-generated writable path:** `_tools/preflight.py`, focused fixture mới
+  `_tools/test-preflight-capacity-admission.py` và file plan hiện tại.
 - **Generated/release state:** working manifest và application-owned
   task/context/projection/receipt được báo riêng.
-- **Budget:** tối đa `260` source/test line, `120` instruction/documentation churn,
-  tổng driver không quá `14` case; không sửa primitive behavior hoặc P2a2b.
-- **Acceptance:** preflight nhận explicit envelope, trả nguyên fail-closed reason/path;
-  workflow bắt buộc admission trước mutation và ratchet replay trong Final Review;
-  thiếu envelope không tự phát minh threshold. Verification và watchdog giống BR1a.
+- **Budget:** tối đa `190` source/test line, `70` documentation churn, tối đa `8`
+  focused case. Mỗi command tối đa `120s`, heartbeat `5s`, process-tree kill và zero
+  retry.
+- **Acceptance:** valid explicit envelope được admitted; invalid/missing/unreadable
+  envelope fail closed với reason/path của primitive; normal mode không có envelope
+  giữ compatibility hiện hữu và không tạo threshold ngầm. Focused fixture,
+  `py_compile`, Ruff check/format, Pyright exact-file, documentation/phase review,
+  working manifest/Core và lifecycle/Adapter phải pass trước handoff.
+
+##### BR1b2 — Admission policy projections
+
+- **Dependency:** chỉ mở sau BR1b1 durable handoff; adapter và fixture của BR1b1 chỉ
+  read-only.
+- **Outcome:** planner, reviewer và maintenance projection yêu cầu caller supply
+  envelope từ BR1b1 trước source mutation, replay ratchet trong Final Review, và trả
+  `STOP_AND_SPLIT` thay vì tự tạo threshold khi envelope thiếu.
+- **Non-generated writable path:** `workflows/planner.md`, `workflows/reviewer.md`,
+  `skills/agent-os-maintenance/SKILL.md`, focused contract
+  `_tools/test-task-capacity-contract.py` và file plan hiện tại.
+- **Generated/release state:** working manifest và application-owned
+  task/context/projection/receipt được báo riêng.
+- **Budget:** tối đa `70` source/test line, `110` instruction/documentation churn,
+  driver tối đa `10` case; watchdog giống BR1b1.
+- **Acceptance:** ba projection giữ project authority normative, không duplicate
+  numeric ceiling, không waive threshold, và contract fixture chứng minh admission
+  wording có thể enforce/review. Handoff BR1b2 mới mở BR2.
 
 Mỗi node có claim, Final Review, content commit, continuation, handoff và refresh độc
 lập. GitHub-hosted Actions vẫn không được gọi trước ngày reset `2026-08-01`.

@@ -2919,6 +2919,30 @@
         ".agents/project/context/handoffs/handoff-6b9baa0efe8898a08f927630.json",
         ".agents/evals/agent-os-evals.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br1b-capacity-admission-split",
+      "title": "Inventory BR1b capacity admission boundaries and record STOP_AND_SPLIT",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/handoffs",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "5a5366b452cd27e6489ac4e89abd2e63de0f5ca3",
+      "status": "active",
+      "claimed_at": "2026-08-03T01:39:14Z",
+      "updated_at": "2026-08-03T01:39:14Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/project/context/handoffs/handoff-cbd3d0abd334d67ef9d3504f.json",
+        ".agents/_tools/preflight.py"
+      ]
     }
   ]
 }
