@@ -1,27 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br4c-phase-charter-compaction",
-      "title": "Compact AOS-15 phase charter to durable boundaries",
-      "owner": "codex-maintainer",
-      "scope": [
-        "docs/evolution/aos-15/phase-charter.md"
-      ],
-      "base_commit": "a19b63da33c7dfca30930969abe113262a4a9f8c",
-      "status": "active",
-      "claimed_at": "2026-08-03T14:18:37Z",
-      "updated_at": "2026-08-03T14:18:37Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/project/context/handoffs/handoff-5ec3521ffcfd5bfab67bde23.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "236f241613cd2b7ba62dd3a186b8623c7d0e576807684f89e2db0a40e79fe5a6"
+    "sha256": "e597cfebb502f7fa8cea4ae154b72768066711bbb960b5bd42c8bcb477acbefc"
   }
 }

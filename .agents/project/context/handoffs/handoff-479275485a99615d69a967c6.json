@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-479275485a99615d69a967c6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br4c-phase-charter-compaction",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "5610c7a7a576201ca411f93eb988c4e493b8f0be",
+  "created_at": "2026-08-03T14:20:41Z",
+  "verified_outcomes": [
+    "AOS-15 phase charter được compact từ 617 xuống 185 dòng, bỏ execution diary nhưng giữ purpose, authority boundary, Constitution First, W1–W6 workstream, dependency, risk, exit gate và non-goal.",
+    "Cumulative review authority và trigger sau AOS-15 release/handoff trước AOS-16 được giữ; P2a2b vẫn frozen đến BR5 và charter không trở thành task/current-status authority thứ hai.",
+    "Projection cũ vẫn reachable tại commit a19b63d, Git blob d70299c105368a9e2515ce5560e2fe30ece4ce3f và SHA-256 a60e8e20ab4c7433aad587e2e88a07f004b4c525a95ab6d91cedd6dff386948f; không tạo archive mới.",
+    "Final Review PASS: documentation/phase-review 6/6, portable paths 12/12, invariant/reachability, diff và capacity sạch; content commit 5610c7a, Core 301/301 và lifecycle/Adapter BOUND."
+  ],
+  "unresolved_risks": [
+    "Roadmap AOS-15 section và current status vẫn chứa checkpoint diary; BR4d–BR4f phải xử lý tuần tự.",
+    "BR4f phải reconcile link/authority sau khi cả roadmap và current status được compact.",
+    "Hosted GitHub Actions không được chạy vì CI dùng workflow_dispatch thủ công theo quyết định của owner."
+  ],
+  "next_action": "Refresh Context Memory sau terminal handoff, rồi claim riêng BR4d để compact chỉ section AOS-15 trong docs/roadmap.md; giữ phase order, purpose và exit gate, dừng nếu chạm phase khác hoặc đổi roadmap truth.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "559b2a497da077135a39f46969698d8351562f82dd317c1af2eb0bd0b3d5b40f",
+      "git_commit": "5610c7a7a576201ca411f93eb988c4e493b8f0be"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "400263debb19c702fbc0a384abfba485f609b332ebdd334e0e75dd4cea48a736",
+      "git_commit": "5610c7a7a576201ca411f93eb988c4e493b8f0be"
+    }
+  ],
+  "content_sha256": "4d3ecf1fb76c04dfb597cfa6e935aacef8bcdef28965e18e6e612d6c521cd783"
+}
