@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c235f700a8f7d35f04d31326",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs2ai-stage-plan-implementation",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "94e12fc41128d6546faf4d5ccc633ff7fa985789",
+  "created_at": "2026-08-03T15:26:08Z",
+  "verified_outcomes": [
+    "RS2a-I moved stage_bundle and plan_restore into continuity_portability_restore/stage_plan.py with AST equality to the pre-extraction base and one-way imports; facade reduced from 1551 to 1280 lines.",
+    "Exact implementation scope is five code/test paths; conservative source/test capacity is 455/480, module 294/300, new shard 140/160, topology net growth 10/12, and seven new cases.",
+    "Focused stage-plan passed 7/7, target-analysis 8/8, dependency-order proofs passed, and restore regression passed 23/23 in 103.078 seconds with timeout 120, one attempt, zero retries, no failed cases or harness errors.",
+    "PyCompile, focused Ruff/format, and Pyright passed with zero findings; working manifest/Core is 307/307, lifecycle and Adapter are BOUND, portable paths 12/12, documentation and phase-review contracts 6/6. Content commit is 94e12fc."
+  ],
+  "unresolved_risks": [
+    "The large facade retains pre-existing formatting debt outside moved methods; it was deliberately not reformatted to avoid unrelated churn.",
+    "RS2a-D must record this Final Review in the plan before RS2b0 can be claimed; RS2b0/RS2b1, RS3-RS5, P2a2b, and hosted CI remain blocked.",
+    "Hosted cross-platform evidence was not claimed because GitHub Actions remains manual workflow_dispatch."
+  ],
+  "next_action": "Commit this terminal handoff, refresh Context Memory, then claim documentation-only RS2a-D to record the verified implementation checkpoint and handoff without source/test/data mutation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/stage_plan.py",
+      "sha256": "85e408794385ae994dda1236b88659b6d64dc1c940f3f6b2f2e58a367b4c689e",
+      "git_commit": "94e12fc41128d6546faf4d5ccc633ff7fa985789"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-stage-plan.py",
+      "sha256": "8c0b86eaef0939668c75877ed069f6b75fce47aec9466f80f924419645f72915",
+      "git_commit": "94e12fc41128d6546faf4d5ccc633ff7fa985789"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "ce908311cc1c5e7c9107b78bf9f59fa4e6076662e0ec8367af5420e2c033594c",
+      "git_commit": "94e12fc41128d6546faf4d5ccc633ff7fa985789"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-50a51b605b0456b515666050.json",
+      "sha256": "c642210f269fac86c001760c8ba5aa3bf40d25fde4a47d183474830acc463300",
+      "git_commit": "94e12fc41128d6546faf4d5ccc633ff7fa985789"
+    }
+  ],
+  "content_sha256": "37ad6df710be47f72ca8b1bda5970bf3803234f13c86f61e3353471a543aed61"
+}
