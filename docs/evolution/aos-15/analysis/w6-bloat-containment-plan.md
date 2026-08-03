@@ -551,6 +551,29 @@ growth `183/240` source-test và `22/80` documentation đều dưới envelope; 
 `282/282`, JSON parse, documentation governance và phase review đạt. Không có
 runtime/schema migration, terminal write, P2a2b hay hosted CI scope nào được mở.
 
+#### BR2b0 — extraction boundary và compatibility facade
+
+Task `aos15-w6-br2b0-task-ledger-v1-extraction` mở tại base `43561f8`. `ContextMemoryService`
+vẫn là public facade/CLI và transaction owner; ledger-specific scope validation,
+ledger validation, claim/continue/handoff plan builders và task listing chuyển sang
+`context_memory/task_ledger.py` qua one-way import. Module mới chỉ giữ v1 rules, không
+đọc hoặc ghi schema v2, segment, index hay history.
+
+- Topology map khóa entrypoint, owner, dependency direction và focused parity shard.
+- Facade re-export giữ `validate_tasks`, `valid_task_scope`, `ACTIVE_TASK_STATES`,
+  scope overlap và toàn bộ `plan_*`/`list_tasks` API hiện hữu.
+- Focused parity shard độc lập có đúng `8` case; `test-context-memory.py` không bị sửa
+  và full driver hiện tại vẫn đạt `55/55`.
+- Capacity envelope `480` source/test lines, `80` documentation lines, `0` data bytes;
+  watchdog `120s`, heartbeat `5s`, process-tree kill và zero retry.
+
+**BR2b0 Final Review:** PASS. Engine giảm `2511 -> 2225` dòng (net non-growth),
+extraction boundary thêm `379/480` source-test lines; parity `8/8`, full Context
+Memory `55/55`, py_compile và import facade pass. Task-scope fixture cũ còn một case
+`historical-globs-do-not-block-continuation` không áp dụng vì task fixture đã
+`handed-off` tại baseline; không phải regression của extraction và không đổi fixture
+ngoài scope. BR2b0 bàn giao trước khi mở dual-reader/writer BR2b.
+
 ### BR3 — Load và doctor
 
 - `load hot` mặc định chỉ trả active/blocked; history cần explicit filter/page.

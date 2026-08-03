@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "domain": "context-memory",
+  "entries": [
+    {
+      "entrypoint": "_tools/agent_os_context_memory.py",
+      "owner": "context-memory",
+      "role": "public-facade-and-transaction-engine",
+      "depends_on": ["_tools/context_memory/task_ledger.py"],
+      "focused_shard": "_tools/test-context-memory-task-ledger.py"
+    },
+    {
+      "entrypoint": "_tools/context_memory/task_ledger.py",
+      "owner": "task-ledger",
+      "role": "v1-validation-and-plan-builder",
+      "depends_on": ["_tools/agent_os_paths.py"],
+      "focused_shard": "_tools/test-context-memory-task-ledger.py"
+    }
+  ]
+}

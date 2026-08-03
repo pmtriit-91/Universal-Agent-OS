@@ -3060,6 +3060,30 @@
         ".agents/core/contracts/task-ledger-v2-segment.schema.json",
         ".agents/_tools/test-task-ledger-v2-contract.py"
       ]
+    },
+    {
+      "id": "aos15-w6-br2b0-task-ledger-v1-extraction",
+      "title": "Extract v1 task-ledger boundary behind compatibility facade",
+      "owner": "codex-maintainer",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/test-context-memory-task-ledger.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "43561f8cd4d9903073dc89d4f2d72fe9a9754404",
+      "status": "active",
+      "claimed_at": "2026-08-03T02:46:35Z",
+      "updated_at": "2026-08-03T02:46:35Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/test-context-memory.py",
+        ".agents/_tools/test-context-memory-task-scopes.py"
+      ]
     }
   ]
 }
