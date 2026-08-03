@@ -3044,17 +3044,21 @@
         ".agents/_tools/test-task-ledger-v2-contract.py",
         "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
       ],
-      "base_commit": "c959f8884a511dc53d95d9afbd2084446b43778b",
-      "status": "active",
+      "base_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5",
+      "status": "handed-off",
       "claimed_at": "2026-08-03T02:30:26Z",
-      "updated_at": "2026-08-03T02:30:26Z",
+      "updated_at": "2026-08-03T02:34:45Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/README.md",
         "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
         ".agents/core/contracts/active-task-ledger.schema.json",
         ".agents/core/contracts/context-manifest.schema.json",
-        ".agents/core/contracts/ownership-policy.json"
+        ".agents/core/contracts/ownership-policy.json",
+        ".agents/core/contracts/task-ledger-v2.schema.json",
+        ".agents/core/contracts/task-ledger-v2-index.schema.json",
+        ".agents/core/contracts/task-ledger-v2-segment.schema.json",
+        ".agents/_tools/test-task-ledger-v2-contract.py"
       ]
     }
   ]

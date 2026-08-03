@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5c95b99a132198012154d26f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br2a-task-ledger-v2-contract",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5",
+  "created_at": "2026-08-03T02:34:45Z",
+  "verified_outcomes": [
+    "BR2a contract-only child completed; Context Memory writer/reader, migration and terminal transaction behavior were not changed.",
+    "Public active-tasks facade v2 schema restricts records to active/blocked and requires an index reference.",
+    "Deterministic index schema binds project, explicit-only history, sequence, record/byte ceilings, SHA-256 and rollover predecessor/successor.",
+    "Immutable segment schema restricts terminal statuses to handed-off/complete/cancelled and excludes transcript/reasoning fields.",
+    "Focused shard .agents/_tools/test-task-ledger-v2-contract.py passes 8/8 cases; JSON parse and py_compile pass.",
+    "Capacity envelope is ADMITTED at 183/240 source-test lines, 27/80 documentation lines and 0 data bytes; Core manifest is 282/282 and Adapter is BOUND.",
+    "Content commit e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5 contains the exact five non-generated paths plus release/generated state."
+  ],
+  "unresolved_risks": [
+    "BR2a is schema-only; no runtime dual-reader, writer, migration, rollback or clean-clone proof exists yet.",
+    "BR2b0 extraction must preserve exact v1 API/CLI parity and prove engine net non-growth before any dual-reader.",
+    "Historical Context Memory doctor still reports 23 known unrecoverable legacy evidence references.",
+    "Hosted GitHub Actions remain out of scope while the user's quota is exhausted."
+  ],
+  "next_action": "Refresh Context Memory, then open only BR2b0 extraction-first compatibility boundary with its own claim and capacity envelope; keep BR2b/BR2c/BR2d, BR3-BR5, P2a2b, transaction/portability and MCP behavior read-only.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "ce9c418bacc6cd7982dc52dfe3153917affd919fa1ce89b9a4ca9f6c0b6c80df",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "6cafdd3324e8d09d96546357319be7eb0e0c7f12551816f8ac8e380c51847dae",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    },
+    {
+      "path": ".agents/core/contracts/task-ledger-v2.schema.json",
+      "sha256": "4c06f4d729ec37f3a68284a3345f13d946ccdce597248b7ec32dc315611c5b01",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    },
+    {
+      "path": ".agents/core/contracts/task-ledger-v2-index.schema.json",
+      "sha256": "edf6f94c4944b4665408eb994725b7d2870c24c8bfe45253430504b2ca54a572",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    },
+    {
+      "path": ".agents/core/contracts/task-ledger-v2-segment.schema.json",
+      "sha256": "cd35ab04b5fe83abbd0fed90f1a6e139c6a71fa086ce69a0d9c916b6120cdf51",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    },
+    {
+      "path": ".agents/_tools/test-task-ledger-v2-contract.py",
+      "sha256": "62a26e646abded46baa5454c2b736704317d984944ff845d40178bcb5eec6880",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0a0e9e8009a27e6a4588e70df1aa817ce0606943edbd97aa380362b8df3dcf7a",
+      "git_commit": "e6768d4a3b55c9aae77af4fa55f02bb5b72a1fb5"
+    }
+  ],
+  "content_sha256": "34f138ee69ac8d521a11f7da0656fc44888de1193e17a611029fdf2f2a5a386f"
+}
