@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000048",
+  "sequence": 48,
+  "records": [
+    {
+      "id": "aos15-w6-br5-rs4a-receipt-validation",
+      "title": "Extract bounded restore receipt validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
+      ],
+      "base_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T09:06:09Z",
+      "updated_at": "2026-08-05T09:17:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3aa46e1a6926e29b651e4a36.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/backup_validation.py",
+        ".agents/_tools/continuity_portability_restore/contracts.py",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        ".agents/_tools/continuity_portability_restore/receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000047",
+  "successor": null
+}

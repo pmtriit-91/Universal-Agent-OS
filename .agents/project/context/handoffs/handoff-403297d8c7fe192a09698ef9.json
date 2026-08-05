@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-403297d8c7fe192a09698ef9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs4a-proof-compat",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56",
+  "created_at": "2026-08-05T09:16:41Z",
+  "verified_outcomes": [
+    "STOP_AND_SPLIT created this two-path subtask after Final Review found that RS3a and RS3b1 compatibility proofs encoded stale assumptions about the facade source and seven-entry topology.",
+    "The RS3a caller proof now reads the facade independently while discovering each caller from its defining source; the RS3b1 topology ratchet now accepts the declared eighth receipt-validation entry.",
+    "Both compatibility shards pass 8/8 under the 120-second supervisor with zero retries; the two files have zero line growth and introduce no runtime behavior.",
+    "Content commit 93117573b4aea878d0a9620eea5cae7ab0735a56 contains the complete proof correction."
+  ],
+  "unresolved_risks": [
+    "These proof corrections depend on the RS4a receipt-validation extraction and must remain paired with its topology entry and inherited method identity.",
+    "Hosted GitHub Actions were intentionally not invoked; historical Context Memory warnings and missing Genesis are unchanged."
+  ],
+  "next_action": "Close this compatibility subtask, then close the parent RS4a extraction and refresh Context Memory at the shared clean checkpoint.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+      "sha256": "98a2c3ad0ae9a2c34abc962a8819e770d92ec24d85fa2f3f127532cfccb560a3",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_validation.py",
+      "sha256": "a8726097102b996081874e78cc36c7e898025b797036e25d8960485c0be67296",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/receipt_validation.py",
+      "sha256": "91763680ffc3e244e4f9a195f3e470a3ef1b6246e256f75064dd9f2cd89d5484",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "0e8b5094070f6f89648848adef6e6849cec582a36664f661712e87a6b264fe04",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    }
+  ],
+  "content_sha256": "1b933f4822425a5618872bfe9a5a382281cca5b4a6bab8a0860a6c13cbd75fc4"
+}

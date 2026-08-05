@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5f5bd8f6862a157005359eb1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs4a-receipt-validation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56",
+  "created_at": "2026-08-05T09:17:11Z",
+  "verified_outcomes": [
+    "validate_restore_receipt moved intact from the public facade into continuity_portability_restore/receipt_validation.py; its AST hash remains f42c99d4d71839080443aec61dbb0540eacbaef1a665316c33ad8495a63d9004 and the public method identity is inherited through RestoreReceiptValidationMixin.",
+    "The facade fell from 669 to 440 lines; the new module is 265/275 lines, its focused shard is 153/190 lines with exactly 8/8 cases, topology grew 8/12 lines, and direct _tools cardinality remains 110/110.",
+    "Impacted proofs pass: contracts 8/8, plan validation 8/8, backup validation 8/8, backup lifecycle 8/8, target analysis 8/8, stage plan 7/7, restore aggregate 23/23, Windows-path 3/3 and dependency-order 3/3. Long commands used a 120-second watchdog, heartbeat, process-tree termination and zero retry.",
+    "Final Review PASS_AFTER_REMEDIATION: two stale compatibility-proof assumptions were isolated into the separately claimed two-path subtask; the composite seven-path capacity envelope is ADMITTED at 430/480 source-test lines with no offending paths.",
+    "Focused Ruff, Pyright, py_compile, documentation 6/6, phase review 6/6, portable paths 12/12 and manifest provenance 10/10 pass. Lifecycle and Adapter are BOUND with 320/320 manifest entries.",
+    "Content commit 93117573b4aea878d0a9620eea5cae7ab0735a56 contains the complete RS4a checkpoint."
+  ],
+  "unresolved_risks": [
+    "RS4b receipt construction remains blocked until both RS4a handoffs and the final Context Memory refresh are committed; it must preserve output compatibility with the extracted validator and avoid reverse imports.",
+    "RS5 apply orchestration, TX/LC/CL/X, P2a2b, legacy migrations and hosted GitHub Actions remain outside scope; historical Context Memory warnings and missing Genesis are unchanged."
+  ],
+  "next_action": "Commit both terminal handoffs and refresh Context Memory, then stop at the clean RS4a boundary. The next agent may claim only bounded RS4b receipt construction from that refreshed base; RS5 and deferred nodes remain blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "3b718ad8f3c54aa8f0d8b1de4d95179c9afb335b3469f14abcb9a6e4d4af4e5a",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/receipt_validation.py",
+      "sha256": "91763680ffc3e244e4f9a195f3e470a3ef1b6246e256f75064dd9f2cd89d5484",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+      "sha256": "275cc15625562e322dcedf054d09afcf6085ba54af82bce6c896df4c79431600",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "0e8b5094070f6f89648848adef6e6849cec582a36664f661712e87a6b264fe04",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "a5358e7903b199a08dce4be82c073907d052dd4c15430868097c37adc95884a8",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ac18f83e4569454069849ae42bb58338632c5f9348ba0fed70295172e2161674",
+      "git_commit": "93117573b4aea878d0a9620eea5cae7ab0735a56"
+    }
+  ],
+  "content_sha256": "0a17fea14bb92ff97e91dacd43608ba5f8e6193bcedbada7c18617568daa3213"
+}
