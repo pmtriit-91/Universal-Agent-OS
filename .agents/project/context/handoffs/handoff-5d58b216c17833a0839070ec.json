@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5d58b216c17833a0839070ec",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-lc2a-update-planning",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b",
+  "created_at": "2026-08-05T15:19:07Z",
+  "verified_outcomes": [
+    "LC2a moved collect_application_entries, dirty_agent_paths, and plan_update as the exact 133-function-line family to lifecycle.update_planning with ordered AST SHA-256 fff50aa6ce8df65d8fab5297fb7fd10b34e62e2cc0ae570a5ddc592732fc0e21, direct facade identity, stable signatures, read-only semantics, and no reverse facade import.",
+    "Inventory replay at LC0, LC1, LC1R, and the LC2a base corrected the stale planned hash f05f14... to fff50a... without changing the family, ceiling, or dependency graph. Architecture challenge found no blocker and kept LC2b and every successor closed.",
+    "Focused and regression verification passed 82/82 cases across update planning 8/8, update planner 4/4, update transaction 2/2, release provenance 10/10, portable paths 12/12, documentation governance 6/6, phase review 6/6, cross-project release 3/3, migrations 3/3, root cardinality 12/12, release tree 8/8, and shared foundation 8/8. Pyright, py_compile, scoped Ruff, new-file format, facade/CLI/MCP imports, lifecycle Core, and Adapter checks passed.",
+    "Capacity replay remained ADMITTED at 255/360 source-test growth, update_planning.py 174/180, test_update_planning.py 74/168, topology +7/+12, eight focused cases, 8/80 documentation lines, direct _tools cardinality 110/110, and working manifest 348/348. Final Review was PASS_AFTER_REMEDIATION."
+  ],
+  "unresolved_risks": [
+    "LC2b update-transaction extraction and LC3-LC5 remain blocked until this terminal handoff is committed and Context Memory is refreshed; CL, X, legacy migration, P2a2b, and hosted CI remain out of scope.",
+    "The facade retains pre-existing full-file Ruff-format and lint debt outside LC2a; LC2a changed no such baseline bodies and validated its new owner/shard plus new import surface without bulk-formatting unrelated code.",
+    "The 23 historical unrecoverable handoff-evidence references remain non-blocking legacy warnings from AOS-13/AOS-14 and require a separately governed provenance/migration task if repair is prioritized. Verification is local-only; hosted GitHub Actions were intentionally not dispatched."
+  ],
+  "next_action": "Commit this LC2a terminal handoff and refresh Context Memory. Then inventory and claim only LC2b update transaction on the exact refreshed base, importing update-planning and release-tree contracts one-way and preserving its recorded AST and 480-line capacity envelope; keep LC3 and every successor blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+      "sha256": "47a9a0afcb059d4d7fe9bf64b70ee9bc7cf8bd2c15e914a9ade09676f5f08e20",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    },
+    {
+      "path": ".agents/_tools/agent_os_lifecycle.py",
+      "sha256": "89c0f9e3d9c54a386bbaeec291f5b90e8107b565d5a94d49d3eb19d5d591a6bb",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/release_tree.py",
+      "sha256": "3855d8a3a0c5677f470bdc720462fa9ed17ff997d380f04f69c604730a9e7ed9",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/shared.py",
+      "sha256": "296bec6b66455f85b90d945b1cfec3751ae34d8db82da6e7a5b4edc4424c7818",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/update_planning.py",
+      "sha256": "aea2b2074c52e527952d3d63d0bcc6bea1bf9be6628fbaba2444c5e68a03ab1e",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_update_planning.py",
+      "sha256": "72f40ffb44b0796d207f8a4d0e8aa56eee8504634261ad0f88438a2628781e39",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/topology.json",
+      "sha256": "0c448b7e565ad2be8eddc10de9c232e4f7aea8c0a33ef25220a092dfe06c54f2",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7432743be65779c7b819520f16560b1fcd31a66d72d76687705e442966a1f41b",
+      "git_commit": "77dfc82394d70474c92ad5a21edd14312e2c5d0b"
+    }
+  ],
+  "content_sha256": "19307add5f4162f322f976550f7dacff7f423aba03b9309c7c2ed9b1e76644ef"
+}
