@@ -37,7 +37,7 @@ reverse import hoặc wrapper phức tạp để hỗ trợ hành vi chưa tồn
 
 | Child | Exact function family | Baseline | Ordered AST SHA256 | Module đích | Envelope |
 | --- | --- | ---: | --- | --- | --- |
-| LC1 | `ownership_policy`, `matches_scope`, `classify`, `symlink_within_release`, `collect_release_entries`, `collect_release_entries_at_commit`, `configured_remote_urls`, `verified_release_provenance`, `manifest_entries`, `verify_release_tree` | 345 | `725bc95bb724deea3b169ddbf2e5eb9382278b3b10325565c5872a2dab5fa362` | `lifecycle/release_tree.py` | max 7 path; growth 480; module 390; shard 78; topology +12; 8 case |
+| LC1 | `ownership_policy`, `matches_scope`, `classify`, `symlink_within_release`, `collect_release_entries`, `collect_release_entries_at_commit`, `configured_remote_urls`, `verified_release_provenance`, `manifest_entries`, `verify_release_tree` | 345 | `8f87f3858e8ef784c30fb0dcad6a3ce76431ce21962bb444704e6eeb5d35f724` | `lifecycle/release_tree.py` | max 7 path; growth 480; module 390; shard 78; topology +12; 8 case |
 | LC2a | `collect_application_entries`, `dirty_agent_paths`, `plan_update` | 133 | `f05f1465cae49ef69971031184efca5589916cca756c0c32e2e209c9c535ab0a` | `lifecycle/update_planning.py` | max 5 path; growth 360; module 180; shard 168; topology +12; 8 case |
 | LC2b | path/copy/remove/atomic JSON, backup/restore/digest, `apply_update`, `rollback_update` | 270 | `8e444aefcd6e94bb0274c35ba7dfb952a0543baedbcf3ac754f971971d541639` | `lifecycle/update_transaction.py` | max 5 path; growth 480; module 325; shard 143; topology +12; 8 case |
 | LC3 | `verify_vendors`, `parse_frontmatter`, `validate_skills`, `verify_core` | 212 | `83b094f1363e12bfeea43a662790352c38cd16e5eeffe4f10ff19585f081bb9b` | `lifecycle/core_validation.py` | max 5 path; growth 440; module 260; shard 168; topology +12; 8 case |
@@ -72,6 +72,14 @@ giới hạn tám executable node:
 2. **LC1R — release tree/provenance:** giữ exact family/hash/module/envelope của row
    LC1, nhưng import helper một chiều từ LC1C. Chỉ mở sau LC1C terminal handoff và
    refresh; LC2a và phần còn lại vẫn blocked.
+
+LC1R inventory tại base `4acf2a1a386db40455d34e774b23388a8cd668d8` replay
+family ở cả base LC0, LC1 và HEAD, xác nhận 345 function-line nhưng sửa hash inventory
+sai `725bc9…` thành `8f87f3…` theo cùng thuật toán newline-joined `ast.dump` đã dùng
+cho LC1C. Ba global contract `FULL_COMMIT`, `FULL_SHA256` và
+`FORBIDDEN_UPDATE_SCOPES` được chuyển tới `lifecycle/shared.py`, rồi facade và
+release-tree owner cùng import một chiều; không duplicate constant hoặc reverse-import.
+Scope LC1R có sáu non-generated path, ceiling gốc `480` và tám case không đổi.
 
 ## Scope và dependency contract
 

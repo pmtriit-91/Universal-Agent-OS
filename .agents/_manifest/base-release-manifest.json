@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-lc1c-shared-foundation-working",
-  "created_at": "2026-08-05T14:30:04Z",
+  "release_id": "aos15-w6-br5-lc1r-release-tree-working",
+  "created_at": "2026-08-05T14:52:00Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "831fe516e43f27a0adfa6b6a8d8265a3eb7576a6"
+    "created_from_repository_head": "4acf2a1a386db40455d34e774b23388a8cd668d8"
   },
   "excluded_scopes": [
     "project/**",
@@ -215,7 +215,7 @@
     {
       "path": "_tools/agent_os_lifecycle.py",
       "type": "file",
-      "sha256": "cbf0d7ad55e6ab0750fe5eacab898e8fb3c7073516bc051c4ecc3a07e91c6d29"
+      "sha256": "d9ebd374c05ef5ddaf8c5d01489223626de8148d35f07e40e295a82eb5bdcd1a"
     },
     {
       "path": "_tools/agent_os_mcp_server.py",
@@ -463,9 +463,19 @@
       "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947"
     },
     {
+      "path": "_tools/lifecycle/release_tree.py",
+      "type": "file",
+      "sha256": "3855d8a3a0c5677f470bdc720462fa9ed17ff997d380f04f69c604730a9e7ed9"
+    },
+    {
       "path": "_tools/lifecycle/shared.py",
       "type": "file",
-      "sha256": "c83758d84f410c3d203f43926c79d748e3667499358c7334a92e2dbe5c6cc905"
+      "sha256": "296bec6b66455f85b90d945b1cfec3751ae34d8db82da6e7a5b4edc4424c7818"
+    },
+    {
+      "path": "_tools/lifecycle/test_release_tree.py",
+      "type": "file",
+      "sha256": "9f2df0809bd80196619be3a5ad0293f99e6cffd90b4f6c7490b10c059258e018"
     },
     {
       "path": "_tools/lifecycle/test_shared.py",
@@ -475,7 +485,7 @@
     {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
-      "sha256": "c0c4eb56f77cf0e1e3b5fcd184965f2e27669a3a9f081c5ad5b6581935402ba3"
+      "sha256": "054f1bbaeeff618cd4b50e8684bc143981fda1c8a63434eca8b71b68a7c3150f"
     },
     {
       "path": "_tools/module-topology-index.json",

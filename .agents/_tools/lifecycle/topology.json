@@ -7,15 +7,22 @@
       "entrypoint": "_tools/agent_os_lifecycle.py",
       "owner": "lifecycle",
       "role": "public-compatibility-engine-and-cli",
-      "depends_on": ["_tools/lifecycle/shared.py"],
+      "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py"],
       "focused_shard": "_tools/lifecycle/test_shared.py"
     },
     {
       "entrypoint": "_tools/lifecycle/shared.py",
       "owner": "lifecycle-shared-foundation",
-      "role": "json-hash-time-git-and-output-primitives",
+      "role": "json-hash-time-git-output-and-release-contract-primitives",
       "depends_on": [],
       "focused_shard": "_tools/lifecycle/test_shared.py"
+    },
+    {
+      "entrypoint": "_tools/lifecycle/release_tree.py",
+      "owner": "lifecycle-release-tree",
+      "role": "release-inventory-manifest-and-provenance",
+      "depends_on": ["_tools/lifecycle/shared.py", "_tools/agent_os_paths.py"],
+      "focused_shard": "_tools/lifecycle/test_release_tree.py"
     }
   ]
 }

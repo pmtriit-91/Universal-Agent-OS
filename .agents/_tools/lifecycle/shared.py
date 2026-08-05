@@ -5,12 +5,25 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+FULL_COMMIT = re.compile(r"^[a-f0-9]{40}$")
+FULL_SHA256 = re.compile(r"^[a-f0-9]{64}$")
+FORBIDDEN_UPDATE_SCOPES = (
+    "project/**",
+    "skills/project-memory/**",
+    "skills/project-local/**",
+    "_runtime/**",
+    "_telemetry/*.jsonl",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "**/.DS_Store",
+)
 
 
 def load_json(path: Path, default: Any = None) -> Any:
