@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-rs5a-apply-contract-working",
-  "created_at": "2026-08-05T10:01:32Z",
+  "release_id": "aos15-w6-br5-rs5b-apply-extraction-working",
+  "created_at": "2026-08-05T10:09:21Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "037f2fd4c29361e2a76297a12ea6efdfd60018c1"
+    "created_from_repository_head": "b464a93609ac08d4e9ebc320f55d3bc56e5afe4c"
   },
   "excluded_scopes": [
     "project/**",
@@ -180,7 +180,7 @@
     {
       "path": "_tools/agent_os_continuity_portability_restore.py",
       "type": "file",
-      "sha256": "df23531285489ebfa1868b32a386d578ad6e793c50556ab863594c442a010996"
+      "sha256": "12ac39a27404f4694cbdd5d8af2cec57095986588b9d2f318b15929516d5d154"
     },
     {
       "path": "_tools/agent_os_continuity_portability_retention_archive.py",
@@ -293,6 +293,11 @@
       "sha256": "b3876056f2131afcd7c00538158da66c697d4397234644b484dc1389b80fc7f5"
     },
     {
+      "path": "_tools/continuity_portability_restore/apply_orchestration.py",
+      "type": "file",
+      "sha256": "717d26c0b364720211ac62dcd7c8f33a13a609d02191035d2bed546f7797dc08"
+    },
+    {
       "path": "_tools/continuity_portability_restore/backup_lifecycle.py",
       "type": "file",
       "sha256": "cd74d279bf9fa9116cfa52b532be76c745329cf47c4cf65c9d52fcc7846df2cb"
@@ -340,7 +345,7 @@
     {
       "path": "_tools/continuity_portability_restore/test_backup_lifecycle.py",
       "type": "file",
-      "sha256": "ee0a5481fefe360d97210a47c60edd86c44af93fd9aa8b3a275c0c48133e6c78"
+      "sha256": "f396d5f5c3b7151ee0275ef06adcaf013331a56e9d5948d8a9d9a324778a00e5"
     },
     {
       "path": "_tools/continuity_portability_restore/test_backup_validation.py",
@@ -360,17 +365,17 @@
     {
       "path": "_tools/continuity_portability_restore/test_receipt_builder.py",
       "type": "file",
-      "sha256": "6ac900a6408ce39059a32a7095f94b375d5ac04e4b32f4db1993481d6626d0c6"
+      "sha256": "a68f2034ca6a0f9dc96d5c8a59c19d4bfc25ce69ab41d7c61467da669547d03f"
     },
     {
       "path": "_tools/continuity_portability_restore/test_receipt_validation.py",
       "type": "file",
-      "sha256": "b9308965a98df0b9193930bd45e61d55fb613538ecf5a7355952e55b42def33a"
+      "sha256": "645a750eed5ad4daac5638658ddbf5b3a2f2b9b9bc5d914552fce66b1f888c36"
     },
     {
       "path": "_tools/continuity_portability_restore/topology.json",
       "type": "file",
-      "sha256": "eaf5b7f0a5811e4f5bb4306869e811fc455261c6ecba73e20f811c2570d512af"
+      "sha256": "a92808cf3188eaba87ae4bd761f9776986f60dd31dbcd40ce5a588f2f631da84"
     },
     {
       "path": "_tools/module-topology-index.json",
@@ -510,7 +515,7 @@
     {
       "path": "_tools/test-continuity-portability-restore-target-analysis.py",
       "type": "file",
-      "sha256": "79e6d3a4a7be79115c232e36ea21c666735980ea80b1ae45644bb57e350da0ac"
+      "sha256": "14ae5ba755a251fc9b82c655e476679781a69abd7b3c4bc2f70499d01c94b04b"
     },
     {
       "path": "_tools/test-continuity-portability-restore.py",

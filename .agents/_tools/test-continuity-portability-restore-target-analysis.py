@@ -43,6 +43,7 @@ def main() -> None:
     )
     entries = {item["entrypoint"]: item for item in topology["entries"]}
     facade_path = "_tools/agent_os_continuity_portability_restore.py"
+    apply_path = "_tools/continuity_portability_restore/apply_orchestration.py"
     analysis_path = "_tools/continuity_portability_restore/target_analysis.py"
     contracts_path = "_tools/continuity_portability_restore/contracts.py"
     backup_validation_path = (
@@ -66,6 +67,7 @@ def main() -> None:
         and set(entries[facade_path]["depends_on"])
         == {
             analysis_path,
+            apply_path,
             backup_lifecycle_path,
             backup_validation_path,
             contracts_path,

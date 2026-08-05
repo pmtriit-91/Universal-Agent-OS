@@ -9,6 +9,7 @@
             "role": "public-compatibility-mixin",
             "depends_on": [
                 "_tools/continuity_portability_restore/contracts.py",
+                "_tools/continuity_portability_restore/apply_orchestration.py",
                 "_tools/continuity_portability_restore/backup_validation.py",
                 "_tools/continuity_portability_restore/backup_lifecycle.py",
                 "_tools/continuity_portability_restore/receipt_builder.py",
@@ -19,8 +20,15 @@
             ],
       "focused_shard": "_tools/test-continuity-portability-restore-target-analysis.py"
     },
-    {
-      "entrypoint": "_tools/continuity_portability_restore/contracts.py",
+        {
+            "entrypoint": "_tools/continuity_portability_restore/apply_orchestration.py",
+            "owner": "continuity-portability-restore-apply-orchestration",
+            "role": "transactional-restore-apply-finalization-and-rollback",
+            "depends_on": ["_tools/agent_os_context_memory.py", "_tools/agent_os_continuity.py", "_tools/agent_os_continuity_portability.py", "_tools/agent_os_continuity_portability_export.py", "_tools/agent_os_continuity_portability_foundation.py", "_tools/agent_os_continuity_transactions.py", "_tools/agent_os_paths.py", "_tools/continuity_portability_restore/contracts.py", "_tools/continuity_portability_restore/backup_lifecycle.py", "_tools/continuity_portability_restore/receipt_builder.py", "_tools/continuity_portability_restore/plan_validation.py", "_tools/continuity_portability_restore/target_analysis.py"],
+            "focused_shard": "_tools/continuity_portability_restore/test_apply_orchestration.py"
+        },
+        {
+            "entrypoint": "_tools/continuity_portability_restore/contracts.py",
       "owner": "continuity-portability-restore-contracts",
       "role": "shared-field-id-hash-time-and-collision-contracts",
       "depends_on": [
