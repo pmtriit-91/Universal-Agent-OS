@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000057",
+  "sequence": 57,
+  "records": [
+    {
+      "id": "aos15-w6-br5-tx1av-plan-validation",
+      "title": "Extract bounded continuity transaction plan validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/test_plan_validation.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "8498b1629d6e6c8f5e8687db4722980c6fc5771c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T11:38:40Z",
+      "updated_at": "2026-08-05T11:46:07Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-60c7a92dd724b7801cb57b66.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/test_plan_validation.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000056",
+  "successor": null
+}
