@@ -26,7 +26,7 @@ from agent_os_context_memory import (
     sha256_bytes,
 )
 from agent_os_continuity import (
-    MAX_JSON_BYTES,
+    MAX_JSON_BYTES,  # noqa: F401 - public facade re-export
     doctor,
     generic_json_identity,
     load_json,
@@ -42,10 +42,10 @@ from agent_os_transaction_lock import (
 )
 from continuity_transactions.contracts import (
     BACKUP_DIR_REL,
-    BACKUP_FILE_FIELDS,
+    BACKUP_FILE_FIELDS,  # noqa: F401 - public facade re-export
     BACKUP_ID,
-    BACKUP_INDEX_FIELDS,
-    BACKUP_REFERENCE_FIELDS,
+    BACKUP_INDEX_FIELDS,  # noqa: F401 - public facade re-export
+    BACKUP_REFERENCE_FIELDS,  # noqa: F401 - public facade re-export
     BINDING_REL,
     CATALOG_REL,
     CHANGE_FIELDS,  # noqa: F401 - public facade re-export
@@ -67,15 +67,16 @@ from continuity_transactions.contracts import (
     PROFILE_REL,
     PROJECTION_REL,
     REGISTRY_REL,
-    SEMANTIC_FIELDS,
+    SEMANTIC_FIELDS,  # noqa: F401 - public facade re-export
     SHA256,  # noqa: F401 - public facade re-export
     TARGETS,
     TRANSACTION_DIR_REL,
     TRANSACTION_ID,
-    TRANSACTION_RECEIPT_FIELDS,
+    TRANSACTION_RECEIPT_FIELDS,  # noqa: F401 - public facade re-export
     strict_document,
 )
 from continuity_transactions.plan_validation import PlanValidationMixin
+from continuity_transactions.receipt_validation import ReceiptValidationMixin
 
 
 def now_utc() -> datetime:
@@ -86,7 +87,8 @@ def read_bytes(path: Path) -> bytes | None:
     return path.read_bytes() if path.is_file() and not path.is_symlink() else None
 
 
-class ContinuityTransactionService(PlanValidationMixin):
+# fmt: off
+class ContinuityTransactionService(ReceiptValidationMixin, PlanValidationMixin):
     def __init__(
         self,
         agent_root: Path = DEFAULT_ROOT,
@@ -163,135 +165,6 @@ class ContinuityTransactionService(PlanValidationMixin):
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
             return {}
         return document if isinstance(document, dict) else {}
-
-
-    def validate_backup_index(self, index: Any, backup_id: str) -> list[str]:
-        contracts = self.contract_hashes() or {}
-        if not isinstance(index, dict) or set(index) != BACKUP_INDEX_FIELDS:
-            return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-        if (
-            index.get("schema_version") != 1
-            or index.get("backup_id") != backup_id
-            or not BACKUP_ID.fullmatch(backup_id)
-            or index.get("project_id") != self.binding().get("project_id")
-            or index.get("operation") not in OPERATIONS
-            or not self.valid_time(index.get("created_at"))
-            or not isinstance(index.get("git_head"), str)
-            or FULL_COMMIT.fullmatch(index["git_head"]) is None
-            or index.get("binding_sha256") != contracts.get("binding_sha256")
-            or index.get("raw_conversation_stored") is not False
-            or index.get("content_sha256") != receipt_hash(index)
-        ):
-            return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-        files = index.get("files")
-        if not isinstance(files, list) or len(files) != len(TARGETS):
-            return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-        by_path: dict[str, dict[str, Any]] = {}
-        for item in files:
-            if not isinstance(item, dict) or set(item) != BACKUP_FILE_FIELDS:
-                return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-            relative = item.get("path")
-            if relative not in TARGETS or relative in by_path:
-                return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-            by_path[relative] = item
-            expected_storage = {
-                CATALOG_REL: f"{BACKUP_DIR_REL}/{backup_id}/catalog.bin",
-                PROJECTION_REL: f"{BACKUP_DIR_REL}/{backup_id}/projection.bin",
-            }[relative]
-            present = item.get("present")
-            if type(present) is not bool or type(item.get("bytes")) is not int:
-                return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-            if present:
-                if (
-                    not self.valid_hash(item.get("sha256"))
-                    or not 0 <= item["bytes"] <= MAX_JSON_BYTES
-                    or item.get("storage_path") != expected_storage
-                ):
-                    return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-            elif (
-                item.get("sha256") is not None
-                or item.get("bytes") != 0
-                or item.get("storage_path") is not None
-            ):
-                return ["CONTINUITY_BACKUP_INDEX_INVALID"]
-        return []
-
-    def validate_transaction_receipt(
-        self,
-        receipt: Any,
-        transaction_id: str,
-    ) -> list[str]:
-        if not isinstance(receipt, dict) or set(receipt) != TRANSACTION_RECEIPT_FIELDS:
-            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
-        hashes = (
-            "binding_sha256",
-            "adapter_fingerprint_sha256",
-            "record_type_registry_sha256",
-            "recovery_profile_sha256",
-            "migration_registry_sha256",
-            "source_inventory_sha256",
-        )
-        if (
-            receipt.get("schema_version") != 1
-            or receipt.get("transaction_id") != transaction_id
-            or not TRANSACTION_ID.fullmatch(transaction_id)
-            or receipt.get("operation") not in OPERATIONS
-            or receipt.get("status") != "applied"
-            or receipt.get("project_id") != self.binding().get("project_id")
-            or not isinstance(receipt.get("base_commit"), str)
-            or FULL_COMMIT.fullmatch(receipt["base_commit"]) is None
-            or not self.valid_time(receipt.get("applied_at"))
-            or not self.valid_generation(receipt.get("source_generation"))
-            or not self.valid_generation(receipt.get("target_generation"))
-            or any(not self.valid_hash(receipt.get(field)) for field in hashes)
-            or not self.valid_hash(receipt.get("before_catalog_sha256"), nullable=True)
-            or not self.valid_hash(receipt.get("after_catalog_sha256"), nullable=True)
-            or not self.valid_hash(receipt.get("unknown_fields_sha256"), nullable=True)
-            or not self.valid_critical_set(receipt.get("critical_set_before"))
-            or not self.valid_critical_set(receipt.get("critical_set_after"))
-            or type(receipt.get("rollback_verified")) is not bool
-            or receipt.get("source_deleted") is not False
-            or receipt.get("owner_confirmation_performed") is not False
-            or receipt.get("raw_conversation_stored") is not False
-            or receipt.get("commit_created") is not False
-            or receipt.get("push_performed") is not False
-            or receipt.get("content_sha256") != receipt_hash(receipt)
-        ):
-            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
-        backup = receipt.get("backup")
-        if not isinstance(backup, dict) or set(backup) != BACKUP_REFERENCE_FIELDS:
-            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
-        backup_id = str(backup.get("backup_id", ""))
-        expected_index = f"{BACKUP_DIR_REL}/{backup_id}/index.json"
-        if (
-            not BACKUP_ID.fullmatch(backup_id)
-            or backup.get("index_path") != expected_index
-            or not self.valid_hash(backup.get("index_sha256"))
-        ):
-            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
-        index_content = read_bytes(self.path(expected_index))
-        if (
-            index_content is None
-            or sha256_bytes(index_content) != backup["index_sha256"]
-        ):
-            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
-        index, index_errors = self.backup_index(backup_id)
-        if index_errors or index is None:
-            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
-        semantic = receipt.get("semantic_completeness")
-        if (
-            not isinstance(semantic, dict)
-            or set(semantic) != SEMANTIC_FIELDS
-            or semantic.get("topology_state")
-            not in {"complete", "incomplete", "corrupt", "contaminated", "unsupported", "unconfigured"}
-            or semantic.get("authority_state") not in {"available", "partial", "unavailable"}
-            or not isinstance(semantic.get("reason_codes"), list)
-            or len(semantic["reason_codes"]) > 256
-            or len(semantic["reason_codes"]) != len(set(semantic["reason_codes"]))
-            or any(not isinstance(item, str) or not item for item in semantic["reason_codes"])
-        ):
-            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
-        return []
 
     def migration_registry(self) -> tuple[dict[tuple[int, int], dict[str, Any]], list[str]]:
         errors: list[str] = []

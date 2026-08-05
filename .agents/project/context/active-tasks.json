@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-tx1b-receipt-validation",
+      "title": "Extract bounded continuity receipt validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        ".agents/_tools/continuity_transactions/test_receipt_validation.py",
+        ".agents/_tools/continuity_transactions/test_plan_validation.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "14da9d5fc5691f9c046a01a9209de97293f2a1b6",
+      "status": "active",
+      "claimed_at": "2026-08-05T11:52:25Z",
+      "updated_at": "2026-08-05T11:52:25Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-e822592972008819fdcc8b80.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

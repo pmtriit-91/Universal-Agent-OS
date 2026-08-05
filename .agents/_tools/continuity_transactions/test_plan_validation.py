@@ -105,7 +105,9 @@ def main() -> None:
     mixin = owner.PlanValidationMixin
     check(
         "public-identities-and-mro-are-preserved",
-        service.__mro__[:3] == (service, mixin, object)
+        service.__mro__[0] is service
+        and mixin in service.__mro__[1:]
+        and service.__mro__[-1] is object
         and all(getattr(service, name) is getattr(mixin, name) for name in METHODS),
     )
     check(
