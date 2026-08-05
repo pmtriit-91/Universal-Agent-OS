@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000061",
+  "sequence": 61,
+  "records": [
+    {
+      "id": "aos15-w6-br5-tx3-transition-planning",
+      "title": "Extract bounded continuity transition planning",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T13:18:32Z",
+      "updated_at": "2026-08-05T13:24:08Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-0abd680e9ebdf649dd607b74.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/catalog_initialization.py",
+        ".agents/_tools/continuity_transactions/catalog_inventory.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000060",
+  "successor": null
+}

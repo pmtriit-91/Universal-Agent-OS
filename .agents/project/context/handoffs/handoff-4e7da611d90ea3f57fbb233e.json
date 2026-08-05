@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4e7da611d90ea3f57fbb233e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-tx3-transition-planning",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab",
+  "created_at": "2026-08-05T13:24:08Z",
+  "verified_outcomes": [
+    "TX3 extracted refresh_catalog, migrate_catalog, change_set, create_plan, plan_initialize, plan_refresh, and plan_migrate to a one-way nested mixin while preserving exact method AST, signatures, public identities, MRO, self-dispatch, instance monkeypatch behavior, error precedence, and plan construction semantics.",
+    "Focused TX3, TX2b, TX2a, plan, and receipt shards passed 8/8 each; transaction regression passed 16/16 and transaction-lock regression passed 6/6 under 120-second supervision with five-second heartbeat, process-tree kill, and zero automatic retry.",
+    "Ruff, format, Pyright, py_compile, documentation governance, phase-review contract, portable paths, manifest provenance, lifecycle Core, Adapter, and skills checks passed. Capacity remained ADMITTED at 396/480 source-test growth, module 277/285, shard 108/175, topology +11/+12, four non-generated writable paths, and direct _tools cardinality 110/110. Final Review was PASS with no blocker or material finding."
+  ],
+  "unresolved_risks": [
+    "TX4 recovery planning remains blocked until this terminal handoff is committed and Context Memory is refreshed on the exact new base; TX5 and nodes outside TX remain blocked.",
+    "Hosted GitHub Actions were intentionally not dispatched; workflow remains manual workflow_dispatch. Historical 23 unrecoverable legacy handoff-evidence references are unchanged, originate from older AOS-13/AOS-14 receipts, and are non-blocking for TX3."
+  ],
+  "next_action": "Commit this TX3 terminal handoff and refresh Context Memory. Then perform inventory/capacity replay for only TX4 recovery planning on the exact refreshed base; do not open TX5 or nodes outside TX.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+      "sha256": "219daf5160e082ee201dbaaae4e86fb599c2fdeee128198702218b7541029848",
+      "git_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_transactions.py",
+      "sha256": "ac8a76efedf75e6b2092369dd7288f63a5c8f6e1bf832f9bdf5f57dcc24e6e83",
+      "git_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/transition_planning.py",
+      "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947",
+      "git_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_transition_planning.py",
+      "sha256": "947e7ae1ae93f7d792eb458db7712e6fbca4fdf573f586f15f5664dffc94858b",
+      "git_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "fab49a710ba3f5fdfe6f4a2e49a33987b1d2cca65b9f541eeb00892b94a1214f",
+      "git_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "37c8dbe8ae4b36b1664fef2ec2b71b29ae2c8944fbe2b8d757781e31766ce040",
+      "git_commit": "f994a2dab116846a07914edddad4ea4e2af1f9ab"
+    }
+  ],
+  "content_sha256": "0d5dee21bb9d752d03692bfc1b6917037f142cd93cd57d6ded04c430eb7a3cbe"
+}
