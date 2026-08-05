@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-rs3a-backup-validation",
-      "title": "Extract bounded restore backup-index validation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/backup_validation.py",
-        ".agents/_tools/continuity_portability_restore/test_backup_validation.py",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
-      ],
-      "base_commit": "ed111a435427026195aa1d25934ffb6f7fa13d56",
-      "status": "active",
-      "claimed_at": "2026-08-05T07:00:14Z",
-      "updated_at": "2026-08-05T07:00:14Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-2c2cafbb73629adf25eda2a5.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "65beb88c4dc6a64833a608c390de31c5a361a47e37186ba60a3b5f0af1524135"
+    "sha256": "0c258c9f9e1227572f1268910107a6a5e0b45f59678c099bc16d53182839c4c9"
   }
 }

@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-319664c7e7daa988c4db9fc7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs3a-backup-validation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4a393061622ae429f31e2124852f5ba25a445ba8",
+  "created_at": "2026-08-05T08:28:34Z",
+  "verified_outcomes": [
+    "RS3a moved only validate_restore_backup_index into continuity_portability_restore/backup_validation.py; its 113-line method AST remains byte-for-byte equivalent at hash 71be79f8298b07f3bf1f488fbbdf51350542c00aa54d05eaf6066ecbe48ef6a8, with exact reason order and file-set, payload-hash, byte-budget and portable-collision guards preserved.",
+    "ContinuityRestoreMixin now inherits RestoreBackupValidationMixin while all three create, restore and receipt callers still dispatch through self.validate_restore_backup_index; public method identity, MRO, monkeypatch behavior and stable facade re-exports are verified.",
+    "The nested module is 131/160 lines, the nested focused shard is 170/200 with 8/8 cases, topology grew 8/12 lines, total source/test growth is 318/400 and direct _tools cardinality remains 110/110 with the same name hash.",
+    "Focused and impacted proof passed: RS3a 8/8, target analysis 8/8, shared contracts 8/8, plan validation 8/8, stage plan 7/7 and Windows restore runtime 10/10; the restore aggregate passed 23/23 in 62 seconds under a 120-second watchdog, heartbeat, process-tree termination and zero retries.",
+    "Final Review PASS_AFTER_REMEDIATION: the stable facade re-exports were restored after aggregate import exposed the omission, and the working manifest was declared as generated before final capacity replay; no ceiling or non-generated scope changed. Pyright is clean, facade lint debt is unchanged, Core is 316/316, Adapter is BOUND and local governance, portability and release checks pass.",
+    "Content commit 4a393061622ae429f31e2124852f5ba25a445ba8 contains the complete RS3a source, focused tests, topology wiring, working manifest and active-task checkpoint."
+  ],
+  "unresolved_risks": [
+    "RS3b remains unimplemented and must not absorb RS4 receipt validation or RS5 apply orchestration; it must preserve backup-before-write, privacy admission, scoped atomic creation, reverse dependency-order rollback and byte-exact verification.",
+    "RS3b must replay a fresh five-path 480-line caller-supplied envelope, including the generated manifest and Context Memory paths separately, and STOP_AND_SPLIT if its 240-line module, 210-line shard, 12-line topology or 8-case limits cannot hold.",
+    "Legacy _tools migration, RS4-RS5, TX/LC/CL/X, P2a2b and hosted GitHub Actions remain outside scope; Genesis is still missing and the 23 historical Context Memory warnings remain unchanged."
+  ],
+  "next_action": "Commit this terminal RS3a handoff and refresh Context Memory. Then claim only BR5-RS3b backup create/rollback extraction on the exact refreshed base using facade, backup_lifecycle.py, test_backup_lifecycle.py, domain topology and the target-analysis impacted shard; bind AST baselines 422efceeaf8b7dcbd435b671478a7ff3cd39c6f83d2b6431c6ffece63cbacb3f and 30f1da4d666e1ba034bb7d81c3a98e4839c970aebd5b2ffc1cc84653e50febf3, keep a one-way dependency on RS3a, and leave every later node blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "1d0cbb4b2fca26626ac0daab48d1d5b5f5b21aacb9e1558a89b59412dfd5d68e",
+      "git_commit": "4a393061622ae429f31e2124852f5ba25a445ba8"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "8c894c4337e951b6c1509c2f662290b712738638a3b9f921de0962e6fbf49eb8",
+      "git_commit": "4a393061622ae429f31e2124852f5ba25a445ba8"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/backup_validation.py",
+      "sha256": "c0d27fecd4c686d626584d23adef18bf93d887d4ae97677f15fec8d543c937b2",
+      "git_commit": "4a393061622ae429f31e2124852f5ba25a445ba8"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_validation.py",
+      "sha256": "cf20c2ff6ac8eeb1287179844ce30b43a0eaa34057fadfddc8507f5a4b2991ce",
+      "git_commit": "4a393061622ae429f31e2124852f5ba25a445ba8"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "9b27c0580168064e1809eb04f8049dfd3b98aab99f92fcf48bb1dd2fb2bdecd9",
+      "git_commit": "4a393061622ae429f31e2124852f5ba25a445ba8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3417a6000b768bd494a224e87df270e838378d4e465e1dd0542b49df6c6eb504",
+      "git_commit": "4a393061622ae429f31e2124852f5ba25a445ba8"
+    }
+  ],
+  "content_sha256": "fe03429856c9eb4d9237c3cf303eb0b1242340cbcf2226e02444369b9abb006d"
+}
