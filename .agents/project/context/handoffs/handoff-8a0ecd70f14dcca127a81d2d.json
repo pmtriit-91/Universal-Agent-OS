@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8a0ecd70f14dcca127a81d2d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-lc0-lifecycle-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "7ce35c9a464d3aba85649b8946d8af6007593702",
+  "created_at": "2026-08-05T14:10:56Z",
+  "verified_outcomes": [
+    "LC0 inventoried the lifecycle facade at 1,790 physical lines, 50 top-level functions, and 1,609 function-lines, then bounded the work as seven sequential executable children: LC1, LC2a, LC2b, LC3, LC4a, LC4b, and LC5.",
+    "The plan records exact function families, ordered AST hashes, target nested modules, one-way dependency direction, public facade re-export identity, CLI compatibility, root-index ownership, NO_APPEND regression drivers, and per-child path, line, topology, and eight-case ceilings before any source mutation.",
+    "Final Review was PASS_AFTER_REMEDIATION after splitting update planning from mutation and binding contracts from health orchestration. Capacity remained ADMITTED at 125/260 documentation lines with zero source-test/data growth and exactly one non-generated path; governance 6/6, phase review 6/6, portable paths 12/12, provenance 10/10, lifecycle BOUND, Core 341/341, Adapter BOUND, and Context Memory FRESH all passed under the bounded supervisor."
+  ],
+  "unresolved_risks": [
+    "LC1 through LC5 are implementation work and remain blocked except for LC1 after this terminal handoff and Context Memory refresh; no lifecycle extraction has yet been performed.",
+    "CL, X, legacy migration, P2a2b, and hosted CI remain blocked. Hosted GitHub Actions were intentionally not dispatched.",
+    "Historical 23 unrecoverable legacy handoff-evidence references are unchanged, originate from older AOS-13/AOS-14 receipts, and are non-blocking for LC0; repair requires a separately governed provenance/migration task."
+  ],
+  "next_action": "Commit this LC0 terminal handoff and refresh Context Memory. Then claim and replay Capacity for only LC1 release-tree/provenance extraction on the exact refreshed base; keep LC2a-LC5 and all nodes outside LC blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+      "sha256": "66407da95173d9c7660e53c25a0c04edea0904937281caa33d1ead5aaa0fa792",
+      "git_commit": "7ce35c9a464d3aba85649b8946d8af6007593702"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "2521b381aadfa45663c44d031fb81c92527f81b5d9c2707b801230e21d2dcd93",
+      "git_commit": "7ce35c9a464d3aba85649b8946d8af6007593702"
+    },
+    {
+      "path": ".agents/_tools/agent_os_lifecycle.py",
+      "sha256": "0e707c55022f4bbf49b7e8e2f8e14b08ed7dab6fd90b58e773e4cf462af974d3",
+      "git_commit": "7ce35c9a464d3aba85649b8946d8af6007593702"
+    },
+    {
+      "path": ".agents/_tools/test-release-manifest-provenance.py",
+      "sha256": "e713e54ba3aefce52f69b6a23b8f1dd32c49bbf0388fef8cac60ec9e55aff7f9",
+      "git_commit": "7ce35c9a464d3aba85649b8946d8af6007593702"
+    },
+    {
+      "path": ".agents/_tools/test-update-planner.py",
+      "sha256": "27484e69bdd3598f09eec7e5e62dfad10cd92aae47da0356703fe4c18fd4c947",
+      "git_commit": "7ce35c9a464d3aba85649b8946d8af6007593702"
+    },
+    {
+      "path": ".agents/_tools/test-update-transaction.py",
+      "sha256": "b3765506f2b452231154a39db59f03aa20bdea730ad8870c40f9fc725c9911f8",
+      "git_commit": "7ce35c9a464d3aba85649b8946d8af6007593702"
+    }
+  ],
+  "content_sha256": "b75e1dc2bb644038e3d76ad49fae102be9fe73387f1b9605180c1a9c4d9d8046"
+}
