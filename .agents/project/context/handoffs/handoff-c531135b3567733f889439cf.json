@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c531135b3567733f889439cf",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-lc1c-shared-foundation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "759acd86f0a6dda6304715d6829cc62f9267c866",
+  "created_at": "2026-08-05T14:36:51Z",
+  "verified_outcomes": [
+    "LC1C moved load_json, dump, sha256_bytes, sha256_file, canonical_sha256, utc_now, and git_output to the one-way lifecycle.shared owner while the public facade re-exports the exact same function objects and preserves the ordered helper AST hash 473a65582302e5036be244bcfe7f27f900ea2c1054fd44494a48e915492a1b3d.",
+    "Lifecycle domain navigation now routes through a dedicated topology without adding a direct _tools root file; root cardinality remains 110/110 and the working release manifest verifies 344/344 entries.",
+    "Focused and regression verification passed 68/68 cases: shared foundation 8/8, release provenance 10/10, update planner 4/4, update transaction 2/2, restore topology 8/8, documentation governance 6/6, phase review 6/6, portable paths 12/12, and root-cardinality 12/12. Ruff, Pyright, py_compile, facade/CLI/MCP imports, lifecycle Core, and Adapter checks passed.",
+    "Capacity replay remained ADMITTED at 204/320 source-test growth and 19/80 documentation lines with eight focused cases, bounded 120-second supervision, five-second heartbeat, process-tree termination, and zero automatic retry. Final Review was PASS."
+  ],
+  "unresolved_risks": [
+    "LC1R release-tree/provenance extraction and LC2a-LC5 remain blocked until this terminal handoff is committed and Context Memory is refreshed; CL, X, legacy migration, P2a2b, and hosted CI also remain out of scope.",
+    "The 23 historical unrecoverable handoff-evidence references originate from older AOS-13/AOS-14 receipts, remain non-blocking for LC1C, and require a separately governed provenance/migration task if repair is ever prioritized.",
+    "Verification is local-only; hosted GitHub Actions were intentionally not dispatched."
+  ],
+  "next_action": "Commit this LC1C terminal handoff and refresh Context Memory. Then inventory and claim only LC1R release-tree/provenance extraction on the exact refreshed base, importing shared helpers one-way and preserving its recorded AST and capacity envelope; keep every successor blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+      "sha256": "9e58b27f706bb3e8c394b23561b7718fffc6e269e3d0e7869f151b6d2691f745",
+      "git_commit": "759acd86f0a6dda6304715d6829cc62f9267c866"
+    },
+    {
+      "path": ".agents/_tools/agent_os_lifecycle.py",
+      "sha256": "cbf0d7ad55e6ab0750fe5eacab898e8fb3c7073516bc051c4ecc3a07e91c6d29",
+      "git_commit": "759acd86f0a6dda6304715d6829cc62f9267c866"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/shared.py",
+      "sha256": "c83758d84f410c3d203f43926c79d748e3667499358c7334a92e2dbe5c6cc905",
+      "git_commit": "759acd86f0a6dda6304715d6829cc62f9267c866"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_shared.py",
+      "sha256": "4262a3987a9810243895927cedd83889718d099ddc5aa80d8c94abc05e76b188",
+      "git_commit": "759acd86f0a6dda6304715d6829cc62f9267c866"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/topology.json",
+      "sha256": "c0c4eb56f77cf0e1e3b5fcd184965f2e27669a3a9f081c5ad5b6581935402ba3",
+      "git_commit": "759acd86f0a6dda6304715d6829cc62f9267c866"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "fbfe14a5569b4229dbca1f8f8bcf78607c5875948822b0442973a3d73660938c",
+      "git_commit": "759acd86f0a6dda6304715d6829cc62f9267c866"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "05f51331e47371e0fedc25d5e1d35cb3e1e2cb08355e6f7815d4c61cfdddff7d",
+      "git_commit": "759acd86f0a6dda6304715d6829cc62f9267c866"
+    }
+  ],
+  "content_sha256": "b54f1be7216b0fdff944a780e16112ff1f03490767a4584668f38eff66235670"
+}

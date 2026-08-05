@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-lc1c-shared-foundation",
-      "title": "Extract lifecycle shared foundation and domain navigation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_lifecycle.py",
-        ".agents/_tools/lifecycle/shared.py",
-        ".agents/_tools/lifecycle/test_shared.py",
-        ".agents/_tools/lifecycle/topology.json",
-        ".agents/_tools/module-topology-index.json",
-        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "831fe516e43f27a0adfa6b6a8d8265a3eb7576a6",
-      "status": "active",
-      "claimed_at": "2026-08-05T14:26:02Z",
-      "updated_at": "2026-08-05T14:26:02Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-44d9442a8c00bf6e4eaecd4b.json",
-        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
-        ".agents/_tools/agent_os_lifecycle.py",
-        ".agents/_tools/module-topology-index.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "bbd01989e83ccbaa5fde7c6d240258cf76ec4b910f06eab466c7a234258cdd37"
+    "sha256": "28f63ea2240d5448761ae0a4534d6c5f2ca318ce2463c04a44b794802f5de26b"
   }
 }
