@@ -48,12 +48,11 @@ def main() -> None:
     backup_validation_path = (
         "_tools/continuity_portability_restore/backup_validation.py"
     )
-    backup_lifecycle_path = (
-        "_tools/continuity_portability_restore/backup_lifecycle.py"
-    )
+    backup_lifecycle_path = "_tools/continuity_portability_restore/backup_lifecycle.py"
     receipt_validation_path = (
         "_tools/continuity_portability_restore/receipt_validation.py"
     )
+    receipt_builder_path = "_tools/continuity_portability_restore/receipt_builder.py"
     plan_validation_path = "_tools/continuity_portability_restore/plan_validation.py"
     stage_path = "_tools/continuity_portability_restore/stage_plan.py"
     shard_path = "_tools/test-continuity-portability-restore-target-analysis.py"
@@ -71,6 +70,7 @@ def main() -> None:
             backup_validation_path,
             contracts_path,
             plan_validation_path,
+            receipt_builder_path,
             receipt_validation_path,
             stage_path,
         }
