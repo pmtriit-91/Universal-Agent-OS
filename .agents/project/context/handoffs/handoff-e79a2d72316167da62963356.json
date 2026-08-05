@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e79a2d72316167da62963356",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-nav1b1-default-root-activation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c47e30d0d00555ecfd7e8d7c64fc5491070ea86a",
+  "created_at": "2026-08-05T03:22:34Z",
+  "verified_outcomes": [
+    "agent_os_capacity now invokes the canonical root-cardinality primitive whenever a declared envelope path is .agents/_tools or below it, using the same resolved Git base commit.",
+    "Root blocks preserve primitive reason_codes and exact offending_paths while normalizing state to STOP_AND_SPLIT; existing direct-root files and nested additions remain admissible, and preflight.py still delegates without duplicated logic.",
+    "Final Review PASS: capacity replay was ADMITTED at 87/220 source-test lines and 12/12 cases; primitive 8/8, preflight 6/6, Ruff, Pyright, py_compile, manifest 310/310, cross-project 3/3, package 1/1, and live root 110 to 110 all passed under bounded supervision."
+  ],
+  "unresolved_risks": [
+    "NAV1b1 intentionally has no exception, so every new direct _tools name remains blocked until NAV1b2 defines the Git-base-bound stable public entrypoint contract.",
+    "test-task-capacity-contract.py remains 9/10 because its W6 parent-plan assertion expects stale duplicated literals; NAV1b3 owns migration to current authority.",
+    "Project Genesis remains absent and 23 historical Context Memory evidence warnings remain outside this task."
+  ],
+  "next_action": "Claim NAV1b2 base-bound stable-public-entrypoint exception contract only with a fresh capacity envelope; do not modify planner/reviewer/maintenance parity, start legacy migration, resume RS2b0, or claim P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_capacity.py",
+      "sha256": "4a3fcfaa03e5dd59edc90a62b44a35fec1809dc5417e1bad8b151b2690a1044e",
+      "git_commit": "c47e30d0d00555ecfd7e8d7c64fc5491070ea86a"
+    },
+    {
+      "path": ".agents/_tools/test-task-growth-ratchet.py",
+      "sha256": "82b033979e8952c49672fff6d07c00099608ec8b3e7e1a4e87258c4a112da713",
+      "git_commit": "c47e30d0d00555ecfd7e8d7c64fc5491070ea86a"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/topology.json",
+      "sha256": "62f8b8776e609f25d64ea6bda9181192f2ca712282ae14c89ee3c58d4b6fb7e5",
+      "git_commit": "c47e30d0d00555ecfd7e8d7c64fc5491070ea86a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "bf5178e2a6819c947130b9b90d84bebca9ee4ad9d1662b76df35bba3fd5f2843",
+      "git_commit": "c47e30d0d00555ecfd7e8d7c64fc5491070ea86a"
+    }
+  ],
+  "content_sha256": "91db206494cfe74260b21dff80a7b0009672a38dbf359bfd402f36fb9357878d"
+}
