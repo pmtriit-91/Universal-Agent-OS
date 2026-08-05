@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-tx2b-catalog-initialization-working",
-  "created_at": "2026-08-05T13:05:45Z",
+  "release_id": "aos15-w6-br5-tx3-transition-planning-working",
+  "created_at": "2026-08-05T13:22:06Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c1b4d4989da53bc3a51aca7ea20f4c7f71e36e2a"
+    "created_from_repository_head": "384295bb621882768096b2328496dbb69d8c42da"
   },
   "excluded_scopes": [
     "project/**",
@@ -190,7 +190,7 @@
     {
       "path": "_tools/agent_os_continuity_transactions.py",
       "type": "file",
-      "sha256": "2773d29bcd0dbb5c053029007ddf11f2231fbb502b27e4ef89677ef580ebca8b"
+      "sha256": "ac8a76efedf75e6b2092369dd7288f63a5c8f6e1bf832f9bdf5f57dcc24e6e83"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -428,9 +428,19 @@
       "sha256": "ddda02683e1b944b5e648fdf10106557a5dd80bab1dee7be5c1dae068948b066"
     },
     {
+      "path": "_tools/continuity_transactions/test_transition_planning.py",
+      "type": "file",
+      "sha256": "947e7ae1ae93f7d792eb458db7712e6fbca4fdf573f586f15f5664dffc94858b"
+    },
+    {
       "path": "_tools/continuity_transactions/topology.json",
       "type": "file",
-      "sha256": "36fc8b5ff919579b206a66abda20961ff9473992db238f2630270896a7ee28b5"
+      "sha256": "fab49a710ba3f5fdfe6f4a2e49a33987b1d2cca65b9f541eeb00892b94a1214f"
+    },
+    {
+      "path": "_tools/continuity_transactions/transition_planning.py",
+      "type": "file",
+      "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947"
     },
     {
       "path": "_tools/module-topology-index.json",

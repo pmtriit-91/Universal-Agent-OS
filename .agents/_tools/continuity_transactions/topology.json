@@ -12,7 +12,8 @@
         "_tools/continuity_transactions/catalog_inventory.py",
         "_tools/continuity_transactions/catalog_initialization.py",
         "_tools/continuity_transactions/plan_validation.py",
-        "_tools/continuity_transactions/receipt_validation.py"
+        "_tools/continuity_transactions/receipt_validation.py",
+        "_tools/continuity_transactions/transition_planning.py"
       ],
       "focused_shard": "_tools/continuity_transactions/test_contracts.py"
     },
@@ -46,6 +47,16 @@
         "_tools/agent_os_continuity.py"
       ],
       "focused_shard": "_tools/continuity_transactions/test_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_transactions/transition_planning.py",
+      "owner": "continuity-transactions-transition-planning",
+      "role": "catalog-refresh-migration-change-set-and-plan-construction",
+      "depends_on": [
+        "_tools/continuity_transactions/contracts.py", "_tools/agent_os_continuity.py",
+        "_tools/agent_os_context_memory.py", "self:catalog-inventory-initialization-validation-contracts"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_transition_planning.py"
     },
     {
       "entrypoint": "_tools/continuity_transactions/plan_validation.py",
