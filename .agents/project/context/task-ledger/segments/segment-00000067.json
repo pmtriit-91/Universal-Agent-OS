@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000067",
+  "sequence": 67,
+  "records": [
+    {
+      "id": "aos15-w6-br5-lc1r-release-tree",
+      "title": "Extract lifecycle release tree and provenance owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_lifecycle.py",
+        ".agents/_tools/lifecycle/shared.py",
+        ".agents/_tools/lifecycle/release_tree.py",
+        ".agents/_tools/lifecycle/test_release_tree.py",
+        ".agents/_tools/lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T14:48:07Z",
+      "updated_at": "2026-08-05T14:54:24Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c531135b3567733f889439cf.json",
+        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+        ".agents/_tools/agent_os_lifecycle.py",
+        ".agents/_tools/lifecycle/shared.py",
+        ".agents/_tools/lifecycle/topology.json",
+        ".agents/_tools/test-release-manifest-provenance.py",
+        ".agents/_tools/lifecycle/release_tree.py",
+        ".agents/_tools/lifecycle/test_release_tree.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000066",
+  "successor": null
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-45add27a3e1d8b660ac70d50",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-lc1r-release-tree",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7",
+  "created_at": "2026-08-05T14:54:24Z",
+  "verified_outcomes": [
+    "LC1R moved the exact ten-function 345-line release-tree, manifest, and provenance family to lifecycle.release_tree with ordered AST SHA-256 8f87f3858e8ef784c30fb0dcad6a3ce76431ce21962bb444704e6eeb5d35f724, direct facade identity, stable signatures, and no reverse import.",
+    "Inventory remediation corrected the stale planned hash 725bc9... by replaying the same AST algorithm at LC0, LC1, and LC1R bases. FULL_COMMIT, FULL_SHA256, and FORBIDDEN_UPDATE_SCOPES now have one neutral shared identity rather than duplicated or facade-owned contracts.",
+    "Focused and regression verification passed 74/74 cases across release-tree 8/8, release provenance 10/10, restore topology 8/8, portable paths 12/12, update planner 4/4, update transaction 2/2, documentation governance 6/6, phase review 6/6, cross-project release 3/3, migrations 3/3, and root cardinality 12/12. Ruff, format, Pyright, py_compile, facade/CLI/MCP imports, lifecycle Core, and Adapter checks passed.",
+    "Capacity replay remained ADMITTED at 470/480 source-test growth, release_tree.py 390/390, test_release_tree.py 60/78, shared.py 82/90, eight focused cases, 8/80 documentation lines, direct _tools cardinality 110/110, and working manifest 346/346. Final Review was PASS_AFTER_REMEDIATION."
+  ],
+  "unresolved_risks": [
+    "LC2a update-planning extraction and LC2b-LC5 remain blocked until this terminal handoff is committed and Context Memory is refreshed; CL, X, legacy migration, P2a2b, and hosted CI remain out of scope.",
+    "The 23 historical unrecoverable handoff-evidence references remain non-blocking legacy warnings from AOS-13/AOS-14 and require a separately governed provenance/migration task if repair is prioritized.",
+    "Verification is local-only; hosted GitHub Actions were intentionally not dispatched."
+  ],
+  "next_action": "Commit this LC1R terminal handoff and refresh Context Memory. Then inventory and claim only LC2a update-planning on the exact refreshed base, importing release-tree contracts one-way and preserving its recorded AST and 360-line capacity envelope; keep LC2b and every successor blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+      "sha256": "ebd63c20d49a641a3b7255ab39ad340ab85c27d3cf3c332855c9afbe6188bb2e",
+      "git_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7"
+    },
+    {
+      "path": ".agents/_tools/agent_os_lifecycle.py",
+      "sha256": "d9ebd374c05ef5ddaf8c5d01489223626de8148d35f07e40e295a82eb5bdcd1a",
+      "git_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/shared.py",
+      "sha256": "296bec6b66455f85b90d945b1cfec3751ae34d8db82da6e7a5b4edc4424c7818",
+      "git_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/release_tree.py",
+      "sha256": "3855d8a3a0c5677f470bdc720462fa9ed17ff997d380f04f69c604730a9e7ed9",
+      "git_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_release_tree.py",
+      "sha256": "9f2df0809bd80196619be3a5ad0293f99e6cffd90b4f6c7490b10c059258e018",
+      "git_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/topology.json",
+      "sha256": "054f1bbaeeff618cd4b50e8684bc143981fda1c8a63434eca8b71b68a7c3150f",
+      "git_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7f068537ba681522996395087aee01a9a162ebc684bb0571b4d107b036e9504f",
+      "git_commit": "7dc226b2f40f22bb8d0516da6435b2e8ccded7e7"
+    }
+  ],
+  "content_sha256": "d3032f482d983f74a8243729c31c58e5f620a3db1075caa4757ada53869b9c1c"
+}
