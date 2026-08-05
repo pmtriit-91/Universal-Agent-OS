@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-be5fdd692497fa7ae0a839b3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs2b1-plan-validation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea",
+  "created_at": "2026-08-05T06:46:24Z",
+  "verified_outcomes": [
+    "RS2b1 moved validate_restore_plan into continuity_portability_restore/plan_validation.py with exact AST parity at SHA-256 34e9dd6acf211739773e0134fd2d02c1fc69827803f84c243a33a5e74151bfaa; public identity, MRO, instance monkeypatch behavior, reason ordering, diff ordering, dependency ordering, and the apply_restore self-call remain unchanged.",
+    "The exact five-path workstep stayed ADMITTED at 318/420 source-test lines: plan-validation module 186/190, nested shard 127/200, topology growth 10/12 lines, eight focused cases, and facade reduction from 1162 to 1005 lines while direct _tools cardinality remained 110/110.",
+    "Final Review PASS: focused plan validation 8/8, impacted target analysis 8/8, stage plan 7/7, shared contracts 8/8, and supervised restore regression 23/23 in 72.627 seconds with timeout 120, one attempt, zero automatic retries, no failed cases, and no harness errors.",
+    "Pyright, focused Ruff/format, py_compile, portable paths 12/12, documentation and phase-review 6/6, manifest/Core 314/314, lifecycle/Adapter BOUND, cross-project 3/3, package 1/1, and provenance 10/10 passed locally; content commit is cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea."
+  ],
+  "unresolved_risks": [
+    "The restore facade is now 1005 lines and retains exactly nine pre-existing Ruff findings; RS3 must use a fresh inventory and bounded extraction rather than absorb unrelated cleanup.",
+    "Project Genesis remains missing, and historical Context Memory warnings remain outside this workstep.",
+    "Hosted GitHub Actions evidence was not claimed because CI remains manual workflow_dispatch; RS3-RS5, TX, LC, CL, X, legacy _tools migrations, and P2a2b remain blocked."
+  ],
+  "next_action": "Commit this terminal handoff and refresh Context Memory, then open inventory-only RS3 backup-lifecycle decomposition from the exact refreshed base; do not mutate RS3 production source until its method family fits a fresh finite envelope, and keep RS4-RS5, TX, LC, CL, X, migrations, P2a2b, and hosted CI blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "ad62a4c2aacf45417389ff356fc5c32f369e4641d1747ccf4f9e604a31d80aac",
+      "git_commit": "cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/plan_validation.py",
+      "sha256": "a01a3024bf89facadeefae4fe95cf05962a3ddae05603dbcc857f391b7a16fd6",
+      "git_commit": "cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_plan_validation.py",
+      "sha256": "a900f913a7ce90a132ed2fb2a1abb70803cc9a2813d4c77bc967e7d6ef7c59d4",
+      "git_commit": "cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "95392da43f13ea73d3a3059a3d1e7bffdfccc9d0f75d9c7e1d4197533df3a765",
+      "git_commit": "cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "78a30793b4911b8507cf56cf415f4cc523a60c546f4e30492f336b477fcb73e1",
+      "git_commit": "cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e5cd33e2f19a893426b311ff0f0b3c0772b6efb95d6ea9bfd7e9d4e5b9e71c02",
+      "git_commit": "cf030ec1368eb772dfb4c7fb0945f5229e0dc7ea"
+    }
+  ],
+  "content_sha256": "61f756290c74b531be8683f21340f54c7470fa58597fc4eb658ecbabcc3c6f37"
+}

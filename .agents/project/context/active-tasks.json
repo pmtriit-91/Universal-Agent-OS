@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-rs2b1-plan-validation",
-      "title": "Extract restore plan validation into the nested restore domain",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/plan_validation.py",
-        ".agents/_tools/continuity_portability_restore/test_plan_validation.py",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
-      ],
-      "base_commit": "ffc4837ccee396319ddf949a5acacee67089d2d4",
-      "status": "active",
-      "claimed_at": "2026-08-05T06:36:48Z",
-      "updated_at": "2026-08-05T06:36:48Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-efc2cc958ce7ca84b4a3e3e4.json",
-        ".agents/project/context/handoffs/handoff-51f29d28e66ee6eb23dba733.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "6518eaf3ae0302830d40b1e09fe498c689af245da18141bdbba741c90e2707bf"
+    "sha256": "2b95df11647b0ffa05c3b48f9fe8b578989fb705fef4ec9b9c1120de9dee3793"
   }
 }
