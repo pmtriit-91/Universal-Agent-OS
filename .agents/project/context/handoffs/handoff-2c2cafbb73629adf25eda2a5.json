@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2c2cafbb73629adf25eda2a5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs3-backup-lifecycle-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d6fbad78a8d4bbde2436ef76385769357a943a85",
+  "created_at": "2026-08-05T06:55:52Z",
+  "verified_outcomes": [
+    "RS3 inventory-only measured validate_restore_backup_index at 113 lines, create_restore_backup at 102 and restore_backup at 88, for a 303-line family; the unsplit extraction was stopped before production mutation because a defensible module, topology and parity proof cannot fit the 480-line ceiling.",
+    "RS3 is now a non-executable parent with sequential RS3a backup-index validation and RS3b backup create/rollback children; each child has exactly five named non-generated paths, independent source/module/shard/topology/case ceilings, a 120-second watchdog contract and its own Final Review/handoff boundary.",
+    "The canonical BR plan binds exact AST baselines for all three methods, keeps new modules and shards nested under continuity_portability_restore, preserves one-way dependencies and freezes RS4-RS5, TX, LC, CL, X, legacy migrations, P2a2b and hosted CI.",
+    "Final Review PASS_AFTER_REMEDIATION: exact scopes were added after review; capacity is ADMITTED at 39/100 documentation lines with zero source/test/data growth, direct _tools cardinality is 110/110 with identical name hash, documentation and phase-review contracts pass 6/6, portable paths pass 12/12, lifecycle/Adapter are BOUND and Core is 314/314.",
+    "Content commit d6fbad78a8d4bbde2436ef76385769357a943a85 contains the inventory authority and generated active-task state; no production source, schema, topology, manifest release payload or hosted workflow was changed."
+  ],
+  "unresolved_risks": [
+    "RS3a must replay its caller-supplied five-path 400-line envelope on a fresh base and STOP_AND_SPLIT if exact parity, topology and impacted-shard proof do not fit; it may not absorb backup creation or rollback.",
+    "RS3b remains blocked until the durable RS3a handoff and has a tight 480-line ceiling; its one-way dependency on RS3a and reverse dependency-order byte-exact rollback require explicit proof.",
+    "RS4 receipt validation, RS5 apply orchestration, legacy _tools migration, P2a2b and hosted GitHub Actions remain outside scope; historical Context Memory warnings and missing Genesis remain unchanged."
+  ],
+  "next_action": "Commit this terminal handoff and refresh Context Memory, then claim only BR5-RS3a backup-index validation extraction on the exact refreshed base using the five named paths and 400-line/160-module/200-shard/12-topology-line/8-case envelope; keep RS3b, RS4-RS5, TX/LC/CL/X, migrations, P2a2b and hosted CI blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "1d0cbb4b2fca26626ac0daab48d1d5b5f5b21aacb9e1558a89b59412dfd5d68e",
+      "git_commit": "d6fbad78a8d4bbde2436ef76385769357a943a85"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "ad62a4c2aacf45417389ff356fc5c32f369e4641d1747ccf4f9e604a31d80aac",
+      "git_commit": "d6fbad78a8d4bbde2436ef76385769357a943a85"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "95392da43f13ea73d3a3059a3d1e7bffdfccc9d0f75d9c7e1d4197533df3a765",
+      "git_commit": "d6fbad78a8d4bbde2436ef76385769357a943a85"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-be5fdd692497fa7ae0a839b3.json",
+      "sha256": "ac9f8132df5bc442b61709d77822ce749726fd21ec5cd90b8d6c898e11b2b72b",
+      "git_commit": "d6fbad78a8d4bbde2436ef76385769357a943a85"
+    }
+  ],
+  "content_sha256": "3681a8faba3ec9520f93f952bd173e5eb5c5f99a7887af0deeb1c4d635824e40"
+}

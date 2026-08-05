@@ -1,29 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-rs3-backup-lifecycle-inventory",
-      "title": "Inventory and decompose BR5 restore backup lifecycle",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
-      ],
-      "base_commit": "78bcd04c799bbe5169cb8a6a1c1a30a7f315b953",
-      "status": "active",
-      "claimed_at": "2026-08-05T06:51:54Z",
-      "updated_at": "2026-08-05T06:51:54Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-be5fdd692497fa7ae0a839b3.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2b95df11647b0ffa05c3b48f9fe8b578989fb705fef4ec9b9c1120de9dee3793"
+    "sha256": "65beb88c4dc6a64833a608c390de31c5a361a47e37186ba60a3b5f0af1524135"
   }
 }
