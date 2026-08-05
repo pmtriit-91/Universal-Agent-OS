@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b7cdf7d11dcf75cefe042fd6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-nav1b0-activation-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "79d1296d46a76751c2a05191d17348e5703ffd7c",
+  "created_at": "2026-08-05T03:15:56Z",
+  "verified_outcomes": [
+    "NAV1b is decomposed into four independently claimed and reviewed children: NAV1b0, NAV1b1, NAV1b2, and NAV1b3, each with exact scope and capacity ceilings.",
+    "The activation seam is agent_os_capacity.py rather than preflight.py: default fail-closed enforcement precedes the Git-base exception contract and planner/reviewer/maintenance parity.",
+    "NAV1b0 stayed within 65 of 100 documentation lines, documentation governance passed 6/6, the release manifest verified 310/310, and Final Review returned PASS."
+  ],
+  "unresolved_risks": [
+    "test-task-capacity-contract.py remains 9/10 because its W6 parent-plan assertion expects four stale literals; NAV1b3 owns migration of that fixture to current authority.",
+    "Root-cardinality activation is intentionally not implemented by NAV1b0; NAV1b1 must add the default fail-closed gate without exception or workflow-parity scope.",
+    "Project Genesis remains absent and 23 historical Context Memory evidence warnings remain outside this task."
+  ],
+  "next_action": "Claim NAV1b1 default fail-closed activation only with a fresh capacity envelope; do not implement exceptions, workflow parity, RS2b0, legacy migration, or P2a2b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "01851e9e89ccde35cdf063854281c5b0d180d887aea8f30ec508f4625ae852aa",
+      "git_commit": "79d1296d46a76751c2a05191d17348e5703ffd7c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f0baa89f161d8356e5a6632c4a526bee180f05fd62d54088ab69fd8f25556f7c",
+      "git_commit": "79d1296d46a76751c2a05191d17348e5703ffd7c"
+    }
+  ],
+  "content_sha256": "5e9c8373554365f4161b9bfa0d656893d4b2ed72cd4c5521ed8f2ae8a6375529"
+}

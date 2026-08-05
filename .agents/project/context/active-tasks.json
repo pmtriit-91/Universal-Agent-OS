@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-nav1b0-activation-decomposition",
-      "title": "Decompose NAV1b activation into bounded enforcement children",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md"
-      ],
-      "base_commit": "79c18cd819dd2030e5b484db3bb7de49834da416",
-      "status": "active",
-      "claimed_at": "2026-08-05T03:12:09Z",
-      "updated_at": "2026-08-05T03:12:09Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-6f7f2137afdc55966cbfd18c.json",
-        ".agents/_tools/agent_os_capacity.py",
-        ".agents/_tools/preflight.py",
-        ".agents/workflows/planner.md",
-        ".agents/workflows/reviewer.md",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e2e3889675a38420e0ff7a59fb2b358f7dcf4dec594667e338a6dd4ca2112972"
+    "sha256": "ac40b293a8dc8cf506836b79984552abd08a05b8221d365d1725a42742370844"
   }
 }
