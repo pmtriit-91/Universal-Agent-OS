@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4ca6b12eb7842b313a3e970c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs3b-split-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "2109c21c9c9670a92f241704357bd204a58167a5",
+  "created_at": "2026-08-05T08:39:09Z",
+  "verified_outcomes": [
+    "The canonical BR5 plan now records the reverted RS3b attempt and its durable STOP_AND_SPLIT receipt without claiming any production mutation.",
+    "RS3b is decomposed into RS3b0 caller-proof hardening and RS3b1 lifecycle extraction, with separate exact scopes, ceilings, watchdog rules and terminal handoff boundaries.",
+    "RS3b0 is limited to the plan and existing RS3a focused shard, 60 source/test lines, 80 documentation lines, a 190-line shard and the existing eight cases; it must preserve the exact three self-dispatched validator callers across current and future module ownership.",
+    "RS3b1 retains the original five-path 480/240/210/12/8 envelope and remains blocked until RS3b0 handoff; every later node remains blocked.",
+    "Final Review PASS: capacity is ADMITTED at 23/80 documentation lines and zero source/test/data growth; documentation and phase review pass 6/6 and portable paths pass 12/12. Content commit 2109c21c9c9670a92f241704357bd204a58167a5 contains the durable decomposition."
+  ],
+  "unresolved_risks": [
+    "RS3b0 must prove its topology-aware lookup against both present facade ownership and a simulated split owner without weakening caller count.",
+    "RS3b1 must replay all prior focused and runtime shards; RS4-RS5 and all other deferred nodes remain outside scope."
+  ],
+  "next_action": "Commit this handoff and refresh Context Memory, then claim only RS3b0 on the exact refreshed base with the two named non-generated paths and 60-source/80-documentation/190-shard/8-case envelope.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "9ca10e2c9582b34f672591e2eb7bc90c336d8b262a3decebb1cfc6a0d6c2646a",
+      "git_commit": "2109c21c9c9670a92f241704357bd204a58167a5"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-5786228f21b324ee832b0c7c.json",
+      "sha256": "5c893cac220bc15714b8a584a4574e13fc91e82e70c9e9719eebae7d137252e2",
+      "git_commit": "2109c21c9c9670a92f241704357bd204a58167a5"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_validation.py",
+      "sha256": "cf20c2ff6ac8eeb1287179844ce30b43a0eaa34057fadfddc8507f5a4b2991ce",
+      "git_commit": "2109c21c9c9670a92f241704357bd204a58167a5"
+    }
+  ],
+  "content_sha256": "6fc80983f25bb057e32e1cbb52e674ab91c4ebd3b44ceb59236197291cf212aa"
+}
