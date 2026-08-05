@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-lc2b-update-transaction",
-      "title": "Extract lifecycle update transaction owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_lifecycle.py",
-        ".agents/_tools/lifecycle/update_transaction.py",
-        ".agents/_tools/lifecycle/test_update_transaction.py",
-        ".agents/_tools/lifecycle/topology.json",
-        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "d7eaa8c1e9ce8561a8dd1703867e4f9e41cbabb2",
-      "status": "active",
-      "claimed_at": "2026-08-05T15:25:56Z",
-      "updated_at": "2026-08-05T15:25:56Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5d58b216c17833a0839070ec.json",
-        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
-        ".agents/_tools/agent_os_lifecycle.py",
-        ".agents/_tools/lifecycle/release_tree.py",
-        ".agents/_tools/lifecycle/shared.py",
-        ".agents/_tools/lifecycle/update_planning.py",
-        ".agents/_tools/lifecycle/topology.json",
-        ".agents/_tools/test-update-transaction.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "004a5b760ddd2f28415c0ec022aaf5ab7ab69209e9d2687dc834cc60a6a3e0c5"
+    "sha256": "fa3a77bc7decd4f7df14c91770d1b91366be3ddfcf0e732daedb73ff11e8e8d9"
   }
 }
