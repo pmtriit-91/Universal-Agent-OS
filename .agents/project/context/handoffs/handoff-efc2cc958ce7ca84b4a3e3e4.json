@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-efc2cc958ce7ca84b4a3e3e4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs2b0-restore-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9824d9cf191615a20f8f31e595fcd6e1cf4b00bb",
+  "created_at": "2026-08-05T03:43:16Z",
+  "verified_outcomes": [
+    "RS2b0 moved the 13 shared restore field, identifier, hash, time, and portable-collision nodes into continuity_portability_restore/contracts.py with AST parity and one-way imports while preserving facade object-identity re-exports.",
+    "The exact five-path extraction stayed at 258/380 source-test lines: contracts module 141/155, nested shard 113/190, topology growth 11/12 lines, and focused contracts 8/8 plus impacted target-analysis 8/8 and stage-plan 7/7 all passed.",
+    "Final Review PASS: restore regression passed 23/23 in 67 seconds with no timeout or automatic retry; portable paths 12/12, Ruff/Pyright/py_compile, manifest 312/312, cross-project 3/3, package 1/1, and live root 110 to 110 all passed."
+  ],
+  "unresolved_risks": [
+    "The first outer evidence capture lost its tail after heartbeat while its process terminated before timeout; one manual supervised evidence capture was run and passed, with zero automatic retries.",
+    "The restore facade remains 1162 lines and retains pre-existing formatting debt; RS2b1 owns only validate_restore_plan extraction and must not absorb other method families.",
+    "Legacy _tools migrations, P2a2b, hosted CI, and Project Genesis remain outside this task."
+  ],
+  "next_action": "Claim RS2b1 validate_restore_plan extraction only under its five-path and 420-line contract; preserve exact reason/order/diff parity and apply caller behavior, and keep RS3-RS5, migrations, and P2a2b blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "02ac7750a823b289ce5d920e52cce5bade711b19f6e96a20c1d5fc76bf5ba19d",
+      "git_commit": "9824d9cf191615a20f8f31e595fcd6e1cf4b00bb"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/contracts.py",
+      "sha256": "36928960c6b17c3a8366966251a1c25dd58069bc6f80796ccbc2acce2a22f8fd",
+      "git_commit": "9824d9cf191615a20f8f31e595fcd6e1cf4b00bb"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_contracts.py",
+      "sha256": "d14f3d11335a3c36a2bcb49b0265c542bb441390727a258ec460eff655b57754",
+      "git_commit": "9824d9cf191615a20f8f31e595fcd6e1cf4b00bb"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "d2c55f8f4bd22142a115e4df35d890170a204f829d79ab59952e291103f220f0",
+      "git_commit": "9824d9cf191615a20f8f31e595fcd6e1cf4b00bb"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "af4b35de04d743a8db831166c8e3a95ed3c059b3e39f7804ea64f7425faa53ff",
+      "git_commit": "9824d9cf191615a20f8f31e595fcd6e1cf4b00bb"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "33986ed3c679c834d3f82a554f02c3eb1a01982bbe04c493438c317ef33e3f87",
+      "git_commit": "9824d9cf191615a20f8f31e595fcd6e1cf4b00bb"
+    }
+  ],
+  "content_sha256": "22e74454881f3521da6ebcb3cfd5e9fea47d053a4e12de0c57373e36359cfa8f"
+}
