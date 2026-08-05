@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-tx1b-receipt-validation-working",
-  "created_at": "2026-08-05T12:09:47Z",
+  "release_id": "aos15-w6-br5-tx2a-catalog-inventory-working",
+  "created_at": "2026-08-05T12:20:34Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "14da9d5fc5691f9c046a01a9209de97293f2a1b6"
+    "created_from_repository_head": "5552739ef2509ac4f2fa4f4b5ab432e35f54fe37"
   },
   "excluded_scopes": [
     "project/**",
@@ -190,7 +190,7 @@
     {
       "path": "_tools/agent_os_continuity_transactions.py",
       "type": "file",
-      "sha256": "8bdddab26d837ce89fc9617a0ac0b71025be0313649ef88a32e6b885db1a0e0f"
+      "sha256": "1f0f5b48839c5bb3821d99ad229ab48ba72be3bdb74a576bb9966a41c60b00a2"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -378,6 +378,11 @@
       "sha256": "a92808cf3188eaba87ae4bd761f9776986f60dd31dbcd40ce5a588f2f631da84"
     },
     {
+      "path": "_tools/continuity_transactions/catalog_inventory.py",
+      "type": "file",
+      "sha256": "2da45bb6eafef160ab5271492e6570587bef6d8615f7f4f6b0fba14f4177c96b"
+    },
+    {
       "path": "_tools/continuity_transactions/contracts.py",
       "type": "file",
       "sha256": "3e0dfcd8bc7af5073b7c4f898c3c936776e6ce632ad6929968e977c41b69ee5f"
@@ -391,6 +396,11 @@
       "path": "_tools/continuity_transactions/receipt_validation.py",
       "type": "file",
       "sha256": "b0b18659b72c6c417ea381ea1f27e9504cbbb9b7910a4b88be70bd1b3e0b7cc2"
+    },
+    {
+      "path": "_tools/continuity_transactions/test_catalog_inventory.py",
+      "type": "file",
+      "sha256": "5777b14e7d242f6e0aaa582df41b72c9fa95466f49e2b96bcc793e8b8f3050eb"
     },
     {
       "path": "_tools/continuity_transactions/test_contracts.py",
@@ -410,7 +420,7 @@
     {
       "path": "_tools/continuity_transactions/topology.json",
       "type": "file",
-      "sha256": "614db15098428d64c40e789797f829604412271877ea8870385bda22969facd2"
+      "sha256": "3a51c88bdd71965368658d33dade6e48f736ea8be3e4d7cbbde8fafae927552f"
     },
     {
       "path": "_tools/module-topology-index.json",
