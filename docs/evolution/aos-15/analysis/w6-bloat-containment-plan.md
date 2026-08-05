@@ -1130,14 +1130,53 @@ path-relative coupling material; chi tiết tái lập thuộc
 [W6 tools topology inventory](w6-tools-topology-inventory.md). NAV0 trả
 `STOP_AND_SPLIT`, không move/rename hoặc đổi source/test.
 
-Exact next sau NAV0 handoff là NAV1a direct-name/cardinality primitive rồi NAV1b
-activation; mỗi child có claim/capacity/Final Review riêng và không move legacy
-file. Sau hai guard child, RS2b0 resume theo contract năm path/`380` dòng nhưng new
-module và focused shard phải nested trong `continuity_portability_restore/`.
-NAV-CM/NAV-CP/NAV-DOM là migration parent riêng; NAV-X khóa ceiling tối đa `40`
-direct root file trước P2a2b. RS2b1 và RS3–RS5/TX/LC/CL/X giữ dependency gốc;
-hosted CI vẫn manual/read-only. Parent plan chỉ giữ routing, không append execution
-diary của từng NAV child.
+NAV1 guard lane đã đóng qua NAV1b3; RS2b0 shared contracts và RS2b1 plan validation
+cũng đã handoff bền vững. RS2b0 có content `9824d9c`, handoff `513c86f`, refresh
+`ffc4837`, receipt `handoff-efc2cc958ce7ca84b4a3e3e4`; RS2b1 có content
+`cf030ec`, handoff `578b055`, refresh `78bcd04`, receipt
+`handoff-be5fdd692497fa7ae0a839b3`. NAV-CM/NAV-CP/NAV-DOM vẫn là migration parent
+riêng; NAV-X khóa ceiling tối đa `40` direct root file trước P2a2b. RS3–RS5,
+TX/LC/CL/X giữ dependency gốc; hosted CI vẫn manual/read-only. Parent plan chỉ giữ
+routing và checkpoint terminal, không nhận execution diary chi tiết của từng child.
+
+RS3 inventory-only tại base `78bcd04c799bbe5169cb8a6a1c1a30a7f315b953`
+trả `STOP_AND_SPLIT` trước production mutation. Facade hiện `1.005` dòng; family
+backup gồm `validate_restore_backup_index` `113` dòng, `create_restore_backup` `102`
+và `restore_backup` `88`, tổng `303`. Gộp cả ba chỉ còn `177` dòng trong ceiling
+`480` cho import/class scaffold, topology, facade/MRO wiring, impacted topology proof
+và focused parity shard; floor shard gần nhất đã `127` dòng nên không có admission
+defensible nếu giữ đầy đủ failure, path, privacy và rollback proof.
+
+RS3 trở thành parent index không executable gồm hai child tuần tự:
+
+| Child | Boundary | Exact envelope và acceptance |
+| --- | --- | --- |
+| RS3a | chuyển riêng `validate_restore_backup_index` sang `continuity_portability_restore/backup_validation.py` | đúng 5 path: facade, module, nested focused shard, domain topology và target-analysis shard bị tác động; tối đa `400` source/test dòng, module `160`, shard `200`, topology growth `12`, `8` case; giữ exact AST/reason order, file-set/hash/byte/path-collision semantics, public identity/MRO/monkeypatch và receipt/apply caller qua `self` |
+| RS3b | chuyển `create_restore_backup` + `restore_backup` sang `continuity_portability_restore/backup_lifecycle.py` sau RS3a handoff | đúng 5 path cùng loại; tối đa `480` source/test dòng, module `240`, shard `210`, topology growth `12`, `8` case; dependency một chiều tới RS3a, giữ backup-before-write, privacy gate, scoped atomic write, reverse dependency-order rollback, byte-exact verification và apply monkeypatch behavior |
+
+Exact non-generated scope của RS3a:
+
+1. `.agents/_tools/agent_os_continuity_portability_restore.py`;
+2. `.agents/_tools/continuity_portability_restore/backup_validation.py`;
+3. `.agents/_tools/continuity_portability_restore/test_backup_validation.py`;
+4. `.agents/_tools/continuity_portability_restore/topology.json`;
+5. `.agents/_tools/test-continuity-portability-restore-target-analysis.py`.
+
+RS3b dùng cùng facade/topology/impacted shard, thay hai path nested bằng
+`backup_lifecycle.py` và `test_backup_lifecycle.py`. Baseline AST SHA-256 lần lượt là
+`71be79f8298b07f3bf1f488fbbdf51350542c00aa54d05eaf6066ecbe48ef6a8` cho
+validator, `422efceeaf8b7dcbd435b671478a7ff3cd39c6f83d2b6431c6ffece63cbacb3f`
+cho create và `30f1da4d666e1ba034bb7d81c3a98e4839c970aebd5b2ffc1cc84653e50febf3`
+cho rollback. Mỗi focused shard phải khóa các hash này trước khi claim parity.
+
+Hai child chỉ extraction/parity, không đổi schema, reason code hoặc behavior. Module và
+shard mới đều nested nên direct `_tools` cardinality phải giữ `110/110`; internal
+module không import ngược public facade. Focused verification tối đa `120s`, heartbeat,
+process-tree kill và zero retry; chạy thêm impacted Windows-path/dependency/restore
+shard read-only. RS4 receipt contract, RS5 apply orchestration, legacy migration,
+P2a2b và hosted CI tiếp tục blocked. Exact next sau terminal handoff của inventory là
+claim riêng RS3a trên refreshed base; vượt bất kỳ ceiling nào tiếp tục
+`STOP_AND_SPLIT`, không tăng threshold hoặc giảm proof.
 
 Checkpoint inventory đã đóng bền vững: BR5a content `614f530`, handoff `fa67392`,
 refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
