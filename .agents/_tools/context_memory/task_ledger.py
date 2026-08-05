@@ -429,7 +429,24 @@ def plan_continue_task(service: Any, proposal: Any) -> dict[str, Any]:
     project_id = str(service.binding().get("project_id", ""))
     task_errors, task_stale, task_conflicts = validate_tasks(service, ledger, project_id)
     non_base_errors = [item for item in task_errors if item.get("code") != "TASK_BASE_COMMIT_STALE"]
-    unrelated_stale = [item for item in task_stale if item.get("id") != task_id or item.get("code") != "TASK_BASE_COMMIT_STALE"]
+    tasks_by_id = {
+        item.get("id"): item
+        for item in ledger.get("tasks", [])
+        if isinstance(item, dict)
+    }
+    unrelated_stale = []
+    for item in task_stale:
+        sibling = tasks_by_id.get(item.get("id"))
+        sibling_base = sibling.get("base_commit") if isinstance(sibling, dict) else None
+        same_owner_ancestor = bool(
+            isinstance(sibling, dict)
+            and sibling.get("owner") == owner
+            and isinstance(sibling_base, str)
+            and service.commit_exists(sibling_base)
+            and service.commit_is_ancestor(sibling_base)
+        )
+        if item.get("id") != task_id and not same_owner_ancestor:
+            unrelated_stale.append(item)
     if non_base_errors or unrelated_stale or task_conflicts:
         return {"ok": False, "reason_codes": ["TASK_CONTINUATION_LEDGER_INVALID"], "errors": [*non_base_errors, *unrelated_stale], "conflicts": task_conflicts}
     task = next((item for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("id") == task_id), None)

@@ -26,3 +26,4 @@ canonical project evidence override stale or conflicting memory.
 
 - `aos15-w6-br5-nav1a-root-cardinality-primitive` — Implement fail-closed direct-root cardinality primitive (owner: `Agent OS Codex`, base: `bd924aa7e5e1`)
 - `aos15-w6-br5-nav1a1-topology-consumer-parity` — Align existing topology consumer with the NAV1a domain entry (owner: `Agent OS Codex`, base: `bd924aa7e5e1`)
+- `aos15-w6-br5-nav1a2-same-owner-continuation-recovery` — Permit sequential continuation of stale sibling tasks owned by one agent (owner: `Agent OS Codex`, base: `98d9fb66311c`)

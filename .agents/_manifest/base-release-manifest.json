@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-nav1a-root-cardinality-primitive-working",
-  "created_at": "2026-08-05T02:57:26Z",
+  "release_id": "aos15-w6-br5-nav1a2-same-owner-continuation-recovery-working",
+  "created_at": "2026-08-05T03:03:16Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "bd924aa7e5e116318d2bcb5df8ebf906e8592126"
+    "created_from_repository_head": "98d9fb66311cfab418bfb98b7a1396de8141153f"
   },
   "excluded_scopes": [
     "project/**",
@@ -290,7 +290,7 @@
     {
       "path": "_tools/context_memory/task_ledger.py",
       "type": "file",
-      "sha256": "453b7b9bd59f6bc84916b4fe96976b0428b57a74379cb16e2dd00773e3c51925"
+      "sha256": "b3876056f2131afcd7c00538158da66c697d4397234644b484dc1389b80fc7f5"
     },
     {
       "path": "_tools/continuity_portability_restore/stage_plan.py",
@@ -405,7 +405,7 @@
     {
       "path": "_tools/test-context-memory-task-ledger.py",
       "type": "file",
-      "sha256": "21e256148ed2d1711d905bf00e5f1d59bf99bffe96ada0a7d205dd4be65135b8"
+      "sha256": "98651e5eb5f27b13ea2c60c50ea79ab9613183e6e82011e14c2bbd92d32aaad7"
     },
     {
       "path": "_tools/test-context-memory-task-scopes.py",

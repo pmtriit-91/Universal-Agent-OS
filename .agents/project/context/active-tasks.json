@@ -39,6 +39,24 @@
         "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
         "docs/work-governance-contract.md"
       ]
+    },
+    {
+      "id": "aos15-w6-br5-nav1a2-same-owner-continuation-recovery",
+      "title": "Permit sequential continuation of stale sibling tasks owned by one agent",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/test-context-memory-task-ledger.py"
+      ],
+      "base_commit": "98d9fb66311cfab418bfb98b7a1396de8141153f",
+      "status": "active",
+      "claimed_at": "2026-08-05T03:01:28Z",
+      "updated_at": "2026-08-05T03:01:28Z",
+      "evidence": [
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/test-context-memory-task-ledger.py",
+        "docs/work-governance-contract.md"
+      ]
     }
   ],
   "index": {
