@@ -1210,6 +1210,46 @@ aggregation `1 facade + 2 lifecycle = 3` cho topology sau split. Focused shard g
 sạch, capacity ADMITTED và direct `_tools` giữ `110/110`. RS3b1 vẫn blocked cho đến
 khi content, handoff và refresh của checkpoint này đều bền vững.
 
+RS3b1 đã đóng bền vững tại content `4ed1872`, handoff `0c6aace`, refresh
+`c452cb0`, receipt `handoff-e2258bce5c5252a67aca851e`. Facade giảm
+`849 -> 669` dòng; backup lifecycle `8/8`, RS3a regression `8/8`, restore aggregate
+`23/23` và các proof Windows-path/dependency-order đều xanh dưới watchdog `120s`,
+heartbeat, process-tree kill và zero retry. Exact next được mở chỉ là inventory RS4;
+RS5 và các node deferred vẫn bị khóa.
+
+RS4 inventory-only tại base `c452cb09823023800053ee85c403907f91cecd15`
+trả `STOP_AND_SPLIT` trước production mutation. Facade còn ba method: receipt builder
+`78` dòng, apply orchestration `291` dòng và receipt validator `226` dòng. RS4 sở hữu
+builder + validator, tổng `304` dòng; RS5 tiếp tục sở hữu riêng apply. Chỉ hai body
+RS4 cộng focused-shard floor gần nhất `180` dòng đã là `484`, vượt ceiling `480`
+trước import/class scaffold, topology và impacted exact-dependency proof. Một claim
+gộp không có capacity admission defensible.
+
+RS4 trở thành parent index không executable gồm hai child tuần tự:
+
+| Child | Boundary | Exact envelope và acceptance |
+| --- | --- | --- |
+| RS4a | chuyển riêng `validate_restore_receipt` sang `continuity_portability_restore/receipt_validation.py` | đúng 5 path: facade, module, nested focused shard, domain topology và target-analysis shard bị tác động; tối đa `480` source/test dòng, module `275`, shard `190`, topology growth `12`, `8` case; giữ AST `f42c99d4d71839080443aec61dbb0540eacbaef1a665316c33ad8495a63d9004`, exact structural/provenance/path/byte/execution-order/backup semantics và reason precedence; public identity/MRO/monkeypatch cùng RS3a caller proof phải giữ nguyên |
+| RS4b | chuyển riêng `build_restore_receipt` sang `continuity_portability_restore/receipt_builder.py` sau RS4a handoff | đúng 5 path: facade, module, nested focused shard, domain topology và target-analysis shard bị tác động; tối đa `340` source/test dòng, module `120`, shard `190`, topology growth `12`, `8` case; giữ AST `81b84595f988f28eadb45fffe14a5372f036f5b5da38db6b7e83716be5c8c514`, exact field/id/hash/time/target-order/backup/post-apply/privacy flags và instance monkeypatch behavior; output builder phải tiếp tục được validator chấp nhận |
+
+RS4a module chỉ phụ thuộc một chiều vào contracts, backup validation và các primitive
+hiện hữu; RS4b không import ngược facade. Cả hai child phải giữ public facade/import
+path, không sửa aggregate driver trên `1.000` dòng và không thêm direct root file;
+cardinality phải giữ `110/110`. Focused proof cùng impacted restore,
+Windows-path/dependency-order regression dùng timeout `120s`, heartbeat tối đa `5s`,
+process-tree kill và zero automatic retry. Mỗi child có Final Review, content commit,
+handoff và refresh riêng. RS5 apply orchestration, TX/LC/CL/X, legacy migration,
+P2a2b và hosted CI tiếp tục blocked. Exact next sau terminal handoff inventory này là
+claim riêng RS4a trên refreshed base; mọi ceiling overrun tiếp tục
+`STOP_AND_SPLIT`, không tăng threshold hoặc giảm proof.
+
+RS4 inventory Final Review: **PASS**. Whole diff chỉ tăng `40/100` dòng
+documentation, `0` source/test và `0` data; capacity replay `ADMITTED`, direct
+`_tools` giữ `110/110`. Documentation `6/6`, phase-review `6/6`, capacity contract
+`10/10`, portable paths `12/12` và manifest provenance `10/10` đều xanh dưới bounded
+supervisor; lifecycle/Adapter `BOUND`, Context Memory `FRESH`. Không có production,
+schema, topology, manifest payload, aggregate driver hoặc hosted workflow mutation.
+
 Checkpoint inventory đã đóng bền vững: BR5a content `614f530`, handoff `fa67392`,
 refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
 content `0f30cf7`, handoff `e3ca5ac`, refresh `3362788`, receipt
