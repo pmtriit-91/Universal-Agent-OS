@@ -1310,6 +1310,13 @@ refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
 content `0f30cf7`, handoff `e3ca5ac`, refresh `3362788`, receipt
 `handoff-c1adf0d2e5a7a1f5cfea04d9`. Exact Final Review thuộc các receipt/Git đó.
 
+RS đã hoàn tất tại apply content `6200718`, terminal handoff `918a8a4`, refresh
+`6a578de` và receipt `handoff-9c07e569f4e599ea61990ceb`. TX không được mở bằng
+implementation trực tiếp vì parent mới chỉ có nhãn concern. Inventory/decomposition
+và exact child routing của TX thuộc
+[BR5-TX transaction decomposition plan](w6-br5-transaction-decomposition-plan.md);
+parent này chỉ giữ graph `RS -> TX -> LC -> CL -> X` và checkpoint terminal.
+
 ## Challenge findings
 
 | Vector | Finding | Class | Control |
