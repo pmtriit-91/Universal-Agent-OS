@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1846a17c05691db978437bd7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-tx1ac-contract-foundation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "052be22eca228e9e370ef4614479910ee2d9b030",
+  "created_at": "2026-08-05T10:52:18Z",
+  "verified_outcomes": [
+    "TX1a-C content checkpoint 052be22eca228e9e370ef4614479910ee2d9b030 tách shared transaction contracts và strict_document sang nested continuity_transactions/contracts.py; facade vẫn re-export exact public identity.",
+    "DEFAULT_ROOT đã được điều chỉnh an toàn cho module nested và focused proof xác nhận vẫn trỏ tới .agents; contract owner không import ngược facade.",
+    "Domain topology và root one-hop index đã thêm continuity-transactions; impacted restore assertion chuyển sang required-subset và direct _tools giữ 110/110.",
+    "Focused contract shard 8/8, transaction baseline 16/16, lock 6/6 và impacted restore 8/8 đều pass dưới timeout 120 giây, heartbeat 5 giây, zero retry.",
+    "Ruff scoped pass với EXE001/BLE001 lịch sử của facade được loại trừ rõ, format cho ba file mới/impacted pass, Pyright và py_compile pass.",
+    "Capacity cuối ADMITTED 338/440 source-test growth; module 171/225, shard 130/160. Documentation/phase 6/6, portable paths 12/12, manifest provenance 10/10, working manifest và Core 327/327, lifecycle/Adapter BOUND.",
+    "Final Review PASS_AFTER_REMEDIATION: nested shard ban đầu thiếu _tools import bootstrap; đã sửa bằng explicit importlib path và chạy lại toàn bộ gate xanh. GitHub Actions không được gọi."
+  ],
+  "unresolved_risks": [
+    "TX1a-V phải import contract symbols một chiều từ continuity_transactions/contracts.py và giữ exact sáu method AST/signature/decorator/reason order.",
+    "Facade vẫn có historical Ruff EXE001 và BLE001 ngoài concern; không được dùng TX1a-V để format hoặc cleanup toàn file.",
+    "TX1a-V chỉ được claim sau terminal handoff và refresh này; TX1b-TX5, LC, CL và X tiếp tục blocked.",
+    "Genesis missing và 23 Context Memory warning lịch sử không đổi; hosted GitHub Actions tiếp tục manual-only."
+  ],
+  "next_action": "Commit terminal handoff và refresh Context Memory. Sau đó chỉ claim TX1a-V plan validation trên exact refreshed base với đúng năm writable path và capacity 480 trước mutation; không mở TX1b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_transactions.py",
+      "sha256": "42bf236f8caed555e5481b27800ec919cd845a15beb3cbec854c35a2229e616a",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/contracts.py",
+      "sha256": "3e0dfcd8bc7af5073b7c4f898c3c936776e6ce632ad6929968e977c41b69ee5f",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_contracts.py",
+      "sha256": "2b218b726ee2faa41d5c808006d4d75eafa1cd9d99afc9c2e258b8f5c90946f8",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "495fbef35560fd7dda394af7e91f64980942a97a052d69abb5ca287bd5ccddf9",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "a1629ff3b63c8c0cd1c588271b95c0ebbc96864642aedd412f7d7481312c440d",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "d083ac21ee5798dbd1edb7faa560d1a2ca4adb8d20f0eb567b410a85d24fe5fd",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "91406be387f411e76064c7ef7abdf64093ba2c02551e634096c68a9ce15e45fc",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-60c7a92dd724b7801cb57b66.json",
+      "sha256": "e8daf53281025b39637bffbc066d1fab3d9f6ce858f43f7e5d6114b4ec205a12",
+      "git_commit": "052be22eca228e9e370ef4614479910ee2d9b030"
+    }
+  ],
+  "content_sha256": "c04fa76ab73579c3517f1636cf318c59a8f25af20f03781d0297520bea299e40"
+}

@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-tx1ac-contract-foundation",
-      "title": "Extract bounded continuity transaction contracts and domain navigation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_continuity_transactions.py",
-        ".agents/_tools/continuity_transactions/contracts.py",
-        ".agents/_tools/continuity_transactions/test_contracts.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/_tools/module-topology-index.json",
-        ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "b268a8d0a96d6d9804fed1278a8bcae314e6f93c",
-      "status": "active",
-      "claimed_at": "2026-08-05T10:47:25Z",
-      "updated_at": "2026-08-05T10:47:25Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-60c7a92dd724b7801cb57b66.json",
-        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
-        ".agents/_tools/agent_os_continuity_transactions.py",
-        ".agents/_tools/module-topology-index.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "d7363d9cd452d2d11ba9301eb9faf18d069b37293e58ccd161a0420fa8c27aa1"
+    "sha256": "7984db8ff124e9d9934f0ef63a1b0cac6c6087f2b51d5bf9cdbe3e4f43529e1e"
   }
 }
