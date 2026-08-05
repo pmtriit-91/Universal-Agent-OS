@@ -2,6 +2,7 @@
   "schema_version": 1,
   "domain": "tooling-topology",
   "public_facade": "_tools/tooling_topology/root_cardinality.py",
+  "direct_root_exceptions": [],
   "entries": [
     {
       "entrypoint": "_tools/tooling_topology/root_cardinality.py",

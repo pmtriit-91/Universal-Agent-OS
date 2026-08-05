@@ -40,6 +40,22 @@ def main() -> None:
         git(root, "config", "user.email", "agent-os@example.invalid")
         baseline = {
             ".agents/_tools/existing.py": b"x\n",
+            ".agents/_tools/group/caller.py": b"x\n",
+            ".agents/_tools/tooling_topology/topology.json": (
+                json.dumps(
+                    {
+                        "direct_root_exceptions": [
+                            {
+                                "name": "approved.py",
+                                "owner": "fixture-owner",
+                                "role": "stable-public-entrypoint",
+                                "caller_path": "group/caller.py",
+                            }
+                        ]
+                    }
+                )
+                + "\n"
+            ).encode(),
             "src/large.py": b"x\n" * 1001,
             "src/small.py": b"x\n",
             "docs/status.md": b"x\n",
@@ -50,6 +66,7 @@ def main() -> None:
         def restore() -> None:
             (root / "extra.txt").unlink(missing_ok=True)
             (root / ".agents/_tools/new.py").unlink(missing_ok=True)
+            (root / ".agents/_tools/approved.py").unlink(missing_ok=True)
             (root / ".agents/_tools/group/new.py").unlink(missing_ok=True)
             for relative, content in baseline.items():
                 target = root / relative
@@ -191,23 +208,33 @@ def main() -> None:
         )
         restore()
 
-        write(root, ".agents/_tools/group/new.py", b"x\n")
-        nested_envelope = {
+        write(root, ".agents/_tools/approved.py", b"x\n")
+        approved_envelope = {
             **tools_envelope,
             "paths": [
                 *tools_envelope["paths"],
                 {
-                    "path": ".agents/_tools/group/new.py",
+                    "path": ".agents/_tools/approved.py",
                     "artifact_class": "source-test",
                 },
             ],
         }
-        result = check_growth(root, nested_envelope)
+        admitted = check_growth(root, approved_envelope)
+        tight_envelope = {
+            **approved_envelope,
+            "budgets": {
+                **approved_envelope["budgets"],
+                "source_test_growth_lines": 0,
+            },
+        }
+        budget_blocked = check_growth(root, tight_envelope)
         check(
-            "nested-tools-file-addition-is-admitted",
-            result["ok"]
-            and result["root_cardinality"]["baseline_direct_files"]
-            == result["root_cardinality"]["current_direct_files"],
+            "base-approved-root-entrypoint-keeps-capacity-guards",
+            admitted["ok"]
+            and admitted["root_cardinality"]["approved_direct_files"]
+            == ["approved.py"]
+            and budget_blocked["reason_codes"]
+            == ["CAPACITY_SOURCE_TEST_GROWTH_BUDGET_EXCEEDED"],
         )
         restore()
 

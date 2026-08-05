@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-nav1b1-default-root-activation-working",
-  "created_at": "2026-08-05T03:21:03Z",
+  "release_id": "aos15-w6-br5-nav1b2-base-bound-root-exceptions-working",
+  "created_at": "2026-08-05T03:28:29Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "6b5b0cb7dc360a244669109898a1a3a5f2351cc6"
+    "created_from_repository_head": "7c4218d972ced8db2a7968a4337a86dc768410b2"
   },
   "excluded_scopes": [
     "project/**",
@@ -130,7 +130,7 @@
     {
       "path": "_tools/agent_os_capacity.py",
       "type": "file",
-      "sha256": "4a3fcfaa03e5dd59edc90a62b44a35fec1809dc5417e1bad8b151b2690a1044e"
+      "sha256": "8a4262c6f9468a5cfe118bb030ad5875870eb4ae1d9b6672e91e4307ecca3fb7"
     },
     {
       "path": "_tools/agent_os_cli.py",
@@ -660,7 +660,7 @@
     {
       "path": "_tools/test-task-growth-ratchet.py",
       "type": "file",
-      "sha256": "82b033979e8952c49672fff6d07c00099608ec8b3e7e1a4e87258c4a112da713"
+      "sha256": "7af55e20720db1139dd40517f7a2a2c7303433c88cb8483fde2b6a6bbeda81f4"
     },
     {
       "path": "_tools/test-task-ledger-v2-contract.py",
@@ -695,17 +695,17 @@
     {
       "path": "_tools/tooling_topology/root_cardinality.py",
       "type": "file",
-      "sha256": "1f9eafbba7867e84044c12c032b523cd1feae4de8f472b572ca0067ec5ddc3d0"
+      "sha256": "3edb7c88e707926e6f35cbcbd03764397764aa6fbcefa81fc019237e7ee24714"
     },
     {
       "path": "_tools/tooling_topology/test_root_cardinality.py",
       "type": "file",
-      "sha256": "894c45821087ea39958e92493462279e8efbfaa5a715fbeea1f5e4c06915fce2"
+      "sha256": "465c3585a16f6a83c20d6e02e6cc12e5495e80834afe777a722471c7e4d00edc"
     },
     {
       "path": "_tools/tooling_topology/topology.json",
       "type": "file",
-      "sha256": "62f8b8776e609f25d64ea6bda9181192f2ca712282ae14c89ee3c58d4b6fb7e5"
+      "sha256": "240b085aefecd4e1488144d890195b1f43a9d29e3e40b946620c7654b50ee435"
     },
     {
       "path": "_tools/update-manifest.py",

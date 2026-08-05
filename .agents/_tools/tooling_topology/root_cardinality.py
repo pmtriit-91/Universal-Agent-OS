@@ -11,6 +11,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 GIT_TIMEOUT_SECONDS = 10
+EXCEPTION_CONTRACT_MAX_BYTES = 65_536
+EXCEPTION_ROLES = {"stable-public-entrypoint", "global-runner"}
 
 
 def _blocked(code: str, path: str | None = None) -> dict[str, Any]:
@@ -41,6 +43,21 @@ def _safe_directory(value: str) -> bool:
         and all(part not in {"", ".", ".."} for part in path.parts)
         and "\\" not in value
         and not any(ord(character) < 32 for character in value)
+    )
+
+
+def _safe_direct_name(value: Any) -> bool:
+    if not isinstance(value, str) or not value.endswith(".py"):
+        return False
+    path = PurePosixPath(value)
+    stem = path.stem.lower()
+    return (
+        path.parts == (value,)
+        and value not in {".", ".."}
+        and "\\" not in value
+        and not any(ord(character) < 32 for character in value)
+        and not stem.startswith("test")
+        and "support" not in stem
     )
 
 
@@ -92,8 +109,71 @@ def _worktree_names(root: Path, directory: str) -> set[str]:
     return names
 
 
+def _base_exception_names(
+    root: Path,
+    commit: str,
+    directory: str,
+    contract_path: str,
+) -> set[str]:
+    if not _safe_directory(contract_path):
+        raise ValueError("unsafe exception contract path")
+    treeish = f"{commit}:{contract_path}"
+    if _git(root, "cat-file", "-t", treeish).strip() != b"blob":
+        raise ValueError("exception contract is not a blob")
+    raw_size = _git(root, "cat-file", "-s", treeish).strip()
+    if not raw_size.isdigit() or int(raw_size) > EXCEPTION_CONTRACT_MAX_BYTES:
+        raise ValueError("exception contract is oversized")
+    try:
+        contract = json.loads(_git(root, "cat-file", "blob", treeish).decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ValueError("exception contract is malformed") from error
+    entries = (
+        contract.get("direct_root_exceptions")
+        if isinstance(contract, dict)
+        else None
+    )
+    if not isinstance(entries, list) or len(entries) > 64:
+        raise ValueError("exception contract entries are missing or invalid")
+    allowed: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) != {
+            "name",
+            "owner",
+            "role",
+            "caller_path",
+        }:
+            raise ValueError("exception entry shape is invalid")
+        name = entry.get("name")
+        owner = entry.get("owner")
+        role = entry.get("role")
+        caller_path = entry.get("caller_path")
+        if (
+            not _safe_direct_name(name)
+            or not isinstance(owner, str)
+            or not 1 <= len(owner) <= 128
+            or owner.strip() != owner
+            or any(ord(character) < 32 for character in owner)
+            or role not in EXCEPTION_ROLES
+            or not isinstance(caller_path, str)
+            or not _safe_directory(caller_path)
+            or "/" not in caller_path
+            or not caller_path.endswith(".py")
+            or name in allowed
+        ):
+            raise ValueError("exception entry values are invalid")
+        caller_treeish = f"{commit}:{directory}/{caller_path}"
+        if _git(root, "cat-file", "-t", caller_treeish).strip() != b"blob":
+            raise ValueError("exception caller is not a committed blob")
+        allowed.add(name)
+    return allowed
+
+
 def check_root_cardinality(
-    repository: Path, base_commit: str, directory: str
+    repository: Path,
+    base_commit: str,
+    directory: str,
+    *,
+    exception_contract: str | None = None,
 ) -> dict[str, Any]:
     """Compare direct file names at ``base_commit`` with the current worktree."""
     if not _safe_directory(directory):
@@ -126,24 +206,53 @@ def check_root_cardinality(
 
     added = sorted(current - baseline)
     removed = sorted(baseline - current)
+    approved: list[str] = []
+    if added and exception_contract is not None:
+        try:
+            allowed = _base_exception_names(
+                root, resolved, directory, exception_contract
+            )
+        except (ValueError, subprocess.SubprocessError):
+            return {
+                "ok": False,
+                "state": "BLOCKED",
+                "base_commit": resolved,
+                "directory": directory,
+                "exception_contract": exception_contract,
+                "baseline_direct_files": len(baseline),
+                "current_direct_files": len(current),
+                "baseline_names_sha256": _names_hash(baseline),
+                "current_names_sha256": _names_hash(current),
+                "added_direct_files": added,
+                "removed_direct_files": removed,
+                "approved_direct_files": [],
+                "unapproved_direct_files": added,
+                "reason_codes": ["ROOT_CARDINALITY_EXCEPTION_CONTRACT_INVALID"],
+                "offending_paths": [f"{directory}/{name}" for name in added],
+            }
+        approved = sorted(set(added) & allowed)
+    unapproved = sorted(set(added) - set(approved))
     reasons: list[str] = []
-    if added:
+    if unapproved:
         reasons.append("ROOT_DIRECT_FILE_ADDED")
-    if len(current) > len(baseline):
+    if len(current - set(approved)) > len(baseline):
         reasons.append("ROOT_DIRECT_FILE_CARDINALITY_GROWTH")
     return {
         "ok": not reasons,
         "state": "ADMITTED" if not reasons else "BLOCKED",
         "base_commit": resolved,
         "directory": directory,
+        "exception_contract": exception_contract,
         "baseline_direct_files": len(baseline),
         "current_direct_files": len(current),
         "baseline_names_sha256": _names_hash(baseline),
         "current_names_sha256": _names_hash(current),
         "added_direct_files": added,
         "removed_direct_files": removed,
+        "approved_direct_files": approved,
+        "unapproved_direct_files": unapproved,
         "reason_codes": reasons,
-        "offending_paths": [f"{directory}/{name}" for name in added],
+        "offending_paths": [f"{directory}/{name}" for name in unapproved],
     }
 
 
@@ -154,9 +263,13 @@ def main() -> None:
     check.add_argument("--root", type=Path, default=Path.cwd())
     check.add_argument("--base-commit", required=True)
     check.add_argument("--directory", default=".agents/_tools")
+    check.add_argument("--exception-contract")
     arguments = parser.parse_args()
     result = check_root_cardinality(
-        arguments.root, arguments.base_commit, arguments.directory
+        arguments.root,
+        arguments.base_commit,
+        arguments.directory,
+        exception_contract=arguments.exception_contract,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     raise SystemExit(0 if result["ok"] else 2)

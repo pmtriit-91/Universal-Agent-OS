@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eight focused checks for the direct-root cardinality primitive."""
+"""Twelve focused checks for the direct-root cardinality primitive."""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ from typing import Any
 from root_cardinality import check_root_cardinality
 
 TOOL = Path(__file__).with_name("root_cardinality.py")
+CONTRACT_PATH = "tools/tooling_topology/topology.json"
+MISSING_CONTRACT = object()
 
 
 def _git(root: Path, *arguments: str) -> str:
@@ -27,7 +29,25 @@ def _write(root: Path, relative: str, content: str = "x\n") -> None:
     target.write_text(content, encoding="utf-8")
 
 
-def _repository(parent: Path, identifier: str) -> tuple[Path, str]:
+def _exception(
+    *,
+    name: str = "approved.py",
+    role: str = "stable-public-entrypoint",
+    caller_path: str = "group/caller.py",
+) -> dict[str, str]:
+    return {
+        "name": name,
+        "owner": "fixture-owner",
+        "role": role,
+        "caller_path": caller_path,
+    }
+
+
+def _repository(
+    parent: Path,
+    identifier: str,
+    exception_entries: Any = MISSING_CONTRACT,
+) -> tuple[Path, str]:
     root = parent / identifier
     root.mkdir()
     _git(root, "init", "-q")
@@ -36,6 +56,13 @@ def _repository(parent: Path, identifier: str) -> tuple[Path, str]:
     _write(root, ".gitignore", "*.cache\n")
     _write(root, "tools/a.py")
     _write(root, "tools/group/old.py")
+    if exception_entries is not MISSING_CONTRACT:
+        _write(root, "tools/group/caller.py")
+        _write(
+            root,
+            CONTRACT_PATH,
+            json.dumps({"direct_root_exceptions": exception_entries}) + "\n",
+        )
     _git(root, "add", ".")
     _git(root, "commit", "-qm", "baseline")
     return root, _git(root, "rev-parse", "HEAD")
@@ -137,6 +164,72 @@ def main() -> None:
         check(
             "cli-preserves-result-and-exit-contract",
             cli.returncode == 0 and json.loads(cli.stdout)["state"] == "ADMITTED",
+        )
+
+        root, base = _repository(parent, "approved", [_exception()])
+        _write(root, "tools/approved.py")
+        result = check_root_cardinality(
+            root, base, "tools", exception_contract=CONTRACT_PATH
+        )
+        check(
+            "base-approved-stable-entrypoint-is-admitted",
+            result["ok"] and result["approved_direct_files"] == ["approved.py"],
+        )
+
+        root, base = _repository(parent, "exact-name", [_exception()])
+        _write(root, "tools/approved-v2.py")
+        exact = check_root_cardinality(
+            root, base, "tools", exception_contract=CONTRACT_PATH
+        )
+        root, base = _repository(parent, "self-authorized", [])
+        _write(
+            root,
+            CONTRACT_PATH,
+            json.dumps({"direct_root_exceptions": [_exception()]}) + "\n",
+        )
+        _write(root, "tools/approved.py")
+        self_authorized = check_root_cardinality(
+            root, base, "tools", exception_contract=CONTRACT_PATH
+        )
+        check(
+            "matching-is-exact-and-worktree-cannot-self-authorize",
+            exact["reason_codes"]
+            == ["ROOT_DIRECT_FILE_ADDED", "ROOT_DIRECT_FILE_CARDINALITY_GROWTH"]
+            and self_authorized["reason_codes"]
+            == ["ROOT_DIRECT_FILE_ADDED", "ROOT_DIRECT_FILE_CARDINALITY_GROWTH"],
+        )
+
+        root, base = _repository(
+            parent,
+            "invalid-taxonomy",
+            [_exception(role="internal-implementation")],
+        )
+        _write(root, "tools/approved.py")
+        invalid_taxonomy = check_root_cardinality(
+            root, base, "tools", exception_contract=CONTRACT_PATH
+        )
+        check(
+            "internal-role-contract-fails-closed",
+            invalid_taxonomy["reason_codes"]
+            == ["ROOT_CARDINALITY_EXCEPTION_CONTRACT_INVALID"],
+        )
+
+        root, base = _repository(parent, "missing-contract")
+        _write(root, "tools/approved.py")
+        missing_contract = check_root_cardinality(
+            root, base, "tools", exception_contract=CONTRACT_PATH
+        )
+        root, base = _repository(parent, "malformed-contract", {})
+        _write(root, "tools/approved.py")
+        malformed_contract = check_root_cardinality(
+            root, base, "tools", exception_contract=CONTRACT_PATH
+        )
+        check(
+            "missing-and-malformed-contracts-fail-closed",
+            missing_contract["reason_codes"]
+            == ["ROOT_CARDINALITY_EXCEPTION_CONTRACT_INVALID"]
+            and malformed_contract["reason_codes"]
+            == ["ROOT_CARDINALITY_EXCEPTION_CONTRACT_INVALID"],
         )
 
     passed = sum(1 for item in cases if item["passed"])

@@ -16,6 +16,7 @@ ARTIFACT_CLASSES = {"source-test", "documentation", "data", "generated"}
 INPUT_MAX_BYTES = 1_048_576
 FULL_COMMIT_LENGTH = 40
 TOOLS_ROOT = ".agents/_tools"
+TOOLS_ROOT_EXCEPTION_CONTRACT = ".agents/_tools/tooling_topology/topology.json"
 
 
 class CapacityError(ValueError):
@@ -220,7 +221,12 @@ def check_growth(repository: Path, envelope: Any) -> dict[str, Any]:
         base = _base_commit(root, requested_base)
         root_cardinality: dict[str, Any] | None = None
         if _touches_tools_root(rules):
-            root_cardinality = check_root_cardinality(root, base, TOOLS_ROOT)
+            root_cardinality = check_root_cardinality(
+                root,
+                base,
+                TOOLS_ROOT,
+                exception_contract=TOOLS_ROOT_EXCEPTION_CONTRACT,
+            )
             if not root_cardinality["ok"]:
                 return {
                     **root_cardinality,
