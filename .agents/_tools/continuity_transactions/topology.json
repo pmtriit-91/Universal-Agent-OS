@@ -10,10 +10,22 @@
       "depends_on": [
         "_tools/continuity_transactions/contracts.py",
         "_tools/continuity_transactions/catalog_inventory.py",
+        "_tools/continuity_transactions/catalog_initialization.py",
         "_tools/continuity_transactions/plan_validation.py",
         "_tools/continuity_transactions/receipt_validation.py"
       ],
       "focused_shard": "_tools/continuity_transactions/test_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_transactions/catalog_initialization.py",
+      "owner": "continuity-transactions-catalog-initialization",
+      "role": "initial-catalog-target-validation-and-projection",
+      "depends_on": [
+        "_tools/continuity_transactions/contracts.py", "_tools/continuity_transactions/catalog_inventory.py",
+        "_tools/agent_os_continuity.py", "_tools/agent_os_context_memory.py",
+        "self:binding-path-source_descriptor-validate_target"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_catalog_initialization.py"
     },
     {
       "entrypoint": "_tools/continuity_transactions/catalog_inventory.py",

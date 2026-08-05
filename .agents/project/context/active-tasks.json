@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-tx2b-catalog-initialization",
+      "title": "Extract bounded continuity catalog initialization",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/catalog_initialization.py",
+        ".agents/_tools/continuity_transactions/test_catalog_initialization.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "c1b4d4989da53bc3a51aca7ea20f4c7f71e36e2a",
+      "status": "active",
+      "claimed_at": "2026-08-05T13:01:20Z",
+      "updated_at": "2026-08-05T13:01:20Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-a3758a2fadcb5b9a0c980e3e.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/catalog_inventory.py",
+        ".agents/_tools/continuity_transactions/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
