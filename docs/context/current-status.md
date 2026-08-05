@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-03
+Cập nhật: 2026-08-05
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -25,18 +25,25 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   partial-loss và clean-clone vẫn thuộc dependency chain SP2.
 - P2a2a generation-2 contract đã handoff. P2a2b chưa được claim lại và đang
   **FROZEN** đến khi BR remediation lane hoàn tất.
-- BR0–BR3 và BR4a–BR4e đã handoff. Projection BR4f hiện tại reconcile đúng ba
-  authority đã inventory: current status, W6 registry và BR plan; terminal state
-  chính xác đọc từ Context Memory.
-- Checkpoint BR4e gần nhất giữ Context Memory `FRESH`, lifecycle/Adapter `BOUND`,
-  Core `301/301`, documentation/phase-review `6/6` và portable paths `12/12`.
+- BR0–BR4 đã handoff. Trong BR5, owner inventory BR5a, restore target-analysis
+  RS1, RS2 inventory và cả hai child RS2a-I/RS2a-D đã đóng bền vững. CM0 được
+  disposition `SATISFIED_BY_PREDECESSOR` qua BR5a; không phải child còn thiếu.
+- Checkpoint RS2a-D tại `2e6d54e` giữ Context Memory `FRESH`, lifecycle/Adapter
+  `BOUND`, Core `307/307`, documentation/phase-review `6/6` và portable paths
+  `12/12`. RS2b0 chưa được claim.
 
 ## Next action bắt buộc
 
-1. Nếu Context Memory còn task BR4f active, chỉ hoàn tất reconciliation, Final
-   Review, content commit, terminal handoff và refresh.
-2. Khi BR4f đã terminal, claim riêng BR5 oversized-owner decomposition.
-3. Chỉ sau BR5 handoff mới inventory/claim lại P2a2b.
+1. Nếu Context Memory còn task `aos15-w6-br5-gr0-authority-reconciliation` active,
+   chỉ đồng bộ current status, W6 registry và BR plan rồi Final Review, content
+   commit, terminal handoff và refresh; không chạm source/test hoặc `_tools`.
+2. Sau GR0 terminal handoff, exact next là một task BR5-NAV0 inventory-only để đo
+   cardinality, owner, inbound reference và placement constraint của `_tools`;
+   NAV0 không được move/rename file hoặc claim implementation.
+3. RS2b0 giữ nguyên contract năm path/`380` dòng nhưng chưa được claim và bị chặn
+   đến khi NAV0 có durable disposition. RS2b1, RS3–RS5, TX/LC/CL/X tiếp tục blocked
+   theo dependency gốc.
+4. Chỉ sau BR5 handoff mới inventory/claim lại P2a2b.
 
 Khi resume P2a2b phải khóa exact `MIGRATION_REQUIRED`, content-hash matching,
 recursive forbidden-payload scan và byte budget. Scope không được lấn sang

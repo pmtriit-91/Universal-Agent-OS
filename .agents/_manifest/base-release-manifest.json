@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-rs2ai-stage-plan-working",
-  "created_at": "2026-08-03T15:24:45Z",
+  "release_id": "aos15-w6-br5-gr0-authority-reconciliation-working",
+  "created_at": "2026-08-05T02:12:01Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1539d66d436784938e84dce77f274657df785a4a"
+    "created_from_repository_head": "2e6d54e873e90e2742356e0494f1d49d3b412580"
   },
   "excluded_scopes": [
     "project/**",

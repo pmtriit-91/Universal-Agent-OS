@@ -1,6 +1,6 @@
 # AOS-15 W6 — Bloat containment audit và remediation lane
 
-Trạng thái: **BR0–BR4 HANDED_OFF; BR5 DECOMPOSITION CURRENT; exact task state thuộc Context Memory**
+Trạng thái: **BR0–BR4 HANDED_OFF; BR5 ACTIVE; exact task state thuộc Context Memory**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -123,8 +123,8 @@ trỏ Git commit/path cũ; move hiện tại cần migration map và compatibili
 | BR1 | File-growth ratchet và capacity admission | Handed off; refresh cuối `1649a86` |
 | BR2 | Task Ledger v2 parent index | Handed off; refresh cuối `ab700c3` |
 | BR3 | Bounded load và quick/deep doctor | Handed off; refresh cuối `9b08e81` |
-| BR4 | Governance authority compaction | BR4f reconciliation projection hiện tại; terminal state thuộc Context Memory |
-| BR5 | Oversized module decomposition + integration | BR4f đã handoff; exact BR5 child state thuộc Context Memory |
+| BR4 | Governance authority compaction | Handed off; refresh cuối `5ab0b8a` |
+| BR5 | Oversized module decomposition + integration | Active; BR5a, RS1, RS2 inventory và RS2a complete; GR0/NAV0 giữ interruption routing trước RS2b0 |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
 
 Parent registry chỉ là index. Mỗi node implementation phải có task claim, exact
@@ -1031,7 +1031,7 @@ content commit và handoff riêng. Không child nào vừa extraction vừa thê
 
 | Sub-plan | Child tuần tự | Concern được sở hữu |
 | --- | --- | --- |
-| CM0 | predecessor audit | Verify six Context Memory boundaries/topology và no-growth; không production mutation |
+| CM0 | predecessor audit | `SATISFIED_BY_PREDECESSOR` qua BR5a; không phải executable child còn thiếu |
 | RS | RS1, RS2 parent, RS3–RS5 | target analysis; nested stage/plan split; backup lifecycle; receipt contract; apply orchestration |
 | TX | TX1–TX5 | contract validation; catalog inventory/init; transition planning; backup/repair/rollback; apply engine |
 | LC | LC1–LC5 | release tree/provenance; update transaction; vendor/Core/skills; binding/Adapter/doctor; builders/CLI integration |
@@ -1071,7 +1071,8 @@ plan `10/10`, restore regression `23/23` trong `91s`; `py_compile`, focused Ruff
 Pyright exact-file đều sạch. Working manifest/Core `305/305`, lifecycle/Adapter
 `BOUND`, documentation/phase-review `6/6`, portable paths `12/12`; hosted CI không
 được gọi. Tám Ruff finding hiện hữu trong facade thuộc baseline và không bị mở rộng.
-RS2 vẫn chưa claim và chỉ được mở sau RS1 terminal handoff/refresh.
+RS1 handoff chỉ mở quyền inventory RS2 trên exact refreshed base; nó không mở
+RS2 implementation, TX/LC/CL/X hoặc P2a2b.
 
 RS2 inventory-only tại base `f84ca1609034980bd5dbf3968eed2657548df3df`
 trả `STOP_AND_SPLIT`. `stage_bundle` là `104` dòng, `plan_restore` `163` và
@@ -1118,23 +1119,28 @@ lifecycle/Adapter `BOUND`, portable paths `12/12`, documentation/phase-review
 `6/6`. Content `94e12fc`, handoff `7414ed0`, receipt
 `handoff-c235f700a8f7d35f04d31326`; hosted CI không chạy.
 
-RS2b0/RS2b1 tiếp tục chỉ sở hữu facade, một internal module, domain topology, một
-focused shard và file plan này; working manifest cùng Context Memory state là generated. Outer
-`agent_os_continuity_portability.py`, test driver lớn, schema, backup/receipt/apply,
-P2a2b và hosted CI đều read-only. Exact next sau terminal handoff của inventory là
-**RS2a-I** sau khi claim RS2a cũ được đóng bằng split handoff; RS2a-D, RS2b0/RS2b1
-và RS3–RS5 vẫn blocked.
+RS2a parent đã complete: implementation content `94e12fc`, implementation handoff
+`7414ed0`, documentation content `648149e`, closeout handoff `c9aaad5`, receipt
+`handoff-51f29d28e66ee6eb23dba733` và refresh `2e6d54e`.
 
-RS2 inventory Final Review: **PASS**. Capacity `ADMITTED` ở `0/0` source-test,
-`29/100` documentation và `0` data; documentation/phase-review `6/6`, portable
-paths `12/12`, diff sạch. Source, test, schema, topology và release state không đổi;
-nested split loại cả reverse import lẫn duplicated restore contract.
+GR0 là reconciliation documentation-only trên đúng ba authority: current status, W6
+registry và file này; trần `120` documentation line, `0` source/test/data mutation.
+Owner chèn interruption sau RS2a vì snapshot `_tools` có `110` root file, gồm `72`
+test/test-config, trong khi capacity ratchet hiện chưa chặn directory cardinality.
+Inventory-only được chọn để khóa evidence/placement trước; mass-move bị bác bỏ vì
+trộn compatibility, test discovery và historical-path risk trong một claim.
+Sau GR0 terminal handoff, exact next là **BR5-NAV0 inventory-only** để đo root
+cardinality, owner, inbound reference và placement constraint của `_tools`; NAV0
+không được move/rename hoặc claim implementation. RS2b0 là original next trong RS
+graph nhưng vẫn unclaimed và bị NAV0 chặn; contract năm path/`380` dòng của RS2b0,
+RS2b1 cùng dependency RS3–RS5/TX/LC/CL/X không đổi. P2a2b và hosted CI tiếp tục
+read-only. Từ GR0, parent plan chỉ giữ current routing/receipt ID; task evidence và
+Final Review chi tiết phải ở task ledger/handoff/Git thay vì append execution diary.
 
-BR5a Final Review: **PASS_AFTER_REMEDIATION**. Review đã sửa registry BR4f stale và
-thay method count ước lượng bằng AST count; không còn blocker/material finding trong
-scope. Capacity `ADMITTED` ở `0/0` source-test, `83/120` documentation và `0` data;
-documentation/phase-review `6/6`, portable paths `12/12`, Context Memory topology
-parity `8/8`, diff sạch. Inventory không sửa source, test, schema hoặc runtime.
+Checkpoint inventory đã đóng bền vững: BR5a content `614f530`, handoff `fa67392`,
+refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
+content `0f30cf7`, handoff `e3ca5ac`, refresh `3362788`, receipt
+`handoff-c1adf0d2e5a7a1f5cfea04d9`. Exact Final Review thuộc các receipt/Git đó.
 
 ## Challenge findings
 

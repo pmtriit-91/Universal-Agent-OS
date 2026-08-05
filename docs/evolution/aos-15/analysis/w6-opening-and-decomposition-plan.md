@@ -141,8 +141,8 @@ P2a2b.
 | BR4c | Compact AOS-15 phase charter | Content `5610c7a`; handoff `d9b0fe7`; refresh `04cc5ff` |
 | BR4d | Compact riêng section AOS-15 của roadmap | Content `9268060`; handoff `e8c5159`; refresh `556537b` |
 | BR4e | Compact current status | Content `c4dcbd9`; handoff `36244a7`; refresh `260dcb5` |
-| BR4f | Reconcile authority/link/duplication | Reconciliation projection hiện tại; exact terminal state đọc từ Context Memory |
-| BR5 | Oversized owner decomposition | Blocked by BR4f handoff |
+| BR4f | Reconcile authority/link/duplication | Content `07daf98`; handoff `d371d85`; refresh `5ab0b8a` |
+| BR5 | Oversized owner decomposition | Active; BR5a, RS1, RS2 inventory và RS2a complete; GR0/NAV0 giữ interruption routing trước RS2b0 |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
 
 Exact BR child scope, capacity, challenge và resume conditions thuộc bloat plan;
@@ -155,13 +155,15 @@ không sao chép checkpoint detail vào đây.
   available, Genesis state-aware `missing`.
 - P2a2a đã đóng bền vững: content `da3349a`, handoff `6bff064`, refresh `b6473c9`,
   receipt `handoff-33089512f004989c8ba8ef41`.
-- BR3d1 đã đóng bền vững: content `8b40dc2`, handoff `b019f76`, refresh `9b08e81`,
-  receipt `handoff-d9850877904c25a71f6a57fe`.
-- BR4a–BR4e đã đóng bền vững; checkpoint registry phía trên là navigation surface,
-  exact receipt/task state thuộc Context Memory và BR plan.
-- BR4f chỉ reconcile ba path đã inventory: current status, W6 registry và BR plan.
-  Nếu task còn active, chỉ đóng BR4f; nếu terminal handoff/refresh đã tồn tại, exact
-  next child là BR5. Không claim BR5 hoặc P2a2b cùng task.
+- BR4 đã đóng bền vững; BR5a owner inventory, RS1 target-analysis, RS2 inventory và
+  RS2a implementation/documentation closeout đều đã handoff. RS2a-D receipt hiện
+  tại là `handoff-51f29d28e66ee6eb23dba733`; refresh `2e6d54e`.
+- GR0 chỉ reconcile ba authority đã claim: current status, file này và BR plan. Nếu
+  task còn active, chỉ đóng GR0. Sau terminal handoff, exact next là BR5-NAV0
+  inventory-only; NAV0 không move/rename `_tools` hoặc claim implementation.
+- RS2b0 là original next của RS graph nhưng vẫn unclaimed và bị NAV0 chặn. Contract
+  năm path/`380` dòng của nó không đổi; RS2b1, RS3–RS5, TX/LC/CL/X giữ dependency
+  gốc và không được kéo vào GR0/NAV0.
 - P2a2b vẫn frozen. Điểm phải khóa khi resume là exact `MIGRATION_REQUIRED`,
   content-hash matching, recursive forbidden-payload scan và byte budget; không lấn
   transaction/portability.
