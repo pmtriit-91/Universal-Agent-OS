@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000036",
+  "sequence": 36,
+  "records": [
+    {
+      "id": "aos15-w6-br5-nav1b2-base-bound-root-exceptions",
+      "title": "Add Git-base-bound stable public tools entrypoint exceptions",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/tooling_topology/root_cardinality.py",
+        ".agents/_tools/tooling_topology/test_root_cardinality.py",
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/tooling_topology/topology.json"
+      ],
+      "base_commit": "face301db467ffa838e80671150a9d778a81303c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T03:25:35Z",
+      "updated_at": "2026-08-05T03:29:38Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e79a2d72316167da62963356.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/tooling_topology/root_cardinality.py",
+        ".agents/_tools/agent_os_capacity.py",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/tooling_topology/test_root_cardinality.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/tooling_topology/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000035",
+  "successor": null
+}

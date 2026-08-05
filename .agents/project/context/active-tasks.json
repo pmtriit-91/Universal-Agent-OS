@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-nav1b2-base-bound-root-exceptions",
-      "title": "Add Git-base-bound stable public tools entrypoint exceptions",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/tooling_topology/root_cardinality.py",
-        ".agents/_tools/tooling_topology/test_root_cardinality.py",
-        ".agents/_tools/agent_os_capacity.py",
-        ".agents/_tools/test-task-growth-ratchet.py",
-        ".agents/_tools/tooling_topology/topology.json"
-      ],
-      "base_commit": "7c4218d972ced8db2a7968a4337a86dc768410b2",
-      "status": "active",
-      "claimed_at": "2026-08-05T03:25:35Z",
-      "updated_at": "2026-08-05T03:25:35Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-e79a2d72316167da62963356.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/tooling_topology/root_cardinality.py",
-        ".agents/_tools/agent_os_capacity.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "b061ad26f1dda268c4bfe2c6fef13fbab3791de26a392dc78f05561d03d2a3b3"
+    "sha256": "9c10fefbb9044c7cdb4417921063f8f505760dce6d99425c6b74818b2450cfb3"
   }
 }
