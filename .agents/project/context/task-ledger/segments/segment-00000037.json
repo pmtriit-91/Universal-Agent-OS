@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000037",
+  "sequence": 37,
+  "records": [
+    {
+      "id": "aos15-w6-br5-nav1b3-root-governance-parity",
+      "title": "Align root-cardinality planner reviewer and maintenance projections",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/_tools/test-task-capacity-contract.py"
+      ],
+      "base_commit": "adfb9ac874a78c13a831444f279cbbced7c94b3d",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T03:31:45Z",
+      "updated_at": "2026-08-05T03:34:10Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-f1bf67694372251d4419c551.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/tooling_topology/root_cardinality.py",
+        ".agents/_tools/agent_os_capacity.py",
+        "docs/work-governance-contract.md",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/_tools/test-task-capacity-contract.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000036",
+  "successor": null
+}

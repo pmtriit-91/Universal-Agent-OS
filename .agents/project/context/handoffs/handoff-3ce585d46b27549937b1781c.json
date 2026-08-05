@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3ce585d46b27549937b1781c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-nav1b3-root-governance-parity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "adfb9ac874a78c13a831444f279cbbced7c94b3d",
+  "created_at": "2026-08-05T03:34:10Z",
+  "verified_outcomes": [
+    "Planner, reviewer, and Agent OS maintenance projections now require root-cardinality admission from the same resolved base for every task declaring .agents/_tools paths.",
+    "The projections require exact base-committed stable-public-entrypoint or global-runner exceptions and classify self-authorized worktree exceptions as STOP_AND_SPLIT blockers without inventing numeric thresholds.",
+    "Final Review PASS: the existing capacity-contract fixture now checks current W6 parent-registry authority and passed 10/10; final capacity was ADMITTED at 19/180 source-test and 16/180 documentation lines, both root shards passed 12/12, manifest 310/310, cross-project 3/3, package 1/1, and live root remained 110 to 110."
+  ],
+  "unresolved_risks": [
+    "The root exception list remains intentionally empty; future exceptions require a prior independently reviewed commit.",
+    "Legacy _tools migrations NAV-CM, NAV-CP, and NAV-DOM remain separate checkpoints before NAV-X and must not be folded into RS2b0.",
+    "Project Genesis remains absent and 23 historical Context Memory evidence warnings remain outside this task."
+  ],
+  "next_action": "Return to the frozen BR5 graph and claim RS2b0 only under its five-path and 380-line contract with a nested module and focused shard; keep legacy migration and P2a2b out of scope.",
+  "evidence": [
+    {
+      "path": ".agents/workflows/planner.md",
+      "sha256": "648c5dcd0b4dd27f3bacf7ebd6b40b1388cfde29ff5498dffccc2e68b75c8190",
+      "git_commit": "adfb9ac874a78c13a831444f279cbbced7c94b3d"
+    },
+    {
+      "path": ".agents/workflows/reviewer.md",
+      "sha256": "374042a357c2b31fd1a2ab784eb43922f66aeaf12407c4ac7abcae97c8471920",
+      "git_commit": "adfb9ac874a78c13a831444f279cbbced7c94b3d"
+    },
+    {
+      "path": ".agents/skills/agent-os-maintenance/SKILL.md",
+      "sha256": "9a1a34b6dc0d269931e0c237a65d99fef495f9571b78d50bb1cbef30eb0e663e",
+      "git_commit": "adfb9ac874a78c13a831444f279cbbced7c94b3d"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "d3ac17757215955fa5708a2d4a9acf6b52756d112a999bb1fcba0f4315642434",
+      "git_commit": "adfb9ac874a78c13a831444f279cbbced7c94b3d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "85d53030fa94a27668385aa75fdd795659db4a0869ebb4ef2256600dd9ff620d",
+      "git_commit": "adfb9ac874a78c13a831444f279cbbced7c94b3d"
+    }
+  ],
+  "content_sha256": "4ae6be9f9e6e74132bc031d9087c059ea81a54574d023d725525579d62b65632"
+}
