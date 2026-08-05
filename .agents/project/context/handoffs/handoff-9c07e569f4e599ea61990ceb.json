@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9c07e569f4e599ea61990ceb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs5b-apply-extraction",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "62007185163d955d240da89a3cee09610f9d50f8",
+  "created_at": "2026-08-05T10:11:57Z",
+  "verified_outcomes": [
+    "RS5b chỉ sửa đúng bảy path non-generated đã khóa; restore facade giảm từ 359 xuống 50 dòng, apply_orchestration.py có 319 dòng, topology có 10 entry tại content commit 6200718.",
+    "apply_restore giữ nguyên AST SHA-256 637093cff24e3b1a4cc6dded2d1a8ba88a5274a4f4a394c2be9ed47e38236ac4; public identity, MRO, instance monkeypatch, one-way import và self-dispatch routing đều được khóa.",
+    "Capacity ADMITTED: tổng source/test growth 329/400, module 319/340, topology tăng 8/12 dòng, target proof tăng 2 dòng và direct _tools cardinality 110/110.",
+    "Focused apply, target-analysis, receipt-validation, receipt-builder, backup-lifecycle và dependency-apply đều 8/8; Windows restore 10/10; restore aggregate 23/23 trong 66.410 giây dưới timeout 120 giây, có heartbeat, process-tree kill và zero automatic retry.",
+    "Ruff, Ruff format và Pyright exact-path sạch; manifest provenance 10/10, portable paths 12/12, lifecycle/Core/Adapter BOUND với working manifest 324/324.",
+    "GitHub Actions không được gọi; hosted CI tiếp tục giữ workflow_dispatch thủ công theo chỉ đạo của owner."
+  ],
+  "unresolved_risks": [
+    "RS hoàn tất sau terminal handoff này, nhưng child kế tiếp của BR5 phải được chọn lại từ canonical parent plan; không suy đoán hay mở nhiều node cùng lúc.",
+    "TX/LC/CL/X, legacy migration và P2a2b vẫn ngoài scope cho đến khi có claim và plan authority chính xác; transaction/portability semantics không bị RS5b mở rộng.",
+    "Historical Context Memory warnings và Genesis missing không đổi; chúng không phải regression của RS5b."
+  ],
+  "next_action": "Commit terminal handoff và refresh Context Memory. Sau đó đọc lại canonical BR5 parent plan, chỉ claim đúng một child bounded kế tiếp sau RS5; nếu TX chưa được định nghĩa đủ chi tiết thì mở inventory/decomposition boundary trước, không tự bịa implementation và không mở nhiều node.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "12ac39a27404f4694cbdd5d8af2cec57095986588b9d2f318b15929516d5d154",
+      "git_commit": "62007185163d955d240da89a3cee09610f9d50f8"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/apply_orchestration.py",
+      "sha256": "717d26c0b364720211ac62dcd7c8f33a13a609d02191035d2bed546f7797dc08",
+      "git_commit": "62007185163d955d240da89a3cee09610f9d50f8"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "a92808cf3188eaba87ae4bd761f9776986f60dd31dbcd40ce5a588f2f631da84",
+      "git_commit": "62007185163d955d240da89a3cee09610f9d50f8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d39a1424abe19b4fbd7b8586487d75218bb7bc205a02798f2be7ee498956a021",
+      "git_commit": "62007185163d955d240da89a3cee09610f9d50f8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "c24a1d269fd0e3c4f4feb00503f4c81dd3cc88ed19ed18108b95214d90650d5c",
+      "git_commit": "62007185163d955d240da89a3cee09610f9d50f8"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-0e4604efdd3e4eaca07f5a5c.json",
+      "sha256": "c7494d7e664c84f55f411b58b3d11fc3500d9309c0de4c4d6c5fad95b92d30cc",
+      "git_commit": "62007185163d955d240da89a3cee09610f9d50f8"
+    }
+  ],
+  "content_sha256": "5fdb5e27a9abc216de80d4f3c8ccd5da5f7d9e25480a67e0d17ad0b711db7d61"
+}
