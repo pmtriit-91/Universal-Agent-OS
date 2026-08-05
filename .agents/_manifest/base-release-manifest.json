@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-rs3b0-caller-proof-working",
-  "created_at": "2026-08-05T08:42:23Z",
+  "release_id": "aos15-w6-br5-rs3b1-backup-lifecycle-working",
+  "created_at": "2026-08-05T08:51:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f32b499f17100eb575bf2ae7f5cf4a4538123beb"
+    "created_from_repository_head": "3fce24080c6fb968221164ad3f43522fe7d6c52d"
   },
   "excluded_scopes": [
     "project/**",
@@ -180,7 +180,7 @@
     {
       "path": "_tools/agent_os_continuity_portability_restore.py",
       "type": "file",
-      "sha256": "8c894c4337e951b6c1509c2f662290b712738638a3b9f921de0962e6fbf49eb8"
+      "sha256": "9d0efd71d282cd09c7b7328ba87d7605a26af2c092e142f2b6bc7e9876baf613"
     },
     {
       "path": "_tools/agent_os_continuity_portability_retention_archive.py",
@@ -293,6 +293,11 @@
       "sha256": "b3876056f2131afcd7c00538158da66c697d4397234644b484dc1389b80fc7f5"
     },
     {
+      "path": "_tools/continuity_portability_restore/backup_lifecycle.py",
+      "type": "file",
+      "sha256": "cd74d279bf9fa9116cfa52b532be76c745329cf47c4cf65c9d52fcc7846df2cb"
+    },
+    {
       "path": "_tools/continuity_portability_restore/backup_validation.py",
       "type": "file",
       "sha256": "c0d27fecd4c686d626584d23adef18bf93d887d4ae97677f15fec8d543c937b2"
@@ -318,6 +323,11 @@
       "sha256": "bbadb4779c75774a92e0acb60062201565ffdfbc9eba51b2926539cba24d8f02"
     },
     {
+      "path": "_tools/continuity_portability_restore/test_backup_lifecycle.py",
+      "type": "file",
+      "sha256": "a65c7424d3101160ec8a2479e3c59cd0df470f2c6fcc19e5b6167bddc2ab7600"
+    },
+    {
       "path": "_tools/continuity_portability_restore/test_backup_validation.py",
       "type": "file",
       "sha256": "b2ac13b4eee90c918c913e1a935d263b7d565368dc98ac8e0d3af30977ef7ce3"
@@ -335,7 +345,7 @@
     {
       "path": "_tools/continuity_portability_restore/topology.json",
       "type": "file",
-      "sha256": "9b27c0580168064e1809eb04f8049dfd3b98aab99f92fcf48bb1dd2fb2bdecd9"
+      "sha256": "fc05d32b56df093aba19195fd7692e5972a07a892dd5412ff4be1e89ea2d407a"
     },
     {
       "path": "_tools/module-topology-index.json",
@@ -475,7 +485,7 @@
     {
       "path": "_tools/test-continuity-portability-restore-target-analysis.py",
       "type": "file",
-      "sha256": "101943abfc71d5e9761a9b4f2661450d56b86875a7931aa75a374e2279141635"
+      "sha256": "9047ecc0f84fa4cb5471854dfcf8077b5c2b4b83c808f37a43433e0032ba5174"
     },
     {
       "path": "_tools/test-continuity-portability-restore.py",
