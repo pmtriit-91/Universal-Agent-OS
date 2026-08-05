@@ -45,16 +45,21 @@ def main() -> None:
     facade_path = "_tools/agent_os_continuity_portability_restore.py"
     analysis_path = "_tools/continuity_portability_restore/target_analysis.py"
     contracts_path = "_tools/continuity_portability_restore/contracts.py"
+    plan_validation_path = "_tools/continuity_portability_restore/plan_validation.py"
     stage_path = "_tools/continuity_portability_restore/stage_plan.py"
     shard_path = "_tools/test-continuity-portability-restore-target-analysis.py"
     contracts_shard = "_tools/continuity_portability_restore/test_contracts.py"
+    plan_validation_shard = (
+        "_tools/continuity_portability_restore/test_plan_validation.py"
+    )
     check(
         "restore-topology-declares-facade-analysis-and-shard",
         topology["public_facade"] == facade_path
         and set(entries[facade_path]["depends_on"])
-        == {analysis_path, contracts_path, stage_path}
+        == {analysis_path, contracts_path, plan_validation_path, stage_path}
         and entries[analysis_path]["focused_shard"] == shard_path
-        and entries[contracts_path]["focused_shard"] == contracts_shard,
+        and entries[contracts_path]["focused_shard"] == contracts_shard
+        and entries[plan_validation_path]["focused_shard"] == plan_validation_shard,
     )
 
     analysis_source = (SOURCE_ROOT / analysis_path).read_text(encoding="utf-8")
