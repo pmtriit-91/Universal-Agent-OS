@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000046",
+  "sequence": 46,
+  "records": [
+    {
+      "id": "aos15-w6-br5-rs4-receipt-contract-inventory",
+      "title": "Inventory and decompose BR5 restore receipt contract",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T08:58:00Z",
+      "updated_at": "2026-08-05T09:02:01Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e2258bce5c5252a67aca851e.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000045",
+  "successor": null
+}

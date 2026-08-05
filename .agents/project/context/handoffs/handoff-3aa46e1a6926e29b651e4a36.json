@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3aa46e1a6926e29b651e4a36",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs4-receipt-contract-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17",
+  "created_at": "2026-08-05T09:02:01Z",
+  "verified_outcomes": [
+    "RS4 inventory-only measured build_restore_receipt at 78 lines and validate_restore_receipt at 226 lines, for a 304-line receipt-contract family; apply_restore remains a separate 291-line RS5 concern.",
+    "The unsplit RS4 extraction was stopped before production mutation because its 304 method lines plus the nearest 180-line focused-shard floor already total 484, exceeding the 480-line ceiling before module scaffold, topology and impacted exact-dependency proof.",
+    "RS4 is now a non-executable parent with sequential RS4a receipt validation and RS4b receipt construction children; each child has exactly five named non-generated paths, independent source/module/shard/topology/case ceilings, a 120-second watchdog contract and its own Final Review/handoff boundary.",
+    "The plan binds exact AST baselines f42c99d4d71839080443aec61dbb0540eacbaef1a665316c33ad8495a63d9004 for validation and 81b84595f988f28eadb45fffe14a5372f036f5b5da38db6b7e83716be5c8c514 for construction, preserves the stable facade and one-hop topology, and keeps RS5 and deferred nodes frozen.",
+    "Final Review PASS: exact inventory diff is 40/100 documentation lines with zero source/test/data growth; capacity is ADMITTED, direct _tools remains 110/110, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12 and manifest provenance 10/10 pass under bounded supervision.",
+    "Lifecycle and Adapter are BOUND and Context Memory is FRESH. Content commit c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17 contains the complete inventory checkpoint; no production source, schema, topology, manifest payload, aggregate driver or hosted workflow changed."
+  ],
+  "unresolved_risks": [
+    "RS4a has a tight 480-line ceiling and must preserve structural, provenance, path, byte, execution-order, backup verification and exact reason precedence without weakening the existing aggregate proof.",
+    "RS4b remains blocked until RS4a has content, handoff and refresh checkpoints; its generated output must remain accepted by the extracted validator without creating a reverse import.",
+    "RS5 apply orchestration, TX/LC/CL/X, legacy _tools migration, P2a2b and hosted GitHub Actions remain outside scope; historical Context Memory warnings and missing Genesis remain unchanged."
+  ],
+  "next_action": "Commit this terminal inventory handoff and refresh Context Memory, then claim only RS4a receipt validation extraction on the exact refreshed base using the five named paths and 480-line/275-module/190-shard/12-topology-line/8-case envelope; keep RS4b, RS5 and all deferred nodes blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "0e3ee6088c54e9a3f2d49d8dcf50d3c10c2598182cf729ac5e78fd49ba5876c5",
+      "git_commit": "c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "9d0efd71d282cd09c7b7328ba87d7605a26af2c092e142f2b6bc7e9876baf613",
+      "git_commit": "c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "fc05d32b56df093aba19195fd7692e5972a07a892dd5412ff4be1e89ea2d407a",
+      "git_commit": "c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "9047ecc0f84fa4cb5471854dfcf8077b5c2b4b83c808f37a43433e0032ba5174",
+      "git_commit": "c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-e2258bce5c5252a67aca851e.json",
+      "sha256": "abbb3630e969c584f9f7eede49982567809f443eccc8d2e415e874699af35ac7",
+      "git_commit": "c0a1fe20cc86a57e4d2f57ae76c8941f54d5ae17"
+    }
+  ],
+  "content_sha256": "da0dd23760051bbb7973bb646b9a2346f1c951dc65e7932527e7bd5d3a360490"
+}
