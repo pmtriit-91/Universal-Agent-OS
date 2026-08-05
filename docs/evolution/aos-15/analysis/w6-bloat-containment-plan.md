@@ -1250,6 +1250,61 @@ documentation, `0` source/test và `0` data; capacity replay `ADMITTED`, direct
 supervisor; lifecycle/Adapter `BOUND`, Context Memory `FRESH`. Không có production,
 schema, topology, manifest payload, aggregate driver hoặc hosted workflow mutation.
 
+RS4 đã đóng bền vững qua hai child. RS4a có content `9311757`, handoff `8180911`,
+refresh `6a02629`, receipt `handoff-5f5bd8f6862a157005359eb1`; RS4b có content
+`01ce98e`, compatibility proof `10a3c13`, handoff `75bb4d1`, refresh `4f08470`,
+receipt `handoff-393377c9d47617a408e94267`. Facade giảm `669 -> 359` dòng; receipt
+validation/builder giữ nguyên AST, public identity và monkeypatch behavior. Restore
+aggregate `23/23`, Windows-path/dependency-order `3/3`, focused shards, static checks,
+documentation/phase review và lifecycle/Core/Adapter đều xanh. RS4b Final Review là
+`PASS_AFTER_REMEDIATION`; hosted CI không chạy.
+
+RS5 inventory-only tại base `4f0847096213a053c1081c9c5550576105db0fbb` trả
+`STOP_AND_SPLIT` trước production mutation. Facade hiện `359` dòng và chỉ còn
+`apply_restore` từ dòng `69..359`, đúng `291` dòng, AST SHA-256
+`637093cff24e3b1a4cc6dded2d1a8ba88a5274a4f4a394c2be9ed47e38236ac4`.
+Method này sở hữu một concern orchestration nhưng gắn bốn stage tuần tự: admission và
+lock; plan/bundle/backup validation; dependency-ordered write + post-apply doctors;
+prepared/final receipt commit và rollback recovery. Move nguyên method cần module
+tối đa khoảng `340` dòng; focused shard theo các predecessor gần nhất cần
+`150..190` dòng, nên một claim vừa source vừa dựng proof sẽ vượt ceiling `480` trước
+topology/import wiring.
+
+RS5 còn có compatibility dependency phải khai báo trước: topology hiện `89` dòng,
+`9` entry và direct `_tools` cardinality `110`. Thêm apply owner dự kiến tạo entry thứ
+`10` với tăng tối đa `12` dòng; hai receipt shard đang khóa ceiling `93` dòng và
+backup-lifecycle shard đang khóa đúng `9` entry. Ba proof đó cùng target-analysis
+topology equality phải nằm trong exact extraction scope; không được để Final Review
+phát hiện muộn rồi mở rộng claim.
+
+RS5 vì vậy là nested parent không executable gồm hai child tuần tự:
+
+| Child | Exact envelope | Acceptance |
+| --- | --- | --- |
+| RS5a | test-contract-only: `continuity_portability_restore/test_apply_orchestration.py`; plan hiện tại là authority đã commit, production/topology read-only; tối đa `190` test-source dòng, đúng `8` case | khóa AST/signature, source-owner resolution phải chấp nhận current facade nhưng yêu cầu exact `RestoreApplyOrchestrationMixin` identity/MRO khi nested owner tồn tại, public dispatch và instance monkeypatch; confirmation/ID/lock fail-closed, admission-before-backup, ordered success/finalization và rollback complete/incomplete semantics; shard phải pass trên facade hiện tại và không cần sửa khi owner chuyển nested |
+| RS5b | đúng `7` code/test path: facade, `continuity_portability_restore/apply_orchestration.py`, domain topology, target-analysis shard và ba proof `test_receipt_validation.py`, `test_receipt_builder.py`, `test_backup_lifecycle.py`; tối đa `400` source/test growth, module `340`, topology growth `12`, không thêm case | chuyển nguyên `apply_restore` sau RS5a handoff; mixin mới standalone, không kế thừa sibling owner và không import ngược facade; giữ exact AST/signature/result/reason/order/receipt/rollback/lock semantics, public identity/MRO/monkeypatch; topology khai đủ direct import + `self`-dispatch dependency, đạt `10` entry, direct root giữ `110/110`, RS5a `8/8` cùng mọi impacted regression đều xanh |
+
+Capacity envelope của cả hai child phải đo `root_cardinality` từ exact refreshed base;
+working manifest cùng task/context/projection/handoff receipt được liệt kê riêng như
+generated/release/application state, không dùng để che source/test growth.
+
+RS5a và RS5b dùng watchdog `120s`, heartbeat tối đa `5s`, process-tree kill và zero
+automatic retry. Aggregate restore `719` dòng, dependency-apply `233` dòng và
+Windows-path restore `182` dòng chỉ được chạy read-only qua bounded supervisor; không
+append hoặc sửa các driver này. Nếu một command chạm timeout thì dừng và tách proof,
+không rerun nguyên lệnh hoặc tăng timeout. Mỗi child có Capacity admission, Final
+Review, content commit, terminal handoff và Context Memory refresh riêng.
+
+RS5 inventory Final Review: **PASS_AFTER_REMEDIATION**. Architecture challenge phát
+hiện topology có thể chỉ ghi import mà bỏ các sibling dependency được dispatch qua
+`self`, và pre-extraction shard có thể chấp nhận nested owner quá rộng. Plan đã khóa
+exact mixin identity/MRO khi module tồn tại, standalone one-way owner, đủ direct +
+dispatch dependency và generated/root-cardinality accounting. Không còn blocker;
+production/test/topology/manifest payload vẫn chưa đổi ở checkpoint inventory.
+
+Exact next sau terminal handoff của inventory này chỉ là claim RS5a trên refreshed
+base. RS5b, TX/LC/CL/X, legacy migration, P2a2b và hosted CI tiếp tục blocked.
+
 Checkpoint inventory đã đóng bền vững: BR5a content `614f530`, handoff `fa67392`,
 refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
 content `0f30cf7`, handoff `e3ca5ac`, refresh `3362788`, receipt
