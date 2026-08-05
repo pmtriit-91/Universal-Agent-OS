@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5786228f21b324ee832b0c7c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs3b-backup-lifecycle",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "59d4a536551072577aa1061c92caee7a6af3dd91",
+  "created_at": "2026-08-05T08:35:07Z",
+  "verified_outcomes": [
+    "RS3b preflight was ADMITTED on base 59d4a536551072577aa1061c92caee7a6af3dd91 with the exact five-path 480-line envelope; create and rollback AST baselines remained 422efceeaf8b7dcbd435b671478a7ff3cd39c6f83d2b6431c6ffece63cbacb3f and 30f1da4d666e1ba034bb7d81c3a98e4839c970aebd5b2ffc1cc84653e50febf3.",
+    "A trial extraction fit its module, shard and topology ceilings and passed its new 8/8 focused proof, but the preceding RS3a focused shard failed 7/8 because it hard-codes all three validator caller expressions to the facade file.",
+    "Correct remediation requires changing continuity_portability_restore/test_backup_validation.py so caller ownership follows the defining method modules before and after extraction; that file is a sixth non-generated path outside RS3b's exact five-path claim.",
+    "STOP_AND_SPLIT was applied without widening the claim or gaming the assertion. Every trial RS3b source, topology and test change was reverted through apply_patch; the worktree now differs from the refreshed base only by generated active-task state, and RS3a focused proof is restored to 8/8.",
+    "No production source, topology, manifest, schema, durable plan, hosted workflow or behavior changed in this stopped workstep."
+  ],
+  "unresolved_risks": [
+    "The canonical BR5 plan must add a bounded RS3b0 caller-proof hardening prerequisite before retrying the original lifecycle extraction as RS3b1.",
+    "RS3b0 must remain test/governance-only and prove both the current facade-owned caller layout and the future topology-owned layout without weakening the exact three-caller contract.",
+    "RS3b1, RS4-RS5, TX/LC/CL/X, legacy migrations, P2a2b and hosted GitHub Actions remain blocked."
+  ],
+  "next_action": "Commit this terminal STOP_AND_SPLIT handoff and refresh Context Memory. Then claim an inventory-only plan update that decomposes RS3b into RS3b0 caller-proof hardening and RS3b1 lifecycle extraction; do not mutate production source until RS3b0 has its own content, handoff and refresh checkpoints.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-319664c7e7daa988c4db9fc7.json",
+      "sha256": "a5fd8fd9dde071a614c1f36c255cd6cfa41bbc9b8a8e9c7f7724ae138187cb1d",
+      "git_commit": "59d4a536551072577aa1061c92caee7a6af3dd91"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "1d0cbb4b2fca26626ac0daab48d1d5b5f5b21aacb9e1558a89b59412dfd5d68e",
+      "git_commit": "59d4a536551072577aa1061c92caee7a6af3dd91"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "8c894c4337e951b6c1509c2f662290b712738638a3b9f921de0962e6fbf49eb8",
+      "git_commit": "59d4a536551072577aa1061c92caee7a6af3dd91"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_validation.py",
+      "sha256": "cf20c2ff6ac8eeb1287179844ce30b43a0eaa34057fadfddc8507f5a4b2991ce",
+      "git_commit": "59d4a536551072577aa1061c92caee7a6af3dd91"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "9b27c0580168064e1809eb04f8049dfd3b98aab99f92fcf48bb1dd2fb2bdecd9",
+      "git_commit": "59d4a536551072577aa1061c92caee7a6af3dd91"
+    }
+  ],
+  "content_sha256": "f95e76611e6ac541c3975b093f04502857733849788e8cf012557d4f4fcd4bca"
+}
