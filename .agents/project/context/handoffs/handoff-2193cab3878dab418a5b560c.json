@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2193cab3878dab418a5b560c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-tx5-apply-engine",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb",
+  "created_at": "2026-08-05T14:04:12Z",
+  "verified_outcomes": [
+    "TX5 extracted acquire_lock, release_lock, verify_change_hashes, restore_changes, apply, and list_transactions to a standalone one-way ApplyEngineMixin while preserving exact method AST, signatures, facade identities, first-owner MRO, self-dispatch, instance monkeypatch behavior, confirmation and invalid-plan precedence, byte-exact restore, lock release, receipt validation dispatch, rollback, and transaction listing semantics.",
+    "Focused TX5 and all seven predecessor/contract shards passed 8/8 each under the 120-second supervisor. Transaction regression passed 16/16 and transaction-lock regression passed 6/6 twice with five-second heartbeat, process-tree kill, and zero automatic retry.",
+    "Ruff, format, Pyright, py_compile, CLI/MCP import, documentation governance, phase-review contract, portable paths, manifest provenance, lifecycle Core, Adapter, and skills checks passed. Capacity remained ADMITTED at 432/480 source-test growth, module 269/275, shard 151/190, topology +12/+12, four non-generated writable paths, direct _tools cardinality 110/110, and working manifest 341/341. Final Review was PASS."
+  ],
+  "unresolved_risks": [
+    "LC, CL, X, legacy migration, P2a2b, and hosted CI remain blocked until this terminal handoff is committed and Context Memory is refreshed. Hosted GitHub Actions were intentionally not dispatched.",
+    "Historical 23 unrecoverable legacy handoff-evidence references are unchanged, originate from older AOS-13/AOS-14 receipts, and are non-blocking for TX5; repair requires a separately governed provenance/migration task."
+  ],
+  "next_action": "Commit this TX5 terminal handoff and refresh Context Memory. TX is then complete; perform inventory/decomposition for only BR5-LC on the exact refreshed base before any lifecycle source mutation. Keep CL, X, legacy migration, P2a2b, and hosted CI blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "2521b381aadfa45663c44d031fb81c92527f81b5d9c2707b801230e21d2dcd93",
+      "git_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+      "sha256": "219daf5160e082ee201dbaaae4e86fb599c2fdeee128198702218b7541029848",
+      "git_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_transactions.py",
+      "sha256": "5375aeffa5417a75da15838871e496120c0262d755acf6f7e590b8a3aa61aae9",
+      "git_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/apply_engine.py",
+      "sha256": "30f8acb934e25daf545f78611d568662a0005f954be808ca5c051d72858ec726",
+      "git_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_apply_engine.py",
+      "sha256": "8a088cc660f45bca595a61a7ee86b1260aa7896ec289d3314bc64753a043b87a",
+      "git_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "b38b229aa5ccf443d2c1b568585831b0c63eaf78a98c9c9f8bc0ac1b1b046552",
+      "git_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "413ec23c773e1bcd06ffd7e0eec032b609b9760d2056e7fe4d5f1e7618bb2f11",
+      "git_commit": "c789193838e4cd0dcd02b5299a216d9d500afacb"
+    }
+  ],
+  "content_sha256": "a8cab54f627bc82b60f8e021643bab91125a43d7c52f33aa3e39eca63c754d10"
+}

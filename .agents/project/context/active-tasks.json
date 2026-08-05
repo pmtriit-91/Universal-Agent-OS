@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-tx5-apply-engine",
-      "title": "Extract bounded continuity apply engine",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_continuity_transactions.py",
-        ".agents/_tools/continuity_transactions/apply_engine.py",
-        ".agents/_tools/continuity_transactions/test_apply_engine.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "6b5cf62951cadc67f46f57fcd99539deeaa400d9",
-      "status": "active",
-      "claimed_at": "2026-08-05T13:42:30Z",
-      "updated_at": "2026-08-05T13:42:30Z",
-      "evidence": [
-        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-25eb602dff1ffcbb392a07cc.json",
-        ".agents/_tools/agent_os_continuity_transactions.py",
-        ".agents/_tools/continuity_transactions/recovery_planning.py",
-        ".agents/_tools/continuity_transactions/transition_planning.py",
-        ".agents/_tools/continuity_transactions/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "1ba78f03e1630baf0f0d457f7812c16abee3ee89160b8ec1c90a8299509e40e7"
+    "sha256": "4363487ec9689ec698e524646a601739aeaf5504d9b7dde246b4d79fbbc6fdff"
   }
 }
