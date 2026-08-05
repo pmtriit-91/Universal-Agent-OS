@@ -54,6 +54,25 @@ LC2 được tách giữa read-only inventory/plan và mutation/rollback transac
 được tách giữa pure binding contracts và health orchestration. Bảy child vẫn dưới
 giới hạn tám executable node của decomposition contract.
 
+### LC1 architecture checkpoint và bounded split
+
+Inventory LC1 tại base `831fe516e43f27a0adfa6b6a8d8265a3eb7576a6` phát hiện
+10 function release-tree phụ thuộc bốn helper chung còn nằm trong facade. Chuyển
+nguyên AST sẽ phải reverse-import facade, duplicate helper hoặc vượt module ceiling.
+LC1 vì vậy `STOP_AND_SPLIT` trước source mutation thành đúng hai leaf; toàn graph đạt
+giới hạn tám executable node:
+
+1. **LC1C — shared foundation/domain navigation:** chuyển và facade re-export
+   `load_json`, `dump`, `sha256_bytes`, `sha256_file`, `canonical_sha256`, `utc_now`,
+   `git_output`; ordered AST SHA256
+   `473a65582302e5036be244bcfe7f27f900ea2c1054fd44494a48e915492a1b3d`.
+   Scope gồm facade, `lifecycle/shared.py`, focused shard, domain topology, root
+   index, file plan hiện tại và working manifest. Ceiling: `320` source/test growth,
+   module `90`, shard `180`, docs `80`, đúng `8` case.
+2. **LC1R — release tree/provenance:** giữ exact family/hash/module/envelope của row
+   LC1, nhưng import helper một chiều từ LC1C. Chỉ mở sau LC1C terminal handoff và
+   refresh; LC2a và phần còn lại vẫn blocked.
+
 ## Scope và dependency contract
 
 LC1 là umbrella duy nhất tạo domain navigation. Exact writable scope ban đầu gồm:

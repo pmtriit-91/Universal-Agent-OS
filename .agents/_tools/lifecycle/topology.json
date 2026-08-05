@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "domain": "lifecycle",
+  "public_facade": "_tools/agent_os_lifecycle.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/agent_os_lifecycle.py",
+      "owner": "lifecycle",
+      "role": "public-compatibility-engine-and-cli",
+      "depends_on": ["_tools/lifecycle/shared.py"],
+      "focused_shard": "_tools/lifecycle/test_shared.py"
+    },
+    {
+      "entrypoint": "_tools/lifecycle/shared.py",
+      "owner": "lifecycle-shared-foundation",
+      "role": "json-hash-time-git-and-output-primitives",
+      "depends_on": [],
+      "focused_shard": "_tools/lifecycle/test_shared.py"
+    }
+  ]
+}

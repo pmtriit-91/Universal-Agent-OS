@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
-import hashlib
 import json
 import os
 import re
@@ -13,13 +12,22 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from agent_os_paths import portable_relative, safe_join
 from agent_os_genesis import doctor as genesis_doctor
 from agent_os_genesis_transactions import GenesisService
+from agent_os_paths import portable_relative, safe_join
+from lifecycle.shared import (
+    canonical_sha256,
+    dump,
+    git_output,
+    load_json,
+    sha256_bytes,
+    sha256_file,
+    utc_now,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -77,34 +85,6 @@ TEXT_SUFFIXES = {
 }
 
 
-def load_json(path: Path, default: Any = None) -> Any:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return default
-
-
-def dump(data: Any) -> None:
-    print(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=False))
-
-
-def sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def canonical_sha256(value: Any) -> str:
-    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return sha256_bytes(payload.encode("utf-8"))
-
-
 def normalized_binding_sections(binding: dict[str, Any]) -> dict[str, Any]:
     repository = binding.get("repository", {}) if isinstance(binding.get("repository"), dict) else {}
     workspaces = binding.get("workspaces", []) if isinstance(binding.get("workspaces"), list) else []
@@ -147,27 +127,6 @@ def normalized_binding_sections(binding: dict[str, Any]) -> dict[str, Any]:
 def expected_adapter_digests(binding: dict[str, Any]) -> dict[str, str]:
     sections = normalized_binding_sections(binding)
     return {name: canonical_sha256(value) for name, value in sections.items()}
-
-
-def utc_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-
-def git_output(*args: str) -> str | None:
-    try:
-        process = subprocess.run(
-            ["git", *args],
-            cwd=PROJECT_ROOT,
-            capture_output=True,
-            text=True,
-            timeout=10,
-            check=False,
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if process.returncode != 0:
-        return None
-    return process.stdout.strip()
 
 
 def ownership_policy(root: Path = ROOT) -> dict[str, Any]:
