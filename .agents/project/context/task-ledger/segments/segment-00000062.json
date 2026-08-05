@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000062",
+  "sequence": 62,
+  "records": [
+    {
+      "id": "aos15-w6-br5-tx4-recovery-planning",
+      "title": "Extract bounded continuity recovery planning",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/recovery_planning.py",
+        ".agents/_tools/continuity_transactions/test_recovery_planning.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9dd87eaec92349de69155882467d5a98be7358ec",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T13:30:09Z",
+      "updated_at": "2026-08-05T13:38:52Z",
+      "evidence": [
+        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-4e7da611d90ea3f57fbb233e.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_transactions/recovery_planning.py",
+        ".agents/_tools/continuity_transactions/test_recovery_planning.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000061",
+  "successor": null
+}
