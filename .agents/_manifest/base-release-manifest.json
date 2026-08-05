@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-rs5b-apply-extraction-working",
-  "created_at": "2026-08-05T10:09:21Z",
+  "release_id": "aos15-w6-br5-tx1ac-contract-foundation-working",
+  "created_at": "2026-08-05T10:50:19Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b464a93609ac08d4e9ebc320f55d3bc56e5afe4c"
+    "created_from_repository_head": "b268a8d0a96d6d9804fed1278a8bcae314e6f93c"
   },
   "excluded_scopes": [
     "project/**",
@@ -190,7 +190,7 @@
     {
       "path": "_tools/agent_os_continuity_transactions.py",
       "type": "file",
-      "sha256": "7756fb15f9ae127165f72e4afda5c7036896ad567e1b143b2c64e5406e90c056"
+      "sha256": "42bf236f8caed555e5481b27800ec919cd845a15beb3cbec854c35a2229e616a"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -378,9 +378,24 @@
       "sha256": "a92808cf3188eaba87ae4bd761f9776986f60dd31dbcd40ce5a588f2f631da84"
     },
     {
+      "path": "_tools/continuity_transactions/contracts.py",
+      "type": "file",
+      "sha256": "3e0dfcd8bc7af5073b7c4f898c3c936776e6ce632ad6929968e977c41b69ee5f"
+    },
+    {
+      "path": "_tools/continuity_transactions/test_contracts.py",
+      "type": "file",
+      "sha256": "2b218b726ee2faa41d5c808006d4d75eafa1cd9d99afc9c2e258b8f5c90946f8"
+    },
+    {
+      "path": "_tools/continuity_transactions/topology.json",
+      "type": "file",
+      "sha256": "495fbef35560fd7dda394af7e91f64980942a97a052d69abb5ca287bd5ccddf9"
+    },
+    {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "0e5c8e091cc3e35eecddfc54d9918c69572096ae5f934aad2c6ec9cbf8fb4296"
+      "sha256": "a1629ff3b63c8c0cd1c588271b95c0ebbc96864642aedd412f7d7481312c440d"
     },
     {
       "path": "_tools/module-topology.json",
@@ -515,7 +530,7 @@
     {
       "path": "_tools/test-continuity-portability-restore-target-analysis.py",
       "type": "file",
-      "sha256": "14ae5ba755a251fc9b82c655e476679781a69abd7b3c4bc2f70499d01c94b04b"
+      "sha256": "d083ac21ee5798dbd1edb7faa560d1a2ca4adb8d20f0eb567b410a85d24fe5fd"
     },
     {
       "path": "_tools/test-continuity-portability-restore.py",

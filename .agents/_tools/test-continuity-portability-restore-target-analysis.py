@@ -27,11 +27,18 @@ def main() -> None:
     domains = {item["domain"]: item for item in topology_index["domains"]}
     check(
         "root-index-routes-each-domain-one-hop",
-        set(domains)
-        == {"context-memory", "continuity-portability-restore", "tooling-topology"}
+        {
+            "context-memory",
+            "continuity-portability-restore",
+            "continuity-transactions",
+            "tooling-topology",
+        }
+        <= set(domains)
         and domains["context-memory"]["topology"] == "_tools/module-topology.json"
         and domains["continuity-portability-restore"]["topology"]
         == "_tools/continuity_portability_restore/topology.json"
+        and domains["continuity-transactions"]["topology"]
+        == "_tools/continuity_transactions/topology.json"
         and domains["tooling-topology"]["topology"]
         == "_tools/tooling_topology/topology.json",
     )

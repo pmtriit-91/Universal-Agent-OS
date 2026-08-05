@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "domain": "continuity-transactions",
+  "public_facade": "_tools/agent_os_continuity_transactions.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/agent_os_continuity_transactions.py",
+      "owner": "continuity-transactions",
+      "role": "public-compatibility-service",
+      "depends_on": [
+        "_tools/continuity_transactions/contracts.py"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_transactions/contracts.py",
+      "owner": "continuity-transactions-contracts",
+      "role": "shared-path-field-id-and-strict-json-contracts",
+      "depends_on": [
+        "_tools/agent_os_continuity.py"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_contracts.py"
+    }
+  ]
+}
