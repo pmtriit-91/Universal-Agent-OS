@@ -36,14 +36,13 @@ from agent_os_continuity_portability_foundation import (
     RESTORE_BACKUP_DIR_AGENT_REL,
     artifact_id,
     read_regular_bounded,
-    scan_tree_bounded,
 )
 from agent_os_continuity_transactions import strict_document
 from agent_os_paths import portable_relative, safe_join
 from continuity_portability_restore.contracts import (
     BACKUP_ID,
-    RESTORE_BACKUP_FIELDS,
-    RESTORE_BACKUP_FILE_FIELDS,
+    RESTORE_BACKUP_FIELDS,  # noqa: F401 - stable facade re-export
+    RESTORE_BACKUP_FILE_FIELDS,  # noqa: F401 - stable facade re-export
     RESTORE_PLAN_FIELDS,  # noqa: F401 - stable facade re-export
     RESTORE_RECEIPT_FIELDS,
     RESTORE_RECEIPT_ID,
@@ -54,130 +53,20 @@ from continuity_portability_restore.contracts import (
     _valid_hash,
     _valid_time,
 )
+from continuity_portability_restore.backup_validation import (
+    RestoreBackupValidationMixin,
+)
 from continuity_portability_restore.plan_validation import RestorePlanValidationMixin
 from continuity_portability_restore.stage_plan import RestoreStagePlanMixin
 from continuity_portability_restore.target_analysis import RestoreTargetAnalysisMixin
 
 
 class ContinuityRestoreMixin(
+    RestoreBackupValidationMixin,
     RestorePlanValidationMixin,
     RestoreTargetAnalysisMixin,
     RestoreStagePlanMixin,
 ):
-    def validate_restore_backup_index(
-        self,
-        index: Any,
-        plan: dict[str, Any],
-        backup_path: Path,
-    ) -> list[str]:
-        policy, policy_errors = self.policy()
-        if policy is None:
-            return policy_errors
-        backup_root = self.verified_restore_backup_root()
-        if (
-            backup_root is None
-            or backup_path.parent != backup_root
-            or backup_path.name != str(plan.get("backup_id", ""))
-            or self._safe_directory_stat(backup_path) is None
-            or not backup_path.is_dir()
-        ):
-            return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-        if not isinstance(index, dict) or set(index) != RESTORE_BACKUP_FIELDS:
-            return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-        if (
-            index.get("schema_version") != 1
-            or index.get("backup_id") != plan.get("backup_id")
-            or BACKUP_ID.fullmatch(str(index.get("backup_id", ""))) is None
-            or index.get("plan_id") != plan.get("plan_id")
-            or index.get("project_id") != plan.get("project_id")
-            or not _valid_time(index.get("created_at"))
-            or index.get("raw_conversation_stored") is not False
-            or index.get("prompt_stored") is not False
-            or index.get("chain_of_thought_stored") is not False
-            or index.get("secret_stored") is not False
-            or index.get("content_sha256") != receipt_hash(index)
-        ):
-            return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-        files = index.get("files")
-        if (
-            not isinstance(files, list)
-            or not 1 <= len(files) <= policy["bounds"]["max_entries"]
-            or len(files) != len(plan.get("targets", []))
-        ):
-            return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-        if _has_portable_path_collision(files):
-            return ["PORTABILITY_RESTORE_BACKUP_PATH_COLLISION"]
-        target_by_id = {
-            item["entry_id"]: item for item in plan.get("targets", [])
-        }
-        paths: list[str] = []
-        storage_paths: set[str] = set()
-        total_bytes = 0
-        for item in files:
-            if (
-                not isinstance(item, dict)
-                or set(item) != RESTORE_BACKUP_FILE_FIELDS
-            ):
-                return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-            path = item.get("path")
-            if not isinstance(path, str) or not 1 <= len(path) <= 512:
-                return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-            target = target_by_id.get(item.get("entry_id"))
-            present = item.get("present")
-            digest = item.get("sha256")
-            size = item.get("bytes")
-            storage_path = item.get("storage_path")
-            if (
-                target is None
-                or item.get("path") != target["path"]
-                or item["path"] in paths
-                or ENTRY_ID.fullmatch(str(item.get("entry_id", ""))) is None
-                or type(present) is not bool
-                or type(size) is not int
-                or not 0 <= size <= policy["bounds"]["max_file_bytes"]
-                or digest != target.get("before_sha256")
-                or present is not (target.get("before_sha256") is not None)
-            ):
-                return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-            if present:
-                expected_storage = f"files/{item['entry_id']}.bin"
-                payload, _payload_error = read_regular_bounded(
-                    safe_join(backup_path, expected_storage, canonical=True),
-                    size,
-                )
-                if (
-                    storage_path != expected_storage
-                    or storage_path in storage_paths
-                    or not _valid_hash(digest)
-                    or payload is None
-                    or len(payload) != size
-                    or sha256_bytes(payload) != digest
-                ):
-                    return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-                storage_paths.add(storage_path)
-            elif digest is not None or size != 0 or storage_path is not None:
-                return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-            paths.append(item["path"])
-            total_bytes += size
-        if (
-            paths != sorted(paths)
-            or total_bytes > policy["bounds"]["max_total_bytes"]
-        ):
-            return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-        expected_files = {"index.json", *storage_paths}
-        files, _visited, scan_error, _error_path = scan_tree_bounded(
-            backup_path,
-            policy["bounds"]["max_entries"] * 2 + 16,
-        )
-        if scan_error is not None:
-            return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-        actual_files = {
-            path.relative_to(backup_path).as_posix() for path in files
-        }
-        if actual_files != expected_files:
-            return ["PORTABILITY_RESTORE_BACKUP_INVALID"]
-        return []
-
     def create_restore_backup(
         self,
         plan: dict[str, Any],
@@ -201,8 +90,7 @@ class ContinuityRestoreMixin(
             )
             if (
                 created_backup != backup_path
-                or
-                self.verified_restore_backup_root() != backup_root
+                or self.verified_restore_backup_root() != backup_root
                 or self._safe_directory_stat(backup_path) is None
                 or not backup_path.is_dir()
             ):
@@ -215,9 +103,7 @@ class ContinuityRestoreMixin(
                 )
                 if target_path.exists() and content is None:
                     raise ValueError(f"backup target unreadable: {content_error}")
-                content_sha256 = (
-                    sha256_bytes(content) if content is not None else None
-                )
+                content_sha256 = sha256_bytes(content) if content is not None else None
                 if content_sha256 != target["before_sha256"]:
                     raise ValueError("restore target changed before backup")
                 if content is not None:
@@ -227,9 +113,7 @@ class ContinuityRestoreMixin(
                             f"backup target privacy gate failed: {privacy_error}"
                         )
                 present = content is not None
-                storage_path = (
-                    f"files/{target['entry_id']}.bin" if present else None
-                )
+                storage_path = f"files/{target['entry_id']}.bin" if present else None
                 if content is not None:
                     self._atomic_scoped_bytes(
                         self.root,
@@ -292,9 +176,7 @@ class ContinuityRestoreMixin(
         backup_path = backup_root / plan["backup_id"]
         if self.validate_restore_backup_index(index, plan, backup_path):
             return False
-        target_by_id = {
-            target["entry_id"]: target for target in plan["targets"]
-        }
+        target_by_id = {target["entry_id"]: target for target in plan["targets"]}
         indexed_by_id = {item["entry_id"]: item for item in index["files"]}
         ok = True
         for entry_id in reversed(plan["target_execution_order"]):
@@ -312,9 +194,7 @@ class ContinuityRestoreMixin(
                     item["path"],
                     max(item["bytes"], target["bytes"], 1),
                 )
-                current_sha256 = (
-                    sha256_bytes(current) if current is not None else None
-                )
+                current_sha256 = sha256_bytes(current) if current is not None else None
                 if current_sha256 == item["sha256"]:
                     if (
                         current is not None
@@ -402,13 +282,9 @@ class ContinuityRestoreMixin(
             "base_commit": plan["git_head"],
             "applied_at": iso_time(self.now()),
             "binding_sha256": plan["binding_sha256"],
-            "adapter_fingerprint_sha256": plan[
-                "adapter_fingerprint_sha256"
-            ],
+            "adapter_fingerprint_sha256": plan["adapter_fingerprint_sha256"],
             "core_manifest_sha256": plan["core_manifest_sha256"],
-            "record_type_registry_sha256": plan[
-                "record_type_registry_sha256"
-            ],
+            "record_type_registry_sha256": plan["record_type_registry_sha256"],
             "recovery_profile_sha256": plan["recovery_profile_sha256"],
             "retention_policy_sha256": plan["retention_policy_sha256"],
             "bundle": {
@@ -429,12 +305,8 @@ class ContinuityRestoreMixin(
             },
             "post_apply": {
                 "context_memory_state": context_health["state"],
-                "continuity_topology_state": continuity_health[
-                    "topology_state"
-                ],
-                "continuity_authority_state": continuity_health[
-                    "authority_state"
-                ],
+                "continuity_topology_state": continuity_health["topology_state"],
+                "continuity_authority_state": continuity_health["authority_state"],
                 "reason_codes": continuity_health.get("reason_codes", []),
             },
             "backup_verified": True,
@@ -516,7 +388,10 @@ class ContinuityRestoreMixin(
                     "ok": False,
                     "reason_codes": ["PORTABILITY_PLAN_NOT_FOUND_OR_TAMPERED"],
                 }
-            if not isinstance(loaded, dict) or loaded.get("status") != "pending-approval":
+            if (
+                not isinstance(loaded, dict)
+                or loaded.get("status") != "pending-approval"
+            ):
                 return {
                     "ok": False,
                     "reason_codes": ["PORTABILITY_PLAN_NOT_PENDING"],
@@ -532,10 +407,7 @@ class ContinuityRestoreMixin(
                 self.head() != plan["git_head"]
                 or self.binding().get("project_id") != plan["project_id"]
                 or contracts is None
-                or any(
-                    contracts[field] != plan[field]
-                    for field in contracts
-                )
+                or any(contracts[field] != plan[field] for field in contracts)
             ):
                 return {
                     "ok": False,
@@ -558,15 +430,9 @@ class ContinuityRestoreMixin(
             backup_index, backup_errors = self.create_restore_backup(plan)
             if backup_index is None:
                 return {"ok": False, "reason_codes": backup_errors}
-            entry_by_id = {
-                entry["entry_id"]: entry for entry in manifest["entries"]
-            }
-            target_by_id = {
-                target["entry_id"]: target for target in plan["targets"]
-            }
-            for index, entry_id in enumerate(
-                plan["target_execution_order"], start=1
-            ):
+            entry_by_id = {entry["entry_id"]: entry for entry in manifest["entries"]}
+            target_by_id = {target["entry_id"]: target for target in plan["targets"]}
+            for index, entry_id in enumerate(plan["target_execution_order"], start=1):
                 target = target_by_id[entry_id]
                 entry = entry_by_id[entry_id]
                 payload, _payload_error = read_regular_bounded(
@@ -639,9 +505,7 @@ class ContinuityRestoreMixin(
             if receipt_root is None:
                 raise RuntimeError("unsafe portability receipt root")
             receipt_path = receipt_root / f"{receipt['receipt_id']}.json"
-            receipt_relative = (
-                f"{_RECEIPT_DIR_AGENT_REL}/{receipt['receipt_id']}.json"
-            )
+            receipt_relative = f"{_RECEIPT_DIR_AGENT_REL}/{receipt['receipt_id']}.json"
             prepared_receipt = deepcopy(receipt)
             prepared_receipt["status"] = "prepared"
             prepared_receipt["content_sha256"] = receipt_hash(prepared_receipt)
@@ -750,9 +614,7 @@ class ContinuityRestoreMixin(
                 "reason_codes": [reason_code],
                 "rollback_verified": rollback_verified,
                 "writes_started": writes_started,
-                "false_receipt_removed": (
-                    receipt_removed
-                ),
+                "false_receipt_removed": (receipt_removed),
                 "failed_plan_recorded": plan_failed_recorded,
                 "error": str(exc)[:480],
             }
@@ -772,17 +634,14 @@ class ContinuityRestoreMixin(
                 "continuity-restore-",
                 "receipt_id",
             )
-            content_hash_valid = (
-                receipt.get("content_sha256") == receipt_hash(receipt)
-            )
+            content_hash_valid = receipt.get("content_sha256") == receipt_hash(receipt)
         except (TypeError, ValueError):
             return ["PORTABILITY_RESTORE_RECEIPT_INVALID"]
         if (
             len(receipt_bytes) > policy["bounds"]["max_manifest_bytes"] * 2
             or receipt.get("schema_version") != 1
             or receipt.get("receipt_id") != expected_id
-            or RESTORE_RECEIPT_ID.fullmatch(str(receipt.get("receipt_id", "")))
-            is None
+            or RESTORE_RECEIPT_ID.fullmatch(str(receipt.get("receipt_id", ""))) is None
             or _PLAN_ID.fullmatch(str(receipt.get("plan_id", ""))) is None
             or receipt.get("operation") != "restore"
             or receipt.get("status") != "applied"
@@ -834,21 +693,16 @@ class ContinuityRestoreMixin(
             receipt["project_id"],
             {field: receipt[field] for field in contract_fields},
         ):
-            return [
-                "PORTABILITY_RESTORE_RECEIPT_PROVENANCE_UNVERIFIABLE"
-            ]
+            return ["PORTABILITY_RESTORE_RECEIPT_PROVENANCE_UNVERIFIABLE"]
         bundle = receipt.get("bundle")
         backup = receipt.get("backup")
         post_apply = receipt.get("post_apply")
         reason_codes = (
-            post_apply.get("reason_codes")
-            if isinstance(post_apply, dict)
-            else None
+            post_apply.get("reason_codes") if isinstance(post_apply, dict) else None
         )
         if (
             not isinstance(bundle, dict)
-            or set(bundle)
-            != {"bundle_id", "manifest_sha256", "inventory_sha256"}
+            or set(bundle) != {"bundle_id", "manifest_sha256", "inventory_sha256"}
             or BUNDLE_ID.fullmatch(str(bundle.get("bundle_id", ""))) is None
             or not _valid_hash(bundle.get("manifest_sha256"))
             or not _valid_hash(bundle.get("inventory_sha256"))
@@ -914,11 +768,7 @@ class ContinuityRestoreMixin(
                 != ("application", "replace")
                 or target["path"] in paths
                 or target.get("action")
-                != (
-                    "create"
-                    if target.get("before_sha256") is None
-                    else "replace"
-                )
+                != ("create" if target.get("before_sha256") is None else "replace")
                 or not _valid_hash(target.get("before_sha256"), nullable=True)
                 or not _valid_hash(target.get("after_sha256"))
                 or type(target.get("bytes")) is not int
@@ -939,8 +789,7 @@ class ContinuityRestoreMixin(
             not isinstance(execution_order, list)
             or len(execution_order) != len(target_ids)
             or any(
-                not isinstance(entry_id, str)
-                or ENTRY_ID.fullmatch(entry_id) is None
+                not isinstance(entry_id, str) or ENTRY_ID.fullmatch(entry_id) is None
                 for entry_id in execution_order
             )
             or len(execution_order) != len(set(execution_order))
@@ -975,10 +824,7 @@ class ContinuityRestoreMixin(
             index = strict_document(raw_index)
         except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
             return ["PORTABILITY_RESTORE_RECEIPT_BACKUP_UNVERIFIABLE"]
-        plan_targets = [
-            {**target, "backup_required": True}
-            for target in targets
-        ]
+        plan_targets = [{**target, "backup_required": True} for target in targets]
         plan_reference = {
             "backup_id": backup["backup_id"],
             "plan_id": receipt["plan_id"],
@@ -991,9 +837,7 @@ class ContinuityRestoreMixin(
             backup_path,
         ):
             return ["PORTABILITY_RESTORE_RECEIPT_BACKUP_UNVERIFIABLE"]
-        indexed_by_id = {
-            item["entry_id"]: item for item in index["files"]
-        }
+        indexed_by_id = {item["entry_id"]: item for item in index["files"]}
         if any(
             indexed_by_id.get(target["entry_id"], {}).get("sha256")
             != target["before_sha256"]
