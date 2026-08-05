@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000029",
+  "sequence": 29,
+  "records": [
+    {
+      "id": "aos15-w6-br5-gr0-authority-reconciliation",
+      "title": "Reconcile BR5 authority routing after RS2a closeout",
+      "owner": "codex-maintainer",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "62880419495fbca06565fc3609fa184d989a3044",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T02:06:26Z",
+      "updated_at": "2026-08-05T02:14:48Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-51f29d28e66ee6eb23dba733.json",
+        ".agents/project/context/handoffs/handoff-c235f700a8f7d35f04d31326.json",
+        "docs/work-governance-contract.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000028",
+  "successor": null
+}

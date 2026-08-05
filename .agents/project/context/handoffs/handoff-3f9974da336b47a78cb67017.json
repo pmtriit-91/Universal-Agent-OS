@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3f9974da336b47a78cb67017",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-gr0-authority-reconciliation",
+  "from_owner": "codex-maintainer",
+  "to_owner": null,
+  "base_commit": "62880419495fbca06565fc3609fa184d989a3044",
+  "created_at": "2026-08-05T02:14:48Z",
+  "verified_outcomes": [
+    "GR0 reconciled exactly three human-readable authorities after RS2a closeout: current status, W6 parent registry/current boot card, and the BR bloat-containment plan; roadmap and phase charter remain byte-identical.",
+    "All three authorities now agree that BR0-BR4 and RS2a are complete, CM0 is SATISFIED_BY_PREDECESSOR via BR5a, RS2b0 is unclaimed, and P2a2b remains frozen until BR5 handoff.",
+    "Owner-requested root-cardinality interruption is durably routed as GR0 then BR5-NAV0 inventory-only before returning to the unchanged RS2b0 contract; NAV0 has no move, rename, or implementation authority.",
+    "Final Review PASS_AFTER_REMEDIATION: 33/33 relative links resolve, stale BR4f/BR5/RS2a-I/Core-301 labels are absent, capacity is ADMITTED at 15/120 documentation lines with zero source/test/data growth, documentation and phase-review fixtures pass 6/6, portable paths pass 12/12, Core is 307/307, Adapter is BOUND, and content commit is 6288041."
+  ],
+  "unresolved_risks": [
+    "BR5-NAV0 must re-measure the current _tools root, classify public facades, CLI/aggregate runners, internal modules, focused shards and support files, and map inbound references before proposing any placement or migration task.",
+    "The BR parent plan remains oversized; NAV0 may add only compact routing/disposition there, while detailed inventory belongs in one focused phase analysis artifact rather than another execution diary.",
+    "RS2b0, RS2b1, RS3-RS5, TX/LC/CL/X, P2a2b and hosted CI remain blocked from this handoff."
+  ],
+  "next_action": "Commit this terminal GR0 handoff and refresh Context Memory. Then claim only BR5-NAV0 inventory-only on the exact refreshed base: no source/test mutation, no _tools move/rename, no RS2b0 implementation, and STOP_AND_SPLIT before any later migration batch.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d92ce294c12920ba2ad23ee96099f6466133d0572a6e161fb070243a709fc18d",
+      "git_commit": "62880419495fbca06565fc3609fa184d989a3044"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "b785f687ed1e53ff34bd5baa0ed16dd4a77885a1746e3d70009b36909d2bbee6",
+      "git_commit": "62880419495fbca06565fc3609fa184d989a3044"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "2dc3d1819960883b696bf90602ba5f1b0420a78bb756ac9fb73cde6aea2ded81",
+      "git_commit": "62880419495fbca06565fc3609fa184d989a3044"
+    }
+  ],
+  "content_sha256": "c9004d4efff17dbfc9b82b71b82551befa2d45255924a2ce6ea2d93c004da631"
+}
