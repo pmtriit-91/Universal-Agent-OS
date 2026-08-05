@@ -293,3 +293,68 @@ NAV1a terminal handoff phải giữ exact next là **NAV1b activation**: tích h
 vào task chạm `_tools`, đồng bộ planner/reviewer và định nghĩa exception contract.
 Không resume RS2b0, không mở migration NAV-CM/NAV-CP/NAV-DOM và không claim P2a2b
 trước NAV1b durable handoff.
+
+## NAV1b — activation decomposition
+
+NAV1b là parent coordination, không phải một implementation claim. Read-only trace
+xác nhận `preflight.py` đã gọi canonical `agent_os_capacity.check_growth`; vì vậy
+activation phải nằm tại capacity primitive, không tạo thêm admission engine hoặc
+direct-root wrapper.
+
+NAV1b trả `STOP_AND_SPLIT` thành ba implementation child tuần tự:
+
+| Child | Outcome duy nhất | Exact non-generated scope dự kiến | Trần |
+| --- | --- | --- | --- |
+| NAV1b1 | Default fail-closed activation khi envelope khai path dưới `.agents/_tools` | `agent_os_capacity.py`, `test-task-growth-ratchet.py`, `tooling_topology/topology.json` | `220` source/test line, `12` case |
+| NAV1b2 | Base-bound stable-public-entrypoint exception contract | `root_cardinality.py`, `test_root_cardinality.py`, `agent_os_capacity.py`, `test-task-growth-ratchet.py`, `tooling_topology/topology.json` | `300` source/test line, `12` case |
+| NAV1b3 | Planner/reviewer/maintenance parity và behavioral fixture | `workflows/planner.md`, `workflows/reviewer.md`, `skills/agent-os-maintenance/SKILL.md`, `test-task-capacity-contract.py` | `180` source/test line, `12` case |
+
+Generated manifest, Context Memory projection, task ledger và handoff receipt luôn
+được khai riêng. Mỗi child có capacity envelope, Final Review, content commit,
+terminal handoff và refresh độc lập. Mọi command có thể dài dùng supervisor `120s`,
+heartbeat tối đa `5s`, process-tree kill và zero retry.
+
+### NAV1b1 contract
+
+- trigger nếu ít nhất một declared envelope path bằng `.agents/_tools` hoặc nằm dưới
+  prefix đó; generated path ngoài prefix không tạo trigger;
+- dùng chính `base_commit` đã resolve của capacity envelope;
+- preserve nguyên `reason_codes` và exact `offending_paths` của root primitive;
+- root block được chuẩn hóa thành `STOP_AND_SPLIT`; nested-only hoặc sửa root name đã
+  tồn tại vẫn được admit;
+- `preflight.py` không reimplement logic và không cần sửa.
+
+NAV1b1 cố ý chưa có exception. Khoảng này chặn mọi direct-root name mới; không chặn
+sửa facade hiện có hoặc tạo module/test/config trong folder con.
+
+### NAV1b2 exception contract
+
+- exception chỉ dành cho stable public entrypoint hoặc global runner có owner, role
+  và caller path cụ thể; internal implementation, focused test, support và config
+  không hợp lệ;
+- gate chỉ đọc exception đã committed tại Git base, không đọc exception mới trong
+  worktree. Một task không thể tự thêm exception rồi dùng nó trong cùng diff;
+- exact name matching, canonical relative caller path và malformed/missing contract
+  đều fail closed;
+- exception chỉ miễn đúng direct name được duyệt; undeclared-path, line/byte budget,
+  max-file và mọi capacity guard khác vẫn giữ nguyên.
+
+### NAV1b3 parity và terminal boundary
+
+Planner phải yêu cầu root admission cho task chạm `_tools`; reviewer phải replay cùng
+base-bound result và coi self-authorized exception là blocker; maintenance skill chỉ
+chiếu cùng contract, không tạo threshold khác. Existing capacity fixture là consumer
+được cập nhật; không tạo thêm root test driver hoặc eval registry song song.
+
+Sau NAV1b3 durable handoff, exact next trở lại **RS2b0** theo five-path/`380`-line
+contract với new module và focused shard nested trong
+`continuity_portability_restore/`. Legacy migration NAV-CM/NAV-CP/NAV-DOM vẫn ở các
+checkpoint riêng; P2a2b tiếp tục frozen đến BR5 và NAV-X handoff.
+
+NAV1b0 Final Review: `PASS`. Capacity replay là `ADMITTED` tại `65/100` dòng tài
+liệu; documentation fixture đạt `6/6`. Capacity-contract fixture rộng đạt `9/10` do
+case `w6-parent-is-subplan-index` đã stale tại Git base: bốn literal bị compact khỏi
+W6 opening plan nhưng test vẫn khóa chuỗi cũ. Finding này không thuộc NAV1b0; NAV1b3
+sở hữu remediation trong existing `test-task-capacity-contract.py`, acceptance là
+fixture kiểm đúng authority hiện hành mà không khôi phục prose trùng lặp vào W6 plan.
+Exact next sau NAV1b0 terminal handoff là **NAV1b1 default fail-closed activation**.
