@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1c142a201ce8866af811d2ed",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs4b-proof-compat",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab",
+  "created_at": "2026-08-05T09:36:48Z",
+  "verified_outcomes": [
+    "Hai proof lỗi thời được cô lập đúng subtask: receipt-validation topology ceiling theo envelope RS4b là 93 dòng và backup-lifecycle topology cardinality là 9 entry.",
+    "Cả hai shard đạt 8/8; Ruff, Ruff format, Pyright và capacity 0 dòng tăng trưởng đều sạch.",
+    "Proof compatibility content commit là 10a3c13d407bfb248a0358466b490eaecddf56ab."
+  ],
+  "unresolved_risks": [
+    "Subtask này không thay đổi production behavior; RS5 và các node deferred vẫn ngoài phạm vi.",
+    "Historical Context Memory warnings, Genesis missing và hosted GitHub Actions thủ công không thay đổi."
+  ],
+  "next_action": "Đóng handoff này cùng RS4b handoff và refresh Context Memory; không mở RS5 trong cùng checkpoint.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+      "sha256": "b9308965a98df0b9193930bd45e61d55fb613538ecf5a7355952e55b42def33a",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+      "sha256": "ee0a5481fefe360d97210a47c60edd86c44af93fd9aa8b3a275c0c48133e6c78",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1e7629fda50d8ac72e8ec3f0df478e044948a6455c462d21eb5f57f5c2bcc31e",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    }
+  ],
+  "content_sha256": "69fd7e8aca376e60d1e30b7b337eb2cc60b3c38f803a9e929ccae470e3c77d5e"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000049",
+  "sequence": 49,
+  "records": [
+    {
+      "id": "aos15-w6-br5-rs4b-proof-compat",
+      "title": "Correct stale receipt-builder topology compatibility proofs",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py"
+      ],
+      "base_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T09:33:08Z",
+      "updated_at": "2026-08-05T09:36:48Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5f5bd8f6862a157005359eb1.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        ".agents/_tools/continuity_portability_restore/test_receipt_builder.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000048",
+  "successor": null
+}

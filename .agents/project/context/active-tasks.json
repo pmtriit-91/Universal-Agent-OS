@@ -1,53 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-rs4b-receipt-builder",
-      "title": "Extract bounded restore receipt construction",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/receipt_builder.py",
-        ".agents/_tools/continuity_portability_restore/test_receipt_builder.py",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
-      ],
-      "base_commit": "6a026290bab135f5de7605e73d60ac0f6c9cf53b",
-      "status": "active",
-      "claimed_at": "2026-08-05T09:21:47Z",
-      "updated_at": "2026-08-05T09:21:47Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5f5bd8f6862a157005359eb1.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/receipt_validation.py",
-        ".agents/_tools/continuity_portability_restore/topology.json"
-      ]
-    },
-    {
-      "id": "aos15-w6-br5-rs4b-proof-compat",
-      "title": "Correct stale receipt-builder topology compatibility proofs",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
-        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py"
-      ],
-      "base_commit": "01ce98e9a9f0a4a98d381420960b0306560eaf4a",
-      "status": "active",
-      "claimed_at": "2026-08-05T09:33:08Z",
-      "updated_at": "2026-08-05T09:33:08Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5f5bd8f6862a157005359eb1.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_tools/continuity_portability_restore/test_receipt_builder.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "ef634437b8bf863c6b38af8e83cfbb4bd511f2db7b08458435b99ef2459ced3e"
+    "sha256": "af348be7256bd99f3667b6f3632321eb441e8bb4bda94c1e856f2d3cb7a4af3d"
   }
 }

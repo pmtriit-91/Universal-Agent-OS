@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "id": "handoff-393377c9d47617a408e94267",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs4b-receipt-builder",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab",
+  "created_at": "2026-08-05T09:37:16Z",
+  "verified_outcomes": [
+    "build_restore_receipt được chuyển nguyên vẹn khỏi public facade vào continuity_portability_restore/receipt_builder.py; AST giữ 81b84595f988f28eadb45fffe14a5372f036f5b5da38db6b7e83716be5c8c514 và public method identity được kế thừa qua RestoreReceiptBuilderMixin.",
+    "Facade giảm 440 xuống 359 dòng; module mới 101/120, focused shard đúng 190/190 với 8/8 case, topology tăng 8/12 dòng và direct _tools cardinality giữ 110/110.",
+    "Builder output được validator thật chấp nhận; exact field, ID, hash, timestamp, target order, backup, post-apply, privacy flags và instance monkeypatch behavior đều được khóa.",
+    "Restore aggregate đạt 23/23 trong 69.52 giây; Windows-path và dependency-order đều 3/3 dưới watchdog 120 giây, heartbeat, process-tree kill và zero automatic retry.",
+    "Final Review PASS_AFTER_REMEDIATION: hai stale proof được tách thành subtask riêng; composite bảy path ADMITTED ở 299/340 dòng, reason_codes và offending_paths rỗng.",
+    "Focused/impacted shards, Ruff, Ruff format, Pyright, py_compile, documentation 6/6, phase review 6/6, portable paths 12/12, manifest provenance 10/10 và lifecycle/Adapter BOUND 322/322 đều sạch.",
+    "Production content commit là 01ce98e9a9f0a4a98d381420960b0306560eaf4a; compatibility proof commit là 10a3c13d407bfb248a0358466b490eaecddf56ab."
+  ],
+  "unresolved_risks": [
+    "RS5 apply orchestration chưa được inventory hoặc claim và vẫn bị khóa đến sau handoff/refresh RS4b; TX/LC/CL/X, P2a2b, legacy migrations và các node deferred tiếp tục ngoài phạm vi.",
+    "Historical Context Memory giữ 23 cảnh báo evidence cũ; Genesis source/projection vẫn missing và không thuộc RS4b.",
+    "GitHub Actions không được chạy; workflow hosted vẫn chỉ manual theo quyết định của owner."
+  ],
+  "next_action": "Commit cả hai terminal handoff và refresh Context Memory về FRESH, sau đó dừng ở clean RS4b boundary. Phiên sau chỉ được inventory RS5 apply orchestration trước khi quyết định decomposition; không được code RS5 trực tiếp.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "df23531285489ebfa1868b32a386d578ad6e793c50556ab863594c442a010996",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/receipt_builder.py",
+      "sha256": "12358ef40af4712569efe1b1516f9daee63d24fceab8dc1e21a0c761998b69b2",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_receipt_builder.py",
+      "sha256": "6ac900a6408ce39059a32a7095f94b375d5ac04e4b32f4db1993481d6626d0c6",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "eaf5b7f0a5811e4f5bb4306869e811fc455261c6ecba73e20f811c2570d512af",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "79e6d3a4a7be79115c232e36ea21c666735980ea80b1ae45644bb57e350da0ac",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+      "sha256": "b9308965a98df0b9193930bd45e61d55fb613538ecf5a7355952e55b42def33a",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+      "sha256": "ee0a5481fefe360d97210a47c60edd86c44af93fd9aa8b3a275c0c48133e6c78",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1e7629fda50d8ac72e8ec3f0df478e044948a6455c462d21eb5f57f5c2bcc31e",
+      "git_commit": "10a3c13d407bfb248a0358466b490eaecddf56ab"
+    }
+  ],
+  "content_sha256": "ad47fd70ca8379b27f58149b69aac6329935d7a3f391ebbe20970f13e4e6f9b2"
+}
