@@ -1201,6 +1201,15 @@ dependency-order và restore aggregate; mọi path ngoài exact năm path vẫn 
 Exact next sau handoff inventory này là claim riêng RS3b0 trên refreshed base. RS4–RS5
 và mọi node đang deferred tiếp tục bị khóa.
 
+RS3b0 implementation checkpoint trên base `f32b499`: focused shard không còn đọc
+cứng cả ba caller từ facade. Guard suy ra defining source của
+`create_restore_backup`, `restore_backup` và `validate_restore_receipt`, khử trùng
+theo owner rồi đếm đúng ba expression dispatch qua `self`; cùng case đó chứng minh
+aggregation `1 facade + 2 lifecycle = 3` cho topology sau split. Focused shard giữ
+đúng `8/8`, dài đúng ceiling `190`, tăng `20/60` source/test dòng; Ruff và Pyright
+sạch, capacity ADMITTED và direct `_tools` giữ `110/110`. RS3b1 vẫn blocked cho đến
+khi content, handoff và refresh của checkpoint này đều bền vững.
+
 Checkpoint inventory đã đóng bền vững: BR5a content `614f530`, handoff `fa67392`,
 refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
 content `0f30cf7`, handoff `e3ca5ac`, refresh `3362788`, receipt

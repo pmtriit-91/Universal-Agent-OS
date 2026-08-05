@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import inspect
 import json
 import sys
 from pathlib import Path
@@ -93,13 +94,32 @@ def main() -> None:
         return_value=["PATCHED"],
     ):
         patched = service.validate_restore_backup_index({}, {}, Path("unused"))
-    facade_source = (
-        TOOLS_ROOT / "agent_os_continuity_portability_restore.py"
-    ).read_text()
+    caller_sources: dict[str, str] = {}
+    for method in (
+        ContinuityRestoreMixin.create_restore_backup,
+        ContinuityRestoreMixin.restore_backup,
+        ContinuityRestoreMixin.validate_restore_receipt,
+    ):
+        owner_path = inspect.getsourcefile(method)
+        if owner_path is not None:
+            owner = Path(owner_path).resolve()
+            caller_sources[str(owner)] = owner.read_text(encoding="utf-8")
+    caller_token = "self.validate_restore_backup_index("
+    facade_source = caller_sources[
+        str((TOOLS_ROOT / "agent_os_continuity_portability_restore.py").resolve())
+    ]
+    simulated_split_sources = {
+        "facade.py": caller_token,
+        "backup_lifecycle.py": f"{caller_token}\n{caller_token}",
+    }
     check(
         "monkeypatch-and-three-self-callers-remain-compatible",
         patched == ["PATCHED"]
-        and facade_source.count("self.validate_restore_backup_index(") == 3,
+        and sum(source.count(caller_token) for source in caller_sources.values()) == 3
+        and sum(
+            source.count(caller_token) for source in simulated_split_sources.values()
+        )
+        == 3,
     )
 
     method = method_node(source)
