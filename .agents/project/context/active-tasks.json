@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-nav0-tools-topology-inventory",
-      "title": "Inventory _tools topology and root-cardinality constraints",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md"
-      ],
-      "base_commit": "1e746adc5943732b7da8720adc7b44f2090eb6e3",
-      "status": "active",
-      "claimed_at": "2026-08-05T02:21:21Z",
-      "updated_at": "2026-08-05T02:21:21Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-3f9974da336b47a78cb67017.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "fad87bef3078e79ff09ac82d61473edaea783ae592f8f864e94a13b214e9f7c0"
+    "sha256": "97a93d3fba3d0e1a7664fac47843cf4c2b0a349f3574203cb3d01b31d81966ab"
   }
 }

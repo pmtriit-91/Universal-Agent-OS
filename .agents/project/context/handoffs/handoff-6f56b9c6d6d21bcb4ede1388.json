@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6f56b9c6d6d21bcb4ede1388",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-nav0-tools-topology-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "58fae6d1fec3514e2ec963b3131f5f59eecb1836",
+  "created_at": "2026-08-05T02:32:48Z",
+  "verified_outcomes": [
+    "NAV0 bound the exact _tools tree at 110 direct files, 72 test-like artifacts, 40,027 lines and name-set SHA-256 8df2271b5e6dc1ed51468546c2d7585d1f38edb94be3692c1f54784243b10f1e.",
+    "Current operational, topology, eval and historical references were separated; structural scan found 61 parents[1] assumptions, 10 sibling with_name calls and at least 157 root-module import edges.",
+    "Architecture challenge rejected no-op, mass move, one misc tests folder and wrapper-per-file; selected stable root facades plus one-hop domain topology and a monotonic direct-name ratchet.",
+    "NAV0 made zero source/test/_tools mutation and returned STOP_AND_SPLIT into NAV1a/NAV1b plus bounded legacy migration parents.",
+    "Capacity was ADMITTED at 264/420 documentation lines and 0 source/test; documentation 6/6, phase review 6/6, portable paths 12/12, manifest provenance 10/10, Core 307/307 and lifecycle/Adapter BOUND all passed without timeout or retry."
+  ],
+  "unresolved_risks": [
+    "The 110-file root remains unchanged until migration children run; NAV1 direct-name/cardinality enforcement is not implemented yet.",
+    "Path-relative loaders, eval paths and historical provenance require per-domain migration parity; mass movement remains prohibited.",
+    "Canonical Genesis remains state-aware missing, so NAV0 establishes no product truth.",
+    "Twenty-three historical handoff evidence warnings predate NAV0 and remain outside this task."
+  ],
+  "next_action": "Claim NAV1a inventory-to-primitive only with a fresh capacity envelope; implement no legacy move, keep RS2b0/P2a2b unclaimed, and STOP_AND_SPLIT before activation NAV1b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "3e4a3c622842cd546043b8db362ca874df4cf8b3bfdc57315cfa332c0c5a3532",
+      "git_commit": "58fae6d1fec3514e2ec963b3131f5f59eecb1836"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "e912a0470230f76c37bf03d6e18314dc004dc2ce7a512fe6c8378374b73d0739",
+      "git_commit": "58fae6d1fec3514e2ec963b3131f5f59eecb1836"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "01a02e419baa27b57f2b31f8f6622b9eedadf268bf888270c2346aa099e7ab88",
+      "git_commit": "58fae6d1fec3514e2ec963b3131f5f59eecb1836"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "354f99ef5a7daf0689c96f7c02e3f7cc967bb3b14a96ad68384a0633f712e0d6",
+      "git_commit": "58fae6d1fec3514e2ec963b3131f5f59eecb1836"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c7ebdc68aed729c29aef1e554f9d60427c7404925217c9538236a33518cefcce",
+      "git_commit": "58fae6d1fec3514e2ec963b3131f5f59eecb1836"
+    }
+  ],
+  "content_sha256": "ec911d934531af4b5dc41aac35ab29ee116f2e1237544ec3bd6328aebcbf0b27"
+}
