@@ -11,6 +11,7 @@
                 "_tools/continuity_portability_restore/contracts.py",
                 "_tools/continuity_portability_restore/backup_validation.py",
                 "_tools/continuity_portability_restore/backup_lifecycle.py",
+                "_tools/continuity_portability_restore/receipt_validation.py",
                 "_tools/continuity_portability_restore/plan_validation.py",
                 "_tools/continuity_portability_restore/stage_plan.py",
                 "_tools/continuity_portability_restore/target_analysis.py"
@@ -43,6 +44,13 @@
             "role": "bounded-backup-index-file-hash-byte-and-collision-validation",
             "depends_on": ["_tools/agent_os_context_memory.py", "_tools/agent_os_continuity_portability_export.py", "_tools/agent_os_continuity_portability_foundation.py", "_tools/agent_os_paths.py", "_tools/continuity_portability_restore/contracts.py"],
             "focused_shard": "_tools/continuity_portability_restore/test_backup_validation.py"
+        },
+        {
+            "entrypoint": "_tools/continuity_portability_restore/receipt_validation.py",
+            "owner": "continuity-portability-restore-receipt-validation",
+            "role": "bounded-receipt-contract-provenance-target-and-backup-validation",
+            "depends_on": ["_tools/agent_os_context_memory.py", "_tools/agent_os_continuity_portability_export.py", "_tools/agent_os_continuity_portability_foundation.py", "_tools/agent_os_continuity_transactions.py", "_tools/agent_os_paths.py", "_tools/continuity_portability_restore/contracts.py", "_tools/continuity_portability_restore/backup_validation.py"],
+            "focused_shard": "_tools/continuity_portability_restore/test_receipt_validation.py"
         },
         {
             "entrypoint": "_tools/continuity_portability_restore/backup_lifecycle.py",

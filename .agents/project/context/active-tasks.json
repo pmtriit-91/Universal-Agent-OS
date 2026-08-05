@@ -1,7 +1,50 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-rs4a-receipt-validation",
+      "title": "Extract bounded restore receipt validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
+      ],
+      "base_commit": "07b5270aebe4d60750d16cc0824573eeb919108b",
+      "status": "active",
+      "claimed_at": "2026-08-05T09:06:09Z",
+      "updated_at": "2026-08-05T09:06:09Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3aa46e1a6926e29b651e4a36.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/backup_validation.py",
+        ".agents/_tools/continuity_portability_restore/contracts.py",
+        ".agents/_tools/continuity_portability_restore/topology.json"
+      ]
+    },
+    {
+      "id": "aos15-w6-br5-rs4a-proof-compat",
+      "title": "Correct stale restore extraction compatibility proofs",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+        ".agents/_tools/continuity_portability_restore/test_backup_validation.py"
+      ],
+      "base_commit": "07b5270aebe4d60750d16cc0824573eeb919108b",
+      "status": "active",
+      "claimed_at": "2026-08-05T09:14:22Z",
+      "updated_at": "2026-08-05T09:14:22Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3aa46e1a6926e29b651e4a36.json",
+        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+        ".agents/_tools/continuity_portability_restore/test_backup_validation.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

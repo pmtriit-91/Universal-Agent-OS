@@ -105,9 +105,9 @@ def main() -> None:
             owner = Path(owner_path).resolve()
             caller_sources[str(owner)] = owner.read_text(encoding="utf-8")
     caller_token = "self.validate_restore_backup_index("
-    facade_source = caller_sources[
-        str((TOOLS_ROOT / "agent_os_continuity_portability_restore.py").resolve())
-    ]
+    facade_source = (
+        TOOLS_ROOT / "agent_os_continuity_portability_restore.py"
+    ).read_text(encoding="utf-8")
     simulated_split_sources = {
         "facade.py": caller_token,
         "backup_lifecycle.py": f"{caller_token}\n{caller_token}",

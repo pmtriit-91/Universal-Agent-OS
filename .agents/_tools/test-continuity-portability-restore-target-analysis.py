@@ -51,6 +51,9 @@ def main() -> None:
     backup_lifecycle_path = (
         "_tools/continuity_portability_restore/backup_lifecycle.py"
     )
+    receipt_validation_path = (
+        "_tools/continuity_portability_restore/receipt_validation.py"
+    )
     plan_validation_path = "_tools/continuity_portability_restore/plan_validation.py"
     stage_path = "_tools/continuity_portability_restore/stage_plan.py"
     shard_path = "_tools/test-continuity-portability-restore-target-analysis.py"
@@ -68,6 +71,7 @@ def main() -> None:
             backup_validation_path,
             contracts_path,
             plan_validation_path,
+            receipt_validation_path,
             stage_path,
         }
         and entries[analysis_path]["focused_shard"] == shard_path
