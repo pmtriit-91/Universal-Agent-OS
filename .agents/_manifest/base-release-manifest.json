@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-lc1r-release-tree-working",
-  "created_at": "2026-08-05T14:52:00Z",
+  "release_id": "aos15-w6-br5-lc2a-update-planning-working",
+  "created_at": "2026-08-05T15:16:47Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4acf2a1a386db40455d34e774b23388a8cd668d8"
+    "created_from_repository_head": "67a298cb009dcc839e49d9740248bdf679fb543b"
   },
   "excluded_scopes": [
     "project/**",
@@ -215,7 +215,7 @@
     {
       "path": "_tools/agent_os_lifecycle.py",
       "type": "file",
-      "sha256": "d9ebd374c05ef5ddaf8c5d01489223626de8148d35f07e40e295a82eb5bdcd1a"
+      "sha256": "89c0f9e3d9c54a386bbaeec291f5b90e8107b565d5a94d49d3eb19d5d591a6bb"
     },
     {
       "path": "_tools/agent_os_mcp_server.py",
@@ -483,9 +483,19 @@
       "sha256": "4262a3987a9810243895927cedd83889718d099ddc5aa80d8c94abc05e76b188"
     },
     {
+      "path": "_tools/lifecycle/test_update_planning.py",
+      "type": "file",
+      "sha256": "72f40ffb44b0796d207f8a4d0e8aa56eee8504634261ad0f88438a2628781e39"
+    },
+    {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
-      "sha256": "054f1bbaeeff618cd4b50e8684bc143981fda1c8a63434eca8b71b68a7c3150f"
+      "sha256": "0c448b7e565ad2be8eddc10de9c232e4f7aea8c0a33ef25220a092dfe06c54f2"
+    },
+    {
+      "path": "_tools/lifecycle/update_planning.py",
+      "type": "file",
+      "sha256": "aea2b2074c52e527952d3d63d0bcc6bea1bf9be6628fbaba2444c5e68a03ab1e"
     },
     {
       "path": "_tools/module-topology-index.json",

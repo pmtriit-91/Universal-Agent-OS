@@ -7,7 +7,7 @@
       "entrypoint": "_tools/agent_os_lifecycle.py",
       "owner": "lifecycle",
       "role": "public-compatibility-engine-and-cli",
-      "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py"],
+      "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py", "_tools/lifecycle/update_planning.py"],
       "focused_shard": "_tools/lifecycle/test_shared.py"
     },
     {
@@ -23,6 +23,13 @@
       "role": "release-inventory-manifest-and-provenance",
       "depends_on": ["_tools/lifecycle/shared.py", "_tools/agent_os_paths.py"],
       "focused_shard": "_tools/lifecycle/test_release_tree.py"
+    },
+    {
+      "entrypoint": "_tools/lifecycle/update_planning.py",
+      "owner": "lifecycle-update-planning",
+      "role": "protected-application-inventory-dirty-paths-and-read-only-update-plan",
+      "depends_on": ["_tools/lifecycle/release_tree.py", "_tools/lifecycle/shared.py"],
+      "focused_shard": "_tools/lifecycle/test_update_planning.py"
     }
   ]
 }
