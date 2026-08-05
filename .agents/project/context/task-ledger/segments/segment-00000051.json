@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000051",
+  "sequence": 51,
+  "records": [
+    {
+      "id": "aos15-w6-br5-rs5-apply-orchestration-inventory",
+      "title": "Inventory and decompose BR5 restore apply orchestration",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "06535e311ade811ec24f048ef46d2f9f0c2f79aa",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T09:41:57Z",
+      "updated_at": "2026-08-05T09:49:58Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-393377c9d47617a408e94267.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/topology.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000050",
+  "successor": null
+}

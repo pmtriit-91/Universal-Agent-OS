@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-68e3a1e26d8d2cce86a91054",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs5-apply-orchestration-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "06535e311ade811ec24f048ef46d2f9f0c2f79aa",
+  "created_at": "2026-08-05T09:49:58Z",
+  "verified_outcomes": [
+    "RS4 is durably reconciled in the BR plan through RS4a content 9311757 and receipt handoff-5f5bd8f6862a157005359eb1, plus RS4b content 01ce98e, compatibility 10a3c13 and receipt handoff-393377c9d47617a408e94267.",
+    "RS5 inventory-only measured apply_restore at exact lines 69..359, 291 lines, with AST SHA-256 637093cff24e3b1a4cc6dded2d1a8ba88a5274a4f4a394c2be9ed47e38236ac4; production source, tests and topology were not mutated.",
+    "The unsplit move was stopped before production mutation: a module ceiling of 340 plus the nearest focused-shard floor of 150..190 exceeds the 480-line default before topology and facade wiring.",
+    "RS5 is now a non-executable parent with sequential RS5a test-contract and RS5b seven-path extraction children. RS5a is capped at 190 test-source lines and exactly 8 cases; RS5b is capped at 400 source/test growth, a 340-line module and 12 topology lines with zero new cases.",
+    "Inventory found all compatibility paths before implementation: target-analysis equality, both receipt topology ceilings and backup-lifecycle entry cardinality. RS5b therefore owns exactly seven code/test paths and must keep direct _tools cardinality 110/110 while topology reaches exactly 10 entries.",
+    "Architecture challenge remediation requires an exact future RestoreApplyOrchestrationMixin identity/MRO, a standalone one-way owner, and topology coverage for both direct imports and self-dispatch dependencies.",
+    "Final Review PASS_AFTER_REMEDIATION: capacity is ADMITTED at 55/100 documentation lines with zero source/test/data growth; documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12 and manifest provenance 10/10 pass under 120-second bounded supervision with heartbeat, process-tree termination and zero automatic retry.",
+    "Lifecycle/Core/Adapter remain BOUND at 322/322. Content commit 06535e3 contains the complete inventory checkpoint; GitHub Actions was not invoked."
+  ],
+  "unresolved_risks": [
+    "RS5a must create a future-aware shard that passes against the current facade without weakening the exact identity/MRO requirement once apply_orchestration.py exists; any need above 190 lines or 8 cases is STOP_AND_SPLIT.",
+    "RS5b remains blocked until RS5a terminal handoff and refresh. It must preserve transactional write, prepared/final receipt, plan-state, lock-release and rollback-completeness semantics byte-for-byte without editing the three existing large regression drivers.",
+    "TX/LC/CL/X, legacy migration, P2a2b and hosted GitHub Actions remain outside scope. Historical Context Memory warnings and missing Genesis are unchanged."
+  ],
+  "next_action": "Commit this terminal inventory handoff and refresh Context Memory, then claim only RS5a test-contract on the exact refreshed base. Its sole non-generated writable path is continuity_portability_restore/test_apply_orchestration.py, capped at 190 lines and exactly 8 cases; declare generated state and root_cardinality separately. Keep RS5b and every deferred node blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "c24a1d269fd0e3c4f4feb00503f4c81dd3cc88ed19ed18108b95214d90650d5c",
+      "git_commit": "06535e311ade811ec24f048ef46d2f9f0c2f79aa"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "df23531285489ebfa1868b32a386d578ad6e793c50556ab863594c442a010996",
+      "git_commit": "06535e311ade811ec24f048ef46d2f9f0c2f79aa"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "eaf5b7f0a5811e4f5bb4306869e811fc455261c6ecba73e20f811c2570d512af",
+      "git_commit": "06535e311ade811ec24f048ef46d2f9f0c2f79aa"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "79e6d3a4a7be79115c232e36ea21c666735980ea80b1ae45644bb57e350da0ac",
+      "git_commit": "06535e311ade811ec24f048ef46d2f9f0c2f79aa"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-393377c9d47617a408e94267.json",
+      "sha256": "f31555a511993d5fe910b1c9b2569443a857c94158162f4a4315c7cbf84891c3",
+      "git_commit": "06535e311ade811ec24f048ef46d2f9f0c2f79aa"
+    }
+  ],
+  "content_sha256": "01b2c6dc6cc25394200fcfd7eeb22967f20b53ffbf231ed03458c7db227e0c9d"
+}
