@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d649658f316dea68bc72d7f0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs3b0-caller-proof",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "6a89ae06806ff0a67f9d2faf2d7a159c025a16bd",
+  "created_at": "2026-08-05T08:43:38Z",
+  "verified_outcomes": [
+    "RS3b0 replaced the facade-only caller assertion with defining-source discovery across create_restore_backup, restore_backup and validate_restore_receipt, deduplicated by owner path.",
+    "The existing monkeypatch case still proves exactly three self-dispatched validator callers in the current facade-owned topology and additionally proves the future one-facade plus two-lifecycle aggregation equals three.",
+    "The focused shard remains exactly eight cases and exactly 190 lines; source/test growth is 20 of 60 lines, documentation growth is 9 of 80 lines, direct _tools cardinality remains 110 of 110 and capacity is ADMITTED.",
+    "Final Review PASS: focused 8/8 under the 120-second supervisor with heartbeat, process-tree kill and zero retry; documentation 6/6, phase review 6/6, portable paths 12/12, manifest provenance 10/10, Ruff, Pyright and py_compile all pass.",
+    "Lifecycle and Adapter remain BOUND and the 316-entry working manifest is internally consistent. Content commit 6a89ae06806ff0a67f9d2faf2d7a159c025a16bd contains the complete RS3b0 checkpoint."
+  ],
+  "unresolved_risks": [
+    "RS3b1 must perform the actual lifecycle extraction inside its original five-path 480/240/210/12/8 envelope and replay RS3a focused plus impacted Windows-path, dependency-order and restore aggregate shards.",
+    "RS4-RS5, P2a2b, transaction and portability behavior remain outside this task and blocked."
+  ],
+  "next_action": "Commit this handoff and refresh Context Memory. Then claim only RS3b1 on the exact refreshed base; preserve both lifecycle method AST hashes and STOP_AND_SPLIT again if any sixth non-generated path or ceiling expansion is required.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_validation.py",
+      "sha256": "b2ac13b4eee90c918c913e1a935d263b7d565368dc98ac8e0d3af30977ef7ce3",
+      "git_commit": "6a89ae06806ff0a67f9d2faf2d7a159c025a16bd"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "7479b1903135cb32b482f6fcc61dcf3ce0bdbbdce94e041b707e73f7f8a4f99f",
+      "git_commit": "6a89ae06806ff0a67f9d2faf2d7a159c025a16bd"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "db63bef9ad4b771320cc9b5d932597df6684071afc407718fb13c1ce6b38bdd8",
+      "git_commit": "6a89ae06806ff0a67f9d2faf2d7a159c025a16bd"
+    }
+  ],
+  "content_sha256": "55303600f9ef862614d163b673db4ec97c6acc54f0bcc5c73da346343c3928ee"
+}

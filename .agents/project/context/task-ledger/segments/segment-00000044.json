@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000044",
+  "sequence": 44,
+  "records": [
+    {
+      "id": "aos15-w6-br5-rs3b0-caller-proof",
+      "title": "Harden RS3a caller proof for lifecycle extraction",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/continuity_portability_restore/test_backup_validation.py"
+      ],
+      "base_commit": "6a89ae06806ff0a67f9d2faf2d7a159c025a16bd",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T08:40:50Z",
+      "updated_at": "2026-08-05T08:43:38Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-4ca6b12eb7842b313a3e970c.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/continuity_portability_restore/test_backup_validation.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000043",
+  "successor": null
+}
