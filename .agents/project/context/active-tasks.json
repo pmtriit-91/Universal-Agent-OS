@@ -1,7 +1,26 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-rs3b-split-inventory",
+      "title": "Record RS3b caller-proof prerequisite split",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md"
+      ],
+      "base_commit": "c7793879a6e610c15476585d57f0fcf135e06cde",
+      "status": "active",
+      "claimed_at": "2026-08-05T08:36:43Z",
+      "updated_at": "2026-08-05T08:36:43Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5786228f21b324ee832b0c7c.json",
+        ".agents/project/context/handoffs/handoff-319664c7e7daa988c4db9fc7.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/continuity_portability_restore/test_backup_validation.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

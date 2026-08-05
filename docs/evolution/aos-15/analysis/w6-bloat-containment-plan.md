@@ -1178,6 +1178,29 @@ P2a2b và hosted CI tiếp tục blocked. Exact next sau terminal handoff của 
 claim riêng RS3a trên refreshed base; vượt bất kỳ ceiling nào tiếp tục
 `STOP_AND_SPLIT`, không tăng threshold hoặc giảm proof.
 
+RS3a đã đóng tại content `4a39306`, handoff `712a12a`, refresh `59d4a53`,
+receipt `handoff-319664c7e7daa988c4db9fc7`. Lần claim RS3b đầu tiên trên base
+`59d4a53` trả `STOP_AND_SPLIT` và được hoàn nguyên toàn bộ trước commit nguồn:
+focused shard RS3a giả định cứng cả ba expression
+`self.validate_restore_backup_index(` luôn nằm trong facade, nên extraction đúng làm
+shard cũ giảm từ `8/8` xuống `7/8`. Sửa đúng cần path thứ sáu ngoài exact claim;
+không được lách bằng comment, bỏ regression hoặc tự nới scope. Checkpoint terminal là
+handoff `77146ae`, refresh `c779387`, receipt
+`handoff-5786228f21b324ee832b0c7c`.
+
+RS3b cũ trở thành attempt không executable và được thay bằng hai child tuần tự:
+
+| Child | Boundary | Exact envelope và acceptance |
+| --- | --- | --- |
+| RS3b0 | làm caller-location proof của RS3a topology-aware trước extraction | đúng 2 non-generated path: plan này và `continuity_portability_restore/test_backup_validation.py`; tối đa `60` source/test dòng, `80` documentation dòng, shard `190`, giữ đúng `8` case; resolve defining source của create/rollback thay vì mặc định facade, vẫn đếm chính xác ba caller qua `self`, chứng minh current facade-owned layout và future split layout; watchdog `120s`, heartbeat, process-tree kill, zero retry |
+| RS3b1 | extraction create + rollback sau terminal handoff RS3b0 | giữ nguyên đúng 5 path và ceiling cũ `480/240/210/12/8`; module `backup_lifecycle.py` phụ thuộc một chiều vào RS3a validator, giữ hai AST baseline, backup-before-write, privacy gate, scoped atomic write, reverse dependency-order rollback, byte-exact verification và apply monkeypatch behavior |
+
+RS3b0 là test/governance-only, không đổi production, schema, reason code, topology hay
+manifest payload. RS3b1 phải chạy lại RS3a focused shard cùng Windows-path,
+dependency-order và restore aggregate; mọi path ngoài exact năm path vẫn là blocker.
+Exact next sau handoff inventory này là claim riêng RS3b0 trên refreshed base. RS4–RS5
+và mọi node đang deferred tiếp tục bị khóa.
+
 Checkpoint inventory đã đóng bền vững: BR5a content `614f530`, handoff `fa67392`,
 refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
 content `0f30cf7`, handoff `e3ca5ac`, refresh `3362788`, receipt
