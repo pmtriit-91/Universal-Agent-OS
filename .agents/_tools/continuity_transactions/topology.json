@@ -8,7 +8,8 @@
       "owner": "continuity-transactions",
       "role": "public-compatibility-service",
       "depends_on": [
-        "_tools/continuity_transactions/contracts.py"
+        "_tools/continuity_transactions/contracts.py",
+        "_tools/continuity_transactions/plan_validation.py"
       ],
       "focused_shard": "_tools/continuity_transactions/test_contracts.py"
     },
@@ -20,6 +21,17 @@
         "_tools/agent_os_continuity.py"
       ],
       "focused_shard": "_tools/continuity_transactions/test_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_transactions/plan_validation.py",
+      "owner": "continuity-transactions-plan-validation",
+      "role": "transaction-plan-shape-metadata-and-reason-order-validation",
+      "depends_on": [
+        "_tools/continuity_transactions/contracts.py",
+        "_tools/agent_os_context_memory.py",
+        "self:binding-project_path-target_bytes-critical_set-catalog_source_paths"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_plan_validation.py"
     }
   ]
 }
