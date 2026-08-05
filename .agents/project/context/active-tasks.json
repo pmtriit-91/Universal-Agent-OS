@@ -24,6 +24,25 @@
         ".agents/_tools/continuity_portability_restore/receipt_validation.py",
         ".agents/_tools/continuity_portability_restore/topology.json"
       ]
+    },
+    {
+      "id": "aos15-w6-br5-rs4b-proof-compat",
+      "title": "Correct stale receipt-builder topology compatibility proofs",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py"
+      ],
+      "base_commit": "01ce98e9a9f0a4a98d381420960b0306560eaf4a",
+      "status": "active",
+      "claimed_at": "2026-08-05T09:33:08Z",
+      "updated_at": "2026-08-05T09:33:08Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5f5bd8f6862a157005359eb1.json",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        ".agents/_tools/continuity_portability_restore/test_receipt_builder.py"
+      ]
     }
   ],
   "index": {

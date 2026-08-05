@@ -71,8 +71,9 @@ def main() -> None:
         and entries[module]["depends_on"] == [validator]
         and entries[module]["focused_shard"] == shard,
     )
-
-    source = (TOOLS_ROOT / "continuity_portability_restore/backup_lifecycle.py").read_text()
+    source = (
+        TOOLS_ROOT / "continuity_portability_restore/backup_lifecycle.py"
+    ).read_text()
     check(
         "lifecycle-module-has-no-reverse-facade-import",
         "import agent_os_continuity_portability_restore" not in source,
@@ -85,8 +86,7 @@ def main() -> None:
         is RestoreBackupLifecycleMixin.restore_backup
         and RestoreBackupLifecycleMixin in ContinuityRestoreMixin.__mro__
         and RestoreBackupValidationMixin in ContinuityRestoreMixin.__mro__
-        and facade_module.RestoreBackupValidationMixin
-        is RestoreBackupValidationMixin,
+        and facade_module.RestoreBackupValidationMixin is RestoreBackupValidationMixin,
     )
 
     methods = method_nodes(source)
@@ -162,7 +162,7 @@ def main() -> None:
         "module-shard-topology-and-facade-ratchets-hold",
         len(source.splitlines()) <= 240
         and len(shard_source.splitlines()) <= 210
-        and len(topology["entries"]) == 8
+        and len(topology["entries"]) == 9
         and len(facade_source.splitlines()) < 849,
     )
 

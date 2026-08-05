@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos15-w6-br5-rs4b-receipt-builder-working",
-  "created_at": "2026-08-05T09:26:34Z",
+  "created_at": "2026-08-05T09:34:54Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "6a026290bab135f5de7605e73d60ac0f6c9cf53b"
+    "created_from_repository_head": "01ce98e9a9f0a4a98d381420960b0306560eaf4a"
   },
   "excluded_scopes": [
     "project/**",
@@ -335,7 +335,7 @@
     {
       "path": "_tools/continuity_portability_restore/test_backup_lifecycle.py",
       "type": "file",
-      "sha256": "98a2c3ad0ae9a2c34abc962a8819e770d92ec24d85fa2f3f127532cfccb560a3"
+      "sha256": "ee0a5481fefe360d97210a47c60edd86c44af93fd9aa8b3a275c0c48133e6c78"
     },
     {
       "path": "_tools/continuity_portability_restore/test_backup_validation.py",
@@ -360,7 +360,7 @@
     {
       "path": "_tools/continuity_portability_restore/test_receipt_validation.py",
       "type": "file",
-      "sha256": "275cc15625562e322dcedf054d09afcf6085ba54af82bce6c896df4c79431600"
+      "sha256": "b9308965a98df0b9193930bd45e61d55fb613538ecf5a7355952e55b42def33a"
     },
     {
       "path": "_tools/continuity_portability_restore/topology.json",

@@ -25,3 +25,4 @@ canonical project evidence override stale or conflicting memory.
 ## Active tasks
 
 - `aos15-w6-br5-rs4b-receipt-builder` — Extract bounded restore receipt construction (owner: `Agent OS Codex`, base: `6a026290bab1`)
+- `aos15-w6-br5-rs4b-proof-compat` — Correct stale receipt-builder topology compatibility proofs (owner: `Agent OS Codex`, base: `01ce98e9a9f0`)
