@@ -1,0 +1,125 @@
+# W6 BR5-LC lifecycle decomposition plan
+
+Trạng thái: authority phân rã bounded cho node `LC` trong BR5. Parent graph, phase
+boundary và resume gate vẫn thuộc
+[W6 bloat containment plan](w6-bloat-containment-plan.md).
+
+## Boundary và checkpoint
+
+LC0 là inventory/documentation-only tại base
+`63981c9e1d357b89b1daee30a18b79434933d05b`, sau TX terminal receipt
+`handoff-2193cab3878dab418a5b560c`. LC0 không sửa source, test, schema, manifest
+payload hoặc release state. Kết quả challenge là `STOP_AND_SPLIT`: hai nhãn parent
+LC2 và LC4 đều vượt một concern/capacity boundary, nên năm nhãn parent trở thành bảy
+executable child tuần tự:
+
+`LC1 -> LC2a -> LC2b -> LC3 -> LC4a -> LC4b -> LC5`.
+
+CL/X, legacy migration, P2a2b và hosted CI tiếp tục blocked. Mỗi child chỉ mở sau
+terminal handoff và Context Memory refresh của predecessor.
+
+## Inventory tái lập
+
+| Surface | Baseline đã đo |
+| --- | --- |
+| Public owner | `_tools/agent_os_lifecycle.py`, `1.790` physical line, `50` top-level function, `1.609` function-line |
+| Shared facade core giữ lại | `load_json`, `dump`, `sha256_bytes`, `sha256_file`, `canonical_sha256`, `utc_now`, `git_output`; constants/imports và CLI entrypoint |
+| Import consumers | verify-manifest, routing sync, package release, migrate, domain, CLI, continuity và genesis fixtures import public names; MCP/evals/update fixtures gọi CLI |
+| Existing drivers | release provenance `10` case; update planner `4`; update transaction `2`; cross-project/release/migration suites là read-only regression |
+| Topology | Chưa có `lifecycle/` hoặc domain topology; root index hiện có bốn domain |
+| Root cardinality | Direct `_tools` giữ `110`; implementation/shard mới phải nested một tầng |
+
+Inventory consumer không tìm thấy facade-level monkeypatch. Compatibility authority
+vì vậy là public import identity/signature/output và CLI contract hiện hữu; không tạo
+reverse import hoặc wrapper phức tạp để hỗ trợ hành vi chưa tồn tại.
+
+## Graph hữu hạn và capacity
+
+| Child | Exact function family | Baseline | Ordered AST SHA256 | Module đích | Envelope |
+| --- | --- | ---: | --- | --- | --- |
+| LC1 | `ownership_policy`, `matches_scope`, `classify`, `symlink_within_release`, `collect_release_entries`, `collect_release_entries_at_commit`, `configured_remote_urls`, `verified_release_provenance`, `manifest_entries`, `verify_release_tree` | 345 | `725bc95bb724deea3b169ddbf2e5eb9382278b3b10325565c5872a2dab5fa362` | `lifecycle/release_tree.py` | max 7 path; growth 480; module 390; shard 78; topology +12; 8 case |
+| LC2a | `collect_application_entries`, `dirty_agent_paths`, `plan_update` | 133 | `f05f1465cae49ef69971031184efca5589916cca756c0c32e2e209c9c535ab0a` | `lifecycle/update_planning.py` | max 5 path; growth 360; module 180; shard 168; topology +12; 8 case |
+| LC2b | path/copy/remove/atomic JSON, backup/restore/digest, `apply_update`, `rollback_update` | 270 | `8e444aefcd6e94bb0274c35ba7dfb952a0543baedbcf3ac754f971971d541639` | `lifecycle/update_transaction.py` | max 5 path; growth 480; module 325; shard 143; topology +12; 8 case |
+| LC3 | `verify_vendors`, `parse_frontmatter`, `validate_skills`, `verify_core` | 212 | `83b094f1363e12bfeea43a662790352c38cd16e5eeffe4f10ff19585f081bb9b` | `lifecycle/core_validation.py` | max 5 path; growth 440; module 260; shard 168; topology +12; 8 case |
+| LC4a | binding normalization/digests plus path, secret, time, unique-list, pointer, binding/fingerprint and reason-code validators | 318 | `0077201df5b3ba808ab09334a6db30869868f6f67d15c954d954bcf4c4b2de18` | `lifecycle/binding_validation.py` | max 5 path; growth 480; module 365; shard 103; topology +12; 8 case |
+| LC4b | `verify_adapter`, `verify_bridge`, `doctor` | 80 | `caab01763aa1dbbc18e31b77b7bdc2f5900756873e54708de55a946565eae946` | `lifecycle/health.py` | max 5 path; growth 300; module 125; shard 163; topology +12; 8 case |
+| LC5 | `purity_scan`, `build_manifest`, `build_adapter_fingerprint`, `main` | 216 | `6d7bbf2d37a9d8f4be11b67dc42fcbd56a74f78df51c56bdb7815960a14238fe` | `lifecycle/builders.py` | max 5 path; growth 440; module 265; shard 163; topology +12; 8 case |
+
+`growth` là source/test addition, không lấy facade deletion để che addition. Mỗi
+child có documentation ceiling `80`, data `0`, max file `2 MiB`. Module + shard +
+topology không được vượt growth ceiling. Nếu không vừa exact envelope thì
+`STOP_AND_SPLIT` trước mutation; không tăng ceiling, giảm case hoặc gộp child sau.
+
+LC2 được tách giữa read-only inventory/plan và mutation/rollback transaction. LC4
+được tách giữa pure binding contracts và health orchestration. Bảy child vẫn dưới
+giới hạn tám executable node của decomposition contract.
+
+## Scope và dependency contract
+
+LC1 là umbrella duy nhất tạo domain navigation. Exact writable scope ban đầu gồm:
+
+1. public facade;
+2. `lifecycle/release_tree.py`;
+3. `lifecycle/test_release_tree.py`;
+4. `lifecycle/topology.json`;
+5. `_tools/module-topology-index.json`;
+6. một impacted exact-domain proof nếu inventory LC1 chứng minh;
+7. working manifest generated/release state nếu Core refresh yêu cầu.
+
+LC2a–LC5 chỉ sở hữu facade, module mới, nested focused shard và domain topology;
+path thứ năm chỉ được thêm khi inventory của child chứng minh impacted proof cụ thể.
+Generated task/context/projection/receipt và working manifest được kê riêng theo
+class, không dùng để mở rộng non-generated source scope. Các driver lớn hiện hữu là
+`NO_APPEND`; parity mới nằm trong nested shard có selector, progress và case ID ổn
+định.
+
+Facade dùng direct re-export để `from agent_os_lifecycle import <public-name>` vẫn
+trả cùng function object với owner module. Signature, defaults, CLI flag, exit code,
+JSON shape, ordering và reason precedence phải giữ nguyên. Owner module không import
+ngược facade. Dependency direction cố định:
+
+```text
+release_tree <- update_planning <- update_transaction
+release_tree <- core_validation <- health
+binding_validation <- health
+release_tree/core_validation/binding_validation/health/update_* <- builders
+agent_os_lifecycle facade -> mọi owner đã mở
+```
+
+Trong thời gian extraction, function chưa chuyển tiếp tục gọi facade re-export.
+Sau khi chuyển, cross-owner call dùng import một chiều đã khai trong topology. Không
+đổi public path, không thêm package requirement và không tăng direct `_tools`
+cardinality.
+
+## Risk controls và acceptance chung
+
+| Risk | Control bắt buộc |
+| --- | --- |
+| Git tree/provenance đổi byte hoặc order | ordered AST/signature proof, symlink/export attributes và exact HEAD fixtures |
+| Public import hoặc CLI bị gãy | facade-owner identity, direct-import consumers, CLI flags/exit/JSON parity |
+| Update chạm application-owned state | plan hash, protected digest, injected failure và byte-exact rollback |
+| Core/vendor/skill validation đổi precedence | malformed lock/frontmatter/manifest cases và exact reason order |
+| Binding lộ secret hoặc nhận path xấu | relative-path, timestamp, pointer, digest và redaction adversarial cases |
+| Doctor/build command tự mutation | `--confirm` boundary, purity proof, no push/deploy và manifest atomicity |
+| Facade nhỏ nhưng graph khó tìm | stable entrypoint + one-hop root index + domain topology |
+
+Mỗi child phải có Capacity admission, architecture challenge, Final Review, content
+commit, terminal handoff và refresh riêng. Verification tối thiểu gồm focused shard,
+relevant existing regression, CLI/MCP/direct-import proof, Ruff/format/Pyright exact
+scope, manifest provenance, portable paths, root cardinality và lifecycle/Core/Adapter.
+Mọi executable command dùng timeout `120s`, heartbeat tối đa `5s`, process-tree kill
+và zero automatic retry. Hosted GitHub Actions chỉ `workflow_dispatch`; LC không gọi.
+
+## LC0 verdict và exact next
+
+LC0 Final Review: **PASS_AFTER_REMEDIATION**. Challenge đã tách LC2/LC4,
+khóa dependency một chiều, re-export identity, root-index impact và budget từng
+child trước source mutation. Capacity LC0: đúng một non-generated documentation
+path, `121/260` dòng; source/test/data `0`. Governance và phase review `6/6`,
+portable paths `12/12`, provenance `10/10`; lifecycle/Core/Adapter lần lượt
+`BOUND`, `341/341`, `BOUND`, Context Memory `FRESH`. `23` historical handoff
+reference không thể phục hồi vẫn là pre-existing nonblocking warning; LC0 không mở
+rộng scope sang provenance migration. Không có source mutation hoặc finding mở.
+
+Exact next sau terminal handoff và refresh của LC0 chỉ là claim/capacity replay LC1
+trên refreshed base. LC2a–LC5 và mọi node ngoài LC vẫn blocked.
