@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a3758a2fadcb5b9a0c980e3e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-tx2a-catalog-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "af6c194a64ce2eefb5aca01d9da182b4ce8078f8",
+  "created_at": "2026-08-05T12:54:36Z",
+  "verified_outcomes": [
+    "TX2a extracted migration_registry, source_inventory, critical_set, catalog_source_paths, head_document, and source_descriptor to a one-way nested mixin while preserving exact method AST, signatures, static descriptors, public identities, MRO, self-dispatch, and instance monkeypatch behavior.",
+    "Focused catalog inventory, plan, and receipt shards passed 8/8 each; transaction regression passed 16/16; lock regression passed 6/6; Ruff, format, Pyright, py_compile, governance, phase-review contract, portable paths, manifest provenance, lifecycle Core, Adapter, and skills checks passed.",
+    "Capacity remained ADMITTED at 303/400 source-test growth, module 158/175, shard 133/190, topology +12, five non-generated writable paths, and direct _tools cardinality 110/110. Final Review was PASS_AFTER_REMEDIATION after import ordering and explicit facade re-export annotations were corrected before the clean replay."
+  ],
+  "unresolved_risks": [
+    "TX2b catalog initialization remains blocked until this terminal handoff is committed and Context Memory is refreshed on the exact new base.",
+    "Hosted GitHub Actions were intentionally not dispatched; workflow remains manual workflow_dispatch. Historical unrecoverable handoff-evidence warnings are unchanged and outside TX2a."
+  ],
+  "next_action": "Commit this TX2a terminal handoff and refresh Context Memory. Then perform inventory/capacity replay for only TX2b catalog initialization on the exact refreshed base; do not open TX3-TX5 or nodes outside TX.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+      "sha256": "219daf5160e082ee201dbaaae4e86fb599c2fdeee128198702218b7541029848",
+      "git_commit": "af6c194a64ce2eefb5aca01d9da182b4ce8078f8"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_transactions.py",
+      "sha256": "1f0f5b48839c5bb3821d99ad229ab48ba72be3bdb74a576bb9966a41c60b00a2",
+      "git_commit": "af6c194a64ce2eefb5aca01d9da182b4ce8078f8"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/catalog_inventory.py",
+      "sha256": "2da45bb6eafef160ab5271492e6570587bef6d8615f7f4f6b0fba14f4177c96b",
+      "git_commit": "af6c194a64ce2eefb5aca01d9da182b4ce8078f8"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_catalog_inventory.py",
+      "sha256": "5777b14e7d242f6e0aaa582df41b72c9fa95466f49e2b96bcc793e8b8f3050eb",
+      "git_commit": "af6c194a64ce2eefb5aca01d9da182b4ce8078f8"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "3a51c88bdd71965368658d33dade6e48f736ea8be3e4d7cbbde8fafae927552f",
+      "git_commit": "af6c194a64ce2eefb5aca01d9da182b4ce8078f8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ffc9a4289cbd874ed6ee550540fec95fe4612afb7cffc71e656abf2808466d28",
+      "git_commit": "af6c194a64ce2eefb5aca01d9da182b4ce8078f8"
+    }
+  ],
+  "content_sha256": "f7833da87df9a0412676ad95df0c176a9b87f4d8e5cd77cfb198bc913e002d73"
+}
