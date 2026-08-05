@@ -37,13 +37,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 1. Nếu Context Memory còn task `aos15-w6-br5-gr0-authority-reconciliation` active,
    chỉ đồng bộ current status, W6 registry và BR plan rồi Final Review, content
    commit, terminal handoff và refresh; không chạm source/test hoặc `_tools`.
-2. Sau GR0 terminal handoff, exact next là một task BR5-NAV0 inventory-only để đo
-   cardinality, owner, inbound reference và placement constraint của `_tools`;
-   NAV0 không được move/rename file hoặc claim implementation.
-3. RS2b0 giữ nguyên contract năm path/`380` dòng nhưng chưa được claim và bị chặn
-   đến khi NAV0 có durable disposition. RS2b1, RS3–RS5, TX/LC/CL/X tiếp tục blocked
-   theo dependency gốc.
-4. Chỉ sau BR5 handoff mới inventory/claim lại P2a2b.
+2. Nếu NAV0 còn active, chỉ hoàn tất inventory/disposition tại
+   [W6 tools topology inventory](../evolution/aos-15/analysis/w6-tools-topology-inventory.md),
+   Final Review và terminal handoff; không move/rename `_tools`.
+3. Sau NAV0 handoff, exact next là NAV1a direct-name/cardinality primitive. RS2b0
+   giữ contract năm path/`380` dòng nhưng vẫn unclaimed đến NAV1a/NAV1b handoff;
+   module và focused shard mới phải nested trong domain restore.
+4. BR5 graph gốc không đổi. P2a2b chỉ được inventory/claim lại sau cả BR5 handoff
+   và NAV-X topology integration handoff.
 
 Khi resume P2a2b phải khóa exact `MIGRATION_REQUIRED`, content-hash matching,
 recursive forbidden-payload scan và byte budget. Scope không được lấn sang

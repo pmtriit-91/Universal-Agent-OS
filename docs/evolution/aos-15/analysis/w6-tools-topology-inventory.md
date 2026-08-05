@@ -1,0 +1,257 @@
+# AOS-15 W6 BR5-NAV0 — Inventory topology và cardinality của `_tools`
+
+Trạng thái: **VERIFIED INVENTORY; STOP_AND_SPLIT trước implementation**
+
+Task: `aos15-w6-br5-nav0-tools-topology-inventory`
+
+Base: `1e746adc5943732b7da8720adc7b44f2090eb6e3`
+
+Owner/lifecycle: artifact phân tích của NAV0; W6 BR plan sở hữu disposition và
+Context Memory sở hữu trạng thái task/handoff. Artifact này không phải source
+behavior, release receipt hoặc authority thay thế cho plan gốc.
+
+## Outcome và boundary
+
+NAV0 đo hiện trạng root `.agents/_tools`, phân loại family/owner, truy vết inbound
+reference và khóa cách chia remediation mà không đổi behavior. Scope cố ý chỉ gồm
+tài liệu; source, test, schema, eval, manifest semantics và path trong `_tools` đều
+read-only.
+
+NAV0 không:
+
+- move, rename, copy hoặc tạo file trong `_tools`;
+- thay test discovery, import, CLI, public facade hoặc release payload;
+- claim RS2b0, P2a2b hay bất kỳ migration child nào;
+- sửa historical receipt/evidence;
+- gọi GitHub Actions.
+
+## Baseline có thể tái lập
+
+Tree `.agents/_tools` tại base là
+`f2db2bd66edf56daba5d39902361ab9d3fbe32a3`. Danh sách tên của `110` file trực
+tiếp, sort theo byte và kết thúc bằng newline, có SHA-256
+`8df2271b5e6dc1ed51468546c2d7585d1f38edb94be3692c1f54784243b10f1e`.
+
+| Chỉ số | Giá trị |
+| --- | ---: |
+| File trực tiếp ở root `_tools` | 110 |
+| Python trực tiếp | 107 |
+| Test/test-support/test-config trực tiếp | 72 |
+| Production/operations/topology trực tiếp | 38 |
+| Tổng physical line của file trực tiếp | 40.027 |
+| Tổng byte của file trực tiếp | 1.642.510 |
+| File nested đã track | 9 |
+| Domain folder đã khai topology | 2 |
+
+`__pycache__` xuất hiện trong IDE nhưng bị Git ignore và có `0` file tracked; nó là
+UI/runtime noise, không được tính vào cardinality release.
+
+### Tốc độ tăng
+
+| Checkpoint | Direct root | Test-like | Nested |
+| --- | ---: | ---: | ---: |
+| AOS-14 implementation `78175aa` | 41 | 17 | 0 |
+| W5 seal `e9c386b` | 65 | 33 | 0 |
+| P2a2a refresh `b6473c9` | 90 | 55 | 0 |
+| NAV0 base `1e746ad` | 110 | 72 | 9 |
+
+Trong 17 ngày lịch sử của `_tools`, root tăng `69` file; phần test-like tăng `55`.
+Vì vậy vấn đề chính hiện tại là **root cardinality và placement debt**, không chỉ là
+kích thước từng file. File-growth ratchet hiện kiểm line/byte/path diff nhưng chưa
+chặn một chuỗi task hợp lệ riêng lẻ cùng tạo thêm root file.
+
+## Phân loại root hiện tại
+
+Các nhóm dưới đây phủ đúng `110/110` file. Đây là inventory theo concern, chưa phải
+lệnh move và không suy public API chỉ từ prefix.
+
+| Family | File | Dòng | Disposition |
+| --- | ---: | ---: | --- |
+| Context Memory facade | 1 | 1.886 | Giữ stable root facade |
+| Context Memory tests | 15 | 4.105 | Giữ aggregate compatibility driver; focused shard là migration candidate |
+| Continuity production | 9 | 9.931 | Giữ facade/public path; internal owner đi theo BR5 extraction |
+| W5 portability tests/support | 11 | 3.957 | Giữ aggregate driver; shard/support/config đi theo domain migration |
+| W6 portability tests | 17 | 2.666 | Giữ aggregate driver; focused/deferred shard đi theo domain migration |
+| Cross-domain/other tests | 29 | 6.667 | Chia theo owner; không tạo một “misc tests” mega-folder |
+| Operations/support/config | 10 | 920 | Root allowlist chỉ giữ global runner/index/ops có caller thật |
+| Other production/facades | 18 | 9.895 | Phân biệt facade với internal module trước mọi move |
+
+Hai domain folder hiện hữu là `context_memory/` với sáu module và
+`continuity_portability_restore/` với hai module cùng một topology. Root
+`module-topology-index.json` mới chỉ đăng ký hai domain. Root
+`module-topology.json` thực chất chỉ sở hữu Context Memory nên tên/vị trí hiện tại
+vẫn là navigation debt; không được move trước parity task riêng.
+
+## Inbound reference và path coupling
+
+Scan literal basename/module stem trên toàn bộ tracked text, loại chính file đang
+được xét, cho coverage bảo thủ sau. Số file có reference quan trọng hơn raw
+occurrence vì stem có thể làm count cao hơn call-site thật.
+
+| Surface | Root artifact được nhắc đến |
+| --- | ---: |
+| Release manifest | 110 |
+| Tool/source khác | 65 |
+| Eval registry | 33 |
+| Topology | 25 |
+| Workflow/GitHub CI | 4 |
+| Current non-evolution docs | 3 |
+| Historical runtime receipts/state | 90 |
+| Historical evolution docs | 46 |
+
+Historical reference không cấm move: commit/path cũ vẫn phải reachable và receipt
+không được rewrite. Ngược lại, current source/eval/topology reference phải được
+migrate trong cùng bounded compatibility checkpoint.
+
+Structural scan xác nhận các path không độc lập:
+
+- `61` root file dùng `Path(__file__).resolve().parents[1]`; move sâu một tầng làm
+  biến `ROOT` từ `.agents` thành `_tools` nếu không sửa;
+- `68` file lấy thư mục chứa script làm navigation base;
+- `10` file dùng `Path(__file__).with_name(...)` để gọi sibling;
+- `70` file import module `agent_os_*` ở root, tạo ít nhất `157` cạnh import;
+- `13` test mutate `sys.path`, `9` dùng path-based module loader và `2` dùng
+  `runpy.run_path`;
+- aggregate W5/W6 drivers giữ filename shard tương đối; Pyright config cũng include
+  glob theo root;
+- eval registry gọi trực tiếp `33` path root, gồm các aggregate continuity/context,
+  lifecycle, release, update và governance fixture.
+
+Do đó rename thuần túy có thể vẫn compile nhưng fail ở fixture root, aggregate
+loader, manifest hoặc clone. `py_compile` một file không chứng minh discovery/path
+parity sau move.
+
+## Tác động đến khả năng tìm file của agent
+
+Chia theo domain **không làm giảm trí tuệ hoặc khả năng truy cập file đích** nếu giữ
+đủ bốn navigation invariant:
+
+1. public facade/CLI ổn định ở root;
+2. root topology index trỏ đúng một hop đến mỗi domain topology;
+3. topology ghi owner, role, dependency direction, aggregate driver và focused
+   shard;
+4. tên domain/concern nhất quán và độ sâu tối đa hai tầng dưới `_tools`.
+
+Với các invariant này, search surface giảm từ `110` tên đồng cấp xuống vài facade
+và domain. Điều làm agent khó hơn là folder tên tùy ý, cây sâu, một file có hai
+owner, duplicate facade, topology stale hoặc wrapper tồn tại vô hạn — không phải
+việc có folder con.
+
+## Target topology và placement rule
+
+Sơ đồ là target navigation, không phải exact move list:
+
+```text
+.agents/_tools/
+├── agent_os_*.py                 # stable facade/CLI đã chứng minh caller
+├── run-agent-os-evals.py         # global runner/ops allowlist
+├── module-topology-index.json    # one-hop domain registry
+├── test-context-memory.py        # compatibility aggregate tạm giữ
+├── test-continuity-portability.py
+├── test-continuity-portability-w6.py
+├── context_memory/
+│   ├── topology.json
+│   ├── implementation modules
+│   └── focused test shards
+├── continuity_portability/
+│   ├── topology.json
+│   ├── harness support/config
+│   └── focused test shards
+└── <bounded-domain>/
+    ├── topology.json
+    ├── internal implementation
+    └── focused test shards
+```
+
+Rule prospective được chọn:
+
+- không tạo thêm direct root file cho internal implementation, focused test,
+  support hoặc config;
+- root file mới chỉ hợp lệ khi là stable public entrypoint/global runner có caller
+  được khai rõ và vượt một exception review độc lập;
+- direct root name set là ratchet theo Git base: move ra được phép, thêm vào mặc
+  định fail closed; count chỉ giảm hoặc giữ nguyên;
+- file mới của RS2b0 phải nằm trong domain
+  `continuity_portability_restore/`, kể cả focused shard; aggregate/root facade giữ
+  đường dẫn cũ;
+- historical receipt giữ nguyên; current manifest/eval/topology/import được cập nhật
+  cùng migration child;
+- không để compatibility wrapper cho focused test không có external contract. Chỉ
+  aggregate/public path có caller thật mới được giữ facade.
+
+Sau khi di chuyển `69` test-like artifact không phải ba aggregate compatibility
+driver và chuyển Context Memory topology về domain, ceiling mục tiêu riêng của lane
+này là **không quá 40 direct root file**. Các BR5 extraction sau đó có thể giảm tiếp;
+`40` không phải quyền thêm lại file đã loại.
+
+## Architecture challenge
+
+| Vector | Finding | Class | Control |
+| --- | --- | --- | --- |
+| Product | Genesis vẫn `missing`; giá trị được xác nhận chỉ là giảm cost/continuation risk | Material | Không suy product truth mới |
+| UX | 110 sibling làm Explorer/search nhiễu | Blocker | One-hop domain index và stable facade |
+| Architecture | 157 import edge cùng path-relative loader làm mass move phá contract | Blocker | Migration theo owner + exact parity |
+| Scale | Root tăng 41 → 110 dù từng task nằm trong line budget | Blocker | Direct-name/cardinality ratchet |
+| Operations | Eval/aggregate/config có hard-coded path | Blocker | Update caller cùng child, watchdog và zero retry |
+| Cost | One-shot move tạo diff/review/CI surface quá lớn | Material | Bounded batch, local focused proof; hosted CI manual |
+| Compliance | Rewrite historical receipt làm mất provenance | Blocker | Giữ old commit/path reachable |
+| Black swan | Partial move pass compile nhưng clone/Windows loader fail | Material | Clean-clone/path parity ở integration gate |
+
+### Alternatives bị bác bỏ
+
+- **Không làm gì:** root tiếp tục tăng dù owner file đã được tách.
+- **Move toàn bộ test vào một `_tools/tests/`:** giảm root nhưng tạo owner “misc”,
+  làm domain navigation và dependency direction kém rõ.
+- **Mass move 69 file:** vượt path/runtime/review capacity, khó rollback và trộn ít
+  nhất ba ownership boundary.
+- **Giữ wrapper tại mọi path cũ:** gần như không giảm cardinality và tạo hai bề mặt
+  maintenance.
+- **Chỉ thêm index, không có ratchet:** cải thiện search nhưng không chặn tái phát.
+
+## STOP_AND_SPLIT và graph hữu hạn
+
+NAV0 trả `STOP_AND_SPLIT` trước implementation. NAV là interruption sibling của BR5,
+không được nuốt hoặc viết lại graph RS/TX/LC/CL/X.
+
+| Node | Outcome duy nhất | Dependency/boundary |
+| --- | --- | --- |
+| NAV0 | Inventory và disposition hiện tại | Complete khi handoff; `0` source/test |
+| NAV1 parent | Prospective placement enforcement | Hai child NAV1a primitive rồi NAV1b activation; không move file |
+| NAV-CM parent | Di chuyển Context Memory focused shards/topology | Tối đa ba migration child; giữ aggregate facade |
+| NAV-CP parent | Di chuyển W5/W6 portability shard/support/config | Tối đa sáu migration child; giữ hai aggregate facade |
+| NAV-DOM parent | Nhóm 29 test còn lại theo owner | Tối đa bảy domain child; không có misc mega-folder |
+| NAV-X | Exact root ceiling, topology, eval, clone/path integration | Chỉ sau ba migration parent |
+
+Mỗi migration child tối đa `8` non-generated path, `420` source/test line churn và
+`10` executable case. Move có before/after path đều phải nằm trong envelope. Mỗi
+command tối đa `120s`, heartbeat tối đa `5s`, kill process tree, zero retry. Nếu một
+family không vừa ba tầng hoặc tám node, parent chỉ làm index và tách sub-plan mới;
+không tăng trần.
+
+NAV1 được tách trước khi code vì có hai ownership boundary:
+
+- **NAV1a:** primitive so sánh direct-name set/cardinality giữa Git base và
+  worktree, exact offending path, nested file không bị tính là root growth;
+- **NAV1b:** activation bắt buộc trên task chạm `_tools`, workflow/reviewer parity và
+  exception contract cho stable public entrypoint.
+
+Sau NAV1b durable handoff, RS2b0 được resume trên original five-path/`380`-line
+contract nhưng new module và focused shard đều phải nested trong
+`continuity_portability_restore/`. RS2b0 không được kéo legacy migration vào scope.
+NAV-CM/NAV-CP/NAV-DOM chạy ở checkpoint riêng trước NAV-X; P2a2b chỉ được resume sau
+cả BR5 handoff và NAV-X handoff.
+
+## Acceptance và exact next
+
+NAV0 đạt acceptance khi:
+
+- count/hash/timeline có thể tái lập từ Git;
+- `110/110` file được phân family và current/historical reference được tách;
+- path/discovery risk có evidence source;
+- target giữ facade, one-hop topology và historical provenance;
+- migration được tách hữu hạn, không có move/source mutation trong NAV0;
+- authority hiện tại vẫn giữ RS2b0/P2a2b frozen đúng dependency.
+
+Exact next sau terminal handoff NAV0 là **NAV1a inventory-to-primitive claim**, không
+phải RS2b0 hoặc migration. NAV1a phải có capacity riêng và dừng nếu primitive cùng
+focused proof vượt một concern hoặc `420` source/test line.

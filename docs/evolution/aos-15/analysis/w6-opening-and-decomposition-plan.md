@@ -142,8 +142,9 @@ P2a2b.
 | BR4d | Compact riêng section AOS-15 của roadmap | Content `9268060`; handoff `e8c5159`; refresh `556537b` |
 | BR4e | Compact current status | Content `c4dcbd9`; handoff `36244a7`; refresh `260dcb5` |
 | BR4f | Reconcile authority/link/duplication | Content `07daf98`; handoff `d371d85`; refresh `5ab0b8a` |
-| BR5 | Oversized owner decomposition | Active; BR5a, RS1, RS2 inventory và RS2a complete; GR0/NAV0 giữ interruption routing trước RS2b0 |
-| Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
+| BR5 | Oversized owner decomposition | Active; BR5a, RS1, RS2 inventory và RS2a complete; NAV interruption giữ routing trước RS2b0 |
+| NAV | `_tools` topology/cardinality containment | NAV0 inventory active hoặc handed off theo Context Memory; NAV1 guard trước RS2b0, legacy migration trước NAV-X |
+| Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff + NAV-X handoff |
 
 Exact BR child scope, capacity, challenge và resume conditions thuộc bloat plan;
 không sao chép checkpoint detail vào đây.
@@ -158,12 +159,15 @@ không sao chép checkpoint detail vào đây.
 - BR4 đã đóng bền vững; BR5a owner inventory, RS1 target-analysis, RS2 inventory và
   RS2a implementation/documentation closeout đều đã handoff. RS2a-D receipt hiện
   tại là `handoff-51f29d28e66ee6eb23dba733`; refresh `2e6d54e`.
-- GR0 chỉ reconcile ba authority đã claim: current status, file này và BR plan. Nếu
-  task còn active, chỉ đóng GR0. Sau terminal handoff, exact next là BR5-NAV0
-  inventory-only; NAV0 không move/rename `_tools` hoặc claim implementation.
-- RS2b0 là original next của RS graph nhưng vẫn unclaimed và bị NAV0 chặn. Contract
-  năm path/`380` dòng của nó không đổi; RS2b1, RS3–RS5, TX/LC/CL/X giữ dependency
-  gốc và không được kéo vào GR0/NAV0.
+- NAV0 đo `110` direct root file, `72` test-like artifact và trả
+  `STOP_AND_SPLIT`; exact inventory/disposition nằm tại
+  [W6 tools topology inventory](w6-tools-topology-inventory.md). NAV0 không
+  move/rename hoặc đổi behavior.
+- Exact next sau NAV0 handoff là NAV1a direct-name/cardinality primitive rồi NAV1b
+  activation. RS2b0 là original next của RS graph nhưng vẫn unclaimed đến hai guard
+  child handoff; contract năm path/`380` dòng không đổi và file mới phải nested.
+- RS2b1, RS3–RS5, TX/LC/CL/X giữ dependency gốc. NAV-CM/NAV-CP/NAV-DOM/NAV-X là
+  lane riêng, không được kéo vào một RS child.
 - P2a2b vẫn frozen. Điểm phải khóa khi resume là exact `MIGRATION_REQUIRED`,
   content-hash matching, recursive forbidden-payload scan và byte budget; không lấn
   transaction/portability.

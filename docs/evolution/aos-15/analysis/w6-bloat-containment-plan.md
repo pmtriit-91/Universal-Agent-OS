@@ -124,7 +124,7 @@ trỏ Git commit/path cũ; move hiện tại cần migration map và compatibili
 | BR2 | Task Ledger v2 parent index | Handed off; refresh cuối `ab700c3` |
 | BR3 | Bounded load và quick/deep doctor | Handed off; refresh cuối `9b08e81` |
 | BR4 | Governance authority compaction | Handed off; refresh cuối `5ab0b8a` |
-| BR5 | Oversized module decomposition + integration | Active; BR5a, RS1, RS2 inventory và RS2a complete; GR0/NAV0 giữ interruption routing trước RS2b0 |
+| BR5 | Oversized module decomposition + integration | Active; BR5a, RS1, RS2 inventory và RS2a complete; NAV lane giữ interruption routing trước RS2b0 |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff |
 
 Parent registry chỉ là index. Mỗi node implementation phải có task claim, exact
@@ -1123,19 +1123,21 @@ RS2a parent đã complete: implementation content `94e12fc`, implementation hand
 `7414ed0`, documentation content `648149e`, closeout handoff `c9aaad5`, receipt
 `handoff-51f29d28e66ee6eb23dba733` và refresh `2e6d54e`.
 
-GR0 là reconciliation documentation-only trên đúng ba authority: current status, W6
-registry và file này; trần `120` documentation line, `0` source/test/data mutation.
-Owner chèn interruption sau RS2a vì snapshot `_tools` có `110` root file, gồm `72`
-test/test-config, trong khi capacity ratchet hiện chưa chặn directory cardinality.
-Inventory-only được chọn để khóa evidence/placement trước; mass-move bị bác bỏ vì
-trộn compatibility, test discovery và historical-path risk trong một claim.
-Sau GR0 terminal handoff, exact next là **BR5-NAV0 inventory-only** để đo root
-cardinality, owner, inbound reference và placement constraint của `_tools`; NAV0
-không được move/rename hoặc claim implementation. RS2b0 là original next trong RS
-graph nhưng vẫn unclaimed và bị NAV0 chặn; contract năm path/`380` dòng của RS2b0,
-RS2b1 cùng dependency RS3–RS5/TX/LC/CL/X không đổi. P2a2b và hosted CI tiếp tục
-read-only. Từ GR0, parent plan chỉ giữ current routing/receipt ID; task evidence và
-Final Review chi tiết phải ở task ledger/handoff/Git thay vì append execution diary.
+GR0 đã reconcile ba authority và handoff tại receipt
+`handoff-3f9974da336b47a78cb67017`. NAV0 inventory tại base `1e746ad` xác nhận
+`110` direct root file, `72` test-like artifact, `157` root-module import edge và
+path-relative coupling material; chi tiết tái lập thuộc
+[W6 tools topology inventory](w6-tools-topology-inventory.md). NAV0 trả
+`STOP_AND_SPLIT`, không move/rename hoặc đổi source/test.
+
+Exact next sau NAV0 handoff là NAV1a direct-name/cardinality primitive rồi NAV1b
+activation; mỗi child có claim/capacity/Final Review riêng và không move legacy
+file. Sau hai guard child, RS2b0 resume theo contract năm path/`380` dòng nhưng new
+module và focused shard phải nested trong `continuity_portability_restore/`.
+NAV-CM/NAV-CP/NAV-DOM là migration parent riêng; NAV-X khóa ceiling tối đa `40`
+direct root file trước P2a2b. RS2b1 và RS3–RS5/TX/LC/CL/X giữ dependency gốc;
+hosted CI vẫn manual/read-only. Parent plan chỉ giữ routing, không append execution
+diary của từng NAV child.
 
 Checkpoint inventory đã đóng bền vững: BR5a content `614f530`, handoff `fa67392`,
 refresh `24d68d9`, receipt `handoff-4b233d8041b2a7e4844b5c6f`; RS2 inventory
