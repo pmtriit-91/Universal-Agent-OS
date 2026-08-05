@@ -10,9 +10,12 @@ import subprocess
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from tooling_topology.root_cardinality import check_root_cardinality
+
 ARTIFACT_CLASSES = {"source-test", "documentation", "data", "generated"}
 INPUT_MAX_BYTES = 1_048_576
 FULL_COMMIT_LENGTH = 40
+TOOLS_ROOT = ".agents/_tools"
 
 
 class CapacityError(ValueError):
@@ -205,11 +208,27 @@ def _failure(error: CapacityError) -> dict[str, Any]:
     }
 
 
+def _touches_tools_root(rules: dict[str, str]) -> bool:
+    prefix = f"{TOOLS_ROOT}/"
+    return any(path == TOOLS_ROOT or path.startswith(prefix) for path in rules)
+
+
 def check_growth(repository: Path, envelope: Any) -> dict[str, Any]:
     try:
         root = _repository_root(repository)
         requested_base, budgets, rules = _parse_envelope(envelope)
         base = _base_commit(root, requested_base)
+        root_cardinality: dict[str, Any] | None = None
+        if _touches_tools_root(rules):
+            root_cardinality = check_root_cardinality(root, base, TOOLS_ROOT)
+            if not root_cardinality["ok"]:
+                return {
+                    **root_cardinality,
+                    "state": "STOP_AND_SPLIT",
+                    "measurements": [],
+                    "generated": [],
+                    "root_cardinality": root_cardinality,
+                }
         undeclared = sorted(_changed_paths(root, base) - set(rules))
         if undeclared:
             return {
@@ -288,7 +307,7 @@ def check_growth(repository: Path, envelope: Any) -> dict[str, Any]:
                     for item in measurements
                     if item["artifact_class"] == artifact_class
                 )
-        return {
+        result = {
             "ok": not reasons,
             "state": "ADMITTED" if not reasons else "STOP_AND_SPLIT",
             "base_commit": base,
@@ -298,6 +317,9 @@ def check_growth(repository: Path, envelope: Any) -> dict[str, Any]:
             "measurements": measurements,
             "generated": generated,
         }
+        if root_cardinality is not None:
+            result["root_cardinality"] = root_cardinality
+        return result
     except CapacityError as error:
         return _failure(error)
 

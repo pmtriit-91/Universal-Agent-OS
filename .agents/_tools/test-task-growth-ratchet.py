@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six core checks for the Git/worktree file-growth ratchet."""
+"""Twelve focused checks for the Git/worktree file-growth ratchet."""
 
 from __future__ import annotations
 
@@ -39,6 +39,7 @@ def main() -> None:
         git(root, "config", "user.name", "Agent OS Test")
         git(root, "config", "user.email", "agent-os@example.invalid")
         baseline = {
+            ".agents/_tools/existing.py": b"x\n",
             "src/large.py": b"x\n" * 1001,
             "src/small.py": b"x\n",
             "docs/status.md": b"x\n",
@@ -48,6 +49,8 @@ def main() -> None:
 
         def restore() -> None:
             (root / "extra.txt").unlink(missing_ok=True)
+            (root / ".agents/_tools/new.py").unlink(missing_ok=True)
+            (root / ".agents/_tools/group/new.py").unlink(missing_ok=True)
             for relative, content in baseline.items():
                 target = root / relative
                 if target.is_dir():
@@ -164,6 +167,68 @@ def main() -> None:
             "byte-bound-is-enforced",
             result["reason_codes"] == ["CAPACITY_FILE_BYTE_LIMIT_EXCEEDED"]
             and result["offending_paths"] == ["data/state.bin"],
+        )
+        restore()
+
+        tools_envelope = {
+            **envelope,
+            "paths": [
+                {
+                    "path": ".agents/_tools/existing.py",
+                    "artifact_class": "source-test",
+                }
+            ],
+        }
+        write(
+            root,
+            ".agents/_tools/existing.py",
+            baseline[".agents/_tools/existing.py"] + b"x\n",
+        )
+        result = check_growth(root, tools_envelope)
+        check(
+            "existing-tools-root-file-change-is-admitted",
+            result["ok"] and result["root_cardinality"]["state"] == "ADMITTED",
+        )
+        restore()
+
+        write(root, ".agents/_tools/group/new.py", b"x\n")
+        nested_envelope = {
+            **tools_envelope,
+            "paths": [
+                *tools_envelope["paths"],
+                {
+                    "path": ".agents/_tools/group/new.py",
+                    "artifact_class": "source-test",
+                },
+            ],
+        }
+        result = check_growth(root, nested_envelope)
+        check(
+            "nested-tools-file-addition-is-admitted",
+            result["ok"]
+            and result["root_cardinality"]["baseline_direct_files"]
+            == result["root_cardinality"]["current_direct_files"],
+        )
+        restore()
+
+        write(root, ".agents/_tools/new.py", b"x\n")
+        direct_envelope = {
+            **tools_envelope,
+            "paths": [
+                *tools_envelope["paths"],
+                {
+                    "path": ".agents/_tools/new.py",
+                    "artifact_class": "source-test",
+                },
+            ],
+        }
+        result = check_growth(root, direct_envelope)
+        check(
+            "direct-tools-file-addition-stops-with-root-reasons",
+            result["state"] == "STOP_AND_SPLIT"
+            and result["reason_codes"]
+            == ["ROOT_DIRECT_FILE_ADDED", "ROOT_DIRECT_FILE_CARDINALITY_GROWTH"]
+            and result["offending_paths"] == [".agents/_tools/new.py"],
         )
 
     done = sum(1 for item in cases if item["passed"])

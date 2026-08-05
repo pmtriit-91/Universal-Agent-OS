@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-nav1b1-default-root-activation",
+      "title": "Activate default fail-closed tools root cardinality enforcement",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/tooling_topology/topology.json"
+      ],
+      "base_commit": "6b5b0cb7dc360a244669109898a1a3a5f2351cc6",
+      "status": "active",
+      "claimed_at": "2026-08-05T03:17:53Z",
+      "updated_at": "2026-08-05T03:17:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b7cdf7d11dcf75cefe042fd6.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/tooling_topology/root_cardinality.py",
+        ".agents/_tools/preflight.py",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

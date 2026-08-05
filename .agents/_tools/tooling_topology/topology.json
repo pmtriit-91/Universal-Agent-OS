@@ -9,6 +9,15 @@
       "role": "direct-root-name-and-cardinality-ratchet-primitive",
       "depends_on": [],
       "focused_shard": "_tools/tooling_topology/test_root_cardinality.py"
+    },
+    {
+      "entrypoint": "_tools/agent_os_capacity.py",
+      "owner": "task-capacity-admission",
+      "role": "root-cardinality-enforcement-consumer",
+      "depends_on": [
+        "_tools/tooling_topology/root_cardinality.py"
+      ],
+      "focused_shard": "_tools/test-task-growth-ratchet.py"
     }
   ]
 }
