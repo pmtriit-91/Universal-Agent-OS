@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9a114d11967cd3094be8786e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-tx1b-receipt-validation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "19734e547c705147b27854ae99390bd153887c43",
+  "created_at": "2026-08-05T12:14:54Z",
+  "verified_outcomes": [
+    "TX1b extracted validate_backup_index and validate_transaction_receipt to a one-way nested mixin while preserving exact method AST, signatures, public identities, MRO, self-dispatch, instance monkeypatch behavior, fail-closed reason precedence, and safe backup storage mapping.",
+    "Focused receipt and predecessor validation passed 8/8 each; transaction regression passed 16/16; lock regression passed 6/6; contract foundation passed 8/8; CLI/MCP identity, Ruff scoped lint, format, Pyright, py_compile, governance, phase-review contract, portable paths, manifest provenance, lifecycle Core, Adapter, skills, and root cardinality checks passed.",
+    "Capacity remained ADMITTED at 339/380 source-test growth, module 157/165, shard 157/190, topology net +12, five non-generated writable paths, max file below 2 MiB, and direct _tools cardinality 110/110. Final Review was PASS_AFTER_REMEDIATION because the working manifest was rebuilt from the interrupted DEGRADED state before the clean verification replay."
+  ],
+  "unresolved_risks": [
+    "Context Memory is intentionally STALE until this terminal handoff and the content commit are durable; the current reason is CONTEXT_EVIDENCE_UNCOMMITTED for the working manifest.",
+    "TX2a catalog inventory remains blocked until this terminal handoff is committed and Context Memory is refreshed on the exact new base.",
+    "Hosted GitHub Actions were intentionally not dispatched; workflow remains manual workflow_dispatch. Historical unrecoverable handoff-evidence warnings are unchanged and outside TX1b."
+  ],
+  "next_action": "Review and commit the TX1b content plus terminal handoff, then refresh Context Memory. After that, perform inventory/capacity replay for only TX2a catalog inventory on the exact refreshed base; do not open TX2b-TX5 or nodes outside TX.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+      "sha256": "219daf5160e082ee201dbaaae4e86fb599c2fdeee128198702218b7541029848",
+      "git_commit": "19734e547c705147b27854ae99390bd153887c43"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_transactions.py",
+      "sha256": "8bdddab26d837ce89fc9617a0ac0b71025be0313649ef88a32e6b885db1a0e0f",
+      "git_commit": "19734e547c705147b27854ae99390bd153887c43"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/receipt_validation.py",
+      "sha256": "b0b18659b72c6c417ea381ea1f27e9504cbbb9b7910a4b88be70bd1b3e0b7cc2",
+      "git_commit": "19734e547c705147b27854ae99390bd153887c43"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_receipt_validation.py",
+      "sha256": "ddda02683e1b944b5e648fdf10106557a5dd80bab1dee7be5c1dae068948b066",
+      "git_commit": "19734e547c705147b27854ae99390bd153887c43"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_plan_validation.py",
+      "sha256": "e7f069af9f3bb8933a6044a6f738b37a23bc7926e1f1740b9960ed085b1621a4",
+      "git_commit": "19734e547c705147b27854ae99390bd153887c43"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "614db15098428d64c40e789797f829604412271877ea8870385bda22969facd2",
+      "git_commit": "19734e547c705147b27854ae99390bd153887c43"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e0055cf80b99cfa463c0abb54d8f00185360d2803fa355a022f0a3516f871b0d",
+      "git_commit": "19734e547c705147b27854ae99390bd153887c43"
+    }
+  ],
+  "content_sha256": "29bad9f562dc9dd3b8f468c0668d266ae5fabc009b2d177863cd3cb1a5808d5d"
+}
