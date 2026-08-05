@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0e4604efdd3e4eaca07f5a5c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs5a-apply-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "81e7813187200986269fe6da528604a10ed3bdec",
+  "created_at": "2026-08-05T10:02:46Z",
+  "verified_outcomes": [
+    "RS5a chỉ thêm focused shard continuity_portability_restore/test_apply_orchestration.py; production restore facade và domain topology giữ nguyên byte tại content commit 81e7813.",
+    "Focused shard dài 187/190 dòng và đúng 8 case, khóa signature cùng AST SHA-256 637093cff24e3b1a4cc6dded2d1a8ba88a5274a4f4a394c2be9ed47e38236ac4, public dispatch, instance monkeypatch, fail-closed admission/lock, success finalization và rollback complete/incomplete.",
+    "Proof owner future-aware hiện chấp nhận facade hiện tại; khi apply_orchestration.py tồn tại, nó bắt buộc exact RestoreApplyOrchestrationMixin identity/MRO, one-way import, focused-shard routing và đầy đủ required direct/self-dispatch dependency.",
+    "Final Review PASS_AFTER_REMEDIATION: capacity ADMITTED 187/190, direct _tools cardinality 110/110; remediation đổi dependency equality thành required subset và bổ sung portability/export dispatch owners để không làm thiếu topology hợp lệ.",
+    "Focused shard 8/8, dependency-apply 8/8 và restore aggregate 23/23 trong 67.427 giây đều xanh dưới timeout 120 giây, heartbeat tối đa 5 giây, process-tree kill và zero automatic retry.",
+    "Ruff, Ruff format và Pyright exact-file sạch; manifest provenance 10/10, portable paths 12/12, lifecycle/Core/Adapter BOUND với working manifest 323/323. GitHub Actions không được gọi."
+  ],
+  "unresolved_risks": [
+    "RS5b vẫn phải giữ exact seven-path scope, tối đa 400 source/test growth, module 340 dòng, topology tăng tối đa 12 dòng và không thêm case; bất kỳ overrun nào là STOP_AND_SPLIT.",
+    "RS5b phải cập nhật target-analysis proof cùng hai receipt topology ceilings và backup-lifecycle entry cardinality, đồng thời khai đủ direct import và self-dispatch dependency mà không import ngược facade.",
+    "TX/LC/CL/X, legacy migration, P2a2b và hosted GitHub Actions vẫn ngoài scope; historical Context Memory warnings và Genesis missing không đổi."
+  ],
+  "next_action": "Commit terminal handoff này rồi refresh Context Memory. Sau đó chỉ claim RS5b seven-path extraction trên exact refreshed base; không mở node deferred nào khác.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_apply_orchestration.py",
+      "sha256": "72d5d4f4ea3202529d6fc7a0650c58a54092aace02b4e4fb3c1186b7ec5ad130",
+      "git_commit": "81e7813187200986269fe6da528604a10ed3bdec"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "bd8a5ec9c7af6c66938d1bbd14c32075b6b1514fc436e445d3e0775a1a8bdb37",
+      "git_commit": "81e7813187200986269fe6da528604a10ed3bdec"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "c24a1d269fd0e3c4f4feb00503f4c81dd3cc88ed19ed18108b95214d90650d5c",
+      "git_commit": "81e7813187200986269fe6da528604a10ed3bdec"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-68e3a1e26d8d2cce86a91054.json",
+      "sha256": "3e16a2720f9eb7efd8f73b9dbd41e1da0d64257d37a91f8ff357d27fc600a713",
+      "git_commit": "81e7813187200986269fe6da528604a10ed3bdec"
+    }
+  ],
+  "content_sha256": "edfecf3b6cc9175e5d602108e60d84d02e750004df47f2f78cab2e9181042f5d"
+}
