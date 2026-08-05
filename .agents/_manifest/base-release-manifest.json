@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-nav1b2-base-bound-root-exceptions-working",
-  "created_at": "2026-08-05T03:28:29Z",
+  "release_id": "aos15-w6-br5-nav1b3-root-governance-parity-working",
+  "created_at": "2026-08-05T03:32:59Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7c4218d972ced8db2a7968a4337a86dc768410b2"
+    "created_from_repository_head": "0833d2cd7febece456292d6260aef77d88fc1c88"
   },
   "excluded_scopes": [
     "project/**",
@@ -655,7 +655,7 @@
     {
       "path": "_tools/test-task-capacity-contract.py",
       "type": "file",
-      "sha256": "78aea0bd629481ed259edfce657d5ff276b4fa8a90f6a67dea5ffafdf49a9de9"
+      "sha256": "d3ac17757215955fa5708a2d4a9acf6b52756d112a999bb1fcba0f4315642434"
     },
     {
       "path": "_tools/test-task-growth-ratchet.py",
@@ -1410,7 +1410,7 @@
     {
       "path": "skills/agent-os-maintenance/SKILL.md",
       "type": "file",
-      "sha256": "28b7cd85809eca8a191b6d65fef00fba4497fd7baf0db716fa80cd7af79f9fd7"
+      "sha256": "9a1a34b6dc0d269931e0c237a65d99fef495f9571b78d50bb1cbef30eb0e663e"
     },
     {
       "path": "skills/agent-os-maintenance/agents/openai.yaml",
@@ -1560,7 +1560,7 @@
     {
       "path": "workflows/planner.md",
       "type": "file",
-      "sha256": "8a6d149292f3c0268ef1881e1da2c10794b1accf5f62038ebab95ee7f50111ae"
+      "sha256": "648c5dcd0b4dd27f3bacf7ebd6b40b1388cfde29ff5498dffccc2e68b75c8190"
     },
     {
       "path": "workflows/refactoring.md",
@@ -1570,7 +1570,7 @@
     {
       "path": "workflows/reviewer.md",
       "type": "file",
-      "sha256": "f1854561da1964e1bd229eec97d3d11a1388820f890a5b15957db0c649353fbb"
+      "sha256": "374042a357c2b31fd1a2ab784eb43922f66aeaf12407c4ac7abcae97c8471920"
     }
   ]
 }

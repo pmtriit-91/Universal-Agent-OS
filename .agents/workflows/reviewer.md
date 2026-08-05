@@ -28,6 +28,12 @@ When the repository declares a Capacity Gate:
 6. replay the same caller-supplied capacity envelope against the final diff and
    compare the primitive `reason_codes` and `offending_paths`; missing, invalid, or
    mismatched admission is a `STOP_AND_SPLIT` blocker.
+7. when the envelope touches `.agents/_tools`, replay `root_cardinality` from the
+   same resolved base and compare its `approved_direct_files`, `reason_codes`, and
+   exact `offending_paths` with the final worktree;
+8. allow an approved name only when the exact stable public entrypoint or global
+   runner exception, owner, role, and nested caller path were committed at the Git base.
+   A self-authorized worktree exception is a blocker.
 
 The remedy for a capacity blocker is to preserve/inventory current bytes and create
 bounded sub-plan/sub-task claims. Review must not waive or raise project thresholds

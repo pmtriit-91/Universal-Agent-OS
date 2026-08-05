@@ -32,7 +32,11 @@ changing Agent OS.
    preserve/inventory current bytes, and hand off or supersede the oversized claim.
    Require a caller-supplied capacity envelope and primitive admission before source
    mutation; missing or invalid admission is `STOP_AND_SPLIT`, with no inferred or
-   waived threshold.
+   waived threshold. If a declared path is `.agents/_tools` or below it, require
+   `root_cardinality` from the same resolved base. Accept an exact-name exception
+   only for a stable public entrypoint or global runner whose owner, role, and nested
+   caller path were already committed in topology at the Git base; a self-authorized
+   worktree exception is `STOP_AND_SPLIT`.
 8. Validate changed skills and routing, then rebuild and verify the release
    manifest only after the tree passes a purity audit.
 9. Report the exact Git diff. Never stage, commit, push, deploy, or use

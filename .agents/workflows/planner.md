@@ -35,6 +35,12 @@ Before an implementation claim or source mutation:
 7. require a caller-supplied capacity envelope (base commit, exact paths, artifact
    classes, and budgets) and record the primitive admission before source mutation;
    missing or invalid admission is `STOP_AND_SPLIT`, never an inferred threshold.
+8. when a declared path is `.agents/_tools` or below it, require the same capacity
+   admission to include `root_cardinality` from its resolved base; a new direct-root
+   name is `STOP_AND_SPLIT` unless an eligible exception was already committed;
+9. accept an exception only by exact name from topology at the Git base, with an
+   owner, a `stable-public-entrypoint` or `global-runner` role, and a committed
+   nested caller path. A worktree exception cannot self-authorize the same diff.
 
 If any declared threshold is crossed, output `STOP_AND_SPLIT` and make the
 current plan an index of bounded sub-plans/sub-tasks. Do not code first and decompose
