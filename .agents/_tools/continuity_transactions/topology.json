@@ -13,6 +13,7 @@
         "_tools/continuity_transactions/catalog_initialization.py",
         "_tools/continuity_transactions/plan_validation.py",
         "_tools/continuity_transactions/receipt_validation.py",
+        "_tools/continuity_transactions/recovery_planning.py",
         "_tools/continuity_transactions/transition_planning.py"
       ],
       "focused_shard": "_tools/continuity_transactions/test_contracts.py"
@@ -47,6 +48,16 @@
         "_tools/agent_os_continuity.py"
       ],
       "focused_shard": "_tools/continuity_transactions/test_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_transactions/recovery_planning.py",
+      "owner": "continuity-transactions-recovery-planning",
+      "role": "backup-read-create-repair-and-rollback-planning",
+      "depends_on": [
+        "_tools/continuity_transactions/contracts.py", "_tools/agent_os_continuity.py",
+        "_tools/agent_os_context_memory.py", "self:receipt-validation-transition-planning-and-facade-paths"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_recovery_planning.py"
     },
     {
       "entrypoint": "_tools/continuity_transactions/transition_planning.py",

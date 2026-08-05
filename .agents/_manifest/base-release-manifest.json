@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-tx3-transition-planning-working",
-  "created_at": "2026-08-05T13:22:06Z",
+  "release_id": "aos15-w6-br5-tx4-recovery-planning-working",
+  "created_at": "2026-08-05T13:37:38Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "384295bb621882768096b2328496dbb69d8c42da"
+    "created_from_repository_head": "b5aa938f35825242a6af968e6dafe0eb7188d63f"
   },
   "excluded_scopes": [
     "project/**",
@@ -190,7 +190,7 @@
     {
       "path": "_tools/agent_os_continuity_transactions.py",
       "type": "file",
-      "sha256": "ac8a76efedf75e6b2092369dd7288f63a5c8f6e1bf832f9bdf5f57dcc24e6e83"
+      "sha256": "3ae64320351dea60694f6d468911cbdcfaa5cc8e821268c533c60cbae24c9e3c"
     },
     {
       "path": "_tools/agent_os_control_center.py",
@@ -403,6 +403,11 @@
       "sha256": "b0b18659b72c6c417ea381ea1f27e9504cbbb9b7910a4b88be70bd1b3e0b7cc2"
     },
     {
+      "path": "_tools/continuity_transactions/recovery_planning.py",
+      "type": "file",
+      "sha256": "f68f1de5c2b440103b9e00072953bf38b5bde1a4b6142da12dc10e2f3bcf8de3"
+    },
+    {
       "path": "_tools/continuity_transactions/test_catalog_initialization.py",
       "type": "file",
       "sha256": "8394afee8526a85cec14995f93693e86dba1f76bd20f0a51e2fad728cb79c06a"
@@ -428,6 +433,11 @@
       "sha256": "ddda02683e1b944b5e648fdf10106557a5dd80bab1dee7be5c1dae068948b066"
     },
     {
+      "path": "_tools/continuity_transactions/test_recovery_planning.py",
+      "type": "file",
+      "sha256": "1eef00620e12e8340d95aac19ae90f54396b70152c8d013defb4a29c3b5c9c99"
+    },
+    {
       "path": "_tools/continuity_transactions/test_transition_planning.py",
       "type": "file",
       "sha256": "947e7ae1ae93f7d792eb458db7712e6fbca4fdf573f586f15f5664dffc94858b"
@@ -435,7 +445,7 @@
     {
       "path": "_tools/continuity_transactions/topology.json",
       "type": "file",
-      "sha256": "fab49a710ba3f5fdfe6f4a2e49a33987b1d2cca65b9f541eeb00892b94a1214f"
+      "sha256": "bf2a844d0a44cd256409879f07e4302f20fb15695678205c197d99932c3b0e7b"
     },
     {
       "path": "_tools/continuity_transactions/transition_planning.py",
