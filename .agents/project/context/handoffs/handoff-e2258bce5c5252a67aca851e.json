@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e2258bce5c5252a67aca851e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-rs3b1-backup-lifecycle",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4ed18721e58a639a240b3fa311d474bc10b6abe5",
+  "created_at": "2026-08-05T08:52:44Z",
+  "verified_outcomes": [
+    "Restore backup creation and rollback moved from the 849-line facade into continuity_portability_restore/backup_lifecycle.py; the facade is now 669 lines and keeps stable method identities, MRO and RestoreBackupValidationMixin re-export.",
+    "The lifecycle module depends one-way on backup_validation and preserves the exact create AST 422efceeaf8b07f3bf1f488fbbdf51350542c00aa54d05eaf6066ecbe48ef6a8 and restore AST 30f1da4d666e1ba034bb7d81c3a98e4839c970aebd5b2ffc1cc84653e50febf3.",
+    "Focused lifecycle proof passes 8/8 at 208 of 240 module lines and 180 of 210 shard lines; RS3a caller-proof regression, target analysis, contracts and plan validation pass 8/8 each, and stage-plan passes 7/7.",
+    "Impacted bounded runtime proof passes: dependency-order primitive 10/10 and aggregate 3/3; Windows path aggregate 3/3 with archive 8/8, export 7/7 and restore 10/10; restore aggregate 23/23 in 65.385 seconds. Every supervisor used 120 seconds, heartbeat, process-tree kill and zero automatic retry.",
+    "Final Review PASS_AFTER_REMEDIATION: the validation mixin facade re-export was restored before commit. Capacity is ADMITTED at 400/480 source-test lines, module 208/240, shard 180/210, topology +8/12, eight cases and direct _tools 110/110; focused Ruff, Pyright, py_compile, documentation 6/6, phase review 6/6, portable paths 12/12 and manifest provenance 10/10 pass.",
+    "Lifecycle and Adapter are BOUND; the working Core manifest contains 318/318 entries. Content commit 4ed18721e58a639a240b3fa311d474bc10b6abe5 contains the complete RS3b1 checkpoint."
+  ],
+  "unresolved_risks": [
+    "RS4 receipt validation and RS5 apply orchestration remain separate blocked nodes and must receive their own bounded inventory, claim, Final Review and terminal handoff.",
+    "P2a2b, transaction/portability expansion, legacy migrations and hosted GitHub Actions remain outside this task; existing historical Context Memory warnings and missing Genesis are unchanged."
+  ],
+  "next_action": "Commit this handoff and refresh Context Memory, then stop at the clean RS3 boundary. Before opening RS4, perform its inventory-only decomposition against the refreshed base and STOP_AND_SPLIT if its exact scope cannot fit the declared ceiling.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "9d0efd71d282cd09c7b7328ba87d7605a26af2c092e142f2b6bc7e9876baf613",
+      "git_commit": "4ed18721e58a639a240b3fa311d474bc10b6abe5"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/backup_lifecycle.py",
+      "sha256": "cd74d279bf9fa9116cfa52b532be76c745329cf47c4cf65c9d52fcc7846df2cb",
+      "git_commit": "4ed18721e58a639a240b3fa311d474bc10b6abe5"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+      "sha256": "a65c7424d3101160ec8a2479e3c59cd0df470f2c6fcc19e5b6167bddc2ab7600",
+      "git_commit": "4ed18721e58a639a240b3fa311d474bc10b6abe5"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "fc05d32b56df093aba19195fd7692e5972a07a892dd5412ff4be1e89ea2d407a",
+      "git_commit": "4ed18721e58a639a240b3fa311d474bc10b6abe5"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "9047ecc0f84fa4cb5471854dfcf8077b5c2b4b83c808f37a43433e0032ba5174",
+      "git_commit": "4ed18721e58a639a240b3fa311d474bc10b6abe5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "030b106017b89ae917aae48b4e400798ee4e59b91242ee95a5d81d05941ff237",
+      "git_commit": "4ed18721e58a639a240b3fa311d474bc10b6abe5"
+    }
+  ],
+  "content_sha256": "be7106d44c6957fa157804e1886d7689b699ed9f93333d20c7a3b0c3285b642e"
+}
