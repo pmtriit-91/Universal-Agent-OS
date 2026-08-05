@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-nav0-tools-topology-inventory-working",
-  "created_at": "2026-08-05T02:30:48Z",
+  "release_id": "aos15-w6-br5-nav1a-root-cardinality-primitive-working",
+  "created_at": "2026-08-05T02:57:26Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1e746adc5943732b7da8720adc7b44f2090eb6e3"
+    "created_from_repository_head": "bd924aa7e5e116318d2bcb5df8ebf906e8592126"
   },
   "excluded_scopes": [
     "project/**",
@@ -310,7 +310,7 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "14842875ac8ea5e5b043b2688f75d54608afb22e5194d7bc137e5f0c889b423c"
+      "sha256": "0e5c8e091cc3e35eecddfc54d9918c69572096ae5f934aad2c6ec9cbf8fb4296"
     },
     {
       "path": "_tools/module-topology.json",
@@ -445,7 +445,7 @@
     {
       "path": "_tools/test-continuity-portability-restore-target-analysis.py",
       "type": "file",
-      "sha256": "ce908311cc1c5e7c9107b78bf9f59fa4e6076662e0ec8367af5420e2c033594c"
+      "sha256": "fd12a358ed6441484e9ec162efa7752cfc300b40eee263ce141bbf99701d2702"
     },
     {
       "path": "_tools/test-continuity-portability-restore.py",
@@ -691,6 +691,21 @@
       "path": "_tools/test_continuity_portability_support.py",
       "type": "file",
       "sha256": "d339fa37528cc8399694d4b7195d21fa33918342c293c573ba852e3ff2d42fbf"
+    },
+    {
+      "path": "_tools/tooling_topology/root_cardinality.py",
+      "type": "file",
+      "sha256": "1f9eafbba7867e84044c12c032b523cd1feae4de8f472b572ca0067ec5ddc3d0"
+    },
+    {
+      "path": "_tools/tooling_topology/test_root_cardinality.py",
+      "type": "file",
+      "sha256": "894c45821087ea39958e92493462279e8efbfaa5a715fbeea1f5e4c06915fce2"
+    },
+    {
+      "path": "_tools/tooling_topology/topology.json",
+      "type": "file",
+      "sha256": "73cb8a33f8331d2a94be52b12585876debfe8136d487438da942569c0fc88a8e"
     },
     {
       "path": "_tools/update-manifest.py",

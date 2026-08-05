@@ -255,3 +255,41 @@ NAV0 đạt acceptance khi:
 Exact next sau terminal handoff NAV0 là **NAV1a inventory-to-primitive claim**, không
 phải RS2b0 hoặc migration. NAV1a phải có capacity riêng và dừng nếu primitive cùng
 focused proof vượt một concern hoặc `420` source/test line.
+
+## NAV1a — direct-root cardinality primitive
+
+NAV1a triển khai đúng một concern prospective, không kích hoạt gate và không di
+chuyển legacy artifact:
+
+- primitive: `_tools/tooling_topology/root_cardinality.py`;
+- focused shard: `_tools/tooling_topology/test_root_cardinality.py`;
+- discovery: `_tools/module-topology-index.json` trỏ một hop tới
+  `_tools/tooling_topology/topology.json`;
+- tổng source/test growth là `323` dòng, gồm `3` dòng consumer parity, dưới trần
+  `420`; không thêm direct root file.
+
+Hợp đồng fail closed:
+
+- resolve Git base thành full commit trước khi đo;
+- so sánh direct file **name set** và cardinality, không chỉ count;
+- direct name mới luôn block với exact offending path; cardinality tăng có reason
+  riêng;
+- nested/ignored file không bị tính là root growth; removal được phép;
+- base, directory hoặc UTF-8 path không hợp lệ đều block;
+- NAV1a chưa có exception. Exception stable public entrypoint thuộc NAV1b.
+
+Proof bounded bằng supervisor `120s`, heartbeat `5s`, zero retry:
+
+- focused shard: `8/8`, không timeout;
+- existing topology consumer parity: `8/8`, không timeout;
+- live root check tại base `bd924aa7e5e116318d2bcb5df8ebf906e8592126`:
+  `110 → 110`, name-set hash hai phía đều là
+  `8df2271b5e6dc1ed51468546c2d7585d1f38edb94be3692c1f54784243b10f1e`;
+- Ruff, Pyright và `py_compile`: pass;
+- working manifest `310/310`, cross-project fixture `3/3`, release package `1/1`;
+- final capacity replay: `ADMITTED`, không có reason hoặc offending path.
+
+NAV1a terminal handoff phải giữ exact next là **NAV1b activation**: tích hợp primitive
+vào task chạm `_tools`, đồng bộ planner/reviewer và định nghĩa exception contract.
+Không resume RS2b0, không mở migration NAV-CM/NAV-CP/NAV-DOM và không claim P2a2b
+trước NAV1b durable handoff.

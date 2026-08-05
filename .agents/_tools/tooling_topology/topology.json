@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "domain": "tooling-topology",
+  "public_facade": "_tools/tooling_topology/root_cardinality.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/tooling_topology/root_cardinality.py",
+      "owner": "tooling-topology-root-cardinality",
+      "role": "direct-root-name-and-cardinality-ratchet-primitive",
+      "depends_on": [],
+      "focused_shard": "_tools/tooling_topology/test_root_cardinality.py"
+    }
+  ]
+}
