@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-tx1a-plan-validation-inventory",
+      "title": "Inventory TX1a plan validation extraction",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md"
+      ],
+      "base_commit": "da0174694d630f71419dd70532e98cfbe114d7a0",
+      "status": "active",
+      "claimed_at": "2026-08-05T10:22:52Z",
+      "updated_at": "2026-08-05T10:22:52Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-aa2c96ad3f8a9c7fc2573ef5.json",
+        "docs/evolution/aos-15/analysis/w6-br5-transaction-decomposition-plan.md",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
