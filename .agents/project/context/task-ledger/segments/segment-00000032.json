@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000032",
+  "sequence": 32,
+  "records": [
+    {
+      "id": "aos15-w6-br5-nav1a1-topology-consumer-parity",
+      "title": "Align existing topology consumer with the NAV1a domain entry",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
+      ],
+      "base_commit": "088099503d10c11062aa2f60440eed04258583da",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T02:54:43Z",
+      "updated_at": "2026-08-05T03:05:41Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6f56b9c6d6d21bcb4ede1388.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+        ".agents/_tools/tooling_topology/topology.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000031",
+  "successor": null
+}

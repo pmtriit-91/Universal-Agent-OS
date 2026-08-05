@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6f7f2137afdc55966cbfd18c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-nav1a-root-cardinality-primitive",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "088099503d10c11062aa2f60440eed04258583da",
+  "created_at": "2026-08-05T03:06:09Z",
+  "verified_outcomes": [
+    "NAV1a added one nested fail-closed primitive that compares direct-name set and cardinality between a resolved Git base commit and the current worktree.",
+    "Direct additions and one-for-one name replacement block with exact offending paths; nested or ignored additions do not count, and direct removal is admitted.",
+    "The focused shard passed 8/8 and live _tools proof stayed 110 to 110 with matching SHA-256 8df2271b5e6dc1ed51468546c2d7585d1f38edb94be3692c1f54784243b10f1e.",
+    "Final capacity replay was ADMITTED at 323/420 source-test lines, topology consumer parity passed 8/8, Ruff/Pyright/py_compile passed, manifest was 310/310, cross-project was 3/3 and release package was 1/1.",
+    "Final Review returned PASS; NAV1a moved no legacy artifact and added no direct _tools root file."
+  ],
+  "unresolved_risks": [
+    "The primitive is intentionally not activated; task admission, planner/reviewer parity and stable public entrypoint exceptions remain NAV1b scope.",
+    "The direct root remains at 110 files until bounded NAV-CM, NAV-CP and NAV-DOM migration children execute after NAV1b.",
+    "Canonical Genesis remains state-aware missing and 23 historical handoff evidence warnings remain outside NAV1a."
+  ],
+  "next_action": "Claim NAV1b activation with a fresh capacity envelope; do not resume RS2b0, open legacy migration, or claim P2a2b before NAV1b durable handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/tooling_topology/root_cardinality.py",
+      "sha256": "1f9eafbba7867e84044c12c032b523cd1feae4de8f472b572ca0067ec5ddc3d0",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/test_root_cardinality.py",
+      "sha256": "894c45821087ea39958e92493462279e8efbfaa5a715fbeea1f5e4c06915fce2",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/topology.json",
+      "sha256": "73cb8a33f8331d2a94be52b12585876debfe8136d487438da942569c0fc88a8e",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "0e5c8e091cc3e35eecddfc54d9918c69572096ae5f934aad2c6ec9cbf8fb4296",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "62b7c0449f41e1eaa7e66d0441cb5354799fee099a25d739f38cfbd5bf5349d4",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "829177bb5866d3a2834f9797e2bec49e3e10b05cf02b03f0b5c928ee6407194b",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    }
+  ],
+  "content_sha256": "d5ded9d3fd912372980b69493ac1e3cc0e56d7d4f850af1949b85ad0971c2d2d"
+}

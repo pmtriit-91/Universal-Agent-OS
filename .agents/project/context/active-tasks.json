@@ -1,67 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-nav1a-root-cardinality-primitive",
-      "title": "Implement fail-closed direct-root cardinality primitive",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/tooling_topology/root_cardinality.py",
-        ".agents/_tools/tooling_topology/test_root_cardinality.py",
-        ".agents/_tools/tooling_topology/topology.json",
-        ".agents/_tools/module-topology-index.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md"
-      ],
-      "base_commit": "bd924aa7e5e116318d2bcb5df8ebf906e8592126",
-      "status": "active",
-      "claimed_at": "2026-08-05T02:48:00Z",
-      "updated_at": "2026-08-05T02:48:00Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-6f56b9c6d6d21bcb4ede1388.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        "docs/work-governance-contract.md"
-      ]
-    },
-    {
-      "id": "aos15-w6-br5-nav1a1-topology-consumer-parity",
-      "title": "Align existing topology consumer with the NAV1a domain entry",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-restore-target-analysis.py"
-      ],
-      "base_commit": "bd924aa7e5e116318d2bcb5df8ebf906e8592126",
-      "status": "active",
-      "claimed_at": "2026-08-05T02:54:43Z",
-      "updated_at": "2026-08-05T02:54:43Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-6f56b9c6d6d21bcb4ede1388.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        "docs/work-governance-contract.md"
-      ]
-    },
-    {
-      "id": "aos15-w6-br5-nav1a2-same-owner-continuation-recovery",
-      "title": "Permit sequential continuation of stale sibling tasks owned by one agent",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/context_memory/task_ledger.py",
-        ".agents/_tools/test-context-memory-task-ledger.py"
-      ],
-      "base_commit": "98d9fb66311cfab418bfb98b7a1396de8141153f",
-      "status": "active",
-      "claimed_at": "2026-08-05T03:01:28Z",
-      "updated_at": "2026-08-05T03:01:28Z",
-      "evidence": [
-        ".agents/_tools/context_memory/task_ledger.py",
-        ".agents/_tools/test-context-memory-task-ledger.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "97a93d3fba3d0e1a7664fac47843cf4c2b0a349f3574203cb3d01b31d81966ab"
+    "sha256": "e2e3889675a38420e0ff7a59fb2b358f7dcf4dec594667e338a6dd4ca2112972"
   }
 }

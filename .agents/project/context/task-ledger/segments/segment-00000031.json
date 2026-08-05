@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000031",
+  "sequence": 31,
+  "records": [
+    {
+      "id": "aos15-w6-br5-nav1a2-same-owner-continuation-recovery",
+      "title": "Permit sequential continuation of stale sibling tasks owned by one agent",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/test-context-memory-task-ledger.py"
+      ],
+      "base_commit": "088099503d10c11062aa2f60440eed04258583da",
+      "status": "handed-off",
+      "claimed_at": "2026-08-05T03:01:28Z",
+      "updated_at": "2026-08-05T03:05:14Z",
+      "evidence": [
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/test-context-memory-task-ledger.py",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000030",
+  "successor": null
+}

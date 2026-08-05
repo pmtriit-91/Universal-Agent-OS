@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6201048a7fa0ffdd551ad28f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-nav1a1-topology-consumer-parity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "088099503d10c11062aa2f60440eed04258583da",
+  "created_at": "2026-08-05T03:05:41Z",
+  "verified_outcomes": [
+    "The one-hop module topology index now exposes tooling-topology without changing the two existing domain routes.",
+    "The existing restore target-analysis topology consumer passed 8/8 under the expanded three-domain contract.",
+    "The parity change added only 3 source-test lines and introduced no new direct-root file."
+  ],
+  "unresolved_risks": [
+    "The index entry is discovery-only until NAV1b activates the primitive in task admission and reviewer parity."
+  ],
+  "next_action": "Complete the NAV1a parent terminal handoff and claim NAV1b activation; do not start legacy migration or RS2b0 first.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "0e5c8e091cc3e35eecddfc54d9918c69572096ae5f934aad2c6ec9cbf8fb4296",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
+      "sha256": "fd12a358ed6441484e9ec162efa7752cfc300b40eee263ce141bbf99701d2702",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/topology.json",
+      "sha256": "73cb8a33f8331d2a94be52b12585876debfe8136d487438da942569c0fc88a8e",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "62b7c0449f41e1eaa7e66d0441cb5354799fee099a25d739f38cfbd5bf5349d4",
+      "git_commit": "088099503d10c11062aa2f60440eed04258583da"
+    }
+  ],
+  "content_sha256": "b438cc5fbbd0dd46a966119a89098121409c08e0612727f1cdcb6a09460c6834"
+}
