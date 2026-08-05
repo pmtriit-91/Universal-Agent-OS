@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-44d9442a8c00bf6e4eaecd4b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-lc1-release-tree",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "845246f6612ddc9fd6e82fb4be13d629db9a882d",
+  "created_at": "2026-08-05T14:16:41Z",
+  "verified_outcomes": [
+    "LC1 stopped before source mutation after dependency inventory proved that the ten release-tree/provenance functions require four shared facade helpers: load_json, sha256_bytes, sha256_file, and git_output.",
+    "Moving exact release-tree AST without a neutral shared owner would require a reverse facade import, duplicate helper logic, or exceed the 390-line module ceiling; all three violate the accepted one-way dependency and Capacity contracts.",
+    "Architecture challenge therefore returned STOP_AND_SPLIT. The safe graph is LC1C shared lifecycle foundation followed by LC1R release-tree/provenance extraction, yielding exactly eight executable lifecycle children overall and preserving every later child boundary."
+  ],
+  "unresolved_risks": [
+    "No lifecycle source, test, topology, root index, or manifest bytes changed in LC1; the 1,790-line facade remains intact until LC1C and LC1R complete.",
+    "LC1C must move and facade-re-export the seven shared helpers before LC1R; LC1R must then preserve the recorded ordered AST hash and stay within its original 480-growth envelope.",
+    "LC2a-LC5, CL, X, legacy migration, P2a2b, and hosted CI remain blocked. The 23 historical unrecoverable handoff references remain separately governed nonblocking warnings."
+  ],
+  "next_action": "Commit this STOP_AND_SPLIT handoff and refresh Context Memory. Then claim LC1C only, with the lifecycle plan document, facade, shared module, focused shard, domain topology, root topology index, and working manifest in exact scope; keep LC1R and every successor blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+      "sha256": "66407da95173d9c7660e53c25a0c04edea0904937281caa33d1ead5aaa0fa792",
+      "git_commit": "845246f6612ddc9fd6e82fb4be13d629db9a882d"
+    },
+    {
+      "path": ".agents/_tools/agent_os_lifecycle.py",
+      "sha256": "0e707c55022f4bbf49b7e8e2f8e14b08ed7dab6fd90b58e773e4cf462af974d3",
+      "git_commit": "845246f6612ddc9fd6e82fb4be13d629db9a882d"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "a1629ff3b63c8c0cd1c588271b95c0ebbc96864642aedd412f7d7481312c440d",
+      "git_commit": "845246f6612ddc9fd6e82fb4be13d629db9a882d"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-8a0ecd70f14dcca127a81d2d.json",
+      "sha256": "e91acd5a4f22d2297bc9428f058097a09d44acff42d8746143f175bfa03afdf2",
+      "git_commit": "845246f6612ddc9fd6e82fb4be13d629db9a882d"
+    }
+  ],
+  "content_sha256": "7e0d63363a15c251c8ff3917e319e3987308fd393e2916ebfaef510c03613e4b"
+}
