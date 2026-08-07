@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-a7-restore-target-analysis-move` — Move restore target-analysis proof into restore domain (owner: `Agent OS Codex`, base: `bc725c2892ce`)
+- `aos15-w6-nav-cp-a7-restore-target-analysis-move` — Move restore target-analysis proof into restore domain (owner: `Agent OS Codex`, base: `822b17ef14ce`)
