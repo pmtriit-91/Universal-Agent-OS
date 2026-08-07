@@ -11,7 +11,7 @@
       "focused_shard": "_tools/context_memory/test_task_ledger.py",
       "transition_shard": "_tools/context_memory/test_task_ledger_v2_transition.py",
       "migration_shard": "_tools/context_memory/test_task_ledger_v2_migration.py",
-      "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
+      "clean_clone_shard": "_tools/context_memory/test_task_ledger_v2_clean_clone.py"
     },
     {
       "entrypoint": "_tools/context_memory/deep_receipt.py",
@@ -27,7 +27,7 @@
       "focused_shard": "_tools/test-context-memory-evidence-extraction.py",
       "deep_batch_shard": "_tools/test-context-memory-deep-batch.py",
       "migration_shard": "_tools/context_memory/test_task_ledger_v2_migration.py",
-      "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
+      "clean_clone_shard": "_tools/context_memory/test_task_ledger_v2_clean_clone.py"
     },
     {
       "entrypoint": "_tools/context_memory/git_batch.py",
@@ -44,7 +44,7 @@
       "focused_shard": "_tools/test-context-memory-health-extraction.py",
       "bounded_load_shard": "_tools/test-context-memory-bounded-load.py",
       "migration_shard": "_tools/context_memory/test_task_ledger_v2_migration.py",
-      "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
+      "clean_clone_shard": "_tools/context_memory/test_task_ledger_v2_clean_clone.py"
     },
     {
       "entrypoint": "_tools/context_memory/handoff_validation.py",
@@ -62,7 +62,7 @@
       "focused_shard": "_tools/context_memory/test_task_ledger.py",
       "transition_shard": "_tools/context_memory/test_task_ledger_v2_transition.py",
       "migration_shard": "_tools/context_memory/test_task_ledger_v2_migration.py",
-      "clean_clone_shard": "_tools/test-context-memory-task-ledger-v2-clean-clone.py"
+      "clean_clone_shard": "_tools/context_memory/test_task_ledger_v2_clean_clone.py"
     }
   ]
 }

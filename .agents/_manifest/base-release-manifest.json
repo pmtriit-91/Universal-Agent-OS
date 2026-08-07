@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cm-a3-working",
-  "created_at": "2026-08-07T11:44:28Z",
+  "release_id": "aos15-w6-nav-cm-a4-working",
+  "created_at": "2026-08-07T11:50:15Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1650f61c6f72fe9ac5c3077f89ee68c859155ec4"
+    "created_from_repository_head": "6c86551d99406c4a82bf4fdad255b46ffef9985e"
   },
   "excluded_scopes": [
     "project/**",
@@ -383,6 +383,11 @@
       "sha256": "06fc9c3ca2b47e0aa7165e6c0b80a7164c17b4868fa10afb4594357636ebbbcc"
     },
     {
+      "path": "_tools/context_memory/test_task_ledger_v2_clean_clone.py",
+      "type": "file",
+      "sha256": "fee9e55c1202e2c6c7aba85653c2a8eec6cdd729cc9817348f20349624f64651"
+    },
+    {
       "path": "_tools/context_memory/test_task_ledger_v2_migration.py",
       "type": "file",
       "sha256": "add5994495164198e6f43f497dd8e91605f5b00e20a0d4a21ad71e62f8680cb6"
@@ -655,7 +660,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "42e860636d29a22af7af7e7fad952c1d8928aab2cc970a2effd1ac106ad71983"
+      "sha256": "8ccbb04cdfefe6d201b86dd4dde8cdb6e6d862cf24ce0d61671d22eb69639e7e"
     },
     {
       "path": "_tools/package-release.py",
@@ -726,11 +731,6 @@
       "path": "_tools/test-context-memory-health-extraction.py",
       "type": "file",
       "sha256": "edbc8c9e512cd1cc3c3da3209b063e726b06b74c16bac3c1e5d52560ed4e62bc"
-    },
-    {
-      "path": "_tools/test-context-memory-task-ledger-v2-clean-clone.py",
-      "type": "file",
-      "sha256": "3025ed17a020de1150d03845a6f4ff5236d3d462e1469295abde355fa5128f06"
     },
     {
       "path": "_tools/test-context-memory-task-scopes.py",
