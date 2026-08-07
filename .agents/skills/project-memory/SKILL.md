@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-a6-restore-stage-plan-move` — Move restore stage-plan proof into restore domain (owner: `Agent OS Codex`, base: `7be10fe2bd95`)
+- `aos15-w6-nav-cp-a6-restore-stage-plan-move` — Move restore stage-plan proof into restore domain (owner: `Agent OS Codex`, base: `91aa5c5fe9e9`)
