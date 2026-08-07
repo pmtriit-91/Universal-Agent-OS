@@ -4,15 +4,20 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
 from agent_os_continuity_portability_restore import ContinuityRestoreMixin
 from continuity_portability_restore.stage_plan import RestoreStagePlanMixin
 
-SOURCE_ROOT = Path(__file__).resolve().parents[1]
+SOURCE_ROOT = TOOLS_DIR.parent
 
 
 class ExistingStageProbe(ContinuityRestoreMixin):
@@ -49,7 +54,7 @@ def main() -> None:
     entries = {item["entrypoint"]: item for item in topology["entries"]}
     facade_path = "_tools/agent_os_continuity_portability_restore.py"
     stage_path = "_tools/continuity_portability_restore/stage_plan.py"
-    shard_path = "_tools/test-continuity-portability-restore-stage-plan.py"
+    shard_path = "_tools/continuity_portability_restore/test_stage_plan.py"
     check(
         "restore-topology-declares-stage-plan-dependency",
         stage_path in entries[facade_path]["depends_on"]

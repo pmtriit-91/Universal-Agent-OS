@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-a5-working",
-  "created_at": "2026-08-07T16:19:13Z",
+  "release_id": "aos15-w6-nav-cp-a6-working",
+  "created_at": "2026-08-07T16:25:02Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2a67b7cd3ec6ee69818433e1f033f9dbc5f6903d"
+    "created_from_repository_head": "7be10fe2bd957778fc67a8bb2ad61bf8d4f685c0"
   },
   "excluded_scopes": [
     "project/**",
@@ -475,7 +475,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "34a43d8edc52844dd5ad10873a776a8888e12c81939c6d715a157e74457ff874"
+      "sha256": "6f97da2d7e32d21a17e3615223e03a58cb6cca92e0283947ed73465880259b88"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -558,9 +558,14 @@
       "sha256": "645a750eed5ad4daac5638658ddbf5b3a2f2b9b9bc5d914552fce66b1f888c36"
     },
     {
+      "path": "_tools/continuity_portability_restore/test_stage_plan.py",
+      "type": "file",
+      "sha256": "8c29f8a8c3aedc5bbcea28c79ce325005ffab561a8cced5b9e9b5498c2d484e8"
+    },
+    {
       "path": "_tools/continuity_portability_restore/topology.json",
       "type": "file",
-      "sha256": "a92808cf3188eaba87ae4bd761f9776986f60dd31dbcd40ce5a588f2f631da84"
+      "sha256": "1063b95c7a3c6803d086fc1e77a333d36c2e111c9e20de390daf4cc7cbcb570b"
     },
     {
       "path": "_tools/continuity_transactions/apply_engine.py",
@@ -781,11 +786,6 @@
       "path": "_tools/test-continuity-portability-export.py",
       "type": "file",
       "sha256": "978337fa6552fb7a24ca80ec2e6857e63f47c73d24bd470cd5217a9e1a2c3872"
-    },
-    {
-      "path": "_tools/test-continuity-portability-restore-stage-plan.py",
-      "type": "file",
-      "sha256": "8c0b86eaef0939668c75877ed069f6b75fce47aec9466f80f924419645f72915"
     },
     {
       "path": "_tools/test-continuity-portability-restore-target-analysis.py",
