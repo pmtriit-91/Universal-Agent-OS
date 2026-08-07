@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl1f-shared-foundation` — Extract capability lifecycle shared foundation (owner: `Agent OS Codex`, base: `2743ca1b58b3`)
+- `aos15-w6-br5-cl1f-shared-foundation` — Extract capability lifecycle shared foundation (owner: `Agent OS Codex`, base: `cd71ba6f249c`)
