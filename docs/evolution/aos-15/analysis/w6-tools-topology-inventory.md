@@ -402,3 +402,25 @@ migration leaf phải chứng minh chín case còn lại và zero behavior drift
 
 Exact next sau terminal handoff inventory này chỉ là claim **NAV-CM-A1** trên exact
 refreshed base. A2–B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked.
+
+## NAV-CM-A1 Final Review
+
+NAV-CM-A1 trên base `2ac31ce62c33c1c6081dba3699611c54b9d96274` đã chuyển duy
+nhất focused shard task-ledger từ root `_tools/` vào
+`_tools/context_memory/test_task_ledger.py`. Thay đổi nội dung duy nhất của shard là
+neo `ROOT` từ `parents[1]` sang `parents[2]` do file sâu thêm một tầng; hai current
+caller trong `module-topology.json` cùng trỏ tới path mới. Eval registry không có
+literal path này nên không cần mutation; các reference trong task-ledger segment và
+handoff lịch sử được giữ nguyên như bằng chứng immutable.
+
+Final Review: **PASS**. Focused shard giữ parity `10/10` trước và sau move; Context
+Memory aggregate đạt `55/55`. Documentation governance và phase-review contract đều
+`6/6`, capacity contract `10/10`, portable paths `12/12`. Capacity replay là
+`ADMITTED` với `151/420` source/test growth và `22/100` documentation growth; root
+cardinality giảm `110 -> 109`,
+không thêm root file và chỉ bỏ `test-context-memory-task-ledger.py`. Không có product
+runtime/API/UX mutation, compatibility wrapper hoặc automatic retry.
+
+Exact next sau durable handoff NAV-CM-A1 chỉ là **NAV-CM-A2**. A3–B7, NAV-CP,
+NAV-DOM, NAV-X và P2a2b tiếp tục blocked; known debt A3 `cli-schema-topology` vẫn do
+NAV-X sở hữu và A5 fixture isolation vẫn chỉ thuộc leaf A5.

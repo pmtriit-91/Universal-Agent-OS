@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cm-decomposition-working",
-  "created_at": "2026-08-07T07:59:06Z",
+  "release_id": "aos15-w6-nav-cm-a1-working",
+  "created_at": "2026-08-07T08:10:10Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5b8c5be0a150f2110dcecd1061e35c7e6c947f68"
+    "created_from_repository_head": "2ac31ce62c33c1c6081dba3699611c54b9d96274"
   },
   "excluded_scopes": [
     "project/**",
@@ -378,6 +378,11 @@
       "sha256": "b3876056f2131afcd7c00538158da66c697d4397234644b484dc1389b80fc7f5"
     },
     {
+      "path": "_tools/context_memory/test_task_ledger.py",
+      "type": "file",
+      "sha256": "06fc9c3ca2b47e0aa7165e6c0b80a7164c17b4868fa10afb4594357636ebbbcc"
+    },
+    {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
       "type": "file",
       "sha256": "717d26c0b364720211ac62dcd7c8f33a13a609d02191035d2bed546f7797dc08"
@@ -640,7 +645,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "dbd8b5684542fc44cb63a95970bcdc35cd9e7ba8b1e264ee6b548841257b10b3"
+      "sha256": "732b59544ff4f469e7f10ecb5e2d84525ba0d3212bd63e3af76ab2b5c97a2f9f"
     },
     {
       "path": "_tools/package-release.py",
@@ -726,11 +731,6 @@
       "path": "_tools/test-context-memory-task-ledger-v2-transition.py",
       "type": "file",
       "sha256": "7bce86665a953699313ab1921d2184f426d15c351533f554ba37c2ff18be6dd0"
-    },
-    {
-      "path": "_tools/test-context-memory-task-ledger.py",
-      "type": "file",
-      "sha256": "98651e5eb5f27b13ea2c60c50ea79ab9613183e6e82011e14c2bbd92d32aaad7"
     },
     {
       "path": "_tools/test-context-memory-task-scopes.py",

@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cm-a1-task-ledger-shard",
+      "title": "Migrate Context Memory task-ledger focused shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-task-ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "2ac31ce62c33c1c6081dba3699611c54b9d96274",
+      "status": "active",
+      "claimed_at": "2026-08-07T08:07:30Z",
+      "updated_at": "2026-08-07T08:07:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1c84e040aafc1a622bb979a8.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-task-ledger.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
