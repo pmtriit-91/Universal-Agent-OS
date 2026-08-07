@@ -6,17 +6,20 @@ from __future__ import annotations
 import json
 import os
 import runpy
+import sys
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, cast
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "_tools"))
 
 from agent_os_context_memory import (
     HOT_REL,
     ContextMemoryService,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 SUPPORT = runpy.run_path(str(ROOT / "_tools" / "test-context-memory.py"))
 fixture = cast(Callable[[Path], ContextMemoryService], SUPPORT["fixture"])
 initialize = cast(Callable[[ContextMemoryService], None], SUPPORT["initialize"])

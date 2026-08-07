@@ -28,7 +28,7 @@ PROOFS = (
     ),
     (
         "context-memory-lock-adoption",
-        "test-context-memory-transaction-lock.py",
+        "context_memory/test_transaction_lock.py",
         6,
     ),
     (

@@ -515,3 +515,26 @@ retry.
 
 Exact next sau durable handoff NAV-CM-A5 chỉ là **NAV-CM-A6**. A7–B7, NAV-CP,
 NAV-DOM, NAV-X và P2a2b tiếp tục blocked; debt `cli-schema-topology` vẫn thuộc NAV-X.
+
+## NAV-CM-A6 Final Review
+
+NAV-CM-A6 trên base `4f54db133cefbf3281e965ca954e7d3afbc9bb98` đã chuyển duy
+nhất transaction-lock shard vào `_tools/context_memory/test_transaction_lock.py`.
+Neo `ROOT` đổi từ `parents[1]` sang `parents[2]` và leaf thêm `_tools` vào import
+path trước khi import facade. Current stale-lock aggregate caller đã đổi sang path
+nested; `module-topology.json` và eval registry không có literal path này nên không
+cần mutation. Base manifest được rebuild thay vì sửa tay; task-ledger segment và
+handoff lịch sử giữ nguyên.
+
+Final Review: **PASS**. Focused shard giữ parity `6/6`; W6 stale-lock selector đạt
+`4/4` proof, gồm Context Memory lock adoption `6/6`. Context Memory aggregate đạt
+`55/55`; documentation governance và phase-review contract đều `6/6`, capacity
+contract `10/10`, portable paths `12/12`. Ruff/format sạch và Pyright không có lỗi.
+Capacity replay là `ADMITTED` tại `172/420` source/test và `23/100`
+documentation; root cardinality giảm `105 -> 104`, không thêm root file và chỉ bỏ
+`test-context-memory-transaction-lock.py`. Không có Context Memory runtime/API/UX
+mutation, compatibility wrapper hoặc automatic retry.
+
+Exact next sau durable handoff NAV-CM-A6 chỉ là **NAV-CM-A7** bounded-load shard.
+B1–B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; debt
+`cli-schema-topology` vẫn thuộc NAV-X.

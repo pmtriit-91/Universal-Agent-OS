@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cm-a6-transaction-lock-shard",
+      "title": "Migrate Context Memory transaction-lock shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-transaction-lock.py",
+        ".agents/_tools/context_memory/test_transaction_lock.py",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4f54db133cefbf3281e965ca954e7d3afbc9bb98",
+      "status": "active",
+      "claimed_at": "2026-08-07T12:07:32Z",
+      "updated_at": "2026-08-07T12:07:32Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-07be8a36fd6ee490945790af.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-transaction-lock.py",
+        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

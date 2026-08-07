@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cm-a5-working",
-  "created_at": "2026-08-07T12:01:35Z",
+  "release_id": "aos15-w6-nav-cm-a6-working",
+  "created_at": "2026-08-07T12:11:51Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "fbd977444b7224315c89443f6027cdc8af9d8b5d"
+    "created_from_repository_head": "4f54db133cefbf3281e965ca954e7d3afbc9bb98"
   },
   "excluded_scopes": [
     "project/**",
@@ -403,6 +403,11 @@
       "sha256": "47816275705e39bfc5385dde765f69893d88fea630cf9f739e84fa059f4374c2"
     },
     {
+      "path": "_tools/context_memory/test_transaction_lock.py",
+      "type": "file",
+      "sha256": "dd79f7462e3c3ec969cecce4e8648b6b30dfd80b968f3d3b445e63d428979cf0"
+    },
+    {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
       "type": "file",
       "sha256": "717d26c0b364720211ac62dcd7c8f33a13a609d02191035d2bed546f7797dc08"
@@ -738,11 +743,6 @@
       "sha256": "edbc8c9e512cd1cc3c3da3209b063e726b06b74c16bac3c1e5d52560ed4e62bc"
     },
     {
-      "path": "_tools/test-context-memory-transaction-lock.py",
-      "type": "file",
-      "sha256": "377889686a7a6c29b5f05904c3c9f08347e465f300d323d44ff49ef991a413b6"
-    },
-    {
       "path": "_tools/test-context-memory.py",
       "type": "file",
       "sha256": "99afbb367534afbbf953dad06b318b64521bf5d722deff53371407af28b47657"
@@ -840,7 +840,7 @@
     {
       "path": "_tools/test-continuity-portability-w6-stale-lock.py",
       "type": "file",
-      "sha256": "b730a229a3c98b7acc47d138cfaed2fd82b428e085fc6d023c23c93d0d304f94"
+      "sha256": "1332ecd74fdfc8e96b8d4950893c2c109abe94f1dd5b1d4b656c29a22fa8fdec"
     },
     {
       "path": "_tools/test-continuity-portability-w6-windows-path-archive.py",
