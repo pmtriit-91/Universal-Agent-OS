@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000079",
+  "sequence": 79,
+  "records": [
+    {
+      "id": "aos15-w6-br5-cl3m-manifest-builder",
+      "title": "Extract capability lifecycle manifest builder",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/capability_lifecycle/manifest_builder.py",
+        ".agents/_tools/capability_lifecycle/test_manifest_builder.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "74980ed4ef8770e07ed972b755f929e55ae3da70",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T07:05:13Z",
+      "updated_at": "2026-08-07T07:11:56Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-9e97202802ae341dc432ca68.json",
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/candidate_validation.py",
+        ".agents/_tools/capability_lifecycle/shared.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/capability_lifecycle/manifest_builder.py",
+        ".agents/_tools/capability_lifecycle/test_manifest_builder.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000078",
+  "successor": null
+}
