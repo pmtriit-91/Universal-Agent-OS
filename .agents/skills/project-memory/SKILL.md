@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl3m-manifest-builder` — Extract capability lifecycle manifest builder (owner: `Agent OS Codex`, base: `41bc1635215b`)
+- `aos15-w6-br5-cl3m-manifest-builder` — Extract capability lifecycle manifest builder (owner: `Agent OS Codex`, base: `7b7b420ec80f`)
