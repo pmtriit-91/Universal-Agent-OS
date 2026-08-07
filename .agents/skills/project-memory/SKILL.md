@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl2-candidate-validation` — Extract capability lifecycle candidate validation (owner: `Agent OS Codex`, base: `da5e28e5a5de`)
+- `aos15-w6-br5-cl2-candidate-validation` — Extract capability lifecycle candidate validation (owner: `Agent OS Codex`, base: `5fd0db8bd834`)
