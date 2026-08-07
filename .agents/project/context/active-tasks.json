@@ -1,32 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-cl0-decomposition",
-      "title": "Inventory and decompose capability lifecycle owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md"
-      ],
-      "base_commit": "b2116a021e093d80949a77843d60dc6eae5cfbc0",
-      "status": "active",
-      "claimed_at": "2026-08-07T03:23:18Z",
-      "updated_at": "2026-08-07T03:23:18Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-574b5a0340e072d4e67e87e2.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/test-capability-lifecycle.py",
-        ".agents/_tools/test-telemetry-privacy.py",
-        ".agents/_tools/module-topology-index.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "ac4018406a18db28526458f5d4062bea3657f7921eaa876026855e732f0a8203"
+    "sha256": "880b00a2b1a84df0f4238adf67a0c58502fd2f72b2a64f570da5e39c0292f7a2"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000074",
+  "sequence": 74,
+  "records": [
+    {
+      "id": "aos15-w6-br5-cl0-decomposition",
+      "title": "Inventory and decompose capability lifecycle owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md"
+      ],
+      "base_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T03:23:18Z",
+      "updated_at": "2026-08-07T03:26:17Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-574b5a0340e072d4e67e87e2.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/test-telemetry-privacy.py",
+        ".agents/_tools/module-topology-index.json",
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000073",
+  "successor": null
+}

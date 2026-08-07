@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d261259d435b7021e21cc0dc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-cl0-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9",
+  "created_at": "2026-08-07T03:26:17Z",
+  "verified_outcomes": [
+    "CL0 inventory-only đã phân đủ 63/64 callable unit của facade 1.710 dòng vào tám leaf CL1F -> CL1P -> CL1T -> CL2 -> CL3M -> CL3B -> CL4 -> CL5; main giữ ở facade.",
+    "Ordered AST của tám family ổn định qua 12 checkpoint từ BR5a tới base b2116a0; architecture challenge trả STOP_AND_SPLIT cho CL1 và CL3, không mở source mutation.",
+    "Baseline capability lifecycle và telemetry privacy đạt 33/33; documentation governance và phase-review contract đạt 12/12; staged preflight 4/4 sạch. Final Review PASS và content commit 53ed2a8 đã push.",
+    "Capacity authority khóa từng leaf tối đa 6-7 non-generated path, 300-480 source/test growth, đúng 8 focused case, docs 100, data 0, max file 2 MiB và direct _tools 110/110."
+  ],
+  "unresolved_risks": [
+    "CL1F chỉ được inventory replay/claim sau terminal handoff và Context Memory refresh của CL0; CL1P-CL5 và X tiếp tục blocked theo dependency.",
+    "23 tham chiếu handoff lịch sử AOS-13/AOS-14 vẫn là cảnh báo nonblocking ngoài scope CL0; legacy migration, P2a2b và hosted GitHub Actions không được mở."
+  ],
+  "next_action": "Commit và push terminal handoff, refresh Context Memory; sau đó chỉ inventory replay và claim CL1F shared foundation trên exact refreshed base, giữ mọi leaf sau và X blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+      "sha256": "c794d567350ae74f7486c552495215c4ec51a7843344edb71725cee58d0bc900",
+      "git_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "2521b381aadfa45663c44d031fb81c92527f81b5d9c2707b801230e21d2dcd93",
+      "git_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capability_lifecycle.py",
+      "sha256": "8fa4e2ad6c9ec6e776528b21f3939541d144ef196b9535b18ac00ad95d00578e",
+      "git_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9"
+    },
+    {
+      "path": ".agents/_tools/test-capability-lifecycle.py",
+      "sha256": "3a823ab18c950033e2bfd921da933df5de9635b6fbb54d5681793e169e24ed03",
+      "git_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9"
+    },
+    {
+      "path": ".agents/_tools/test-telemetry-privacy.py",
+      "sha256": "e1ad132379fc1d633f42de93701261c4127211d6c7131f4e12a6a21cd4cd129e",
+      "git_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "fbfe14a5569b4229dbca1f8f8bcf78607c5875948822b0442973a3d73660938c",
+      "git_commit": "53ed2a8eb90f4f2bfb0bd8b6c738a525347db2a9"
+    }
+  ],
+  "content_sha256": "3147c7ce8c12adeeee97b7ffc711782480c65ed06f7d5c0b57f209a1a92db446"
+}
