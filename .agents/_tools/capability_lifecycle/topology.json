@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "domain": "capability-lifecycle",
+  "public_facade": "_tools/agent_os_capability_lifecycle.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/agent_os_capability_lifecycle.py",
+      "owner": "capability-lifecycle",
+      "role": "public-compatibility-service-and-cli",
+      "depends_on": ["_tools/capability_lifecycle/shared.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_shared.py"
+    },
+    {
+      "entrypoint": "_tools/capability_lifecycle/shared.py",
+      "owner": "capability-lifecycle-shared-foundation",
+      "role": "path-document-hash-runtime-state-foundations",
+      "depends_on": ["_tools/agent_os_paths.py", "_tools/agent_os_research.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_shared.py"
+    }
+  ]
+}

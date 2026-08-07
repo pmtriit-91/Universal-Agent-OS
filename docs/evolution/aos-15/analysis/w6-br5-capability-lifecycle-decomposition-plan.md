@@ -128,3 +128,26 @@ Kết quả: **PASS**. Exact base/HEAD là `b2116a021e093d80949a77843d60dc6eae5c
 pass `23/23` và `10/10`; documentation governance và phase-review contract cùng
 pass `6/6`. Diff CL0 chỉ gồm plan này và generated Context Memory task projection;
 không có source/test/schema/manifest/telemetry mutation. Không dispatch hosted CI.
+
+## CL1F inventory checkpoint
+
+Base đã refresh là `2743ca1b58b38fa6aaed47523d2a059b72682ade`; exact family
+replay giữ 143 function-lines và SHA-256
+`110120d7b35e4811390cdf7a1cfe98178821ac4037545721659207cef40973d4`.
+Admission **ADMITTED** với 7 non-generated path, direct-root cardinality `110/110`,
+growth ceiling `420`, module `270`, shard `138`, documentation `100`, data `0`.
+CL1F chỉ mở shared foundation, domain topology và direct facade re-export; các leaf
+CL1P–CL5 vẫn blocked. Hosted CI không được dispatch.
+
+## CL1F Final Review
+
+Kết quả: **PASS_AFTER_REMEDIATION**. Lần capacity replay đầu đã chặn formatter
+auto-wrap facade thành 2.106 dòng; byte layout legacy được khôi phục từ exact base,
+không tăng budget. Final admission đạt source/test `395/420`, documentation
+`23/100`, data `0`, owner `232/270`, shard `137/138`, direct root `110/110`.
+
+Exact family giữ 30 unit, 143 function-lines và SHA-256 `110120d7b35e4811390cdf7a1cfe98178821ac4037545721659207cef40973d4`.
+Focused pass `8/8`, capability regression `23/23`, telemetry privacy `10/10`,
+direct consumers `4/4`; Pyright, Ruff, compile và diff check sạch. Core khớp
+`361/361`, lifecycle và Adapter đều `BOUND`. Genesis vẫn `missing` nhưng không
+block; CL1P–CL5 và hosted CI không mở trong leaf này.
