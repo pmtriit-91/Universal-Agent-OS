@@ -1,32 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-inventory-decomposition",
-      "title": "Inventory and decompose Continuity portability topology migration",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "a23d1bed6354fbe18e0866d7636a110a70efd1d8",
-      "status": "active",
-      "claimed_at": "2026-08-07T14:43:24Z",
-      "updated_at": "2026-08-07T14:48:58Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-da97947a191c6b5618e56d65.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/test-continuity-portability-w6.py",
-        ".agents/_tools/test-continuity-portability.pyrightconfig.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "effb881c2cc0386ee2e9b15709805750a643638473e2eca6ce0559899edc0cea"
+    "sha256": "f8583f54f5db96695c39fa79eadebde91aea62b52d89c01fc4b9a1ea37aff764"
   }
 }

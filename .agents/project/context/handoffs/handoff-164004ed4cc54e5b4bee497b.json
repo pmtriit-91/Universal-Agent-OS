@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-164004ed4cc54e5b4bee497b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-inventory-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e84492bd15cb1d5390ea35311f325c88f74db5f8",
+  "created_at": "2026-08-07T14:50:50Z",
+  "verified_outcomes": [
+    "NAV-CP inventory trên base 6b637c7 xác nhận 28 direct-root portability artifact: giữ hai aggregate facade, 26 migration candidate tổng 5775 dòng và terminal root target 96 xuống 70.",
+    "Ba W5 shard retention 486/17, export 776/32 và restore 719/23 vượt ceiling 420 dòng hoặc 10 case; verdict STOP_AND_SPLIT thành sáu sub-plan A-F, mỗi sub-plan tối đa tám node và mỗi leaf vẫn giữ tám path, 420 dòng, 10 case.",
+    "Architecture challenge khóa one-hop topology, transient one-way support bridge A1 với removal gate F7, reshard-before-placement B/C/D, proof-before-driver E/F và zero rewrite historical receipt.",
+    "Inventory Final Review PASS_AFTER_REMEDIATION: capacity ADMITTED tại zero source/test, 153 documentation line và zero data growth; documentation 6/6, phase-review 6/6, capacity contract 10/10, portable paths 12/12, Core 375/375 và lifecycle BOUND. Content commit a23d1be đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "Exact next chỉ là NAV-CP-A0 topology bootstrap trên refreshed base; A1-F7 chưa được claim và mass move hoặc oversized W5 direct move vẫn blocked.",
+    "Export/restore và W6 aggregate baseline process kết thúc sau khi orchestration output detach; không có terminal result được dùng làm PASS evidence và không auto-retry trong inventory này.",
+    "A1 bridge chỉ được tồn tại tạm đến F7; C1/D1 phải inventory exact scenario/case/line trước extraction, nếu không vừa thì STOP_AND_SPLIT lại.",
+    "NAV-DOM, NAV-X và P2a2b tiếp tục blocked; cli-schema-topology thuộc NAV-X, 23 historical warning và Genesis missing vẫn nonblocking ngoài scope."
+  ],
+  "next_action": "Commit/push terminal handoff và refresh Context Memory; sau đó chỉ inventory exact writable scope, root admission và claim NAV-CP-A0 topology bootstrap trên refreshed base.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c2bbfaebe67b8b20f419350072b8ef0e04550c59e520c4bf4ddc1cfbd009fb9e",
+      "git_commit": "e84492bd15cb1d5390ea35311f325c88f74db5f8"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "c86a322401992692742d88e783d5377666fdff705aed30d988d192fc7c07f7f0",
+      "git_commit": "e84492bd15cb1d5390ea35311f325c88f74db5f8"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "9d9f002d24b634959cdc541fe129c484d5c9e5db642c79a16b969c6fdb70894c",
+      "git_commit": "e84492bd15cb1d5390ea35311f325c88f74db5f8"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.pyrightconfig.json",
+      "sha256": "b789dda7699b7258b334c5b8cb29c53119bd1114bce7b03dc19e75542d93cf63",
+      "git_commit": "e84492bd15cb1d5390ea35311f325c88f74db5f8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f1f3f4e25aa56be8f9ef5a2441b19a519d42b14b7c344676b48894f9facde7c6",
+      "git_commit": "e84492bd15cb1d5390ea35311f325c88f74db5f8"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-da97947a191c6b5618e56d65.json",
+      "sha256": "43767b087c4e4d849aa8e5a4fca6c5d69486aff1e1c687ae3d2565a3b7e3eeb5",
+      "git_commit": "e84492bd15cb1d5390ea35311f325c88f74db5f8"
+    }
+  ],
+  "content_sha256": "3e625e97a4a957cab7faefd47e99bbf7f48e58eb3dc54e91803d11892823502b"
+}
