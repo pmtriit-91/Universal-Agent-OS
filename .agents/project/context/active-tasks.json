@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-lc4a-binding-validation",
+      "title": "Extract lifecycle binding validation owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_lifecycle.py",
+        ".agents/_tools/lifecycle/binding_validation.py",
+        ".agents/_tools/lifecycle/test_binding_validation.py",
+        ".agents/_tools/lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e32c5f164fa034131b8d02c8990ae88834b5bf2d",
+      "status": "active",
+      "claimed_at": "2026-08-07T02:32:46Z",
+      "updated_at": "2026-08-07T02:32:46Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b34a88b0cc7cc661d907dd8a.json",
+        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+        ".agents/_tools/agent_os_lifecycle.py",
+        ".agents/_tools/lifecycle/shared.py",
+        ".agents/_tools/lifecycle/core_validation.py",
+        ".agents/_tools/lifecycle/topology.json",
+        ".agents/_tools/agent_os_genesis_transactions.py",
+        ".agents/_tools/validate-routing-sync.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

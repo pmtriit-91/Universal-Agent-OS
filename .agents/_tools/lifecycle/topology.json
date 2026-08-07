@@ -7,7 +7,7 @@
       "entrypoint": "_tools/agent_os_lifecycle.py",
       "owner": "lifecycle",
       "role": "public-compatibility-engine-and-cli",
-      "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py", "_tools/lifecycle/core_validation.py", "_tools/lifecycle/update_planning.py", "_tools/lifecycle/update_transaction.py"],
+      "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py", "_tools/lifecycle/core_validation.py", "_tools/lifecycle/binding_validation.py", "_tools/lifecycle/update_planning.py", "_tools/lifecycle/update_transaction.py"],
       "focused_shard": "_tools/lifecycle/test_shared.py"
     },
     {
@@ -30,6 +30,13 @@
       "role": "vendor-skill-and-core-manifest-validation",
       "depends_on": ["_tools/lifecycle/release_tree.py", "_tools/lifecycle/shared.py"],
       "focused_shard": "_tools/lifecycle/test_core_validation.py"
+    },
+    {
+      "entrypoint": "_tools/lifecycle/binding_validation.py",
+      "owner": "lifecycle-binding-validation",
+      "role": "project-binding-and-adapter-fingerprint-validation",
+      "depends_on": ["_tools/lifecycle/shared.py"],
+      "focused_shard": "_tools/lifecycle/test_binding_validation.py"
     },
     {
       "entrypoint": "_tools/lifecycle/update_planning.py",

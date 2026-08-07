@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-lc3-core-validation-working",
-  "created_at": "2026-08-07T02:26:15Z",
+  "release_id": "aos15-w6-br5-lc4a-binding-validation-working",
+  "created_at": "2026-08-07T02:38:55Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ef7f31ac3f1cbd3aa4b1a0bc1bcda6dce6404da3"
+    "created_from_repository_head": "e32c5f164fa034131b8d02c8990ae88834b5bf2d"
   },
   "excluded_scopes": [
     "project/**",
@@ -215,7 +215,7 @@
     {
       "path": "_tools/agent_os_lifecycle.py",
       "type": "file",
-      "sha256": "b2ffdd2645fd82d8c0a98c118b76cfcf32a61c1a1908accf7d104ada93eea830"
+      "sha256": "3ec88b6ba7c72114ae968f26590d2f995b03799431d65fb5f6b3dab940f953d1"
     },
     {
       "path": "_tools/agent_os_mcp_server.py",
@@ -463,6 +463,11 @@
       "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947"
     },
     {
+      "path": "_tools/lifecycle/binding_validation.py",
+      "type": "file",
+      "sha256": "bf719d675b55a0fae49c073154264685677bc7a4b93aee100384479d0c96a51f"
+    },
+    {
       "path": "_tools/lifecycle/core_validation.py",
       "type": "file",
       "sha256": "ce8efb7ebbcd783f569d49da1b7c5e7eea42620b4010fb7f714460b065730638"
@@ -476,6 +481,11 @@
       "path": "_tools/lifecycle/shared.py",
       "type": "file",
       "sha256": "296bec6b66455f85b90d945b1cfec3751ae34d8db82da6e7a5b4edc4424c7818"
+    },
+    {
+      "path": "_tools/lifecycle/test_binding_validation.py",
+      "type": "file",
+      "sha256": "ca3b14e8dad77e2dbb8dd70adf8d0456e686e3d6e198b88049cf4a876a67d916"
     },
     {
       "path": "_tools/lifecycle/test_core_validation.py",
@@ -505,7 +515,7 @@
     {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
-      "sha256": "932ce576f40116128777f0e0cfd11f24e010f34267d9e9733b5c469d0626dbe0"
+      "sha256": "835f351aff92c454c68d49ca3fe02edd054087a90394d46485f7d95983ba8984"
     },
     {
       "path": "_tools/lifecycle/update_planning.py",
