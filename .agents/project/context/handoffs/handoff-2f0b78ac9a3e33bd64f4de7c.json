@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2f0b78ac9a3e33bd64f4de7c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-a6-restore-stage-plan-move",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4ac788bcfd648d4087803c23e02b5e053db9eced",
+  "created_at": "2026-08-07T16:28:06Z",
+  "verified_outcomes": [
+    "NAV-CP-A6 đã move restore stage-plan proof vào _tools/continuity_portability_restore/test_stage_plan.py, không giữ bridge; parent portability topology, restore topology và working manifest chỉ trỏ path mới.",
+    "Nested proof bootstrap đúng parent _tools, SOURCE_ROOT vẫn trỏ .agents và self-referential shard_path dùng path mới; direct execution đạt 7/7, contract đạt 11/11, Pyright 0 lỗi/0 warning/0 information, Ruff authoritative profile và format sạch.",
+    "Final Review PASS_AFTER_REMEDIATION: sửa escape của checker phụ và khôi phục executable mode 100755 parity với source cũ; không có mutation logic/API/case.",
+    "Capacity Gate ADMITTED tại 145/220 source-test growth line, zero documentation/data growth và direct _tools root giảm 92 xuống 91; working manifest aos15-w6-nav-cp-a6-working đạt Core 377/377. Content commit a12bb3c và mode remediation 91aa5c5 đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "Exact next chỉ là NAV-CP-A7: inventory rồi claim riêng restore target-analysis proof; B-F7 chưa được claim.",
+    "Root support bridge và root shard glob vẫn là migration debt có chủ sở hữu đến F7.",
+    "Ba oversized W5 shard phải reshard tại B/C/D trước placement; không direct-move.",
+    "23 historical handoff warning và Genesis missing tiếp tục là legacy nonblocking; không có constitutional claim."
+  ],
+  "next_action": "Commit/push terminal handoff, refresh Context Memory, rồi inventory exact NAV-CP-A7 restore target-analysis proof scope và claim riêng trên refreshed base.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_stage_plan.py",
+      "sha256": "8c29f8a8c3aedc5bbcea28c79ce325005ffab561a8cced5b9e9b5498c2d484e8",
+      "git_commit": "4ac788bcfd648d4087803c23e02b5e053db9eced"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "6f97da2d7e32d21a17e3615223e03a58cb6cca92e0283947ed73465880259b88",
+      "git_commit": "4ac788bcfd648d4087803c23e02b5e053db9eced"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "1063b95c7a3c6803d086fc1e77a333d36c2e111c9e20de390daf4cc7cbcb570b",
+      "git_commit": "4ac788bcfd648d4087803c23e02b5e053db9eced"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4ca586ba9a45af8a848be6d536100c414cb969b1c200b9f4162864b7bee1f703",
+      "git_commit": "4ac788bcfd648d4087803c23e02b5e053db9eced"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-256f60b3b222eae215ed5582.json",
+      "sha256": "582a88b5bc7108afc628ec7c42005b5917184d9c5b52ef98b980cbcae5048152",
+      "git_commit": "4ac788bcfd648d4087803c23e02b5e053db9eced"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c2bbfaebe67b8b20f419350072b8ef0e04550c59e520c4bf4ddc1cfbd009fb9e",
+      "git_commit": "4ac788bcfd648d4087803c23e02b5e053db9eced"
+    }
+  ],
+  "content_sha256": "86528495949f047b2fae9d8bf8444c1b2014a4fde040a44bad1ebc0cdb89dc8b"
+}

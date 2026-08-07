@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-a6-restore-stage-plan-move",
-      "title": "Move restore stage-plan proof into restore domain",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-restore-stage-plan.py",
-        ".agents/_tools/continuity_portability_restore/test_stage_plan.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "91aa5c5fe9e99c0e3fb15deaf95c95dfeefb3aea",
-      "status": "active",
-      "claimed_at": "2026-08-07T16:24:42Z",
-      "updated_at": "2026-08-07T16:26:48Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-256f60b3b222eae215ed5582.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_tools/test-continuity-portability-restore-stage-plan.py",
-        ".agents/_tools/continuity_portability_restore/test_stage_plan.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8360fa512045c13b6b86d5b28c8168b3474e26e8880eaa7a88ad53ed61115ff4"
+    "sha256": "10daacec1d28a99dd1ef734ad8bab98139bf8716450064c04ab2628f35233e96"
   }
 }
