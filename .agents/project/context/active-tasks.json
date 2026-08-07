@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cm-decomposition",
+      "title": "Inventory and decompose Context Memory topology migration",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5b8c5be0a150f2110dcecd1061e35c7e6c947f68",
+      "status": "active",
+      "claimed_at": "2026-08-07T07:56:36Z",
+      "updated_at": "2026-08-07T07:56:36Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-31fded88142c0ecf277e2d35.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/module-topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

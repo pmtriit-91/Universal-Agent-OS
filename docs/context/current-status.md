@@ -27,7 +27,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   **FROZEN** đến khi BR remediation lane hoàn tất.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
-- X1 aggregate closeout đã verify trên base `ed25d86`: Context Memory `55/55`,
+- X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
+  refresh `5b8c5be`: Context Memory `55/55`,
   restore `23/23`, transaction `16/16`, lifecycle `64/64`, capability lifecycle
   `23/23` và topology/facade parity `5/5`. Verdict là
   `PASS_AFTER_REMEDIATION`, zero source/test mutation; evidence tại
@@ -38,12 +39,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit/push X1 content, terminal handoff và Context Memory refresh; không thêm
-   source/test mutation vào closeout.
-2. Sau BR5 handoff, inventory/decompose riêng NAV-CM/NAV-CP/NAV-DOM theo
+1. Hoàn tất terminal handoff inventory NAV-CM; exact next chỉ là NAV-CM-A1, một
+   shard/leaf, không mass-move. A2–B7 vẫn blocked theo chuỗi.
+2. Sau NAV-CM mới inventory/decompose riêng NAV-CP/NAV-DOM theo
    [W6 tools topology inventory](../evolution/aos-15/analysis/w6-tools-topology-inventory.md),
-   rồi mới mở NAV-X; không mass-move hoặc gộp các ownership boundary.
-3. P2a2b chỉ được inventory/claim lại sau cả BR5 và NAV-X terminal handoff; giữ
+   rồi mới mở NAV-X; không gộp ownership boundary.
+3. P2a2b chỉ được inventory/claim lại sau NAV-X terminal handoff; giữ
    exact scope bảy path, `380` source/test line và tối đa `10` focused case.
 4. Cumulative Phase Review Gate chưa đến hạn tại X1; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.

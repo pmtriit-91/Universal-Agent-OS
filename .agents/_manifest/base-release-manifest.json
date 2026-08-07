@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-x1-aggregate-closeout-working",
-  "created_at": "2026-08-07T07:51:40Z",
+  "release_id": "aos15-w6-nav-cm-decomposition-working",
+  "created_at": "2026-08-07T07:59:06Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ed25d861465e1f8fdfbec40e4d98943dbb700206"
+    "created_from_repository_head": "5b8c5be0a150f2110dcecd1061e35c7e6c947f68"
   },
   "excluded_scopes": [
     "project/**",

@@ -1,11 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b FROZEN; BR5-X1
-VERIFIED, CHỜ TERMINAL HANDOFF**
+Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b FROZEN; BR5 HANDED_OFF;
+NAV-CM DECOMPOSITION ACTIVE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `ed25d861465e1f8fdfbec40e4d98943dbb700206`
+Base của task: `5b8c5be0a150f2110dcecd1061e35c7e6c947f68`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -143,8 +143,8 @@ P2a2b.
 | BR4d | Compact riêng section AOS-15 của roadmap | Content `9268060`; handoff `e8c5159`; refresh `556537b` |
 | BR4e | Compact current status | Content `c4dcbd9`; handoff `36244a7`; refresh `260dcb5` |
 | BR4f | Reconcile authority/link/duplication | Content `07daf98`; handoff `d371d85`; refresh `5ab0b8a` |
-| BR5 | Oversized owner decomposition | RS/TX/LC/CL handed off; X1 aggregate closeout `PASS_AFTER_REMEDIATION`, chờ terminal handoff |
-| NAV | `_tools` topology/cardinality containment | NAV0/NAV1 handed off; NAV-CM/NAV-CP/NAV-DOM và NAV-X còn mở |
+| BR5 | Oversized owner decomposition | Handed off qua X1 aggregate closeout; refresh `5b8c5be` |
+| NAV | `_tools` topology/cardinality containment | NAV0/NAV1 handed off; NAV-CM STOP_AND_SPLIT thành A1–A7 rồi B1–B7 |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff + NAV-X handoff |
 
 Exact BR child scope, capacity, challenge và resume conditions thuộc bloat plan;
@@ -166,8 +166,9 @@ không sao chép checkpoint detail vào đây.
 - Facade ratchet hiện là Context Memory `1886/1886`, restore `50/1772`, transaction
   `194/1710`, lifecycle `91/1790`, capability lifecycle `149/1710`; X1 không sửa
   source/test và không dispatch hosted CI.
-- NAV0/NAV1 đã handoff; direct root vẫn `110`. NAV-CM/NAV-CP/NAV-DOM phải được
-  inventory/decompose theo authority riêng trước NAV-X; không gộp migration vào X1.
+- NAV0/NAV1 đã handoff; direct root vẫn `110`. NAV-CM inventory đo 14 focused shard,
+  `2520` dòng/`119` case và STOP_AND_SPLIT thành hai sub-plan, mỗi sub-plan bảy leaf.
+  Exact next sau handoff inventory chỉ là NAV-CM-A1.
 - P2a2b vẫn frozen đến cả BR5 và NAV-X terminal handoff. Điểm phải khóa khi resume
   là exact `MIGRATION_REQUIRED`,
   content-hash matching, recursive forbidden-payload scan và byte budget; không lấn

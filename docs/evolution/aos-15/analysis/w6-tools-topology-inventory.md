@@ -217,7 +217,7 @@ không được nuốt hoặc viết lại graph RS/TX/LC/CL/X.
 | --- | --- | --- |
 | NAV0 | Inventory và disposition hiện tại | Complete khi handoff; `0` source/test |
 | NAV1 parent | Prospective placement enforcement | Hai child NAV1a primitive rồi NAV1b activation; không move file |
-| NAV-CM parent | Di chuyển Context Memory focused shards/topology | Tối đa ba migration child; giữ aggregate facade |
+| NAV-CM parent | Di chuyển Context Memory focused shards/topology | Hai sub-plan A/B, mỗi sub-plan bảy migration leaf; giữ aggregate facade |
 | NAV-CP parent | Di chuyển W5/W6 portability shard/support/config | Tối đa sáu migration child; giữ hai aggregate facade |
 | NAV-DOM parent | Nhóm 29 test còn lại theo owner | Tối đa bảy domain child; không có misc mega-folder |
 | NAV-X | Exact root ceiling, topology, eval, clone/path integration | Chỉ sau ba migration parent |
@@ -358,3 +358,47 @@ W6 opening plan nhưng test vẫn khóa chuỗi cũ. Finding này không thuộc
 sở hữu remediation trong existing `test-task-capacity-contract.py`, acceptance là
 fixture kiểm đúng authority hiện hành mà không khôi phục prose trùng lặp vào W6 plan.
 Exact next sau NAV1b0 terminal handoff là **NAV1b1 default fail-closed activation**.
+
+## NAV-CM inventory và nested decomposition
+
+Inventory trên base `5b8c5be0a150f2110dcecd1061e35c7e6c947f68` xác nhận root có
+14 Context Memory focused shard, tổng `2520` dòng và `119` executable case; aggregate
+compatibility driver `test-context-memory.py` giữ nguyên ở root. Contract NAV0 cũ
+cho tối đa ba migration child không thể chứa family này: ceiling `420` dòng/child
+chỉ cho tổng `1260` dòng, và mỗi shard riêng đã có `5–10` case nên không cặp shard
+nào giữ được ceiling `10` case. Kết quả là **STOP_AND_SPLIT**, zero source/test
+mutation.
+
+NAV-CM trở thành coordination parent không executable với hai sub-plan tuần tự;
+mỗi sub-plan có bảy leaf, mỗi leaf chỉ move đúng một shard và cập nhật current
+topology/eval/loader reference cần thiết. Mỗi leaf giữ tối đa tám non-generated
+path, `420` source/test growth, `10` executable case, timeout `120s`, heartbeat `5s`
+và zero automatic retry.
+
+| Leaf | Focused shard | Dòng | Case | Baseline |
+| --- | --- | ---: | ---: | --- |
+| NAV-CM-A1 | `test-context-memory-task-ledger.py` | 151 | 10 | PASS |
+| NAV-CM-A2 | `test-context-memory-task-ledger-v2-transition.py` | 176 | 10 | PASS |
+| NAV-CM-A3 | `test-context-memory-task-ledger-v2-migration.py` | 189 | 10 | 9/10; `cli-schema-topology` thuộc NAV-X |
+| NAV-CM-A4 | `test-context-memory-task-ledger-v2-clean-clone.py` | 164 | 8 | PASS |
+| NAV-CM-A5 | `test-context-memory-task-scopes.py` | 127 | 8 | 7/8; hard-coded historical task continuation phải fixture-isolate trong leaf |
+| NAV-CM-A6 | `test-context-memory-transaction-lock.py` | 169 | 6 | PASS |
+| NAV-CM-A7 | `test-context-memory-bounded-load.py` | 184 | 10 | PASS |
+| NAV-CM-B1 | `test-context-memory-health-extraction.py` | 136 | 10 | PASS |
+| NAV-CM-B2 | `test-context-memory-evidence-extraction.py` | 275 | 10 | PASS |
+| NAV-CM-B3 | `test-context-memory-evidence-batch.py` | 210 | 8 | PASS |
+| NAV-CM-B4 | `test-context-memory-handoff-validation.py` | 235 | 8 | PASS |
+| NAV-CM-B5 | `test-context-memory-deep-batch.py` | 210 | 8 | PASS |
+| NAV-CM-B6 | `test-context-memory-deep-cache.py` | 188 | 8 | PASS |
+| NAV-CM-B7 | `test-context-memory-deep-receipt.py` | 106 | 5 | PASS |
+
+Architecture challenge phân loại mass move là blocker vì path-relative root,
+topology/eval caller và partial-migration risk. Một-shard-per-leaf giữ rollback và
+failure attribution rõ, không tạo compatibility wrapper. A5 được phép sửa duy nhất
+fixture isolation để loại phụ thuộc active ledger hiện hành; không đổi Context Memory
+runtime. A3 giữ known `9/10` đến NAV-X theo owner đã ghi ở handoff NAV1a consumer;
+migration leaf phải chứng minh chín case còn lại và zero behavior drift, không được
+âm thầm claim topology correction sớm.
+
+Exact next sau terminal handoff inventory này chỉ là claim **NAV-CM-A1** trên exact
+refreshed base. A2–B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked.
