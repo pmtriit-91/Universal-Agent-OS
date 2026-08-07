@@ -673,3 +673,24 @@ runtime/API/UX mutation, compatibility wrapper hoặc automatic retry.
 Exact next sau durable handoff NAV-CM-B5 chỉ là **NAV-CM-B6** deep-cache shard. B7,
 NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; debt `cli-schema-topology` vẫn
 thuộc NAV-X.
+
+## NAV-CM-B6 Final Review
+
+NAV-CM-B6 trên base `32811e379db83ba88b2a7ecf0b607cbaf78e7e8c` đã chuyển duy
+nhất deep-cache shard vào `_tools/context_memory/test_deep_cache.py`. Neo `ROOT`
+đổi từ `parents[1]` sang `parents[2]`; Ruff formatter chỉ chuẩn hóa wrap dòng legacy
+trong shard, không đổi hành vi. Inventory xác nhận `module-topology.json` và eval
+registry không có current literal caller nên không cần mutation; task-ledger segment,
+handoff lịch sử và base path trong active claim được giữ nguyên như bằng chứng.
+
+Final Review: **PASS**. Focused shard giữ parity `8/8`; Context Memory aggregate đạt
+`55/55`. Documentation governance và phase-review contract đều `6/6`, capacity
+contract `10/10`, portable paths `12/12`; Ruff/format sạch, Pyright không có lỗi và
+py_compile đạt. Capacity replay là `ADMITTED` tại `237/420` source/test, `21/100`
+documentation và zero data growth; root cardinality giảm `98 -> 97`, không thêm root
+file và chỉ bỏ `test-context-memory-deep-cache.py`. Không có Context Memory
+deep-cache runtime/API/UX mutation, compatibility wrapper hoặc automatic retry.
+
+Exact next sau durable handoff NAV-CM-B6 chỉ là **NAV-CM-B7** deep-receipt shard.
+NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; debt `cli-schema-topology` vẫn
+thuộc NAV-X.

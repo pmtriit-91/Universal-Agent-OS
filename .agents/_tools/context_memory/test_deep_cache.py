@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "_tools"))
 
 import agent_os_context_memory as engine
@@ -18,7 +18,12 @@ from context_memory import deep_receipt, handoff_validation
 
 NOW = datetime(2026, 8, 3, 12, tzinfo=timezone.utc)
 SUMMARY = {field: 0 for field in deep_receipt.SUMMARY_FIELDS}
-FULL = {"errors": [], "warnings": [], "summary": SUMMARY, "valid_receipts": [{"id": "full"}]}
+FULL = {
+    "errors": [],
+    "warnings": [],
+    "summary": SUMMARY,
+    "valid_receipts": [{"id": "full"}],
+}
 
 
 class Service:
@@ -28,8 +33,12 @@ class Service:
         self.current_head = "a" * 40
         for relative in deep_receipt.TREE_RELS.values():
             self.path(relative).mkdir(parents=True)
-        self.path("project/context/handoffs/one.json").write_text("{}\n", encoding="utf-8")
-        self.path("project/context/task-ledger/index.json").write_text("{}\n", encoding="utf-8")
+        self.path("project/context/handoffs/one.json").write_text(
+            "{}\n", encoding="utf-8"
+        )
+        self.path("project/context/task-ledger/index.json").write_text(
+            "{}\n", encoding="utf-8"
+        )
 
     def path(self, relative: str) -> Path:
         return self.root / relative
@@ -49,29 +58,54 @@ def fixture(check: Any) -> bool:
 def case_tree_digest_and_unsafe(service: Service) -> bool:
     first = deep_receipt.current_bindings(service)
     second = deep_receipt.current_bindings(service)
-    service.path("project/context/handoffs/one.json").write_text('{"changed":true}\n', encoding="utf-8")
+    service.path("project/context/handoffs/one.json").write_text(
+        '{"changed":true}\n', encoding="utf-8"
+    )
     changed = deep_receipt.current_bindings(service)
-    service.path("project/context/task-ledger/not-json").write_text("unsafe", encoding="utf-8")
-    return first == second and first != changed and deep_receipt.current_bindings(service) is None
+    service.path("project/context/task-ledger/not-json").write_text(
+        "unsafe", encoding="utf-8"
+    )
+    return (
+        first == second
+        and first != changed
+        and deep_receipt.current_bindings(service) is None
+    )
 
 
 def case_cache_round_trip(service: Service) -> bool:
     bindings = deep_receipt.current_bindings(service)
     assert bindings is not None
     verdict = {field: FULL[field] for field in ("errors", "warnings", "summary")}
-    return deep_receipt.write_cached(service, bindings, verdict, NOW) \
+    return (
+        deep_receipt.write_cached(service, bindings, verdict, NOW)
         and deep_receipt.load_cached(service, bindings, NOW) == verdict
+    )
 
 
 def case_cache_misses_fail_closed(service: Service) -> bool:
     bindings = deep_receipt.current_bindings(service)
     verdict = {field: FULL[field] for field in ("errors", "warnings", "summary")}
-    assert bindings is not None and deep_receipt.write_cached(service, bindings, verdict, NOW)
-    expired = deep_receipt.load_cached(service, bindings, NOW + timedelta(seconds=300)) is None
+    assert bindings is not None and deep_receipt.write_cached(
+        service, bindings, verdict, NOW
+    )
+    expired = (
+        deep_receipt.load_cached(service, bindings, NOW + timedelta(seconds=300))
+        is None
+    )
     service.current_head = "b" * 40
-    foreign = deep_receipt.load_cached(service, deep_receipt.current_bindings(service) or {}, NOW) is None
+    foreign = (
+        deep_receipt.load_cached(
+            service, deep_receipt.current_bindings(service) or {}, NOW
+        )
+        is None
+    )
     service.path(deep_receipt.CACHE_REL).write_text("{broken", encoding="utf-8")
-    corrupt = deep_receipt.load_cached(service, deep_receipt.current_bindings(service) or {}, NOW) is None
+    corrupt = (
+        deep_receipt.load_cached(
+            service, deep_receipt.current_bindings(service) or {}, NOW
+        )
+        is None
+    )
     return expired and foreign and corrupt
 
 
@@ -96,7 +130,9 @@ def case_doctor_miss_then_hit(service: Service) -> bool:
 def case_tree_mutation_forces_fallback(service: Service) -> bool:
     if not case_doctor_miss_then_hit(service):
         return False
-    service.path("project/context/task-ledger/index.json").write_text('{"next":1}\n', encoding="utf-8")
+    service.path("project/context/task-ledger/index.json").write_text(
+        '{"next":1}\n', encoding="utf-8"
+    )
     original = handoff_validation._validate_handoffs
     calls = 0
 
@@ -107,7 +143,10 @@ def case_tree_mutation_forces_fallback(service: Service) -> bool:
 
     handoff_validation._validate_handoffs = traversal
     try:
-        return handoff_validation.validate_for_doctor(service)["summary"] == SUMMARY and calls == 1
+        return (
+            handoff_validation.validate_for_doctor(service)["summary"] == SUMMARY
+            and calls == 1
+        )
     finally:
         handoff_validation._validate_handoffs = original
 
@@ -128,7 +167,9 @@ def case_binding_race_forces_fallback(service: Service) -> bool:
     assert deep_receipt.write_cached(service, bindings, verdict, NOW)
     original_bindings = deep_receipt.current_bindings
     original_validate = handoff_validation._validate_handoffs
-    sequence = iter((bindings, {**bindings, "head": "b" * 40}, {**bindings, "head": "b" * 40}))
+    sequence = iter(
+        (bindings, {**bindings, "head": "b" * 40}, {**bindings, "head": "b" * 40})
+    )
     calls = 0
 
     def traversal(_service: Service) -> dict[str, Any]:
@@ -139,7 +180,10 @@ def case_binding_race_forces_fallback(service: Service) -> bool:
     deep_receipt.current_bindings = lambda _service: next(sequence)
     handoff_validation._validate_handoffs = traversal
     try:
-        return handoff_validation.validate_for_doctor(service)["summary"] == SUMMARY and calls == 1
+        return (
+            handoff_validation.validate_for_doctor(service)["summary"] == SUMMARY
+            and calls == 1
+        )
     finally:
         deep_receipt.current_bindings = original_bindings
         handoff_validation._validate_handoffs = original_validate
@@ -176,10 +220,15 @@ def main() -> None:
             passed, error = fixture(check), None
         except Exception as exc:  # noqa: BLE001 - bounded case diagnostics
             passed, error = False, str(exc)
-        results.append({"id": name, "passed": passed, **({"error": error} if error else {})})
-    output = {"ok": all(item["passed"] for item in results),
-              "passed": sum(item["passed"] for item in results),
-              "total": len(results), "results": results}
+        results.append(
+            {"id": name, "passed": passed, **({"error": error} if error else {})}
+        )
+    output = {
+        "ok": all(item["passed"] for item in results),
+        "passed": sum(item["passed"] for item in results),
+        "total": len(results),
+        "results": results,
+    }
     print(json.dumps(output, ensure_ascii=False, indent=2))
     raise SystemExit(0 if output["ok"] else 2)
 
