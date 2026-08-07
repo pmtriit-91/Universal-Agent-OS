@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-20f75a885d348a25241d08bf",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-cl4-state-planning",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8",
+  "created_at": "2026-08-07T07:31:41Z",
+  "verified_outcomes": [
+    "CL4 đã chuyển đúng diff_for, create_plan, plan_integration, compare_update và plan_state_change sang capability_lifecycle/state_planning.py; exact family giữ 5 method, 157 function-lines và ordered AST SHA-256 0f1387b550544a635a85e7bcc30690b8bd862126082e7185639eba48d438386b.",
+    "Facade giữ direct method identity, constructor và higher-level MRO; owner không reverse-import. Focused 8/8, capability lifecycle 23/23, telemetry privacy 10/10 và direct consumers 4/4 đều pass dưới timeout 120 giây, heartbeat 5 giây, zero automatic retry.",
+    "Final Review PASS_AFTER_REMEDIATION: final admission source/test 299/400, docs 27/100, data 0, owner 189/220, shard 100/168, topology 10/12 và direct root 110/110.",
+    "Pyright phân tích đúng 3 file với 0 diagnostic; Ruff scoped, format, compile và diff check sạch. Core 373/373, lifecycle và Adapter BOUND. Content commit f92885b đã push lên origin/main."
+  ],
+  "unresolved_risks": [
+    "CL5 chỉ được inventory replay và claim sau terminal handoff/refresh này; X, legacy migration và P2a2b tiếp tục blocked theo dependency.",
+    "Facade còn full-file formatter, Ruff và strict-type debt lịch sử ngoài CL4; owner/shard mới sạch và exact family đã có formatter fence.",
+    "23 tham chiếu handoff lịch sử AOS-13/AOS-14 vẫn là cảnh báo nonblocking ngoài scope; Genesis vẫn missing và hosted GitHub Actions không được dispatch."
+  ],
+  "next_action": "Commit và push terminal handoff, refresh Context Memory; sau đó chỉ inventory replay và claim CL5 transaction engine trên exact refreshed base, giữ mọi successor khác blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+      "sha256": "625567b981e6dbb03acc8eb8ff970088f30bfa10faf040296232756d737053a9",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capability_lifecycle.py",
+      "sha256": "e4003695f63a107f3f7c887b8ab92f6f4caa21b68bebee361089aad9546d1ff6",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/state_planning.py",
+      "sha256": "261904fdcb789341898131e3d27df391215e7f32257c0c7fbff77223fb3a455e",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_state_planning.py",
+      "sha256": "2d9804eb2b20ec048e620bea9b5eaf512cb05baac473a45d884afc91ff5894b8",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "af717eb20434fe693c357e356d085091f5b43793305e9ccd93c20cdd15c81a68",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    },
+    {
+      "path": ".agents/_tools/test-capability-lifecycle.py",
+      "sha256": "3a823ab18c950033e2bfd921da933df5de9635b6fbb54d5681793e169e24ed03",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    },
+    {
+      "path": ".agents/_tools/test-telemetry-privacy.py",
+      "sha256": "e1ad132379fc1d633f42de93701261c4127211d6c7131f4e12a6a21cd4cd129e",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d181a75c6cee421444b0c7c4d0a0bfa96fc955c14081da0e008f97bf033f7592",
+      "git_commit": "6d7902804cd18e796557bc65a2ae6f71c06337f8"
+    }
+  ],
+  "content_sha256": "36b95750f28881ecfc56420d7a5a1db8311ec96366b61ddd558b0fdbd02cc194"
+}
