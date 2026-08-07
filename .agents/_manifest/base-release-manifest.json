@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-cl1p-platform-privacy-working",
-  "created_at": "2026-08-07T03:53:49Z",
+  "release_id": "aos15-w6-br5-cl1t-telemetry-working",
+  "created_at": "2026-08-07T06:44:29Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "457979dbc5dd06272eba13ee520119809d5aeb02"
+    "created_from_repository_head": "a579a4d354ff1a1c20face2fb77dd65a4269f5b0"
   },
   "excluded_scopes": [
     "project/**",
@@ -125,7 +125,7 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "e4930b11aa511b88bc851af84f7198ca58bbc99f3adef7071ed5f1332a02d61f"
+      "sha256": "439b3b62a5711625759bd1e882a9d10582595789639b33558e8e231bc554e43e"
     },
     {
       "path": "_tools/agent_os_capacity.py",
@@ -268,6 +268,11 @@
       "sha256": "0fb8d7f2ebdddd843d9a22062581d7369998d96cb9ea254775c79424bc687ffc"
     },
     {
+      "path": "_tools/capability_lifecycle/telemetry.py",
+      "type": "file",
+      "sha256": "98e959cda7223eaf4650701feb82a04ca0d6007263d07e30d2ac9add2b3bee34"
+    },
+    {
       "path": "_tools/capability_lifecycle/test_platform_privacy.py",
       "type": "file",
       "sha256": "076c51427480c035b5577bb623ede01d9d1f4164c67c900d10d13350c5aa4ee1"
@@ -278,9 +283,14 @@
       "sha256": "f6e90d94c4719b7e8937bfb393440430c793ced81ce462eeb977977b8c262e63"
     },
     {
+      "path": "_tools/capability_lifecycle/test_telemetry.py",
+      "type": "file",
+      "sha256": "727d5ea9310aac7e9fb41fb8d8e0f26d9f4e97790dc995677abd074681f5a4ea"
+    },
+    {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "eebaea21073982230f2ae00a8bccb60332d0bc59bfc2048b455589665ab10b99"
+      "sha256": "346ffab043966a9c549c3d7e9dd8b65b5acdaaeb8582fef5993ff284217afbea"
     },
     {
       "path": "_tools/check-committed-whitespace.py",

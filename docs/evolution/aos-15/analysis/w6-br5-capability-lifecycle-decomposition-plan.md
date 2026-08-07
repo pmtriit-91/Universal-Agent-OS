@@ -176,3 +176,29 @@ format check, compile và diff check sạch. Public facade direct re-export toà
 identity/signature; owner không reverse-import. Core khớp `363/363`, lifecycle và
 Adapter đều `BOUND`; Genesis vẫn `missing` nhưng không block. CL1T–CL5 và hosted CI
 không mở trong leaf này.
+
+## CL1T inventory checkpoint
+
+Base đã refresh là `a579a4d354ff1a1c20face2fb77dd65a4269f5b0`; exact family
+replay giữ 6 method, 205 function-lines và SHA-256
+`ff53f1703fb48fd16248118c6bd0c16db0e7ffd6a346d709f467e9cd3d1c3dae`.
+Admission **ADMITTED** với 6 non-generated path, direct-root cardinality `110/110`,
+growth ceiling `440`, module `260`, shard `168`, documentation `100`, data `0`.
+CL1T chỉ mở local keyed raw-free telemetry và queue; CL2–CL5 vẫn blocked. Hosted CI
+không được dispatch.
+
+## CL1T Final Review
+
+Kết quả: **PASS_AFTER_REMEDIATION**. Formatter từng làm focused shard tăng từ 123
+lên 220 dòng; fixture/assert được khóa bằng formatter fence và shard cuối giữ
+`126/168`, không tăng budget. Pyright direct-path từng trả zero-file pass; gate cuối
+dùng exact-target config, bắt buộc `filesAnalyzed == 3`, đạt 0 diagnostic theo static
+contract của repo.
+
+Final admission đạt source/test `386/440`, documentation dưới `100`, data `0`, owner
+`249/260`, shard `126/168`, topology `11/12`, direct root `110/110`. Exact family giữ
+hash inventory; focused pass `8/8`, telemetry privacy `10/10`, capability regression
+`23/23`, direct consumers `4/4`; Ruff scoped, format check, compile và diff check
+sạch. Public facade re-export identity/MRO/constructor; owner không reverse-import.
+Working manifest khớp `365/365`; lifecycle và Adapter đều trở lại `BOUND`. Genesis
+vẫn `missing` nhưng không block. CL2–CL5 và hosted CI chưa mở.

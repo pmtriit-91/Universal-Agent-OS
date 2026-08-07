@@ -9,7 +9,8 @@
       "role": "public-compatibility-service-and-cli",
       "depends_on": [
         "_tools/capability_lifecycle/platform_privacy.py",
-        "_tools/capability_lifecycle/shared.py"
+        "_tools/capability_lifecycle/shared.py",
+        "_tools/capability_lifecycle/telemetry.py"
       ],
       "focused_shard": "_tools/capability_lifecycle/test_shared.py"
     },
@@ -19,6 +20,16 @@
       "role": "platform-protection-and-privacy-safe-receipt-contracts",
       "depends_on": ["_tools/capability_lifecycle/shared.py"],
       "focused_shard": "_tools/capability_lifecycle/test_platform_privacy.py"
+    },
+    {
+      "entrypoint": "_tools/capability_lifecycle/telemetry.py",
+      "owner": "capability-lifecycle-privacy-safe-telemetry",
+      "role": "local-keyed-raw-free-usage-telemetry",
+      "depends_on": [
+        "_tools/capability_lifecycle/platform_privacy.py",
+        "_tools/capability_lifecycle/shared.py"
+      ],
+      "focused_shard": "_tools/capability_lifecycle/test_telemetry.py"
     },
     {
       "entrypoint": "_tools/capability_lifecycle/shared.py",
