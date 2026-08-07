@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-a7-restore-target-analysis-move",
-      "title": "Move restore target-analysis proof into restore domain",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
-        ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "822b17ef14ce6f1ae7617795da6bff59dd9d176d",
-      "status": "active",
-      "claimed_at": "2026-08-07T16:31:58Z",
-      "updated_at": "2026-08-07T16:33:59Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-2f0b78ac9a3e33bd64f4de7c.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_tools/test-continuity-portability-restore-target-analysis.py",
-        ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "10daacec1d28a99dd1ef734ad8bab98139bf8716450064c04ab2628f35233e96"
+    "sha256": "ce6259bfe429904fab1c40f7415ed7465559a051b7e45b7de03d212d12d8e83c"
   }
 }

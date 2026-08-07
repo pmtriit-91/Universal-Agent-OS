@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d829dfc03cee457f7342e86c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-a7-restore-target-analysis-move",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e8a0732301f810cbfeb6aad845b6754dc1311734",
+  "created_at": "2026-08-07T16:35:31Z",
+  "verified_outcomes": [
+    "NAV-CP-A7 đã move restore target-analysis proof vào _tools/continuity_portability_restore/test_target_analysis.py, không giữ bridge; parent portability topology, restore topology và working manifest chỉ trỏ path mới.",
+    "Nested proof bootstrap đúng parent _tools, SOURCE_ROOT vẫn trỏ .agents và self-referential shard_path dùng path mới; direct execution đạt 8/8, placement contract đạt 14/14, Pyright 0 lỗi/0 warning/0 information, Ruff authoritative profile và format sạch.",
+    "Final Review PASS_AFTER_REMEDIATION: hai finding chỉ thuộc verification harness (sai root và thiếu wrapper ok) đã được sửa rồi replay sạch; executable mode 100755 parity với source cũ, không có mutation logic/API/case.",
+    "Capacity Gate ADMITTED tại 246/320 source-test growth line, zero documentation/data growth và direct _tools root giảm 91 xuống 90; working manifest aos15-w6-nav-cp-a7-working đạt Core 377/377. Content commit 822b17e và continuation commit e8a0732 đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-A đã hoàn tất A0-A7; exact next chỉ là inventory rồi claim riêng NAV-CP-B1 retention shard extraction, chưa claim B2 hoặc C-F7.",
+    "Root support bridge và root shard glob vẫn là migration debt có chủ sở hữu đến F7.",
+    "Ba oversized W5 shard phải reshard tại B/C/D trước placement; không direct-move.",
+    "23 historical handoff warning và Genesis missing tiếp tục là legacy nonblocking; không có constitutional claim."
+  ],
+  "next_action": "Commit/push terminal handoff, refresh Context Memory, rồi inventory exact NAV-CP-B1 retention case/scenario scope và claim một extraction shard tối đa 10 case/420 dòng theo authority.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+      "sha256": "9e8cf46333b43d7920acbf715d3eb9fee7a6c59c47530df549daf18b8cb6fe5d",
+      "git_commit": "e8a0732301f810cbfeb6aad845b6754dc1311734"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "b1f5713033a51179637b98d4d80c8c70f8bc8d108f1c8047fdf650c8a1258799",
+      "git_commit": "e8a0732301f810cbfeb6aad845b6754dc1311734"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "d8e56d794ba11189c7e9d0648c129ec7f06980b7409d617310c7d055121067d1",
+      "git_commit": "e8a0732301f810cbfeb6aad845b6754dc1311734"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "33784005a87721af72edc7e0b359700dfd49e70616f3251353fe07332d8af87f",
+      "git_commit": "e8a0732301f810cbfeb6aad845b6754dc1311734"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c2bbfaebe67b8b20f419350072b8ef0e04550c59e520c4bf4ddc1cfbd009fb9e",
+      "git_commit": "e8a0732301f810cbfeb6aad845b6754dc1311734"
+    }
+  ],
+  "content_sha256": "f4367c9c7628f411b237516638133d72881244de180815ff4c7b692a33446ddf"
+}
