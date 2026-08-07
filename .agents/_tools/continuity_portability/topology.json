@@ -18,7 +18,7 @@
         "_tools/test-continuity-portability-export.py",
         "_tools/test-continuity-portability-restore.py",
         "_tools/test_continuity_portability_support.py",
-        "_tools/test_continuity_portability_supervisor.py"
+        "_tools/continuity_portability/test_supervisor.py"
       ],
       "focused_shard": "_tools/test-continuity-portability.py"
     },
@@ -33,7 +33,7 @@
         "_tools/test-continuity-portability-w6-multi-generation.py",
         "_tools/test-continuity-portability-w6-partial-loss.py",
         "_tools/test-continuity-portability-w6-clean-clone.py",
-        "_tools/test_continuity_portability_supervisor.py"
+        "_tools/continuity_portability/test_supervisor.py"
       ],
       "focused_shard": "_tools/test-continuity-portability-w6.py"
     },
@@ -54,7 +54,7 @@
       "focused_shard": "_tools/test-continuity-portability.py"
     },
     {
-      "entrypoint": "_tools/test_continuity_portability_supervisor.py",
+      "entrypoint": "_tools/continuity_portability/test_supervisor.py",
       "owner": "continuity-portability-shared-supervisor",
       "role": "bounded-process-supervisor",
       "depends_on": [],

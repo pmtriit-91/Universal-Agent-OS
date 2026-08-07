@@ -15,7 +15,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-from test_continuity_portability_supervisor import (
+from continuity_portability.test_supervisor import (
     supervise_command as _supervise_command,
 )
 from test_continuity_portability_support import initialize_w4

@@ -12,7 +12,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-from test_continuity_portability_supervisor import supervise_command
+from continuity_portability.test_supervisor import supervise_command
 
 HARNESS_VERSION = "aos15-w6-p1c4-v1"
 DEFAULT_TIMEOUT_SECONDS = 30

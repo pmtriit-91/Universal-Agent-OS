@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-a2-supervisor-move",
+      "title": "Move portability supervisor and update the two aggregate imports",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test_continuity_portability_supervisor.py",
+        ".agents/_tools/continuity_portability/test_supervisor.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3a802f8a8855bcd1bb25bec14deb4978fa3c7451",
+      "status": "active",
+      "claimed_at": "2026-08-07T15:44:42Z",
+      "updated_at": "2026-08-07T15:44:42Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e167f1210bfd16c2593583d0.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/test_continuity_portability_supervisor.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/test-continuity-portability-w6.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
