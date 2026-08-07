@@ -41,7 +41,7 @@ SHARDS: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "path-security",
-        "file": "test-continuity-portability-path-security.py",
+        "file": "continuity_portability/test_path_security.py",
         "groups": ("path-security",),
         "case_count": 9,
     },

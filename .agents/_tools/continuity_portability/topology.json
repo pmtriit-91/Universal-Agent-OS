@@ -13,7 +13,7 @@
       "role": "stable-root-aggregate",
       "depends_on": [
         "_tools/test-continuity-portability-retention-archive.py",
-        "_tools/test-continuity-portability-path-security.py",
+        "_tools/continuity_portability/test_path_security.py",
         "_tools/continuity_portability/test_cli_integration.py",
         "_tools/test-continuity-portability-export.py",
         "_tools/test-continuity-portability-restore.py",
@@ -77,13 +77,13 @@
       "focused_shard": "_tools/continuity_portability/test_cli_integration.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-path-security.py",
+      "entrypoint": "_tools/continuity_portability/test_path_security.py",
       "owner": "continuity-portability-w5-path-security",
       "role": "focused-test-shard",
       "depends_on": [
-        "_tools/test_continuity_portability_support.py"
+        "_tools/continuity_portability/test_support.py"
       ],
-      "focused_shard": "_tools/test-continuity-portability-path-security.py"
+      "focused_shard": "_tools/continuity_portability/test_path_security.py"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-retention-archive.py",

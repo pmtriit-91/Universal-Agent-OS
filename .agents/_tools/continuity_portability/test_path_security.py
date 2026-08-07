@@ -11,12 +11,16 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
 from agent_os_continuity_portability import (
     ARCHIVE_DIR_AGENT_REL,
     ContinuityPortabilityService,
     read_regular_bounded,
 )
-from test_continuity_portability_support import (
+from continuity_portability.test_support import (
     ReparseStat,
     create_directory_redirect,
     export_bundle,
@@ -24,9 +28,10 @@ from test_continuity_portability_support import (
     remove_directory_redirect,
 )
 
-SHARD_ID = 'path-security'
-GROUPS = ('path-security',)
+SHARD_ID = "path-security"
+GROUPS = ("path-security",)
 TIMEOUT_SECONDS = 120
+
 
 def scenario_descriptor_bounded_read(cases: list[tuple[str, bool]]) -> None:
     with tempfile.TemporaryDirectory(prefix="aos15-w5-bounded-read-") as temporary:
@@ -69,10 +74,9 @@ def scenario_runtime_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
         runtime_redirected = create_directory_redirect(runtime_root, redirected)
         if runtime_redirected:
             rejected = service.plan_export(Path(temporary) / "bundle")
-            runtime_root_guarded = (
-                rejected.get("reason_codes") == ["PORTABILITY_RUNTIME_UNSAFE"]
-                and not any(redirected.iterdir())
-            )
+            runtime_root_guarded = rejected.get("reason_codes") == [
+                "PORTABILITY_RUNTIME_UNSAFE"
+            ] and not any(redirected.iterdir())
         else:
             runtime_root_guarded = False
         remove_directory_redirect(runtime_root)
@@ -85,9 +89,7 @@ def scenario_runtime_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
 
 
 def scenario_plan_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
-    with tempfile.TemporaryDirectory(
-        prefix="aos15-w5-plan-root-symlink-"
-    ) as temporary:
+    with tempfile.TemporaryDirectory(prefix="aos15-w5-plan-root-symlink-") as temporary:
         root = prepare_fixture(Path(temporary))
         service = ContinuityPortabilityService(root)
         redirected = Path(temporary) / "redirected-plans"
@@ -97,10 +99,9 @@ def scenario_plan_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
         plan_redirected = create_directory_redirect(plan_root, redirected)
         if plan_redirected:
             rejected = service.plan_export(Path(temporary) / "bundle")
-            plan_root_guarded = (
-                rejected.get("reason_codes") == ["PORTABILITY_RUNTIME_UNSAFE"]
-                and not any(redirected.iterdir())
-            )
+            plan_root_guarded = rejected.get("reason_codes") == [
+                "PORTABILITY_RUNTIME_UNSAFE"
+            ] and not any(redirected.iterdir())
         else:
             plan_root_guarded = False
         remove_directory_redirect(plan_root)
@@ -113,9 +114,7 @@ def scenario_plan_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
 
 
 def scenario_plan_directory_swap_guard(cases: list[tuple[str, bool]]) -> None:
-    with tempfile.TemporaryDirectory(
-        prefix="aos15-w5-plan-root-swap-"
-    ) as temporary:
+    with tempfile.TemporaryDirectory(prefix="aos15-w5-plan-root-swap-") as temporary:
         root = prepare_fixture(Path(temporary))
         service = ContinuityPortabilityService(root)
         plan_root = service.root / "_runtime/continuity-portability/plans"
@@ -157,8 +156,7 @@ def scenario_plan_directory_swap_guard(cases: list[tuple[str, bool]]) -> None:
             (
                 "portability-plan-dir-swap-is-rejected-without-redirected-write",
                 swap_performed
-                and swapped_plan.get("reason_codes")
-                == ["PORTABILITY_RUNTIME_UNSAFE"]
+                and swapped_plan.get("reason_codes") == ["PORTABILITY_RUNTIME_UNSAFE"]
                 and redirected_empty
                 and not list(held_root.glob("*.json")),
             )
@@ -178,10 +176,9 @@ def scenario_staging_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
         staging_redirected = create_directory_redirect(staging_root, redirected)
         if staging_redirected:
             rejected = service.plan_restore(destination)
-            staging_root_guarded = (
-                rejected.get("reason_codes") == ["PORTABILITY_RUNTIME_UNSAFE"]
-                and not any(redirected.iterdir())
-            )
+            staging_root_guarded = rejected.get("reason_codes") == [
+                "PORTABILITY_RUNTIME_UNSAFE"
+            ] and not any(redirected.iterdir())
         else:
             staging_root_guarded = False
         remove_directory_redirect(staging_root)
@@ -194,9 +191,7 @@ def scenario_staging_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
 
 
 def scenario_shared_lock_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
-    with tempfile.TemporaryDirectory(
-        prefix="aos15-w5-lock-root-symlink-"
-    ) as temporary:
+    with tempfile.TemporaryDirectory(prefix="aos15-w5-lock-root-symlink-") as temporary:
         root = prepare_fixture(Path(temporary))
         service = ContinuityPortabilityService(root)
         destination = Path(temporary) / "bundle"
@@ -247,11 +242,9 @@ def scenario_archive_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
                 True,
                 expected_operation="archive",
             )
-            archive_root_guarded = (
-                rejected.get("reason_codes")
-                == ["PORTABILITY_ARCHIVE_ROOT_UNSAFE"]
-                and not any(redirected.iterdir())
-            )
+            archive_root_guarded = rejected.get("reason_codes") == [
+                "PORTABILITY_ARCHIVE_ROOT_UNSAFE"
+            ] and not any(redirected.iterdir())
         else:
             archive_root_guarded = False
         remove_directory_redirect(archive_root)
@@ -271,9 +264,7 @@ def scenario_receipt_root_symlink_guard(cases: list[tuple[str, bool]]) -> None:
         service = ContinuityPortabilityService(root)
         destination = Path(temporary) / "bundle"
         planned = service.plan_export(destination)
-        receipt_root = (
-            service.root / "project/context/continuity-portability-receipts"
-        )
+        receipt_root = service.root / "project/context/continuity-portability-receipts"
         receipt_root.parent.mkdir(parents=True, exist_ok=True)
         redirected = Path(temporary) / "redirected-receipts"
         redirected.mkdir()
@@ -310,9 +301,7 @@ def scenario_receipt_root_reparse_guard(cases: list[tuple[str, bool]]) -> None:
             root,
             Path(temporary) / "bundle",
         )
-        receipt_root = (
-            service.root / "project/context/continuity-portability-receipts"
-        )
+        receipt_root = service.root / "project/context/continuity-portability-receipts"
         original_lstat = Path.lstat
 
         def modeled_receipt_reparse(path: Path) -> os.stat_result | ReparseStat:
@@ -335,15 +324,51 @@ def scenario_receipt_root_reparse_guard(cases: list[tuple[str, bool]]) -> None:
 
 
 SCENARIOS = (
-    ('descriptor-bounded-read', ('regular-file-read-is-descriptor-bounded',), scenario_descriptor_bounded_read),
-    ('runtime-root-symlink-guard', ('portability-runtime-root-symlink-is-rejected-before-write',), scenario_runtime_root_symlink_guard),
-    ('plan-root-symlink-guard', ('portability-plan-root-symlink-is-rejected-before-write',), scenario_plan_root_symlink_guard),
-    ('plan-directory-swap-guard', ('portability-plan-dir-swap-is-rejected-without-redirected-write',), scenario_plan_directory_swap_guard),
-    ('staging-root-symlink-guard', ('portability-staging-root-symlink-is-rejected-before-copy',), scenario_staging_root_symlink_guard),
-    ('shared-lock-root-symlink-guard', ('shared-lock-root-symlink-is-rejected-before-lock-write',), scenario_shared_lock_root_symlink_guard),
-    ('archive-root-symlink-guard', ('archive-root-symlink-is-rejected-before-publish',), scenario_archive_root_symlink_guard),
-    ('receipt-root-symlink-guard', ('receipt-root-symlink-is-rejected-before-publish',), scenario_receipt_root_symlink_guard),
-    ('receipt-root-reparse-guard', ('receipt-listing-rejects-modeled-windows-reparse-root',), scenario_receipt_root_reparse_guard),
+    (
+        "descriptor-bounded-read",
+        ("regular-file-read-is-descriptor-bounded",),
+        scenario_descriptor_bounded_read,
+    ),
+    (
+        "runtime-root-symlink-guard",
+        ("portability-runtime-root-symlink-is-rejected-before-write",),
+        scenario_runtime_root_symlink_guard,
+    ),
+    (
+        "plan-root-symlink-guard",
+        ("portability-plan-root-symlink-is-rejected-before-write",),
+        scenario_plan_root_symlink_guard,
+    ),
+    (
+        "plan-directory-swap-guard",
+        ("portability-plan-dir-swap-is-rejected-without-redirected-write",),
+        scenario_plan_directory_swap_guard,
+    ),
+    (
+        "staging-root-symlink-guard",
+        ("portability-staging-root-symlink-is-rejected-before-copy",),
+        scenario_staging_root_symlink_guard,
+    ),
+    (
+        "shared-lock-root-symlink-guard",
+        ("shared-lock-root-symlink-is-rejected-before-lock-write",),
+        scenario_shared_lock_root_symlink_guard,
+    ),
+    (
+        "archive-root-symlink-guard",
+        ("archive-root-symlink-is-rejected-before-publish",),
+        scenario_archive_root_symlink_guard,
+    ),
+    (
+        "receipt-root-symlink-guard",
+        ("receipt-root-symlink-is-rejected-before-publish",),
+        scenario_receipt_root_symlink_guard,
+    ),
+    (
+        "receipt-root-reparse-guard",
+        ("receipt-listing-rejects-modeled-windows-reparse-root",),
+        scenario_receipt_root_reparse_guard,
+    ),
 )
 
 
@@ -352,7 +377,7 @@ if __name__ == "__main__":
         subprocess.call(
             [
                 sys.executable,
-                str(Path(__file__).with_name("test-continuity-portability.py")),
+                str(TOOLS_DIR / "test-continuity-portability.py"),
                 "--shard",
                 SHARD_ID,
                 *sys.argv[1:],
