@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4aa487ee58db714a6ddc8cc2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cm-a1-task-ledger-shard",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "76dadcc30ecde7cea56117aff3504ed59335b211",
+  "created_at": "2026-08-07T08:13:28Z",
+  "verified_outcomes": [
+    "NAV-CM-A1 chuyển duy nhất task-ledger focused shard vào _tools/context_memory/test_task_ledger.py; nội dung chỉ đổi ROOT từ parents[1] sang parents[2] do sâu thêm một tầng, mode 100644 được giữ nguyên.",
+    "Hai current caller trong module-topology.json trỏ path mới; eval registry không có literal caller và các task-ledger segment/handoff lịch sử được giữ immutable.",
+    "Focused parity đạt 10/10 trước và sau move; Context Memory aggregate 55/55, documentation 6/6, phase-review 6/6, capacity contract 10/10 và portable paths 12/12.",
+    "Capacity ADMITTED tại 151/420 source/test và 22/100 documentation; root cardinality giảm 110 xuống 109. Core 375/375, lifecycle và Adapter BOUND; content commit 02d1645 và continuation commit 76dadcc đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "A3 giữ baseline 9/10 ở cli-schema-topology thuộc NAV-X correction owner; A2 không được mở rộng sang correction này.",
+    "A5 giữ baseline 7/8 do hard-coded historical continuation; fixture isolation chỉ thuộc leaf A5 và không cho phép đổi runtime.",
+    "NAV-CM-A3 đến B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; 23 historical handoff warning và Genesis missing vẫn nonblocking ngoài scope."
+  ],
+  "next_action": "Commit/push terminal handoff và refresh Context Memory; sau đó chỉ inventory replay và claim NAV-CM-A2 task-ledger v2 transition shard trên exact refreshed base.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger.py",
+      "sha256": "06fc9c3ca2b47e0aa7165e6c0b80a7164c17b4868fa10afb4594357636ebbbcc",
+      "git_commit": "76dadcc30ecde7cea56117aff3504ed59335b211"
+    },
+    {
+      "path": ".agents/_tools/module-topology.json",
+      "sha256": "732b59544ff4f469e7f10ecb5e2d84525ba0d3212bd63e3af76ab2b5c97a2f9f",
+      "git_commit": "76dadcc30ecde7cea56117aff3504ed59335b211"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "9ce283a6930cd5947ccfadaf81fb7802196819874f290356cfbf524eeb224f46",
+      "git_commit": "76dadcc30ecde7cea56117aff3504ed59335b211"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ed3fefd7e788c2d7b065cc0e17a348df4ab698bdcf683dae0e60393a7b354743",
+      "git_commit": "76dadcc30ecde7cea56117aff3504ed59335b211"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-1c84e040aafc1a622bb979a8.json",
+      "sha256": "86616a09195cdc4d93934ef9cff0a94eebfaa5cb949d247f18dec590dd9e0fd2",
+      "git_commit": "76dadcc30ecde7cea56117aff3504ed59335b211"
+    }
+  ],
+  "content_sha256": "54e9861f65e916df46ec77a2b4b9e722f1f71f4cc134ecff20d430104240b7ce"
+}
