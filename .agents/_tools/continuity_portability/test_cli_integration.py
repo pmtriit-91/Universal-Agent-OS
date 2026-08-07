@@ -9,16 +9,21 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
 from agent_os_cli import JSON_INPUT_MAX_BYTES, read_json_input
-from test_continuity_portability_support import (
+from continuity_portability.test_support import (
     export_bundle,
     prepare_fixture,
     run_cli,
 )
 
-SHARD_ID = 'cli-integration'
-GROUPS = ('cli-integration',)
+SHARD_ID = "cli-integration"
+GROUPS = ("cli-integration",)
 TIMEOUT_SECONDS = 120
+
 
 def scenario_cli_json_ingress(cases: list[tuple[str, bool]]) -> None:
     with tempfile.TemporaryDirectory(prefix="aos15-w5-cli-json-") as temporary:
@@ -65,8 +70,16 @@ def scenario_cli_bundle_inspection(cases: list[tuple[str, bool]]) -> None:
 
 
 SCENARIOS = (
-    ('cli-json-ingress', ('CLI-JSON-ingress-is-descriptor-bounded',), scenario_cli_json_ingress),
-    ('cli-bundle-inspection', ('CLI-inspection-delegates-to-canonical-portability-service',), scenario_cli_bundle_inspection),
+    (
+        "cli-json-ingress",
+        ("CLI-JSON-ingress-is-descriptor-bounded",),
+        scenario_cli_json_ingress,
+    ),
+    (
+        "cli-bundle-inspection",
+        ("CLI-inspection-delegates-to-canonical-portability-service",),
+        scenario_cli_bundle_inspection,
+    ),
 )
 
 
@@ -75,7 +88,7 @@ if __name__ == "__main__":
         subprocess.call(
             [
                 sys.executable,
-                str(Path(__file__).with_name("test-continuity-portability.py")),
+                str(TOOLS_DIR / "test-continuity-portability.py"),
                 "--shard",
                 SHARD_ID,
                 *sys.argv[1:],
