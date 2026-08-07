@@ -1,41 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-lc4b-health-orchestration",
-      "title": "Extract lifecycle health orchestration owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_lifecycle.py",
-        ".agents/_tools/lifecycle/health.py",
-        ".agents/_tools/lifecycle/test_health.py",
-        ".agents/_tools/lifecycle/topology.json",
-        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "23cae4fedcda2a60289b045cc2d86ea3c12079fa",
-      "status": "active",
-      "claimed_at": "2026-08-07T02:47:21Z",
-      "updated_at": "2026-08-07T02:47:21Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-44fa844b269338167a88004a.json",
-        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
-        ".agents/_tools/agent_os_lifecycle.py",
-        ".agents/_tools/lifecycle/core_validation.py",
-        ".agents/_tools/lifecycle/binding_validation.py",
-        ".agents/_tools/lifecycle/topology.json",
-        ".agents/_tools/agent_os_genesis.py",
-        ".agents/_tools/agent_os_genesis_transactions.py",
-        ".agents/_tools/agent_os_cli.py",
-        ".agents/_tools/agent_os_mcp_server.py",
-        ".agents/_tools/agent_os_domain.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e00cf1cba490f263863cf03420029af8e96a047488eec7db4d308fba99cf360b"
+    "sha256": "dfffe0f056aba1b91e11403e49bb46991c1e53532b9934e79654bf8b65d184a0"
   }
 }
