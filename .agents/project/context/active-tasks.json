@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-a5-path-security-move",
-      "title": "Move portability path-security shard and preserve path guards",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-path-security.py",
-        ".agents/_tools/continuity_portability/test_path_security.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "07d00a3bccaf582443287b7662bb7315fb645fae",
-      "status": "active",
-      "claimed_at": "2026-08-07T16:17:18Z",
-      "updated_at": "2026-08-07T16:20:49Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-dd0be5981b402bdf5fcf0bc7.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/test-continuity-portability-path-security.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/test_path_security.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2ce49cddc3c366191c2882ea9c7a627d777615490a57edaaa28814b71a8ddd35"
+    "sha256": "8360fa512045c13b6b86d5b28c8168b3474e26e8880eaa7a88ad53ed61115ff4"
   }
 }

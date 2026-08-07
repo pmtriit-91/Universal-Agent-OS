@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-256f60b3b222eae215ed5582",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-a5-path-security-move",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "80b65da342294e8d26ec966cdc1af9040d049357",
+  "created_at": "2026-08-07T16:22:12Z",
+  "verified_outcomes": [
+    "NAV-CP-A5 đã move path-security shard 9 case từ root vào _tools/continuity_portability/test_path_security.py, không giữ bridge; W5 aggregate, topology và working manifest chỉ trỏ path mới.",
+    "Nested shard dùng canonical continuity_portability.test_support, bootstrap đúng parent _tools và direct-execute stable root aggregate; contract đạt 23/23, direct nested execution đạt 9/9 với case-set hash 8f5e4bec606cf8d9dce9321b978314eb27c6f46f685e94dfd9ce4526fb331378 và case-registry hash cc701bb6d9d7ab87d7eff83640e3f5f576349bbc0aae11af7b5411ae4190e39c; Pyright 0 lỗi/0 warning/0 information.",
+    "Final Review PASS_AFTER_REMEDIATION: đã sửa invocation của Ruff/supervisor và giữ mode 100644 parity với source cũ; Ruff authoritative profile và format shard mới sạch, không có mutation logic hoặc case registry.",
+    "Capacity Gate ADMITTED tại 386/420 source-test growth line, zero documentation/data growth và direct _tools root giảm 93 xuống 92; working manifest aos15-w6-nav-cp-a5-working đạt Core 377/377. Content commit 07d00a3 đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "Exact next chỉ là NAV-CP-A6: inventory rồi claim riêng restore stage-plan proof; A7 và B-F7 chưa được claim.",
+    "Root support bridge vẫn là migration debt có chủ sở hữu đến F7; A5 đã loại thêm một caller nhưng các root W5 shard khác vẫn dùng bridge.",
+    "Root shard glob vẫn là temporary Pyright coverage đến F7; ba oversized W5 shard phải reshard tại B/C/D trước placement.",
+    "23 historical handoff warning và Genesis missing tiếp tục là legacy nonblocking; không có constitutional claim."
+  ],
+  "next_action": "Commit/push terminal handoff, refresh Context Memory, rồi inventory exact NAV-CP-A6 restore stage-plan proof scope và claim riêng trên refreshed base.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_path_security.py",
+      "sha256": "fc89c28241f230933009cf2f5db1fa92b7a8d7e6bb973291831ed03627c4e97f",
+      "git_commit": "80b65da342294e8d26ec966cdc1af9040d049357"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "f46110f253abec5e0cccc3461df9759cb8ee4c6859ba8487cff16731c159db3e",
+      "git_commit": "80b65da342294e8d26ec966cdc1af9040d049357"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "34a43d8edc52844dd5ad10873a776a8888e12c81939c6d715a157e74457ff874",
+      "git_commit": "80b65da342294e8d26ec966cdc1af9040d049357"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4f7248950fd7cc4b11e04c5713cf5887a316209c5bc93e83d5ba4228dfb385cb",
+      "git_commit": "80b65da342294e8d26ec966cdc1af9040d049357"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-dd0be5981b402bdf5fcf0bc7.json",
+      "sha256": "afdb957769cf025e0c4c67ff79afef71598ed0442d2672ed0c2ff8b0a973dbd7",
+      "git_commit": "80b65da342294e8d26ec966cdc1af9040d049357"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c2bbfaebe67b8b20f419350072b8ef0e04550c59e520c4bf4ddc1cfbd009fb9e",
+      "git_commit": "80b65da342294e8d26ec966cdc1af9040d049357"
+    }
+  ],
+  "content_sha256": "0294a9b3b14de3511490f1d2a260537b9c50583e2b7da8a3fcd2245d970150bb"
+}
