@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4fb2289c5a2d28d742448cac",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-cl1f-shared-foundation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "80c390f1007604eca247beb21d179b2f40ec5986",
+  "created_at": "2026-08-07T03:42:51Z",
+  "verified_outcomes": [
+    "CL1F đã chuyển đúng 30 generic helper/base callable, 143 function-lines sang capability_lifecycle/shared.py với ordered AST SHA-256 110120d7b35e4811390cdf7a1cfe98178821ac4037545721659207cef40973d4; facade giữ direct constant/helper identity, public class signature, MRO và CLI.",
+    "Domain topology mới được nối một hop qua module-topology-index; owner không reverse-import facade và direct _tools root cardinality giữ 110/110.",
+    "Focused 8/8, capability lifecycle 23/23, telemetry privacy 10/10 và direct CLI/domain/control-center consumers 4/4 đều pass dưới timeout 120 giây, heartbeat 5 giây và zero automatic retry.",
+    "Final Review PASS_AFTER_REMEDIATION: capacity chặn auto-format làm facade phình; byte layout legacy được khôi phục mà không tăng budget. Final admission 395/420 source-test, 23/100 docs, data 0, owner 232/270, shard 137/138; Core 361/361, lifecycle và Adapter BOUND. Content commit cd71ba6 đã push."
+  ],
+  "unresolved_risks": [
+    "CL1P chỉ được inventory replay và claim sau terminal handoff/refresh này; CL1T-CL5, X, legacy migration và P2a2b tiếp tục blocked theo dependency.",
+    "Facade còn full-file formatter debt lịch sử ngoài CL1F; owner và shard mới sạch, còn byte layout facade được giữ để không tạo capacity growth giả.",
+    "23 tham chiếu handoff lịch sử AOS-13/AOS-14 vẫn là cảnh báo nonblocking ngoài scope; Genesis vẫn missing và hosted GitHub Actions không được dispatch."
+  ],
+  "next_action": "Commit và push terminal handoff, refresh Context Memory; sau đó chỉ inventory replay và claim CL1P platform/privacy trên exact refreshed base, giữ CL1T và mọi successor blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+      "sha256": "247715eb43c2a84d6e2c1642fd77c6bcb493fabc93feccb4d604b9cb6e49f0ec",
+      "git_commit": "80c390f1007604eca247beb21d179b2f40ec5986"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capability_lifecycle.py",
+      "sha256": "3e3c9cebf758863a4bcbafebc07b31f6554a28ee7528aaeb579770ec2632ed18",
+      "git_commit": "80c390f1007604eca247beb21d179b2f40ec5986"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/shared.py",
+      "sha256": "0fb8d7f2ebdddd843d9a22062581d7369998d96cb9ea254775c79424bc687ffc",
+      "git_commit": "80c390f1007604eca247beb21d179b2f40ec5986"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_shared.py",
+      "sha256": "f6e90d94c4719b7e8937bfb393440430c793ced81ce462eeb977977b8c262e63",
+      "git_commit": "80c390f1007604eca247beb21d179b2f40ec5986"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "cd529e386ce819f6826fb91a3a864245aec0d56dba9f9626b16d3855aa52e794",
+      "git_commit": "80c390f1007604eca247beb21d179b2f40ec5986"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "3dcfbc7568bc9ef6b711857f6e37fd1fa9074ad1f06e51378eacf49facc0cae0",
+      "git_commit": "80c390f1007604eca247beb21d179b2f40ec5986"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a1edc5d9b5047c2c31ea977e3de7209fdfce900f6a4b62f2f0c21d66731e3caf",
+      "git_commit": "80c390f1007604eca247beb21d179b2f40ec5986"
+    }
+  ],
+  "content_sha256": "fbedde8f1c3a3097af3fe8da26ee9d11d56b520623a81953e02518000d08d21e"
+}

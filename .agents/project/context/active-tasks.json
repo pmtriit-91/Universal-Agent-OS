@@ -1,41 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-cl1f-shared-foundation",
-      "title": "Extract capability lifecycle shared foundation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/capability_lifecycle/shared.py",
-        ".agents/_tools/capability_lifecycle/test_shared.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        ".agents/_tools/module-topology-index.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "cd71ba6f249c1579befdd2d1aa1a211792bce67c",
-      "status": "active",
-      "claimed_at": "2026-08-07T03:29:38Z",
-      "updated_at": "2026-08-07T03:41:31Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-d261259d435b7021e21cc0dc.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/test-capability-lifecycle.py",
-        ".agents/_tools/test-telemetry-privacy.py",
-        ".agents/_tools/module-topology-index.json",
-        ".agents/_tools/capability_lifecycle/shared.py",
-        ".agents/_tools/capability_lifecycle/test_shared.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "880b00a2b1a84df0f4238adf67a0c58502fd2f72b2a64f570da5e39c0292f7a2"
+    "sha256": "d085cf73e1029a332b66ac3e07cc4de38313d10a6afa892e945021d45eedeba2"
   }
 }
