@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-a6-transaction-lock-shard` — Migrate Context Memory transaction-lock shard (owner: `Agent OS Codex`, base: `4f54db133cef`)
+- `aos15-w6-nav-cm-a6-transaction-lock-shard` — Migrate Context Memory transaction-lock shard (owner: `Agent OS Codex`, base: `e64bae3d1c5c`)
