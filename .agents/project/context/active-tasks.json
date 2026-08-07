@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-a1-support-bridge",
-      "title": "Move portability support behind a one-way compatibility bridge",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test_continuity_portability_support.py",
-        ".agents/_tools/continuity_portability/test_support.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "dd9200bc45c722a1bc4932763176d7691e377b59",
-      "status": "active",
-      "claimed_at": "2026-08-07T15:33:03Z",
-      "updated_at": "2026-08-07T15:37:21Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-513ab7ca999e0013b192b8f5.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/test_continuity_portability_support.py",
-        ".agents/_tools/test-continuity-portability.pyrightconfig.json",
-        ".agents/_tools/continuity_portability/test_support.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a1ab0321c0fae093488b94af94cc6fe3df8b0b73d023948d5008adcd5ae7e5a4"
+    "sha256": "a3361e003a12d195cfd4faabbb63ac57c6ccda3c741c30d66a499ba056022727"
   }
 }

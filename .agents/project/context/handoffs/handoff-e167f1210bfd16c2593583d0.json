@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e167f1210bfd16c2593583d0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-a1-support-bridge",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "0cbbd05e9e01082e6c1e1ec3ab3a583c7f5f369a",
+  "created_at": "2026-08-07T15:38:47Z",
+  "verified_outcomes": [
+    "NAV-CP-A1 chuyển canonical support implementation 277 dòng vào _tools/continuity_portability/test_support.py; root test_continuity_portability_support.py còn đúng bridge re-export một chiều 38 dòng và cleanup owner là NAV-CP-F7.",
+    "Bridge giữ identity cho 15 exported symbol; 12 Python caller và Pyright include tiếp tục dùng root path, không mass-update caller. Topology có 29 unique entrypoint, acyclic, 12 current dependent trỏ bridge và chỉ bridge trỏ nested owner.",
+    "Final Review PASS_AFTER_REMEDIATION: formatter finding được sửa; bridge contract 15/15, format/Ruff/Pyright sạch, W5 CLI 2/2, W6 dependency-order 1/1 với proof 10/10 + 10/10 + 8/8, portable paths 12/12 và capacity contract 10/10 đều PASS dưới timeout 120 giây, heartbeat 5 giây, zero automatic retry.",
+    "Capacity Gate ADMITTED tại 286/420 source-test line, zero documentation/data growth và direct _tools root 96/96; working manifest aos15-w6-nav-cp-a1-working đạt Core 377/377, lifecycle BOUND. Content commit dd9200b đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "Exact next chỉ là NAV-CP-A2: inventory rồi move test_continuity_portability_supervisor.py nested và cập nhật đúng hai aggregate import trong scope riêng; A3-F7 chưa được claim.",
+    "Root support bridge là compatibility debt bắt buộc đến F7; từng leaf chỉ chuyển caller của chính nó và F7 phải chứng minh zero current caller trước khi xóa bridge.",
+    "Ba oversized W5 shard vẫn bị chặn direct move và phải reshard tại B/C/D; NAV-DOM, NAV-X và P2a2b tiếp tục blocked.",
+    "23 historical handoff warning và Genesis missing vẫn là legacy nonblocking ngoài scope A1."
+  ],
+  "next_action": "Commit/push terminal handoff, refresh Context Memory, rồi inventory exact NAV-CP-A2 supervisor move writable scope và claim riêng trên refreshed base.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test_continuity_portability_support.py",
+      "sha256": "93641fd0fbc22cb2970ecd38d61fe1e2f50b9698f08b61fc316b598adeb989ff",
+      "git_commit": "0cbbd05e9e01082e6c1e1ec3ab3a583c7f5f369a"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_support.py",
+      "sha256": "a5c0123aa0345d54224778149d638d5c12b71b5dc556f462a0bb66bc73ee1925",
+      "git_commit": "0cbbd05e9e01082e6c1e1ec3ab3a583c7f5f369a"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "3056009e89946db492f044e9cd819c6747f6915838e54cf9d6ea7d20ec973749",
+      "git_commit": "0cbbd05e9e01082e6c1e1ec3ab3a583c7f5f369a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5edac0cc2ddbc575ad427bc55e0666beb2fabc8d041a733f208ca8afc99de592",
+      "git_commit": "0cbbd05e9e01082e6c1e1ec3ab3a583c7f5f369a"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-513ab7ca999e0013b192b8f5.json",
+      "sha256": "45c2ab1dbcc86a9ba5617fd12ece3e1ad6604746e3c08333a64fb282ba51cf2f",
+      "git_commit": "0cbbd05e9e01082e6c1e1ec3ab3a583c7f5f369a"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c2bbfaebe67b8b20f419350072b8ef0e04550c59e520c4bf4ddc1cfbd009fb9e",
+      "git_commit": "0cbbd05e9e01082e6c1e1ec3ab3a583c7f5f369a"
+    }
+  ],
+  "content_sha256": "9f9733465e59e4fe7672f4594f9b30eb15baf443a12ff31be7265a74bd381ff1"
+}
