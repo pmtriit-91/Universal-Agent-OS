@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-b4-handoff-validation-shard` — Migrate Context Memory handoff-validation shard (owner: `Agent OS Codex`, base: `710a85eacb00`)
+- `aos15-w6-nav-cm-b4-handoff-validation-shard` — Migrate Context Memory handoff-validation shard (owner: `Agent OS Codex`, base: `8dbc9884daa9`)
