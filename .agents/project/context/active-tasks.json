@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cm-a5-task-scopes-shard",
-      "title": "Migrate Context Memory task-scopes shard with fixture isolation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-context-memory-task-scopes.py",
-        ".agents/_tools/context_memory/test_task_scopes.py",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "d1dd8cb5f4c95b3cbe446b2537b825866968f7f2",
-      "status": "active",
-      "claimed_at": "2026-08-07T11:57:07Z",
-      "updated_at": "2026-08-07T12:02:44Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-40c23f04642fa1a219a48590.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-context-memory-task-scopes.py",
-        ".agents/_tools/module-topology.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/context_memory/test_task_scopes.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9dbfd91ecaa1b5a9e346834e7ac60ad4117d3871ef083fbcbd2ec400702ac537"
+    "sha256": "a587012d1fc196f68f28cd3af5babca7b91386c19a852db075e37da0d336e826"
   }
 }
