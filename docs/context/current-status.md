@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-05
+Cập nhật: 2026-08-07
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -25,26 +25,28 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   partial-loss và clean-clone vẫn thuộc dependency chain SP2.
 - P2a2a generation-2 contract đã handoff. P2a2b chưa được claim lại và đang
   **FROZEN** đến khi BR remediation lane hoàn tất.
-- BR0–BR4 đã handoff. Trong BR5, owner inventory BR5a, restore target-analysis
-  RS1, RS2 inventory và cả hai child RS2a-I/RS2a-D đã đóng bền vững. CM0 được
-  disposition `SATISFIED_BY_PREDECESSOR` qua BR5a; không phải child còn thiếu.
-- Checkpoint RS2a-D tại `2e6d54e` giữ Context Memory `FRESH`, lifecycle/Adapter
-  `BOUND`, Core `307/307`, documentation/phase-review `6/6` và portable paths
-  `12/12`. RS2b0 chưa được claim.
+- BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
+  là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
+- X1 aggregate closeout đã verify trên base `ed25d86`: Context Memory `55/55`,
+  restore `23/23`, transaction `16/16`, lifecycle `64/64`, capability lifecycle
+  `23/23` và topology/facade parity `5/5`. Verdict là
+  `PASS_AFTER_REMEDIATION`, zero source/test mutation; evidence tại
+  [X1 aggregate verification](../evolution/aos-15/evidence/aos15-w6-br5-x1-aggregate-verification.json).
+- Facade ratchet hiện là Context Memory `1886/1886`, restore `50/1772`, transaction
+  `194/1710`, lifecycle `91/1790` và capability lifecycle `149/1710`. Hosted CI
+  không được dispatch hoặc claim.
 
 ## Next action bắt buộc
 
-1. Nếu Context Memory còn task `aos15-w6-br5-gr0-authority-reconciliation` active,
-   chỉ đồng bộ current status, W6 registry và BR plan rồi Final Review, content
-   commit, terminal handoff và refresh; không chạm source/test hoặc `_tools`.
-2. Nếu NAV0 còn active, chỉ hoàn tất inventory/disposition tại
+1. Commit/push X1 content, terminal handoff và Context Memory refresh; không thêm
+   source/test mutation vào closeout.
+2. Sau BR5 handoff, inventory/decompose riêng NAV-CM/NAV-CP/NAV-DOM theo
    [W6 tools topology inventory](../evolution/aos-15/analysis/w6-tools-topology-inventory.md),
-   Final Review và terminal handoff; không move/rename `_tools`.
-3. Sau NAV0 handoff, exact next là NAV1a direct-name/cardinality primitive. RS2b0
-   giữ contract năm path/`380` dòng nhưng vẫn unclaimed đến NAV1a/NAV1b handoff;
-   module và focused shard mới phải nested trong domain restore.
-4. BR5 graph gốc không đổi. P2a2b chỉ được inventory/claim lại sau cả BR5 handoff
-   và NAV-X topology integration handoff.
+   rồi mới mở NAV-X; không mass-move hoặc gộp các ownership boundary.
+3. P2a2b chỉ được inventory/claim lại sau cả BR5 và NAV-X terminal handoff; giữ
+   exact scope bảy path, `380` source/test line và tối đa `10` focused case.
+4. Cumulative Phase Review Gate chưa đến hạn tại X1; trigger kế tiếp vẫn là P3c
+   trước AOS-15 release/handoff và AOS-16.
 
 Khi resume P2a2b phải khóa exact `MIGRATION_REQUIRED`, content-hash matching,
 recursive forbidden-payload scan và byte budget. Scope không được lấn sang

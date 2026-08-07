@@ -1,10 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b FROZEN; BR lane ACTIVE**
+Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b FROZEN; BR5-X1
+VERIFIED, CHỜ TERMINAL HANDOFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `b6201e0c2343a717ef89da6d8f07501ef758dca0`
+Base của task: `ed25d861465e1f8fdfbec40e4d98943dbb700206`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -142,8 +143,8 @@ P2a2b.
 | BR4d | Compact riêng section AOS-15 của roadmap | Content `9268060`; handoff `e8c5159`; refresh `556537b` |
 | BR4e | Compact current status | Content `c4dcbd9`; handoff `36244a7`; refresh `260dcb5` |
 | BR4f | Reconcile authority/link/duplication | Content `07daf98`; handoff `d371d85`; refresh `5ab0b8a` |
-| BR5 | Oversized owner decomposition | Active; BR5a, RS1, RS2 inventory và RS2a complete; NAV interruption giữ routing trước RS2b0 |
-| NAV | `_tools` topology/cardinality containment | NAV0 inventory active hoặc handed off theo Context Memory; NAV1 guard trước RS2b0, legacy migration trước NAV-X |
+| BR5 | Oversized owner decomposition | RS/TX/LC/CL handed off; X1 aggregate closeout `PASS_AFTER_REMEDIATION`, chờ terminal handoff |
+| NAV | `_tools` topology/cardinality containment | NAV0/NAV1 handed off; NAV-CM/NAV-CP/NAV-DOM và NAV-X còn mở |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff + NAV-X handoff |
 
 Exact BR child scope, capacity, challenge và resume conditions thuộc bloat plan;
@@ -156,19 +157,19 @@ không sao chép checkpoint detail vào đây.
   available, Genesis state-aware `missing`.
 - P2a2a đã đóng bền vững: content `da3349a`, handoff `6bff064`, refresh `b6473c9`,
   receipt `handoff-33089512f004989c8ba8ef41`.
-- BR4 đã đóng bền vững; BR5a owner inventory, RS1 target-analysis, RS2 inventory và
-  RS2a implementation/documentation closeout đều đã handoff. RS2a-D receipt hiện
-  tại là `handoff-51f29d28e66ee6eb23dba733`; refresh `2e6d54e`.
-- NAV0 đo `110` direct root file, `72` test-like artifact và trả
-  `STOP_AND_SPLIT`; exact inventory/disposition nằm tại
-  [W6 tools topology inventory](w6-tools-topology-inventory.md). NAV0 không
-  move/rename hoặc đổi behavior.
-- Exact next sau NAV0 handoff là NAV1a direct-name/cardinality primitive rồi NAV1b
-  activation. RS2b0 là original next của RS graph nhưng vẫn unclaimed đến hai guard
-  child handoff; contract năm path/`380` dòng không đổi và file mới phải nested.
-- RS2b1, RS3–RS5, TX/LC/CL/X giữ dependency gốc. NAV-CM/NAV-CP/NAV-DOM/NAV-X là
-  lane riêng, không được kéo vào một RS child.
-- P2a2b vẫn frozen. Điểm phải khóa khi resume là exact `MIGRATION_REQUIRED`,
+- BR4 đã đóng bền vững. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal
+  handoff là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
+- X1 aggregate closeout đạt Context Memory `55/55`, restore `23/23`, transaction
+  `16/16`, lifecycle `64/64`, capability lifecycle `23/23`; năm topology/facade
+  domain đều reachable. Evidence canonical nằm tại
+  [X1 aggregate verification](../evidence/aos15-w6-br5-x1-aggregate-verification.json).
+- Facade ratchet hiện là Context Memory `1886/1886`, restore `50/1772`, transaction
+  `194/1710`, lifecycle `91/1790`, capability lifecycle `149/1710`; X1 không sửa
+  source/test và không dispatch hosted CI.
+- NAV0/NAV1 đã handoff; direct root vẫn `110`. NAV-CM/NAV-CP/NAV-DOM phải được
+  inventory/decompose theo authority riêng trước NAV-X; không gộp migration vào X1.
+- P2a2b vẫn frozen đến cả BR5 và NAV-X terminal handoff. Điểm phải khóa khi resume
+  là exact `MIGRATION_REQUIRED`,
   content-hash matching, recursive forbidden-payload scan và byte budget; không lấn
   transaction/portability.
 - Ba deferred recovery shard giữ blob hash:

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "task_id": "aos15-w6-br5-x1-aggregate-closeout",
+  "checkpoint": "BR5-X1",
+  "base_commit": "ed25d861465e1f8fdfbec40e4d98943dbb700206",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "scope": {
+    "source_test_mutation": false,
+    "hosted_ci_dispatched": false,
+    "concerns": [
+      "aggregate facade and import parity",
+      "topology reachability and dependency direction",
+      "facade line ratchet",
+      "bounded local aggregate suites"
+    ]
+  },
+  "capacity": {
+    "state": "ADMITTED",
+    "non_generated_paths": 4,
+    "source_test_growth_lines": 0,
+    "source_test_budget_lines": 0,
+    "documentation_budget_lines": 180,
+    "data_budget_bytes": 32768,
+    "reason_codes": [],
+    "offending_paths": []
+  },
+  "facade_ratchet": [
+    {"domain": "context-memory", "baseline_lines": 1886, "current_lines": 1886, "status": "PASS_ZERO_GROWTH"},
+    {"domain": "continuity-portability-restore", "baseline_lines": 1772, "current_lines": 50, "status": "PASS"},
+    {"domain": "continuity-transactions", "baseline_lines": 1710, "current_lines": 194, "status": "PASS"},
+    {"domain": "lifecycle", "baseline_lines": 1790, "current_lines": 91, "status": "PASS"},
+    {"domain": "capability-lifecycle", "baseline_lines": 1710, "current_lines": 149, "status": "PASS"}
+  ],
+  "topology": {
+    "root_index_sha256": "3dcfbc7568bc9ef6b711857f6e37fd1fa9074ad1f06e51378eacf49facc0cae0",
+    "domains_checked": 5,
+    "entries_checked": 44,
+    "missing_entrypoints_dependencies_or_shards": [],
+    "reverse_imports_in_br5_extraction_domains": [],
+    "context_memory_predecessor_boundary": {
+      "status": "ACCEPTED_EXISTING_CONTRACT",
+      "lazy_engine_import_modules": 5,
+      "reason": "CM0 was satisfied by predecessor; X1 requires facade/API parity, reachable topology, and zero facade/driver growth rather than a new extraction-direction rule."
+    }
+  },
+  "local_verification": [
+    {"id": "context-memory-aggregate", "passed": 55, "total": 55, "duration_seconds": 39.727, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "continuity-portability-restore", "passed": 23, "total": 23, "duration_seconds": 69.426, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "continuity-transactions", "passed": 16, "total": 16, "duration_seconds": 16.242, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "lifecycle-focused-aggregate", "passed": 64, "total": 64, "duration_seconds": 0.652, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "capability-lifecycle-aggregate", "passed": 23, "total": 23, "duration_seconds": 5.151, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "topology-import-line-parity", "passed": 5, "total": 5, "duration_seconds": 0.231, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "documentation-governance", "passed": 6, "total": 6, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "phase-review-contract", "passed": 6, "total": 6, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "portable-paths", "passed": 12, "total": 12, "timeout_seconds": 120, "automatic_retries": 0},
+    {"id": "task-capacity-contract", "passed": 10, "total": 10, "timeout_seconds": 120, "automatic_retries": 0}
+  ],
+  "review": {
+    "initial_finding": "The first X1-only probe incorrectly applied the new-domain one-way import rule to the accepted Context Memory predecessor boundary.",
+    "remediation": "The probe was corrected to the parent authority: preserve and disclose the five lazy predecessor engine imports while enforcing one-way imports on RS, TX, LC, and CL.",
+    "product_files_changed_by_remediation": [],
+    "blockers_open": 0,
+    "material_findings_open": 0
+  },
+  "known_nonblocking_or_deferred": [
+    "Twenty-three AOS-13/AOS-14 historical handoff references remain unrecoverable legacy warnings.",
+    "Project Genesis remains state-aware missing and contributes no constitutional claims.",
+    "Hosted workflow_dispatch evidence was not authorized or claimed by BR5.",
+    "P2a2b remains frozen until both BR5 and NAV-X terminal handoffs are durable.",
+    "The Cumulative Phase Review Gate is not due at X1; the declared next trigger is P3c before AOS-15 release/handoff and AOS-16."
+  ],
+  "provenance": {
+    "working_manifest_sha256": "9f3cfb4e6ee33f1fbaf76272fe2b58ee73f252487b87e9fc797beda7595b1a48",
+    "facade_sha256": {
+      "context-memory": "8dcf9787fee2fb5aed6e8c9dcc252b33c4a95489957ff8d2da9bf5e77408989f",
+      "continuity-portability-restore": "12ac39a27404f4694cbdd5d8af2cec57095986588b9d2f318b15929516d5d154",
+      "continuity-transactions": "5375aeffa5417a75da15838871e496120c0262d755acf6f7e590b8a3aa61aae9",
+      "lifecycle": "6b085de8f699f61ba27a2427073e100752882bfe66b362eca2b18fad86b60a89",
+      "capability-lifecycle": "099a4a34af005877797922e542b74ef95581bd8381452f917dfc46faf717aa34"
+    }
+  }
+}

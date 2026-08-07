@@ -1311,11 +1311,29 @@ content `0f30cf7`, handoff `e3ca5ac`, refresh `3362788`, receipt
 `handoff-c1adf0d2e5a7a1f5cfea04d9`. Exact Final Review thuộc các receipt/Git đó.
 
 RS đã hoàn tất tại apply content `6200718`, terminal handoff `918a8a4`, refresh
-`6a578de` và receipt `handoff-9c07e569f4e599ea61990ceb`. TX không được mở bằng
-implementation trực tiếp vì parent mới chỉ có nhãn concern. Inventory/decomposition
-và exact child routing của TX thuộc
-[BR5-TX transaction decomposition plan](w6-br5-transaction-decomposition-plan.md);
-parent này chỉ giữ graph `RS -> TX -> LC -> CL -> X` và checkpoint terminal.
+`6a578de` và receipt `handoff-9c07e569f4e599ea61990ceb`. TX, LC và CL sau đó đã
+được inventory/decompose thành các leaf bounded rồi handoff tuần tự; CL terminal
+receipt hiện tại là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
+
+X1 aggregate closeout trên base `ed25d861465e1f8fdfbec40e4d98943dbb700206`
+trả **PASS_AFTER_REMEDIATION** với zero source/test mutation. Context Memory đạt
+`55/55`, restore `23/23`, transaction `16/16`, tám lifecycle shard `64/64` và
+capability lifecycle `23/23`; năm facade/topology domain đều import/reachable.
+Facade ratchet là Context Memory `1886/1886`, restore `50/1772`, transaction
+`194/1710`, lifecycle `91/1790` và capability lifecycle `149/1710`.
+
+Probe X1 đầu áp nhầm one-way import rule mới lên Context Memory predecessor và báo
+năm lazy `_engine()` import. Parent authority chỉ yêu cầu API/topology reachability
+cùng zero growth cho CM0 `SATISFIED_BY_PREDECESSOR`; probe được sửa theo boundary
+này, còn RS/TX/LC/CL vẫn có zero reverse import. Không product file nào đổi do
+remediation. Evidence máy đọc được nằm tại
+[`../evidence/aos15-w6-br5-x1-aggregate-verification.json`](../evidence/aos15-w6-br5-x1-aggregate-verification.json).
+
+Sau X1 terminal handoff, BR5 đóng nhưng P2a2b vẫn frozen đến NAV-X. Exact lane tiếp
+theo là inventory/decomposition riêng NAV-CM/NAV-CP/NAV-DOM rồi NAV-X theo
+[topology inventory](w6-tools-topology-inventory.md); không migration nào được gộp
+vào BR5 closeout. Cumulative Phase Review Gate chưa đến hạn tại X1; trigger đã khai
+báo vẫn là P3c trước AOS-15 release/handoff và AOS-16.
 
 ## Challenge findings
 
