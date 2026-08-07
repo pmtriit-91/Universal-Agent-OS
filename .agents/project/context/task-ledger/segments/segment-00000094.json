@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000094",
+  "sequence": 94,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cm-b3-evidence-batch-shard",
+      "title": "Migrate Context Memory evidence-batch shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-evidence-batch.py",
+        ".agents/_tools/context_memory/test_evidence_batch.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "445dc1b4b7e84ff8106d214b3aa6af814336d5f4",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T13:00:45Z",
+      "updated_at": "2026-08-07T13:04:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-098d89340443f7a6fd3a6207.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-evidence-batch.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/context_memory/test_evidence_batch.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000093",
+  "successor": null
+}
