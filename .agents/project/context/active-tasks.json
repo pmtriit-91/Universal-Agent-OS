@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-a4-cli-integration-move",
-      "title": "Move portability CLI-integration shard and preserve direct execution",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-cli-integration.py",
-        ".agents/_tools/continuity_portability/test_cli_integration.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "2ff2ea376e0340c7f33f014b6c46c348511cd525",
-      "status": "active",
-      "claimed_at": "2026-08-07T16:02:45Z",
-      "updated_at": "2026-08-07T16:05:10Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-bf2ec2ac23a9a221484d6214.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/test-continuity-portability-cli-integration.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/test_cli_integration.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9fabf965c63abad612c88589a36e16017d63c74bc7b9d8cb905a1d583180b2b9"
+    "sha256": "2ce49cddc3c366191c2882ea9c7a627d777615490a57edaaa28814b71a8ddd35"
   }
 }
