@@ -606,3 +606,25 @@ retry.
 Exact next sau durable handoff NAV-CM-B2 chỉ là **NAV-CM-B3** evidence-batch shard.
 B4–B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; debt
 `cli-schema-topology` vẫn thuộc NAV-X.
+
+## NAV-CM-B3 Final Review
+
+NAV-CM-B3 trên base `cd7d7df545964e331046da2e42b7baa006da1903` đã chuyển duy
+nhất evidence-batch shard vào `_tools/context_memory/test_evidence_batch.py`. Neo
+`ROOT` đổi từ `parents[1]` sang `parents[2]`; current `focused_shard` caller trong
+`module-topology.json` đã trỏ sang path nested và được xác minh tồn tại. Eval
+registry không có literal path này nên không cần mutation; task-ledger segment và
+handoff lịch sử giữ nguyên. Ruff formatter chỉ chuẩn hóa wrap dòng legacy trong
+shard, không đổi hành vi.
+
+Final Review: **PASS**. Focused shard giữ parity `8/8`; Context Memory aggregate đạt
+`55/55`. Documentation governance và phase-review contract đều `6/6`, capacity
+contract `10/10`, portable paths `12/12`; Ruff/format sạch, Pyright không có lỗi và
+py_compile đạt. Capacity replay là `ADMITTED` tại `291/420` source/test, `22/100`
+documentation và zero data growth; root cardinality giảm `101 -> 100`, không thêm
+root file và chỉ bỏ `test-context-memory-evidence-batch.py`. Không có Context Memory
+git-batch runtime/API/UX mutation, compatibility wrapper hoặc automatic retry.
+
+Exact next sau durable handoff NAV-CM-B3 chỉ là **NAV-CM-B4** handoff-validation
+shard. B5–B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; debt
+`cli-schema-topology` vẫn thuộc NAV-X.

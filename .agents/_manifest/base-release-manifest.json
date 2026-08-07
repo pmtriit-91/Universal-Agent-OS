@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cm-b2-working",
-  "created_at": "2026-08-07T12:56:01Z",
+  "release_id": "aos15-w6-nav-cm-b3-working",
+  "created_at": "2026-08-07T13:02:29Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "bb3049ab5f8c2ca065c3bf015f91396d3754212f"
+    "created_from_repository_head": "cd7d7df545964e331046da2e42b7baa006da1903"
   },
   "excluded_scopes": [
     "project/**",
@@ -383,6 +383,11 @@
       "sha256": "bf50baab6f936d3029227931e4884d19b56b17f9c01ce6cbecaceea75f6eb50a"
     },
     {
+      "path": "_tools/context_memory/test_evidence_batch.py",
+      "type": "file",
+      "sha256": "af98e750a347166f59761200f8e83ae3f9ff9b6133a56b182109da2fc31f7986"
+    },
+    {
       "path": "_tools/context_memory/test_evidence_extraction.py",
       "type": "file",
       "sha256": "d23f07d7aea0cc5f6a8ccab4fe86fe49ba180a718364542527a73e65857171ed"
@@ -685,7 +690,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "4f388b5a4fa594bde8ed7ca9cfbc57f2c05b74a971deeca207ad5c0717f35327"
+      "sha256": "d0c79eef5dcd3c48cc3d4515cb1859c38541407fceb9698db9cfbb4d1339ab44"
     },
     {
       "path": "_tools/package-release.py",
@@ -731,11 +736,6 @@
       "path": "_tools/test-context-memory-deep-receipt.py",
       "type": "file",
       "sha256": "47ee3e85219799bfd8a56846ae90a96a935c0a45cd769c9eda182f0a8b29eb46"
-    },
-    {
-      "path": "_tools/test-context-memory-evidence-batch.py",
-      "type": "file",
-      "sha256": "6a06623961ffc23a5bc38d23ad2e379f157ea05a1b1e5537703d8af748fbfacb"
     },
     {
       "path": "_tools/test-context-memory-handoff-validation.py",

@@ -34,7 +34,7 @@
       "owner": "context-memory-git-batch",
       "role": "bounded-cat-file-batch-session",
       "depends_on": [],
-      "focused_shard": "_tools/test-context-memory-evidence-batch.py"
+      "focused_shard": "_tools/context_memory/test_evidence_batch.py"
     },
     {
       "entrypoint": "_tools/context_memory/health.py",
