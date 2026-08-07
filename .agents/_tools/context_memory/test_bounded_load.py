@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "_tools"))
 
 import agent_os_context_memory as facade
@@ -65,7 +65,9 @@ class FakeService:
     def document(self, relative: str, default: object) -> object:
         return self.documents.get(relative, default)
 
-    def validate_manifest(self, manifest: object, **options: object) -> dict[str, object]:
+    def validate_manifest(
+        self, manifest: object, **options: object
+    ) -> dict[str, object]:
         self.calls.append({"manifest": manifest, **options})
         return self.validation
 
@@ -95,7 +97,9 @@ def case_quick_skips_history(base: Path) -> bool:
 def case_deep_preserves_default_validation(base: Path) -> bool:
     service = FakeService(base).configure()
     result = health.doctor(service)
-    return result["state"] == "FRESH" and service.calls == [{"manifest": service.manifest}]
+    return result["state"] == "FRESH" and service.calls == [
+        {"manifest": service.manifest}
+    ]
 
 
 def case_quick_unconfigured(base: Path) -> bool:
@@ -108,14 +112,18 @@ def case_quick_fails_closed_error(base: Path) -> bool:
     service = FakeService(base).configure()
     service.validation["errors"] = [{"code": "CONTEXT_PROJECTION_NON_CANONICAL"}]
     result = health.quick_doctor(service)
-    return result["state"] == "DEGRADED" and result["reason_codes"] == ["CONTEXT_PROJECTION_NON_CANONICAL"]
+    return result["state"] == "DEGRADED" and result["reason_codes"] == [
+        "CONTEXT_PROJECTION_NON_CANONICAL"
+    ]
 
 
 def case_quick_reports_stale(base: Path) -> bool:
     service = FakeService(base).configure()
     service.validation["stale"] = [{"code": "TASK_LEDGER_STALE"}]
     result = health.quick_doctor(service)
-    return result["state"] == "STALE" and result["reason_codes"] == ["TASK_LEDGER_STALE"]
+    return result["state"] == "STALE" and result["reason_codes"] == [
+        "TASK_LEDGER_STALE"
+    ]
 
 
 def case_load_uses_quick_path(base: Path) -> bool:
@@ -169,7 +177,9 @@ def main() -> None:
                 passed, error = bool(check(Path(temporary) / str(index))), None
             except Exception as exc:  # noqa: BLE001 - bounded case diagnostics
                 passed, error = False, str(exc)
-            results.append({"id": name, "passed": passed, **({"error": error} if error else {})})
+            results.append(
+                {"id": name, "passed": passed, **({"error": error} if error else {})}
+            )
     output = {
         "ok": all(item["passed"] for item in results),
         "passed": sum(item["passed"] for item in results),
