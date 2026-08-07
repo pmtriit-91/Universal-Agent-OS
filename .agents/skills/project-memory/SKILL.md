@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-inventory-decomposition` — Inventory and decompose Continuity portability topology migration (owner: `Agent OS Codex`, base: `6b637c7c4311`)
+- `aos15-w6-nav-cp-inventory-decomposition` — Inventory and decompose Continuity portability topology migration (owner: `Agent OS Codex`, base: `a23d1bed6354`)
