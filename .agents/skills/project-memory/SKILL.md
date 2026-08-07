@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-a1-support-bridge` — Move portability support behind a one-way compatibility bridge (owner: `Agent OS Codex`, base: `a3ecc02f0e82`)
+- `aos15-w6-nav-cp-a1-support-bridge` — Move portability support behind a one-way compatibility bridge (owner: `Agent OS Codex`, base: `dd9200bc45c7`)
