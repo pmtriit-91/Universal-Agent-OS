@@ -42,7 +42,7 @@ reverse import hoặc wrapper phức tạp để hỗ trợ hành vi chưa tồn
 | LC2b | path/copy/remove/atomic JSON, backup/restore/digest, `apply_update`, `rollback_update` | 270 | `22097a7bcf08f6644a97e2269a4599a99a7853e0a40ff0629ad3d277f5e918b3` | `lifecycle/update_transaction.py` | max 5 path; growth 480; module 325; shard 143; topology +12; 8 case |
 | LC3 | `verify_vendors`, `parse_frontmatter`, `validate_skills`, `verify_core` | 212 | `b4077a8d1bd38720723c1be020884d092edfa1c497dc340015caf8d6427b93fc` | `lifecycle/core_validation.py` | max 5 path; growth 440; module 260; shard 168; topology +12; 8 case |
 | LC4a | binding normalization/digests plus path, secret, time, unique-list, pointer, binding/fingerprint and reason-code validators | 318 | `0a62a1e5c91d7a5742fd572f63476e741df3705a9fe8ee239b5d6f2ed2d0397d` | `lifecycle/binding_validation.py` | max 5 path; growth 480; module 365; shard 103; topology +12; 8 case |
-| LC4b | `verify_adapter`, `verify_bridge`, `doctor` | 80 | `caab01763aa1dbbc18e31b77b7bdc2f5900756873e54708de55a946565eae946` | `lifecycle/health.py` | max 5 path; growth 300; module 125; shard 163; topology +12; 8 case |
+| LC4b | `verify_adapter`, `verify_bridge`, `doctor` | 80 | `09a7146e0b43fdc32aa69c7a23da93bb494cbc46ec5dd8250ae7ac10033687c8` | `lifecycle/health.py` | max 5 path; growth 300; module 125; shard 163; topology +12; 8 case |
 | LC5 | `purity_scan`, `build_manifest`, `build_adapter_fingerprint`, `main` | 216 | `6d7bbf2d37a9d8f4be11b67dc42fcbd56a74f78df51c56bdb7815960a14238fe` | `lifecycle/builders.py` | max 5 path; growth 440; module 265; shard 163; topology +12; 8 case |
 
 `growth` là source/test addition, không lấy facade deletion để che addition. Mỗi
@@ -111,6 +111,15 @@ nhưng sửa hash plan sai `007720…` thành `0a62a1…`. Architecture challeng
 blocker: owner mới import một chiều từ shared, facade giữ direct identity và các
 consumer health/builder không đổi. Scope dùng đúng năm non-generated path, ceiling
 `480`, tám focused case; LC4b/LC5 vẫn blocked tới terminal handoff.
+
+LC4b inventory tại base `23cae4fedcda2a60289b045cc2d86ea3c12079fa` replay trên
+chín checkpoint từ LC0 tới LC4a, xác nhận ba health orchestrator ổn định `80`
+function-line nhưng sửa hash plan sai `caab01…` thành `09a714…`. Architecture
+challenge không có blocker: owner mới import một chiều từ core-validation,
+binding-validation và Genesis source/projection, còn facade giữ direct identity.
+Doctor precedence, project-root semantics, Genesis disclosure và CLI/MCP parity được
+khóa bằng tám focused case. Scope dùng đúng năm non-generated path, giữ ceiling `300`;
+LC5 vẫn blocked tới terminal handoff và refresh của LC4b.
 
 ## Scope và dependency contract
 

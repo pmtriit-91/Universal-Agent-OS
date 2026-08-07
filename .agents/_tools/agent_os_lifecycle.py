@@ -10,8 +10,6 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from agent_os_genesis import doctor as genesis_doctor
-from agent_os_genesis_transactions import GenesisService
 from lifecycle import update_transaction as update_transaction_owner
 from lifecycle.binding_validation import (
     adapter_reason_codes,
@@ -23,7 +21,7 @@ from lifecycle.binding_validation import (
     unique_string_list,  # noqa: F401 - public facade re-export
     valid_timestamp,  # noqa: F401 - public facade re-export
     validate_binding,
-    validate_fingerprint,
+    validate_fingerprint,  # noqa: F401 - public facade re-export
 )
 from lifecycle.core_validation import (
     parse_frontmatter,  # noqa: F401 - public facade re-export
@@ -31,6 +29,7 @@ from lifecycle.core_validation import (
     verify_core,
     verify_vendors,
 )
+from lifecycle.health import doctor, verify_adapter, verify_bridge  # noqa: F401
 from lifecycle.release_tree import (
     FORBIDDEN_UPDATE_SCOPES,  # noqa: F401 - public facade re-export
     FULL_COMMIT,
@@ -104,92 +103,6 @@ TEXT_SUFFIXES = {
 
 
 update_transaction_owner.bind_core_verifier(lambda: verify_core())
-
-
-def verify_adapter() -> dict[str, Any]:
-    if not BINDING_PATH.exists():
-        return {
-            "ok": False,
-            "state": "UNBOUND",
-            "binding": BINDING_PATH.relative_to(ROOT).as_posix(),
-            "reason_codes": ["BINDING_MISSING"],
-            "errors": [],
-            "warnings": [],
-        }
-    binding = load_json(BINDING_PATH, None)
-    if not isinstance(binding, dict):
-        return {
-            "ok": False,
-            "state": "DEGRADED",
-            "reason_codes": ["BINDING_SCHEMA_INVALID"],
-            "errors": ["Binding is not valid JSON object data."],
-            "warnings": [],
-        }
-
-    errors, warnings = validate_binding(binding)
-    errors.extend(validate_fingerprint(binding))
-    return {
-        "ok": not errors,
-        "state": "BOUND" if not errors else "DEGRADED",
-        "project_id": binding.get("project_id"),
-        "reason_codes": adapter_reason_codes(errors),
-        "errors": errors,
-        "warnings": warnings,
-        "fingerprint": FINGERPRINT_PATH.relative_to(ROOT).as_posix(),
-        "expected_digests": expected_adapter_digests(binding),
-    }
-
-
-def verify_bridge() -> dict[str, Any]:
-    if not ROOT_BRIDGE_PATH.is_file():
-        return {"ok": False, "reason_code": "CLIENT_BRIDGE_MISSING", "path": "AGENTS.md"}
-    try:
-        content = ROOT_BRIDGE_PATH.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
-        return {"ok": False, "reason_code": "CLIENT_BRIDGE_INVALID", "path": "AGENTS.md"}
-    if ".agents/AGENTS.md" not in content:
-        return {"ok": False, "reason_code": "CLIENT_BRIDGE_INVALID", "path": "AGENTS.md"}
-    return {"ok": True, "path": "AGENTS.md"}
-
-
-def doctor() -> dict[str, Any]:
-    core = verify_core()
-    adapter = verify_adapter()
-    bridge = verify_bridge()
-    genesis_source = genesis_doctor()
-    genesis_projection = GenesisService().projection_status()
-    reasons = [*core.get("reason_codes", []), *adapter.get("reason_codes", [])]
-    if not bridge.get("ok"):
-        reasons.append(str(bridge.get("reason_code")))
-    if adapter.get("state") == "UNBOUND":
-        state = "UNBOUND"
-    elif core.get("ok") and adapter.get("ok") and bridge.get("ok"):
-        state = "BOUND"
-    else:
-        state = "DEGRADED"
-    return {
-        "ok": state == "BOUND",
-        "state": state,
-        "agent_os_version": VERSION,
-        "reason_codes": list(dict.fromkeys(reasons)),
-        "core": core,
-        "adapter": adapter,
-        "client_bridge": bridge,
-        "genesis": {
-            "source": genesis_source,
-            "projection": genesis_projection,
-            "constitutional_authority_available": (
-                genesis_source.get("state") == "confirmed"
-                and genesis_projection.get("ok") is True
-            ),
-        },
-        "allowed": ["read-only audit", "doctor", "verify-core", "verify-adapter"]
-        if state != "BOUND"
-        else ["normal capabilities remain subject to user intent and safety policy"],
-        "blocked": ["Project Memory authority", "adapter commands", "project mutation"]
-        if state != "BOUND"
-        else [],
-    }
 
 
 def purity_scan(entries: dict[str, dict[str, Any]], forbidden_tokens: list[str]) -> list[dict[str, str]]:

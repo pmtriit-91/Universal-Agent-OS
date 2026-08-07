@@ -7,7 +7,7 @@
       "entrypoint": "_tools/agent_os_lifecycle.py",
       "owner": "lifecycle",
       "role": "public-compatibility-engine-and-cli",
-      "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py", "_tools/lifecycle/core_validation.py", "_tools/lifecycle/binding_validation.py", "_tools/lifecycle/update_planning.py", "_tools/lifecycle/update_transaction.py"],
+      "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py", "_tools/lifecycle/core_validation.py", "_tools/lifecycle/binding_validation.py", "_tools/lifecycle/health.py", "_tools/lifecycle/update_planning.py", "_tools/lifecycle/update_transaction.py"],
       "focused_shard": "_tools/lifecycle/test_shared.py"
     },
     {
@@ -37,6 +37,13 @@
       "role": "project-binding-and-adapter-fingerprint-validation",
       "depends_on": ["_tools/lifecycle/shared.py"],
       "focused_shard": "_tools/lifecycle/test_binding_validation.py"
+    },
+    {
+      "entrypoint": "_tools/lifecycle/health.py",
+      "owner": "lifecycle-health-orchestration",
+      "role": "core-adapter-bridge-and-genesis-health-orchestration",
+      "depends_on": ["_tools/lifecycle/core_validation.py", "_tools/lifecycle/binding_validation.py", "_tools/agent_os_genesis.py", "_tools/agent_os_genesis_transactions.py"],
+      "focused_shard": "_tools/lifecycle/test_health.py"
     },
     {
       "entrypoint": "_tools/lifecycle/update_planning.py",
