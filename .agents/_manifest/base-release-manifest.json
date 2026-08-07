@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-lc4b-health-orchestration-working",
-  "created_at": "2026-08-07T02:52:35Z",
+  "release_id": "aos15-w6-br5-lc5-builders-cli-working",
+  "created_at": "2026-08-07T03:07:48Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "23cae4fedcda2a60289b045cc2d86ea3c12079fa"
+    "created_from_repository_head": "51bb51f087c45d2ff9268f0ecac6c8bbe09ce3cb"
   },
   "excluded_scopes": [
     "project/**",
@@ -215,7 +215,7 @@
     {
       "path": "_tools/agent_os_lifecycle.py",
       "type": "file",
-      "sha256": "0d3a32f94df9950263bc00a4f6661e76fb72a49e6a966301ea83cc02acab61ec"
+      "sha256": "6b085de8f699f61ba27a2427073e100752882bfe66b362eca2b18fad86b60a89"
     },
     {
       "path": "_tools/agent_os_mcp_server.py",
@@ -468,6 +468,11 @@
       "sha256": "bf719d675b55a0fae49c073154264685677bc7a4b93aee100384479d0c96a51f"
     },
     {
+      "path": "_tools/lifecycle/builders.py",
+      "type": "file",
+      "sha256": "3d370702c56edee0b173ae8764c36c98af9c3dc1c69e41ba9631c624916f6487"
+    },
+    {
       "path": "_tools/lifecycle/core_validation.py",
       "type": "file",
       "sha256": "ce8efb7ebbcd783f569d49da1b7c5e7eea42620b4010fb7f714460b065730638"
@@ -491,6 +496,11 @@
       "path": "_tools/lifecycle/test_binding_validation.py",
       "type": "file",
       "sha256": "ca3b14e8dad77e2dbb8dd70adf8d0456e686e3d6e198b88049cf4a876a67d916"
+    },
+    {
+      "path": "_tools/lifecycle/test_builders.py",
+      "type": "file",
+      "sha256": "f441108fbda48195787a38a45367b58a65c9f5b207f4a839e6dcb46808451aff"
     },
     {
       "path": "_tools/lifecycle/test_core_validation.py",
@@ -525,7 +535,7 @@
     {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
-      "sha256": "27385e3cf871cbdfc0c4617f4888f069f42037a9d07b8afc008ccd72d33f2f92"
+      "sha256": "3ae46540b2138ad88bcaa931d87278f00249ce3eac415535fcdf7ae8ba5fa26b"
     },
     {
       "path": "_tools/lifecycle/update_planning.py",
