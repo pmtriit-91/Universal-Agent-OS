@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000088",
+  "sequence": 88,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cm-a4-task-ledger-clean-clone-shard",
+      "title": "Migrate Context Memory task-ledger clean-clone shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-task-ledger-v2-clean-clone.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_clean_clone.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3bb0e1c38f8542d26b6e8386cab8974242d407ad",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T11:48:37Z",
+      "updated_at": "2026-08-07T11:54:24Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6ac87ce8e9cb07ad2e132142.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-task-ledger-v2-clean-clone.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/context_memory/test_task_ledger_v2_clean_clone.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000087",
+  "successor": null
+}
