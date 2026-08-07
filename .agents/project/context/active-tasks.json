@@ -14,10 +14,10 @@
         "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "a579a4d354ff1a1c20face2fb77dd65a4269f5b0",
+      "base_commit": "265c1bc78adf309b0bffbfbce7af00348ddadfc3",
       "status": "active",
       "claimed_at": "2026-08-07T03:59:31Z",
-      "updated_at": "2026-08-07T03:59:31Z",
+      "updated_at": "2026-08-07T06:45:23Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-c01cd0887caed81b525029be.json",
         "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
@@ -25,7 +25,10 @@
         ".agents/_tools/test-capability-lifecycle.py",
         ".agents/_tools/test-telemetry-privacy.py",
         ".agents/_tools/capability_lifecycle/platform_privacy.py",
-        ".agents/_tools/capability_lifecycle/topology.json"
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/capability_lifecycle/telemetry.py",
+        ".agents/_tools/capability_lifecycle/test_telemetry.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],

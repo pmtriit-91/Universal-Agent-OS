@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl1t-telemetry` — Extract capability lifecycle privacy-safe telemetry (owner: `Agent OS Codex`, base: `a579a4d354ff`)
+- `aos15-w6-br5-cl1t-telemetry` — Extract capability lifecycle privacy-safe telemetry (owner: `Agent OS Codex`, base: `265c1bc78adf`)
