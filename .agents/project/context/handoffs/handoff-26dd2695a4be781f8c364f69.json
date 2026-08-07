@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-26dd2695a4be781f8c364f69",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-cl1t-telemetry",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab",
+  "created_at": "2026-08-07T06:46:57Z",
+  "verified_outcomes": [
+    "CL1T đã chuyển đúng telemetry_key, telemetry_hmac, append_usage_receipt, record_usage, usage_review và queue sang capability_lifecycle/telemetry.py; exact family giữ 6 method, 205 function-lines và ordered AST SHA-256 ff53f1703fb48fd16248118c6bd0c16db0e7ffd6a346d709f467e9cd3d1c3dae.",
+    "Facade giữ direct constant re-export, MRO và constructor; owner không reverse-import. Focused 8/8, telemetry privacy 10/10, capability lifecycle 23/23 và direct consumers 4/4 đều pass dưới timeout 120 giây, heartbeat 5 giây, zero automatic retry.",
+    "Final Review PASS_AFTER_REMEDIATION: formatter từng làm shard tăng lên 220 dòng rồi được khóa về 126/168 bằng formatter fence. Final admission source/test 386/440, docs 26/100, data 0, owner 249/260, topology 11/12, root 110/110.",
+    "Pyright phân tích đúng 3 file với 0 diagnostic theo static contract của repo; Ruff scoped, format check, compile và diff check sạch. Core 365/365, lifecycle và Adapter BOUND. Content commit 265c1bc đã push lên origin/main."
+  ],
+  "unresolved_risks": [
+    "CL2 chỉ được inventory replay và claim sau terminal handoff/refresh này; CL3M-CL5, X, legacy migration và P2a2b tiếp tục blocked theo dependency.",
+    "Facade còn full-file formatter và strict-type debt lịch sử ngoài CL1T; owner/shard mới sạch và exact family đã có formatter fence.",
+    "23 tham chiếu handoff lịch sử AOS-13/AOS-14 vẫn là cảnh báo nonblocking ngoài scope; Genesis vẫn missing và hosted GitHub Actions không được dispatch."
+  ],
+  "next_action": "Commit và push terminal handoff, refresh Context Memory; sau đó chỉ inventory replay và claim CL2 candidate validation trên exact refreshed base, giữ mọi successor blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+      "sha256": "d98df9d0b56727944477fdece2cc3e544ecb718a0903b8013657b266e039a8e9",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capability_lifecycle.py",
+      "sha256": "439b3b62a5711625759bd1e882a9d10582595789639b33558e8e231bc554e43e",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/telemetry.py",
+      "sha256": "98e959cda7223eaf4650701feb82a04ca0d6007263d07e30d2ac9add2b3bee34",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_telemetry.py",
+      "sha256": "727d5ea9310aac7e9fb41fb8d8e0f26d9f4e97790dc995677abd074681f5a4ea",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "346ffab043966a9c549c3d7e9dd8b65b5acdaaeb8582fef5993ff284217afbea",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    },
+    {
+      "path": ".agents/_tools/test-capability-lifecycle.py",
+      "sha256": "3a823ab18c950033e2bfd921da933df5de9635b6fbb54d5681793e169e24ed03",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    },
+    {
+      "path": ".agents/_tools/test-telemetry-privacy.py",
+      "sha256": "e1ad132379fc1d633f42de93701261c4127211d6c7131f4e12a6a21cd4cd129e",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "31b5806f9488822025d9531a4ddcf4f50c6b05ade21d9a03cd839e59e09fcf7a",
+      "git_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab"
+    }
+  ],
+  "content_sha256": "d82828d393a5abe9afae103d0d9996d9f1cf3266aa30cd758fd76b39b71514f4"
+}

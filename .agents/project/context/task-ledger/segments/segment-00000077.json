@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000077",
+  "sequence": 77,
+  "records": [
+    {
+      "id": "aos15-w6-br5-cl1t-telemetry",
+      "title": "Extract capability lifecycle privacy-safe telemetry",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/capability_lifecycle/telemetry.py",
+        ".agents/_tools/capability_lifecycle/test_telemetry.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "8a0a422d5cfeb656a64a8cff399bf1b7cb7d00ab",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T03:59:31Z",
+      "updated_at": "2026-08-07T06:46:57Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c01cd0887caed81b525029be.json",
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/test-telemetry-privacy.py",
+        ".agents/_tools/capability_lifecycle/platform_privacy.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/capability_lifecycle/telemetry.py",
+        ".agents/_tools/capability_lifecycle/test_telemetry.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000076",
+  "successor": null
+}

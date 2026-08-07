@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-cl1t-telemetry",
-      "title": "Extract capability lifecycle privacy-safe telemetry",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/capability_lifecycle/telemetry.py",
-        ".agents/_tools/capability_lifecycle/test_telemetry.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "265c1bc78adf309b0bffbfbce7af00348ddadfc3",
-      "status": "active",
-      "claimed_at": "2026-08-07T03:59:31Z",
-      "updated_at": "2026-08-07T06:45:23Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-c01cd0887caed81b525029be.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/test-capability-lifecycle.py",
-        ".agents/_tools/test-telemetry-privacy.py",
-        ".agents/_tools/capability_lifecycle/platform_privacy.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        ".agents/_tools/capability_lifecycle/telemetry.py",
-        ".agents/_tools/capability_lifecycle/test_telemetry.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "0ac6e640b1952df793ce875dc9c188c0980d9f8486612164f0a34d178a61495d"
+    "sha256": "179b1a5b04655d1280ea3e17d8717ac77ebed0699eabafadf6123ce3cfa556e1"
   }
 }
