@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000097",
+  "sequence": 97,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cm-b6-deep-cache-shard",
+      "title": "Migrate Context Memory deep-cache shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-deep-cache.py",
+        ".agents/_tools/context_memory/test_deep_cache.py",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e3ee3766ddae2f68ee126cf314d072e73836397f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T13:59:30Z",
+      "updated_at": "2026-08-07T14:04:47Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c2d6635de75e0ab5fa7f7e4c.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-deep-cache.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/context_memory/test_deep_cache.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000096",
+  "successor": null
+}
