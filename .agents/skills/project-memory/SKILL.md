@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-a3-pyright-config-move` — Move portability Pyright config and cover root aggregates plus nested shards (owner: `Agent OS Codex`, base: `62e6dad78add`)
+- `aos15-w6-nav-cp-a3-pyright-config-move` — Move portability Pyright config and cover root aggregates plus nested shards (owner: `Agent OS Codex`, base: `ee91dd8b426b`)
