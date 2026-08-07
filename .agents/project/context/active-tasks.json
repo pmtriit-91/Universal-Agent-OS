@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-a3-pyright-config-move",
+      "title": "Move portability Pyright config and cover root aggregates plus nested shards",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability.pyrightconfig.json",
+        ".agents/_tools/continuity_portability/pyrightconfig.json",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "62e6dad78addafef774c1fafe20f337aa67446a9",
+      "status": "active",
+      "claimed_at": "2026-08-07T15:56:01Z",
+      "updated_at": "2026-08-07T15:56:01Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cd9281dc9d3e74dd8711820e.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/test-continuity-portability.pyrightconfig.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

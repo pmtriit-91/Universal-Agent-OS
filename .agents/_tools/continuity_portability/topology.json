@@ -61,11 +61,11 @@
       "focused_shard": "_tools/test-continuity-portability-w6.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability.pyrightconfig.json",
+      "entrypoint": "_tools/continuity_portability/pyrightconfig.json",
       "owner": "continuity-portability-static-analysis",
       "role": "pyright-configuration",
       "depends_on": [],
-      "focused_shard": "_tools/test-continuity-portability.pyrightconfig.json"
+      "focused_shard": "_tools/continuity_portability/pyrightconfig.json"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-cli-integration.py",

@@ -1,12 +1,14 @@
 {
   "include": [
-    "test-continuity-portability.py",
-    "test-continuity-portability-*.py",
-    "test_continuity_portability_support.py"
+    "../test-continuity-portability.py",
+    "../test-continuity-portability-w6.py",
+    "../test-continuity-portability-*.py",
+    "../test_continuity_portability_support.py",
+    "*.py"
   ],
   "exclude": [],
   "extraPaths": [
-    "."
+    ".."
   ],
   "pythonVersion": "3.12",
   "typeCheckingMode": "off",
