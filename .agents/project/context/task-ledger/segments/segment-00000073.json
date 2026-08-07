@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000073",
+  "sequence": 73,
+  "records": [
+    {
+      "id": "aos15-w6-br5-lc5-builders-cli",
+      "title": "Extract lifecycle builders and CLI owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_lifecycle.py",
+        ".agents/_tools/lifecycle/builders.py",
+        ".agents/_tools/lifecycle/test_builders.py",
+        ".agents/_tools/lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1a76edd53fa960f15cb6d8613dd3bb85ba2173f2",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T03:03:11Z",
+      "updated_at": "2026-08-07T03:16:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e52e1cd7983d1337876b8359.json",
+        "docs/evolution/aos-15/analysis/w6-br5-lifecycle-decomposition-plan.md",
+        ".agents/_tools/agent_os_lifecycle.py",
+        ".agents/_tools/lifecycle/topology.json",
+        ".agents/_tools/lifecycle/release_tree.py",
+        ".agents/_tools/lifecycle/core_validation.py",
+        ".agents/_tools/lifecycle/binding_validation.py",
+        ".agents/_tools/lifecycle/health.py",
+        ".agents/_tools/lifecycle/update_planning.py",
+        ".agents/_tools/lifecycle/update_transaction.py",
+        ".agents/_tools/test-release-manifest-provenance.py",
+        ".agents/_tools/test-cross-project-release.py",
+        ".agents/_tools/lifecycle/builders.py",
+        ".agents/_tools/lifecycle/test_builders.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000072",
+  "successor": null
+}
