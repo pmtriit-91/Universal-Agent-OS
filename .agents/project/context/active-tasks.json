@@ -1,41 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-cl5-transaction-engine",
-      "title": "Extract capability lifecycle transaction engine",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/capability_lifecycle/transaction_engine.py",
-        ".agents/_tools/capability_lifecycle/test_transaction_engine.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "89024fcd0457db11ab5a736c47aa5491e72c9b33",
-      "status": "active",
-      "claimed_at": "2026-08-07T07:34:22Z",
-      "updated_at": "2026-08-07T07:39:53Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-20f75a885d348a25241d08bf.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/test-capability-lifecycle.py",
-        ".agents/_tools/capability_lifecycle/state_planning.py",
-        ".agents/_tools/capability_lifecycle/manifest_builder.py",
-        ".agents/_tools/capability_lifecycle/shared.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        ".agents/_tools/capability_lifecycle/transaction_engine.py",
-        ".agents/_tools/capability_lifecycle/test_transaction_engine.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2a44f8aed0b67f89825ac577fadf0d2f22315afd9df549fb810f0d005baeecc8"
+    "sha256": "985170ed7a50922a2f093010cf2ea4dbc786745d0959d0f6c8eabee91c0f0eb4"
   }
 }
