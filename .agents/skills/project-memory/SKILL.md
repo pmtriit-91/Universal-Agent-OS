@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-b2-evidence-extraction-shard` — Migrate Context Memory evidence-extraction shard (owner: `Agent OS Codex`, base: `bb3049ab5f8c`)
+- `aos15-w6-nav-cm-b2-evidence-extraction-shard` — Migrate Context Memory evidence-extraction shard (owner: `Agent OS Codex`, base: `ac09313e5afb`)
