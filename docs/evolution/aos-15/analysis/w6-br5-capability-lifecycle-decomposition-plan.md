@@ -202,3 +202,27 @@ hash inventory; focused pass `8/8`, telemetry privacy `10/10`, capability regres
 sạch. Public facade re-export identity/MRO/constructor; owner không reverse-import.
 Working manifest khớp `365/365`; lifecycle và Adapter đều trở lại `BOUND`. Genesis
 vẫn `missing` nhưng không block. CL2–CL5 và hosted CI chưa mở.
+
+## CL2 inventory checkpoint
+
+Base đã refresh là `da5e28e5a5dee94be636c9654eb354d79bac05c6`; exact family
+replay giữ 7 method, 246 function-lines và SHA-256
+`09bb74c8846d87461006a3fe4b26b52c857bea9472fe792c2738f1cadef58caa`.
+Admission **ADMITTED** với 6 non-generated path, direct-root cardinality `110/110`,
+growth ceiling `480`, module `310`, shard `158`, documentation `100`, data `0`.
+CL2 chỉ mở candidate/descriptor/assembly/routing/snapshot validation; CL3M–CL5 vẫn
+blocked. Hosted CI không được dispatch.
+
+## CL2 Final Review
+
+Kết quả: **PASS**. Exact transfer giữ nguyên AST, signature, instance dispatch và
+reason-code behavior; facade direct re-export constants/method identity, composition
+đặt candidate validation trước telemetry/shared, owner không reverse-import.
+
+Final admission đạt source/test `420/480`, documentation dưới `100`, data `0`, owner
+`305/310`, shard `106/158`, topology `9/12`, direct root `110/110`. Focused pass
+`8/8`, capability regression `23/23`, telemetry privacy `10/10`, direct consumers
+`4/4`; Ruff scoped, format check, compile và Pyright exact-target `3/3` đều sạch.
+Working manifest/Core, lifecycle và Adapter phải được refresh/verify trước content
+commit. Genesis `missing` và 23 historical handoff reference vẫn nonblocking. Exact
+next sau terminal handoff/refresh chỉ là CL3M; CL3B–CL5 và hosted CI chưa mở.

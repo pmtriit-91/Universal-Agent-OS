@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-cl1t-telemetry-working",
-  "created_at": "2026-08-07T06:44:29Z",
+  "release_id": "aos15-w6-br5-cl2-candidate-validation-working",
+  "created_at": "2026-08-07T06:57:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a579a4d354ff1a1c20face2fb77dd65a4269f5b0"
+    "created_from_repository_head": "da5e28e5a5dee94be636c9654eb354d79bac05c6"
   },
   "excluded_scopes": [
     "project/**",
@@ -125,7 +125,7 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "439b3b62a5711625759bd1e882a9d10582595789639b33558e8e231bc554e43e"
+      "sha256": "a9525c71f0e2b8f64d1d53313ee06aa873bfbeb83572217a181354a58686d45a"
     },
     {
       "path": "_tools/agent_os_capacity.py",
@@ -258,6 +258,11 @@
       "sha256": "049d44cb17878fcfa5fa438677c65f0e6fbf9243d0df9fe27eb2a871d870c854"
     },
     {
+      "path": "_tools/capability_lifecycle/candidate_validation.py",
+      "type": "file",
+      "sha256": "cfaee4db7ce26b76e131a9f54a35ed84ebffaa653a4024d247eee9b1d7f453e5"
+    },
+    {
       "path": "_tools/capability_lifecycle/platform_privacy.py",
       "type": "file",
       "sha256": "0055a569603a663d6cb15a3815871f95a068b917fa76d0bc3c19c2c08ba153d6"
@@ -271,6 +276,11 @@
       "path": "_tools/capability_lifecycle/telemetry.py",
       "type": "file",
       "sha256": "98e959cda7223eaf4650701feb82a04ca0d6007263d07e30d2ac9add2b3bee34"
+    },
+    {
+      "path": "_tools/capability_lifecycle/test_candidate_validation.py",
+      "type": "file",
+      "sha256": "54891e91f0c943f4d3a53844e4ccafbc80690833a2fd8fea8ea7a30171fe7c6a"
     },
     {
       "path": "_tools/capability_lifecycle/test_platform_privacy.py",
@@ -290,7 +300,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "346ffab043966a9c549c3d7e9dd8b65b5acdaaeb8582fef5993ff284217afbea"
+      "sha256": "2ae04115e4785ca356e22a302fd5c0fcbf45277e483d096006bdfcb262d32071"
     },
     {
       "path": "_tools/check-committed-whitespace.py",

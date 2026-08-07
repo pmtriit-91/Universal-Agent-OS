@@ -8,11 +8,20 @@
       "owner": "capability-lifecycle",
       "role": "public-compatibility-service-and-cli",
       "depends_on": [
+        "_tools/capability_lifecycle/candidate_validation.py",
         "_tools/capability_lifecycle/platform_privacy.py",
         "_tools/capability_lifecycle/shared.py",
         "_tools/capability_lifecycle/telemetry.py"
       ],
       "focused_shard": "_tools/capability_lifecycle/test_shared.py"
+    },
+    {
+      "entrypoint": "_tools/capability_lifecycle/candidate_validation.py",
+      "owner": "capability-lifecycle-candidate-validation",
+      "role": "candidate-descriptor-assembly-routing-snapshot-validation",
+      "depends_on": ["_tools/agent_os_capabilities.py", "_tools/agent_os_research.py",
+        "_tools/capability_lifecycle/platform_privacy.py", "_tools/capability_lifecycle/shared.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_candidate_validation.py"
     },
     {
       "entrypoint": "_tools/capability_lifecycle/platform_privacy.py",
