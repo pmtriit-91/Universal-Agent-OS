@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cm-b7-working",
-  "created_at": "2026-08-07T14:18:01Z",
+  "release_id": "aos15-w6-nav-cp-inventory-working",
+  "created_at": "2026-08-07T14:48:11Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ab321bde80a2cfa69ca18d13ae9c21debad0e0cf"
+    "created_from_repository_head": "6b637c7c431111c89f201c125e8b52ef6285f79d"
   },
   "excluded_scopes": [
     "project/**",

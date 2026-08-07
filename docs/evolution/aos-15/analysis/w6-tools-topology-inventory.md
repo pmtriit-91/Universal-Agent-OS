@@ -715,3 +715,156 @@ deep-receipt runtime/API/UX mutation, compatibility wrapper hoặc automatic ret
 NAV-CM kết thúc sau durable handoff NAV-CM-B7. Exact next chỉ là inventory và phân rã
 bounded **NAV-CP** trên refreshed base; NAV-DOM, NAV-X và P2a2b tiếp tục blocked, còn
 debt `cli-schema-topology` vẫn thuộc NAV-X.
+
+## NAV-CP inventory và nested decomposition
+
+Inventory read-only trên base `6b637c7c431111c89f201c125e8b52ef6285f79d`
+xác nhận root `_tools` còn `96` file. Family Continuity portability có đúng `28`
+file trực tiếp: `11` file W5/BR5 và `17` file W6. Hai compatibility aggregate
+`test-continuity-portability.py` và `test-continuity-portability-w6.py` tiếp tục ở
+root; `26` file còn lại là migration candidate, tổng `5.775` dòng. Terminal
+cardinality riêng của NAV-CP là `96 -> 70`; file mới do reshard chỉ được nested và
+không làm tăng direct-root set.
+
+| Family hiện tại | File / dòng | Case hoặc vai trò | Disposition |
+| --- | ---: | ---: | --- |
+| W5 aggregate | `1 / 648` | `83` case registry | Giữ stable root aggregate |
+| W5 bounded shard | `2 / 445` | `2 + 9` | Move từng leaf |
+| BR5 restore focused shard | `2 / 381` | `7 + 8` | Move vào `continuity_portability_restore/` |
+| W5 oversized shard | `3 / 1.981` | `17 + 32 + 23` | Reshard trước, không direct-move |
+| Shared harness/config | `3 / 540` | support/supervisor/Pyright | Migration bridge hữu hạn |
+| W6 aggregate | `1 / 238` | `6` registry case | Giữ stable root aggregate |
+| W6 executable driver/proof | `11 / 2.078` | mỗi proof tối đa `10` | Move từng leaf |
+| W6 generation focused shard | `2 / 239` | `8 + 10` | Move từng leaf |
+| W6 deferred registry shard | `3 / 111` | `0` executable | Một metadata-placement leaf |
+
+Baseline có watchdog xác nhận W5 retention `17/17`, path-security `9/9`,
+CLI-integration `2/2`, restore stage-plan `7/7`, restore target-analysis `8/8`,
+generation-contract `8/8` và migration-chain `10/10`. Registry W5 vẫn khóa đúng
+`83` case với hash
+`a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be`;
+registry W6 có `6` case, trong đó `3` executable và `3` deferred, hash
+`711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a`.
+Hai lượt export/restore và lượt W6 aggregate đã chạy trong watchdog nhưng output
+orchestrator bị detach trước terminal result; chúng không được dùng làm PASS evidence
+và không được auto-retry trong inventory này.
+
+### Capacity result: STOP_AND_SPLIT
+
+Contract cũ “tối đa sáu migration child” không thể được hiểu là sáu executable leaf.
+Ba shard W5 đã tự vượt ceiling trước mutation:
+
+- `test-continuity-portability-retention-archive.py`: `486` dòng, `17` case;
+- `test-continuity-portability-export.py`: `776` dòng, `32` case;
+- `test-continuity-portability-restore.py`: `719` dòng, `23` case.
+
+Direct move bất kỳ file nào trong ba file trên sẽ vượt `420` dòng hoặc `10` case.
+NAV-CP vì vậy là coordination parent với sáu sub-plan tối đa tám node; mỗi
+implementation leaf vẫn giữ tối đa tám non-generated path, `420` dòng source/test,
+`10` executable case, timeout `120s`, heartbeat `5s`, process-tree kill và zero
+automatic retry. Reshard và placement là checkpoint tách biệt; không task nào vừa
+đổi case partition vừa đóng toàn family.
+
+### Graph sáu sub-plan
+
+| Sub-plan | Tối đa node | Nội dung bounded |
+| --- | ---: | --- |
+| NAV-CP-A | `8` | topology bootstrap, support bridge, supervisor/config và bốn shard nhỏ |
+| NAV-CP-B | `2` | retention `17` case: split tối đa `10/7`, rồi move residual |
+| NAV-CP-C | `8` | export `32` case: mục tiêu bốn shard `8/8/8/8`, tách nhỏ hơn nếu line ceiling yêu cầu |
+| NAV-CP-D | `6` | restore `23` case: mục tiêu ba shard `8/8/7`, tách nhỏ hơn nếu line ceiling yêu cầu |
+| NAV-CP-E | `8` | Windows-path và dependency-order proof/driver |
+| NAV-CP-F | `7` | stale-lock, generation, deferred metadata và terminal bridge cleanup |
+
+NAV-CP-A chạy A0 trước các sub-plan khác; A1 tạo bridge tạm rồi các leaf chỉ chuyển
+caller của chính chúng. B/C/D/E chạy sau bridge và có thể checkpoint tuần tự. F1–F6
+chạy sau các dependency tương ứng; F7 chỉ chạy khi toàn bộ caller đã dùng nested
+support. NAV-CP parent chỉ là index điều phối, không có claim source toàn graph.
+
+#### NAV-CP-A — navigation và bounded W5 leaves
+
+| Node | Outcome duy nhất | Current artifact |
+| --- | --- | --- |
+| A0 | Tạo `continuity_portability/topology.json` và one-hop root index, zero move | Hai topology path |
+| A1 | Chuyển support implementation nested, giữ root re-export bridge có expiry F7 | `test_continuity_portability_support.py` |
+| A2 | Move supervisor, cập nhật đúng hai aggregate import | `test_continuity_portability_supervisor.py` |
+| A3 | Move Pyright config; include hai aggregate root và nested shards | `test-continuity-portability.pyrightconfig.json` |
+| A4 | Move CLI-integration shard | `test-continuity-portability-cli-integration.py` |
+| A5 | Move path-security shard | `test-continuity-portability-path-security.py` |
+| A6 | Move stage-plan proof vào restore domain | `test-continuity-portability-restore-stage-plan.py` |
+| A7 | Move target-analysis proof vào restore domain | `test-continuity-portability-restore-target-analysis.py` |
+
+A1 là ngoại lệ migration bridge tạm, không phải stable facade hoặc root exception.
+Bridge phải re-export một chiều từ nested canonical support, có source-identity/parity
+proof, không chứa behavior riêng và bị F7 xóa. Nếu một leaf không thể cập nhật caller
+trong tám path, leaf đó trả `STOP_AND_SPLIT`; không kéo thêm caller vào A1.
+
+#### NAV-CP-B/C/D — reshard W5 trước placement
+
+B1 tách một retention shard nested không quá `10` case và giữ residual root không quá
+`10`; B2 move residual và cập nhật aggregate/topology. C1–C3 lần lượt tách ba export
+bucket nested theo scenario boundary, mỗi bucket tối đa `8` case; C4 move residual
+bucket thứ tư. D1–D2 tách hai restore bucket tối đa `8` case; D3 move residual tối đa
+`7` case. Mỗi extraction phải khóa tổng case ID/hash trước và sau, không duplicate,
+không bỏ case, không đổi deferred registry và chỉ chạy selected shard của checkpoint
+cộng aggregate parity khi terminal sub-plan.
+
+Exact bucket phải được inventory theo scenario/case ID tại đầu B1/C1/D1. Giới hạn
+`10/7`, `8/8/8/8` và `8/8/7` là ceiling, không phải quyền cắt giữa một scenario có
+shared fixture hoặc ép số dòng vượt `420`; nếu scenario không vừa, node lại
+`STOP_AND_SPLIT` thành extraction nhỏ hơn mà không tăng depth quá ba.
+
+#### NAV-CP-E — W6 executable families
+
+E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và
+driver `138/1`. E5–E8 lần lượt move dependency primitive `154/10`, plan `254/10`,
+apply `233/8` và driver `138/1`. Proof đi trước driver; driver leaf cập nhật aggregate
+registry và relative filename. Mỗi leaf phải chứng minh focused count, caller path,
+support import, topology reachability và root ratchet giảm đúng một.
+
+#### NAV-CP-F — remaining W6 và terminal cleanup
+
+F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.
+F4 move generation-contract `110/8`; F5 move migration-chain `129/10`. F6 move cùng
+ba deferred metadata shard `37 + 37 + 37` dòng vì chúng có zero executable behavior,
+nhưng vẫn khóa ba identity P2a/P2b/P2c riêng trong W6 registry. F7 xóa root support
+bridge, chuyển aggregate caller cuối sang nested support, bỏ root glob tạm khỏi
+Pyright config và chứng minh không còn current caller tới path cũ.
+
+### Architecture challenge
+
+| Vector | Finding | Class | Control |
+| --- | --- | --- | --- |
+| Product | Đây là navigation debt, không được suy product truth khi Genesis missing | Material | Zero runtime/API/UX mutation |
+| UX | Move bỏ facade sẽ làm mất entrypoint quen thuộc | Blocker | Giữ đúng hai aggregate root và one-hop topology |
+| Architecture | Shared support hiện có `13` caller, atomic move vượt tám path | Blocker | A1 bridge một chiều, caller-by-leaf, F7 bắt buộc xóa |
+| Scale | Ba W5 shard vượt line/case ceiling | Blocker | B/C/D reshard trước placement |
+| Operations | Aggregate dùng relative filename; nhiều shard dùng `parent`, `parents[1]`, `with_name` | Blocker | Update anchor/caller trong cùng leaf, selected proof + aggregate terminal |
+| Cost | Full W5/W6 replay mỗi leaf vượt budget | Material | Focused shard mỗi leaf; aggregate tại sub-plan/terminal gate |
+| Compliance | Historical handoff còn literal old path | Blocker | Không rewrite receipt; Git commit/path cũ vẫn reachable |
+| Black swan | Partial bridge hoặc stale topology có thể pass compile nhưng fail clone/Windows | Material | Base-bound topology, root ratchet, Pyright, portable path và clean-clone tại terminal |
+
+Challenge verdict: **PASS_AFTER_DECOMPOSITION** cho inventory, chưa phải quyền
+implementation. Blocker đã được chuyển thành dependency/checkpoint hữu hạn; material
+risk có owner trong A1/F7 và terminal NAV-CP gate. Final Review của inventory phải
+chứng minh zero `_tools` mutation và capacity documentation replay sạch.
+
+Exact next sau durable handoff inventory NAV-CP chỉ là **NAV-CP-A0 topology
+bootstrap** trên refreshed base. A1–F7, NAV-DOM, NAV-X và P2a2b tiếp tục blocked;
+không claim mass move, oversized W5 shard hoặc support bridge sớm.
+
+### NAV-CP inventory Final Review
+
+Final Review: **PASS_AFTER_REMEDIATION**. Review toàn bộ output phát hiện node ceiling
+C/D ban đầu khóa cứng theo case count dù chưa inventory scenario-line distribution;
+ceiling đã được nới trong giới hạn sub-plan `8` node, còn mọi leaf vẫn giữ `420`
+dòng và `10` case. Không có source/test, runtime, schema, eval, topology hoặc path
+trong `_tools` bị đổi. Capacity replay cuối đạt `ADMITTED` tại zero source/test,
+`153` dòng documentation và zero data growth; documentation governance
+`6/6`, phase-review contract `6/6`, capacity contract `10/10` và portable paths
+`12/12` đều PASS.
+
+Finding còn lại chỉ là material risk đã có owner: A1 sở hữu bridge một chiều và F7
+sở hữu removal gate; C1/D1 phải inventory exact scenario/case/line trước extraction.
+Không có blocker mở cho durable handoff inventory. Cumulative Phase Review Gate chưa
+đến hạn; trigger vẫn là P3c trước AOS-15 release/handoff và AOS-16.
