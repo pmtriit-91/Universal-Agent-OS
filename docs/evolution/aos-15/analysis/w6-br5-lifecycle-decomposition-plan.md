@@ -40,7 +40,7 @@ reverse import hoặc wrapper phức tạp để hỗ trợ hành vi chưa tồn
 | LC1 | `ownership_policy`, `matches_scope`, `classify`, `symlink_within_release`, `collect_release_entries`, `collect_release_entries_at_commit`, `configured_remote_urls`, `verified_release_provenance`, `manifest_entries`, `verify_release_tree` | 345 | `8f87f3858e8ef784c30fb0dcad6a3ce76431ce21962bb444704e6eeb5d35f724` | `lifecycle/release_tree.py` | max 7 path; growth 480; module 390; shard 78; topology +12; 8 case |
 | LC2a | `collect_application_entries`, `dirty_agent_paths`, `plan_update` | 133 | `fff50aa6ce8df65d8fab5297fb7fd10b34e62e2cc0ae570a5ddc592732fc0e21` | `lifecycle/update_planning.py` | max 5 path; growth 360; module 180; shard 168; topology +12; 8 case |
 | LC2b | path/copy/remove/atomic JSON, backup/restore/digest, `apply_update`, `rollback_update` | 270 | `22097a7bcf08f6644a97e2269a4599a99a7853e0a40ff0629ad3d277f5e918b3` | `lifecycle/update_transaction.py` | max 5 path; growth 480; module 325; shard 143; topology +12; 8 case |
-| LC3 | `verify_vendors`, `parse_frontmatter`, `validate_skills`, `verify_core` | 212 | `83b094f1363e12bfeea43a662790352c38cd16e5eeffe4f10ff19585f081bb9b` | `lifecycle/core_validation.py` | max 5 path; growth 440; module 260; shard 168; topology +12; 8 case |
+| LC3 | `verify_vendors`, `parse_frontmatter`, `validate_skills`, `verify_core` | 212 | `b4077a8d1bd38720723c1be020884d092edfa1c497dc340015caf8d6427b93fc` | `lifecycle/core_validation.py` | max 5 path; growth 440; module 260; shard 168; topology +12; 8 case |
 | LC4a | binding normalization/digests plus path, secret, time, unique-list, pointer, binding/fingerprint and reason-code validators | 318 | `0077201df5b3ba808ab09334a6db30869868f6f67d15c954d954bcf4c4b2de18` | `lifecycle/binding_validation.py` | max 5 path; growth 480; module 365; shard 103; topology +12; 8 case |
 | LC4b | `verify_adapter`, `verify_bridge`, `doctor` | 80 | `caab01763aa1dbbc18e31b77b7bdc2f5900756873e54708de55a946565eae946` | `lifecycle/health.py` | max 5 path; growth 300; module 125; shard 163; topology +12; 8 case |
 | LC5 | `purity_scan`, `build_manifest`, `build_adapter_fingerprint`, `main` | 216 | `6d7bbf2d37a9d8f4be11b67dc42fcbd56a74f78df51c56bdb7815960a14238fe` | `lifecycle/builders.py` | max 5 path; growth 440; module 265; shard 163; topology +12; 8 case |
@@ -96,6 +96,14 @@ challenge phát hiện transaction gọi `verify_core` thuộc LC3 chưa mở; o
 dùng callback binder fail-closed được facade compose sau định nghĩa verifier, không
 reverse-import facade, duplicate Core validation hoặc đổi thứ tự phase. Scope dùng
 đúng năm non-generated path, giữ ceiling `480`, tám focused case và tiếp tục block LC3.
+
+LC3 inventory tại base `ef7f31ac3f1cbd3aa4b1a0bc1bcda6dce6404da3` replay cùng
+thuật toán trên các checkpoint LC0, LC1, LC1C, LC1R, LC2a, LC2b và HEAD, xác nhận
+family ổn định `212` function-line nhưng sửa hash plan sai `83b094…` thành
+`b4077a…`. Architecture challenge không có blocker: owner mới chỉ import một chiều
+từ release-tree/shared, facade re-export direct identity và tiếp tục compose callback
+binder của LC2b để giữ live verifier. Scope dùng đúng năm non-generated path, giữ
+ceiling `440`, tám focused case; LC4a và các child sau vẫn blocked tới terminal handoff.
 
 ## Scope và dependency contract
 
