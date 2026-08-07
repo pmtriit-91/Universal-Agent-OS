@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-a2-supervisor-move` — Move portability supervisor and update the two aggregate imports (owner: `Agent OS Codex`, base: `3a802f8a8855`)
+- `aos15-w6-nav-cp-a2-supervisor-move` — Move portability supervisor and update the two aggregate imports (owner: `Agent OS Codex`, base: `3112a2505984`)
