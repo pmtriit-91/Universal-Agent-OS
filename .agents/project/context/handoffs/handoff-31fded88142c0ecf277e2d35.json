@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-31fded88142c0ecf277e2d35",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-br5-x1-aggregate-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba",
+  "created_at": "2026-08-07T07:53:51Z",
+  "verified_outcomes": [
+    "BR5 X1 aggregate closeout trả PASS_AFTER_REMEDIATION trên base ed25d861465e1f8fdfbec40e4d98943dbb700206 với zero source/test mutation; content commit f0ea445 đã push lên origin/main.",
+    "Context Memory 55/55, restore 23/23, transaction 16/16, lifecycle 64/64 và capability lifecycle 23/23 đều pass dưới timeout 120 giây, heartbeat 5 giây, zero automatic retry.",
+    "Năm facade/topology domain đều import và reachable; RS/TX/LC/CL có zero reverse import. Context Memory giữ đúng predecessor lazy-engine boundary và facade/driver zero growth.",
+    "Facade ratchet đạt Context Memory 1886/1886, restore 50/1772, transaction 194/1710, lifecycle 91/1790, capability lifecycle 149/1710. Documentation 6/6, phase-review 6/6, portable paths 12/12 và capacity contract 10/10 đều pass.",
+    "Final capacity ADMITTED tại source/test 0/0, documentation 21/180, evidence 4870/32768 byte. Working manifest/Core 375/375; lifecycle và Adapter BOUND."
+  ],
+  "unresolved_risks": [
+    "P2a2b vẫn frozen đến cả BR5 và NAV-X terminal handoff; NAV-CM/NAV-CP/NAV-DOM phải được inventory/decompose và handoff riêng trước NAV-X.",
+    "23 tham chiếu handoff lịch sử AOS-13/AOS-14 vẫn là cảnh báo nonblocking; Genesis vẫn state-aware missing.",
+    "Hosted workflow_dispatch không được dispatch hoặc claim. Cumulative Phase Review Gate chưa đến hạn tại X1; trigger tiếp theo vẫn là P3c trước AOS-15 release/handoff và AOS-16."
+  ],
+  "next_action": "Commit và push terminal handoff, refresh Context Memory; sau đó chỉ inventory/decompose bounded legacy topology migration lane NAV-CM/NAV-CP/NAV-DOM theo NAV authority, chưa claim P2a2b hoặc NAV-X trực tiếp.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-br5-x1-aggregate-verification.json",
+      "sha256": "3e606289a25c218efbb42d0af394d2a14f23957c1fde65780207331cb14f442a",
+      "git_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "3482bb6bf8fb8e18eac4534cc29870996b9a0b7736cadd6e4f895cdcacadd065",
+      "git_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "50ceedabb46b4dce2db47d21af57eccc5fb2b6896982a9950ca9a2812931cf71",
+      "git_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "01851e9e89ccde35cdf063854281c5b0d180d887aea8f30ec508f4625ae852aa",
+      "git_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "021c5b48ae64f1aa1e8bbc4e67009de031cfab0ec43f5da934df7fdc361af30e",
+      "git_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "3dcfbc7568bc9ef6b711857f6e37fd1fa9074ad1f06e51378eacf49facc0cae0",
+      "git_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9f3cfb4e6ee33f1fbaf76272fe2b58ee73f252487b87e9fc797beda7595b1a48",
+      "git_commit": "8253bf32fc611d6d87262a6fd9c844b8b75b79ba"
+    }
+  ],
+  "content_sha256": "4ccb257c8ed279340cbc7d86e9ff4ac879ef6c2823374bb95d154c037ace9efd"
+}

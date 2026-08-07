@@ -1,39 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-x1-aggregate-closeout",
-      "title": "Verify and close BR5 aggregate decomposition",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/evidence/aos15-w6-br5-x1-aggregate-verification.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "f0ea445731114c026d1fb682d68c4c638e2d40ab",
-      "status": "active",
-      "claimed_at": "2026-08-07T07:44:54Z",
-      "updated_at": "2026-08-07T07:52:51Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-50fe06496375783fe29a2f4f.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/_tools/module-topology-index.json",
-        ".agents/_tools/test-context-memory.py",
-        ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/test-capability-lifecycle.py",
-        "docs/evolution/aos-15/evidence/aos15-w6-br5-x1-aggregate-verification.json",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "985170ed7a50922a2f093010cf2ea4dbc786745d0959d0f6c8eabee91c0f0eb4"
+    "sha256": "f11fcd865a25da97f6983084c7e4cf5ce84011053849583c3e07f8698d5c9d4e"
   }
 }
