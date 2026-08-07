@@ -122,13 +122,13 @@
       "focused_shard": "_tools/continuity_portability_restore/test_stage_plan.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-restore-target-analysis.py",
+      "entrypoint": "_tools/continuity_portability_restore/test_target_analysis.py",
       "owner": "continuity-portability-restore-target-analysis-proof",
       "role": "focused-test-shard",
       "depends_on": [
         "_tools/continuity_portability_restore/topology.json"
       ],
-      "focused_shard": "_tools/test-continuity-portability-restore-target-analysis.py"
+      "focused_shard": "_tools/continuity_portability_restore/test_target_analysis.py"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-w6-windows-path.py",
