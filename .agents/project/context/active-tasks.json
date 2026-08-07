@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cm-b7-deep-receipt-shard",
+      "title": "Migrate Context Memory deep-receipt shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-deep-receipt.py",
+        ".agents/_tools/context_memory/test_deep_receipt.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ab321bde80a2cfa69ca18d13ae9c21debad0e0cf",
+      "status": "active",
+      "claimed_at": "2026-08-07T14:15:52Z",
+      "updated_at": "2026-08-07T14:15:52Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0b4bad49995ece00eabe85ad.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-deep-receipt.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

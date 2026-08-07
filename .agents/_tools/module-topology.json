@@ -17,7 +17,7 @@
       "entrypoint": "_tools/context_memory/deep_receipt.py",
       "owner": "context-memory-deep-receipt",
       "role": "bounded-deep-verdict-receipt-contract",
-      "depends_on": [], "focused_shard": "_tools/test-context-memory-deep-receipt.py"
+      "depends_on": [], "focused_shard": "_tools/context_memory/test_deep_receipt.py"
     },
     {
       "entrypoint": "_tools/context_memory/evidence.py",
