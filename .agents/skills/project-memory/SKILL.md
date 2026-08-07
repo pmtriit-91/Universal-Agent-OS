@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-b7-deep-receipt-shard` — Migrate Context Memory deep-receipt shard (owner: `Agent OS Codex`, base: `ab321bde80a2`)
+- `aos15-w6-nav-cm-b7-deep-receipt-shard` — Migrate Context Memory deep-receipt shard (owner: `Agent OS Codex`, base: `a39a00333295`)
