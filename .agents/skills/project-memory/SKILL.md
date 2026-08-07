@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-x1-aggregate-closeout` — Verify and close BR5 aggregate decomposition (owner: `Agent OS Codex`, base: `ed25d861465e`)
+- `aos15-w6-br5-x1-aggregate-closeout` — Verify and close BR5 aggregate decomposition (owner: `Agent OS Codex`, base: `f0ea44573111`)

@@ -13,10 +13,10 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "ed25d861465e1f8fdfbec40e4d98943dbb700206",
+      "base_commit": "f0ea445731114c026d1fb682d68c4c638e2d40ab",
       "status": "active",
       "claimed_at": "2026-08-07T07:44:54Z",
-      "updated_at": "2026-08-07T07:44:54Z",
+      "updated_at": "2026-08-07T07:52:51Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-50fe06496375783fe29a2f4f.json",
         "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
@@ -24,7 +24,10 @@
         ".agents/_tools/module-topology-index.json",
         ".agents/_tools/test-context-memory.py",
         ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/test-capability-lifecycle.py"
+        ".agents/_tools/test-capability-lifecycle.py",
+        "docs/evolution/aos-15/evidence/aos15-w6-br5-x1-aggregate-verification.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
