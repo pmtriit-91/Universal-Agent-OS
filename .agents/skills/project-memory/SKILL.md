@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-a4-cli-integration-move` — Move portability CLI-integration shard and preserve direct execution (owner: `Agent OS Codex`, base: `ebf9edb0938f`)
+- `aos15-w6-nav-cp-a4-cli-integration-move` — Move portability CLI-integration shard and preserve direct execution (owner: `Agent OS Codex`, base: `2ff2ea376e03`)
