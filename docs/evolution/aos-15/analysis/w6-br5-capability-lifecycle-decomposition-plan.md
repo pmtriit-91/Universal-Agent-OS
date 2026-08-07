@@ -280,3 +280,30 @@ sạch. Working manifest/Core, lifecycle và Adapter phải được refresh/ver
 content commit. Genesis `missing` và 23 historical handoff reference vẫn
 nonblocking. Exact next sau terminal handoff/refresh chỉ là CL4; CL5 và hosted CI
 chưa mở.
+
+## CL4 inventory checkpoint
+
+Base đã refresh là `58556e31b7a00e475f2e5e137a50e58d92eb3a94`; exact family
+replay giữ 5 method, 157 function-lines và SHA-256
+`0f1387b550544a635a85e7bcc30690b8bd862126082e7185639eba48d438386b`.
+Admission **ADMITTED** với 6 non-generated path, direct-root cardinality `110/110`,
+growth ceiling `400`, module `220`, shard `168`, documentation `100`, data `0`.
+CL4 chỉ mở diff/plan, update comparison và state-change planning; CL5 vẫn blocked.
+
+## CL4 Final Review
+
+Kết quả: **PASS_AFTER_REMEDIATION**. Claim proposal đầu có field `base_commit`
+ngoài exact schema nên planner fail closed trước mutation; field này được bỏ và
+claim hợp lệ. Focused shard đầu có 9 case thay vì contract 8; assertion replacement
+được gộp mà không giảm coverage, final đạt đúng `8/8`.
+
+Exact transfer giữ nguyên AST, signature và behavior; composition đặt state planning
+trước integration/manifest/candidate/telemetry/shared, facade giữ method identity và
+constructor, owner không reverse-import. Final admission đạt source/test `299/400`,
+documentation dưới `100`, data `0`, owner `189/220`, shard `100/168`, topology
+`10/12`, direct root `110/110`. Capability regression `23/23`, telemetry privacy
+`10/10`, direct consumers `4/4`; Ruff scoped, format, compile, diff check và Pyright
+exact-target `3/3` sạch. Working manifest/Core, lifecycle và Adapter phải được
+refresh/verify trước content commit. Genesis `missing` và 23 historical handoff
+reference vẫn nonblocking. Exact next sau terminal handoff/refresh chỉ là CL5;
+hosted CI chưa mở.

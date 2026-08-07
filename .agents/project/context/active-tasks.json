@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-br5-cl4-state-planning",
+      "title": "Extract capability lifecycle state planning",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/capability_lifecycle/state_planning.py",
+        ".agents/_tools/capability_lifecycle/test_state_planning.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "58556e31b7a00e475f2e5e137a50e58d92eb3a94",
+      "status": "active",
+      "claimed_at": "2026-08-07T07:26:08Z",
+      "updated_at": "2026-08-07T07:26:08Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5a278afe20734ee17126f513.json",
+        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/integration_builder.py",
+        ".agents/_tools/capability_lifecycle/manifest_builder.py",
+        ".agents/_tools/capability_lifecycle/candidate_validation.py",
+        ".agents/_tools/capability_lifecycle/shared.py",
+        ".agents/_tools/capability_lifecycle/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

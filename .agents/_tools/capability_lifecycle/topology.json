@@ -13,6 +13,7 @@
         "_tools/capability_lifecycle/manifest_builder.py",
         "_tools/capability_lifecycle/platform_privacy.py",
         "_tools/capability_lifecycle/shared.py",
+        "_tools/capability_lifecycle/state_planning.py",
         "_tools/capability_lifecycle/telemetry.py"
       ],
       "focused_shard": "_tools/capability_lifecycle/test_shared.py"
@@ -47,6 +48,15 @@
       "role": "platform-protection-and-privacy-safe-receipt-contracts",
       "depends_on": ["_tools/capability_lifecycle/shared.py"],
       "focused_shard": "_tools/capability_lifecycle/test_platform_privacy.py"
+    },
+    {
+      "entrypoint": "_tools/capability_lifecycle/state_planning.py",
+      "owner": "capability-lifecycle-state-planning",
+      "role": "diff-plan-update-comparison-and-state-transition-planning",
+      "depends_on": ["_tools/capability_lifecycle/candidate_validation.py",
+        "_tools/capability_lifecycle/integration_builder.py", "_tools/capability_lifecycle/manifest_builder.py",
+        "_tools/capability_lifecycle/shared.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_state_planning.py"
     },
     {
       "entrypoint": "_tools/capability_lifecycle/telemetry.py",
