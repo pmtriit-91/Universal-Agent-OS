@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cm-b4-working",
-  "created_at": "2026-08-07T13:08:18Z",
+  "release_id": "aos15-w6-nav-cm-b5-working",
+  "created_at": "2026-08-07T13:25:32Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "710a85eacb006bc3b3f290dc3971c9adc152dd88"
+    "created_from_repository_head": "18d2901f5ff68cc977f8908e75a64c739020a5d0"
   },
   "excluded_scopes": [
     "project/**",
@@ -383,6 +383,11 @@
       "sha256": "bf50baab6f936d3029227931e4884d19b56b17f9c01ce6cbecaceea75f6eb50a"
     },
     {
+      "path": "_tools/context_memory/test_deep_batch.py",
+      "type": "file",
+      "sha256": "9a3155cf4dcdf4706ccc0be49e7093c00f8c11180fec0b98dd8e87c10712468e"
+    },
+    {
       "path": "_tools/context_memory/test_evidence_batch.py",
       "type": "file",
       "sha256": "af98e750a347166f59761200f8e83ae3f9ff9b6133a56b182109da2fc31f7986"
@@ -695,7 +700,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "47f46b201e5e373000bdabe1501dd010cf0a82ec72197e1da0fa3da0a265f614"
+      "sha256": "658dda5e6c1ff0a8bcaa7a03c96f6b531911199ab9f9351e0cb72e7e26efb1ac"
     },
     {
       "path": "_tools/package-release.py",
@@ -726,11 +731,6 @@
       "path": "_tools/test-committed-whitespace.py",
       "type": "file",
       "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5"
-    },
-    {
-      "path": "_tools/test-context-memory-deep-batch.py",
-      "type": "file",
-      "sha256": "9ccd5ac63fb92a2378231254f9ccb43fc7290c3ffd1b9238c837042a202158ec"
     },
     {
       "path": "_tools/test-context-memory-deep-cache.py",

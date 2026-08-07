@@ -9,7 +9,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, ClassVar
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "_tools"))
 
 from context_memory import evidence, handoff_validation
@@ -69,8 +69,11 @@ def with_reader(check: Callable[[], bool]) -> bool:
 
 def case_outside_scope_preserves_legacy(root: Path) -> bool:
     service = Service(root)
-    return evidence._reader_for(service) is None and evidence.head(service) == COMMIT \
+    return (
+        evidence._reader_for(service) is None
+        and evidence.head(service) == COMMIT
         and service.git_calls == 1
+    )
 
 
 def case_scope_routes_helpers(root: Path) -> bool:
@@ -78,10 +81,17 @@ def case_scope_routes_helpers(root: Path) -> bool:
 
     def check() -> bool:
         with evidence.deep_batch_reader(service) as reader:
-            valid = evidence.head(service) == COMMIT \
-                and evidence.commit_is_ancestor(service, COMMIT) \
+            valid = (
+                evidence.head(service) == COMMIT
+                and evidence.commit_is_ancestor(service, COMMIT)
                 and evidence.git_blob_bytes(service, COMMIT, "proof") == b"payload"
-        return valid and service.git_calls == 0 and reader.closed and len(Reader.instances) == 1
+            )
+        return (
+            valid
+            and service.git_calls == 0
+            and reader.closed
+            and len(Reader.instances) == 1
+        )
 
     return with_reader(check)
 
@@ -105,9 +115,12 @@ def case_service_identity_isolated(root: Path) -> bool:
 
     def check() -> bool:
         with evidence.deep_batch_reader(first):
-            return evidence._reader_for(first) is not None \
-                and evidence._reader_for(second) is None and evidence.head(second) == COMMIT \
+            return (
+                evidence._reader_for(first) is not None
+                and evidence._reader_for(second) is None
+                and evidence.head(second) == COMMIT
                 and second.git_calls == 1
+            )
 
     return with_reader(check)
 
@@ -120,7 +133,12 @@ def case_sequential_runs_do_not_reuse(root: Path) -> bool:
             pass
         with evidence.deep_batch_reader(service) as second:
             pass
-        return first is not second and first.closed and second.closed and len(Reader.instances) == 2
+        return (
+            first is not second
+            and first.closed
+            and second.closed
+            and len(Reader.instances) == 2
+        )
 
     return with_reader(check)
 
@@ -137,8 +155,12 @@ def case_handoff_enters_batch_scope(root: Path) -> bool:
         handoff_validation._validate_handoffs = traversal
         try:
             result = handoff_validation.validate_handoffs(service)
-            return result == {"ok": True} and observed == Reader.instances \
-                and Reader.instances[0].closed and evidence._reader_for(service) is None
+            return (
+                result == {"ok": True}
+                and observed == Reader.instances
+                and Reader.instances[0].closed
+                and evidence._reader_for(service) is None
+            )
         finally:
             handoff_validation._validate_handoffs = original
 
@@ -165,14 +187,20 @@ def case_deep_subprocess_ceiling(root: Path) -> bool:
         for index in range(40):
             assert evidence.head(received) == COMMIT
             assert evidence.commit_is_ancestor(received, COMMIT)
-            assert evidence.git_blob_bytes(received, COMMIT, f"proof-{index}") == b"payload"
+            assert (
+                evidence.git_blob_bytes(received, COMMIT, f"proof-{index}")
+                == b"payload"
+            )
         return {"ok": True}
 
     def check() -> bool:
         handoff_validation._validate_handoffs = traversal
         try:
-            return handoff_validation.validate_handoffs(service) == {"ok": True} \
-                and len(Reader.instances) == 1 and service.git_calls == 0
+            return (
+                handoff_validation.validate_handoffs(service) == {"ok": True}
+                and len(Reader.instances) == 1
+                and service.git_calls == 0
+            )
         finally:
             handoff_validation._validate_handoffs = original
 
@@ -198,10 +226,15 @@ def main() -> None:
             passed, error = bool(check(ROOT)), None
         except Exception as exc:  # noqa: BLE001 - bounded case diagnostics
             passed, error = False, str(exc)
-        results.append({"id": name, "passed": passed, **({"error": error} if error else {})})
-    output = {"ok": all(item["passed"] for item in results),
-              "passed": sum(item["passed"] for item in results),
-              "total": len(results), "results": results}
+        results.append(
+            {"id": name, "passed": passed, **({"error": error} if error else {})}
+        )
+    output = {
+        "ok": all(item["passed"] for item in results),
+        "passed": sum(item["passed"] for item in results),
+        "total": len(results),
+        "results": results,
+    }
     print(json.dumps(output, ensure_ascii=False, indent=2))
     raise SystemExit(0 if output["ok"] else 2)
 
