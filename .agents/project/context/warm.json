@@ -17,11 +17,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "05104dc4c46311a01307cec8ac4aec6bf94778f6"
+          "git_commit": "2f8c0514d024b7841308a3d911c50be98cd5ff9a"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-07T15:41:15Z",
+      "updated_at": "2026-08-07T15:53:10Z",
       "supersedes": [],
       "tags": [
         "context-memory",
@@ -43,16 +43,16 @@
         {
           "path": "docs/evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md",
           "sha256": "21278b4c7c662d56f08a9e27c3d2bad03a8ae4b804fa5b94f2c3e8a99a4527e5",
-          "git_commit": "05104dc4c46311a01307cec8ac4aec6bf94778f6"
+          "git_commit": "2f8c0514d024b7841308a3d911c50be98cd5ff9a"
         },
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "05104dc4c46311a01307cec8ac4aec6bf94778f6"
+          "git_commit": "2f8c0514d024b7841308a3d911c50be98cd5ff9a"
         }
       ],
       "created_at": "2026-07-21T09:53:16Z",
-      "updated_at": "2026-08-07T15:41:16Z",
+      "updated_at": "2026-08-07T15:53:11Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
