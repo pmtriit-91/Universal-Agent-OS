@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bf2ec2ac23a9a221484d6214",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-a3-pyright-config-move",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "b00ec7f2601d7aae8f93b67065527bf770e736ce",
+  "created_at": "2026-08-07T15:59:25Z",
+  "verified_outcomes": [
+    "NAV-CP-A3 đã move Pyright config từ root vào _tools/continuity_portability/pyrightconfig.json, không giữ bridge; topology và working manifest chỉ trỏ path mới.",
+    "Config mới include tường minh hai stable aggregate root, root shard glob và support bridge tạm đến F7, đồng thời include nested *.py và dùng extraPaths parent _tools; Pyright 1.1.411 phân tích 28 file với 0 lỗi, 0 warning, 0 information.",
+    "Final Review PASS_AFTER_REMEDIATION: contract remediated đạt 15/15; lượt đầu chỉ lỗi ignored checker do đọc topology key nodes thay vì entries, không phải lỗi durable config hoặc sản phẩm.",
+    "Capacity Gate ADMITTED tại 19/100 source-test growth line, zero documentation/data growth và direct _tools root giảm 95 xuống 94; working manifest aos15-w6-nav-cp-a3-working đạt Core 377/377, lifecycle BOUND. Content commit ee91dd8 đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "Exact next chỉ là NAV-CP-A4: inventory rồi move CLI-integration shard trong claim riêng; A5-F7 chưa được claim.",
+    "Root shard glob và root support bridge vẫn là migration debt có chủ sở hữu đến F7; F7 phải chứng minh zero current caller rồi bỏ cả coverage tạm tương ứng.",
+    "Historical receipts và tài liệu evidence vẫn giữ literal path Pyright cũ theo tính bất biến; không rewrite lịch sử, Git path cũ vẫn reachable.",
+    "Ba oversized W5 shard vẫn bị chặn direct move và phải reshard tại B/C/D; 23 historical warning và Genesis missing tiếp tục là legacy nonblocking."
+  ],
+  "next_action": "Commit/push terminal handoff, refresh Context Memory, rồi inventory exact NAV-CP-A4 CLI-integration shard scope và claim riêng trên refreshed base.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/pyrightconfig.json",
+      "sha256": "5b4028c0d1402ac931c4d5baf55324ac9424e2f09776e812015624834e41c80f",
+      "git_commit": "b00ec7f2601d7aae8f93b67065527bf770e736ce"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "70ffea77071f1a343a3733c6f6de1e9b540957edd221852e3496474676f14598",
+      "git_commit": "b00ec7f2601d7aae8f93b67065527bf770e736ce"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d63d2dfa16d91b768413043d792477a1dc78441cc545d2e76f9f0ee622186dd6",
+      "git_commit": "b00ec7f2601d7aae8f93b67065527bf770e736ce"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-cd9281dc9d3e74dd8711820e.json",
+      "sha256": "df2ae8553dc29cc208aade706c33fb9d6dd7531dfafb4d1df385874c365522ae",
+      "git_commit": "b00ec7f2601d7aae8f93b67065527bf770e736ce"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c2bbfaebe67b8b20f419350072b8ef0e04550c59e520c4bf4ddc1cfbd009fb9e",
+      "git_commit": "b00ec7f2601d7aae8f93b67065527bf770e736ce"
+    }
+  ],
+  "content_sha256": "19d6ecaa3fbfd49da987f09cfdf07e9d98d5a958cf3007d19bc5924fb5eb7b35"
+}
