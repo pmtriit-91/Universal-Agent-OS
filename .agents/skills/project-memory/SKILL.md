@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl4-state-planning` — Extract capability lifecycle state planning (owner: `Agent OS Codex`, base: `58556e31b7a0`)
+- `aos15-w6-br5-cl4-state-planning` — Extract capability lifecycle state planning (owner: `Agent OS Codex`, base: `f92885bddeaa`)
