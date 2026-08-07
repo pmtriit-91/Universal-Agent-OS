@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000096",
+  "sequence": 96,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cm-b5-deep-batch-shard",
+      "title": "Migrate Context Memory deep-batch shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-deep-batch.py",
+        ".agents/_tools/context_memory/test_deep_batch.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1f60ce25d8c3429514b77a19d8783712513c693a",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T13:23:54Z",
+      "updated_at": "2026-08-07T13:27:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1aa7a84350f6f74cd4a62b27.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-deep-batch.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/context_memory/test_deep_batch.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000095",
+  "successor": null
+}
