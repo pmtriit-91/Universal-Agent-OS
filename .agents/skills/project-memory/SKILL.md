@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-a3-task-ledger-migration-shard` — Migrate Context Memory task-ledger migration shard (owner: `Agent OS Codex`, base: `1650f61c6f72`)
+- `aos15-w6-nav-cm-a3-task-ledger-migration-shard` — Migrate Context Memory task-ledger migration shard (owner: `Agent OS Codex`, base: `14e1e1e0ce90`)
