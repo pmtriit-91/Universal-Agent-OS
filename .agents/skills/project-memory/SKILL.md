@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-b5-deep-batch-shard` — Migrate Context Memory deep-batch shard (owner: `Agent OS Codex`, base: `18d2901f5ff6`)
+- `aos15-w6-nav-cm-b5-deep-batch-shard` — Migrate Context Memory deep-batch shard (owner: `Agent OS Codex`, base: `05e54fa8d870`)
