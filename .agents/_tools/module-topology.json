@@ -51,7 +51,7 @@
       "owner": "context-memory-handoff-validation",
       "role": "handoff-receipt-traversal-and-durability-validation",
       "depends_on": ["_tools/context_memory/evidence.py"],
-      "focused_shard": "_tools/test-context-memory-handoff-validation.py",
+      "focused_shard": "_tools/context_memory/test_handoff_validation.py",
       "deep_batch_shard": "_tools/test-context-memory-deep-batch.py"
     },
     {

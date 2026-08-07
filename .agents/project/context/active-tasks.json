@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cm-b4-handoff-validation-shard",
+      "title": "Migrate Context Memory handoff-validation shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-handoff-validation.py",
+        ".agents/_tools/context_memory/test_handoff_validation.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "710a85eacb006bc3b3f290dc3971c9adc152dd88",
+      "status": "active",
+      "claimed_at": "2026-08-07T13:06:36Z",
+      "updated_at": "2026-08-07T13:06:36Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-eb4a5ab1cff7a5059ff24f3d.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-handoff-validation.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

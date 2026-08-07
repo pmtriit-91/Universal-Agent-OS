@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "_tools"))
 
 import agent_os_context_memory as facade
@@ -75,7 +75,9 @@ def receipt(receipt_id: str, *, schema_version: int = 2) -> dict[str, Any]:
     return value
 
 
-def persist(service: FakeService, value: dict[str, Any], filename_id: str | None = None) -> None:
+def persist(
+    service: FakeService, value: dict[str, Any], filename_id: str | None = None
+) -> None:
     directory = service.path(facade.HANDOFF_DIR_REL)
     directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"{filename_id or value['id']}.json"
@@ -86,7 +88,9 @@ def case_facade_delegates(base: Path) -> bool:
     del base
     service = object.__new__(facade.ContextMemoryService)
     original = facade.context_handoffs.validate_handoffs
-    facade.context_handoffs.validate_handoffs = lambda received: {"delegated": received is service}
+    facade.context_handoffs.validate_handoffs = lambda received: {
+        "delegated": received is service
+    }
     try:
         return service.validate_handoffs() == {"delegated": True}
     finally:
@@ -117,7 +121,9 @@ def case_invalid_directory(base: Path) -> bool:
     directory.parent.mkdir(parents=True, exist_ok=True)
     directory.write_text("not-a-directory\n", encoding="utf-8")
     result = handoff_validation.validate_handoffs(service)
-    return result["errors"] == [{"code": "HANDOFF_DIRECTORY_INVALID", "path": facade.HANDOFF_DIR_REL}]
+    return result["errors"] == [
+        {"code": "HANDOFF_DIRECTORY_INVALID", "path": facade.HANDOFF_DIR_REL}
+    ]
 
 
 def case_v2_valid_and_sorted(base: Path) -> bool:
@@ -129,8 +135,10 @@ def case_v2_valid_and_sorted(base: Path) -> bool:
     result = handoff_validation.validate_handoffs(service)
     return (
         result["errors"] == []
-        and [item["id"] for item in result["valid_receipts"]] == [first["id"], second["id"]]
-        and result["summary"] == {
+        and [item["id"] for item in result["valid_receipts"]]
+        == [first["id"], second["id"]]
+        and result["summary"]
+        == {
             "receipts": 2,
             "legacy_receipts": 0,
             "git_durable_receipts": 2,
@@ -149,12 +157,15 @@ def case_v2_durability_failure(base: Path) -> bool:
     service.git_issues = [{"code": "CONTEXT_EVIDENCE_COMMIT_MISSING"}]
     result = handoff_validation.validate_handoffs(service)
     return (
-        result["errors"] == [{
-            "code": "HANDOFF_EVIDENCE_NOT_GIT_DURABLE",
-            "id": value["id"],
-            "path": "docs/evidence.md",
-            "cause": "CONTEXT_EVIDENCE_COMMIT_MISSING",
-        }]
+        result["errors"]
+        == [
+            {
+                "code": "HANDOFF_EVIDENCE_NOT_GIT_DURABLE",
+                "id": value["id"],
+                "path": "docs/evidence.md",
+                "cause": "CONTEXT_EVIDENCE_COMMIT_MISSING",
+            }
+        ]
         and result["valid_receipts"] == []
         and result["summary"]["unrecoverable_references"] == 1
     )
@@ -168,12 +179,15 @@ def case_legacy_disclosure_stays_valid(base: Path) -> bool:
     result = handoff_validation.validate_handoffs(service)
     return (
         result["errors"] == []
-        and result["warnings"] == [{
-            "code": "HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE",
-            "id": value["id"],
-            "path": "docs/evidence.md",
-            "cause": "CONTEXT_EVIDENCE_NOT_REACHABLE",
-        }]
+        and result["warnings"]
+        == [
+            {
+                "code": "HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE",
+                "id": value["id"],
+                "path": "docs/evidence.md",
+                "cause": "CONTEXT_EVIDENCE_NOT_REACHABLE",
+            }
+        ]
         and result["valid_receipts"] == [value]
         and result["summary"]["legacy_receipts"] == 1
     )
@@ -184,7 +198,9 @@ def case_filename_and_id_mismatch(base: Path) -> bool:
     value = receipt("handoff-" + "5" * 24)
     persist(service, value, "handoff-" + "6" * 24)
     result = handoff_validation.validate_handoffs(service)
-    return result["errors"] == [{"code": "HANDOFF_FILENAME_ID_MISMATCH", "id": "handoff-" + "6" * 24}]
+    return result["errors"] == [
+        {"code": "HANDOFF_FILENAME_ID_MISMATCH", "id": "handoff-" + "6" * 24}
+    ]
 
 
 def case_tamper_and_forbidden_fail_closed(base: Path) -> bool:
@@ -196,7 +212,9 @@ def case_tamper_and_forbidden_fail_closed(base: Path) -> bool:
     forbidden["content_sha256"] = facade.receipt_hash(forbidden)
     persist(service, tampered)
     persist(service, forbidden)
-    codes = [item["code"] for item in handoff_validation.validate_handoffs(service)["errors"]]
+    codes = [
+        item["code"] for item in handoff_validation.validate_handoffs(service)["errors"]
+    ]
     return codes == ["HANDOFF_RECEIPT_INVALID_OR_TAMPERED", "HANDOFF_FORBIDDEN_PAYLOAD"]
 
 
@@ -220,7 +238,9 @@ def main() -> None:
                 passed, error = bool(check(Path(temporary) / str(index))), None
             except Exception as exc:  # noqa: BLE001 - bounded case diagnostics
                 passed, error = False, str(exc)
-            results.append({"id": name, "passed": passed, **({"error": error} if error else {})})
+            results.append(
+                {"id": name, "passed": passed, **({"error": error} if error else {})}
+            )
     output = {
         "ok": all(item["passed"] for item in results),
         "passed": sum(item["passed"] for item in results),
