@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-cl4-state-planning-working",
-  "created_at": "2026-08-07T07:28:33Z",
+  "release_id": "aos15-w6-br5-cl5-transaction-engine-working",
+  "created_at": "2026-08-07T07:38:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "58556e31b7a00e475f2e5e137a50e58d92eb3a94"
+    "created_from_repository_head": "443981a50ac457021145f0f4fcb345916c75d399"
   },
   "excluded_scopes": [
     "project/**",
@@ -125,7 +125,7 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "e4003695f63a107f3f7c887b8ab92f6f4caa21b68bebee361089aad9546d1ff6"
+      "sha256": "099a4a34af005877797922e542b74ef95581bd8381452f917dfc46faf717aa34"
     },
     {
       "path": "_tools/agent_os_capacity.py",
@@ -328,9 +328,19 @@
       "sha256": "727d5ea9310aac7e9fb41fb8d8e0f26d9f4e97790dc995677abd074681f5a4ea"
     },
     {
+      "path": "_tools/capability_lifecycle/test_transaction_engine.py",
+      "type": "file",
+      "sha256": "d13e15c9f68d50552293b75c5bc2f32564e8a320d8fef40340f579e50471f6a7"
+    },
+    {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "af717eb20434fe693c357e356d085091f5b43793305e9ccd93c20cdd15c81a68"
+      "sha256": "c7fa9c7637a14ac5deb8dd58d4e0444b7145adf12e2ccd4b26229090c27d2961"
+    },
+    {
+      "path": "_tools/capability_lifecycle/transaction_engine.py",
+      "type": "file",
+      "sha256": "14769c4a7bf8f295d050f2debaf5822632c8ecb87b78d349f36bd017a9a8ab9f"
     },
     {
       "path": "_tools/check-committed-whitespace.py",

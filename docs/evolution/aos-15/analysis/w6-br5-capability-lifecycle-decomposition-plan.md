@@ -307,3 +307,34 @@ exact-target `3/3` sạch. Working manifest/Core, lifecycle và Adapter phải �
 refresh/verify trước content commit. Genesis `missing` và 23 historical handoff
 reference vẫn nonblocking. Exact next sau terminal handoff/refresh chỉ là CL5;
 hosted CI chưa mở.
+
+## CL5 inventory checkpoint
+
+Base đã refresh là `443981a50ac457021145f0f4fcb345916c75d399`; exact family
+replay giữ 8 method, 274 function-lines và SHA-256
+`aeb5b0077cb5f2b594cc0fba4039e1f77f751be7c732ba73358b6b9ff98901b1`.
+Admission **ADMITTED** với 6 non-generated path, direct-root cardinality `110/110`,
+growth ceiling `480`, module `335`, shard `133`, documentation `100`, data `0`.
+CL5 chỉ mở lock/apply/recovery/rollback transaction execution; hosted CI không được
+dispatch.
+
+## CL5 Final Review
+
+Kết quả: **PASS_AFTER_REMEDIATION**. Sau exact extraction, facade trở thành empty
+class và import probe bắt `IndentationError`; `pass` được thêm ngay, không đổi API
+hay behavior. Focused shard đầu có 9 case thay vì contract 8; CLI compatibility
+được gộp vào topology case mà không giảm coverage, final đạt đúng `8/8`. Supervisor
+compile đầu nhận process thành công nhưng thiếu JSON protocol; exact JSON wrapper
+đã được dùng cho gate cuối.
+
+Exact transfer giữ nguyên AST, signature và behavior; composition đặt transaction
+engine trước state planning/integration/manifest/candidate/telemetry/shared, facade
+giữ method identity và constructor, owner không reverse-import. Final admission đạt
+source/test `390/480`, documentation dưới `100`, data `0`, owner `315/335`, shard
+`65/133`, topology `10/12`, direct root `110/110`. Capability regression `23/23`,
+telemetry privacy `10/10`, direct consumers `4/4`; Ruff scoped, format, compile,
+diff check và Pyright exact-target `3/3` sạch. Working manifest/Core, lifecycle và
+Adapter phải được refresh/verify trước content commit. Genesis `missing` và 23
+historical handoff reference vẫn nonblocking. CL node chỉ đóng sau terminal
+handoff/refresh; Cumulative Phase Review Gate phải được resolve trước dependent
+major-phase transition. Hosted CI chưa mở.

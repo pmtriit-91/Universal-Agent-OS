@@ -14,7 +14,8 @@
         "_tools/capability_lifecycle/platform_privacy.py",
         "_tools/capability_lifecycle/shared.py",
         "_tools/capability_lifecycle/state_planning.py",
-        "_tools/capability_lifecycle/telemetry.py"
+        "_tools/capability_lifecycle/telemetry.py",
+        "_tools/capability_lifecycle/transaction_engine.py"
       ],
       "focused_shard": "_tools/capability_lifecycle/test_shared.py"
     },
@@ -67,6 +68,15 @@
         "_tools/capability_lifecycle/shared.py"
       ],
       "focused_shard": "_tools/capability_lifecycle/test_telemetry.py"
+    },
+    {
+      "entrypoint": "_tools/capability_lifecycle/transaction_engine.py",
+      "owner": "capability-lifecycle-transaction-engine",
+      "role": "lock-apply-recovery-and-rollback-transaction-execution",
+      "depends_on": ["_tools/capability_lifecycle/manifest_builder.py",
+        "_tools/capability_lifecycle/platform_privacy.py", "_tools/capability_lifecycle/shared.py",
+        "_tools/capability_lifecycle/state_planning.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_transaction_engine.py"
     },
     {
       "entrypoint": "_tools/capability_lifecycle/shared.py",
