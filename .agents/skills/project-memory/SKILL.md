@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-b6-deep-cache-shard` — Migrate Context Memory deep-cache shard (owner: `Agent OS Codex`, base: `32811e379db8`)
+- `aos15-w6-nav-cm-b6-deep-cache-shard` — Migrate Context Memory deep-cache shard (owner: `Agent OS Codex`, base: `073ec2437161`)
