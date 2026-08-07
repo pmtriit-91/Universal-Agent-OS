@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-inventory-working",
-  "created_at": "2026-08-07T14:48:11Z",
+  "release_id": "aos15-w6-nav-cp-a0-working",
+  "created_at": "2026-08-07T14:57:49Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "6b637c7c431111c89f201c125e8b52ef6285f79d"
+    "created_from_repository_head": "80a568160dcd945a3bda485175c58a0c6fca907b"
   },
   "excluded_scopes": [
     "project/**",
@@ -448,6 +448,11 @@
       "sha256": "dd79f7462e3c3ec969cecce4e8648b6b30dfd80b968f3d3b445e63d428979cf0"
     },
     {
+      "path": "_tools/continuity_portability/topology.json",
+      "type": "file",
+      "sha256": "59e718886633930f7f6e97c11363e809bcaa40a0082b5c264ae3938f5e673243"
+    },
+    {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
       "type": "file",
       "sha256": "717d26c0b364720211ac62dcd7c8f33a13a609d02191035d2bed546f7797dc08"
@@ -705,7 +710,7 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "3dcfbc7568bc9ef6b711857f6e37fd1fa9074ad1f06e51378eacf49facc0cae0"
+      "sha256": "5c87927807c49aa7158d07fd842521ff6e3e07012fc008d248863bad8a40451b"
     },
     {
       "path": "_tools/module-topology.json",

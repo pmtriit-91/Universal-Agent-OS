@@ -27,6 +27,11 @@
       "topology": "_tools/capability_lifecycle/topology.json"
     },
     {
+      "domain": "continuity-portability",
+      "public_facade": "_tools/test-continuity-portability.py",
+      "topology": "_tools/continuity_portability/topology.json"
+    },
+    {
       "domain": "tooling-topology",
       "public_facade": "_tools/tooling_topology/root_cardinality.py",
       "topology": "_tools/tooling_topology/topology.json"

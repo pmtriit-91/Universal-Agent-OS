@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "domain": "continuity-portability",
+  "public_facade": "_tools/test-continuity-portability.py",
+  "public_facades": [
+    "_tools/test-continuity-portability.py",
+    "_tools/test-continuity-portability-w6.py"
+  ],
+  "entries": [
+    {
+      "entrypoint": "_tools/test-continuity-portability.py",
+      "owner": "continuity-portability-w5",
+      "role": "stable-root-aggregate",
+      "depends_on": [
+        "_tools/test-continuity-portability-retention-archive.py",
+        "_tools/test-continuity-portability-path-security.py",
+        "_tools/test-continuity-portability-cli-integration.py",
+        "_tools/test-continuity-portability-export.py",
+        "_tools/test-continuity-portability-restore.py",
+        "_tools/test_continuity_portability_support.py",
+        "_tools/test_continuity_portability_supervisor.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6.py",
+      "owner": "continuity-portability-w6",
+      "role": "stable-root-aggregate",
+      "depends_on": [
+        "_tools/test-continuity-portability-w6-windows-path.py",
+        "_tools/test-continuity-portability-w6-dependency-order.py",
+        "_tools/test-continuity-portability-w6-stale-lock.py",
+        "_tools/test-continuity-portability-w6-multi-generation.py",
+        "_tools/test-continuity-portability-w6-partial-loss.py",
+        "_tools/test-continuity-portability-w6-clean-clone.py",
+        "_tools/test_continuity_portability_supervisor.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6.py"
+    },
+    {
+      "entrypoint": "_tools/test_continuity_portability_support.py",
+      "owner": "continuity-portability-shared-support",
+      "role": "shared-fixture-support",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability.py"
+    },
+    {
+      "entrypoint": "_tools/test_continuity_portability_supervisor.py",
+      "owner": "continuity-portability-shared-supervisor",
+      "role": "bounded-process-supervisor",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability.pyrightconfig.json",
+      "owner": "continuity-portability-static-analysis",
+      "role": "pyright-configuration",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability.pyrightconfig.json"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-cli-integration.py",
+      "owner": "continuity-portability-w5-cli-integration",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-cli-integration.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-path-security.py",
+      "owner": "continuity-portability-w5-path-security",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-path-security.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-retention-archive.py",
+      "owner": "continuity-portability-w5-retention-archive",
+      "role": "reshard-before-placement",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-retention-archive.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-export.py",
+      "owner": "continuity-portability-w5-export",
+      "role": "reshard-before-placement",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-export.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-restore.py",
+      "owner": "continuity-portability-w5-restore",
+      "role": "reshard-before-placement",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-restore.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-restore-stage-plan.py",
+      "owner": "continuity-portability-restore-stage-plan-proof",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/continuity_portability_restore/topology.json"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-restore-stage-plan.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-restore-target-analysis.py",
+      "owner": "continuity-portability-restore-target-analysis-proof",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/continuity_portability_restore/topology.json"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-restore-target-analysis.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-windows-path.py",
+      "owner": "continuity-portability-w6-windows-path",
+      "role": "executable-driver",
+      "depends_on": [
+        "_tools/test-continuity-portability-w6-windows-path-export.py",
+        "_tools/test-continuity-portability-w6-windows-path-archive.py",
+        "_tools/test-continuity-portability-w6-windows-path-restore.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-windows-path.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-windows-path-export.py",
+      "owner": "continuity-portability-w6-windows-path-export",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-windows-path-export.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-windows-path-archive.py",
+      "owner": "continuity-portability-w6-windows-path-archive",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-windows-path-archive.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-windows-path-restore.py",
+      "owner": "continuity-portability-w6-windows-path-restore",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-windows-path-restore.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-dependency-order.py",
+      "owner": "continuity-portability-w6-dependency-order",
+      "role": "executable-driver",
+      "depends_on": [
+        "_tools/test-continuity-portability-w6-dependency-order-primitive.py",
+        "_tools/test-continuity-portability-w6-dependency-plan.py",
+        "_tools/test-continuity-portability-w6-dependency-apply.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-dependency-order.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-dependency-order-primitive.py",
+      "owner": "continuity-portability-w6-dependency-order-primitive",
+      "role": "focused-test-shard",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6-dependency-order-primitive.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-dependency-plan.py",
+      "owner": "continuity-portability-w6-dependency-plan",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-dependency-plan.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-dependency-apply.py",
+      "owner": "continuity-portability-w6-dependency-apply",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-dependency-apply.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-stale-lock.py",
+      "owner": "continuity-portability-w6-stale-lock",
+      "role": "executable-driver",
+      "depends_on": [
+        "_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+        "_tools/test-continuity-portability-w6-stale-lock-coordination.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-stale-lock.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+      "owner": "continuity-portability-w6-stale-lock-primitive",
+      "role": "focused-test-shard",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6-stale-lock-primitive.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-stale-lock-coordination.py",
+      "owner": "continuity-portability-w6-stale-lock-coordination",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/test_continuity_portability_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability-w6-stale-lock-coordination.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-generation-contract.py",
+      "owner": "continuity-portability-w6-generation-contract",
+      "role": "focused-test-shard",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6-generation-contract.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-migration-chain.py",
+      "owner": "continuity-portability-w6-migration-chain",
+      "role": "focused-test-shard",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6-migration-chain.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-multi-generation.py",
+      "owner": "continuity-portability-w6-multi-generation",
+      "role": "deferred-registry-shard",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6-multi-generation.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-partial-loss.py",
+      "owner": "continuity-portability-w6-partial-loss",
+      "role": "deferred-registry-shard",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6-partial-loss.py"
+    },
+    {
+      "entrypoint": "_tools/test-continuity-portability-w6-clean-clone.py",
+      "owner": "continuity-portability-w6-clean-clone",
+      "role": "deferred-registry-shard",
+      "depends_on": [],
+      "focused_shard": "_tools/test-continuity-portability-w6-clean-clone.py"
+    }
+  ]
+}
