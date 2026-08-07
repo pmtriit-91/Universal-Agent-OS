@@ -4,24 +4,49 @@
 from __future__ import annotations
 
 import json
+import sys
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "_tools"))
 
 from agent_os_context_memory import (
-    ACTIVE_TASK_STATES,
     ContextMemoryService,
     valid_task_scope,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
-TASK_ID = "aos15-w6-p1a1r-scope-path-separation"
+FIXTURE_TASK_ID = "task-scope-compatibility-fixture"
+FIXTURE_OWNER = "fixture-owner"
 
 
 def add_result(
     results: list[dict[str, Any]], identifier: str, passed: bool, **details: Any
 ) -> None:
     results.append({"id": identifier, "passed": passed, **details})
+
+
+def isolated_task_ledger(
+    service: ContextMemoryService, ledger: dict[str, Any]
+) -> dict[str, Any]:
+    fixture = deepcopy(ledger)
+    timestamp = "2026-08-07T00:00:00Z"
+    fixture["tasks"] = [
+        {
+            "id": FIXTURE_TASK_ID,
+            "title": "Task-scope compatibility fixture",
+            "owner": FIXTURE_OWNER,
+            "scope": ["docs/fixture.md"],
+            "base_commit": service.head(),
+            "status": "active",
+            "claimed_at": timestamp,
+            "updated_at": timestamp,
+            "evidence": [],
+        }
+    ]
+    return fixture
 
 
 def main() -> None:
@@ -35,15 +60,27 @@ def main() -> None:
         "repository-path-and-bounded-glob-accepted",
         all(valid_task_scope(item) for item in accepted),
     )
-    unsafe = ("../escape", "/absolute", "~/home", "C:/drive", "\\\\server\\share",
-              "docs//empty", "docs/control\x1f.md")
+    unsafe = (
+        "../escape",
+        "/absolute",
+        "~/home",
+        "C:/drive",
+        "\\\\server\\share",
+        "docs//empty",
+        "docs/control\x1f.md",
+    )
     add_result(
         results,
         "unsafe-path-forms-rejected",
         all(not valid_task_scope(item) for item in unsafe),
     )
-    unsupported = ("docs/**/nested", "docs/file?.py", "docs/[ab].py",
-                   "docs/foo**bar.py", "docs/file*.py")
+    unsupported = (
+        "docs/**/nested",
+        "docs/file?.py",
+        "docs/[ab].py",
+        "docs/foo**bar.py",
+        "docs/file*.py",
+    )
     add_result(
         results,
         "new-file-glob-or-ambiguous-glob-rejected",
@@ -56,7 +93,9 @@ def main() -> None:
         (
             not valid_task_scope(opaque)
             and valid_task_scope(opaque, allow_legacy=True)
-            and valid_task_scope(".agents/_tools/test-continuity*.py", allow_legacy=True)
+            and valid_task_scope(
+                ".agents/_tools/test-continuity*.py", allow_legacy=True
+            )
             and not valid_task_scope("Unknown opaque: scope", allow_legacy=True)
         ),
     )
@@ -67,20 +106,15 @@ def main() -> None:
         not errors and not stale and not conflicts,
         details={"errors": errors, "stale": stale, "conflicts": conflicts},
     )
-    active_opaque = deepcopy(ledger)
-    task = next(
-        item
-        for item in active_opaque.get("tasks", [])
-        if item.get("status") in ACTIVE_TASK_STATES
-    )
+    active_opaque = isolated_task_ledger(service, ledger)
+    task = active_opaque["tasks"][0]
     task["scope"] = [opaque]
     errors, _stale, _conflicts = service.validate_tasks(active_opaque, project_id)
     add_result(
         results,
         "active-opaque-ledger-scope-rejected",
         any(
-            item.get("code") == "TASK_SCOPE_UNSAFE"
-            and item.get("id") == task.get("id")
+            item.get("code") == "TASK_SCOPE_UNSAFE" and item.get("id") == task.get("id")
             for item in errors
         ),
     )
@@ -101,9 +135,36 @@ def main() -> None:
             and rejected.get("reason_codes") == ["TASK_SCOPE_UNSAFE"]
         ),
     )
-    continued = service.plan_continue_task(
-        {"task_id": TASK_ID, "owner": "codex-maintainer", "evidence": []}
-    )
+    continuation_task = isolated_task_ledger(service, ledger)["tasks"][0]
+    continuation_ledger = {
+        "schema_version": 1,
+        "project_id": project_id,
+        "tasks": [
+            continuation_task,
+            {
+                **deepcopy(continuation_task),
+                "id": "historical-task-scope-fixture",
+                "title": "Historical task-scope compatibility fixture",
+                "scope": [".agents/_tools/test-continuity*.py"],
+                "status": "handed-off",
+            },
+        ],
+    }
+    original_document = service.document
+
+    def fixture_document(relative: str, default: Any) -> Any:
+        if relative == "project/context/active-tasks.json":
+            return continuation_ledger
+        return original_document(relative, default)
+
+    with patch.object(service, "document", side_effect=fixture_document):
+        continued = service.plan_continue_task(
+            {
+                "task_id": FIXTURE_TASK_ID,
+                "owner": FIXTURE_OWNER,
+                "evidence": [],
+            }
+        )
     add_result(
         results,
         "historical-globs-do-not-block-continuation",

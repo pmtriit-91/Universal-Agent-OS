@@ -489,3 +489,29 @@ mutation, compatibility wrapper hoặc automatic retry.
 Exact next sau durable handoff NAV-CM-A4 chỉ là **NAV-CM-A5** với fixture isolation
 đã giới hạn trong leaf. A6–B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked;
 debt `cli-schema-topology` vẫn thuộc NAV-X.
+
+## NAV-CM-A5 Final Review
+
+NAV-CM-A5 trên base `fbd977444b7224315c89443f6027cdc8af9d8b5d` đã chuyển duy
+nhất task-scopes shard vào `_tools/context_memory/test_task_scopes.py`. Neo `ROOT`
+đổi từ `parents[1]` sang `parents[2]` và leaf tự thêm `_tools` vào import path. Không
+có current caller literal trong `module-topology.json` hoặc eval registry nên hai
+authority này không cần mutation; task-ledger segment và handoff lịch sử giữ nguyên.
+
+Fixture isolation chỉ nằm trong leaf theo authority A5: test tạo ledger v1 tổng hợp
+gồm một active target có canonical scope và một handed-off historical sibling có
+legacy glob, rồi patch read boundary trong phạm vi lập continuation plan. Baseline
+khi ledger rỗng từng crash `StopIteration`; sau claim tái hiện đúng `7/8` với duy nhất
+`historical-globs-do-not-block-continuation` fail. Sau isolation, focused shard đạt
+`8/8` mà không đổi Context Memory runtime/API/UX.
+
+Final Review: **PASS**. Context Memory aggregate đạt `55/55`. Documentation
+governance và phase-review contract đều `6/6`, capacity contract `10/10`, portable
+paths `12/12`; Ruff/format sạch và Pyright không có lỗi. Capacity replay là
+`ADMITTED` tại `188/420` source/test và `26/100` documentation;
+root cardinality giảm `106 -> 105`, không thêm root file và chỉ bỏ
+`test-context-memory-task-scopes.py`. Không có compatibility wrapper hoặc automatic
+retry.
+
+Exact next sau durable handoff NAV-CM-A5 chỉ là **NAV-CM-A6**. A7–B7, NAV-CP,
+NAV-DOM, NAV-X và P2a2b tiếp tục blocked; debt `cli-schema-topology` vẫn thuộc NAV-X.

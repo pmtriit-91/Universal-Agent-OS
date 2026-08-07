@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cm-a4-working",
-  "created_at": "2026-08-07T11:50:15Z",
+  "release_id": "aos15-w6-nav-cm-a5-working",
+  "created_at": "2026-08-07T12:01:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "6c86551d99406c4a82bf4fdad255b46ffef9985e"
+    "created_from_repository_head": "fbd977444b7224315c89443f6027cdc8af9d8b5d"
   },
   "excluded_scopes": [
     "project/**",
@@ -398,6 +398,11 @@
       "sha256": "8518cd1d0e008400fa1371398244c5041cd99138fca6dc956805713f6b49ef33"
     },
     {
+      "path": "_tools/context_memory/test_task_scopes.py",
+      "type": "file",
+      "sha256": "47816275705e39bfc5385dde765f69893d88fea630cf9f739e84fa059f4374c2"
+    },
+    {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
       "type": "file",
       "sha256": "717d26c0b364720211ac62dcd7c8f33a13a609d02191035d2bed546f7797dc08"
@@ -731,11 +736,6 @@
       "path": "_tools/test-context-memory-health-extraction.py",
       "type": "file",
       "sha256": "edbc8c9e512cd1cc3c3da3209b063e726b06b74c16bac3c1e5d52560ed4e62bc"
-    },
-    {
-      "path": "_tools/test-context-memory-task-scopes.py",
-      "type": "file",
-      "sha256": "500e57044301eb999ea64542b11f1ac95ca69926f3c33fc9e636a118b6bc22fe"
     },
     {
       "path": "_tools/test-context-memory-transaction-lock.py",
