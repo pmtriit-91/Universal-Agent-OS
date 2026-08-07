@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-a5-task-scopes-shard` — Migrate Context Memory task-scopes shard with fixture isolation (owner: `Agent OS Codex`, base: `fbd977444b72`)
+- `aos15-w6-nav-cm-a5-task-scopes-shard` — Migrate Context Memory task-scopes shard with fixture isolation (owner: `Agent OS Codex`, base: `d1dd8cb5f4c9`)
