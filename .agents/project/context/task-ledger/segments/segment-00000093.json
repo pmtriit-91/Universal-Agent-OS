@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000093",
+  "sequence": 93,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cm-b2-evidence-extraction-shard",
+      "title": "Migrate Context Memory evidence-extraction shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-context-memory-evidence-extraction.py",
+        ".agents/_tools/context_memory/test_evidence_extraction.py",
+        ".agents/_tools/module-topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "372ad850d502f0d44a3b45c89ef31fb6cbf624c0",
+      "status": "handed-off",
+      "claimed_at": "2026-08-07T12:53:31Z",
+      "updated_at": "2026-08-07T12:58:05Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1dbf7cb426e6fd2ca6cd230a.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-context-memory-evidence-extraction.py",
+        ".agents/_tools/module-topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/context_memory/test_evidence_extraction.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000092",
+  "successor": null
+}
