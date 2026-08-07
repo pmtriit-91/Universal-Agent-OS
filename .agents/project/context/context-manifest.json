@@ -62,7 +62,7 @@
     }
   ],
   "active_task_ledger": "project/context/active-tasks.json",
-  "active_task_ledger_sha256": "040fb455b54d24a39cfd0aaece436f752e31aa19d8eabd6dcaf75f1f650b59f1",
+  "active_task_ledger_sha256": "290c04cc9a2afebde8cf2cf6be5dedaa2a0a0388030e35c91b719112bb26622d",
   "handoff_directory": "project/context/handoffs",
   "projection": "skills/project-memory/SKILL.md",
   "budgets": {
@@ -71,6 +71,6 @@
     "cold_max_records": 5000,
     "projection_max_bytes": 16384
   },
-  "refreshed_at": "2026-08-07T03:17:29Z",
-  "refreshed_commit": "cfe8dbee6d6483f86629bb1149078cf07baf7bf6"
+  "refreshed_at": "2026-08-07T03:23:18Z",
+  "refreshed_commit": "b2116a021e093d80949a77843d60dc6eae5cfbc0"
 }

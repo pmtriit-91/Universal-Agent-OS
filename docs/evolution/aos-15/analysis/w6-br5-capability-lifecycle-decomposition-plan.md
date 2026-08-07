@@ -1,0 +1,130 @@
+# W6 BR5-CL capability lifecycle decomposition plan
+
+Trạng thái: authority phân rã bounded cho node `CL` trong BR5. Parent graph, phase
+boundary và resume gate vẫn thuộc
+[W6 bloat containment plan](w6-bloat-containment-plan.md).
+
+## Boundary và checkpoint
+
+CL0 là inventory/documentation-only tại base
+`b2116a021e093d80949a77843d60dc6eae5cfbc0`, sau LC terminal receipt
+`handoff-574b5a0340e072d4e67e87e2`. CL0 không sửa source, test, schema, manifest
+payload, telemetry hoặc release state. X, legacy migration, P2a2b và hosted CI tiếp
+tục blocked.
+
+Architecture challenge trả `STOP_AND_SPLIT`. Năm nhãn concern ban đầu không phải
+năm claim executable: CL1 trộn foundation, platform privacy và telemetry; CL3 trộn
+release-manifest ownership với integration assembly. Chuyển nguyên hai family này
+sẽ vượt một concern boundary và không để đủ proof trong ceiling `480`. Graph hữu
+hạn vì vậy dùng đúng tám leaf tuần tự:
+
+`CL1F -> CL1P -> CL1T -> CL2 -> CL3M -> CL3B -> CL4 -> CL5`.
+
+Mỗi leaf chỉ mở sau terminal handoff và Context Memory refresh của predecessor.
+
+## Inventory tái lập
+
+| Surface | Baseline đã đo |
+| --- | --- |
+| Public owner | `_tools/agent_os_capability_lifecycle.py`, `1.710` physical line, `64` callable unit, `1.531` function-line |
+| Existing drivers | capability lifecycle `23/23`; telemetry privacy `10/10` |
+| Public imports | CLI, domain và control-center import `CapabilityLifecycleService`; tests/domain import constants và helper công khai |
+| Runtime callers | CLI gọi plan/apply/state/rollback/usage/recover; MCP và control-center đi qua CLI/domain/service hiện hữu |
+| Monkeypatch | Không có facade-level patch; method nội bộ gọi qua `self` nên instance patchability vẫn là compatibility contract |
+| Topology | Chưa có `capability_lifecycle/`; root index có năm domain |
+| Root cardinality | Direct `_tools` giữ `110`; module/shard mới phải nested một tầng |
+
+Family và ordered AST dưới đây ổn định tại 12 checkpoint từ BR5a refresh
+`24d68d9` qua RS/TX/toàn bộ LC đến CL0 base. Hash dùng newline-joined
+`ast.dump(..., include_attributes=False)` theo đúng thứ tự khai báo trong row.
+
+## Graph hữu hạn và Capacity Gate
+
+| Leaf | Exact function/method family | Baseline | Ordered AST SHA256 | Module đích | Envelope |
+| --- | --- | ---: | --- | --- | --- |
+| CL1F | generic time/hash/JSON/path/receipt helpers; service init/path/Git/read/document/protected digest/budget/runtime candidate-decision persistence/base documents/ownership | 143 | `110120d7b35e4811390cdf7a1cfe98178821ac4037545721659207cef40973d4` | `capability_lifecycle/shared.py` | max 7 path; growth 420; module 270; shard 138; topology +12; 8 case |
+| CL1P | `windows_dpapi`, `usage_receipt_errors`, `recent_jsonl_lines` | 173 | `ae23684562bb53ac7723b79aaadb4050bf8bc296b5824165f8d0e85a04976a65` | `capability_lifecycle/platform_privacy.py` | max 6 path; growth 420; module 230; shard 178; topology +12; 8 case |
+| CL1T | telemetry key/HMAC/append/record/review và `queue` | 205 | `ff53f1703fb48fd16248118c6bd0c16db0e7ffd6a346d709f467e9cd3d1c3dae` | `capability_lifecycle/telemetry.py` | max 6 path; growth 440; module 260; shard 168; topology +12; 8 case |
+| CL2 | candidate activation/descriptor/snapshot validation, inventory, assembly preparation và shadow routing | 246 | `09bb74c8846d87461006a3fe4b26b52c857bea9472fe792c2738f1cadef58caa` | `capability_lifecycle/candidate_validation.py` | max 6 path; growth 480; module 310; shard 158; topology +12; 8 case |
+| CL3M | release overlay, working-manifest render và verification | 74 | `b494ade9e5844ec1716b82bc892bdd22e12a17031a9c5265443beeb328680072` | `capability_lifecycle/manifest_builder.py` | max 6 path; growth 300; module 120; shard 168; topology +12; 8 case |
+| CL3B | `build_integration` | 203 | `b3073a11430c22d7c0d76e3ba7fd33b9afcbe5316fae12c8f32001dd07d1e8da` | `capability_lifecycle/integration_builder.py` | max 6 path; growth 440; module 260; shard 168; topology +12; 8 case |
+| CL4 | diff/create plan, integration/update comparison và state-change planning | 157 | `0f1387b550544a635a85e7bcc30690b8bd862126082e7185639eba48d438386b` | `capability_lifecycle/state_planning.py` | max 6 path; growth 400; module 220; shard 168; topology +12; 8 case |
+| CL5 | lock, restore/write/verify, apply, recover và rollback planning | 274 | `aeb5b0077cb5f2b594cc0fba4039e1f77f751be7c732ba73358b6b9ff98901b1` | `capability_lifecycle/transaction_engine.py` | max 6 path; growth 480; module 335; shard 133; topology +12; 8 case |
+
+`growth` chỉ tính source/test addition; facade deletion không che addition. Mỗi leaf
+có documentation ceiling `100`, data `0`, max file `2 MiB`. Module + shard +
+topology không được vượt growth ceiling. Nếu exact transfer không vừa envelope thì
+`STOP_AND_SPLIT` trước mutation; graph đã ở giới hạn tám leaf nên không được tăng
+ceiling, giảm case hoặc gộp concern để đi tiếp.
+
+CL1F là leaf duy nhất tạo domain navigation. Exact non-generated scope tối đa gồm:
+
+1. public facade;
+2. module owner mới;
+3. focused shard mới;
+4. `capability_lifecycle/topology.json`;
+5. `_tools/module-topology-index.json` chỉ tại CL1F;
+6. plan hiện tại;
+7. working manifest khi Core refresh yêu cầu.
+
+CL1P–CL5 không sửa root index. Generated task/context/projection/receipt và working
+manifest được kê riêng theo class, không dùng để mở rộng source scope. Hai driver
+hiện hữu là regression `NO_APPEND`; focused parity mới nằm trong nested shard có
+selector, progress và case ID ổn định.
+
+## Dependency và compatibility contract
+
+Facade tiếp tục sở hữu stable entrypoint, `CapabilityLifecycleService` composition
+và `main`. Public constants/helper được direct re-export để import identity,
+signature và default giữ nguyên. Internal owner không import ngược facade và không
+duplicate contract. Mixin tiếp tục dispatch qua `self`, giữ instance monkeypatch.
+
+Dependency direction cố định:
+
+```text
+shared <- platform_privacy <- telemetry
+shared <- candidate_validation
+shared <- manifest_builder
+candidate_validation + manifest_builder <- integration_builder
+shared + candidate_validation + manifest_builder + integration_builder <- state_planning
+shared + manifest_builder + state_planning <- transaction_engine
+agent_os_capability_lifecycle facade -> mọi owner đã mở
+```
+
+Class composition cuối giữ higher-level transaction/planning trước lower-level
+owners và shared base trong MRO. Không module sâu hơn một tầng, wildcard re-export,
+reverse import hoặc package requirement mới.
+
+## Risk controls và acceptance
+
+| Risk | Control bắt buộc |
+| --- | --- |
+| DPAPI/key handling đổi platform semantics | exact AST/signature, Windows-mode fixture, fail-closed key và binary receipt proof |
+| Telemetry lộ prompt/evidence | exact schema, HMAC domain separation, bounded input/tail và raw-free persistence |
+| Candidate gate/order đổi | blocked gate, license, snapshot, path traversal và descriptor reason parity |
+| Manifest ownership sai | release/application/runtime classification, symlink safety và byte-exact working manifest |
+| Integration/state plan tự mutation | zero-write proof, exact diff/hash/expiry/head/policy checks |
+| Apply/recovery mất bytes | write-ahead journal, injected failure after every write, byte-exact rollback và protected digest |
+| Facade/CLI/MCP lệch | direct import identity, class signature, CLI flag/exit/JSON và domain/control-center parity |
+| Discoverability/cardinality xấu | one-hop root index, domain topology và direct `_tools` `110/110` |
+
+Verification tối thiểu của mỗi leaf gồm focused shard, capability lifecycle `23/23`,
+telemetry privacy `10/10` khi concern liên quan, direct consumers, CLI/domain/MCP
+parity, Ruff, Pyright, compile, lifecycle/Core/Adapter và manifest cardinality.
+Mọi executable suite chạy dưới timeout `120s`, heartbeat `5s`, process-tree kill và
+zero automatic retry. Hosted CI vẫn manual và không được dispatch trong CL.
+
+## Exit và exact next
+
+CL0 hoàn tất khi Final Review xác nhận plan khớp current Git, inventory/hash tái lập,
+baseline local pass và chỉ documentation/context mutation; sau đó content commit,
+terminal handoff và refresh riêng. Exact next chỉ là inventory replay rồi claim CL1F
+trên refreshed base. CL1P–CL5, X, legacy migration và P2a2b tiếp tục blocked.
+
+## CL0 Final Review
+
+Kết quả: **PASS**. Exact base/HEAD là `b2116a021e093d80949a77843d60dc6eae5cfbc0`;
+63/64 callable unit được phân vào đúng tám leaf, còn `main` ở facade. Hai baseline
+pass `23/23` và `10/10`; documentation governance và phase-review contract cùng
+pass `6/6`. Diff CL0 chỉ gồm plan này và generated Context Memory task projection;
+không có source/test/schema/manifest/telemetry mutation. Không dispatch hosted CI.
