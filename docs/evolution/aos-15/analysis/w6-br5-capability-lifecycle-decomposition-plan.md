@@ -253,3 +253,30 @@ owner `96/120`, shard `101/168`, topology `8/12`, direct root `110/110`. Focused
 Working manifest/Core, lifecycle và Adapter phải được refresh/verify trước content
 commit. Genesis `missing` và 23 historical handoff reference vẫn nonblocking. Exact
 next sau terminal handoff/refresh chỉ là CL3B; CL4–CL5 và hosted CI chưa mở.
+
+## CL3B inventory checkpoint
+
+Base đã refresh là `80605f4e26ba9eee7fd86bf8da0ea2836bdcecf1`; exact family
+replay giữ 1 method, 203 function-lines và SHA-256
+`b3073a11430c22d7c0d76e3ba7fd33b9afcbe5316fae12c8f32001dd07d1e8da`.
+Admission **ADMITTED** với 6 non-generated path, direct-root cardinality `110/110`,
+growth ceiling `440`, module `260`, shard `168`, documentation `100`, data `0`.
+CL3B chỉ mở validated integration document construction; CL4–CL5 vẫn blocked.
+Hosted CI không được dispatch.
+
+## CL3B Final Review
+
+Kết quả: **PASS_AFTER_REMEDIATION**. Exact transfer giữ nguyên AST, signature và
+behavior; composition đặt integration builder trước manifest/candidate/telemetry/
+shared, public facade giữ method identity và constructor, owner không reverse-import.
+Direct-consumer probe ban đầu dùng sai import root rồi sai tên CLI; exact runner đã
+được sửa thành bốn consumer thực và pass, không có product mutation từ remediation.
+
+Final admission đạt source/test `362/440`, documentation dưới `100`, data `0`, owner
+`235/260`, shard `117/168`, topology `10/12`, direct root `110/110`. Focused pass
+`8/8`, capability regression `23/23`, telemetry privacy `10/10`, direct consumers
+`4/4`; Ruff scoped, format, compile, diff check và Pyright exact-target `3/3` đều
+sạch. Working manifest/Core, lifecycle và Adapter phải được refresh/verify trước
+content commit. Genesis `missing` và 23 historical handoff reference vẫn
+nonblocking. Exact next sau terminal handoff/refresh chỉ là CL4; CL5 và hosted CI
+chưa mở.

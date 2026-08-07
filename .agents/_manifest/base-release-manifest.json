@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-cl3m-manifest-builder-working",
-  "created_at": "2026-08-07T07:09:32Z",
+  "release_id": "aos15-w6-br5-cl3b-integration-builder-working",
+  "created_at": "2026-08-07T07:20:53Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "41bc1635215b1f9af5e89b314ca79f13823e17c9"
+    "created_from_repository_head": "80605f4e26ba9eee7fd86bf8da0ea2836bdcecf1"
   },
   "excluded_scopes": [
     "project/**",
@@ -125,7 +125,7 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "baf3e4dba0de9eaa6da0401cc1ea607014f4441364f34bd3645b1bfc679b9087"
+      "sha256": "8e7613183edd6f33ed6473cf4ec6d1ba7fd73edd22ba21bf6420a7862ba93605"
     },
     {
       "path": "_tools/agent_os_capacity.py",
@@ -263,6 +263,11 @@
       "sha256": "cfaee4db7ce26b76e131a9f54a35ed84ebffaa653a4024d247eee9b1d7f453e5"
     },
     {
+      "path": "_tools/capability_lifecycle/integration_builder.py",
+      "type": "file",
+      "sha256": "431503887811620c99a0d3e822d61b05db4af1d403e254060840aa82472b9f4a"
+    },
+    {
       "path": "_tools/capability_lifecycle/manifest_builder.py",
       "type": "file",
       "sha256": "695873832e5dcf0b682cc49da37bfd6ec41257d7c8ea5fe5bd18597abe99b772"
@@ -288,6 +293,11 @@
       "sha256": "54891e91f0c943f4d3a53844e4ccafbc80690833a2fd8fea8ea7a30171fe7c6a"
     },
     {
+      "path": "_tools/capability_lifecycle/test_integration_builder.py",
+      "type": "file",
+      "sha256": "4164588f7e7ba6e5eb62ee01291d3fb78b3cbe2ca3986ae507faa484b724a5c3"
+    },
+    {
       "path": "_tools/capability_lifecycle/test_manifest_builder.py",
       "type": "file",
       "sha256": "6f268890caa303a679901a358fa0b78f245116f7f23d9d7903346c4e58424624"
@@ -310,7 +320,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "369b8d38af76c65a899633d758dba78486fa9a9dea03b62ac47cab648040a51a"
+      "sha256": "845ddf5def2898231dc36bb7bf2ddb7250246e0d66429d68d805c13296764baa"
     },
     {
       "path": "_tools/check-committed-whitespace.py",
