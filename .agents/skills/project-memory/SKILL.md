@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl1p-platform-privacy` — Extract capability lifecycle platform privacy contracts (owner: `Agent OS Codex`, base: `457979dbc5dd`)
+- `aos15-w6-br5-cl1p-platform-privacy` — Extract capability lifecycle platform privacy contracts (owner: `Agent OS Codex`, base: `bf9300b559e4`)
