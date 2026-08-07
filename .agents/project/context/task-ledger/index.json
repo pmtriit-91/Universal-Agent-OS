@@ -904,6 +904,16 @@
       "sha256": "87e72d0bab8b8f0b7ea47fb12e9219568dc856ce747c33c17123340f0bea2fd0",
       "project_id": "universal-agent-os",
       "predecessor": "segment-00000088",
+      "successor": "segment-00000090"
+    },
+    {
+      "segment_id": "segment-00000090",
+      "sequence": 90,
+      "record_count": 1,
+      "byte_count": 1435,
+      "sha256": "23f47fea112cf9b0b4116ac40fdc0254e7b9655554e58cc0a5e92ed1817d40f3",
+      "project_id": "universal-agent-os",
+      "predecessor": "segment-00000089",
       "successor": null
     }
   ]

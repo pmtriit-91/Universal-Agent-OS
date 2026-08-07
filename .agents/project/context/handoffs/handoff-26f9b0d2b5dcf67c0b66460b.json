@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-26f9b0d2b5dcf67c0b66460b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cm-a6-transaction-lock-shard",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "6f24a0fbedde3d9a1f8c0b200b0efbc8bf5a08c8",
+  "created_at": "2026-08-07T12:37:49Z",
+  "verified_outcomes": [
+    "NAV-CM-A6 chuyển duy nhất transaction-lock shard vào _tools/context_memory/test_transaction_lock.py; ROOT đổi từ parents[1] sang parents[2], mode 100755 được giữ nguyên và leaf thêm _tools vào import path trước facade import.",
+    "Current stale-lock aggregate caller trỏ sang nested path; module-topology và eval registry không có literal caller nên không mutation. Không đổi Context Memory runtime/API/UX hoặc thêm compatibility wrapper.",
+    "Focused shard giữ parity 6/6; W6 stale-lock selector đạt 4/4 proof; Context Memory aggregate 55/55, documentation 6/6, phase-review 6/6, capacity contract 10/10 và portable paths 12/12.",
+    "Capacity ADMITTED tại 172/420 source/test và 23/100 documentation; root cardinality giảm 105 xuống 104. Ruff/format sạch, Pyright không lỗi; Core 375/375 và lifecycle/Adapter BOUND; content commit e64bae3 và continuation commit 6f24a0f đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CM-A7 bounded-load shard là exact next và vẫn phải inventory/claim trên refreshed base; B1-B7 chưa được mở.",
+    "Debt cli-schema-topology vẫn thuộc NAV-X; NAV-CM-A6 không sửa hoặc claim correction sớm.",
+    "NAV-CM-A7 đến B7, NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; 23 historical handoff warning và Genesis missing vẫn nonblocking ngoài scope."
+  ],
+  "next_action": "Commit/push terminal handoff và refresh Context Memory; sau đó chỉ inventory replay và claim NAV-CM-A7 bounded-load shard trên exact refreshed base.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/test_transaction_lock.py",
+      "sha256": "dd79f7462e3c3ec969cecce4e8648b6b30dfd80b968f3d3b445e63d428979cf0",
+      "git_commit": "6f24a0fbedde3d9a1f8c0b200b0efbc8bf5a08c8"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+      "sha256": "1332ecd74fdfc8e96b8d4950893c2c109abe94f1dd5b1d4b656c29a22fa8fdec",
+      "git_commit": "6f24a0fbedde3d9a1f8c0b200b0efbc8bf5a08c8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "f9716bac92e294157f3f0bc606925dcfb80b269aea4cfce9c520e560d7cd1b74",
+      "git_commit": "6f24a0fbedde3d9a1f8c0b200b0efbc8bf5a08c8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4521de57bdecd5720d281150069620c7ab9de06112ab19e881e156313c37e0f7",
+      "git_commit": "6f24a0fbedde3d9a1f8c0b200b0efbc8bf5a08c8"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-07be8a36fd6ee490945790af.json",
+      "sha256": "6987a2df6978e60f04ed0827414cbb0b2d0e7387df0d3ec900e0b62a2cdb446c",
+      "git_commit": "6f24a0fbedde3d9a1f8c0b200b0efbc8bf5a08c8"
+    }
+  ],
+  "content_sha256": "ed81050e958ed675f454213731417a80b526cf994a20e5e196225ef7a585e30a"
+}
