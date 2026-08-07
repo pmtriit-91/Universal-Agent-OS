@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-b1-health-extraction-shard` — Migrate Context Memory health-extraction shard (owner: `Agent OS Codex`, base: `07be319498ff`)
+- `aos15-w6-nav-cm-b1-health-extraction-shard` — Migrate Context Memory health-extraction shard (owner: `Agent OS Codex`, base: `2a94df2b5fdb`)
