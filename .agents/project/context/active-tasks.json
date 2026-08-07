@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-a0-topology-bootstrap",
-      "title": "Bootstrap one-hop Continuity portability topology",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/module-topology-index.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "71b9bf1dcb1a64e227b363f93be4ecfa4c9995f6",
-      "status": "active",
-      "claimed_at": "2026-08-07T14:54:50Z",
-      "updated_at": "2026-08-07T14:58:42Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-164004ed4cc54e5b4bee497b.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/test-continuity-portability-w6.py",
-        ".agents/_tools/module-topology-index.json",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "f8583f54f5db96695c39fa79eadebde91aea62b52d89c01fc4b9a1ea37aff764"
+    "sha256": "a1ab0321c0fae093488b94af94cc6fe3df8b0b73d023948d5008adcd5ae7e5a4"
   }
 }
