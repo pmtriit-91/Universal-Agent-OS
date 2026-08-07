@@ -39,6 +39,15 @@
     },
     {
       "entrypoint": "_tools/test_continuity_portability_support.py",
+      "owner": "continuity-portability-f7-bridge-cleanup",
+      "role": "temporary-compatibility-bridge",
+      "depends_on": [
+        "_tools/continuity_portability/test_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-portability.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_portability/test_support.py",
       "owner": "continuity-portability-shared-support",
       "role": "shared-fixture-support",
       "depends_on": [],
