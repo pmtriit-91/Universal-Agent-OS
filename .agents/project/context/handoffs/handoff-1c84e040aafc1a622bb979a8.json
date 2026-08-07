@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1c84e040aafc1a622bb979a8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cm-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "6225d557338220b01ce31eed7d18471dd8960fbd",
+  "created_at": "2026-08-07T08:00:23Z",
+  "verified_outcomes": [
+    "NAV-CM inventory trên base 5b8c5be đo đúng 14 focused shard, 2520 dòng và 119 executable case; aggregate Context Memory driver vẫn giữ stable root path.",
+    "Parent ceiling ba child không khả thi nên STOP_AND_SPLIT trước source mutation thành hai sub-plan A/B, mỗi sub-plan bảy leaf và mỗi leaf chỉ move một shard.",
+    "Mỗi leaf giữ tối đa tám non-generated path, 420 source/test growth, 10 case, timeout 120 giây, heartbeat 5 giây và zero retry. Content commit 3c47c16 đã push lên origin/main.",
+    "Inventory capacity ADMITTED tại source/test 0/0 và documentation 46/120; documentation 6/6, phase-review 6/6, capacity contract 10/10, Core 375/375 và lifecycle/Adapter BOUND."
+  ],
+  "unresolved_risks": [
+    "A3 có baseline 9/10 ở cli-schema-topology và vẫn thuộc NAV-X correction owner; migration không được claim correction sớm.",
+    "A5 có baseline 7/8 do hard-coded historical task continuation; A5 chỉ được fixture-isolate test này, không đổi Context Memory runtime.",
+    "NAV-CP, NAV-DOM, NAV-X và P2a2b tiếp tục blocked; 23 historical handoff warning và Genesis missing vẫn nonblocking ngoài scope."
+  ],
+  "next_action": "Commit/push terminal handoff và refresh Context Memory; sau đó chỉ inventory replay và claim NAV-CM-A1 task-ledger focused shard move trên exact refreshed base.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c8e47d7a011fa191586b05b26c407cbe067224781c72c1926373bfba4ece05dc",
+      "git_commit": "6225d557338220b01ce31eed7d18471dd8960fbd"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "c96b423165913b7bcc2f097f03e00b51546296b89d79adfdd7408a87f68c4f20",
+      "git_commit": "6225d557338220b01ce31eed7d18471dd8960fbd"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "06af08d6f90c1010aa49d02ae26fc55b05da670776e8d6b40c87be4ff6adec20",
+      "git_commit": "6225d557338220b01ce31eed7d18471dd8960fbd"
+    },
+    {
+      "path": ".agents/_tools/test-context-memory-task-ledger.py",
+      "sha256": "98651e5eb5f27b13ea2c60c50ea79ab9613183e6e82011e14c2bbd92d32aaad7",
+      "git_commit": "6225d557338220b01ce31eed7d18471dd8960fbd"
+    },
+    {
+      "path": ".agents/_tools/module-topology.json",
+      "sha256": "dbd8b5684542fc44cb63a95970bcdc35cd9e7ba8b1e264ee6b548841257b10b3",
+      "git_commit": "6225d557338220b01ce31eed7d18471dd8960fbd"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "6225d557338220b01ce31eed7d18471dd8960fbd"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "8a457672870f32b403ccc2ef8ac4a7dfcbca7044f0f84b7b505eac59c2633029",
+      "git_commit": "6225d557338220b01ce31eed7d18471dd8960fbd"
+    }
+  ],
+  "content_sha256": "3e0201de2492852208ecb296c26206d780fcf9b57dd5aeffd17e1e8fe841f6ee"
+}
