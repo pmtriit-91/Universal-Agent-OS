@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl5-transaction-engine` — Extract capability lifecycle transaction engine (owner: `Agent OS Codex`, base: `443981a50ac4`)
+- `aos15-w6-br5-cl5-transaction-engine` — Extract capability lifecycle transaction engine (owner: `Agent OS Codex`, base: `89024fcd0457`)
