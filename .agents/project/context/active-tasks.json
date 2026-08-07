@@ -1,41 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-br5-cl2-candidate-validation",
-      "title": "Extract capability lifecycle candidate validation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/capability_lifecycle/candidate_validation.py",
-        ".agents/_tools/capability_lifecycle/test_candidate_validation.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "5fd0db8bd8346495a0bc22c3cccb1a6a4797f06d",
-      "status": "active",
-      "claimed_at": "2026-08-07T06:50:12Z",
-      "updated_at": "2026-08-07T06:59:12Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-26dd2695a4be781f8c364f69.json",
-        "docs/evolution/aos-15/analysis/w6-br5-capability-lifecycle-decomposition-plan.md",
-        ".agents/_tools/agent_os_capability_lifecycle.py",
-        ".agents/_tools/test-capability-lifecycle.py",
-        ".agents/_tools/test-telemetry-privacy.py",
-        ".agents/_tools/capability_lifecycle/platform_privacy.py",
-        ".agents/_tools/capability_lifecycle/shared.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        ".agents/_tools/capability_lifecycle/candidate_validation.py",
-        ".agents/_tools/capability_lifecycle/test_candidate_validation.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "179b1a5b04655d1280ea3e17d8717ac77ebed0699eabafadf6123ce3cfa556e1"
+    "sha256": "b7c38439667b64c41d20b8bd32633956f8a7952be4da8ad8a372fbe6a6df9463"
   }
 }
