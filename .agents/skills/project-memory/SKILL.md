@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-a5-path-security-move` — Move portability path-security shard and preserve path guards (owner: `Agent OS Codex`, base: `2a67b7cd3ec6`)
+- `aos15-w6-nav-cp-a5-path-security-move` — Move portability path-security shard and preserve path guards (owner: `Agent OS Codex`, base: `07d00a3bccaf`)
