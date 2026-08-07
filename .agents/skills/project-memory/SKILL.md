@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cm-a7-bounded-load-shard` — Migrate Context Memory bounded-load shard (owner: `Agent OS Codex`, base: `26059503828a`)
+- `aos15-w6-nav-cm-a7-bounded-load-shard` — Migrate Context Memory bounded-load shard (owner: `Agent OS Codex`, base: `18f2db4cf139`)
