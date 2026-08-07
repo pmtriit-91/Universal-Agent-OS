@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-br5-cl3b-integration-builder` — Extract capability lifecycle integration builder (owner: `Agent OS Codex`, base: `80605f4e26ba`)
+- `aos15-w6-br5-cl3b-integration-builder` — Extract capability lifecycle integration builder (owner: `Agent OS Codex`, base: `17dd83603517`)
