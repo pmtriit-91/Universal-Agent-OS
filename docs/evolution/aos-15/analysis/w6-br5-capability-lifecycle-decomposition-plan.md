@@ -151,3 +151,28 @@ Focused pass `8/8`, capability regression `23/23`, telemetry privacy `10/10`,
 direct consumers `4/4`; Pyright, Ruff, compile và diff check sạch. Core khớp
 `361/361`, lifecycle và Adapter đều `BOUND`. Genesis vẫn `missing` nhưng không
 block; CL1P–CL5 và hosted CI không mở trong leaf này.
+
+## CL1P inventory checkpoint
+
+Base đã refresh là `457979dbc5dd06272eba13ee520119809d5aeb02`; exact family
+replay giữ 3 unit, 173 function-lines và SHA-256
+`ae23684562bb53ac7723b79aaadb4050bf8bc296b5824165f8d0e85a04976a65`.
+Admission **ADMITTED** với 6 non-generated path, direct-root cardinality `110/110`,
+growth ceiling `420`, module `230`, shard `178`, documentation `100`, data `0`.
+CL1P chỉ mở DPAPI, exact receipt validation và bounded JSONL tail; CL1T–CL5 vẫn
+blocked. Hosted CI không được dispatch.
+
+## CL1P Final Review
+
+Kết quả: **PASS_AFTER_REMEDIATION**. Formatter từng giữ nguyên AST nhưng đổi exact
+family thành 181 physical function-lines; layout 173 dòng được khôi phục và khóa
+bằng formatter fence, không tăng budget. Final admission đạt source/test `381/420`,
+documentation `25/100`, data `0`, owner `217/230`, shard `154/178`, direct root
+`110/110`.
+
+Exact family giữ hash đã inventory; focused pass `8/8`, capability regression
+`23/23`, telemetry privacy `10/10`, direct consumers `4/4`; Pyright, Ruff scoped,
+format check, compile và diff check sạch. Public facade direct re-export toàn bộ
+identity/signature; owner không reverse-import. Core khớp `363/363`, lifecycle và
+Adapter đều `BOUND`; Genesis vẫn `missing` nhưng không block. CL1T–CL5 và hosted CI
+không mở trong leaf này.

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-br5-cl1f-shared-foundation-working",
-  "created_at": "2026-08-07T03:40:08Z",
+  "release_id": "aos15-w6-br5-cl1p-platform-privacy-working",
+  "created_at": "2026-08-07T03:53:49Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2743ca1b58b38fa6aaed47523d2a059b72682ade"
+    "created_from_repository_head": "457979dbc5dd06272eba13ee520119809d5aeb02"
   },
   "excluded_scopes": [
     "project/**",
@@ -125,7 +125,7 @@
     {
       "path": "_tools/agent_os_capability_lifecycle.py",
       "type": "file",
-      "sha256": "3e3c9cebf758863a4bcbafebc07b31f6554a28ee7528aaeb579770ec2632ed18"
+      "sha256": "e4930b11aa511b88bc851af84f7198ca58bbc99f3adef7071ed5f1332a02d61f"
     },
     {
       "path": "_tools/agent_os_capacity.py",
@@ -258,9 +258,19 @@
       "sha256": "049d44cb17878fcfa5fa438677c65f0e6fbf9243d0df9fe27eb2a871d870c854"
     },
     {
+      "path": "_tools/capability_lifecycle/platform_privacy.py",
+      "type": "file",
+      "sha256": "0055a569603a663d6cb15a3815871f95a068b917fa76d0bc3c19c2c08ba153d6"
+    },
+    {
       "path": "_tools/capability_lifecycle/shared.py",
       "type": "file",
       "sha256": "0fb8d7f2ebdddd843d9a22062581d7369998d96cb9ea254775c79424bc687ffc"
+    },
+    {
+      "path": "_tools/capability_lifecycle/test_platform_privacy.py",
+      "type": "file",
+      "sha256": "076c51427480c035b5577bb623ede01d9d1f4164c67c900d10d13350c5aa4ee1"
     },
     {
       "path": "_tools/capability_lifecycle/test_shared.py",
@@ -270,7 +280,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "cd529e386ce819f6826fb91a3a864245aec0d56dba9f9626b16d3855aa52e794"
+      "sha256": "eebaea21073982230f2ae00a8bccb60332d0bc59bfc2048b455589665ab10b99"
     },
     {
       "path": "_tools/check-committed-whitespace.py",
