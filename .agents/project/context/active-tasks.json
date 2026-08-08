@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-f1-stale-lock-primitive-placement",
-      "title": "Place the stale-lock primitive proof in the canonical family",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py",
-        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "ee9b20e2ad14089201a1280da83c12c2907ba277",
-      "status": "active",
-      "claimed_at": "2026-08-08T06:23:41Z",
-      "updated_at": "2026-08-08T06:23:41Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-2ebed9a1ffca716f8506d444.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock-primitive.py",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
-        ".agents/_tools/continuity_portability/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e92d6ad16f4d763a5bce57472befe9d9765caf5e5778e04fdd25a0b89bae57cf"
+    "sha256": "8a0be265a5b6d72d21e83c5b956a7cf9a511ff5fabf2dc9da406cb6a1b9b171e"
   }
 }
