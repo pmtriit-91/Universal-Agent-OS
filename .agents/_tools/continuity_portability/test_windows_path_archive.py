@@ -2,17 +2,22 @@
 """Focused P1a2b checks for archive portable-path collision admission."""
 
 import json
+import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
 
 from agent_os_context_memory import canonical_hash, receipt_hash, sha256_bytes
 from agent_os_continuity_portability import ContinuityPortabilityService, artifact_id
 from agent_os_continuity_portability_retention_archive import (
     ContinuityRetentionArchiveMixin,
 )
-from test_continuity_portability_support import prepare_fixture
+from continuity_portability.test_support import prepare_fixture
 
 
 class ArchiveBuilderHarness:

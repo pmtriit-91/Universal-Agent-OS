@@ -28,7 +28,7 @@ PROOFS = (
     ),
     (
         "archive-admission",
-        "test-continuity-portability-w6-windows-path-archive.py",
+        "continuity_portability/test_windows_path_archive.py",
         8,
     ),
     (

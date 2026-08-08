@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-e1-final",
-  "created_at": "2026-08-08T04:25:41Z",
+  "release_id": "aos15-w6-nav-cp-e2-final",
+  "created_at": "2026-08-08T04:39:22Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "db52dd18cc4fc3ffbd0cccffae8032214bd147ec"
+    "created_from_repository_head": "9306caf954697e5685cea9648150a6ecf1b9afc8"
   },
   "excluded_scopes": [
     "project/**",
@@ -518,6 +518,11 @@
       "sha256": "a5c0123aa0345d54224778149d638d5c12b71b5dc556f462a0bb66bc73ee1925"
     },
     {
+      "path": "_tools/continuity_portability/test_windows_path_archive.py",
+      "type": "file",
+      "sha256": "f0f23793b42422768b2f419088fc624e8d421acafce04e590db0bc9ab1df2faf"
+    },
+    {
       "path": "_tools/continuity_portability/test_windows_path_export.py",
       "type": "file",
       "sha256": "faab2f318d1e7c647e1de4f0878456574b47b25801dc20c52f851b262e2840ea"
@@ -525,7 +530,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "eeb8ed598e729f1a0f1d3c2277c9192919bf9341606525ed919a34f20e35b312"
+      "sha256": "33ed7f47fd5549ef3e14e4b44910e27426e5a79385c2cc6fa8d78d1eae97a376"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -898,11 +903,6 @@
       "sha256": "1332ecd74fdfc8e96b8d4950893c2c109abe94f1dd5b1d4b656c29a22fa8fdec"
     },
     {
-      "path": "_tools/test-continuity-portability-w6-windows-path-archive.py",
-      "type": "file",
-      "sha256": "735e5e483551618c5bccc19d3073db3ab3c1f44f7c31efbc7878116204999748"
-    },
-    {
       "path": "_tools/test-continuity-portability-w6-windows-path-restore.py",
       "type": "file",
       "sha256": "2da3f41a24917a7017965c9b0622e6af890bc76c1ce7e8465cf709ab83f20c5f"
@@ -910,7 +910,7 @@
     {
       "path": "_tools/test-continuity-portability-w6-windows-path.py",
       "type": "file",
-      "sha256": "c4097a5ab57803735b783377db2d109cc558fc09eedc5e1d25790e07ad1670f4"
+      "sha256": "ca3612227c60ac1e45163bbb289137d4d5f83625523c247f59fae39289e59f8c"
     },
     {
       "path": "_tools/test-continuity-portability-w6.py",

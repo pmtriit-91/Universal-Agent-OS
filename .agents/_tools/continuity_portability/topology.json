@@ -196,7 +196,7 @@
       "role": "executable-driver",
       "depends_on": [
         "_tools/continuity_portability/test_windows_path_export.py",
-        "_tools/test-continuity-portability-w6-windows-path-archive.py",
+        "_tools/continuity_portability/test_windows_path_archive.py",
         "_tools/test-continuity-portability-w6-windows-path-restore.py"
       ],
       "focused_shard": "_tools/test-continuity-portability-w6-windows-path.py"
@@ -211,13 +211,13 @@
       "focused_shard": "_tools/continuity_portability/test_windows_path_export.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-windows-path-archive.py",
+      "entrypoint": "_tools/continuity_portability/test_windows_path_archive.py",
       "owner": "continuity-portability-w6-windows-path-archive",
       "role": "focused-test-shard",
       "depends_on": [
-        "_tools/test_continuity_portability_support.py"
+        "_tools/continuity_portability/test_support.py"
       ],
-      "focused_shard": "_tools/test-continuity-portability-w6-windows-path-archive.py"
+      "focused_shard": "_tools/continuity_portability/test_windows_path_archive.py"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-w6-windows-path-restore.py",

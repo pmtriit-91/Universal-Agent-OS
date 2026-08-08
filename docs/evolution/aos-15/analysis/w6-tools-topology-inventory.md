@@ -1053,6 +1053,33 @@ phase-review `6/6`, portable paths `12/12` và capacity contract `10/10` đều 
 Final Review: **PASS**; không có blocker hoặc material finding mở trong E1.
 Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-E2 — Windows archive proof placement
+
+Tại base `9306caf954697e5685cea9648150a6ecf1b9afc8`, root Windows archive
+proof có `227` dòng, mode `0755`, SHA-256 `735e5e483551618c5bccc19d3073db3ab3c1f44f7c31efbc7878116204999748`
+và đúng tám case collision-admission. Baseline focused đạt `8/8` trong `1.128`
+giây. E2 chuyển nguyên `ArchiveBuilderHarness` cùng bốn function sang canonical
+nested shard `test_windows_path_archive.py`; chỉ thêm nested import bootstrap, đổi
+support import, driver relative caller, topology path và mode portable `0644`.
+
+Architecture challenge không có blocker. Material risk là archive caller, support
+bridge hoặc topology bị cập nhật một phần; control là AST parity với base cho toàn
+bộ class/function, driver tuple khóa exact path/case count, canonical support import,
+obsolete-root absence và root-cardinality assertion `86→85`.
+
+Focused sau placement đạt `8/8` trong `1.173` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `232` dòng; không chạy
+Windows driver aggregate vì terminal family proof thuộc E4. Capacity replay đạt
+`232/320` dòng source-test và `27/80` dòng documentation, không có offending
+path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch. Một invocation Ruff
+trực tiếp trả exit `0` nhưng supervisor fail-close vì command không xuất JSON; adapter
+JSON canonical xác nhận lại cùng command là PASS, không có source remediation hoặc
+automatic retry. Documentation, phase-review, portable paths, capacity contract và
+manifest provenance đều PASS. Final Review: **PASS**; không có blocker hoặc material
+finding mở trong E2. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 #### NAV-CP-F — remaining W6 và terminal cleanup
 
 F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.
