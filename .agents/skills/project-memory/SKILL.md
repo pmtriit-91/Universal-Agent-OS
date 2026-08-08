@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-c3-export-source-and-plan-guards-extraction` — Extract bounded export source and plan guards shard (owner: `Agent OS Codex`, base: `de53a54695b9`)
+- `aos15-w6-nav-cp-c3-export-source-and-plan-guards-extraction` — Extract bounded export source and plan guards shard (owner: `Agent OS Codex`, base: `227422ef816e`)
