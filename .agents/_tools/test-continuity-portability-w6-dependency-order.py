@@ -33,7 +33,7 @@ PROOFS = (
     ),
     (
         "dependency-apply-boundary",
-        "test-continuity-portability-w6-dependency-apply.py",
+        "continuity_portability/test_dependency_apply.py",
         8,
     ),
 )

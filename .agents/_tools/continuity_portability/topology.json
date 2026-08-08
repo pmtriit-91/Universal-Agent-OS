@@ -235,7 +235,7 @@
       "depends_on": [
         "_tools/continuity_portability/test_dependency_order_primitive.py",
         "_tools/continuity_portability/test_dependency_plan.py",
-        "_tools/test-continuity-portability-w6-dependency-apply.py"
+        "_tools/continuity_portability/test_dependency_apply.py"
       ],
       "focused_shard": "_tools/test-continuity-portability-w6-dependency-order.py"
     },
@@ -256,13 +256,13 @@
       "focused_shard": "_tools/continuity_portability/test_dependency_plan.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-dependency-apply.py",
+      "entrypoint": "_tools/continuity_portability/test_dependency_apply.py",
       "owner": "continuity-portability-w6-dependency-apply",
       "role": "focused-test-shard",
       "depends_on": [
-        "_tools/test_continuity_portability_support.py"
+        "_tools/continuity_portability/test_support.py"
       ],
-      "focused_shard": "_tools/test-continuity-portability-w6-dependency-apply.py"
+      "focused_shard": "_tools/continuity_portability/test_dependency_apply.py"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-w6-stale-lock.py",
