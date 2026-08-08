@@ -861,6 +861,24 @@ hai hash; không chia sẻ mutable fixture hoặc thay đổi product/API/UX. C1
 leaf mới nằm dưới `8` case và `420` dòng; các bucket C2–C4 tiếp tục giảm residual
 theo graph đã khóa.
 
+##### NAV-CP-C2 — export bundle adversarial guards bucket
+
+Tại base `e817e88d54f9f1077b780e274cd3bba5951e4e2b`, residual root có `672`
+dòng, `24` case và SHA-256
+`e1d4f10545065168e41691f77d3600b6bf675ed3a6b6ca917e5e7172adb04e05`.
+C2 lấy đúng prefix tám case tiếp theo của registry: extra-file, storage redirect,
+traversal, Windows drive, UNC, bundle symlink, bundle-root symlink và injected target
+không thuộc provider authority. Bucket này dùng một bundle fixture biệt lập và được
+đặt tại nested `export-bundle-adversarial-guards`; không chia sẻ state với residual.
+
+Residual root còn đúng `16` case, bắt đầu từ
+`self-consistent-provider-omission-is-rejected`, và tự dựng bundle fixture mới cho
+bốn source-closure/bound case đầu. Aggregate chạy C1, C2 rồi residual để giữ nguyên
+case-set hash `a2c74d187298478a5cabc021c13503dd0555b3b79e056ea6b05f9c0e8bb3c2f8`
+và ordered registry hash
+`638a7dd6f7c0a61ce1d16773cb235fc10643c46759d182f6c00b2ba8d3813114`.
+C2 không đổi behavior/API/UX; C3 và C4 vẫn là claim độc lập.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và

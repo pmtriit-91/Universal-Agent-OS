@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-c2-export-bundle-adversarial-guards-extraction",
+      "title": "Extract bounded export bundle adversarial guards shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-export.py",
+        ".agents/_tools/continuity_portability/test_export_bundle_adversarial_guards.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e817e88d54f9f1077b780e274cd3bba5951e4e2b",
+      "status": "active",
+      "claimed_at": "2026-08-08T02:31:11Z",
+      "updated_at": "2026-08-08T02:31:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6602f3f8e67564ea9c7e4790.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-export.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
