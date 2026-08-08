@@ -23,7 +23,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 PROOFS = (
     (
         "dependency-order-primitive",
-        "test-continuity-portability-w6-dependency-order-primitive.py",
+        "continuity_portability/test_dependency_order_primitive.py",
         10,
     ),
     (

@@ -1152,6 +1152,36 @@ capacity contract `10/10`, manifest provenance `10/10` và Core `383/383` đều
 Final Review: **PASS**; không có blocker hoặc material finding mở trong E4.
 Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-E5 — dependency-order primitive placement
+
+Tại base `8059e860a53afd47ade986bfac6646c0c957dfd2`, root dependency-order
+primitive có `154` dòng, mode `0755`, SHA-256
+`6f88d7d68d4514d7c2db366bb7cd7e7584f9aa2f19cdd88eb43c02f4f7b2e3df`
+và đúng mười case stable ordering/fail-closed. Baseline focused đạt `10/10` trong
+`0.064` giây.
+
+E5 chuyển nguyên ba helper cùng `main` sang canonical nested shard
+`test_dependency_order_primitive.py`; chỉ thêm tools-root import bootstrap, đổi
+dependency driver relative caller, topology path và mode portable `0644`. Product,
+UX, API, schema và case behavior không đổi; dependency plan/apply/driver vẫn thuộc
+E6–E8 và root cardinality giảm `83→82`.
+
+Architecture challenge không có blocker. Material risk là nested shard không thấy
+root dependency module, driver tuple còn filename cũ hoặc topology cập nhật một
+phần; control là AST parity cho cả bốn function, exact caller/case count, bootstrap
+anchor, topology reachability, obsolete-root absence và root ratchet `83→82`.
+
+Focused sau placement đạt `10/10` trong `0.066` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `160` dòng; không chạy
+dependency driver aggregate vì terminal family proof thuộc E8. Capacity replay đạt
+`160/240` dòng source-test và `30/80` dòng documentation, không có offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; static contract khóa
+AST/caller/topology/import/root ratchet. Documentation `6/6`, phase-review `6/6`,
+portable paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` và
+Core `383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material
+finding mở trong E5. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 #### NAV-CP-F — remaining W6 và terminal cleanup
 
 F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.
