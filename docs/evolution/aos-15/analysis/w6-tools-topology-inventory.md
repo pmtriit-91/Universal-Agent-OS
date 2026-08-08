@@ -1285,6 +1285,38 @@ nhưng vẫn khóa ba identity P2a/P2b/P2c riêng trong W6 registry. F7 xóa roo
 bridge, chuyển aggregate caller cuối sang nested support, bỏ root glob tạm khỏi
 Pyright config và chứng minh không còn current caller tới path cũ.
 
+##### NAV-CP-F1 — stale-lock primitive placement
+
+Tại base `ee9b20e2ad14089201a1280da83c12c2907ba277`, root stale-lock primitive
+có `164` dòng, mode `0755`, SHA-256
+`7cdf713b4b433ddd693fffcc5ccfa1359b1e03713dcb75858bdd9e07a71687dc`
+và đúng mười case kernel lock/fail-closed. Baseline focused đạt `10/10` trong
+`0.197` giây.
+
+F1 chuyển nguyên năm function sang canonical nested shard
+`test_stale_lock_primitive.py`; chỉ thêm tools-root import bootstrap, đổi stale-lock
+driver relative caller, topology path và mode portable `0644`. Product, UX, API,
+schema và lock behavior không đổi; F2 coordination/F3 driver vẫn tách riêng và root
+cardinality giảm `79→78`.
+
+Architecture challenge không có blocker. Material risk là nested shard không thấy
+root lock module, child process mất moved `__file__`, driver tuple còn filename cũ
+hoặc topology cập nhật một phần; control là AST parity cho cả năm function, child
+path proof, exact caller/case count, bootstrap anchor, obsolete-root absence và root
+ratchet `79→78`.
+
+Focused sau placement đạt `10/10` trong `0.189` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `168` dòng; không chạy
+stale-lock aggregate vì terminal family proof thuộc F3. Capacity replay đạt
+`168/260` dòng source-test và `32/80` dòng documentation, không có offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; static contract khóa
+AST/caller/topology/import/child/root ratchet. Documentation `6/6`, phase-review
+`6/6`, portable paths `12/12`, capacity contract `12/12`, manifest provenance
+`10/10` và Core `383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc
+material finding mở trong F1. Cumulative Phase Review Gate chưa đến hạn, trigger
+vẫn là P3c.
+
 ### Architecture challenge
 
 | Vector | Finding | Class | Control |

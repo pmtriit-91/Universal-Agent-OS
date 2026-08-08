@@ -23,7 +23,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 PROOFS = (
     (
         "kernel-lock-primitive",
-        "test-continuity-portability-w6-stale-lock-primitive.py",
+        "continuity_portability/test_stale_lock_primitive.py",
         10,
     ),
     (

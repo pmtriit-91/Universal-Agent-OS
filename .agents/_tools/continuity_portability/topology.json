@@ -269,17 +269,17 @@
       "owner": "continuity-portability-w6-stale-lock",
       "role": "executable-driver",
       "depends_on": [
-        "_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+        "_tools/continuity_portability/test_stale_lock_primitive.py",
         "_tools/test-continuity-portability-w6-stale-lock-coordination.py"
       ],
       "focused_shard": "_tools/test-continuity-portability-w6-stale-lock.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-stale-lock-primitive.py",
+      "entrypoint": "_tools/continuity_portability/test_stale_lock_primitive.py",
       "owner": "continuity-portability-w6-stale-lock-primitive",
       "role": "focused-test-shard",
       "depends_on": [],
-      "focused_shard": "_tools/test-continuity-portability-w6-stale-lock-primitive.py"
+      "focused_shard": "_tools/continuity_portability/test_stale_lock_primitive.py"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-w6-stale-lock-coordination.py",
