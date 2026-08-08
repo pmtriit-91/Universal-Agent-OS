@@ -34,7 +34,7 @@ SHARDS: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "dependency-order",
-        "file": "test-continuity-portability-w6-dependency-order.py",
+        "file": "continuity_portability/test_dependency_order.py",
         "case_id": "dependency-ordered-restore",
         "implementation_task": "P1b",
     },

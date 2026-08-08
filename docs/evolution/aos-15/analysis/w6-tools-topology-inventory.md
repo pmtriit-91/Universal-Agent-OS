@@ -1244,6 +1244,38 @@ portable paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` v
 Core `383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material
 finding mở trong E7. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-E8 — dependency-order driver placement
+
+Tại base `bbf28f7c6ff116ad17d71ba2442df5c1de21ab31`, root dependency-order
+driver có `138` dòng, mode `0755`, SHA-256
+`b688e81447a847694b47307c977b2c8ee73240fe0870f5a9833dfa17d38f22aa`
+và điều phối đúng ba proof đã handoff. Baseline đạt driver `1/1`, proofs `3/3`
+với case `10/10 + 10/10 + 8/8` trong `21.307` giây.
+
+E8 chuyển nguyên `CASE`, `PROOFS` và bốn function sang canonical nested driver
+`test_dependency_order.py`; chỉ sửa tools-root anchor, W6 aggregate caller,
+topology path và mode portable `0644`. Product, UX, API, schema và behavior không
+đổi; root cardinality giảm `80→79`, kết thúc trọn NAV-CP-E.
+
+Architecture challenge không có blocker. Material risk là nested driver resolve
+sai ba proof, W6 aggregate còn root filename hoặc topology chỉ đổi một phần;
+control là AST parity cho bốn function cùng `CASE`/`PROOFS`, exact aggregate
+caller, topology reachability, obsolete-root absence và root ratchet `80→79`.
+
+Focused canonical driver đạt `1/1`, proofs `3/3` và case
+`10/10 + 10/10 + 8/8` trong `21.298` giây. Terminal W6 aggregate đạt `1/1`,
+proofs `3/3` trong `21.342` giây với timeout `120s`, heartbeat `5s`, một attempt
+và zero automatic retry. Direct multi-event stream ban đầu không khớp outer
+supervisor parser; command wrapper chuẩn xác nhận worker không có lỗi behavior.
+
+Shard cuối có `138` dòng. Capacity replay đạt `138/240` dòng source-test và
+`32/80` dòng documentation, không có offending path. Ruff policy-aligned, format,
+compile và Pyright `0/0/0` sạch; static contract khóa AST/caller/topology/anchor/
+root ratchet. Documentation `6/6`, phase-review `6/6`, portable paths `12/12`,
+capacity contract `12/12`, manifest provenance `10/10` và Core `383/383` đều PASS.
+Final Review: **PASS**; không có blocker hoặc material finding mở trong E8.
+Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 #### NAV-CP-F — remaining W6 và terminal cleanup
 
 F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.
