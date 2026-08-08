@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-e1-windows-export-placement",
-      "title": "Place the Windows export collision proof in the canonical nested family",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
-        ".agents/_tools/continuity_portability/test_windows_path_export.py",
-        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "db52dd18cc4fc3ffbd0cccffae8032214bd147ec",
-      "status": "active",
-      "claimed_at": "2026-08-08T04:22:39Z",
-      "updated_at": "2026-08-08T04:22:39Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-8f491bcc56caa1e32e7c66f7.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
-        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
-        ".agents/_tools/continuity_portability/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "c167ea3c6affdab443a09a28e8d6b6c2c15628d4260e0c5c1322cd61dfd709f3"
+    "sha256": "5ca09f68e4a611cdfcc4a50faf7e008ff175fbe09b9dbb883f91f3b88809f29f"
   }
 }

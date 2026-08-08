@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000117",
+  "sequence": 117,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cp-e1-windows-export-placement",
+      "title": "Place the Windows export collision proof in the canonical nested family",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
+        ".agents/_tools/continuity_portability/test_windows_path_export.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "bb8f5e70194f08e0db766e7acc545ddf2f2297b9",
+      "status": "handed-off",
+      "claimed_at": "2026-08-08T04:22:39Z",
+      "updated_at": "2026-08-08T04:28:22Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8f491bcc56caa1e32e7c66f7.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-export.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/continuity_portability/test_windows_path_export.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000116",
+  "successor": null
+}

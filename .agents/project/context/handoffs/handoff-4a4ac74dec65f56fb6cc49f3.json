@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4a4ac74dec65f56fb6cc49f3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-e1-windows-export-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "bb8f5e70194f08e0db766e7acc545ddf2f2297b9",
+  "created_at": "2026-08-08T04:28:22Z",
+  "verified_outcomes": [
+    "NAV-CP-E1 moved the unchanged Windows export collision-admission proof from the release-owned tools root into the 211-line canonical continuity_portability/test_windows_path_export.py shard; AST parity holds for InventoryHarness and all four functions, and the obsolete root path is absent.",
+    "The Windows driver now resolves the exact canonical relative caller and topology records the canonical shard plus support dependency; focused E1 passed 7/7 in 1.582 seconds under a 120-second process-tree timeout, five-second heartbeat, one attempt, and zero automatic retries.",
+    "Static review proved exact caller and case count, canonical support import, nested bootstrap, topology reachability, obsolete-root absence, file mode 0644, exact nine-path worktree scope, task-index integrity, and root cardinality 87 to 86.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 211/300 source-test and 24/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. The Windows family aggregate was intentionally not executed because the ordered terminal family checkpoint belongs to NAV-CP-E4. Content commit bb8f5e7 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-E2 remains unstarted: the root Windows archive proof still requires its own bounded canonical nested placement checkpoint before E3-E4 can open.",
+    "Windows restore and driver placements, their E4 terminal aggregate proof, and all NAV-CP-E5 through F7 work remain blocked behind their ordered leaf checkpoints.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-E1."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-E2 only: inventory the current root Windows archive proof on the exact refreshed base, then claim one bounded placement task that moves its unchanged eight cases into canonical continuity_portability/test_windows_path_archive.py, updates the Windows driver relative caller and topology in the same checkpoint, and requires focused 8/8 plus root-cardinality decrement 86 to 85; do not run the Windows family aggregate before E4 and do not open E3-E8, NAV-CP-F, NAV-DOM, NAV-X, or P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_windows_path_export.py",
+      "sha256": "faab2f318d1e7c647e1de4f0878456574b47b25801dc20c52f851b262e2840ea",
+      "git_commit": "bb8f5e70194f08e0db766e7acc545ddf2f2297b9"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "c4097a5ab57803735b783377db2d109cc558fc09eedc5e1d25790e07ad1670f4",
+      "git_commit": "bb8f5e70194f08e0db766e7acc545ddf2f2297b9"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "eeb8ed598e729f1a0f1d3c2277c9192919bf9341606525ed919a34f20e35b312",
+      "git_commit": "bb8f5e70194f08e0db766e7acc545ddf2f2297b9"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "28462c50bf6c434f48cd01d57a47e311ae086c0b35737cf175f92f1ce4bce6c0",
+      "git_commit": "bb8f5e70194f08e0db766e7acc545ddf2f2297b9"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "28e0ab611816572044923cee28c1e431dfc63091e3596642171d4f9385102ac1",
+      "git_commit": "bb8f5e70194f08e0db766e7acc545ddf2f2297b9"
+    }
+  ],
+  "content_sha256": "0e0bbcf8c5ca386f8d68d21e5d06475d60ba158e6005b9020f91e7a441534924"
+}
