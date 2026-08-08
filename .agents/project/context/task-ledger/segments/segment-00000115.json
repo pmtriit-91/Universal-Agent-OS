@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000115",
+  "sequence": 115,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cp-d2-restore-receipt-and-drift-extraction",
+      "title": "Extract restore receipt and drift guards into the second bounded shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/continuity_portability/test_restore_receipt_and_drift.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-08T03:54:25Z",
+      "updated_at": "2026-08-08T04:02:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6f2b9d87d4a1a97d93699ba1.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/continuity_portability/test_restore_receipt_and_drift.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000114",
+  "successor": null
+}

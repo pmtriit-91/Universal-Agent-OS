@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8443738a8f69556b45bab62f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-d2-restore-receipt-and-drift-extraction",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc",
+  "created_at": "2026-08-08T04:02:30Z",
+  "verified_outcomes": [
+    "NAV-CP-D2 extracted the exact ordered eight-case restore receipt-and-drift scenario into the 260-line nested restore-receipt-and-drift shard without changing the scenario AST; the root residual is 232 lines and seven cases.",
+    "Focused D2 passed 8/8 in 13.253 seconds and the independently isolated residual passed 7/7 in 32.494 seconds under 120-second process-tree timeout enforcement, five-second heartbeat, one attempt per counted terminal invocation, and zero automatic retries.",
+    "Static parity proved the 8/8/7 partition, 23 unique cases, unchanged case-set SHA-256 faef974588cd47c8b0eb630e62482fc339160e307e51526f8864d5e31a40d963, unchanged ordered registry SHA-256 8e78dfec802fb891c8b9931a5067a7ede176650939c4f47fcbb46384e0968aed, exact moved and residual AST parity, canonical nested support, correct topology order and stable root cardinality 88 to 88.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 276/320 source-test and 32/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS_AFTER_REMEDIATION after correcting durable line-count evidence; content commit d3dfc7b was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-D3 remains unstarted: the root restore residual still owns six rollback/failure-injection cases and one bounded-diff case and must be placed as an independent checkpoint.",
+    "The restore-group terminal 23/23 execution, aggregate family parity, obsolete root entry removal and root-cardinality decrement remain owned by NAV-CP-D3; D2 intentionally used focused 8/8 plus isolated residual 7/7 and deterministic registry parity.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-D2."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-D3 only: inventory the current 232-line seven-case root residual on the refreshed base, then claim one placement task that moves both unchanged scenarios (rollback/failure-injection 6 and bounded-diff 1) into one canonical nested shard no larger than 420 lines and seven cases, removes the obsolete root restore registry/topology entry, and requires focused 7/7 plus one terminal restore-group 23/23 execution; do not open NAV-CP-E/F, NAV-DOM, NAV-X, or P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_restore_receipt_and_drift.py",
+      "sha256": "e3d815dfeb1223bea07c9938a4bc7c513ecbafc8446669749c3dfae3ef64e399",
+      "git_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore.py",
+      "sha256": "fd828976253ff9cbb70a3fedccd381fadf74a3df316227e168867a3312532c02",
+      "git_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "7f11aa707ab6dca540db5a6fbdd1648252897fea67f490ed4e5d272fd81489f3",
+      "git_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "8622759fc678ce7e60ead678a7b2cb17c6434483c7d45b9eb6d3234a8c7b47ce",
+      "git_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6342602d12c81af9a8db364e968ec5a959c04d67124af9afcfbda6683f758767",
+      "git_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "6eb0b056992cfb4de902a6d62458f984efabc8b08e98b5df4895086748b2c18e",
+      "git_commit": "d3dfc7bae00a5f2cfe0cbaeafe2838fd9195e4cc"
+    }
+  ],
+  "content_sha256": "38e0fbe48823688f5cf89014a896244da5521002667ed8527c93fabc909ce509"
+}
