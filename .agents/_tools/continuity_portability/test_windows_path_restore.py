@@ -2,14 +2,19 @@
 """Focused P1a2c checks for restore artifact collision admission."""
 
 import json
+import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
 from agent_os_context_memory import canonical_hash, receipt_hash
 from agent_os_continuity_portability import artifact_id
-from test_continuity_portability_support import (
+from continuity_portability.test_support import (
     export_bundle,
     prepare_fixture,
     rehash_restore_plan,

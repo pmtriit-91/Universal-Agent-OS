@@ -33,7 +33,7 @@ PROOFS = (
     ),
     (
         "restore-admission",
-        "test-continuity-portability-w6-windows-path-restore.py",
+        "continuity_portability/test_windows_path_restore.py",
         10,
     ),
 )

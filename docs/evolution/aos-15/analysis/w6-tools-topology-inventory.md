@@ -1080,6 +1080,40 @@ automatic retry. Documentation, phase-review, portable paths, capacity contract 
 manifest provenance đều PASS. Final Review: **PASS**; không có blocker hoặc material
 finding mở trong E2. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-E3 — Windows restore proof placement
+
+Tại base `169af3402b35e68c1d1724c9a9b5a7d70fdea86b`, root Windows restore
+proof có `182` dòng, mode `0755`, SHA-256
+`2da3f41a24917a7017965c9b0622e6af890bc76c1ce7e8465cf709ab83f20c5f`
+và đúng mười case collision-admission. Baseline đầu tiên gặp
+`PORTABILITY_PLAN_EXPIRED` sau khi phiên bị gián đoạn; probe độc lập chứng minh TTL
+contract vẫn đúng `900` giây, còn `898.934` giây ngay trước apply và apply thành
+công. Lượt baseline có chủ đích sau chẩn đoán đạt `10/10` trong `10.851` giây;
+không sửa behavior hoặc tự động retry.
+
+E3 chuyển nguyên sáu function sang canonical nested shard
+`test_windows_path_restore.py`; chỉ thêm nested import bootstrap, đổi support import,
+driver relative caller, topology path và mode portable `0644`. Product, UX, API,
+schema và case behavior không đổi; Windows driver terminal vẫn thuộc E4.
+
+Challenge không có blocker. Material risk là restore caller, support bridge hoặc
+topology cập nhật một phần, cùng wall-clock jump hiếm tại boundary plan/apply; control
+là AST parity với base cho toàn bộ function, driver tuple khóa exact path/case count,
+canonical support import, obsolete-root absence, root-cardinality `85→84` và probe
+TTL tách biệt khỏi acceptance behavior.
+
+Focused sau placement đạt `10/10` trong `10.765` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `187` dòng; không chạy
+Windows driver aggregate vì terminal family proof thuộc E4. Capacity replay đạt
+`187/280` dòng source-test và `34/80` dòng documentation, không có offending
+path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; static contract khóa
+AST/caller/topology/support/root ratchet. Documentation `6/6`, phase-review `6/6`,
+portable paths `12/12`, capacity contract `10/10` và manifest provenance `10/10`
+đều PASS. Final Review: **PASS**; không có blocker hoặc material finding mở trong
+E3. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 #### NAV-CP-F — remaining W6 và terminal cleanup
 
 F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.
