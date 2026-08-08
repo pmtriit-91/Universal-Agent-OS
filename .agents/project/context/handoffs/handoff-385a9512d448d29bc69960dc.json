@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-385a9512d448d29bc69960dc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-c2-export-bundle-adversarial-guards-extraction",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "af3676e4468fd95eafc8815ff4f8d5e660e09540",
+  "created_at": "2026-08-08T02:37:18Z",
+  "verified_outcomes": [
+    "NAV-CP-C2 extracted the exact next eight export adversarial guard cases into a 251-line nested shard while the root export shard retained the ordered 16-case residual in 496 lines.",
+    "Focused execution passed 8/8 and 16/16 with watchdog heartbeat, process-tree timeout enforcement, and zero automatic retries.",
+    "Static parity proved 32 unique export cases with unchanged case-set and ordered registry hashes; Ruff, format, Pyright, capacity, and Core 380/380 passed.",
+    "The content and continuation checkpoints were committed and pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The residual root export shard remains 496 lines and 16 cases by the bounded C2 design; C3 must extract only the next independently owned prefix within eight cases and 420 lines.",
+    "The earlier C1 export group invocation emitted heartbeats but no terminal supervisor result and was not retried; C2 evidence remains focused execution plus deterministic registry parity, with terminal aggregate execution reserved for C4."
+  ],
+  "next_action": "NAV-CP-C3 only: inventory the current 16-case export residual, select the next ordered bucket no larger than eight cases and 420 lines with isolated fixtures, then update aggregate/topology and prove focused plus registry parity; do not open C4 or later NAV-CP families.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_export_bundle_adversarial_guards.py",
+      "sha256": "895c5ca35c6cf62de88826b17d755d285a2f31ef6fc355e3760c7e4d414add2e",
+      "git_commit": "af3676e4468fd95eafc8815ff4f8d5e660e09540"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-export.py",
+      "sha256": "353216014610dca78ed8e9a259673fc59fb25f37efdd9d6f06e262ea8b6b0fd9",
+      "git_commit": "af3676e4468fd95eafc8815ff4f8d5e660e09540"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "54ebec2399344620b8731a95c71e73baf0416aaa3c9aac7fd25b59cb2bde03ca",
+      "git_commit": "af3676e4468fd95eafc8815ff4f8d5e660e09540"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "966b49f1277e7635e20096cd097daa67715aaba70881c0f21fbe4a7e65b97e09",
+      "git_commit": "af3676e4468fd95eafc8815ff4f8d5e660e09540"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1d7b26e3fb9bea2f31bdf3346e56514c91398cd1158966c8e908e486785e052b",
+      "git_commit": "af3676e4468fd95eafc8815ff4f8d5e660e09540"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "234f33706a1213ffaa8b10776e92aa387c8a1f7dce5cc7e0c1d3e423e212477d",
+      "git_commit": "af3676e4468fd95eafc8815ff4f8d5e660e09540"
+    }
+  ],
+  "content_sha256": "a6bd4aa73ca391c453cc7717f3e1ad291dcfb26333f192c5fe3f30f4f35da649"
+}
