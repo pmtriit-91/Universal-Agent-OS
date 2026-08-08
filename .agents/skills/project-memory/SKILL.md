@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-c2-export-bundle-adversarial-guards-extraction` — Extract bounded export bundle adversarial guards shard (owner: `Agent OS Codex`, base: `e817e88d54f9`)
+- `aos15-w6-nav-cp-c2-export-bundle-adversarial-guards-extraction` — Extract bounded export bundle adversarial guards shard (owner: `Agent OS Codex`, base: `3ae94c30f707`)
