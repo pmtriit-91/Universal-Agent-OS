@@ -38,7 +38,7 @@ PROOFS = (
     ),
     (
         "portability-lock-coordination",
-        "test-continuity-portability-w6-stale-lock-coordination.py",
+        "continuity_portability/test_stale_lock_coordination.py",
         7,
     ),
 )

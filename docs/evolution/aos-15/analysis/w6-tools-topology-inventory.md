@@ -1317,6 +1317,38 @@ AST/caller/topology/import/child/root ratchet. Documentation `6/6`, phase-review
 material finding mở trong F1. Cumulative Phase Review Gate chưa đến hạn, trigger
 vẫn là P3c.
 
+##### NAV-CP-F2 — stale-lock coordination placement
+
+Tại base `585e8fc2ae16f3fbecaf63b296be821f9f356f0a`, root stale-lock coordination
+proof có `239` dòng, mode `0755`, SHA-256
+`ba1cdc60046bf644bd2e1f0517dfaf6a6dd415af678c599186426d0adb1fc59a`
+và đúng bảy case three-domain lock coordination. Baseline focused đạt `7/7` trong
+`1.809` giây.
+
+F2 chuyển nguyên chín function cùng `CASES`/`main` sang canonical nested shard
+`test_stale_lock_coordination.py`; chỉ thêm tools-root import bootstrap, chuyển
+canonical nested support, sửa child `PYTHONPATH`, stale-lock driver relative caller,
+topology path và mode portable `0644`. Product, UX, API, schema và lock behavior
+không đổi; F3 driver vẫn tách riêng và root cardinality giảm `78→77`.
+
+Architecture challenge không có blocker. Material risk là nested shard không thấy
+root portability/lock module, crash child dùng sai `PYTHONPATH`, support/caller còn
+bridge cũ hoặc topology cập nhật một phần; control là AST parity cho chín function,
+crash/no-false-receipt contract, exact caller/case count, canonical support,
+obsolete-root absence và root ratchet `78→77`.
+
+Focused sau placement đạt `7/7` trong `1.798` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `243` dòng; không chạy
+stale-lock aggregate vì terminal family proof thuộc F3. Capacity replay đạt
+`243/360` dòng source-test và `32/80` dòng documentation, không có offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; static contract khóa
+AST/caller/topology/import/support/child/root ratchet. Documentation `6/6`,
+phase-review `6/6`, portable paths `12/12`, capacity contract `12/12`, manifest
+provenance `10/10` và Core `383/383` đều PASS. Final Review: **PASS**; không có
+blocker hoặc material finding mở trong F2. Cumulative Phase Review Gate chưa đến
+hạn, trigger vẫn là P3c.
+
 ### Architecture challenge
 
 | Vector | Finding | Class | Control |

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-f1-final",
-  "created_at": "2026-08-08T06:25:32Z",
+  "release_id": "aos15-w6-nav-cp-f2-final",
+  "created_at": "2026-08-08T06:31:59Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ee9b20e2ad14089201a1280da83c12c2907ba277"
+    "created_from_repository_head": "585e8fc2ae16f3fbecaf63b296be821f9f356f0a"
   },
   "excluded_scopes": [
     "project/**",
@@ -528,6 +528,11 @@
       "sha256": "8ac4fe7b60bcadc5e79c7c4c9addd682b625ff06f4c8f02777fe8f4a8baefbb3"
     },
     {
+      "path": "_tools/continuity_portability/test_stale_lock_coordination.py",
+      "type": "file",
+      "sha256": "8336d8639c28278f88a86714264f402c6472e8bf2050dfaa3129065280080654"
+    },
+    {
       "path": "_tools/continuity_portability/test_stale_lock_primitive.py",
       "type": "file",
       "sha256": "d2a97108ef107d28976dead489e352bb7babc1a58281c9ca78a36dc21a4cf247"
@@ -565,7 +570,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "d06914c84dcfd14dbef3e8eaaf215f5af5490d38b8303b3516fc49edbc832a1b"
+      "sha256": "6ec6d27c792a68f53c3aceb265ef3f080f396c1856b0316f05786b74f30c174a"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -903,14 +908,9 @@
       "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a"
     },
     {
-      "path": "_tools/test-continuity-portability-w6-stale-lock-coordination.py",
-      "type": "file",
-      "sha256": "ba1cdc60046bf644bd2e1f0517dfaf6a6dd415af678c599186426d0adb1fc59a"
-    },
-    {
       "path": "_tools/test-continuity-portability-w6-stale-lock.py",
       "type": "file",
-      "sha256": "4c513c9d7f75ed1ff6def41e2dcb6995aa2b89cf70d5807de3103e97bc950f64"
+      "sha256": "0c8ebae07b28ee9635290454d162756b92a7b2ffa7044fcf2ecbb04447de2f2b"
     },
     {
       "path": "_tools/test-continuity-portability-w6.py",

@@ -12,13 +12,17 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
 import agent_os_continuity_portability as portability
 from agent_os_transaction_lock import (
     TransactionLockHandle,
     acquire_transaction_lock,
     release_transaction_lock,
 )
-from test_continuity_portability_support import prepare_fixture
+from continuity_portability.test_support import prepare_fixture
 
 LOCK_SPECS = (
     ("_runtime/continuity-portability/apply.lock", "continuity-portability-apply"),
@@ -170,7 +174,7 @@ def case_crash_releases_all_without_false_receipt(base: Path) -> bool:
         "raise SystemExit(91)\n"
     )
     environment = os.environ.copy()
-    environment["PYTHONPATH"] = str(Path(__file__).resolve().parent)
+    environment["PYTHONPATH"] = str(TOOLS_DIR)
     child = subprocess.run(
         [sys.executable, "-c", script, str(root), plan_id],
         capture_output=True,
