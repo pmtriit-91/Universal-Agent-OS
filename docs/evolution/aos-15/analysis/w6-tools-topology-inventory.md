@@ -879,6 +879,28 @@ và ordered registry hash
 `638a7dd6f7c0a61ce1d16773cb235fc10643c46759d182f6c00b2ba8d3813114`.
 C2 không đổi behavior/API/UX; C3 và C4 vẫn là claim độc lập.
 
+##### NAV-CP-C3 — export source closure và plan guards bucket
+
+Tại base `de53a54695b9038831a98ed376a88e1de87fd1f7`, residual root có `496`
+dòng, `16` case và SHA-256
+`353216014610dca78ed8e9a259673fc59fb25f37efdd9d6f06e262ea8b6b0fd9`.
+Inventory khóa năm scenario theo thứ tự `4/5/3/3/1`. Hai scenario đầu cộng
+`9` case nên không thể cùng nằm trọn trong ceiling `8`; chỉ lấy scenario đầu sẽ để
+residual C4 còn `12` case và vi phạm partition `8/8/8/8` đã khóa.
+
+C3 vì vậy lấy đúng tám case kế tiếp: toàn bộ bốn source-closure/bound case và bốn
+plan/lock guard đầu qua symlink-drift. Case thứ năm
+`missing-context-transitive-source-blocks-export` được cô lập lại bằng fixture mới ở
+đầu residual, không chia sẻ mutable state với shard nested
+`export-source-and-plan-guards`. Shard mới có `287` dòng; residual root còn đúng
+`8` case trong `262` dòng.
+
+Aggregate chạy C1, C2, C3 rồi residual để giữ nguyên case-set hash
+`a2c74d187298478a5cabc021c13503dd0555b3b79e056ea6b05f9c0e8bb3c2f8`
+và ordered registry hash
+`638a7dd6f7c0a61ce1d16773cb235fc10643c46759d182f6c00b2ba8d3813114`.
+C3 không đổi behavior/API/UX; aggregate terminal và move residual chỉ thuộc C4.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và
