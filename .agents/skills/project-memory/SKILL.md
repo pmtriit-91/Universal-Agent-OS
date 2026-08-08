@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-b1-retention-policy-bounds-extraction` — Extract bounded retention policy-and-bounds shard (owner: `Agent OS Codex`, base: `5d931cd09820`)
+- `aos15-w6-nav-cp-b1-retention-policy-bounds-extraction` — Extract bounded retention policy-and-bounds shard (owner: `Agent OS Codex`, base: `3ad4d6b38e47`)
