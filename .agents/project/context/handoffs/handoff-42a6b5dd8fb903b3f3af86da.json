@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-42a6b5dd8fb903b3f3af86da",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-e2-windows-archive-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3211b7996f2debc53a6eb671c8ee6ece136cd44c",
+  "created_at": "2026-08-08T04:41:18Z",
+  "verified_outcomes": [
+    "NAV-CP-E2 moved the unchanged Windows archive collision-admission proof from the release-owned tools root into the 232-line canonical continuity_portability/test_windows_path_archive.py shard; AST parity holds for ArchiveBuilderHarness and all four functions, and the obsolete root path is absent.",
+    "The Windows driver now resolves the exact canonical relative caller and topology records the canonical shard plus support dependency; focused E2 passed 8/8 in 1.133 seconds under a 120-second process-tree timeout, five-second heartbeat, one attempt, and zero automatic retries.",
+    "Static review proved exact caller and case count, canonical support import, nested bootstrap, topology reachability, obsolete-root absence, file mode 0644, exact nine-path worktree scope, task-index integrity, and root cardinality 86 to 85.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 232/320 source-test and 27/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. One direct Ruff invocation returned exit zero but was fail-closed by the JSON supervisor because the child emitted no JSON; the canonical command adapter proved the same check PASS without source remediation or automatic retry. The Windows family aggregate remains reserved for NAV-CP-E4. Content commit 3211b79 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-E3 remains unstarted: the root Windows restore proof still requires its own bounded canonical nested placement checkpoint before E4 can open.",
+    "Windows driver placement and its E4 terminal aggregate proof, plus all NAV-CP-E5 through F7 work, remain blocked behind their ordered leaf checkpoints.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-E2."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-E3 only: inventory the current root Windows restore proof on the exact refreshed base, then claim one bounded placement task that moves its unchanged ten cases into canonical continuity_portability/test_windows_path_restore.py, updates the Windows driver relative caller and topology in the same checkpoint, and requires focused 10/10 plus root-cardinality decrement 85 to 84; do not run the Windows family aggregate before E4 and do not open E4-E8, NAV-CP-F, NAV-DOM, NAV-X, or P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_windows_path_archive.py",
+      "sha256": "f0f23793b42422768b2f419088fc624e8d421acafce04e590db0bc9ab1df2faf",
+      "git_commit": "3211b7996f2debc53a6eb671c8ee6ece136cd44c"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "ca3612227c60ac1e45163bbb289137d4d5f83625523c247f59fae39289e59f8c",
+      "git_commit": "3211b7996f2debc53a6eb671c8ee6ece136cd44c"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "33ed7f47fd5549ef3e14e4b44910e27426e5a79385c2cc6fa8d78d1eae97a376",
+      "git_commit": "3211b7996f2debc53a6eb671c8ee6ece136cd44c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2ff7bba60c22baa272bd544c1b6377ab2aab00ee7ebc275eeb2003f4ee45b8de",
+      "git_commit": "3211b7996f2debc53a6eb671c8ee6ece136cd44c"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "8b4b9daf76944373493a5235edd97384c136593c45a08e62cabdd1009ccc10f4",
+      "git_commit": "3211b7996f2debc53a6eb671c8ee6ece136cd44c"
+    }
+  ],
+  "content_sha256": "b6bd48109d420d377b8b89eb49102b87826fea8c0016651a7e9c625dabf9d689"
+}
