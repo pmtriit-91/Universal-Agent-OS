@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6f2b9d87d4a1a97d93699ba1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-d1-restore-admission-and-backup-extraction",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "bee0c6ca70d34378f070f32b1e3cb315f76c4799",
+  "created_at": "2026-08-08T03:49:56Z",
+  "verified_outcomes": [
+    "NAV-CP-D1 inventoried the 719-line 23-case restore root and extracted the exact first eight ordered admission, path-safety, apply and backup cases into the 318-line nested restore-admission-and-backup-guards shard; the residual root is 466 lines and 15 cases.",
+    "Focused D1 passed 8/8 and the independently isolated residual passed 15/15 under 120-second process-tree timeout enforcement, five-second heartbeat, one attempt per counted terminal invocation, and zero automatic retries.",
+    "Static parity proved the 8/15 partition, 23 unique cases, unchanged case-set SHA-256 faef974588cd47c8b0eb630e62482fc339160e307e51526f8864d5e31a40d963, unchanged ordered registry SHA-256 8e78dfec802fb891c8b9931a5067a7ede176650939c4f47fcbb46384e0968aed, canonical nested support, correct topology order and stable root cardinality 88 to 88.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, manifest provenance 10/10, capacity 334/340 source-test and 30/80 documentation, and Core 382/382 passed.",
+    "Final Review returned PASS after the residual assertion-placement and unused-import findings were remediated; content commit bee0c6c was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-D2 and D3 remain unstarted: the residual root still owns 15 cases and exceeds the 420-line direct-move ceiling.",
+    "The restore-group terminal 23/23 execution and terminal family parity remain owned by NAV-CP-D3; D1 intentionally used focused 8/8 plus isolated residual 15/15 and deterministic registry parity.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-D1."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-D2 only: inventory the current 466-line 15-case residual on the refreshed base, then claim the exact ordered eight-case restore receipt-and-drift extraction beginning at restore-receipt-detects-extra-backup-file and ending at restore-plan-rejects-target-drift-before-write within the 420-line ceiling; do not open D3, NAV-CP-E/F, NAV-DOM, NAV-X, or P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_restore_admission_and_backup_guards.py",
+      "sha256": "89b0027ccabdfe3b2612e733f33dd70ed5264f601ad1f5882b923df272949430",
+      "git_commit": "bee0c6ca70d34378f070f32b1e3cb315f76c4799"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-restore.py",
+      "sha256": "4b0b257266e037af1eb73781668548769c3801112a55c5134f551a29e0c80007",
+      "git_commit": "bee0c6ca70d34378f070f32b1e3cb315f76c4799"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "f45174331fd976592e5268e7ff67a4ee34ddc8678c496518b8496752d287fda9",
+      "git_commit": "bee0c6ca70d34378f070f32b1e3cb315f76c4799"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "b7ca09631f1c0f7380355d9927409a8b9e0f8d33f5c003e6f0533e6b45189888",
+      "git_commit": "bee0c6ca70d34378f070f32b1e3cb315f76c4799"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "30b001b737c39f753438c7d594025d0ca1685abc8ddfcdff94e5c76cfb1be1e4",
+      "git_commit": "bee0c6ca70d34378f070f32b1e3cb315f76c4799"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "239a8747b2e5410340aebcf500708bad4503afc3769b73ec5ede49cf335b1bbd",
+      "git_commit": "bee0c6ca70d34378f070f32b1e3cb315f76c4799"
+    }
+  ],
+  "content_sha256": "b7c9396a8c9b03e7f878cfaee3a2e09e73cd30f0b49f1865b94ec1a20d28e9db"
+}
