@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-e8-dependency-order-driver-placement",
-      "title": "Place the dependency-order driver in the canonical family",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
-        ".agents/_tools/continuity_portability/test_dependency_order.py",
-        ".agents/_tools/test-continuity-portability-w6.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "bbf28f7c6ff116ad17d71ba2442df5c1de21ab31",
-      "status": "active",
-      "claimed_at": "2026-08-08T05:57:16Z",
-      "updated_at": "2026-08-08T05:57:16Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-ae30ffc38025644cdd256162.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
-        ".agents/_tools/test-continuity-portability-w6.py",
-        ".agents/_tools/continuity_portability/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "5f9bb3db7d366f4e23d0beed1c53f82932cc1181c0e2c791c12a24c871d25202"
+    "sha256": "e92d6ad16f4d763a5bce57472befe9d9765caf5e5778e04fdd25a0b89bae57cf"
   }
 }

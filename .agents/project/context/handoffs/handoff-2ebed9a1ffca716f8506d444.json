@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2ebed9a1ffca716f8506d444",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-e8-dependency-order-driver-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "1ec65eeb31b53c2d275dd3d6287df1ecb86dc741",
+  "created_at": "2026-08-08T06:20:38Z",
+  "verified_outcomes": [
+    "NAV-CP-E8 moved the unchanged 138-line dependency-order driver into continuity_portability/test_dependency_order.py; AST parity holds for CASE, PROOFS and all four functions, the mode is portable 0644, and the obsolete root path is absent.",
+    "The W6 aggregate now resolves the canonical nested driver and topology records the driver with all three canonical proof dependencies; focused behavior and terminal W6 selection passed driver 1/1, proofs 3/3 and handed-off cases 10/10 plus 10/10 plus 8/8 in about 21 seconds under a 120-second timeout and zero retries.",
+    "Architecture challenge identified no blocker and bound nested anchor, caller and partial-topology risks to static parity checks; exact caller, task-index integrity, manifest placement, exact nine-path scope and root cardinality 80 to 79 all passed.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 12/12, manifest provenance 10/10, capacity 138/240 source-test and 32/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. Content commit 1ec65ee was pushed to origin/main. A transactional current-phase evidence repair replaced the moved root reference with the canonical path, then task continuation restored Context Memory to FRESH without recreating the facade."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-F remains unstarted; F1 owns only the stale-lock primitive placement and must retain the F1-F7 decomposition and terminal cleanup order.",
+    "NAV-DOM, NAV-X and P2a2b remain outside E8 scope and must not open early.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-E8."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-F1 only: inventory the current stale-lock primitive on the refreshed base, run its focused baseline, architecture challenge and Capacity Gate, then claim one bounded canonical placement task; do not combine F2-F7 or open NAV-DOM.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_dependency_order.py",
+      "sha256": "d2abf880305fd1e3f06fe98570b2bb45cada6d18262b55074ab0a3bc068b0486",
+      "git_commit": "1ec65eeb31b53c2d275dd3d6287df1ecb86dc741"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "a7eb207fc7fa7953d62bbd4e8edad2b79f390d60b2258524bfd9019cc5a3e20b",
+      "git_commit": "1ec65eeb31b53c2d275dd3d6287df1ecb86dc741"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "022016b4d1c8ff1955397893b543bc9f9269c8b9d2c9189124908c2079320347",
+      "git_commit": "1ec65eeb31b53c2d275dd3d6287df1ecb86dc741"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "524322f6c87a895874ed329858f7db49668d80141ad725d695c6aa81ebe31d71",
+      "git_commit": "1ec65eeb31b53c2d275dd3d6287df1ecb86dc741"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "17c792e7c1a5eb77a7059ef335445a94b7c0e7227214d3c1fb7780d48cd4acbb",
+      "git_commit": "1ec65eeb31b53c2d275dd3d6287df1ecb86dc741"
+    }
+  ],
+  "content_sha256": "71d03a7e39ccb9a10ba1a71b3e19c5e42f25ca9c332cbe0923d5ce924fd280f8"
+}
