@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bbb1de2a14e870aed942fdef",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-b1-retention-policy-bounds-extraction",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d2f238ff70b56580fb75228b66d892171250aaa8",
+  "created_at": "2026-08-08T01:02:57Z",
+  "verified_outcomes": [
+    "NAV-CP-B1 đã tách nguyên ba scenario policy/baseline/traversal thành _tools/continuity_portability/test_retention_policy_bounds.py với 9 case; residual root retention-archive giữ nguyên hai scenario archive/schema với 8 case.",
+    "Focused execution đạt 9/9 và 8/8; group retention-archive đạt 17/17, giữ case-set hash ce2504cc1a4db266a84cb9d47d2321685a114d3b115950b9320891e5c2ebc083 và registry-order hash 0f2a4e2bc8b4be12cb29227556941a5f4b029a6f5160ec3b39cdd8a895022997; aggregate registry vẫn 83 và deferred registry vẫn 6 identity.",
+    "Pyright kiểm tra 27 file với 0 lỗi/0 warning/0 information; Ruff authoritative lint và format sạch. Topology contract một chiều, line ceiling 241/298, mode 100644, Core BOUND 378/378.",
+    "Final Review PASS_AFTER_REMEDIATION: remediation chỉ định dạng aggregate và sửa bootstrap/hash parser của verification probe; Capacity Gate đạt 300/420 source-test growth line, 20/60 documentation line, 5 non-generated path và direct _tools root giữ 90. Content commit 3ad4d6b và continuation commit d2f238f đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "Exact next là claim riêng NAV-CP-B2 để move residual root test-continuity-portability-retention-archive.py vào continuity_portability/test_retention_archive.py và cập nhật aggregate/topology/manifest; B1 không claim B2 hoặc C-F7.",
+    "Residual root retention-archive hiện còn 298 dòng/8 case và role reshard-before-placement; không được thay đổi case partition trong B2.",
+    "Root support bridge và root shard glob vẫn là migration debt có chủ sở hữu đến F7; export/restore oversized families còn phải theo C/D bounded plan.",
+    "23 historical handoff warning và Genesis missing là legacy nonblocking; không có constitutional claim."
+  ],
+  "next_action": "Commit/push terminal B1 handoff, refresh Context Memory, rồi inventory và claim riêng NAV-CP-B2: pure-move residual retention shard nested, cập nhật aggregate/topology/manifest, chứng minh focused 8/8, retention group 17/17 và terminal W5 aggregate parity 83/83 dưới watchdog.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_retention_policy_bounds.py",
+      "sha256": "8ac4fe7b60bcadc5e79c7c4c9addd682b625ff06f4c8f02777fe8f4a8baefbb3",
+      "git_commit": "d2f238ff70b56580fb75228b66d892171250aaa8"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-retention-archive.py",
+      "sha256": "c5a91e9350be526be97c973d6bcbb24b5552148a846e8e8da520071e94bac6bc",
+      "git_commit": "d2f238ff70b56580fb75228b66d892171250aaa8"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "b0404ffcb834f9fa4dfff807f9324d49ebe523b924e846b7e75ab362fc355b10",
+      "git_commit": "d2f238ff70b56580fb75228b66d892171250aaa8"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "a930029801ccba4b57747203bdc5f83771bc452885792950c8b7da11bba350bd",
+      "git_commit": "d2f238ff70b56580fb75228b66d892171250aaa8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a314980a1ed95326d57a167f0a6b646d2765f20b470a1e7ca34ba012a25e8a58",
+      "git_commit": "d2f238ff70b56580fb75228b66d892171250aaa8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "8954d0009711926d63d4275c2750f52110d7dae0a86a479f7ada0c71128b3648",
+      "git_commit": "d2f238ff70b56580fb75228b66d892171250aaa8"
+    }
+  ],
+  "content_sha256": "e2020d4b0f4b7beb15bf004fbb411ce0469c4e23aa1afc4be412efe833b85914"
+}
