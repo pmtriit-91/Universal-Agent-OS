@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-b2-retention-residual-placement",
-      "title": "Move bounded residual retention shard nested",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-retention-archive.py",
-        ".agents/_tools/continuity_portability/test_retention_archive.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "c74ec2f96799a36a9c803fbdda93841b04b8a05f",
-      "status": "active",
-      "claimed_at": "2026-08-08T01:06:15Z",
-      "updated_at": "2026-08-08T01:13:27Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-bbb1de2a14e870aed942fdef.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-retention-archive.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/continuity_portability/test_retention_archive.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e6fce768a30c5693a01af57bde99cd2effa4ca76413d5535493c2aad7d31a4cb"
+    "sha256": "d3a7b3d4a7c2d7030d6010b13e6287434957cd8a78b11a57376999de3e7a2ad8"
   }
 }

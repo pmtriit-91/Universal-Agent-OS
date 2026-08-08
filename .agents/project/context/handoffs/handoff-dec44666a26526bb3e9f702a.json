@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-dec44666a26526bb3e9f702a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-b2-retention-residual-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "0a18768eadd105d8386df2c2fc305f1f9e221e48",
+  "created_at": "2026-08-08T01:15:29Z",
+  "verified_outcomes": [
+    "NAV-CP-B2 đã pure-move residual retention shard vào _tools/continuity_portability/test_retention_archive.py, cập nhật aggregate/topology/manifest và xóa path gốc không bridge; mode 100644 được giữ.",
+    "Direct nested và focused retention đạt 8/8; retention group đạt 17/17 với case-set hash ce2504cc1a4db266a84cb9d47d2321685a114d3b115950b9320891e5c2ebc083 và registry-order hash 0f2a4e2bc8b4be12cb29227556941a5f4b029a6f5160ec3b39cdd8a895022997.",
+    "Bounded current-worktree matrix đạt policy 9/9, archive 8/8, path-security 9/9, CLI 2/2, export 32/32 và restore 23/23; union contract đạt 83 identity, baseline hash a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be và deferred registry 6 identity.",
+    "Pyright 27 file sạch, Ruff lint/format sạch, Core BOUND 378/378. Capacity Gate đạt 302/320 source-test growth line, zero docs/data growth và direct _tools root giảm 90 xuống 89. Final Review PASS_AFTER_REMEDIATION; content c74ec2f và continuation 0a18768 đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "Hai lượt full aggregate tuần tự không hoàn tất trong outer watchdog 120s và không được dùng làm PASS; bounded shard matrix cộng union contract là terminal evidence. Không có shard failure hoặc automatic retry.",
+    "Exact next chỉ là inventory rồi claim riêng NAV-CP-C1 export bucket extraction theo scenario boundary tối đa 8 case/420 dòng; chưa claim C2-C4 hoặc D-F7.",
+    "Root support bridge và root shard glob vẫn là migration debt đến F7; export và restore residual families vẫn oversized, không direct-move.",
+    "23 historical handoff warning và Genesis missing là legacy nonblocking; không có constitutional claim."
+  ],
+  "next_action": "Commit/push terminal B2 handoff, refresh Context Memory, rồi inventory exact export scenario/case/line buckets và claim riêng NAV-CP-C1 extraction trong envelope; dừng/reshard nếu bucket vượt 8 case hoặc 420 dòng.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_retention_archive.py",
+      "sha256": "220b15283aaae7abc00fbf543ef433d44afd3b9bc564db0d695aa43ece9d3d15",
+      "git_commit": "0a18768eadd105d8386df2c2fc305f1f9e221e48"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_retention_policy_bounds.py",
+      "sha256": "8ac4fe7b60bcadc5e79c7c4c9addd682b625ff06f4c8f02777fe8f4a8baefbb3",
+      "git_commit": "0a18768eadd105d8386df2c2fc305f1f9e221e48"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "cad8fc554fe8ce4960ff74fef8d435341e54c66d365f5380c95a19346e9bb008",
+      "git_commit": "0a18768eadd105d8386df2c2fc305f1f9e221e48"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "4eee63f6e6cb2af651b70c716776a0a5500494c1134ff2bb3f20ed96ba675803",
+      "git_commit": "0a18768eadd105d8386df2c2fc305f1f9e221e48"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fcaff04065693424f52cfd94da7dc356a2b52b6128f25f2c95cb8f886e7c714a",
+      "git_commit": "0a18768eadd105d8386df2c2fc305f1f9e221e48"
+    }
+  ],
+  "content_sha256": "a4536b7f73c59a15b0f9754f750918a79a3dec9fd72be9dce0798e00fca54766"
+}
