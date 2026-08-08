@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-e3-final",
-  "created_at": "2026-08-08T05:15:16Z",
+  "release_id": "aos15-w6-nav-cp-e4-final",
+  "created_at": "2026-08-08T05:25:28Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "169af3402b35e68c1d1724c9a9b5a7d70fdea86b"
+    "created_from_repository_head": "51797dec8cf8d66c12450c3da4ca89cd2dd87b50"
   },
   "excluded_scopes": [
     "project/**",
@@ -518,6 +518,11 @@
       "sha256": "a5c0123aa0345d54224778149d638d5c12b71b5dc556f462a0bb66bc73ee1925"
     },
     {
+      "path": "_tools/continuity_portability/test_windows_path.py",
+      "type": "file",
+      "sha256": "95853dc3a91613d02531245c0d5689b8dddb2259d2bc3a960e1186badf9e33d5"
+    },
+    {
       "path": "_tools/continuity_portability/test_windows_path_archive.py",
       "type": "file",
       "sha256": "f0f23793b42422768b2f419088fc624e8d421acafce04e590db0bc9ab1df2faf"
@@ -535,7 +540,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "57a39a90db5643f018673235e8e44513a83a72e03ef296bcc5bfd71a52ae26e6"
+      "sha256": "586c5baa476d3ccf742ef3cf5db6a7cba1fc4e9cc7aef853e45537ec25c3d439"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -908,14 +913,9 @@
       "sha256": "1332ecd74fdfc8e96b8d4950893c2c109abe94f1dd5b1d4b656c29a22fa8fdec"
     },
     {
-      "path": "_tools/test-continuity-portability-w6-windows-path.py",
-      "type": "file",
-      "sha256": "acf2eaa3c2fab41eace87b5c25ed9be5341aff1ca5ee7c353fe2716a79bbf4d8"
-    },
-    {
       "path": "_tools/test-continuity-portability-w6.py",
       "type": "file",
-      "sha256": "7de95b67479eceb55a8a584f57272d6856e088a495aaec300081c1034745d294"
+      "sha256": "d2c867727d0e554cd4c6b5c909e848c4f7b111f6a67e71f94e90332b10daf3b9"
     },
     {
       "path": "_tools/test-continuity-portability.py",

@@ -28,7 +28,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 SHARDS: tuple[dict[str, Any], ...] = (
     {
         "id": "windows-path",
-        "file": "test-continuity-portability-w6-windows-path.py",
+        "file": "continuity_portability/test_windows_path.py",
         "case_id": "windows-portable-path-collisions",
         "implementation_task": "P1a",
     },

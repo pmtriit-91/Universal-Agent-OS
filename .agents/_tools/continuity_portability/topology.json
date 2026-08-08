@@ -33,7 +33,7 @@
       "owner": "continuity-portability-w6",
       "role": "stable-root-aggregate",
       "depends_on": [
-        "_tools/test-continuity-portability-w6-windows-path.py",
+        "_tools/continuity_portability/test_windows_path.py",
         "_tools/test-continuity-portability-w6-dependency-order.py",
         "_tools/test-continuity-portability-w6-stale-lock.py",
         "_tools/test-continuity-portability-w6-multi-generation.py",
@@ -191,7 +191,7 @@
       "focused_shard": "_tools/continuity_portability_restore/test_target_analysis.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-windows-path.py",
+      "entrypoint": "_tools/continuity_portability/test_windows_path.py",
       "owner": "continuity-portability-w6-windows-path",
       "role": "executable-driver",
       "depends_on": [
@@ -199,7 +199,7 @@
         "_tools/continuity_portability/test_windows_path_archive.py",
         "_tools/continuity_portability/test_windows_path_restore.py"
       ],
-      "focused_shard": "_tools/test-continuity-portability-w6-windows-path.py"
+      "focused_shard": "_tools/continuity_portability/test_windows_path.py"
     },
     {
       "entrypoint": "_tools/continuity_portability/test_windows_path_export.py",

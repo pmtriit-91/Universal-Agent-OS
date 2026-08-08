@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-e4-windows-driver-placement",
+      "title": "Place the Windows driver in the canonical family and prove the terminal aggregate",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/continuity_portability/test_windows_path.py",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "51797dec8cf8d66c12450c3da4ca89cd2dd87b50",
+      "status": "active",
+      "claimed_at": "2026-08-08T05:22:07Z",
+      "updated_at": "2026-08-08T05:22:07Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-7dc7a30c307ee3025a554aa5.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

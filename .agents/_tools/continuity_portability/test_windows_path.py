@@ -19,7 +19,7 @@ CASE = {
     "executable": True,
     "status": "executable",
 }
-TOOLS_DIR = Path(__file__).resolve().parent
+TOOLS_DIR = Path(__file__).resolve().parents[1]
 PROOFS = (
     (
         "export-admission",

@@ -1114,6 +1114,44 @@ portable paths `12/12`, capacity contract `10/10` và manifest provenance `10/10
 đều PASS. Final Review: **PASS**; không có blocker hoặc material finding mở trong
 E3. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-E4 — Windows driver placement và terminal family proof
+
+Tại base `51797dec8cf8d66c12450c3da4ca89cd2dd87b50`, root Windows driver có
+`138` dòng, mode `0755`, SHA-256
+`acf2eaa3c2fab41eace87b5c25ed9be5341aff1ca5ee7c353fe2716a79bbf4d8`
+và điều phối đúng ba proof export `7`, archive `8`, restore `10`. E4 chuyển nguyên
+bốn function cùng `CASE`/`PROOFS` sang canonical nested driver
+`continuity_portability/test_windows_path.py`; chỉ đổi `TOOLS_DIR` lên tools parent,
+aggregate registry, topology và mode portable `0644`. Product, UX, API, schema và
+case behavior không đổi; root cardinality giảm `84→83`.
+
+Architecture challenge không có blocker. Material risk là W6 registry còn caller
+cũ, nested driver resolve proof sai parent, topology cập nhật một phần hoặc
+JSON-lines bị đọc nhầm thành một JSON document. Control là AST/metadata parity,
+exact aggregate caller, exact topology dependency/entry/focused shard, obsolete-root
+absence, event-stream adapter bắt buộc parse đủ mọi event và terminal
+`shard_result.ok`, cùng root ratchet `84→83`.
+
+Baseline invocation trực tiếp qua single-document supervisor adapter trả protocol
+failure dù child exit `0`, vì driver chủ ý phát JSON-lines. Event-stream adapter
+canonical sau đó xác nhận `7` event, zero parse error và terminal aggregate `1/1`;
+ba proof lần lượt đạt `7/7`, `8/8`, `10/10` trong `1.859`, `1.276`, `11.538`
+giây. Đây là protocol-adapter correction, không có source remediation hoặc
+automatic retry.
+
+Terminal aggregate sau placement tiếp tục đạt `1/1`, ba proof `3/3` và mọi case
+`7/7 + 8/8 + 10/10`; duration lần lượt `1.742`, `1.080`, `11.423` giây, tổng
+supervised `14.362` giây. Execution dùng timeout `120s`, heartbeat `5s`, một
+attempt và zero automatic retry. Driver cuối giữ đúng `138` dòng.
+
+Capacity replay đạt `138/240` dòng source-test và `38/80` dòng documentation,
+không có offending path. Ruff policy-aligned, format, compile và Pyright `0/0/0`
+sạch; static contract khóa AST/metadata, caller/topology, mode, obsolete-root absence
+và cardinality. Documentation `6/6`, phase-review `6/6`, portable paths `12/12`,
+capacity contract `10/10`, manifest provenance `10/10` và Core `383/383` đều PASS.
+Final Review: **PASS**; không có blocker hoặc material finding mở trong E4.
+Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 #### NAV-CP-F — remaining W6 và terminal cleanup
 
 F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.
