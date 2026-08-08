@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-c3-export-source-and-plan-guards-extraction",
-      "title": "Extract bounded export source and plan guards shard",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-export.py",
-        ".agents/_tools/continuity_portability/test_export_source_and_plan_guards.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "227422ef816e5d94b3d81341b8d4546b9ba6c9f2",
-      "status": "active",
-      "claimed_at": "2026-08-08T02:50:00Z",
-      "updated_at": "2026-08-08T02:56:18Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-385a9512d448d29bc69960dc.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-export.py",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        ".agents/_tools/continuity_portability/test_export_source_and_plan_guards.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "674dcf7a298031d0d0e1fcdda041890caa18817962fb1de8dd30925708981a00"
+    "sha256": "4c821114cc54648c4816cda02280a2f5653922ea0c2b3776829f1133584e82d6"
   }
 }

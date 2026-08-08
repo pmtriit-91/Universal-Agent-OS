@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-70e72efb242854d3094a00fa",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-c3-export-source-and-plan-guards-extraction",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4183342f1e1072efb45ddb3b6e22d4d3dede7073",
+  "created_at": "2026-08-08T02:59:46Z",
+  "verified_outcomes": [
+    "NAV-CP-C3 extracted the exact next eight export source-closure and plan/lock guard cases into a 287-line nested shard while the root export shard retained the ordered eight-case residual in 262 lines.",
+    "Focused execution passed 8/8 for the new shard and 8/8 for the residual with watchdog heartbeat, process-tree timeout enforcement, one attempt, and zero automatic retries.",
+    "Static parity proved four ordered export shards of 8/8/8/8, 32 unique cases, unchanged case-set and ordered registry hashes, correct topology reachability, and isolated support dependencies.",
+    "Ruff, format, Pyright 0/0/0, capacity 303/420 source-test and 22/60 documentation, root cardinality 89/89, documentation 6/6, phase-review 6/6, portable paths 12/12, Core 381/381, and lifecycle BOUND passed.",
+    "The content and continuation checkpoints were committed and pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The final eight-case export residual remains at the stable root path by C3 design; C4 must move only this 262-line bucket into a nested shard and remove the now-obsolete root topology entry.",
+    "The earlier C1 export group invocation emitted heartbeats but no terminal supervisor result and was not retried; C4 owns the single terminal export-group execution across C1-C4 plus deterministic registry parity.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-C3."
+  ],
+  "next_action": "NAV-CP-C4 only: inventory and claim the current 262-line eight-case export residual, move it intact to one nested cleanup/privacy shard, update aggregate/topology, prove focused plus the single terminal export-group execution and unchanged 32-case registry hashes, then hand off C4; do not open NAV-CP-D, later NAV-CP families, NAV-DOM, NAV-X, or P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_export_source_and_plan_guards.py",
+      "sha256": "51e776a547a1ef41f0c763d901ce4ccb44ed53ba296989096e29887134917eab",
+      "git_commit": "4183342f1e1072efb45ddb3b6e22d4d3dede7073"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-export.py",
+      "sha256": "7bd3fa0496f8993e947c0ab2a45d4211dc03bc5890c4b12925347ea0c9a46f77",
+      "git_commit": "4183342f1e1072efb45ddb3b6e22d4d3dede7073"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "213a5afdd62900b29169be6097519a33ff5bb9a2d89eda51c9f71dd4dc4a144a",
+      "git_commit": "4183342f1e1072efb45ddb3b6e22d4d3dede7073"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "cdcd9ce3081eda38c86a4122d6503536d04e3cec10b07c52814d4c9bfce20518",
+      "git_commit": "4183342f1e1072efb45ddb3b6e22d4d3dede7073"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "13af4b0f5635327c5fe0a1df22ed8338ac3ba2efce0c8f57327242e62b49b5dc",
+      "git_commit": "4183342f1e1072efb45ddb3b6e22d4d3dede7073"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "0ce52bb89fe5ebc464500ed64831ee2304565465bd0ee861129e8dd929e66e5d",
+      "git_commit": "4183342f1e1072efb45ddb3b6e22d4d3dede7073"
+    }
+  ],
+  "content_sha256": "d27c47241be95d46b1c31e10cc47647e359bcf21d38f1d089d4cb33d1f523715"
+}
