@@ -22,7 +22,7 @@
         "_tools/continuity_portability/test_export_cleanup_and_privacy.py",
         "_tools/continuity_portability/test_restore_admission_and_backup_guards.py",
         "_tools/continuity_portability/test_restore_receipt_and_drift.py",
-        "_tools/test-continuity-portability-restore.py",
+        "_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py",
         "_tools/test_continuity_portability_support.py",
         "_tools/continuity_portability/test_supervisor.py"
       ],
@@ -164,13 +164,13 @@
       "focused_shard": "_tools/continuity_portability/test_restore_receipt_and_drift.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-restore.py",
-      "owner": "continuity-portability-w5-restore",
-      "role": "reshard-before-placement",
+      "entrypoint": "_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py",
+      "owner": "continuity-portability-w5-restore-rollback-and-diff-bounds",
+      "role": "focused-test-shard",
       "depends_on": [
-        "_tools/test_continuity_portability_support.py"
+        "_tools/continuity_portability/test_support.py"
       ],
-      "focused_shard": "_tools/test-continuity-portability-restore.py"
+      "focused_shard": "_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py"
     },
     {
       "entrypoint": "_tools/continuity_portability_restore/test_stage_plan.py",

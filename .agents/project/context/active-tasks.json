@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-d3-restore-rollback-and-diff-placement",
+      "title": "Place restore rollback and bounded-diff residual in the canonical nested shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "2c0d713e842ea874162a0644bfac517c4699e636",
+      "status": "active",
+      "claimed_at": "2026-08-08T04:06:41Z",
+      "updated_at": "2026-08-08T04:06:41Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8443738a8f69556b45bab62f.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

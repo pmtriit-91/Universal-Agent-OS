@@ -94,8 +94,8 @@ SHARDS: tuple[dict[str, Any], ...] = (
         "case_count": 8,
     },
     {
-        "id": "restore",
-        "file": "test-continuity-portability-restore.py",
+        "id": "restore-rollback-and-diff-bounds",
+        "file": "continuity_portability/test_restore_rollback_and_diff_bounds.py",
         "groups": ("restore",),
         "case_count": 7,
     },

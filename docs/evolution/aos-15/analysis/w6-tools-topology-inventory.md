@@ -987,6 +987,40 @@ PASS. Final Review: **PASS_AFTER_REMEDIATION** sau khi sửa line-count document
 từ số trước formatter; không còn blocker/material finding trong D2. D3 tiếp tục sở
 hữu placement residual cùng terminal restore-group `23/23`.
 
+##### NAV-CP-D3 — restore rollback và bounded-diff placement
+
+Tại base `2c0d713e842ea874162a0644bfac517c4699e636`, root residual có `232`
+dòng và đúng bảy case: sáu rollback/failure-injection cùng một bounded-diff.
+D3 chuyển nguyên hai scenario sang canonical nested shard
+`restore-rollback-and-diff-bounds`, đổi aggregate/topology atomically và xóa root
+entry `reshard-before-placement` đã obsolete. Root cardinality vì vậy giảm `88→87`;
+không có product, UX, API, schema hoặc runtime behavior mutation.
+
+Architecture challenge không có blocker. Material risk là stale bridge import,
+direct root caller hoặc registry update một phần; control là canonical nested support
+import, AST parity với base, root-absence assertion, aggregate dependency order
+`8/8/7`, case-set SHA-256
+`faef974588cd47c8b0eb630e62482fc339160e307e51526f8864d5e31a40d963`
+và ordered registry SHA-256
+`8e78dfec802fb891c8b9931a5067a7ede176650939c4f47fcbb46384e0968aed`.
+
+Focused pre-execution đầu tiên bị chặn trước mọi case do placement còn sót bridge
+import cũ và thiếu `TOOLS_DIR`; remediation chuyển sang canonical support import và
+bổ sung static import assertion. Focused sau remediation đạt `7/7` trong `31.377`
+giây. Terminal restore-group duy nhất đạt `23/23` trong `71.426` giây, với shard
+duration lần lượt `27.870`, `12.023` và `31.417` giây. Mọi execution dùng timeout
+`120s`, heartbeat `5s`, process-tree enforcement, một attempt và zero automatic
+retry.
+
+Shard D3 cuối có `242` dòng. Capacity replay đạt `242/320` dòng source-test và
+`34/80` dòng documentation; root removal là direct-file change duy nhất.
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; documentation `6/6`,
+phase-review `6/6`, portable paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` và Core `383/383` đều PASS.
+Final Review: **PASS_AFTER_REMEDIATION** vì stale bridge import được phát hiện trước
+case execution, sửa trong scope và khóa bằng static contract; không còn blocker hay
+material finding mở trong D3. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn
+là P3c.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và
