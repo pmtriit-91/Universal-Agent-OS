@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ae30ffc38025644cdd256162",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-e7-dependency-apply-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "5b36cbe29cf5a2c16d170b327752e1ff2533ea48",
+  "created_at": "2026-08-08T05:52:28Z",
+  "verified_outcomes": [
+    "NAV-CP-E7 moved the unchanged dependency-apply proof into the 238-line canonical continuity_portability/test_dependency_apply.py shard; AST parity holds for all four functions, the mode is portable 0644, and the obsolete root path is absent.",
+    "The dependency driver now resolves the exact canonical relative caller and topology records the canonical shard plus canonical nested support; focused behavior passed 8/8 in 13.717 seconds, including ordered writes, receipt binding and reverse rollback, under a 120-second timeout and zero retries.",
+    "Architecture challenge identified no blocker and bound nested import, receipt-schema source anchor, caller and partial-topology risks to static parity checks; exact caller/case count, task-index integrity, manifest placement, exact nine-path scope and root cardinality 81 to 80 all passed.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 238/340 source-test and 31/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. Content commit 5b36cbe was pushed to origin/main; Context Memory evidence was refreshed before continuation."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-E8 remains unstarted; it owns the dependency driver placement and terminal aggregate proof for all three dependency shards.",
+    "All NAV-CP-F work, NAV-DOM, NAV-X and P2a2b remain outside E7 scope and must not open early.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-E7."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-E8 only: inventory the current 138-line dependency driver on the refreshed base, claim one bounded canonical nested placement task, update aggregate registration/topology, and prove driver 1/1, proofs 3/3, cases 10/10 plus 10/10 plus 8/8 and root-cardinality decrement 80 to 79; do not open NAV-CP-F before E8 handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_dependency_apply.py",
+      "sha256": "d47b39e96837beee9b3d5fa14d5e5e9b05017e5e4a35b4dfefd57ea38b3cdb82",
+      "git_commit": "5b36cbe29cf5a2c16d170b327752e1ff2533ea48"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
+      "sha256": "b688e81447a847694b47307c977b2c8ee73240fe0870f5a9833dfa17d38f22aa",
+      "git_commit": "5b36cbe29cf5a2c16d170b327752e1ff2533ea48"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "c9da2417f522993457c8b784f2390ad140d130440f22a57b6051e8753526313d",
+      "git_commit": "5b36cbe29cf5a2c16d170b327752e1ff2533ea48"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "298432b842306b268e93f61ac5f47b88e599743e39ae39f20ec95727b7789893",
+      "git_commit": "5b36cbe29cf5a2c16d170b327752e1ff2533ea48"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "e8f424c3d0f1a0784f8638e5f0b860c7153f985d70b5171cde3c939f95fe6f68",
+      "git_commit": "5b36cbe29cf5a2c16d170b327752e1ff2533ea48"
+    }
+  ],
+  "content_sha256": "e6fa95e8ae4c04ed4f2994ca5da261b86048e20f183cbfb8220c1f7e02d36494"
+}
