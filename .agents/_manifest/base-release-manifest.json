@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-c3-final",
-  "created_at": "2026-08-08T02:55:24Z",
+  "release_id": "aos15-w6-nav-cp-c4-final",
+  "created_at": "2026-08-08T03:30:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "de53a54695b9038831a98ed376a88e1de87fd1f7"
+    "created_from_repository_head": "6b63574a182d01840d6145d655ec24b1796207b4"
   },
   "excluded_scopes": [
     "project/**",
@@ -468,6 +468,11 @@
       "sha256": "df2798675e742b380817f5d73befdbb7b414ef11f4adde7252025dee8718c3e8"
     },
     {
+      "path": "_tools/continuity_portability/test_export_cleanup_and_privacy.py",
+      "type": "file",
+      "sha256": "079b5febda466ddd307a7d7a6cf14ec11d26ba6d215b80e34ec6310db64ec11e"
+    },
+    {
       "path": "_tools/continuity_portability/test_export_source_and_plan_guards.py",
       "type": "file",
       "sha256": "51e776a547a1ef41f0c763d901ce4ccb44ed53ba296989096e29887134917eab"
@@ -500,7 +505,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "cdcd9ce3081eda38c86a4122d6503536d04e3cec10b07c52814d4c9bfce20518"
+      "sha256": "239a103cb4dfe87fb1b726d6474305fb49927702aa458cc953e2a1858c36ca8c"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -813,11 +818,6 @@
       "sha256": "99afbb367534afbbf953dad06b318b64521bf5d722deff53371407af28b47657"
     },
     {
-      "path": "_tools/test-continuity-portability-export.py",
-      "type": "file",
-      "sha256": "7bd3fa0496f8993e947c0ab2a45d4211dc03bc5890c4b12925347ea0c9a46f77"
-    },
-    {
       "path": "_tools/test-continuity-portability-restore.py",
       "type": "file",
       "sha256": "b5fcfd04581f7509840a6842790fa3e1632e5c1bb76325874cc8aaa35e76627a"
@@ -910,7 +910,7 @@
     {
       "path": "_tools/test-continuity-portability.py",
       "type": "file",
-      "sha256": "213a5afdd62900b29169be6097519a33ff5bb9a2d89eda51c9f71dd4dc4a144a"
+      "sha256": "0650a51fa6b59029773626ad0c052f95a821513c3363b5aba7d70aca3bbb4314"
     },
     {
       "path": "_tools/test-continuity-transaction-lock.py",

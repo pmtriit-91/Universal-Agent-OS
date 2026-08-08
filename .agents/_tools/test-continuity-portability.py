@@ -76,8 +76,8 @@ SHARDS: tuple[dict[str, Any], ...] = (
         "case_count": 8,
     },
     {
-        "id": "export",
-        "file": "test-continuity-portability-export.py",
+        "id": "export-cleanup-and-privacy",
+        "file": "continuity_portability/test_export_cleanup_and_privacy.py",
         "groups": ("export",),
         "case_count": 8,
     },

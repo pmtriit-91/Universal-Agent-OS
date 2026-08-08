@@ -901,6 +901,30 @@ và ordered registry hash
 `638a7dd6f7c0a61ce1d16773cb235fc10643c46759d182f6c00b2ba8d3813114`.
 C3 không đổi behavior/API/UX; aggregate terminal và move residual chỉ thuộc C4.
 
+##### NAV-CP-C4 — export cleanup và privacy placement
+
+Tại base `6b63574a182d01840d6145d655ec24b1796207b4`, residual root có đúng
+`262` dòng, `8` case và SHA-256
+`7bd3fa0496f8993e947c0ab2a45d4211dc03bc5890c4b12925347ea0c9a46f77`.
+C4 chuyển nguyên bốn scenario `1/3/3/1` case sang nested
+`export-cleanup-and-privacy`: missing transitive context source, rollback/cleanup
+recovery, privacy payload fixtures và privacy signature matrix. Chỉ shard identity,
+canonical nested support import và aggregate caller path thay đổi; test predicate,
+product behavior, API và UX không đổi.
+
+Aggregate cuối cùng chạy bốn nested shard C1–C4 theo thứ tự `8/8/8/8`; root export
+entry obsolete bị xóa khỏi registry/topology và root cardinality giảm `89` xuống
+`88`. Acceptance yêu cầu focused C4 `8/8`, một terminal export-group `32/32`,
+case-set hash
+`a2c74d187298478a5cabc021c13503dd0555b3b79e056ea6b05f9c0e8bb3c2f8`
+và ordered registry hash
+`638a7dd6f7c0a61ce1d16773cb235fc10643c46759d182f6c00b2ba8d3813114`.
+Focused C4 đã pass `8/8`; terminal export-group duy nhất đã pass `32/32` trong
+`38.922` giây với heartbeat, process-tree timeout, một attempt và zero retry.
+Capacity replay đạt `266/340` source-test, `24/60` documentation và không có path
+vi phạm; Pyright `0/0/0`, documentation `6/6`, phase-review `6/6` và portable paths
+`12/12` đều sạch.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và

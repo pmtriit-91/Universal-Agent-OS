@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-c4-export-cleanup-and-privacy-placement",
+      "title": "Move final export cleanup and privacy residual into its nested shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-export.py",
+        ".agents/_tools/continuity_portability/test_export_cleanup_and_privacy.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6b63574a182d01840d6145d655ec24b1796207b4",
+      "status": "active",
+      "claimed_at": "2026-08-08T03:26:04Z",
+      "updated_at": "2026-08-08T03:26:04Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-70e72efb242854d3094a00fa.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-export.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
