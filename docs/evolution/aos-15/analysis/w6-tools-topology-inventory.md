@@ -955,6 +955,38 @@ acceptance command của D1. Capacity replay đạt `334/340` source-test và `3
 documentation; Pyright `0/0/0`, documentation `6/6`, phase-review `6/6`, portable
 paths `12/12`, manifest provenance `10/10` và Core `382/382` đều sạch.
 
+##### NAV-CP-D2 — restore receipt và drift guards extraction
+
+Tại base `d5672a0deb6d278ca0f0a7d40b519fdda0e69f3e`, residual restore có
+`466` dòng và partition scenario `8/6/1`. D2 chuyển nguyên scenario tám case
+`restore-receipt-and-drift`, từ
+`restore-receipt-detects-extra-backup-file` đến
+`restore-plan-rejects-target-drift-before-write`, sang nested
+`restore-receipt-and-drift`; không cắt fixture hoặc đổi predicate.
+
+Architecture challenge không có blocker. Material risk là shared mutable fixture,
+aggregate/topology order và partial registry update; control là fixture độc lập trong
+mỗi process, canonical nested support import, AST parity với base, static partition
+`8/8/7`, case-set SHA-256
+`faef974588cd47c8b0eb630e62482fc339160e307e51526f8864d5e31a40d963`
+và ordered registry SHA-256
+`8e78dfec802fb891c8b9931a5067a7ede176650939c4f47fcbb46384e0968aed`.
+Không có product, UX, API, schema hoặc runtime behavior mutation.
+
+Shard D2 có `260` dòng; root residual D3-prep còn `232` dòng và đúng bảy case.
+Focused D2 đạt `8/8` trong `13.253` giây, residual độc lập đạt `7/7` trong
+`32.494` giây. Cả hai dùng timeout `120s`, heartbeat `5s`, process-tree
+enforcement, một attempt và zero automatic retry. Restore-group terminal `23/23`
+vẫn thuộc D3; D2 chỉ khóa deterministic registry parity và hai process độc lập.
+
+Capacity replay đạt `276/320` dòng source-test và `32/80` dòng documentation,
+root cardinality giữ `88→88`. Ruff policy-aligned, format, compile và Pyright
+`0/0/0` sạch; documentation `6/6`, phase-review `6/6`, portable paths `12/12`,
+capacity contract `10/10`, manifest provenance `10/10` và Core `383/383` đều
+PASS. Final Review: **PASS_AFTER_REMEDIATION** sau khi sửa line-count documentation
+từ số trước formatter; không còn blocker/material finding trong D2. D3 tiếp tục sở
+hữu placement residual cùng terminal restore-group `23/23`.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và

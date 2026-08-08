@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-d2-restore-receipt-and-drift-extraction",
+      "title": "Extract restore receipt and drift guards into the second bounded shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/continuity_portability/test_restore_receipt_and_drift.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d5672a0deb6d278ca0f0a7d40b519fdda0e69f3e",
+      "status": "active",
+      "claimed_at": "2026-08-08T03:54:25Z",
+      "updated_at": "2026-08-08T03:54:25Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6f2b9d87d4a1a97d93699ba1.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
