@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000119",
+  "sequence": 119,
+  "records": [
+    {
+      "id": "aos15-w6-nav-cp-e3-windows-restore-placement",
+      "title": "Place the Windows restore collision proof in the canonical nested family",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-w6-windows-path-restore.py",
+        ".agents/_tools/continuity_portability/test_windows_path_restore.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5695144dfe700be30715a6c0db0688cba9389f10",
+      "status": "handed-off",
+      "claimed_at": "2026-08-08T05:12:21Z",
+      "updated_at": "2026-08-08T05:17:19Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-42a6b5dd8fb903b3f3af86da.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-w6-windows-path-restore.py",
+        ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/continuity_portability/test_windows_path_restore.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000118",
+  "successor": null
+}

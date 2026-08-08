@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7dc7a30c307ee3025a554aa5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-e3-windows-restore-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "5695144dfe700be30715a6c0db0688cba9389f10",
+  "created_at": "2026-08-08T05:17:19Z",
+  "verified_outcomes": [
+    "NAV-CP-E3 moved the unchanged Windows restore collision-admission proof from the release-owned tools root into the 187-line canonical continuity_portability/test_windows_path_restore.py shard; AST parity holds for all six functions, the file mode is portable 0644, and the obsolete root path is absent.",
+    "The Windows driver now resolves the exact canonical relative caller and topology records the canonical shard plus support dependency; final focused E3 passed 10/10 in 11.323 seconds under a 120-second process-tree timeout, five-second heartbeat, one attempt, and zero automatic retries.",
+    "Static review proved exact caller and case count, canonical support import, nested bootstrap, topology reachability, obsolete-root absence, exact nine-path worktree scope, task-index integrity, and root cardinality 85 to 84.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 187/280 source-test and 34/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. An interrupted-session baseline reported PORTABILITY_PLAN_EXPIRED; an isolated diagnostic proved the 900-second contract with 898.934 seconds remaining immediately before successful apply, and the intentional post-diagnostic baseline passed 10/10 without behavior remediation or automatic retry. The Windows family aggregate remains reserved for NAV-CP-E4. Content commit 5695144 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-E4 remains unstarted: the root Windows driver still requires its own bounded canonical nested placement checkpoint and terminal Windows family aggregate proof.",
+    "NAV-CP-E5 through E8 and all NAV-CP-F work remain blocked behind the ordered Windows driver checkpoint; NAV-DOM, NAV-X and P2a2b are also outside E3 scope.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-E3."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-E4 only: inventory the current 138-line root Windows driver and its exact committed registry/topology callers on the refreshed base, then claim one bounded placement task for the canonical nested driver path, update every in-scope caller/topology atomically, and run the terminal Windows family aggregate proving export 7/7, archive 8/8 and restore 10/10 plus root-cardinality decrement 84 to 83; do not open E5-E8, NAV-CP-F, NAV-DOM, NAV-X or P2a2b before E4 handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_windows_path_restore.py",
+      "sha256": "8ef1f6e19d5e0ebaeef8475e936d04325e7fb2845af45243573a860773af2376",
+      "git_commit": "5695144dfe700be30715a6c0db0688cba9389f10"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-windows-path.py",
+      "sha256": "acf2eaa3c2fab41eace87b5c25ed9be5341aff1ca5ee7c353fe2716a79bbf4d8",
+      "git_commit": "5695144dfe700be30715a6c0db0688cba9389f10"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "57a39a90db5643f018673235e8e44513a83a72e03ef296bcc5bfd71a52ae26e6",
+      "git_commit": "5695144dfe700be30715a6c0db0688cba9389f10"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4fd3e6c8b267ffed26882a1b3a14386047e7e52393094aa335dc7de9fb48090d",
+      "git_commit": "5695144dfe700be30715a6c0db0688cba9389f10"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "aacdf38487612e900e3e8d00043926811f4cecda202c0fad28a728fdad7f893c",
+      "git_commit": "5695144dfe700be30715a6c0db0688cba9389f10"
+    }
+  ],
+  "content_sha256": "8316c3a088cf327bc4fad5e3ddf7e2fa4b1708557e38c29c3c23f8ffd5671834"
+}
