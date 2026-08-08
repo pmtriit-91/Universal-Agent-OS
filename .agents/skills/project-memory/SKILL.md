@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-c1-export-bundle-contract-extraction` — Extract bounded export bundle contract shard (owner: `Agent OS Codex`, base: `9b8ce2474518`)
+- `aos15-w6-nav-cp-c1-export-bundle-contract-extraction` — Extract bounded export bundle contract shard (owner: `Agent OS Codex`, base: `a26e314e237c`)
