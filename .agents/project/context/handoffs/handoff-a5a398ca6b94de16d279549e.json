@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a5a398ca6b94de16d279549e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-c4-export-cleanup-and-privacy-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "2841e4194b476b8bb394b905b23a734134e81c85",
+  "created_at": "2026-08-08T03:32:22Z",
+  "verified_outcomes": [
+    "NAV-CP-C4 moved the final 262-line eight-case root export residual into the 266-line nested export-cleanup-and-privacy shard and removed the obsolete root entrypoint.",
+    "Focused C4 passed 8/8 and the single terminal export-group execution passed 32/32 across four ordered 8-case shards in one attempt with heartbeat, process-tree timeout enforcement, and zero automatic retries.",
+    "Static parity proved 32 unique cases, unchanged case-set SHA-256 a2c74d187298478a5cabc021c13503dd0555b3b79e056ea6b05f9c0e8bb3c2f8, unchanged ordered registry SHA-256 638a7dd6f7c0a61ce1d16773cb235fc10643c46759d182f6c00b2ba8d3813114, correct topology, and no obsolete root path.",
+    "Ruff policy-aligned checks, format, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, manifest provenance 10/10, capacity 266/340 source-test and 24/60 documentation, root cardinality 89 to 88, and Core 381/381 passed.",
+    "Final Review returned PASS_AFTER_REMEDIATION after correcting the durable documentation capacity value; content commit 2841e41 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-D remains unstarted: the 23-case restore root must be inventoried and decomposed into bounded 8/8/7 placement checkpoints before later NAV-CP families.",
+    "The full W5 83-case aggregate is not a C4 acceptance command; D and later terminal nodes retain responsibility for their declared aggregate proofs.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-C4."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-D1 only: inventory the exact restore root scenarios, case IDs, line spans and registry hashes on the refreshed base, then claim one isolated extraction bucket no larger than eight cases and 420 lines; do not open D2/D3, NAV-CP-E/F, NAV-DOM, NAV-X, or P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_export_cleanup_and_privacy.py",
+      "sha256": "079b5febda466ddd307a7d7a6cf14ec11d26ba6d215b80e34ec6310db64ec11e",
+      "git_commit": "2841e4194b476b8bb394b905b23a734134e81c85"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "0650a51fa6b59029773626ad0c052f95a821513c3363b5aba7d70aca3bbb4314",
+      "git_commit": "2841e4194b476b8bb394b905b23a734134e81c85"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "239a103cb4dfe87fb1b726d6474305fb49927702aa458cc953e2a1858c36ca8c",
+      "git_commit": "2841e4194b476b8bb394b905b23a734134e81c85"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6ba2eca80e245cd853879b0e46d150f1be01b3b904c7de680d0fed2b89cfb103",
+      "git_commit": "2841e4194b476b8bb394b905b23a734134e81c85"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "03ccb1a1d065dc8ff233a52cc18c381ca7ee11398ad3bc5ba87bff588ad88094",
+      "git_commit": "2841e4194b476b8bb394b905b23a734134e81c85"
+    }
+  ],
+  "content_sha256": "c57a240facd23bbfafb7a16186c70eee7cdcb1c6391c2c3fe2ff5cc888b7d702"
+}
