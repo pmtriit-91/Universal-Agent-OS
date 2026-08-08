@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8f491bcc56caa1e32e7c66f7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-d3-restore-rollback-and-diff-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "1a36778cc087e4a730f6544545378a8e3c1c69de",
+  "created_at": "2026-08-08T04:14:53Z",
+  "verified_outcomes": [
+    "NAV-CP-D3 placed the exact two residual restore scenarios and seven ordered cases in the 242-line canonical restore-rollback-and-diff-bounds shard; their AST is unchanged from base 2c0d713, and the obsolete root residual was removed.",
+    "Focused D3 passed 7/7 in 31.377 seconds after import-bootstrap remediation, and the one terminal restore-group execution passed 23/23 in 71.426 seconds under 120-second process-tree timeout enforcement, five-second heartbeat, one attempt, and zero automatic retries.",
+    "Static parity proved the 8/8/7 partition, 23 unique cases, unchanged case-set SHA-256 faef974588cd47c8b0eb630e62482fc339160e307e51526f8864d5e31a40d963, unchanged ordered registry SHA-256 8e78dfec802fb891c8b9931a5067a7ede176650939c4f47fcbb46384e0968aed, exact scenario AST parity, canonical nested support, obsolete-root absence and root cardinality 88 to 87.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 242/320 source-test and 34/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS_AFTER_REMEDIATION because the first focused pre-execution exposed a stale bridge import before any case ran; remediation added the canonical import bootstrap plus a static assertion. Content commit 1a36778 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-E1 remains unstarted: the root Windows export proof still requires one bounded canonical nested placement checkpoint before E2-E4 can open.",
+    "Windows archive, restore and driver placements, their sub-plan terminal aggregate proof, and all NAV-CP-E5 through F7 work remain blocked behind their ordered leaf checkpoints.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-D3."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-E1 only: inventory the current root Windows export proof on the exact refreshed base, then claim one bounded placement task that moves its unchanged seven cases into one canonical nested shard no larger than 420 lines and ten cases, updates the Windows driver relative caller and topology in the same checkpoint, and requires focused 7/7 plus root-cardinality decrement 87 to 86; do not open E2-E8, NAV-CP-F, NAV-DOM, NAV-X, or P2a2b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py",
+      "sha256": "f2957d71b0cd96c25cd83e4cfdf84501e33b6e46adcbc9340066f3adcc444207",
+      "git_commit": "1a36778cc087e4a730f6544545378a8e3c1c69de"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "57fa9e3db7371ca29b7a7e2dfb08d38a3663c2885a5cd7464892c982898c1993",
+      "git_commit": "1a36778cc087e4a730f6544545378a8e3c1c69de"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "d155f081bf7dba71c411c6dcea7624c7de74ef598c56736c70ccdc3872970a70",
+      "git_commit": "1a36778cc087e4a730f6544545378a8e3c1c69de"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6940c25c626ec4bb3179cea8f8ef88d38262983264963b08083a4a25361d0a28",
+      "git_commit": "1a36778cc087e4a730f6544545378a8e3c1c69de"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c449d13a3801a9f427979761457270b2aa3bde44cb63a23293e7aadf3262d926",
+      "git_commit": "1a36778cc087e4a730f6544545378a8e3c1c69de"
+    }
+  ],
+  "content_sha256": "05210a17b3a7a8c8ef6ded4b5a7b4d86e4ae0f79b3df7efeb1745376649a68ba"
+}
