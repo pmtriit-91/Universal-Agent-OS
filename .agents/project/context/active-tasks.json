@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-b1-retention-policy-bounds-extraction",
+      "title": "Extract bounded retention policy-and-bounds shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-retention-archive.py",
+        ".agents/_tools/continuity_portability/test_retention_policy_bounds.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5d931cd0982051e0cedb58250a14f9f3f08ab222",
+      "status": "active",
+      "claimed_at": "2026-08-07T16:40:31Z",
+      "updated_at": "2026-08-07T16:40:31Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-d829dfc03cee457f7342e86c.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-retention-archive.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

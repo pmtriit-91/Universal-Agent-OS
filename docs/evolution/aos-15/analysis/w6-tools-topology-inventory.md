@@ -814,6 +814,26 @@ Exact bucket phải được inventory theo scenario/case ID tại đầu B1/C1/
 shared fixture hoặc ép số dòng vượt `420`; nếu scenario không vừa, node lại
 `STOP_AND_SPLIT` thành extraction nhỏ hơn mà không tăng depth quá ba.
 
+##### NAV-CP-B1 — exact retention bucket
+
+Tại base `5d931cd0982051e0cedb58250a14f9f3f08ab222`, shard retention gốc có
+`486` dòng và baseline `17/17`. Case-set hash là
+`ce2504cc1a4db266a84cb9d47d2321685a114d3b115950b9320891e5c2ebc083`;
+registry hash theo thứ tự là
+`0f2a4e2bc8b4be12cb29227556941a5f4b029a6f5160ec3b39cdd8a895022997`.
+B1 khóa partition theo nguyên scenario như sau:
+
+- nested `retention-policy-bounds`: `retention-policy-contract` (`1`),
+  `retention-baseline-and-git-bounds` (`6`) và `retention-traversal-bounds` (`2`),
+  tổng `9` case;
+- residual root `retention-archive`: `archive-lifecycle-and-provenance` (`7`) và
+  `schema-runtime-field-parity` (`1`), tổng `8` case.
+
+Aggregate chạy nested trước residual để giữ nguyên thứ tự registry và cả hai hash;
+không scenario nào bị cắt. Cả hai leaf đều nằm dưới ceiling `420` dòng. Phương án
+tách riêng archive `7` case bị loại vì sẽ đảo vị trí schema/archive khi chạy hai
+shard, làm mất parity thứ tự dù case-set vẫn đủ.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và

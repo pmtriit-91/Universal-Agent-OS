@@ -34,10 +34,16 @@ SCRIPT_PATH = Path(__file__).resolve()
 TOOLS_DIR = SCRIPT_PATH.parent
 SHARDS: tuple[dict[str, Any], ...] = (
     {
+        "id": "retention-policy-bounds",
+        "file": "continuity_portability/test_retention_policy_bounds.py",
+        "groups": ("retention-archive",),
+        "case_count": 9,
+    },
+    {
         "id": "retention-archive",
         "file": "test-continuity-portability-retention-archive.py",
         "groups": ("retention-archive",),
-        "case_count": 17,
+        "case_count": 8,
     },
     {
         "id": "path-security",
@@ -68,9 +74,7 @@ SHARD_BY_ID = {item["id"]: item for item in SHARDS}
 GROUP_IDS = tuple(sorted({group for item in SHARDS for group in item["groups"]}))
 AGGREGATE_CASE_COUNT = sum(item["case_count"] for item in SHARDS)
 if AGGREGATE_CASE_COUNT != BASELINE_CASE_COUNT:
-    raise RuntimeError(
-        "shard registry count does not match the pre-split W5 baseline"
-    )
+    raise RuntimeError("shard registry count does not match the pre-split W5 baseline")
 
 DEFERRED_CASES = [
     {
@@ -141,10 +145,7 @@ def _worker_result(
         "case_count": len(cases),
         "expected_case_count": len(expected_case_ids),
         "expected_case_ids": expected_case_ids,
-        "cases": [
-            {"id": identifier, "passed": passed}
-            for identifier, passed in cases
-        ],
+        "cases": [{"id": identifier, "passed": passed} for identifier, passed in cases],
         "failed": failed,
         "harness_errors": harness_errors,
     }
@@ -361,9 +362,7 @@ def run_timeout_self_test() -> int:
         "harness_version": HARNESS_VERSION,
         "test": "hard-timeout-kills-worker-process-tree-even-after-leader-exit",
         "timeout_seconds": 1,
-        "max_duration_seconds": max(
-            probe["duration_seconds"] for probe in probes
-        ),
+        "max_duration_seconds": max(probe["duration_seconds"] for probe in probes),
         "automatic_retries": 0,
         "probes": probes,
     }
@@ -410,8 +409,7 @@ def selected_shards(shard_ids: list[str], group_ids: list[str]) -> list[dict[str
     return [
         item
         for item in SHARDS
-        if item["id"] in requested
-        or requested_groups.intersection(item["groups"])
+        if item["id"] in requested or requested_groups.intersection(item["groups"])
     ]
 
 
@@ -431,8 +429,7 @@ def run_supervisor(selection: list[dict[str, Any]], timeout_seconds: int) -> int
         supervised_results.append(supervised)
         timed_out = timed_out or supervised["timed_out"]
         harness_errors.extend(
-            {"shard_id": spec["id"], **error}
-            for error in supervised["protocol_errors"]
+            {"shard_id": spec["id"], **error} for error in supervised["protocol_errors"]
         )
         worker = supervised["worker_result"]
         if worker is not None:
@@ -451,9 +448,7 @@ def run_supervisor(selection: list[dict[str, Any]], timeout_seconds: int) -> int
         ):
             break
 
-    selected_all = [item["id"] for item in selection] == [
-        item["id"] for item in SHARDS
-    ]
+    selected_all = [item["id"] for item in selection] == [item["id"] for item in SHARDS]
     expected_selected_count = sum(item["case_count"] for item in selection)
     case_ids = [item["id"] for item in all_cases]
     failed = [item["id"] for item in all_cases if not item["passed"]]
@@ -595,7 +590,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--list-shards", action="store_true")
     parser.add_argument("--self-test-timeout", action="store_true")
     parser.add_argument("--worker", choices=tuple(SHARD_BY_ID), help=argparse.SUPPRESS)
-    parser.add_argument("--worker-timeout-probe", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--worker-timeout-probe", action="store_true", help=argparse.SUPPRESS
+    )
     parser.add_argument(
         "--worker-orphan-pipe-probe",
         action="store_true",
