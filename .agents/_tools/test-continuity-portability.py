@@ -82,10 +82,16 @@ SHARDS: tuple[dict[str, Any], ...] = (
         "case_count": 8,
     },
     {
+        "id": "restore-admission-and-backup-guards",
+        "file": "continuity_portability/test_restore_admission_and_backup_guards.py",
+        "groups": ("restore",),
+        "case_count": 8,
+    },
+    {
         "id": "restore",
         "file": "test-continuity-portability-restore.py",
         "groups": ("restore",),
-        "case_count": 23,
+        "case_count": 15,
     },
 )
 SHARD_BY_ID = {item["id"]: item for item in SHARDS}

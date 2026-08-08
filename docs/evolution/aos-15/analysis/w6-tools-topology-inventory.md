@@ -925,6 +925,36 @@ Capacity replay đạt `266/340` source-test, `24/60` documentation và không c
 vi phạm; Pyright `0/0/0`, documentation `6/6`, phase-review `6/6` và portable paths
 `12/12` đều sạch.
 
+##### NAV-CP-D1 — restore admission và backup guards extraction
+
+Tại base `b5e39e781bbdbf9702039569e4af0a3610b062b3`, restore root có `719`
+dòng, `23` case và SHA-256
+`b5fcfd04581f7509840a6842790fa3e1632e5c1bb76325874cc8aaa35e76627a`.
+Inventory khóa bảy scenario theo thứ tự `2/1/1/1/11/6/1`, với span nguồn
+`39–83`, `86–120`, `123–148`, `151–215`, `218–503`, `506–672` và
+`675–694`. Case-set hash là
+`faef974588cd47c8b0eb630e62482fc339160e307e51526f8864d5e31a40d963`;
+ordered registry hash là
+`8e78dfec802fb891c8b9931a5067a7ede176650939c4f47fcbb46384e0968aed`.
+
+Scenario apply/receipt `11` case tự vượt ceiling `8`, nên D1 lấy đúng prefix tám
+case: năm admission/path-safety case đầu và ba apply/backup case qua tamper/missing
+backup payload. Fixture apply/backup được dựng độc lập trong nested
+`restore-admission-and-backup-guards`; residual root dựng fixture mới và bắt đầu từ
+`restore-receipt-detects-extra-backup-file`. Partition còn lại khóa D2 đúng tám
+receipt/drift case và D3 đúng bảy rollback/bounded-diff case, tạo `8/8/7` mà không
+đổi thứ tự registry, product behavior, API hoặc UX.
+
+Shard D1 có `318` dòng và root residual còn `466` dòng/`15` case. Focused D1 đạt
+`8/8` trong `28.259` giây; residual sau remediation assertion-placement đạt `15/15`
+trong `44.941` giây. Cả hai terminal result dùng timeout `120s`, heartbeat `5s`,
+process-tree enforcement, một attempt và zero automatic retry. Static contract khóa
+đúng `23` unique case, hai hash nêu trên, topology/support một chiều và root
+cardinality `88→88`. Restore-group terminal `23/23` vẫn thuộc D3, không phải
+acceptance command của D1. Capacity replay đạt `334/340` source-test và `30/80`
+documentation; Pyright `0/0/0`, documentation `6/6`, phase-review `6/6`, portable
+paths `12/12`, manifest provenance `10/10` và Core `382/382` đều sạch.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và

@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-d1-restore-admission-and-backup-extraction",
+      "title": "Extract restore admission and backup guards into the first bounded shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/continuity_portability/test_restore_admission_and_backup_guards.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b5e39e781bbdbf9702039569e4af0a3610b062b3",
+      "status": "active",
+      "claimed_at": "2026-08-08T03:38:25Z",
+      "updated_at": "2026-08-08T03:38:25Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a5a398ca6b94de16d279549e.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-restore.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
