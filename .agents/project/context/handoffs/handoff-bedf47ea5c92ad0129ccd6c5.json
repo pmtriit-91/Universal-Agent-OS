@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bedf47ea5c92ad0129ccd6c5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-e4-windows-driver-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "38c6e39ef7e2c272e6c336bf202db0f2d277191c",
+  "created_at": "2026-08-08T05:30:12Z",
+  "verified_outcomes": [
+    "NAV-CP-E4 moved the unchanged 138-line Windows driver from the release-owned tools root into canonical continuity_portability/test_windows_path.py; AST parity holds for all four functions, CASE and PROOFS metadata are identical, the file mode is portable 0644, and the obsolete root path is absent.",
+    "The stable W6 aggregate and topology now resolve the exact canonical nested driver; the final terminal family aggregate passed 1/1 with export 7/7, archive 8/8 and restore 10/10 in 14.362 supervised seconds under a 120-second process-tree timeout, five-second heartbeat, one attempt, and zero automatic retries.",
+    "Static review proved exact aggregate caller, nested tools anchor, topology dependencies and focused shard, exact nine-path worktree scope, task-index integrity, manifest placement, and root cardinality 84 to 83.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 138/240 source-test and 38/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. The initial direct baseline used a single-document JSON adapter against an intentional JSON-lines driver and therefore failed protocol parsing despite child exit 0; the canonical event-stream adapter then proved seven events, zero parse errors and terminal success without source remediation or automatic retry. Content commit 38c6e39 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-E5 through E8 remain unstarted and blocked behind this durable E4 handoff; the next bounded leaf is the 154-line dependency primitive, not its plan/apply/driver dependents.",
+    "All NAV-CP-F work, NAV-DOM, NAV-X and P2a2b remain outside E4 scope and must not open early.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-E4."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-E5 only: inventory the current 154-line dependency primitive and its exact driver/topology callers on the refreshed base, then claim one bounded canonical nested placement task and prove its focused 10/10 behavior plus root-cardinality decrement 83 to 82; do not open E6-E8, NAV-CP-F, NAV-DOM, NAV-X or P2a2b before E5 handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_windows_path.py",
+      "sha256": "95853dc3a91613d02531245c0d5689b8dddb2259d2bc3a960e1186badf9e33d5",
+      "git_commit": "38c6e39ef7e2c272e6c336bf202db0f2d277191c"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "d2c867727d0e554cd4c6b5c909e848c4f7b111f6a67e71f94e90332b10daf3b9",
+      "git_commit": "38c6e39ef7e2c272e6c336bf202db0f2d277191c"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "586c5baa476d3ccf742ef3cf5db6a7cba1fc4e9cc7aef853e45537ec25c3d439",
+      "git_commit": "38c6e39ef7e2c272e6c336bf202db0f2d277191c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f1058023e06239951207cf5dcc201675b89aabf5ecdd2e780d05f91a1b087254",
+      "git_commit": "38c6e39ef7e2c272e6c336bf202db0f2d277191c"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "172ce6f0247ec3910eef17582dd63c9703c0dbfe1a8f8db0d30e19bec2406944",
+      "git_commit": "38c6e39ef7e2c272e6c336bf202db0f2d277191c"
+    }
+  ],
+  "content_sha256": "aff6c8a437c8f288742776aaf3dd56bf6b47b736a82a2e278a68882131d8f12e"
+}
