@@ -1182,6 +1182,37 @@ portable paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` v
 Core `383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material
 finding mở trong E5. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-E6 — dependency-plan proof placement
+
+Tại base `85ec366c9a015c92bb0dba532dd3527ff0a4d392`, root dependency-plan
+proof có `254` dòng, mode `0755`, SHA-256
+`7a1b918b1897c2fecc80379350bdf9311e4bbb6debb5ea6d43a6c0750400f903`
+và đúng mười case dependency-plan/fail-closed. Baseline focused đạt `10/10` trong
+`7.432` giây.
+
+E6 chuyển nguyên `staged_inputs` và `main` sang canonical nested shard
+`test_dependency_plan.py`; chỉ thêm tools-root import bootstrap, sửa source-root
+anchor, chuyển sang canonical nested support, đổi dependency driver relative caller,
+topology path và mode portable `0644`. Product, UX, API, schema và case behavior
+không đổi; dependency apply/driver vẫn thuộc E7–E8 và root cardinality giảm `82→81`.
+
+Architecture challenge không có blocker. Material risk là nested shard không thấy
+root module/support, source-root anchor trỏ sai contract tree, driver tuple còn
+filename cũ hoặc topology cập nhật một phần; control là AST parity cho cả hai
+function, exact caller/case count, bootstrap và source anchor, canonical support,
+topology reachability, obsolete-root absence và root ratchet `82→81`.
+
+Focused sau placement đạt `10/10` trong `7.484` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `259` dòng; không chạy
+dependency driver aggregate vì terminal family proof thuộc E8. Capacity replay đạt
+`259/360` dòng source-test và `31/80` dòng documentation, không có offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; static contract khóa
+AST/caller/topology/import/root ratchet. Documentation `6/6`, phase-review `6/6`,
+portable paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` và
+Core `383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material
+finding mở trong E6. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 #### NAV-CP-F — remaining W6 và terminal cleanup
 
 F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.

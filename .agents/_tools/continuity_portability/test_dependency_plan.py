@@ -4,25 +4,30 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
 from agent_os_context_memory import json_bytes, sha256_bytes
 from agent_os_continuity_portability import (
     RESTORE_PLAN_FIELDS,
     ContinuityPortabilityService,
 )
-from test_continuity_portability_support import (
+from continuity_portability.test_support import (
     export_bundle,
     initialize_w4,
     prepare_fixture,
     rehash_restore_plan,
 )
 
-SOURCE_ROOT = Path(__file__).resolve().parents[1]
+SOURCE_ROOT = Path(__file__).resolve().parents[2]
 
 
 def staged_inputs(

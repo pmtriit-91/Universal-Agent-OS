@@ -28,7 +28,7 @@ PROOFS = (
     ),
     (
         "dependency-plan-contract",
-        "test-continuity-portability-w6-dependency-plan.py",
+        "continuity_portability/test_dependency_plan.py",
         10,
     ),
     (
