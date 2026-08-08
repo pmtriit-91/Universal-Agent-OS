@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-e6-dependency-plan-placement",
-      "title": "Place the dependency-plan proof in the canonical family",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-w6-dependency-plan.py",
-        ".agents/_tools/continuity_portability/test_dependency_plan.py",
-        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "85ec366c9a015c92bb0dba532dd3527ff0a4d392",
-      "status": "active",
-      "claimed_at": "2026-08-08T05:41:45Z",
-      "updated_at": "2026-08-08T05:41:45Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-34f3b0f256cc575a3200726d.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-w6-dependency-plan.py",
-        ".agents/_tools/test-continuity-portability-w6-dependency-order.py",
-        ".agents/_tools/continuity_portability/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "0e9772e7c740bf59dd1aead2251346677ddb968ea8f64d3e2106a5543c359c36"
+    "sha256": "ad5a279f0b43d12af334541dfc2662908f2e9f2b653cca2dad09fb233c0b2613"
   }
 }
