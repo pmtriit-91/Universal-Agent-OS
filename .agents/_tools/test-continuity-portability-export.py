@@ -10,13 +10,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-from agent_os_context_memory import canonical_hash, json_bytes, receipt_hash
+from agent_os_context_memory import canonical_hash, receipt_hash
 from agent_os_continuity_portability import (
-    EXPORT_FIELDS,
     ContinuityPortabilityService,
     artifact_entry_id,
 )
@@ -29,145 +27,21 @@ from test_continuity_portability_support import (
     write_json,
 )
 
-SHARD_ID = 'export'
-GROUPS = ('export',)
+SHARD_ID = "export"
+GROUPS = ("export",)
 TIMEOUT_SECONDS = 120
 
-def scenario_export_bundle_integrity_and_adversarial_inputs(cases: list[tuple[str, bool]]) -> None:
-    with tempfile.TemporaryDirectory(prefix="aos15-w5-deterministic-") as temporary:
+
+def scenario_export_bundle_adversarial_inputs(cases: list[tuple[str, bool]]) -> None:
+    with tempfile.TemporaryDirectory(prefix="aos15-w5-adversarial-") as temporary:
         root = prepare_fixture(Path(temporary), payload_mode="portable-bytes")
         service = ContinuityPortabilityService(root)
-        first = service.build_export_manifest()
-        second = service.build_export_manifest()
         destination = Path(temporary) / "bundle"
         planned = service.plan_export(destination)
-        no_write_before_apply = not destination.exists()
-        denied = service.apply_portability(
-            planned["plan"]["plan_id"],
-            False,
-            expected_operation="export",
-        )
-        no_write_after_denial = not destination.exists()
-        applied = service.apply_portability(
+        service.apply_portability(
             planned["plan"]["plan_id"],
             True,
             expected_operation="export",
-        )
-        forged_export_receipt = deepcopy(applied["receipt"])
-        forged_export_manifest = forged_export_receipt["artifact_manifest"]
-        forged_export_manifest["binding_sha256"] = "0" * 64
-        rehash_manifest(forged_export_manifest)
-        forged_export_receipt["artifact_id"] = forged_export_manifest["bundle_id"]
-        forged_export_receipt["artifact_path"] = (
-            f"external-directory/{forged_export_manifest['bundle_id']}"
-        )
-        forged_export_receipt["manifest_sha256"] = hashlib.sha256(
-            json_bytes(forged_export_manifest)
-        ).hexdigest()
-        forged_export_receipt["binding_sha256"] = "0" * 64
-        forged_export_receipt["receipt_id"] = (
-            "continuity-portability-"
-            + canonical_hash(
-                {
-                    "plan_id": forged_export_receipt["plan_id"],
-                    "operation": "export",
-                    "artifact_id": forged_export_receipt["artifact_id"],
-                    "applied_at": forged_export_receipt["applied_at"],
-                }
-            )[:24]
-        )
-        forged_export_receipt["content_sha256"] = receipt_hash(
-            forged_export_receipt
-        )
-        inspected = service.inspect_bundle(destination)
-        by_path = {
-            item["canonical_path"]: item
-            for item in inspected.get("manifest", {}).get("entries", [])
-        }
-        crlf_entry = by_path["docs/roadmap.md"]
-        binary_entry = by_path["docs/context/current-status.md"]
-        cases.extend(
-            [
-                (
-                    "export-manifest-is-byte-deterministic-for-identical-state",
-                    first.get("ok") is True
-                    and second.get("ok") is True
-                    and json_bytes(first["manifest"]) == json_bytes(second["manifest"]),
-                ),
-                (
-                    "export-plan-is-reviewable-and-requires-confirmation",
-                    no_write_before_apply
-                    and denied.get("reason_codes") == ["WRITE_CONFIRMATION_REQUIRED"]
-                    and no_write_after_denial,
-                ),
-                (
-                    "export-publishes-strict-self-verifying-bundle",
-                    applied.get("ok") is True
-                    and inspected.get("ok") is True
-                    and inspected.get("integrity_state") == "valid"
-                    and inspected.get("authority_state")
-                    == "unverified-until-restore"
-                    and set(inspected["manifest"]) == EXPORT_FIELDS,
-                ),
-                (
-                    "external-export-receipt-is-provenance-only",
-                    applied["receipt"]["artifact_state"] == "external-unverified"
-                    and applied["receipt"]["artifact_path"]
-                    == (
-                        "external-directory/"
-                        f"{applied['receipt']['artifact_id']}"
-                    )
-                    and applied["receipt"]["artifact_manifest"]
-                    == applied["artifact_manifest"]
-                    and service.validate_portability_receipt(
-                        applied["receipt"]
-                    )
-                    == [],
-                ),
-                (
-                    "rehash-cannot-forge-export-receipt-contract-provenance",
-                    service.validate_portability_receipt(
-                        forged_export_receipt
-                    )
-                    == ["PORTABILITY_RECEIPT_ARTIFACT_UNVERIFIABLE"],
-                ),
-                (
-                    "CRLF-and-binary-payloads-are-preserved-byte-for-byte",
-                    (
-                        destination / crlf_entry["storage_path"]
-                    ).read_bytes()
-                    == (root.parent / "docs/roadmap.md").read_bytes()
-                    and (
-                        destination / binary_entry["storage_path"]
-                    ).read_bytes()
-                    == (
-                        root.parent / "docs/context/current-status.md"
-                    ).read_bytes(),
-                ),
-                (
-                    "existing-export-destination-is-never-overwritten",
-                    service.plan_export(destination).get("reason_codes")
-                    == ["PORTABILITY_DESTINATION_INVALID"],
-                ),
-            ]
-        )
-
-
-        tampered = Path(temporary) / "tampered"
-        shutil.copytree(destination, tampered)
-        tampered_manifest = json.loads(
-            (tampered / "continuity-export-manifest.json").read_text(encoding="utf-8")
-        )
-        payload_entry = next(
-            item for item in tampered_manifest["entries"] if item["present"]
-        )
-        (tampered / payload_entry["storage_path"]).write_bytes(b"tampered")
-        cases.append(
-            (
-                "tampered-payload-is-rejected",
-                "PORTABILITY_PAYLOAD_TAMPERED"
-                in service.inspect_bundle(tampered).get("reason_codes", []),
-            )
         )
 
         extra = Path(temporary) / "extra"
@@ -286,10 +160,9 @@ def scenario_export_bundle_integrity_and_adversarial_inputs(cases: list[tuple[st
                 destination,
             )
             if root_redirected:
-                root_symlink_supported = (
-                    service.inspect_bundle(root_symlink).get("reason_codes")
-                    == ["PORTABILITY_BUNDLE_ROOT_SYMLINK"]
-                )
+                root_symlink_supported = service.inspect_bundle(root_symlink).get(
+                    "reason_codes"
+                ) == ["PORTABILITY_BUNDLE_ROOT_SYMLINK"]
             else:
                 root_symlink_supported = False
             remove_directory_redirect(root_symlink)
@@ -343,9 +216,7 @@ def scenario_export_bundle_integrity_and_adversarial_inputs(cases: list[tuple[st
         omitted = Path(temporary) / "omitted"
         shutil.copytree(destination, omitted)
         omitted_manifest_path = omitted / "continuity-export-manifest.json"
-        omitted_manifest = json.loads(
-            omitted_manifest_path.read_text(encoding="utf-8")
-        )
+        omitted_manifest = json.loads(omitted_manifest_path.read_text(encoding="utf-8"))
         omitted_entry = next(
             item
             for item in omitted_manifest["entries"]
@@ -374,30 +245,23 @@ def scenario_export_bundle_integrity_and_adversarial_inputs(cases: list[tuple[st
         catalog_entry = next(
             item
             for item in forged_catalog_manifest["entries"]
-            if item["canonical_path"]
-            == ".agents/project/context/continuity.json"
+            if item["canonical_path"] == ".agents/project/context/continuity.json"
         )
         old_storage = forged_catalog / catalog_entry["storage_path"]
         forged_catalog_payload = old_storage.read_bytes() + b" "
         old_storage.unlink()
         catalog_entry["bytes"] = len(forged_catalog_payload)
-        catalog_entry["sha256"] = hashlib.sha256(
-            forged_catalog_payload
-        ).hexdigest()
+        catalog_entry["sha256"] = hashlib.sha256(forged_catalog_payload).hexdigest()
         catalog_entry["entry_id"] = artifact_entry_id(
             catalog_entry["canonical_path"],
             True,
             catalog_entry["sha256"],
         )
-        catalog_entry["storage_path"] = (
-            f"files/{catalog_entry['entry_id']}.bin"
-        )
+        catalog_entry["storage_path"] = f"files/{catalog_entry['entry_id']}.bin"
         (forged_catalog / catalog_entry["storage_path"]).write_bytes(
             forged_catalog_payload
         )
-        forged_catalog_manifest["catalog"]["catalog_sha256"] = (
-            catalog_entry["sha256"]
-        )
+        forged_catalog_manifest["catalog"]["catalog_sha256"] = catalog_entry["sha256"]
         rehash_export_inventory(forged_catalog_manifest)
         write_json(forged_catalog_manifest_path, forged_catalog_manifest)
         cases.append(
@@ -409,9 +273,7 @@ def scenario_export_bundle_integrity_and_adversarial_inputs(cases: list[tuple[st
                         "PORTABILITY_SOURCE_CLOSURE_MISMATCH",
                     }
                     & set(
-                        service.inspect_bundle(forged_catalog).get(
-                            "reason_codes", []
-                        )
+                        service.inspect_bundle(forged_catalog).get("reason_codes", [])
                     )
                 ),
             )
@@ -438,9 +300,7 @@ def scenario_export_bundle_integrity_and_adversarial_inputs(cases: list[tuple[st
             (
                 "mandatory-verify-only-provider-entry-cannot-be-omitted",
                 "PORTABILITY_SOURCE_CLOSURE_MISMATCH"
-                in service.inspect_bundle(missing_verify).get(
-                    "reason_codes", []
-                ),
+                in service.inspect_bundle(missing_verify).get("reason_codes", []),
             )
         )
 
@@ -541,8 +401,7 @@ def scenario_export_plan_and_lock_guards(cases: list[tuple[str, bool]]) -> None:
                 expected_operation="export",
             )
             destination_symlink_guarded = (
-                symlink_result.get("reason_codes")
-                == ["PORTABILITY_DESTINATION_DRIFT"]
+                symlink_result.get("reason_codes") == ["PORTABILITY_DESTINATION_DRIFT"]
                 and not (redirected_parent / "bundle").exists()
             )
         else:
@@ -561,8 +420,7 @@ def scenario_export_plan_and_lock_guards(cases: list[tuple[str, bool]]) -> None:
             (
                 "missing-context-transitive-source-blocks-export",
                 not missing.get("ok")
-                and "PORTABILITY_CONTEXT_NOT_FRESH"
-                in missing.get("reason_codes", []),
+                and "PORTABILITY_CONTEXT_NOT_FRESH" in missing.get("reason_codes", []),
             )
         )
 
@@ -575,9 +433,7 @@ def scenario_export_and_archive_cleanup_recovery(cases: list[tuple[str, bool]]) 
         service = ContinuityPortabilityService(root)
         export_destination = Path(temporary) / "failed-export"
         export_plan = service.plan_export(export_destination)
-        with patch.dict(
-            os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False
-        ):
+        with patch.dict(os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False):
             export_failure = service.apply_portability(
                 export_plan["plan"]["plan_id"],
                 True,
@@ -586,9 +442,7 @@ def scenario_export_and_archive_cleanup_recovery(cases: list[tuple[str, bool]]) 
             )
         cleanup_failure_destination = Path(temporary) / "cleanup-failed-export"
         cleanup_failure_plan = service.plan_export(cleanup_failure_destination)
-        with patch.dict(
-            os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False
-        ):
+        with patch.dict(os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False):
             export_cleanup_failure = service.apply_portability(
                 cleanup_failure_plan["plan"]["plan_id"],
                 True,
@@ -605,22 +459,18 @@ def scenario_export_and_archive_cleanup_recovery(cases: list[tuple[str, bool]]) 
             (
                 receipt
                 for receipt in orphan_receipts
-                if receipt.get("plan_id")
-                == cleanup_failure_plan["plan"]["plan_id"]
+                if receipt.get("plan_id") == cleanup_failure_plan["plan"]["plan_id"]
             ),
             None,
         )
         export_cleanup_listing = service.list_receipts()
         export_failed_plan = json.loads(
             (
-                service.plans
-                / f"{cleanup_failure_plan['plan']['plan_id']}.json"
+                service.plans / f"{cleanup_failure_plan['plan']['plan_id']}.json"
             ).read_text(encoding="utf-8")
         )
         archive_plan = service.plan_archive(["roadmap-history"])
-        with patch.dict(
-            os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False
-        ):
+        with patch.dict(os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False):
             archive_failure = service.apply_portability(
                 archive_plan["plan"]["plan_id"],
                 True,
@@ -745,8 +595,7 @@ def scenario_privacy_signature_matrix(cases: list[tuple[str, bool]]) -> None:
         (
             "privacy-scanner-blocks-supported-secret-prompt-and-reasoning-signatures",
             all(
-                ContinuityPortabilityService.privacy_error(payload, path)
-                == expected
+                ContinuityPortabilityService.privacy_error(payload, path) == expected
                 for payload, path, expected in privacy_matrix
             ),
         )
@@ -754,11 +603,58 @@ def scenario_privacy_signature_matrix(cases: list[tuple[str, bool]]) -> None:
 
 
 SCENARIOS = (
-    ('export-bundle-integrity-and-adversarial-inputs', ('export-manifest-is-byte-deterministic-for-identical-state', 'export-plan-is-reviewable-and-requires-confirmation', 'export-publishes-strict-self-verifying-bundle', 'external-export-receipt-is-provenance-only', 'rehash-cannot-forge-export-receipt-contract-provenance', 'CRLF-and-binary-payloads-are-preserved-byte-for-byte', 'existing-export-destination-is-never-overwritten', 'tampered-payload-is-rejected', 'extra-bundle-file-is-rejected', 'rehash-cannot-redirect-storage-path', 'traversal-path-is-rejected-even-after-rehash', 'Windows-drive-path-is-rejected-even-after-rehash', 'UNC-path-is-rejected-even-after-rehash', 'bundle-symlink-is-rejected', 'bundle-root-symlink-is-rejected-before-resolve', 'self-consistent-injected-target-is-not-provider-authorized', 'self-consistent-provider-omission-is-rejected', 'self-consistent-forged-catalog-is-rejected', 'mandatory-verify-only-provider-entry-cannot-be-omitted', 'oversized-manifest-is-rejected-before-unbounded-read'), scenario_export_bundle_integrity_and_adversarial_inputs),
-    ('export-plan-and-lock-guards', ('rehash-cannot-retarget-confirmed-export-plan', 'oversized-plan-is-rejected-before-unbounded-read', 'shared-portability-lock-rejects-concurrent-domain-apply', 'export-parent-symlink-drift-is-rejected-before-publish', 'missing-context-transitive-source-blocks-export'), scenario_export_plan_and_lock_guards),
-    ('export-and-archive-cleanup-recovery', ('post-publish-failure-removes-false-receipt-and-artifact', 'export-receipt-cleanup-failure-leaves-only-invalid-provisional-receipt', 'artifact-cleanup-failure-is-distinct-and-not-overclaimed'), scenario_export_and_archive_cleanup_recovery),
-    ('privacy-payload-fixtures', ('secret-payload-is-blocked-before-export-plan', 'reasoning-payload-is-blocked-before-export-plan', 'raw-field-payload-is-blocked-before-export-plan'), scenario_privacy_payload_fixtures),
-    ('privacy-signature-matrix', ('privacy-scanner-blocks-supported-secret-prompt-and-reasoning-signatures',), scenario_privacy_signature_matrix),
+    (
+        "export-bundle-adversarial-inputs",
+        (
+            "extra-bundle-file-is-rejected",
+            "rehash-cannot-redirect-storage-path",
+            "traversal-path-is-rejected-even-after-rehash",
+            "Windows-drive-path-is-rejected-even-after-rehash",
+            "UNC-path-is-rejected-even-after-rehash",
+            "bundle-symlink-is-rejected",
+            "bundle-root-symlink-is-rejected-before-resolve",
+            "self-consistent-injected-target-is-not-provider-authorized",
+            "self-consistent-provider-omission-is-rejected",
+            "self-consistent-forged-catalog-is-rejected",
+            "mandatory-verify-only-provider-entry-cannot-be-omitted",
+            "oversized-manifest-is-rejected-before-unbounded-read",
+        ),
+        scenario_export_bundle_adversarial_inputs,
+    ),
+    (
+        "export-plan-and-lock-guards",
+        (
+            "rehash-cannot-retarget-confirmed-export-plan",
+            "oversized-plan-is-rejected-before-unbounded-read",
+            "shared-portability-lock-rejects-concurrent-domain-apply",
+            "export-parent-symlink-drift-is-rejected-before-publish",
+            "missing-context-transitive-source-blocks-export",
+        ),
+        scenario_export_plan_and_lock_guards,
+    ),
+    (
+        "export-and-archive-cleanup-recovery",
+        (
+            "post-publish-failure-removes-false-receipt-and-artifact",
+            "export-receipt-cleanup-failure-leaves-only-invalid-provisional-receipt",
+            "artifact-cleanup-failure-is-distinct-and-not-overclaimed",
+        ),
+        scenario_export_and_archive_cleanup_recovery,
+    ),
+    (
+        "privacy-payload-fixtures",
+        (
+            "secret-payload-is-blocked-before-export-plan",
+            "reasoning-payload-is-blocked-before-export-plan",
+            "raw-field-payload-is-blocked-before-export-plan",
+        ),
+        scenario_privacy_payload_fixtures,
+    ),
+    (
+        "privacy-signature-matrix",
+        ("privacy-scanner-blocks-supported-secret-prompt-and-reasoning-signatures",),
+        scenario_privacy_signature_matrix,
+    ),
 )
 
 

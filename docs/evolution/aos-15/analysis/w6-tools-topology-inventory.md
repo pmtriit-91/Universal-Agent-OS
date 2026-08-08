@@ -834,6 +834,33 @@ không scenario nào bị cắt. Cả hai leaf đều nằm dưới ceiling `420
 tách riêng archive `7` case bị loại vì sẽ đảo vị trí schema/archive khi chạy hai
 shard, làm mất parity thứ tự dù case-set vẫn đủ.
 
+##### NAV-CP-C1 — exact export bundle contract bucket
+
+Tại base `9b8ce2474518fdfb8cce47dc9661d700352ca584`, shard export gốc có
+`776` dòng, `32` case và SHA-256
+`978337fa6552fb7a24ca80ec2e6857e63f47c73d24bd470cd5217a9e1a2c3872`.
+Case-set hash là
+`a2c74d187298478a5cabc021c13503dd0555b3b79e056ea6b05f9c0e8bb3c2f8`;
+registry hash theo thứ tự là
+`638a7dd6f7c0a61ce1d16773cb235fc10643c46759d182f6c00b2ba8d3813114`.
+Inventory khóa năm scenario lần lượt ở `20/5/3/3/1` case, với span nguồn
+`36–458`, `461–567`, `570–680`, `683–700` và `703–753`.
+
+Scenario đầu tự vượt cả ceiling `8` case lẫn `420` dòng nên C1 không thể giữ nguyên
+scenario boundary. Architecture challenge cho phép cắt đúng prefix tám case cùng
+fixture bất biến thành nested `export-bundle-contract`:
+
+- deterministic manifest, confirmation gate và strict self-verifying bundle;
+- external receipt provenance và forged-receipt rejection;
+- CRLF/binary byte parity, destination non-overwrite và tampered-payload rejection.
+
+Residual root `export` còn `24` case, bắt đầu từ
+`extra-bundle-file-is-rejected`, và tự dựng bundle fixture tối thiểu trong process
+riêng. Aggregate chạy nested trước residual, giữ nguyên registry order, case-set và
+hai hash; không chia sẻ mutable fixture hoặc thay đổi product/API/UX. C1 chỉ yêu cầu
+leaf mới nằm dưới `8` case và `420` dòng; các bucket C2–C4 tiếp tục giảm residual
+theo graph đã khóa.
+
 #### NAV-CP-E — W6 executable families
 
 E1–E4 lần lượt move Windows export `206/7`, archive `227/8`, restore `182/10` và

@@ -16,6 +16,7 @@
         "_tools/continuity_portability/test_retention_archive.py",
         "_tools/continuity_portability/test_path_security.py",
         "_tools/continuity_portability/test_cli_integration.py",
+        "_tools/continuity_portability/test_export_bundle_contract.py",
         "_tools/test-continuity-portability-export.py",
         "_tools/test-continuity-portability-restore.py",
         "_tools/test_continuity_portability_support.py",
@@ -103,6 +104,15 @@
         "_tools/continuity_portability/test_support.py"
       ],
       "focused_shard": "_tools/continuity_portability/test_retention_archive.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_portability/test_export_bundle_contract.py",
+      "owner": "continuity-portability-w5-export-bundle-contract",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/continuity_portability/test_support.py"
+      ],
+      "focused_shard": "_tools/continuity_portability/test_export_bundle_contract.py"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-export.py",

@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-c1-export-bundle-contract-extraction",
+      "title": "Extract bounded export bundle contract shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-export.py",
+        ".agents/_tools/continuity_portability/test_export_bundle_contract.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9b8ce2474518fdfb8cce47dc9661d700352ca584",
+      "status": "active",
+      "claimed_at": "2026-08-08T02:13:17Z",
+      "updated_at": "2026-08-08T02:13:17Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-dec44666a26526bb3e9f702a.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-export.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
