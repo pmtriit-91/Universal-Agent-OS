@@ -41,7 +41,7 @@ SHARDS: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "retention-archive",
-        "file": "test-continuity-portability-retention-archive.py",
+        "file": "continuity_portability/test_retention_archive.py",
         "groups": ("retention-archive",),
         "case_count": 8,
     },

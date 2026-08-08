@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AOS-15 W5 test shard: retention-archive."""
+"""AOS-15 W5 focused shard: retention archive and schema parity."""
 
 from __future__ import annotations
 
@@ -10,6 +10,10 @@ import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
+
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
 
 from agent_os_context_memory import receipt_hash
 from agent_os_continuity_portability import (
@@ -25,7 +29,7 @@ from agent_os_continuity_portability import (
     ContinuityPortabilityService,
     artifact_id,
 )
-from test_continuity_portability_support import (
+from continuity_portability.test_support import (
     SOURCE_ROOT,
     prepare_fixture,
     write_json,
@@ -289,7 +293,7 @@ if __name__ == "__main__":
         subprocess.call(
             [
                 sys.executable,
-                str(Path(__file__).with_name("test-continuity-portability.py")),
+                str(TOOLS_DIR / "test-continuity-portability.py"),
                 "--shard",
                 SHARD_ID,
                 *sys.argv[1:],
