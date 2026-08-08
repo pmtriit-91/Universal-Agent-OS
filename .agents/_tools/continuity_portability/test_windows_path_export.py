@@ -4,17 +4,22 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+
+TOOLS_DIR = Path(__file__).resolve().parents[1]
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
 
 from agent_os_continuity_portability import (
     ContinuityPortabilityService,
     artifact_entry_id,
 )
 from agent_os_continuity_portability_export import ContinuityExportMixin
-from test_continuity_portability_support import (
+from continuity_portability.test_support import (
     prepare_fixture,
     rehash_export_inventory,
 )

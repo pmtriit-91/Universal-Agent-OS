@@ -23,7 +23,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 PROOFS = (
     (
         "export-admission",
-        "test-continuity-portability-w6-windows-path-export.py",
+        "continuity_portability/test_windows_path_export.py",
         7,
     ),
     (

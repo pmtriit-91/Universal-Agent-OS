@@ -1029,6 +1029,30 @@ apply `233/8` và driver `138/1`. Proof đi trước driver; driver leaf cập n
 registry và relative filename. Mỗi leaf phải chứng minh focused count, caller path,
 support import, topology reachability và root ratchet giảm đúng một.
 
+##### NAV-CP-E1 — Windows export proof placement
+
+Tại base `db52dd18cc4fc3ffbd0cccffae8032214bd147ec`, root Windows export
+proof có `206` dòng và đúng bảy case collision-admission. E1 chuyển nguyên
+`InventoryHarness` cùng bốn function/predicate sang canonical nested shard
+`test_windows_path_export.py`; chỉ thêm nested import bootstrap, đổi support import,
+driver relative caller và topology path. Product, UX, API, schema và case behavior
+không đổi; Windows archive/restore và driver terminal vẫn thuộc E2–E4.
+
+Architecture challenge không có blocker. Material risk là direct root caller,
+bridge support hoặc topology cập nhật một phần; control là AST parity với base cho
+toàn bộ class/function, driver tuple khóa exact path/case count, canonical support
+import, obsolete-root absence và root-cardinality assertion `87→86`.
+
+Focused E1 đạt `7/7` trong `1.622` giây với timeout `120s`, heartbeat `5s`, một
+attempt và zero automatic retry. Shard cuối có `211` dòng; không chạy Windows driver
+aggregate vì terminal family proof thuộc E4. Capacity replay đạt `211/300` dòng
+source-test và `24/80` dòng documentation, không có offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; documentation `6/6`,
+phase-review `6/6`, portable paths `12/12` và capacity contract `10/10` đều PASS.
+Final Review: **PASS**; không có blocker hoặc material finding mở trong E1.
+Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 #### NAV-CP-F — remaining W6 và terminal cleanup
 
 F1–F3 move stale-lock primitive `164/10`, coordination `239/7` và driver `143/1`.
