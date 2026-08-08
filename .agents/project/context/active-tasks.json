@@ -13,16 +13,18 @@
         ".agents/_tools/continuity_portability/topology.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "dabc5e46174901bb649aa602d074fb98a4f2886c",
+      "base_commit": "c74ec2f96799a36a9c803fbdda93841b04b8a05f",
       "status": "active",
       "claimed_at": "2026-08-08T01:06:15Z",
-      "updated_at": "2026-08-08T01:06:15Z",
+      "updated_at": "2026-08-08T01:13:27Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-bbb1de2a14e870aed942fdef.json",
         "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
         ".agents/_tools/test-continuity-portability-retention-archive.py",
         ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/topology.json"
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/continuity_portability/test_retention_archive.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],

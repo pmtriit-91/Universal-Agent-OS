@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-cp-b2-retention-residual-placement` — Move bounded residual retention shard nested (owner: `Agent OS Codex`, base: `dabc5e461749`)
+- `aos15-w6-nav-cp-b2-retention-residual-placement` — Move bounded residual retention shard nested (owner: `Agent OS Codex`, base: `c74ec2f96799`)
