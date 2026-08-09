@@ -2,8 +2,6 @@
   "include": [
     "../test-continuity-portability.py",
     "../test-continuity-portability-w6.py",
-    "../test-continuity-portability-*.py",
-    "../test_continuity_portability_support.py",
     "*.py"
   ],
   "exclude": [],

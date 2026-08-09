@@ -1510,3 +1510,43 @@ Finding còn lại chỉ là material risk đã có owner: A1 sở hữu bridge 
 sở hữu removal gate; C1/D1 phải inventory exact scenario/case/line trước extraction.
 Không có blocker mở cho durable handoff inventory. Cumulative Phase Review Gate chưa
 đến hạn; trigger vẫn là P3c trước AOS-15 release/handoff và AOS-16.
+
+## NAV-CP-F7 — terminal support bridge cleanup
+
+F7 đóng compatibility debt cuối của family continuity portability tại base
+`6a43ff2`. Inventory xác nhận chỉ còn một current caller của root bridge:
+aggregate W5 `test-continuity-portability.py`; Pyright còn hai include tạm là root
+shard glob và bridge, còn topology giữ bridge node/dependency. Inventory cũng phát
+hiện ba dependency edge W6 vẫn trỏ path F6 cũ dù owner entry đã canonical; đây là
+topology finding thật nhưng không đổi runtime hoặc identity P2a/P2b/P2c.
+
+Architecture challenge không có blocker sau khi khóa exact scope. Material risk là
+aggregate import bootstrap, Pyright mất coverage, topology partial cleanup và rewrite
+nhầm historical receipt. Control là canonical package import identity, hai stable
+aggregate root include tường minh cộng nested glob, existence check cho mọi current
+topology path, zero obsolete current reference và không sửa handoff/evidence lịch sử.
+
+Capacity Gate `ADMITTED` với budget `120` dòng source-test, `80` dòng documentation,
+zero data growth và root cardinality baseline `71`. Mutation đổi đúng một aggregate
+import sang `continuity_portability.test_support`, xóa bridge 38 dòng, bỏ hai include
+Pyright tạm, thay W5 dependency bằng canonical support, xóa bridge node và hội tụ ba
+W6 dependency edge về nested path; root cardinality mục tiêu là `70`.
+
+Baseline aggregate tuần tự chạm outer timeout 120 giây tại attempt 1/zero retry nên
+không được dùng làm PASS. Mười một shard độc lập sau đó chạy song song và đạt đủ
+`83/83` case, mỗi shard attempt 1/zero retry. Sau mutation, cả 11 supervisor command
+đều exit `0`; bộ gom runtime tạm không parse được event payload và tự báo false
+negative dù ghi nhận đủ 11 return code `0`, vì vậy không retry suite. Registry độc
+lập khóa lại 11 shard, 83 case và baseline case-set SHA
+`a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be`.
+
+Static diagnostic đầu tiên cũng có lỗi riêng ở checker tạm do bỏ nhầm prefix
+`_tools/`; invocation độc lập đã sửa path resolution và đạt `14/14`. Compile/JSON,
+canonical function identity, Ruff, format và Pyright 31 file `0/0/0` đều sạch.
+Historical receipt giữ nguyên; chỉ current source/config/topology phải đạt zero path
+cũ. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
+Documentation `6/6`, phase-review `6/6`, portable paths `12/12`, capacity
+contract `10/10`, manifest provenance `10/10` và Core `382/382` đều PASS.
+Capacity replay cuối đạt `0/120` dòng source-test và `35/80` dòng documentation.
+Final Review: **PASS**; không có blocker hoặc material finding mở trong F7.

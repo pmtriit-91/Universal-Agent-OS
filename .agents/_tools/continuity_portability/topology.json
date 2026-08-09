@@ -23,7 +23,7 @@
         "_tools/continuity_portability/test_restore_admission_and_backup_guards.py",
         "_tools/continuity_portability/test_restore_receipt_and_drift.py",
         "_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py",
-        "_tools/test_continuity_portability_support.py",
+        "_tools/continuity_portability/test_support.py",
         "_tools/continuity_portability/test_supervisor.py"
       ],
       "focused_shard": "_tools/test-continuity-portability.py"
@@ -36,21 +36,12 @@
         "_tools/continuity_portability/test_windows_path.py",
         "_tools/continuity_portability/test_dependency_order.py",
         "_tools/continuity_portability/test_stale_lock.py",
-        "_tools/test-continuity-portability-w6-multi-generation.py",
-        "_tools/test-continuity-portability-w6-partial-loss.py",
-        "_tools/test-continuity-portability-w6-clean-clone.py",
+        "_tools/continuity_portability/test_multi_generation.py",
+        "_tools/continuity_portability/test_partial_loss.py",
+        "_tools/continuity_portability/test_clean_clone.py",
         "_tools/continuity_portability/test_supervisor.py"
       ],
       "focused_shard": "_tools/test-continuity-portability-w6.py"
-    },
-    {
-      "entrypoint": "_tools/test_continuity_portability_support.py",
-      "owner": "continuity-portability-f7-bridge-cleanup",
-      "role": "temporary-compatibility-bridge",
-      "depends_on": [
-        "_tools/continuity_portability/test_support.py"
-      ],
-      "focused_shard": "_tools/test-continuity-portability.py"
     },
     {
       "entrypoint": "_tools/continuity_portability/test_support.py",

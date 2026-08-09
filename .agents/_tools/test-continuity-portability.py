@@ -18,7 +18,7 @@ from typing import Any
 from continuity_portability.test_supervisor import (
     supervise_command as _supervise_command,
 )
-from test_continuity_portability_support import initialize_w4
+from continuity_portability.test_support import initialize_w4
 
 HARNESS_VERSION = "aos15-w5-r2-v2"
 DEFAULT_SHARD_TIMEOUT_SECONDS = 120
