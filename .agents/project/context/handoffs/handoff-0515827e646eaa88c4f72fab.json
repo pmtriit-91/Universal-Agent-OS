@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0515827e646eaa88c4f72fab",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-c9-migration-failure-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c",
+  "created_at": "2026-08-09T10:45:26Z",
+  "verified_outcomes": [
+    "DOM-C9 moved the exact five C20 unknown-field migration rejection, known v0-to-v1 migration, C21 partial-write rollback, C22 stale-source rejection and post-receipt failure-cleanup contracts into continuity_transactions/test_migration_failure_contracts.py while preserving every extracted block AST and exact case IDs/order.",
+    "The stable transaction aggregate delegates once to the focused evaluator, retains all 16 executable cases plus exactly two non-executable C23/C26 records, and has no duplicate migration/failure-window fixture prefix. Topology and the eval registry route directly to the nested shard through the existing one-way shared support boundary.",
+    "Independent supervisors passed the focused shard 5/5, transaction aggregate 16/16 and W5 retention/archive portability group 17/17. Every successful execution used attempt 1 and zero automatic retry; one retired update-planner inventory path failed ENOENT before execution and was replaced by the current portability aggregate entrypoint rather than retried.",
+    "Exact AST/case/topology/eval proof, Ruff, Pyright, compile, JSON, diff, release purity 1/1, documentation 6/6, phase review 6/6, capacity contract 10/10, growth ratchet 12/12, portable paths 12/12, provenance 10/10, routing sync, Core 404/404 and bounded Final Review 13/13 all passed with lifecycle and Adapter BOUND.",
+    "Final Capacity Gate remained ADMITTED at 175/420 source-test lines, 58/120 documentation lines and zero data growth; tools-root cardinality remained 57. Content commit f55e4def033f5ba1cc9bdbb148863fe57771161c was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-C10 must relocate only the remaining five repair, wrong-project backup, rehashed-backup redirect, rehashed-receipt extra-field and privacy/schema-boundary contracts, then atomically retire the transaction root while preserving its default aggregate output and retargeting every current eval/topology caller.",
+    "DOM-C11 through DOM-C12, DOM-D through DOM-G, NAV-X and P2a2b remain blocked until predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-C10 only. Isolate the final five transaction contracts—repair metadata without canonical-source mutation, wrong-project backup rejection, rehashed-backup storage redirect rejection, rehashed-receipt extra-field rejection and privacy/non-mutation schema boundary—into one continuity_transactions focused shard with exactly five focused cases. Preserve exact statement AST, case IDs/order, reason-code and tamper semantics; make its default entrypoint orchestrate the initialize/rollback, migration/failure and final focused owners into the stable aggregate 16/16 with exactly two non-executable C23/C26 records, then atomically retarget all current eval/topology callers and retire .agents/_tools/test-continuity-transactions.py. Preserve direct support imports and W5 portability baseline; run a new Capacity Gate and bounded Final Review. Do not open DOM-C11 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "94401c914a38563aa84d3a398039a74926b1ff65bd9fc3de23cdec158d436483",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b8695bc58fb6a1d282a6816767ca9bce1abc764bae0b89c8ffd5a718f3096e2f",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-transactions.py",
+      "sha256": "b3aee3bbeba5755ba5904cf818348acb3021e2ceeee753fc3229c035044ea5d3",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+      "sha256": "b0edaa84752bb9a449d28e1612d984e453ac32ee620d98f4d64a4a39badcbc96",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+      "sha256": "d509536cbe121d09b822776f45912c3d3a7d5819032cfd50307981f0e344e232",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_support.py",
+      "sha256": "63e2a602a80acbac89d6e025cd7ae97f2f1035dc29febea5385de8482c1b7ba7",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "f5bc88ed112d6edeeb55db10ce61a68901b04e234ff1868510df9af58cef4702",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "7f1f2d4ac098aeb69e25e2b3a60aba643cb3ba2a87287b0a06b89935f234cc61",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-271f128c9c52818e48af460b.json",
+      "sha256": "6c3f76f7c10a85ad266bb48fe6d9a85a75e0ecf1c964d900b30cdff918215eb5",
+      "git_commit": "f55e4def033f5ba1cc9bdbb148863fe57771161c"
+    }
+  ],
+  "content_sha256": "a5977ff9626bbc121aa2fceb9ba3b750ec4583c32491e0c53205495a90f82daf"
+}

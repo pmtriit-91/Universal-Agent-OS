@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-c9-migration-failure-contracts",
-      "title": "Extract transaction migration and failure-window acceptance contracts",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "83e755a3e527cfc4681eae297dd06e4c3ccd70fa",
-      "status": "active",
-      "claimed_at": "2026-08-09T10:38:15Z",
-      "updated_at": "2026-08-09T10:38:15Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-271f128c9c52818e48af460b.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
-        ".agents/_tools/continuity_transactions/test_support.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "aecbc58f85f2cd4011647edfc441378ae8e67e98058ab411b34d05607417e157"
+    "sha256": "dbf1832445a62ca80073011cc90fc2d19b86cc7ea0a82501dbd8d26382952d3a"
   }
 }
