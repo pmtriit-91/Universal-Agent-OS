@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000186",
+  "sequence": 186,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-e11-genesis-adversarial-release-selection-package",
+      "title": "Add Project Genesis adversarial release selection package focused owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T16:01:59Z",
+      "updated_at": "2026-08-09T16:07:57Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-77c1cbde3d5fa6b239a52ac0.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/project_genesis/adversarial_support.py",
+        ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000185",
+  "successor": null
+}

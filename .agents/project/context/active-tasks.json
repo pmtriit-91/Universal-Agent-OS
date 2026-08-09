@@ -1,41 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-e11-genesis-adversarial-release-selection-package",
-      "title": "Add Project Genesis adversarial release selection package focused owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
-        ".agents/_tools/project_genesis/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "c3d60aea57bfb756aab31f21b3bb8fae21ce663f",
-      "status": "active",
-      "claimed_at": "2026-08-09T16:01:59Z",
-      "updated_at": "2026-08-09T16:01:59Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-77c1cbde3d5fa6b239a52ac0.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/evals/project-genesis-adversarial.json",
-        ".agents/_tools/test-project-genesis-adversarial.py",
-        ".agents/_tools/project_genesis/adversarial_support.py",
-        ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
-        ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
-        ".agents/_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
-        ".agents/_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
-        ".agents/_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
-        ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
-        ".agents/_tools/project_genesis/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "3fe9c55f4f1033ab631f5e88a6febf3456c1e0a5851ec34fc42e06fd1973def8"
+    "sha256": "256cd45d3f1bb7ec94aa95f7719038bc08d97bddfdee817adb42ecb66908107a"
   }
 }

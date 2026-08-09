@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d17aea57f50ec51c5cb581a0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-e11-genesis-adversarial-release-selection-package",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e",
+  "created_at": "2026-08-09T16:07:57Z",
+  "verified_outcomes": [
+    "DOM-E11 added project_genesis/test_adversarial_release_selection_package_contracts.py as the focused owner for the three append-only release-selection/package cases 50-52 in exact aggregate order, with authoritative ID SHA-256 246684b9d4f77868c958ae089a849bc0870ce9ee4298401b33db0f9e42b974f5.",
+    "The shard fails closed on result length, ID/order/hash, or acceptance drift and dispatches one way through the aggregate release_selection_cases fixture; corpus, eval registry, support, aggregate root, and prior DOM-E5 through DOM-E10 focused owners remain byte-identical to the base.",
+    "Local and exact-final-staged-patch clean-clone replay passed DOM-E5 through DOM-E11 focused owners 52/52, adversarial aggregate 52/52, transaction 7/7, and lifecycle 9/9 at attempt one with zero automatic retry.",
+    "Static tuple/hash/append-boundary/import/topology/byte-identity/manifest proof passed 13/13; Ruff, Pyright, compile, JSON, diff, release-tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, and Core 416/416 passed.",
+    "Capacity remained ADMITTED at 76/420 source-test lines, 53/120 documentation lines, zero data, and direct _tools cardinality 51. Content commit 6e1b28f was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-E12 may only retarget the adversarial aggregate/eval ownership after proving all seven focused owners cover 52/52 and no root-only helper remains; root retirement must be atomic and remains a separate transaction after this handoff and refresh.",
+    "DOM-E12 through DOM-E13, DOM-F through DOM-G, NAV-X, P2a2b, and hosted CI remain blocked; Genesis missing and 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this DOM-E11 terminal handoff, refresh Context Memory, then open only DOM-E12 on the exact refreshed base. Re-inventory aggregate callers/helpers and eval targets first; admit bounded atomic aggregate/eval retarget plus root retirement only when focused 52/52 and clean-clone parity prove no root-only helper remains. Do not open DOM-E13 in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
+      "sha256": "e3cec6740132972e6a50cc8f7b90827e2c7ffb2c7940188d320de688c4979011",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+      "sha256": "ac06487ed9d0eec0ad6e5ef631103ff6f809f471393b94f659ed6488baaf01df",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
+      "sha256": "6134b8dca4ae0c04b1ea1721df32a4706b2c5b6171c00dbdfab3c7a9571bb1db",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
+      "sha256": "6ab9911b80bebab04a5b40fb3bd95782606e0f49bc2338859033a5d982dd8c24",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+      "sha256": "8571c42b7780b26766d067272247c4923ce3e17cf710b44ca53f2a2c6e492b30",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+      "sha256": "5d3576d8d0f02b6257010440c5f3a9e2e08c123bdeab130537c0cf67a7fcb59a",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+      "sha256": "0382c992a43fcaff12238285d7c653dd55a64d752d8aadc1eff4262af0e2ae3f",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/adversarial_support.py",
+      "sha256": "d8742d20d9f0acc8001093a9648ee629baa9ef1ad72465e1c0ecf2c03d4626ca",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "e769b6019cb3dcaf7a6157c27282a2e4e482bf76a1452a5b1e9dc69a348c8ae2",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis-adversarial.py",
+      "sha256": "5a8f4c195eb83b635f946c9bf4145c66e4b14fdea7ef0c8842b9698403f9a805",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/evals/project-genesis-adversarial.json",
+      "sha256": "21e4dd26fc03faecf3ee217dc50b0b9d3e76fbfb9fda74dc8b167820e7c91150",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "64c89cc43e85a49f936f66ddf1ff210ba7d09b8e392f3e1384482e213dece517",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "b07bfac9a4c139216b5b883f59b550bed92300ed68eeaf97f79a8e535fa6649e",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0c07280fd09eb7f854def8a72f1cd189f903293c535790b8889bc51d11ae7d7d",
+      "git_commit": "6e1b28f53dbd2053f83d11a2b8aa49fe94218b0e"
+    }
+  ],
+  "content_sha256": "8a183856594b18e9b9aac7d36aa4163e5f1ac711aa0ddddcada2d15c90fd7771"
+}
