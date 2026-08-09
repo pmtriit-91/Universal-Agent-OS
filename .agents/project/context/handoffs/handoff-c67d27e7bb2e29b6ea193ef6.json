@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c67d27e7bb2e29b6ea193ef6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-d5-control-center-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8",
+  "created_at": "2026-08-09T12:12:59Z",
+  "verified_outcomes": [
+    "DOM-D5 independently replayed the two canonical acceptance evals for security 14/14 and transaction 10/10, then the two unique topology focused shards for another 24/24; all four supervisors completed at attempt 1 with zero retry.",
+    "Zero-mutation proof passed 8/8: security, transaction, topology and eval hashes and Git content matched base ae2abb2; both legacy Control Center roots remain retired and support shard reuse was not double-counted.",
+    "Capacity remained ADMITTED at 50/180 documentation, zero source-test/data and tools-root cardinality 53. Governance, routing, lifecycle BOUND, Core/manifest 406/406 and bounded Final Review 12/12 passed.",
+    "DOM-D is VERIFIED and closed. Content commit 99e7c544c541677106fdc97f8c5f384252132d9b was pushed."
+  ],
+  "unresolved_risks": [
+    "DOM-E has not been inventoried or decomposed. Its three Project Genesis roots currently total 1,089 lines and 68 cases; caller, helper, transaction and retirement boundaries require fresh read-only proof.",
+    "The 590-line adversarial root exceeds the 420-line source envelope and 52 cases exceed the 10-case shard ceiling, so it must not be moved wholesale or implemented in the inventory transaction.",
+    "DOM-F through DOM-G, NAV-X and P2a2b remain blocked; the Cumulative Phase Review Gate trigger remains P3c.",
+    "Genesis missing and 23 historical evidence references remain non-blocking legacy state."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open DOM-E inventory only under documentation-only freeze. Measure exact hashes, lines, case IDs/order, helpers, live callers, eval/topology ownership and baseline 68/68 across test-project-genesis-adversarial.py, test-project-genesis-transactions.py and test-project-genesis.py. Run architecture challenge and decompose into Capacity-compliant children before any source claim; the adversarial 590-line/52-case root cannot move wholesale. Preserve product/UX/API/CLI and transaction behavior, do not mutate Genesis source in the inventory transaction, and do not open DOM-F in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "379d3ede812ded1c56e0e6cebc7eb8284275458ae0e39d4a0f163222f698bf26",
+      "git_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "521d14c5fa27b4014cf2fa5776c051559f756f94ab16671b87c914d056de7434",
+      "git_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8"
+    },
+    {
+      "path": ".agents/_tools/control_center/test_security_contracts.py",
+      "sha256": "6a7f39a49272ab5fa48035589cfd8b22e043cc15ec67e7e1047d3fafacbd0cb5",
+      "git_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8"
+    },
+    {
+      "path": ".agents/_tools/control_center/test_transaction_contracts.py",
+      "sha256": "87af3efb933bf6fd05596772b945fcb040ffebe3393c708b39183fec1acd2fc2",
+      "git_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8"
+    },
+    {
+      "path": ".agents/_tools/control_center/topology.json",
+      "sha256": "beb196db2919f16b9a87f7288fa8da17298b1af29564e4a53f4bda250ed2d448",
+      "git_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "70455da742d1fda08f7aa8b97c4aaecfcb65dfecd3a2cb40d30acfb0081fea85",
+      "git_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-7d4ef9d00ef42d3850ec8c20.json",
+      "sha256": "67565901e72320e4a61afc0542e9d0511e2bdf343221f37ab1f8d4f693fb1b99",
+      "git_commit": "99e7c5454c2b5c9bc767ecd5a806aff92c1e8ba8"
+    }
+  ],
+  "content_sha256": "b8224a798c7b1df0629378bf81769b1051d1013ba26db6be89a2d342aacf4e30"
+}
