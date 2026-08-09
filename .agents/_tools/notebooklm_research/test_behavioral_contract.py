@@ -5,11 +5,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 EVALS = ROOT / "evals" / "notebooklm-behavioral-evals.json"
 SCHEMA = ROOT / "core" / "contracts" / "notebooklm-research-trace.schema.json"
 REGISTRY = ROOT / "routing" / "capability-registry.json"

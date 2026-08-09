@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b10-research-remaining-contracts",
-  "created_at": "2026-08-09T07:36:45Z",
+  "release_id": "aos15-w6-nav-dom-b11-notebooklm-behavioral-contract",
+  "created_at": "2026-08-09T07:44:14Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "0211f30b1e1c62c274693c5a9c523d3e7334ddd1"
+    "created_from_repository_head": "af5bf0b0be17e6ba461391d01634ae685ecbb5ba"
   },
   "excluded_scopes": [
     "project/**",
@@ -968,6 +968,16 @@
       "sha256": "f22505a2d5b886945763059193441c8d354c5e23af94ca05edd312169b4efc79"
     },
     {
+      "path": "_tools/notebooklm_research/test_behavioral_contract.py",
+      "type": "file",
+      "sha256": "93091f3f4d38679b76923b1e988396724ae91c175958b36ec28dd203105601da"
+    },
+    {
+      "path": "_tools/notebooklm_research/topology.json",
+      "type": "file",
+      "sha256": "33130206c9feaff243bc9e50dcccf86d96481a412d4677ce3e045880fbc1ea8c"
+    },
+    {
       "path": "_tools/package-release.py",
       "type": "file",
       "sha256": "6a82d189a02f832e8651e6cd53687ee5a11f6ef54e2c9bae77db9a22fa6e0c7f"
@@ -1061,11 +1071,6 @@
       "path": "_tools/test-eval-runner-diagnostics.py",
       "type": "file",
       "sha256": "22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f"
-    },
-    {
-      "path": "_tools/test-notebooklm-behavioral-contract.py",
-      "type": "file",
-      "sha256": "1d424c30bd51182ef89abfda1e348394474491a43dc5b9c89da85ee36abd0be9"
     },
     {
       "path": "_tools/test-phase-review-contract.py",
@@ -1485,7 +1490,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "f1464e969590b4d9cb4297481e409dcd0a04e784698e99773b6017031cb1d410"
+      "sha256": "fdc99e4e8c32a68431e47fdb067b1e17e0f757ea61b4e04ce3d95328f8b43cdf"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

@@ -2506,3 +2506,44 @@ zero data; root cardinality giảm có chủ đích `60→59`.
 
 Final Review verdict: **PASS**. DOM-B11 chỉ được mở sau content commit, durable B10
 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
+## NAV-DOM-B11 — NotebookLM behavioral contract relocation
+
+B11 mở trên base `af5bf0b` từ handoff
+`handoff-c98e9bd3c9e9a0968b06317f`. Root baseline đạt `7/7`, precedence và schema
+cùng PASS, attempt 1, zero automatic retry. Inventory khóa đúng hai positive case
+`direct-research-studio-follow-up`, `targeted-visual-inspection-export` và năm
+expected-failure case cho source scope, conversation continuity, interface choice,
+bulk download cùng read-only mutation.
+
+Architecture challenge không có blocker. Material risk là nested `ROOT` anchor sai,
+eval migration không nguyên tử, hoặc topology làm mất quan hệ với skill, capability
+registry/descriptor, trace schema và fixture corpus. Thiết kế relocate exact bốn
+function AST, chỉ đổi `ROOT` từ `parents[1]` sang `parents[2]`, retarget eval hiện hữu
+và khai báo dedicated `notebooklm-research` topology; external MCP/runtime, skill,
+schema, registry, corpus, CLI, API và UX đều read-only.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `260` source-test, `120`
+documentation, zero data và năm non-generated path; root cardinality baseline `59`.
+Mọi successor vẫn blocked đến focused `7/7`, exact AST, zero-live-reference và root
+retirement proof, governance/Core gates, Final Review, durable handoff cùng Context
+Memory refresh.
+
+### NAV-DOM-B11 Final Review
+
+Dedicated behavioral shard đạt `7/7`, precedence và schema cùng PASS dưới supervisor
+độc lập, attempt 1, zero automatic retry. Exact bốn function AST được giữ nguyên;
+placement chỉ đổi `ROOT` anchor sang `parents[2]` và loại import `sys` không dùng đã
+tồn tại ở root. Fixture, schema, registry, descriptor và skill bytes không đổi.
+
+Eval ID hiện hữu trỏ tới nested owner; topology mới bind skill public facade với đầy
+đủ registry/descriptor/schema/corpus dependency. Catalog routes giữ `8/8`; executable
+scope và manifest không còn caller root đã xóa. Ruff scoped, isolated-cache compile,
+topology/eval/manifest JSON và diff checks sạch. Routing sync, documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenance
+`10/10` và Core working manifest `395/395` đều PASS.
+
+Final Capacity Gate nằm trong ceiling `260` source-test, `120` documentation, zero
+data; root cardinality giảm có chủ đích `59→58`. Final Review verdict: **PASS**.
+Successor tiếp theo chỉ được mở sau content commit, durable B11 handoff và Context
+Memory refresh.

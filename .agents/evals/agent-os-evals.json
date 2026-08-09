@@ -140,7 +140,7 @@
     {
       "id": "notebooklm-behavioral-contract",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-notebooklm-behavioral-contract.py"],
+      "argv": ["python3", ".agents/_tools/notebooklm_research/test_behavioral_contract.py"],
       "expected_ok": true
     },
     {

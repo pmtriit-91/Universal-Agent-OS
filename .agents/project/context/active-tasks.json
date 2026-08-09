@@ -1,7 +1,37 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-b11-notebooklm-behavioral-contract",
+      "title": "Relocate seven NotebookLM behavioral contracts to dedicated owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-notebooklm-behavioral-contract.py",
+        ".agents/_tools/notebooklm_research/test_behavioral_contract.py",
+        ".agents/_tools/notebooklm_research/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "af5bf0b0be17e6ba461391d01634ae685ecbb5ba",
+      "status": "active",
+      "claimed_at": "2026-08-09T07:42:23Z",
+      "updated_at": "2026-08-09T07:42:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c98e9bd3c9e9a0968b06317f.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-notebooklm-behavioral-contract.py",
+        ".agents/evals/notebooklm-behavioral-evals.json",
+        ".agents/core/contracts/notebooklm-research-trace.schema.json",
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/capability-descriptors.json",
+        ".agents/skills/notebooklm-research/SKILL.md",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
