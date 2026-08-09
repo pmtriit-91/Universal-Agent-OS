@@ -12,21 +12,18 @@ import time
 from copy import deepcopy
 from pathlib import Path
 
-from agent_os_control_center import CSP, ControlCenterServer
 from agent_os_context_memory import ContextMemoryService
-from agent_os_domain import memory_snapshot, research_snapshot, settings_snapshot, skills_list
+from agent_os_control_center import CSP, ControlCenterServer
+from agent_os_domain import (
+    memory_snapshot,
+    research_snapshot,
+    settings_snapshot,
+    skills_list,
+)
 from agent_os_transactions import TransactionService
+from control_center.test_support import BASE_SETTINGS, git
 
 ROOT = Path(__file__).resolve().parents[1]
-
-BASE_SETTINGS = {
-    "schema_version": 1,
-    "project_id": "fixture-project",
-    "default_mode": "DEEP",
-    "automation": {"discovery": "event-driven-and-manual", "activation_requires_approval": True, "background_daemon": False, "auto_commit": False, "auto_push": False},
-    "connectors": {"github": "optional", "notebooklm": "optional", "mcp-skill-index": "disabled"},
-    "budgets": {"max_candidates_per_scan": 20, "max_snapshot_bytes": 10485760, "plan_expiry_seconds": 900},
-}
 
 
 def repository(parent: Path, name: str) -> tuple[Path, Path]:
@@ -46,10 +43,11 @@ def repository(parent: Path, name: str) -> tuple[Path, Path]:
     (agent_root / "skills" / "project-memory" / "SKILL.md").write_text("protected\n", encoding="utf-8")
     (root / ".gitignore").write_text(".agents/_runtime/\n", encoding="utf-8")
     (root / "marker.txt").write_text("baseline\n", encoding="utf-8")
-    for command in (["git", "init", "-q"], ["git", "config", "user.name", "Agent OS Test"], ["git", "config", "user.email", "agent-os@example.invalid"], ["git", "add", "."], ["git", "commit", "-qm", "fixture baseline"]):
-        result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=10, check=False)
-        if result.returncode != 0:
-            raise RuntimeError(result.stderr)
+    git(root, "init", "-q")
+    git(root, "config", "user.name", "Agent OS Test")
+    git(root, "config", "user.email", "agent-os@example.invalid")
+    git(root, "add", ".")
+    git(root, "commit", "-qm", "fixture baseline")
     return root, agent_root
 
 

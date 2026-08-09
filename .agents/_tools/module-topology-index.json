@@ -12,6 +12,11 @@
       "topology": "_tools/continuity_core/topology.json"
     },
     {
+      "domain": "control-center",
+      "public_facade": "_tools/agent_os_control_center.py",
+      "topology": "_tools/control_center/topology.json"
+    },
+    {
       "domain": "lifecycle",
       "public_facade": "_tools/agent_os_lifecycle.py",
       "topology": "_tools/lifecycle/topology.json"

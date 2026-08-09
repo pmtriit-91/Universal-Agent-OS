@@ -5,35 +5,13 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
 import tempfile
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from agent_os_transactions import TransactionService
-
-
-BASE_SETTINGS = {
-    "schema_version": 1,
-    "project_id": "fixture-project",
-    "default_mode": "DEEP",
-    "automation": {
-        "discovery": "event-driven-and-manual",
-        "activation_requires_approval": True,
-        "background_daemon": False,
-        "auto_commit": False,
-        "auto_push": False,
-    },
-    "connectors": {"github": "optional", "notebooklm": "optional", "mcp-skill-index": "disabled"},
-    "budgets": {"max_candidates_per_scan": 20, "max_snapshot_bytes": 10485760, "plan_expiry_seconds": 900},
-}
-
-
-def git(root: Path, *arguments: str) -> None:
-    result = subprocess.run(["git", *arguments], cwd=root, capture_output=True, text=True, timeout=10, check=False)
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr)
+from control_center.test_support import BASE_SETTINGS, git
 
 
 def repository(parent: Path, name: str) -> tuple[Path, Path]:

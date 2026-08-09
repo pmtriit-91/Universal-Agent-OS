@@ -3304,3 +3304,49 @@ giữ `55`; Capacity nằm trong ceiling `180` documentation, zero source-test/d
 Final Review verdict: **PASS_AFTER_DECOMPOSITION**. Chỉ DOM-D1 được mở sau content
 commit, durable inventory handoff và Context Memory refresh; DOM-D2–D5, DOM-E–DOM-G,
 NAV-X và P2a2b vẫn blocked.
+
+## NAV-DOM-D1 — Control Center acceptance support
+
+DOM-D1 mở trên base `d0e71b2` từ handoff
+`handoff-0e7ebaf7fc93657582f293cd`. Baseline độc lập đạt security `14/14` và
+transaction `10/10`, attempt 1, zero automatic retry. Exact shared boundary là
+`BASE_SETTINGS` có AST trùng ở hai root và helper `git` hiện do transaction root sở
+hữu; hai repository builder vẫn là variant riêng tại consumer.
+
+Architecture challenge không có blocker. Material risk là hợp nhất repository
+variant, thay settings bytes, đổi Git timeout/error behavior hoặc tạo import ngược.
+Thiết kế chuyển exact constant/helper AST vào `control_center/test_support.py`, thay
+hai inline Git calls của security bằng helper tương đương, direct-import một chiều,
+đăng ký domain topology và root index một hop. Eval, case ownership, case ID/order,
+product, UX, CLI, API và runtime behavior không đổi; rollback là revert content
+checkpoint.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, bảy non-generated path cộng generated Context
+Memory/manifest và tools-root cardinality baseline `55`. DOM-D2 cùng mọi successor
+vẫn blocked đến exact AST/caller proof, parity `14/14 + 10/10`, governance/Core
+gates, bounded Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-D1 Final Review
+
+Nested `control_center/test_support.py` sở hữu exact `BASE_SETTINGS` AST từ cả hai
+root và exact helper `git` AST từ transaction root. Hai repository builder tiếp tục
+ở consumer riêng; security dùng helper cho fixture baseline nhưng vẫn giữ local
+`subprocess` cho Context Memory commit. Hai root `main` giữ exact AST, eval entrypoint
+không đổi, topology domain có ba owner và root index discover một hop.
+
+Parity đầu tiên bắt security import `subprocess` bị xóa quá rộng và fail trước test
+case. Remediation khôi phục import local, không mở scope; invocation mới đạt security
+`14/14`, transaction giữ `10/10`, mọi successful supervisor attempt 1 và zero
+automatic retry. Exact AST/caller/topology proof đạt `8/8`; bounded Final Review đạt
+`13/13`.
+
+Ruff, Pyright, compile, JSON và diff checks sạch. Release purity `1/1`, documentation
+`6/6`, phase-review `6/6`, capacity-contract `10/10`, growth-ratchet `12/12`, portable
+paths `12/12`, provenance `10/10`, routing sync và Core working manifest đều PASS;
+lifecycle/Adapter giữ `BOUND`.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data và tools-root cardinality `55`. Final Review verdict:
+**PASS_AFTER_REMEDIATION**. Chỉ DOM-D2 được mở sau content commit, durable DOM-D1
+handoff và Context Memory refresh; DOM-D3–D5 cùng mọi successor khác vẫn blocked.

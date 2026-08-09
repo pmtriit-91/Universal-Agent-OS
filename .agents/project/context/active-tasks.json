@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-d1-control-center-support",
+      "title": "Extract shared Control Center acceptance support and topology",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-control-center-security.py",
+        ".agents/_tools/test-control-center-transactions.py",
+        ".agents/_tools/control_center/test_support.py",
+        ".agents/_tools/control_center/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d0e71b28d1a40b11d734e1d2f0335e6f490eba92",
+      "status": "active",
+      "claimed_at": "2026-08-09T11:25:37Z",
+      "updated_at": "2026-08-09T11:25:37Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0e7ebaf7fc93657582f293cd.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-control-center-security.py",
+        ".agents/_tools/test-control-center-transactions.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/module-topology-index.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-d-inventory",
-  "created_at": "2026-08-09T11:20:30Z",
+  "release_id": "aos15-w6-nav-dom-d1-control-center-support",
+  "created_at": "2026-08-09T11:27:55Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "20a54ab6c8e106dd6ffaaf8bb00fc17095e68be5"
+    "created_from_repository_head": "d0e71b28d1a40b11d734e1d2f0335e6f490eba92"
   },
   "excluded_scopes": [
     "project/**",
@@ -908,6 +908,16 @@
       "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947"
     },
     {
+      "path": "_tools/control_center/test_support.py",
+      "type": "file",
+      "sha256": "63fd4ad0b172f23b5dfd07003a3e51da9fcea34576e385882e8880a0d5dbb479"
+    },
+    {
+      "path": "_tools/control_center/topology.json",
+      "type": "file",
+      "sha256": "f4e247192d1e8f7ce8112c3658cb70a58de1ff38a4dfaa92a1b4bc939e8c4ae9"
+    },
+    {
       "path": "_tools/lifecycle/binding_validation.py",
       "type": "file",
       "sha256": "bf719d675b55a0fae49c073154264685677bc7a4b93aee100384479d0c96a51f"
@@ -1020,7 +1030,7 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "221be0c37456f2ef7864bf6ac859a578bad6600fd37e4cd3a0fc154e591aa68e"
+      "sha256": "0557734449e963c49875c074f938812f7f991aad091730aba8fc90ed09b8841b"
     },
     {
       "path": "_tools/module-topology.json",
@@ -1100,12 +1110,12 @@
     {
       "path": "_tools/test-control-center-security.py",
       "type": "file",
-      "sha256": "61dbb6de34eaf2617355022bd32a554beeb50f0050ea1d052e6f6ea7b5c0853a"
+      "sha256": "faf9c840c0f48a06544098657150e44e2fed69421285a87903babca43f87ea9f"
     },
     {
       "path": "_tools/test-control-center-transactions.py",
       "type": "file",
-      "sha256": "267a69bddb564d787fb95bdd9f74cedad1300f4509e8cf16f2331d9315a9ad3d"
+      "sha256": "1082d1e312231f9c162a1ac2777d6edfbab8a12c3608bf50b79d7078d5b55047"
     },
     {
       "path": "_tools/test-documentation-governance.py",
