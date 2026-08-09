@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0c80e08750c41b702b3a9176",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b0-mro-remediation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788",
+  "created_at": "2026-08-09T05:19:49Z",
+  "verified_outcomes": [
+    "DOM-B0 corrected exactly five stale focused MRO assertions by anchoring each owner-to-base chain immediately before object; each test file changed one line and the runtime facade, owner modules, APIs, fixtures and case IDs remained unchanged.",
+    "All eight capability lifecycle focused shards passed 64/64 and all five DOM-B root contracts passed 72/72 under timeout 120 seconds, heartbeat 5 seconds, attempt one and zero automatic retries.",
+    "Ruff scoped, compile and diff checks passed. Documentation 6/6, phase-review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 385/385 and bounded Final Review 12/12 passed.",
+    "Capacity replay remained admitted with zero source-test growth, documentation within 120 lines, zero data growth and root cardinality 63.",
+    "Content commit 94ce5d4 was pushed to origin/main with working manifest release aos15-w6-nav-dom-b0-mro-remediation; the DOM-B implementation verdict is no longer blocked by focused contract drift."
+  ],
+  "unresolved_risks": [
+    "DOM-B1 must inventory and extract only the shared disposable-repository fixture before capability resharding; B2 through B11 remain blocked by the declared dependency order.",
+    "Router, candidate research and NotebookLM owner topologies are still absent and must be introduced only in their decomposed leaves without compatibility wrappers above ten cases.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After terminal handoff and Context Memory refresh, open DOM-B1 only: inventory exact shared fixture ownership in test-capability-lifecycle.py, record a bounded Capacity Gate, and extract the fixture without changing any of the 23 behavior cases.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "2e901651971ecc101f838fe4d422d5801576cb59b8c75f5d64e600f6e915e7a9",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capability_lifecycle.py",
+      "sha256": "099a4a34af005877797922e542b74ef95581bd8381452f917dfc46faf717aa34",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_candidate_validation.py",
+      "sha256": "16c3cac8222c363aed21c83e3fa47d6bbd5e627165a7f950a7af8af0d74470db",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_integration_builder.py",
+      "sha256": "07dfed9c0d48cc413cdbf0aa8594940a0448299ec52869b85582d98956fc2e5e",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_manifest_builder.py",
+      "sha256": "70903faaf2ebb9e4792675d1a43c2b0228ca1c9171aeac1d0e5dd46099f5d1cc",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_state_planning.py",
+      "sha256": "d282aa5bfa0feafff2bbca2bdbf27b56f0e7d8ae371469b9fd2c874c712a176f",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_telemetry.py",
+      "sha256": "f0fb10b3fd5183bab21d14f54f707edaa9309c10ee901f4415188f88f23d6715",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_tools/test-capability-lifecycle.py",
+      "sha256": "3a823ab18c950033e2bfd921da933df5de9635b6fbb54d5681793e169e24ed03",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "91833f02811a940c5ffa8570f2bfc177f46621b9c12692bd40e78ea2f537867a",
+      "git_commit": "94ce5d4a7028e4470bbe74ceeb5bc2aab3429788"
+    }
+  ],
+  "content_sha256": "462d94f5ca17f861cd3ad829fef99c56c5092e439ec2341f51a6e36f8a681f04"
+}
