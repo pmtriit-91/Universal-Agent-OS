@@ -2591,3 +2591,72 @@ Bounded Final Review đạt `13/13`. Documentation `6/6`, phase-review `6/6`,
 capacity-contract `10/10`, portable paths `12/12`, provenance `10/10`, routing sync
 và Core working manifest `395/395` đều PASS. Final Capacity Gate đạt `44/120`
 documentation, zero source-test và zero data growth.
+
+## NAV-DOM-C — continuity core, transaction và lock inventory
+
+DOM-C inventory mở trên base `d8c8d70` từ handoff
+`handoff-dc472ad0c9cbbac2ad075bbb`. Current tree vẫn có đúng ba root test, tổng
+`1.329` dòng và `58` executable case:
+
+| Root test | Dòng | Executable case | SHA-256 | Current caller |
+| --- | ---: | ---: | --- | --- |
+| `test-continuity.py` | 736 | 36 | `093e2b25ff6dffd29623ed19325e507dae3983ddc0845d0396be012d5cf79a74` | eval + transaction fixture |
+| `test-continuity-transactions.py` | 423 | 16 | `d15c9adc631a17d8f330732af0a280a497a6a3252b91a051e4541701b581dc81` | eval + lock/portability fixture |
+| `test-continuity-transaction-lock.py` | 170 | 6 | `e5154d8068abb3dcd8238e445bdcc00ec2bdc20ade1e678361d3c214e0c194ec` | portability stale-lock proof |
+
+Ba independent supervisor đạt `36/36`, `16/16` và `6/6`, attempt 1, zero automatic
+retry. Transaction output giữ đúng hai non-executable case C23/C26; chúng không được
+tính vào 58 executable case. Tám existing `continuity_transactions` owner-focused
+shard đạt thêm `64/64`, nên baseline toàn inventory là `122/122` nhưng acceptance
+parity của DOM-C vẫn được khóa riêng ở `58/58`.
+
+Caller graph có coupling thật, không phải dead code: transaction test load fixture
+từ continuity core; lock test load transaction fixture; portability `test_support`
+load transaction fixture; portability `test_stale_lock` chạy lock proof bằng tên
+path. Eval registry có hai caller root cho catalog lifecycle và transaction recovery.
+Vì vậy xóa hoặc mass-move bất kỳ root nào trước khi tách support sẽ phá consumer.
+
+### NAV-DOM-C architecture challenge và decomposition
+
+Challenge verdict: **PASS_AFTER_DECOMPOSITION**. Rủi ro chính là circular test
+ownership, stale string-path caller, mất thứ tự reason-code/failure injection và vô
+tình biến C23/C26 thành executable. Thiết kế khóa support-first, một chiều import,
+exact case ID/order, byte-equivalent fixture, direct caller retarget và independent
+replay. Không leaf nào được đổi product, UX, CLI, API hoặc runtime behavior.
+
+| Leaf | Scope atom | Case | Owner boundary |
+| --- | --- | ---: | --- |
+| DOM-C0 | inventory, caller graph, hashes, baseline và decomposition | 0 mới | documentation-only |
+| DOM-C1 | extract core fixture/support; retarget core và transaction fixture anchor | 0 mới | new `continuity-core` topology |
+| DOM-C2 | baseline, schema, template và doctor read-only contracts | 4 | `continuity_core` |
+| DOM-C3 | identity, project, path, required và state-aware contracts C01–C05 | 9 | `continuity_core` |
+| DOM-C4 | payload, source/revision drift, type và future-generation C06–C10 | 6 | `continuity_core` |
+| DOM-C5 | dependency, supersession và handoff/completion C11–C17 | 7 | `continuity_core` |
+| DOM-C6 | privacy, budgets, provider, registry và terminal failures C18–C29 | 10 | `continuity_core`; retire core root |
+| DOM-C7 | extract transaction acceptance support; retarget lock và portability fixtures | 0 mới | `continuity-transactions` support |
+| DOM-C8 | initialize, confirmation, containment, list và rollback contracts | 6 | `continuity_transactions` |
+| DOM-C9 | migration, partial-write, stale-source và receipt-window failures | 5 | `continuity_transactions` |
+| DOM-C10 | repair, backup/receipt tamper và schema boundary contracts | 5 | `continuity_transactions`; retire transaction root |
+| DOM-C11 | stable/shared lock adoption, corrupt metadata và rollback release | 6 | `continuity_transactions`; retire lock root |
+| DOM-C12 | parent closeout replay của 58 acceptance + 64 focused case | 0 mới | documentation-only |
+
+Mỗi implementation leaf bị khóa ở tối đa tám non-generated path, `420` dòng
+source-test growth, `120` documentation, zero data và tối đa 10 acceptance case.
+DOM-C1 phải đi trước mọi split; DOM-C7 chỉ mở sau durable DOM-C6 handoff. Retired
+root chỉ được xóa trong leaf ghi rõ khi mọi current eval, runpy/importlib và string
+path caller đã retarget nguyên tử. DOM-C12 là parent closeout độc lập trước DOM-D.
+
+Capacity Gate của inventory đạt `ADMITTED` trước mutation với ceiling `180`
+documentation, zero source-test/data và exact scope một documentation path cộng
+generated manifest. DOM-C1 cùng mọi successor vẫn blocked đến inventory Final Review,
+content commit, durable handoff và Context Memory refresh; Cumulative Phase Review
+Gate vẫn chưa đến trigger `P3c`.
+
+### NAV-DOM-C inventory Final Review
+
+Bounded Final Review đạt `12/12`, replay sealed giữ `58/58` acceptance và `64/64`
+focused case. Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`,
+portable paths `12/12`, provenance `10/10`, routing sync và Core `395/395` đều PASS.
+Final Capacity Gate đạt `69/180` documentation, zero source-test/data; root cardinality
+giữ `58`. Verdict: **PASS_AFTER_DECOMPOSITION**. Chỉ DOM-C1 được mở sau durable
+inventory handoff và refresh; DOM-C2–C12 cùng mọi successor khác vẫn blocked.

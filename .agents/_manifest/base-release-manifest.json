@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b-parent-closeout",
-  "created_at": "2026-08-09T07:52:21Z",
+  "release_id": "aos15-w6-nav-dom-c-inventory",
+  "created_at": "2026-08-09T08:02:27Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "8c2de288c64e30b485aae9de86598deb782759c3"
+    "created_from_repository_head": "d8c8d707e598b5d54acbb1928b4df3ca9d45e41d"
   },
   "excluded_scopes": [
     "project/**",
