@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-a-inventory-decomposition",
+      "title": "Inventory and decompose lifecycle release and update root tests",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f6099bd508c77e58676d185771a769eaee7bb7e0",
+      "status": "active",
+      "claimed_at": "2026-08-09T03:53:35Z",
+      "updated_at": "2026-08-09T03:53:35Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b26e8dcda8d65ccfa2efc361.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/lifecycle/topology.json",
+        ".agents/_tools/module-topology-index.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

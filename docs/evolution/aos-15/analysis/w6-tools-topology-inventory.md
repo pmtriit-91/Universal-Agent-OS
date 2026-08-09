@@ -1645,3 +1645,81 @@ documentation. Documentation `6/6`, phase-review `6/6`, capacity `10/10`, portab
 paths `12/12`, provenance `10/10` và Core `382/382` đều PASS tại attempt 1, zero
 automatic retry. Không có blocker mở cho durable inventory handoff; quyền source
 implementation vẫn bị khóa theo execution contract từng child ở trên.
+
+## NAV-DOM-A — lifecycle, release, publication và update inventory
+
+DOM-A mở trên base `f6099bd` từ handoff
+`handoff-b26e8dcda8d65ccfa2efc361`. Exact set giữ đúng bảy root test, `1.208`
+dòng và `27` case. Cả bảy đều được eval registry gọi trực tiếp; không có topology
+hiện hành nào sở hữu các root path này.
+
+| Root test | Dòng | Case | Runtime/tool boundary | Destination owner |
+| --- | ---: | ---: | --- | --- |
+| `test-update-planner.py` | 147 | 4 | lifecycle plan/update CLI | `lifecycle/test_update_planner_integration.py` |
+| `test-update-transaction.py` | 207 | 2 | lifecycle apply/rollback CLI | `lifecycle/test_update_transaction_integration.py` |
+| `test-release-manifest-provenance.py` | 340 | 10 | lifecycle manifest builder/provenance | `lifecycle/test_release_manifest_provenance.py` |
+| `test-agent-os-migrations.py` | 172 | 3 | migrate + lifecycle compatibility | `migration/test_agent_os_migrations.py` |
+| `test-release-package.py` | 98 | 1 | package-release purity | `release_packaging/test_release_package.py` |
+| `test-cross-project-release.py` | 131 | 3 | package + lifecycle + Context Memory integration | `release_packaging/test_cross_project_release.py` |
+| `test-publication-readiness.py` | 113 | 4 | publication audit | `publication/test_publication_readiness.py` |
+
+Baseline chạy song song bằng bảy supervisor độc lập, timeout 120 giây, attempt 1,
+zero automatic retry và đạt `7/7`, `27/27`. Tám focused shard hiện có trong
+`lifecycle/` cũng chạy độc lập và đạt `64/64`. Hai shard update focused khóa AST,
+identity, signature, topology và helper failure precedence; root update tests vẫn
+sở hữu clean-source, protected-state, apply/rollback và injected-failure integration
+scenarios. Tương tự, builders/release-tree focused tests không thay thế provenance,
+package, migration, publication hoặc cross-project cases. Không root nào có
+canonical nested case parity đủ để retire.
+
+### DOM-A decomposition graph
+
+| Leaf | Exact move | Topology action | Files/case ceiling | Root target |
+| --- | --- | --- | --- | ---: |
+| A1 | update planner → lifecycle integration | thêm lifecycle entry, retarget eval | 147 dòng, 4 case, ≤6 path | 69 |
+| A2 | update transaction → lifecycle integration | thêm lifecycle entry, retarget eval | 207 dòng, 2 case, ≤6 path | 68 |
+| A3 | manifest provenance → lifecycle | thêm lifecycle entry, retarget eval | 340 dòng, 10 case, ≤6 path | 67 |
+| A4 | migrations → migration | bootstrap migration topology/index, retarget eval | 172 dòng, 3 case, ≤7 path | 66 |
+| A5 | release package → release_packaging | bootstrap packaging topology/index, retarget eval | 98 dòng, 1 case, ≤7 path | 65 |
+| A6 | cross-project release → release_packaging | thêm packaging entry, retarget eval | 131 dòng, 3 case, ≤6 path | 64 |
+| A7 | publication readiness → publication | bootstrap publication topology/index, retarget eval | 113 dòng, 4 case, ≤7 path | 63 |
+
+Mỗi leaf giữ nguyên file bytes trừ path-anchor correction bắt buộc, direct script
+stdout/exit behavior và case IDs; eval registry phải đổi trong cùng transaction.
+Topology mới dùng facade thật: `agent_os_migrate.py`, `package-release.py` và
+`agent_os_publication.py`; không nhập chúng vào lifecycle chỉ vì cùng release flow.
+Historical handoff/evolution path giữ nguyên và được chứng minh bằng Git
+reachability, không search-and-replace.
+
+### DOM-A architecture challenge và controls
+
+Challenge verdict: **PASS_AFTER_DECOMPOSITION** cho inventory. Không file nào vượt
+420 dòng hoặc 10 case, nhưng mass move bảy file là blocker vì trộn bốn owner và có
+thể để eval/topology ở trạng thái nửa chừng. Bảy leaf một-file loại blocker này.
+Product/UX risk là đổi command surface; control là zero runtime/API mutation.
+Architecture risk là dùng lifecycle làm mega-owner; control là ba topology mới theo
+facade thật. Operations risk là relative path sau move; control là anchor audit,
+direct invocation và clean-clone/portable-path gate. Cost risk là replay lặp; control
+là focused root + owner topology mỗi leaf và terminal `27/27` + `64/64`. Compliance
+và black-swan risk là rewrite historical evidence hoặc eval pass trong worktree nhưng
+fail clone; control là current-only retarget, provenance và terminal registry parity.
+
+Capacity invocation đầu fail-closed `CAPACITY_ENVELOPE_INVALID` vì input tạm thiếu
+`schema_version`, `oversized_source_test_lines` và `max_file_bytes`; invocation độc
+lập với envelope đầy đủ đạt `ADMITTED` tại zero growth. Claim invocation đầu cũng
+fail-closed `TASK_PROPOSAL_INVALID` vì input tạm chứa key `base_commit` do engine tự
+sở hữu; proposal độc lập đã bỏ key này và claim thành công. Không source mutation
+xảy ra trong hai lần fail-closed.
+
+Exact next sau durable handoff DOM-A inventory chỉ là **NAV-DOM-A1 update-planner
+integration placement** trên refreshed base. A2–A7, DOM-B–G, NAV-X và P2a2b tiếp
+tục blocked; Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
+### DOM-A inventory Final Review
+
+Final Review: **PASS_AFTER_DECOMPOSITION**. Worktree có zero `_tools` mutation,
+root cardinality giữ `70` và exact set vẫn là bảy root/`1.208` dòng/`27` case.
+Capacity replay đạt zero source/data và `78/180` dòng documentation. Documentation
+`6/6`, phase-review `6/6`, capacity `10/10`, portable paths `12/12`, provenance
+`10/10` và Core `382/382` đều PASS. Không có blocker mở cho durable inventory
+handoff; source implementation chỉ được mở tuần tự từ A1.
