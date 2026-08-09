@@ -291,7 +291,7 @@
     {
       "id": "continuity-catalog-lifecycle",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-continuity.py"],
+      "argv": ["python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py"],
       "expected_ok": true
     },
     {
@@ -316,6 +316,12 @@
       "id": "continuity-core-dependency-handoff-contracts",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py"],
+      "expected_ok": true
+    },
+    {
+      "id": "continuity-core-privacy-terminal-contracts",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py", "--focused"],
       "expected_ok": true
     },
     {

@@ -8,7 +8,7 @@
     },
     {
       "domain": "continuity-core",
-      "public_facade": "_tools/test-continuity.py",
+      "public_facade": "_tools/continuity_core/test_privacy_terminal_contracts.py",
       "topology": "_tools/continuity_core/topology.json"
     },
     {

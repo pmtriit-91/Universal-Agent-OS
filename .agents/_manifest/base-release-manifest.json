@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-c5-core-dependency-handoff-contracts",
-  "created_at": "2026-08-09T08:56:56Z",
+  "release_id": "aos15-w6-nav-dom-c6-core-privacy-terminal-contracts",
+  "created_at": "2026-08-09T09:09:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "63ef30dfaf25e82bcff86cd5ab85e2df8ac1f880"
+    "created_from_repository_head": "714c5d685bef701ba0d198a75985af9e5938129e"
   },
   "excluded_scopes": [
     "project/**",
@@ -533,6 +533,11 @@
       "sha256": "fbbdc18887d201e95cb422d08aaf0d52f378454839bc17c2569b12b8cf3cb388"
     },
     {
+      "path": "_tools/continuity_core/test_privacy_terminal_contracts.py",
+      "type": "file",
+      "sha256": "485a11fc92a71b9d423c1b02bb77925ddcf94ac6a72e050aae310db73b651418"
+    },
+    {
       "path": "_tools/continuity_core/test_support.py",
       "type": "file",
       "sha256": "d62ceb29a375e2c2e63edbc3677bebd1578da40b3a83ab3452fa1fe4e19a5257"
@@ -540,7 +545,7 @@
     {
       "path": "_tools/continuity_core/topology.json",
       "type": "file",
-      "sha256": "83301b11baeac5bbef5d06da4b96d3f52a3d66e8fa448b5f2c7ba91a6eadb36d"
+      "sha256": "4b625aa38490c91518b3a3556dcc03498d76740cc27d4c502d2b13379c554188"
     },
     {
       "path": "_tools/continuity_portability/pyrightconfig.json",
@@ -990,7 +995,7 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "e2d8cfd42818a584e6c68ed374f35175d62ce6934126cc204a25262c9b8b33fa"
+      "sha256": "221be0c37456f2ef7864bf6ac859a578bad6600fd37e4cd3a0fc154e591aa68e"
     },
     {
       "path": "_tools/module-topology.json",
@@ -1076,11 +1081,6 @@
       "path": "_tools/test-continuity-transactions.py",
       "type": "file",
       "sha256": "d5ca2b8b87bcb7ea1adeef50f1ad017892cd6570b7e16c10b6fc46a20f21439e"
-    },
-    {
-      "path": "_tools/test-continuity.py",
-      "type": "file",
-      "sha256": "1930eb18798110af7a126b64c1dd425199f8204fd7d1b1c83fa6524b0b1165ad"
     },
     {
       "path": "_tools/test-control-center-security.py",
@@ -1520,7 +1520,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "ebdf247ad30e9e7fddef656c4f78026ac4cda701ad6a78675a73d996397c6058"
+      "sha256": "19030b152f02ffa5fe2e13d138fe4fa5e5a60c0100a8f4a4f2a2b4a4379e95f7"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

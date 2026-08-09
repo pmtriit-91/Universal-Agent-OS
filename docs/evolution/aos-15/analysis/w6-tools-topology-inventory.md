@@ -2857,3 +2857,56 @@ Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, 
 data và root cardinality `58`. Final Review verdict: **PASS**. Chỉ DOM-C6 được mở sau
 content commit, durable DOM-C5 handoff và Context Memory refresh; DOM-C7–C12 cùng
 mọi successor khác vẫn blocked.
+
+### NAV-DOM-C6 opening và challenge
+
+Durable DOM-C5 handoff `handoff-51a5a42039e41134bd574b15` cùng Context Memory
+`FRESH` mở duy nhất DOM-C6 trên base
+`714c5d685bef701ba0d198a75985af9e5938129e`. Baseline aggregate đạt `36/36`, attempt
+1 và zero automatic retry. Exact inventory khóa 24 statement C18–C29 cùng hai
+terminal failure thành đúng 10 case, AST SHA-256
+`fa1b46a935cc5fefed75057ab690f1afabcad329364480408a5370f1aa522512`;
+bốn statement serializer terminal có AST SHA-256
+`dba06f25883bfcf5d7c68ddaec27e0bb314f223b2d612e70e43140734fcd065b`.
+
+Current caller audit xác nhận root cũ chỉ còn ba caller sống cần retarget nguyên tử:
+eval aggregate, `continuity_core/topology.json` và `module-topology-index.json`;
+transaction fixture đã load trực tiếp `continuity_core/test_support.py`. Reference
+trong evidence, handoff và task ledger là lịch sử bất biến, không phải runtime caller.
+
+Architecture challenge không có blocker. Material risk là đổi default aggregate
+schema/thứ tự, bỏ sót string-path caller hoặc gom 36 case vào một owner mới. Thiết kế
+giữ evaluator đúng 10 case, dùng replacement entrypoint mặc định chỉ orchestration
+năm focused owner thành aggregate `36/36`, còn `--focused` chạy riêng 10 case với
+baseline prerequisite. Rollback là revert checkpoint content; product, UX, API và
+runtime contract không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data và sáu non-generated path cộng generated manifest; root
+cardinality baseline `58`. DOM-C7 cùng mọi successor khác vẫn blocked đến focused
+`10/10`, replacement aggregate `36/36`, exact AST/order, zero current root caller,
+governance/Core gates, Final Review, durable handoff và Context Memory refresh.
+
+### NAV-DOM-C6 Final Review
+
+Focused privacy/terminal shard đạt `10/10` với baseline prerequisite PASS;
+replacement aggregate giữ đúng `36/36`, case ID/order và output schema mặc định.
+Transaction regression đạt `16/16` executable, giữ nguyên hai deferred case C23/C26;
+mọi supervisor thành công ở attempt 1, zero automatic retry.
+
+AST proof xác nhận 24 statement contract được chuyển nguyên vẹn, aggregate gọi đúng
+năm focused owner một lần theo thứ tự và evaluator cuối chỉ chạy một lần. Root
+`test-continuity.py` đã retire; eval aggregate, topology domain và topology index đều
+trỏ replacement entrypoint, eval focused dùng `--focused`, transaction fixture tiếp
+tục load support trực tiếp và current source/eval/topology không còn caller root cũ.
+
+Ruff, Pyright, compile, JSON và diff checks sạch. Release purity `1/1`, documentation
+`6/6`, phase-review `6/6`, capacity-contract `10/10`, growth-ratchet `12/12`,
+portable paths `12/12`, provenance `10/10`, routing sync và Core manifest `401/401`
+đều PASS. Architecture Final Review không còn blocker hay material finding trong
+scope; compatibility, privacy, recovery, portability, cost và complexity giữ nguyên.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data và tools-root cardinality giảm có chủ đích từ `58` xuống `57`. Final Review
+verdict: **PASS**. Chỉ DOM-C7 được mở sau content commit, durable DOM-C6 handoff và
+Context Memory refresh; DOM-C8–C12 cùng mọi successor khác vẫn blocked.

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "domain": "continuity-core",
-  "public_facade": "_tools/test-continuity.py",
+  "public_facade": "_tools/continuity_core/test_privacy_terminal_contracts.py",
   "entries": [
     {
-      "entrypoint": "_tools/test-continuity.py",
-      "owner": "continuity-core-acceptance",
-      "role": "stable-root-acceptance-runner-until-dom-c6",
+      "entrypoint": "_tools/continuity_core/test_privacy_terminal_contracts.py",
+      "owner": "continuity-core-privacy-terminal-acceptance",
+      "role": "privacy-budget-provider-registry-terminal-failures-and-aggregate-runner",
       "depends_on": [
         "_tools/continuity_core/test_baseline_contracts.py",
         "_tools/continuity_core/test_dependency_handoff_contracts.py",
@@ -14,7 +14,7 @@
         "_tools/continuity_core/test_payload_drift_contracts.py",
         "_tools/continuity_core/test_support.py"
       ],
-      "focused_shard": "_tools/test-continuity.py"
+      "focused_shard": "_tools/continuity_core/test_privacy_terminal_contracts.py"
     },
     {
       "entrypoint": "_tools/continuity_core/test_baseline_contracts.py",
@@ -58,7 +58,7 @@
       "owner": "continuity-core-acceptance-support",
       "role": "shared-disposable-repository-fixture-support",
       "depends_on": ["_tools/agent_os_continuity.py", "_tools/agent_os_context_memory.py"],
-      "focused_shard": "_tools/test-continuity.py"
+      "focused_shard": "_tools/continuity_core/test_privacy_terminal_contracts.py"
     }
   ]
 }
