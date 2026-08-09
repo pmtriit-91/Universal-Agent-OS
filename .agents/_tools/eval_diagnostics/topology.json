@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "domain": "eval-diagnostics",
-  "public_facade": "_tools/test-eval-runner-diagnostics.py",
+  "public_facade": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py",
   "entries": [
     {
-      "entrypoint": "_tools/test-eval-runner-diagnostics.py",
+      "entrypoint": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py",
       "owner": "eval-diagnostics-aggregate-acceptance",
       "role": "canonical-fifteen-case-failure-diagnostics-aggregate",
       "depends_on": [
@@ -13,7 +13,7 @@
         "_tools/eval_diagnostics/test_support.py",
         "_tools/run-agent-os-evals.py"
       ],
-      "focused_shard": "_tools/test-eval-runner-diagnostics.py"
+      "focused_shard": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py"
     },
     {
       "entrypoint": "_tools/eval_diagnostics/test_structured_diagnostics.py",
@@ -34,7 +34,7 @@
       "owner": "eval-diagnostics-acceptance-support",
       "role": "shared-structured-timeout-redaction-and-false-positive-scenarios",
       "depends_on": ["_tools/run-agent-os-evals.py"],
-      "focused_shard": "_tools/test-eval-runner-diagnostics.py"
+      "focused_shard": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py"
     }
   ]
 }

@@ -285,7 +285,7 @@
     {
       "id": "aggregate-failure-diagnostics",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-eval-runner-diagnostics.py"],
+      "argv": ["python3", ".agents/_tools/eval_diagnostics/test_eval_runner_diagnostics.py"],
       "expected_ok": true
     },
     {

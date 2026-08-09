@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Regression checks for bounded aggregate-eval failure diagnostics."""
+"""Aggregate regression checks for bounded eval failure diagnostics."""
 
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
 from typing import Any
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from eval_diagnostics.test_sensitive_diagnostics import (
     evaluate_sensitive_diagnostics,

@@ -2901,6 +2901,63 @@ changed-path và Pyright. Bounded Final Review verdict: **PASS**. Chỉ DOM-F7 �
 phép mở sau content commit, durable DOM-F6 handoff và Context Memory refresh; mọi
 successor khác vẫn blocked.
 
+## NAV-DOM-F7 — diagnostics aggregate retarget and root retirement
+
+DOM-F7 mở trên claim commit `79eec20` từ handoff
+`handoff-00db5e180f85f051e324f5d4` sau Context Memory refresh `FRESH`. Root baseline
+có 36 dòng, 954 byte, mode `100644`, SHA-256
+`045e3b4e3bb5a63c8baee4f6c540970062cc45ae98226dfe1b608caa9bcc4cec`;
+`main` AST giữ SHA-256
+`ac137a603747acc1affd4ecdb9886ac85b7353091c8c71d182e3769c66a8b158`.
+Aggregate đạt `15/15`, hai focused shard đạt `7/7 + 8/8`, eval trio đạt `3/3`,
+15-ID order giữ
+`d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336`,
+attempt 1 và zero automatic retry.
+
+Architecture challenge không có blocker. Domain `eval_diagnostics` đã sở hữu hai
+focused shard và shared support, nên nested aggregate là terminal owner tự nhiên;
+compatibility wrapper ở tools root sẽ trái mục tiêu giảm cardinality. Product, UX,
+API, CLI, runner và diagnostic behavior là non-goal. Material risk là nested import
+không thấy tools root, `main` hoặc ID order drift, eval/topology retarget không nguyên
+tử, historical receipt bị sửa, root caller còn sống hoặc cardinality không giảm.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với năm non-generated path,
+ceiling `420` source-test, `120` documentation, zero data, zero case mới và tools-root
+baseline `47`. Controls là exact `main` AST/order/mode, nested `TOOLS_ROOT` bootstrap,
+atomic eval/topology retarget, historical evidence read-only, zero-live-root-reference
+proof, focused `7/7 + 8/8`, aggregate `15/15`, root cardinality `47→46`, timeout
+`120` giây, heartbeat `5` giây, process-tree kill, zero automatic retry và
+clean-clone replay. DOM-F8 cùng mọi successor vẫn blocked đến bounded Final Review,
+durable handoff và Context refresh; Cumulative Phase Review Gate chưa đến trigger
+`P3c`.
+
+### NAV-DOM-F7 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ relocate canonical aggregate vào nested owner,
+retarget topology/eval và retire root; không đổi product, UX, API, CLI, runner,
+diagnostic behavior, không thêm compatibility wrapper và không mở DOM-F8. `main`
+giữ exact AST SHA-256
+`ac137a603747acc1affd4ecdb9886ac85b7353091c8c71d182e3769c66a8b158`,
+15-ID order giữ
+`d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336`
+và mode giữ `100644`. Nested bootstrap chỉ thêm tools root vào import path.
+
+Aggregate đạt `15/15`, hai focused shard đạt `7/7 + 8/8` và canonical eval trio
+đạt `3/3`, attempt 1 và zero automatic retry. Eval row/topology cùng trỏ nested
+owner, root file vắng mặt, live root reference bằng zero, historical evidence không
+đổi và direct tools cardinality giảm đúng `47→46`. Ruff, format, Pyright, compile và
+JSON sạch; release tree `8/8`, phase-review `6/6`, documentation `6/6`, capacity
+`10/10`, growth `12/12`, portable paths `12/12`, provenance `10/10`,
+root-cardinality `12/12` và Core `422/422` đều pass.
+
+Final Capacity giữ `ADMITTED` trong ceiling `420` source-test, `120` documentation,
+zero data và không offending path. Exact-final-staged-patch clean clone lặp lại
+aggregate `15/15`, focused `7/7 + 8/8`, eval trio `3/3`, root-cardinality `12/12`,
+Core `422/422`, exact AST/order/topology/eval/mode, zero-live-reference, Ruff và
+Pyright. Bounded Final Review verdict: **PASS**. Chỉ DOM-F8 được phép mở sau content
+commit, durable DOM-F7 handoff và Context Memory refresh; mọi successor khác vẫn
+blocked.
+
 ## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
 
 DOM-F3 mở trên claim commit `838067c` từ handoff
