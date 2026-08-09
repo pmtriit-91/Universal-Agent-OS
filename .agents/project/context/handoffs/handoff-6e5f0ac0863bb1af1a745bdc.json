@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6e5f0ac0863bb1af1a745bdc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b7-router-catalog-positive-routes",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "44606219e264dd487fac7d27b7ecc56cc9534116",
+  "created_at": "2026-08-09T07:08:33Z",
+  "verified_outcomes": [
+    "DOM-B7 split the exact two catalog cases and positive-route-1 through positive-route-6 into capability_routing/test_catalog_positive_routes.py while the root caller retained positive-route-7 through positive-route-12 plus four fallback, card and override cases for DOM-B8.",
+    "The new shard passed 8/8 and the bounded root remainder passed 10/10, preserving all 18/18 router cases and the exact 12 prompt/expected pairs under independent supervisors with attempt 1 and zero automatic retries.",
+    "The new capability-routing topology provides one-hop discovery, both eval callers are bounded at 8 and 10 cases, routing sync passed after the required manifest rebuild, and no runtime, CLI, API or UX behavior changed.",
+    "Ruff, compile, JSON, diff check, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 391/391 and bounded Final Review 11/11 passed.",
+    "Final Capacity Gate remained ADMITTED at 88/220 source-test lines, 35/120 documentation lines and zero data growth; tools-root cardinality remained 61. Content commit 44606219e264dd487fac7d27b7ecc56cc9534116 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-B8 must move exactly the remaining ten route, fallback, card and override cases into the capability-routing owner and retire test-router-v2.py; DOM-B9 through DOM-B11 remain blocked.",
+    "The pre-manifest routing-sync invocation failed closed on CORE_MANIFEST_MISMATCH and was not counted as PASS; the post-rebuild independent invocation is the valid PASS evidence.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B8 only: inventory the exact remaining ten router cases and both bounded eval callers, run independent baseline and Capacity Gate, then move those cases into capability-routing and retire the root caller without behavior change.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "f4433af2308e63a37ba2cdd45ba0b5aa2cfea321bbaa2952263bd455c02fc1d3",
+      "git_commit": "44606219e264dd487fac7d27b7ecc56cc9534116"
+    },
+    {
+      "path": ".agents/_tools/capability_routing/test_catalog_positive_routes.py",
+      "sha256": "b63168c594c1e1c9c5c06147e06db7842af65c5ab7706c1ef371bbfdd9f3f932",
+      "git_commit": "44606219e264dd487fac7d27b7ecc56cc9534116"
+    },
+    {
+      "path": ".agents/_tools/test-router-v2.py",
+      "sha256": "5e3785255d0348938db132b5a9fa436a34515813f1fddade81fe3d21f4bf8645",
+      "git_commit": "44606219e264dd487fac7d27b7ecc56cc9534116"
+    },
+    {
+      "path": ".agents/_tools/capability_routing/topology.json",
+      "sha256": "fa1af1811c828525812ce2214a5cc84fa541d60653a4493765e69300e5d42bc5",
+      "git_commit": "44606219e264dd487fac7d27b7ecc56cc9534116"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "89f89d995f472c95fcf54038adbe0db1d8681500dd16cb4e9ab83c362a197422",
+      "git_commit": "44606219e264dd487fac7d27b7ecc56cc9534116"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d61592e763afc16e0e49e962c2ad3cb8d6bece8c7088e369a5f66152a639c4fc",
+      "git_commit": "44606219e264dd487fac7d27b7ecc56cc9534116"
+    }
+  ],
+  "content_sha256": "78c3bdb852559a2eb1bf428b3a285dec631a873ee94bcf984a00b09fd74627a4"
+}

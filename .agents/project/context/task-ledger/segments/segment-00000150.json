@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000150",
+  "sequence": 150,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-b7-router-catalog-positive-routes",
+      "title": "Split router catalog and first six positive routes",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-router-v2.py",
+        ".agents/_tools/capability_routing/test_catalog_positive_routes.py",
+        ".agents/_tools/capability_routing/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "44606219e264dd487fac7d27b7ecc56cc9534116",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T07:03:26Z",
+      "updated_at": "2026-08-09T07:08:33Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-04d94e0a637379463d27586e.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-router-v2.py",
+        ".agents/_tools/agent_os_capabilities.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/capability_routing/test_catalog_positive_routes.py",
+        ".agents/_tools/capability_routing/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000149",
+  "successor": null
+}
