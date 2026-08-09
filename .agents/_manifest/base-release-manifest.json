@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e6-genesis-adversarial-manifest-graph-drift",
-  "created_at": "2026-08-09T14:48:35Z",
+  "release_id": "aos15-w6-nav-dom-e7-genesis-adversarial-evidence-receipt-binding-date",
+  "created_at": "2026-08-09T15:00:08Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "cd965b0b7a4d3786a37d632a8f5c955e6e999ed4"
+    "created_from_repository_head": "213b0ff7c942da823b96d746a1daa934a93cea58"
   },
   "excluded_scopes": [
     "project/**",
@@ -1073,6 +1073,11 @@
       "sha256": "d8742d20d9f0acc8001093a9648ee629baa9ef1ad72465e1c0ecf2c03d4626ca"
     },
     {
+      "path": "_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+      "type": "file",
+      "sha256": "8571c42b7780b26766d067272247c4923ce3e17cf710b44ca53f2a2c6e492b30"
+    },
+    {
       "path": "_tools/project_genesis/test_adversarial_input_contracts.py",
       "type": "file",
       "sha256": "0382c992a43fcaff12238285d7c653dd55a64d752d8aadc1eff4262af0e2ae3f"
@@ -1100,7 +1105,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "1866326c19d49bba5cdcc8509bcccd20de01665003355c2dfe6dba9eb421f06e"
+      "sha256": "f85c7f326b6889702ac3f9846479f8b2bd811e8eceae7e0b46a038e571b92ea1"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",

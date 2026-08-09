@@ -46,6 +46,13 @@
       "focused_shard": "_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py"
     },
     {
+      "entrypoint": "_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+      "owner": "project-genesis-adversarial-evidence-receipt-binding-date-acceptance",
+      "role": "evidence-receipt-binding-and-date-attack-acceptance",
+      "depends_on": ["_tools/project_genesis/adversarial_support.py", "evals/project-genesis-adversarial.json"],
+      "focused_shard": "_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py"
+    },
+    {
       "entrypoint": "_tools/project_genesis/test_support.py",
       "owner": "project-genesis-acceptance-support",
       "role": "shared-lifecycle-fixture-and-confirmation-primitives",
