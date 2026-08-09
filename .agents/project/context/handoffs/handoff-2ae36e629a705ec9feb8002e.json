@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2ae36e629a705ec9feb8002e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-e6-genesis-adversarial-manifest-graph-drift",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998",
+  "created_at": "2026-08-09T14:51:57Z",
+  "verified_outcomes": [
+    "DOM-E6 added project_genesis/test_adversarial_manifest_graph_drift_contracts.py as the focused owner for adversarial lifecycle cases 11-20 in exact corpus order, with authoritative ID-slice SHA-256 a11b81beb45d521ce3339c306d5c4d557057c33042e83aa58b03d51a4be7ce24.",
+    "The shard fails closed on corpus schema, slice length, ID/order, lifecycle kind, or executable-flag drift and imports lifecycle dispatch one way from project_genesis/adversarial_support.py; the aggregate root, corpus, eval registry, and prior DOM-E5 focused owner remain byte-identical to the base.",
+    "Local and exact-final-staged-patch clean-clone replay passed the DOM-E5 and DOM-E6 focused owners 20/20, adversarial aggregate 52/52, transaction 7/7, and lifecycle 9/9 at attempt one with zero automatic retry. Static tuple/hash/slice/import/topology/byte-identity proof passed 13/13.",
+    "Ruff, Pyright, compile, JSON, diff, release-tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, and Core 411/411 passed.",
+    "Capacity remained ADMITTED at 93/420 source-test lines, 50/120 documentation lines, zero data, and direct _tools cardinality 51. Content commit 86c1e88 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-E7 may add only adversarial lifecycle cases 21-30 in their existing corpus order: fabricated-off-repo-evidence, symlink-evidence-escape, confirmation-receipt-missing, confirmation-receipt-tampered, confirmation-receipt-wrong-project, confirmation-ledger-symlink, inline-confirmation-forgery, fake-binding-evidence, binding-evidence-drift, and impossible-date.",
+    "DOM-E7 must use the explicit ordered corpus slice [20:30] and stable ID-slice SHA-256 60e320e1d7c9185f2556098b73098097747599f7c6008510a049fcc3d68ae29f, import adversarial support one way, fail closed on slice drift, and must not modify the aggregate root, corpus, eval registry, or prior focused owners.",
+    "DOM-E8 through DOM-E13, DOM-F through DOM-G, NAV-X, P2a2b, and hosted CI remain blocked; Genesis missing and 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this DOM-E6 terminal handoff, refresh Context Memory, then open only DOM-E7 on the exact refreshed base. Admit one bounded focused owner for adversarial corpus cases 21-30 (evidence, receipt, binding, and date attacks), preserve their exact order with explicit slice [20:30], ID tuple, and stable hash 60e320e1d7c9185f2556098b73098097747599f7c6008510a049fcc3d68ae29f, call project_genesis/adversarial_support.py one way, keep the root aggregate and canonical eval at 52 cases, and prove focused 10/10 plus independent local and exact-staged clean-clone aggregate parity. Do not open DOM-E8 in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+      "sha256": "5d3576d8d0f02b6257010440c5f3a9e2e08c123bdeab130537c0cf67a7fcb59a",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+      "sha256": "0382c992a43fcaff12238285d7c653dd55a64d752d8aadc1eff4262af0e2ae3f",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/adversarial_support.py",
+      "sha256": "d8742d20d9f0acc8001093a9648ee629baa9ef1ad72465e1c0ecf2c03d4626ca",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "1866326c19d49bba5cdcc8509bcccd20de01665003355c2dfe6dba9eb421f06e",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis-adversarial.py",
+      "sha256": "5a8f4c195eb83b635f946c9bf4145c66e4b14fdea7ef0c8842b9698403f9a805",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": ".agents/evals/project-genesis-adversarial.json",
+      "sha256": "21e4dd26fc03faecf3ee217dc50b0b9d3e76fbfb9fda74dc8b167820e7c91150",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "64c89cc43e85a49f936f66ddf1ff210ba7d09b8e392f3e1384482e213dece517",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "52c18324c4e2e573c8e2d7d5b2c6e5b2abf9e8ca790c36ff7ca1ab5d0eb9a5c7",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f854e86e79e1ebcba9e54d69d80140f0212c75da456949d3e20d72cd5f29c1b7",
+      "git_commit": "86c1e88545fdeafe8ae5bb71bfd5c9d0f5df0998"
+    }
+  ],
+  "content_sha256": "c71cf15443f5dc5416a0ba52289b7f9a45c6cbd95b7821e054b0aa4847c3bdfd"
+}
