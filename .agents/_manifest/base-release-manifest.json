@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-c11-lock-contracts",
-  "created_at": "2026-08-09T11:05:42Z",
+  "release_id": "aos15-w6-nav-dom-c12-parent-closeout",
+  "created_at": "2026-08-09T11:12:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "d7b74cbb550649b41a8d8f478689169810e24fd9"
+    "created_from_repository_head": "3fed83bbfdd926eee6861be7f9452ae724226c98"
   },
   "excluded_scopes": [
     "project/**",

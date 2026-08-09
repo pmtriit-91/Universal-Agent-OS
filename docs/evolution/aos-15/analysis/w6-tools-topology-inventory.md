@@ -3196,3 +3196,43 @@ Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, 
 data và tools-root cardinality giảm có chủ đích từ `56` xuống `55`. Final Review
 verdict: **PASS**. Chỉ DOM-C12 được mở sau content commit, durable DOM-C11 handoff và
 Context Memory refresh; mọi successor khác vẫn blocked.
+
+## DOM-C parent closeout — VERIFIED
+
+Parent closeout mở trên base `3fed83b` từ handoff
+`handoff-d0ee5705940bbb7939eeb6c1`. Read-only terminal replay chạy 11 supervisor độc
+lập, timeout 120 giây, attempt 1 và zero automatic retry. Ba acceptance owner đạt
+`36 + 16 + 6 = 58/58`; tám unique transaction-focused owner đạt `64/64`, tổng
+`122/122`.
+
+| Contract family | Nested owner shard | Case |
+| --- | --- | ---: |
+| continuity core acceptance | `continuity_core/test_privacy_terminal_contracts.py` | 36 |
+| continuity transaction acceptance | `continuity_transactions/test_repair_tamper_contracts.py` | 16 |
+| shared transaction lock acceptance | `continuity_transactions/test_lock_contracts.py` | 6 |
+
+Transaction aggregate tiếp tục giữ đúng hai non-executable record C23/C26 ngoài 16
+executable case. Tám focused owner `apply_engine`, `catalog_initialization`,
+`catalog_inventory`, `contracts`, `plan_validation`, `receipt_validation`,
+`recovery_planning` và `transition_planning` đạt đúng `8/8` mỗi shard.
+
+Structural audit xác nhận ba retired root `test-continuity.py`,
+`test-continuity-transactions.py` và `test-continuity-transaction-lock.py` không còn
+file hoặc current source/eval/topology caller. Eval registry trỏ nested aggregate và
+focused owners; continuity core/transaction topology được root index discover một
+hop. Tools-root cardinality là `55`; working manifest giữ `404/404` entry.
+
+Architecture challenge không có blocker: closeout không thay đổi source, test, eval,
+topology, product, UX, CLI, API hoặc runtime. Rủi ro stale caller, mất case khi
+reshard và sai deferred order được khóa bằng exact retired-path audit, 11 independent
+replay và đối chiếu eval/topology owner.
+
+Verdict **VERIFIED**: DOM-C0–DOM-C11 giữ nguyên 58 acceptance và 64 unique focused
+case, đồng thời loại ba root acceptance test khỏi `_tools`. DOM-C đóng; DOM-D
+inventory chỉ được phép mở sau content commit, durable parent handoff và Context
+Memory refresh. DOM-E–DOM-G, NAV-X và P2a2b vẫn blocked theo thứ tự hiện hành;
+Cumulative Phase Review Gate vẫn chưa đến trigger `P3c`.
+
+Closeout persistence dùng exact scope một documentation path cộng generated
+manifest; Capacity Gate có ceiling `180` documentation, zero source-test/data và
+bounded Final Review riêng.
