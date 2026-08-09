@@ -17,71 +17,71 @@
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
           "sha256": "c96b423165913b7bcc2f097f03e00b51546296b89d79adfdd7408a87f68c4f20",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": ".agents/_tools/test-continuity-portability-w6.py",
-          "sha256": "8a7275896294375ebf2be24b8fed2b242f36d5cc2e49e27b1e7c4a69511ef588",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "sha256": "885f5819028be943f897350d2cacdac7367ecbfc4dcec4860429d0e0e4d5ba59",
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": ".agents/_tools/continuity_portability/test_windows_path.py",
           "sha256": "95853dc3a91613d02531245c0d5689b8dddb2259d2bc3a960e1186badf9e33d5",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": ".agents/_tools/continuity_portability/test_dependency_order.py",
           "sha256": "d2abf880305fd1e3f06fe98570b2bb45cada6d18262b55074ab0a3bc068b0486",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": ".agents/_tools/continuity_portability/test_stale_lock.py",
           "sha256": "0881c810a052e26bba0ecd281fcff29c9f991e4e88d5a1d2df8cdcd6c54b291c",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
-          "path": ".agents/_tools/test-continuity-portability-w6-multi-generation.py",
+          "path": ".agents/_tools/continuity_portability/test_multi_generation.py",
           "sha256": "3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
-          "path": ".agents/_tools/test-continuity-portability-w6-partial-loss.py",
+          "path": ".agents/_tools/continuity_portability/test_partial_loss.py",
           "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
-          "path": ".agents/_tools/test-continuity-portability-w6-clean-clone.py",
+          "path": ".agents/_tools/continuity_portability/test_clean_clone.py",
           "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": ".agents/_manifest/base-release-manifest.json",
-          "sha256": "c2c2171cd1de72869597630f773f53a52bcff23a781f718fb0d0de250c8c5215",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "sha256": "0cf2e42e9cd2881c912f9759216501621aa5aaa9dde52497b4c8aa27e6ba84bd",
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": "docs/evolution/aos-15/phase-charter.md",
           "sha256": "559b2a497da077135a39f46969698d8351562f82dd317c1af2eb0bd0b3d5b40f",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "fc506c7c9edc645ef7c541c04c060f54aff243c75e13770037d057a3f598e65b",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         },
         {
           "path": "docs/context/current-status.md",
           "sha256": "06af08d6f90c1010aa49d02ae26fc55b05da670776e8d6b40c87be4ff6adec20",
-          "git_commit": "8ed4f0f4301db65c268d92b96f2aef741dc760ec"
+          "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-09T03:13:32Z",
+      "updated_at": "2026-08-09T03:20:21Z",
       "supersedes": [],
       "tags": [
         "aos-15",

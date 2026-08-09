@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8dede60157f1b7fef007765d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-f6-deferred-metadata-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1",
+  "created_at": "2026-08-09T03:21:59Z",
+  "verified_outcomes": [
+    "NAV-CP-F6 moved the three 37-line deferred metadata shards byte-identically into canonical continuity_portability/test_multi_generation.py, test_partial_loss.py and test_clean_clone.py; portable mode is 0644, obsolete root paths are absent, and distinct P2a, P2b and P2c deferred identities are unchanged.",
+    "The W6 registry retained six registered, three executable and three deferred cases with unchanged case-set SHA-256 711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7, from a 0.251-second baseline to a 0.113-second canonical run; every deferred worker still exits 2 with W6_CASE_DEFERRED and reports zero executable and zero passing cases.",
+    "Architecture challenge identified no blocker and bound identity, registry, topology and accidental-execution risks to a 20-check static contract; its temporary verifier initially lacked the tools import path, was corrected transparently before contract evaluation, and the independent final invocation passed 20/20. Exact thirteen-path durable scope and tools-root cardinality 74 to 71 passed.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 111/300 source-test and 34/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. Content commit 5cfdd68 was pushed to origin/main; the stale current-phase references were repaired through a transaction-safe upsert and task continuation restored Context Memory FRESH before handoff."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-F7 remains unstarted; it owns terminal removal of the tools-root continuity portability support bridge, aggregate caller migration to canonical support, Pyright root-glob removal and proof that no current caller retains the obsolete path.",
+    "NAV-DOM, NAV-X and P2a2b remain outside F6 scope and must not open early.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-F6."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-F7 only: inventory every support-bridge caller, configuration reference and topology edge; capture the aggregate baseline; run architecture challenge and Capacity Gate; then remove the obsolete root bridge, switch callers and configuration to canonical continuity_portability support, and prove zero current references plus registry, static, governance, provenance and Core gates.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_multi_generation.py",
+      "sha256": "3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414",
+      "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_partial_loss.py",
+      "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a",
+      "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_clean_clone.py",
+      "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb",
+      "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6.py",
+      "sha256": "885f5819028be943f897350d2cacdac7367ecbfc4dcec4860429d0e0e4d5ba59",
+      "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "d4f79e8c581d826c73c5448094433b066b753a700c24e1af3a9dbd0fb85f38a5",
+      "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0cf2e42e9cd2881c912f9759216501621aa5aaa9dde52497b4c8aa27e6ba84bd",
+      "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "8445f1a49507bf08134f1736782bbcff1372bb3cbfcc4b0fe84dba08e08c6a12",
+      "git_commit": "5cfdd68f9d0b3bf1452c889d778defddae0dfbc1"
+    }
+  ],
+  "content_sha256": "e255ae234abbcd4d0690f6c4bc80adb20a20e2dd5d2e7be457c68ca3606eef3a"
+}
