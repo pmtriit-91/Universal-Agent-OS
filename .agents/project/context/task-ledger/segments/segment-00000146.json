@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000146",
+  "sequence": 146,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-b3-concurrency-recovery",
+      "title": "Reshard capability concurrency stale-state and recovery acceptance group",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_concurrency_recovery.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "21060ba040df3740f325b3f6f7e35de12b0e0d5c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T05:43:15Z",
+      "updated_at": "2026-08-09T06:04:49Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-2446b71d9c01cc9ae4bb8693.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_support.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/capability_lifecycle/test_concurrency_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000145",
+  "successor": null
+}

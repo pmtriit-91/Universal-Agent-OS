@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4e8ff31d8baac654a5b429ab",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b3-concurrency-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "21060ba040df3740f325b3f6f7e35de12b0e0d5c",
+  "created_at": "2026-08-09T06:04:49Z",
+  "verified_outcomes": [
+    "DOM-B3 resharded exactly nine dirty-tree, locking, expiry, stale-head, stale-policy, tampered-plan, failure-injection and crash-recovery cases into capability_lifecycle/test_concurrency_recovery.py; the original 18-case set partitions without overlap into nine focused plus nine root cases.",
+    "The focused shard passed 9/9 and root passed 9/9; plan/apply/rollback passed 5/5 and eight owner-focused shards passed 64/64, for 87/87 behavior and contract cases under independent supervisors with attempt 1 and zero automatic retries.",
+    "Ruff check, compile, topology JSON, diff check, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 388/388 and bounded Final Review 12/12 passed.",
+    "Final Capacity Gate remained ADMITTED at 146/220 source-test lines, 34/120 documentation lines, zero data growth and tools-root cardinality 63.",
+    "Content commit 21060ba040df3740f325b3f6f7e35de12b0e0d5c was pushed to origin/main with working manifest release aos15-w6-nav-dom-b3-concurrency-recovery and 388 entries; Final Review verdict is PASS."
+  ],
+  "unresolved_risks": [
+    "DOM-B4 must inventory and reshard only the activation-gate, snapshot, path and vendor integration cases still in the root suite; DOM-B5 through DOM-B11 remain blocked.",
+    "The direct-invocation bootstrap and exact 9+9 partition are contract boundaries; future moves must preserve them or replace them with equivalent focused evidence.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B4 only: inventory the exact activation-gate, snapshot, path and vendor integration cases remaining in the root suite, run independent baseline and Capacity Gate, then reshard without runtime behavior change.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "4b0ae00aed83e718774fb7252dd517eff613f6fd69ed1b138227179386341a54",
+      "git_commit": "21060ba040df3740f325b3f6f7e35de12b0e0d5c"
+    },
+    {
+      "path": ".agents/_tools/test-capability-lifecycle.py",
+      "sha256": "9ed7750462de262e309a0bacad72b02d06e9c726e4bbe2b83bf0626a4f411c68",
+      "git_commit": "21060ba040df3740f325b3f6f7e35de12b0e0d5c"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_concurrency_recovery.py",
+      "sha256": "18392768bc2bf35b3d3a3c621bdfe0fb779b18b7134c4f0903e45fbb45eca370",
+      "git_commit": "21060ba040df3740f325b3f6f7e35de12b0e0d5c"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "94682cf0b0987cc48c92c3bfd46dcdec14d2c76bcc798a866904ec873c44ee89",
+      "git_commit": "21060ba040df3740f325b3f6f7e35de12b0e0d5c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d03017c48ac314d9343494393fb98d6e69b8b70d99fa49de4735061f8273361b",
+      "git_commit": "21060ba040df3740f325b3f6f7e35de12b0e0d5c"
+    }
+  ],
+  "content_sha256": "7e9f49428eda58c9be6359d7f3ee87b5cd407dd2017cf400e12a90cfbb942736"
+}
