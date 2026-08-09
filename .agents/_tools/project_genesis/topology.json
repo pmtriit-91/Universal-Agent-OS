@@ -67,6 +67,13 @@
       "focused_shard": "_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py"
     },
     {
+      "entrypoint": "_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+      "owner": "project-genesis-adversarial-migration-projection-acceptance",
+      "role": "adversarial-migration-and-projection-contract-acceptance",
+      "depends_on": ["_tools/test-project-genesis-adversarial.py", "evals/project-genesis-adversarial.json"],
+      "focused_shard": "_tools/project_genesis/test_adversarial_migration_projection_contracts.py"
+    },
+    {
       "entrypoint": "_tools/project_genesis/test_support.py",
       "owner": "project-genesis-acceptance-support",
       "role": "shared-lifecycle-fixture-and-confirmation-primitives",
