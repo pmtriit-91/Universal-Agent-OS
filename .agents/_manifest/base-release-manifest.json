@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b11-notebooklm-behavioral-contract",
-  "created_at": "2026-08-09T07:44:14Z",
+  "release_id": "aos15-w6-nav-dom-b-parent-closeout",
+  "created_at": "2026-08-09T07:52:21Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "af5bf0b0be17e6ba461391d01634ae685ecbb5ba"
+    "created_from_repository_head": "8c2de288c64e30b485aae9de86598deb782759c3"
   },
   "excluded_scopes": [
     "project/**",

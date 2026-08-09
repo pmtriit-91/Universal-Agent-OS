@@ -2547,3 +2547,47 @@ Final Capacity Gate nằm trong ceiling `260` source-test, `120` documentation, 
 data; root cardinality giảm có chủ đích `59→58`. Final Review verdict: **PASS**.
 Successor tiếp theo chỉ được mở sau content commit, durable B11 handoff và Context
 Memory refresh.
+
+## DOM-B parent closeout — VERIFIED
+
+Parent closeout mở trên base `8c2de28` từ handoff
+`handoff-cb9679576cb6cc1c392b1385`. Read-only terminal replay chạy 18 supervisor độc
+lập, timeout 120 giây, attempt 1 và zero automatic retry. Mười integration shard đạt
+`72/72`; tám unique capability-focused shard đạt `64/64`, tổng `136/136`.
+
+| Contract family | Nested owner shard | Case |
+| --- | --- | ---: |
+| capability plan/apply/rollback | `capability_lifecycle/test_plan_apply_rollback.py` | 5 |
+| capability concurrency/recovery | `capability_lifecycle/test_concurrency_recovery.py` | 9 |
+| capability activation/snapshot/vendor | `capability_lifecycle/test_activation_snapshot_vendor.py` | 6 |
+| capability usage/deprecation/update | `capability_lifecycle/test_usage_state_update.py` | 3 |
+| telemetry/privacy integration | `capability_lifecycle/test_telemetry_privacy_integration.py` | 10 |
+| router catalog/positive routes | `capability_routing/test_catalog_positive_routes.py` | 8 |
+| router remaining routes/policies | `capability_routing/test_remaining_routes_policies.py` | 10 |
+| research candidate corpus | `capability_research/test_candidate_corpus.py` | 10 |
+| research remaining contracts | `capability_research/test_remaining_contracts.py` | 4 |
+| NotebookLM behavioral contract | `notebooklm_research/test_behavioral_contract.py` | 7 |
+
+Structural audit xác nhận cả năm retired root path không còn file, current eval hoặc
+working manifest reference. Bảy current eval caller của các family đã đăng ký đều trỏ
+thẳng tới entry được topology owner tương ứng khai báo; capability lifecycle public
+facade tiếp tục được root topology index route một hop. Root cardinality là `58`.
+
+Architecture challenge không có blocker: closeout không thay đổi source, test, eval,
+topology hay runtime. Rủi ro stale caller inventory, mất contract khi reshard và
+topology không discoverable được khóa bằng replay độc lập, exact retired-path audit
+và đối chiếu eval-to-entry. Không có thay đổi product, UX, CLI hoặc API.
+
+Verdict **VERIFIED**: B0–B11 giữ nguyên 72 integration case và 64 unique focused case,
+đồng thời loại năm root integration test khỏi `_tools`. DOM-B đóng; DOM-C inventory
+chỉ được phép mở sau content commit, durable parent handoff và Context Memory refresh.
+DOM-D–DOM-G, NAV-X và P2a2b vẫn blocked theo thứ tự hiện hành. Cumulative Phase Review
+Gate vẫn chưa đến trigger `P3c`.
+
+Closeout persistence dùng exact scope một documentation path cộng generated manifest;
+Capacity Gate chạy trước mutation với ceiling `120` docs và đạt `ADMITTED`.
+
+Bounded Final Review đạt `13/13`. Documentation `6/6`, phase-review `6/6`,
+capacity-contract `10/10`, portable paths `12/12`, provenance `10/10`, routing sync
+và Core working manifest `395/395` đều PASS. Final Capacity Gate đạt `44/120`
+documentation, zero source-test và zero data growth.
