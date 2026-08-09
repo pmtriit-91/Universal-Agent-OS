@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e3-genesis-transaction-owner",
-  "created_at": "2026-08-09T14:08:29Z",
+  "release_id": "aos15-w6-nav-dom-e4-genesis-adversarial-support",
+  "created_at": "2026-08-09T14:23:30Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4cfb8acb8f777a9ebbf3fa79800da9e9662a8703"
+    "created_from_repository_head": "426c8d6252022fc25c9d6cdbf9e36d8fac780cb2"
   },
   "excluded_scopes": [
     "project/**",
@@ -1068,6 +1068,11 @@
       "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574"
     },
     {
+      "path": "_tools/project_genesis/adversarial_support.py",
+      "type": "file",
+      "sha256": "d8742d20d9f0acc8001093a9648ee629baa9ef1ad72465e1c0ecf2c03d4626ca"
+    },
+    {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
       "type": "file",
       "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408"
@@ -1085,7 +1090,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "6687db1e0d8ff9792ad6236d0907a0c1aa7331b8d9628af6364e775f1d5a03de"
+      "sha256": "df2463ac601c06c4156658dd8e4523b049f620c611a0a692647b8390b59d21d1"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",
@@ -1165,7 +1170,7 @@
     {
       "path": "_tools/test-project-genesis-adversarial.py",
       "type": "file",
-      "sha256": "1315c43e005922b19cae0ee70705541ef024fa59c7cb47eb8347b716bc940704"
+      "sha256": "5a8f4c195eb83b635f946c9bf4145c66e4b14fdea7ef0c8842b9698403f9a805"
     },
     {
       "path": "_tools/test-task-capacity-contract.py",

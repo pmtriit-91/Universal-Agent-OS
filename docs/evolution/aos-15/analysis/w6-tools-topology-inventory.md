@@ -3786,3 +3786,56 @@ material finding. Chỉ DOM-E4 được phép mở sau content commit, durable D
 và Context Memory refresh; DOM-E5–E13, DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked.
 Genesis missing cùng 23 historical evidence reference tiếp tục là legacy warning
 ngoài scope; Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-E4 — Project Genesis adversarial lifecycle support
+
+DOM-E4 mở trên base `37b7c78` từ handoff
+`handoff-4a3de59dd046abe227e68ea7`. Context Memory ở trạng thái `FRESH`; Genesis
+missing và 23 historical evidence reference tiếp tục là legacy warning không chặn.
+Baseline độc lập đạt adversarial `52/52`, transaction `7/7` và lifecycle `9/9`, tổng
+`68/68`, attempt 1, zero automatic retry. Root adversarial còn `581` dòng, SHA-256
+`1315c43e005922b19cae0ee70705541ef024fa59c7cb47eb8347b716bc940704`; canonical
+eval, corpus 49 case và ba release-selection case vẫn là authority hiện hành.
+
+Inventory xác định boundary E4 gồm `DOMAIN_PROFILES`, sáu helper fixture/mutation và
+`run_lifecycle_case`; transaction, migration/projection, release-selection và
+aggregate `main` không thuộc scope. Architecture challenge không có blocker.
+Material risk là import vòng với shared W3 support, thay đổi mutation semantics,
+aggregate đếm trùng case hoặc retarget eval sớm. Thiết kế tách exact AST sang
+`project_genesis/adversarial_support.py`, giữ import một chiều
+root → adversarial support → shared support và để root tiếp tục aggregate đủ 52 case.
+Product, UX, API, CLI, corpus ID/order, JSON output và canonical eval là non-goal bất
+biến.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, năm claimed path cộng generated manifest/Context Memory
+và tools-root cardinality baseline `51`. Watchdog dùng timeout `120` giây,
+heartbeat `5` giây, process-tree kill và zero automatic retry. DOM-E5 cùng mọi
+successor vẫn blocked đến exact AST/import/topology proof, local và clean-clone
+parity `68/68`, governance/Core gates, bounded Final Review, durable handoff và
+Context refresh.
+
+### NAV-DOM-E4 Final Review
+
+Nested `project_genesis/adversarial_support.py` sở hữu exact AST của
+`DOMAIN_PROFILES`, `write_json`, `fixture`, `reissue`, `second_claim`,
+`apply_domain_profile`, `mutate` và `run_lifecycle_case`. Root giữ exact AST của
+`git`, `install_verified_binding`, `transaction_fixture`, `run_transaction_case`,
+`release_selection_cases` và aggregate `main`; corpus/eval ownership cùng thứ tự 52
+case không đổi. Topology thêm đúng một support owner, root phụ thuộc trực tiếp support
+mới và support chỉ phụ thuộc shared fixture cùng Genesis facade.
+
+Independent replay sau manifest đạt adversarial `52/52`, transaction `7/7` và
+lifecycle `9/9`; snapshot clean-clone từ exact staged patch cũng đạt đủ `68/68`.
+Mọi supervisor dùng attempt 1 và zero automatic retry. Exact constant/function proof
+đạt `14/14`; Ruff, Pyright, compile, JSON và diff checks sạch. Release tree `8/8`,
+documentation `6/6`, phase-review `6/6`, capacity contract `10/10`, growth `12/12`,
+portable paths `12/12`, provenance `10/10` và Core `409/409` đều pass.
+
+Final Capacity Gate giữ source-test growth `321/420`, documentation trong ceiling
+`120`, zero data, tools-root cardinality bất biến `51` và không có unapproved direct
+file. Root adversarial giảm từ `581` xuống `286` dòng; support mới có `314` dòng.
+Bounded Final Review verdict: **PASS**; không còn blocker hoặc material finding. Chỉ
+DOM-E5 case 1–10 được phép mở sau content commit, durable DOM-E4 handoff và Context
+Memory refresh; DOM-E6–E13, DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked. Cumulative Phase
+Review Gate chưa đến trigger `P3c`.

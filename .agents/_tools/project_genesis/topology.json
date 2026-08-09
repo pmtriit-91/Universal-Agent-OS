@@ -21,7 +21,14 @@
       "entrypoint": "_tools/test-project-genesis-adversarial.py",
       "owner": "project-genesis-adversarial-acceptance",
       "role": "lifecycle-migration-projection-and-release-boundary-acceptance",
-      "depends_on": ["_tools/project_genesis/test_support.py", "_tools/agent_os_genesis.py", "_tools/agent_os_genesis_transactions.py", "evals/project-genesis-adversarial.json"],
+      "depends_on": ["_tools/project_genesis/adversarial_support.py", "_tools/agent_os_genesis.py", "_tools/agent_os_genesis_transactions.py", "evals/project-genesis-adversarial.json"],
+      "focused_shard": "_tools/test-project-genesis-adversarial.py"
+    },
+    {
+      "entrypoint": "_tools/project_genesis/adversarial_support.py",
+      "owner": "project-genesis-adversarial-acceptance-support",
+      "role": "shared-adversarial-lifecycle-fixture-mutation-and-case-dispatch",
+      "depends_on": ["_tools/project_genesis/test_support.py", "_tools/agent_os_genesis.py"],
       "focused_shard": "_tools/test-project-genesis-adversarial.py"
     },
     {
