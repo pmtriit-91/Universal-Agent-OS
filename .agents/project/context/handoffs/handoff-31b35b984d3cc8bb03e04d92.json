@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "handoff-31b35b984d3cc8bb03e04d92",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-e13-genesis-parent-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "b53a714dc8a1bba12973075892935b3042fd4456",
+  "created_at": "2026-08-09T16:33:19Z",
+  "verified_outcomes": [
+    "DOM-E13 completed the documentation-only Project Genesis topology parent closeout without changing source, eval, topology, corpus, or runtime behavior; 14 protected artifacts remained byte-identical to the base.",
+    "Independent local and exact-final-staged-patch clean-clone replay passed lifecycle 9/9, transaction 7/7, nested adversarial aggregate 52/52, and all seven focused adversarial owners 52/52, proving canonical 68/68 and focused 68/68 at attempt one with zero automatic retry.",
+    "The retired adversarial root remained absent with zero executable _tools/evals reference in the clean clone. Release tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, and Core 416/416 passed.",
+    "Capacity remained ADMITTED at zero source-test growth, 36/120 documentation lines, zero data, and direct _tools cardinality 50. Content commit b53a714 was pushed to origin/main.",
+    "DOM-E0 through DOM-E13 are complete with no blocker or material finding inside the Project Genesis boundary; the Cumulative Phase Review Gate has not reached trigger P3c."
+  ],
+  "unresolved_risks": [
+    "DOM-F contains five governance/eval/portable roots totaling the inventory's 904 lines and 46 cases; it requires a fresh documentation-only inventory, architecture challenge, and Capacity-compliant decomposition before any source claim.",
+    "DOM-F through DOM-G, NAV-X, P2a2b, and hosted CI remain blocked until this handoff and Context Memory refresh complete; Genesis missing and 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this DOM-E13 terminal handoff, refresh Context Memory, then open only DOM-F documentation inventory on the exact refreshed base. Measure the five governance/eval/portable roots, live callers, eval/topology ownership, case IDs/order and baseline parity; run architecture challenge and decompose into bounded children before any source mutation. Do not open a DOM-F implementation child in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+      "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_transaction_contracts.py",
+      "sha256": "5aaa63029d681b876e098d566e86744de520cd46f82f8155c469eb71ae27f376",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_contracts.py",
+      "sha256": "dd7cc5e75c554895cd1076b6ac06c019ccab66c2215e8733b26559b3b854ffda",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+      "sha256": "0382c992a43fcaff12238285d7c653dd55a64d752d8aadc1eff4262af0e2ae3f",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+      "sha256": "5d3576d8d0f02b6257010440c5f3a9e2e08c123bdeab130537c0cf67a7fcb59a",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+      "sha256": "8571c42b7780b26766d067272247c4923ce3e17cf710b44ca53f2a2c6e492b30",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
+      "sha256": "6ab9911b80bebab04a5b40fb3bd95782606e0f49bc2338859033a5d982dd8c24",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
+      "sha256": "6134b8dca4ae0c04b1ea1721df32a4706b2c5b6171c00dbdfab3c7a9571bb1db",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+      "sha256": "e52668cc138c1a665d0e89bdabdafe77efc93c4560114986b30d07fc8219a153",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
+      "sha256": "17b7de34957e4af92854bbf80cdcdc771397af2dc97d26dc48b472414c41e98c",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "7c0fb384643c8d3e8d7b943812c087adcbe8f8aa8c906ba15ac7473d5a0e9f54",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "66ecec933e7bb909fa5dcd9972caf67d63a286c018237c38b2700f5d546f3f2e",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "bd7d459f0e9b8b4983a0903a4b88b5163110e56d91232f232a4d89045bc59199",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f1036db21c1f20a0827ecc13873adc21cf9087570c764743a5c1345ff4a9c34c",
+      "git_commit": "b53a714dc8a1bba12973075892935b3042fd4456"
+    }
+  ],
+  "content_sha256": "c7e5761ede4c3d8edd30bd3cdfe8c857f89db8afa70709a4587d386d9cb6f87f"
+}
