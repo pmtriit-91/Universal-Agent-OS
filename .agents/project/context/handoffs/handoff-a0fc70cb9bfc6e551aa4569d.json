@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a0fc70cb9bfc6e551aa4569d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-d1-control-center-support",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba",
+  "created_at": "2026-08-09T11:35:01Z",
+  "verified_outcomes": [
+    "DOM-D1 extracted the exact shared BASE_SETTINGS AST from both roots and exact Git helper AST from the transaction root into control_center/test_support.py; both distinct repository builders remain local to their consumers.",
+    "Both roots now direct-import support one way. A three-entry control_center topology owns security, transaction and support boundaries, and module-topology-index discovers the domain one hop through agent_os_control_center.py; eval entrypoints and case ownership remain unchanged.",
+    "Initial security parity found an over-broad subprocess import removal before case execution. Scoped remediation restored the local Context Memory commit import; a new invocation passed security 14/14 while transaction passed 10/10, all successful supervisors at attempt 1 with zero automatic retry.",
+    "Exact AST/caller proof passed 8/8, bounded Final Review 13/13, Ruff, Pyright, compile, JSON, diff, release purity, documentation, phase review, capacity, growth, portable paths, provenance and routing passed; Core/manifest are 406/406 and lifecycle/Adapter BOUND.",
+    "Final Capacity Gate remained ADMITTED at 78/420 source-test lines, 46/120 documentation lines and zero data growth; tools-root cardinality remained 55. Content commit a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-D2 must move all ten settings transaction acceptance cases into one nested owner, retarget the exact current eval/topology caller atomically and retire test-control-center-transactions.py without changing fixture, reason-code, rollback or integrity semantics.",
+    "DOM-D3 through DOM-D5, DOM-E through DOM-G, NAV-X and P2a2b remain blocked until predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-D2 only. Move the exact ten settings plan/safety/dirty/stale/expired/concurrent/rollback/confirmation/integrity acceptance cases and their local repository/desired/reason helpers from test-control-center-transactions.py into control_center/test_transaction_contracts.py, preserving helper/main AST, case IDs/order, reason precedence and byte-exact rollback. Atomically retarget the control-center-transactions eval and control_center topology, then retire only the transaction root. Preserve transaction 10/10 and security 14/14 under independent supervisors, run Capacity Gate and bounded Final Review. Do not move security cases or open DOM-D3 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "dee6b6b1b6a9c7cf3971823077232df6149bb52fd5967039b9ead368ead69698",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5d12fadbeac54fc7af7f86f248ef82c1138e12a7bbfefcab563742fdc5cb7168",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/_tools/control_center/test_support.py",
+      "sha256": "63fd4ad0b172f23b5dfd07003a3e51da9fcea34576e385882e8880a0d5dbb479",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/_tools/control_center/topology.json",
+      "sha256": "f4e247192d1e8f7ce8112c3658cb70a58de1ff38a4dfaa92a1b4bc939e8c4ae9",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "0557734449e963c49875c074f938812f7f991aad091730aba8fc90ed09b8841b",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/_tools/test-control-center-security.py",
+      "sha256": "faf9c840c0f48a06544098657150e44e2fed69421285a87903babca43f87ea9f",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/_tools/test-control-center-transactions.py",
+      "sha256": "1082d1e312231f9c162a1ac2777d6edfbab8a12c3608bf50b79d7078d5b55047",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "b0ad4acdbee1a6a319b4d5c1f3175f5fc78d201d5d71665dbd45360a6df3ec47",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-0e7ebaf7fc93657582f293cd.json",
+      "sha256": "ad9cade56464865ff39c9c5b5ba0e7e6e6a7d47f9d18a316205179acb36a5750",
+      "git_commit": "a860a6e82e07fa52f0d794bcdee3de6e4e4f8eba"
+    }
+  ],
+  "content_sha256": "efd575a6388c349bb3fe5d0c67cbee7f343701e7b7cd234d788f16bbbf6d580c"
+}
