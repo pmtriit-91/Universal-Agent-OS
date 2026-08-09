@@ -53,6 +53,13 @@
       "focused_shard": "_tools/lifecycle/test_update_planning.py"
     },
     {
+      "entrypoint": "_tools/lifecycle/test_update_planner_integration.py",
+      "owner": "lifecycle-update-planner-integration-proof",
+      "role": "integration-test-shard",
+      "depends_on": ["_tools/agent_os_lifecycle.py"],
+      "focused_shard": "_tools/lifecycle/test_update_planner_integration.py"
+    },
+    {
       "entrypoint": "_tools/lifecycle/update_transaction.py",
       "owner": "lifecycle-update-transaction",
       "role": "update-backup-apply-rollback-and-recovery",

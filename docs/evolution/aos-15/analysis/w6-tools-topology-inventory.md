@@ -1723,3 +1723,42 @@ Capacity replay đạt zero source/data và `78/180` dòng documentation. Docume
 `6/6`, phase-review `6/6`, capacity `10/10`, portable paths `12/12`, provenance
 `10/10` và Core `382/382` đều PASS. Không có blocker mở cho durable inventory
 handoff; source implementation chỉ được mở tuần tự từ A1.
+
+## NAV-DOM-A1 — update-planner integration placement
+
+A1 mở trên base `ddd5140` từ handoff
+`handoff-8a73c39bd064b8d2df087eb7`. Inventory hiện hành xác nhận chỉ eval case
+`update-planner-preservation` gọi trực tiếp root test; lifecycle topology đã sở hữu
+runtime `update_planning.py` và focused shard `test_update_planning.py`, nhưng chưa
+sở hữu integration path. Baseline độc lập đạt root `4/4`, owner-focused `8/8` và
+topology-foundation `8/8`, attempt 1, zero automatic retry.
+
+A1 move `test-update-planner.py` sang
+`lifecycle/test_update_planner_integration.py`, đổi duy nhất anchor `ROOT` từ
+`parents[1]` sang `parents[2]`, retarget eval trong cùng transaction và thêm một
+topology entry tự sở hữu. Integration shard chỉ phụ thuộc public lifecycle facade;
+không thêm test vào runtime dependency graph, không đổi facade, command surface,
+stdout, exit code hoặc bốn case ID. Root cardinality mục tiêu là `69`.
+
+Architecture challenge giữ verdict **PASS_AFTER_DECOMPOSITION**: leaf có đúng sáu
+non-generated path, `147` dòng và bốn case. Product/UX được khóa bằng zero runtime
+mutation; architecture bằng dependency một chiều test → facade; operations bằng
+anchor audit và direct invocation; cost bằng focused replay; compliance bằng chỉ
+retarget current eval; black-swan bằng provenance, portable-path và clean worktree
+proof. Capacity envelope đầu dùng budget `40` nên post-mutation replay fail-closed:
+ratchet tính relocation thành `147` dòng mới cộng `7` dòng topology. Toàn bộ
+non-generated mutation được hoàn nguyên; Gate chạy lại trước mutation với ceiling
+chính xác `160` và đạt `ADMITTED`. Không commit hoặc push trạng thái fail-closed.
+
+### NAV-DOM-A1 Final Review
+
+Final implementation đạt integration `4/4`, owner-focused `8/8` và
+topology-foundation `8/8`; Ruff lint và compile sạch. Ruff format giữ nguyên ba
+đoạn pre-existing của root baseline vì byte-parity contract chỉ cho phép anchor
+correction; đối chiếu `HEAD:test-update-planner.py` trả cùng format status.
+Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths
+`12/12`, provenance `10/10` và Core `382/382` đều PASS tại attempt 1, zero
+automatic retry. Capacity replay cuối đạt `154/160` source-test và `26/120` docs;
+Final Review `12/12` khóa exact scope, move/anchor-only parity, eval/topology,
+manifest, active task và root cardinality `69`. A2 vẫn blocked cho đến durable A1
+handoff.

@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-a1-update-planner-placement",
+      "title": "Place update planner integration test under lifecycle ownership",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-update-planner.py",
+        ".agents/_tools/lifecycle/test_update_planner_integration.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ddd514004897e2f74c37dd5073c2a05739b81e84",
+      "status": "active",
+      "claimed_at": "2026-08-09T04:01:41Z",
+      "updated_at": "2026-08-09T04:01:41Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8a73c39bd064b8d2df087eb7.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/lifecycle/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = ROOT.parent
 LIFECYCLE = ROOT / "_tools" / "agent_os_lifecycle.py"
 PROTECTED = (

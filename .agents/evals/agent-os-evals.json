@@ -233,7 +233,7 @@
     {
       "id": "update-planner-preservation",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-update-planner.py"],
+      "argv": ["python3", ".agents/_tools/lifecycle/test_update_planner_integration.py"],
       "expected_ok": true
     },
     {
