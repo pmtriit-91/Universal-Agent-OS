@@ -242,7 +242,7 @@
     {
       "id": "control-center-security-and-parity",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-control-center-security.py"],
+      "argv": ["python3", ".agents/_tools/control_center/test_security_contracts.py"],
       "timeout_seconds": 90,
       "expected_ok": true
     },

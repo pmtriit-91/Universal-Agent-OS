@@ -3440,3 +3440,48 @@ data; source-test growth `170`, tools-root cardinality giữ `54`, không có un
 direct file. Working manifest có `407` entry do thêm đúng một nested owner. Bounded
 Final Review verdict: **PASS**. Chỉ DOM-D4 được mở sau content commit, durable DOM-D3
 handoff và Context Memory refresh; DOM-D5 cùng mọi successor khác vẫn blocked.
+
+## NAV-DOM-D4 — Control Center security aggregate
+
+DOM-D4 mở trên base `11bca4c` từ handoff
+`handoff-284e9e225b3f6b4aef0d2e54`. Baseline độc lập đạt root aggregate `14/14`,
+nested focused `10/10` và transaction regression `10/10`, attempt 1, zero automatic
+retry. Root hiện 77 dòng, SHA-256
+`c49a7d63af4ac8bd1359ff32bdeee80b0dab46065922503d7f342eaa0e075d78`;
+nested owner 158 dòng, SHA-256
+`387e4de56663bb9ccbb73a359d18a13175efa49e8b026cffbae577f9a88042bd`.
+Live root caller còn đúng eval entrypoint và topology aggregate entrypoint.
+
+Architecture challenge không có blocker. Material risk là đổi state sequence giữa
+plan/apply, memory/session và bind check, retarget caller không nguyên tử hoặc retire
+root trước parity. Thiết kế chuyển exact bốn statement block còn lại vào nested
+`main`, giữ `run_security_contracts` làm boundary 10 case đầu, retarget eval/topology
+atomically rồi retire root. Case ID/order, product, UX, CLI, API và runtime behavior
+không đổi; rollback là revert content checkpoint.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, sáu claimed path cộng generated Context Memory/manifest
+và tools-root cardinality baseline `54`. DOM-D5 cùng mọi successor vẫn blocked đến
+exact AST/caller proof, parity `14/14 + 10/10`, governance/Core gates, bounded Final
+Review, durable handoff và Context refresh.
+
+### NAV-DOM-D4 Final Review
+
+Nested `control_center/test_security_contracts.py` giữ nguyên helper và
+`run_security_contracts` AST của 10 case đầu, đồng thời sở hữu exact statement AST
+của ba case trong server cùng bind-rejection case cuối. Executable nested nay phát
+đúng aggregate order 14 case. Eval và topology đều retarget nguyên tử; root
+`test-control-center-security.py` đã retire và audit không còn live source caller.
+
+Independent replay đạt security `14/14` và transaction regression `10/10`, mọi
+supervisor attempt 1 và zero automatic retry. Exact AST/caller/order proof đạt
+`8/8`; Ruff, Pyright, compile, JSON và diff checks sạch. Release purity `1/1`,
+documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, growth-ratchet
+`12/12`, portable paths `12/12`, provenance `10/10`, routing sync và Core working
+manifest đều PASS; lifecycle/Adapter giữ `BOUND`.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data; source-test growth `22`, tools-root cardinality giảm đúng `54` xuống `53`,
+không có unapproved direct file. Working manifest giữ `406` entry. Bounded Final
+Review verdict: **PASS**. Chỉ DOM-D5 parent closeout được mở sau content commit,
+durable DOM-D4 handoff và Context Memory refresh; mọi successor khác vẫn blocked.

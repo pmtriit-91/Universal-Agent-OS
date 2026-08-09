@@ -4,21 +4,9 @@
   "public_facade": "_tools/agent_os_control_center.py",
   "entries": [
     {
-      "entrypoint": "_tools/test-control-center-security.py",
-      "owner": "control-center-security-acceptance",
-      "role": "localhost-token-origin-csp-api-and-session-acceptance",
-      "depends_on": [
-        "_tools/control_center/test_security_contracts.py",
-        "_tools/agent_os_control_center.py",
-        "_tools/agent_os_context_memory.py",
-        "_tools/agent_os_transactions.py"
-      ],
-      "focused_shard": "_tools/control_center/test_security_contracts.py"
-    },
-    {
       "entrypoint": "_tools/control_center/test_security_contracts.py",
-      "owner": "control-center-focused-security-contracts",
-      "role": "static-read-token-host-origin-and-malformed-json-acceptance",
+      "owner": "control-center-security-acceptance",
+      "role": "localhost-token-origin-csp-api-session-and-bind-acceptance",
       "depends_on": [
         "_tools/control_center/test_support.py",
         "_tools/agent_os_control_center.py",
