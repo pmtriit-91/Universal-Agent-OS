@@ -3485,3 +3485,53 @@ data; source-test growth `22`, tools-root cardinality giảm đúng `54` xuống
 không có unapproved direct file. Working manifest giữ `406` entry. Bounded Final
 Review verdict: **PASS**. Chỉ DOM-D5 parent closeout được mở sau content commit,
 durable DOM-D4 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
+## NAV-DOM-D5 — Control Center parent closeout
+
+DOM-D5 mở trên base `ae2abb2` từ handoff
+`handoff-7d4ef9d00ef42d3850ec8c20` dưới freeze documentation-only. Hai acceptance
+eval canonical trỏ tới security aggregate 14 case và transaction aggregate 10 case.
+Topology có ba owner nhưng chỉ hai `focused_shard` path duy nhất: security 14 và
+transaction 10; support owner dùng lại transaction shard nên không được đếm thành
+một invocation thứ ba.
+
+Challenge không có blocker. Material risk là đếm trùng support shard, dùng cùng một
+invocation làm bằng chứng cho cả acceptance/focused hoặc để verification sinh source
+drift. Mitigation là bốn supervisor invocation độc lập, mỗi invocation hard timeout
+120 giây, heartbeat 5 giây và zero automatic retry; sau replay phải đối chiếu SHA-256
+của security, transaction, topology và eval với base. Product, UX, API, CLI, source,
+test, eval và topology đều là non-goal bất biến.
+
+Capacity Gate đạt `ADMITTED` trước replay với ceiling `180` documentation, zero
+source-test/data, exact scope một documentation path cộng generated manifest/Context
+Memory. DOM-E cùng mọi successor vẫn blocked đến đủ acceptance `24/24`, focused
+`24/24`, zero-mutation proof, governance/Core gates, bounded Final Review, durable
+handoff và Context refresh.
+
+### NAV-DOM-D5 Final Review
+
+Acceptance replay dùng hai eval canonical độc lập: security `14/14` và transaction
+`10/10`, tổng `24/24`. Focused replay dùng hai unique topology shard bằng hai
+supervisor invocation mới: security `14/14` và transaction `10/10`, tổng `24/24`.
+Cả bốn invocation đều attempt 1, zero automatic retry, không timeout, không pending
+case và stream đóng sạch. Support owner tái sử dụng transaction shard nên được audit
+nhưng không bị đếm trùng.
+
+Zero-mutation proof đạt `8/8`: SHA-256 của security, transaction, topology và eval
+trùng base `ae2abb2`; Git content diff của bốn path bằng zero; hai retired root vẫn
+không tồn tại; worktree chỉ có documentation cùng generated Context projection.
+Release purity `1/1`, documentation `6/6`, phase-review `6/6`, capacity-contract
+`10/10`, growth-ratchet `12/12`, portable paths `12/12`, provenance `10/10`, routing
+sync và Core working manifest đều PASS; lifecycle/Adapter giữ `BOUND`.
+
+Final Capacity Gate giữ zero source-test/data, documentation trong ceiling `180` và
+tools-root cardinality bất biến `53`. Working manifest giữ `406` entry. Bounded Final
+Review verdict: **PASS**; không có blocker hoặc material finding, chỉ còn legacy
+Genesis missing và 23 historical evidence reference không chặn ngoài scope.
+
+Verdict **VERIFIED**: DOM-D0–DOM-D5 giữ đủ 24 acceptance và 24 focused case, loại hai
+root Control Center khỏi `_tools`, giữ eval/topology one-hop ở nested owner và không
+đổi behavior. DOM-D đóng; chỉ DOM-E inventory của ba root Project Genesis, 1.089 dòng
+và 68 case được phép mở sau content commit, durable parent handoff và Context Memory
+refresh. DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked; Cumulative Phase Review Gate chưa
+đến trigger `P3c`.
