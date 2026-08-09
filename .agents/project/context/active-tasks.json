@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-f2-documentation-governance-relocation",
-      "title": "Relocate documentation governance assurance and retire its tools root",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/documentation_governance/test_documentation_governance.py",
-        ".agents/_tools/documentation_governance/topology.json",
-        ".agents/_tools/test-documentation-governance.py",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "434d9c5c220dfe23b62bb97f91782ecb74f9b203",
-      "status": "active",
-      "claimed_at": "2026-08-09T18:01:43Z",
-      "updated_at": "2026-08-09T18:01:43Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-de6f1e2b52790424a7f3dc8d.json",
-        "docs/work-governance-contract.md",
-        "docs/README.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-documentation-governance.py",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/AGENTS.md",
-        ".agents/workflows/planner.md",
-        ".agents/workflows/reviewer.md",
-        ".agents/routing/capability-registry.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "ff16bc77852cf99dc2117d7a4496da32f79881418926228a3e4101c01660841b"
+    "sha256": "3875a8a139c24fb204427f339648cda11cd294448816a1e8e3dbd62ba62e331e"
   }
 }
