@@ -313,6 +313,12 @@
       "expected_ok": true
     },
     {
+      "id": "continuity-core-dependency-handoff-contracts",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py"],
+      "expected_ok": true
+    },
+    {
       "id": "continuity-transaction-recovery",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-continuity-transactions.py"],

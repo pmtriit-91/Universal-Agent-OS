@@ -9,6 +9,7 @@
       "role": "stable-root-acceptance-runner-until-dom-c6",
       "depends_on": [
         "_tools/continuity_core/test_baseline_contracts.py",
+        "_tools/continuity_core/test_dependency_handoff_contracts.py",
         "_tools/continuity_core/test_identity_path_contracts.py",
         "_tools/continuity_core/test_payload_drift_contracts.py",
         "_tools/continuity_core/test_support.py"
@@ -41,6 +42,16 @@
         "_tools/continuity_core/test_support.py"
       ],
       "focused_shard": "_tools/continuity_core/test_payload_drift_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_core/test_dependency_handoff_contracts.py",
+      "owner": "continuity-core-dependency-handoff-acceptance",
+      "role": "dependency-supersession-handoff-and-completion-contracts",
+      "depends_on": [
+        "_tools/continuity_core/test_baseline_contracts.py",
+        "_tools/continuity_core/test_support.py"
+      ],
+      "focused_shard": "_tools/continuity_core/test_dependency_handoff_contracts.py"
     },
     {
       "entrypoint": "_tools/continuity_core/test_support.py",

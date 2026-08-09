@@ -15,6 +15,9 @@ from agent_os_continuity import (
     sha256_file,
 )
 from continuity_core.test_baseline_contracts import evaluate_baseline_contracts
+from continuity_core.test_dependency_handoff_contracts import (
+    evaluate_dependency_handoff_contracts,
+)
 from continuity_core.test_identity_path_contracts import (
     evaluate_identity_path_contracts,
 )
@@ -25,10 +28,8 @@ from continuity_core.test_support import (
     PROJECT_ID,
     commit_all,
     derive,
-    git,
     has_code,
     reference,
-    source,
     write_json,
 )
 
@@ -37,86 +38,7 @@ def main() -> None:
     baseline, cases = evaluate_baseline_contracts()
     cases.extend(evaluate_identity_path_contracts(baseline))
     cases.extend(evaluate_payload_drift_contracts(baseline))
-
-    def dangling_dependency(root: Path, catalog: dict[str, Any]) -> None:
-        reference(catalog, "roadmap")["dependencies"].append(
-            {"relation": "requires", "target_reference_id": "missing-reference"}
-        )
-
-    cases.append(("C11-dangling-dependency", derive(dangling_dependency).get("topology_state") == "incomplete"))
-
-    def dependency_cycle(root: Path, catalog: dict[str, Any]) -> None:
-        reference(catalog, "roadmap")["dependencies"].append(
-            {"relation": "requires", "target_reference_id": "current-status"}
-        )
-        reference(catalog, "current-status")["dependencies"].append(
-            {"relation": "requires", "target_reference_id": "roadmap"}
-        )
-
-    cases.append(("C12-dependency-cycle", has_code(derive(dependency_cycle), "CONTINUITY_DEPENDENCY_CYCLE")))
-
-    def cross_type_supersession(root: Path, catalog: dict[str, Any]) -> None:
-        reference(catalog, "roadmap")["supersedes"].append("current-status")
-
-    cases.append(("C13-cross-type-supersession", has_code(derive(cross_type_supersession), "CONTINUITY_SUPERSESSION_CROSS_TYPE")))
-
-    def duplicate_successor(root: Path, catalog: dict[str, Any]) -> None:
-        predecessor = deepcopy(reference(catalog, "roadmap"))
-        predecessor["reference_id"] = "roadmap-old"
-        predecessor["record_id"] = "roadmap-old"
-        predecessor["lifecycle"] = "superseded"
-        predecessor["requirement"] = "advisory"
-        predecessor["retention_class"] = "critical-history"
-        first = reference(catalog, "roadmap")
-        first["supersedes"] = ["roadmap-old"]
-        second = deepcopy(first)
-        second["reference_id"] = "roadmap-successor-two"
-        second["record_id"] = "roadmap-successor-two"
-        catalog["references"].extend([predecessor, second])
-
-    duplicate_successor_result = derive(duplicate_successor)
-    cases.append(
-        (
-            "C14-duplicate-active-successor",
-            has_code(duplicate_successor_result, "CONTINUITY_ACTIVE_SUCCESSOR_CONFLICT")
-            and any(
-                item.get("readiness") == "conflicting"
-                for item in duplicate_successor_result.get("references", [])
-                if item.get("reference_id") in {"roadmap", "roadmap-successor-two"}
-            ),
-        )
-    )
-
-    def archived_required(root: Path, catalog: dict[str, Any]) -> None:
-        reference(catalog, "roadmap")["lifecycle"] = "archived"
-
-    cases.append(("C15-required-reference-archived", derive(archived_required).get("topology_state") == "incomplete"))
-
-    def invalid_handoff(root: Path, catalog: dict[str, Any]) -> None:
-        project = root.parent
-        commit = git(project, "rev-parse", "HEAD")
-        path = "evidence/not-a-handoff.json"
-        catalog["references"].append(
-            source(
-                "handoff",
-                "handoff-receipt",
-                "current-handoff",
-                "handoff-fixture",
-                path,
-                hashlib.sha256(project.joinpath(path).read_bytes()).hexdigest(),
-                commit,
-                "handoff-receipt",
-                2,
-                revision=2,
-                requirement="required",
-                load_policy="just-in-time",
-                provider="handoff-receipt-validator",
-            )
-        )
-
-    invalid_handoff_result = derive(invalid_handoff)
-    cases.append(("C16-invalid-handoff", has_code(invalid_handoff_result, "CONTINUITY_HANDOFF_INVALID_OR_TAMPERED")))
-    cases.append(("C17-completion-verification-missing", has_code(invalid_handoff_result, "CONTINUITY_COMPLETION_VERIFICATION_MISSING")))
+    cases.extend(evaluate_dependency_handoff_contracts(baseline))
 
     def forbidden_secret(root: Path, catalog: dict[str, Any]) -> None:
         catalog["token"] = "secret=do-not-store"

@@ -1,7 +1,37 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-c5-core-dependency-handoff-contracts",
+      "title": "Extract seven continuity dependency and handoff contracts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "63ef30dfaf25e82bcff86cd5ab85e2df8ac1f880",
+      "status": "active",
+      "claimed_at": "2026-08-09T08:52:10Z",
+      "updated_at": "2026-08-09T08:52:10Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6a10617a8834e2fa26bbf726.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/continuity_core/test_baseline_contracts.py",
+        ".agents/_tools/continuity_core/test_identity_path_contracts.py",
+        ".agents/_tools/continuity_core/test_payload_drift_contracts.py",
+        ".agents/_tools/continuity_core/test_support.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
