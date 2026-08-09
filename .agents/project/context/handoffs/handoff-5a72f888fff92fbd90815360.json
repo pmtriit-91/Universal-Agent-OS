@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5a72f888fff92fbd90815360",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-e4-genesis-adversarial-support",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e",
+  "created_at": "2026-08-09T14:25:31Z",
+  "verified_outcomes": [
+    "DOM-E4 extracted DOMAIN_PROFILES plus the seven Project Genesis adversarial lifecycle fixture, mutation, and dispatch callables into project_genesis/adversarial_support.py with a one-way dependency on the existing shared fixture.",
+    "The adversarial root retains exact transaction, release-selection, and aggregate main AST, remains the canonical 52-case eval entrypoint, and the corpus and eval registry are unchanged. Exact extracted and retained AST review passed 14/14.",
+    "Local and exact-final-staged-patch clean-clone replay both passed adversarial 52/52, transaction 7/7, and lifecycle 9/9 at attempt one with zero automatic retry.",
+    "Ruff, Pyright, compile, JSON, diff, release-tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, topology, and Core 409/409 passed.",
+    "Capacity remained ADMITTED at 321/420 source-test lines, 53/120 documentation lines, zero data, and direct _tools cardinality 51. Content commit 72d3f7f was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-E5 may extract only adversarial lifecycle cases 1 through 10 with an explicit ordered ID slice and a focused shard; the root aggregate must remain 52 cases and the canonical eval must not be retargeted yet.",
+    "DOM-E5 must import lifecycle dispatch from project_genesis/adversarial_support.py without reverse imports, duplicate corpus execution, case reordering, or transaction/release-selection mixing, and must prove focused plus aggregate parity in a clean clone.",
+    "DOM-E6 through DOM-E13, DOM-F through DOM-G, NAV-X, P2a2b, and hosted CI remain blocked; Genesis missing and 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this DOM-E4 terminal handoff, refresh Context Memory, then open only DOM-E5 on the exact refreshed base. Admit one bounded focused owner for adversarial corpus cases 1-10 (input, JSON, secret, path, project/template boundary), use an explicit ordered ID slice and direct one-way adversarial support import, keep the root aggregate and canonical eval at 52 cases, and preserve exact aggregate order/output with independent local and clean-clone supervisors. Do not open DOM-E6 in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/adversarial_support.py",
+      "sha256": "d8742d20d9f0acc8001093a9648ee629baa9ef1ad72465e1c0ecf2c03d4626ca",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_support.py",
+      "sha256": "d410996eaf6af4284e543567222b85ba3fa2576ed988074023bc92cc2d4435d6",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "df2463ac601c06c4156658dd8e4523b049f620c611a0a692647b8390b59d21d1",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis-adversarial.py",
+      "sha256": "5a8f4c195eb83b635f946c9bf4145c66e4b14fdea7ef0c8842b9698403f9a805",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    },
+    {
+      "path": ".agents/evals/project-genesis-adversarial.json",
+      "sha256": "21e4dd26fc03faecf3ee217dc50b0b9d3e76fbfb9fda74dc8b167820e7c91150",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "64c89cc43e85a49f936f66ddf1ff210ba7d09b8e392f3e1384482e213dece517",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "81b7fcdedb958fec9a54f28390053d08ccf1296edad99ecc9b09131103e7c2b2",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "26e299c7144e0c583fd44974d460d3a44160925d42cf0b6b2e860e3dd09fb2bc",
+      "git_commit": "72d3f7f4a7171436c79d2d91a97db8233af79e8e"
+    }
+  ],
+  "content_sha256": "5ccf8f54e2264fb60e2fc8ea127fcfc619b85698798e749c43bc04ff89b284e4"
+}

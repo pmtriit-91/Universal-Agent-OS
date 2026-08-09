@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-e4-genesis-adversarial-support",
-      "title": "Extract Project Genesis adversarial lifecycle dispatch support",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-project-genesis-adversarial.py",
-        ".agents/_tools/project_genesis/adversarial_support.py",
-        ".agents/_tools/project_genesis/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "37b7c78b7854bbe80c41da9cefadf84d11e49cb3",
-      "status": "active",
-      "claimed_at": "2026-08-09T14:17:38Z",
-      "updated_at": "2026-08-09T14:17:38Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-4a3de59dd046abe227e68ea7.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-project-genesis-adversarial.py",
-        ".agents/_tools/project_genesis/test_support.py",
-        ".agents/_tools/project_genesis/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "7a5b44cdc0ffa4b2df4e45798ddf3b679c34d0e3fb09781b5afc44b6d3b22208"
+    "sha256": "db7ed5178722df51c376c6131e34e99083749ab69f8c33842d77db407677b203"
   }
 }
