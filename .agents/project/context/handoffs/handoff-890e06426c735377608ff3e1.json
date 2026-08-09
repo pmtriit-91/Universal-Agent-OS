@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-890e06426c735377608ff3e1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f8-portable-lexical-policy",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2",
+  "created_at": "2026-08-09T19:09:03Z",
+  "verified_outcomes": [
+    "DOM-F8 moved the exact ten lexical, traversal, reserved-name, invalid-character, boundary, and collision acceptance cases into _tools/portable_paths/test_lexical_policy.py, registered the focused eval/topology, preserved the root as canonical 12-case aggregate for DOM-F9, and kept direct _tools cardinality at 46.",
+    "Exact proof preserved accepted AST SHA-256 556a67a72353fd2c1ed7f6a2beb0280e32b6a9e80ba987f5d8afbf0878c69511, rejected AST SHA-256 8086ad1affb522af682b24a3b5dc874810c0839929c8072622fd698fc8d7b161, lexical chunk SHA-256 e0e3fe118ba3325954da334c4244a6b3ebc98a23d85f5ae06cf57b4dd51f9480, filesystem tail SHA-256 5aa664ff55262f701f05838d6631639de8f78ac7e1a96d8a311b25c3081f8c45, output tail SHA-256 1e442a7dabbdd304615d135845896c9ca7f715645d5773705642508fb1625f03, focused ID-order SHA-256 2fe79b233fca4b4c742159874739d92435e2b1fc8c99fbd47ab8b0e6ab64968e, aggregate ID-order SHA-256 2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b, and root mode 100755.",
+    "Focused passed 10/10, aggregate passed 12/12, and the canonical eval pair passed 2/2 at attempt 1 with zero automatic retry. Ruff/format, Pyright, compile, JSON, release tree 8/8, phase review 6/6, documentation 6/6, capacity 10/10, growth 12/12, portable paths 12/12, provenance 10/10, and root-cardinality 12/12 passed.",
+    "Final Capacity remained ADMITTED at 186/420 source-test lines, 62/120 documentation lines, zero data, and no offending path. Exact-final-staged-patch clean clone passed focused 10/10, aggregate 12/12, eval pair 2/2, root-cardinality 12/12, Core 424/424, exact AST/order/mode proof, Ruff, format, Pyright, and compile. Bounded Final Review verdict was PASS_AFTER_REMEDIATION because Ruff formatting normalized line wraps without AST or behavior drift.",
+    "Content commit ea23e1f was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F9 through DOM-F11 remain intentionally unopened; DOM-F9 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F9 owns only safe-join containment and vendor Windows checkout cases; DOM-F10 owns aggregate/eval retarget and root retirement.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F8 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F9 for safe-join containment and vendor Windows checkout. Do not open DOM-F10 or retire the portable root in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "b5c03e7360ef2e22a2658992df3ffed2d5d413daf407b99d9adb68c7ef12e7dd",
+      "git_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5c23d50d845b3f4658d351001a6040819da60a6b61794432d2f28b4f30eb7d97",
+      "git_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/test_lexical_policy.py",
+      "sha256": "9642794f726ee83d007bdc13afc698e9acdd791215d174766296c03d0dc99d63",
+      "git_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/topology.json",
+      "sha256": "6fc4e5b89dc5c64dd5c2f4318ef0688dddeb2e67252dc0ddccd3cbaf619b19ef",
+      "git_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2"
+    },
+    {
+      "path": ".agents/_tools/test-portable-paths.py",
+      "sha256": "89e1263e428c8fc5b70d03cda9537558b78ac01f08decaabe0a09c5bcc911ca6",
+      "git_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "bd1f79175fced3001959f62949073e8ef95e56573de97ba787a696fac71e9421",
+      "git_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2"
+    }
+  ],
+  "content_sha256": "230e45738bac802e71b81090223c7d3ceb86be52b11a1aefc298c46669d78159"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000197",
+  "sequence": 197,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-f8-portable-lexical-policy",
+      "title": "Create the ten-case portable lexical and collision policy shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/portable_paths/test_lexical_policy.py",
+        ".agents/_tools/portable_paths/topology.json",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ea23e1fdabdac827facedf3b11b51d76b56f04d2",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T19:02:09Z",
+      "updated_at": "2026-08-09T19:09:03Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-10d40d8b0a2eaa65569c3df5.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/skills/thinking/architecture-challenge-framework/SKILL.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/portable_paths/test_lexical_policy.py",
+        ".agents/_tools/portable_paths/topology.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000196",
+  "successor": null
+}
