@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-dom-b-inventory` — Inventory and decompose DOM-B root capability and research tests (owner: `Agent OS Codex DOM-B0`, base: `bbc41a41611f`)
+- `aos15-w6-nav-dom-b-inventory` — Inventory and decompose DOM-B root capability and research tests (owner: `Agent OS Codex DOM-B0`, base: `f1918f42c674`)
