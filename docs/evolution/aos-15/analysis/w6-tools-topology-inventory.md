@@ -4150,7 +4150,7 @@ growth `12/12`, portable paths `12/12`, provenance `10/10` và Core `415/415` đ
 pass. Snapshot clean-clone từ exact final staged patch giữ sáu focused shard `49/49`,
 aggregate `52/52`, transaction `7/7` và lifecycle `9/9`.
 
-Final Capacity Gate giữ source-test growth `174/420`, documentation trong ceiling
+Final Capacity Gate giữ source-test growth `96/420`, documentation trong ceiling
 `120`, zero data, tools-root cardinality bất biến `51` và không có unapproved direct
 file. Bounded Final Review verdict: **PASS**; không còn blocker hoặc material
 finding. Chỉ DOM-E11 được phép mở sau exact clean-clone proof, content commit,
