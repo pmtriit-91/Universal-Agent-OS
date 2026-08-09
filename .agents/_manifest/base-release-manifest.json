@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e5-genesis-adversarial-input-contracts",
-  "created_at": "2026-08-09T14:37:49Z",
+  "release_id": "aos15-w6-nav-dom-e6-genesis-adversarial-manifest-graph-drift",
+  "created_at": "2026-08-09T14:48:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "be37561c2182ffe074c4218771d37170fe644616"
+    "created_from_repository_head": "cd965b0b7a4d3786a37d632a8f5c955e6e999ed4"
   },
   "excluded_scopes": [
     "project/**",
@@ -1078,6 +1078,11 @@
       "sha256": "0382c992a43fcaff12238285d7c653dd55a64d752d8aadc1eff4262af0e2ae3f"
     },
     {
+      "path": "_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+      "type": "file",
+      "sha256": "5d3576d8d0f02b6257010440c5f3a9e2e08c123bdeab130537c0cf67a7fcb59a"
+    },
+    {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
       "type": "file",
       "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408"
@@ -1095,7 +1100,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "37c8ca5c9f2e44a7ce5921b50d08b8167125f0ae11ead58772acac5a74279f47"
+      "sha256": "1866326c19d49bba5cdcc8509bcccd20de01665003355c2dfe6dba9eb421f06e"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",
