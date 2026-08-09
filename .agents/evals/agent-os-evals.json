@@ -119,7 +119,7 @@
     {
       "id": "capability-router-v2",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-router-v2.py"],
+      "argv": ["python3", ".agents/_tools/capability_routing/test_remaining_routes_policies.py"],
       "timeout_seconds": 120,
       "expected_ok": true
     },

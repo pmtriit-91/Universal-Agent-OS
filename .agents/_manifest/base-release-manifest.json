@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b7-router-catalog-positive-routes",
-  "created_at": "2026-08-09T07:06:35Z",
+  "release_id": "aos15-w6-nav-dom-b8-router-remaining-retirement",
+  "created_at": "2026-08-09T07:19:02Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2926c69441063358219569db9b298346d7da303e"
+    "created_from_repository_head": "3e16cdf2067d101fdf12d0a947c1180051d0f870"
   },
   "excluded_scopes": [
     "project/**",
@@ -378,9 +378,14 @@
       "sha256": "b63168c594c1e1c9c5c06147e06db7842af65c5ab7706c1ef371bbfdd9f3f932"
     },
     {
+      "path": "_tools/capability_routing/test_remaining_routes_policies.py",
+      "type": "file",
+      "sha256": "60e174a6c77cb3e5ff101556217cd6d344a0dd61d66456666eb07eee590930b7"
+    },
+    {
       "path": "_tools/capability_routing/topology.json",
       "type": "file",
-      "sha256": "fa1af1811c828525812ce2214a5cc84fa541d60653a4493765e69300e5d42bc5"
+      "sha256": "5b39cb35f8bcf289799506e5d144cdc541dddd8ae930b50bd43cfce16ad161f7"
     },
     {
       "path": "_tools/check-committed-whitespace.py",
@@ -1073,11 +1078,6 @@
       "sha256": "bc0e397898233e152ee0010b6fb8703b8d59c7b5373397c06ffe596378b6c4af"
     },
     {
-      "path": "_tools/test-router-v2.py",
-      "type": "file",
-      "sha256": "5e3785255d0348938db132b5a9fa436a34515813f1fddade81fe3d21f4bf8645"
-    },
-    {
       "path": "_tools/test-skill-research-lab.py",
       "type": "file",
       "sha256": "5ef28ceb3ff8bc683bca85d6d18fa98f63846fda553f7b7954a5a7e2588ea39a"
@@ -1470,7 +1470,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "89f89d995f472c95fcf54038adbe0db1d8681500dd16cb4e9ab83c362a197422"
+      "sha256": "76174bfb9565210afef09ec289ba9457d026feebf831ff5e1e1d3bd5e942698f"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Behavioral coverage for capability catalog and explainable Router V2."""
+"""Remaining positive-route, fallback, card, and override acceptance."""
 
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from agent_os_capabilities import capability_cards, route_capability
 

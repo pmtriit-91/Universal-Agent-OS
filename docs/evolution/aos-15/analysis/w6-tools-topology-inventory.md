@@ -2391,3 +2391,41 @@ phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12` và proven
 Final Capacity Gate đạt `88/220` source-test, `35/120` documentation, zero data và
 root cardinality giữ `61`. Final Review verdict: **PASS**. DOM-B8 chỉ được mở sau
 content commit, durable B7 handoff và Context Memory refresh; successor khác blocked.
+
+## NAV-DOM-B8 — router remaining acceptance relocation và root retirement
+
+B8 mở trên base `3e16cdf` từ handoff
+`handoff-6e5f0ac0863bb1af1a745bdc`. Hai baseline độc lập đạt `8/8` cho catalog/first
+positive routes và `10/10` cho sáu positive route còn lại cùng bốn fallback, card,
+disabled/manual-only policy case; cả hai chạy attempt 1, zero automatic retry.
+
+Architecture challenge không có blocker. Material risk là nested invocation mất
+tools-root import, case ID hoặc assertion semantics bị drift, eval/topology migration
+không nguyên tử, hoặc root caller vẫn còn executable reference. Thiết kế relocate exact
+`CASES` và `main` AST, chỉ thêm bootstrap trước public-facade import, giữ eval ID
+`capability-router-v2`, retarget topology/eval cùng mutation và yêu cầu zero live
+reference tới root; runtime, CLI, API và UX không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `180` source-test, `120`
+documentation, zero data và sáu non-generated path; root cardinality baseline `61`.
+DOM-B9 cùng mọi successor khác vẫn blocked đến focused parity `18/18`, exact AST và
+root retirement proof, governance/Core gates, Final Review, durable handoff và
+Context Memory refresh.
+
+### NAV-DOM-B8 Final Review
+
+Catalog/first-positive shard giữ `8/8`; remaining positive/fallback/card/policy shard
+đạt `10/10`, bảo toàn tổng router behavior `18/18` dưới hai supervisor độc lập,
+attempt 1, zero automatic retry. `CASES` và `main` AST của mười case giữ nguyên;
+nested shard bootstrap tools root trước public-facade import. Eval ID hiện hữu được
+retarget, topology chỉ còn nested owner và executable scope không còn reference tới
+root caller đã xóa.
+
+Ruff scoped, compile bằng isolated bytecode cache, JSON và diff checks sạch. Routing
+sync PASS sau manifest rebuild; documentation `6/6`, phase-review `6/6`,
+capacity-contract `10/10`, portable paths `12/12`, provenance `10/10` và Core working
+manifest `391/391` đều PASS. Final Capacity Gate đạt `93/180` source-test,
+`38/120` documentation, zero data và root cardinality giảm có chủ đích `61→60`.
+
+Final Review verdict: **PASS**. DOM-B9 chỉ được mở sau content commit, durable B8
+handoff và Context Memory refresh; DOM-B10, DOM-B11 cùng successor khác vẫn blocked.
