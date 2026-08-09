@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-f3-phase-review-relocation",
-  "created_at": "2026-08-09T18:17:15Z",
+  "release_id": "aos15-w6-nav-dom-f4-eval-diagnostics-support",
+  "created_at": "2026-08-09T18:27:42Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "838067cad83c2bd48aa7ac017b11ef97b79ebe7e"
+    "created_from_repository_head": "feaf84dc3bf4ab2e57d442c909a42032081524d6"
   },
   "excluded_scopes": [
     "project/**",
@@ -938,6 +938,16 @@
       "sha256": "261ca1a137c421372e231d186822c438d7f3d3700e51aefd1c66d4a3da8a1369"
     },
     {
+      "path": "_tools/eval_diagnostics/test_support.py",
+      "type": "file",
+      "sha256": "92653e2ce7138b408f6781efa9ebda814b09ec4ac2e266737d38cc306664fcfd"
+    },
+    {
+      "path": "_tools/eval_diagnostics/topology.json",
+      "type": "file",
+      "sha256": "ffb35260b45b068232f1cc946d5c20380abcd30a4ca9f86b27fd65928514157a"
+    },
+    {
       "path": "_tools/lifecycle/binding_validation.py",
       "type": "file",
       "sha256": "bf719d675b55a0fae49c073154264685677bc7a4b93aee100384479d0c96a51f"
@@ -1205,7 +1215,7 @@
     {
       "path": "_tools/test-eval-runner-diagnostics.py",
       "type": "file",
-      "sha256": "22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f"
+      "sha256": "bee59085815e867a6878cad918f661373afadd3398987f80e1b562b280e2d88f"
     },
     {
       "path": "_tools/test-portable-paths.py",

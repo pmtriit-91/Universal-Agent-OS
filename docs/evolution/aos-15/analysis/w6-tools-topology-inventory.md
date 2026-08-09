@@ -2740,6 +2740,61 @@ data và root cardinality `58`. Final Review verdict: **PASS**. Chỉ DOM-C3 đ�
 content commit, durable DOM-C2 handoff và Context Memory refresh; DOM-C4–C12 cùng
 mọi successor khác vẫn blocked.
 
+## NAV-DOM-F4 — eval-diagnostics shared scenario/support extraction
+
+DOM-F4 mở trên claim commit `feaf84d` từ handoff
+`handoff-23a533f540da26e6f1529663` sau Context Memory refresh `FRESH`. Root baseline
+có 286 dòng, 9.391 byte, SHA-256
+`22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f`, mode
+`100644`; aggregate đạt `15/15`, ID-order SHA-256
+`d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336`, attempt 1
+và zero automatic retry. Canonical eval row là caller sống duy nhất.
+
+Architecture challenge không có blocker. Domain `eval_diagnostics` chỉ sở hữu
+acceptance support và aggregate; dependency một chiều đến `run-agent-os-evals.py`,
+không trở thành runtime/API authority và không đổi product, UX, CLI hoặc diagnostic
+behavior. Hai builder tách structured/timeout setup khỏi sensitive/false-positive
+setup để F5 và F6 không phụ thuộc chéo. Material risk là runner path sai trong nested
+module, scenario statement drift, result AST/ID order drift, secret leak, eval/root bị
+retire sớm hoặc topology tạo reverse import.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với sáu declared path, ceiling
+`420` source-test, `120` documentation, zero data, zero case mới và tools-root
+baseline `47`. Controls là exact fixture/setup/results/output-tail AST hash, direct
+runner identity, aggregate `15/15`, eval byte parity, topology one-way dependency,
+root cardinality bất biến, timeout `120` giây, heartbeat `5` giây, process-tree kill,
+zero automatic retry và clean-clone replay. DOM-F5 cùng mọi successor vẫn blocked
+đến bounded Final Review, durable handoff và Context refresh; Cumulative Phase Review
+Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-F4 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ extract shared acceptance setup thành hai builder
+structured và sensitive; root aggregate, canonical eval, runner, product, UX, API,
+CLI và diagnostic behavior không đổi. `SENSITIVE_FIXTURES`, structured setup và
+sensitive setup giữ exact baseline AST hash lần lượt
+`77c2d0b2f111cf6816a13c226f116055747bb3fafa82d9aab6e322e772d4384e`,
+`a7e2c4a509b38c7cd4fb8d6e53ee75f25ae149499b42dc062e12f9262b8e7e79` và
+`a87fede77cb95b77ddbb2a213c46423e7a1feac0193a2d39553e71fd38540038`.
+Root giữ exact results/output-tail AST hash, 15 ID order hash và mode `100644`;
+support trỏ direct đến canonical runner, eval registry byte-identical và tools-root
+cardinality giữ `47`.
+
+First runtime replay phát hiện root results còn cần hai runner constants sau
+extraction và fail-fast bằng `NameError`; remediation tối thiểu import chính shared
+`runner` identity, không đổi results AST. Rerun đạt aggregate `15/15`, canonical eval
+`1/1`; Ruff, Pyright và compile sạch. Release tree `8/8`, phase-review `6/6`,
+documentation `6/6`, capacity `10/10`, growth `12/12`, portable paths `12/12`,
+provenance `10/10`, root-cardinality `12/12` và Core `420/420` đều pass. Final
+Capacity Gate giữ `ADMITTED` tại `228/420` source-test, `55/120`
+documentation, zero data, zero case mới, không offending path; generated manifest
+tách riêng. Exact staged-patch clean clone lặp lại aggregate `15/15`,
+root-cardinality `12/12`, Core `420/420`, exact moved/unmoved AST hashes, direct
+runner identity, 15-ID order, eval byte parity, topology và mode proof. Bounded Final
+Review verdict: **PASS_AFTER_REMEDIATION** do missing shared runner import ở first
+replay đã được sửa và regression pass. Chỉ DOM-F5 được phép mở sau content commit,
+durable DOM-F4 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
 ## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
 
 DOM-F3 mở trên claim commit `838067c` từ handoff
