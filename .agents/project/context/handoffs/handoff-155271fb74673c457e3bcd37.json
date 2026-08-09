@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "handoff-155271fb74673c457e3bcd37",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b-inventory",
+  "from_owner": "Agent OS Codex DOM-B0",
+  "to_owner": "",
+  "base_commit": "72eb798638dd85749f73b3e44871813b21e432b7",
+  "created_at": "2026-08-09T05:12:08Z",
+  "verified_outcomes": [
+    "DOM-B inventory content and the owner-transition receipt are committed and pushed.",
+    "The inventory task is complete with exact next authority limited to a separately claimed DOM-B0 remediation task."
+  ],
+  "unresolved_risks": [
+    "Five focused MRO contract assertions remain failing by design until DOM-B0 is independently claimed and remediated.",
+    "DOM-B1 through DOM-B11 remain blocked behind a green 64/64 DOM-B0 handoff."
+  ],
+  "next_action": "Claim a new NAV-DOM-B0 task with the exact five focused test files, documentation, generated manifest, bounded capacity envelope, and acceptance requiring eight focused shards at 64/64.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-316db59ed8b1fd0857cc7c83.json",
+      "sha256": "6b1c8925a7f9df07ca30f9def4031c468286b03d0f241eb8d84f5f56f8ba6550",
+      "git_commit": "72eb798638dd85749f73b3e44871813b21e432b7"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "f1b268c6f3142e7912c0727f6f2addfd2bb84964e7a8aa7ca7f4e11f44151e86",
+      "git_commit": "72eb798638dd85749f73b3e44871813b21e432b7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "80ba2e8a0527b88ae055c8554e510fae7683ef4e449a50b0a1eac5d5c94028f5",
+      "git_commit": "72eb798638dd85749f73b3e44871813b21e432b7"
+    }
+  ],
+  "content_sha256": "0f069219e7cafed211c001b73b1a241aaac346d06221dd232524e9f8a612d209"
+}
