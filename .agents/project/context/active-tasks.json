@@ -1,7 +1,38 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-f3-phase-review-relocation",
+      "title": "Relocate cumulative phase review assurance and retire its tools root",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/phase_review/test_phase_review_contract.py",
+        ".agents/_tools/phase_review/topology.json",
+        ".agents/_tools/test-phase-review-contract.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "28dd625dc93994fae1f730a266d99b5fdb46e94d",
+      "status": "active",
+      "claimed_at": "2026-08-09T18:11:04Z",
+      "updated_at": "2026-08-09T18:11:04Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a245ae985c43d83d31b97a95.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-phase-review-contract.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/AGENTS.md",
+        ".agents/core/bootstrap.md",
+        ".agents/core/runtime-kernel.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/routing/workflow-registry.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
