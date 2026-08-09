@@ -3535,3 +3535,106 @@ root Control Center khỏi `_tools`, giữ eval/topology one-hop ở nested owne
 và 68 case được phép mở sau content commit, durable parent handoff và Context Memory
 refresh. DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked; Cumulative Phase Review Gate chưa
 đến trigger `P3c`.
+
+## NAV-DOM-E — Project Genesis inventory và decomposition
+
+DOM-E inventory mở trên base `411494d` từ handoff
+`handoff-c67d27e7bb2e29b6ea193ef6` dưới freeze documentation-only. Ba root hiện hành
+có tổng `1.089` dòng và `68` case:
+
+| Root | Dòng | Byte | Case | SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| `test-project-genesis-adversarial.py` | 590 | 27.361 | 52 | `c3b9904973baa5afa3b86efa53229ac0a4fc3434fa23273c42a187606d8c48ba` |
+| `test-project-genesis-transactions.py` | 302 | 12.427 | 7 | `28a1d541bf73bb25ecdcbcacb949dda621c94a983cc96c2caa58f044654dc3e0` |
+| `test-project-genesis.py` | 197 | 7.145 | 9 | `bc0e397898233e152ee0010b6fb8703b8d59c7b5373397c06ffe596378b6c4af` |
+
+Mỗi root có đúng một canonical eval command. Caller scan trên `_tools`, eval,
+workflow và boot contract không tìm thấy caller khác, ngoại trừ adversarial dùng
+`spec_from_file_location` để nạp trực tiếp root W3 `test-project-genesis.py` làm
+fixture authority. Corpus adversarial có 49 case, SHA-256
+`21e4dd26fc03faecf3ee217dc50b0b9d3e76fbfb9fda74dc8b167820e7c91150`;
+ba release-selection case được nối sau corpus. Project Genesis chưa có domain
+topology hoặc entry trong module topology index; tools-root cardinality là `53`.
+
+Ba supervisor độc lập đạt adversarial `52/52`, transaction `7/7` và lifecycle
+`9/9`, tổng `68/68`, attempt 1, zero automatic retry, không timeout và stream đóng
+sạch. Case-order SHA lần lượt là
+`8d4865a5cb9b004f7f973f4a5192d84345e0628c22c528f233799cfe2137a245`,
+`656e40e55e85e7b3f46b33dfe021b589f7c3ed44d2713d116c94fce0134e9c3d` và
+`10c438d40a42d331b09b9aa3a7280e2def1df46e76d5f3bb88b9e95e8d925361`.
+Tuple suite/case aggregate giữ order SHA
+`bbfa0e35cf75391281376ff4ca36fe496c6a177ebe00b5e37bb27bc8b9dc57bf`;
+ID `missing` trùng giữa hai suite là hợp lệ và không được deduplicate toàn cục.
+
+### NAV-DOM-E architecture challenge
+
+Challenge verdict: **PASS_AFTER_DECOMPOSITION**, chưa cấp quyền implementation.
+Blocker nếu move wholesale là adversarial vượt cả ceiling 420 dòng và 10 case.
+Material coupling gồm dynamic W3 fixture identity, corpus order 49 + ba release
+case, `mutate` dispatch 194 dòng, transaction/recovery helper, output JSON schema và
+ba eval entrypoint. Product/UX/API/CLI là non-goal bất biến; Genesis lifecycle state,
+reason precedence, privacy/path rejection, explicit confirmation, rollback bytes,
+projection recovery và release-selection phải giữ nguyên.
+
+Rủi ro chính là import vòng khi thay dynamic loader, shard tự đọc toàn corpus rồi
+đếm trùng, đổi order khi ghép kết quả, dùng ID thay vì tuple owner/ID, retire root
+trước eval retarget hoặc nested pass nhưng clean-clone entrypoint fail. Controls là
+shared fixture một chiều, mỗi focused shard sở hữu explicit ordered ID slice, một
+aggregate duy nhất ghép đúng corpus order, exact function/case-order hash, atomic
+eval/topology retarget, independent supervisor và aggregate-versus-focused parity.
+Transaction, lifecycle và release-selection không được trộn chỉ để giảm số child.
+
+### NAV-DOM-E execution decomposition
+
+| Child | Boundary | Case mới | Terminal condition |
+| --- | --- | ---: | --- |
+| DOM-E0 | inventory, caller/hash/order, baseline và challenge | 0 | documentation-only |
+| DOM-E1 | shared W3/adversarial fixture và Genesis topology | 0 | root eval/case ownership giữ nguyên |
+| DOM-E2 | lifecycle derivation owner | 9 | retarget lifecycle eval, retire W3 root |
+| DOM-E3 | migration/confirmation/recovery transaction owner | 7 | retarget transaction eval, retire transaction root |
+| DOM-E4 | adversarial lifecycle dispatch/support | 0 | one-way support, aggregate vẫn 52 |
+| DOM-E5 | input, JSON, secret, path, project/template boundary | 10 | case 1–10 |
+| DOM-E6 | manifest, singleton, supersession và drift boundary | 10 | case 11–20 |
+| DOM-E7 | evidence, receipt, binding và date attacks | 10 | case 21–30 |
+| DOM-E8 | authority, budget, extension và uncertainty policy | 10 | case 31–40 |
+| DOM-E9 | confirmed Node/Python/documentation profiles | 3 | case 41–43 |
+| DOM-E10 | adversarial migration/projection contracts | 6 | case 44–49 |
+| DOM-E11 | release-selection/package boundary | 3 | appended case 50–52 |
+| DOM-E12 | adversarial aggregate, eval retarget và root retirement | 0 | aggregate 52, all focused 52 |
+| DOM-E13 | parent closeout replay acceptance 68 + focused 68 | 0 | documentation-only |
+
+Mỗi implementation leaf bị khóa ở tối đa tám non-generated path, `420` dòng
+source-test growth, `120` documentation, zero data và tối đa 10 acceptance case.
+E1 phải đi trước E2; E2 đi trước mọi adversarial case shard vì adversarial hiện nạp
+fixture từ root W3. E4 đi trước E5–E11. E12 chỉ mở khi sáu adversarial case shard
+đủ 52 case và không còn root-only helper; E13 độc lập trước DOM-F. Mỗi root chỉ được
+retire trong child ghi rõ sau atomic caller retarget và direct + clean-clone parity.
+
+Inventory Capacity Gate đạt `ADMITTED` trước write với ceiling `220`
+documentation, zero source-test/data, exact scope một documentation path cộng
+generated manifest/Context Memory. Chỉ DOM-E1 được mở sau zero-mutation proof,
+governance/Core gates, bounded Final Review, content commit, durable handoff và
+Context refresh; DOM-E2–E13 cùng DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked. Cumulative
+Phase Review Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-E inventory Final Review
+
+Bounded zero-mutation review đạt `11/11`. Ba root giữ exact line count, SHA-256 và
+Git content so với base `411494d`; corpus, eval registry và module topology cũng
+byte-identical. Caller/eval mapping giữ đúng ba command, dynamic adversarial → W3
+fixture là dependency duy nhất ngoài eval, và chưa có Genesis topology để bị
+overclaim. Case count/order giữ adversarial `52`, transaction `7`, lifecycle `9`.
+
+Independent baseline đạt tổng `68/68`, mọi supervisor attempt 1, zero automatic
+retry. Release-tree `8/8`, documentation `6/6`, phase-review `6/6`, capacity-contract
+`10/10`, growth-ratchet `12/12`, portable paths `12/12` và provenance `10/10` đều
+PASS. Capacity giữ zero source-test/data, `81/220` dòng documentation trước Final
+Review và tools-root cardinality `53`; worktree đúng documentation-only cộng
+generated Context projection.
+
+Final Review verdict: **PASS_AFTER_DECOMPOSITION**. Không có blocker còn lại cho
+DOM-E1; architecture challenge buộc giữ thứ tự E1 → E2/E3/E4 → E5–E11 → E12 → E13,
+không được move wholesale adversarial hoặc gộp transaction/lifecycle/release owner.
+Chỉ DOM-E1 được mở sau content commit, durable DOM-E0 handoff và Context Memory
+refresh. DOM-E2–E13, DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked; Genesis missing cùng
+23 historical evidence reference tiếp tục là legacy warning ngoài scope.
