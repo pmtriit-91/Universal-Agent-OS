@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-271f128c9c52818e48af460b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-c8-initialize-rollback-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "c2851c786c265fd92a813991c5eba28cd964d13a",
+  "created_at": "2026-08-09T10:26:40Z",
+  "verified_outcomes": [
+    "DOM-C8 moved the exact first six initialize, confirmation, containment, durable transaction-list and exact-backup rollback acceptance contracts into continuity_transactions/test_initialize_rollback_contracts.py while preserving the complete extracted block AST and exact case IDs/order.",
+    "The stable transaction aggregate delegates once to the focused evaluator, retains all 16 executable cases plus exactly two non-executable C23/C26 records, and has no duplicate initialize fixture block. Topology and the eval registry route directly to the nested shard through the existing one-way shared support boundary.",
+    "Independent supervisors passed the focused shard 6/6, transaction aggregate 16/16 and W5 retention/archive portability group 17/17. Every successful execution used attempt 1 and zero automatic retry; one invalid inventory group name failed at CLI parsing before execution and was replaced by a new exact invocation rather than retried.",
+    "Exact AST/case/topology/eval proof, Ruff, Pyright, compile, JSON, diff, release purity 1/1, documentation 6/6, phase review 6/6, capacity contract 10/10, growth ratchet 12/12, portable paths 12/12, provenance 10/10, routing sync, Core 403/403 and bounded Final Review 13/13 all passed with lifecycle and Adapter BOUND.",
+    "Final Capacity Gate remained ADMITTED at 153/420 source-test lines, 56/120 documentation lines and zero data growth; tools-root cardinality remained 57. Content commit c2851c786c265fd92a813991c5eba28cd964d13a was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-C9 must relocate only the five migration, partial-write, stale-source and post-receipt failure-window contracts into one continuity_transactions focused shard while preserving aggregate order, reason-code ordering and failure-injection semantics.",
+    "DOM-C10 through DOM-C12, DOM-D through DOM-G, NAV-X and P2a2b remain blocked until predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-C9 only. Isolate the next five transaction contracts—C20 unknown-field migration rejection, known v0-to-v1 migration, C21 partial-write rollback, C22 stale-source rejection and post-receipt failure cleanup—into one continuity_transactions focused shard with exactly five executable cases. Preserve exact statement AST, case IDs/order, reason-code and failure-injection behavior, the stable aggregate 16/16, the two non-executable C23/C26 records, direct support imports and the W5 portability baseline; run a new Capacity Gate and bounded Final Review. Do not open DOM-C10 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "ef1cfb7962ecf7a624bc7cf0d79c9aa24d3dcd878ed4841c943f3accd5239460",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "29f8503234c4f0ee5ce2b91db231871de24e101a9729050f228d14403aadef73",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-transactions.py",
+      "sha256": "588f9b4d58c03db9eeb4540acf55883a21e5d9e80ebb35d2e3b917608a9ea8eb",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+      "sha256": "b0edaa84752bb9a449d28e1612d984e453ac32ee620d98f4d64a4a39badcbc96",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_support.py",
+      "sha256": "63e2a602a80acbac89d6e025cd7ae97f2f1035dc29febea5385de8482c1b7ba7",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "0eba3b2f9dc5ec82e0751c68d58d94442b925fb63fa2f59f58e612d2b4248473",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "42bc90587cc4db88cdf195324f2c66b804c0c741c787ae7a5abace8605ec98bc",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-0db98247016e7e2277ab9130.json",
+      "sha256": "9d068db4c0a5d079d75df32be5cfba1e51c6e523b2807e66f335e28acabdb100",
+      "git_commit": "c2851c786c265fd92a813991c5eba28cd964d13a"
+    }
+  ],
+  "content_sha256": "8542d657c6ce337e54d87371549be71a5cc604dec5fd4059550784c5d4865656"
+}

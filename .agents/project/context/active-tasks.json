@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-c8-initialize-rollback-contracts",
-      "title": "Extract transaction initialize and rollback acceptance contracts",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "7f8a9f810fd09187121bab3f5f493f870db064bf",
-      "status": "active",
-      "claimed_at": "2026-08-09T10:19:12Z",
-      "updated_at": "2026-08-09T10:19:12Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-0db98247016e7e2277ab9130.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/continuity_transactions/test_support.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "fd3da8bb4f5625106362849d6069420dd9be679aea9a048becfb5bbfa3d8add7"
+    "sha256": "aecbc58f85f2cd4011647edfc441378ae8e67e98058ab411b34d05607417e157"
   }
 }
