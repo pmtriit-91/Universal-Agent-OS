@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4d58c0f8e43fa690a5ccde69",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-f5-migration-chain-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ac455e2d77474018108f02fa2c0276a9def11541",
+  "created_at": "2026-08-09T03:12:07Z",
+  "verified_outcomes": [
+    "NAV-CP-F5 moved the 129-line migration-chain proof into canonical continuity_portability/test_migration_chain.py; migration, rejected and main AST contracts are unchanged, the tools-root import bootstrap is explicit, mode is portable 0644, and the obsolete root path is absent.",
+    "Topology records the canonical dependency-free entrypoint and focused path; focused behavior retained all ten bounded-chain selection and fail-closed reason-code cases, passing 10/10 from a 0.128-second baseline to a 0.115-second canonical run under a 120-second timeout and zero retries.",
+    "Architecture challenge identified no blocker and bound import, topology, reason-code and partial-migration risks to an eight-check static contract; exact eight-path scope, task-index integrity, manifest placement and root cardinality 75 to 74 all passed.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 135/220 source-test and 29/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. Content commit ac455e2 was pushed to origin/main; standard refresh and task continuation restored Context Memory FRESH before handoff."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-F6 remains unstarted; it owns placement of the three 37-line deferred metadata shards while preserving their distinct P2a, P2b and P2c identities and zero executable behavior.",
+    "F7, NAV-DOM, NAV-X and P2a2b remain outside F5 scope and must not open early.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-F5."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-F6 only: inventory the three deferred 37-line W6 metadata shards, verify zero executable behavior and their distinct registry identities, run architecture challenge and Capacity Gate, move all three into the canonical continuity_portability family as one bounded metadata concern, update topology and prove registry/static/governance/provenance/Core gates.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_migration_chain.py",
+      "sha256": "67dbcc1e7120f86cfdf51a199c399014d761f5bc6bc64d7a506691f5bc7ed9e2",
+      "git_commit": "ac455e2d77474018108f02fa2c0276a9def11541"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "0fa7d112754ee5254ca4345c3fe974cf4abe50709dffab926db8bd86b66962d4",
+      "git_commit": "ac455e2d77474018108f02fa2c0276a9def11541"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c2c2171cd1de72869597630f773f53a52bcff23a781f718fb0d0de250c8c5215",
+      "git_commit": "ac455e2d77474018108f02fa2c0276a9def11541"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "205038a61844cac7f7155932239672c95920224c0218aba7394a34753cbf94eb",
+      "git_commit": "ac455e2d77474018108f02fa2c0276a9def11541"
+    }
+  ],
+  "content_sha256": "d2a799374de084dc692cd2c11cbd268242154eb7d083b166d944bd95a2aafdb4"
+}

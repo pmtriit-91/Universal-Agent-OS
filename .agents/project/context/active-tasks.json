@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-f5-migration-chain-placement",
-      "title": "Place the migration-chain proof in the canonical family",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-w6-migration-chain.py",
-        ".agents/_tools/continuity_portability/test_migration_chain.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "4fcb5934d3e209ef1f599d75e53fed7736f2edeb",
-      "status": "active",
-      "claimed_at": "2026-08-09T03:08:06Z",
-      "updated_at": "2026-08-09T03:08:06Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-8fbe36a7776879f4029b5b1a.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-w6-migration-chain.py",
-        ".agents/_tools/continuity_portability/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9f562752aba3d31b03e4e31a6037ca1d1b4fdcef0f46a9c581ba790cb5018c3f"
+    "sha256": "6bf71b87300e4fbb220ff1ddb0d5d76bef2f228ab09be8a302d4e146acc740a1"
   }
 }
