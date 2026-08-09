@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8d9aea22d084dbd7e8e874b9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b4-activation-snapshot-vendor",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ee0bdf24e0a091051dd2560c650b19fcbdfd970d",
+  "created_at": "2026-08-09T06:31:37Z",
+  "verified_outcomes": [
+    "DOM-B4 moved vendor_candidate and vendor_assembly with exactly six activation-gate, snapshot, path, vendor-pin, vendor-drift and principles-only cases into capability_lifecycle/test_activation_snapshot_vendor.py; helper AST remained exact and the original nine-case set partitions without overlap into six focused plus three root cases.",
+    "The focused shard passed 6/6 and root passed 3/3; concurrency/recovery passed 9/9, plan/apply/rollback passed 5/5 and eight owner-focused shards passed 64/64, for 87/87 behavior and contract cases under independent supervisors with attempt 1 and zero automatic retries.",
+    "Ruff check, compile, topology JSON, diff check, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 389/389 and bounded Final Review 13/13 passed.",
+    "Final Capacity Gate remained ADMITTED at 212/220 source-test lines, 34/120 documentation lines, zero data growth and tools-root cardinality 63.",
+    "Content commit ee0bdf24e0a091051dd2560c650b19fcbdfd970d was pushed to origin/main with working manifest release aos15-w6-nav-dom-b4-activation-snapshot-vendor and 389 entries; Final Review verdict is PASS."
+  ],
+  "unresolved_risks": [
+    "DOM-B5 must move exactly the three remaining usage, deprecation and update cases and retire the capability root caller; DOM-B6 through DOM-B11 remain blocked.",
+    "The compact 205-line shard is intentional under the ratcheted 220-line envelope; format-only expansion must replay Capacity Gate before acceptance.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B5 only: inventory the exact three usage, deprecation and update cases, run independent baseline and Capacity Gate, move them into their focused owner and retire the capability root caller without runtime behavior change.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "472bb36f1b86d9b8b0eea89091e46a9f9ccbe5af30a5595d339d5f42ac83de82",
+      "git_commit": "ee0bdf24e0a091051dd2560c650b19fcbdfd970d"
+    },
+    {
+      "path": ".agents/_tools/test-capability-lifecycle.py",
+      "sha256": "8f776336ddb5571f8beebc22741b17c3677cbbc90064a7994ef9d8cf060baa6d",
+      "git_commit": "ee0bdf24e0a091051dd2560c650b19fcbdfd970d"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_activation_snapshot_vendor.py",
+      "sha256": "65159e730821fb3f837de075944ee92aff6b2d446ee6a38081a1284f396e3065",
+      "git_commit": "ee0bdf24e0a091051dd2560c650b19fcbdfd970d"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "4d9e0b08f63f96e0df49119fc57473a862e7c62ff2d3db55c200fcc8b8b14a4e",
+      "git_commit": "ee0bdf24e0a091051dd2560c650b19fcbdfd970d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fa6ac459e7acc0dab48e01b91a88457cf912392a019df8f6930ce620cd99cf66",
+      "git_commit": "ee0bdf24e0a091051dd2560c650b19fcbdfd970d"
+    }
+  ],
+  "content_sha256": "a3851112b3550179b872b9f2d0849c75b30d6687f0d762cb510530bfbe45bc9b"
+}
