@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-c1-core-test-support",
-      "title": "Extract shared continuity core acceptance support",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity.py",
-        ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/continuity_core/test_support.py",
-        ".agents/_tools/continuity_core/topology.json",
-        ".agents/_tools/module-topology-index.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "c4dba9053d485d695b050c0a5037edfc7a2663ee",
-      "status": "active",
-      "claimed_at": "2026-08-09T08:12:46Z",
-      "updated_at": "2026-08-09T08:12:46Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-b163a2da653504ce1d518a90.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity.py",
-        ".agents/_tools/test-continuity-transactions.py",
-        ".agents/_tools/module-topology-index.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "b96ec10917a54cdf9710e2f31baf1787628034e59a4ea615ce44c5f374d438e4"
+    "sha256": "8b11b583cf5c02fc6737189dd1145a06741106e54a9393f7474d089890a8e65d"
   }
 }

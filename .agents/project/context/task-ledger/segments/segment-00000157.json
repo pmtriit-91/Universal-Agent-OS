@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000157",
+  "sequence": 157,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-c1-core-test-support",
+      "title": "Extract shared continuity core acceptance support",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/continuity_core/test_support.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T08:12:46Z",
+      "updated_at": "2026-08-09T08:20:37Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b163a2da653504ce1d518a90.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/continuity_core/test_support.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000156",
+  "successor": null
+}

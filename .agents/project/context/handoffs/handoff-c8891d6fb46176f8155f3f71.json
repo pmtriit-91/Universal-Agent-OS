@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c8891d6fb46176f8155f3f71",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-c1-core-test-support",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa",
+  "created_at": "2026-08-09T08:20:37Z",
+  "verified_outcomes": [
+    "DOM-C1 extracted the exact nine continuity fixture/support callables into continuity_core/test_support.py, reduced the stable root runner from 736 to 394 lines, and registered a dedicated one-hop continuity-core topology without changing product, UX, CLI, API or runtime contracts.",
+    "test-continuity.py preserves the exact main AST and has no duplicate support owner; test-continuity-transactions.py preserves every function AST and now loads the nested support directly from the runner directory.",
+    "Terminal independent supervisors passed core acceptance 36/36 and transaction acceptance 16/16 executable with C23/C26 still deferred; eight existing transaction-focused supervisors passed 64/64, all successful terminal runs at attempt one with zero automatic retries.",
+    "A pre-final parity run caught an incorrect .agents versus _tools loader anchor before transaction cases executed; the anchor was corrected inside the claimed scope and the independent terminal replay passed 16/16.",
+    "Ruff, Pyright, compile, JSON, diff, release purity, documentation 6/6, phase review 6/6, capacity contract 10/10, growth ratchet 12/12, portable paths 12/12, provenance 10/10, routing sync, Core 397/397 and bounded Final Review 13/13 passed.",
+    "Final Capacity Gate remained ADMITTED at 398/420 source-test lines, 41/120 documentation lines and zero data growth; root cardinality stayed 58. Content commit 78d615958be78d3ad8c14695f7eff0d247e7d6fa was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-C2 must split only the four baseline, schema, template and read-only doctor contracts into the continuity_core owner while preserving exact case IDs/order, main behavior and 36/36 aggregate parity.",
+    "DOM-C3 through DOM-C12, DOM-D through DOM-G, NAV-X and P2a2b remain blocked until their predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-C2 only. Isolate the four baseline, schema, template and byte-preserving doctor contracts into a continuity_core focused shard, retarget the existing aggregate root without duplicating executable cases, preserve exact case IDs/order and 36/36 aggregate parity, then run the declared Capacity Gate and bounded Final Review. Do not open DOM-C3 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "a79b11f9f7bc8a1254a4f9da80a1bf9563be9639e7bc6858f592077a20d85d45",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "be1009d2947f61c6e27936aedfc02ac4312e9639721b63e8cbd51742ab304c2b",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/_tools/test-continuity.py",
+      "sha256": "372c69bd37d6d73cef42d30bc4888b926d79361f355ef95fe2b36f815b5c8eae",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-transactions.py",
+      "sha256": "d5ca2b8b87bcb7ea1adeef50f1ad017892cd6570b7e16c10b6fc46a20f21439e",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_support.py",
+      "sha256": "d62ceb29a375e2c2e63edbc3677bebd1578da40b3a83ab3452fa1fe4e19a5257",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/topology.json",
+      "sha256": "76cb59bdef91449c6207bda2e94cc86400cd6bab2cc66d5a1da636ad17ec7ec4",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "e2d8cfd42818a584e6c68ed374f35175d62ce6934126cc204a25262c9b8b33fa",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "fdc99e4e8c32a68431e47fdb067b1e17e0f757ea61b4e04ce3d95328f8b43cdf",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-b163a2da653504ce1d518a90.json",
+      "sha256": "3c59836eaaaa5296ea245b15df56196de18db370d8592595e32431bf60696fce",
+      "git_commit": "78d615958be78d3ad8c14695f7eff0d247e7d6fa"
+    }
+  ],
+  "content_sha256": "42a450a248101b35a0bce2d96fdfe72ac1d13d6a68e127401ccf1f7c557cc0e1"
+}
