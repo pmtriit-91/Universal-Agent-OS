@@ -3076,6 +3076,59 @@ Ruff, format, Pyright và compile. Bounded Final Review verdict: **PASS**. Chỉ
 DOM-F10 được phép mở sau content commit, durable DOM-F9 handoff và Context Memory
 refresh; DOM-F11 cùng mọi successor khác vẫn blocked.
 
+## NAV-DOM-F10 — portable aggregate retarget and root retirement
+
+DOM-F10 mở trên claim commit 2be18e4 từ handoff
+handoff-5bde1b06cc7ba0779031ea14 sau Context Memory refresh FRESH. Root baseline
+có 27 dòng, 791 byte, mode 100755, SHA-256
+a1f08009bcb45f3f2d45a43e23234e5c9cd71307d1d5458a9456e389191e2ae1;
+main AST giữ
+42e072a57552dc26dde4fb343024c373dd5f149f358c0fc449a0b7381878fe19,
+aggregate 12 ID giữ
+2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b
+và baseline đạt 12/12, attempt 1, zero automatic retry.
+
+Architecture challenge không có blocker. Đây là relocation/retarget nguyên tử của
+canonical acceptance aggregate, không đổi product, UX, API, CLI, runtime path
+behavior hoặc focused owners. Material risk là nested bootstrap sai, main AST hoặc
+ID order drift, executable mode mất, eval/topology retarget không nguyên tử, root
+caller còn sống hay root bị giữ bằng compatibility wrapper.
+
+Capacity Gate đạt ADMITTED trước source mutation với sáu non-generated path,
+ceiling 420 source-test, 120 documentation, zero data, zero case mới và tools-root
+baseline 46. Controls là exact main AST/order/mode, focused 10/10 + 2/2, aggregate
+12/12, eval/topology parity, zero-live-reference, root cardinality 46→45, timeout
+120 giây, heartbeat 5 giây, process-tree kill, zero automatic retry và clean-clone
+replay. DOM-F11 cùng mọi successor vẫn blocked đến bounded Final Review, durable
+handoff và Context refresh; Cumulative Phase Review Gate chưa đến trigger P3c.
+
+### NAV-DOM-F10 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ relocate canonical aggregate vào nested owner,
+retarget topology/eval và retire root; không đổi product, UX, API, CLI, runtime
+path behavior hoặc focused owners, không thêm compatibility wrapper và không mở
+DOM-F11. main giữ exact AST SHA-256
+42e072a57552dc26dde4fb343024c373dd5f149f358c0fc449a0b7381878fe19,
+12-ID order giữ
+2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b
+và nested aggregate giữ mode 100755. Eval row và topology cùng trỏ nested owner,
+root file vắng mặt, live root reference bằng zero, historical evidence không đổi và
+direct tools cardinality giảm đúng 46→45.
+
+Aggregate đạt 12/12, focused shards đạt 10/10 + 2/2 và canonical eval trio đạt 3/3,
+attempt 1 và zero automatic retry. Release tree 8/8, phase-review 6/6,
+documentation 6/6, capacity 10/10, growth 12/12, portable paths 12/12, provenance
+10/10, root-cardinality 12/12 và Core 425/425 đều pass. Ruff, format, Pyright,
+compile và JSON sạch.
+
+Final Capacity giữ ADMITTED tại 32/420 source-test, 53/120 documentation, zero data
+và không offending path. Exact-final-staged-patch clean clone lặp lại aggregate
+12/12, focused 10/10 + 2/2, eval trio 3/3, root-cardinality 12/12, Core 425/425,
+exact AST/order/topology/eval/mode, zero-live-reference, Ruff, format, Pyright và
+compile. Bounded Final Review verdict: **PASS**. Chỉ DOM-F11 được phép mở sau
+content commit, durable DOM-F10 handoff và Context Memory refresh; mọi successor
+khác vẫn blocked.
+
 ## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
 
 DOM-F3 mở trên claim commit `838067c` từ handoff

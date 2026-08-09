@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Cross-platform path safety checks independent of the host operating system."""
+"""Canonical cross-platform path safety aggregate."""
 
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from portable_paths.test_filesystem_checkout import evaluate_filesystem_checkout
 from portable_paths.test_lexical_policy import evaluate_portable_lexical_policy

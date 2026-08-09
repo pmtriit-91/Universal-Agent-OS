@@ -217,7 +217,7 @@
     {
       "id": "portable-path-safety",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-portable-paths.py"],
+      "argv": ["python3", ".agents/_tools/portable_paths/test_portable_paths.py"],
       "expected_ok": true
     },
     {
