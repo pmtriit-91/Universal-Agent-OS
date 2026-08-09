@@ -305,25 +305,25 @@
       "focused_shard": "_tools/continuity_portability/test_migration_chain.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-multi-generation.py",
+      "entrypoint": "_tools/continuity_portability/test_multi_generation.py",
       "owner": "continuity-portability-w6-multi-generation",
       "role": "deferred-registry-shard",
       "depends_on": [],
-      "focused_shard": "_tools/test-continuity-portability-w6-multi-generation.py"
+      "focused_shard": "_tools/continuity_portability/test_multi_generation.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-partial-loss.py",
+      "entrypoint": "_tools/continuity_portability/test_partial_loss.py",
       "owner": "continuity-portability-w6-partial-loss",
       "role": "deferred-registry-shard",
       "depends_on": [],
-      "focused_shard": "_tools/test-continuity-portability-w6-partial-loss.py"
+      "focused_shard": "_tools/continuity_portability/test_partial_loss.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-clean-clone.py",
+      "entrypoint": "_tools/continuity_portability/test_clean_clone.py",
       "owner": "continuity-portability-w6-clean-clone",
       "role": "deferred-registry-shard",
       "depends_on": [],
-      "focused_shard": "_tools/test-continuity-portability-w6-clean-clone.py"
+      "focused_shard": "_tools/continuity_portability/test_clean_clone.py"
     }
   ]
 }

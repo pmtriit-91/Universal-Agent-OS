@@ -46,19 +46,19 @@ SHARDS: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "multi-generation",
-        "file": "test-continuity-portability-w6-multi-generation.py",
+        "file": "continuity_portability/test_multi_generation.py",
         "case_id": "multi-generation-portability",
         "implementation_task": "P2a",
     },
     {
         "id": "partial-loss",
-        "file": "test-continuity-portability-w6-partial-loss.py",
+        "file": "continuity_portability/test_partial_loss.py",
         "case_id": "partial-loss-recovery",
         "implementation_task": "P2b",
     },
     {
         "id": "clean-clone",
-        "file": "test-continuity-portability-w6-clean-clone.py",
+        "file": "continuity_portability/test_clean_clone.py",
         "case_id": "C26",
         "implementation_task": "P2c",
     },

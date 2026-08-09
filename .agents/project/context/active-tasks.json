@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-cp-f6-deferred-metadata-placement",
+      "title": "Place the three deferred W6 metadata shards in the canonical family",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability-w6-multi-generation.py",
+        ".agents/_tools/test-continuity-portability-w6-partial-loss.py",
+        ".agents/_tools/test-continuity-portability-w6-clean-clone.py",
+        ".agents/_tools/continuity_portability/test_multi_generation.py",
+        ".agents/_tools/continuity_portability/test_partial_loss.py",
+        ".agents/_tools/continuity_portability/test_clean_clone.py",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "44e00688983a67f552e62e63489bce90f4faa52e",
+      "status": "active",
+      "claimed_at": "2026-08-09T03:16:19Z",
+      "updated_at": "2026-08-09T03:16:19Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-4d58c0f8e43fa690a5ccde69.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/continuity_portability/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

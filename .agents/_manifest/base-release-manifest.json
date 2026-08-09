@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-f5-final",
-  "created_at": "2026-08-09T03:09:51Z",
+  "release_id": "aos15-w6-nav-cp-f6-final",
+  "created_at": "2026-08-09T03:18:16Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4fcb5934d3e209ef1f599d75e53fed7736f2edeb"
+    "created_from_repository_head": "44e00688983a67f552e62e63489bce90f4faa52e"
   },
   "excluded_scopes": [
     "project/**",
@@ -453,6 +453,11 @@
       "sha256": "5b4028c0d1402ac931c4d5baf55324ac9424e2f09776e812015624834e41c80f"
     },
     {
+      "path": "_tools/continuity_portability/test_clean_clone.py",
+      "type": "file",
+      "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb"
+    },
+    {
       "path": "_tools/continuity_portability/test_cli_integration.py",
       "type": "file",
       "sha256": "5b8af2b81faa4a7973ac2ff5e2cfd454745c645593352791f5fefad419c9521a"
@@ -506,6 +511,16 @@
       "path": "_tools/continuity_portability/test_migration_chain.py",
       "type": "file",
       "sha256": "67dbcc1e7120f86cfdf51a199c399014d761f5bc6bc64d7a506691f5bc7ed9e2"
+    },
+    {
+      "path": "_tools/continuity_portability/test_multi_generation.py",
+      "type": "file",
+      "sha256": "3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414"
+    },
+    {
+      "path": "_tools/continuity_portability/test_partial_loss.py",
+      "type": "file",
+      "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a"
     },
     {
       "path": "_tools/continuity_portability/test_path_security.py",
@@ -585,7 +600,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "0fa7d112754ee5254ca4345c3fe974cf4abe50709dffab926db8bd86b66962d4"
+      "sha256": "d4f79e8c581d826c73c5448094433b066b753a700c24e1af3a9dbd0fb85f38a5"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -898,24 +913,9 @@
       "sha256": "99afbb367534afbbf953dad06b318b64521bf5d722deff53371407af28b47657"
     },
     {
-      "path": "_tools/test-continuity-portability-w6-clean-clone.py",
-      "type": "file",
-      "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb"
-    },
-    {
-      "path": "_tools/test-continuity-portability-w6-multi-generation.py",
-      "type": "file",
-      "sha256": "3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414"
-    },
-    {
-      "path": "_tools/test-continuity-portability-w6-partial-loss.py",
-      "type": "file",
-      "sha256": "548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a"
-    },
-    {
       "path": "_tools/test-continuity-portability-w6.py",
       "type": "file",
-      "sha256": "8a7275896294375ebf2be24b8fed2b242f36d5cc2e49e27b1e7c4a69511ef588"
+      "sha256": "885f5819028be943f897350d2cacdac7367ecbfc4dcec4860429d0e0e4d5ba59"
     },
     {
       "path": "_tools/test-continuity-portability.py",

@@ -1439,6 +1439,40 @@ paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` và Core
 `383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material finding
 mở trong F5. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-F6 — deferred metadata shard placement
+
+Tại base `44e00688983a67f552e62e63489bce90f4faa52e`, ba root deferred shard
+multi-generation, partial-loss và clean-clone đều có `37` dòng, mode `0755`,
+SHA-256 lần lượt là `3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414`,
+`548e1b7509dc5855b3bbc97b7a6339d7a35fcf8fd2de20ab5dd03ea55331e68a`
+và `1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb`.
+Baseline registry đạt `6` registered, `3` executable, `3` deferred, case-set SHA
+`711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a`
+trong `0.251` giây.
+
+F6 chuyển nguyên byte ba shard sang canonical nested family dưới tên
+`test_multi_generation.py`, `test_partial_loss.py` và `test_clean_clone.py`; chỉ
+sửa ba registry caller, sáu topology path và mode portable `0644`. Ba identity
+P2a/P2b/P2c, `DEFERRED_CASE`, fail-closed exit `2/W6_CASE_DEFERRED` và zero
+executable behavior không đổi; root cardinality giảm `74→71`.
+
+Architecture challenge không có blocker. Material risk là gộp nhầm identity,
+registry/topology partial move hoặc vô tình làm deferred shard executable; control là
+byte parity ba file, exact registry/topology identity, direct worker contract,
+obsolete-root absence, case-set hash và root ratchet `74→71`.
+
+Registry canonical đạt lại `6/3/3` cùng case-set SHA trong `0.113` giây. Static
+verifier lần đầu dừng trước contract evaluation vì runtime harness thiếu `_tools`
+trên `sys.path`; harness tạm được sửa và invocation độc lập sau đó đạt `20/20`, mỗi
+attempt đều zero automatic retry. Capacity replay đạt `111/300` dòng source-test và
+`34/80` dòng documentation, không có offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch. Documentation `6/6`,
+phase-review `6/6`, portable paths `12/12`, capacity contract `10/10`, manifest
+provenance `10/10` và Core `383/383` đều PASS. Final Review: **PASS**; không có
+blocker hoặc material finding mở trong F6. Cumulative Phase Review Gate chưa đến
+hạn, trigger vẫn là P3c.
+
 ### Architecture challenge
 
 | Vector | Finding | Class | Control |
