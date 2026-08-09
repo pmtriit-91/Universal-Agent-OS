@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-59fb1691c36365231587a969",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-f2-stale-lock-coordination-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "c5a2c94b49267ef6b9c7971404efd5bde28bad8e",
+  "created_at": "2026-08-09T02:46:13Z",
+  "verified_outcomes": [
+    "NAV-CP-F2 moved the stale-lock coordination proof into the 243-line canonical continuity_portability/test_stale_lock_coordination.py shard; AST parity holds for nine unchanged functions, canonical support and tools-root child PYTHONPATH are explicit, mode is portable 0644, and the obsolete root path is absent.",
+    "The stale-lock driver now resolves the exact canonical relative caller and topology records the canonical shard plus canonical nested support; focused coordination behavior passed 7/7 in 1.798 seconds, including crash release and no false receipt, under a 120-second timeout and zero retries.",
+    "Architecture challenge identified no blocker and bound nested imports, child PYTHONPATH, support, caller and partial-topology risks to static checks; exact caller/case count, task-index integrity, manifest placement, exact nine-path scope and root cardinality 78 to 77 all passed.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 12/12, manifest provenance 10/10, capacity 243/360 source-test and 32/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. Content commit c5a2c94 was pushed to origin/main; Context Memory evidence was refreshed and task continuation restored FRESH before handoff."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-F3 remains unstarted; it owns the stale-lock driver placement and terminal aggregate proof over all four stale-lock proofs.",
+    "F4-F7, NAV-DOM, NAV-X and P2a2b remain outside F2 scope and must not open early.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-F2."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-F3 only: inventory the current 143-line stale-lock driver, run its four-proof baseline, architecture challenge and Capacity Gate, move it to the canonical family, update the W6 aggregate/topology and prove terminal stale-lock driver 1/1 with proofs 4/4 and handed-off cases 10/10 plus 6/6 plus 6/6 plus 7/7.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_stale_lock_coordination.py",
+      "sha256": "8336d8639c28278f88a86714264f402c6472e8bf2050dfaa3129065280080654",
+      "git_commit": "c5a2c94b49267ef6b9c7971404efd5bde28bad8e"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
+      "sha256": "0c8ebae07b28ee9635290454d162756b92a7b2ffa7044fcf2ecbb04447de2f2b",
+      "git_commit": "c5a2c94b49267ef6b9c7971404efd5bde28bad8e"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "6ec6d27c792a68f53c3aceb265ef3f080f396c1856b0316f05786b74f30c174a",
+      "git_commit": "c5a2c94b49267ef6b9c7971404efd5bde28bad8e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e598d909a8b4bdc323d54bdc6d59ab8c6a7a399b7386272c8db3e5c219eb53cf",
+      "git_commit": "c5a2c94b49267ef6b9c7971404efd5bde28bad8e"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "d203f6cba7d457672dc3652b08691e31f3b40ff291027bfe5a3ded1605f8278a",
+      "git_commit": "c5a2c94b49267ef6b9c7971404efd5bde28bad8e"
+    }
+  ],
+  "content_sha256": "81c97b96d80c2daa1815c570f243e8c9b12426a2d03add116b3d8ca934e1a448"
+}

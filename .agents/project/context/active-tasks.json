@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-f2-stale-lock-coordination-placement",
-      "title": "Place the stale-lock coordination proof in the canonical family",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-w6-stale-lock-coordination.py",
-        ".agents/_tools/continuity_portability/test_stale_lock_coordination.py",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "585e8fc2ae16f3fbecaf63b296be821f9f356f0a",
-      "status": "active",
-      "claimed_at": "2026-08-08T06:30:35Z",
-      "updated_at": "2026-08-08T06:30:35Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-e7d5ba0aa35f6cd58a6d0154.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock-coordination.py",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
-        ".agents/_tools/continuity_portability/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8a0be265a5b6d72d21e83c5b956a7cf9a511ff5fabf2dc9da406cb6a1b9b171e"
+    "sha256": "7524a5aa936f1a1112a1277148df408f8060531512c979134691bdeae5d0a770"
   }
 }
