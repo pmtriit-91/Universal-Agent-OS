@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8fda885356f666b2c4150cce",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a-parent-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "885c56abe928c21f721a680f84e28abefdd89a00",
+  "created_at": "2026-08-09T04:57:54Z",
+  "verified_outcomes": [
+    "DOM-A parent closeout replayed seven integration shards at 27/27 and eight unique lifecycle focused shards at 64/64, totaling 91/91 under 15 independent supervisors at attempt one with zero automatic retries.",
+    "Structural Final Review passed 12/12: all seven eval callers target nested owners, retired root paths are absent from files/current eval/manifest, four owner domains are one-hop routed and root cardinality is 63.",
+    "Closeout Capacity passed at zero source-test, 31/100 docs and zero data. Core matched 385/385 under working manifest aos15-w6-nav-dom-a-parent-closeout.",
+    "Verdict VERIFIED was persisted in the DOM-A inventory authority without product, UX, CLI, API or runtime changes.",
+    "Content commit 885c56a was pushed to origin/main. DOM-A is closed and grants authority only to DOM-B inventory after durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "DOM-B must be re-inventoried from current HEAD before decomposition; no stale root counts, path budgets or caller assumptions may be copied from pre-DOM-A state without verification.",
+    "DOM-C through DOM-G, NAV-X and P2a2b remain blocked until their predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis is owner-state missing and 23 historical evidence warnings remain legacy non-blocking."
+  ],
+  "next_action": "After handoff/refresh, open DOM-B inventory only. Re-read the DOM-B section of the W6 topology inventory and current root/caller/topology state, run baseline shards, then architecture challenge and decompose before any mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "550f137fc581e974fbb2cad9baf607865a2d7b27219a60a9e68ea60854883b69",
+      "git_commit": "885c56abe928c21f721a680f84e28abefdd89a00"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "75b463a3ed12e2a956c5846222eb8cceb1292ce08c1c50203ef1af177d857003",
+      "git_commit": "885c56abe928c21f721a680f84e28abefdd89a00"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "1b92ed13c5787e4d6779be6fed1d3cb455ad43f63595580d87174197e0214238",
+      "git_commit": "885c56abe928c21f721a680f84e28abefdd89a00"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "35dbe45b0c3858c07d3ef7dbd5fc43a2dfbafff5d97d410318ba4d40072bd642",
+      "git_commit": "885c56abe928c21f721a680f84e28abefdd89a00"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-2a666e45e6d527575de91fbd.json",
+      "sha256": "80df15916208efd65a4987ccc25709043ed7666f508c999a99a1c824cbfe0f65",
+      "git_commit": "885c56abe928c21f721a680f84e28abefdd89a00"
+    }
+  ],
+  "content_sha256": "20c2cae6e164b0aaedafe684ba01eff7a7a47f9cc307a3262a6835d3bf2b81c7"
+}
