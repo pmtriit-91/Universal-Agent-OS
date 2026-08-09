@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-c10-repair-tamper-contracts",
+      "title": "Extract final transaction repair and tamper contracts and retire root",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d43b0e2901a4c096d24f342ad641abf7266297c6",
+      "status": "active",
+      "claimed_at": "2026-08-09T10:49:57Z",
+      "updated_at": "2026-08-09T10:49:57Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0515827e646eaa88c4f72fab.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+        ".agents/_tools/continuity_transactions/test_support.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

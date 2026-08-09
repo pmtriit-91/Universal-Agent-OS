@@ -4,15 +4,15 @@
   "public_facade": "_tools/agent_os_continuity_transactions.py",
   "entries": [
     {
-      "entrypoint": "_tools/test-continuity-transactions.py",
-      "owner": "continuity-transactions-acceptance",
-      "role": "stable-transaction-and-recovery-aggregate",
+      "entrypoint": "_tools/continuity_transactions/test_repair_tamper_contracts.py",
+      "owner": "continuity-transactions-repair-tamper-acceptance",
+      "role": "repair-backup-receipt-schema-contracts-and-aggregate-runner",
       "depends_on": [
         "_tools/continuity_transactions/test_initialize_rollback_contracts.py",
         "_tools/continuity_transactions/test_migration_failure_contracts.py",
         "_tools/continuity_transactions/test_support.py"
       ],
-      "focused_shard": "_tools/test-continuity-transactions.py"
+      "focused_shard": "_tools/continuity_transactions/test_repair_tamper_contracts.py"
     },
     {
       "entrypoint": "_tools/continuity_transactions/test_initialize_rollback_contracts.py",
@@ -44,7 +44,7 @@
         "_tools/agent_os_continuity_transactions.py",
         "_tools/continuity_core/test_support.py"
       ],
-      "focused_shard": "_tools/test-continuity-transactions.py"
+      "focused_shard": "_tools/continuity_transactions/test_repair_tamper_contracts.py"
     },
     {
       "entrypoint": "_tools/agent_os_continuity_transactions.py",

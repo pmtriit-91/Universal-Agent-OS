@@ -3083,3 +3083,60 @@ Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, 
 data và tools-root cardinality `57`. Final Review verdict: **PASS**. Chỉ DOM-C10 được
 mở sau content commit, durable DOM-C9 handoff và Context Memory refresh; DOM-C11–C12
 cùng mọi successor khác vẫn blocked.
+
+### NAV-DOM-C10 opening và challenge
+
+Durable DOM-C9 handoff `handoff-0515827e646eaa88c4f72fab` cùng Context Memory
+`FRESH` mở duy nhất DOM-C10 trên base
+`d43b0e2901a4c096d24f342ad641abf7266297c6`. Transaction aggregate baseline đạt
+`16/16`, initialize/rollback đạt `6/6`, migration/failure đạt `5/5` và W5
+retention/archive đạt `17/17`; mọi supervisor đều attempt 1, zero automatic retry.
+
+Exact extraction boundary là bốn top-level statement: shared repair fixture chứa
+bốn case repair/backup/receipt tamper, hai schema assignment và privacy/schema append
+chứa case thứ năm. Terminal serializer cùng exact deferred order C23/C26 là boundary
+aggregate riêng. Case ID/thứ tự, shared initialized state, reason code, tamper rehash
+và privacy assertions đều bất biến.
+
+Live-caller audit xác nhận ngoài generated manifest chỉ còn eval aggregate và hai
+topology fields trỏ root cũ; module topology index đã dùng product service facade.
+Architecture challenge không có blocker. Material risk là phá shared repair state,
+đổi default JSON/deferred order, bỏ sót string-path caller hoặc để focused mode chạy
+16 case. Dual-mode replacement chạy đúng năm case với `--focused`, mặc định
+orchestrate ba owner thành `16/16`; atomic eval/topology retarget, root deletion,
+exact-AST/case/caller proof và W5 replay khóa compatibility. Product, UX, CLI, API,
+privacy và runtime behavior không đổi; rollback là revert content checkpoint.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, sáu claimed path cộng generated Context Memory/manifest
+và tools-root cardinality `57`. DOM-C11 cùng mọi successor vẫn blocked đến focused
+`5/5`, replacement aggregate `16/16`, zero live root caller, governance/Core gates,
+bounded Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-C10 Final Review
+
+Dual-mode `test_repair_tamper_contracts.py` sở hữu đúng năm case repair, wrong-project
+backup, rehashed-backup redirect, rehashed-receipt extra field và privacy/schema
+boundary. Exact AST của bốn extraction statement cùng bốn terminal serializer
+statement được giữ nguyên từ base; case ID/thứ tự, shared initialized state, reason
+code, tamper rehash và exact deferred order C23/C26 không đổi.
+
+Focused mode đạt `5/5`; default replacement orchestrate initialize/rollback,
+migration/failure và repair/tamper owner đúng một lần thành aggregate `16/16` với
+đúng hai non-executable C23/C26. Root `test-continuity-transactions.py` đã retire;
+eval aggregate, eval focused và topology đều trỏ nested replacement, support route
+một chiều, module topology index tiếp tục dùng product service facade và current
+source/eval/topology không còn live caller root cũ. W5 retention/archive đạt `17/17`;
+mọi supervisor thành công ở attempt 1, zero automatic retry.
+
+Exact AST/case/caller/topology/eval proof PASS. Ruff, Pyright, compile, JSON, diff,
+release purity `1/1`, documentation `6/6`, phase-review `6/6`, capacity-contract
+`10/10`, growth-ratchet `12/12`, portable paths `12/12`, provenance `10/10`, routing
+sync và Core manifest `404/404` đều PASS; lifecycle/Adapter giữ `BOUND`. Bounded
+Final Review đạt `13/13`, không còn blocker hay material finding trong product, UX,
+API, recovery, privacy, portability, operations, cost hoặc complexity envelope.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data và tools-root cardinality giảm có chủ đích từ `57` xuống `56`. Final Review
+verdict: **PASS**. Chỉ DOM-C11 được mở sau content commit, durable DOM-C10 handoff và
+Context Memory refresh; DOM-C12 cùng mọi successor khác vẫn blocked.

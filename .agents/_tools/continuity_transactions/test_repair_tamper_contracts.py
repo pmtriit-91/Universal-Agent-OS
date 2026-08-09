@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Executable AOS-15 W4 continuity transaction and recovery fixtures."""
+"""Repair, backup/receipt tamper, schema boundaries and aggregate runner."""
 
 from __future__ import annotations
 
+import argparse
 import json
+import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from agent_os_context_memory import receipt_hash, sha256_bytes
 from agent_os_continuity_transactions import (
@@ -30,10 +35,8 @@ from continuity_transactions.test_support import (
 )
 
 
-def main() -> None:
+def evaluate_repair_tamper_contracts() -> list[tuple[str, bool]]:
     cases: list[tuple[str, bool]] = []
-    cases.extend(evaluate_initialize_rollback_contracts())
-    cases.extend(evaluate_migration_failure_contracts())
 
     with tempfile.TemporaryDirectory(prefix="aos15-w4-repair-") as temporary:
         root = make_fixture(Path(temporary), configured=False)
@@ -147,7 +150,33 @@ def main() -> None:
             and set(backup_schema["properties"]) == BACKUP_INDEX_FIELDS,
         )
     )
+    return cases
 
+
+def evaluate_all_contracts() -> list[tuple[str, bool]]:
+    cases: list[tuple[str, bool]] = []
+    cases.extend(evaluate_initialize_rollback_contracts())
+    cases.extend(evaluate_migration_failure_contracts())
+    cases.extend(evaluate_repair_tamper_contracts())
+    return cases
+
+
+def run_focused() -> None:
+    cases = evaluate_repair_tamper_contracts()
+    failed = [case_id for case_id, passed in cases if not passed]
+    output = {
+        "ok": not failed,
+        "passed": len(cases) - len(failed),
+        "total": len(cases),
+        "cases": [{"id": case_id, "passed": passed} for case_id, passed in cases],
+        "failed": failed,
+    }
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if output["ok"] else 2)
+
+
+def run_aggregate() -> None:
+    cases = evaluate_all_contracts()
     failed_cases = [case_id for case_id, passed in cases if not passed]
     result = {
         "ok": not failed_cases,
@@ -170,6 +199,15 @@ def main() -> None:
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
     raise SystemExit(0 if result["ok"] else 2)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--focused", action="store_true")
+    arguments = parser.parse_args()
+    if arguments.focused:
+        run_focused()
+    run_aggregate()
 
 
 if __name__ == "__main__":

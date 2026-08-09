@@ -327,7 +327,7 @@
     {
       "id": "continuity-transaction-recovery",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-continuity-transactions.py"],
+      "argv": ["python3", ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py"],
       "timeout_seconds": 120,
       "expected_ok": true
     },
@@ -342,6 +342,13 @@
       "id": "continuity-transaction-migration-failure-contracts",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
+      "id": "continuity-transaction-repair-tamper-contracts",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py", "--focused"],
       "timeout_seconds": 120,
       "expected_ok": true
     },
