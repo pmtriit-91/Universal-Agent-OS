@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-df7a79e75f3793919868f774",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-c10-repair-tamper-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "466b429fd4889019ba20fc2d8f51e294915fe315",
+  "created_at": "2026-08-09T10:56:26Z",
+  "verified_outcomes": [
+    "DOM-C10 moved the exact shared repair fixture plus receipt/backup schema boundary statements into continuity_transactions/test_repair_tamper_contracts.py, preserving four extracted statement ASTs, five exact case IDs/order and four terminal aggregate serializer statement ASTs.",
+    "The nested replacement runs exactly five repair/tamper/schema cases with --focused and by default orchestrates initialize/rollback, migration/failure and repair/tamper owners into the stable 16/16 aggregate with exactly two non-executable C23/C26 records and unchanged JSON/deferred order.",
+    "The old test-continuity-transactions.py root was retired atomically. Aggregate and focused evals plus topology now route to the nested replacement through one-way direct support imports; module topology index continues to use the product service facade and no current source/eval/topology caller references the retired root.",
+    "Independent supervisors passed focused 5/5, replacement aggregate 16/16 and W5 retention/archive 17/17 at attempt 1 with zero automatic retry. Exact AST/case/caller/topology/eval proof, Ruff, Pyright, compile, JSON, diff, governance suites, routing, Core 404/404 and bounded Final Review 13/13 all passed with lifecycle and Adapter BOUND.",
+    "Final Capacity Gate remained ADMITTED at 221/420 source-test lines, 57/120 documentation lines and zero data growth; tools-root cardinality decreased intentionally from 57 to 56. Content commit 466b429fd4889019ba20fc2d8f51e294915fe315 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-C11 must isolate the six stable/shared lock adoption, corrupt metadata and rollback-release contracts, retarget every current direct or string-path caller atomically and retire test-continuity-transaction-lock.py without changing lock ownership, liveness or cleanup semantics.",
+    "DOM-C12, DOM-D through DOM-G, NAV-X and P2a2b remain blocked until predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-C11 only. Isolate the six stable/shared lock adoption, corrupt lock metadata and rollback-release acceptance contracts from .agents/_tools/test-continuity-transaction-lock.py into one continuity_transactions focused owner. Preserve exact statement AST, case IDs/order, reason codes, lock ownership/liveness, rollback and cleanup semantics; inventory and atomically retarget every current eval/topology/direct/string-path caller before retiring the lock root. Preserve the lock acceptance aggregate 6/6, transaction replacement aggregate 16/16 with exactly two non-executable C23/C26 records, and relevant W5 portability/stale-lock baselines; run a new Capacity Gate and bounded Final Review. Do not open DOM-C12 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "ff069863899821db28b1133810846fd657d474cd321e017dfa23d821c6bbbc67",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "32bdf7523694f7468fec0796d0ddf4cf4befa23178b0eecacb23f7177cb66096",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+      "sha256": "45731b63fba32ef44171127c1c50bb6e37759cd6b996e1d92ab1170c18cdb88d",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+      "sha256": "b0edaa84752bb9a449d28e1612d984e453ac32ee620d98f4d64a4a39badcbc96",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+      "sha256": "d509536cbe121d09b822776f45912c3d3a7d5819032cfd50307981f0e344e232",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_support.py",
+      "sha256": "63e2a602a80acbac89d6e025cd7ae97f2f1035dc29febea5385de8482c1b7ba7",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "6580e1f0511fb7df07380343a3746ce54f7478cfbc3ff9d5162f488fe547acae",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "ceeb915a6bb3aa06c1f6611a864d3c3a094b640480fa9868dac6c480afd51afb",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-0515827e646eaa88c4f72fab.json",
+      "sha256": "5abb6082abd28d500b7cc3cbf0ca2416c05b2c020ef2ca9c8443f7ae4f155153",
+      "git_commit": "466b429fd4889019ba20fc2d8f51e294915fe315"
+    }
+  ],
+  "content_sha256": "9a1e550298c14b69882fbf05cd8222edb4c9ccb9b6c677f63a5e081e20fcc2b4"
+}
