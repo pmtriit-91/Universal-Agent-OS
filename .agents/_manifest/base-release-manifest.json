@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e4-genesis-adversarial-support",
-  "created_at": "2026-08-09T14:23:30Z",
+  "release_id": "aos15-w6-nav-dom-e5-genesis-adversarial-input-contracts",
+  "created_at": "2026-08-09T14:37:49Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "426c8d6252022fc25c9d6cdbf9e36d8fac780cb2"
+    "created_from_repository_head": "be37561c2182ffe074c4218771d37170fe644616"
   },
   "excluded_scopes": [
     "project/**",
@@ -1073,6 +1073,11 @@
       "sha256": "d8742d20d9f0acc8001093a9648ee629baa9ef1ad72465e1c0ecf2c03d4626ca"
     },
     {
+      "path": "_tools/project_genesis/test_adversarial_input_contracts.py",
+      "type": "file",
+      "sha256": "0382c992a43fcaff12238285d7c653dd55a64d752d8aadc1eff4262af0e2ae3f"
+    },
+    {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
       "type": "file",
       "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408"
@@ -1090,7 +1095,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "df2463ac601c06c4156658dd8e4523b049f620c611a0a692647b8390b59d21d1"
+      "sha256": "37c8ca5c9f2e44a7ce5921b50d08b8167125f0ae11ead58772acac5a74279f47"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",

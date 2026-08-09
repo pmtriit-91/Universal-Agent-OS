@@ -32,6 +32,13 @@
       "focused_shard": "_tools/test-project-genesis-adversarial.py"
     },
     {
+      "entrypoint": "_tools/project_genesis/test_adversarial_input_contracts.py",
+      "owner": "project-genesis-adversarial-input-boundary-acceptance",
+      "role": "input-json-secret-path-project-and-template-boundary-acceptance",
+      "depends_on": ["_tools/project_genesis/adversarial_support.py", "evals/project-genesis-adversarial.json"],
+      "focused_shard": "_tools/project_genesis/test_adversarial_input_contracts.py"
+    },
+    {
       "entrypoint": "_tools/project_genesis/test_support.py",
       "owner": "project-genesis-acceptance-support",
       "role": "shared-lifecycle-fixture-and-confirmation-primitives",
