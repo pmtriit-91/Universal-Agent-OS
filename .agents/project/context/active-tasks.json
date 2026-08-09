@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-c3-core-identity-path-contracts",
-      "title": "Extract nine continuity identity and path contracts",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity.py",
-        ".agents/_tools/continuity_core/test_identity_path_contracts.py",
-        ".agents/_tools/continuity_core/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "14ed2ea774c1c0cae22ab5eac522d71835ffd939",
-      "status": "active",
-      "claimed_at": "2026-08-09T08:33:53Z",
-      "updated_at": "2026-08-09T08:33:53Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-ab5cb325c54ea01beffcd2e2.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity.py",
-        ".agents/_tools/continuity_core/test_baseline_contracts.py",
-        ".agents/_tools/continuity_core/test_support.py",
-        ".agents/_tools/continuity_core/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "0b9ff5e3944fb8d3efa93f47042a88ebe092f531206566aba3d5b732e77b1de7"
+    "sha256": "e4472b4aca5eab50a484ea94b9dc7cd3c56536c40c72b5d88ed203b1a04740f4"
   }
 }
