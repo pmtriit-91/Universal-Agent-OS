@@ -42,6 +42,13 @@
       "focused_shard": "_tools/capability_lifecycle/test_plan_apply_rollback.py"
     },
     {
+      "entrypoint": "_tools/capability_lifecycle/test_concurrency_recovery.py",
+      "owner": "capability-lifecycle-concurrency-recovery-acceptance",
+      "role": "lock-stale-state-failure-injection-and-crash-recovery-contracts",
+      "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/capability_lifecycle/test_support.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_concurrency_recovery.py"
+    },
+    {
       "entrypoint": "_tools/capability_lifecycle/integration_builder.py",
       "owner": "capability-lifecycle-integration-builder",
       "role": "validated-capability-integration-document-construction",

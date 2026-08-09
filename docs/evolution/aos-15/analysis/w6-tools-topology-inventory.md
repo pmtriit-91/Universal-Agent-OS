@@ -2216,3 +2216,37 @@ replay fail-closed ở `245/220`; compact layout không đổi AST đưa replay 
 `209/220` source-test, documentation trong `120`, zero data và cardinality `63`.
 Final Review verdict: **PASS_AFTER_REMEDIATION**. DOM-B3 chỉ được mở sau content
 commit, durable B2 handoff và Context Memory refresh.
+
+## NAV-DOM-B3 — concurrency, stale-state và recovery acceptance reshard
+
+B3 mở trên base `e5da870` từ handoff
+`handoff-2446b71d9c01cc9ae4bb8693`. Root baseline độc lập đạt `18/18`, attempt 1,
+zero automatic retry. AST inventory khóa đúng chín case liên tiếp từ
+`dirty-git-blocked` đến `interrupted-transaction-recovery`, boundary nguồn ở dòng
+`131–263` trước mutation; chín case còn lại thuộc B4/B5.
+
+Architecture challenge không có blocker. Lock, dirty tree, expiry, stale head/policy,
+plan tamper, write-boundary failure và crash recovery đều chạy trong disposable
+repository. Rủi ro material là env cleanup, direct nested invocation, case-set drift
+và partial topology migration; chúng được khóa bằng exact `9+9=18` partition,
+tools-root bootstrap, không chuyển helper/runtime và topology atomic với shard.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `220` source-test, `120`
+documentation, zero data và bốn non-generated path. DOM-B4 cùng mọi successor khác
+vẫn blocked đến focused `9/9`, root `9/9`, owner regressions, Final Review, durable
+handoff và Context Memory refresh.
+
+### NAV-DOM-B3 Final Review
+
+Focused concurrency/recovery đạt `9/9`, root còn lại đạt `9/9`, focused
+plan/apply/rollback giữ `5/5` và tám owner-focused shard giữ `64/64`, tổng cộng
+`87/87` case dưới các supervisor độc lập, attempt 1, zero automatic retry. Exact
+case partition giữ `9+9=18`, nested shard tự bootstrap tools root và không import
+ngược facade acceptance.
+
+Ruff scoped, compile, topology JSON và diff check sạch. Documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenance
+`10/10` và Core working manifest `388/388` đều PASS. Final capacity replay đạt
+`146/220` source-test, `34/120` documentation, zero data; root
+cardinality giữ `63`. Final Review verdict: **PASS**. DOM-B4 chỉ được mở sau content
+commit, durable B3 handoff và Context Memory refresh; mọi successor khác vẫn blocked.

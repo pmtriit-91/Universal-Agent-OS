@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b2-plan-apply-rollback",
-  "created_at": "2026-08-09T05:38:34Z",
+  "release_id": "aos15-w6-nav-dom-b3-concurrency-recovery",
+  "created_at": "2026-08-09T06:02:23Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a7910b74a1df68f87dd111840c818c4f21c3d074"
+    "created_from_repository_head": "e5da8708e94c0f847d8b67e5e6c69c0146e2d594"
   },
   "excluded_scopes": [
     "project/**",
@@ -298,6 +298,11 @@
       "sha256": "16c3cac8222c363aed21c83e3fa47d6bbd5e627165a7f950a7af8af0d74470db"
     },
     {
+      "path": "_tools/capability_lifecycle/test_concurrency_recovery.py",
+      "type": "file",
+      "sha256": "18392768bc2bf35b3d3a3c621bdfe0fb779b18b7134c4f0903e45fbb45eca370"
+    },
+    {
       "path": "_tools/capability_lifecycle/test_integration_builder.py",
       "type": "file",
       "sha256": "07dfed9c0d48cc413cdbf0aa8594940a0448299ec52869b85582d98956fc2e5e"
@@ -345,7 +350,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "1b7f44b1e63bffd7d5e7c97dce0cda10615ec9d3e1b9daf445b8f60fb2bed45a"
+      "sha256": "94682cf0b0987cc48c92c3bfd46dcdec14d2c76bcc798a866904ec873c44ee89"
     },
     {
       "path": "_tools/capability_lifecycle/transaction_engine.py",
@@ -955,7 +960,7 @@
     {
       "path": "_tools/test-capability-lifecycle.py",
       "type": "file",
-      "sha256": "dc2936983e334c08f57c5e6b82f714d86a02f6af477472669adc872c16faad1b"
+      "sha256": "9ed7750462de262e309a0bacad72b02d06e9c726e4bbe2b83bf0626a4f411c68"
     },
     {
       "path": "_tools/test-committed-whitespace.py",
