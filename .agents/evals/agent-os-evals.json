@@ -136,7 +136,7 @@
     {
       "id": "capability-lifecycle-transactions",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-capability-lifecycle.py"],
+      "argv": ["python3", ".agents/_tools/capability_lifecycle/test_usage_state_update.py"],
       "timeout_seconds": 120,
       "expected_ok": true
     },

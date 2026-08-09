@@ -2284,3 +2284,39 @@ phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenanc
 `212/220` source-test, `34/120` documentation, zero data và root cardinality `63`.
 Final Review verdict: **PASS**. DOM-B5 chỉ được mở sau content commit, durable B4
 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
+## NAV-DOM-B5 — usage, deprecation và update acceptance reshard
+
+B5 mở trên base `6d81f50` từ handoff
+`handoff-8d9aea22d084dbd7e8e874b9`. Root baseline độc lập đạt `3/3`, attempt 1,
+zero automatic retry. Inventory khóa toàn bộ ba case còn lại ở dòng `29–86`:
+`usage-is-redacted-and-reviewable`, `deprecation-preserves-card-and-excludes-auto-state`
+và `passing-update-supersedes-old-decision`.
+
+Architecture challenge không có blocker. Material risk là aggregate eval và shared
+support topology tiếp tục trỏ tới root caller sau retirement; historical handoff và
+ledger references là evidence bất biến, không phải executable dependency. Thiết kế
+retarget eval/topology atomically sang focused shard, giữ exact main AST và yêu cầu
+zero remaining executable reference tới root; runtime và assertion semantics không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `180` source-test, `120`
+documentation, zero data và năm non-generated path. DOM-B6 cùng mọi successor khác
+vẫn blocked đến focused `3/3`, aggregate eval parity, full owner regressions, root
+retirement proof, Final Review, durable handoff và Context Memory refresh.
+
+### NAV-DOM-B5 Final Review
+
+Focused usage/state/update đạt `3/3`, activation/snapshot/vendor giữ `6/6`,
+concurrency/recovery giữ `9/9`, plan/apply/rollback giữ `5/5` và tám owner-focused
+shard giữ `64/64`, tổng cộng `87/87` case dưới các supervisor độc lập, attempt 1,
+zero automatic retry. Aggregate eval argv và shared support topology đều trỏ tới
+focused shard đã PASS; executable scope không còn reference tới root caller đã xóa.
+
+Một full aggregate invocation kết thúc trong timeout nhưng output cuối bị detached
+khỏi tool session; kết quả đó không được dùng làm PASS evidence và suite không bị
+retry mù. Ruff scoped, compile, topology/eval JSON và diff check sạch. Documentation
+`6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`,
+provenance `10/10` và Core working manifest `389/389` đều PASS. Final Capacity Gate
+đạt `103/180` source-test, `36/120` documentation, zero data; root cardinality giảm
+có chủ đích `63→62`. Final Review verdict: **PASS**. DOM-B6 chỉ được mở sau content
+commit, durable B5 handoff và Context Memory refresh; mọi successor khác vẫn blocked.

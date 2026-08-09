@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
-"""Disposable-repository acceptance tests for the AOS-10 lifecycle engine."""
+"""Usage, deprecation and update lifecycle acceptance tests."""
 
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 from pathlib import Path
 
-from agent_os_capability_lifecycle import (
-    CAPABILITY_DECISIONS,
-    DESCRIPTORS,
-)
-from capability_lifecycle.test_support import (
-    assembly,
-    candidate,
-    fixture,
-    git,
-)
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
+
+from agent_os_capability_lifecycle import CAPABILITY_DECISIONS, DESCRIPTORS
+from capability_lifecycle.test_support import assembly, candidate, fixture, git
 
 SECOND_COMMIT = "89abcdef0123456789abcdef0123456789abcdef"
 

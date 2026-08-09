@@ -32,7 +32,7 @@
       "owner": "capability-lifecycle-acceptance-support",
       "role": "shared-disposable-repository-fixture-support",
       "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/agent_os_research.py"],
-      "focused_shard": "_tools/test-capability-lifecycle.py"
+      "focused_shard": "_tools/capability_lifecycle/test_usage_state_update.py"
     },
     {
       "entrypoint": "_tools/capability_lifecycle/test_plan_apply_rollback.py",
@@ -54,6 +54,13 @@
       "role": "activation-gate-snapshot-path-vendor-pin-and-principles-contracts",
       "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/capability_lifecycle/test_support.py"],
       "focused_shard": "_tools/capability_lifecycle/test_activation_snapshot_vendor.py"
+    },
+    {
+      "entrypoint": "_tools/capability_lifecycle/test_usage_state_update.py",
+      "owner": "capability-lifecycle-usage-state-update-acceptance",
+      "role": "privacy-safe-usage-deprecation-and-superseding-update-contracts",
+      "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/capability_lifecycle/test_support.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_usage_state_update.py"
     },
     {
       "entrypoint": "_tools/capability_lifecycle/integration_builder.py",

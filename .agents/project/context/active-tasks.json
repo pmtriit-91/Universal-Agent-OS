@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-b5-usage-state-update",
+      "title": "Reshard capability usage deprecation update group and retire root caller",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_usage_state_update.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6d81f502bd383bcb6298478aed2360310866e800",
+      "status": "active",
+      "claimed_at": "2026-08-09T06:42:09Z",
+      "updated_at": "2026-08-09T06:42:09Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8d9aea22d084dbd7e8e874b9.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_support.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

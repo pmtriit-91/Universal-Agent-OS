@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b4-activation-snapshot-vendor",
-  "created_at": "2026-08-09T06:29:39Z",
+  "release_id": "aos15-w6-nav-dom-b5-usage-state-update",
+  "created_at": "2026-08-09T06:45:51Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a80b11a8277d459675edd656c536950aadb6d7c0"
+    "created_from_repository_head": "6d81f502bd383bcb6298478aed2360310866e800"
   },
   "excluded_scopes": [
     "project/**",
@@ -353,9 +353,14 @@
       "sha256": "d13e15c9f68d50552293b75c5bc2f32564e8a320d8fef40340f579e50471f6a7"
     },
     {
+      "path": "_tools/capability_lifecycle/test_usage_state_update.py",
+      "type": "file",
+      "sha256": "432f880313c384b46da988aa02dcede92efaca57702207ac4d48988861c3b114"
+    },
+    {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "4d9e0b08f63f96e0df49119fc57473a862e7c62ff2d3db55c200fcc8b8b14a4e"
+      "sha256": "ab4753fc16de50ee258b187263191d6278323d714173207b500806f65a46b1b0"
     },
     {
       "path": "_tools/capability_lifecycle/transaction_engine.py",
@@ -963,11 +968,6 @@
       "sha256": "38cc0c5ddea018c3e5e1f4eef5f7328b3591843591d0daa4737176d28c206fbf"
     },
     {
-      "path": "_tools/test-capability-lifecycle.py",
-      "type": "file",
-      "sha256": "8f776336ddb5571f8beebc22741b17c3677cbbc90064a7994ef9d8cf060baa6d"
-    },
-    {
       "path": "_tools/test-committed-whitespace.py",
       "type": "file",
       "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5"
@@ -1460,7 +1460,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "1b92ed13c5787e4d6779be6fed1d3cb455ad43f63595580d87174197e0214238"
+      "sha256": "2a93543f80e2ec2c18f78abadc1e41d0f370b638721e2161b7e9c9bc448c630a"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
