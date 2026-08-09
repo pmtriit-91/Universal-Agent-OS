@@ -1,7 +1,40 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-e12-genesis-adversarial-aggregate-retirement",
+      "title": "Retarget Project Genesis adversarial aggregate and retire root caller",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/project_genesis/test_adversarial_contracts.py",
+        ".agents/_tools/project_genesis/adversarial_support.py",
+        ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f612ec6d2d18157cac89bb715babfa0be1eb916b",
+      "status": "active",
+      "claimed_at": "2026-08-09T16:16:37Z",
+      "updated_at": "2026-08-09T16:16:37Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-d17aea57f50ec51c5cb581a0.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/project_genesis/adversarial_support.py",
+        ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
