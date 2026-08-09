@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-e3-genesis-transaction-owner",
-      "title": "Move Project Genesis transaction acceptance to its nested owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-project-genesis-transactions.py",
-        ".agents/_tools/project_genesis/test_transaction_contracts.py",
-        ".agents/_tools/project_genesis/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "f8c78f75b17e44201d8493499b50a22715bc223b",
-      "status": "active",
-      "claimed_at": "2026-08-09T14:03:26Z",
-      "updated_at": "2026-08-09T14:03:26Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-26a0e1dbe659ea9fb93b2e48.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-project-genesis-transactions.py",
-        ".agents/_tools/project_genesis/test_support.py",
-        ".agents/_tools/project_genesis/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "fec0d197b4d402986232dedfe3a64a11986d90b3c28ad7931f7ad24118fe9882"
+    "sha256": "7a5b44cdc0ffa4b2df4e45798ddf3b679c34d0e3fb09781b5afc44b6d3b22208"
   }
 }
