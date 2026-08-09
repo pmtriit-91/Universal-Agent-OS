@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b5-usage-state-update",
-  "created_at": "2026-08-09T06:45:51Z",
+  "release_id": "aos15-w6-nav-dom-b6-telemetry-privacy-integration",
+  "created_at": "2026-08-09T06:55:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "6d81f502bd383bcb6298478aed2360310866e800"
+    "created_from_repository_head": "c871f40b281bb45108a5511a3ff8ebf16fafd617"
   },
   "excluded_scopes": [
     "project/**",
@@ -348,6 +348,11 @@
       "sha256": "f0fb10b3fd5183bab21d14f54f707edaa9309c10ee901f4415188f88f23d6715"
     },
     {
+      "path": "_tools/capability_lifecycle/test_telemetry_privacy_integration.py",
+      "type": "file",
+      "sha256": "571983645568360cf50cbc4bfdaec4867724c0e77f21886425497ad3b6b88f0c"
+    },
+    {
       "path": "_tools/capability_lifecycle/test_transaction_engine.py",
       "type": "file",
       "sha256": "d13e15c9f68d50552293b75c5bc2f32564e8a320d8fef40340f579e50471f6a7"
@@ -360,7 +365,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "ab4753fc16de50ee258b187263191d6278323d714173207b500806f65a46b1b0"
+      "sha256": "69030c8530245b9d2046eff2ea4f7486ef345900be60df9616ed02e08fcf2ca6"
     },
     {
       "path": "_tools/capability_lifecycle/transaction_engine.py",
@@ -1083,11 +1088,6 @@
       "sha256": "62a26e646abded46baa5454c2b736704317d984944ff845d40178bcb5eec6880"
     },
     {
-      "path": "_tools/test-telemetry-privacy.py",
-      "type": "file",
-      "sha256": "e1ad132379fc1d633f42de93701261c4127211d6c7131f4e12a6a21cd4cd129e"
-    },
-    {
       "path": "_tools/tooling_topology/root_cardinality.py",
       "type": "file",
       "sha256": "3edb7c88e707926e6f35cbcbd03764397764aa6fbcefa81fc019237e7ee24714"
@@ -1460,7 +1460,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "2a93543f80e2ec2c18f78abadc1e41d0f370b638721e2161b7e9c9bc448c630a"
+      "sha256": "27f44394a5cc542460f81a83b8349bcb545d01981d468f7ba1c1b3c4d7929698"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

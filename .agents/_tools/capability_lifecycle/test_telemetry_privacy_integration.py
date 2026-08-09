@@ -6,20 +6,24 @@ from __future__ import annotations
 import json
 import os
 import stat
+import sys
 import tempfile
 from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
+
 import agent_os_domain
 from agent_os_capability_lifecycle import (
     DESCRIPTORS,
     REGISTRY,
-    CapabilityLifecycleService,
     TELEMETRY_KEY_DPAPI_PREFIX,
-    recent_jsonl_lines,
+    CapabilityLifecycleService,
     receipt_hash,
+    recent_jsonl_lines,
     usage_receipt_errors,
     windows_dpapi,
 )

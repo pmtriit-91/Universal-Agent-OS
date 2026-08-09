@@ -143,7 +143,7 @@
     {
       "id": "activation-telemetry-privacy",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-telemetry-privacy.py"],
+      "argv": ["python3", ".agents/_tools/capability_lifecycle/test_telemetry_privacy_integration.py"],
       "timeout_seconds": 120,
       "expected_ok": true
     },

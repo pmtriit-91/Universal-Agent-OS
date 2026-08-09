@@ -2320,3 +2320,39 @@ provenance `10/10` và Core working manifest `389/389` đều PASS. Final Capaci
 đạt `103/180` source-test, `36/120` documentation, zero data; root cardinality giảm
 có chủ đích `63→62`. Final Review verdict: **PASS**. DOM-B6 chỉ được mở sau content
 commit, durable B5 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
+## NAV-DOM-B6 — telemetry privacy integration acceptance relocation
+
+B6 mở trên base `c871f40` từ handoff
+`handoff-e9f3b6fc1166eb6f18375b51`. Root baseline độc lập đạt `10/10`, attempt 1,
+zero automatic retry trên host hiện tại. Inventory khóa đúng mười privacy case; nhánh
+`windows-dpapi-roundtrip` có điều kiện theo platform tiếp tục được bảo toàn nguyên vẹn.
+
+Architecture challenge không có blocker. Material risk là nested shard không còn nhìn
+thấy tools-root imports, read-surface vẫn coupling với `agent_os_domain`, platform case
+count thay đổi trên Windows, hoặc aggregate eval tiếp tục trỏ tới root caller. Thiết kế
+relocate exact helper/main AST, bootstrap tools root trước domain import, retarget eval và
+topology atomically, đồng thời giữ historical evidence bất biến; runtime, UX và assertion
+semantics không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `360` source-test, `120`
+documentation, zero data và sáu non-generated path. DOM-B7 cùng mọi successor khác vẫn
+blocked đến focused privacy parity, capability regressions, root retirement proof,
+governance/Core gates, Final Review, durable handoff và Context Memory refresh.
+
+### NAV-DOM-B6 Final Review
+
+Focused telemetry privacy đạt `10/10`; usage/state/update giữ `3/3`,
+activation/snapshot/vendor `6/6`, concurrency/recovery `9/9`, plan/apply/rollback
+`5/5` và tám owner-focused shard `64/64`, tổng capability regression `87/87`.
+Mọi shard chạy dưới supervisor độc lập, attempt 1, zero automatic retry. Exact năm
+helper/main AST được giữ nguyên; nhánh Windows có điều kiện không đổi; aggregate eval
+và topology đều trỏ tới nested shard đã PASS, không còn executable reference tới root
+caller đã xóa.
+
+Ruff scoped, compile, topology/eval JSON và diff checks sạch. Documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenance
+`10/10` và Core working manifest `389/389` đều PASS. Final Capacity Gate đạt
+`331/360` source-test, `36/120` documentation, zero data; root cardinality giảm có
+chủ đích `62→61`. Final Review verdict: **PASS**. DOM-B7 chỉ được mở sau content
+commit, durable B6 handoff và Context Memory refresh; mọi successor khác vẫn blocked.

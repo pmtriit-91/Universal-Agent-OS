@@ -63,6 +63,13 @@
       "focused_shard": "_tools/capability_lifecycle/test_usage_state_update.py"
     },
     {
+      "entrypoint": "_tools/capability_lifecycle/test_telemetry_privacy_integration.py",
+      "owner": "capability-lifecycle-telemetry-privacy-integration-acceptance",
+      "role": "raw-free-keyed-platform-protected-and-bounded-telemetry-contracts",
+      "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/agent_os_domain.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_telemetry_privacy_integration.py"
+    },
+    {
       "entrypoint": "_tools/capability_lifecycle/integration_builder.py",
       "owner": "capability-lifecycle-integration-builder",
       "role": "validated-capability-integration-document-construction",
