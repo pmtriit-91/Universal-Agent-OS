@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-d4-security-aggregate",
-      "title": "Complete nested Control Center security aggregate and retire root",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-control-center-security.py",
-        ".agents/_tools/control_center/test_security_contracts.py",
-        ".agents/_tools/control_center/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "11bca4c00b5bec0ac225bc23376108cea9cc7002",
-      "status": "active",
-      "claimed_at": "2026-08-09T12:00:37Z",
-      "updated_at": "2026-08-09T12:00:37Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-284e9e225b3f6b4aef0d2e54.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-control-center-security.py",
-        ".agents/_tools/control_center/test_security_contracts.py",
-        ".agents/_tools/control_center/test_transaction_contracts.py",
-        ".agents/_tools/control_center/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8a71283e1556f55f372f116aae87f7385421c1054f3871a4a4627e24256cf238"
+    "sha256": "c7139e4fa60d29c48229d089bd808e60c7de228c9276ab0a31e98d9b84fed21a"
   }
 }
