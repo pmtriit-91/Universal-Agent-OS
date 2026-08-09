@@ -2795,6 +2795,53 @@ Review verdict: **PASS_AFTER_REMEDIATION** do missing shared runner import ở f
 replay đã được sửa và regression pass. Chỉ DOM-F5 được phép mở sau content commit,
 durable DOM-F4 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
 
+## NAV-DOM-F5 — structured eval diagnostics focused shard
+
+DOM-F5 mở trên claim commit `39b24f6` từ handoff
+`handoff-44f8eabab404d770ee9269be` sau Context Memory refresh `FRESH`. Root hiện có
+131 dòng, 4.536 byte, SHA-256
+`bee59085815e867a6878cad918f661373afadd3398987f80e1b562b280e2d88f`; aggregate
+đạt `15/15`, canonical eval `1/1`, attempt 1 và zero automatic retry. Bảy case
+structured/bounded/fallback/evaluate/timeout giữ ID-order SHA-256
+`bc225ecf492a5c9e8e4216ac6481f88a73f567ce1b6775c38857cd776b8d6959`.
+
+Architecture challenge không có blocker. Focused shard là owner duy nhất của bảy
+result expression và gọi shared structured scenario builder; root chỉ ghép kết quả
+focused trước tám case sensitive/false-positive. Dependency một chiều là root đến
+focused shard đến shared support đến canonical runner. Product, UX, API, CLI,
+diagnostic behavior, 15-case aggregate và canonical eval/root entrypoint không đổi;
+DOM-F6 và root retirement đều ngoài scope.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với sáu non-generated path,
+ceiling `420` source-test, `120` documentation, zero data, tối đa bảy focused case
+và tools-root baseline `47`. Controls là exact seven-result AST/ID order, unchanged
+sensitive setup/result và output-tail AST, focused `7/7`, aggregate `15/15`, eval
+registry/topology parity, root cardinality bất biến, timeout `120` giây, heartbeat
+`5` giây, process-tree kill, zero automatic retry và clean-clone replay. DOM-F6 cùng
+mọi successor vẫn blocked đến bounded Final Review, durable handoff và Context
+refresh; Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-F5 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ relocate đúng bảy structured result expression
+vào focused owner và thêm focused eval; root vẫn là canonical 15-case aggregate,
+không retire entrypoint, không mở DOM-F6 và không đổi product, UX, API, CLI hay
+diagnostic behavior. Moved-result AST giữ exact hash
+`972d3f18425ab8a86c2359e7915398338affcc508858ca160adb5250592ee7a8`;
+sensitive assignment, sensitive result tail và output tail giữ exact baseline AST.
+Bảy focused ID giữ exact order hash, aggregate giữ 15-ID order, topology không có
+reverse import và tools-root cardinality giữ `47`.
+
+Focused shard đạt `7/7`, aggregate `15/15` và focused eval pair `2/2`, đều attempt 1
+và zero automatic retry. Ruff, format, Pyright và compile sạch. Release tree `8/8`,
+phase-review `6/6`, documentation `6/6`, capacity `10/10`, growth `12/12`, portable
+paths `12/12`, provenance `10/10`, root-cardinality `12/12` và Core `421/421` đều
+pass. Capacity giữ `ADMITTED` tại `130/420` source-test, trong `120` documentation,
+zero data và không offending path. Clean clone của exact staged patch lặp lại focused
+`7/7`, aggregate `15/15`, root-cardinality `12/12` và Core `421/421`. Bounded Final
+Review verdict: **PASS**. Chỉ DOM-F6 được phép mở sau content commit, durable DOM-F5
+handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
 ## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
 
 DOM-F3 mở trên claim commit `838067c` từ handoff

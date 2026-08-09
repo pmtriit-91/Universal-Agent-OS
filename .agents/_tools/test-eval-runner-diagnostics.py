@@ -6,100 +6,21 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from eval_diagnostics.test_support import (
-    runner,
-    sensitive_scenarios,
-    structured_scenarios,
+from eval_diagnostics.test_structured_diagnostics import (
+    evaluate_structured_diagnostics,
 )
+from eval_diagnostics.test_support import sensitive_scenarios
 
 
 def main() -> None:
-    (
-        structured,
-        failed_results,
-        case_structured,
-        failed_cases,
-        unparsed,
-        bounded,
-        unrecognized,
-        many_failures,
-        evaluated,
-        timeout_result,
-        limited_failures,
-    ) = structured_scenarios()
+    structured_results = evaluate_structured_diagnostics()
     (
         sensitive_results,
         false_positive_source,
         false_positive_result,
     ) = sensitive_scenarios()
     results: list[dict[str, Any]] = [
-        {
-            "id": "structured-output-keeps-only-failed-child",
-            "passed": bool(
-                len(failed_results) == 1
-                and failed_results[0].get("id") == "failing-child"
-                and "passing-child" not in json.dumps(structured)
-                and len(failed_cases) == 1
-                and failed_cases[0].get("id") == "failing-case"
-                and "passing-case" not in json.dumps(case_structured)
-            ),
-        },
-        {
-            "id": "diagnostics-redact-sensitive-assignments",
-            "passed": bool(
-                "private-value" not in json.dumps(structured)
-                and "invalid-passed-private" not in json.dumps(structured)
-                and "hunter2" not in json.dumps(unparsed)
-                and "bearer-private" not in json.dumps(unparsed)
-                and "json-private" not in json.dumps(unparsed)
-                and "[REDACTED]" in json.dumps(structured)
-                and "[REDACTED]" in json.dumps(unparsed)
-            ),
-        },
-        {
-            "id": "redaction-precedes-bounded-tail",
-            "passed": bool(
-                len(bounded.get("stdout_tail", "")) <= runner.DIAGNOSTIC_TEXT_LIMIT
-                and ("s" * 100) not in bounded.get("stdout_tail", "")
-                and "[REDACTED]" in bounded.get("stdout_tail", "")
-            ),
-        },
-        {
-            "id": "unrecognized-json-falls-back-to-output",
-            "passed": unrecognized.get("stdout_tail") == "fallback detail",
-        },
-        {
-            "id": "failed-child-count-is-bounded",
-            "passed": bool(
-                len(limited_failures) == runner.DIAGNOSTIC_FAILURE_LIMIT
-                and limited_failures[-1].get("id") == "failure-19"
-                and "failure-20" not in json.dumps(many_failures)
-            ),
-        },
-        {
-            "id": "evaluate-attaches-safe-child-diagnostics",
-            "passed": bool(
-                evaluated.get("passed") is False
-                and evaluated.get("returncode") == 2
-                and evaluated.get("diagnostics", {})
-                .get("child_result", {})
-                .get("failed_results", [{}])[0]
-                .get("id")
-                == "child"
-                and "end-to-end-private" not in json.dumps(evaluated)
-                and "[REDACTED]" in json.dumps(evaluated)
-            ),
-        },
-        {
-            "id": "timeout-keeps-decoded-partial-output",
-            "passed": bool(
-                timeout_result.get("timed_out") is True
-                and timeout_result.get("returncode") == 124
-                and "timeout-detail" in timeout_result.get("stdout", "")
-                and "timeout-private" not in timeout_result.get("stderr", "")
-                and "[REDACTED]" in timeout_result.get("stderr", "")
-            ),
-        },
+        *structured_results,
         *[
             {
                 "id": f"redacts-{fixture_id}-without-consuming-safe-suffix",

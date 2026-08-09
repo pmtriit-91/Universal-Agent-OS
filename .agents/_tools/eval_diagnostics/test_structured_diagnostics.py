@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Focused structured, bounded, fallback, evaluate and timeout diagnostics."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
+
+from eval_diagnostics.test_support import runner, structured_scenarios
+
+
+def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
+    (
+        structured,
+        failed_results,
+        case_structured,
+        failed_cases,
+        unparsed,
+        bounded,
+        unrecognized,
+        many_failures,
+        evaluated,
+        timeout_result,
+        limited_failures,
+    ) = structured_scenarios()
+    return [
+        {
+            "id": "structured-output-keeps-only-failed-child",
+            "passed": bool(
+                len(failed_results) == 1
+                and failed_results[0].get("id") == "failing-child"
+                and "passing-child" not in json.dumps(structured)
+                and len(failed_cases) == 1
+                and failed_cases[0].get("id") == "failing-case"
+                and "passing-case" not in json.dumps(case_structured)
+            ),
+        },
+        {
+            "id": "diagnostics-redact-sensitive-assignments",
+            "passed": bool(
+                "private-value" not in json.dumps(structured)
+                and "invalid-passed-private" not in json.dumps(structured)
+                and "hunter2" not in json.dumps(unparsed)
+                and "bearer-private" not in json.dumps(unparsed)
+                and "json-private" not in json.dumps(unparsed)
+                and "[REDACTED]" in json.dumps(structured)
+                and "[REDACTED]" in json.dumps(unparsed)
+            ),
+        },
+        {
+            "id": "redaction-precedes-bounded-tail",
+            "passed": bool(
+                len(bounded.get("stdout_tail", "")) <= runner.DIAGNOSTIC_TEXT_LIMIT
+                and ("s" * 100) not in bounded.get("stdout_tail", "")
+                and "[REDACTED]" in bounded.get("stdout_tail", "")
+            ),
+        },
+        {
+            "id": "unrecognized-json-falls-back-to-output",
+            "passed": unrecognized.get("stdout_tail") == "fallback detail",
+        },
+        {
+            "id": "failed-child-count-is-bounded",
+            "passed": bool(
+                len(limited_failures) == runner.DIAGNOSTIC_FAILURE_LIMIT
+                and limited_failures[-1].get("id") == "failure-19"
+                and "failure-20" not in json.dumps(many_failures)
+            ),
+        },
+        {
+            "id": "evaluate-attaches-safe-child-diagnostics",
+            "passed": bool(
+                evaluated.get("passed") is False
+                and evaluated.get("returncode") == 2
+                and evaluated.get("diagnostics", {})
+                .get("child_result", {})
+                .get("failed_results", [{}])[0]
+                .get("id")
+                == "child"
+                and "end-to-end-private" not in json.dumps(evaluated)
+                and "[REDACTED]" in json.dumps(evaluated)
+            ),
+        },
+        {
+            "id": "timeout-keeps-decoded-partial-output",
+            "passed": bool(
+                timeout_result.get("timed_out") is True
+                and timeout_result.get("returncode") == 124
+                and "timeout-detail" in timeout_result.get("stdout", "")
+                and "timeout-private" not in timeout_result.get("stderr", "")
+                and "[REDACTED]" in timeout_result.get("stderr", "")
+            ),
+        },
+    ]
+
+
+def main() -> None:
+    results = evaluate_structured_diagnostics()
+    passed = sum(1 for result in results if result["passed"])
+    output = {
+        "ok": passed == len(results),
+        "passed": passed,
+        "total": len(results),
+        "results": results,
+    }
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if output["ok"] else 2)
+
+
+if __name__ == "__main__":
+    main()
