@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-44f8eabab404d770ee9269be",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f4-eval-diagnostics-support",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "0ad87caa8eb4833b9ff49127d7c79f0cfb793aeb",
+  "created_at": "2026-08-09T18:29:44Z",
+  "verified_outcomes": [
+    "DOM-F4 extracted the existing structured/timeout and sensitive/false-positive scenario setup into two shared builders in _tools/eval_diagnostics/test_support.py, added a one-way acceptance topology, and preserved the canonical root aggregate and eval entrypoint; direct _tools cardinality remained 47 and no acceptance case was added.",
+    "Exact extraction proof preserved the SENSITIVE_FIXTURES, structured setup, sensitive setup, root results, and output-tail AST hashes; the aggregate kept all 15 case IDs and order SHA-256 d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336, mode 100644, direct runner identity, and byte-identical eval registry SHA-256 adb2836eac4ba399feaaa20adf79c73fa2a121391fed7db42a8f404bb40b95db.",
+    "The first runtime replay exposed a missing shared runner import used by two unchanged result expressions; the minimal remediation imported the exact support runner identity. Rerun, canonical eval, and exact-final-staged-patch clean clone passed aggregate 15/15, eval 1/1, root-cardinality 12/12, and Core 420/420; Ruff, Pyright, and compile were clean.",
+    "Capacity remained ADMITTED at 228/420 source-test lines, 55/120 documentation lines, zero data, and zero new cases; release tree 8/8, phase-review 6/6, documentation 6/6, capacity 10/10, growth 12/12, portable 12/12, and provenance 10/10 passed. Bounded Final Review verdict was PASS_AFTER_REMEDIATION.",
+    "Content commit 0ad87ca was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F5 through DOM-F11 remain intentionally unopened; DOM-F5 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F5 owns only the seven structured, bounded, fallback, evaluate, and timeout diagnostics cases; the 15-case root aggregate and canonical eval/root entrypoint remain active.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F4 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F5 for a seven-case structured/bounded/fallback/evaluate/timeout focused diagnostics shard using the shared support. Preserve the 15-case root aggregate and canonical eval; do not open DOM-F6 or retire the root in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "d556ff9751bb1e5f40ee22993e76c8addf89b24e95f46da557de9f085bfb20ff",
+      "git_commit": "0ad87caa8eb4833b9ff49127d7c79f0cfb793aeb"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "8bb28a781ac8813326bd5bfa562efd000f8da28953665eb530321bb9c93f7357",
+      "git_commit": "0ad87caa8eb4833b9ff49127d7c79f0cfb793aeb"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_support.py",
+      "sha256": "92653e2ce7138b408f6781efa9ebda814b09ec4ac2e266737d38cc306664fcfd",
+      "git_commit": "0ad87caa8eb4833b9ff49127d7c79f0cfb793aeb"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "ffb35260b45b068232f1cc946d5c20380abcd30a4ca9f86b27fd65928514157a",
+      "git_commit": "0ad87caa8eb4833b9ff49127d7c79f0cfb793aeb"
+    },
+    {
+      "path": ".agents/_tools/test-eval-runner-diagnostics.py",
+      "sha256": "bee59085815e867a6878cad918f661373afadd3398987f80e1b562b280e2d88f",
+      "git_commit": "0ad87caa8eb4833b9ff49127d7c79f0cfb793aeb"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "adb2836eac4ba399feaaa20adf79c73fa2a121391fed7db42a8f404bb40b95db",
+      "git_commit": "0ad87caa8eb4833b9ff49127d7c79f0cfb793aeb"
+    }
+  ],
+  "content_sha256": "574cd578ab1d4044dd40ecf12ff1c3f9b61469e47ccf21da831d9789eece661a"
+}

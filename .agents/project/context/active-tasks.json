@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-f4-eval-diagnostics-support",
-      "title": "Extract shared eval diagnostics scenarios while preserving the root aggregate",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/eval_diagnostics/test_support.py",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        ".agents/_tools/test-eval-runner-diagnostics.py",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "a936cfd8d6a9bb4f0e73083ece775b3656f9d894",
-      "status": "active",
-      "claimed_at": "2026-08-09T18:23:34Z",
-      "updated_at": "2026-08-09T18:23:34Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-23a533f540da26e6f1529663.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-eval-runner-diagnostics.py",
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/skills/agent-os-maintenance/SKILL.md",
-        ".agents/skills/thinking/architecture-challenge-framework/SKILL.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2da9a44ed228cedd97577058e612824270fe74b294be57483965244c071a6a89"
+    "sha256": "9218a9d4ede353071ea6188945aaaf22d6011b4208b10c8d5aeec36c10718432"
   }
 }
