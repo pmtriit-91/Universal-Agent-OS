@@ -40,7 +40,7 @@ SHARDS: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "stale-lock",
-        "file": "test-continuity-portability-w6-stale-lock.py",
+        "file": "continuity_portability/test_stale_lock.py",
         "case_id": "stale-lock-recovery",
         "implementation_task": "P1c",
     },

@@ -1349,6 +1349,38 @@ provenance `10/10` và Core `383/383` đều PASS. Final Review: **PASS**; khôn
 blocker hoặc material finding mở trong F2. Cumulative Phase Review Gate chưa đến
 hạn, trigger vẫn là P3c.
 
+##### NAV-CP-F3 — stale-lock driver placement
+
+Tại base `b35c4782bdf0897fc0d4729690ddf86dcf351773`, root stale-lock driver có
+`143` dòng, mode `0755`, SHA-256
+`0c8ebae07b28ee9635290454d162756b92a7b2ffa7044fcf2ecbb04447de2f2b`
+và điều phối đúng bốn proof đã handoff. Baseline đạt driver `1/1`, proofs `4/4`
+với case `10/10 + 6/6 + 6/6 + 7/7` trong `14.232` giây.
+
+F3 chuyển nguyên `CASE`, `PROOFS` và bốn function sang canonical nested driver
+`test_stale_lock.py`; chỉ sửa tools-root anchor, W6 aggregate caller, topology path
+và mode portable `0644`. Product, UX, API, schema và lock behavior không đổi; root
+cardinality giảm `77→76`, kết thúc trọn stale-lock family placement.
+
+Architecture challenge không có blocker. Material risk là nested driver resolve
+sai bốn proof, W6 aggregate còn root filename, topology cập nhật một phần hoặc
+Context Memory mất current-phase evidence sau commit; control là AST parity cho bốn
+function cùng `CASE`/`PROOFS`, exact aggregate caller, topology reachability,
+obsolete-root absence, root ratchet `77→76` và transaction-safe evidence repair.
+
+Focused canonical driver đạt `1/1`, proofs `4/4` và case
+`10/10 + 6/6 + 6/6 + 7/7` trong `20.381` giây. Terminal W6 aggregate đạt `1/1`,
+proofs `4/4` trong `20.409` giây với timeout `120s`, heartbeat `5s`, một attempt
+và zero automatic retry.
+
+Shard cuối có `143` dòng. Capacity replay đạt `143/240` dòng source-test và
+`32/80` dòng documentation, không có offending path. Ruff policy-aligned, format,
+compile và Pyright `0/0/0` sạch; static contract khóa AST/caller/topology/anchor/
+root ratchet. Documentation `6/6`, phase-review `6/6`, portable paths `12/12`,
+capacity contract `10/10`, manifest provenance `10/10` và Core `383/383` đều PASS.
+Final Review: **PASS**; không có blocker hoặc material finding mở trong F3.
+Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 ### Architecture challenge
 
 | Vector | Finding | Class | Control |
