@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 import os
 import shutil
@@ -20,30 +19,14 @@ from agent_os_continuity_portability import (
     ContinuityPortabilityService,
     artifact_id,
 )
+from continuity_transactions import test_support as transaction_support
 
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
-W4_TEST_PATH = Path(__file__).resolve().parents[1] / "test-continuity-transactions.py"
-W4: Any | None = None
-
-
-def load_w4() -> Any:
-    spec = importlib.util.spec_from_file_location(
-        "agent_os_w4_transaction_fixture", W4_TEST_PATH
-    )
-    if spec is None or spec.loader is None:
-        raise RuntimeError("cannot load W4 transaction fixture")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def initialize_w4() -> Any:
-    """Load the shared W4 fixture lazily inside the timeout-protected worker."""
-    global W4
-
-    if W4 is None:
-        W4 = load_w4()
-    return W4
+    """Return the directly imported transaction fixture compatibility module."""
+    return transaction_support
 
 
 def digest(path: Path) -> str:
@@ -106,8 +89,7 @@ def prepare_fixture(
     historical: bool = False,
     payload_mode: str | None = None,
 ) -> Path:
-    w4 = initialize_w4()
-    root = w4.make_fixture(base, configured=True)
+    root = transaction_support.make_fixture(base, configured=True)
     shutil.copy2(SOURCE_ROOT / POLICY_AGENT_REL, root / POLICY_AGENT_REL)
     manifest_path = root / "_manifest/base-release-manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -123,7 +105,9 @@ def prepare_fixture(
     )
     manifest["entries"] = sorted(manifest["entries"], key=lambda item: item["path"])
     write_json(manifest_path, manifest)
-    release_commit = w4.W3.commit_all(root.parent, "add W5 retention policy")
+    release_commit = transaction_support.W3.commit_all(
+        root.parent, "add W5 retention policy"
+    )
 
     catalog_path = root / "project/context/continuity.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
@@ -179,7 +163,7 @@ def prepare_fixture(
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
     source_commit = (
-        w4.W3.commit_all(root.parent, "add W5 source fixtures")
+        transaction_support.W3.commit_all(root.parent, "add W5 source fixtures")
         if changed_sources
         else release_commit
     )
@@ -210,7 +194,7 @@ def prepare_fixture(
             catalog["references"], key=lambda item: item["reference_id"]
         )
     write_json(catalog_path, catalog)
-    w4.W3.commit_all(root.parent, "bind W5 fixture catalog")
+    transaction_support.W3.commit_all(root.parent, "bind W5 fixture catalog")
     return root
 
 

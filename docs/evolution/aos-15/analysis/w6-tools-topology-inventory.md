@@ -2910,3 +2910,62 @@ Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, 
 data và tools-root cardinality giảm có chủ đích từ `58` xuống `57`. Final Review
 verdict: **PASS**. Chỉ DOM-C7 được mở sau content commit, durable DOM-C6 handoff và
 Context Memory refresh; DOM-C8–C12 cùng mọi successor khác vẫn blocked.
+
+### NAV-DOM-C7 opening và challenge
+
+Durable DOM-C6 handoff `handoff-0ddfd6872afc0cf61a061f38` cùng Context Memory
+`FRESH` mở duy nhất DOM-C7 trên base
+`e315fc1876ad22ebfb880603a8d91dac9ac0133a`. Baseline độc lập đạt transaction
+`16/16` với đúng hai non-executable C23/C26, lock `6/6` và W6 stale-lock `1/1`
+gồm bốn proof con. W5 portability aggregate 83 case chạm outer watchdog `120s`, bị
+kill-tree và không retry; năm group độc lập sau split đạt đủ
+`17 + 9 + 2 + 32 + 23 = 83/83`, attempt 1 và zero automatic retry.
+
+Exact support boundary gồm W3 loader/anchor và sáu callable
+`load_w3_fixture_module`, `write_json`, `sha256`, `make_fixture`, `initialize`,
+`make_v0`. Caller audit khóa transaction runner dùng toàn bộ boundary, lock root dùng
+`make_fixture`/`initialize`, portability support dùng `make_fixture` cùng
+`W3.commit_all`, còn W6 stale-lock giữ string-path tới lock root. Eval tiếp tục gọi
+stable transaction runner, nên DOM-C7 không đổi entrypoint hoặc case ownership.
+
+Architecture challenge không có blocker. Material risk là duplicate W3 module
+identity, import ngược root runner, stale runpy/importlib path và topology thiếu
+dependency. Thiết kế giữ một W3 anchor trong nested support, dùng direct import một
+chiều cho cả ba consumer, đăng ký transaction support và portability dependency, rồi
+khóa exact callable AST, `main` AST, caller absence và independent parity. Rollback
+là revert content checkpoint; product, UX, CLI, API và runtime behavior không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data và bảy non-generated path cộng generated manifest; tools
+root cardinality baseline `57`. DOM-C8 cùng mọi successor khác vẫn blocked đến exact
+support/main proof, full transaction/lock/portability parity, governance/Core gates,
+Final Review, durable handoff và Context Memory refresh.
+
+### NAV-DOM-C7 Final Review
+
+Nested `continuity_transactions/test_support.py` sở hữu một W3 anchor cùng đúng sáu
+callable support; exact AST của cả sáu callable và transaction `main` giữ nguyên.
+Stable transaction runner giảm từ `422` xuống `373` dòng, lock root giảm từ `170`
+xuống `161`, portability support giảm từ `277` xuống `261`; eval transaction và sáu
+case lock không đổi owner hay entrypoint. Hai topology ghi dependency một chiều và
+current lock/portability support không còn runpy/importlib/string-path tới transaction
+root.
+
+Pre-final portability replay bắt một compatibility import `initialize_w4` của W5 root
+cùng hai dependency shard. Remediation giữ callable này ngay tại portability support
+nhưng trả về transaction support đã direct-import, nên không mở thêm writable path,
+không tạo W3 thứ hai và không phục hồi dynamic loader. Replay sau sửa đạt transaction
+`16/16`, lock `6/6`, stale-lock `1/1` với bốn proof, cùng năm W5 portability group
+`83/83`; mọi successful supervisor attempt 1, zero automatic retry. C23/C26 tiếp tục
+là đúng hai non-executable transaction record.
+
+Ruff, Pyright, compile, JSON và diff checks sạch. Release purity `1/1`, documentation
+`6/6`, phase-review `6/6`, capacity-contract `10/10`, growth-ratchet `12/12`, portable
+paths `12/12`, provenance `10/10`, routing sync và Core manifest `402/402` đều PASS.
+Architecture Final Review không còn blocker hoặc material finding trong scope;
+compatibility, privacy, recovery, portability, cost và complexity giữ nguyên.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data và tools-root cardinality `57`. Final Review verdict:
+**PASS_AFTER_REMEDIATION**. Chỉ DOM-C8 được mở sau content commit, durable DOM-C7
+handoff và Context Memory refresh; DOM-C9–C12 cùng mọi successor khác vẫn blocked.

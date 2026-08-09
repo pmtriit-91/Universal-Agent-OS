@@ -4,6 +4,25 @@
   "public_facade": "_tools/agent_os_continuity_transactions.py",
   "entries": [
     {
+      "entrypoint": "_tools/test-continuity-transactions.py",
+      "owner": "continuity-transactions-acceptance",
+      "role": "stable-transaction-and-recovery-aggregate",
+      "depends_on": [
+        "_tools/continuity_transactions/test_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-transactions.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_transactions/test_support.py",
+      "owner": "continuity-transactions-acceptance-support",
+      "role": "shared-disposable-transaction-fixture-support",
+      "depends_on": [
+        "_tools/agent_os_continuity_transactions.py",
+        "_tools/continuity_core/test_support.py"
+      ],
+      "focused_shard": "_tools/test-continuity-transactions.py"
+    },
+    {
       "entrypoint": "_tools/agent_os_continuity_transactions.py",
       "owner": "continuity-transactions",
       "role": "public-compatibility-service",

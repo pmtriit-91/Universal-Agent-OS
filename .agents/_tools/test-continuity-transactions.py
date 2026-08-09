@@ -3,15 +3,11 @@
 
 from __future__ import annotations
 
-import hashlib
-import importlib.util
 import json
 import os
-import shutil
 import tempfile
 from copy import deepcopy
 from pathlib import Path
-from typing import Any
 from unittest.mock import patch
 
 from agent_os_context_memory import canonical_hash, encoded, receipt_hash, sha256_bytes
@@ -19,88 +15,19 @@ from agent_os_continuity_transactions import (
     BACKUP_DIR_REL,
     BACKUP_INDEX_FIELDS,
     CATALOG_REL,
-    MIGRATION_REGISTRY_REL,
     PROJECTION_REL,
     TRANSACTION_DIR_REL,
     TRANSACTION_RECEIPT_FIELDS,
     ContinuityTransactionService,
 )
-
-SOURCE_ROOT = Path(__file__).resolve().parents[1]
-W3_TEST_PATH = Path(__file__).resolve().parent / "continuity_core/test_support.py"
-
-
-def load_w3_fixture_module() -> Any:
-    spec = importlib.util.spec_from_file_location("agent_os_w3_continuity_fixture", W3_TEST_PATH)
-    if spec is None or spec.loader is None:
-        raise RuntimeError("cannot load W3 continuity fixture")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-W3 = load_w3_fixture_module()
-
-
-def write_json(path: Path, value: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def make_fixture(base: Path, *, configured: bool) -> Path:
-    root, _catalog = W3.make_fixture(base)
-    shutil.copy2(SOURCE_ROOT / MIGRATION_REGISTRY_REL, root / MIGRATION_REGISTRY_REL)
-    write_json(
-        root / "project/adapter-fingerprint.json",
-        {
-            "schema_version": 1,
-            "project_id": W3.PROJECT_ID,
-            "binding_schema_version": 1,
-            "digests": {},
-        },
-    )
-    manifest_path = root / "_manifest/base-release-manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    manifest["entries"].append(
-        {
-            "path": MIGRATION_REGISTRY_REL,
-            "type": "file",
-            "sha256": sha256(root / MIGRATION_REGISTRY_REL),
-        }
-    )
-    manifest["entries"] = sorted(manifest["entries"], key=lambda item: item["path"])
-    write_json(manifest_path, manifest)
-    W3.commit_all(root.parent, "add W4 transaction contracts")
-    if not configured:
-        (root / CATALOG_REL).unlink()
-        (root / PROJECTION_REL).unlink(missing_ok=True)
-    return root
-
-
-def initialize(root: Path) -> tuple[ContinuityTransactionService, dict[str, Any]]:
-    service = ContinuityTransactionService(root)
-    planned = service.plan_initialize()
-    if not planned.get("ok"):
-        raise RuntimeError(f"initialize plan failed: {planned}")
-    result = service.apply(planned["plan"]["plan_id"], True)
-    if not result.get("ok"):
-        raise RuntimeError(f"initialize apply failed: {result}")
-    return service, result
-
-
-def make_v0(root: Path, *, unknown: bool) -> bytes:
-    catalog_path = root / CATALOG_REL
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    catalog["schema_version"] = 0
-    catalog.pop("catalog_revision", None)
-    if unknown:
-        catalog["future_unknown"] = {"must_not_be_dropped": True}
-    write_json(catalog_path, catalog)
-    return catalog_path.read_bytes()
+from continuity_transactions.test_support import (
+    SOURCE_ROOT,
+    W3,
+    initialize,
+    make_fixture,
+    make_v0,
+    write_json,
+)
 
 
 def main() -> None:
@@ -164,7 +91,9 @@ def main() -> None:
                 and applied.get("health", {}).get("topology_state") == "complete"
                 and (root / CATALOG_REL).is_file()
                 and (root / PROJECTION_REL).is_file()
-                and (root / TRANSACTION_DIR_REL / f"{receipt.get('transaction_id')}.json").is_file()
+                and (
+                    root / TRANSACTION_DIR_REL / f"{receipt.get('transaction_id')}.json"
+                ).is_file()
                 and receipt.get("source_generation") is None
                 and receipt.get("target_generation") == 1
                 and receipt.get("source_deleted") is False
@@ -214,7 +143,9 @@ def main() -> None:
         source_catalog = json.loads(source_bytes)
         service = ContinuityTransactionService(root)
         plan = service.plan_migrate()
-        applied = service.apply(plan["plan"]["plan_id"], True) if plan.get("ok") else plan
+        applied = (
+            service.apply(plan["plan"]["plan_id"], True) if plan.get("ok") else plan
+        )
         target_catalog = json.loads((root / CATALOG_REL).read_text(encoding="utf-8"))
         receipt = applied.get("receipt", {})
         cases.append(
@@ -225,7 +156,8 @@ def main() -> None:
                 and target_catalog.get("catalog_revision") == 1
                 and receipt.get("source_generation") == 0
                 and receipt.get("target_generation") == 1
-                and receipt.get("critical_set_before") == receipt.get("critical_set_after")
+                and receipt.get("critical_set_before")
+                == receipt.get("critical_set_after")
                 and source_catalog["references"] == target_catalog["references"],
             )
         )
@@ -234,12 +166,24 @@ def main() -> None:
         root = make_fixture(Path(temporary), configured=False)
         service = ContinuityTransactionService(root)
         plan = service.plan_initialize()
-        before_catalog = (root / CATALOG_REL).read_bytes() if (root / CATALOG_REL).exists() else None
-        before_projection = (root / PROJECTION_REL).read_bytes() if (root / PROJECTION_REL).exists() else None
+        before_catalog = (
+            (root / CATALOG_REL).read_bytes() if (root / CATALOG_REL).exists() else None
+        )
+        before_projection = (
+            (root / PROJECTION_REL).read_bytes()
+            if (root / PROJECTION_REL).exists()
+            else None
+        )
         with patch.dict(os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False):
             failed = service.apply(plan["plan"]["plan_id"], True, test_fail_after=1)
-        after_catalog = (root / CATALOG_REL).read_bytes() if (root / CATALOG_REL).exists() else None
-        after_projection = (root / PROJECTION_REL).read_bytes() if (root / PROJECTION_REL).exists() else None
+        after_catalog = (
+            (root / CATALOG_REL).read_bytes() if (root / CATALOG_REL).exists() else None
+        )
+        after_projection = (
+            (root / PROJECTION_REL).read_bytes()
+            if (root / PROJECTION_REL).exists()
+            else None
+        )
         cases.append(
             (
                 "C21-partial-write-rolls-back-byte-for-byte",
@@ -276,8 +220,7 @@ def main() -> None:
         cases.append(
             (
                 "post-receipt-failure-rolls-back-and-removes-false-receipt",
-                failed.get("reason_codes")
-                == ["CONTINUITY_APPLY_FAILED_ROLLED_BACK"]
+                failed.get("reason_codes") == ["CONTINUITY_APPLY_FAILED_ROLLED_BACK"]
                 and failed.get("rollback_verified") is True
                 and failed.get("receipt_cleanup_verified") is True
                 and failed.get("plan_failure_recorded") is True
@@ -339,9 +282,7 @@ def main() -> None:
         populated_index_path = (
             root / BACKUP_DIR_REL / populated_backup_id / "index.json"
         )
-        populated_index = json.loads(
-            populated_index_path.read_text(encoding="utf-8")
-        )
+        populated_index = json.loads(populated_index_path.read_text(encoding="utf-8"))
         redirected = deepcopy(populated_index)
         redirected_file = next(item for item in redirected["files"] if item["present"])
         redirect_target = root / "project/context/active-tasks.json"
@@ -377,9 +318,9 @@ def main() -> None:
         )
 
     receipt_schema = json.loads(
-        (SOURCE_ROOT / "core/contracts/continuity-transaction-receipt.schema.json").read_text(
-            encoding="utf-8"
-        )
+        (
+            SOURCE_ROOT / "core/contracts/continuity-transaction-receipt.schema.json"
+        ).read_text(encoding="utf-8")
     )
     backup_schema = json.loads(
         (SOURCE_ROOT / "core/contracts/continuity-backup-index.schema.json").read_text(
@@ -390,8 +331,10 @@ def main() -> None:
         (
             "transaction-contracts-pin-privacy-and-non-mutation-boundaries",
             receipt_schema["properties"]["source_deleted"]["const"] is False
-            and receipt_schema["properties"]["owner_confirmation_performed"]["const"] is False
-            and receipt_schema["properties"]["raw_conversation_stored"]["const"] is False
+            and receipt_schema["properties"]["owner_confirmation_performed"]["const"]
+            is False
+            and receipt_schema["properties"]["raw_conversation_stored"]["const"]
+            is False
             and receipt_schema["properties"]["commit_created"]["const"] is False
             and receipt_schema["properties"]["push_performed"]["const"] is False
             and backup_schema["properties"]["raw_conversation_stored"]["const"] is False
@@ -408,8 +351,16 @@ def main() -> None:
         "executable_cases": len(cases),
         "non_executable_cases": 2,
         "deferred_cases": [
-            {"id": "C23", "target": "AOS15-W5", "reason": "offline export/restore bundle"},
-            {"id": "C26", "target": "AOS15-W6", "reason": "clean-clone release recovery"},
+            {
+                "id": "C23",
+                "target": "AOS15-W5",
+                "reason": "offline export/restore bundle",
+            },
+            {
+                "id": "C26",
+                "target": "AOS15-W6",
+                "reason": "clean-clone release recovery",
+            },
         ],
         "cases": [{"id": case_id, "passed": passed} for case_id, passed in cases],
         "failed": failed_cases,

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-c6-core-privacy-terminal-contracts",
-  "created_at": "2026-08-09T09:09:50Z",
+  "release_id": "aos15-w6-nav-dom-c7-transaction-test-support",
+  "created_at": "2026-08-09T10:10:11Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "714c5d685bef701ba0d198a75985af9e5938129e"
+    "created_from_repository_head": "e315fc1876ad22ebfb880603a8d91dac9ac0133a"
   },
   "excluded_scopes": [
     "project/**",
@@ -675,7 +675,7 @@
     {
       "path": "_tools/continuity_portability/test_support.py",
       "type": "file",
-      "sha256": "a5c0123aa0345d54224778149d638d5c12b71b5dc556f462a0bb66bc73ee1925"
+      "sha256": "d4fbf013e26c854242419c3786311341bbab8538f3d00e8c16caf3b9af881148"
     },
     {
       "path": "_tools/continuity_portability/test_windows_path.py",
@@ -700,7 +700,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "7f706052baf10d9452eeae8c1bbef6cc569cb8617719f404f159fceffa96fcb0"
+      "sha256": "5bcf6d276c00018d9449b8fdece19a23a9df2a293a1c311486de1f3ef5bfaa78"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -868,6 +868,11 @@
       "sha256": "1eef00620e12e8340d95aac19ae90f54396b70152c8d013defb4a29c3b5c9c99"
     },
     {
+      "path": "_tools/continuity_transactions/test_support.py",
+      "type": "file",
+      "sha256": "63e2a602a80acbac89d6e025cd7ae97f2f1035dc29febea5385de8482c1b7ba7"
+    },
+    {
       "path": "_tools/continuity_transactions/test_transition_planning.py",
       "type": "file",
       "sha256": "947e7ae1ae93f7d792eb458db7712e6fbca4fdf573f586f15f5664dffc94858b"
@@ -875,7 +880,7 @@
     {
       "path": "_tools/continuity_transactions/topology.json",
       "type": "file",
-      "sha256": "b38b229aa5ccf443d2c1b568585831b0c63eaf78a98c9c9f8bc0ac1b1b046552"
+      "sha256": "3d9ddd52b800e5fedd1d4e5112ab738db28330e5e445abb48a86723773755654"
     },
     {
       "path": "_tools/continuity_transactions/transition_planning.py",
@@ -1075,12 +1080,12 @@
     {
       "path": "_tools/test-continuity-transaction-lock.py",
       "type": "file",
-      "sha256": "e5154d8068abb3dcd8238e445bdcc00ec2bdc20ade1e678361d3c214e0c194ec"
+      "sha256": "60ee286e970b89e9e7f7542c4ba627ea9c30d9731c61668e4a8348647492bcef"
     },
     {
       "path": "_tools/test-continuity-transactions.py",
       "type": "file",
-      "sha256": "d5ca2b8b87bcb7ea1adeef50f1ad017892cd6570b7e16c10b6fc46a20f21439e"
+      "sha256": "217737ad0f8d156a4cd56ddc68d058e38a699073c005f44efd7c78279e7b8c69"
     },
     {
       "path": "_tools/test-control-center-security.py",

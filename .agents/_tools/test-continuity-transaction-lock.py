@@ -5,11 +5,9 @@ from __future__ import annotations
 
 import json
 import os
-import runpy
 import tempfile
-from collections.abc import Callable
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 from agent_os_continuity_transactions import (
     BACKUP_DIR_REL,
@@ -18,14 +16,7 @@ from agent_os_continuity_transactions import (
     TRANSACTION_DIR_REL,
     ContinuityTransactionService,
 )
-
-ROOT = Path(__file__).resolve().parents[1]
-SUPPORT = runpy.run_path(str(ROOT / "_tools" / "test-continuity-transactions.py"))
-make_fixture = SUPPORT["make_fixture"]
-initialize = cast(
-    Callable[[Path], tuple[ContinuityTransactionService, dict[str, Any]]],
-    SUPPORT["initialize"],
-)
+from continuity_transactions.test_support import initialize, make_fixture
 
 
 def untouched(root: Path) -> bool:
