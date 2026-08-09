@@ -239,7 +239,7 @@
     {
       "id": "update-transaction-recovery",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-update-transaction.py"],
+      "argv": ["python3", ".agents/_tools/lifecycle/test_update_transaction_integration.py"],
       "expected_ok": true
     },
     {

@@ -1762,3 +1762,40 @@ automatic retry. Capacity replay cuối đạt `154/160` source-test và `26/120
 Final Review `12/12` khóa exact scope, move/anchor-only parity, eval/topology,
 manifest, active task và root cardinality `69`. A2 vẫn blocked cho đến durable A1
 handoff.
+
+## NAV-DOM-A2 — update-transaction integration placement
+
+A2 mở trên base `5a3afae` từ handoff
+`handoff-1645cde25ab72fa981ddd97d`. Inventory hiện hành xác nhận chỉ eval case
+`update-transaction-recovery` gọi trực tiếp root test; lifecycle topology đã sở hữu
+runtime `update_transaction.py` và focused shard `test_update_transaction.py`, nhưng
+chưa sở hữu integration path. Baseline độc lập đạt root `2/2`, owner-focused `8/8`
+và topology-foundation `8/8`, attempt 1, zero automatic retry.
+
+A2 move `test-update-transaction.py` sang
+`lifecycle/test_update_transaction_integration.py`, đổi duy nhất anchor `ROOT` từ
+`parents[1]` sang `parents[2]`, retarget eval trong cùng transaction và thêm một
+topology entry tự sở hữu. Integration shard chỉ phụ thuộc public lifecycle facade;
+không thêm test vào runtime dependency graph, không đổi facade, command surface,
+stdout, exit code hoặc hai case ID. Root cardinality mục tiêu là `68`.
+
+Architecture challenge giữ verdict **PASS_AFTER_DECOMPOSITION**: leaf có đúng sáu
+non-generated path, `207` dòng và hai case. Product/UX được khóa bằng zero runtime
+mutation; architecture bằng dependency một chiều test → facade; operations bằng
+anchor audit, direct invocation và recovery replay; cost bằng focused replay;
+compliance bằng chỉ retarget current eval; black-swan bằng provenance,
+portable-path và clean-worktree proof. Capacity Gate chạy trước mutation trên exact
+base, dùng ceiling `220` để bao trọn relocation `207` dòng cùng topology growth và
+đạt `ADMITTED`; không có fail-closed mutation state.
+
+### NAV-DOM-A2 Final Review
+
+Final implementation đạt integration `2/2`, owner-focused `8/8` và
+topology-foundation `8/8`; Ruff lint, AST parse, JSON validation và whitespace
+check sạch. Ruff format giữ nguyên các đoạn pre-existing của root baseline theo
+byte-parity contract; đối chiếu file tại `HEAD` trả cùng exit status. Documentation
+`6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`,
+provenance `10/10` và bounded Final Review `12/12` đều PASS tại attempt 1, zero
+automatic retry. Capacity replay đạt `214/220` source-test và `25/120` docs trước
+final evidence append; root cardinality đạt `68`. A3 tiếp tục blocked cho đến durable
+A2 handoff.

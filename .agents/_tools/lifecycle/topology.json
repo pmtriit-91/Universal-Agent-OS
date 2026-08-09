@@ -67,6 +67,13 @@
       "focused_shard": "_tools/lifecycle/test_update_transaction.py"
     },
     {
+      "entrypoint": "_tools/lifecycle/test_update_transaction_integration.py",
+      "owner": "lifecycle-update-transaction-integration-proof",
+      "role": "integration-test-shard",
+      "depends_on": ["_tools/agent_os_lifecycle.py"],
+      "focused_shard": "_tools/lifecycle/test_update_transaction_integration.py"
+    },
+    {
       "entrypoint": "_tools/lifecycle/builders.py",
       "owner": "lifecycle-builders-cli",
       "role": "manifest-fingerprint-builders-and-cli-dispatch",

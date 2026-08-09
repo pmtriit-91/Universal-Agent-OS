@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-a1-final",
-  "created_at": "2026-08-09T04:05:58Z",
+  "release_id": "aos15-w6-nav-dom-a2-final",
+  "created_at": "2026-08-09T04:18:19Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ddd514004897e2f74c37dd5073c2a05739b81e84"
+    "created_from_repository_head": "5a3afaeba60e8e3f5c919d458cede9a8adf69f08"
   },
   "excluded_scopes": [
     "project/**",
@@ -858,9 +858,14 @@
       "sha256": "a1be15f31f738ccd22e95c90acd7d43f00a78ec0dbb174b0183c0857bc91e599"
     },
     {
+      "path": "_tools/lifecycle/test_update_transaction_integration.py",
+      "type": "file",
+      "sha256": "ceef44f3d0ae9aa0895f527cc069a6f9587f68c8a300a21045ac0b7f7a0fb91b"
+    },
+    {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
-      "sha256": "02c49e7f1cf8f03ff43d88a3f15db0b95994b7ca920af60d3b561c808b35a881"
+      "sha256": "29a130f11d2e37826c0da625049ae08ac0f3d25ada315fd075c800fbe2552db6"
     },
     {
       "path": "_tools/lifecycle/update_planning.py",
@@ -1046,11 +1051,6 @@
       "path": "_tools/test-telemetry-privacy.py",
       "type": "file",
       "sha256": "e1ad132379fc1d633f42de93701261c4127211d6c7131f4e12a6a21cd4cd129e"
-    },
-    {
-      "path": "_tools/test-update-transaction.py",
-      "type": "file",
-      "sha256": "b3765506f2b452231154a39db59f03aa20bdea730ad8870c40f9fc725c9911f8"
     },
     {
       "path": "_tools/tooling_topology/root_cardinality.py",
@@ -1425,7 +1425,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "54244ae16ad0738b6bae56d0c77be90177cc17ad09ca8e26169602a76bc09df1"
+      "sha256": "a157aa134f45845c39c8fae01102a5f24a1fc68ec5054a4ecb5f74a59771df1b"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
