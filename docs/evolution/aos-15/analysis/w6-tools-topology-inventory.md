@@ -1550,3 +1550,98 @@ Documentation `6/6`, phase-review `6/6`, portable paths `12/12`, capacity
 contract `10/10`, manifest provenance `10/10` và Core `382/382` đều PASS.
 Capacity replay cuối đạt `0/120` dòng source-test và `35/80` dòng documentation.
 Final Review: **PASS**; không có blocker hoặc material finding mở trong F7.
+
+## NAV-DOM — inventory và decomposition root tests còn lại
+
+Inventory read-only tại base `7352b7a` lấy đúng tập hiện hành: `32` root
+`test-*.py` trừ ba stable aggregate `test-context-memory.py`,
+`test-continuity-portability.py` và `test-continuity-portability-w6.py`, còn `29`
+file, `6.778` dòng. Đây là ảnh chụp current tree; các số liệu NAV0/F6 cũ và receipt
+lịch sử không bị viết lại khi file tăng, giảm hoặc đổi owner.
+
+Mỗi file được chạy bằng supervisor độc lập, tối đa tám process đồng thời, timeout
+120 giây, attempt 1 và zero automatic retry. Kết quả đạt `29/29` file và `331/331`
+case. `27` file có current caller trong eval registry; transaction-lock còn có tool
+caller trực tiếp. Hai file không có caller hiện hành trong source/eval/workflow và
+non-evolution docs đã quét là preflight-capacity-admission và task-ledger-v2-contract;
+trạng thái này chỉ yêu cầu child inventory chứng minh parity hoặc retirement, không
+được tự suy là dead code.
+
+| Root test | Dòng | Case | Current caller | Owner child |
+| --- | ---: | ---: | --- | --- |
+| `test-agent-os-migrations.py` | 172 | 3 | eval | DOM-A |
+| `test-capability-lifecycle.py` | 506 | 23 | eval | DOM-B |
+| `test-committed-whitespace.py` | 130 | 7 | eval | DOM-F |
+| `test-continuity-transaction-lock.py` | 170 | 6 | eval + tool | DOM-C |
+| `test-continuity-transactions.py` | 423 | 16 | eval | DOM-C |
+| `test-continuity.py` | 736 | 36 | eval | DOM-C |
+| `test-control-center-security.py` | 167 | 14 | eval | DOM-D |
+| `test-control-center-transactions.py` | 157 | 10 | eval | DOM-D |
+| `test-cross-project-release.py` | 131 | 3 | eval | DOM-A |
+| `test-documentation-governance.py` | 170 | 6 | eval | DOM-F |
+| `test-eval-runner-diagnostics.py` | 286 | 15 | eval | DOM-F |
+| `test-notebooklm-behavioral-contract.py` | 155 | 7 | eval | DOM-B |
+| `test-phase-review-contract.py` | 154 | 6 | eval | DOM-F |
+| `test-portable-paths.py` | 164 | 12 | eval | DOM-F |
+| `test-preflight-capacity-admission.py` | 151 | 6 | none found | DOM-G |
+| `test-project-genesis-adversarial.py` | 590 | 52 | eval | DOM-E |
+| `test-project-genesis-transactions.py` | 302 | 7 | eval | DOM-E |
+| `test-project-genesis.py` | 197 | 9 | eval | DOM-E |
+| `test-publication-readiness.py` | 113 | 4 | eval | DOM-A |
+| `test-release-manifest-provenance.py` | 340 | 10 | eval | DOM-A |
+| `test-release-package.py` | 98 | 1 | eval | DOM-A |
+| `test-router-v2.py` | 100 | 18 | eval | DOM-B |
+| `test-skill-research-lab.py` | 131 | 14 | eval | DOM-B |
+| `test-task-capacity-contract.py` | 213 | 10 | eval | DOM-G |
+| `test-task-growth-ratchet.py` | 269 | 12 | eval | DOM-G |
+| `test-task-ledger-v2-contract.py` | 79 | 8 | none found | DOM-G |
+| `test-telemetry-privacy.py` | 320 | 10 | eval | DOM-B |
+| `test-update-planner.py` | 147 | 4 | eval | DOM-A |
+| `test-update-transaction.py` | 207 | 2 | eval | DOM-A |
+
+Decomposition khóa theo durable owner, không tạo thư mục “misc” hoặc mass-move:
+
+| Child | Durable owner boundary | File | Dòng | Case |
+| --- | --- | ---: | ---: | ---: |
+| DOM-A | lifecycle, release, publication và update | 7 | 1.208 | 27 |
+| DOM-B | capability, routing, research và telemetry/privacy | 5 | 1.212 | 72 |
+| DOM-C | continuity core, transaction và lock | 3 | 1.329 | 58 |
+| DOM-D | control-center security và transaction | 2 | 324 | 24 |
+| DOM-E | project genesis core, adversarial và transaction | 3 | 1.089 | 68 |
+| DOM-F | governance, eval diagnostics và portable policy | 5 | 904 | 46 |
+| DOM-G | capacity admission, growth và task ledger | 4 | 712 | 36 |
+| **Tổng** |  | **29** | **6.778** | **331** |
+
+### NAV-DOM architecture challenge và execution contract
+
+Challenge verdict: **PASS_AFTER_DECOMPOSITION** cho inventory, chưa cấp quyền
+implementation. Bốn root vượt ceiling `420` dòng là capability-lifecycle (`506`),
+continuity-transactions (`423`), continuity (`736`) và project-genesis-adversarial
+(`590`). Mười root vượt ceiling `10` case gồm bốn file trên cùng
+control-center-security, eval-runner-diagnostics, portable-paths, router-v2,
+skill-research-lab và task-growth-ratchet. Mỗi child phải inventory scenario/fixture,
+caller và topology riêng rồi reshard trước placement, hoặc chứng minh canonical
+nested parity trước khi retire facade; leaf vẫn bị khóa ở tối đa tám non-generated
+path, 420 dòng và 10 case.
+
+Rủi ro product/UX là suy dead code từ caller scan; architecture là trộn owner hoặc
+đổi import identity; operations là relative path, dirty-path parsing và CLI parity;
+scale/cost là replay tuần tự 331 case; compliance là rewrite historical evidence;
+black-swan là nested suite pass nhưng eval registry hoặc clean clone mất entrypoint.
+Controls tương ứng là current-versus-historical boundary, owner-scoped topology,
+direct function identity, independent supervised shards, zero-retry evidence,
+portable-path/provenance gates và terminal aggregate/registry parity.
+
+Exact next sau durable handoff chỉ là **NAV-DOM-A inventory/decomposition** trên
+refreshed base. DOM-B–G và mọi source implementation tiếp tục blocked cho đến khi
+child trước đóng receipt; Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là
+P3c.
+
+### NAV-DOM inventory Final Review
+
+Final Review: **PASS_AFTER_DECOMPOSITION**. Worktree có zero `_tools` mutation và
+root cardinality giữ `70`; Capacity replay đạt zero source/data và `95/220` dòng
+documentation. Documentation `6/6`, phase-review `6/6`, capacity `10/10`, portable
+paths `12/12`, provenance `10/10` và Core `382/382` đều PASS tại attempt 1, zero
+automatic retry. Không có blocker mở cho durable inventory handoff; quyền source
+implementation vẫn bị khóa theo execution contract từng child ở trên.
