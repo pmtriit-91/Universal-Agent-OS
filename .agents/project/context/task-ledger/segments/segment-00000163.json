@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000163",
+  "sequence": 163,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-c7-transaction-test-support",
+      "title": "Extract continuity transaction acceptance support",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/continuity_transactions/test_support.py",
+        ".agents/_tools/test-continuity-transaction-lock.py",
+        ".agents/_tools/continuity_portability/test_support.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_portability/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "2db8e6529639f1618ab56a3b82eb62cf30c9edfe",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T10:03:44Z",
+      "updated_at": "2026-08-09T10:12:54Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0ddfd6872afc0cf61a061f38.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/test-continuity-transaction-lock.py",
+        ".agents/_tools/continuity_portability/test_support.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/continuity_transactions/test_support.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000162",
+  "successor": null
+}
