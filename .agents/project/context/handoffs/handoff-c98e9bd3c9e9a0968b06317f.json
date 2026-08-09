@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c98e9bd3c9e9a0968b06317f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b10-research-remaining-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554",
+  "created_at": "2026-08-09T07:38:31Z",
+  "verified_outcomes": [
+    "DOM-B10 relocated duplicate-notebook-research plus optional connector, invalid-transition and receipt-tamper contracts into capability_research/test_remaining_contracts.py and retired the root test-skill-research-lab.py caller.",
+    "The remaining-contract shard passed 4/4 and candidate-corpus shard retained 10/10, preserving all 14/14 research acceptance cases under independent supervisors with attempt 1 and zero automatic retries.",
+    "Exact main AST was preserved; direct nested invocation bootstraps tools root, and the existing eval ID, capability-research topology and human-facing README command all target the nested owner with no executable root reference remaining.",
+    "Ruff, isolated-cache compile, JSON, diff, routing sync, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 394/394 and bounded Final Review 13/13 passed.",
+    "Final Capacity Gate remained ADMITTED at 117/180 source-test lines, 37/120 documentation lines and zero data growth; root cardinality decreased from 60 to 59. Content commit 73f57c5264de8c2aa0dbe8a5934465115e38f554 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-B11 must inventory and relocate exactly seven NotebookLM behavioral contracts atomically with their schema, skill, eval, documentation and topology dependencies under a dedicated notebooklm-research owner.",
+    "DOM-B11 must preserve NotebookLM source-scope, precedence and optional-runtime behavior; it must not fold those contracts into generic capability research or open later DOM families before its own bounded handoff.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B11 only: inventory the exact seven NotebookLM behavioral cases and every current schema, skill, eval, documentation and topology caller on the refreshed base, run independent baseline, architecture challenge and Capacity Gate, then claim one bounded dedicated notebooklm-research relocation with zero behavior change. Keep later DOM families and successors blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "d6430d7e1db8815d5f08e5893d35cd035627fd2e015b6c9eaa83279669e1ae99",
+      "git_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554"
+    },
+    {
+      "path": ".agents/_tools/capability_research/test_remaining_contracts.py",
+      "sha256": "2609a90c5847d8ac3143adaf42e17ef96aaacd4e69d4c61684154cf37c14fabe",
+      "git_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554"
+    },
+    {
+      "path": ".agents/_tools/capability_research/test_candidate_corpus.py",
+      "sha256": "69643ae9dd6d8dec988916846d8104aecb20fc3ee8c5fa979364a7cc1718992f",
+      "git_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554"
+    },
+    {
+      "path": ".agents/_tools/capability_research/topology.json",
+      "sha256": "a5a5d726c5c5227627ab589a78c459603eed5dd1f128df009058bcd909c41337",
+      "git_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "f1464e969590b4d9cb4297481e409dcd0a04e784698e99773b6017031cb1d410",
+      "git_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554"
+    },
+    {
+      "path": ".agents/README.md",
+      "sha256": "a3cbba52c860c5a93334e74fdf7c129d36cd90a1c1fc4c30011d929a40b00dc1",
+      "git_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "dcb0bbd5ea8779ee611b2f389eff983852b02ffec7e32aacfca8206f7d02e263",
+      "git_commit": "73f57c5264de8c2aa0dbe8a5934465115e38f554"
+    }
+  ],
+  "content_sha256": "a0e313d464ff139efe139984f4ddf82db2fae33f2617a63f0272dc76dc33db8e"
+}

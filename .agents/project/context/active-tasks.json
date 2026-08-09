@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-b10-research-remaining-contracts",
-      "title": "Relocate four remaining research contracts and retire root caller",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-skill-research-lab.py",
-        ".agents/_tools/capability_research/test_remaining_contracts.py",
-        ".agents/_tools/capability_research/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/README.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "0211f30b1e1c62c274693c5a9c523d3e7334ddd1",
-      "status": "active",
-      "claimed_at": "2026-08-09T07:34:30Z",
-      "updated_at": "2026-08-09T07:34:30Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5371f52870e938f097bc85f0.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-skill-research-lab.py",
-        ".agents/_tools/capability_research/test_candidate_corpus.py",
-        ".agents/_tools/capability_research/topology.json",
-        ".agents/evals/research-adversarial-corpus.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "f6cabe4047f14d071eac1a92b663d64aca7d869ffbec37467f5b48e74c800c55"
+    "sha256": "731a1d1185f5f903939b9bcd755cecdcb625005fc06009c87db37f627350541d"
   }
 }
