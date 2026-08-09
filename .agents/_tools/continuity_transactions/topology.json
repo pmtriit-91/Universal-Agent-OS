@@ -8,9 +8,21 @@
       "owner": "continuity-transactions-acceptance",
       "role": "stable-transaction-and-recovery-aggregate",
       "depends_on": [
+        "_tools/continuity_transactions/test_initialize_rollback_contracts.py",
         "_tools/continuity_transactions/test_support.py"
       ],
       "focused_shard": "_tools/test-continuity-transactions.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+      "owner": "continuity-transactions-initialize-rollback-acceptance",
+      "role": "initialize-confirmation-containment-list-and-rollback-contracts",
+      "depends_on": [
+        "_tools/agent_os_continuity_transactions.py",
+        "_tools/agent_os_context_memory.py",
+        "_tools/continuity_transactions/test_support.py"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_initialize_rollback_contracts.py"
     },
     {
       "entrypoint": "_tools/continuity_transactions/test_support.py",

@@ -10,7 +10,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-from agent_os_context_memory import canonical_hash, encoded, receipt_hash, sha256_bytes
+from agent_os_context_memory import receipt_hash, sha256_bytes
 from agent_os_continuity_transactions import (
     BACKUP_DIR_REL,
     BACKUP_INDEX_FIELDS,
@@ -19,6 +19,9 @@ from agent_os_continuity_transactions import (
     TRANSACTION_DIR_REL,
     TRANSACTION_RECEIPT_FIELDS,
     ContinuityTransactionService,
+)
+from continuity_transactions.test_initialize_rollback_contracts import (
+    evaluate_initialize_rollback_contracts,
 )
 from continuity_transactions.test_support import (
     SOURCE_ROOT,
@@ -32,95 +35,7 @@ from continuity_transactions.test_support import (
 
 def main() -> None:
     cases: list[tuple[str, bool]] = []
-
-    with tempfile.TemporaryDirectory(prefix="aos15-w4-init-") as temporary:
-        root = make_fixture(Path(temporary), configured=False)
-        service = ContinuityTransactionService(root)
-        plan = service.plan_initialize()
-        cases.append(
-            (
-                "initialize-plan-is-reviewable-and-non-applying",
-                plan.get("ok") is True
-                and plan["plan"]["operation"] == "initialize"
-                and (root / CATALOG_REL).exists() is False
-                and plan["plan"]["commit_created"] is False
-                and plan["plan"]["push_performed"] is False,
-            )
-        )
-        denied = service.apply(plan["plan"]["plan_id"], False)
-        cases.append(
-            (
-                "initialize-requires-explicit-confirmation",
-                denied.get("reason_codes") == ["WRITE_CONFIRMATION_REQUIRED"]
-                and not (root / CATALOG_REL).exists(),
-            )
-        )
-        malicious = deepcopy(plan["plan"])
-        active_tasks = root / "project/context/active-tasks.json"
-        active_before = active_tasks.read_bytes()
-        malicious_change = malicious["changes"][0]
-        malicious_change["path"] = "project/context/active-tasks.json"
-        malicious_change["before_base64"] = encoded(active_before)
-        malicious_change["before_sha256"] = sha256_bytes(active_before)
-        malicious_change["after_base64"] = encoded(b"{}\n")
-        malicious_change["after_sha256"] = sha256_bytes(b"{}\n")
-        malicious["exact_diff"] = service.render_exact_diff(malicious["changes"])
-        malicious["plan_id"] = canonical_hash(
-            {
-                key: value
-                for key, value in malicious.items()
-                if key not in {"plan_id", "content_sha256"}
-            }
-        )[:24]
-        malicious["content_sha256"] = receipt_hash(malicious)
-        write_json(service.plans / f"{malicious['plan_id']}.json", malicious)
-        escaped = service.apply(malicious["plan_id"], True)
-        cases.append(
-            (
-                "rehashed-plan-cannot-write-outside-continuity-targets",
-                escaped.get("reason_codes") == ["CONTINUITY_PLAN_CHANGES_INVALID"]
-                and active_tasks.read_bytes() == active_before,
-            )
-        )
-        applied = service.apply(plan["plan"]["plan_id"], True)
-        receipt = applied.get("receipt", {})
-        cases.append(
-            (
-                "initialize-materializes-catalog-backup-projection-and-receipt",
-                applied.get("ok") is True
-                and applied.get("health", {}).get("topology_state") == "complete"
-                and (root / CATALOG_REL).is_file()
-                and (root / PROJECTION_REL).is_file()
-                and (
-                    root / TRANSACTION_DIR_REL / f"{receipt.get('transaction_id')}.json"
-                ).is_file()
-                and receipt.get("source_generation") is None
-                and receipt.get("target_generation") == 1
-                and receipt.get("source_deleted") is False
-                and receipt.get("owner_confirmation_performed") is False
-                and receipt.get("raw_conversation_stored") is False,
-            )
-        )
-        transaction_list = service.list_transactions()
-        cases.append(
-            (
-                "transaction-list-validates-durable-receipts",
-                transaction_list.get("ok") is True
-                and len(transaction_list.get("transactions", [])) == 1,
-            )
-        )
-        rollback_plan = service.plan_rollback(receipt["transaction_id"])
-        rollback = service.apply(rollback_plan["plan"]["plan_id"], True)
-        cases.append(
-            (
-                "rollback-restores-unconfigured-by-exact-backup",
-                rollback.get("ok") is True
-                and rollback.get("health", {}).get("state") == "UNCONFIGURED"
-                and not (root / CATALOG_REL).exists()
-                and not (root / PROJECTION_REL).exists()
-                and rollback.get("receipt", {}).get("rollback_verified") is True,
-            )
-        )
+    cases.extend(evaluate_initialize_rollback_contracts())
 
     with tempfile.TemporaryDirectory(prefix="aos15-w4-c20-") as temporary:
         root = make_fixture(Path(temporary), configured=True)

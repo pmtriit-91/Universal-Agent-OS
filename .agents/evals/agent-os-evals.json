@@ -332,6 +332,13 @@
       "expected_ok": true
     },
     {
+      "id": "continuity-transaction-initialize-rollback-contracts",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "continuity-offline-portability",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-continuity-portability.py"],
