@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8a73c39bd064b8d2df087eb7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a-inventory-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "bdb18f8e94ca80ce9662a3d7758c0a9695336640",
+  "created_at": "2026-08-09T03:58:00Z",
+  "verified_outcomes": [
+    "DOM-A inventory on base f6099bd reproduced the exact seven lifecycle, release, publication and update root tests at 1208 lines; seven independent supervised suites passed 27/27 cases at attempt one and zero automatic retries.",
+    "All eight existing lifecycle focused shards also ran independently and passed 64/64. Their structural, identity and owner contracts do not replace the root integration scenarios, so none of the seven roots has sufficient canonical nested parity for retirement.",
+    "Architecture challenge returned PASS_AFTER_DECOMPOSITION for inventory. Seven one-file leaves A1 through A7 route three integrations into lifecycle, one into migration, two into release_packaging and one into publication, with facade-owned topology and same-transaction eval retargeting; every leaf stays within seven paths, 420 lines and 10 cases.",
+    "The first Capacity input failed closed because a temporary envelope omitted three required schema fields, and the first claim input failed closed because it included the engine-owned base_commit key. Corrected independent invocations were ADMITTED and successfully claimed; neither invalid input mutated source or project state.",
+    "Capacity replay passed at zero source/data and 78/180 documentation lines. Documentation 6/6, phase-review 6/6, capacity 10/10, portable paths 12/12, provenance 10/10, Core 382/382 and Final Review 11/11 passed with zero tools mutation and root cardinality 70.",
+    "Content commit bdb18f8 was pushed to origin/main. The inventory grants no mass-move authority; only A1 update-planner integration placement may open after standard refresh and continuation."
+  ],
+  "unresolved_risks": [
+    "A1 must audit relative path anchors after moving test-update-planner.py, preserve all four case IDs and direct stdout/exit behavior, update lifecycle topology and eval registry in one bounded transaction, and prove root cardinality 69.",
+    "A2 through A7 remain blocked until predecessor handoff. New migration, release_packaging and publication topologies must be bootstrapped only in their owning leaves rather than pre-created by A1.",
+    "DOM-B through DOM-G, NAV-X and P2a2b remain blocked. Project Genesis is still missing by owner state and the 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside DOM-A."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-DOM-A1 update-planner integration placement only on the refreshed base. Reproduce the four root cases, run Capacity Gate for the exact root/destination/eval/lifecycle-topology/docs/manifest scope, move the file with required anchor corrections, retarget eval and topology atomically, and require focused plus direct parity before handoff.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "dacb666be652ea6e8264ff2c44603f8ce2c9b72377c13a4cbd3d2a1e9c7f2f7a",
+      "git_commit": "bdb18f8e94ca80ce9662a3d7758c0a9695336640"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3781de174c8e05b8af2fcc960145ca731c12ea99adcbeb09c966bf29206910b1",
+      "git_commit": "bdb18f8e94ca80ce9662a3d7758c0a9695336640"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "bdb18f8e94ca80ce9662a3d7758c0a9695336640"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/topology.json",
+      "sha256": "3ae46540b2138ad88bcaa931d87278f00249ce3eac415535fcdf7ae8ba5fa26b",
+      "git_commit": "bdb18f8e94ca80ce9662a3d7758c0a9695336640"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "5c87927807c49aa7158d07fd842521ff6e3e07012fc008d248863bad8a40451b",
+      "git_commit": "bdb18f8e94ca80ce9662a3d7758c0a9695336640"
+    }
+  ],
+  "content_sha256": "07145ca68b18d84d15643602f62e8144f02285403bca3f785c8ccb0dfdd93108"
+}
