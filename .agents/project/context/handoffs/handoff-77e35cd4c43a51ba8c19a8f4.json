@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-77e35cd4c43a51ba8c19a8f4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a5-release-package-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e1f03a3671e886cc0e36f316c07cae01755a5b41",
+  "created_at": "2026-08-09T04:38:02Z",
+  "verified_outcomes": [
+    "A5 moved the 98-line one-case release package integration test to release_packaging/test_release_package.py and changed only ROOT from parents[1] to parents[2], preserving output, exit behavior and package runtime.",
+    "A5 bootstrapped release_packaging/topology.json around package-release.py, registered one-hop discovery, strengthened the existing index consumer, retargeted eval and reduced root cardinality to 65.",
+    "Package integration passed 1/1, index consumer 8/8 and Final Review 12/12 at attempt one with zero automatic retries. Baseline Ruff debt was preserved under anchor-only parity.",
+    "Sealed Capacity passed at 127/140 source-test, 35/120 docs and zero data. Documentation 6/6, phase-review 6/6, capacity 10/10, portable 12/12, provenance 10/10 and Core 384/384 passed.",
+    "Content commit e1f03a3 was pushed to origin/main with manifest release aos15-w6-nav-dom-a5-final. A5 grants authority only to A6 after durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "A6 must move the 131-line three-case cross-project release test to release_packaging/test_cross_project_release.py, add a separate topology entry, retarget eval atomically and prove root cardinality 64.",
+    "A7 remains blocked until A6 handoff. DOM-B through DOM-G, NAV-X and P2a2b remain blocked; cumulative review trigger remains P3c.",
+    "Project Genesis is owner-state missing and 23 historical evidence warnings remain legacy non-blocking."
+  ],
+  "next_action": "After handoff/refresh, open NAV-DOM-A6 only. Inventory test-cross-project-release.py, callers and anchors, then run exact Capacity Gate and claim before mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "9d3533d78ced0a34e02368973a2ff9251569cba463a8fae32f86047419fd7f48",
+      "git_commit": "e1f03a3671e886cc0e36f316c07cae01755a5b41"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f573b56bb19a9fcab69b568e628c10cef3a9febea6537e3f843118c82baea3b9",
+      "git_commit": "e1f03a3671e886cc0e36f316c07cae01755a5b41"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "2196c5c8532eb0f5b2ceb7fc60ff6b277f24c8e45a77187224df15411a6c1b72",
+      "git_commit": "e1f03a3671e886cc0e36f316c07cae01755a5b41"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "13d015e3aaa6d9dc3720ce277a40d0a3274f5c8555c3328ed4fc0482aae25228",
+      "git_commit": "e1f03a3671e886cc0e36f316c07cae01755a5b41"
+    },
+    {
+      "path": ".agents/_tools/release_packaging/topology.json",
+      "sha256": "789e1aa670fcd87f13cc74807821571e11d9ecd7e3073f60eb801d7e45c60576",
+      "git_commit": "e1f03a3671e886cc0e36f316c07cae01755a5b41"
+    },
+    {
+      "path": ".agents/_tools/release_packaging/test_release_package.py",
+      "sha256": "1c95f4d94fb2dcc8fc8067b9df80a1cd16b222f02d2fa2f357f15b7da4f4d003",
+      "git_commit": "e1f03a3671e886cc0e36f316c07cae01755a5b41"
+    }
+  ],
+  "content_sha256": "369ec5f862da5cb9b43d5964ec0637fd6813ccc26d58b6a284d4a13730e61812"
+}
