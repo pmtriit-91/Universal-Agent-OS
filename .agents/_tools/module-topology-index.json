@@ -17,6 +17,11 @@
       "topology": "_tools/migration/topology.json"
     },
     {
+      "domain": "release-packaging",
+      "public_facade": "_tools/package-release.py",
+      "topology": "_tools/release_packaging/topology.json"
+    },
+    {
       "domain": "continuity-portability-restore",
       "public_facade": "_tools/agent_os_continuity_portability_restore.py",
       "topology": "_tools/continuity_portability_restore/topology.json"

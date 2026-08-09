@@ -1879,3 +1879,38 @@ portable paths `12/12` và provenance `10/10` đều PASS. Capacity replay trư�
 evidence append đạt `200/220` source-test, `25/120` docs và zero data; manifest có
 `383` entry do topology mới, root cardinality đạt `66`. A5 tiếp tục blocked cho đến
 durable A4 handoff.
+
+## NAV-DOM-A5 — release-package integration placement
+
+A5 mở trên base `bc9b19c` từ handoff
+`handoff-6a2e1adf8a78a28244c00375`. Inventory xác nhận chỉ eval case
+`release-package-purity` gọi trực tiếp root test; target domain chưa tồn tại. Baseline
+độc lập đạt package integration `1/1` và one-hop index consumer `8/8`, attempt 1,
+zero automatic retry.
+
+A5 move `test-release-package.py` sang
+`release_packaging/test_release_package.py`, đổi duy nhất anchor `ROOT` từ
+`parents[1]` sang `parents[2]`, bootstrap domain topology quanh facade thật
+`package-release.py`, đăng ký root index, retarget eval và mở rộng index-consumer
+proof trong cùng transaction. Không đổi packaging runtime, client bridge contract,
+stdout, exit code hoặc case ID. Root cardinality mục tiêu là `65`.
+
+Architecture challenge verdict **PASS_AFTER_DECOMPOSITION**: exact scope có bảy
+non-generated path và một behavior concern. Package purity, application-owned scope
+exclusion, deterministic tree digest, client bridge parity và partial topology được
+khóa bằng integration case, one-hop consumer, Core/provenance và portable-path gates.
+Capacity Gate chạy trước mutation trên exact base với ceiling `140` và đạt
+`ADMITTED`.
+
+### NAV-DOM-A5 Final Review
+
+Final implementation đạt package integration `1/1`, one-hop index consumer `8/8`
+và bounded Final Review `12/12`, attempt 1, zero automatic retry. JSON, AST và
+whitespace validation sạch. Ruff giữ nguyên import-order/format debt có sẵn của root
+baseline theo anchor-only parity contract; đối chiếu file tại `HEAD` trả cùng status.
+
+Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths
+`12/12` và provenance `10/10` đều PASS. Capacity replay trước final evidence append
+đạt `127/140` source-test, `22/120` docs và zero data; manifest có `384` entry do
+topology mới, root cardinality đạt `65`. A6 tiếp tục blocked cho đến durable A5
+handoff.

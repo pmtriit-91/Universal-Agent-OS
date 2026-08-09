@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-a4-final",
-  "created_at": "2026-08-09T04:32:10Z",
+  "release_id": "aos15-w6-nav-dom-a5-final",
+  "created_at": "2026-08-09T04:37:05Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1deed4479883e49b98a025f1243bb84fb69f9d7b"
+    "created_from_repository_head": "bc9b19c9b0e0c94de768dba6799093093c865f05"
   },
   "excluded_scopes": [
     "project/**",
@@ -690,7 +690,7 @@
     {
       "path": "_tools/continuity_portability_restore/test_target_analysis.py",
       "type": "file",
-      "sha256": "e6604ede9494086cdf4774eda61f895d079316a979e90752883d50f9c255065a"
+      "sha256": "d44c042ecb26205ecbc88632315c6a9ece6af982a1143ecf7c4bb0003352cdf2"
     },
     {
       "path": "_tools/continuity_portability_restore/topology.json",
@@ -895,7 +895,7 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "40ee559c54a281b14edcedeafcf8288bcb2934b3a47e101ec5bbb67f44e3f98e"
+      "sha256": "13d015e3aaa6d9dc3720ce277a40d0a3274f5c8555c3328ed4fc0482aae25228"
     },
     {
       "path": "_tools/module-topology.json",
@@ -911,6 +911,16 @@
       "path": "_tools/preflight.py",
       "type": "file",
       "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574"
+    },
+    {
+      "path": "_tools/release_packaging/test_release_package.py",
+      "type": "file",
+      "sha256": "1c95f4d94fb2dcc8fc8067b9df80a1cd16b222f02d2fa2f357f15b7da4f4d003"
+    },
+    {
+      "path": "_tools/release_packaging/topology.json",
+      "type": "file",
+      "sha256": "789e1aa670fcd87f13cc74807821571e11d9ecd7e3073f60eb801d7e45c60576"
     },
     {
       "path": "_tools/run-agent-os-evals.py",
@@ -1021,11 +1031,6 @@
       "path": "_tools/test-publication-readiness.py",
       "type": "file",
       "sha256": "63b9e9d87d843b3ce12a67b289249f14d998ce234bcd019e086243418262f94e"
-    },
-    {
-      "path": "_tools/test-release-package.py",
-      "type": "file",
-      "sha256": "17d0eb952de26690abbe514e4653abc38eb86c942e46771ccccedaf3f727dfaf"
     },
     {
       "path": "_tools/test-router-v2.py",
@@ -1430,7 +1435,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "282d745f8b37e13b86126244e0c159c941e4facebfa546445398fde1109d2be9"
+      "sha256": "2196c5c8532eb0f5b2ceb7fc60ff6b277f24c8e45a77187224df15411a6c1b72"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

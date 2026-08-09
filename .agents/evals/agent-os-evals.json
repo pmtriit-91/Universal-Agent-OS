@@ -245,7 +245,7 @@
     {
       "id": "release-package-purity",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-release-package.py"],
+      "argv": ["python3", ".agents/_tools/release_packaging/test_release_package.py"],
       "expected_ok": true
     },
     {

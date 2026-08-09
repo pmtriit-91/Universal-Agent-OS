@@ -37,6 +37,7 @@ def main() -> None:
             "continuity-portability-restore",
             "continuity-transactions",
             "migration",
+            "release-packaging",
             "tooling-topology",
         }
         <= set(domains)
@@ -46,6 +47,8 @@ def main() -> None:
         and domains["continuity-transactions"]["topology"]
         == "_tools/continuity_transactions/topology.json"
         and domains["migration"]["topology"] == "_tools/migration/topology.json"
+        and domains["release-packaging"]["topology"]
+        == "_tools/release_packaging/topology.json"
         and domains["tooling-topology"]["topology"]
         == "_tools/tooling_topology/topology.json",
     )
