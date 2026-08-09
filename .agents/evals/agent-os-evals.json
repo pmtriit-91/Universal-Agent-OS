@@ -279,7 +279,7 @@
     {
       "id": "committed-whitespace-assurance",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-committed-whitespace.py"],
+      "argv": ["python3", ".agents/_tools/lifecycle/test_committed_whitespace.py"],
       "expected_ok": true
     },
     {

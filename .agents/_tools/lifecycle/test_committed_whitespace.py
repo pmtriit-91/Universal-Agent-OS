@@ -9,9 +9,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-CHECKER = ROOT / "_tools" / "check-committed-whitespace.py"
-WORKFLOW = ROOT.parent / ".github" / "workflows" / "agent-os-ci.yml"
+AGENTS_ROOT = Path(__file__).resolve().parents[2]
+CHECKER = AGENTS_ROOT / "_tools" / "check-committed-whitespace.py"
+WORKFLOW = AGENTS_ROOT.parent / ".github" / "workflows" / "agent-os-ci.yml"
 
 
 def run(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:

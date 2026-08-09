@@ -4378,3 +4378,52 @@ capacity `10/10`, growth `12/12`, portable paths `12/12`, provenance `10/10` và
 `416/416`. Bounded Final Review verdict: **PASS**. Chỉ DOM-F1 được phép mở sau
 content commit, durable DOM-F0 handoff và Context Memory refresh; mọi successor khác
 vẫn blocked.
+
+## NAV-DOM-F1 — committed-whitespace relocation/root retirement
+
+DOM-F1 mở trên claim commit `331f1de` từ handoff
+`handoff-7a65c1457b2f10ae0790b3a7` sau Context Memory refresh `FRESH`. Root baseline
+có 130 dòng, 4.800 byte, SHA-256
+`1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5`; output
+order bảy case có SHA-256
+`9bf1352a40912f8b8a461bb3c73143067730fcf1271645966b49db8ccd417ee5` và đạt
+`7/7`, attempt 1, zero automatic retry.
+
+Architecture challenge không có blocker. Fixture kiểm manual CI/release range và
+`check-committed-whitespace.py`, vì vậy owner hiện hữu `lifecycle` phù hợp hơn việc
+tạo domain governance tổng hợp dễ trở thành misc bucket. Product, UX, API, CLI,
+checker và workflow behavior là non-goal. Material risk là nested path resolve sai,
+function AST hoặc case order drift, eval/topology retarget không nguyên tử, root
+caller còn sống và root cardinality không giảm. Controls là exact AST hash của
+`run`, `git`, `commit`, `check`, `main`, output-order hash, atomic eval/topology
+retarget, zero-live-reference proof và clean-clone replay.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với sáu non-generated path,
+ceiling `420` source-test, `120` documentation, zero data, tối đa bảy case và tools
+root baseline `50`. Watchdog dùng timeout `120` giây, heartbeat `5` giây,
+process-tree kill và zero automatic retry. DOM-F2 cùng mọi successor vẫn blocked đến
+focused/eval parity `7/7`, exact AST/order/topology/zero-reference proof, root
+cardinality `50→49`, governance/Core gates, bounded Final Review, durable handoff và
+Context refresh. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-F1 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ relocate fixture vào owner `lifecycle`, retarget
+topology/eval và retire root; không đổi product, UX, API, CLI, checker, workflow hay
+case behavior, không thêm duplicate owner và không mở successor. Năm function AST
+`run`, `git`, `commit`, `check`, `main` giữ exact baseline hash; bảy case giữ exact
+order hash `9bf1352a40912f8b8a461bb3c73143067730fcf1271645966b49db8ccd417ee5`.
+Eval row và topology cùng trỏ đến nested path, root caller bằng zero và direct tools
+cardinality giảm đúng `50→49`.
+
+Focused đạt `7/7`, canonical eval row `1/1`; Ruff, Pyright và compile sạch. Shared
+`8/8`, release tree `8/8`, documentation `6/6`, phase-review `6/6`, capacity
+`10/10`, growth `12/12`, portable paths `12/12`, provenance `10/10`, root-cardinality
+`12/12` và Core `416/416` đều pass, attempt 1 và zero automatic retry cho các shard
+JSON-native. Final Capacity Gate giữ `ADMITTED` tại `137/420` source-test,
+`49/120` documentation, zero data, tối đa bảy case, không có offending path; generated
+manifest tách riêng. Exact staged-patch clean clone lặp lại focused `7/7`, shared
+`8/8`, root-cardinality `12/12`, Core `416/416`, exact AST/order/eval/topology và
+zero-live-root-reference proof. Bounded Final Review verdict: **PASS**. Chỉ DOM-F2
+được phép mở sau content commit, durable DOM-F1 handoff và Context Memory refresh;
+mọi successor khác vẫn blocked.

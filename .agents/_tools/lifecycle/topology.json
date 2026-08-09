@@ -86,6 +86,13 @@
       "role": "integration-test-shard",
       "depends_on": ["_tools/agent_os_lifecycle.py"],
       "focused_shard": "_tools/lifecycle/test_release_manifest_provenance.py"
+    },
+    {
+      "entrypoint": "_tools/lifecycle/test_committed_whitespace.py",
+      "owner": "lifecycle-committed-range-whitespace-assurance",
+      "role": "manual-ci-committed-range-whitespace-regression-proof",
+      "depends_on": ["_tools/check-committed-whitespace.py"],
+      "focused_shard": "_tools/lifecycle/test_committed_whitespace.py"
     }
   ]
 }

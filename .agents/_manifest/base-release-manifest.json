@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-f0-governance-eval-portable-inventory",
-  "created_at": "2026-08-09T16:41:33Z",
+  "release_id": "aos15-w6-nav-dom-f1-committed-whitespace-relocation",
+  "created_at": "2026-08-09T17:47:06Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7c204196e54877f3379b5966c9e6f0ffe2916a68"
+    "created_from_repository_head": "331f1dee5819087e9b567318678f836da97d4b7f"
   },
   "excluded_scopes": [
     "project/**",
@@ -968,6 +968,11 @@
       "sha256": "f441108fbda48195787a38a45367b58a65c9f5b207f4a839e6dcb46808451aff"
     },
     {
+      "path": "_tools/lifecycle/test_committed_whitespace.py",
+      "type": "file",
+      "sha256": "3924a82a402b6098c7dff6c47fe63d7d14a70e93a50e27cc89623875c05ca9c9"
+    },
+    {
       "path": "_tools/lifecycle/test_core_validation.py",
       "type": "file",
       "sha256": "b52ff4d4cacb5f855696c4017256ac4d8a4a126a9e40a726c70999c20dacb0cd"
@@ -1015,7 +1020,7 @@
     {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
-      "sha256": "8462cf6d72f88d1476ddc770022b61c1e1c5796c6b86158f5fa87c5db8943b60"
+      "sha256": "a84ca4f36ef25253760ba6f45d3fe180577c233631b0bbf9762728c0a5a11425"
     },
     {
       "path": "_tools/lifecycle/update_planning.py",
@@ -1161,11 +1166,6 @@
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
       "sha256": "38cc0c5ddea018c3e5e1f4eef5f7328b3591843591d0daa4737176d28c206fbf"
-    },
-    {
-      "path": "_tools/test-committed-whitespace.py",
-      "type": "file",
-      "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5"
     },
     {
       "path": "_tools/test-context-memory.py",
@@ -1595,7 +1595,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "66ecec933e7bb909fa5dcd9972caf67d63a286c018237c38b2700f5d546f3f2e"
+      "sha256": "fcc1a02e5c33208e5c697e62bd956fdf3e9588bed351efca4ef9106d185c9c0c"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
