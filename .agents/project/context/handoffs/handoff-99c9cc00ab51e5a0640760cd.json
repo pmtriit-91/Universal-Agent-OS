@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-99c9cc00ab51e5a0640760cd",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-d2-transaction-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608",
+  "created_at": "2026-08-09T11:48:36Z",
+  "verified_outcomes": [
+    "DOM-D2 moved the exact repository, desired, reason and main AST plus all ten settings transaction cases into control_center/test_transaction_contracts.py; the only module-level addition is the tools-root direct-execution bootstrap.",
+    "The control-center-transactions eval and all transaction/support topology fields now target the nested owner. The old test-control-center-transactions.py root is retired and live caller audit found no remaining source caller outside durable generated/runtime history.",
+    "Independent supervised replay passed transaction 10/10 and security regression 14/14 at attempt 1 with zero automatic retry. Exact proof passed 7/7, bounded Final Review passed 13/13, and Ruff, Pyright, compile, JSON and diff checks passed.",
+    "Release purity 1/1, documentation 6/6, phase review 6/6, capacity 10/10, growth ratchet 12/12, portable paths 12/12, provenance 10/10 and routing passed; Core/manifest are 406/406 and lifecycle/Adapter remains BOUND.",
+    "Final Capacity Gate remained ADMITTED at 139/420 source-test lines, 42/120 documentation lines and zero data growth; tools-root cardinality decreased from 55 to 54. Content commit 318fa9b43b7f3c7b8d33b74280317274cc4e1608 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-D3 must split only the first ten static/read/token/host/origin/malformed-JSON security contracts into a nested focused owner while preserving the four two-phase/memory/session/bind cases and the 14-case aggregate behavior at the existing security root for DOM-D4.",
+    "DOM-D4 through DOM-D5, DOM-E through DOM-G, NAV-X and P2a2b remain blocked until predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-D3 only. Extract exactly the first ten static/read/token/host/origin/malformed-JSON security cases into control_center/test_security_contracts.py with one-way imports and an explicit focused runner. Keep test-control-center-security.py as the 14-case aggregate and retain the final four two-phase apply, memory plan-only, session-expiry and non-localhost bind cases there for DOM-D4; do not retire the security root in DOM-D3. Preserve exact case IDs/order, repository fixture semantics, aggregate security 14/14 and transaction regression 10/10 under independent supervisors. Update the control_center topology only within the claimed envelope, run Capacity Gate and bounded Final Review, and do not open DOM-D4 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "a629b287dd14e493a91a30d8cd5122706ebae282f688f0028d77710f1e199dca",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "56579ce678f6357c2a17e03e2b848b2aab2fee670250ebca76e5bdec126040c4",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    },
+    {
+      "path": ".agents/_tools/control_center/test_transaction_contracts.py",
+      "sha256": "87af3efb933bf6fd05596772b945fcb040ffebe3393c708b39183fec1acd2fc2",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    },
+    {
+      "path": ".agents/_tools/control_center/test_support.py",
+      "sha256": "63fd4ad0b172f23b5dfd07003a3e51da9fcea34576e385882e8880a0d5dbb479",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    },
+    {
+      "path": ".agents/_tools/control_center/topology.json",
+      "sha256": "28f5aa1ca474b96bb6ce2704de62a8d928f6f0a7680e4727b13dd1ac13e882cd",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    },
+    {
+      "path": ".agents/_tools/test-control-center-security.py",
+      "sha256": "faf9c840c0f48a06544098657150e44e2fed69421285a87903babca43f87ea9f",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "cac635e3fc02f5cf89608b4341d75e07bb72f3a48dff4f53b83fd8f0941a1fde",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-a0fc70cb9bfc6e551aa4569d.json",
+      "sha256": "d90dfc3f5da4d28373c040e9355e0520ebe0c83d49430a7e396f2ebd62eb9da1",
+      "git_commit": "318fa9b43b7f3c7b8d33b74280317274cc4e1608"
+    }
+  ],
+  "content_sha256": "82bcc7199912267f22f7bf1c638c0310a19843544f1157b2cb263ef2891479f8"
+}
