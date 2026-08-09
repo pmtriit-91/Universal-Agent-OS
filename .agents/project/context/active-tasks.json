@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-e-inventory",
-      "title": "Inventory and decompose Project Genesis test roots",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "411494d6468c8cbc813e3c6bda2d7f891b278294",
-      "status": "active",
-      "claimed_at": "2026-08-09T12:18:41Z",
-      "updated_at": "2026-08-09T12:18:41Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-c67d27e7bb2e29b6ea193ef6.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-project-genesis-adversarial.py",
-        ".agents/_tools/test-project-genesis-transactions.py",
-        ".agents/_tools/test-project-genesis.py",
-        ".agents/_tools/agent_os_genesis.py",
-        ".agents/_tools/agent_os_genesis_transactions.py",
-        ".agents/evals/project-genesis-adversarial.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/module-topology-index.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9bcbb2f844c1f09e7b329104cb4910f5eb62644cd7fa5ef66c1c099e2a914f36"
+    "sha256": "1757895a53382fc757f1d60943f8f35e177fb1d10a57a3a0be5949c755ed641a"
   }
 }
