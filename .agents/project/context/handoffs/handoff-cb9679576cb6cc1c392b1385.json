@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "id": "handoff-cb9679576cb6cc1c392b1385",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b11-notebooklm-behavioral-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7",
+  "created_at": "2026-08-09T07:46:46Z",
+  "verified_outcomes": [
+    "DOM-B11 relocated the exact seven NotebookLM source-scope, continuity, precedence, export and read-only behavioral contracts into notebooklm_research/test_behavioral_contract.py and retired the root caller.",
+    "The dedicated shard passed 7/7 with precedence and schema PASS under attempt 1 and zero automatic retries; exact four function AST and file mode were preserved while ROOT moved to parents[2] and the pre-existing unused sys import was removed without behavior change.",
+    "The existing eval ID targets the nested owner; dedicated topology binds the NotebookLM skill facade to registry, descriptor, trace schema and fixture corpus, while all five behavior authorities remained byte-unchanged.",
+    "Ruff, isolated-cache compile, JSON, diff, catalog routes 8/8, routing sync, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 395/395 and bounded Final Review 14/14 passed.",
+    "Final Capacity Gate remained ADMITTED at 186/260 source-test lines, 41/120 documentation lines and zero data growth; root cardinality decreased from 59 to 58. Content commit 465998aaefcfdfbf5d98d83124dd53f31330f2a7 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-B requires a separate read-only parent closeout before DOM-C: replay the exact 72 integration cases across capability lifecycle, telemetry privacy, routing, capability research and NotebookLM research plus the 64 unique capability-focused cases.",
+    "Parent closeout must prove all five original DOM-B root paths are absent from current executable callers, every nested owner is discoverable through topology, and no product, UX, CLI, API or runtime behavior changed.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open DOM-B parent closeout only: inventory the current nested shard/eval/topology set on the refreshed base, run independent read-only supervisors proving 72/72 integration cases and 64/64 unique capability-focused cases, audit retirement of the five original DOM-B root callers and one-hop topology discovery, then persist a documentation-only parent verdict with its own Capacity Gate, Final Review and handoff. Do not open DOM-C until that parent closeout is durably complete.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "73d1e51cdde1137ecdfed9395e030be59369e9724b0c38739986e80db1be08b1",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/_tools/notebooklm_research/test_behavioral_contract.py",
+      "sha256": "93091f3f4d38679b76923b1e988396724ae91c175958b36ec28dd203105601da",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/_tools/notebooklm_research/topology.json",
+      "sha256": "33130206c9feaff243bc9e50dcccf86d96481a412d4677ce3e045880fbc1ea8c",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/evals/notebooklm-behavioral-evals.json",
+      "sha256": "c4d4a590cfe071055123872c4f0e97feb296e16e3fa96a4c55d8329f83a07666",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/core/contracts/notebooklm-research-trace.schema.json",
+      "sha256": "499e0e7eebf6e45ab3b2fd9ad8b7da9ed86a0eada35ca68d92a760cbc9968edb",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/routing/capability-registry.json",
+      "sha256": "b541cd73ee3b697b827de9387c0b38fa5c51ea176708d1c7ec1f5f0fb3e6cb2d",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/routing/capability-descriptors.json",
+      "sha256": "36ba75bb96b26c8d185b7edc8cdb6b7eb557f99eb39cbd84cd43c7f000fd2cca",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/skills/notebooklm-research/SKILL.md",
+      "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "fdc99e4e8c32a68431e47fdb067b1e17e0f757ea61b4e04ce3d95328f8b43cdf",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b13a5b955809cee8bde77257e09b91f8515787e80dd64b63b9fe197d3e5e2609",
+      "git_commit": "465998aaefcfdfbf5d98d83124dd53f31330f2a7"
+    }
+  ],
+  "content_sha256": "78b3e3b89c628b4fae3877b7060bd6c38351f3ea87114f45450ba9eb16e20bc0"
+}
