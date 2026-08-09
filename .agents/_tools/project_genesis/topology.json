@@ -4,11 +4,11 @@
   "public_facade": "_tools/agent_os_genesis.py",
   "entries": [
     {
-      "entrypoint": "_tools/test-project-genesis.py",
+      "entrypoint": "_tools/project_genesis/test_lifecycle_contracts.py",
       "owner": "project-genesis-lifecycle-acceptance",
       "role": "derived-lifecycle-state-and-confirmation-acceptance",
       "depends_on": ["_tools/project_genesis/test_support.py", "_tools/agent_os_genesis.py"],
-      "focused_shard": "_tools/test-project-genesis.py"
+      "focused_shard": "_tools/project_genesis/test_lifecycle_contracts.py"
     },
     {
       "entrypoint": "_tools/test-project-genesis-transactions.py",
@@ -29,7 +29,7 @@
       "owner": "project-genesis-acceptance-support",
       "role": "shared-lifecycle-fixture-and-confirmation-primitives",
       "depends_on": ["_tools/agent_os_genesis.py"],
-      "focused_shard": "_tools/test-project-genesis.py"
+      "focused_shard": "_tools/project_genesis/test_lifecycle_contracts.py"
     }
   ]
 }

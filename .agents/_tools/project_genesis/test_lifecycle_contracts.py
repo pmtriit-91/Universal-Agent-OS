@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Focused AOS-14 W3 fixtures for Project Genesis lifecycle derivation."""
+"""Focused Project Genesis lifecycle derivation contracts."""
 
 from __future__ import annotations
 
 import json
+import sys
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from agent_os_genesis import confirmation_ref
 from project_genesis.test_support import RECEIPT_ID, derive

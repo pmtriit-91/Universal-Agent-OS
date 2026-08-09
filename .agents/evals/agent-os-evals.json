@@ -197,7 +197,7 @@
     {
       "id": "project-genesis-derived-lifecycle",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-project-genesis.py"],
+      "argv": ["python3", ".agents/_tools/project_genesis/test_lifecycle_contracts.py"],
       "expected_ok": true
     },
     {

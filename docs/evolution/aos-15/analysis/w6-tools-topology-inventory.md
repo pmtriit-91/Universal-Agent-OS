@@ -3691,3 +3691,46 @@ commit, durable DOM-E1 handoff và Context Memory refresh; DOM-E3–E13, DOM-F�
 NAV-X và P2a2b vẫn blocked. Genesis missing cùng 23 historical evidence reference
 tiếp tục là legacy warning ngoài scope; Cumulative Phase Review Gate chưa đến trigger
 `P3c`.
+
+## NAV-DOM-E2 — Project Genesis lifecycle owner
+
+DOM-E2 mở trên base `b21b8f7` từ handoff
+`handoff-940fef0a9dbd4256ee86ea1e`. Baseline độc lập đạt lifecycle `9/9`,
+transaction `7/7` và adversarial `52/52`, tổng `68/68`, attempt 1, zero automatic
+retry. Lifecycle root có `82` dòng; eval và hai topology field vẫn trỏ root trước
+mutation.
+
+Architecture challenge không có blocker. Material risk là đổi AST/order của chín
+case, thiếu bootstrap khi chạy nested file trực tiếp, retarget eval/topology không
+nguyên tử hoặc retire root trước clean-clone parity. Thiết kế giữ exact `main`, chỉ
+thêm `TOOLS_ROOT` bootstrap trước import, retarget canonical eval cùng lifecycle và
+support focused shard trong một content transaction, rồi retire đúng root
+`test-project-genesis.py`. Transaction/adversarial owner, product, UX, API, CLI và
+runtime behavior không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, sáu non-generated path cộng generated manifest/Context
+Memory và tools-root cardinality baseline `53`. DOM-E3 cùng mọi successor vẫn
+blocked đến exact AST/caller proof, direct và clean-clone parity `68/68`,
+governance/Core gates, bounded Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-E2 Final Review
+
+Nested `project_genesis/test_lifecycle_contracts.py` giữ exact AST của `main` cùng
+case ID/order đủ chín case. Canonical eval và topology lifecycle entrypoint/focused
+shard đều trỏ nested owner; support owner dùng lại nested focused shard. Root cũ đã
+retire và live caller scan trên `_tools`/eval không còn tham chiếu root.
+
+Independent replay đạt lifecycle `9/9`, transaction `7/7`, adversarial `52/52`, mọi
+supervisor attempt 1 và zero automatic retry. Snapshot clean-clone độc lập cũng đạt
+đủ `68/68`. Exact AST/eval/topology/root/caller/clean-clone/capacity/diff proof đạt
+`8/8`; Ruff changed-path, Pyright, compile, JSON và diff checks sạch. Hai Ruff
+finding ở transaction root là baseline ngoài diff và không bị sửa ngoài claim.
+
+Final Capacity Gate giữ source-test growth `86/420`, documentation trong ceiling
+`120`, zero data, tools-root cardinality giảm đúng `53` xuống `52` và không có
+unapproved direct file. Bounded Final Review verdict: **PASS**. Chỉ DOM-E3
+transaction owner được mở sau content commit, durable DOM-E2 handoff và Context
+Memory refresh; DOM-E4–E13, DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked. Genesis missing
+cùng 23 historical evidence reference tiếp tục là legacy warning ngoài scope;
+Cumulative Phase Review Gate chưa đến trigger `P3c`.
