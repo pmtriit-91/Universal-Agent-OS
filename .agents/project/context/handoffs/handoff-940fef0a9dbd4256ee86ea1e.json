@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-940fef0a9dbd4256ee86ea1e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-e1-genesis-support",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2",
+  "created_at": "2026-08-09T13:50:59Z",
+  "verified_outcomes": [
+    "DOM-E1 extracted exact-AST write_json, issue_confirmation, fixture, and derive helpers into project_genesis/test_support.py; lifecycle main remains exact-AST and adversarial now uses one-way direct support imports with the dynamic W3 loader retired.",
+    "Project Genesis topology now declares four entrypoints and three unique focused shards, and module-topology-index adds one Project Genesis domain hop while all three canonical eval commands and all 68 case owners/orders remain unchanged.",
+    "Final replay passed adversarial 52/52, transaction 7/7, lifecycle 9/9 and clean-clone 68/68 at attempt one with zero automatic retry. Exact extraction/import/topology/eval review passed 9/9 after residual W3 receipt references and lifecycle imports were remediated.",
+    "Ruff, Pyright, py_compile, JSON, diff, release-tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, routing and Core 408/408 passed; lifecycle and Adapter remain BOUND.",
+    "Capacity remained ADMITTED at 186/420 source-test lines, 53/120 documentation lines, zero data, and direct _tools cardinality 53/53. Content commit e679e9c was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-E2 must move exactly the nine lifecycle derivation cases into project_genesis/test_lifecycle_contracts.py, retarget the lifecycle eval and topology atomically, and retire test-project-genesis.py only after direct and clean-clone parity.",
+    "DOM-E3 through DOM-E13, DOM-F through DOM-G, NAV-X, P2a2b and hosted CI remain blocked; Cumulative Phase Review Gate has not reached trigger P3c.",
+    "Project Genesis owner state remains missing and 23 historical unrecoverable handoff evidence references remain legacy non-blocking warnings outside this workstep."
+  ],
+  "next_action": "Commit and push this DOM-E1 terminal handoff, refresh Context Memory, then open only DOM-E2 lifecycle derivation owner on the exact refreshed base. Preserve exact main/case order, retarget the lifecycle eval and topology in one content transaction, retire only test-project-genesis.py after direct plus clean-clone 9/9 and full 68/68 regression; keep every successor blocked until its own handoff and refresh.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/test_support.py",
+      "sha256": "d410996eaf6af4284e543567222b85ba3fa2576ed988074023bc92cc2d4435d6",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "9fd03d952150f2b437463c0c7ae65d09a428bfbc2eb013c088f8fc2d1f2c81ce",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis.py",
+      "sha256": "2b84f3fa1eb6bb581b8eed9b6025e00bd8856de7948343f61e14b5f9ce4eb0b8",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis-adversarial.py",
+      "sha256": "1315c43e005922b19cae0ee70705541ef024fa59c7cb47eb8347b716bc940704",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "f519d7c14407ebe15d936e3c0de43e49d9cef5d8e56f7bada1b35eb12a1941c0",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "70455da742d1fda08f7aa8b97c4aaecfcb65dfecd3a2cb40d30acfb0081fea85",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "50e3f2b0172a06f93815559c67f66d035cc83c694fa732b93f6a589d6c83702a",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0f816dff1555c9d5fb619c5e76b9a124a30b842e1d0110f68cc2a2344535d3b7",
+      "git_commit": "e679e9c8b642a32b1fd2a146063e38ea62b6a4d2"
+    }
+  ],
+  "content_sha256": "ee23e8402caa72e97309da994a5eb3e335f67f5c26d6e789a051864ad72eba87"
+}
