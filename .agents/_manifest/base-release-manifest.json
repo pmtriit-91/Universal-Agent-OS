@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-f1-committed-whitespace-relocation",
-  "created_at": "2026-08-09T17:47:06Z",
+  "release_id": "aos15-w6-nav-dom-f2-documentation-governance-relocation",
+  "created_at": "2026-08-09T18:05:04Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "331f1dee5819087e9b567318678f836da97d4b7f"
+    "created_from_repository_head": "4ba8e55c69334793505d5ad5bd2fc84bc21d1a3e"
   },
   "excluded_scopes": [
     "project/**",
@@ -928,6 +928,16 @@
       "sha256": "beb196db2919f16b9a87f7288fa8da17298b1af29564e4a53f4bda250ed2d448"
     },
     {
+      "path": "_tools/documentation_governance/test_documentation_governance.py",
+      "type": "file",
+      "sha256": "879adbea6ab95270338f0e27adef380b2457740ba18a32bdaa0714097c0d3f98"
+    },
+    {
+      "path": "_tools/documentation_governance/topology.json",
+      "type": "file",
+      "sha256": "261ca1a137c421372e231d186822c438d7f3d3700e51aefd1c66d4a3da8a1369"
+    },
+    {
       "path": "_tools/lifecycle/binding_validation.py",
       "type": "file",
       "sha256": "bf719d675b55a0fae49c073154264685677bc7a4b93aee100384479d0c96a51f"
@@ -1181,11 +1191,6 @@
       "path": "_tools/test-continuity-portability.py",
       "type": "file",
       "sha256": "0f71d2bc281a115b1521a21feaaf428c799c5b2aa57aadf2a70d658c6d875a45"
-    },
-    {
-      "path": "_tools/test-documentation-governance.py",
-      "type": "file",
-      "sha256": "0ff57ac0179a89466297729c8b4e0c0a73cea07e41cf4baea713ceb6c12835b5"
     },
     {
       "path": "_tools/test-eval-runner-diagnostics.py",
@@ -1595,7 +1600,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "fcc1a02e5c33208e5c697e62bd956fdf3e9588bed351efca4ef9106d185c9c0c"
+      "sha256": "62d4262781e1ce0d84400492f2d35e9779393df4038c82489e83e9535158cd55"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

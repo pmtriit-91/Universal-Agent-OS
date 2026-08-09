@@ -191,7 +191,7 @@
     {
       "id": "portable-documentation-governance",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-documentation-governance.py"],
+      "argv": ["python3", ".agents/_tools/documentation_governance/test_documentation_governance.py"],
       "expected_ok": true
     },
     {

@@ -2740,6 +2740,58 @@ data và root cardinality `58`. Final Review verdict: **PASS**. Chỉ DOM-C3 đ�
 content commit, durable DOM-C2 handoff và Context Memory refresh; DOM-C4–C12 cùng
 mọi successor khác vẫn blocked.
 
+## NAV-DOM-F2 — documentation-governance relocation/root retirement
+
+DOM-F2 mở trên claim commit `4ba8e55` từ handoff
+`handoff-de6f1e2b52790424a7f3dc8d` sau Context Memory refresh `FRESH`. Root baseline
+có 170 dòng, 5.652 byte, SHA-256
+`0ff57ac0179a89466297729c8b4e0c0a73cea07e41cf4baea713ceb6c12835b5`; output
+order sáu case có SHA-256
+`58c5dd9e400a6463c69fa9aeee15ef44c9bb551b9503f356f70153fb08933e55` và đạt
+`6/6`, attempt 1, zero automatic retry.
+
+Architecture challenge không có blocker. Ghép fixture vào `publication` sẽ trộn
+release-readiness với policy tài liệu nội bộ; ghép vào `capability_routing` sẽ đảo
+ownership vì chỉ một trong sáu case gọi resolver. Domain riêng
+`documentation_governance` chỉ sở hữu regression proof và giữ dependency một chiều
+đến authority documents cùng resolver; nó không tự nhận ownership của `AGENTS.md`,
+planner, reviewer hay NotebookLM skill. Product, UX, API, CLI, nội dung policy và
+routing behavior là non-goal. Material risk là nested root resolve sai, helper/main
+AST hoặc case order drift, eval/topology retarget không nguyên tử, root caller còn
+sống và root cardinality không giảm.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với sáu non-generated path,
+ceiling `420` source-test, `120` documentation, zero data, tối đa sáu case và tools
+root baseline `49`. Controls là exact AST/order hash, atomic eval/topology retarget,
+zero-live-reference proof, root cardinality `49→48`, timeout `120` giây, heartbeat
+`5` giây, process-tree kill, zero automatic retry và clean-clone replay. DOM-F3 cùng
+mọi successor vẫn blocked đến bounded Final Review, durable handoff và Context
+refresh. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-F2 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ relocate fixture vào owner regression riêng,
+retarget topology/eval và retire root; không đổi policy document, product, UX, API,
+CLI hoặc routing behavior, không thêm compatibility wrapper và không mở successor.
+Bốn function AST `read`, `contains_all`, `resolve`, `main` giữ exact baseline hash;
+sáu case giữ exact order hash
+`58c5dd9e400a6463c69fa9aeee15ef44c9bb551b9503f356f70153fb08933e55`.
+Eval row và topology cùng trỏ đến nested path, root caller bằng zero, mode `100644`
+được giữ và direct tools cardinality giảm đúng `49→48`. Một dòng trống legacy giữa
+import và hằng module được bỏ để Ruff sạch; function AST và runtime parity không đổi.
+
+Focused đạt `6/6`, canonical eval row `1/1`; Ruff, Pyright và compile sạch. Release
+tree `8/8`, documentation `6/6`, phase-review `6/6`, capacity `10/10`, growth
+`12/12`, portable paths `12/12`, provenance `10/10`, root-cardinality `12/12` và
+Core `417/417` đều pass, attempt 1 và zero automatic retry cho các shard JSON-native.
+Final Capacity Gate giữ `ADMITTED` tại `194/420` source-test, `52/120`
+documentation, zero data, tối đa sáu case, không offending path; generated manifest
+tách riêng. Exact staged-patch clean clone lặp lại focused `6/6`, root-cardinality
+`12/12`, Core `417/417`, exact AST/order/eval/topology/mode và
+zero-live-root-reference proof. Bounded Final Review verdict: **PASS**. Chỉ DOM-F3
+được phép mở sau content commit, durable DOM-F2 handoff và Context Memory refresh;
+mọi successor khác vẫn blocked.
+
 ## NAV-DOM-C3 — continuity identity và path contracts
 
 DOM-C3 mở trên refreshed base `14ed2ea` từ handoff
