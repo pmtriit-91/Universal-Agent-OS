@@ -4920,3 +4920,52 @@ manifest tách riêng. Exact staged-patch clean clone lặp lại focused `7/7`,
 zero-live-root-reference proof. Bounded Final Review verdict: **PASS**. Chỉ DOM-F2
 được phép mở sau content commit, durable DOM-F1 handoff và Context Memory refresh;
 mọi successor khác vẫn blocked.
+
+## NAV-DOM-F11 — governance, diagnostics và portable parent closeout
+
+DOM-F11 mở trên claim commit `9c726c0` từ handoff
+`handoff-ac65c007669af872bc79bdcc` sau Context Memory refresh `FRESH`. Đây là
+documentation-only parent closeout: source, eval, topology, runtime behavior và năm
+retired root đều freeze. Scope non-generated duy nhất là inventory này, cộng generated
+manifest/Context Memory. Genesis missing cùng đúng 23 historical evidence reference
+tiếp tục là legacy warning không chặn.
+
+Architecture challenge không có blocker. Material risk là dùng lại một invocation làm
+bằng chứng cho canonical và focused, đếm aggregate diagnostics/portable thay cho shard
+owner, hoặc để verification sinh drift. Control là 12 supervisor độc lập, timeout
+`120` giây, heartbeat `5` giây, process-tree kill, attempt 1, zero automatic retry và
+đối chiếu byte với base `bd11fbf`. Product, UX, API, CLI và behavior là non-goal bất
+biến. Capacity Gate đạt `ADMITTED` trước replay với zero source-test/data, ceiling
+`120` documentation và tools-root cardinality `45`.
+
+Canonical replay gồm committed whitespace `7/7`, documentation governance `6/6`,
+phase review `6/6`, diagnostics aggregate `15/15` và portable aggregate `12/12`, tổng
+`46/46`. Focused replay dùng invocation mới cho whitespace `7/7`, documentation
+governance `6/6`, phase review `6/6`, structured diagnostics `7/7`, sensitive
+diagnostics `8/8`, portable lexical `10/10` và filesystem checkout `2/2`, tổng
+`46/46`. Cả 12 invocation không timeout, không pending case, stream đóng sạch và
+không retry.
+
+### NAV-DOM-F11 Final Review
+
+Zero-mutation proof xác nhận chín test owner, năm topology và eval registry — tổng 15
+artifact — byte-identical với base. Năm retired root vẫn absent, executable scan không
+có live reference quay lại root, eval/topology đều one-hop tới nested owner và direct
+tools-root cardinality giữ `45`. SHA-256 canonical lần lượt là
+`3924a82a`, `879adbea`, `24157d49`, `2dcb4aee`, `f7eda8c1`; topology lifecycle,
+documentation, phase, diagnostics, portable và eval lần lượt giữ `a84ca4f3`,
+`261ca1a1`, `75d7da61`, `14eb8600`, `8afd3e08`, `8a4cf929`.
+
+Shared và release tree đạt `8/8`; documentation và phase-review `6/6`; capacity
+`10/10`; growth, portable paths và root-cardinality `12/12`; provenance `10/10`; Core
+`425/425`. JSON/diff checks sạch; Ruff/Pyright/compile không có target source vì
+transaction documentation-only. Final Capacity Gate giữ source-test `0/0`,
+documentation trong ceiling `120`, zero data và không có offending path.
+
+Exact staged-patch clean clone lặp lại canonical `46/46`, focused `46/46`, toàn bộ
+governance gate, Core `425/425`, zero-mutation/zero-live-root proof và cardinality
+`45`. Bounded Final Review verdict: **PASS**. DOM-F0–DOM-F11 hoàn tất, không còn
+blocker hoặc material finding trong boundary governance/eval diagnostics/portable.
+DOM-F đóng; chỉ DOM-G inventory được phép mở sau content commit, durable DOM-F11
+handoff và Context Memory refresh. NAV-X và P2a2b vẫn blocked; Cumulative Phase
+Review Gate chưa đến trigger `P3c`.
