@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5bde1b06cc7ba0779031ea14",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f9-portable-filesystem-checkout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d13df37c160cd635763567d460eea6213184ecd6",
+  "created_at": "2026-08-09T19:17:36Z",
+  "verified_outcomes": [
+    "DOM-F9 moved the exact safe-join containment and vendor Windows checkout cases into _tools/portable_paths/test_filesystem_checkout.py, registered the focused eval/topology, preserved the root as canonical 12-case aggregate for DOM-F10, and kept direct _tools cardinality at 46.",
+    "Exact proof preserved the two moved with-block AST SHA-256 5aa664ff55262f701f05838d6631639de8f78ac7e1a96d8a311b25c3081f8c45, root output-tail AST SHA-256 1e442a7dabbdd304615d135845896c9ca7f715645d5773705642508fb1625f03, focused ID-order SHA-256 04fe6bd5e509dd0d80173fdb3a013d908d634d88543acbcb2170c24ca4af50a6, aggregate ID-order SHA-256 2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b, nested ROOT resolution to .agents, and root mode 100755.",
+    "Focused passed 2/2, aggregate passed 12/12, and the canonical eval trio passed 3/3 at attempt 1 with zero automatic retry. Ruff/format, Pyright, compile, JSON, release tree 8/8, phase review 6/6, documentation 6/6, capacity 10/10, growth 12/12, portable paths 12/12, provenance 10/10, and root-cardinality 12/12 passed.",
+    "Final Capacity remained ADMITTED at 108/420 source-test lines, 56/120 documentation lines, zero data, and no offending path. Exact-final-staged-patch clean clone passed focused 2/2, aggregate 12/12, eval trio 3/3, root-cardinality 12/12, Core 425/425, exact AST/order/root-resolution/mode proof, Ruff, format, Pyright, and compile. Bounded Final Review verdict was PASS.",
+    "Content commit d13df37 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F10 and DOM-F11 remain intentionally unopened; DOM-F10 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F10 owns only canonical aggregate/eval retarget and root retirement after zero-live-reference proof.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F9 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F10 for portable aggregate/eval retarget and root retirement with zero-live-reference and exact clean-clone proof. Do not open DOM-F11 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "69aec6b6f551f497f823779018d4194f26ba2de235c84d3893e879a30ae61eda",
+      "git_commit": "d13df37c160cd635763567d460eea6213184ecd6"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5c1e3bf75eeba6d02f34628997a342f0669f542d6a6b9f2200ab97590c8e319a",
+      "git_commit": "d13df37c160cd635763567d460eea6213184ecd6"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/test_filesystem_checkout.py",
+      "sha256": "8af351d2d8608039873dc9125b4e5d5823f1a35f486c160163b9c66aa518423a",
+      "git_commit": "d13df37c160cd635763567d460eea6213184ecd6"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/test_lexical_policy.py",
+      "sha256": "9642794f726ee83d007bdc13afc698e9acdd791215d174766296c03d0dc99d63",
+      "git_commit": "d13df37c160cd635763567d460eea6213184ecd6"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/topology.json",
+      "sha256": "b4e1d7a6b11b706c05e8cd11f724c08cafe0a6bf5f8716bd9ea4fe89a571dab2",
+      "git_commit": "d13df37c160cd635763567d460eea6213184ecd6"
+    },
+    {
+      "path": ".agents/_tools/test-portable-paths.py",
+      "sha256": "a1f08009bcb45f3f2d45a43e23234e5c9cd71307d1d5458a9456e389191e2ae1",
+      "git_commit": "d13df37c160cd635763567d460eea6213184ecd6"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "a4aeb9891f00d3adc540940d9b089ee4259b996cb3eb1ff807206b0fa4939deb",
+      "git_commit": "d13df37c160cd635763567d460eea6213184ecd6"
+    }
+  ],
+  "content_sha256": "d8ef7d2ef9cdac0da4daabae86b27974239fa3de936132e42c5c2113b2d7e328"
+}
