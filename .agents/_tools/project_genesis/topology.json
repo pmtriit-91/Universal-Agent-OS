@@ -60,6 +60,13 @@
       "focused_shard": "_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py"
     },
     {
+      "entrypoint": "_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
+      "owner": "project-genesis-adversarial-confirmed-profiles-acceptance",
+      "role": "confirmed-node-python-documentation-profile-acceptance",
+      "depends_on": ["_tools/project_genesis/adversarial_support.py", "evals/project-genesis-adversarial.json"],
+      "focused_shard": "_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py"
+    },
+    {
       "entrypoint": "_tools/project_genesis/test_support.py",
       "owner": "project-genesis-acceptance-support",
       "role": "shared-lifecycle-fixture-and-confirmation-primitives",

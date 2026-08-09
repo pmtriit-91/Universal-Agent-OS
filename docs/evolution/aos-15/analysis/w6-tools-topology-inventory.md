@@ -4050,3 +4050,55 @@ file. Bounded Final Review verdict: **PASS**; không còn blocker hoặc materia
 finding. Chỉ DOM-E9 được phép mở sau exact clean-clone proof, content commit,
 durable DOM-E8 handoff và Context Memory refresh; DOM-E10–E13, DOM-F–DOM-G, NAV-X và
 P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-E9 — Project Genesis adversarial confirmed profile owner
+
+DOM-E9 mở trên base `6285de8` từ handoff
+`handoff-164fcaa21d6b32ba4f4bb9a1`. Context Memory ở trạng thái `FRESH`; Genesis
+missing và 23 historical evidence reference tiếp tục là legacy warning không chặn.
+Baseline độc lập giữ adversarial `52/52`, transaction `7/7`, lifecycle `9/9` cùng
+focused DOM-E5–DOM-E8 `40/40`, attempt 1, zero automatic retry. Authority của
+tranche này chỉ gồm case 41–43 theo đúng corpus order từ
+`confirmed-node-monorepo` đến `confirmed-documentation-site`; SHA-256 của danh sách
+ID phân cách newline là
+`44d8ade9e333c087198880828dea58e684208ebe1ad09a4bfe060ca26200ceaa`.
+
+Architecture challenge không có blocker. Material risk là off-by-one slice làm lặp
+case 40 hoặc lấy case 44, lookup theo ID che order drift, reverse import, hoặc làm
+confirmed profile fixture vượt boundary giữa Node, Python và documentation. Thiết kế
+thêm owner `project_genesis/test_adversarial_confirmed_profiles_contracts.py`, khóa
+explicit slice `[40:43]`, tuple/hash và fail-closed schema/length/order/kind/executable
+trước khi gọi một chiều `run_lifecycle_case`. Owner DOM-E5–DOM-E8, aggregate root,
+corpus, eval registry, product, UX, API và CLI là non-goal bất biến.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, bốn claimed path cộng generated manifest/Context Memory
+và tools-root cardinality baseline `51`. Watchdog dùng timeout `120` giây,
+heartbeat `5` giây, process-tree kill và zero automatic retry. DOM-E10 cùng mọi
+successor vẫn blocked đến focused `3/3`, aggregate parity `52/52`, exact
+slice/hash/disjoint/import/topology/byte-identity proof, direct và clean-clone parity
+focused `43/43` cùng canonical aggregate `68/68`, governance/Core gates, bounded
+Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-E9 Final Review
+
+Focused owner khóa exact slice `[40:43]`, tuple 3 ID và SHA-256 authoritative; slice
+disjoint với DOM-E5–DOM-E8 và chỉ chạy sau khi schema, độ dài, ID/order, lifecycle
+kind cùng executable flag hợp lệ. Import chỉ đi tới adversarial support; topology
+thêm đúng một owner/focused shard có dependency support/corpus. Root aggregate,
+corpus, eval registry, support và bốn focused owner trước byte-identical với base.
+
+Independent local replay đạt focused DOM-E9 `3/3`, năm focused shard `43/43` và
+aggregate `52/52`, attempt 1, zero automatic retry. Exact slice/hash/disjoint/import/
+topology/byte-identity proof đạt `13/13`; Ruff, Pyright, compile, JSON và diff checks
+sạch. Release tree `8/8`, documentation `6/6`, phase-review `6/6`, capacity
+`10/10`, growth `12/12`, portable paths `12/12`, provenance `10/10` và Core
+`414/414` đều pass. Snapshot clean-clone từ exact final staged patch giữ năm
+focused shard `43/43`, aggregate `52/52`, transaction `7/7` và lifecycle `9/9`.
+
+Final Capacity Gate giữ source-test growth `86/420`, documentation trong ceiling
+`120`, zero data, tools-root cardinality bất biến `51` và không có unapproved direct
+file. Bounded Final Review verdict: **PASS**; không còn blocker hoặc material
+finding. Chỉ DOM-E10 được phép mở sau exact clean-clone proof, content commit,
+durable DOM-E9 handoff và Context Memory refresh; DOM-E11–E13, DOM-F–DOM-G, NAV-X và
+P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.

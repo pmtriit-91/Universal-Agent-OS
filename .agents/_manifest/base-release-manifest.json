@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e8-genesis-adversarial-authority-budget-extension-uncertainty",
-  "created_at": "2026-08-09T15:12:37Z",
+  "release_id": "aos15-w6-nav-dom-e9-genesis-adversarial-confirmed-profiles",
+  "created_at": "2026-08-09T15:23:21Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "54f322265f97cdcbf1af0435f3c858e4de11b469"
+    "created_from_repository_head": "675e71e0a8af115f519eec8409dac061053f7228"
   },
   "excluded_scopes": [
     "project/**",
@@ -1078,6 +1078,11 @@
       "sha256": "6ab9911b80bebab04a5b40fb3bd95782606e0f49bc2338859033a5d982dd8c24"
     },
     {
+      "path": "_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
+      "type": "file",
+      "sha256": "6134b8dca4ae0c04b1ea1721df32a4706b2c5b6171c00dbdfab3c7a9571bb1db"
+    },
+    {
       "path": "_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
       "type": "file",
       "sha256": "8571c42b7780b26766d067272247c4923ce3e17cf710b44ca53f2a2c6e492b30"
@@ -1110,7 +1115,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "a302caadb608884d09104d6e9a639a5af262f8fa27fcd1a71f493fe8e568b051"
+      "sha256": "710d57551ed2a30856046143fb6945c6fe29825bce29a483c7a31945c35fa862"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",
