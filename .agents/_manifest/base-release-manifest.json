@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e13-genesis-parent-closeout",
-  "created_at": "2026-08-09T16:30:10Z",
+  "release_id": "aos15-w6-nav-dom-f0-governance-eval-portable-inventory",
+  "created_at": "2026-08-09T16:41:33Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "37986a73d10b8149641f337490f2ae8d257ee7cb"
+    "created_from_repository_head": "7c204196e54877f3379b5966c9e6f0ffe2916a68"
   },
   "excluded_scopes": [
     "project/**",

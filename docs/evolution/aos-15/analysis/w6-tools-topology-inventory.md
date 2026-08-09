@@ -4297,3 +4297,84 @@ focused acceptance `68/68`; không còn blocker hoặc material finding trong bo
 Project Genesis. Chỉ DOM-F được phép mở sau content commit, durable DOM-E13 handoff
 và Context Memory refresh; DOM-G, NAV-X và P2a2b vẫn blocked. Cumulative Phase Review
 Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-F0 — governance/eval diagnostics/portable policy inventory
+
+DOM-F0 mở trên base `7c20419` từ handoff
+`handoff-31b35b984d3cc8bb03e04d92` sau Context Memory refresh `FRESH`. Transaction
+này documentation-only: năm root source, eval registry và runtime behavior freeze;
+Genesis missing cùng 23 historical evidence reference tiếp tục là legacy warning
+không chặn.
+
+Inventory hiện tại khóa đúng năm root, tổng 904 dòng và 46 case:
+
+| Root | Dòng | Case | SHA-256 root | SHA-256 ID order | Eval ID |
+| --- | ---: | ---: | --- | --- | --- |
+| `test-committed-whitespace.py` | 130 | 7 | `1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5` | `9bf1352a40912f8b8a461bb3c73143067730fcf1271645966b49db8ccd417ee5` | `committed-whitespace-assurance` |
+| `test-documentation-governance.py` | 170 | 6 | `0ff57ac0179a89466297729c8b4e0c0a73cea07e41cf4baea713ceb6c12835b5` | `58c5dd9e400a6463c69fa9aeee15ef44c9bb551b9503f356f70153fb08933e55` | `portable-documentation-governance` |
+| `test-eval-runner-diagnostics.py` | 286 | 15 | `22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f` | `d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336` | `aggregate-failure-diagnostics` |
+| `test-phase-review-contract.py` | 154 | 6 | `c4b9e34c9c736e14da4eeb1ddf2993ac20d15eaf5886ce8ee21bfc7a0a986d50` | `0473dfe42eb9e959423aa52fd5cfdda4a0953d975670a5ef174283a252ded66c` | `cumulative-phase-review-enforcement` |
+| `test-portable-paths.py` | 164 | 12 | `9ed4fe357e865de9c4d3a42b8a19fd4d4d806fbfb99a78803fb5273e88f51366` | `2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b` | `portable-path-safety` |
+
+Mỗi root chỉ có một live executable caller trong `evals/agent-os-evals.json`; không
+có topology owner hiện hành và không có caller sống khác trong `_tools`, `evals` hay
+root README. Baseline dưới năm supervisor độc lập đạt `7+6+15+6+12=46/46`, attempt
+1, zero automatic retry. Eval diagnostics có một `main` lớn với bảy structured/
+bounded/timeout case, bảy credential-redaction case sinh từ
+`SENSITIVE_FIXTURES` và một false-positive case. Portable paths có mười lexical/
+collision case cùng hai filesystem/vendor-checkout case. Hai root này vượt ceiling
+10 case nên không được relocate nguyên khối trong một implementation leaf.
+
+Architecture challenge không có blocker. Product, UX, API và CLI là non-goal bất
+biến. Material risk là tách case làm drift shared setup hoặc ID order, nested
+invocation mất tools-root import, eval retarget không nguyên tử, root caller còn sót,
+diagnostic làm lộ secret, portable path bỏ sót Windows/Unicode/symlink boundary, hoặc
+partial retirement không rollback được. Controls là exact AST/ID hash, one-way shared
+support, atomic eval/topology retarget, direct + clean-clone parity, zero-live-reference
+proof và private-value negative assertions. Không có cost, scale, license hay external
+state blocker mới.
+
+DOM-F được phân rã như sau:
+
+| Child | Boundary | Case mới | Terminal condition |
+| --- | --- | ---: | --- |
+| DOM-F0 | inventory, hashes, callers, baseline và challenge | 0 | documentation-only |
+| DOM-F1 | committed-whitespace relocation và root retirement | 7 | eval retarget, root absent |
+| DOM-F2 | documentation-governance relocation và root retirement | 6 | eval retarget, root absent |
+| DOM-F3 | cumulative-phase-review relocation và root retirement | 6 | eval retarget, root absent |
+| DOM-F4 | eval-diagnostics shared scenario/support extraction | 0 | root aggregate vẫn 15 |
+| DOM-F5 | structured, bounded, fallback, evaluate và timeout diagnostics | 7 | focused 7/7 |
+| DOM-F6 | credential redaction và false-positive boundary | 8 | focused tổng 15/15 |
+| DOM-F7 | diagnostics aggregate/eval retarget và root retirement | 0 | aggregate 15, focused 15 |
+| DOM-F8 | portable lexical, traversal, reserved, character và collision policy | 10 | focused 10/10 |
+| DOM-F9 | safe-join containment và vendor Windows checkout | 2 | focused tổng 12/12 |
+| DOM-F10 | portable aggregate/eval retarget và root retirement | 0 | aggregate 12, focused 12 |
+| DOM-F11 | parent closeout replay acceptance 46 + focused 46 | 0 | documentation-only |
+
+Mỗi implementation leaf bị khóa ở tối đa tám non-generated path, `420` dòng
+source-test growth, `120` documentation, zero data và tối đa 10 acceptance case.
+F1–F3 relocate exact helper/main AST và retarget eval atomically. F4 đi trước F5–F7;
+F5 đi trước F6 và F7 chỉ mở khi focused đủ 15, không còn root-only helper. F8 đi
+trước F9; F10 chỉ mở khi focused đủ 12. Mỗi root chỉ được retire trong child ghi rõ
+sau zero-live-reference và exact clean-clone proof. F11 độc lập trước DOM-G.
+
+Inventory Capacity Gate đạt `ADMITTED` với source-test/data bằng zero, ceiling `220`
+documentation và scope duy nhất inventory này cộng generated manifest/Context Memory.
+Chỉ DOM-F1 được mở sau zero-mutation proof, governance/Core gates, bounded Final
+Review, content commit, durable handoff và Context refresh; DOM-F2–F11, DOM-G, NAV-X
+và P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-F0 inventory Final Review
+
+Zero-mutation proof xác nhận năm root và `agent-os-evals.json` byte-identical với
+base. Năm baseline độc lập giữ 46/46, exact ID order/hashes và attempt 1/zero retry.
+Decomposition khóa shared-support/aggregate ordering, atomic caller retarget, root
+retirement và capacity envelope cho từng child; không còn blocker hoặc material
+finding chưa kiểm soát.
+
+JSON/diff checks sạch; release tree `8/8`, documentation `6/6`, phase-review `6/6`,
+capacity `10/10`, growth `12/12`, portable paths `12/12`, provenance `10/10` và Core
+`416/416` đều pass. Exact staged-patch clean clone lặp lại năm root `46/46` và Core
+`416/416`. Bounded Final Review verdict: **PASS**. Chỉ DOM-F1 được phép mở sau
+content commit, durable DOM-F0 handoff và Context Memory refresh; mọi successor khác
+vẫn blocked.
