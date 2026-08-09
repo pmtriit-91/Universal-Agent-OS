@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2de8466143faecc2962065bf",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-e12-genesis-adversarial-aggregate-retirement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "6ea49c96be87cb9eea33452d147f76c836123434",
+  "created_at": "2026-08-09T16:25:23Z",
+  "verified_outcomes": [
+    "DOM-E12 relocated the exact AST of five transaction/release helpers into project_genesis/adversarial_support.py and the exact aggregate main into project_genesis/test_adversarial_contracts.py, then atomically retargeted E10/E11 imports, topology, and the existing eval ID before deleting _tools/test-project-genesis-adversarial.py.",
+    "Static AST/import/eval/topology/zero-live-reference/root-retirement proof passed 14/14. Executable _tools/evals scope and the exact clean clone contain no reference to the retired root; direct _tools cardinality decreased intentionally from 51 to 50.",
+    "Local and exact-final-staged-patch clean-clone replay passed all seven focused owners 52/52, nested adversarial aggregate 52/52, transaction 7/7, and lifecycle 9/9 at attempt one with zero automatic retry; Core remained 416/416.",
+    "Ruff, Pyright, compile, JSON, diff, release-tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, and provenance 10/10 passed.",
+    "Capacity remained ADMITTED at 287/420 source-test lines, 52/120 documentation lines, zero data, with one intentional direct-root removal and no unapproved direct file. Content commit 6ea49c9 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-E13 is a documentation-only parent closeout and must independently replay canonical aggregate 68/68 plus focused 68/68 before DOM-F may open; it remains a separate transaction after this handoff and Context Memory refresh.",
+    "DOM-E13, DOM-F through DOM-G, NAV-X, P2a2b, and hosted CI remain blocked; Genesis missing and 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this DOM-E12 terminal handoff, refresh Context Memory, then open only documentation-only DOM-E13 on the exact refreshed base. Re-run lifecycle 9/9, transaction 7/7, adversarial aggregate 52/52 and all focused owners 52/52 independently in local and exact clean clone, record the parent closeout Final Review, and do not open DOM-F in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_contracts.py",
+      "sha256": "dd7cc5e75c554895cd1076b6ac06c019ccab66c2215e8733b26559b3b854ffda",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/adversarial_support.py",
+      "sha256": "143554b5e63d9cb9558c2103fcbed1d41353eb8c527671516b78b66ff8c80929",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
+      "sha256": "17b7de34957e4af92854bbf80cdcdc771397af2dc97d26dc48b472414c41e98c",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+      "sha256": "e52668cc138c1a665d0e89bdabdafe77efc93c4560114986b30d07fc8219a153",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
+      "sha256": "6134b8dca4ae0c04b1ea1721df32a4706b2c5b6171c00dbdfab3c7a9571bb1db",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
+      "sha256": "6ab9911b80bebab04a5b40fb3bd95782606e0f49bc2338859033a5d982dd8c24",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+      "sha256": "8571c42b7780b26766d067272247c4923ce3e17cf710b44ca53f2a2c6e492b30",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+      "sha256": "5d3576d8d0f02b6257010440c5f3a9e2e08c123bdeab130537c0cf67a7fcb59a",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+      "sha256": "0382c992a43fcaff12238285d7c653dd55a64d752d8aadc1eff4262af0e2ae3f",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "7c0fb384643c8d3e8d7b943812c087adcbe8f8aa8c906ba15ac7473d5a0e9f54",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/evals/project-genesis-adversarial.json",
+      "sha256": "21e4dd26fc03faecf3ee217dc50b0b9d3e76fbfb9fda74dc8b167820e7c91150",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "66ecec933e7bb909fa5dcd9972caf67d63a286c018237c38b2700f5d546f3f2e",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "53f3daef1a0242d0e4141623df6fb9f8fe79d4dcb36ef2fc035c64526ccb13c3",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "35ee1543cd2e6d57ced1756b1c1d6b43fcf88f29615e547297d92d171cff0087",
+      "git_commit": "6ea49c96be87cb9eea33452d147f76c836123434"
+    }
+  ],
+  "content_sha256": "c4508c69e97c435218f081f34cd775737d2149a78d895db70afd35540a1fd00a"
+}
