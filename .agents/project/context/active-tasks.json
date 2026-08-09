@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-e2-genesis-lifecycle-owner",
-      "title": "Move Project Genesis lifecycle acceptance to its nested owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-project-genesis.py",
-        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
-        ".agents/_tools/project_genesis/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "b21b8f7add582c7c15150ea915d9d6c446bb3acb",
-      "status": "active",
-      "claimed_at": "2026-08-09T13:54:34Z",
-      "updated_at": "2026-08-09T13:54:34Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-940fef0a9dbd4256ee86ea1e.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-project-genesis.py",
-        ".agents/_tools/project_genesis/test_support.py",
-        ".agents/_tools/project_genesis/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "d9120ad119ac5adc11c82062abc6abdc8c5e58cbade94c7449e7faa5527e9652"
+    "sha256": "fec0d197b4d402986232dedfe3a64a11986d90b3c28ad7931f7ad24118fe9882"
   }
 }

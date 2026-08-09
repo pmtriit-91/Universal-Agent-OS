@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-26a0e1dbe659ea9fb93b2e48",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-e2-genesis-lifecycle-owner",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8",
+  "created_at": "2026-08-09T13:58:29Z",
+  "verified_outcomes": [
+    "DOM-E2 moved the exact-AST nine-case lifecycle main into project_genesis/test_lifecycle_contracts.py, added only the direct-execution TOOLS_ROOT bootstrap, and retired the root test-project-genesis.py.",
+    "The canonical lifecycle eval and Project Genesis lifecycle/support topology targets now point atomically to the nested owner; caller scan found no live old-root reference under _tools or evals.",
+    "Final replay passed lifecycle 9/9, transaction 7/7, adversarial 52/52 and clean-clone 68/68 at attempt one with zero automatic retry. Exact AST/eval/topology/root/caller/clean-clone/capacity/diff review passed 8/8.",
+    "Changed-path Ruff, Pyright, py_compile, JSON, release-tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, routing and Core 408/408 passed; lifecycle and Adapter remain BOUND.",
+    "Capacity remained ADMITTED at 86/420 source-test lines, 43/120 documentation lines, zero data, and direct _tools cardinality reduced from 53 to 52. Content commit 04f0ff0 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-E3 must move exactly the seven migration, confirmation, projection, interruption-recovery and plan-integrity transaction cases into a nested transaction owner, retarget its eval/topology atomically, and retire only test-project-genesis-transactions.py after direct and clean-clone parity.",
+    "The untouched transaction root retains two baseline Ruff findings outside DOM-E2; E3 may preserve or narrowly remediate them only within its own claimed move and must not expand behavior.",
+    "DOM-E4 through DOM-E13, DOM-F through DOM-G, NAV-X, P2a2b and hosted CI remain blocked; Genesis missing and 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this DOM-E2 terminal handoff, refresh Context Memory, then open only DOM-E3 transaction owner on the exact refreshed base. Inventory exact helper/main/case order and caller topology, preserve all seven transaction semantics, retarget eval/topology atomically, retire only test-project-genesis-transactions.py after direct plus clean-clone 7/7 and full 68/68 regression, and keep DOM-E4 plus every later successor blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+      "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_support.py",
+      "sha256": "d410996eaf6af4284e543567222b85ba3fa2576ed988074023bc92cc2d4435d6",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "166f64fb4ec05d8a88d11040c6376b6924cd3d1821a0a4cb92b742f474c2819f",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "66dbfcdd92d894a72911fea8af5652ad4c4cc715cf0d92072f9da050a9e4c7d7",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis-transactions.py",
+      "sha256": "28a1d541bf73bb25ecdcbcacb949dda621c94a983cc96c2caa58f044654dc3e0",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    },
+    {
+      "path": ".agents/_tools/test-project-genesis-adversarial.py",
+      "sha256": "1315c43e005922b19cae0ee70705541ef024fa59c7cb47eb8347b716bc940704",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "e97f332ff3c118585d404fa3ef7854c2058b7b880303d26dfabb16e10e987f9e",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "34c055f56e859ec1f52639bd2de0e2c0f7ab02a62d00a57e2edb1501e5541cb9",
+      "git_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8"
+    }
+  ],
+  "content_sha256": "ab593fefe6d3c41fb4e4e803f5ab0d0724517d344536377de9810147a9cdfc7f"
+}

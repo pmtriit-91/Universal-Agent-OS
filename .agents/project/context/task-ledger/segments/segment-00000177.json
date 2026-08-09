@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000177",
+  "sequence": 177,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-e2-genesis-lifecycle-owner",
+      "title": "Move Project Genesis lifecycle acceptance to its nested owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-project-genesis.py",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "04f0ff05db2d81fdf34465552c94ea9720c7f1a8",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T13:54:34Z",
+      "updated_at": "2026-08-09T13:58:29Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-940fef0a9dbd4256ee86ea1e.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-project-genesis.py",
+        ".agents/_tools/project_genesis/test_support.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000176",
+  "successor": null
+}
