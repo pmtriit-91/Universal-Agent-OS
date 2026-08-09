@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-cdb634342cac846008d43e0e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a6-cross-project-release-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "25fae87b6e33845ea61560f8f8e6a5e29deda863",
+  "created_at": "2026-08-09T04:45:52Z",
+  "verified_outcomes": [
+    "A6 moved the 131-line three-case cross-project release integration test to release_packaging/test_cross_project_release.py and changed only ROOT from parents[1] to parents[2], preserving fixture, output, exit behavior and package runtime.",
+    "A6 added a separate release-packaging topology entry with one-way dependencies on package-release.py, lifecycle and Context Memory, retargeted eval atomically and reduced root cardinality to 64.",
+    "Cross-project integration passed 3/3, package owner 1/1 and Final Review 12/12 at attempt one after the working manifest state change, with zero automatic retries. Baseline Ruff debt was preserved under anchor-only parity.",
+    "Sealed Capacity passed at 138/150 source-test, 35/120 docs and zero data. Documentation 6/6, phase-review 6/6, capacity 10/10, portable 12/12, provenance 10/10 and Core 384/384 passed.",
+    "Content commit 25fae87 was pushed to origin/main with manifest release aos15-w6-nav-dom-a6-final. A6 grants authority only to A7 after durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "A7 must inventory the 113-line four-case publication readiness root, bootstrap publication topology/index around its real facade, retarget eval atomically and prove root cardinality 63.",
+    "DOM-B through DOM-G, NAV-X and P2a2b remain blocked; cumulative review trigger remains P3c.",
+    "Project Genesis is owner-state missing and 23 historical evidence warnings remain legacy non-blocking."
+  ],
+  "next_action": "After handoff/refresh, open NAV-DOM-A7 only. Inventory test-publication-readiness.py, its callers, anchors and publication facade dependencies; then run architecture challenge, exact Capacity Gate and claim before mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "7809761a0f10022832979f144ad362546c0da25ba72bf3518e46b79d571cf224",
+      "git_commit": "25fae87b6e33845ea61560f8f8e6a5e29deda863"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "050ecc91b169b82494156d7ca8f5884de49c92560d95a15015a321ba9159ab1d",
+      "git_commit": "25fae87b6e33845ea61560f8f8e6a5e29deda863"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "2d7321bda689ba1ff17867c3887fc5683c14e580ab277a2c2e11411a95047091",
+      "git_commit": "25fae87b6e33845ea61560f8f8e6a5e29deda863"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "13d015e3aaa6d9dc3720ce277a40d0a3274f5c8555c3328ed4fc0482aae25228",
+      "git_commit": "25fae87b6e33845ea61560f8f8e6a5e29deda863"
+    },
+    {
+      "path": ".agents/_tools/release_packaging/topology.json",
+      "sha256": "41091ee084aa991ad2617ae77a737a947ce5112ea7d557c62cafe67dbd53fd4d",
+      "git_commit": "25fae87b6e33845ea61560f8f8e6a5e29deda863"
+    },
+    {
+      "path": ".agents/_tools/release_packaging/test_cross_project_release.py",
+      "sha256": "cee7ea20095038e162a385d3cff4c5aef2e93f58862d167e6af4e2f3878e95ac",
+      "git_commit": "25fae87b6e33845ea61560f8f8e6a5e29deda863"
+    }
+  ],
+  "content_sha256": "a5f66bd166eebded00a6c8ebc30371c33b56da80cb38dbd9a164eed8cb149b73"
+}
