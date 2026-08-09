@@ -18,6 +18,9 @@ from continuity_core.test_baseline_contracts import evaluate_baseline_contracts
 from continuity_core.test_identity_path_contracts import (
     evaluate_identity_path_contracts,
 )
+from continuity_core.test_payload_drift_contracts import (
+    evaluate_payload_drift_contracts,
+)
 from continuity_core.test_support import (
     PROJECT_ID,
     commit_all,
@@ -33,49 +36,7 @@ from continuity_core.test_support import (
 def main() -> None:
     baseline, cases = evaluate_baseline_contracts()
     cases.extend(evaluate_identity_path_contracts(baseline))
-
-    def payload_in_catalog(root: Path, catalog: dict[str, Any]) -> None:
-        reference(catalog, "genesis")["value"] = {"problem": "forbidden"}
-
-    cases.append(("C06-state-aware-payload", has_code(derive(payload_in_catalog), "CONTINUITY_CATALOG_FORBIDDEN_PAYLOAD")))
-
-    def state_aware_source_appeared(root: Path, catalog: dict[str, Any]) -> None:
-        write_json(root / "project/genesis.json", {"schema_version": 1, "project_id": PROJECT_ID})
-
-    cases.append(("C07-null-hash-source-appeared", has_code(derive(state_aware_source_appeared), "CONTINUITY_STATE_AWARE_SOURCE_APPEARED")))
-
-    def source_drift(root: Path, catalog: dict[str, Any]) -> None:
-        (root.parent / "docs/roadmap.md").write_text("# Drifted roadmap\n", encoding="utf-8")
-
-    cases.append(("C08-source-drift", has_code(derive(source_drift), "CONTINUITY_SOURCE_DRIFT")))
-
-    def revision_drift(root: Path, catalog: dict[str, Any]) -> None:
-        reference(catalog, "release")["record_revision"] = "9.2.0"
-
-    cases.append(
-        (
-            "C08-record-revision-drift",
-            has_code(derive(revision_drift), "CONTINUITY_RECORD_REVISION_MISMATCH"),
-        )
-    )
-
-    def unknown_type(root: Path, catalog: dict[str, Any]) -> None:
-        reference(catalog, "roadmap")["record_type"] = "unknown-record"
-
-    cases.append(("C09-unknown-record-type", has_code(derive(unknown_type), "CONTINUITY_RECORD_TYPE_UNSUPPORTED")))
-
-    def future_generation(root: Path, catalog: dict[str, Any]) -> None:
-        catalog["schema_version"] = 99
-        catalog["future_field"] = {"preserve": True}
-
-    future = derive(future_generation)
-    cases.append(
-        (
-            "C10-future-generation-preserved",
-            future.get("state") == "UNSUPPORTED"
-            and isinstance(future.get("preserved_catalog_sha256"), str),
-        )
-    )
+    cases.extend(evaluate_payload_drift_contracts(baseline))
 
     def dangling_dependency(root: Path, catalog: dict[str, Any]) -> None:
         reference(catalog, "roadmap")["dependencies"].append(

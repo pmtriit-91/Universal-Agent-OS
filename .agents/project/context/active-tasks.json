@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-c4-core-payload-drift-contracts",
+      "title": "Extract six continuity payload and drift contracts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/continuity_core/test_payload_drift_contracts.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "8d023573bd25664ef429f7edf4a598d37cc53891",
+      "status": "active",
+      "claimed_at": "2026-08-09T08:43:19Z",
+      "updated_at": "2026-08-09T08:43:19Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-62f29cf75811fdb02b0ca957.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/continuity_core/test_baseline_contracts.py",
+        ".agents/_tools/continuity_core/test_identity_path_contracts.py",
+        ".agents/_tools/continuity_core/test_support.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

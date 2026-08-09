@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-c3-core-identity-path-contracts",
-  "created_at": "2026-08-09T08:36:04Z",
+  "release_id": "aos15-w6-nav-dom-c4-core-payload-drift-contracts",
+  "created_at": "2026-08-09T08:46:06Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "14ed2ea774c1c0cae22ab5eac522d71835ffd939"
+    "created_from_repository_head": "8d023573bd25664ef429f7edf4a598d37cc53891"
   },
   "excluded_scopes": [
     "project/**",
@@ -523,6 +523,11 @@
       "sha256": "6aa1525478a5c7c93a39d834b62d70e33d356f707f753c6ab76d15781d4960ad"
     },
     {
+      "path": "_tools/continuity_core/test_payload_drift_contracts.py",
+      "type": "file",
+      "sha256": "fbbdc18887d201e95cb422d08aaf0d52f378454839bc17c2569b12b8cf3cb388"
+    },
+    {
       "path": "_tools/continuity_core/test_support.py",
       "type": "file",
       "sha256": "d62ceb29a375e2c2e63edbc3677bebd1578da40b3a83ab3452fa1fe4e19a5257"
@@ -530,7 +535,7 @@
     {
       "path": "_tools/continuity_core/topology.json",
       "type": "file",
-      "sha256": "541defa071c019d7031574c53d2998a7555f6d40b684f67c26dc1e565848120e"
+      "sha256": "5b9b81e31702def127cff9963b5ff5de0c92753d8e2729bc400918ef586b45ce"
     },
     {
       "path": "_tools/continuity_portability/pyrightconfig.json",
@@ -1070,7 +1075,7 @@
     {
       "path": "_tools/test-continuity.py",
       "type": "file",
-      "sha256": "aaa7ba70ad9396f38755c0503a8c2440b9ba34a386f90f5b5ff04ac84fd9ed1d"
+      "sha256": "4e5ff23f9cc8d034708859f05c2504c305fbaf4fed17900ee38cffb072ab26b1"
     },
     {
       "path": "_tools/test-control-center-security.py",
@@ -1510,7 +1515,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "3684965acdaff9be7754cd37710010f0c72b2cb6dd31323b4c3c96d0a4c45097"
+      "sha256": "3b6531f8ba5745d13a7baac8ed80bf8634ac80ae0711bed542ce87acf888ed87"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

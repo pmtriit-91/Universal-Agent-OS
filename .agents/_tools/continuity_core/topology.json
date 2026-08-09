@@ -10,6 +10,7 @@
       "depends_on": [
         "_tools/continuity_core/test_baseline_contracts.py",
         "_tools/continuity_core/test_identity_path_contracts.py",
+        "_tools/continuity_core/test_payload_drift_contracts.py",
         "_tools/continuity_core/test_support.py"
       ],
       "focused_shard": "_tools/test-continuity.py"
@@ -30,6 +31,16 @@
         "_tools/continuity_core/test_support.py"
       ],
       "focused_shard": "_tools/continuity_core/test_identity_path_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_core/test_payload_drift_contracts.py",
+      "owner": "continuity-core-payload-drift-acceptance",
+      "role": "payload-source-revision-type-and-future-generation-contracts",
+      "depends_on": [
+        "_tools/continuity_core/test_baseline_contracts.py",
+        "_tools/continuity_core/test_support.py"
+      ],
+      "focused_shard": "_tools/continuity_core/test_payload_drift_contracts.py"
     },
     {
       "entrypoint": "_tools/continuity_core/test_support.py",
