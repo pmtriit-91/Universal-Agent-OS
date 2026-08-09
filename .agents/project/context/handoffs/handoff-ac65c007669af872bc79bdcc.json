@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ac65c007669af872bc79bdcc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f10-portable-aggregate-retarget",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "54be8af42a7ac9f24a28178442256a30adf628fe",
+  "created_at": "2026-08-09T19:25:01Z",
+  "verified_outcomes": [
+    "DOM-F10 relocated the canonical 12-case aggregate to _tools/portable_paths/test_portable_paths.py, atomically retargeted eval/topology, retired the direct _tools root without a compatibility wrapper, and reduced direct _tools cardinality from 46 to 45.",
+    "Exact proof preserved main AST SHA-256 42e072a57552dc26dde4fb343024c373dd5f149f358c0fc449a0b7381878fe19, aggregate ID-order SHA-256 2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b, and mode 100755; live references to the retired root are zero while historical evidence remains unchanged.",
+    "Aggregate passed 12/12, focused shards passed 10/10 and 2/2, and the canonical eval trio passed 3/3 at attempt 1 with zero automatic retry. Ruff/format, Pyright, compile, JSON, release tree 8/8, phase review 6/6, documentation 6/6, capacity 10/10, growth 12/12, provenance 10/10, and root-cardinality 12/12 passed.",
+    "Final Capacity remained ADMITTED at 32/420 source-test lines, 53/120 documentation lines, zero data, and no offending path. Exact-final-staged-patch clean clone passed aggregate 12/12, focused 10/10 and 2/2, eval trio 3/3, root-cardinality 12/12, Core 425/425, zero-live-reference and exact AST/order/mode proof, Ruff, format, Pyright, and compile. Bounded Final Review verdict was PASS.",
+    "Content commit 54be8af was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F11 remains intentionally unopened; it requires a new bounded documentation-only claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F11 owns only parent closeout replay acceptance 46 plus focused 46 and must not start DOM-G.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F10 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F11 for parent closeout replay acceptance 46 plus focused 46. Do not open DOM-G in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "286d9e1ff0e212ec6f1b4e27d5b449c2f7841c5ecd7621a57f119f1bb2f94368",
+      "git_commit": "54be8af42a7ac9f24a28178442256a30adf628fe"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "87d671f69c71626334d644fd4b0c1ef149fe7969999f2cd0b18da9156109faf2",
+      "git_commit": "54be8af42a7ac9f24a28178442256a30adf628fe"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/test_portable_paths.py",
+      "sha256": "f7eda8c174b4632f681cc239ad7f475a867cda2f07cc2b542d24d8087245804b",
+      "git_commit": "54be8af42a7ac9f24a28178442256a30adf628fe"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/test_lexical_policy.py",
+      "sha256": "9642794f726ee83d007bdc13afc698e9acdd791215d174766296c03d0dc99d63",
+      "git_commit": "54be8af42a7ac9f24a28178442256a30adf628fe"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/test_filesystem_checkout.py",
+      "sha256": "8af351d2d8608039873dc9125b4e5d5823f1a35f486c160163b9c66aa518423a",
+      "git_commit": "54be8af42a7ac9f24a28178442256a30adf628fe"
+    },
+    {
+      "path": ".agents/_tools/portable_paths/topology.json",
+      "sha256": "8afd3e085c14d01fd25ed16ee7ad3341fc499f332e087a81bde248648eed7709",
+      "git_commit": "54be8af42a7ac9f24a28178442256a30adf628fe"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "8a4cf929dda21a7a792c89ee502a109d0e190426d6dce74ac198577b39efa01a",
+      "git_commit": "54be8af42a7ac9f24a28178442256a30adf628fe"
+    }
+  ],
+  "content_sha256": "f2370d0dc7cb361fc734873e8d726ffa3414dfc8b1e7cd3578f9d2b1715a4d5a"
+}
