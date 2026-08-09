@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000144",
+  "sequence": 144,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-b1-capability-test-support",
+      "title": "Extract shared capability lifecycle disposable-repository test support",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_support.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d5f8f142986f4451f65bfd0f36f5342d86460735",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T05:23:13Z",
+      "updated_at": "2026-08-09T05:28:27Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0c80e08750c41b702b3a9176.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/continuity_portability/test_support.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_tools/capability_lifecycle/test_support.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000143",
+  "successor": null
+}
