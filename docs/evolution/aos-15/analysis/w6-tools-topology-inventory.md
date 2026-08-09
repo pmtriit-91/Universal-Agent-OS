@@ -2014,3 +2014,106 @@ hành. Cumulative Phase Review Gate vẫn chưa đến trigger `P3c`.
 
 Closeout persistence dùng exact scope một documentation path cộng generated manifest;
 Capacity Gate chạy trước mutation với ceiling `100` docs và đạt `ADMITTED`.
+
+## NAV-DOM-B — capability, routing, research và telemetry/privacy inventory
+
+DOM-B inventory mở trên base `6cdef30` từ handoff
+`handoff-8fda885356f666b2c4150cce`. Re-inventory current HEAD xác nhận năm root
+test vẫn giữ đúng `1.212` dòng và `72` case như ảnh chụp NAV-DOM ban đầu, nhưng
+đường dẫn authority thật là `.agents/_tools/**`, không phải `.agents/evals/**`.
+Cả năm đều được eval registry gọi trực tiếp; skill research còn có human-facing
+caller trong `.agents/README.md`. Không có caller current nào khác ngoài release
+manifest bookkeeping và Context Memory evidence lịch sử.
+
+| Root test | Dòng | Case | Eval authority | Runtime/tool boundary |
+| --- | ---: | ---: | --- | --- |
+| `test-capability-lifecycle.py` | 506 | 23 | `capability-lifecycle-transactions` | public capability-lifecycle facade + research receipt hash |
+| `test-notebooklm-behavioral-contract.py` | 155 | 7 | `notebooklm-behavioral-contract` | NotebookLM skill, trace schema, registry và fixture corpus |
+| `test-router-v2.py` | 100 | 18 | `capability-router-v2` | `agent_os_capabilities.py` catalog/router facade |
+| `test-skill-research-lab.py` | 131 | 14 | `skill-research-adversarial-gates` | `agent_os_research.py` static candidate research facade |
+| `test-telemetry-privacy.py` | 320 | 10 | `activation-telemetry-privacy` | capability lifecycle telemetry + domain read surface |
+| **Tổng** | **1.212** | **72** | **5 current eval caller** |  |
+
+Năm supervisor độc lập, timeout 120 giây, heartbeat 5 giây, attempt 1 và zero
+automatic retry đạt root baseline `72/72`: capability lifecycle `23/23`,
+NotebookLM `7/7`, router `18/18`, skill research `14/14` và telemetry privacy
+`10/10`. Runtime root behavior vì vậy đang xanh; inventory không cấp quyền sửa
+facade, output, case ID hoặc fixture corpus.
+
+### Current owner topology và focused-baseline finding
+
+Capability lifecycle đã là durable owner được root
+`module-topology-index.json` route một hop tới
+`capability_lifecycle/topology.json`. Tám unique focused shard hiện có tổng `906`
+dòng và `64` case. Router, candidate research và NotebookLM chưa có topology owner
+riêng trong root index; telemetry owner đã tồn tại bên trong capability lifecycle.
+
+Focused replay trên cùng HEAD đạt `59/64`. Platform privacy, shared foundation và
+transaction engine đạt `24/24`; candidate validation, integration builder,
+manifest builder, state planning và telemetry mỗi shard fail đúng một structural
+case, tổng `35/40`. Static diagnosis xác nhận method identity, exact AST family và
+mọi behavior case đều pass; năm assertion lỗi vẫn yêu cầu mixin đang kiểm tra phải
+đứng đầu MRO như tại commit extraction trung gian. Facade hoàn chỉnh hiện hợp lệ bắt
+đầu bằng `TransactionEngineMixin`, rồi mới đi qua state planning, integration,
+manifest, candidate và telemetry. Đây là **focused contract drift**, không phải
+runtime regression, nhưng là blocker thật vì terminal owner baseline không xanh.
+
+### NAV-DOM-B architecture challenge và decomposition
+
+Challenge phân loại finding MRO là **blocker**; root size/case, owner bootstrap,
+relative import và eval retarget là **material risk**; source modularity của
+`agent_os_research.py` (`484` dòng) là follow-up ngoài scope root-test placement.
+Verdict cho source implementation hiện tại là **REMEDIATION_REQUIRED**. Sau khi B0
+khôi phục `64/64`, parent chuyển thành **PASS_AFTER_DECOMPOSITION**; không leaf nào
+được vượt tám non-generated path, 420 dòng hoặc 10 case.
+
+| Leaf | Một concern review độc lập | Case ceiling | Intended durable owner |
+| --- | --- | ---: | --- |
+| DOM-B0 | sửa năm focused MRO assertion theo full facade, giữ method identity/signature | 5 structural | `capability_lifecycle` |
+| DOM-B1 | tách shared disposable-repository fixture khỏi root capability acceptance | 0 behavior mới | `capability_lifecycle` |
+| DOM-B2 | reshard capability plan/apply/rollback group | 5 | `capability_lifecycle` |
+| DOM-B3 | reshard capability concurrency, stale-state và recovery group | 9 | `capability_lifecycle` |
+| DOM-B4 | reshard activation gates, snapshot/path và vendor integration group | 6 | `capability_lifecycle` |
+| DOM-B5 | reshard usage, deprecation và update group; retire capability root caller | 3 | `capability_lifecycle` |
+| DOM-B6 | relocate telemetry privacy integration without changing ten privacy cases | 10 | `capability_lifecycle` |
+| DOM-B7 | split router catalog/positive routes into first shard | 8 | new `capability-routing` topology |
+| DOM-B8 | split remaining routes, fallback/cards và override policies; retire router root | 10 | `capability-routing` |
+| DOM-B9 | split ten candidate corpus cases from research root | 10 | new `capability-research` topology |
+| DOM-B10 | move remaining candidate case plus connector/transition/receipt contracts; retire research root | 4 | `capability-research` |
+| DOM-B11 | relocate seven NotebookLM behavioral cases atomically with schema/skill dependencies | 7 | new `notebooklm-research` contract topology |
+
+B1 chỉ được claim sau durable B0 handoff. B2–B5 phải inventory exact helper/line
+ownership sau B1 thay vì chép fixture hoặc import ngược root compatibility file.
+B7/B8 và B9/B10 phải retarget eval bằng bounded entries để không giữ aggregate
+wrapper trên mười case. B11 không được gộp vào generic candidate research vì
+NotebookLM có owner, precedence và source-scope contract riêng.
+
+Product/UX được khóa bằng zero runtime/CLI/API mutation. Architecture được khóa
+bằng dependency một chiều integration shard → public facade/contract và root-index
+one-hop discovery. Operations khóa nested `ROOT` anchor, direct invocation, exact
+stdout/exit code và clean-clone import. Scale/cost dùng supervisor độc lập chạy song
+song thay vì một aggregate 72-case retry. Compliance giữ raw-free telemetry,
+license/prompt-integrity gates, NotebookLM source scope và historical evidence
+immutable. Black-swan partial migration bị chặn bằng atomic eval/topology/manifest
+retarget, root-cardinality proof và terminal registry parity ở từng leaf.
+
+Inventory persistence có zero source/data mutation ngoài generated Context Memory;
+Capacity Gate trên exact base đạt `ADMITTED` với ceiling `220` documentation lines,
+zero source-test growth và generated manifest/projection được khai riêng. Exact next
+sau durable inventory handoff chỉ là **NAV-DOM-B0 focused MRO contract remediation**.
+DOM-B1–B11, DOM-C–DOM-G, NAV-X và P2a2b vẫn blocked; Cumulative Phase Review Gate
+chưa đến trigger `P3c`.
+
+### NAV-DOM-B inventory Final Review
+
+Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths
+`12/12`, provenance `10/10` và Core working manifest `385/385` đều PASS tại
+attempt 1, zero automatic retry. Bounded reviewer đầu đạt `11/12` và fail-closed vì
+inventory dùng eval ID rút gọn `skill-research-adversarial`; registry authority thật
+là `skill-research-adversarial-gates`. Tài liệu và reviewer được sửa theo authority;
+supervisor độc lập sau state change đạt `12/12`.
+
+Capacity replay đạt zero source-test, `89/220` documentation trước final evidence
+append và `949/8192` data bytes cho active-task claim; root cardinality giữ `63`.
+Final Review: **PASS cho inventory, REMEDIATION_REQUIRED cho implementation**. Năm
+focused contract case phải được DOM-B0 sửa và khôi phục `64/64` trước mọi placement.

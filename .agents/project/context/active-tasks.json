@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-b-inventory",
+      "title": "Inventory and decompose DOM-B root capability and research tests",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6cdef309bad16104793e4b30773a1094c71946d1",
+      "status": "active",
+      "claimed_at": "2026-08-09T05:04:05Z",
+      "updated_at": "2026-08-09T05:04:05Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8fda885356f666b2c4150cce.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
