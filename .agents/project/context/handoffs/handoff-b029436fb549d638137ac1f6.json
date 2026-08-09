@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b029436fb549d638137ac1f6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a2-update-transaction-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "eb391284a45d79a6f8b3841546b3439d77d7d5ee",
+  "created_at": "2026-08-09T04:19:48Z",
+  "verified_outcomes": [
+    "A2 moved the 207-line two-case update-transaction integration test from the tools root to lifecycle/test_update_transaction_integration.py and changed only the required ROOT anchor from parents[1] to parents[2]; both case IDs, stdout, exit behavior and product runtime remained unchanged.",
+    "The update-transaction-recovery eval now calls the lifecycle-owned path exactly once, and lifecycle topology owns the integration shard through a one-way dependency on the public agent_os_lifecycle.py facade. Root direct-file cardinality is 68.",
+    "Baseline and final independent supervisors passed integration 2/2, update-transaction owner 8/8 and topology foundation 8/8 at attempt one and zero automatic retries. Ruff lint, AST, JSON and whitespace checks passed; Ruff format retained the identical pre-existing root-baseline status to preserve move-byte parity.",
+    "Capacity Gate admitted before mutation on exact base 5a3afae and sealed at 214/220 source-test, 37/120 documentation and zero data growth. Documentation 6/6, phase-review 6/6, capacity-contract 10/10, portable paths 12/12, provenance 10/10, Core 382/382 and bounded Final Review 12/12 passed.",
+    "Content commit eb39128 was pushed to origin/main with manifest release aos15-w6-nav-dom-a2-final at 382 entries. A2 grants authority only to open A3 after this durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "A3 must reproduce the ten release-manifest provenance cases, audit relative path anchors, move test-release-manifest-provenance.py to lifecycle/test_release_manifest_provenance.py, retarget eval and add a separate topology entry atomically, and prove root cardinality 67.",
+    "A4 through A7 remain blocked until predecessor handoff. DOM-B through DOM-G, NAV-X and P2a2b also remain blocked; Cumulative Phase Review Gate is still not due before trigger P3c.",
+    "Project Genesis remains missing by owner state and the 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside A2."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-DOM-A3 release-manifest provenance placement only on the refreshed base. Inventory the 340-line ten-case root, direct callers, anchors and lifecycle topology; then run a new exact Capacity Gate and claim before mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "a34e686c3b5be02725d93050952069fc045c1d3d1767345f0a0c87bf44bd3fa0",
+      "git_commit": "eb391284a45d79a6f8b3841546b3439d77d7d5ee"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2c82ee7aa863254fbb7245d86600fd85320e0daf9fff88c8efa945398d6b7fbb",
+      "git_commit": "eb391284a45d79a6f8b3841546b3439d77d7d5ee"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "a157aa134f45845c39c8fae01102a5f24a1fc68ec5054a4ecb5f74a59771df1b",
+      "git_commit": "eb391284a45d79a6f8b3841546b3439d77d7d5ee"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/topology.json",
+      "sha256": "29a130f11d2e37826c0da625049ae08ac0f3d25ada315fd075c800fbe2552db6",
+      "git_commit": "eb391284a45d79a6f8b3841546b3439d77d7d5ee"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+      "sha256": "ceef44f3d0ae9aa0895f527cc069a6f9587f68c8a300a21045ac0b7f7a0fb91b",
+      "git_commit": "eb391284a45d79a6f8b3841546b3439d77d7d5ee"
+    }
+  ],
+  "content_sha256": "0ec1d8224705cc4042d00bd44faf9eb844d7c1068e475286c20830627ad213f3"
+}

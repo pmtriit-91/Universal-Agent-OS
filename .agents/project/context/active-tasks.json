@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-a2-update-transaction-placement",
-      "title": "Place update transaction integration test under lifecycle ownership",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-update-transaction.py",
-        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/lifecycle/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "5a3afaeba60e8e3f5c919d458cede9a8adf69f08",
-      "status": "active",
-      "claimed_at": "2026-08-09T04:16:12Z",
-      "updated_at": "2026-08-09T04:16:12Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-1645cde25ab72fa981ddd97d.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/lifecycle/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "65449b04d1dc673dc3df96c15e9c3cb168f998cd5a2fabeb3ea1147a89a1811d"
+    "sha256": "f7345620e0c47280ae03972f911d0c417f98c0409fc8597df7d3c79a66a14f07"
   }
 }
