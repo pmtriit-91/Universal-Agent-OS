@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-316db59ed8b1fd0857cc7c83",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "Agent OS Codex DOM-B0",
+  "base_commit": "bbc41a41611f71bfcc931398c9b06dbea7f9913a",
+  "created_at": "2026-08-09T05:08:56Z",
+  "verified_outcomes": [
+    "Current DOM-B inventory is five root tests, 1212 lines, 72 cases, and five exact eval callers.",
+    "Five independent root supervisors passed 72/72 at attempt 1 with zero automatic retry.",
+    "Eight capability owner shards exposed focused contract drift: 59/64, with five stale MRO assertions and all behavioral cases passing.",
+    "Architecture challenge recorded REMEDIATION_REQUIRED before implementation and decomposed subsequent placement into DOM-B0 through DOM-B11.",
+    "Inventory Final Review passed 12/12 after correcting the exact skill-research-adversarial-gates authority ID; Core is 385/385 and root cardinality remains 63."
+  ],
+  "unresolved_risks": [
+    "DOM-B0 must restore all eight focused capability owner shards to 64/64 before any source placement is claimed.",
+    "Capability lifecycle, router, and research roots exceed the 420-line or 10-case leaf ceilings and require the recorded sequential resharding.",
+    "Nested moves must preserve direct invocation, import anchors, eval registry coverage, topology one-hop discovery, privacy, and immutable historical evidence."
+  ],
+  "next_action": "Claim only NAV-DOM-B0 on the refreshed base: inspect the five stale MRO assertions, admit an exact five-test-file remediation envelope, update structural expectations to the complete public facade without changing behavior, and require all eight focused shards to pass 64/64 before handoff.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "f1b268c6f3142e7912c0727f6f2addfd2bb84964e7a8aa7ca7f4e11f44151e86",
+      "git_commit": "bbc41a41611f71bfcc931398c9b06dbea7f9913a"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "1b92ed13c5787e4d6779be6fed1d3cb455ad43f63595580d87174197e0214238",
+      "git_commit": "bbc41a41611f71bfcc931398c9b06dbea7f9913a"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "35dbe45b0c3858c07d3ef7dbd5fc43a2dfbafff5d97d410318ba4d40072bd642",
+      "git_commit": "bbc41a41611f71bfcc931398c9b06dbea7f9913a"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "c7fa9c7637a14ac5deb8dd58d4e0444b7145adf12e2ccd4b26229090c27d2961",
+      "git_commit": "bbc41a41611f71bfcc931398c9b06dbea7f9913a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "80ba2e8a0527b88ae055c8554e510fae7683ef4e449a50b0a1eac5d5c94028f5",
+      "git_commit": "bbc41a41611f71bfcc931398c9b06dbea7f9913a"
+    }
+  ],
+  "content_sha256": "c1296347c120d48f235884fbd2a9e38f706c952a1c1ece7c98a3b670b5122c60"
+}
