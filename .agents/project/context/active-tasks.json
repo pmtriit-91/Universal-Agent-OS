@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-a6-cross-project-release-placement",
+      "title": "Place cross-project release integration test under release packaging ownership",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-cross-project-release.py",
+        ".agents/_tools/release_packaging/test_cross_project_release.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/release_packaging/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4c3d07f9a774daa3c830432776166e091b0f7a0b",
+      "status": "active",
+      "claimed_at": "2026-08-09T04:41:50Z",
+      "updated_at": "2026-08-09T04:41:50Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-77e35cd4c43a51ba8c19a8f4.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/release_packaging/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

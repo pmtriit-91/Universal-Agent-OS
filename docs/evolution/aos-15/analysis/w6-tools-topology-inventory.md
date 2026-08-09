@@ -1914,3 +1914,38 @@ Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable pat
 đạt `127/140` source-test, `22/120` docs và zero data; manifest có `384` entry do
 topology mới, root cardinality đạt `65`. A6 tiếp tục blocked cho đến durable A5
 handoff.
+
+## NAV-DOM-A6 — cross-project release integration placement
+
+A6 mở trên base `4c3d07f` từ handoff
+`handoff-77e35cd4c43a51ba8c19a8f4`. Inventory xác nhận eval case
+`cross-project-release-recovery` là caller trực tiếp duy nhất của root test; owner
+`release_packaging` và facade `package-release.py` đã tồn tại từ A5. Baseline độc
+lập đạt cross-project integration `3/3` và package owner `1/1`, attempt 1, zero
+automatic retry.
+
+A6 move `test-cross-project-release.py` sang
+`release_packaging/test_cross_project_release.py`, đổi duy nhất anchor `ROOT` từ
+`parents[1]` sang `parents[2]`, thêm topology entry riêng và retarget eval trong
+cùng transaction. Dependency proof đi một chiều từ integration shard tới facade,
+lifecycle và Context Memory; không đổi packaging runtime, fixture, stdout, exit code
+hoặc case ID. Root cardinality mục tiêu là `64`.
+
+Architecture challenge verdict **PASS_AFTER_DECOMPOSITION**: exact scope có năm
+non-generated path và một generated manifest. Đây là relocation tương thích trong
+domain hiện hữu, không mở product/UX/API hay topology index mới. Capacity Gate chạy
+trước mutation trên exact base với ceiling `150` source-test, `120` docs và đạt
+`ADMITTED`.
+
+### NAV-DOM-A6 Final Review
+
+Working manifest được rebuild sau relocation; lần kiểm tra trước rebuild fail-closed
+do manifest cũ không tạo package destination và không được retry tự động. Hai shard
+mới sau state change đạt cross-project integration `3/3` và package owner `1/1`,
+attempt 1, zero automatic retry.
+
+Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths
+`12/12`, provenance `10/10` và Core `384/384` đều PASS. Ruff parity giữ nguyên đúng
+một `I001` có sẵn của root baseline; JSON, AST và compile validation sạch. Capacity
+replay đạt `138/150` source-test, `35/120` docs và zero data; root cardinality đạt
+`64`. A7 tiếp tục blocked cho đến durable A6 handoff.

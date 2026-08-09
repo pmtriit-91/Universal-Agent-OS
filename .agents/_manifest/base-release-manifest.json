@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-a5-final",
-  "created_at": "2026-08-09T04:37:05Z",
+  "release_id": "aos15-w6-nav-dom-a6-final",
+  "created_at": "2026-08-09T04:44:36Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "bc9b19c9b0e0c94de768dba6799093093c865f05"
+    "created_from_repository_head": "4c3d07f9a774daa3c830432776166e091b0f7a0b"
   },
   "excluded_scopes": [
     "project/**",
@@ -913,6 +913,11 @@
       "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574"
     },
     {
+      "path": "_tools/release_packaging/test_cross_project_release.py",
+      "type": "file",
+      "sha256": "cee7ea20095038e162a385d3cff4c5aef2e93f58862d167e6af4e2f3878e95ac"
+    },
+    {
       "path": "_tools/release_packaging/test_release_package.py",
       "type": "file",
       "sha256": "1c95f4d94fb2dcc8fc8067b9df80a1cd16b222f02d2fa2f357f15b7da4f4d003"
@@ -920,7 +925,7 @@
     {
       "path": "_tools/release_packaging/topology.json",
       "type": "file",
-      "sha256": "789e1aa670fcd87f13cc74807821571e11d9ecd7e3073f60eb801d7e45c60576"
+      "sha256": "41091ee084aa991ad2617ae77a737a947ce5112ea7d557c62cafe67dbd53fd4d"
     },
     {
       "path": "_tools/run-agent-os-evals.py",
@@ -976,11 +981,6 @@
       "path": "_tools/test-control-center-transactions.py",
       "type": "file",
       "sha256": "267a69bddb564d787fb95bdd9f74cedad1300f4509e8cf16f2331d9315a9ad3d"
-    },
-    {
-      "path": "_tools/test-cross-project-release.py",
-      "type": "file",
-      "sha256": "1bb660acc8371b47e6e6fcf65cab9f21e6fe0c8ca32167a0fc1dfcce6ae66c05"
     },
     {
       "path": "_tools/test-documentation-governance.py",
@@ -1435,7 +1435,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "2196c5c8532eb0f5b2ceb7fc60ff6b277f24c8e45a77187224df15411a6c1b72"
+      "sha256": "2d7321bda689ba1ff17867c3887fc5683c14e580ab277a2c2e11411a95047091"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

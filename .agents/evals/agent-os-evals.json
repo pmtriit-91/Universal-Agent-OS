@@ -213,7 +213,7 @@
     {
       "id": "cross-project-release-recovery",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-cross-project-release.py"],
+      "argv": ["python3", ".agents/_tools/release_packaging/test_cross_project_release.py"],
       "timeout_seconds": 120,
       "expected_ok": true
     },
