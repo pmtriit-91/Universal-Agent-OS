@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e10-genesis-adversarial-migration-projection",
-  "created_at": "2026-08-09T15:56:48Z",
+  "release_id": "aos15-w6-nav-dom-e11-genesis-adversarial-release-selection-package",
+  "created_at": "2026-08-09T16:03:17Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f006328cc24770e0e7dc65bf2c52618e05d1b1d8"
+    "created_from_repository_head": "c47a9fcf86c8da2f5f870ee71cd389a1208b70c3"
   },
   "excluded_scopes": [
     "project/**",
@@ -1103,6 +1103,11 @@
       "sha256": "ac06487ed9d0eec0ad6e5ef631103ff6f809f471393b94f659ed6488baaf01df"
     },
     {
+      "path": "_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
+      "type": "file",
+      "sha256": "e3cec6740132972e6a50cc8f7b90827e2c7ffb2c7940188d320de688c4979011"
+    },
+    {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
       "type": "file",
       "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408"
@@ -1120,7 +1125,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "227e3c385be1abc58dd0116ae4a782fa0206ba1c6c32e54950f2e1acfd4af34a"
+      "sha256": "e769b6019cb3dcaf7a6157c27282a2e4e482bf76a1452a5b1e9dc69a348c8ae2"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",
