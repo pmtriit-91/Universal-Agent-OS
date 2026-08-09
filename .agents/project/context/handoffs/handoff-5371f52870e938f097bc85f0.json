@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5371f52870e938f097bc85f0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b9-research-candidate-corpus",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec",
+  "created_at": "2026-08-09T07:29:22Z",
+  "verified_outcomes": [
+    "DOM-B9 split the exact first ten research candidate-corpus cases, safe-markdown-skill through git-automation, into capability_research/test_candidate_corpus.py while the root retained duplicate-notebook-research plus connector, transition and receipt contracts for DOM-B10.",
+    "The new candidate-corpus shard passed 10/10 and the bounded root remainder passed 4/4, preserving all 14/14 research acceptance cases under independent supervisors with attempt 1 and zero automatic retries.",
+    "Exact namespace and materialize helper AST moved into one-way shared support; direct nested invocation bootstraps tools root, two bounded eval callers are registered, and capability-research topology provides one-hop owner discovery without facade or corpus mutation.",
+    "Ruff, isolated-cache compile, JSON, diff, routing sync, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 394/394 and bounded Final Review 13/13 passed.",
+    "Final Capacity Gate remained ADMITTED at 153/260 source-test lines, 39/120 documentation lines and zero data growth; root cardinality remained 60. Content commit 3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-B10 must relocate the remaining duplicate-notebook-research candidate case plus optional connector, invalid-transition and receipt-tamper contracts into capability-research and retire test-skill-research-lab.py.",
+    "DOM-B10 must retarget the existing skill-research-adversarial-gates eval and the human-facing .agents/README.md caller without changing output, corpus or research facade behavior; DOM-B11 remains blocked.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B10 only: inventory the exact remaining four cases plus eval, topology and .agents/README.md callers, run independent baseline and Capacity Gate, then relocate all four contracts into capability-research and retire the root caller with zero behavior change. Keep DOM-B11 blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "77dcb77d322787b91b6a955b762b93fc09865ba7f8a3a2850d3951c0ec906e4d",
+      "git_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec"
+    },
+    {
+      "path": ".agents/_tools/test-skill-research-lab.py",
+      "sha256": "145235ad8af922f9816c26ac3f6a5c93f717321d639012a6215be1671572c532",
+      "git_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec"
+    },
+    {
+      "path": ".agents/_tools/capability_research/test_support.py",
+      "sha256": "e2403529bb8b106769cebeb58ac8c4651ba717fc33c638606eea0604c210349e",
+      "git_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec"
+    },
+    {
+      "path": ".agents/_tools/capability_research/test_candidate_corpus.py",
+      "sha256": "69643ae9dd6d8dec988916846d8104aecb20fc3ee8c5fa979364a7cc1718992f",
+      "git_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec"
+    },
+    {
+      "path": ".agents/_tools/capability_research/topology.json",
+      "sha256": "5050f7a75f5c59a9d9a4306c32623d892f99b8e610bd01562c877a81d4794718",
+      "git_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "d398ea5e8bb246fb6fa317105a34c82d1e497a96808bb6a405e380e2704baeb3",
+      "git_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4defe8accaf709c2a283a63bdc970e769dc4313aba4e2265ef8aea6002889b59",
+      "git_commit": "3b0f4e287e4c7cbfe2fcd1e27f2a7cd4adcce9ec"
+    }
+  ],
+  "content_sha256": "6d1e1770877b5887216112890b5839662cf36f4c94881b1377f452a2c9e6d38b"
+}
