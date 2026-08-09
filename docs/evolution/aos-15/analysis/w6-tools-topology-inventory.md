@@ -2842,6 +2842,65 @@ zero data và không offending path. Clean clone của exact staged patch lặp 
 Review verdict: **PASS**. Chỉ DOM-F6 được phép mở sau content commit, durable DOM-F5
 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
 
+## NAV-DOM-F6 — sensitive eval diagnostics focused shard
+
+DOM-F6 mở trên claim commit `c34da31` từ handoff
+`handoff-b31f36a8076308f0f255b556` sau Context Memory refresh `FRESH`. Root baseline
+có 52 dòng, 1.529 byte, SHA-256
+`3bf51a71f006f57641a07592389d561d73873d1491d442d5a3decaff3d31e954`;
+aggregate đạt `15/15`, structured shard đạt `7/7` và focused eval pair đạt `2/2`,
+attempt 1 và zero automatic retry. Tám case credential-redaction/false-positive giữ
+ID-order SHA-256
+`4a814cddddc0ddaa63a2f6383c1c4ee4fb669e503974dffdf1ad16ee8d61073e`;
+aggregate 15 ID giữ SHA-256
+`d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336`.
+
+Architecture challenge không có blocker. Focused shard là owner duy nhất của bảy
+credential-redaction result sinh từ shared `SENSITIVE_FIXTURES` và một
+false-positive boundary; root chỉ ghép structured results trước sensitive results.
+Dependency một chiều là root đến hai focused shard, mỗi shard đến shared support và
+shared support đến canonical runner. Product, UX, API, CLI, diagnostic behavior,
+15-case aggregate và canonical eval/root entrypoint không đổi; DOM-F7 và root
+retirement đều ngoài scope. Material risk là đổi ID order, mất safe suffix, làm lộ
+private value, reverse import hoặc retarget canonical eval sớm.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với sáu non-generated path,
+ceiling `420` source-test, `120` documentation, zero data, tối đa tám focused case
+và tools-root baseline `47`. Controls là exact sensitive assignment/list AST,
+`SENSITIVE_FIXTURES`/scenario builder, output-tail AST, eight-ID và aggregate-ID
+order, private-value negative assertions, focused `8/8`, aggregate `15/15`, eval
+registry/topology parity, root cardinality bất biến, timeout `120` giây, heartbeat
+`5` giây, process-tree kill, zero automatic retry và clean-clone replay. DOM-F7 cùng
+mọi successor vẫn blocked đến bounded Final Review, durable handoff và Context
+refresh; Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-F6 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ relocate đúng bảy credential-redaction result và
+một false-positive boundary vào focused owner; root vẫn là canonical 15-case
+aggregate, không retire entrypoint, không mở DOM-F7 và không đổi product, UX, API,
+CLI hay diagnostic behavior. Moved assignment/list AST giữ exact SHA-256
+`a61275202ea4125b9f0bd81a688f073a7c4d8eae9d1846bb814be8d17ee99bfb` và
+`1e8ca78710244911a6333643fb1cedd8773b64cf94aed3a6fca2026d59f926f3`;
+focused cùng root output-tail giữ
+`1e442a7dabbdd304615d135845896c9ca7f715645d5773705642508fb1625f03`.
+`SENSITIVE_FIXTURES`, scenario builder, eight-ID order và aggregate 15-ID order giữ
+exact baseline; topology không có reverse import và tools-root cardinality giữ `47`.
+
+Focused shard đạt `8/8`, aggregate `15/15` và focused eval trio `3/3`, đều attempt 1
+và zero automatic retry. Ruff/format trên changed Python paths, Pyright, compile và
+JSON sạch. Release tree `8/8`, phase-review `6/6`, documentation `6/6`, capacity
+`10/10`, growth `12/12`, portable paths `12/12`, provenance `10/10`,
+root-cardinality `12/12` và Core `422/422` đều pass. Full-tree Ruff còn 161 legacy
+finding ngoài declared scope; DOM-F6 không sửa lan các path đó.
+
+Final Capacity giữ `ADMITTED` trong ceiling `420` source-test, `120` documentation,
+zero data và không offending path. Exact-final-staged-patch clean clone lặp lại
+focused `8/8`, aggregate `15/15`, root-cardinality `12/12`, Core `422/422`, Ruff
+changed-path và Pyright. Bounded Final Review verdict: **PASS**. Chỉ DOM-F7 được
+phép mở sau content commit, durable DOM-F6 handoff và Context Memory refresh; mọi
+successor khác vẫn blocked.
+
 ## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
 
 DOM-F3 mở trên claim commit `838067c` từ handoff

@@ -295,6 +295,12 @@
       "expected_ok": true
     },
     {
+      "id": "sensitive-failure-diagnostics",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/eval_diagnostics/test_sensitive_diagnostics.py"],
+      "expected_ok": true
+    },
+    {
       "id": "continuity-catalog-lifecycle",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py"],

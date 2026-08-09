@@ -6,36 +6,20 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from eval_diagnostics.test_sensitive_diagnostics import (
+    evaluate_sensitive_diagnostics,
+)
 from eval_diagnostics.test_structured_diagnostics import (
     evaluate_structured_diagnostics,
 )
-from eval_diagnostics.test_support import sensitive_scenarios
 
 
 def main() -> None:
     structured_results = evaluate_structured_diagnostics()
-    (
-        sensitive_results,
-        false_positive_source,
-        false_positive_result,
-    ) = sensitive_scenarios()
+    sensitive_results = evaluate_sensitive_diagnostics()
     results: list[dict[str, Any]] = [
         *structured_results,
-        *[
-            {
-                "id": f"redacts-{fixture_id}-without-consuming-safe-suffix",
-                "passed": bool(
-                    private_value not in redacted
-                    and safe_suffix in redacted
-                    and "[REDACTED]" in redacted
-                ),
-            }
-            for fixture_id, redacted, private_value, safe_suffix in sensitive_results
-        ],
-        {
-            "id": "credential-like-words-are-not-false-positives",
-            "passed": false_positive_result == false_positive_source,
-        },
+        *sensitive_results,
     ]
     passed = sum(1 for result in results if result["passed"])
     output = {
