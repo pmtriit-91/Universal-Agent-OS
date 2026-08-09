@@ -1983,3 +1983,34 @@ Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable pat
 `147/160` source-test, `34/120` docs và zero data; manifest tăng một publication
 topology entry và root cardinality đạt `63`. DOM-A đã hoàn tất đủ A1–A7; transition
 tiếp theo chỉ được mở sau durable A7 handoff và parent closeout review.
+
+## DOM-A parent closeout — VERIFIED
+
+Parent closeout mở trên base `85a42eb` từ handoff
+`handoff-2a666e45e6d527575de91fbd`. Read-only terminal replay chạy 15 supervisor độc
+lập, timeout 120 giây, attempt 1, zero automatic retry. Bảy integration shard đạt
+`27/27`; tám unique lifecycle focused shard đạt `64/64`, tổng `91/91`.
+
+| Eval authority | Nested owner shard | Case |
+| --- | --- | ---: |
+| `update-planner-preservation` | `lifecycle/test_update_planner_integration.py` | 4 |
+| `update-transaction-recovery` | `lifecycle/test_update_transaction_integration.py` | 2 |
+| `release-manifest-provenance` | `lifecycle/test_release_manifest_provenance.py` | 10 |
+| `v8-v9-migration-transactions` | `migration/test_agent_os_migrations.py` | 3 |
+| `release-package-purity` | `release_packaging/test_release_package.py` | 1 |
+| `cross-project-release-recovery` | `release_packaging/test_cross_project_release.py` | 3 |
+| `publication-readiness-gates` | `publication/test_publication_readiness.py` | 4 |
+
+Structural audit xác nhận cả bảy retired root path không còn file hoặc current eval
+reference; root cardinality là `63`. Lifecycle, migration, release-packaging và
+publication đều được root index route một hop tới topology owner; Core working
+manifest có `385/385` entry và không có missing, extra hoặc changed path.
+
+Verdict **VERIFIED**: A1–A7 giữ nguyên 27 integration case và 64 focused case, đồng
+thời loại bảy root integration test khỏi `_tools`. DOM-A đóng mà không đổi product,
+UX, CLI, API hoặc runtime behavior. DOM-B inventory được phép mở chỉ sau durable
+parent handoff và refresh; DOM-C–DOM-G, NAV-X và P2a2b vẫn blocked theo thứ tự hiện
+hành. Cumulative Phase Review Gate vẫn chưa đến trigger `P3c`.
+
+Closeout persistence dùng exact scope một documentation path cộng generated manifest;
+Capacity Gate chạy trước mutation với ceiling `100` docs và đạt `ADMITTED`.
