@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000156",
+  "sequence": 156,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-c-inventory",
+      "title": "Inventory and decompose continuity core transaction and lock root tests",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ebd4141851c536ae1ba78565183269c5955ed0db",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T08:01:21Z",
+      "updated_at": "2026-08-09T08:06:20Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-dc472ad0c9cbbac2ad075bbb.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/test-continuity-transaction-lock.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000155",
+  "successor": null
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b163a2da653504ce1d518a90",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-c-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ebd4141851c536ae1ba78565183269c5955ed0db",
+  "created_at": "2026-08-09T08:06:20Z",
+  "verified_outcomes": [
+    "DOM-C inventory confirmed exactly three current roots at 1,329 lines: continuity core 36 cases, transaction recovery 16 executable plus two deferred cases, and transaction-lock adoption 6 cases.",
+    "Three independent root supervisors passed 58/58 and eight existing continuity-transactions focused supervisors passed 64/64, totaling 122/122 at attempt one with zero automatic retries.",
+    "Caller audit proved two exact eval callers plus the live transaction-to-core fixture, lock-to-transaction fixture, portability-to-transaction fixture and portability stale-lock string-path dependencies; none may be mass-moved or retired early.",
+    "Architecture challenge produced a support-first DOM-C0 through DOM-C12 decomposition with every implementation leaf bounded to at most eight non-generated paths, 420 source-test growth lines and ten acceptance cases; only DOM-C1 is authorized next.",
+    "Documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, routing sync, Core 395/395, Capacity 69/180 docs and Final Review 12/12 passed. Content commit ebd4141851c536ae1ba78565183269c5955ed0db was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-C1 must extract the continuity-core fixture/support before any case split and atomically retarget the transaction fixture anchor while preserving exact 36/36 root parity and 64/64 transaction-focused regression.",
+    "DOM-C2 through DOM-C12, DOM-D through DOM-G, NAV-X and P2a2b remain blocked until their predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-C1 only. Extract the shared fixture/support prefix from test-continuity.py into a dedicated continuity_core owner, add one-hop topology, retarget test-continuity.py and the W3 fixture anchor in test-continuity-transactions.py atomically, preserve exact support callable identity/behavior and all 36 acceptance plus 64 transaction-focused cases, then run bounded Final Review. Do not split cases or open DOM-C2 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "b7ced30b936f65b8e9fe60ed82b78ba583e4d026c7883cdf74ddddc5f6b066f3",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "411100753ae9be891bca4cad1802289c5890b41d0733a3d99cda8e33f48ea031",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/_tools/test-continuity.py",
+      "sha256": "093e2b25ff6dffd29623ed19325e507dae3983ddc0845d0396be012d5cf79a74",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-transactions.py",
+      "sha256": "d15c9adc631a17d8f330732af0a280a497a6a3252b91a051e4541701b581dc81",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-transaction-lock.py",
+      "sha256": "e5154d8068abb3dcd8238e445bdcc00ec2bdc20ade1e678361d3c214e0c194ec",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "b38b229aa5ccf443d2c1b568585831b0c63eaf78a98c9c9f8bc0ac1b1b046552",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "7f706052baf10d9452eeae8c1bbef6cc569cb8617719f404f159fceffa96fcb0",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "fdc99e4e8c32a68431e47fdb067b1e17e0f757ea61b4e04ce3d95328f8b43cdf",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-dc472ad0c9cbbac2ad075bbb.json",
+      "sha256": "a028f1daf1361eafc29facfadde3e8394d2afea27d937c45acbd6c2f7d066f61",
+      "git_commit": "ebd4141851c536ae1ba78565183269c5955ed0db"
+    }
+  ],
+  "content_sha256": "12d0034e41f7b32fcd93a18ec663f132a2788a43045299047b1f25e34b12c597"
+}
