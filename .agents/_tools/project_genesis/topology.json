@@ -11,11 +11,11 @@
       "focused_shard": "_tools/project_genesis/test_lifecycle_contracts.py"
     },
     {
-      "entrypoint": "_tools/test-project-genesis-transactions.py",
+      "entrypoint": "_tools/project_genesis/test_transaction_contracts.py",
       "owner": "project-genesis-transaction-acceptance",
       "role": "migration-confirmation-projection-and-recovery-acceptance",
       "depends_on": ["_tools/agent_os_genesis.py", "_tools/agent_os_genesis_transactions.py", "_tools/agent_os_lifecycle.py"],
-      "focused_shard": "_tools/test-project-genesis-transactions.py"
+      "focused_shard": "_tools/project_genesis/test_transaction_contracts.py"
     },
     {
       "entrypoint": "_tools/test-project-genesis-adversarial.py",

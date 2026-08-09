@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e2-genesis-lifecycle-owner",
-  "created_at": "2026-08-09T13:56:49Z",
+  "release_id": "aos15-w6-nav-dom-e3-genesis-transaction-owner",
+  "created_at": "2026-08-09T14:08:29Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b21b8f7add582c7c15150ea915d9d6c446bb3acb"
+    "created_from_repository_head": "4cfb8acb8f777a9ebbf3fa79800da9e9662a8703"
   },
   "excluded_scopes": [
     "project/**",
@@ -1078,9 +1078,14 @@
       "sha256": "d410996eaf6af4284e543567222b85ba3fa2576ed988074023bc92cc2d4435d6"
     },
     {
+      "path": "_tools/project_genesis/test_transaction_contracts.py",
+      "type": "file",
+      "sha256": "5aaa63029d681b876e098d566e86744de520cd46f82f8155c469eb71ae27f376"
+    },
+    {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "166f64fb4ec05d8a88d11040c6376b6924cd3d1821a0a4cb92b742f474c2819f"
+      "sha256": "6687db1e0d8ff9792ad6236d0907a0c1aa7331b8d9628af6364e775f1d5a03de"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",
@@ -1161,11 +1166,6 @@
       "path": "_tools/test-project-genesis-adversarial.py",
       "type": "file",
       "sha256": "1315c43e005922b19cae0ee70705541ef024fa59c7cb47eb8347b716bc940704"
-    },
-    {
-      "path": "_tools/test-project-genesis-transactions.py",
-      "type": "file",
-      "sha256": "28a1d541bf73bb25ecdcbcacb949dda621c94a983cc96c2caa58f044654dc3e0"
     },
     {
       "path": "_tools/test-task-capacity-contract.py",
@@ -1555,7 +1555,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "66dbfcdd92d894a72911fea8af5652ad4c4cc715cf0d92072f9da050a9e4c7d7"
+      "sha256": "64c89cc43e85a49f936f66ddf1ff210ba7d09b8e392f3e1384482e213dece517"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

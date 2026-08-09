@@ -5,9 +5,13 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from agent_os_genesis import (
     BINDING_REF,
@@ -21,8 +25,7 @@ from agent_os_genesis import (
 from agent_os_genesis_transactions import GenesisService
 from agent_os_lifecycle import expected_adapter_digests
 
-
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = TOOLS_ROOT.parent
 STAMP = "2026-07-23T00:00:00Z"
 
 
@@ -235,7 +238,7 @@ def main() -> None:
                 ),
             }
         )
-        recovery_project, recovery_root = unbound_fixture(Path(temporary), "recovery-fixture")
+        _recovery_project, recovery_root = unbound_fixture(Path(temporary), "recovery-fixture")
         recovery_service = GenesisService(recovery_root)
         recovery_plan = recovery_service.plan_migration()["plan"]
         interrupted = recovery_service.transactions / ("a" * 24)

@@ -3734,3 +3734,55 @@ transaction owner được mở sau content commit, durable DOM-E2 handoff và C
 Memory refresh; DOM-E4–E13, DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked. Genesis missing
 cùng 23 historical evidence reference tiếp tục là legacy warning ngoài scope;
 Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-E3 — Project Genesis transaction owner
+
+DOM-E3 mở trên base `f8c78f7` từ handoff
+`handoff-26a0e1dbe659ea9fb93b2e48`. Baseline độc lập đạt transaction `7/7`,
+lifecycle `9/9` và adversarial `52/52`, tổng `68/68`, attempt 1, zero automatic
+retry. Transaction root có `302` dòng, đúng bảy case theo thứ tự
+`initializer-plan`, `migration-remains-draft`, `separate-owner-confirmation`,
+`fresh-session-recovery`, `binding-evidence-retained`,
+`interrupted-transaction-recovery`, `reviewed-plan-id-integrity`; caller sống chỉ
+gồm canonical eval và transaction entry trong Project Genesis topology.
+
+Architecture challenge không có blocker. Material risk là làm đổi helper/main hoặc
+case order, sai tools-root bootstrap khi direct nested execution, retarget eval và
+topology không nguyên tử, hoặc retire root trước parity. Thiết kế move toàn bộ fixture
+sang `project_genesis/test_transaction_contracts.py`, thêm bootstrap một chiều,
+giữ nguyên năm helper cùng bảy transaction semantics, retarget đúng hai caller rồi
+retire root. Hai Ruff finding baseline được remediate hẹp: bỏ blank line dư trong
+import block và đổi biến không dùng thành `_recovery_project`; không thay đổi output,
+side effect hoặc case result. Product, UX, API, CLI, Genesis facade và transaction
+engine là non-goal bất biến.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, sáu non-generated path cộng generated manifest/Context
+Memory và tools-root cardinality baseline `52`. Watchdog dùng timeout `120` giây,
+heartbeat `5` giây, process-tree kill và zero automatic retry. DOM-E4 cùng mọi
+successor vẫn blocked đến caller/AST proof, direct và clean-clone parity `68/68`,
+governance/Core gates, bounded Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-E3 Final Review
+
+Nested `project_genesis/test_transaction_contracts.py` giữ exact AST của năm helper,
+exact `main` sau normalization duy nhất cho tên biến không dùng, và exact thứ tự đủ
+bảy case. `ROOT` tiếp tục trỏ `.agents` qua `TOOLS_ROOT.parent`; canonical eval cùng
+transaction topology entrypoint/focused shard đều trỏ nested owner. Root cũ đã retire
+và live caller scan trên release tools/eval không còn tham chiếu root.
+
+Independent replay sau manifest đạt transaction `7/7`, lifecycle `9/9`, adversarial
+`52/52`; snapshot clean-clone từ exact staged patch cũng đạt đủ `68/68`. Mọi
+supervisor dùng attempt 1 và zero automatic retry. Exact helper/main/case/root/eval/
+topology proof đạt `10/10`; Ruff, Pyright, compile, JSON và diff checks sạch. Release
+tree `8/8`, documentation `6/6`, phase-review `6/6`, capacity contract `10/10`,
+growth `12/12`, portable paths `12/12` và provenance `10/10` đều pass.
+
+Final Capacity Gate giữ source-test growth `305/420`, documentation trong ceiling
+`120`, zero data, tools-root cardinality giảm đúng `52` xuống `51` và không có
+unapproved direct file. Bounded Final Review verdict: **PASS_AFTER_REMEDIATION** do
+hai baseline lint finding được sửa hẹp trong owner vừa move; không còn blocker hoặc
+material finding. Chỉ DOM-E4 được phép mở sau content commit, durable DOM-E3 handoff
+và Context Memory refresh; DOM-E5–E13, DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked.
+Genesis missing cùng 23 historical evidence reference tiếp tục là legacy warning
+ngoài scope; Cumulative Phase Review Gate chưa đến trigger `P3c`.

@@ -203,7 +203,7 @@
     {
       "id": "project-genesis-transactions-projection-and-recovery",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-project-genesis-transactions.py"],
+      "argv": ["python3", ".agents/_tools/project_genesis/test_transaction_contracts.py"],
       "timeout_seconds": 120,
       "expected_ok": true
     },
