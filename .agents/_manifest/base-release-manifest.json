@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b0-mro-remediation",
-  "created_at": "2026-08-09T05:18:31Z",
+  "release_id": "aos15-w6-nav-dom-b1-capability-test-support",
+  "created_at": "2026-08-09T05:26:34Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7bc069cb4cea5e322d0632cf1c018dc464a9aa7c"
+    "created_from_repository_head": "b07a789aec0dde14df7107c8b24e7fccc50fcd71"
   },
   "excluded_scopes": [
     "project/**",
@@ -323,6 +323,11 @@
       "sha256": "d282aa5bfa0feafff2bbca2bdbf27b56f0e7d8ae371469b9fd2c874c712a176f"
     },
     {
+      "path": "_tools/capability_lifecycle/test_support.py",
+      "type": "file",
+      "sha256": "b4340635a04bb58d37e77b9fac98269ceeac0bffe12e2100d0c8ad41daaefebe"
+    },
+    {
       "path": "_tools/capability_lifecycle/test_telemetry.py",
       "type": "file",
       "sha256": "f0fb10b3fd5183bab21d14f54f707edaa9309c10ee901f4415188f88f23d6715"
@@ -335,7 +340,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "c7fa9c7637a14ac5deb8dd58d4e0444b7145adf12e2ccd4b26229090c27d2961"
+      "sha256": "e5fe7e0cfb82cab046ecbcafe82171a6eba529a3b53f7c7dcb1090ab4c2c7d8e"
     },
     {
       "path": "_tools/capability_lifecycle/transaction_engine.py",
@@ -945,7 +950,7 @@
     {
       "path": "_tools/test-capability-lifecycle.py",
       "type": "file",
-      "sha256": "3a823ab18c950033e2bfd921da933df5de9635b6fbb54d5681793e169e24ed03"
+      "sha256": "056ce3b03403f358e6cc9c67129c8d0868b233a014060d397fa25367945b0a30"
     },
     {
       "path": "_tools/test-committed-whitespace.py",

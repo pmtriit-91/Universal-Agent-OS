@@ -28,6 +28,13 @@
       "focused_shard": "_tools/capability_lifecycle/test_candidate_validation.py"
     },
     {
+      "entrypoint": "_tools/capability_lifecycle/test_support.py",
+      "owner": "capability-lifecycle-acceptance-support",
+      "role": "shared-disposable-repository-fixture-support",
+      "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/agent_os_research.py"],
+      "focused_shard": "_tools/test-capability-lifecycle.py"
+    },
+    {
       "entrypoint": "_tools/capability_lifecycle/integration_builder.py",
       "owner": "capability-lifecycle-integration-builder",
       "role": "validated-capability-integration-document-construction",

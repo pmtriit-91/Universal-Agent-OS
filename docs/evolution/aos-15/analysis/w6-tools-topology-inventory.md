@@ -2148,3 +2148,35 @@ working manifest `385/385` đều PASS. Capacity replay trước final evidence 
 zero source-test growth, `18/120` documentation, zero data; root cardinality giữ
 `63`. Final Review verdict: **PASS**. DOM-B1 chỉ được mở sau durable B0 handoff và
 Context Memory refresh; mọi successor khác vẫn blocked theo decomposition.
+
+## NAV-DOM-B1 — shared capability acceptance support
+
+B1 mở trên base `b07a789` từ handoff
+`handoff-0c80e08750c41b702b3a9176`. Baseline độc lập đạt root capability `23/23`
+và capability topology focused `8/8`, attempt 1, zero automatic retry.
+
+Inventory xác nhận root acceptance đang sở hữu đồng thời disposable Git repository,
+working manifest, protected application/project fixtures và 23 behavior case. B1 chỉ
+chuyển `NOW`, Git/JSON helpers và repository builder sang
+`capability_lifecycle/test_support.py`; candidate/assembly payload, assertions và
+case IDs vẫn ở root để B2–B5 reshard theo nhóm behavior. Topology đăng ký support
+owner với dependency một chiều tới public facade và research receipt hash, theo mẫu
+shared fixture hiện hành của continuity portability.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `220` source-test, `120`
+documentation, zero data và năm non-generated path. B2 vẫn blocked cho đến root
+giữ `23/23`, topology/focused baseline xanh, Final Review, durable handoff và refresh.
+
+### NAV-DOM-B1 Final Review
+
+Root capability giữ `23/23`; tám focused capability shard giữ `64/64`, tổng cộng
+`87/87` case dưới chín supervisor độc lập, attempt 1, zero automatic retry. Root
+acceptance giảm từ `506` xuống `397` dòng; support mới có `134` dòng và không có
+reverse dependency về root.
+
+Ruff scoped, compile, topology JSON và diff check sạch. Documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenance
+`10/10` và Core working manifest `386/386` đều PASS. Capacity replay trước final
+evidence append đạt `141/220` source-test, `18/120` documentation, zero data; root
+cardinality giữ `63`. Final Review verdict: **PASS**. DOM-B2 chỉ được mở sau content
+commit, durable B1 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
