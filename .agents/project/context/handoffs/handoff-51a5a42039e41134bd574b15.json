@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "id": "handoff-51a5a42039e41134bd574b15",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-c5-core-dependency-handoff-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69",
+  "created_at": "2026-08-09T09:00:00Z",
+  "verified_outcomes": [
+    "DOM-C5 extracted the exact fifteen C11-through-C17 dependency, supersession, handoff and completion statements into continuity_core/test_dependency_handoff_contracts.py, producing exactly seven ordered cases and reducing the stable aggregate root from 266 to 188 lines.",
+    "The focused shard accepts the existing baseline object, preserves duplicate-successor conflict readiness and derives invalid_handoff exactly once for the shared C16/C17 result; the aggregate calls it once before the unchanged C18-through-terminal remainder.",
+    "Independent supervisors passed the focused shard 7/7 with its baseline prerequisite and aggregate core acceptance 36/36 at attempt one with zero automatic retries; AST proofs confirmed the extracted chunk, remaining chunk, direct baseline call and shared handoff result exactly.",
+    "Ruff, Pyright, compile, JSON, diff, release purity, documentation 6/6, phase review 6/6, capacity contract 10/10, growth ratchet 12/12, portable paths 12/12, provenance 10/10, routing sync, Core 401/401 and bounded Final Review 13/13 passed.",
+    "Final Capacity Gate remained ADMITTED at 140/420 source-test lines, 40/120 documentation lines and zero data growth; root cardinality stayed 58. Content commit f88d87ff558d421294b7dacb20b8ee07fd996d69 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-C6 must split only the ten C18-through-C29 privacy, budget, provider, registry and terminal-failure cases, retarget every proven caller and retire the continuity core root only after exact caller and aggregate parity evidence.",
+    "DOM-C7 through DOM-C12, DOM-D through DOM-G, NAV-X and P2a2b remain blocked until their predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-C6 only. Isolate the ten C18-through-C29 privacy, budget, provider, registry and terminal-failure contracts into the final continuity_core focused shard; inventory and atomically retarget every eval, runpy/importlib and string-path caller before retiring .agents/_tools/test-continuity.py, preserve exact case IDs/order and 36/36 aggregate parity through the replacement entrypoint, then run the declared Capacity Gate and bounded Final Review. Do not open DOM-C7 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "95787afd3fd44f8686f597eeacb1d02e9c9ff1d54f4b105647ba241fa73847a2",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3a905899e9bbf94f84e6d556a29b3e84d44380df2136ceaf428aa7dff043d7ec",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_tools/test-continuity.py",
+      "sha256": "1930eb18798110af7a126b64c1dd425199f8204fd7d1b1c83fa6524b0b1165ad",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_baseline_contracts.py",
+      "sha256": "129c35db613285189de14e40529ee508b1011ddeaa8ae4d71b0d5e4166536359",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_identity_path_contracts.py",
+      "sha256": "6aa1525478a5c7c93a39d834b62d70e33d356f707f753c6ab76d15781d4960ad",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_payload_drift_contracts.py",
+      "sha256": "fbbdc18887d201e95cb422d08aaf0d52f378454839bc17c2569b12b8cf3cb388",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py",
+      "sha256": "8588f98959c973b7207dbf9e0034077ded1c9db1c5ba6713b10659a704dc42cc",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_support.py",
+      "sha256": "d62ceb29a375e2c2e63edbc3677bebd1578da40b3a83ab3452fa1fe4e19a5257",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/topology.json",
+      "sha256": "83301b11baeac5bbef5d06da4b96d3f52a3d66e8fa448b5f2c7ba91a6eadb36d",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "ebdf247ad30e9e7fddef656c4f78026ac4cda701ad6a78675a73d996397c6058",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-6a10617a8834e2fa26bbf726.json",
+      "sha256": "13ba5fe6309cf974f9a19a794571dcd4781274aacd02a09ce0234cbe51a51c35",
+      "git_commit": "f88d87ff558d421294b7dacb20b8ee07fd996d69"
+    }
+  ],
+  "content_sha256": "1c242fc5a4e2b716cadcea6759685dae2499a09f24136710052747c4c293d86b"
+}
