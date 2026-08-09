@@ -1381,6 +1381,35 @@ capacity contract `10/10`, manifest provenance `10/10` và Core `383/383` đều
 Final Review: **PASS**; không có blocker hoặc material finding mở trong F3.
 Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-F4 — generation-contract proof placement
+
+Tại base `776041f11edc6c191f01e2fec3c75408f5630a6d`, root generation-contract
+proof có `110` dòng, mode `0755`, SHA-256
+`1569d605606c354189a5478b23388dca2f6065820123713665ea583cf80d0daf`
+và đúng tám case generation-2 catalog/migration envelope. Baseline đạt `8/8`
+trong `0.081` giây.
+
+F4 chuyển nguyên hai function sang canonical nested shard
+`test_generation_contract.py`; chỉ sửa source-root anchor, topology path và mode
+portable `0644`. Product, UX, API, schema, contract hash và case behavior không
+đổi; proof không có aggregate caller và root cardinality giảm `76→75`.
+
+Architecture challenge không có blocker. Material risk là nested source-root trỏ
+sai Core/template/memory contracts hoặc topology cập nhật một phần; control là AST
+parity cho hai function, exact four-path anchor contract, topology reachability,
+obsolete-root absence và root ratchet `76→75`.
+
+Focused canonical proof đạt `8/8` trong `0.084` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `110` dòng. Capacity
+replay đạt `110/200` dòng source-test và `29/80` dòng documentation, không có
+offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; static contract khóa
+AST/topology/anchor/root ratchet. Documentation `6/6`, phase-review `6/6`, portable
+paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` và Core
+`383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material finding
+mở trong F4. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 ### Architecture challenge
 
 | Vector | Finding | Class | Control |

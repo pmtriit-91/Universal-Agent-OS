@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "core/contracts/continuity-catalog.schema.json"
 TEMPLATE_PATH = ROOT / "project-template/context/continuity.json"
 REGISTRY_PATH = ROOT / "memory/continuity-record-types.json"
