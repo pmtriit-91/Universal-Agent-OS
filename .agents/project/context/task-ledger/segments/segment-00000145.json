@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000145",
+  "sequence": 145,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-b2-plan-apply-rollback",
+      "title": "Reshard capability lifecycle plan apply rollback acceptance group",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_support.py",
+        ".agents/_tools/capability_lifecycle/test_plan_apply_rollback.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "47e84931cecd8ee16931f46322a296547209b848",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T05:32:14Z",
+      "updated_at": "2026-08-09T05:39:46Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-46e70cf0f810703e3308dfc3.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_support.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/capability_lifecycle/test_plan_apply_rollback.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000144",
+  "successor": null
+}

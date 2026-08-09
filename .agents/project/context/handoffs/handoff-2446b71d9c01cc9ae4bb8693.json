@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2446b71d9c01cc9ae4bb8693",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b2-plan-apply-rollback",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "47e84931cecd8ee16931f46322a296547209b848",
+  "created_at": "2026-08-09T05:39:46Z",
+  "verified_outcomes": [
+    "DOM-B2 moved candidate, assembly, reason and snapshot into one-way shared acceptance support and resharded exactly five plan, confirmation, apply, replay and rollback cases into capability_lifecycle/test_plan_apply_rollback.py; helper AST remained exact and the original 23-case set partitions without overlap into 5 focused plus 18 root cases.",
+    "The focused shard passed 5/5 after adding the standard tools-root direct-invocation bootstrap; the first pre-case import failure was preserved as remediation evidence and was not automatically retried. Root passed 18/18 and eight owner-focused shards passed 64/64, for 87/87 behavior and contract cases.",
+    "Ruff check, compile, topology JSON, diff check, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 387/387 and bounded Final Review 13/13 passed.",
+    "Capacity initially failed closed at 245/220 after broad formatter expansion; compact layout preserved AST and restored ADMITTED at 209/220 source-test lines, 36/120 documentation lines, zero data growth and tools-root cardinality 63.",
+    "Content commit 47e8493 was pushed to origin/main with working manifest release aos15-w6-nav-dom-b2-plan-apply-rollback and 387 entries; Final Review verdict is PASS_AFTER_REMEDIATION."
+  ],
+  "unresolved_risks": [
+    "DOM-B3 must inventory and reshard only the nine concurrency, stale-state, failure-injection and crash-recovery cases still in the root suite; DOM-B4 through DOM-B11 remain blocked.",
+    "The compact acceptance layout is intentional under the ratcheted capacity envelope; future format-only rewrites must replay Capacity Gate before acceptance.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B3 only: inventory the exact nine concurrency, stale-state, failure-injection and crash-recovery cases plus their helper boundary, run independent baseline and Capacity Gate, then reshard without runtime behavior change.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "3eec8efacea505bf9fa8c5d98e313be7d6cdc0727ae7b6b45bb4b9fc7cee3306",
+      "git_commit": "47e84931cecd8ee16931f46322a296547209b848"
+    },
+    {
+      "path": ".agents/_tools/test-capability-lifecycle.py",
+      "sha256": "dc2936983e334c08f57c5e6b82f714d86a02f6af477472669adc872c16faad1b",
+      "git_commit": "47e84931cecd8ee16931f46322a296547209b848"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_support.py",
+      "sha256": "5e1c1914f8706d6bce64e5249d138198494a3b5a212c9372b3d1cf5dce9ce664",
+      "git_commit": "47e84931cecd8ee16931f46322a296547209b848"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_plan_apply_rollback.py",
+      "sha256": "8325aa37ce4fb70f494d10177cabcbf5e32f01940d6ab3691879ca0846100339",
+      "git_commit": "47e84931cecd8ee16931f46322a296547209b848"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "1b7f44b1e63bffd7d5e7c97dce0cda10615ec9d3e1b9daf445b8f60fb2bed45a",
+      "git_commit": "47e84931cecd8ee16931f46322a296547209b848"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "bf2caa0c3b52cb54c9287d18df3bfed0ee631f547f3e24bf064abd9378a7deb6",
+      "git_commit": "47e84931cecd8ee16931f46322a296547209b848"
+    }
+  ],
+  "content_sha256": "49e9a6aec0e91648413b493eb225959d2cfbd7e9fc796429688cc0a75da57943"
+}
