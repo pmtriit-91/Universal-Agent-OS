@@ -7,6 +7,11 @@
       "topology": "_tools/module-topology.json"
     },
     {
+      "domain": "continuity-core",
+      "public_facade": "_tools/test-continuity.py",
+      "topology": "_tools/continuity_core/topology.json"
+    },
+    {
       "domain": "lifecycle",
       "public_facade": "_tools/agent_os_lifecycle.py",
       "topology": "_tools/lifecycle/topology.json"

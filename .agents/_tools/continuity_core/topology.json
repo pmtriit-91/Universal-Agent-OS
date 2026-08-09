@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "domain": "continuity-core",
+  "public_facade": "_tools/test-continuity.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/test-continuity.py",
+      "owner": "continuity-core-acceptance",
+      "role": "stable-root-acceptance-runner-until-dom-c6",
+      "depends_on": ["_tools/continuity_core/test_support.py"],
+      "focused_shard": "_tools/test-continuity.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_core/test_support.py",
+      "owner": "continuity-core-acceptance-support",
+      "role": "shared-disposable-repository-fixture-support",
+      "depends_on": ["_tools/agent_os_continuity.py", "_tools/agent_os_context_memory.py"],
+      "focused_shard": "_tools/test-continuity.py"
+    }
+  ]
+}

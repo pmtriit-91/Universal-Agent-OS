@@ -2660,3 +2660,44 @@ portable paths `12/12`, provenance `10/10`, routing sync và Core `395/395` đ�
 Final Capacity Gate đạt `69/180` documentation, zero source-test/data; root cardinality
 giữ `58`. Verdict: **PASS_AFTER_DECOMPOSITION**. Chỉ DOM-C1 được mở sau durable
 inventory handoff và refresh; DOM-C2–C12 cùng mọi successor khác vẫn blocked.
+
+## NAV-DOM-C1 — continuity core acceptance support
+
+DOM-C1 mở trên base `c4dba90` từ handoff
+`handoff-b163a2da653504ce1d518a90`. Baseline độc lập đạt `36/36` core acceptance,
+`16/16` transaction acceptance và `64/64` tám transaction-focused shard, attempt 1,
+zero automatic retry. Support prefix được khóa ở chín callable `write_json`, `git`,
+`commit_all`, `source`, `make_fixture`, `derive`, `reference`, `has_code` và
+`file_snapshot`; transaction consumer chỉ dùng `make_fixture`, `PROJECT_ID` cùng
+`commit_all` qua W3 loader.
+
+Architecture challenge không có blocker. Material risk là đổi callable AST hoặc đặt
+sai `SOURCE_ROOT`/dynamic-loader anchor. Thiết kế tách exact support AST sang
+`continuity_core/test_support.py`, giữ root runner làm public facade tạm thời đến
+DOM-C6, retarget transaction W3 loader cùng mutation và đăng ký dedicated topology
+một chiều. Product, UX, CLI, API, case ID/order và runtime contract không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data và sáu non-generated path; root cardinality baseline `58`.
+DOM-C2 cùng mọi successor khác vẫn blocked đến exact support/main proof, full parity,
+governance/Core gates, Final Review, durable handoff và Context Memory refresh.
+
+### NAV-DOM-C1 Final Review
+
+Core acceptance đạt `36/36`; transaction acceptance đạt `16/16` executable và giữ
+nguyên hai deferred case C23/C26; tám existing transaction-focused shard đạt `64/64`.
+Mọi successful supervisor đều attempt 1, zero automatic retry. Pre-final parity đã
+bắt một anchor dùng nhầm `.agents` thay vì `_tools` trước khi case transaction chạy;
+anchor được sửa về directory của runner và independent replay sau sửa đạt `16/16`.
+
+Exact AST proof giữ nguyên chín support callable, core `main` và toàn bộ transaction
+function; root không còn duplicate support owner. Transaction loader trỏ trực tiếp
+tới nested support, topology index route một hop và root runner vẫn là stable facade
+đến DOM-C6. Ruff, Pyright, compile, JSON, diff và purity checks sạch.
+
+Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, growth-ratchet
+`12/12`, portable paths `12/12`, provenance `10/10`, routing sync và Core working
+manifest `397/397` đều PASS. Final Capacity Gate đạt `398/420` source-test, nằm trong
+`120` documentation, zero data và root cardinality giữ `58`. Final Review verdict:
+**PASS**. Chỉ DOM-C2 được mở sau content commit, durable DOM-C1 handoff và Context
+Memory refresh; DOM-C3–C12 cùng mọi successor khác vẫn blocked.

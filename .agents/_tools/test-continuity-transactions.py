@@ -16,8 +16,8 @@ from unittest.mock import patch
 
 from agent_os_context_memory import canonical_hash, encoded, receipt_hash, sha256_bytes
 from agent_os_continuity_transactions import (
-    BACKUP_INDEX_FIELDS,
     BACKUP_DIR_REL,
+    BACKUP_INDEX_FIELDS,
     CATALOG_REL,
     MIGRATION_REGISTRY_REL,
     PROJECTION_REL,
@@ -26,9 +26,8 @@ from agent_os_continuity_transactions import (
     ContinuityTransactionService,
 )
 
-
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
-W3_TEST_PATH = Path(__file__).with_name("test-continuity.py")
+W3_TEST_PATH = Path(__file__).resolve().parent / "continuity_core/test_support.py"
 
 
 def load_w3_fixture_module() -> Any:
