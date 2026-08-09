@@ -3140,3 +3140,59 @@ Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, 
 data và tools-root cardinality giảm có chủ đích từ `57` xuống `56`. Final Review
 verdict: **PASS**. Chỉ DOM-C11 được mở sau content commit, durable DOM-C10 handoff và
 Context Memory refresh; DOM-C12 cùng mọi successor khác vẫn blocked.
+
+### NAV-DOM-C11 opening và challenge
+
+Durable DOM-C10 handoff `handoff-df7a79e75f3793919868f774` cùng Context Memory
+`FRESH` mở duy nhất DOM-C11 trên base
+`d7b74cbb550649b41a8d8f478689169810e24fd9`. Baseline độc lập đạt lock `6/6`,
+transaction aggregate `16/16` với đúng hai non-executable C23/C26, W6 stale-lock
+`1/1` gồm bốn proof con và W5 retention/archive `17/17`; mọi supervisor đều attempt
+1 và zero automatic retry.
+
+Exact boundary là hai helper fixture, sáu callable case, `CASES` với ID/thứ tự bất
+biến và terminal evaluator/serializer của lock root. Live-caller audit xác nhận ngoài
+generated manifest/history chỉ có W6 stale-lock proof dùng string-path tới root;
+transaction eval và topology chưa sở hữu focused lock entrypoint.
+
+Architecture challenge không có blocker. Material risk là đổi reason-code hoặc lock
+owner/liveness, làm rollback không nhả kernel lock, phá W6 dynamic proof path, tạo
+dependency ngược hay để lại ownership kép. Thiết kế chuyển nguyên contract AST vào
+một nested owner, thêm focused eval/topology, retarget W6 proof rồi retire root trong
+cùng transaction; exact-AST/case/caller proof và bốn baseline replay khóa
+compatibility. Product, UX, CLI, API, privacy và runtime behavior không đổi; rollback
+là revert content checkpoint.
+
+Capacity Gate dùng ceiling `420` source-test, `120` documentation, zero data, bảy
+claimed path cộng generated Context Memory/manifest và tools-root cardinality
+baseline `56`. DOM-C12 cùng mọi successor vẫn blocked đến focused `6/6`, transaction
+aggregate `16/16`, W6/W5 parity, zero live root caller, governance/Core gates,
+bounded Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-C11 Final Review
+
+Nested `continuity_transactions/test_lock_contracts.py` sở hữu đúng sáu contract
+stable lock, reacquire, live-owner exclusion, legacy/corrupt metadata fail-closed và
+rollback-release. Exact AST của hai helper, sáu case, `CASES` và terminal evaluator
+được giữ nguyên từ base; case ID/thứ tự, reason code, owner/liveness, rollback và
+cleanup semantics không đổi.
+
+Root `test-continuity-transaction-lock.py` đã retire; focused eval và transaction
+topology trỏ nested owner, W6 stale-lock proof đã retarget atomically và current
+source/eval/topology không còn caller root cũ. Independent supervisor đạt focused
+`6/6`, transaction aggregate `16/16` với đúng hai non-executable C23/C26, W6
+stale-lock `1/1` gồm bốn proof con và W5 retention/archive `17/17`; mọi execution
+thành công ở attempt 1, zero automatic retry.
+
+Exact AST/case/caller/topology/eval proof đạt `17/17`. Ruff, Pyright, compile, JSON,
+diff, release purity `1/1`, documentation `6/6`, phase-review `6/6`,
+capacity-contract `10/10`, growth-ratchet `12/12`, portable paths `12/12`,
+provenance `10/10`, routing sync và Core manifest `404/404` đều PASS;
+lifecycle/Adapter giữ `BOUND`. Bounded Final Review đạt `13/13`, không còn blocker
+hay material finding trong product, UX, API, recovery, privacy, portability,
+operations, cost hoặc complexity envelope.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data và tools-root cardinality giảm có chủ đích từ `56` xuống `55`. Final Review
+verdict: **PASS**. Chỉ DOM-C12 được mở sau content commit, durable DOM-C11 handoff và
+Context Memory refresh; mọi successor khác vẫn blocked.

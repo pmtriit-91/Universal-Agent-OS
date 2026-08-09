@@ -4,6 +4,16 @@
   "public_facade": "_tools/agent_os_continuity_transactions.py",
   "entries": [
     {
+      "entrypoint": "_tools/continuity_transactions/test_lock_contracts.py",
+      "owner": "continuity-transactions-lock-acceptance",
+      "role": "stable-shared-lock-adoption-corrupt-metadata-and-rollback-release-contracts",
+      "depends_on": [
+        "_tools/agent_os_continuity_transactions.py",
+        "_tools/continuity_transactions/test_support.py"
+      ],
+      "focused_shard": "_tools/continuity_transactions/test_lock_contracts.py"
+    },
+    {
       "entrypoint": "_tools/continuity_transactions/test_repair_tamper_contracts.py",
       "owner": "continuity-transactions-repair-tamper-acceptance",
       "role": "repair-backup-receipt-schema-contracts-and-aggregate-runner",

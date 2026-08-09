@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Focused Continuity adoption checks for the shared transaction lock."""
+"""Continuity adoption contracts for the shared transaction lock."""
 
 from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from agent_os_continuity_transactions import (
     BACKUP_DIR_REL,

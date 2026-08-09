@@ -33,7 +33,7 @@ PROOFS = (
     ),
     (
         "continuity-lock-adoption",
-        "test-continuity-transaction-lock.py",
+        "continuity_transactions/test_lock_contracts.py",
         6,
     ),
     (
