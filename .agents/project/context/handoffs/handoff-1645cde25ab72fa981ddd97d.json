@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1645cde25ab72fa981ddd97d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a1-update-planner-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "85c35a0353b44b0e44a3962cec9958066f7b015a",
+  "created_at": "2026-08-09T04:07:41Z",
+  "verified_outcomes": [
+    "A1 moved the 147-line four-case update-planner integration test from the tools root to lifecycle/test_update_planner_integration.py and changed only the required ROOT anchor from parents[1] to parents[2]; all case IDs, stdout, exit behavior and product runtime remained unchanged.",
+    "The update-planner-preservation eval now calls the lifecycle-owned path exactly once, and lifecycle topology owns the integration shard through a one-way dependency on the public agent_os_lifecycle.py facade. Root direct-file cardinality is 69.",
+    "Baseline and final independent supervisors passed integration 4/4, update-planning owner 8/8 and topology foundation 8/8 at attempt one and zero automatic retries. Ruff lint and compile passed; Ruff format retained the identical pre-existing root-baseline status to preserve move-byte parity.",
+    "An initial valid Capacity envelope used an undersized 40-line source budget and the post-mutation replay failed closed at 154 lines. All five non-generated mutations were reverted, the pre-mutation Gate was rerun with the exact 160-line ceiling and admitted, and the leaf was reapplied; no failed state was committed or pushed.",
+    "Sealed Capacity replay passed at 154/160 source-test, 39/120 documentation and zero data growth. Documentation 6/6, phase-review 6/6, capacity-contract 10/10, portable paths 12/12, provenance 10/10, Core 382/382 and Final Review 12/12 passed.",
+    "Content commit 85c35a0 was pushed to origin/main with manifest release aos15-w6-nav-dom-a1-final at 382 entries. A1 grants authority only to open A2 after this durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "A2 must reproduce the two update-transaction integration cases, audit its relative path anchors, move test-update-transaction.py to lifecycle/test_update_transaction_integration.py, retarget eval and add a separate topology entry atomically, and prove root cardinality 68.",
+    "A3 through A7 remain blocked until predecessor handoff. DOM-B through DOM-G, NAV-X and P2a2b also remain blocked; Cumulative Phase Review Gate is still not due before trigger P3c.",
+    "Project Genesis remains missing by owner state and the 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside A1."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-DOM-A2 update-transaction integration placement only on the refreshed base. Inventory the 207-line two-case root, direct callers, anchors and lifecycle topology; then run a new exact Capacity Gate and claim before mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "6f2cc693f06b249ad6019c3ed13f08b40a84dd4bda562cf88f55a9f75e9c7bc3",
+      "git_commit": "85c35a0353b44b0e44a3962cec9958066f7b015a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e3cf8531ac57b9ac69f6c6e98d5dbcc0d14dea62c47e796fe860ec4b8ee4cc3d",
+      "git_commit": "85c35a0353b44b0e44a3962cec9958066f7b015a"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "54244ae16ad0738b6bae56d0c77be90177cc17ad09ca8e26169602a76bc09df1",
+      "git_commit": "85c35a0353b44b0e44a3962cec9958066f7b015a"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/topology.json",
+      "sha256": "02c49e7f1cf8f03ff43d88a3f15db0b95994b7ca920af60d3b561c808b35a881",
+      "git_commit": "85c35a0353b44b0e44a3962cec9958066f7b015a"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_update_planner_integration.py",
+      "sha256": "bb3aaf4efce73022a45c57e2af3723e3410bbb18ed11911ea1531163334da4fb",
+      "git_commit": "85c35a0353b44b0e44a3962cec9958066f7b015a"
+    }
+  ],
+  "content_sha256": "070101e5a254d309d63dda5cd42253d48d5e863b5a65e07b36c2dc6cf0cf3cd3"
+}
