@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-dd6a9c73259ebca89c66c0c2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-c12-parent-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f",
+  "created_at": "2026-08-09T11:15:24Z",
+  "verified_outcomes": [
+    "DOM-C parent closeout reconciled DOM-C0 through DOM-C11 and replayed three current nested acceptance owners at 36/36 core, 16/16 transaction and 6/6 shared lock, totaling 58/58 acceptance cases.",
+    "Eight unique continuity transaction focused owners each passed 8/8 for 64/64; all eleven independent baseline supervisors completed at attempt 1 with zero automatic retry, for 122/122 parent parity.",
+    "The transaction aggregate preserved exactly two non-executable records C23/C26. Structural audit proved all three retired roots are absent with zero current source/eval/topology caller, nested evals route to the three owners and core/transaction topologies remain one-hop discoverable.",
+    "DOM-C12 changed no source-test, eval or topology path. Documentation, phase review, capacity contract, portable paths, provenance, routing, Core/manifest 404/404, lifecycle BOUND and bounded Final Review 12/12 all passed.",
+    "Documentation-only Capacity Gate remained ADMITTED at 0 source-test lines, 40/180 documentation lines and zero data growth; tools-root cardinality remained 55. Content commit ef94acca8abae534eac313ba63a61ded5a504a8f was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-D has not been inventoried or decomposed. Its known starting roots are test-control-center-security.py with 14 cases and test-control-center-transactions.py with 10 cases; caller, fixture, topology and retirement boundaries require fresh read-only proof before any source claim.",
+    "DOM-E through DOM-G, NAV-X and P2a2b remain blocked until predecessor authority; the Cumulative Phase Review Gate trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open DOM-D inventory only. Read the current control-center security and transaction roots, inventory their exact case IDs/order, fixtures, eval/topology/direct/string-path callers, line counts and hashes, run both roots plus relevant focused regressions under independent timeout/heartbeat supervisors with zero automatic retry, then use architecture challenge and Capacity Gate to persist a bounded documentation-only decomposition. Do not mutate source-test code, retire a root, or open a DOM-D implementation leaf in the same transaction; keep DOM-E and all later successors blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "10da3876f197d4f255782e82de9a1f87a3da491879313c1211786fb869697e87",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "76c1069716a309fd0a8eb1dcb7e370fc0e38f98b60625c60096995e6c8f55520",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py",
+      "sha256": "485a11fc92a71b9d423c1b02bb77925ddcf94ac6a72e050aae310db73b651418",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+      "sha256": "45731b63fba32ef44171127c1c50bb6e37759cd6b996e1d92ab1170c18cdb88d",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_lock_contracts.py",
+      "sha256": "d7c28f877e8589402dbc923bb4f8f6da82ab24485f82da27485e5546e881beb1",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "8ff90b5386c45f3eff4e8a2bc2544ff6cea50935d96d45c759321746cd49450a",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "b0ad4acdbee1a6a319b4d5c1f3175f5fc78d201d5d71665dbd45360a6df3ec47",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-d0ee5705940bbb7939eeb6c1.json",
+      "sha256": "a244fdc055fce5a1071971dfb525f23b6ce3d61b5cf64e2673ea79cb3b43af29",
+      "git_commit": "ef94acca8abae534eac313ba63a61ded5a504a8f"
+    }
+  ],
+  "content_sha256": "1c58cd8e2b73f2c01e6f89345ec61efdd3726a83cc19754483dfca77359911fc"
+}
