@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b31f36a8076308f0f255b556",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f5-structured-diagnostics",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "25b25ba843762212d2d974bb5f4ba6eacfb84448",
+  "created_at": "2026-08-09T18:39:32Z",
+  "verified_outcomes": [
+    "DOM-F5 moved the exact seven structured, bounded, fallback, evaluate, and timeout diagnostic result expressions into _tools/eval_diagnostics/test_structured_diagnostics.py, registered a focused eval, and preserved the canonical 15-case root aggregate; direct _tools cardinality remained 47.",
+    "Exact proof preserved the moved result AST SHA-256 972d3f18425ab8a86c2359e7915398338affcc508858ca160adb5250592ee7a8, seven-ID order SHA-256 bc225ecf492a5c9e8e4216ac6481f88a73f567ce1b6775c38857cd776b8d6959, the root sensitive assignment/result-tail and output-tail AST hashes, and the aggregate 15-ID order. Topology is one-way root to focused shard to shared support to canonical runner.",
+    "Focused acceptance passed 7/7, aggregate passed 15/15, and the two-row focused eval passed 2/2 at attempt 1 with zero automatic retry. Ruff, format, Pyright, compile, release tree 8/8, phase review 6/6, documentation 6/6, capacity 10/10, growth 12/12, portable paths 12/12, provenance 10/10, and root-cardinality 12/12 passed.",
+    "Final Capacity remained ADMITTED at 130/420 source-test lines, 47/120 documentation lines, zero data, and no offending path. Exact-final-staged-patch clean clone passed focused 7/7, aggregate 15/15, root-cardinality 12/12, Core 421/421, Ruff, and Pyright. Bounded Final Review verdict was PASS.",
+    "Content commit 25b25ba was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F6 through DOM-F11 remain intentionally unopened; DOM-F6 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F6 owns only the seven credential-redaction fixtures and one false-positive boundary case; the 15-case root aggregate and canonical eval/root entrypoint remain active.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F5 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F6 for the eight credential-redaction and false-positive focused cases using the existing sensitive shared support. Preserve the 15-case root aggregate and canonical eval; do not open DOM-F7 or retire the root in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "8cee5d4bba467319a15b90809dec705fba1aa3dfe2de36a3651d3db3452050b0",
+      "git_commit": "25b25ba843762212d2d974bb5f4ba6eacfb84448"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1fe2e8d0a7291c7efbbac9c7fa352672be6492f4a4ad837170fab612e7423eda",
+      "git_commit": "25b25ba843762212d2d974bb5f4ba6eacfb84448"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+      "sha256": "61db1a219dbfa7d71f43bb7dff83dcba062049a6f827c5c443a4a656487c2b04",
+      "git_commit": "25b25ba843762212d2d974bb5f4ba6eacfb84448"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "18ba97d3e72b5a076fee8e1995f2933883af1ec7750c17d276be1bee5155d98a",
+      "git_commit": "25b25ba843762212d2d974bb5f4ba6eacfb84448"
+    },
+    {
+      "path": ".agents/_tools/test-eval-runner-diagnostics.py",
+      "sha256": "3bf51a71f006f57641a07592389d561d73873d1491d442d5a3decaff3d31e954",
+      "git_commit": "25b25ba843762212d2d974bb5f4ba6eacfb84448"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "72ec9d138448057e606a5bc3bb916b7414b0df54a78d12ae73c9df5bb998629a",
+      "git_commit": "25b25ba843762212d2d974bb5f4ba6eacfb84448"
+    }
+  ],
+  "content_sha256": "669baea2975e1b3581a7d6f5a63805a1c7c27f0756fbb05e44db27b9df5669e9"
+}
