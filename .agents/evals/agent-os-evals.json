@@ -221,6 +221,12 @@
       "expected_ok": true
     },
     {
+      "id": "portable-lexical-policy",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/portable_paths/test_lexical_policy.py"],
+      "expected_ok": true
+    },
+    {
       "id": "client-bridge-registry",
       "type": "command",
       "argv": ["python3", ".agents/_tools/agent_os_clients.py", "validate"],

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-f7-diagnostics-retarget",
-  "created_at": "2026-08-09T18:56:08Z",
+  "release_id": "aos15-w6-nav-dom-f8-portable-lexical-policy",
+  "created_at": "2026-08-09T19:06:04Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "79eec20c6dd9f789d5d84627d0224af0a4f8cf3b"
+    "created_from_repository_head": "cc5acb8f5cc1324927cf3d4f177131809081e559"
   },
   "excluded_scopes": [
     "project/**",
@@ -1113,6 +1113,16 @@
       "sha256": "75d7da61864fbcd29319d1bed57ddd6e64965ae294556c621e54890fe67b8b64"
     },
     {
+      "path": "_tools/portable_paths/test_lexical_policy.py",
+      "type": "file",
+      "sha256": "9642794f726ee83d007bdc13afc698e9acdd791215d174766296c03d0dc99d63"
+    },
+    {
+      "path": "_tools/portable_paths/topology.json",
+      "type": "file",
+      "sha256": "6fc4e5b89dc5c64dd5c2f4318ef0688dddeb2e67252dc0ddccd3cbaf619b19ef"
+    },
+    {
       "path": "_tools/preflight.py",
       "type": "file",
       "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574"
@@ -1230,7 +1240,7 @@
     {
       "path": "_tools/test-portable-paths.py",
       "type": "file",
-      "sha256": "9ed4fe357e865de9c4d3a42b8a19fd4d4d806fbfb99a78803fb5273e88f51366"
+      "sha256": "89e1263e428c8fc5b70d03cda9537558b78ac01f08decaabe0a09c5bcc911ca6"
     },
     {
       "path": "_tools/test-preflight-capacity-admission.py",
@@ -1625,7 +1635,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "9dd860f291387b9a442f04147a1091a98449b24c8a72106dd75d274e42882eac"
+      "sha256": "bd1f79175fced3001959f62949073e8ef95e56573de97ba787a696fac71e9421"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

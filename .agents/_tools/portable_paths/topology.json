@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "domain": "portable-paths",
+  "public_facade": "_tools/test-portable-paths.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/test-portable-paths.py",
+      "owner": "portable-paths-aggregate-acceptance",
+      "role": "canonical-twelve-case-portable-path-safety-aggregate",
+      "depends_on": [
+        "_tools/portable_paths/test_lexical_policy.py",
+        "_tools/agent_os_paths.py"
+      ],
+      "focused_shard": "_tools/test-portable-paths.py"
+    },
+    {
+      "entrypoint": "_tools/portable_paths/test_lexical_policy.py",
+      "owner": "portable-paths-lexical-acceptance",
+      "role": "lexical-traversal-reserved-character-and-collision-contracts",
+      "depends_on": ["_tools/agent_os_paths.py"],
+      "focused_shard": "_tools/portable_paths/test_lexical_policy.py"
+    }
+  ]
+}

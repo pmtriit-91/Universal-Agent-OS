@@ -2958,6 +2958,68 @@ Pyright. Bounded Final Review verdict: **PASS**. Chỉ DOM-F8 được phép m�
 commit, durable DOM-F7 handoff và Context Memory refresh; mọi successor khác vẫn
 blocked.
 
+## NAV-DOM-F8 — portable lexical and collision policy shard
+
+DOM-F8 mở trên claim commit `cc5acb8` từ handoff
+`handoff-10d40d8b0a2eaa65569c3df5` sau Context Memory refresh `FRESH`. Root baseline
+có 164 dòng, 5.812 byte, mode `100755`, SHA-256
+`9ed4fe357e865de9c4d3a42b8a19fd4d4d806fbfb99a78803fb5273e88f51366`;
+aggregate đạt `12/12`, attempt 1 và zero automatic retry. Mười case lexical,
+traversal, reserved-name, invalid-character và collision giữ ID-order SHA-256
+`2fe79b233fca4b4c742159874739d92435e2b1fc8c99fbd47ab8b0e6ab64968e`;
+aggregate 12 ID giữ
+`2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b`.
+
+Architecture challenge không có blocker. Domain `portable_paths` chỉ sở hữu
+acceptance proof và phụ thuộc một chiều đến canonical `agent_os_paths`; nó không trở
+thành runtime/API authority. Product, UX, CLI và path behavior là non-goal. Hai case
+filesystem/vendor được giữ ở root cho DOM-F9. Material risk là helper/chunk AST hoặc
+ID order drift, nested import sai, root mode mất executable bit, Windows/Unicode
+boundary giảm coverage, topology tạo reverse import hoặc root bị retire sớm.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với sáu non-generated path,
+ceiling `420` source-test, `120` documentation, zero data, tối đa mười focused case
+và tools-root baseline `46`. Controls là exact `accepted`/`rejected`, moved lexical
+chunk, unchanged filesystem/output-tail AST, focused `10/10`, aggregate `12/12`,
+eval/topology parity, root mode `100755`, cardinality bất biến, timeout `120` giây,
+heartbeat `5` giây, process-tree kill, zero automatic retry và clean-clone replay.
+DOM-F9 cùng mọi successor vẫn blocked đến bounded Final Review, durable handoff và
+Context refresh; Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+### NAV-DOM-F8 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ tách mười lexical/collision acceptance case vào
+owner `portable_paths`, thêm topology/eval focused row và giữ root làm canonical
+aggregate cho hai case filesystem/vendor của DOM-F9; không đổi product, UX, API,
+CLI, runtime path behavior, không thêm compatibility wrapper và không retire root.
+Hai helper `accepted`/`rejected` giữ exact AST SHA-256 lần lượt
+`556a67a72353fd2c1ed7f6a2beb0280e32b6a9e80ba987f5d8afbf0878c69511` và
+`8086ad1affb522af682b24a3b5dc874810c0839929c8072622fd698fc8d7b161`;
+moved lexical chunk giữ
+`e0e3fe118ba3325954da334c4244a6b3ebc98a23d85f5ae06cf57b4dd51f9480`,
+filesystem tail giữ
+`5aa664ff55262f701f05838d6631639de8f78ac7e1a96d8a311b25c3081f8c45`
+và output tail giữ
+`1e442a7dabbdd304615d135845896c9ca7f715645d5773705642508fb1625f03`.
+Focused ten-ID và aggregate twelve-ID giữ exact baseline order hash; root giữ mode
+`100755`. Dependency topology chỉ đi một chiều đến `agent_os_paths`.
+
+Focused đạt `10/10`, aggregate đạt `12/12` và canonical eval pair đạt `2/2`,
+attempt 1 và zero automatic retry. Release tree `8/8`, phase-review `6/6`,
+documentation `6/6`, capacity `10/10`, growth `12/12`, portable paths `12/12`,
+provenance `10/10`, root-cardinality `12/12` và Core `424/424` đều pass. Ruff,
+format, Pyright, compile và JSON sạch; direct tools cardinality giữ đúng `46→46`.
+Ruff formatter chỉ chuẩn hóa wrap dòng trong hai Python file sau lần format-check
+đầu, và post-format AST/hash/order/mode proof giữ nguyên toàn bộ baseline.
+
+Final Capacity giữ `ADMITTED` tại `186/420` source-test, `62/120`
+documentation, zero data và không offending path. Exact-final-staged-patch clean
+clone lặp lại focused `10/10`, aggregate `12/12`, eval pair `2/2`,
+root-cardinality `12/12`, Core `424/424`, exact AST/order/topology/eval/mode, Ruff
+và Pyright. Bounded Final Review verdict: **PASS_AFTER_REMEDIATION**. Chỉ DOM-F9
+được phép mở sau content commit, durable DOM-F8 handoff và Context Memory refresh;
+DOM-F10–F11 cùng mọi successor khác vẫn blocked.
+
 ## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
 
 DOM-F3 mở trên claim commit `838067c` từ handoff
