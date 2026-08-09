@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-dom-f0-governance-eval-portable-inventory` — Inventory and decompose governance eval diagnostics and portable policy roots (owner: `Agent OS Codex`, base: `85d43e73137d`)
+- `aos15-w6-nav-dom-f0-governance-eval-portable-inventory` — Inventory and decompose governance eval diagnostics and portable policy roots (owner: `Agent OS Codex`, base: `dec9b28f91f4`)
