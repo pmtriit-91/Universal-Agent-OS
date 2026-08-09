@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8fbe36a7776879f4029b5b1a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-cp-f4-generation-contract-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3363f16e32522ee1afdf9feafe776b55c3a57b1c",
+  "created_at": "2026-08-09T03:03:59Z",
+  "verified_outcomes": [
+    "NAV-CP-F4 moved the 110-line generation-contract proof into canonical continuity_portability/test_generation_contract.py; sha256_file and main AST contracts are unchanged, the tools-root anchor is corrected to parents[2], mode is portable 0644, and the obsolete root path is absent.",
+    "Topology records the canonical dependency-free entrypoint and focused path; focused behavior retained all eight exact generation-contract hash cases, passing 8/8 from a 0.081-second baseline to a 0.084-second canonical run under a 120-second timeout and zero retries.",
+    "Architecture challenge identified no blocker and bound anchor, topology and partial-migration risks to an eight-check static contract; exact eight-path scope, task-index integrity, manifest placement and root cardinality 76 to 75 all passed.",
+    "Ruff policy-aligned checks, format, compile, Pyright 0/0/0, documentation 6/6, phase-review 6/6, portable paths 12/12, capacity contract 10/10, manifest provenance 10/10, capacity 110/200 source-test and 29/80 documentation, and Core 383/383 passed.",
+    "Final Review returned PASS with no open blocker or material finding. Content commit 3363f16 was pushed to origin/main; standard refresh and task continuation restored Context Memory FRESH before handoff."
+  ],
+  "unresolved_risks": [
+    "NAV-CP-F5 remains unstarted; it owns placement of the 129-line migration-chain proof with its ten focused cases.",
+    "F6-F7, NAV-DOM, NAV-X and P2a2b remain outside F4 scope and must not open early.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-CP-F4."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-CP-F5 only: inventory the current 129-line migration-chain proof, run its ten-case baseline, architecture challenge and Capacity Gate, move it into the canonical continuity_portability family, update topology, preserve exact behavior and prove focused 10/10 with static, governance, provenance and Core gates.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_generation_contract.py",
+      "sha256": "bd97c0e9de269363f1a504675cafd7c834148db13279f5bc694893ab7242e9b9",
+      "git_commit": "3363f16e32522ee1afdf9feafe776b55c3a57b1c"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "7d7a245a46bb636f37a1c252aa316d56fc280328c0e68911d787eb0811b6d65e",
+      "git_commit": "3363f16e32522ee1afdf9feafe776b55c3a57b1c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "67955663ef7bbbfc749562d44f1d0cdfe134034213bba6b4902a4694563cd5cf",
+      "git_commit": "3363f16e32522ee1afdf9feafe776b55c3a57b1c"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "08171f89ec3598ae75a714a355210329cdc13e8eb58e71f070e1d4ea2b577620",
+      "git_commit": "3363f16e32522ee1afdf9feafe776b55c3a57b1c"
+    }
+  ],
+  "content_sha256": "730194d7e9f3203eab4bd95571a48e0887f752e49b8e793f66f2ed56662ca4da"
+}
