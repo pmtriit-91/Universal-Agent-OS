@@ -1,7 +1,37 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-f9-portable-filesystem-checkout",
+      "title": "Create the two-case portable filesystem and checkout shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/portable_paths/test_filesystem_checkout.py",
+        ".agents/_tools/portable_paths/topology.json",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "962f6f9dd5744867fe3aafb797fb31776917ebc9",
+      "status": "active",
+      "claimed_at": "2026-08-09T19:12:33Z",
+      "updated_at": "2026-08-09T19:12:33Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-890e06426c735377608ff3e1.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/_tools/portable_paths/test_lexical_policy.py",
+        ".agents/_tools/portable_paths/topology.json",
+        ".agents/_tools/agent_os_paths.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/skills/thinking/architecture-challenge-framework/SKILL.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
