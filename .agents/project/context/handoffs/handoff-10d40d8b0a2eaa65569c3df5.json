@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-10d40d8b0a2eaa65569c3df5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f7-diagnostics-retarget",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4482aedd4e939107dbe5b5ff33e963a96792564d",
+  "created_at": "2026-08-09T18:57:41Z",
+  "verified_outcomes": [
+    "DOM-F7 relocated the canonical 15-case diagnostics aggregate to _tools/eval_diagnostics/test_eval_runner_diagnostics.py, atomically retargeted eval/topology, retired the direct _tools root without a compatibility wrapper, and reduced direct _tools cardinality from 47 to 46.",
+    "Exact proof preserved main AST SHA-256 ac137a603747acc1affd4ecdb9886ac85b7353091c8c71d182e3769c66a8b158, 15-ID order SHA-256 d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336, and mode 100644; live references to the retired root are zero while historical evidence remains unchanged.",
+    "Aggregate passed 15/15, focused shards passed 7/7 and 8/8, and the canonical eval trio passed 3/3 at attempt 1 with zero automatic retry. Ruff/format, Pyright, compile, JSON, release tree 8/8, phase review 6/6, documentation 6/6, capacity 10/10, growth 12/12, portable paths 12/12, provenance 10/10, and root-cardinality 12/12 passed.",
+    "Final Capacity remained ADMITTED at 41/420 source-test lines, 57/120 documentation lines, zero data, and no offending path. Exact-final-staged-patch clean clone passed aggregate 15/15, focused 7/7 and 8/8, eval 3/3, root-cardinality 12/12, Core 422/422, zero-live-reference proof, Ruff, and Pyright. Bounded Final Review verdict was PASS.",
+    "Content commit 4482aed was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F8 through DOM-F11 remain intentionally unopened; DOM-F8 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F8 owns only ten portable lexical, traversal, reserved, character, and collision cases; DOM-F9 and root retirement remain blocked.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F7 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F8 for the ten portable lexical, traversal, reserved, character, and collision cases. Do not open DOM-F9 or retire the portable root in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "dc6e3bc1c9b1c02b9f68354d8dce87e0a9a30e64a58156c73d140f4961bdcc5c",
+      "git_commit": "4482aedd4e939107dbe5b5ff33e963a96792564d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "56d3af50d3593b7bb3d269ff26656b3228951315da17985e19102786b1e09346",
+      "git_commit": "4482aedd4e939107dbe5b5ff33e963a96792564d"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_eval_runner_diagnostics.py",
+      "sha256": "2dcb4aeecb75a4f8bf1922824a74b3950b2ef23161e7b3c058c28eae0783d00c",
+      "git_commit": "4482aedd4e939107dbe5b5ff33e963a96792564d"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "14eb8600eb03ddceb11e7b34e9745f16a716267162eed403d5892e2a849b9aca",
+      "git_commit": "4482aedd4e939107dbe5b5ff33e963a96792564d"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "9dd860f291387b9a442f04147a1091a98449b24c8a72106dd75d274e42882eac",
+      "git_commit": "4482aedd4e939107dbe5b5ff33e963a96792564d"
+    }
+  ],
+  "content_sha256": "5b8e1d7d63f7ab08beb9487cadeec3014b3428f10ba09924b22dfdcbeffa4996"
+}
