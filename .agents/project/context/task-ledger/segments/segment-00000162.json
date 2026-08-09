@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000162",
+  "sequence": 162,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-c6-core-privacy-terminal-contracts",
+      "title": "Extract final continuity privacy and terminal contracts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "7b889133cc4c3233324899552607568fa7183f1c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T09:05:30Z",
+      "updated_at": "2026-08-09T09:12:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-51a5a42039e41134bd574b15.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/test-continuity-transactions.py",
+        ".agents/_tools/continuity_core/test_baseline_contracts.py",
+        ".agents/_tools/continuity_core/test_identity_path_contracts.py",
+        ".agents/_tools/continuity_core/test_payload_drift_contracts.py",
+        ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py",
+        ".agents/_tools/continuity_core/test_support.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000161",
+  "successor": null
+}
