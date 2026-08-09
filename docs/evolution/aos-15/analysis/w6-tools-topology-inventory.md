@@ -3236,3 +3236,71 @@ Cumulative Phase Review Gate vẫn chưa đến trigger `P3c`.
 Closeout persistence dùng exact scope một documentation path cộng generated
 manifest; Capacity Gate có ceiling `180` documentation, zero source-test/data và
 bounded Final Review riêng.
+
+## NAV-DOM-D — Control Center security và transaction inventory
+
+Inventory mở trên base `20a54ab` từ handoff
+`handoff-dd6a9c73259ebca89c66c0c2`. Hai root hiện hành có tổng `324` dòng:
+`test-control-center-security.py` 167 dòng/14 case, SHA-256
+`61dbb6de34eaf2617355022bd32a554beeb50f0050ea1d052e6f6ea7b5c0853a`; và
+`test-control-center-transactions.py` 157 dòng/10 case, SHA-256
+`267a69bddb564d787fb95bdd9f74cedad1300f4509e8cf16f2331d9315a9ad3d`.
+Hai independent supervisor đạt `14/14 + 10/10 = 24/24`, attempt 1, zero automatic
+retry.
+
+Caller graph có đúng hai eval command `control-center-security-and-parity` và
+`control-center-transactions`; chưa có Control Center domain topology hoặc focused
+owner. Security root sở hữu localhost/token/origin/CSP, read parity, two-phase API,
+memory plan-only, expiry và bind rejection. Transaction root sở hữu settings plan,
+hard safety, dirty/stale/expired/concurrent state, rollback, confirmation và plan
+integrity. Hai root cùng dùng settings fixture nhưng repository variant khác nhau:
+security cần Context Memory/binding/manifest và HTTP server, transaction chỉ cần Git
+settings/protected-memory fixture.
+
+### NAV-DOM-D architecture challenge và decomposition
+
+Challenge verdict: **PASS_AFTER_DECOMPOSITION**. Rủi ro chính là hợp nhất hai
+repository variant làm mất security precondition, vượt ceiling 10 case, thay đổi
+HTTP/session semantics hoặc retire root trước atomic eval retarget. Thiết kế chỉ
+chia sẻ exact stable settings/Git primitives, giữ variant builder tại owner, dùng
+import một chiều, exact case ID/order và independent aggregate/focused replay. Không
+leaf nào được đổi product, UX, CLI, API hoặc runtime behavior.
+
+| Leaf | Scope atom | Case | Owner boundary |
+| --- | --- | ---: | --- |
+| DOM-D0 | inventory, caller graph, hashes, baseline và decomposition | 0 mới | documentation-only |
+| DOM-D1 | extract stable settings/Git acceptance support; retarget hai roots | 0 mới | new `control_center` topology |
+| DOM-D2 | settings plan, safety, stale/concurrent, rollback và integrity contracts | 10 | `control_center`; retire transaction root |
+| DOM-D3 | static/read/token/host/origin/malformed-JSON security contracts | 10 | `control_center` focused owner |
+| DOM-D4 | two-phase apply, memory plan-only, session expiry và bind rejection | 4 | `control_center`; aggregate 14 và retire security root |
+| DOM-D5 | parent closeout replay của 24 acceptance + 24 focused case | 0 mới | documentation-only |
+
+Mỗi implementation leaf bị khóa ở tối đa tám non-generated path, `420` dòng
+source-test growth, `120` documentation, zero data và tối đa 10 acceptance case.
+DOM-D1 phải đi trước mọi case split. Root chỉ được retire trong leaf ghi rõ sau khi
+mọi current eval, direct và string-path caller đã retarget nguyên tử; DOM-D5 là
+parent closeout độc lập trước DOM-E.
+
+Inventory Capacity Gate đạt `ADMITTED` trước mutation với ceiling `180`
+documentation, zero source-test/data và exact scope một documentation path cộng
+generated manifest. Chỉ DOM-D1 được mở sau baseline/governance/Final Review, content
+commit, durable handoff và Context Memory refresh; DOM-D2–D5 cùng mọi successor khác
+vẫn blocked. Cumulative Phase Review Gate vẫn chưa đến trigger `P3c`.
+
+### NAV-DOM-D inventory Final Review
+
+Bounded Final Review đạt `12/12`. Hai root giữ exact line count và SHA-256; independent
+replay đạt security `14/14`, transaction `10/10`, tổng `24/24`, attempt 1 và zero
+automatic retry. Caller audit xác nhận đúng hai eval command và không có direct hoặc
+string-path caller khác; domain topology/focused owner chưa tồn tại nên DOM-D1 phải
+thiết lập support/topology trước case split.
+
+Worktree scope là documentation-only cộng generated manifest/Context Memory; source,
+test, eval và topology bất biến. Documentation `6/6`, phase-review `6/6`,
+capacity-contract `10/10`, portable paths `12/12`, provenance `10/10`, routing sync,
+Core/manifest `404/404` và lifecycle/Adapter `BOUND` đều PASS. Tools-root cardinality
+giữ `55`; Capacity nằm trong ceiling `180` documentation, zero source-test/data.
+
+Final Review verdict: **PASS_AFTER_DECOMPOSITION**. Chỉ DOM-D1 được mở sau content
+commit, durable inventory handoff và Context Memory refresh; DOM-D2–D5, DOM-E–DOM-G,
+NAV-X và P2a2b vẫn blocked.

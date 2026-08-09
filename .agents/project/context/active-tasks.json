@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-d-inventory",
+      "title": "Inventory and decompose Control Center security and transaction tests",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "20a54ab6c8e106dd6ffaaf8bb00fc17095e68be5",
+      "status": "active",
+      "claimed_at": "2026-08-09T11:19:15Z",
+      "updated_at": "2026-08-09T11:19:15Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-dd6a9c73259ebca89c66c0c2.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-control-center-security.py",
+        ".agents/_tools/test-control-center-transactions.py",
+        ".agents/_tools/agent_os_control_center.py",
+        ".agents/_tools/agent_os_transactions.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/module-topology-index.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
