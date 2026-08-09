@@ -4261,3 +4261,39 @@ Bounded Final Review verdict: **PASS**; không còn blocker hoặc material find
 Chỉ DOM-E13 được phép mở sau exact clean-clone proof, content commit, durable DOM-E12
 handoff và Context Memory refresh; DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked.
 Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-E13 — Project Genesis topology parent closeout
+
+DOM-E13 mở trên base `37986a7` từ handoff
+`handoff-2de8466143faecc2962065bf` sau Context Memory refresh `FRESH`. Đây là
+documentation-only parent closeout: source, eval, topology, corpus và runtime behavior
+đều freeze; Genesis missing và 23 historical evidence reference tiếp tục là legacy
+warning không chặn. Scope non-generated duy nhất là inventory này, cộng generated
+manifest/Context Memory.
+
+Local replay độc lập dưới watchdog timeout `120` giây, heartbeat `5` giây,
+process-tree kill và zero automatic retry đạt lifecycle `9/9`, transaction `7/7`,
+nested adversarial aggregate `52/52`, tạo canonical acceptance `68/68`. Bảy focused
+adversarial owner đạt `10+10+10+10+3+6+3=52/52`; cộng lifecycle/transaction tạo
+focused acceptance `68/68`. Mọi shard chạy attempt 1, zero retry.
+
+### NAV-DOM-E13 Final Review
+
+Exact staged-patch clean clone lặp lại canonical `68/68` và focused `68/68`, giữ
+đúng ID/order/hash của bảy adversarial shard, nested aggregate `52/52`, transaction
+`7/7`, lifecycle `9/9` cùng Core `416/416`. Zero-mutation proof xác nhận toàn bộ
+Project Genesis source, eval, topology và corpus byte-identical với base; retired root
+vẫn absent và executable scope không có live reference quay lại root.
+
+Ruff/Pyright/compile không phát sinh target source vì transaction documentation-only;
+JSON và diff checks sạch. Release tree `8/8`, documentation `6/6`, phase-review
+`6/6`, capacity `10/10`, growth `12/12`, portable paths `12/12`, provenance `10/10`
+và Core `416/416` đều pass. Final Capacity Gate giữ source-test growth `0/0`,
+documentation trong ceiling `120`, zero data và direct tools-root cardinality `50`
+bất biến.
+
+Bounded Final Review verdict: **PASS**. DOM-E0–DOM-E13 hoàn tất với canonical và
+focused acceptance `68/68`; không còn blocker hoặc material finding trong boundary
+Project Genesis. Chỉ DOM-F được phép mở sau content commit, durable DOM-E13 handoff
+và Context Memory refresh; DOM-G, NAV-X và P2a2b vẫn blocked. Cumulative Phase Review
+Gate chưa đến trigger `P3c`.
