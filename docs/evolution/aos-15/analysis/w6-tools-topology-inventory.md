@@ -2469,3 +2469,40 @@ manifest `394/394` đều PASS. Final Capacity Gate đạt `153/260` source-test
 
 Final Review verdict: **PASS**. DOM-B10 chỉ được mở sau content commit, durable B9
 handoff và Context Memory refresh; DOM-B11 cùng successor khác vẫn blocked.
+
+## NAV-DOM-B10 — research remaining contracts relocation và root retirement
+
+B10 mở trên base `0211f30` từ handoff
+`handoff-5371f52870e938f097bc85f0`. Hai baseline độc lập đạt `10/10` cho candidate
+corpus shard và `4/4` cho `duplicate-notebook-research`, optional connector,
+invalid-transition cùng receipt-tamper contract; cả hai chạy attempt 1, zero automatic
+retry.
+
+Architecture challenge không có blocker. Material risk là nested invocation mất
+tools-root import, eval/topology/README migration không nguyên tử, hoặc executable
+caller cũ còn sót lại. Thiết kế relocate exact `main` AST, chỉ thêm bootstrap tools
+root trước public-facade import, retarget mọi caller sống cùng mutation và giữ handoff,
+task-ledger lịch sử bất biến; facade, corpus, runtime, CLI, API và UX không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `180` source-test, `120`
+documentation, zero data và sáu non-generated path; root cardinality baseline `60`.
+DOM-B11 cùng mọi successor khác vẫn blocked đến focused parity `10+4=14`, exact AST,
+zero-live-reference và root-retirement proof, governance/Core gates, Final Review,
+durable handoff cùng Context Memory refresh.
+
+### NAV-DOM-B10 Final Review
+
+Remaining-contract shard đạt `4/4`; candidate-corpus shard giữ `10/10`, bảo toàn tổng
+research acceptance `14/14` dưới hai supervisor độc lập, attempt 1, zero automatic
+retry. `main` AST của bốn contract giữ nguyên; nested shard chỉ thêm tools-root
+bootstrap trước public-facade import. Eval ID hiện hữu, topology và README command đều
+trỏ tới nested owner; executable scope và manifest không còn caller root đã xóa.
+
+Ruff scoped, isolated-cache compile, topology/eval/manifest JSON và diff checks sạch.
+Routing sync, documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`,
+portable paths `12/12`, provenance `10/10` và Core working manifest `394/394` đều
+PASS. Final Capacity Gate nằm trong ceiling `180` source-test, `120` documentation,
+zero data; root cardinality giảm có chủ đích `60→59`.
+
+Final Review verdict: **PASS**. DOM-B11 chỉ được mở sau content commit, durable B10
+handoff và Context Memory refresh; mọi successor khác vẫn blocked.

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Adversarial acceptance tests for AOS-8 static candidate research."""
+"""Remaining candidate, connector, transition, and receipt contracts."""
 
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 from pathlib import Path
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from agent_os_research import (
     inspect_candidate,

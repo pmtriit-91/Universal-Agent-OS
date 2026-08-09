@@ -35,7 +35,7 @@
       "focused_shard": "_tools/capability_research/test_candidate_corpus.py"
     },
     {
-      "entrypoint": "_tools/test-skill-research-lab.py",
+      "entrypoint": "_tools/capability_research/test_remaining_contracts.py",
       "owner": "capability-research-remaining-acceptance",
       "role": "remaining-candidate-connector-transition-and-receipt-contracts",
       "depends_on": [
@@ -43,7 +43,7 @@
         "_tools/capability_research/test_support.py",
         "evals/research-adversarial-corpus.json"
       ],
-      "focused_shard": "_tools/test-skill-research-lab.py"
+      "focused_shard": "_tools/capability_research/test_remaining_contracts.py"
     }
   ]
 }

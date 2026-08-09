@@ -101,7 +101,7 @@ overlap, and positive/negative shadow prompts without running upstream code:
 ```bash
 python3 .agents/_tools/agent_os_research.py status
 python3 .agents/_tools/agent_os_research.py validate-registry
-python3 .agents/_tools/test-skill-research-lab.py
+python3 .agents/_tools/capability_research/test_remaining_contracts.py
 ```
 
 GitHub, NotebookLM, local snapshots, and MCP indexes are optional discovery signals.

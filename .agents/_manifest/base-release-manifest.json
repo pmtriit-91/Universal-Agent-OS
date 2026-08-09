@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b9-research-candidate-corpus",
-  "created_at": "2026-08-09T07:27:42Z",
+  "release_id": "aos15-w6-nav-dom-b10-research-remaining-contracts",
+  "created_at": "2026-08-09T07:36:45Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a9f36829e86430e1a0b07bb76cf6bd8e5ad2f100"
+    "created_from_repository_head": "0211f30b1e1c62c274693c5a9c523d3e7334ddd1"
   },
   "excluded_scopes": [
     "project/**",
@@ -45,7 +45,7 @@
     {
       "path": "README.md",
       "type": "file",
-      "sha256": "bd8fc2026aeb745a5a9f91159983cb5889359571c1e3da75bff68e61b3a5d7ad"
+      "sha256": "a3cbba52c860c5a93334e74fdf7c129d36cd90a1c1fc4c30011d929a40b00dc1"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -378,6 +378,11 @@
       "sha256": "69643ae9dd6d8dec988916846d8104aecb20fc3ee8c5fa979364a7cc1718992f"
     },
     {
+      "path": "_tools/capability_research/test_remaining_contracts.py",
+      "type": "file",
+      "sha256": "2609a90c5847d8ac3143adaf42e17ef96aaacd4e69d4c61684154cf37c14fabe"
+    },
+    {
       "path": "_tools/capability_research/test_support.py",
       "type": "file",
       "sha256": "e2403529bb8b106769cebeb58ac8c4651ba717fc33c638606eea0604c210349e"
@@ -385,7 +390,7 @@
     {
       "path": "_tools/capability_research/topology.json",
       "type": "file",
-      "sha256": "5050f7a75f5c59a9d9a4306c32623d892f99b8e610bd01562c877a81d4794718"
+      "sha256": "a5a5d726c5c5227627ab589a78c459603eed5dd1f128df009058bcd909c41337"
     },
     {
       "path": "_tools/capability_routing/test_catalog_positive_routes.py",
@@ -1093,11 +1098,6 @@
       "sha256": "bc0e397898233e152ee0010b6fb8703b8d59c7b5373397c06ffe596378b6c4af"
     },
     {
-      "path": "_tools/test-skill-research-lab.py",
-      "type": "file",
-      "sha256": "145235ad8af922f9816c26ac3f6a5c93f717321d639012a6215be1671572c532"
-    },
-    {
       "path": "_tools/test-task-capacity-contract.py",
       "type": "file",
       "sha256": "d3ac17757215955fa5708a2d4a9acf6b52756d112a999bb1fcba0f4315642434"
@@ -1485,7 +1485,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "d398ea5e8bb246fb6fa317105a34c82d1e497a96808bb6a405e380e2704baeb3"
+      "sha256": "f1464e969590b4d9cb4297481e409dcd0a04e784698e99773b6017031cb1d410"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
