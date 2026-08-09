@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-f1-committed-whitespace-relocation",
+      "title": "Relocate committed whitespace assurance and retire its tools root",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/lifecycle/test_committed_whitespace.py",
+        ".agents/_tools/lifecycle/topology.json",
+        ".agents/_tools/test-committed-whitespace.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "258c40dea9108243e9fd5c04035da2709120c9f8",
+      "status": "active",
+      "claimed_at": "2026-08-09T17:41:07Z",
+      "updated_at": "2026-08-09T17:41:07Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-7a65c1457b2f10ae0790b3a7.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-committed-whitespace.py",
+        ".agents/_tools/check-committed-whitespace.py",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/_tools/lifecycle/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
