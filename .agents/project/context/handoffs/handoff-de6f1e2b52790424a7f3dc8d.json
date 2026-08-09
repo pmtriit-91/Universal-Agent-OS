@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-de6f1e2b52790424a7f3dc8d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f1-committed-whitespace-relocation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "2c1d55d1bb2b22ff40015cf688e38bf4cd265f4e",
+  "created_at": "2026-08-09T17:49:30Z",
+  "verified_outcomes": [
+    "DOM-F1 relocated the committed-range whitespace assurance fixture into _tools/lifecycle/test_committed_whitespace.py, registered the lifecycle owner, atomically retargeted the canonical eval row, and retired the root entrypoint; direct _tools cardinality decreased from 50 to 49.",
+    "Exact baseline parity preserved the run, git, commit, check, and main function AST hashes, executable mode 100755, all seven ordered case IDs, and order SHA-256 9bf1352a40912f8b8a461bb3c73143067730fcf1271645966b49db8ccd417ee5; no live root-path reference remains.",
+    "Local and exact-final-staged-patch clean-clone replay passed focused 7/7, lifecycle shared 8/8, root-cardinality 12/12, and Core 416/416 at attempt one with zero automatic retry; the canonical eval row passed 1/1 and Ruff, Pyright, and compile were clean.",
+    "Capacity remained ADMITTED at 137/420 source-test lines, 49/120 documentation lines, zero data, and seven cases; documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, and release tree 8/8 passed.",
+    "Content commit 2a3892c and executable-mode preservation commit 2c1d55d were pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F2 through DOM-F11 remain intentionally unopened; DOM-F2 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F1 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F2 for documentation-governance relocation/root retirement with its own bounded claim, exact AST/order/eval/root-retirement proof, and clean-clone replay. Do not open DOM-F3 or any later child in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "044d08f4a02661fd2e8dff7795bc096a428b4ba3ae615b1fcab727c3dd64a30f",
+      "git_commit": "2c1d55d1bb2b22ff40015cf688e38bf4cd265f4e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "04f59cf5e37fc6e297c565297d644b8b2e8bea48efb84efa2e14f087372a3b8b",
+      "git_commit": "2c1d55d1bb2b22ff40015cf688e38bf4cd265f4e"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_committed_whitespace.py",
+      "sha256": "3924a82a402b6098c7dff6c47fe63d7d14a70e93a50e27cc89623875c05ca9c9",
+      "git_commit": "2c1d55d1bb2b22ff40015cf688e38bf4cd265f4e"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/topology.json",
+      "sha256": "a84ca4f36ef25253760ba6f45d3fe180577c233631b0bbf9762728c0a5a11425",
+      "git_commit": "2c1d55d1bb2b22ff40015cf688e38bf4cd265f4e"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "fcc1a02e5c33208e5c697e62bd956fdf3e9588bed351efca4ef9106d185c9c0c",
+      "git_commit": "2c1d55d1bb2b22ff40015cf688e38bf4cd265f4e"
+    }
+  ],
+  "content_sha256": "80436f8713965c18c8c117f3d5fd200dac07895443ac302cfe4950d1bf1d48dc"
+}
