@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000155",
+  "sequence": 155,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-b-parent-closeout",
+      "title": "Close DOM-B capability routing research and privacy placement parent",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3c874ebb46e614970ee484cc0294bc6c46077189",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T07:51:50Z",
+      "updated_at": "2026-08-09T07:55:32Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cb9679576cb6cc1c392b1385.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/capability_routing/topology.json",
+        ".agents/_tools/capability_research/topology.json",
+        ".agents/_tools/notebooklm_research/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000154",
+  "successor": null
+}

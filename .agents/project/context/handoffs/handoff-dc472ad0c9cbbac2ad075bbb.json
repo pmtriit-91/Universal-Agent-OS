@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-dc472ad0c9cbbac2ad075bbb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b-parent-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3c874ebb46e614970ee484cc0294bc6c46077189",
+  "created_at": "2026-08-09T07:55:32Z",
+  "verified_outcomes": [
+    "DOM-B parent closeout replayed ten integration shards at 72/72 and eight unique capability-focused shards at 64/64, totaling 136/136 under 18 independent supervisors at attempt one with zero automatic retries.",
+    "Structural Final Review passed 13/13: all five retired root files and their current eval/manifest references are absent, ten integration owners are one-hop topology entries, seven registered eval callers target nested owners, and root cardinality is 58.",
+    "Closeout Capacity passed at zero source-test, 44/120 documentation and zero data. Documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, routing sync and Core 395/395 passed.",
+    "Verdict VERIFIED was persisted in the DOM-B inventory authority without product, UX, CLI, API, eval, topology, test or runtime changes.",
+    "Content commit 3c874ebb46e614970ee484cc0294bc6c46077189 was pushed to origin/main. DOM-B is closed and grants authority only to DOM-C inventory after durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "DOM-C must be re-inventoried from current HEAD before decomposition; its historical envelope of three roots, 1,329 lines and 58 cases is intake evidence, not permission to copy stale paths or counts.",
+    "DOM-D through DOM-G, NAV-X and P2a2b remain blocked until their predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this closeout."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open DOM-C inventory only. Re-read current continuity core, transaction and lock root callers/topologies on the refreshed base; independently replay the exact current case set expected to total 58 only if inventory confirms it; run architecture challenge and decompose into bounded leaves before any source mutation. Do not open DOM-D or implement a DOM-C leaf from the inventory transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "4f6b1203ba6185cebc31e4330bba9dc8c4865221b5b281b278927101a6191716",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5cb6e0ec1dcca0223b48cf2e64d33bee80dfe20f69d5262f623f5bcb5a9c851d",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "fdc99e4e8c32a68431e47fdb067b1e17e0f757ea61b4e04ce3d95328f8b43cdf",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "35dbe45b0c3858c07d3ef7dbd5fc43a2dfbafff5d97d410318ba4d40072bd642",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "69030c8530245b9d2046eff2ea4f7486ef345900be60df9616ed02e08fcf2ca6",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/_tools/capability_routing/topology.json",
+      "sha256": "5b39cb35f8bcf289799506e5d144cdc541dddd8ae930b50bd43cfce16ad161f7",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/_tools/capability_research/topology.json",
+      "sha256": "a5a5d726c5c5227627ab589a78c459603eed5dd1f128df009058bcd909c41337",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/_tools/notebooklm_research/topology.json",
+      "sha256": "33130206c9feaff243bc9e50dcccf86d96481a412d4677ce3e045880fbc1ea8c",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-cb9679576cb6cc1c392b1385.json",
+      "sha256": "ed60abe78fcf0a3fba693950a5ec0b0f8610ad0076af5b8da412e038930bd911",
+      "git_commit": "3c874ebb46e614970ee484cc0294bc6c46077189"
+    }
+  ],
+  "content_sha256": "9c045b1f4e02d9f1445d04fef3126d604a0bee29b96a7c67c7a9fc38a29e4e83"
+}
