@@ -1,7 +1,37 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-f10-portable-aggregate-retarget",
+      "title": "Relocate the portable aggregate and retire its tools-root entrypoint",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/portable_paths/test_portable_paths.py",
+        ".agents/_tools/portable_paths/topology.json",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9fa910fddcb659723d3c42041cc08fc23bf86173",
+      "status": "active",
+      "claimed_at": "2026-08-09T19:20:55Z",
+      "updated_at": "2026-08-09T19:20:55Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5bde1b06cc7ba0779031ea14.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-portable-paths.py",
+        ".agents/_tools/portable_paths/test_lexical_policy.py",
+        ".agents/_tools/portable_paths/test_filesystem_checkout.py",
+        ".agents/_tools/portable_paths/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/skills/thinking/architecture-challenge-framework/SKILL.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
