@@ -1410,6 +1410,35 @@ paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` và Core
 `383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material finding
 mở trong F4. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
 
+##### NAV-CP-F5 — migration-chain proof placement
+
+Tại base `4fcb5934d3e209ef1f599d75e53fed7736f2edeb`, root migration-chain proof
+có `129` dòng, mode `0755`, SHA-256
+`192b80f38639374c5bcb76ba20b833558899310ea677fd23bb689b99291f4654`
+và đúng mười case bounded chain selection/fail-closed. Baseline đạt `10/10`
+trong `0.128` giây.
+
+F5 chuyển nguyên ba function sang canonical nested shard
+`test_migration_chain.py`; chỉ thêm tools-root import bootstrap, sửa topology path
+và mode portable `0644`. Product, UX, API, schema, reason code và case behavior
+không đổi; proof không có aggregate caller và root cardinality giảm `75→74`.
+
+Architecture challenge không có blocker. Material risk là nested shard không thấy
+root migration-chain primitive, topology cập nhật một phần hoặc reason-code case bị
+lệch; control là AST parity cho ba function, exact import bootstrap, topology
+reachability, obsolete-root absence và root ratchet `75→74`.
+
+Focused canonical proof đạt `10/10` trong `0.115` giây với timeout `120s`, heartbeat
+`5s`, một attempt và zero automatic retry. Shard cuối có `135` dòng. Capacity
+replay đạt `135/220` dòng source-test và `29/80` dòng documentation, không có
+offending path.
+
+Ruff policy-aligned, format, compile và Pyright `0/0/0` sạch; static contract khóa
+AST/topology/import/root ratchet. Documentation `6/6`, phase-review `6/6`, portable
+paths `12/12`, capacity contract `10/10`, manifest provenance `10/10` và Core
+`383/383` đều PASS. Final Review: **PASS**; không có blocker hoặc material finding
+mở trong F5. Cumulative Phase Review Gate chưa đến hạn, trigger vẫn là P3c.
+
 ### Architecture challenge
 
 | Vector | Finding | Class | Control |

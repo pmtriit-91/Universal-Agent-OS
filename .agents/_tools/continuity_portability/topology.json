@@ -298,11 +298,11 @@
       "focused_shard": "_tools/continuity_portability/test_generation_contract.py"
     },
     {
-      "entrypoint": "_tools/test-continuity-portability-w6-migration-chain.py",
+      "entrypoint": "_tools/continuity_portability/test_migration_chain.py",
       "owner": "continuity-portability-w6-migration-chain",
       "role": "focused-test-shard",
       "depends_on": [],
-      "focused_shard": "_tools/test-continuity-portability-w6-migration-chain.py"
+      "focused_shard": "_tools/continuity_portability/test_migration_chain.py"
     },
     {
       "entrypoint": "_tools/test-continuity-portability-w6-multi-generation.py",

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-cp-f4-final",
-  "created_at": "2026-08-09T03:01:00Z",
+  "release_id": "aos15-w6-nav-cp-f5-final",
+  "created_at": "2026-08-09T03:09:51Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "776041f11edc6c191f01e2fec3c75408f5630a6d"
+    "created_from_repository_head": "4fcb5934d3e209ef1f599d75e53fed7736f2edeb"
   },
   "excluded_scopes": [
     "project/**",
@@ -503,6 +503,11 @@
       "sha256": "bd97c0e9de269363f1a504675cafd7c834148db13279f5bc694893ab7242e9b9"
     },
     {
+      "path": "_tools/continuity_portability/test_migration_chain.py",
+      "type": "file",
+      "sha256": "67dbcc1e7120f86cfdf51a199c399014d761f5bc6bc64d7a506691f5bc7ed9e2"
+    },
+    {
       "path": "_tools/continuity_portability/test_path_security.py",
       "type": "file",
       "sha256": "fc89c28241f230933009cf2f5db1fa92b7a8d7e6bb973291831ed03627c4e97f"
@@ -580,7 +585,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "7d7a245a46bb636f37a1c252aa316d56fc280328c0e68911d787eb0811b6d65e"
+      "sha256": "0fa7d112754ee5254ca4345c3fe974cf4abe50709dffab926db8bd86b66962d4"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -896,11 +901,6 @@
       "path": "_tools/test-continuity-portability-w6-clean-clone.py",
       "type": "file",
       "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb"
-    },
-    {
-      "path": "_tools/test-continuity-portability-w6-migration-chain.py",
-      "type": "file",
-      "sha256": "192b80f38639374c5bcb76ba20b833558899310ea677fd23bb689b99291f4654"
     },
     {
       "path": "_tools/test-continuity-portability-w6-multi-generation.py",
