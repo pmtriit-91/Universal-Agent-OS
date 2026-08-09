@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000180",
+  "sequence": 180,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-e5-genesis-adversarial-input-contracts",
+      "title": "Add Project Genesis adversarial input boundary focused owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "57fe7f18e857dc646f0c253ff2db859409f99113",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T14:33:14Z",
+      "updated_at": "2026-08-09T14:39:57Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5a72f888fff92fbd90815360.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/project_genesis/adversarial_support.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/_tools/project_genesis/test_adversarial_input_contracts.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000179",
+  "successor": null
+}
