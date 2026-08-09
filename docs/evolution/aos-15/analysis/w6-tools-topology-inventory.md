@@ -2250,3 +2250,37 @@ phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenanc
 `146/220` source-test, `34/120` documentation, zero data; root
 cardinality giữ `63`. Final Review verdict: **PASS**. DOM-B4 chỉ được mở sau content
 commit, durable B3 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
+## NAV-DOM-B4 — activation, snapshot/path và vendor acceptance reshard
+
+B4 mở trên base `a80b11a` từ handoff
+`handoff-4e8ff31d8baac654a5b429ab`. Root baseline độc lập đạt `9/9`, attempt 1,
+zero automatic retry. AST inventory khóa đúng sáu case liên tiếp từ
+`blocking-gate-cannot-activate` đến `competing-framework-is-principles-only`,
+boundary nguồn ở dòng `118–195` trước mutation; ba case còn lại thuộc B5.
+
+Architecture challenge không có blocker. Rủi ro material là bỏ lại vendor fixture
+helper ở root, direct nested invocation, case-set drift và partial topology migration.
+Thiết kế chuyển `vendor_candidate` cùng `vendor_assembly` với sáu consumer case,
+khóa exact `6+3=9` partition, tools-root bootstrap và topology atomic; runtime,
+payload bytes, public facade cùng assertion semantics không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `220` source-test, `120`
+documentation, zero data và bốn non-generated path. DOM-B5 cùng mọi successor khác
+vẫn blocked đến focused `6/6`, root `3/3`, owner regressions, Final Review, durable
+handoff và Context Memory refresh.
+
+### NAV-DOM-B4 Final Review
+
+Focused activation/snapshot/path/vendor đạt `6/6`, root còn lại đạt `3/3`, focused
+concurrency/recovery giữ `9/9`, focused plan/apply/rollback giữ `5/5` và tám
+owner-focused shard giữ `64/64`, tổng cộng `87/87` case dưới các supervisor độc lập,
+attempt 1, zero automatic retry. Hai vendor fixture helper đi cùng toàn bộ consumer;
+exact case partition giữ `6+3=9` và nested shard không import ngược root acceptance.
+
+Ruff scoped, compile, topology JSON và diff check sạch. Documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenance
+`10/10` và Core working manifest `389/389` đều PASS. Final Capacity Gate giữ
+`212/220` source-test, `34/120` documentation, zero data và root cardinality `63`.
+Final Review verdict: **PASS**. DOM-B5 chỉ được mở sau content commit, durable B4
+handoff và Context Memory refresh; mọi successor khác vẫn blocked.

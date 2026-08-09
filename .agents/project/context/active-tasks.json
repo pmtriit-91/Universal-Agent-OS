@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-b4-activation-snapshot-vendor",
+      "title": "Reshard capability activation snapshot path and vendor acceptance group",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_activation_snapshot_vendor.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "a80b11a8277d459675edd656c536950aadb6d7c0",
+      "status": "active",
+      "claimed_at": "2026-08-09T06:08:22Z",
+      "updated_at": "2026-08-09T06:08:22Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-4e8ff31d8baac654a5b429ab.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-capability-lifecycle.py",
+        ".agents/_tools/capability_lifecycle/test_support.py",
+        ".agents/_tools/capability_lifecycle/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

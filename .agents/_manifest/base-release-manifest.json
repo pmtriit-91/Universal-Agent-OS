@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b3-concurrency-recovery",
-  "created_at": "2026-08-09T06:02:23Z",
+  "release_id": "aos15-w6-nav-dom-b4-activation-snapshot-vendor",
+  "created_at": "2026-08-09T06:29:39Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e5da8708e94c0f847d8b67e5e6c69c0146e2d594"
+    "created_from_repository_head": "a80b11a8277d459675edd656c536950aadb6d7c0"
   },
   "excluded_scopes": [
     "project/**",
@@ -293,6 +293,11 @@
       "sha256": "98e959cda7223eaf4650701feb82a04ca0d6007263d07e30d2ac9add2b3bee34"
     },
     {
+      "path": "_tools/capability_lifecycle/test_activation_snapshot_vendor.py",
+      "type": "file",
+      "sha256": "65159e730821fb3f837de075944ee92aff6b2d446ee6a38081a1284f396e3065"
+    },
+    {
       "path": "_tools/capability_lifecycle/test_candidate_validation.py",
       "type": "file",
       "sha256": "16c3cac8222c363aed21c83e3fa47d6bbd5e627165a7f950a7af8af0d74470db"
@@ -350,7 +355,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "94682cf0b0987cc48c92c3bfd46dcdec14d2c76bcc798a866904ec873c44ee89"
+      "sha256": "4d9e0b08f63f96e0df49119fc57473a862e7c62ff2d3db55c200fcc8b8b14a4e"
     },
     {
       "path": "_tools/capability_lifecycle/transaction_engine.py",
@@ -960,7 +965,7 @@
     {
       "path": "_tools/test-capability-lifecycle.py",
       "type": "file",
-      "sha256": "9ed7750462de262e309a0bacad72b02d06e9c726e4bbe2b83bf0626a4f411c68"
+      "sha256": "8f776336ddb5571f8beebc22741b17c3677cbbc90064a7994ef9d8cf060baa6d"
     },
     {
       "path": "_tools/test-committed-whitespace.py",

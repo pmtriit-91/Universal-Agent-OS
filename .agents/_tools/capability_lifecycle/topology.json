@@ -49,6 +49,13 @@
       "focused_shard": "_tools/capability_lifecycle/test_concurrency_recovery.py"
     },
     {
+      "entrypoint": "_tools/capability_lifecycle/test_activation_snapshot_vendor.py",
+      "owner": "capability-lifecycle-activation-snapshot-vendor-acceptance",
+      "role": "activation-gate-snapshot-path-vendor-pin-and-principles-contracts",
+      "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/capability_lifecycle/test_support.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_activation_snapshot_vendor.py"
+    },
+    {
       "entrypoint": "_tools/capability_lifecycle/integration_builder.py",
       "owner": "capability-lifecycle-integration-builder",
       "role": "validated-capability-integration-document-construction",
