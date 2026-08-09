@@ -3025,3 +3025,61 @@ Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, 
 data và tools-root cardinality `57`. Final Review verdict: **PASS**. Chỉ DOM-C9 được
 mở sau content commit, durable DOM-C8 handoff và Context Memory refresh; DOM-C10–C12
 cùng mọi successor khác vẫn blocked.
+
+### NAV-DOM-C9 opening và challenge
+
+Durable DOM-C8 handoff `handoff-271f128c9c52818e48af460b` cùng Context Memory
+`FRESH` mở duy nhất DOM-C9 trên base
+`83e755a3e527cfc4681eae297dd06e4c3ccd70fa`. Transaction baseline đạt `16/16`,
+focused DOM-C8 đạt `6/6`, W5 retention/archive đạt `17/17`; mọi successful
+supervisor đều attempt 1 và zero automatic retry. Một invocation inventory dùng
+đường dẫn test update-planner đã retire nên fail `ENOENT` trước execution; baseline
+đúng được resolve qua portability aggregate và không retry command sai.
+
+Exact boundary là năm statement liên tiếp: C20 reject unknown-field migration trước
+write, known v0-to-v1 migration giữ critical set/provenance, C21 rollback partial
+write byte-for-byte, C22 reject stale source và post-receipt failure dọn false
+receipt. Case ID, thứ tự, fixture prefix, reason code, failure injection và cleanup
+semantics đều bất biến.
+
+Architecture challenge không có blocker. Material risk là lệch ranh giới năm AST
+block, đổi reason/failure window, tạo dependency ngược aggregate, để lại duplicate
+ownership hoặc vô tình thay C23/C26. Thiết kế chuyển nguyên block vào evaluator
+nested, direct-import shared support, aggregate gọi đúng một lần, topology/eval route
+một chiều; exact-AST và case-order proof cùng focused/aggregate/portability replay sẽ
+khóa compatibility. Product, UX, CLI, API, privacy và runtime behavior không đổi;
+rollback là revert content checkpoint.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, sáu claimed path cộng generated Context Memory/manifest
+và tools-root cardinality `57`. DOM-C10 cùng mọi successor vẫn blocked đến khi
+focused `5/5`, aggregate `16/16`, W5 baseline, governance/Core gates, bounded Final
+Review, durable handoff và Context refresh đều hoàn tất.
+
+### NAV-DOM-C9 Final Review
+
+Nested `test_migration_failure_contracts.py` sở hữu đúng năm case C20 unknown-field
+migration rejection, known v0-to-v1 migration, C21 partial-write rollback, C22 stale
+source rejection và post-receipt failure cleanup. Exact AST của năm block được giữ
+nguyên từ base; case ID/thứ tự, reason code, fixture prefix và failure-injection
+window không đổi. Stable aggregate gọi evaluator đúng một lần, không còn duplicate
+prefix, và eval registry cùng topology route trực tiếp tới focused shard bằng
+dependency một chiều qua transaction support.
+
+Independent supervisors đạt focused `5/5`, transaction aggregate `16/16` với đúng
+hai non-executable C23/C26, và W5 retention/archive `17/17`; mọi successful execution
+đều attempt 1, zero automatic retry. Invocation inventory trỏ tới test update-planner
+đã retire fail `ENOENT` trước execution, được thay bằng exact current portability
+entrypoint; không có behavior remediation hoặc writable-scope expansion.
+
+Exact AST/case/topology/eval proof PASS. Ruff, Pyright, compile, JSON, diff, release
+purity `1/1`, documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`,
+growth-ratchet `12/12`, portable paths `12/12`, provenance `10/10`, routing sync và
+Core manifest `404/404` đều PASS; lifecycle/Adapter giữ `BOUND`. Bounded Final Review
+đạt `13/13`, không còn blocker hay material finding trong product, UX, API, recovery,
+privacy, portability, operations, cost hoặc complexity envelope.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data và tools-root cardinality `57`. Final Review verdict: **PASS**. Chỉ DOM-C10 được
+mở sau content commit, durable DOM-C9 handoff và Context Memory refresh; DOM-C11–C12
+cùng mọi successor khác vẫn blocked.

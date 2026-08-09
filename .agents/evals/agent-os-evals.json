@@ -339,6 +339,13 @@
       "expected_ok": true
     },
     {
+      "id": "continuity-transaction-migration-failure-contracts",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "continuity-offline-portability",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-continuity-portability.py"],

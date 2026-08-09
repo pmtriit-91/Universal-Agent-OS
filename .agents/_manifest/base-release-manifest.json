@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-c8-initialize-rollback-contracts",
-  "created_at": "2026-08-09T10:24:17Z",
+  "release_id": "aos15-w6-nav-dom-c9-migration-failure-contracts",
+  "created_at": "2026-08-09T10:42:30Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7f8a9f810fd09187121bab3f5f493f870db064bf"
+    "created_from_repository_head": "83e755a3e527cfc4681eae297dd06e4c3ccd70fa"
   },
   "excluded_scopes": [
     "project/**",
@@ -858,6 +858,11 @@
       "sha256": "b0edaa84752bb9a449d28e1612d984e453ac32ee620d98f4d64a4a39badcbc96"
     },
     {
+      "path": "_tools/continuity_transactions/test_migration_failure_contracts.py",
+      "type": "file",
+      "sha256": "d509536cbe121d09b822776f45912c3d3a7d5819032cfd50307981f0e344e232"
+    },
+    {
       "path": "_tools/continuity_transactions/test_plan_validation.py",
       "type": "file",
       "sha256": "e7f069af9f3bb8933a6044a6f738b37a23bc7926e1f1740b9960ed085b1621a4"
@@ -885,7 +890,7 @@
     {
       "path": "_tools/continuity_transactions/topology.json",
       "type": "file",
-      "sha256": "0eba3b2f9dc5ec82e0751c68d58d94442b925fb63fa2f59f58e612d2b4248473"
+      "sha256": "f5bc88ed112d6edeeb55db10ce61a68901b04e234ff1868510df9af58cef4702"
     },
     {
       "path": "_tools/continuity_transactions/transition_planning.py",
@@ -1090,7 +1095,7 @@
     {
       "path": "_tools/test-continuity-transactions.py",
       "type": "file",
-      "sha256": "588f9b4d58c03db9eeb4540acf55883a21e5d9e80ebb35d2e3b917608a9ea8eb"
+      "sha256": "b3aee3bbeba5755ba5904cf818348acb3021e2ceeee753fc3229c035044ea5d3"
     },
     {
       "path": "_tools/test-control-center-security.py",
@@ -1530,7 +1535,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "42bc90587cc4db88cdf195324f2c66b804c0c741c787ae7a5abace8605ec98bc"
+      "sha256": "7f1f2d4ac098aeb69e25e2b3a60aba643cb3ba2a87287b0a06b89935f234cc61"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
