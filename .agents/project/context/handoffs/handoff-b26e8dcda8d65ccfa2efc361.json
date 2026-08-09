@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b26e8dcda8d65ccfa2efc361",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-inventory-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "0e27d3040ccebd451aa84582d98f24858643f48b",
+  "created_at": "2026-08-09T03:47:26Z",
+  "verified_outcomes": [
+    "NAV-DOM inventory on base 7352b7a derived the exact current set as 32 tools-root test files minus the three stable Context Memory and continuity-portability aggregates, leaving 29 files and 6778 lines.",
+    "All 29 files ran under independent supervisors with at most eight concurrent processes, timeout 120 seconds, attempt one and zero automatic retries; all 29 files and 331/331 cases passed.",
+    "Current-reference classification found 27 eval-registry callers, with continuity transaction lock also retaining a direct tool caller. No current caller was found for preflight-capacity-admission or task-ledger-v2-contract, but both remain protected pending child-level canonical parity or retirement proof.",
+    "Architecture challenge returned PASS_AFTER_DECOMPOSITION for inventory only. The 29 files were partitioned without a miscellaneous owner into DOM-A lifecycle/release/update, DOM-B capability/routing/research/privacy, DOM-C continuity/transactions, DOM-D control center, DOM-E project genesis, DOM-F governance/eval/portable policy and DOM-G capacity/task ledger.",
+    "Four roots exceed the 420-line leaf ceiling and ten roots exceed the 10-case ceiling, so every child must inventory and reshard before placement or prove canonical nested parity before retirement; no source implementation authority was granted by this handoff.",
+    "Capacity was ADMITTED at zero source/data and 95/220 documentation lines. Documentation 6/6, phase-review 6/6, capacity 10/10, portable paths 12/12, provenance 10/10, Core 382/382 and Final Review 11/11 passed. Content commit 0e27d30 was pushed to origin/main, then refresh and task continuation restored Context Memory FRESH."
+  ],
+  "unresolved_risks": [
+    "DOM-A is the only authorized next inventory/decomposition child. DOM-B through DOM-G and every source move remain blocked until their predecessor handoff and a fresh exact-base claim.",
+    "Oversized capability-lifecycle, continuity-transactions, continuity and project-genesis-adversarial roots require line-and-case resharding; six additional roots require case resharding even when their line count is within ceiling.",
+    "The two roots without a discovered current caller are not presumed dead code; child-level caller, fixture, CLI, eval-registry and clean-clone parity must decide placement or retirement.",
+    "Project Genesis remains missing by owner state and 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside NAV-DOM inventory."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-DOM-A inventory/decomposition only on the refreshed base. Reproduce the seven lifecycle/release/publication/update files, map their direct and eval callers plus existing lifecycle topology, run architecture challenge and Capacity Gate, and persist a bounded reshard/placement graph before any source mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "29ba27a0d17965350730644d57eee68aa07e96d8fa7fd223263fbc2d742cbf01",
+      "git_commit": "0e27d3040ccebd451aa84582d98f24858643f48b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ee8aa1a04653fcb45ed24f04cbd68f326ea95407c92507cd6ad016d5ad803cf4",
+      "git_commit": "0e27d3040ccebd451aa84582d98f24858643f48b"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "00c3364ebe0ac2e23d0565c14b9fcc4a2fe25ac772190721b342acb63d040e5d",
+      "git_commit": "0e27d3040ccebd451aa84582d98f24858643f48b"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "5c87927807c49aa7158d07fd842521ff6e3e07012fc008d248863bad8a40451b",
+      "git_commit": "0e27d3040ccebd451aa84582d98f24858643f48b"
+    }
+  ],
+  "content_sha256": "9b237571fed0f45360c324972d5e3fd566af1e0e5a87e34ceb2cf0b60b537872"
+}

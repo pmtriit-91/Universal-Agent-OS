@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-inventory-decomposition",
-      "title": "Inventory and decompose the remaining root tests by durable owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "7352b7ab4ad2b080b8b668bfb7a61188f030ef90",
-      "status": "active",
-      "claimed_at": "2026-08-09T03:41:45Z",
-      "updated_at": "2026-08-09T03:41:45Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-976d361777aaf9191a237af6.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/module-topology-index.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "b17ac9696087fec28924c519aebab622de6322e982be8ce301c79e00788859c4"
+    "sha256": "3cc1543bdae4bb6499e85d47a15364cd560255f34e2f88899a4857fa480f1ded"
   }
 }
