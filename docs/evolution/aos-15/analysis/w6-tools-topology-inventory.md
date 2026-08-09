@@ -3020,6 +3020,62 @@ và Pyright. Bounded Final Review verdict: **PASS_AFTER_REMEDIATION**. Chỉ DOM
 được phép mở sau content commit, durable DOM-F8 handoff và Context Memory refresh;
 DOM-F10–F11 cùng mọi successor khác vẫn blocked.
 
+## NAV-DOM-F9 — portable filesystem containment and checkout shard
+
+DOM-F9 mở trên claim commit \`d811fbb\` từ handoff
+\`handoff-890e06426c735377608ff3e1\` sau Context Memory refresh \`FRESH\`. Root baseline
+có 88 dòng, 2.989 byte, mode \`100755\`, SHA-256
+\`89e1263e428c8fc5b70d03cda9537558b78ac01f08decaabe0a09c5bcc911ca6\`;
+aggregate đạt \`12/12\`, attempt 1 và zero automatic retry. Hai case safe-join
+containment và vendor Windows checkout giữ ID-order SHA-256
+\`04fe6bd5e509dd0d80173fdb3a013d908d634d88543acbcb2170c24ca4af50a6\`;
+aggregate 12 ID giữ
+\`2c2b641e8c547e6be1a3ff6dacd553ce0e9dc3da49188b3939fa1ca58054d77b\`.
+
+Architecture challenge không có blocker. Shard mới chỉ sở hữu acceptance proof và
+phụ thuộc một chiều đến canonical \`agent_os_paths\`; nó không trở thành runtime/API
+authority. Product, UX, CLI, path behavior và \`.gitattributes\` policy là non-goal.
+Material risk là temporary-root resolve sai khi nested, safe-join semantics hoặc Git
+checkout bytes drift, moved block/output-tail AST hay case order đổi, root mất mode
+executable, topology/eval lệch nhau hoặc root bị retire sớm.
+
+Capacity Gate đạt \`ADMITTED\` trước source mutation với sáu non-generated path,
+ceiling \`420\` source-test, \`120\` documentation, zero data, hai focused case và
+tools-root baseline \`46\`. Controls là exact moved filesystem block và unchanged
+output-tail AST, exact two/aggregate ID order, focused \`2/2\`, aggregate \`12/12\`,
+eval/topology parity, root mode \`100755\`, cardinality bất biến, timeout \`120\` giây,
+heartbeat \`5\` giây, process-tree kill, zero automatic retry và clean-clone replay.
+DOM-F10 cùng mọi successor vẫn blocked đến bounded Final Review, durable handoff và
+Context refresh; Cumulative Phase Review Gate chưa đến trigger \`P3c\`.
+
+### NAV-DOM-F9 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ tách hai filesystem/checkout acceptance case vào
+owner \`portable_paths\`, thêm focused eval/topology và giữ root làm canonical
+aggregate cho DOM-F10; không đổi product, UX, API, CLI, \`.gitattributes\`, runtime
+path behavior, không thêm compatibility wrapper và không retire root. Hai moved
+\`with\` block giữ exact AST SHA-256
+\`5aa664ff55262f701f05838d6631639de8f78ac7e1a96d8a311b25c3081f8c45\`;
+root output tail giữ
+\`1e442a7dabbdd304615d135845896c9ca7f715645d5773705642508fb1625f03\`.
+Focused two-ID và aggregate twelve-ID giữ exact baseline order hash; nested
+\`ROOT\` resolve đúng \`.agents\`, root giữ mode \`100755\`, dependency topology chỉ
+đi một chiều đến \`agent_os_paths\`.
+
+Focused đạt \`2/2\`, aggregate đạt \`12/12\` và canonical eval trio đạt \`3/3\`,
+attempt 1 và zero automatic retry. Release tree \`8/8\`, phase-review \`6/6\`,
+documentation \`6/6\`, capacity \`10/10\`, growth \`12/12\`, portable paths \`12/12\`,
+provenance \`10/10\`, root-cardinality \`12/12\` và Core \`425/425\` đều pass. Ruff,
+format, Pyright, compile và JSON sạch; direct tools cardinality giữ đúng \`46→46\`.
+
+Final Capacity giữ \`ADMITTED\` tại \`108/420\` source-test, \`56/120\`
+documentation, zero data và không offending path. Exact-final-staged-patch clean
+clone lặp lại focused \`2/2\`, aggregate \`12/12\`, eval trio \`3/3\`,
+root-cardinality \`12/12\`, Core \`425/425\`, exact AST/order/topology/eval/mode,
+Ruff, format, Pyright và compile. Bounded Final Review verdict: **PASS**. Chỉ
+DOM-F10 được phép mở sau content commit, durable DOM-F9 handoff và Context Memory
+refresh; DOM-F11 cùng mọi successor khác vẫn blocked.
+
 ## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
 
 DOM-F3 mở trên claim commit `838067c` từ handoff

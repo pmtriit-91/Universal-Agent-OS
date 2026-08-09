@@ -9,7 +9,7 @@
       "role": "canonical-twelve-case-portable-path-safety-aggregate",
       "depends_on": [
         "_tools/portable_paths/test_lexical_policy.py",
-        "_tools/agent_os_paths.py"
+        "_tools/portable_paths/test_filesystem_checkout.py"
       ],
       "focused_shard": "_tools/test-portable-paths.py"
     },
@@ -19,6 +19,13 @@
       "role": "lexical-traversal-reserved-character-and-collision-contracts",
       "depends_on": ["_tools/agent_os_paths.py"],
       "focused_shard": "_tools/portable_paths/test_lexical_policy.py"
+    },
+    {
+      "entrypoint": "_tools/portable_paths/test_filesystem_checkout.py",
+      "owner": "portable-paths-filesystem-checkout-acceptance",
+      "role": "safe-join-containment-and-vendor-windows-checkout-contracts",
+      "depends_on": ["_tools/agent_os_paths.py"],
+      "focused_shard": "_tools/portable_paths/test_filesystem_checkout.py"
     }
   ]
 }
