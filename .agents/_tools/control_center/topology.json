@@ -17,21 +17,21 @@
       "focused_shard": "_tools/test-control-center-security.py"
     },
     {
-      "entrypoint": "_tools/test-control-center-transactions.py",
+      "entrypoint": "_tools/control_center/test_transaction_contracts.py",
       "owner": "control-center-transaction-acceptance",
       "role": "settings-plan-safety-stale-rollback-confirmation-and-integrity-acceptance",
       "depends_on": [
         "_tools/control_center/test_support.py",
         "_tools/agent_os_transactions.py"
       ],
-      "focused_shard": "_tools/test-control-center-transactions.py"
+      "focused_shard": "_tools/control_center/test_transaction_contracts.py"
     },
     {
       "entrypoint": "_tools/control_center/test_support.py",
       "owner": "control-center-acceptance-support",
       "role": "shared-settings-and-git-fixture-primitives",
       "depends_on": [],
-      "focused_shard": "_tools/test-control-center-transactions.py"
+      "focused_shard": "_tools/control_center/test_transaction_contracts.py"
     }
   ]
 }

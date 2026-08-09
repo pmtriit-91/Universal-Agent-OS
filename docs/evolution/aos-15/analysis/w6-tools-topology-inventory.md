@@ -3350,3 +3350,45 @@ Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, 
 data và tools-root cardinality `55`. Final Review verdict:
 **PASS_AFTER_REMEDIATION**. Chỉ DOM-D2 được mở sau content commit, durable DOM-D1
 handoff và Context Memory refresh; DOM-D3–D5 cùng mọi successor khác vẫn blocked.
+
+## NAV-DOM-D2 — Control Center transaction contracts
+
+DOM-D2 mở trên base `92bc1a0` từ handoff
+`handoff-a0fc70cb9bfc6e551aa4569d`. Baseline độc lập đạt transaction `10/10` và
+security `14/14`, attempt 1, zero automatic retry. Root transaction hiện 135 dòng;
+live caller gồm một eval path và ba topology fields, không có direct/runpy caller.
+
+Architecture challenge không có blocker. Material risk là bootstrap nested sai,
+bỏ sót support `focused_shard`, đổi reason-code/order hoặc byte-exact rollback.
+Thiết kế move nguyên helper/`main` AST vào nested owner, thêm tools-root bootstrap,
+retarget bốn caller atomically rồi retire root; security root, case và eval bất biến.
+Product, UX, CLI, API và runtime behavior không đổi; rollback là revert content
+checkpoint.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, sáu claimed path cộng generated Context Memory/manifest
+và tools-root cardinality baseline `55`. DOM-D3 cùng mọi successor vẫn blocked đến
+exact AST/caller proof, parity `10/10 + 14/14`, governance/Core gates, bounded Final
+Review, durable handoff và Context refresh.
+
+### NAV-DOM-D2 Final Review
+
+Nested `control_center/test_transaction_contracts.py` sở hữu nguyên exact AST của
+`repository`, `desired`, `reason` và `main`; phần thêm duy nhất là tools-root
+bootstrap cho direct execution. Root `test-control-center-transactions.py` đã retire.
+Eval entrypoint cùng cả transaction/support `focused_shard` trong domain topology
+đều trỏ tới nested owner; audit không còn live caller của root cũ ngoài durable
+documentation và generated/runtime evidence.
+
+Independent replay đạt transaction `10/10` và security regression `14/14`, mọi
+successful supervisor attempt 1 và zero automatic retry. Exact AST/caller/bootstrap
+proof đạt `7/7`; Ruff, Pyright, compile, JSON và diff checks sạch. Release purity,
+documentation, phase-review, capacity-contract, growth-ratchet, portable paths,
+provenance, routing sync và Core working manifest đều PASS; lifecycle/Adapter giữ
+`BOUND`.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data; source-test growth `139`, tools-root cardinality giảm đúng `55` xuống `54`,
+không có unapproved direct file. Working manifest giữ `406` entry. Bounded Final
+Review verdict: **PASS**. Chỉ DOM-D3 được mở sau content commit, durable DOM-D2
+handoff và Context Memory refresh; DOM-D4–D5 cùng mọi successor khác vẫn blocked.

@@ -146,7 +146,7 @@
     {
       "id": "control-center-transactions",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-control-center-transactions.py"],
+      "argv": ["python3", ".agents/_tools/control_center/test_transaction_contracts.py"],
       "expected_ok": true
     },
     {

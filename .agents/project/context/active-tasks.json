@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-d2-transaction-contracts",
+      "title": "Move Control Center transaction contracts and retire root",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-control-center-transactions.py",
+        ".agents/_tools/control_center/test_transaction_contracts.py",
+        ".agents/_tools/control_center/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "92bc1a058e6314047b755afd968ac7aa57a1f31c",
+      "status": "active",
+      "claimed_at": "2026-08-09T11:39:14Z",
+      "updated_at": "2026-08-09T11:39:14Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a0fc70cb9bfc6e551aa4569d.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-control-center-transactions.py",
+        ".agents/_tools/test-control-center-security.py",
+        ".agents/_tools/control_center/test_support.py",
+        ".agents/_tools/control_center/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
