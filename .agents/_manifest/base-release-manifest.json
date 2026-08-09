@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b6-telemetry-privacy-integration",
-  "created_at": "2026-08-09T06:55:31Z",
+  "release_id": "aos15-w6-nav-dom-b7-router-catalog-positive-routes",
+  "created_at": "2026-08-09T07:06:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c871f40b281bb45108a5511a3ff8ebf16fafd617"
+    "created_from_repository_head": "2926c69441063358219569db9b298346d7da303e"
   },
   "excluded_scopes": [
     "project/**",
@@ -371,6 +371,16 @@
       "path": "_tools/capability_lifecycle/transaction_engine.py",
       "type": "file",
       "sha256": "14769c4a7bf8f295d050f2debaf5822632c8ecb87b78d349f36bd017a9a8ab9f"
+    },
+    {
+      "path": "_tools/capability_routing/test_catalog_positive_routes.py",
+      "type": "file",
+      "sha256": "b63168c594c1e1c9c5c06147e06db7842af65c5ab7706c1ef371bbfdd9f3f932"
+    },
+    {
+      "path": "_tools/capability_routing/topology.json",
+      "type": "file",
+      "sha256": "fa1af1811c828525812ce2214a5cc84fa541d60653a4493765e69300e5d42bc5"
     },
     {
       "path": "_tools/check-committed-whitespace.py",
@@ -1065,7 +1075,7 @@
     {
       "path": "_tools/test-router-v2.py",
       "type": "file",
-      "sha256": "07e331d07d5296d25aed946d51e7c4763438b24f3281012a94b658c8aeaf578b"
+      "sha256": "5e3785255d0348938db132b5a9fa436a34515813f1fddade81fe3d21f4bf8645"
     },
     {
       "path": "_tools/test-skill-research-lab.py",
@@ -1460,7 +1470,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "27f44394a5cc542460f81a83b8349bcb545d01981d468f7ba1c1b3c4d7929698"
+      "sha256": "89f89d995f472c95fcf54038adbe0db1d8681500dd16cb4e9ab83c362a197422"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

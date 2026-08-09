@@ -2356,3 +2356,38 @@ phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenanc
 `331/360` source-test, `36/120` documentation, zero data; root cardinality giảm có
 chủ đích `62→61`. Final Review verdict: **PASS**. DOM-B7 chỉ được mở sau content
 commit, durable B6 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
+## NAV-DOM-B7 — router catalog và positive-route first shard
+
+B7 mở trên base `2926c69` từ handoff
+`handoff-04d94e0a637379463d27586e`. Root baseline độc lập đạt `18/18`, attempt 1,
+zero automatic retry. Inventory khóa exact boundary tám case: hai catalog case và
+`positive-route-1` đến `positive-route-6`; root giữ mười case còn lại cho B8.
+
+Architecture challenge không có blocker. Material risk là thay đổi numbering/prompt
+semantics, giữ aggregate eval, hoặc topology mới import ngược root. Thiết kế giữ exact
+prompt/expected và case IDs, đăng ký hai eval bounded `8/8` và `10/10`, nested shard
+chỉ import public facade, đồng thời tạo one-way `capability-routing` topology; runtime,
+CLI, API và UX không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `220` source-test, `120`
+documentation, zero data và sáu non-generated path. DOM-B8 cùng mọi successor khác
+vẫn blocked đến shard parity `18/18`, topology/eval proof, governance/Core gates,
+Final Review, durable handoff và Context Memory refresh.
+
+### NAV-DOM-B7 Final Review
+
+Catalog/first-positive shard đạt `8/8`; root remaining shard đạt `10/10`, giữ tổng
+router behavior `18/18` dưới hai supervisor độc lập, attempt 1, zero automatic retry.
+Exact 12 prompt/expected được partition `6+6`, case IDs giữ `1–12`; eval đăng ký hai
+bounded caller và topology mới chỉ phụ thuộc public facade/routing authority.
+
+Routing sync lần đầu fail-closed đúng thiết kế vì manifest chưa rebuild và không được
+tính PASS; sau manifest state change, supervisor mới đạt PASS với Core `391/391`.
+Ruff scoped, compile, topology/eval JSON và diff checks sạch. Documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12` và provenance
+`10/10` đều PASS.
+
+Final Capacity Gate đạt `88/220` source-test, `35/120` documentation, zero data và
+root cardinality giữ `61`. Final Review verdict: **PASS**. DOM-B8 chỉ được mở sau
+content commit, durable B7 handoff và Context Memory refresh; successor khác blocked.

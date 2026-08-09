@@ -110,9 +110,17 @@
       "expected_ok": true
     },
     {
+      "id": "capability-router-catalog-positive-routes",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/capability_routing/test_catalog_positive_routes.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "capability-router-v2",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-router-v2.py"],
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {

@@ -4,18 +4,10 @@
 from __future__ import annotations
 
 import json
-import sys
 
-from agent_os_capabilities import capability_cards, route_capability, validate_catalog
-
+from agent_os_capabilities import capability_cards, route_capability
 
 CASES = [
-    ("Make a small typo fix and minor CSS spacing change.", "fast_ui_fix"),
-    ("Design a multi-module architecture migration with rollback.", "architecture_refactor"),
-    ("Audit the Agent OS vendor skill provenance.", "agent_os_maintenance"),
-    ("Use NotebookLM Studio to create a report.", "notebooklm_research"),
-    ("Design a public REST API contract and module boundary.", "api-and-interface-design"),
-    ("Review this PR for code quality before merge.", "code-review-and-quality"),
     ("Simplify code and reduce complexity without behavior changes.", "code-simplification"),
     ("Debug this regression and find the root cause.", "debugging-and-error-recovery"),
     ("Record this architecture decision as an ADR.", "documentation-and-adrs"),
@@ -26,12 +18,8 @@ CASES = [
 
 
 def main() -> None:
-    catalog = validate_catalog()
-    results: list[dict[str, object]] = [
-        {"id": "catalog-valid", "passed": catalog.get("ok") is True},
-        {"id": "all-routes-described", "passed": catalog.get("routes") == catalog.get("descriptors") == 15},
-    ]
-    for index, (prompt, expected) in enumerate(CASES, start=1):
+    results: list[dict[str, object]] = []
+    for index, (prompt, expected) in enumerate(CASES, start=7):
         routed = route_capability(prompt)
         selected = routed["selected"]
         results.append(
