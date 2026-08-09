@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-cp-f3-stale-lock-driver-placement",
-      "title": "Place the stale-lock aggregate driver in the canonical family",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
-        ".agents/_tools/continuity_portability/test_stale_lock.py",
-        ".agents/_tools/test-continuity-portability-w6.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "b35c4782bdf0897fc0d4729690ddf86dcf351773",
-      "status": "active",
-      "claimed_at": "2026-08-09T02:50:22Z",
-      "updated_at": "2026-08-09T02:50:22Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-59fb1691c36365231587a969.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-portability-w6-stale-lock.py",
-        ".agents/_tools/test-continuity-portability-w6.py",
-        ".agents/_tools/continuity_portability/topology.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "7524a5aa936f1a1112a1277148df408f8060531512c979134691bdeae5d0a770"
+    "sha256": "261adbb4b21755bc860f5e9379eba6615a294c91f7263d2f52b94adf37355d1d"
   }
 }
