@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2a666e45e6d527575de91fbd",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a7-publication-readiness-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3",
+  "created_at": "2026-08-09T04:52:48Z",
+  "verified_outcomes": [
+    "A7 moved the 113-line four-case publication readiness test to publication/test_publication_readiness.py, added only the required tools import bootstrap and project-root anchor correction, and preserved audit behavior, fixtures, output, exit behavior and case IDs.",
+    "A7 bootstrapped publication/topology.json around agent_os_publication.py, registered one-hop discovery, strengthened the existing index consumer, retargeted eval and reduced root cardinality to 63.",
+    "Publication readiness passed 4/4, one-hop index consumer 8/8 and Final Review 12/12 at attempt one with zero automatic retries. Ruff, compile, JSON, AST and whitespace checks passed cleanly.",
+    "Sealed Capacity passed at 147/160 source-test, 34/120 docs and zero data. Documentation 6/6, phase-review 6/6, capacity 10/10, portable 12/12, provenance 10/10 and Core 385/385 passed.",
+    "Content commit 189b684 was pushed to origin/main with manifest release aos15-w6-nav-dom-a7-final. All seven DOM-A leaves A1 through A7 are now implemented; transition authority is limited to DOM-A parent closeout after durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "DOM-A parent closeout must prove all seven eval callers target their nested owners, no retired root path remains, root cardinality is 63, terminal integration registry is 27/27 and the eight pre-existing focused lifecycle shards remain 64/64 or have an evidence-backed current equivalent.",
+    "DOM-B through DOM-G, NAV-X and P2a2b remain blocked until DOM-A parent closeout records its verdict; cumulative review trigger remains P3c.",
+    "Project Genesis is owner-state missing and 23 historical evidence warnings remain legacy non-blocking."
+  ],
+  "next_action": "After handoff/refresh, open DOM-A parent closeout audit only. Re-read the DOM-A inventory/decomposition authority, inventory exact terminal shards and run them under independent supervisors; claim a bounded documentation/manifest scope before persisting the closeout verdict.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "28f5fc5d1231b7366c410f1369bcd5dda566402223437f7142fc3fa81c85151c",
+      "git_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4ac3dcc35f8cdb70145c344d4f6c116bdc3c6d01c67f09262609086a257cb4c0",
+      "git_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "1b92ed13c5787e4d6779be6fed1d3cb455ad43f63595580d87174197e0214238",
+      "git_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "35dbe45b0c3858c07d3ef7dbd5fc43a2dfbafff5d97d410318ba4d40072bd642",
+      "git_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3"
+    },
+    {
+      "path": ".agents/_tools/publication/topology.json",
+      "sha256": "ca895f71d9c5171a78899fbffe85516bfce34dd0b55c56ee9e9edc9bbcd28861",
+      "git_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3"
+    },
+    {
+      "path": ".agents/_tools/publication/test_publication_readiness.py",
+      "sha256": "c6cce7019aab02bfe16099fc55b6859b493892f018164a6af47dbbdf11a8dd21",
+      "git_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+      "sha256": "cf45d095b7d0fabb003e4311d28d6e405b5de5a6189a34e2f8505677b95c564e",
+      "git_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3"
+    }
+  ],
+  "content_sha256": "477cad7a850c4b5a5b17f779c37150afc72ba1288e63092a642541f48d5eb8db"
+}

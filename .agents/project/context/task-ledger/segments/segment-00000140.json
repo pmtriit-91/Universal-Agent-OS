@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000140",
+  "sequence": 140,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-a7-publication-readiness-placement",
+      "title": "Place publication readiness integration test under publication ownership",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-publication-readiness.py",
+        ".agents/_tools/publication/test_publication_readiness.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/publication/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "189b6843638a159ce9dd72cf5d1ccb98b7523ed3",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T04:49:38Z",
+      "updated_at": "2026-08-09T04:52:48Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cdb634342cac846008d43e0e.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/publication/topology.json",
+        ".agents/_tools/publication/test_publication_readiness.py",
+        ".agents/_tools/continuity_portability_restore/test_target_analysis.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000139",
+  "successor": null
+}
