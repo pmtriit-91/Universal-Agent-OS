@@ -2180,3 +2180,39 @@ phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenanc
 evidence append đạt `141/220` source-test, `18/120` documentation, zero data; root
 cardinality giữ `63`. Final Review verdict: **PASS**. DOM-B2 chỉ được mở sau content
 commit, durable B1 handoff và Context Memory refresh; mọi successor khác vẫn blocked.
+
+## NAV-DOM-B2 — plan/apply/rollback acceptance reshard
+
+B2 mở trên base `a7910b7` từ handoff
+`handoff-46e70cf0f810703e3308dfc3`. Root baseline độc lập đạt `23/23`, attempt 1,
+zero automatic retry. AST inventory khóa đúng năm case đầu, từ `plan-is-read-only`
+đến `explicit-rollback-restores-functional-state`; boundary nguồn ở dòng `163–194`
+trước mutation.
+
+Architecture challenge không có blocker. Rủi ro material là import ngược root,
+fixture/payload duplication, case-set drift, direct-invocation drift và partial
+topology migration. Thiết kế khóa chúng bằng cách chuyển `candidate`, `assembly`,
+`reason` và `snapshot` sang shared support một chiều, tạo focused shard tự chạy với
+chính năm case ID, giữ 18 case còn lại trong root và đăng ký topology atomically.
+Facade, runtime, CLI, payload bytes và assertion semantics không được đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `220` source-test, `120`
+documentation, zero data và sáu non-generated path. DOM-B3 cùng mọi successor khác
+vẫn blocked đến khi focused `5/5`, root `18/18`, union `23/23`, Final Review,
+durable handoff và Context Memory refresh đều hoàn tất.
+
+### NAV-DOM-B2 Final Review
+
+Focused plan/apply/rollback đạt `5/5`, root còn lại đạt `18/18` và tám owner-focused
+shard đạt `64/64`, tổng `87/87` case. Lần gọi focused đầu fail trước case vì nested
+entrypoint thiếu tools-root bootstrap; một invocation mới sau correction đạt `5/5`,
+không retry suite cũ. Bốn shared helper giữ exact AST và case-set được phân hoạch
+đúng `5+18=23`, không import ngược root.
+
+Ruff check, compile, topology JSON và diff check sạch. Documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, portable paths `12/12`, provenance
+`10/10` và Core working manifest `387/387` đều PASS. Formatter từng làm capacity
+replay fail-closed ở `245/220`; compact layout không đổi AST đưa replay về
+`209/220` source-test, documentation trong `120`, zero data và cardinality `63`.
+Final Review verdict: **PASS_AFTER_REMEDIATION**. DOM-B3 chỉ được mở sau content
+commit, durable B2 handoff và Context Memory refresh.

@@ -35,6 +35,13 @@
       "focused_shard": "_tools/test-capability-lifecycle.py"
     },
     {
+      "entrypoint": "_tools/capability_lifecycle/test_plan_apply_rollback.py",
+      "owner": "capability-lifecycle-plan-apply-rollback-acceptance",
+      "role": "read-only-plan-confirmed-apply-replay-and-explicit-rollback-contracts",
+      "depends_on": ["_tools/agent_os_capability_lifecycle.py", "_tools/capability_lifecycle/test_support.py"],
+      "focused_shard": "_tools/capability_lifecycle/test_plan_apply_rollback.py"
+    },
+    {
       "entrypoint": "_tools/capability_lifecycle/integration_builder.py",
       "owner": "capability-lifecycle-integration-builder",
       "role": "validated-capability-integration-document-construction",

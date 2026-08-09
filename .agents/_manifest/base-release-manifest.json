@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-b1-capability-test-support",
-  "created_at": "2026-08-09T05:26:34Z",
+  "release_id": "aos15-w6-nav-dom-b2-plan-apply-rollback",
+  "created_at": "2026-08-09T05:38:34Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b07a789aec0dde14df7107c8b24e7fccc50fcd71"
+    "created_from_repository_head": "a7910b74a1df68f87dd111840c818c4f21c3d074"
   },
   "excluded_scopes": [
     "project/**",
@@ -308,6 +308,11 @@
       "sha256": "70903faaf2ebb9e4792675d1a43c2b0228ca1c9171aeac1d0e5dd46099f5d1cc"
     },
     {
+      "path": "_tools/capability_lifecycle/test_plan_apply_rollback.py",
+      "type": "file",
+      "sha256": "8325aa37ce4fb70f494d10177cabcbf5e32f01940d6ab3691879ca0846100339"
+    },
+    {
       "path": "_tools/capability_lifecycle/test_platform_privacy.py",
       "type": "file",
       "sha256": "076c51427480c035b5577bb623ede01d9d1f4164c67c900d10d13350c5aa4ee1"
@@ -325,7 +330,7 @@
     {
       "path": "_tools/capability_lifecycle/test_support.py",
       "type": "file",
-      "sha256": "b4340635a04bb58d37e77b9fac98269ceeac0bffe12e2100d0c8ad41daaefebe"
+      "sha256": "5e1c1914f8706d6bce64e5249d138198494a3b5a212c9372b3d1cf5dce9ce664"
     },
     {
       "path": "_tools/capability_lifecycle/test_telemetry.py",
@@ -340,7 +345,7 @@
     {
       "path": "_tools/capability_lifecycle/topology.json",
       "type": "file",
-      "sha256": "e5fe7e0cfb82cab046ecbcafe82171a6eba529a3b53f7c7dcb1090ab4c2c7d8e"
+      "sha256": "1b7f44b1e63bffd7d5e7c97dce0cda10615ec9d3e1b9daf445b8f60fb2bed45a"
     },
     {
       "path": "_tools/capability_lifecycle/transaction_engine.py",
@@ -950,7 +955,7 @@
     {
       "path": "_tools/test-capability-lifecycle.py",
       "type": "file",
-      "sha256": "056ce3b03403f358e6cc9c67129c8d0868b233a014060d397fa25367945b0a30"
+      "sha256": "dc2936983e334c08f57c5e6b82f714d86a02f6af477472669adc872c16faad1b"
     },
     {
       "path": "_tools/test-committed-whitespace.py",

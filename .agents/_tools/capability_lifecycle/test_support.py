@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,10 +20,73 @@ from agent_os_capability_lifecycle import (
     VENDOR_LOCK,
     CapabilityLifecycleService,
     json_bytes,
+    sha256_bytes,
 )
 from agent_os_research import normalized_receipt_hash
 
 NOW = datetime(2026, 7, 19, 8, 0, tzinfo=timezone.utc)
+FULL_COMMIT = "0123456789abcdef0123456789abcdef01234567"
+
+
+def candidate(candidate_id: str = "widget-helper", commit: str = FULL_COMMIT, license_name: str = "MIT", skill: str | None = None) -> tuple[dict, str]:
+    content = skill or "---\nname: widget-helper\ndescription: Coordinate widget-specific release assembly safely.\n---\n\n# Widget Helper\n\nUse deterministic widget assembly.\n"
+    files = [{"path": "SKILL.md", "type": "file", "bytes": len(content.encode()), "sha256": sha256_bytes(content.encode())}]
+    snapshot = sha256_bytes(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+    value = {
+        "schema_version": 1,
+        "id": candidate_id,
+        "state": "recommended",
+        "source": {
+            "connector": "local", "repository": f"https://example.invalid/{candidate_id}",
+            "commit": commit, "license": license_name, "snapshot_sha256": snapshot,
+        },
+        "discovered_at": "2026-07-19T00:00:00Z",
+        "evidence": [{"kind": "frontmatter", "name": "widget-helper", "description": "Coordinate widget-specific release assembly safely."}],
+        "inventory": {"file_count": 1, "total_bytes": len(content.encode()), "files": files},
+        "gate_results": [
+            {"gate": gate, "status": "pass", "reason_codes": []}
+            for gate in ("provenance", "license", "structure", "executable-content", "prompt-integrity", "framework-conflict", "portfolio-overlap", "shadow-routing")
+        ],
+        "overlap": {"conflict": False},
+        "shadow_eval": {"method": "static-shadow-routing-v1", "status": "passing"},
+        "recommendation": "adapt-local-skill",
+        "decision_history": [
+            {"state": state, "at": "2026-07-19T00:00:00Z", "actor": "research-engine"}
+            for state in ("discovered", "pinned", "evaluating", "recommended")
+        ],
+    }
+    return value, content
+
+
+def assembly(candidate_value: dict, content: str, version: str = "1.0.0") -> dict:
+    capability_id = "widget-helper"
+    return {
+        "schema_version": 1,
+        "candidate_id": candidate_value["id"],
+        "capability_id": capability_id,
+        "integration_mode": "adapt-local-skill",
+        "files": [{"target": f"skills/{capability_id}/SKILL.md", "content": content}],
+        "descriptor": {
+            "version": version,
+            "summary": "Coordinate widget-specific release assembly with deterministic safety checks.",
+            "when_to_use": ["A task explicitly asks for widget assembly or widget release coordination."],
+            "not_for": ["General features that do not involve widget assembly."],
+            "risk": {"level": "low", "notes": "Instruction-only local adaptation."},
+            "permissions": {"filesystem": "task-scoped", "shell": "none", "git": "none", "network": "none", "secrets": "none", "external_state": "none"},
+            "dependencies": [f"skills/{capability_id}/SKILL.md"],
+            "conflicts": [],
+            "token_profile": {"metadata_budget": "tiny", "activation_budget": "small"},
+        },
+        "route": {
+            "mode": "STANDARD", "triggers": ["widget assembly", "widget release"],
+            "load": [f"skills/{capability_id}/SKILL.md"], "checks": ["widget contract", "focused tests"],
+        },
+        "routing": {
+            "positive": ["Coordinate this widget assembly and widget release."],
+            "negative": ["Prepare vegetable soup for dinner."],
+        },
+        "rationale": "Adapt the small instruction workflow locally because the approved candidate passed every static and shadow gate.",
+    }
 
 
 def git(root: Path, *arguments: str) -> str:
@@ -42,6 +106,18 @@ def git(root: Path, *arguments: str) -> str:
 def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(json_bytes(value))
+
+
+def reason(result: dict, code: str) -> bool:
+    return code in result.get("reason_codes", [])
+
+
+def snapshot(agent: Path) -> dict[str, bytes]:
+    return {
+        "memory": (agent / "skills/project-memory/SKILL.md").read_bytes(),
+        "local": (agent / "skills/project-local/local.md").read_bytes(),
+        "application": (agent.parent / "application.txt").read_bytes(),
+    }
 
 
 def _decision(receipt_id: str, capability_id: str) -> dict:
@@ -69,9 +145,22 @@ def _standard_descriptor() -> dict:
         "when_to_use": ["No specialized fixture capability has strong evidence."],
         "not_for": ["A specialized task with an explicit capability trigger."],
         "integration_mode": "native",
-        "source": {"kind": "local", "repository": None, "commit": None, "license": None, "provenance_ref": "fixture"},
+        "source": {
+            "kind": "local",
+            "repository": None,
+            "commit": None,
+            "license": None,
+            "provenance_ref": "fixture",
+        },
         "risk": {"level": "low", "notes": "Fixture-only fallback."},
-        "permissions": {"filesystem": "task-scoped", "shell": "none", "git": "none", "network": "none", "secrets": "none", "external_state": "none"},
+        "permissions": {
+            "filesystem": "task-scoped",
+            "shell": "none",
+            "git": "none",
+            "network": "none",
+            "secrets": "none",
+            "external_state": "none",
+        },
         "dependencies": [],
         "conflicts": [],
         "token_profile": {"metadata_budget": "tiny", "activation_budget": "small"},
