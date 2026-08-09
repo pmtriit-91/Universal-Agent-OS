@@ -3,11 +3,17 @@
 
 from __future__ import annotations
 
+import importlib
 import json
+import sys
 import tempfile
 from pathlib import Path
 
-from agent_os_publication import audit
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+if str(TOOLS_ROOT) not in sys.path:
+    sys.path.insert(0, str(TOOLS_ROOT))
+
+audit = importlib.import_module("agent_os_publication").audit
 
 
 PIN = "a" * 40
@@ -48,7 +54,7 @@ def ready_fixture(root: Path) -> None:
 
 
 def main() -> None:
-    project_root = Path(__file__).resolve().parents[2]
+    project_root = Path(__file__).resolve().parents[3]
     actual = audit(project_root)
     results = [
         {

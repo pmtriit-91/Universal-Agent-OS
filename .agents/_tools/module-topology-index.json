@@ -17,6 +17,11 @@
       "topology": "_tools/migration/topology.json"
     },
     {
+      "domain": "publication",
+      "public_facade": "_tools/agent_os_publication.py",
+      "topology": "_tools/publication/topology.json"
+    },
+    {
       "domain": "release-packaging",
       "public_facade": "_tools/package-release.py",
       "topology": "_tools/release_packaging/topology.json"

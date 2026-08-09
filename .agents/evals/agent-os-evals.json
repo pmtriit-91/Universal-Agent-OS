@@ -257,7 +257,7 @@
     {
       "id": "publication-readiness-gates",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-publication-readiness.py"],
+      "argv": ["python3", ".agents/_tools/publication/test_publication_readiness.py"],
       "expected_ok": true
     },
     {

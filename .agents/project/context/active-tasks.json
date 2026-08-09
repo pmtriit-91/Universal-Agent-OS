@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-a7-publication-readiness-placement",
+      "title": "Place publication readiness integration test under publication ownership",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-publication-readiness.py",
+        ".agents/_tools/publication/test_publication_readiness.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/publication/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d15169363f1457fa2efe7784196262ac62274937",
+      "status": "active",
+      "claimed_at": "2026-08-09T04:49:38Z",
+      "updated_at": "2026-08-09T04:49:38Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cdb634342cac846008d43e0e.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/module-topology-index.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

@@ -1949,3 +1949,37 @@ Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable pat
 một `I001` có sẵn của root baseline; JSON, AST và compile validation sạch. Capacity
 replay đạt `138/150` source-test, `35/120` docs và zero data; root cardinality đạt
 `64`. A7 tiếp tục blocked cho đến durable A6 handoff.
+
+## NAV-DOM-A7 — publication readiness integration placement
+
+A7 mở trên base `d151693` từ handoff
+`handoff-cdb634342cac846008d43e0e`. Inventory xác nhận eval case
+`publication-readiness-gates` là caller trực tiếp duy nhất của root test; facade
+thật là `agent_os_publication.py` và domain topology chưa tồn tại. Baseline độc lập
+đạt publication readiness `4/4` và one-hop index consumer `8/8`, attempt 1, zero
+automatic retry.
+
+A7 move `test-publication-readiness.py` sang
+`publication/test_publication_readiness.py`, đổi project-root anchor từ
+`parents[2]` sang `parents[3]` và thêm bootstrap một chiều tới `_tools` để
+direct invocation vẫn import facade. Transaction đồng thời bootstrap publication
+topology/index, mở rộng one-hop consumer và retarget eval. Không đổi audit runtime,
+fixture, stdout, exit code hoặc case ID. Root cardinality mục tiêu là `63`.
+
+Architecture challenge verdict **PASS_AFTER_DECOMPOSITION**: exact scope có bảy
+non-generated path và một generated manifest. Publication giữ owner riêng thay vì
+nhập vào lifecycle; import dùng `importlib` sau path bootstrap để không tạo reverse
+dependency hoặc lint debt `E402`. Capacity Gate chạy trước mutation trên exact base
+với ceiling `160` source-test, `120` docs và đạt `ADMITTED`.
+
+### NAV-DOM-A7 Final Review
+
+Final implementation đạt publication readiness `4/4`, one-hop index consumer `8/8`
+và bounded Final Review `12/12`, attempt 1, zero automatic retry. Direct invocation,
+facade import, JSON, AST, compile, Ruff và whitespace validation đều sạch.
+
+Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths
+`12/12`, provenance `10/10` và Core `385/385` đều PASS. Capacity replay đạt
+`147/160` source-test, `34/120` docs và zero data; manifest tăng một publication
+topology entry và root cardinality đạt `63`. DOM-A đã hoàn tất đủ A1–A7; transition
+tiếp theo chỉ được mở sau durable A7 handoff và parent closeout review.
