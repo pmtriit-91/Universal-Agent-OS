@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-f2-documentation-governance-relocation",
-  "created_at": "2026-08-09T18:05:04Z",
+  "release_id": "aos15-w6-nav-dom-f3-phase-review-relocation",
+  "created_at": "2026-08-09T18:17:15Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4ba8e55c69334793505d5ad5bd2fc84bc21d1a3e"
+    "created_from_repository_head": "838067cad83c2bd48aa7ac017b11ef97b79ebe7e"
   },
   "excluded_scopes": [
     "project/**",
@@ -1078,6 +1078,16 @@
       "sha256": "6a82d189a02f832e8651e6cd53687ee5a11f6ef54e2c9bae77db9a22fa6e0c7f"
     },
     {
+      "path": "_tools/phase_review/test_phase_review_contract.py",
+      "type": "file",
+      "sha256": "24157d49513be3d0982c66a1dcf976f262951be16818f825c03253d783f17fae"
+    },
+    {
+      "path": "_tools/phase_review/topology.json",
+      "type": "file",
+      "sha256": "75d7da61864fbcd29319d1bed57ddd6e64965ae294556c621e54890fe67b8b64"
+    },
+    {
       "path": "_tools/preflight.py",
       "type": "file",
       "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574"
@@ -1196,11 +1206,6 @@
       "path": "_tools/test-eval-runner-diagnostics.py",
       "type": "file",
       "sha256": "22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f"
-    },
-    {
-      "path": "_tools/test-phase-review-contract.py",
-      "type": "file",
-      "sha256": "c4b9e34c9c736e14da4eeb1ddf2993ac20d15eaf5886ce8ee21bfc7a0a986d50"
     },
     {
       "path": "_tools/test-portable-paths.py",
@@ -1600,7 +1605,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "62d4262781e1ce0d84400492f2d35e9779393df4038c82489e83e9535158cd55"
+      "sha256": "adb2836eac4ba399feaaa20adf79c73fa2a121391fed7db42a8f404bb40b95db"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

@@ -173,7 +173,7 @@
     {
       "id": "cumulative-phase-review-enforcement",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-phase-review-contract.py"],
+      "argv": ["python3", ".agents/_tools/phase_review/test_phase_review_contract.py"],
       "expected_ok": true
     },
     {

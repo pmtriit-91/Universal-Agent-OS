@@ -2740,6 +2740,58 @@ data và root cardinality `58`. Final Review verdict: **PASS**. Chỉ DOM-C3 đ�
 content commit, durable DOM-C2 handoff và Context Memory refresh; DOM-C4–C12 cùng
 mọi successor khác vẫn blocked.
 
+## NAV-DOM-F3 — cumulative-phase-review relocation/root retirement
+
+DOM-F3 mở trên claim commit `838067c` từ handoff
+`handoff-a245ae985c43d83d31b97a95` sau Context Memory refresh `FRESH`. Root baseline
+có 154 dòng, 4.539 byte, SHA-256
+`c4b9e34c9c736e14da4eeb1ddf2993ac20d15eaf5886ce8ee21bfc7a0a986d50`; output
+order sáu case có SHA-256
+`0473dfe42eb9e959423aa52fd5cfdda4a0953d975670a5ef174283a252ded66c` và đạt
+`6/6`, attempt 1, zero automatic retry.
+
+Architecture challenge không có blocker. Domain riêng `phase_review` chỉ sở hữu
+regression proof và giữ dependency một chiều đến release-owned governance/reviewer/
+resolver projections; nó không trở thành authority thứ hai, không thay
+`docs/work-governance-contract.md` và không kích hoạt Cumulative Phase Review Gate.
+Project, product, UX, API, CLI, governance text và routing behavior là non-goal.
+Material risk là nested root resolve sai, helper/main AST hoặc case order drift,
+eval/topology retarget không nguyên tử, project evidence bị ghi sai thành release
+ownership, root caller còn sống và root cardinality không giảm.
+
+Capacity Gate đạt `ADMITTED` trước source mutation với sáu non-generated path,
+ceiling `420` source-test, `120` documentation, zero data, tối đa sáu case và tools
+root baseline `48`. Controls là exact AST/order hash, atomic eval/topology retarget,
+release-only dependency inventory, zero-live-reference proof, root cardinality
+`48→47`, timeout `120` giây, heartbeat `5` giây, process-tree kill, zero automatic
+retry và clean-clone replay. DOM-F4 cùng mọi successor vẫn blocked đến bounded Final
+Review, durable handoff và Context refresh. Cumulative Phase Review Gate vẫn chưa đến
+trigger `P3c`.
+
+### NAV-DOM-F3 bounded Final Review
+
+Self-review xác nhận thay đổi chỉ relocate fixture vào owner regression riêng,
+retarget topology/eval và retire root; không đổi governance authority, product, UX,
+API, CLI hoặc routing behavior, không thêm compatibility wrapper và không mở
+successor. Bốn function AST `read`, `contains_all`, `resolve`, `main` giữ exact
+baseline hash; sáu case giữ exact order hash
+`0473dfe42eb9e959423aa52fd5cfdda4a0953d975670a5ef174283a252ded66c`.
+Eval row và topology cùng trỏ đến nested path, root caller bằng zero, mode `100644`
+được giữ và direct tools cardinality giảm đúng `48→47`. Một dòng trống legacy giữa
+import và hằng module được bỏ để Ruff sạch; function AST và runtime parity không đổi.
+
+Focused đạt `6/6`, canonical eval row `1/1`; Ruff, Pyright và compile sạch. Release
+tree `8/8`, phase-review `6/6`, documentation `6/6`, capacity `10/10`, growth
+`12/12`, portable paths `12/12`, provenance `10/10`, root-cardinality `12/12` và
+Core `418/418` đều pass, attempt 1 và zero automatic retry cho các shard JSON-native.
+Final Capacity Gate giữ `ADMITTED` tại `175/420` source-test, `52/120`
+documentation, zero data, tối đa sáu case, không offending path; generated manifest
+tách riêng. Exact staged-patch clean clone lặp lại focused `6/6`, root-cardinality
+`12/12`, Core `418/418`, exact AST/order/eval/topology/mode và
+zero-live-root-reference proof. Bounded Final Review verdict: **PASS**. Chỉ DOM-F4
+được phép mở sau content commit, durable DOM-F3 handoff và Context Memory refresh;
+mọi successor khác vẫn blocked.
+
 ## NAV-DOM-F2 — documentation-governance relocation/root retirement
 
 DOM-F2 mở trên claim commit `4ba8e55` từ handoff
