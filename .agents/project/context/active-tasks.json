@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-c2-core-baseline-contracts",
+      "title": "Extract four continuity core baseline contracts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/continuity_core/test_baseline_contracts.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "069224445d376a8047d73cc444f7230f0465990a",
+      "status": "active",
+      "claimed_at": "2026-08-09T08:24:56Z",
+      "updated_at": "2026-08-09T08:24:56Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c8891d6fb46176f8155f3f71.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-continuity.py",
+        ".agents/_tools/continuity_core/test_support.py",
+        ".agents/_tools/continuity_core/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

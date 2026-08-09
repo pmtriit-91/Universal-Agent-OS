@@ -2701,3 +2701,41 @@ manifest `397/397` đều PASS. Final Capacity Gate đạt `398/420` source-test
 `120` documentation, zero data và root cardinality giữ `58`. Final Review verdict:
 **PASS**. Chỉ DOM-C2 được mở sau content commit, durable DOM-C1 handoff và Context
 Memory refresh; DOM-C3–C12 cùng mọi successor khác vẫn blocked.
+
+## NAV-DOM-C2 — continuity core baseline contracts
+
+DOM-C2 mở trên refreshed base `0692244` từ handoff
+`handoff-c8891d6fb46176f8155f3f71`. Aggregate baseline đạt `36/36`, attempt 1 và
+zero automatic retry. Inventory khóa tám statement đầu của `main` thành đúng bốn
+case baseline, schema, template và byte-preserving doctor; object `baseline` còn là
+input sống của C05 nên aggregate phải dùng cùng một lần `derive`, không được replay
+hoặc nhân đôi case.
+
+Architecture challenge không có blocker. Material risk là focused shard tạo baseline
+thứ hai bên trong aggregate, đổi thứ tự/ID, hoặc import ngược root runner. Thiết kế
+cho shard trả `(baseline, cases)` bằng direct function call một chiều; CLI focused chỉ
+serialize bốn case khi được chạy độc lập. Product, UX, API, runtime và 36-case
+aggregate contract không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data và năm non-generated path; root cardinality baseline `58`.
+DOM-C3 cùng mọi successor khác vẫn blocked đến focused `4/4`, aggregate `36/36`,
+exact ID/order, governance/Core gates, Final Review, durable handoff và refresh.
+
+### NAV-DOM-C2 Final Review
+
+Focused baseline shard đạt `4/4`; aggregate giữ `36/36`, exact bốn ID đầu và toàn bộ
+thứ tự case, attempt 1, zero automatic retry. AST proof xác nhận tám statement
+baseline/schema/template/read-only được chuyển nguyên vẹn; mọi statement C01 đến
+terminal còn lại giữ nguyên. Aggregate chỉ gọi `evaluate_baseline_contracts` một lần
+và tái sử dụng đúng `baseline` cho C05, không nhân đôi executable case.
+
+Eval mới trỏ trực tiếp nested owner; topology route root tới shard và support theo
+một chiều. Ruff, Pyright, compile, JSON và diff checks sạch. Documentation `6/6`,
+phase-review `6/6`, capacity-contract `10/10`, growth-ratchet `12/12`, portable paths
+`12/12` và provenance `10/10` đều PASS.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data và root cardinality `58`. Final Review verdict: **PASS**. Chỉ DOM-C3 được mở sau
+content commit, durable DOM-C2 handoff và Context Memory refresh; DOM-C4–C12 cùng
+mọi successor khác vẫn blocked.

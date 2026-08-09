@@ -7,8 +7,18 @@
       "entrypoint": "_tools/test-continuity.py",
       "owner": "continuity-core-acceptance",
       "role": "stable-root-acceptance-runner-until-dom-c6",
-      "depends_on": ["_tools/continuity_core/test_support.py"],
+      "depends_on": [
+        "_tools/continuity_core/test_baseline_contracts.py",
+        "_tools/continuity_core/test_support.py"
+      ],
       "focused_shard": "_tools/test-continuity.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_core/test_baseline_contracts.py",
+      "owner": "continuity-core-baseline-acceptance",
+      "role": "baseline-schema-template-and-read-only-doctor-contracts",
+      "depends_on": ["_tools/agent_os_continuity.py", "_tools/continuity_core/test_support.py"],
+      "focused_shard": "_tools/continuity_core/test_baseline_contracts.py"
     },
     {
       "entrypoint": "_tools/continuity_core/test_support.py",

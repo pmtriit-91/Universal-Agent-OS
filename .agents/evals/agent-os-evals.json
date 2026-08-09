@@ -295,6 +295,12 @@
       "expected_ok": true
     },
     {
+      "id": "continuity-core-baseline-contracts",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/continuity_core/test_baseline_contracts.py"],
+      "expected_ok": true
+    },
+    {
       "id": "continuity-transaction-recovery",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-continuity-transactions.py"],

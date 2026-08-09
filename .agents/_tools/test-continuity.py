@@ -5,30 +5,22 @@ from __future__ import annotations
 
 import hashlib
 import json
-import tempfile
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
 from agent_os_continuity import (
-    CATALOG_FIELDS,
     CORE_REGISTRY_REL,
-    DEPENDENCY_FIELDS,
     PROFILE_REGISTRY_REL,
-    REFERENCE_FIELDS,
-    SOURCE_FIELDS,
-    doctor,
     sha256_file,
 )
-from agent_os_continuity import ROOT as SOURCE_ROOT
+from continuity_core.test_baseline_contracts import evaluate_baseline_contracts
 from continuity_core.test_support import (
     PROJECT_ID,
     commit_all,
     derive,
-    file_snapshot,
     git,
     has_code,
-    make_fixture,
     reference,
     source,
     write_json,
@@ -36,51 +28,7 @@ from continuity_core.test_support import (
 
 
 def main() -> None:
-    cases: list[tuple[str, bool]] = []
-    baseline = derive()
-    cases.append(
-        (
-            "baseline-complete-with-state-aware-genesis-missing",
-            baseline.get("topology_state") == "complete"
-            and baseline.get("authority_state") == "partial"
-            and baseline.get("ok") is True,
-        )
-    )
-    schema = json.loads(
-        (SOURCE_ROOT / "core/contracts/continuity-catalog.schema.json").read_text(encoding="utf-8")
-    )
-    cases.append(
-        (
-            "schema-runtime-field-parity",
-            set(schema["required"]) == CATALOG_FIELDS
-            and set(schema["$defs"]["durableReference"]["required"]) == REFERENCE_FIELDS
-            and set(schema["$defs"]["sourceReference"]["required"]) == SOURCE_FIELDS
-            and set(schema["$defs"]["dependency"]["required"]) == DEPENDENCY_FIELDS,
-        )
-    )
-    template = json.loads(
-        (SOURCE_ROOT / "project-template/context/continuity.json").read_text(encoding="utf-8")
-    )
-    cases.append(
-        (
-            "template-core-contract-hash-parity",
-            template["record_type_registry"]["registry_sha256"]
-            == sha256_file(SOURCE_ROOT / CORE_REGISTRY_REL)
-            and template["recovery_profile"]["profile_sha256"]
-            == sha256_file(SOURCE_ROOT / PROFILE_REGISTRY_REL),
-        )
-    )
-    with tempfile.TemporaryDirectory(prefix="agent-os-continuity-read-only-") as temporary:
-        read_only_root, _ = make_fixture(Path(temporary))
-        before = file_snapshot(read_only_root.parent)
-        read_only_result = doctor(read_only_root)
-        after = file_snapshot(read_only_root.parent)
-        cases.append(
-            (
-                "doctor-is-byte-preserving-read-only",
-                read_only_result.get("ok") is True and before == after,
-            )
-        )
+    baseline, cases = evaluate_baseline_contracts()
 
     def duplicate_reference_id(root: Path, catalog: dict[str, Any]) -> None:
         duplicate = deepcopy(reference(catalog, "roadmap"))
