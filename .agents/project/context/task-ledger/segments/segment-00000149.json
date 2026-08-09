@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000149",
+  "sequence": 149,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-b6-telemetry-privacy-integration",
+      "title": "Relocate capability telemetry privacy integration acceptance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-telemetry-privacy.py",
+        ".agents/_tools/capability_lifecycle/test_telemetry_privacy_integration.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d8e127e6cac76a337b2447c7f143d8e397ad710b",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T06:51:27Z",
+      "updated_at": "2026-08-09T06:59:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e9f3b6fc1166eb6f18375b51.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-telemetry-privacy.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/evidence/cr-f03-telemetry-privacy-verification.json",
+        ".agents/_tools/capability_lifecycle/test_telemetry_privacy_integration.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000148",
+  "successor": null
+}

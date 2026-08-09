@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-b6-telemetry-privacy-integration",
-      "title": "Relocate capability telemetry privacy integration acceptance",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-telemetry-privacy.py",
-        ".agents/_tools/capability_lifecycle/test_telemetry_privacy_integration.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "c871f40b281bb45108a5511a3ff8ebf16fafd617",
-      "status": "active",
-      "claimed_at": "2026-08-09T06:51:27Z",
-      "updated_at": "2026-08-09T06:51:27Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-e9f3b6fc1166eb6f18375b51.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-telemetry-privacy.py",
-        ".agents/_tools/capability_lifecycle/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/evidence/cr-f03-telemetry-privacy-verification.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "5b6e35c357c1e74cfbc745232dfff7198d3406adc785a8136bf5913bc6a2290e"
+    "sha256": "cb6dd4163812936893fefa2bd7b7dffc615bc3d42a4b1710affdb01cfcbc2db1"
   }
 }

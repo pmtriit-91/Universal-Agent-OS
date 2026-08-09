@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-04d94e0a637379463d27586e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b6-telemetry-privacy-integration",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d8e127e6cac76a337b2447c7f143d8e397ad710b",
+  "created_at": "2026-08-09T06:59:30Z",
+  "verified_outcomes": [
+    "DOM-B6 relocated the exact telemetry privacy integration acceptance into capability_lifecycle/test_telemetry_privacy_integration.py, preserved five helper/main ASTs and all ten host cases plus the conditional Windows DPAPI roundtrip case, retargeted aggregate eval and topology, and retired the root test-telemetry-privacy.py caller with zero remaining executable references.",
+    "The focused privacy shard passed 10/10; usage/state/update passed 3/3, activation/snapshot/vendor passed 6/6, concurrency/recovery passed 9/9, plan/apply/rollback passed 5/5 and eight owner-focused shards passed 64/64, preserving 87/87 capability regression cases under independent supervisors with attempt 1 and zero automatic retries.",
+    "Ruff check, compile, topology and eval JSON, diff check, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 389/389 and bounded Final Review 15/15 passed.",
+    "Final Capacity Gate remained ADMITTED at 331/360 source-test lines, 36/120 documentation lines and zero data growth; tools-root cardinality intentionally decreased from 62 to 61.",
+    "Content commit d8e127e6cac76a337b2447c7f143d8e397ad710b was pushed to origin/main with Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "DOM-B7 must inventory and split only the router catalog and positive-route cases into the first capability-routing shard; DOM-B8 through DOM-B11 remain blocked.",
+    "The Windows-only DPAPI roundtrip case was preserved by exact main AST but cannot execute on the current non-Windows host.",
+    "Historical telemetry evidence, handoff and task-ledger references to the retired root path are immutable evidence and must not be rewritten as executable dependencies.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B7 only: inventory the exact router catalog and positive-route cases plus all registered callers, run independent baseline and Capacity Gate, then split no more than eight cases into the first capability-routing shard without behavior change.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "5864d4fe13cc449d4c548a0f2044d673295793e9e5ca219a51811955619356bf",
+      "git_commit": "d8e127e6cac76a337b2447c7f143d8e397ad710b"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_telemetry_privacy_integration.py",
+      "sha256": "571983645568360cf50cbc4bfdaec4867724c0e77f21886425497ad3b6b88f0c",
+      "git_commit": "d8e127e6cac76a337b2447c7f143d8e397ad710b"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "69030c8530245b9d2046eff2ea4f7486ef345900be60df9616ed02e08fcf2ca6",
+      "git_commit": "d8e127e6cac76a337b2447c7f143d8e397ad710b"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "27f44394a5cc542460f81a83b8349bcb545d01981d468f7ba1c1b3c4d7929698",
+      "git_commit": "d8e127e6cac76a337b2447c7f143d8e397ad710b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c893cd73a0d07a76146450af74e9dae9005c1832fec82ec267b0dcb48ea09689",
+      "git_commit": "d8e127e6cac76a337b2447c7f143d8e397ad710b"
+    }
+  ],
+  "content_sha256": "3fc0830047524602323ac8817cc0503013b5fd629994c64c0bfb9cab7ff812d7"
+}
