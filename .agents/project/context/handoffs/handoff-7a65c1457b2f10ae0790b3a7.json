@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7a65c1457b2f10ae0790b3a7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f0-governance-eval-portable-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "90145e9748d980caa12d7210fd72717c33cd2941",
+  "created_at": "2026-08-09T17:08:30Z",
+  "verified_outcomes": [
+    "DOM-F0 completed as a documentation-only inventory of five governance/eval/portable roots totaling 904 lines and 46 cases; source, eval, topology, corpus, and runtime behavior remained unchanged.",
+    "Independent local and exact-final-staged-patch clean-clone replay passed committed-whitespace 7/7, documentation governance 6/6, eval diagnostics 15/15, phase review 6/6, portable paths 12/12, all at attempt one with zero automatic retry.",
+    "Zero-mutation SHA proof preserved all five roots and the single eval registry caller; the decomposition keeps shared support before focused shards, atomic eval retarget/root retirement, secret-negative assertions, and portable Windows/Unicode/symlink controls.",
+    "Capacity was ADMITTED at zero source-test growth, 81/220 documentation lines, zero data; release tree 8/8, documentation 6/6, phase-review 6/6, capacity 10/10, growth 12/12, portable 12/12, provenance 10/10, and Core 416/416 passed.",
+    "Content commit dec9b28 and Context continuation commit 90145e9 were pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F1 through DOM-F11 remain intentionally unopened; no source mutation is authorized until the next bounded child claim.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings and are not in this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F0 handoff, refresh Context Memory to FRESH on the exact 90145e9 base, then open only DOM-F1 for committed-whitespace relocation/root retirement with its own bounded claim and clean-clone proof. Do not open DOM-F2 or any later child in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "c25665e1c67b262e095ef4664e7eef56c1b54bfdf5f29c03bff550a7af03396b",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0460f470a16dd0b9f6e21b273f9a1d7e8311c1a1a69fce55896f1f2b33e0389a",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    },
+    {
+      "path": ".agents/_tools/test-committed-whitespace.py",
+      "sha256": "1781ad222261e1f6ad25a34c1a76dec973945d55e68025b787d3140f54867fb5",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    },
+    {
+      "path": ".agents/_tools/test-documentation-governance.py",
+      "sha256": "0ff57ac0179a89466297729c8b4e0c0a73cea07e41cf4baea713ceb6c12835b5",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    },
+    {
+      "path": ".agents/_tools/test-eval-runner-diagnostics.py",
+      "sha256": "22f8e0048fbe11195b16575e445f9c591b3987398e92353e297ed465a516204f",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    },
+    {
+      "path": ".agents/_tools/test-phase-review-contract.py",
+      "sha256": "c4b9e34c9c736e14da4eeb1ddf2993ac20d15eaf5886ce8ee21bfc7a0a986d50",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    },
+    {
+      "path": ".agents/_tools/test-portable-paths.py",
+      "sha256": "9ed4fe357e865de9c4d3a42b8a19fd4d4d806fbfb99a78803fb5273e88f51366",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "66ecec933e7bb909fa5dcd9972caf67d63a286c018237c38b2700f5d546f3f2e",
+      "git_commit": "90145e9748d980caa12d7210fd72717c33cd2941"
+    }
+  ],
+  "content_sha256": "9daaad08ba3d3d74010c9d531eb7d244de455900f5674bf6c71d9a95c58f3478"
+}

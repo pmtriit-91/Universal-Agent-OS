@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-f0-governance-eval-portable-inventory",
-      "title": "Inventory and decompose governance eval diagnostics and portable policy roots",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "dec9b28f91f45494304fb0a189bd80ef58be6c2c",
-      "status": "active",
-      "claimed_at": "2026-08-09T16:37:40Z",
-      "updated_at": "2026-08-09T17:00:19Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-31b35b984d3cc8bb03e04d92.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-committed-whitespace.py",
-        ".agents/_tools/test-documentation-governance.py",
-        ".agents/_tools/test-eval-runner-diagnostics.py",
-        ".agents/_tools/test-phase-review-contract.py",
-        ".agents/_tools/test-portable-paths.py",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "17310c46ed75dac0f2e1be83e8ba8b2f31a450aabcba7c59e94325015fef2f1a"
+    "sha256": "2174a886579a671ea22b1690921056890d3330db9b27448860f369cead5a1a41"
   }
 }
