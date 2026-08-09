@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-00db5e180f85f051e324f5d4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f6-sensitive-diagnostics",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e",
+  "created_at": "2026-08-09T18:50:24Z",
+  "verified_outcomes": [
+    "DOM-F6 moved the exact seven credential-redaction results and one false-positive boundary into _tools/eval_diagnostics/test_sensitive_diagnostics.py, registered the focused eval, and preserved the canonical 15-case root aggregate; direct _tools cardinality remained 47.",
+    "Exact proof preserved the sensitive assignment AST SHA-256 a61275202ea4125b9f0bd81a688f073a7c4d8eae9d1846bb814be8d17ee99bfb, sensitive result-list AST SHA-256 1e8ca78710244911a6333643fb1cedd8773b64cf94aed3a6fca2026d59f926f3, output-tail AST SHA-256 1e442a7dabbdd304615d135845896c9ca7f715645d5773705642508fb1625f03, eight-ID order SHA-256 4a814cddddc0ddaa63a2f6383c1c4ee4fb669e503974dffdf1ad16ee8d61073e, and aggregate 15-ID order SHA-256 d6e2a4afd2f3d4faadd501f6ad26762acfe20c5651a4d37d8a7fc1418603e336.",
+    "Focused acceptance passed 8/8, aggregate passed 15/15, and the three-row focused eval passed 3/3 at attempt 1 with zero automatic retry. Changed-path Ruff/format, Pyright, compile, JSON, release tree 8/8, phase review 6/6, documentation 6/6, capacity 10/10, growth 12/12, portable paths 12/12, provenance 10/10, and root-cardinality 12/12 passed.",
+    "Final Capacity remained ADMITTED at 70/420 source-test lines, 59/120 documentation lines, zero data, and no offending path. Exact-final-staged-patch clean clone passed focused 8/8, aggregate 15/15, root-cardinality 12/12, Core 422/422, changed-path Ruff, and Pyright. Bounded Final Review verdict was PASS.",
+    "Content commit 9d00920 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F7 through DOM-F11 remain intentionally unopened; DOM-F7 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F7 owns only aggregate/eval retarget and root retirement after zero-live-reference proof; it must preserve focused and aggregate 15-case behavior.",
+    "Full-tree Ruff reports 161 legacy findings outside the DOM-F6 declared scope; changed Python paths are clean.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F6 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F7 for diagnostics aggregate/eval retarget and root retirement with zero-live-reference and exact clean-clone proof. Do not open DOM-F8 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "4b7e124c098569ec36c804704b5abe2a9131fef1a3416f46206dd077c1440116",
+      "git_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a139d72d56065761f7769fba7fa38fada9b39fd2cb2d1d395a9cc59ba3456dbc",
+      "git_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_sensitive_diagnostics.py",
+      "sha256": "13ccaec2d4447c95e9f442925ec028009901c81a5de0cb47ab02158269f1e278",
+      "git_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "5d4d661a4f7d4e0b00f902c795efa9042adb0ea3e8f0c30e66694507d5382e17",
+      "git_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e"
+    },
+    {
+      "path": ".agents/_tools/test-eval-runner-diagnostics.py",
+      "sha256": "045e3b4e3bb5a63c8baee4f6c540970062cc45ae98226dfe1b608caa9bcc4cec",
+      "git_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "bf4eac27580f60f79a788227ab10f20f6d9864430f2057cbf709ec7a9e62ab69",
+      "git_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e"
+    }
+  ],
+  "content_sha256": "ab9d47daa2cc1c171451650442de04df6710e1a75022f27f1e9fb1c47a9d4d0f"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000195",
+  "sequence": 195,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-f6-sensitive-diagnostics",
+      "title": "Create the eight-case credential-redaction diagnostics focused shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/eval_diagnostics/test_sensitive_diagnostics.py",
+        ".agents/_tools/eval_diagnostics/topology.json",
+        ".agents/_tools/test-eval-runner-diagnostics.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9d009203e91e3cd13c4ad5045e481effa6417c9e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T18:45:06Z",
+      "updated_at": "2026-08-09T18:50:24Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b31f36a8076308f0f255b556.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-eval-runner-diagnostics.py",
+        ".agents/_tools/eval_diagnostics/test_support.py",
+        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+        ".agents/_tools/eval_diagnostics/topology.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/skills/agent-os-maintenance/SKILL.md",
+        ".agents/skills/thinking/architecture-challenge-framework/SKILL.md",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/eval_diagnostics/test_sensitive_diagnostics.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000194",
+  "successor": null
+}
