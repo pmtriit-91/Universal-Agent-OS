@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000185",
+  "sequence": 185,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-e10-genesis-adversarial-migration-projection",
+      "title": "Add Project Genesis adversarial migration projection focused owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6a695047c980dec0e2bf21abe8c4ecdd2e1a3c18",
+      "status": "handed-off",
+      "claimed_at": "2026-08-09T15:37:22Z",
+      "updated_at": "2026-08-09T15:58:31Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cdbbe04e0840e0ddbb6508de.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/project_genesis/adversarial_support.py",
+        ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/_tools/project_genesis/test_adversarial_migration_projection_contracts.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000184",
+  "successor": null
+}
