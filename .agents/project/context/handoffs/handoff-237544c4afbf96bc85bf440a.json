@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-237544c4afbf96bc85bf440a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b8-router-remaining-retirement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "5b04b05f71672927d95fed2ed42ab0ec93474d05",
+  "created_at": "2026-08-09T07:20:53Z",
+  "verified_outcomes": [
+    "DOM-B8 relocated the exact remaining six positive-route cases and four fallback, card, disabled and manual-only policy cases into capability_routing/test_remaining_routes_policies.py, then retired the root test-router-v2.py caller.",
+    "The catalog/first-positive shard passed 8/8 and the remaining-policy shard passed 10/10, preserving all 18/18 router cases and exact CASES plus main AST under independent supervisors with attempt 1 and zero automatic retries.",
+    "The existing capability-router-v2 eval ID and capability-routing topology now point to the nested owner; executable scope has zero reference to test-router-v2.py and tools-root cardinality intentionally decreased from 61 to 60.",
+    "Ruff, isolated-cache compile, JSON, diff, routing sync, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 391/391 and bounded Final Review 12/12 passed.",
+    "Final Capacity Gate remained ADMITTED at 93/180 source-test lines, 38/120 documentation lines and zero data growth. Content commit 5b04b05f71672927d95fed2ed42ab0ec93474d05 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-B9 must split exactly ten candidate-corpus cases from test-skill-research-lab.py into a new capability-research topology; DOM-B10, DOM-B11 and later successors remain blocked.",
+    "DOM-B10 retains the remaining candidate case plus optional connector, invalid-transition and receipt-tamper contracts, and alone owns retirement of the research root caller.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B9 only: inventory the exact ten candidate-corpus cases and research fixtures/callers, run independent baseline plus architecture and Capacity gates, then split those ten cases into a new capability-research topology without changing the research facade, corpus or behavior. Keep DOM-B10 and DOM-B11 blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "95ede8f8d25ae40dcecaa24c3c712615d8de390be4f89fd84f324b6a46600fe8",
+      "git_commit": "5b04b05f71672927d95fed2ed42ab0ec93474d05"
+    },
+    {
+      "path": ".agents/_tools/capability_routing/test_catalog_positive_routes.py",
+      "sha256": "b63168c594c1e1c9c5c06147e06db7842af65c5ab7706c1ef371bbfdd9f3f932",
+      "git_commit": "5b04b05f71672927d95fed2ed42ab0ec93474d05"
+    },
+    {
+      "path": ".agents/_tools/capability_routing/test_remaining_routes_policies.py",
+      "sha256": "60e174a6c77cb3e5ff101556217cd6d344a0dd61d66456666eb07eee590930b7",
+      "git_commit": "5b04b05f71672927d95fed2ed42ab0ec93474d05"
+    },
+    {
+      "path": ".agents/_tools/capability_routing/topology.json",
+      "sha256": "5b39cb35f8bcf289799506e5d144cdc541dddd8ae930b50bd43cfce16ad161f7",
+      "git_commit": "5b04b05f71672927d95fed2ed42ab0ec93474d05"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "76174bfb9565210afef09ec289ba9457d026feebf831ff5e1e1d3bd5e942698f",
+      "git_commit": "5b04b05f71672927d95fed2ed42ab0ec93474d05"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ffff60a83e31fd346e6cedee6fe861a51fdbb4ac721ce6ab558b35f4b14d79d1",
+      "git_commit": "5b04b05f71672927d95fed2ed42ab0ec93474d05"
+    }
+  ],
+  "content_sha256": "f8974d95e82d1075e0e3cf4a9140c91d55d8d9b9e9dd79e6eca6da5b4b341845"
+}

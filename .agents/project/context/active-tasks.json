@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-b8-router-remaining-retirement",
-      "title": "Move remaining router cases and retire root caller",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-router-v2.py",
-        ".agents/_tools/capability_routing/test_remaining_routes_policies.py",
-        ".agents/_tools/capability_routing/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "3e16cdf2067d101fdf12d0a947c1180051d0f870",
-      "status": "active",
-      "claimed_at": "2026-08-09T07:13:38Z",
-      "updated_at": "2026-08-09T07:13:38Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-6e5f0ac0863bb1af1a745bdc.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-router-v2.py",
-        ".agents/_tools/capability_routing/test_catalog_positive_routes.py",
-        ".agents/_tools/capability_routing/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "200abbc0e377d64bbcee42b783b4c8db089819dfd63b0d541adeaf16b40ee47c"
+    "sha256": "04fd366b1e6b40d46bd3d5a195cb0da018e8a8a59ba8c0038491c3ea036a1656"
   }
 }
