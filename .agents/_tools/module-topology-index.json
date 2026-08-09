@@ -17,6 +17,11 @@
       "topology": "_tools/control_center/topology.json"
     },
     {
+      "domain": "project-genesis",
+      "public_facade": "_tools/agent_os_genesis.py",
+      "topology": "_tools/project_genesis/topology.json"
+    },
+    {
       "domain": "lifecycle",
       "public_facade": "_tools/agent_os_lifecycle.py",
       "topology": "_tools/lifecycle/topology.json"

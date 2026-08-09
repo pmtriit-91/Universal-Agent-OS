@@ -3,8 +3,6 @@
 
 from __future__ import annotations
 
-import hashlib
-import importlib.util
 import json
 import os
 import subprocess
@@ -23,21 +21,14 @@ from agent_os_genesis import (
     doctor,
     sha256_file,
 )
-from agent_os_lifecycle import collect_release_entries
-from agent_os_lifecycle import expected_adapter_digests
 from agent_os_genesis_transactions import GenesisService
-
+from agent_os_lifecycle import collect_release_entries, expected_adapter_digests
+from project_genesis.test_support import RECEIPT_ID, issue_confirmation
+from project_genesis.test_support import fixture as w3_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "evals" / "project-genesis-adversarial.json"
 STAMP = "2026-07-23T00:00:00Z"
-
-W3_SPEC = importlib.util.spec_from_file_location("project_genesis_w3_fixture", ROOT / "_tools" / "test-project-genesis.py")
-if W3_SPEC is None or W3_SPEC.loader is None:
-    raise RuntimeError("unable to load the canonical W3 Genesis fixture")
-W3 = importlib.util.module_from_spec(W3_SPEC)
-W3_SPEC.loader.exec_module(W3)
-
 
 DOMAIN_PROFILES = {
     "confirmed-node-monorepo": {
@@ -79,11 +70,11 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def fixture(base: Path) -> tuple[Path, dict[str, Any]]:
-    return W3.fixture(base)
+    return w3_fixture(base)
 
 
 def reissue(root: Path, document: dict[str, Any]) -> None:
-    W3.issue_confirmation(root, document)
+    issue_confirmation(root, document)
 
 
 def second_claim(document: dict[str, Any], slot: str, claim_id: str, value: Any) -> dict[str, Any]:
@@ -193,14 +184,14 @@ def mutate(identifier: str, root: Path, document: dict[str, Any]) -> bool:
             }
         ]
     elif identifier == "confirmation-receipt-missing":
-        (root.parent / confirmation_ref(W3.RECEIPT_ID)).unlink()
+        (root.parent / confirmation_ref(RECEIPT_ID)).unlink()
     elif identifier == "confirmation-receipt-tampered":
-        receipt_path = root.parent / confirmation_ref(W3.RECEIPT_ID)
+        receipt_path = root.parent / confirmation_ref(RECEIPT_ID)
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
         receipt["confirmed_at"] = "2026-07-23T00:00:01Z"
         write_json(receipt_path, receipt)
     elif identifier == "confirmation-receipt-wrong-project":
-        receipt_path = root.parent / confirmation_ref(W3.RECEIPT_ID)
+        receipt_path = root.parent / confirmation_ref(RECEIPT_ID)
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
         receipt["project_id"] = "other-project"
         receipt["content_sha256"] = content_hash(receipt)
@@ -211,13 +202,13 @@ def mutate(identifier: str, root: Path, document: dict[str, Any]) -> bool:
                 if "confirmation" in claim:
                     claim["confirmation"]["receipt_sha256"] = digest
     elif identifier == "confirmation-ledger-symlink":
-        receipt_path = root.parent / confirmation_ref(W3.RECEIPT_ID)
+        receipt_path = root.parent / confirmation_ref(RECEIPT_ID)
         receipt_bytes = receipt_path.read_bytes()
         receipt_path.unlink()
         receipt_path.parent.rmdir()
         outside = root.parent.parent / "outside-confirmations"
         outside.mkdir()
-        (outside / f"{W3.RECEIPT_ID}.json").write_bytes(receipt_bytes)
+        (outside / f"{RECEIPT_ID}.json").write_bytes(receipt_bytes)
         receipt_path.parent.symlink_to(outside, target_is_directory=True)
     elif identifier == "inline-confirmation-forgery":
         document["claims"]["problem"][0]["confirmation"] = {

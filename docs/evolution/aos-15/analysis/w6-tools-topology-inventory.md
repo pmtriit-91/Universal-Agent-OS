@@ -3638,3 +3638,56 @@ không được move wholesale adversarial hoặc gộp transaction/lifecycle/re
 Chỉ DOM-E1 được mở sau content commit, durable DOM-E0 handoff và Context Memory
 refresh. DOM-E2–E13, DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked; Genesis missing cùng
 23 historical evidence reference tiếp tục là legacy warning ngoài scope.
+
+## NAV-DOM-E1 — Project Genesis shared fixture và topology
+
+DOM-E1 mở trên base `6e8f190` từ handoff
+`handoff-8b312416a1f1f5b1ba3890f8`. Baseline độc lập đạt adversarial `52/52`,
+transaction `7/7` và lifecycle `9/9`, tổng `68/68`, attempt 1, zero automatic retry.
+Ba canonical eval entrypoint cùng toàn bộ case ownership/order tiếp tục nằm ở ba
+root hiện hành; E1 không được retarget eval, chuyển case hoặc retire root.
+
+Architecture challenge không có blocker. Material risk là dynamic loader biến root
+W3 thành fixture authority ẩn, receipt constant bị nhân đôi, import vòng giữa
+adversarial/lifecycle/support hoặc topology đếm support thành focused invocation
+riêng. Thiết kế tách exact bốn helper `write_json`, `issue_confirmation`, `fixture`,
+`derive` vào `project_genesis/test_support.py`; lifecycle và adversarial chỉ import
+một chiều từ support. Topology khai báo bốn owner nhưng ba unique focused shard;
+support dùng lại lifecycle shard. Product, UX, API, CLI, case ID/order, eval command
+và runtime behavior là non-goal bất biến.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, sáu claimed path cộng generated manifest/Context Memory
+và tools-root cardinality baseline `53`. DOM-E2 cùng mọi successor vẫn blocked đến
+exact AST/import/topology proof, direct và clean-clone parity `68/68`, governance/Core
+gates, bounded Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-E1 Final Review
+
+Shared support giữ exact AST của cả bốn helper từ base; lifecycle root giữ exact AST
+của `main`, còn adversarial thay dynamic `spec_from_file_location` bằng direct
+one-way import. Eval registry byte-identical với base. Domain topology có đúng bốn
+entrypoint, bốn owner và ba unique focused shard; module topology index thêm đúng
+một one-hop Project Genesis domain entry. Không case nào đổi owner hoặc order trong
+E1.
+
+Replay đầu sau extraction phát hiện residual `W3.RECEIPT_ID` ở adversarial cùng hai
+import thiếu ở lifecycle; đây là lỗi triển khai, không phải contract drift. Các ref
+được đổi sang shared `RECEIPT_ID`/`confirmation_ref`, rồi toàn bộ replay cuối đạt
+adversarial `52/52`, transaction `7/7`, lifecycle `9/9`, attempt 1, zero automatic
+retry. Snapshot clean-clone độc lập cũng đạt đủ `68/68`. Exact helper/main/import/
+topology/eval/clean-clone proof đạt `9/9` sau khi hiệu chỉnh assertion line-count về
+số đo authoritative; Ruff, Pyright, compile, JSON và diff checks sạch.
+
+Final Capacity Gate giữ source-test growth `186/420`, documentation trong ceiling
+`120`, zero data, tools-root cardinality bất biến `53` và không có unapproved direct
+file. Lifecycle root giảm từ `197` xuống `82` dòng đo được; adversarial root giảm từ
+`590` xuống `581`; shared support có `146` dòng và topology có `35`. Formatter-only
+churn đã bị loại trước review, nên diff chỉ còn extraction/import có chủ đích.
+
+Bounded Final Review verdict: **PASS_AFTER_REMEDIATION**. Không còn blocker hoặc
+material finding cho E1. Chỉ DOM-E2 lifecycle derivation owner được mở sau content
+commit, durable DOM-E1 handoff và Context Memory refresh; DOM-E3–E13, DOM-F–DOM-G,
+NAV-X và P2a2b vẫn blocked. Genesis missing cùng 23 historical evidence reference
+tiếp tục là legacy warning ngoài scope; Cumulative Phase Review Gate chưa đến trigger
+`P3c`.

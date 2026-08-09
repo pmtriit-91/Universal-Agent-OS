@@ -1,7 +1,37 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-e1-genesis-support",
+      "title": "Extract shared Project Genesis fixture support and topology",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_support.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/_tools/test-project-genesis.py",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/module-topology-index.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6e8f1908146d4ae5afa01e657bcece83e12b200f",
+      "status": "active",
+      "claimed_at": "2026-08-09T12:25:39Z",
+      "updated_at": "2026-08-09T12:25:39Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8b312416a1f1f5b1ba3890f8.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-project-genesis.py",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/test-project-genesis-transactions.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/_tools/module-topology-index.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
