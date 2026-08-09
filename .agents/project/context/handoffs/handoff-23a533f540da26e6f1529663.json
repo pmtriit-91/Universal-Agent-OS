@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-23a533f540da26e6f1529663",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-f3-phase-review-relocation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "fcf50cd9a129b4fa523f67bd1eb500f04c4dd486",
+  "created_at": "2026-08-09T18:19:01Z",
+  "verified_outcomes": [
+    "DOM-F3 relocated the cumulative-phase-review regression fixture into _tools/phase_review/test_phase_review_contract.py, added a bounded regression-only topology owner, atomically retargeted the canonical eval row, and retired the root entrypoint; direct _tools cardinality decreased from 48 to 47 without triggering the P3c Cumulative Phase Review Gate.",
+    "Exact baseline parity preserved the read, contains_all, resolve, and main function AST hashes, mode 100644, all six ordered case IDs, and order SHA-256 0473dfe42eb9e959423aa52fd5cfdda4a0953d975670a5ef174283a252ded66c; no live root-path reference remains. One legacy blank line was removed solely for Ruff import formatting without function AST or runtime drift.",
+    "Local and exact-final-staged-patch clean-clone replay passed focused 6/6, root-cardinality 12/12, and Core 418/418 at attempt one with zero automatic retry; the canonical eval row passed 1/1 and Ruff, Pyright, and compile were clean.",
+    "Capacity remained ADMITTED at 175/420 source-test lines, 52/120 documentation lines, zero data, and six cases; release tree 8/8, phase-review 6/6, documentation 6/6, capacity 10/10, growth 12/12, portable 12/12, and provenance 10/10 passed.",
+    "Content commit fcf50cd was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-F4 through DOM-F11 remain intentionally unopened; DOM-F4 requires a new bounded claim after this handoff is committed and Context Memory is refreshed to FRESH. DOM-F4 is shared scenario/support extraction only: the root aggregate remains 15 and the canonical eval/root entrypoint must not be retired in that child.",
+    "Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal DOM-F3 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-F4 for eval-diagnostics shared scenario/support extraction with its own bounded claim while preserving the 15-case root aggregate and canonical eval. Do not open DOM-F5 or any later child in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "fb5503c715e2221b8e47623746603a4df9b3307379567997c3866aa885295937",
+      "git_commit": "fcf50cd9a129b4fa523f67bd1eb500f04c4dd486"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "df4bfc2e24c85a9dc4c4945e92f327ad93770ecd3f448a62fa64c88cf46af226",
+      "git_commit": "fcf50cd9a129b4fa523f67bd1eb500f04c4dd486"
+    },
+    {
+      "path": ".agents/_tools/phase_review/test_phase_review_contract.py",
+      "sha256": "24157d49513be3d0982c66a1dcf976f262951be16818f825c03253d783f17fae",
+      "git_commit": "fcf50cd9a129b4fa523f67bd1eb500f04c4dd486"
+    },
+    {
+      "path": ".agents/_tools/phase_review/topology.json",
+      "sha256": "75d7da61864fbcd29319d1bed57ddd6e64965ae294556c621e54890fe67b8b64",
+      "git_commit": "fcf50cd9a129b4fa523f67bd1eb500f04c4dd486"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "adb2836eac4ba399feaaa20adf79c73fa2a121391fed7db42a8f404bb40b95db",
+      "git_commit": "fcf50cd9a129b4fa523f67bd1eb500f04c4dd486"
+    }
+  ],
+  "content_sha256": "75c8abfd093294b2e3891f49a547e13b04d1efb538e42f844db6a370ef261c41"
+}
