@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-e8-genesis-adversarial-authority-budget-extension-uncertainty",
+      "title": "Add Project Genesis adversarial authority budget extension and uncertainty focused owner",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6dc038a59995b4472c3245e5e32c9ec210f3ca16",
+      "status": "active",
+      "claimed_at": "2026-08-09T15:08:46Z",
+      "updated_at": "2026-08-09T15:08:46Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3a305573b7d95a94b10ac953.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/project-genesis-adversarial.json",
+        ".agents/_tools/test-project-genesis-adversarial.py",
+        ".agents/_tools/project_genesis/adversarial_support.py",
+        ".agents/_tools/project_genesis/test_adversarial_input_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_manifest_graph_drift_contracts.py",
+        ".agents/_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
+        ".agents/_tools/project_genesis/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
