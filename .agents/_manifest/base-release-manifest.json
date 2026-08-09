@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-e11-genesis-adversarial-release-selection-package",
-  "created_at": "2026-08-09T16:03:17Z",
+  "release_id": "aos15-w6-nav-dom-e12-genesis-adversarial-aggregate-retirement",
+  "created_at": "2026-08-09T16:22:08Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c47a9fcf86c8da2f5f870ee71cd389a1208b70c3"
+    "created_from_repository_head": "7fd2adaa4e33f8e16b8d3974e3c9049b8036549d"
   },
   "excluded_scopes": [
     "project/**",
@@ -1070,7 +1070,7 @@
     {
       "path": "_tools/project_genesis/adversarial_support.py",
       "type": "file",
-      "sha256": "d8742d20d9f0acc8001093a9648ee629baa9ef1ad72465e1c0ecf2c03d4626ca"
+      "sha256": "143554b5e63d9cb9558c2103fcbed1d41353eb8c527671516b78b66ff8c80929"
     },
     {
       "path": "_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
@@ -1081,6 +1081,11 @@
       "path": "_tools/project_genesis/test_adversarial_confirmed_profiles_contracts.py",
       "type": "file",
       "sha256": "6134b8dca4ae0c04b1ea1721df32a4706b2c5b6171c00dbdfab3c7a9571bb1db"
+    },
+    {
+      "path": "_tools/project_genesis/test_adversarial_contracts.py",
+      "type": "file",
+      "sha256": "dd7cc5e75c554895cd1076b6ac06c019ccab66c2215e8733b26559b3b854ffda"
     },
     {
       "path": "_tools/project_genesis/test_adversarial_evidence_receipt_binding_date_contracts.py",
@@ -1100,12 +1105,12 @@
     {
       "path": "_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
       "type": "file",
-      "sha256": "ac06487ed9d0eec0ad6e5ef631103ff6f809f471393b94f659ed6488baaf01df"
+      "sha256": "e52668cc138c1a665d0e89bdabdafe77efc93c4560114986b30d07fc8219a153"
     },
     {
       "path": "_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
       "type": "file",
-      "sha256": "e3cec6740132972e6a50cc8f7b90827e2c7ffb2c7940188d320de688c4979011"
+      "sha256": "17b7de34957e4af92854bbf80cdcdc771397af2dc97d26dc48b472414c41e98c"
     },
     {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
@@ -1125,7 +1130,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "e769b6019cb3dcaf7a6157c27282a2e4e482bf76a1452a5b1e9dc69a348c8ae2"
+      "sha256": "7c0fb384643c8d3e8d7b943812c087adcbe8f8aa8c906ba15ac7473d5a0e9f54"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",
@@ -1201,11 +1206,6 @@
       "path": "_tools/test-preflight-capacity-admission.py",
       "type": "file",
       "sha256": "3517061e2fef9ed167cb35bc89109da85330c5d6dd9f06491b3f8da6ea800017"
-    },
-    {
-      "path": "_tools/test-project-genesis-adversarial.py",
-      "type": "file",
-      "sha256": "5a8f4c195eb83b635f946c9bf4145c66e4b14fdea7ef0c8842b9698403f9a805"
     },
     {
       "path": "_tools/test-task-capacity-contract.py",
@@ -1595,7 +1595,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "64c89cc43e85a49f936f66ddf1ff210ba7d09b8e392f3e1384482e213dece517"
+      "sha256": "66ecec933e7bb909fa5dcd9972caf67d63a286c018237c38b2700f5d546f3f2e"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

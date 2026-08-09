@@ -4209,3 +4209,55 @@ file. Bounded Final Review verdict: **PASS**; không còn blocker hoặc materia
 finding. Chỉ DOM-E12 được phép mở sau exact clean-clone proof, content commit,
 durable DOM-E11 handoff và Context Memory refresh; DOM-E13, DOM-F–DOM-G, NAV-X và
 P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-E12 — Project Genesis adversarial aggregate retarget/root retirement
+
+DOM-E12 mở trên base `7fd2ada` sau handoff
+`handoff-d17aea57f50ec51c5cb581a0` và Context Memory refresh ở trạng thái `FRESH`.
+Genesis missing và 23 historical evidence reference tiếp tục là legacy warning không
+chặn. Baseline exact clean clone giữ bảy focused owner `52/52`, aggregate `52/52`,
+transaction `7/7`, lifecycle `9/9`, Core `416/416`, attempt 1 và zero automatic
+retry. Root trước mutation có 286 dòng, 12.661 byte và SHA-256
+`5a8f4c195eb83b635f946c9bf4145c66e4b14fdea7ef0c8842b9698403f9a805`;
+năm helper transaction/release cùng `main` đã được khóa AST hash.
+
+Architecture challenge không có blocker vì đây là relocation acceptance-only, không
+đổi product, UX, API hay CLI. Material risk là helper/main AST drift, import cycle
+khi direct nested invocation, eval/topology retarget không nguyên tử, root caller còn
+sống, partial deletion hoặc release-selection làm lộ private Genesis bytes. Thiết kế
+relocate exact năm helper vào `project_genesis/adversarial_support.py`, exact `main`
+vào `project_genesis/test_adversarial_contracts.py`, retarget E10/E11 sang direct
+support import, retarget eval/topology trong cùng mutation và xóa root cũ. Corpus,
+case order/behavior, lifecycle fixtures và mọi public surface là bất biến.
+
+Capacity Gate đạt `ADMITTED` trước documentation write với 8 non-generated path,
+ceiling `420` source-test, `120` documentation, zero data và source-test growth
+`287/420`. Direct tools-root cardinality giảm có chủ đích `51→50` do retire root;
+không thêm direct file. Watchdog dùng timeout `120` giây, heartbeat `5` giây,
+process-tree kill và zero automatic retry. DOM-E13 cùng mọi successor vẫn blocked
+đến exact AST/zero-live-reference proof, focused/aggregate parity, governance/Core
+gates, bounded Final Review, durable handoff và Context refresh.
+
+### NAV-DOM-E12 Final Review
+
+Năm helper `git`, `install_verified_binding`, `transaction_fixture`,
+`run_transaction_case`, `release_selection_cases` và aggregate `main` giữ exact AST
+identity với root base. Nested aggregate bootstrap tools root trước support import;
+E10/E11 chỉ import one-way shared support. Eval ID hiện hữu và topology trỏ tới nested
+aggregate; executable scope không còn reference tới root đã xóa.
+
+Independent local replay đạt bảy focused owner `52/52`, nested aggregate `52/52`,
+transaction `7/7` và lifecycle `9/9`, attempt 1, zero automatic retry. Exact
+AST/import/eval/topology/zero-live-reference/root-retirement proof đạt `14/14`; Ruff,
+Pyright, compile, JSON và diff checks sạch. Release tree `8/8`, documentation `6/6`,
+phase-review `6/6`, capacity `10/10`, growth `12/12`, portable paths `12/12`,
+provenance `10/10` và Core `416/416` đều pass. Snapshot clean clone từ exact final
+staged patch giữ focused `52/52`, aggregate `52/52`, transaction `7/7`, lifecycle
+`9/9` cùng Core `416/416`.
+
+Final Capacity Gate giữ source-test growth `287/420`, documentation trong ceiling
+`120`, zero data, tools-root cardinality `51→50` và không có unapproved direct file.
+Bounded Final Review verdict: **PASS**; không còn blocker hoặc material finding.
+Chỉ DOM-E13 được phép mở sau exact clean-clone proof, content commit, durable DOM-E12
+handoff và Context Memory refresh; DOM-F–DOM-G, NAV-X và P2a2b vẫn blocked.
+Cumulative Phase Review Gate chưa đến trigger `P3c`.

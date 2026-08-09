@@ -4,18 +4,18 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 import sys
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 TOOLS_ROOT = Path(__file__).resolve().parents[1]
 ROOT = TOOLS_ROOT.parent
 CORPUS = ROOT / "evals" / "project-genesis-adversarial.json"
-AGGREGATE = TOOLS_ROOT / "test-project-genesis-adversarial.py"
 sys.path.insert(0, str(TOOLS_ROOT))
+
+from project_genesis.adversarial_support import run_transaction_case
+
 SLICE_START = 43
 SLICE_STOP = 49
 CASE_IDS = (
@@ -27,18 +27,6 @@ CASE_IDS = (
     "initializer-materializes-binding",
 )
 CASE_IDS_SHA256 = "8fafb7be67b8c0be8eb4579c51a5402b7190d3bcd838f024a7ace8fd74483978"
-
-
-def transaction_runner() -> Callable[[dict[str, Any]], bool]:
-    spec = importlib.util.spec_from_file_location("project_genesis_adversarial_root", AGGREGATE)
-    if spec is None or spec.loader is None:
-        raise ImportError("aggregate adversarial runner unavailable")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    runner = getattr(module, "run_transaction_case", None)
-    if not callable(runner):
-        raise TypeError("aggregate transaction runner unavailable")
-    return runner
 
 
 def selected_cases(corpus: object) -> tuple[list[dict[str, Any]], list[str]]:
@@ -66,10 +54,9 @@ def selected_cases(corpus: object) -> tuple[list[dict[str, Any]], list[str]]:
 def main() -> None:
     corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
     cases, errors = selected_cases(corpus)
-    runner = transaction_runner() if not errors else None
     results = (
-        [{"id": case["id"], "passed": runner(case)} for case in cases]  # type: ignore[misc]
-        if runner is not None
+        [{"id": case["id"], "passed": run_transaction_case(case)} for case in cases]
+        if not errors
         else []
     )
     ok = not errors and len(results) == len(CASE_IDS) and all(item["passed"] for item in results)

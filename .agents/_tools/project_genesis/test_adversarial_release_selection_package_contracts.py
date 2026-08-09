@@ -4,34 +4,22 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 import sys
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 TOOLS_ROOT = Path(__file__).resolve().parents[1]
-AGGREGATE = TOOLS_ROOT / "test-project-genesis-adversarial.py"
 sys.path.insert(0, str(TOOLS_ROOT))
+
+from project_genesis.adversarial_support import release_selection_cases
+
 CASE_IDS = (
     "actual-genesis-excluded",
     "actual-confirmation-ledger-excluded",
     "unbound-template-release-owned-without-private-bytes",
 )
 CASE_IDS_SHA256 = "246684b9d4f77868c958ae089a849bc0870ce9ee4298401b33db0f9e42b974f5"
-
-
-def release_runner() -> Callable[[], list[dict[str, Any]]]:
-    spec = importlib.util.spec_from_file_location("project_genesis_adversarial_root", AGGREGATE)
-    if spec is None or spec.loader is None:
-        raise ImportError("aggregate adversarial runner unavailable")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    runner = getattr(module, "release_selection_cases", None)
-    if not callable(runner):
-        raise TypeError("aggregate release-selection runner unavailable")
-    return runner
 
 
 def selected_results(value: object) -> tuple[list[dict[str, Any]], list[str]]:
@@ -51,7 +39,7 @@ def selected_results(value: object) -> tuple[list[dict[str, Any]], list[str]]:
 
 
 def main() -> None:
-    results, errors = selected_results(release_runner()())
+    results, errors = selected_results(release_selection_cases())
     ok = not errors and len(results) == len(CASE_IDS)
     output = {
         "ok": ok,

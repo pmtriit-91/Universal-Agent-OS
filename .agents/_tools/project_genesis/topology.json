@@ -18,18 +18,18 @@
       "focused_shard": "_tools/project_genesis/test_transaction_contracts.py"
     },
     {
-      "entrypoint": "_tools/test-project-genesis-adversarial.py",
+      "entrypoint": "_tools/project_genesis/test_adversarial_contracts.py",
       "owner": "project-genesis-adversarial-acceptance",
       "role": "lifecycle-migration-projection-and-release-boundary-acceptance",
-      "depends_on": ["_tools/project_genesis/adversarial_support.py", "_tools/agent_os_genesis.py", "_tools/agent_os_genesis_transactions.py", "evals/project-genesis-adversarial.json"],
-      "focused_shard": "_tools/test-project-genesis-adversarial.py"
+      "depends_on": ["_tools/project_genesis/adversarial_support.py", "evals/project-genesis-adversarial.json"],
+      "focused_shard": "_tools/project_genesis/test_adversarial_contracts.py"
     },
     {
       "entrypoint": "_tools/project_genesis/adversarial_support.py",
       "owner": "project-genesis-adversarial-acceptance-support",
-      "role": "shared-adversarial-lifecycle-fixture-mutation-and-case-dispatch",
-      "depends_on": ["_tools/project_genesis/test_support.py", "_tools/agent_os_genesis.py"],
-      "focused_shard": "_tools/test-project-genesis-adversarial.py"
+      "role": "shared-adversarial-lifecycle-transaction-release-fixture-and-case-dispatch",
+      "depends_on": ["_tools/project_genesis/test_support.py", "_tools/agent_os_genesis.py", "_tools/agent_os_genesis_transactions.py", "_tools/agent_os_lifecycle.py"],
+      "focused_shard": "_tools/project_genesis/test_adversarial_contracts.py"
     },
     {
       "entrypoint": "_tools/project_genesis/test_adversarial_input_contracts.py",
@@ -70,14 +70,14 @@
       "entrypoint": "_tools/project_genesis/test_adversarial_migration_projection_contracts.py",
       "owner": "project-genesis-adversarial-migration-projection-acceptance",
       "role": "adversarial-migration-and-projection-contract-acceptance",
-      "depends_on": ["_tools/test-project-genesis-adversarial.py", "evals/project-genesis-adversarial.json"],
+      "depends_on": ["_tools/project_genesis/adversarial_support.py", "evals/project-genesis-adversarial.json"],
       "focused_shard": "_tools/project_genesis/test_adversarial_migration_projection_contracts.py"
     },
     {
       "entrypoint": "_tools/project_genesis/test_adversarial_release_selection_package_contracts.py",
       "owner": "project-genesis-adversarial-release-selection-package-acceptance",
       "role": "actual-project-exclusion-and-template-release-package-acceptance",
-      "depends_on": ["_tools/test-project-genesis-adversarial.py", "_tools/agent_os_lifecycle.py"],
+      "depends_on": ["_tools/project_genesis/adversarial_support.py", "_tools/agent_os_lifecycle.py"],
       "focused_shard": "_tools/project_genesis/test_adversarial_release_selection_package_contracts.py"
     },
     {
