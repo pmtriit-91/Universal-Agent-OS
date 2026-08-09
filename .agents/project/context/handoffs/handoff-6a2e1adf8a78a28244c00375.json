@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6a2e1adf8a78a28244c00375",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-a4-migration-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "9635637ec7daf4399903c2cbeef6a8a97fce0125",
+  "created_at": "2026-08-09T04:33:10Z",
+  "verified_outcomes": [
+    "A4 moved the 172-line three-case migration integration test to migration/test_agent_os_migrations.py and changed only ROOT from parents[1] to parents[2], preserving case IDs, stdout, exit behavior and public migration CLI.",
+    "A4 bootstrapped migration/topology.json around the real agent_os_migrate.py facade, registered it one hop in module-topology-index.json, strengthened the existing restore index-consumer proof, retargeted eval atomically and reduced root cardinality to 66.",
+    "Migration integration passed 3/3 and index consumer passed 8/8 at attempt one with zero automatic retries. The first bounded reviewer used collapsed untracked-directory porcelain and returned 11/12; reviewer correction to --untracked-files=all then passed 12/12 without implementation remediation.",
+    "Sealed Capacity passed at 200/220 source-test, 41/120 documentation and zero data. Documentation 6/6, phase-review 6/6, capacity-contract 10/10, portable paths 12/12, provenance 10/10 and Core 383/383 passed. Ruff baseline debt was preserved byte-for-byte except the required anchor.",
+    "Content commit 9635637 was pushed to origin/main with manifest release aos15-w6-nav-dom-a4-final. A4 grants authority only to open A5 after durable handoff and refresh."
+  ],
+  "unresolved_risks": [
+    "A5 must inventory the 98-line one-case release-package root, bootstrap release_packaging topology/index around package-release.py, update one-hop consumer proof, retarget eval atomically and prove root cardinality 65.",
+    "A6 and A7 remain blocked until predecessor handoff. DOM-B through DOM-G, NAV-X and P2a2b also remain blocked; Cumulative Phase Review Gate remains due only at P3c.",
+    "Project Genesis remains missing by owner state and the 23 historical Context Memory evidence warnings remain legacy non-blocking findings outside A4."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, open NAV-DOM-A5 release-package placement only. Inventory test-release-package.py, direct callers, anchors and package-release.py dependencies; then design exact release_packaging topology/index and run a new Capacity Gate and claim before mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "18a9928ad449440c1a93d7c6594719cb0994a0b00816940f09126f773a5cef4a",
+      "git_commit": "9635637ec7daf4399903c2cbeef6a8a97fce0125"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e9a35ec388d613b66cf1d0cbe77f8aed20b78f6c0efd49ea579c20700708e71d",
+      "git_commit": "9635637ec7daf4399903c2cbeef6a8a97fce0125"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "282d745f8b37e13b86126244e0c159c941e4facebfa546445398fde1109d2be9",
+      "git_commit": "9635637ec7daf4399903c2cbeef6a8a97fce0125"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "40ee559c54a281b14edcedeafcf8288bcb2934b3a47e101ec5bbb67f44e3f98e",
+      "git_commit": "9635637ec7daf4399903c2cbeef6a8a97fce0125"
+    },
+    {
+      "path": ".agents/_tools/migration/topology.json",
+      "sha256": "b7403141cc96c9246f6c6f544d8a482779bcb614700f6dcd09d8062c651bcf33",
+      "git_commit": "9635637ec7daf4399903c2cbeef6a8a97fce0125"
+    },
+    {
+      "path": ".agents/_tools/migration/test_agent_os_migrations.py",
+      "sha256": "4e9c971700aa13a8046768e9339371f6c62df48a5f443a7f8dd77badebe90463",
+      "git_commit": "9635637ec7daf4399903c2cbeef6a8a97fce0125"
+    }
+  ],
+  "content_sha256": "37d6ece60b8b063a907bb9331ca576acf19ab4c6f888caeced83ea15d92528e7"
+}
