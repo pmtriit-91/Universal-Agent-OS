@@ -79,6 +79,13 @@
       "role": "manifest-fingerprint-builders-and-cli-dispatch",
       "depends_on": ["_tools/lifecycle/shared.py", "_tools/lifecycle/release_tree.py", "_tools/lifecycle/core_validation.py", "_tools/lifecycle/binding_validation.py", "_tools/lifecycle/health.py", "_tools/lifecycle/update_planning.py", "_tools/lifecycle/update_transaction.py"],
       "focused_shard": "_tools/lifecycle/test_builders.py"
+    },
+    {
+      "entrypoint": "_tools/lifecycle/test_release_manifest_provenance.py",
+      "owner": "lifecycle-release-manifest-provenance-integration-proof",
+      "role": "integration-test-shard",
+      "depends_on": ["_tools/agent_os_lifecycle.py"],
+      "focused_shard": "_tools/lifecycle/test_release_manifest_provenance.py"
     }
   ]
 }

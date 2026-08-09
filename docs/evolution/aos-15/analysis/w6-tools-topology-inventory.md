@@ -1799,3 +1799,42 @@ provenance `10/10` và bounded Final Review `12/12` đều PASS tại attempt 1,
 automatic retry. Capacity replay đạt `214/220` source-test và `25/120` docs trước
 final evidence append; root cardinality đạt `68`. A3 tiếp tục blocked cho đến durable
 A2 handoff.
+
+## NAV-DOM-A3 — release-manifest provenance integration placement
+
+A3 mở trên base `d7f0080` từ handoff
+`handoff-b029436fb549d638137ac1f6`. Inventory hiện hành xác nhận chỉ eval case
+`release-manifest-provenance` gọi trực tiếp root test; lifecycle topology đã sở hữu
+runtime `builders.py` và focused shard `test_builders.py`, nhưng chưa sở hữu
+integration path. Baseline độc lập đạt root `10/10`, owner-focused `8/8` và
+topology-foundation `8/8`, attempt 1, zero automatic retry.
+
+A3 move `test-release-manifest-provenance.py` sang
+`lifecycle/test_release_manifest_provenance.py`, đổi anchor `ROOT` từ `parents[1]`
+sang `parents[2]` và bootstrap public facade bằng pattern `sys.path` + `importlib`
+đã dùng trong lifecycle focused tests. Eval được retarget và topology entry tự sở
+hữu được thêm trong cùng transaction. Không đổi facade, command surface, stdout,
+exit code hoặc mười case ID. Root cardinality mục tiêu là `67`.
+
+Architecture challenge giữ verdict **PASS_AFTER_DECOMPOSITION**: leaf có đúng sáu
+non-generated path, `340` dòng và mười case. Product/UX được khóa bằng zero runtime
+mutation; architecture bằng dependency một chiều test → facade; operations bằng
+hai path-anchor correction, direct invocation và Git fixture replay; cost bằng
+focused replay; compliance bằng chỉ retarget current eval; black-swan bằng
+provenance, portable-path và clean-worktree proof. Capacity Gate chạy trước mutation
+trên exact base với ceiling `360` và đạt `ADMITTED`.
+
+### NAV-DOM-A3 Final Review
+
+Integration invocation đầu sau move fail-closed trước mọi commit vì bootstrap đã
+đưa `.agents` thay vì `.agents/_tools` vào `sys.path`. Anchor được sửa đúng thành
+`ROOT / "_tools"`; một supervisor độc lập với label mới sau correction đạt `10/10`,
+attempt 1 và zero automatic retry. Owner-focused và topology-foundation đều đạt
+`8/8`; Ruff lint, AST parse, JSON validation và whitespace check sạch. Ruff format
+giữ nguyên hai đoạn pre-existing của root baseline theo path-anchor parity contract.
+
+Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable paths
+`12/12`, provenance `10/10` và bounded Final Review `12/12` đều PASS. Capacity replay
+trước final evidence append đạt `348/360` source-test, `24/120` docs và zero data;
+root cardinality đạt `67`. Không trạng thái fail-closed nào được commit hoặc push;
+A4 tiếp tục blocked cho đến durable A3 handoff.

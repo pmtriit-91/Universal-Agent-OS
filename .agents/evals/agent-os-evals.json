@@ -251,7 +251,7 @@
     {
       "id": "release-manifest-provenance",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-release-manifest-provenance.py"],
+      "argv": ["python3", ".agents/_tools/lifecycle/test_release_manifest_provenance.py"],
       "expected_ok": true
     },
     {

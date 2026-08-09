@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import shutil
@@ -12,10 +13,10 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-import agent_os_lifecycle as lifecycle
-
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = ROOT.parent
+sys.path.insert(0, str(ROOT / "_tools"))
+lifecycle = importlib.import_module("agent_os_lifecycle")
 VERIFIED_LOCATOR = "fixture://verified-source"
 
 

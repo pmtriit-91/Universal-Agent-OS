@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-a3-manifest-provenance-placement",
+      "title": "Place release manifest provenance integration test under lifecycle ownership",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-release-manifest-provenance.py",
+        ".agents/_tools/lifecycle/test_release_manifest_provenance.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d7f0080ba8e3a97db5eed1225cd762b6ca2b1651",
+      "status": "active",
+      "claimed_at": "2026-08-09T04:23:25Z",
+      "updated_at": "2026-08-09T04:23:25Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b029436fb549d638137ac1f6.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/lifecycle/topology.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

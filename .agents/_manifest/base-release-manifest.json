@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-a2-final",
-  "created_at": "2026-08-09T04:18:19Z",
+  "release_id": "aos15-w6-nav-dom-a3-final",
+  "created_at": "2026-08-09T04:25:30Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5a3afaeba60e8e3f5c919d458cede9a8adf69f08"
+    "created_from_repository_head": "d7f0080ba8e3a97db5eed1225cd762b6ca2b1651"
   },
   "excluded_scopes": [
     "project/**",
@@ -833,6 +833,11 @@
       "sha256": "f01f5cbb19bfd14281c451a18eb7dd6c0cae00f411fdc88e8b490d9219d26e79"
     },
     {
+      "path": "_tools/lifecycle/test_release_manifest_provenance.py",
+      "type": "file",
+      "sha256": "9b6d061e78813b0701c22bf6a40e434c7271531dfec4ccaf59c5911b9eeb6c37"
+    },
+    {
       "path": "_tools/lifecycle/test_release_tree.py",
       "type": "file",
       "sha256": "9f2df0809bd80196619be3a5ad0293f99e6cffd90b4f6c7490b10c059258e018"
@@ -865,7 +870,7 @@
     {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
-      "sha256": "29a130f11d2e37826c0da625049ae08ac0f3d25ada315fd075c800fbe2552db6"
+      "sha256": "8462cf6d72f88d1476ddc770022b61c1e1c5796c6b86158f5fa87c5db8943b60"
     },
     {
       "path": "_tools/lifecycle/update_planning.py",
@@ -1011,11 +1016,6 @@
       "path": "_tools/test-publication-readiness.py",
       "type": "file",
       "sha256": "63b9e9d87d843b3ce12a67b289249f14d998ce234bcd019e086243418262f94e"
-    },
-    {
-      "path": "_tools/test-release-manifest-provenance.py",
-      "type": "file",
-      "sha256": "e713e54ba3aefce52f69b6a23b8f1dd32c49bbf0388fef8cac60ec9e55aff7f9"
     },
     {
       "path": "_tools/test-release-package.py",
@@ -1425,7 +1425,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "a157aa134f45845c39c8fae01102a5f24a1fc68ec5054a4ecb5f74a59771df1b"
+      "sha256": "d41bd1dccb3f8e983c5e692ea1480bcb0e751724db6b02aa7affa916620c77ce"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
