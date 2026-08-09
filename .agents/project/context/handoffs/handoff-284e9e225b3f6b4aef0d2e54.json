@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-284e9e225b3f6b4aef0d2e54",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-d3-security-contracts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab",
+  "created_at": "2026-08-09T11:57:31Z",
+  "verified_outcomes": [
+    "DOM-D3 moved exact repository/request helper AST and exact statement AST for the first ten static/read/token/host/origin/malformed-JSON cases into control_center/test_security_contracts.py.",
+    "A shared run_security_contracts runner now drives both the nested focused shard and the retained root aggregate through a one-way root-to-nested import. The final four two-phase/memory/session/bind cases remain exact at the root for DOM-D4.",
+    "Independent supervised replay passed focused security 10/10, aggregate security 14/14 and transaction regression 10/10 at attempt 1 with zero automatic retry. Exact proof passed 9/9 and bounded Final Review passed 13/13.",
+    "Ruff, Pyright, compile, JSON, diff, release purity 1/1, documentation 6/6, phase review 6/6, capacity 10/10, growth ratchet 12/12, portable paths 12/12, provenance 10/10 and routing passed; Core/manifest are 407/407 and lifecycle/Adapter remains BOUND.",
+    "Final Capacity Gate remained ADMITTED at 170/420 source-test lines, 48/120 documentation lines and zero data growth; tools-root cardinality remained 54. Content commit cc3b12e was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-D4 must move the exact remaining four two-phase apply, memory plan-only, session-expiry and non-localhost bind cases into the nested security owner, preserve the first-ten runner and aggregate 14-case order, atomically retarget eval/topology and only then retire test-control-center-security.py.",
+    "DOM-D5, DOM-E through DOM-G, NAV-X and P2a2b remain blocked until predecessor authority; cumulative review trigger remains P3c.",
+    "Project Genesis remains owner-state missing and 23 historical evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory, inventory and claim DOM-D4 only. Move the exact remaining four two-phase apply, memory plan-only, session-expiry and non-localhost bind cases from test-control-center-security.py into control_center/test_security_contracts.py while preserving run_security_contracts as the first-ten boundary and exact aggregate 14-case order. Convert the nested executable to the 14-case aggregate, atomically retarget the control-center-security-and-parity eval and control_center topology to it, then retire only the security root. Preserve security 14/14 and transaction 10/10 under independent supervisors, run exact AST/caller proof, Capacity Gate and bounded Final Review. Do not open DOM-D5 in the same transaction.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "8ad6ae1d31731c17a4926ef63398c4fbd77ef4b3ee59b2c720aadce352020a25",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "09c1ba64c91baadc20da9e8cfc923db7f763c1f7a0f04d834cfab2d0d858ce2d",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    },
+    {
+      "path": ".agents/_tools/control_center/test_security_contracts.py",
+      "sha256": "387e4de56663bb9ccbb73a359d18a13175efa49e8b026cffbae577f9a88042bd",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    },
+    {
+      "path": ".agents/_tools/test-control-center-security.py",
+      "sha256": "c49a7d63af4ac8bd1359ff32bdeee80b0dab46065922503d7f342eaa0e075d78",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    },
+    {
+      "path": ".agents/_tools/control_center/topology.json",
+      "sha256": "72892c4a49d976f156b3c3cbe8b7cc0f3e0755f761645043a63dfed37bd6e32b",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    },
+    {
+      "path": ".agents/_tools/control_center/test_transaction_contracts.py",
+      "sha256": "87af3efb933bf6fd05596772b945fcb040ffebe3393c708b39183fec1acd2fc2",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "cac635e3fc02f5cf89608b4341d75e07bb72f3a48dff4f53b83fd8f0941a1fde",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-99c9cc00ab51e5a0640760cd.json",
+      "sha256": "24c991336f3f0e13bce59aace9a58b5a9391ae6c209faeaa51422f70588aa6c0",
+      "git_commit": "cc3b12ea11222be44e25c3ad1f7a0e5b8b511aab"
+    }
+  ],
+  "content_sha256": "ff87ad082e197f6efd72e3ecabfaeefe0cc88b911a5c7ba79d44f7e9fb208571"
+}

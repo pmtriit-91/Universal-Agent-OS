@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-d3-security-contracts",
-      "title": "Split Control Center focused security contracts",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-control-center-security.py",
-        ".agents/_tools/control_center/test_security_contracts.py",
-        ".agents/_tools/control_center/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "8f536ff0b2ac905897e00ab87c17716c6369c70f",
-      "status": "active",
-      "claimed_at": "2026-08-09T11:52:38Z",
-      "updated_at": "2026-08-09T11:52:38Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-99c9cc00ab51e5a0640760cd.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-control-center-security.py",
-        ".agents/_tools/control_center/test_transaction_contracts.py",
-        ".agents/_tools/control_center/test_support.py",
-        ".agents/_tools/control_center/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "ccbca15fc87bab4c00a4fab6d472b70f207e2fe1c03f1b57c8cb6fd3668cda77"
+    "sha256": "8a71283e1556f55f372f116aae87f7385421c1054f3871a4a4627e24256cf238"
   }
 }
