@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e9f3b6fc1166eb6f18375b51",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-b5-usage-state-update",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d7ac1c76db364ef7f108e3ef9f02085b5c63a9d1",
+  "created_at": "2026-08-09T06:47:40Z",
+  "verified_outcomes": [
+    "DOM-B5 moved the exact three usage, deprecation and superseding-update cases into capability_lifecycle/test_usage_state_update.py, preserved the exact main AST, retargeted aggregate eval and shared-support topology, and retired the root test-capability-lifecycle.py caller with zero remaining executable references.",
+    "The focused shard passed 3/3; activation/snapshot/vendor passed 6/6, concurrency/recovery passed 9/9, plan/apply/rollback passed 5/5 and eight owner-focused shards passed 64/64, for 87/87 behavior and contract cases under independent supervisors with attempt 1 and zero automatic retries.",
+    "One full aggregate invocation completed inside its timeout but its final output detached from the tool session; it was not counted as PASS evidence and was not blindly retried. Aggregate parity instead binds the registered argv to the independently passing focused shard plus zero old-root executable references.",
+    "Ruff check, compile, topology and eval JSON, diff check, documentation 6/6, phase review 6/6, capacity contract 10/10, portable paths 12/12, provenance 10/10, Core 389/389 and bounded Final Review 13/13 passed.",
+    "Final Capacity Gate remained ADMITTED at 103/180 source-test lines, 36/120 documentation lines and zero data growth; tools-root cardinality intentionally decreased from 63 to 62. Content commit d7ac1c76db364ef7f108e3ef9f02085b5c63a9d1 was pushed to origin/main with Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "DOM-B6 must relocate the ten telemetry privacy integration cases without changing their behavior; DOM-B7 through DOM-B11 remain blocked.",
+    "Historical handoff and task-ledger references to the retired root path are immutable evidence and must not be rewritten as executable dependencies.",
+    "Project Genesis remains owner-state missing and 23 historical handoff evidence references remain legacy non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory, open DOM-B6 only: inventory the exact ten telemetry privacy integration cases and all registered callers, run independent baseline and Capacity Gate, then relocate them without behavior change.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "58658e3cbeaa7bf59f0fed8d8324651140999da80e1f11ce9ef085533d112d0c",
+      "git_commit": "d7ac1c76db364ef7f108e3ef9f02085b5c63a9d1"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/test_usage_state_update.py",
+      "sha256": "432f880313c384b46da988aa02dcede92efaca57702207ac4d48988861c3b114",
+      "git_commit": "d7ac1c76db364ef7f108e3ef9f02085b5c63a9d1"
+    },
+    {
+      "path": ".agents/_tools/capability_lifecycle/topology.json",
+      "sha256": "ab4753fc16de50ee258b187263191d6278323d714173207b500806f65a46b1b0",
+      "git_commit": "d7ac1c76db364ef7f108e3ef9f02085b5c63a9d1"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "2a93543f80e2ec2c18f78abadc1e41d0f370b638721e2161b7e9c9bc448c630a",
+      "git_commit": "d7ac1c76db364ef7f108e3ef9f02085b5c63a9d1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a4ce47fbc3f2601ab86d9580441bf5c8c62f24a7a2ad3bfd230eb254ab55096e",
+      "git_commit": "d7ac1c76db364ef7f108e3ef9f02085b5c63a9d1"
+    }
+  ],
+  "content_sha256": "90583729a6bd6362049f3593507308889f8d87c66466ef5223c00aa8841a29ac"
+}
