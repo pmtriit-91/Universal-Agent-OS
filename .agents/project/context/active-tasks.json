@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-a4-migration-placement",
+      "title": "Place Agent OS migration integration test under migration ownership",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-agent-os-migrations.py",
+        ".agents/_tools/migration/test_agent_os_migrations.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/migration/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1deed4479883e49b98a025f1243bb84fb69f9d7b",
+      "status": "active",
+      "claimed_at": "2026-08-09T04:30:11Z",
+      "updated_at": "2026-08-09T04:30:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1790eea73bebefa14d6bf0ff.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/module-topology-index.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

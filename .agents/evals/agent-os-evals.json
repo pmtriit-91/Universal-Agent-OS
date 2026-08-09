@@ -220,7 +220,7 @@
     {
       "id": "v8-v9-migration-transactions",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-agent-os-migrations.py"],
+      "argv": ["python3", ".agents/_tools/migration/test_agent_os_migrations.py"],
       "expected_ok": true
     },
     {

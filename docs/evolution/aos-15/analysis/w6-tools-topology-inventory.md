@@ -1838,3 +1838,44 @@ Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`, portable pat
 trước final evidence append đạt `348/360` source-test, `24/120` docs và zero data;
 root cardinality đạt `67`. Không trạng thái fail-closed nào được commit hoặc push;
 A4 tiếp tục blocked cho đến durable A3 handoff.
+
+## NAV-DOM-A4 — Agent OS migration integration placement
+
+A4 mở trên base `1deed44` từ handoff
+`handoff-1790eea73bebefa14d6bf0ff`. Inventory xác nhận chỉ eval case
+`v8-v9-migration-transactions` gọi trực tiếp root test; target domain chưa tồn tại.
+Baseline độc lập đạt migration integration `3/3` và one-hop index consumer `8/8`,
+attempt 1, zero automatic retry.
+
+A4 move `test-agent-os-migrations.py` sang
+`migration/test_agent_os_migrations.py`, đổi duy nhất file anchor `ROOT` từ
+`parents[1]` sang `parents[2]`, bootstrap `migration/topology.json`, đăng ký domain
+trong root `module-topology-index.json`, retarget eval và mở rộng index-consumer proof
+trong cùng transaction. Facade thật giữ nguyên là `agent_os_migrate.py`; không đổi
+runtime facade, command surface, stdout, exit code hoặc ba case ID. Root cardinality
+mục tiêu là `66`.
+
+Architecture challenge verdict **PASS_AFTER_DECOMPOSITION**: exact scope có bảy
+non-generated path và một behavior concern. Product/UX được khóa bằng zero runtime
+mutation; architecture bằng facade thật và one-hop discovery; operations bằng
+transaction/rollback, protected digest và dirty-target fail-closed; scale/cost bằng
+hai supervised shard; compliance bằng chỉ retarget current eval; black-swan partial
+topology/clean-clone được khóa bằng index consumer, provenance và portable-path gate.
+Capacity Gate chạy trước mutation trên exact base với ceiling `220` và đạt
+`ADMITTED`.
+
+### NAV-DOM-A4 Final Review
+
+Final implementation đạt migration integration `3/3` và one-hop index consumer
+`8/8`, attempt 1, zero automatic retry. Bounded Final Review invocation đầu đạt
+`11/12`: reviewer dùng Git porcelain mặc định nên co hai file untracked trong domain
+mới thành path `migration/`; implementation không có scope drift. Reviewer được sửa
+dùng `--untracked-files=all`, supervisor độc lập sau correction đạt `12/12`.
+
+AST, JSON và whitespace validation sạch. Ruff giữ nguyên import-order và format debt
+có sẵn của root baseline theo anchor-only parity contract; đối chiếu file tại `HEAD`
+trả cùng status. Documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`,
+portable paths `12/12` và provenance `10/10` đều PASS. Capacity replay trước final
+evidence append đạt `200/220` source-test, `25/120` docs và zero data; manifest có
+`383` entry do topology mới, root cardinality đạt `66`. A5 tiếp tục blocked cho đến
+durable A4 handoff.
