@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-d2-transaction-contracts",
-  "created_at": "2026-08-09T11:45:09Z",
+  "release_id": "aos15-w6-nav-dom-d3-security-contracts",
+  "created_at": "2026-08-09T11:55:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "92bc1a058e6314047b755afd968ac7aa57a1f31c"
+    "created_from_repository_head": "8f536ff0b2ac905897e00ab87c17716c6369c70f"
   },
   "excluded_scopes": [
     "project/**",
@@ -908,6 +908,11 @@
       "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947"
     },
     {
+      "path": "_tools/control_center/test_security_contracts.py",
+      "type": "file",
+      "sha256": "387e4de56663bb9ccbb73a359d18a13175efa49e8b026cffbae577f9a88042bd"
+    },
+    {
       "path": "_tools/control_center/test_support.py",
       "type": "file",
       "sha256": "63fd4ad0b172f23b5dfd07003a3e51da9fcea34576e385882e8880a0d5dbb479"
@@ -920,7 +925,7 @@
     {
       "path": "_tools/control_center/topology.json",
       "type": "file",
-      "sha256": "28f5aa1ca474b96bb6ce2704de62a8d928f6f0a7680e4727b13dd1ac13e882cd"
+      "sha256": "72892c4a49d976f156b3c3cbe8b7cc0f3e0755f761645043a63dfed37bd6e32b"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
@@ -1115,7 +1120,7 @@
     {
       "path": "_tools/test-control-center-security.py",
       "type": "file",
-      "sha256": "faf9c840c0f48a06544098657150e44e2fed69421285a87903babca43f87ea9f"
+      "sha256": "c49a7d63af4ac8bd1359ff32bdeee80b0dab46065922503d7f342eaa0e075d78"
     },
     {
       "path": "_tools/test-documentation-governance.py",

@@ -3392,3 +3392,51 @@ data; source-test growth `139`, tools-root cardinality giảm đúng `55` xuốn
 không có unapproved direct file. Working manifest giữ `406` entry. Bounded Final
 Review verdict: **PASS**. Chỉ DOM-D3 được mở sau content commit, durable DOM-D2
 handoff và Context Memory refresh; DOM-D4–D5 cùng mọi successor khác vẫn blocked.
+
+## NAV-DOM-D3 — Control Center focused security contracts
+
+DOM-D3 mở trên base `8f536ff` từ handoff
+`handoff-99c9cc00ab51e5a0640760cd`. Baseline độc lập đạt security aggregate `14/14`
+và transaction regression `10/10`, attempt 1, zero automatic retry. Security root
+hiện 165 dòng, SHA-256 `faf9c840c0f48a06544098657150e44e2fed69421285a87903babca43f87ea9f`;
+10 case đầu nằm ở dòng 92–131 với block SHA-256
+`8a9c9ffa3b0c1bf10ca136a4d5401eac85d38de9f02072db3788618d5fb7273b`.
+Live caller giữ một eval entrypoint cùng topology `entrypoint`/`focused_shard` tại
+root; chưa có nested security owner.
+
+Architecture challenge không có blocker. Material risk là import vòng, nhân đôi
+fixture làm drift, đổi case order hoặc vô tình retire aggregate root sớm. Thiết kế
+chuyển exact `repository`/`request` helper vào nested owner, dùng một
+`run_security_contracts` chung cho focused và aggregate, import một chiều root →
+nested, chỉ retarget topology `focused_shard`; eval và aggregate entrypoint vẫn ở
+root. Bốn case two-phase/memory/session/bind tiếp tục thuộc root cho DOM-D4; product,
+UX, CLI, API và runtime behavior không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `420` source-test, `120`
+documentation, zero data, năm claimed path cộng generated Context Memory/manifest
+và tools-root cardinality baseline `54`. DOM-D4 cùng mọi successor vẫn blocked đến
+focused `10/10`, aggregate `14/14`, transaction `10/10`, exact helper/case/caller
+proof, governance/Core gates, bounded Final Review, durable handoff và Context
+refresh.
+
+### NAV-DOM-D3 Final Review
+
+Nested `control_center/test_security_contracts.py` sở hữu exact AST của
+`repository`/`request` và exact statement AST của 10 case static/read/token/host/
+origin/malformed-JSON. `run_security_contracts` là runner chung; root import một
+chiều, giữ bốn case còn lại và aggregate order đủ 14 case. Eval cùng aggregate
+entrypoint vẫn ở root; chỉ topology `focused_shard` trỏ nested owner mới. Security
+root chưa retire và tiếp tục là authority cho DOM-D4.
+
+Independent replay đạt focused `10/10`, aggregate `14/14` và transaction regression
+`10/10`, mọi supervisor attempt 1 và zero automatic retry. Exact helper/statement/
+case/import proof đạt `9/9`; Ruff, Pyright, compile, JSON và diff checks sạch. Release
+purity `1/1`, documentation `6/6`, phase-review `6/6`, capacity-contract `10/10`,
+growth-ratchet `12/12`, portable paths `12/12`, provenance `10/10`, routing sync và
+Core working manifest đều PASS; lifecycle/Adapter giữ `BOUND`.
+
+Final Capacity Gate giữ trong ceiling `420` source-test, `120` documentation, zero
+data; source-test growth `170`, tools-root cardinality giữ `54`, không có unapproved
+direct file. Working manifest có `407` entry do thêm đúng một nested owner. Bounded
+Final Review verdict: **PASS**. Chỉ DOM-D4 được mở sau content commit, durable DOM-D3
+handoff và Context Memory refresh; DOM-D5 cùng mọi successor khác vẫn blocked.

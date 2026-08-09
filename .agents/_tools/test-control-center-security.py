@@ -3,71 +3,21 @@
 
 from __future__ import annotations
 
-import http.client
 import json
 import subprocess
 import tempfile
 import threading
 import time
-from copy import deepcopy
 from pathlib import Path
 
 from agent_os_context_memory import ContextMemoryService
-from agent_os_control_center import CSP, ControlCenterServer
-from agent_os_domain import (
-    memory_snapshot,
-    research_snapshot,
-    settings_snapshot,
-    skills_list,
-)
+from agent_os_control_center import ControlCenterServer
 from agent_os_transactions import TransactionService
-from control_center.test_support import BASE_SETTINGS, git
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def repository(parent: Path, name: str) -> tuple[Path, Path]:
-    root = parent / name
-    agent_root = root / ".agents"
-    (agent_root / "project").mkdir(parents=True)
-    (agent_root / "skills" / "project-memory").mkdir(parents=True)
-    (agent_root / "project" / "skill-config.json").write_text(json.dumps(BASE_SETTINGS, indent=2) + "\n", encoding="utf-8")
-    (agent_root / "memory").mkdir(parents=True)
-    (agent_root / "memory" / "context-policy.json").write_bytes((ROOT / "memory" / "context-policy.json").read_bytes())
-    (agent_root / "project" / "project-binding.json").write_text(
-        json.dumps({"schema_version": 1, "project_id": "fixture-project", "repository": {"kind": "git", "root_markers": ["marker.txt"], "remote_aliases": ["fixture/control-center"]}, "commands": [], "context_entrypoints": [], "created_at": "2026-07-19T00:00:00Z", "last_verified_at": "2026-07-19T00:00:00Z", "last_verified_commit": None}, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    (agent_root / "_manifest").mkdir(parents=True)
-    (agent_root / "_manifest" / "base-release-manifest.json").write_text('{"schema_version":1,"release_id":"fixture"}\n', encoding="utf-8")
-    (agent_root / "skills" / "project-memory" / "SKILL.md").write_text("protected\n", encoding="utf-8")
-    (root / ".gitignore").write_text(".agents/_runtime/\n", encoding="utf-8")
-    (root / "marker.txt").write_text("baseline\n", encoding="utf-8")
-    git(root, "init", "-q")
-    git(root, "config", "user.name", "Agent OS Test")
-    git(root, "config", "user.email", "agent-os@example.invalid")
-    git(root, "add", ".")
-    git(root, "commit", "-qm", "fixture baseline")
-    return root, agent_root
-
-
-def request(port: int, method: str, path: str, token: str | None = None, origin: str | None = None, body: str | None = None, host: str | None = None) -> tuple[int, dict[str, str], bytes]:
-    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
-    headers: dict[str, str] = {}
-    if token is not None:
-        headers["Authorization"] = f"Bearer {token}"
-    if origin is not None:
-        headers["Origin"] = origin
-    if body is not None:
-        headers["Content-Type"] = "application/json"
-    if host is not None:
-        headers["Host"] = host
-    connection.request(method, path, body=body, headers=headers)
-    response = connection.getresponse()
-    payload = response.read()
-    response_headers = {key: value for key, value in response.getheaders()}
-    connection.close()
-    return response.status, response_headers, payload
+from control_center.test_security_contracts import (
+    repository,
+    request,
+    run_security_contracts,
+)
 
 
 def main() -> None:
@@ -89,46 +39,8 @@ def main() -> None:
         thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
         thread.start()
         try:
-            status, headers, payload = request(port, "GET", "/")
-            text = payload.decode("utf-8")
-            results.append({"id": "static-local-no-cdn-csp", "passed": status == 200 and headers.get("Content-Security-Policy") == CSP and "https://" not in text and "http://" not in text})
-
-            status, _, _ = request(port, "GET", "/api/transactions")
-            results.append({"id": "api-token-required", "passed": status == 401})
-
-            status, _, payload = request(port, "GET", "/api/transactions", token=token)
-            results.append({"id": "authorized-read", "passed": status == 200 and json.loads(payload).get("ok") is True})
-
-            parity = True
-            for endpoint, expected in (
-                ("/api/skills", skills_list()),
-                ("/api/research", research_snapshot()),
-                ("/api/settings", settings_snapshot()),
-            ):
-                api_status, _, api_payload = request(port, "GET", endpoint, token=token)
-                parity = parity and api_status == 200 and json.loads(api_payload) == expected
-            results.append({"id": "ui-domain-read-parity", "passed": parity})
-
-            api_status, _, api_payload = request(port, "GET", "/api/memory", token=token)
-            results.append({"id": "memory-ui-domain-read-parity", "passed": api_status == 200 and json.loads(api_payload) == memory_snapshot(service=memory_service)})
-
-            status, _, _ = request(port, "GET", "/api/transactions", token="wrong")
-            results.append({"id": "wrong-token-rejected", "passed": status == 401})
-
-            status, _, _ = request(port, "GET", "/", host="malicious.example")
-            results.append({"id": "host-header-rejected", "passed": status == 400})
-
-            desired = deepcopy(BASE_SETTINGS)
-            desired["default_mode"] = "FAST"
-            body = json.dumps({"desired": desired})
-            status, _, _ = request(port, "POST", "/api/settings/plan", token=token, body=body)
-            results.append({"id": "mutation-origin-required", "passed": status == 403})
-
-            status, _, _ = request(port, "POST", "/api/settings/plan", token=token, origin="http://malicious.example", body=body)
-            results.append({"id": "cross-origin-rejected", "passed": status == 403})
-
-            status, _, _ = request(port, "POST", "/api/settings/plan", token=token, origin=origin, body="{")
-            results.append({"id": "malformed-json-rejected", "passed": status == 400})
+            focused_results, body = run_security_contracts(port, token, origin, memory_service)
+            results.extend(focused_results)
 
             status, _, payload = request(port, "POST", "/api/settings/plan", token=token, origin=origin, body=body)
             planned = json.loads(payload)
