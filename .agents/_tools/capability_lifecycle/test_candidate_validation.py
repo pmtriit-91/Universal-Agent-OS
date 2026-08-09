@@ -62,7 +62,7 @@ def main() -> None:
     digest = hashlib.sha256("\n".join(ast.dump(node, include_attributes=False) for node in selected).encode()).hexdigest()
     check("exact-family-ast-and-lines", digest == EXPECTED_AST and sum(node.end_lineno - node.lineno + 1 for node in selected) == 246)
     service_class = facade.CapabilityLifecycleService
-    check("facade-reexports-owner-with-stable-constructor", all(getattr(service_class, name) is getattr(owner.CandidateValidationMixin, name) for name in METHODS) and all(getattr(facade, name) is getattr(owner, name) for name in CONSTANTS) and service_class.__mro__[1:4] == (owner.CandidateValidationMixin, telemetry.TelemetryMixin, base.CapabilityLifecycleBase) and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
+    check("facade-reexports-owner-with-stable-constructor", all(getattr(service_class, name) is getattr(owner.CandidateValidationMixin, name) for name in METHODS) and all(getattr(facade, name) is getattr(owner, name) for name in CONSTANTS) and service_class.__mro__[-4:-1] == (owner.CandidateValidationMixin, telemetry.TelemetryMixin, base.CapabilityLifecycleBase) and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
 
     service = Harness()
     good = candidate()

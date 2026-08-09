@@ -2117,3 +2117,34 @@ Capacity replay đạt zero source-test, `89/220` documentation trước final e
 append và `949/8192` data bytes cho active-task claim; root cardinality giữ `63`.
 Final Review: **PASS cho inventory, REMEDIATION_REQUIRED cho implementation**. Năm
 focused contract case phải được DOM-B0 sửa và khôi phục `64/64` trước mọi placement.
+
+## NAV-DOM-B0 — focused MRO contract remediation
+
+B0 mở trên base `7bc069c` sau terminal inventory handoff
+`handoff-155271fb74673c457e3bcd37`. Capacity Gate đạt `ADMITTED` trước mutation với
+ceiling `80` source-test, `120` documentation, `8.192` data bytes; exact scope chỉ
+gồm năm focused shard, authority inventory và generated working manifest.
+
+Remediation không đổi facade hoặc runtime. Năm assertion vẫn giữ method identity,
+constructor signature và exact lower-layer order, nhưng neo owner chain vào phần
+đuôi MRO ngay trước `object` thay vì giả định owner của shard luôn ở index `1`.
+Cách neo này phản ánh full facade hiện hành: các mixin tầng cao hơn có thể đứng trước
+owner đang kiểm tra, trong khi owner-to-base chain vẫn phải liên tục và đúng thứ tự.
+
+Acceptance bắt buộc là tám focused shard đạt `64/64`, năm root DOM-B đạt `72/72`,
+Ruff/compile sạch, Core và governance gates xanh, capacity replay nằm trong envelope.
+B1 và mọi placement successor vẫn blocked cho đến content commit, durable B0 handoff
+và Context Memory refresh riêng.
+
+### NAV-DOM-B0 Final Review
+
+Tám focused shard đạt `64/64` và năm root contract đạt `72/72`, tất cả dưới
+supervisor timeout 120 giây, heartbeat 5 giây, attempt 1, zero automatic retry.
+Năm case từng fail nay pass; exact AST family và mọi behavior case tiếp tục xanh.
+
+Ruff scoped, compile và diff check sạch. Documentation `6/6`, phase-review `6/6`,
+capacity-contract `10/10`, portable paths `12/12`, provenance `10/10` và Core
+working manifest `385/385` đều PASS. Capacity replay trước final evidence append đạt
+zero source-test growth, `18/120` documentation, zero data; root cardinality giữ
+`63`. Final Review verdict: **PASS**. DOM-B1 chỉ được mở sau durable B0 handoff và
+Context Memory refresh; mọi successor khác vẫn blocked theo decomposition.

@@ -65,7 +65,7 @@ def main() -> None:
     check("exact-family-ast-and-lines", digest == EXPECTED_AST and sum(node.end_lineno - node.lineno + 1 for node in selected) == 157)
     service_class = facade.CapabilityLifecycleService
     expected_mro = (owner.StatePlanningMixin, integration.IntegrationBuilderMixin, manifest.ManifestBuilderMixin, candidate_validation.CandidateValidationMixin, telemetry.TelemetryMixin, base.CapabilityLifecycleBase)
-    check("facade-identity-mro-and-constructor", all(getattr(service_class, name) is getattr(owner.StatePlanningMixin, name) for name in METHODS) and service_class.__mro__[1:7] == expected_mro and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
+    check("facade-identity-mro-and-constructor", all(getattr(service_class, name) is getattr(owner.StatePlanningMixin, name) for name in METHODS) and service_class.__mro__[-7:-1] == expected_mro and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
 
     with tempfile.TemporaryDirectory(prefix="state-planning-") as directory:
         service = Harness(Path(directory))

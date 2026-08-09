@@ -65,7 +65,7 @@ def main() -> None:
     digest = hashlib.sha256("\n".join(ast.dump(node, include_attributes=False) for node in selected).encode()).hexdigest()
     check("exact-family-ast-and-lines", digest == EXPECTED_AST and sum(node.end_lineno - node.lineno + 1 for node in selected) == 74)
     service_class = facade.CapabilityLifecycleService
-    check("facade-identity-mro-and-constructor", all(getattr(service_class, name) is getattr(owner.ManifestBuilderMixin, name) for name in METHODS) and service_class.__mro__[1:5] == (owner.ManifestBuilderMixin, candidate.CandidateValidationMixin, telemetry.TelemetryMixin, base.CapabilityLifecycleBase) and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
+    check("facade-identity-mro-and-constructor", all(getattr(service_class, name) is getattr(owner.ManifestBuilderMixin, name) for name in METHODS) and service_class.__mro__[-5:-1] == (owner.ManifestBuilderMixin, candidate.CandidateValidationMixin, telemetry.TelemetryMixin, base.CapabilityLifecycleBase) and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
 
     with tempfile.TemporaryDirectory(prefix="manifest-builder-") as directory:
         service = fixture(Path(directory))

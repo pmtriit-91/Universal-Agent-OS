@@ -79,7 +79,7 @@ def main() -> None:
     check("exact-family-ast-and-lines", digest == EXPECTED_AST and method.end_lineno - method.lineno + 1 == 203)
     service_class = facade.CapabilityLifecycleService
     expected_mro = (owner.IntegrationBuilderMixin, manifest.ManifestBuilderMixin, candidate_validation.CandidateValidationMixin, telemetry.TelemetryMixin, base.CapabilityLifecycleBase)
-    check("facade-identity-mro-and-constructor", service_class.build_integration is owner.IntegrationBuilderMixin.build_integration and service_class.__mro__[1:6] == expected_mro and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
+    check("facade-identity-mro-and-constructor", service_class.build_integration is owner.IntegrationBuilderMixin.build_integration and service_class.__mro__[-6:-1] == expected_mro and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase))
 
     service = Harness()
     schema_codes = {item["code"] for item in service.build_integration(source(), {}, NOW)[2]}

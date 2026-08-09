@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-b0-mro-remediation",
+      "title": "Remediate stale capability lifecycle focused MRO assertions",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/capability_lifecycle/test_candidate_validation.py",
+        ".agents/_tools/capability_lifecycle/test_integration_builder.py",
+        ".agents/_tools/capability_lifecycle/test_manifest_builder.py",
+        ".agents/_tools/capability_lifecycle/test_state_planning.py",
+        ".agents/_tools/capability_lifecycle/test_telemetry.py",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "7bc069cb4cea5e322d0632cf1c018dc464a9aa7c",
+      "status": "active",
+      "claimed_at": "2026-08-09T05:16:18Z",
+      "updated_at": "2026-08-09T05:16:18Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-155271fb74673c457e3bcd37.json",
+        ".agents/project/context/handoffs/handoff-316db59ed8b1fd0857cc7c83.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/agent_os_capability_lifecycle.py",
+        ".agents/_tools/capability_lifecycle/topology.json",
+        ".agents/_tools/test-capability-lifecycle.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

@@ -58,7 +58,7 @@ def main() -> None:
         "facade-reexports-owner-with-stable-constructor",
         all(getattr(service_class, name) is getattr(owner.TelemetryMixin, name) for name in METHODS)
         and all(getattr(facade, name) is getattr(owner, name) for name in CONSTANTS)
-        and service_class.__mro__[1:3] == (owner.TelemetryMixin, base.CapabilityLifecycleBase)
+        and service_class.__mro__[-3:-1] == (owner.TelemetryMixin, base.CapabilityLifecycleBase)
         and inspect.signature(service_class) == inspect.signature(base.CapabilityLifecycleBase),
     )
     key = b"k" * 32
