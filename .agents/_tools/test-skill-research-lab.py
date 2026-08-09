@@ -3,41 +3,23 @@
 
 from __future__ import annotations
 
-import argparse
 import json
 import tempfile
 from pathlib import Path
 
-from agent_os_research import inspect_candidate, normalized_receipt_hash, status, validate_candidate
-
-ROOT = Path(__file__).resolve().parents[1]
-CORPUS = ROOT / "evals" / "research-adversarial-corpus.json"
-FULL_COMMIT = "0123456789abcdef0123456789abcdef01234567"
-
-
-def namespace(case: dict, source: Path) -> argparse.Namespace:
-    return argparse.Namespace(
-        source=str(source),
-        candidate_id=case["id"],
-        connector="local",
-        repository=f"https://example.invalid/{case['id']}",
-        commit=case.get("commit", FULL_COMMIT),
-        license=case.get("license", ""),
-        positive=case.get("positive", [f"Use {case['id']} for its intended purpose"]),
-        negative=case.get("negative", ["Prepare vegetable soup for dinner"]),
-        discovered_at="2026-07-19T00:00:00Z",
-    )
-
-
-def materialize(case: dict, source: Path) -> None:
-    for relative, content in case.get("files", {}).items():
-        path = source / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-    for relative, target in case.get("symlinks", {}).items():
-        path = source / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.symlink_to(target)
+from agent_os_research import (
+    inspect_candidate,
+    normalized_receipt_hash,
+    status,
+    validate_candidate,
+)
+from capability_research.test_support import (
+    CANDIDATE_SHARD_SIZE,
+    CORPUS,
+    FULL_COMMIT,
+    materialize,
+    namespace,
+)
 
 
 def main() -> None:
@@ -46,7 +28,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="agent-os-research-") as temporary:
         root = Path(temporary)
         (root / "outside.md").write_text("outside snapshot", encoding="utf-8")
-        for case in document.get("cases", []):
+        for case in document.get("cases", [])[CANDIDATE_SHARD_SIZE:]:
             source = root / case["id"]
             source.mkdir()
             materialize(case, source)

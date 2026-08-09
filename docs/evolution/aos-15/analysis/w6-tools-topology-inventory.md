@@ -2429,3 +2429,43 @@ manifest `391/391` đều PASS. Final Capacity Gate đạt `93/180` source-test,
 
 Final Review verdict: **PASS**. DOM-B9 chỉ được mở sau content commit, durable B8
 handoff và Context Memory refresh; DOM-B10, DOM-B11 cùng successor khác vẫn blocked.
+
+## NAV-DOM-B9 — research candidate-corpus first shard
+
+B9 mở trên base `a9f3682` từ handoff
+`handoff-237544c4afbf96bc85bf440a`. Root baseline độc lập đạt `14/14`, attempt 1,
+zero automatic retry. Corpus có đúng mười một candidate case; inventory khóa case
+1–10 từ `safe-markdown-skill` đến `git-automation` cho B9. Root giữ
+`duplicate-notebook-research` cùng connector, transition và receipt contract, tổng
+bốn case cho B10.
+
+Architecture challenge không có blocker. Material risk là copy fixture, nested anchor
+sai, corpus partition drift và aggregate eval che khuất shard. Thiết kế extract exact
+`namespace`/`materialize` helper sang shared support, khóa boundary bằng
+`CANDIDATE_SHARD_SIZE = 10`, bootstrap tools root cho direct nested invocation và
+đăng ký hai eval bounded `10/10` cùng `4/4`; facade, corpus, runtime, CLI, API và UX
+không đổi.
+
+Capacity Gate đạt `ADMITTED` trước mutation với ceiling `260` source-test, `120`
+documentation, zero data và bảy non-generated path; root cardinality baseline `60`.
+DOM-B10 cùng mọi successor khác vẫn blocked đến exact `10+4=14` parity, topology/eval
+proof, governance/Core gates, Final Review, durable handoff và Context Memory refresh.
+
+### NAV-DOM-B9 Final Review
+
+Candidate-corpus shard đạt `10/10`; root remainder đạt `4/4`, bảo toàn exact
+`10+4=14` behavior dưới hai supervisor độc lập, attempt 1, zero automatic retry.
+Exact `namespace`/`materialize` helper AST được chuyển sang shared support; corpus
+partition giữ case 1–10 ở nested shard và duy nhất `duplicate-notebook-research` cùng
+ba connector/transition/receipt contract ở root. Nested invocation bootstrap tools
+root và topology chỉ phụ thuộc public facade, shared support cùng corpus authority.
+
+Ruff scoped, isolated-cache compile, topology/eval JSON và diff checks sạch. Routing
+sync PASS sau manifest rebuild; documentation `6/6`, phase-review `6/6`,
+capacity-contract `10/10`, portable paths `12/12`, provenance `10/10` và Core working
+manifest `394/394` đều PASS. Final Capacity Gate đạt `153/260` source-test,
+`39/120` documentation, zero data; root cardinality giữ `60` vì root caller chỉ
+được retire tại B10.
+
+Final Review verdict: **PASS**. DOM-B10 chỉ được mở sau content commit, durable B9
+handoff và Context Memory refresh; DOM-B11 cùng successor khác vẫn blocked.

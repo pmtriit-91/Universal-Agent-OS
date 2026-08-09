@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-b9-research-candidate-corpus",
+      "title": "Split ten research candidate corpus cases",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-skill-research-lab.py",
+        ".agents/_tools/capability_research/test_support.py",
+        ".agents/_tools/capability_research/test_candidate_corpus.py",
+        ".agents/_tools/capability_research/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "a9f36829e86430e1a0b07bb76cf6bd8e5ad2f100",
+      "status": "active",
+      "claimed_at": "2026-08-09T07:25:13Z",
+      "updated_at": "2026-08-09T07:25:13Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-237544c4afbf96bc85bf440a.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/test-skill-research-lab.py",
+        ".agents/evals/research-adversarial-corpus.json",
+        ".agents/_tools/agent_os_research.py",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

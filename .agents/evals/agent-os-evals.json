@@ -124,9 +124,17 @@
       "expected_ok": true
     },
     {
+      "id": "capability-research-candidate-corpus",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/capability_research/test_candidate_corpus.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "skill-research-adversarial-gates",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-skill-research-lab.py"],
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {
