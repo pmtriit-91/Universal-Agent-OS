@@ -1,39 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-c11-lock-contracts",
-      "title": "Extract transaction lock contracts and retire lock root",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/test-continuity-transaction-lock.py",
-        ".agents/_tools/continuity_transactions/test_lock_contracts.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/_tools/continuity_portability/test_stale_lock.py",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "d7b74cbb550649b41a8d8f478689169810e24fd9",
-      "status": "active",
-      "claimed_at": "2026-08-09T11:01:26Z",
-      "updated_at": "2026-08-09T11:01:26Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-df7a79e75f3793919868f774.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-continuity-transaction-lock.py",
-        ".agents/_tools/continuity_transactions/test_support.py",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/_tools/continuity_portability/test_stale_lock.py",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "c8f719e75a78917b91a73e4bb6cba866206ededbf47419d145faced6b1f74d70"
+    "sha256": "200b703edb3ff3f8694a2dd85df6c0dfa37370e63b547a09259b6431b2ee6557"
   }
 }
