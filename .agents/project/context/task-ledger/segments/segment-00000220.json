@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000220",
+  "sequence": 220,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3a2b-generation-two-planning",
+      "title": "Compute the registered migration chain and create generation two target plans",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "291944c53a4bc8045dc0d8de7a7fb169396bf8dc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T11:24:48Z",
+      "updated_at": "2026-08-10T11:33:21Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-623c19f65fecd06b30742cdd.json",
+        ".agents/_tools/continuity_transactions/catalog_inventory.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000219",
+  "successor": null
+}
