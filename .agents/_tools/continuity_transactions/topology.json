@@ -101,6 +101,7 @@
       "depends_on": [
         "_tools/continuity_transactions/contracts.py",
         "_tools/agent_os_context_memory.py",
+        "_tools/agent_os_continuity_migration_chain.py",
         "self:path-head-project_path-git_blob-git_path_clean"
       ],
       "focused_shard": "_tools/continuity_transactions/test_catalog_inventory.py"

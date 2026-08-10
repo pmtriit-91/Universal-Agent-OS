@@ -1,11 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a2b HANDED_OFF; P2a3a CAPACITY SPLIT ACTIVE;
+Trạng thái: **P0–P1 HANDED_OFF; P2a2b/P2a3a SPLIT HANDED_OFF; P2a3a1 ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `08e202148fb089f71dd01bcc5fd294b4754d1dc0`
+Base của task: `19b61d96b0d18c06708cff3422cf624224c41b31`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -104,10 +104,11 @@ handoff hoàn chỉnh.
 | P2a2 | Parent split generation contract/doctor admission | Handed off `c899bef` |
 | P2a2a | Generation-2 schema, extension envelope và template | Handed off `6bff064`; refresh `b6473c9` |
 | P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Handed off `d138381`; refresh `b6ae6d7` |
-| P2a3a | Parent split cho registered chain và transaction planning | Capacity split active; task `aos15-w6-p2a3a-capacity-split` |
-| P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Blocked by P2a3a planning handoff |
+| P2a3a | Parent split cho registered chain và transaction planning | Handed off `0937daf`; refresh `eef415b` |
+| P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Active; task `aos15-w6-p2a3a1-chain-inventory` |
 | P2a3a2 | Bind provider chain + ordered evidence vào transaction plan | Blocked by P2a3a1 |
-| P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a2 |
+| P2a3a3 | Admit generation 2 trong transaction catalog initialization | Blocked by P2a3a2 |
+| P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a3 |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
@@ -115,10 +116,10 @@ handoff hoàn chỉnh.
 | P2b | Partial-loss recovery | Blocked by P2a5 |
 | P2c | Clean-clone recovery proof | Blocked by P2b |
 
-P2a3a1 và P2a3a2 là hai child tuần tự, mỗi child có tối đa `8` non-generated path,
-đúng một concern, focused case tối đa `10`, watchdog `120s`, heartbeat `5s`, kill
-toàn process tree và zero retry. P2a3a1 không lập transaction plan; P2a3a2 không
-apply, không sửa receipt và không materialize canonical catalog.
+P2a3a1–P2a3a3 là ba child tuần tự, mỗi child có tối đa `8` non-generated path, đúng
+một concern, focused case tối đa `10`, watchdog `120s`, heartbeat `5s`, kill toàn
+process tree và zero retry. Chúng không apply, không sửa receipt và không materialize
+canonical catalog.
 
 ### SP3 — Release và closeout
 
@@ -180,7 +181,8 @@ không sao chép checkpoint detail vào đây.
   `handoff-510e76de19042a2069c80b83`.
 - Inventory P2a3a tại base `b6ae6d7` thấy tám implementation path/`1.307` dòng nền;
   cộng bốn authority doc thành tối thiểu `12` non-generated path, vượt trần `8`.
-  `STOP_AND_SPLIT` được claim tại `08e2021`; chưa có source mutation.
+  Planning content `ba83283`, handoff `0937daf`, refresh `eef415b`, receipt
+  `handoff-a0dae390ae3389d1df1c2480`; P2a3a1 được claim tại `19b61d9`.
 - Ba deferred recovery shard giữ blob hash:
   `fc31207bd2d1ffff9b5bda7f98b1f0e0cb90907f`,
   `627c3e939cc0345f60dc6edcd3e3d00d993ae90b`,
@@ -213,7 +215,7 @@ registry tạo tám implementation path. Giữ bốn authority projection khiế
 thành `12` path nên Final Review inventory kết luận **STOP_AND_SPLIT** trước behavior
 mutation.
 
-P2a3a được thay bằng hai node:
+P2a3a được thay bằng ba node:
 
 1. `P2a3a1` — register provider generation `1→2`, bind pure bounded chain primitive
    vào catalog inventory và focused inventory shard; exact bốn implementation path
@@ -223,6 +225,9 @@ P2a3a được thay bằng hai node:
    bind ordered path evidence vào plan/validation; exact bốn implementation path
    cộng bốn authority doc, source/test churn tối đa `340`, docs churn tối đa `160`,
    focused case tối đa `10`.
+3. `P2a3a3` — đổi transaction catalog initialization sang generation `2` và focused
+   initializer shard; tối đa hai implementation path cộng bốn authority doc,
+   source/test churn tối đa `260`, docs churn tối đa `160`, focused case tối đa `10`.
 
 Constitution First không suy diễn mission hoặc user truth mới khi Project Genesis
 vẫn `missing`; boundary kỹ thuật tiếp tục lấy từ roadmap/phase contract đã xác nhận.
@@ -232,6 +237,12 @@ vào planner phá no-write boundary. Risk cần khóa ở child là registry/pro
 path missing/ambiguous/cycle, intermediate generation bị ghi và ordered evidence
 không khớp target; mọi lỗi phải fail closed trước write.
 
+Initial verification P2a3a1 phát hiện W4 aggregate dừng trước apply vì initializer
+vẫn dựng generation `1`, bị generation-2 shape gate trả
+`CONTINUITY_GENERATION_UNSUPPORTED`. Call path này không đi qua registry mới và tồn
+tại từ P2a2a/P2a2b; P2a3a1 giữ exact fail-closed/no-write. Finding material được
+remediate bằng P2a3a3 thay vì kéo initializer vào current child hoặc bỏ aggregate.
+
 Mỗi child có Final Review, content commit, terminal handoff và Context Memory refresh
 riêng. P2a3b+, export/restore, canonical catalog và deferred shard tiếp tục blocked.
 
@@ -240,6 +251,23 @@ manifest sinh lại; growth `0` source/test, `44/160` documentation, `0` data.
 Documentation `6/6`, phase review `6/6`, portable paths `12/12`, manifest provenance
 `10/10`, capacity `ADMITTED`, lifecycle/Core `428/428` và diff check đều pass ở
 attempt một, zero automatic retry.
+
+## P2a3a1 implementation checkpoint
+
+Final Review: **PASS_AFTER_REMEDIATION**. Migration registry version `2` đăng ký đúng
+hai hop `0→1→2`; catalog inventory chỉ nhận provider built-in khớp generation pair và
+expose pure `migration_chain()` qua primitive bounded đã handoff. Invalid provider,
+missing path và registry error đều fail closed; P2a3a1 không lập plan, apply, sửa
+receipt hoặc đổi byte canonical generation `1`.
+
+Focused inventory đạt `10/10`, pure chain `10/10`, canonical/no-write boundary `6/6`,
+transition owner `8/8` và initializer owner `8/8`. Compile, Ruff, Pyright, JSON,
+documentation/phase `6/6` + `6/6`, portable paths `12/12`, provenance `10/10`,
+lifecycle/Core `428/428` và diff check pass dưới watchdog. Capacity `ADMITTED` tại
+`48/220` source/test line, `37/160` docs line và `604/4096` data byte. W4 aggregate
+diagnostic không được claim pass: nó dừng ở legacy initializer
+generation `1`; finding được route sang P2a3a3 và clean suite chạy attempt một, zero
+automatic retry.
 
 ## Acceptance theo sub-plan còn mở
 

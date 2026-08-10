@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eight focused checks for continuity catalog inventory extraction."""
+"""Ten focused checks for continuity catalog inventory and migration chains."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ facade = importlib.import_module("agent_os_continuity_transactions")
 owner = importlib.import_module("continuity_transactions.catalog_inventory")
 METHODS = (
     "migration_registry",
+    "migration_chain",
     "source_inventory",
     "critical_set",
     "catalog_source_paths",
@@ -25,7 +26,8 @@ METHODS = (
     "source_descriptor",
 )
 METHOD_HASHES = {
-    "migration_registry": "e61291a156633082b16287cb5d62b037332d3926bb4f04618d0e7030c2112b08",
+    "migration_registry": "619f43128bdc4657295db5a92c66ce1e8a779e096e80768d77a096c81eecbbdd",
+    "migration_chain": "753b8b60ff541b2c3fcbd3df99bf5f349336a809dbc16f7920c5c2dd8cd10931",
     "source_inventory": "fc6b4c39dbb43a696925b29f5e83719bd998e96f68e299a40b5948f4714ee611",
     "critical_set": "c66b277c306359699486a43273d754d10926f85e2d9e9ee3bae48b580538a570",
     "catalog_source_paths": "ee9a90676337ed506e507df1864edb7ff6bcdb5317072c4892423af51d716a23",
@@ -34,6 +36,7 @@ METHOD_HASHES = {
 }
 SIGNATURES = {
     "migration_registry": "(self) -> 'tuple[dict[tuple[int, int], dict[str, Any]], list[str]]'",
+    "migration_chain": "(self, source_generation: 'int', target_generation: 'int') -> 'tuple[list[dict[str, Any]] | None, list[str]]'",
     "source_inventory": "(self, paths: 'set[str]') -> 'tuple[list[dict[str, Any]], str]'",
     "critical_set": "(catalog: 'Any') -> 'list[str]'",
     "catalog_source_paths": "(catalog: 'Any') -> 'set[str]'",
@@ -57,6 +60,7 @@ def main() -> None:
     entries = {item["entrypoint"]: item for item in topology["entries"]}
     owner_path = "_tools/continuity_transactions/catalog_inventory.py"
     required = {"_tools/continuity_transactions/contracts.py", "_tools/agent_os_context_memory.py",
+                "_tools/agent_os_continuity_migration_chain.py",
                 "self:path-head-project_path-git_blob-git_path_clean"}
     check("topology-routes-catalog-inventory-and-self-dependencies",
           owner_path in entries[topology["public_facade"]]["depends_on"]
@@ -65,7 +69,7 @@ def main() -> None:
     owner_source = (TOOLS_ROOT / "continuity_transactions/catalog_inventory.py").read_text()
     facade_source = (TOOLS_ROOT / "agent_os_continuity_transactions.py").read_text()
     nodes = method_nodes(owner_source, "CatalogInventoryMixin")
-    check("six-method-family-has-one-one-way-source-owner",
+    check("seven-method-family-has-one-one-way-source-owner",
           "agent_os_continuity_transactions" not in owner_source and tuple(nodes) == METHODS
           and method_nodes(facade_source, "ContinuityTransactionService") == {})
     service, mixin = facade.ContinuityTransactionService, owner.CatalogInventoryMixin
@@ -86,23 +90,40 @@ def main() -> None:
     instance = service.__new__(service)
     instance.head = lambda: "a" * 40
     check("self-dispatch-and-instance-monkeypatch-remain-open",
-          {"path", "head", "project_path", "git_blob", "git_path_clean", "head_document"} <= calls
+          {"path", "head", "project_path", "git_blob", "git_path_clean", "head_document",
+           "migration_registry"} <= calls
           and instance.head() == "a" * 40)
 
     valid_entry = {field: None for field in facade.MIGRATION_FIELDS}
     valid_entry.update(migration_id="v0-v1", source_generation=0, target_generation=1,
                        provider="builtin:continuity-catalog-draft-v0-to-v1", source_fields=["x"],
                        preserve_reference_bytes=True, reject_unknown_fields=True, requires_backup=True)
+    generation_two = dict(valid_entry, migration_id="v1-v2", source_generation=1,
+                          target_generation=2, provider="builtin:continuity-catalog-v1-to-v2")
     registry = {"schema_version": 1, "registry_id": "universal-continuity-migrations",
-                "registry_version": 1, "migrations": [valid_entry]}
+                "registry_version": 2, "migrations": [valid_entry, generation_two]}
     owner.load_json = lambda path: registry
     instance.path = lambda relative: Path(relative)
     duplicate = dict(registry, migrations=[valid_entry, valid_entry])
     ok_registry = instance.migration_registry()
     owner.load_json = lambda path: duplicate
     check("migration-registry-valid-and-duplicate-generation-fails-closed",
-          ok_registry == ({(0, 1): valid_entry}, [])
+          ok_registry == ({(0, 1): valid_entry, (1, 2): generation_two}, [])
           and instance.migration_registry()[1] == ["CONTINUITY_MIGRATION_ENTRY_INVALID"])
+
+    owner.load_json = lambda path: registry
+    chain, chain_errors = instance.migration_chain(0, 2)
+    check("registered-two-hop-chain-is-exposed-in-source-order",
+          chain_errors == [] and chain is not None
+          and [item["migration_id"] for item in chain] == ["v0-v1", "v1-v2"])
+    wrong_provider = dict(generation_two, provider="builtin:unknown")
+    owner.load_json = lambda path: dict(registry, migrations=[valid_entry, wrong_provider])
+    invalid_provider = instance.migration_chain(0, 2)
+    owner.load_json = lambda path: dict(registry, migrations=[valid_entry])
+    missing_path = instance.migration_chain(0, 2)
+    check("invalid-provider-and-missing-chain-fail-closed",
+          invalid_provider == (None, ["CONTINUITY_MIGRATION_ENTRY_INVALID"])
+          and missing_path == (None, ["CONTINUITY_MIGRATION_CHAIN_NOT_FOUND"]))
 
     catalog = {"references": [
         {"reference_id": "required", "requirement": "required", "lifecycle": "active",

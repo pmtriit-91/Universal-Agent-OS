@@ -27,7 +27,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `b6ae6d7`, receipt `handoff-510e76de19042a2069c80b83`.
 - Inventory P2a3a trên post-BR5 topology xác nhận tám implementation path/`1.307`
   dòng nền; cùng bốn authority doc thành `12` path nên đã `STOP_AND_SPLIT`. Planning
-  task `aos15-w6-p2a3a-capacity-split` được claim tại `08e2021`, zero source mutation.
+  content `ba83283`, handoff `0937daf`, refresh `eef415b`, receipt
+  `handoff-a0dae390ae3389d1df1c2480`.
+- P2a3a1 registry/chain admission đang active qua task
+  `aos15-w6-p2a3a1-chain-inventory`, claim `19b61d9`. Working checkpoint đã đăng ký
+  hai hop `0→1→2`, focused `10/10`, pure chain `10/10`, canonical/no-write `6/6` và
+  Capacity `ADMITTED`; Final Review là `PASS_AFTER_REMEDIATION` do initializer debt
+  được tách sang P2a3a3.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -47,20 +53,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất planning checkpoint `aos15-w6-p2a3a-capacity-split` trên đúng bốn authority
-   doc, tối đa `160` docs churn, `0` source/test line, `0` data byte và `0`
-   executable case.
-2. Sau terminal handoff + refresh, chỉ claim P2a3a1: registry/provider admission,
-   catalog-inventory chain binding, focused inventory shard và topology; tối đa tám
+1. Hoàn tất riêng P2a3a1: registry/provider admission, catalog-inventory chain
+   binding, focused inventory shard và topology; tối đa tám
    non-generated path, `220` source/test line, `4.096` data byte, `160` docs line và
    `10` case.
-3. Giữ P2a3a2, P2a3b+, P2a4+, canonical catalog và deferred W6 shard blocked đến
+2. Giữ P2a3a2, P2a3a3, P2a3b+, P2a4+, canonical catalog và deferred W6 shard blocked đến
    predecessor handoff riêng; P2a3a1 không lập plan hoặc apply write.
+3. W4 aggregate hiện dừng ở initializer generation `1` với
+   `CONTINUITY_GENERATION_UNSUPPORTED`; P2a3a1 phải chứng minh exact fail-closed và
+   zero write, P2a3a3 mới sở hữu remediation initializer.
 4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 
 P2a3a2 chỉ mở sau P2a3a1 và sở hữu provider-chain target cùng ordered plan evidence;
-P2a3b mới sở hữu apply/rollback và receipt. Mọi command dùng watchdog `120s`,
+P2a3a3 sở hữu initializer generation `2`; P2a3b mới sở hữu apply/rollback và receipt.
+Mọi command dùng watchdog `120s`,
 heartbeat `5s`, kill toàn process tree và zero retry.
 
 ## Authority và điều hướng

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3a-capacity-split",
-  "created_at": "2026-08-10T09:44:58Z",
+  "release_id": "aos15-w6-p2a3a1-chain-inventory",
+  "created_at": "2026-08-10T09:56:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "08e202148fb089f71dd01bcc5fd294b4754d1dc0"
+    "created_from_repository_head": "19b61d9ad30bb07a0d4f515f7e2b04b4c26afa39"
   },
   "excluded_scopes": [
     "project/**",
@@ -820,7 +820,7 @@
     {
       "path": "_tools/continuity_transactions/catalog_inventory.py",
       "type": "file",
-      "sha256": "2da45bb6eafef160ab5271492e6570587bef6d8615f7f4f6b0fba14f4177c96b"
+      "sha256": "9fb2131e2d4c6c076a745a011a3fae350572e240c691aca9d9b9b961c33b7539"
     },
     {
       "path": "_tools/continuity_transactions/contracts.py",
@@ -855,7 +855,7 @@
     {
       "path": "_tools/continuity_transactions/test_catalog_inventory.py",
       "type": "file",
-      "sha256": "5777b14e7d242f6e0aaa582df41b72c9fa95466f49e2b96bcc793e8b8f3050eb"
+      "sha256": "89ddf9958d2f477de17d23ec947ac530f77746e01e624c39cb6966757f490539"
     },
     {
       "path": "_tools/continuity_transactions/test_contracts.py",
@@ -910,7 +910,7 @@
     {
       "path": "_tools/continuity_transactions/topology.json",
       "type": "file",
-      "sha256": "8ff90b5386c45f3eff4e8a2bc2544ff6cea50935d96d45c759321746cd49450a"
+      "sha256": "4a3285b2749cf179459296c2d853780f56f20fcf4c279ac09b57ab4c856a5d30"
     },
     {
       "path": "_tools/continuity_transactions/transition_planning.py",
@@ -1695,7 +1695,7 @@
     {
       "path": "memory/continuity-migrations.json",
       "type": "file",
-      "sha256": "e71b697f22727411d6c536e86491955626e0e67572431bde861536c5d073c5e4"
+      "sha256": "d8b2af4aee15fcf9e3f2c85c3150f2898e35eb4a31cb5e09130d390c84f867ca"
     },
     {
       "path": "memory/continuity-record-types.json",

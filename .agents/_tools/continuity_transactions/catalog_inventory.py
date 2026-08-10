@@ -6,6 +6,10 @@ from typing import Any
 
 from agent_os_context_memory import canonical_hash, sha256_bytes
 from agent_os_continuity import load_json
+from agent_os_continuity_migration_chain import (
+    MigrationChainError,
+    resolve_migration_chain,
+)
 from continuity_transactions.contracts import (
     DEFAULT_SOURCE_PATHS,
     MIGRATION_FIELDS,
@@ -13,6 +17,11 @@ from continuity_transactions.contracts import (
     MIGRATION_REGISTRY_REL,
     strict_document,
 )
+
+SUPPORTED_MIGRATION_PROVIDERS = {
+    (0, 1): "builtin:continuity-catalog-draft-v0-to-v1",
+    (1, 2): "builtin:continuity-catalog-v1-to-v2",
+}
 
 
 def read_bytes(path: Path) -> bytes | None:
@@ -55,7 +64,7 @@ class CatalogInventoryMixin:
                 or target <= source
                 or key in by_generation
                 or not isinstance(entry.get("migration_id"), str)
-                or entry.get("provider") != "builtin:continuity-catalog-draft-v0-to-v1"
+                or entry.get("provider") != SUPPORTED_MIGRATION_PROVIDERS.get(key)
                 or not isinstance(fields, list)
                 or not fields
                 or len(fields) != len(set(fields))
@@ -68,6 +77,24 @@ class CatalogInventoryMixin:
                 continue
             by_generation[key] = entry
         return by_generation, errors
+
+    def migration_chain(
+        self,
+        source_generation: int,
+        target_generation: int,
+    ) -> tuple[list[dict[str, Any]] | None, list[str]]:
+        migrations, errors = self.migration_registry()
+        if errors:
+            return None, errors
+        try:
+            chain = resolve_migration_chain(
+                list(migrations.values()),
+                source_generation,
+                target_generation,
+            )
+        except MigrationChainError as error:
+            return None, [error.reason_code]
+        return chain, []
 
     def source_inventory(self, paths: set[str]) -> tuple[list[dict[str, Any]], str]:
         head = self.head()

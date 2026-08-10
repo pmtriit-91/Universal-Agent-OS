@@ -388,9 +388,10 @@ Công việc:
   stale-lock recovery, multi-generation, partial-loss và clean-clone.
 
 Ba W6 safety gate đầu, generation-2 contract/doctor admission, BR remediation và NAV
-containment đã handoff. Multi-generation đang đi qua transaction path trước
-portability và canonical migration. Trạng thái task, decomposition, commit và receipt
-chi tiết thuộc W6 registry, Context Memory và current status, không thuộc roadmap.
+containment đã handoff. Multi-generation đang đi qua registered chain, transaction
+plan và current-generation initializer trước apply/receipt, portability và canonical
+migration. Trạng thái task, decomposition, commit và receipt chi tiết thuộc W6
+registry, Context Memory và current status, không thuộc roadmap.
 
 Exit gate:
 
