@@ -21,6 +21,7 @@
       "governance_shard": "_tools/tooling_topology/test_task_capacity_contract.py",
       "preflight_shard": "_tools/tooling_topology/test_preflight_capacity_admission.py",
       "growth_support": "_tools/tooling_topology/task_growth_support.py",
+      "growth_contract_shard": "_tools/tooling_topology/test_task_growth_contract.py",
       "focused_shard": "_tools/test-task-growth-ratchet.py"
     }
   ]

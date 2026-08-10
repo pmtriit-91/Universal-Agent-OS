@@ -5172,6 +5172,45 @@ AST/order/topology/eval/mode và capacity proof; Core đạt
 commit, durable G4 handoff và Context Memory refresh; DOM-G6–G8, NAV-X và P2a2b vẫn
 blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
 
+## NAV-DOM-G5 — growth/path/budget/byte focused contract
+
+DOM-G5 mở trên claim commit `3ffb755` từ handoff
+`handoff-c46d9826945b81db837ff02c` sau Context Memory `FRESH`. Boundary chỉ tách chín
+case đầu từ `clean-baseline-is-admitted` đến `byte-bound-is-enforced`; ba case
+tools-root cardinality cuối vẫn ở canonical root và DOM-G6 chưa mở. Baseline root có
+198 dòng, 6.764 byte, mode `100755`; chín ID growth giữ order SHA-256
+`99221fada7779570f9a2dade2c4f5ba0ed94c2cdf55c275043542f59d080d7fd`, ba ID root
+giữ `084267a7913bc111f45fde4b081380b3705bc900471a5b350ee00d71e0c7a493`, aggregate
+giữ `8fcd30a890a8d9720ed5b817706c66c1795d3e4eb03880c21ebfc0d2aada9571`.
+
+Architecture challenge xác định hai coupling material: nested shard phải resolve CLI
+`agent_os_capacity.py` từ tools root thay vì sibling directory, và aggregate chạy hai
+Git fixture độc lập nhưng vẫn phải giữ exact result order/output. Control là
+`TOOLS_ROOT = Path(__file__).resolve().parents[1]`, một nguồn
+`evaluate_growth_contract()` trả chín result, root nối chín result đó trước ba case
+còn lại, exact check-call AST, exact ID order, một owner và zero reverse import.
+Capacity implementation, shared fixture, eval path, product, UX, API và CLI đều không
+đổi.
+
+Implementation tạo `tooling_topology/test_task_growth_contract.py`, thêm duy nhất
+`growth_contract_shard` dưới owner `task-capacity-admission`, và giữ
+`focused_shard` trỏ canonical root. Exact proof xác nhận cả chín moved check AST và ba
+root check AST bằng baseline, `TOOL` resolve đúng `.agents/_tools/agent_os_capacity.py`,
+root mode `100755`, shard mode `100644`, không import ngược và đúng một owner.
+
+### NAV-DOM-G5 bounded Final Review
+
+Focused đạt `9/9`, aggregate đạt `12/12`; capacity `10/10`, preflight `6/6`, shared
+và release-tree `8/8 + 8/8`, documentation và phase review `6/6 + 6/6`, portable
+`12/12`, provenance `10/10`. Tất cả supervisor attempt 1, zero automatic retry, không
+timeout hoặc pending case; Ruff, Pyright, compile và JSON đều sạch. Capacity Gate ban
+đầu đạt `ADMITTED` với source-test `140/420`, zero data, không offending path và
+direct `_tools` cardinality giữ `42→42`. Exact staged-patch clean clone lặp lại focused
+`9/9`, aggregate `12/12`, toàn bộ regression, AST/order/topology/eval/mode và capacity
+proof; Core đạt `427/427`. Bounded Final Review verdict: **PASS**. Chỉ DOM-G6 được
+phép mở sau content commit, durable G5 handoff và Context Memory refresh; DOM-G7–G8,
+NAV-X và P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff

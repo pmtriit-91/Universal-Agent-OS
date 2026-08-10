@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-g4-growth-support-extraction",
-  "created_at": "2026-08-10T07:16:44Z",
+  "release_id": "aos15-w6-nav-dom-g5-growth-contract-shard",
+  "created_at": "2026-08-10T07:26:18Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "3dadbf917f458f698bdaf238ca2e089844b37b1d"
+    "created_from_repository_head": "3ffb7558ef088ffc16575a268b56e8de1c1b7137"
   },
   "excluded_scopes": [
     "project/**",
@@ -1255,7 +1255,7 @@
     {
       "path": "_tools/test-task-growth-ratchet.py",
       "type": "file",
-      "sha256": "d6baeaa88cdc54986141278b2b109d6763a8ade229a0f68cec290deb56a7e73e"
+      "sha256": "9efdcdb9637ce7b82545f69ef8b2db68f87dbde37e22fb563daaced085d7ddd8"
     },
     {
       "path": "_tools/tooling_topology/root_cardinality.py",
@@ -1283,9 +1283,14 @@
       "sha256": "ad20735a4097d2185eb3a6a97c28a4aaa8aec074d06149b264c97104e640807e"
     },
     {
+      "path": "_tools/tooling_topology/test_task_growth_contract.py",
+      "type": "file",
+      "sha256": "a83a9e40c65004be4cb4f018f941230e0b87e3e193f0cc411e30b8391bf165d4"
+    },
+    {
       "path": "_tools/tooling_topology/topology.json",
       "type": "file",
-      "sha256": "c72d76c93212df8ec6aed3d778dfb38b9d9b9b0d78d8473c2bb986baf59fa13c"
+      "sha256": "9214bdf6d319f62be9ebe09a416711c9b6497f054bb28a68da3f365b4d78b56b"
     },
     {
       "path": "_tools/update-manifest.py",
