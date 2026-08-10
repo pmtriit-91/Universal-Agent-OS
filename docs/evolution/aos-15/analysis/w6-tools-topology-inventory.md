@@ -5045,3 +5045,42 @@ ceiling `220`, zero data và không có offending path. Bounded Final Review ver
 Chỉ DOM-G1 được phép mở sau content commit, durable G0 handoff và Context Memory
 refresh; G2–G8, NAV-X và P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến
 trigger `P3c`.
+
+## NAV-DOM-G1 — task-ledger v2 contract relocation
+
+DOM-G1 mở trên claim commit `2634dd3` từ handoff
+`handoff-f7b1805d7b973cab5e639fbf` sau Context Memory refresh `FRESH`. Root baseline
+có 79 dòng, 3.453 byte, mode `100644`, SHA-256 `62a26e64`; 10 function giữ aggregate
+AST SHA-256 `01610448288d8cc4281787c175ff1b30462f4325e8e8142fe79232b1d18f66ae`
+và tám case giữ order SHA-256
+`e7e820a46576de6689baeb8b0f56f453dd6124c0fc93cf6b0400cf7359c6218b`.
+
+Architecture challenge không có blocker. Root không có executable caller nhưng không
+phải dead code: nó xác nhận ba Core schema task-ledger v2, active facade, explicit
+history, hash/bounds, terminal status và project-linked rollover. Durable owner hiện
+hành là entry `task-ledger` trong `module-topology.json`; vì vậy relocation chỉ thêm
+một `contract_shard`, không tạo topology hoặc public facade cạnh tranh. Product, UX,
+API, CLI, Core schema và runtime behavior là non-goal bất biến.
+
+Implementation chuyển fixture tới
+`context_memory/test_task_ledger_v2_contract.py`, đổi duy nhất root resolution thành
+`TOOLS_ROOT.parent`, format cơ học và retire root cũ. Toàn bộ function AST cùng case
+order giữ exact baseline; focused đạt `8/8`, Context Memory ledger và transition
+regression cùng đạt `10/10`. Mọi shard chạy attempt 1, zero automatic retry, không
+timeout, không pending case và stream đóng sạch.
+
+### NAV-DOM-G1 bounded Final Review
+
+Module topology có đúng một `contract_shard` dưới owner `task-ledger`; nested path là
+live route duy nhất, root cũ absent và executable scan không còn reference cũ. Mode
+giữ `100644`; Ruff, format, Pyright, compile, JSON và diff checks sạch. Shared/release
+tree `8/8`, documentation/phase-review `6/6`, capacity `10/10`, growth/portable/
+root-cardinality `12/12`, provenance `10/10` và Core `425/425` đều pass.
+
+Final Capacity Gate đạt `ADMITTED` với source-test trong ceiling `420`, documentation
+trong ceiling `120`, zero data, không offending path và tools-root cardinality
+`45→44`. Exact staged-patch clean clone lặp lại focused `8/8`, ledger/transition
+`10/10 + 10/10`, exact AST/order/topology/mode, zero-live-root, governance gates và
+Core `425/425`. Bounded Final Review verdict: **PASS**. Chỉ DOM-G2 được phép mở sau
+content commit, durable G1 handoff và Context Memory refresh; G3–G8, NAV-X và P2a2b
+vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.

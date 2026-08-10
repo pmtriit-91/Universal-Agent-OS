@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-g0-capacity-ledger-inventory",
-  "created_at": "2026-08-10T06:38:05Z",
+  "release_id": "aos15-w6-nav-dom-g1-task-ledger-v2-contract",
+  "created_at": "2026-08-10T06:44:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c3b7e7c105364486893a688ec6828ea8ca758e82"
+    "created_from_repository_head": "2634dd341db29585bc44bce8ef1d89e587999f3e"
   },
   "excluded_scopes": [
     "project/**",
@@ -491,6 +491,11 @@
       "path": "_tools/context_memory/test_task_ledger_v2_clean_clone.py",
       "type": "file",
       "sha256": "fee9e55c1202e2c6c7aba85653c2a8eec6cdd729cc9817348f20349624f64651"
+    },
+    {
+      "path": "_tools/context_memory/test_task_ledger_v2_contract.py",
+      "type": "file",
+      "sha256": "9cb6b22a0d8da3295f0513426242dfb6b7fa01ab5114d86768f7228e7822965b"
     },
     {
       "path": "_tools/context_memory/test_task_ledger_v2_migration.py",
@@ -1085,7 +1090,7 @@
     {
       "path": "_tools/module-topology.json",
       "type": "file",
-      "sha256": "f22505a2d5b886945763059193441c8d354c5e23af94ca05edd312169b4efc79"
+      "sha256": "f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498"
     },
     {
       "path": "_tools/notebooklm_research/test_behavioral_contract.py",
@@ -1261,11 +1266,6 @@
       "path": "_tools/test-task-growth-ratchet.py",
       "type": "file",
       "sha256": "7af55e20720db1139dd40517f7a2a2c7303433c88cb8483fde2b6a6bbeda81f4"
-    },
-    {
-      "path": "_tools/test-task-ledger-v2-contract.py",
-      "type": "file",
-      "sha256": "62a26e646abded46baa5454c2b736704317d984944ff845d40178bcb5eec6880"
     },
     {
       "path": "_tools/tooling_topology/root_cardinality.py",

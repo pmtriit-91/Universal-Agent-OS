@@ -60,6 +60,7 @@
       "role": "v1-validation-and-plan-builder",
       "depends_on": ["_tools/agent_os_paths.py"],
       "focused_shard": "_tools/context_memory/test_task_ledger.py",
+      "contract_shard": "_tools/context_memory/test_task_ledger_v2_contract.py",
       "transition_shard": "_tools/context_memory/test_task_ledger_v2_transition.py",
       "migration_shard": "_tools/context_memory/test_task_ledger_v2_migration.py",
       "clean_clone_shard": "_tools/context_memory/test_task_ledger_v2_clean_clone.py"
