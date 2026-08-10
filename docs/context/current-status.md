@@ -38,10 +38,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - P2a3a2a đã đóng tại content `456bddd`, handoff `f0aa21e`, refresh `0b725ea`,
   receipt `handoff-623c19f65fecd06b30742cdd`; ordered path và generation-2
   target-extension binding đạt `PASS_AFTER_REMEDIATION`.
-- P2a3a2b đã claim tại `02aeca3` trên exact transition-planning owner, focused shard
-  và ba authority projection. Planner hiện compute full registered chain trong memory,
-  tạo generation-2 target/plan cùng ordered evidence; Final Review
-  `PASS_AFTER_REMEDIATION`, đang chờ content commit/handoff.
+- P2a3a2b đã đóng tại content `291944c`, handoff `8943c2d`, refresh `33f84f9`, receipt
+  `handoff-f04811dcbe51ba8cd5035786`; planner tạo generation-2 target/plan cùng ordered
+  evidence và không ghi canonical source.
+- P2a3a3 đã claim tại `4e043bc` trên exact initializer owner, focused shard và bốn
+  authority projection. Initial catalog nay là generation `2` với extension history
+  rỗng; focused `9/9`, boundary `6/6`, Final Review `PASS_AFTER_REMEDIATION`, đang
+  chờ content commit/handoff.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -61,16 +64,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review P2a3a2b trên `transition_planning.py`, owner shard và ba
-   authority projection; giữ tối đa `260` source/test line, `140` docs line và `10`
-   focused case, sau đó content commit + terminal handoff + refresh.
-2. Chỉ sau handoff đó mới inventory/claim P2a3a3 để đổi transaction initializer sang
-   generation `2` và giữ owner shard riêng.
-3. Giữ P2a3b+, P2a4+, canonical catalog và deferred W6 shard
+1. Hoàn tất content commit, terminal handoff và refresh P2a3a3; giữ tối đa `260`
+   source/test line, `160` docs line, zero data và `10` focused case.
+2. Sau handoff đó mới inventory/claim P2a3b cho atomic multi-hop apply/rollback,
+   ordered receipt và hai W4 expectation generation `1` đã hết hiệu lực.
+3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
-4. W4 aggregate hiện dừng ở initializer generation `1` với
-   `CONTINUITY_GENERATION_UNSUPPORTED`; P2a3a1 đã chứng minh exact fail-closed và
-   zero write, P2a3a3 mới sở hữu remediation initializer.
+4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration
+   generation `1` cũ bị route sang P2a3b, các failure/no-write case còn lại pass.
 5. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 

@@ -1,6 +1,6 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a3a2 HANDED_OFF; P2a3a2a ACTIVE;
+Trạng thái: **P0–P1 HANDED_OFF; P2a3a2b HANDED_OFF; P2a3a3 ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -63,7 +63,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3a2a]
+            P2a multi-generation [active at P2a3a3]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -108,8 +108,8 @@ handoff hoàn chỉnh.
 | P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Handed off `ee74c62`; refresh `ca766c4` |
 | P2a3a2 | Parent split cho ordered plan validation và generation-2 target planning | Handed off `28950cd`; refresh `1135f4a` |
 | P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Handed off `f0aa21e`; refresh `0b725ea` |
-| P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Active; task `aos15-w6-p2a3a2b-generation-two-planning` |
-| P2a3a3 | Admit generation 2 trong transaction catalog initialization | Blocked by P2a3a2b |
+| P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Handed off `8943c2d`; refresh `33f84f9` |
+| P2a3a3 | Admit generation 2 trong transaction catalog initialization | Active; task `aos15-w6-p2a3a3-generation-two-initializer` |
 | P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a3 |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
@@ -349,7 +349,25 @@ initializer cũ vẫn fail closed và canonical bytes không đổi. Không sử
 claim. Suite chạy attempt một cho mỗi invocation, timeout `120s`, heartbeat `5s` và
 zero automatic retry. Capacity `ADMITTED` tại `125/260` source-test line, `30/140`
 documentation line, zero data, đúng năm non-generated path và root cardinality `40`.
-P2a3a3 vẫn blocked đến terminal handoff và Context Memory refresh của checkpoint này.
+P2a3a3 đã được mở sau terminal handoff và Context Memory refresh của checkpoint này.
+
+## P2a3a3 implementation checkpoint
+
+Transaction initializer dựng catalog generation `2` với `migration_extensions` rỗng,
+giữ bảy reference, revision đầu tiên và Core/profile hash. `plan_initialize()` tạo
+target/plan hợp lệ nhưng không ghi catalog hoặc projection trước apply; application-
+owned canonical catalog vẫn generation `1` và byte-stable. Apply/rollback, ordered
+receipt và canonical migration tiếp tục thuộc P2a3b+.
+
+Final Review: **PASS_AFTER_REMEDIATION**. Focused initializer đạt `9/9`, boundary
+proof `6/6`; transition, plan validation, contracts, inventory, pure chain, apply,
+receipt và recovery owner regressions đều pass. Hai W4 aggregate lịch sử chỉ dừng ở
+assertion generation `1` đã hết hiệu lực (`5/6` và `4/5`); không sửa shard ngoài
+claim, và route việc đồng bộ apply/receipt expectation sang P2a3b. Compile, Ruff,
+Pyright, documentation/phase, portable paths, provenance, lifecycle/Core, capacity,
+canonical no-write và diff check đều pass dưới watchdog `120s`, heartbeat `5s`, một
+attempt và zero retry. Capacity giữ `ADMITTED` tại `20/260` source-test line,
+`21/160` documentation line, zero data, sáu non-generated path và cardinality `40`.
 
 ## Acceptance theo sub-plan còn mở
 

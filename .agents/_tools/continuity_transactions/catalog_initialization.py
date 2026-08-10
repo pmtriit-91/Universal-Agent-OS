@@ -177,7 +177,7 @@ class CatalogInitializationMixin:
         if errors:
             return None, list(dict.fromkeys(errors))
         return {
-            "schema_version": 1,
+            "schema_version": 2,
             "project_id": project_id,
             "catalog_id": f"continuity-{project_id}",
             "catalog_revision": 1,
@@ -191,6 +191,7 @@ class CatalogInitializationMixin:
                 "profile_version": 1,
                 "profile_sha256": sha256_bytes(profile.read_bytes()),
             },
+            "migration_extensions": [],
             "references": references,
             "created_at": timestamp,
             "updated_at": timestamp,

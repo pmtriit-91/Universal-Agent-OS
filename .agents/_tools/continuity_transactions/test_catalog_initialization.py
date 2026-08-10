@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Eight focused checks for continuity catalog initialization extraction."""
+"""Nine focused checks for continuity catalog initialization extraction."""
 
 from __future__ import annotations
 
 import ast
+import base64
 import hashlib
 import importlib
 import inspect
@@ -18,9 +19,10 @@ TOOLS_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS_ROOT))
 facade = importlib.import_module("agent_os_continuity_transactions")
 owner = importlib.import_module("continuity_transactions.catalog_initialization")
+support = importlib.import_module("continuity_transactions.test_support")
 METHODS = ("initial_catalog", "validate_target", "projection_for")
 METHOD_HASHES = {
-    "initial_catalog": "cb49bad2a37cfb9ede80ccdd620553a5753d7caed69e64e7118cd12ac205a55a",
+    "initial_catalog": "daf1d8129c5e0c773e627f845adafe2eabf57dc3ef9e65cb55967cf4999c2eea",
     "validate_target": "84ea3cf3779339a4aee870a99ae1b593e6efd8bbb1f3e91301283b3ad37d8235",
     "projection_for": "29461ff43716e79309e5d2e91aa6b78550de61b01acaf8ddae6baa230bc7e69b",
 }
@@ -96,7 +98,24 @@ def main() -> None:
         catalog, errors = instance.initial_catalog()
     check("initial-catalog-preserves-seven-reference-contract",
           errors == [] and catalog is not None and catalog["project_id"] == "project-a"
+          and catalog["schema_version"] == 2 and catalog["migration_extensions"] == []
           and len(catalog["references"]) == 7 and catalog["catalog_revision"] == 1)
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = support.make_fixture(Path(directory), configured=False)
+        service = facade.ContinuityTransactionService(root)
+        plan = service.plan_initialize()
+        changes = {change["path"]: change for change in plan.get("plan", {}).get("changes", [])}
+        catalog_change = changes.get(facade.CATALOG_REL, {})
+        planned_catalog = json.loads(base64.b64decode(catalog_change.get("after_base64", "e30=")))
+        check("generation-two-initialize-plan-is-valid-and-does-not-write-canonical-targets",
+              plan.get("ok") is True and plan["plan"]["operation"] == "initialize"
+              and plan["plan"]["metadata"]["source_generation"] is None
+              and plan["plan"]["metadata"]["target_generation"] == 2
+              and planned_catalog.get("schema_version") == 2
+              and planned_catalog.get("migration_extensions") == []
+              and not (root / facade.CATALOG_REL).exists()
+              and not (root / facade.PROJECTION_REL).exists())
 
     owner.validate_catalog_shape = lambda catalog: [{"code": "SHAPE"}, {"code": "SHAPE"}]
     owner.validate_reference_shape = lambda reference, index: [{"code": "REFERENCE"}]
