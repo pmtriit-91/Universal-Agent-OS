@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a3b-apply-receipt-decomposition",
-      "title": "Decompose multi-hop apply rollback and ordered receipt work by owner shard",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "0e4ea66b64a28663e78c5d1a0eacd9f53e74fbfe",
-      "status": "active",
-      "claimed_at": "2026-08-10T11:55:44Z",
-      "updated_at": "2026-08-10T11:55:44Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-bfce54c00610a292fd048377.json",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/_tools/continuity_transactions/contracts.py",
-        ".agents/_tools/continuity_transactions/test_contracts.py",
-        ".agents/_tools/continuity_transactions/receipt_validation.py",
-        ".agents/_tools/continuity_transactions/test_receipt_validation.py",
-        ".agents/_tools/continuity_transactions/apply_engine.py",
-        ".agents/_tools/continuity_transactions/test_apply_engine.py",
-        ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
-        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "313e77efa0d1102d1d7ad83419273cc2b46d2b7b773b3405c67afbbe4d4e1eed"
+    "sha256": "6d4c9b23d9e10a687c420e9eacf4d19dd0bed13e7df1bf69d06b9e7230f2d5f8"
   }
 }

@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-419ee0262bd4d56a598b225a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3b-apply-receipt-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "bec08282bfa7cdfbf573b43265f4506fe9689ddb",
+  "created_at": "2026-08-10T11:58:59Z",
+  "verified_outcomes": [
+    "P2a3b inventory identified eight implementation and test paths owned by five distinct focused shards; with four authority documents the initial scope was twelve non-generated paths and could not be admitted.",
+    "Final Review returned STOP_AND_SPLIT before source, test, or data mutation. P2a3b is now decomposed sequentially into P2a3b1a receipt contract, P2a3b1b receipt validator, P2a3b2 apply receipt producer, P2a3b3a initialize/rollback acceptance, and P2a3b3b end-to-end multi-hop acceptance.",
+    "Each child has one focused shard, at most eight non-generated paths, an explicit source-test and documentation budget, zero data, a 120-second watchdog, five-second heartbeat, zero automatic retry, Final Review, content commit, terminal handoff, and refresh.",
+    "Documentation and phase review passed 6/6 plus 6/6; portable paths passed 12/12, manifest provenance 10/10, lifecycle and Core 428/428, zero source/data mutation, and diff checks passed under one supervised attempt with no timeout or retry.",
+    "Capacity remained ADMITTED at zero source-test lines, 44/160 documentation lines, and zero data bytes. Content commit bec0828 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "Ordered migration receipt fields are not yet admitted; P2a3b1a is the first implementation child and all later P2a3b children remain blocked until their predecessor handoff.",
+    "The two historical W4 generation-one expectations remain intentionally failing until P2a3b3a and P2a3b3b; the application-owned canonical catalog remains generation one until P2a3c.",
+    "Hosted GitHub Actions were not dispatched or claimed. Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings outside this task."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3b1a on continuity transaction contracts and its focused contract shard plus the minimum W6 authority projections. Keep P2a3b1b+, P2a3c+, P2a4+, the canonical catalog, and deferred W6 shards blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "cec01d60697b253b95377dbf354f46a0254ac9c3d41f764e58b8cf397efaf318",
+      "git_commit": "bec08282bfa7cdfbf573b43265f4506fe9689ddb"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "124279ff7f1d64947e9fe6a49b15f257612e14650a1170e05469f8aa0f98501a",
+      "git_commit": "bec08282bfa7cdfbf573b43265f4506fe9689ddb"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "3628a7ffa06c49f5c962eee6c0f9ac70948b72bbd7da5eadaf0eb4f39fca9e37",
+      "git_commit": "bec08282bfa7cdfbf573b43265f4506fe9689ddb"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "2cf63f8894f084162d0f406e2518470b0f4d3b3ccd61ca4ea29f6967a47ec4b6",
+      "git_commit": "bec08282bfa7cdfbf573b43265f4506fe9689ddb"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ca9ca580f81a73ba569edf12c982d039a053cc1bca92feb12fdb7405f3f0b35c",
+      "git_commit": "bec08282bfa7cdfbf573b43265f4506fe9689ddb"
+    }
+  ],
+  "content_sha256": "ff5c16e0a117a37800e5e26c4155bbc79c6dc0502370a24040e6ed9a749683f6"
+}
