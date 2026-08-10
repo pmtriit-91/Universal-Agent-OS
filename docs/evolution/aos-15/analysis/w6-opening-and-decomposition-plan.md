@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b FROZEN; BR5 HANDED_OFF;
-NAV-CM DECOMPOSITION ACTIVE**
+NAV-CM/NAV-CP/NAV-DOM HANDED_OFF; NAV-X INVENTORY ELIGIBLE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -103,7 +103,7 @@ handoff hoàn chỉnh.
 | P2a1 | Pure bounded migration-chain primitive | Handed off `2c388a0` |
 | P2a2 | Parent split generation contract/doctor admission | Handed off `c899bef` |
 | P2a2a | Generation-2 schema, extension envelope và template | Handed off `6bff064`; refresh `b6473c9` |
-| P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Frozen đến BR5 handoff |
+| P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Frozen đến BR5 + NAV-X terminal handoff |
 | P2a3a | Bind registered chain vào transaction planning | Blocked by P2a2b |
 | P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
@@ -144,7 +144,7 @@ P2a2b.
 | BR4e | Compact current status | Content `c4dcbd9`; handoff `36244a7`; refresh `260dcb5` |
 | BR4f | Reconcile authority/link/duplication | Content `07daf98`; handoff `d371d85`; refresh `5ab0b8a` |
 | BR5 | Oversized owner decomposition | Handed off qua X1 aggregate closeout; refresh `5b8c5be` |
-| NAV | `_tools` topology/cardinality containment | NAV0/NAV1 handed off; NAV-CM STOP_AND_SPLIT thành A1–A7 rồi B1–B7 |
+| NAV | `_tools` topology/cardinality containment | NAV0/NAV1 và ba migration parent NAV-CM/NAV-CP/NAV-DOM đã handoff; NAV-X chỉ mới đủ điều kiện inventory |
 | Resume | Inventory/claim lại P2a2b | Blocked by BR5 handoff + NAV-X handoff |
 
 Exact BR child scope, capacity, challenge và resume conditions thuộc bloat plan;
@@ -166,9 +166,16 @@ không sao chép checkpoint detail vào đây.
 - Facade ratchet hiện là Context Memory `1886/1886`, restore `50/1772`, transaction
   `194/1710`, lifecycle `91/1790`, capability lifecycle `149/1710`; X1 không sửa
   source/test và không dispatch hosted CI.
-- NAV0/NAV1 đã handoff; direct root vẫn `110`. NAV-CM inventory đo 14 focused shard,
-  `2520` dòng/`119` case và STOP_AND_SPLIT thành hai sub-plan, mỗi sub-plan bảy leaf.
-  Exact next sau handoff inventory chỉ là NAV-CM-A1.
+- NAV-CM đã đóng tại `handoff-da97947a191c6b5618e56d65`, handoff commit
+  `9219ab3`, refresh `6b637c7`; direct root kết thúc ở `96`.
+- NAV-CP đã đóng tại `handoff-976d361777aaf9191a237af6`, content `f212759`,
+  handoff `f2228af`, refresh `7352b7a`; direct root kết thúc ở `70`.
+- NAV-DOM đã đóng qua G8 tại `handoff-90c01f526477f4553e07eab5`, content
+  `97b64dd`, handoff `c7fe7c1`, refresh `5ebbc6c`; direct root hiện là `41`.
+- Dependency “chỉ sau ba migration parent” đã thỏa. Exact next chỉ là **NAV-X
+  inventory** trên refreshed base: đo exact root ceiling, topology, eval và
+  clone/path integration rồi decomposition hữu hạn; chưa có authority cho source
+  mutation hoặc một NAV-X implementation leaf.
 - P2a2b vẫn frozen đến cả BR5 và NAV-X terminal handoff. Điểm phải khóa khi resume
   là exact `MIGRATION_REQUIRED`,
   content-hash matching, recursive forbidden-payload scan và byte budget; không lấn

@@ -5325,8 +5325,39 @@ Shared/release-tree `8/8 + 8/8`, documentation/phase review `6/6 + 6/6`, portabl
 patch clean clone và hash proof xác nhận source/topology/eval byte-identical. Capacity
 đạt `ADMITTED` với source-test `0/0`, documentation trong ceiling `120`, zero data;
 direct `_tools` cardinality giữ `41→41`; Core đạt `428/428`. Parent Final Review
-verdict: **PASS**. NAV-DOM-G đã đóng; NAV-X và P2a2b vẫn blocked, không được suy ra
-authority từ closeout này. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+verdict: **PASS**. Tại checkpoint G8, closeout không tự cấp authority cho NAV-X;
+terminal handoff và Context Memory refresh vẫn bắt buộc. Hai bước đó đã hoàn tất tại
+`c7fe7c1` và `5ebbc6c`. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+## NAV-X readiness reconciliation
+
+Reconciliation docs-only trên refreshed base `5ebbc6c` đối chiếu current Git với ba
+terminal receipt thay vì tin boot projection cũ:
+
+| Migration parent | Terminal evidence | Kết quả đã verify |
+| --- | --- | --- |
+| NAV-CM | `handoff-da97947a191c6b5618e56d65`; handoff `9219ab3`; refresh `6b637c7` | B7 đóng parent; root `96` |
+| NAV-CP | `handoff-976d361777aaf9191a237af6`; content `f212759`; handoff `f2228af`; refresh `7352b7a` | F7 đóng parent; root `70` |
+| NAV-DOM | `handoff-90c01f526477f4553e07eab5`; content `97b64dd`; handoff `c7fe7c1`; refresh `5ebbc6c` | G8 đóng parent; root `41` |
+
+Capacity Gate là **ADMITTED**: một outcome authority-reconciliation, đúng ba path
+documentation non-generated và một manifest generated, `0` dòng source/test, budget
+`120` dòng documentation, không executable case; verification dùng hard timeout
+`120s`, heartbeat `5s`, process-tree kill và zero automatic retry.
+
+Architecture challenge không có blocker. Material risk là projection cũ có thể chặn
+vĩnh viễn một dependency đã thỏa hoặc reconciliation tự mở rộng thành quyền source
+mutation. Control là khóa đủ ba terminal receipt/commit chain, không sửa roadmap,
+source, topology, eval hay historical receipt, và chỉ chuyển NAV-X sang
+**inventory eligible**. P2a2b vẫn frozen đến NAV-X terminal handoff; P3c vẫn là
+Cumulative Phase Review trigger. Exact next là NAV-X inventory/decomposition hữu hạn;
+mọi implementation leaf cần claim, Capacity Gate, Final Review và handoff riêng.
+
+Final Review: **PASS**. Exact scope, terminal commit ancestry, ba receipt identity và
+direct-root cardinality `41` đều khớp current Git; không có authority duplication,
+implementation claim hoặc roadmap mutation. Supervisor attempt 1/zero retry đạt
+documentation `6/6`, phase review `6/6`, portable paths `12/12`, provenance `10/10`
+và Core `428/428`; không còn blocker hoặc material finding trong scope.
 
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 

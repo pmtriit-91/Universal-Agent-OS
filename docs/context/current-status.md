@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-07
+Cập nhật: 2026-08-10
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -24,7 +24,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   dependency-order restore và stale-lock recovery đã pass; multi-generation,
   partial-loss và clean-clone vẫn thuộc dependency chain SP2.
 - P2a2a generation-2 contract đã handoff. P2a2b chưa được claim lại và đang
-  **FROZEN** đến khi BR remediation lane hoàn tất.
+  **FROZEN** đến cả BR5 và NAV-X terminal handoff.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -36,14 +36,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - Facade ratchet hiện là Context Memory `1886/1886`, restore `50/1772`, transaction
   `194/1710`, lifecycle `91/1790` và capability lifecycle `149/1710`. Hosted CI
   không được dispatch hoặc claim.
+- Ba migration parent của NAV đã đóng bền vững: NAV-CM B7 handoff `9219ab3`,
+  refresh `6b637c7`; NAV-CP F7 handoff `f2228af`, refresh `7352b7a`; NAV-DOM G8
+  handoff `c7fe7c1`, refresh `5ebbc6c`. Direct `_tools` root hiện là `41`.
 
 ## Next action bắt buộc
 
-1. Hoàn tất terminal handoff inventory NAV-CM; exact next chỉ là NAV-CM-A1, một
-   shard/leaf, không mass-move. A2–B7 vẫn blocked theo chuỗi.
-2. Sau NAV-CM mới inventory/decompose riêng NAV-CP/NAV-DOM theo
-   [W6 tools topology inventory](../evolution/aos-15/analysis/w6-tools-topology-inventory.md),
-   rồi mới mở NAV-X; không gộp ownership boundary.
+1. Chỉ mở **NAV-X inventory** trên refreshed base: tái lập direct-root set/ceiling,
+   kiểm topology, eval và clean-clone/path integration, chạy architecture challenge
+   rồi decomposition hữu hạn trước mọi source mutation.
+2. Mỗi NAV-X implementation leaf phải có task claim và Capacity Gate riêng sau
+   durable inventory handoff; không suy ra quyền mutation từ parent closeout.
 3. P2a2b chỉ được inventory/claim lại sau NAV-X terminal handoff; giữ
    exact scope bảy path, `380` source/test line và tối đa `10` focused case.
 4. Cumulative Phase Review Gate chưa đến hạn tại X1; trigger kế tiếp vẫn là P3c
