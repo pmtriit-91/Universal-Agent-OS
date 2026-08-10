@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-nav-x-readiness-reconciliation` — Reconcile completed navigation parents and authorize bounded NAV-X inventory (owner: `Agent OS Codex`, base: `02673577ef4b`)
+- `aos15-w6-nav-x-readiness-reconciliation` — Reconcile completed navigation parents and authorize bounded NAV-X inventory (owner: `Agent OS Codex`, base: `4bf6fe9dc48c`)
