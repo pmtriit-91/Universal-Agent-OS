@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a931bf082b316504993514d4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3b2-schema-producer-split",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "16f8c6bf9143ffc26722cb6f886e06231c29574b",
+  "created_at": "2026-08-10T12:43:41Z",
+  "verified_outcomes": [
+    "P2a3b2 inventory identified a real owner boundary: the Core receipt JSON Schema rejects additive properties while apply_engine.py owns receipt production.",
+    "test_repair_tamper_contracts.py independently pins the legacy schema property set, so schema admission and apply production cannot remain one focused child.",
+    "The durable order is now P2a3b1c Core schema admission followed by P2a3b2 apply producer; P2a3b3a and later work remain blocked by their declared predecessors.",
+    "Documentation and phase review passed 6/6 plus 6/6, portable paths 12/12, manifest provenance 10/10, and diff checks passed. Capacity remained ADMITTED at zero source-test lines, 30/100 documentation lines, and zero data bytes. Content commit 16f8c6b was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a3b1c must design conditional Core schema admission that preserves legacy receipts, requires both additive fields only for migrate target generation 2, and rejects them elsewhere.",
+    "The repair/tamper aggregate has a separate known generation-2 repair baseline failure; schema-focused proof must isolate the schema behavior without claiming that unrelated compatibility is fixed.",
+    "Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3b1c Core receipt schema admission with its exact schema-focused proof and the minimum repair/tamper assertion update. Keep apply_engine.py and P2a3b2+ blocked until P2a3b1c handoff.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "1cc5a49b229d344f00c8bdaaedcc2cb246b04ed0a39d5bbdad84d8b05fe2fcb8",
+      "git_commit": "16f8c6bf9143ffc26722cb6f886e06231c29574b"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "cad80b1d8bd9ecafba02ca99b0a51006037b6a422d411401905970426cbc59c6",
+      "git_commit": "16f8c6bf9143ffc26722cb6f886e06231c29574b"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6da3fbc444da1728df584a1c2d8ada416435f861a65e8559d1ca155c2ace2265",
+      "git_commit": "16f8c6bf9143ffc26722cb6f886e06231c29574b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "96831750e7f1bf6350ac36494b63aaebfe379c76950581078c9d60ea843bc656",
+      "git_commit": "16f8c6bf9143ffc26722cb6f886e06231c29574b"
+    }
+  ],
+  "content_sha256": "28f6099a50231ef56feb3e1a21720cf394ea721c809f7edd43ce596ef8d18fc2"
+}

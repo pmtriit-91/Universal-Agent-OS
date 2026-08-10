@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a3b2-schema-producer-split",
-      "title": "Split receipt schema admission from ordered receipt production",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "65e82c1c547a611b6fa1db8c495b4471038b0269",
-      "status": "active",
-      "claimed_at": "2026-08-10T12:41:29Z",
-      "updated_at": "2026-08-10T12:41:29Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-64293ca805e2b1e7c3e7b23d.json",
-        ".agents/_tools/continuity_transactions/apply_engine.py",
-        ".agents/_tools/continuity_transactions/test_apply_engine.py",
-        ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
-        ".agents/core/contracts/continuity-transaction-receipt.schema.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "0a9e4b16b3723fa005e4701b615be763235c449b7daab40e4adc436f447c7882"
+    "sha256": "b03fb3eeb7d5c4694d702431d29ea7c77789f1c56da16446b05201eb419555ad"
   }
 }
