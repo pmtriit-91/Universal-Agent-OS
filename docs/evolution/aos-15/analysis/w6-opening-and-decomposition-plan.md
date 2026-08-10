@@ -1,11 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a2b/P2a3a SPLIT HANDED_OFF; P2a3a1 ACTIVE;
+Trạng thái: **P0–P1 HANDED_OFF; P2a3a1 HANDED_OFF; P2a3a2 SCOPE SPLIT ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `19b61d96b0d18c06708cff3422cf624224c41b31`
+Base của task: `7b8604d3e5934424652049593167a899c3e476d8`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -105,9 +105,11 @@ handoff hoàn chỉnh.
 | P2a2a | Generation-2 schema, extension envelope và template | Handed off `6bff064`; refresh `b6473c9` |
 | P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Handed off `d138381`; refresh `b6ae6d7` |
 | P2a3a | Parent split cho registered chain và transaction planning | Handed off `0937daf`; refresh `eef415b` |
-| P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Active; task `aos15-w6-p2a3a1-chain-inventory` |
-| P2a3a2 | Bind provider chain + ordered evidence vào transaction plan | Blocked by P2a3a1 |
-| P2a3a3 | Admit generation 2 trong transaction catalog initialization | Blocked by P2a3a2 |
+| P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Handed off `ee74c62`; refresh `ca766c4` |
+| P2a3a2 | Parent split cho ordered plan validation và generation-2 target planning | Scope split active; task `aos15-w6-p2a3a2-transaction-plan-chain` |
+| P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Blocked by P2a3a2 planning handoff |
+| P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Blocked by P2a3a2a |
+| P2a3a3 | Admit generation 2 trong transaction catalog initialization | Blocked by P2a3a2b |
 | P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a3 |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
@@ -116,10 +118,10 @@ handoff hoàn chỉnh.
 | P2b | Partial-loss recovery | Blocked by P2a5 |
 | P2c | Clean-clone recovery proof | Blocked by P2b |
 
-P2a3a1–P2a3a3 là ba child tuần tự, mỗi child có tối đa `8` non-generated path, đúng
-một concern, focused case tối đa `10`, watchdog `120s`, heartbeat `5s`, kill toàn
-process tree và zero retry. Chúng không apply, không sửa receipt và không materialize
-canonical catalog.
+P2a3a1, P2a3a2a, P2a3a2b và P2a3a3 là các child tuần tự, mỗi child có tối đa `8`
+non-generated path, đúng một concern, một focused shard tối đa `10` case, watchdog
+`120s`, heartbeat `5s`, kill toàn process tree và zero retry. Chúng không apply,
+không sửa receipt và không materialize canonical catalog.
 
 ### SP3 — Release và closeout
 
@@ -215,17 +217,25 @@ registry tạo tám implementation path. Giữ bốn authority projection khiế
 thành `12` path nên Final Review inventory kết luận **STOP_AND_SPLIT** trước behavior
 mutation.
 
-P2a3a được thay bằng ba node:
+P2a3a hiện được phân rã thành các node sau:
 
 1. `P2a3a1` — register provider generation `1→2`, bind pure bounded chain primitive
    vào catalog inventory và focused inventory shard; exact bốn implementation path
    cộng bốn authority doc, source/test growth tối đa `220` dòng, data growth tối đa
    `4.096` byte, docs growth tối đa `160` dòng, focused case tối đa `10`.
-2. `P2a3a2` — compute toàn provider chain trong memory, tạo target generation `2` và
-   bind ordered path evidence vào plan/validation; exact bốn implementation path
-   cộng bốn authority doc, source/test churn tối đa `340`, docs churn tối đa `160`,
-   focused case tối đa `10`.
-3. `P2a3a3` — đổi transaction catalog initialization sang generation `2` và focused
+2. `P2a3a2` — parent scope checkpoint cho ordered plan evidence; initial claim chưa
+   mutate source và phải tách tiếp khi inventory thấy `plan_validation.py` có owner
+   shard riêng không nằm trong exact scope.
+3. `P2a3a2a` — admit metadata contract và validate ordered migration path cho target
+   generation `2`; exact `contracts.py`, `plan_validation.py`,
+   `test_plan_validation.py` cộng ba authority projection (W6 registry, phase charter,
+   current status), source/test churn tối đa `220`, docs churn tối đa `140`, focused
+   case tối đa `10`.
+4. `P2a3a2b` — compute full provider chain trong memory, tạo target generation `2`
+   và bind ordered evidence vào plan; exact `transition_planning.py`,
+   `test_transition_planning.py` cộng cùng ba authority projection, source/test churn
+   tối đa `260`, docs churn tối đa `140`, focused case tối đa `10`.
+5. `P2a3a3` — đổi transaction catalog initialization sang generation `2` và focused
    initializer shard; tối đa hai implementation path cộng bốn authority doc,
    source/test churn tối đa `260`, docs churn tối đa `160`, focused case tối đa `10`.
 
@@ -242,6 +252,21 @@ vẫn dựng generation `1`, bị generation-2 shape gate trả
 `CONTINUITY_GENERATION_UNSUPPORTED`. Call path này không đi qua registry mới và tồn
 tại từ P2a2a/P2a2b; P2a3a1 giữ exact fail-closed/no-write. Finding material được
 remediate bằng P2a3a3 thay vì kéo initializer vào current child hoặc bỏ aggregate.
+
+Pre-mutation inventory P2a3a2 phát hiện validator owner có focused shard
+`test_plan_validation.py`, trong khi initial exact scope chỉ chứa
+`test_transition_planning.py`. Sửa validator mà bỏ shard làm parity proof stale; thêm
+shard vào claim phá exact scope và một-shard budget. Final Review vì vậy trả
+**STOP_AND_SPLIT** trước source mutation. P2a3a2a sở hữu contract/validator trước;
+P2a3a2b chỉ mở sau handoff đó và sở hữu target/plan producer. Roadmap không đổi vì đã
+đúng abstraction `chain → plan → initializer`; task detail chỉ thuộc W6 registry,
+phase/current projection và Context Memory.
+
+Final Review P2a3a2 scope checkpoint: **STOP_AND_SPLIT**. Whole diff chỉ đổi ba
+authority projection và working manifest, zero source/test/data mutation. Documentation
+`6/6`, phase review `6/6`, portable paths `12/12`, manifest provenance `10/10`,
+Capacity `ADMITTED`, lifecycle/Core `428/428` và diff check pass dưới watchdog
+`120s`, heartbeat `5s`, attempt một và zero automatic retry.
 
 Mỗi child có Final Review, content commit, terminal handoff và Context Memory refresh
 riêng. P2a3b+, export/restore, canonical catalog và deferred shard tiếp tục blocked.
