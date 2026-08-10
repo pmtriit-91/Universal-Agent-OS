@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3a HANDED_OFF; P2a3b3b ACTIVE;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c INVENTORY ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3b3b end-to-end acceptance]
+            P2a multi-generation [active at P2a3c decomposition]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -117,8 +117,12 @@ handoff hoàn chỉnh.
 | P2a3b1c | Admit additive ordered fields trong Core receipt JSON Schema | Handed off `53d3617`; refresh `97f2991` |
 | P2a3b2 | Emit ordered path/hash trong apply receipt | Handed off `1d1184f`; refresh `d7c9a5d` |
 | P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Handed off `874e2d7`; refresh `34ad3d0` |
-| P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Active; claim `d3d1460` |
-| P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b3b |
+| P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Handed off `c739c7e`; refresh `1be8173` |
+| P2a3c | Parent split cho repair, rollback và canonical state transition | Inventory active; claim `a8d8494` |
+| P2a3c1 | Admit generation-2 refresh/repair compatibility | Blocked by P2a3c handoff |
+| P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Blocked by P2a3c1 |
+| P2a3c3a | Apply reviewed canonical generation 1→2 migration | Blocked by P2a3c2 |
+| P2a3c3b | Refresh canonical generation-2 authority metadata | Blocked by P2a3c3a |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
 | P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a3c + P2a4b |
@@ -574,6 +578,48 @@ tại `35/180` source-test line, `38/120` docs line, zero data và cardinality `
 Review chỉ sửa số liệu docs tạm `24` thành exact `38`; không remediation behavior.
 Explicit post-success rollback về generation `0` còn bị doctor từ chối vì source cần
 migration; P2a3c inventory phải định owner riêng, không thuộc atomic failure proof này.
+
+P2a3b3b đóng tại content `689353e`, handoff `c739c7e`, refresh `1be8173`, receipt
+`handoff-f7ebbf2094c7f07fdf61a9a2`.
+
+## P2a3c canonical migration inventory và decomposition
+
+Inventory được claim tại `a8d8494`, chỉ sở hữu ba authority projection và không sửa
+source/test/data. Baseline canonical doctor trả `MIGRATION_REQUIRED` generation `1→2`;
+reviewed plan giữ exact critical set `7/7`. Apply trên clone tạm đạt generation `2`
+và `topology_state=complete`, nhưng chỉ `1/6` required reference available vì metadata
+canonical cũ. `plan_repair()` sau migrate vẫn trả `CONTINUITY_GENERATION_UNSUPPORTED`.
+Rollback transaction migrate đã thành công cũng trả
+`CONTINUITY_APPLY_FAILED_ROLLED_BACK`: post-apply doctor từ chối predecessor
+`MIGRATION_REQUIRED`, rồi outer recovery khôi phục generation `2`. Focused repair
+aggregate hiện crash `KeyError: backup` sau cùng nguyên nhân generation-2 refresh.
+
+Capacity Gate trả **STOP_AND_SPLIT** vì ba owner boundary và hai canonical state
+transition không thể có một checkpoint/recovery path coherent. P2a3c tách tuần tự:
+
+1. `P2a3c1` — `transition_planning.py`, focused `test_transition_planning.py`, repair
+   aggregate regression và ba authority docs; nhận generation `2` trong refresh mà
+   vẫn reject generation tương lai, tối đa `180` source-test, `120` docs, zero data.
+2. `P2a3c2` — `apply_engine.py`, focused `test_apply_engine.py` và ba authority docs;
+   cho rollback exact backup về predecessor migration-required nhưng không nới doctor
+   cho operation khác, tối đa `180` source-test, `120` docs, zero data.
+3. `P2a3c3a` — một reviewed canonical migrate transaction với exact plan/backup/
+   receipt paths được freeze sau planning; zero source-test, `120` docs, tối đa
+   `65536` data bytes. Authority còn stale và P2a4 vẫn blocked.
+4. `P2a3c3b` — một generation-2 refresh transaction riêng để cập nhật source
+   descriptors và đạt available authority; zero source-test, `120` docs, tối đa
+   `65536` data bytes.
+
+Mỗi child có claim, exact writable scope, một focused shard tối đa `10` case hoặc một
+canonical transaction, watchdog `120s`, heartbeat `5s`, zero automatic retry, Final
+Review, content commit, terminal handoff và refresh riêng. Không child nào kích hoạt
+P2a4/P2a5 hoặc hosted CI.
+
+Final Review P2a3c inventory: **PASS**. Exact planning suite đạt documentation/phase
+`6/6` + `6/6`, portable paths `12/12`, provenance `10/10`, boundary `5/5`, lifecycle/
+Core `428/428`, capacity và diff; watchdog `120s`, heartbeat `5s`, một invocation và
+zero automatic retry. Capacity `ADMITTED` tại zero source-test/data,
+`61/160` docs và cardinality `40`.
 
 ## Acceptance theo sub-plan còn mở
 

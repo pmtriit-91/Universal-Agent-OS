@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3b3b-multihop-acceptance",
-  "created_at": "2026-08-10T13:38:21Z",
+  "release_id": "aos15-w6-p2a3c-canonical-migration-inventory",
+  "created_at": "2026-08-10T13:49:16Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "d3d1460676ac522112854a0ecae67428fe8c3b69"
+    "created_from_repository_head": "a8d849449776338ab6baba1019987ac6c484483c"
   },
   "excluded_scopes": [
     "project/**",

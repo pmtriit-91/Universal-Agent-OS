@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3b3b acceptance**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c decomposition**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3b3a handed off; P2a3b3b active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3b3b handed off; P2a3c inventory active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -194,6 +194,11 @@ refresh `34ad3d0`; P2a3b3b end-to-end acceptance được claim tại `d3d1460`.
 Review P2a3b3b `PASS_AFTER_REMEDIATION` với exact 23-shard suite, zero automatic
 retry; owner + regressions + boundary `96/96`, capacity `35/180` source-test,
 `38/120` docs, zero data và cardinality `40`; remediation chỉ sửa số liệu docs tạm.
+P2a3b3b đóng tại content `689353e`, handoff `c739c7e`, refresh `1be8173`; P2a3c
+inventory được claim tại `a8d8494`. Canonical clone proof tách generation-2
+refresh/repair compatibility, rollback về migration-required predecessor, canonical
+migrate và canonical refresh thành bốn child tuần tự trước P2a4. Final Review
+inventory `PASS`; capacity zero source-test/data, `61/160` docs.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.
