@@ -46,7 +46,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `9/9`, boundary `6/6`, canonical catalog generation `1` giữ nguyên byte.
 - P2a3b inventory thấy tám implementation/test path thuộc năm focused shard; cộng
   bốn authority doc thành `12` path nên đã `STOP_AND_SPLIT`. Decomposition checkpoint
-  được claim tại `0922647`; zero source/test/data mutation.
+  đóng tại content `bec0828`, handoff `339ac33`, refresh `de3a2ab`, receipt
+  `handoff-419ee0262bd4d56a598b225a`; zero source/test/data mutation.
+- P2a3b1a được claim tại `6776620`; receipt migration contract khai báo additive
+  `migration_path`/`migration_path_sha256` tách khỏi legacy required fields. Focused
+  contract đạt `9/9`; validator và producer chưa đổi trong child này.
+- Clean archive của base `de3a2ab` tái hiện baseline repair/tamper failure:
+  generation-2 repair refresh trả `CONTINUITY_GENERATION_UNSUPPORTED` vì
+  `refresh_catalog()` còn generation `1`. P2a3c inventory phải nhận hoặc tách owner
+  compatibility này; P2a3b1a không sửa file/shard ngoài claim.
+- Final Review P2a3b1a là `PASS_AFTER_REMEDIATION`: focused `9/9`, boundary `4/4`,
+  owner regressions, static/governance/provenance, canonical no-write và Core
+  `428/428` đều pass; Capacity `14/140` source-test, `39/100` docs, zero data.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -66,10 +77,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review, content commit, terminal handoff và refresh cho checkpoint
-   decomposition P2a3b; growth phải giữ `0` source/test/data và tối đa `160` docs line.
-2. Sau handoff đó mới inventory/claim P2a3b1a trên receipt contract owner và đúng
-   focused shard; các child sau mở tuần tự P2a3b1b → P2a3b2 → P2a3b3a → P2a3b3b.
+1. Hoàn tất supervised verification, Final Review, content commit, terminal handoff
+   và refresh riêng cho P2a3b1a; giữ đúng contract owner/focused shard và zero data.
+2. Sau handoff đó mới inventory/claim P2a3b1b; các child sau mở tuần tự P2a3b2 →
+   P2a3b3a → P2a3b3b.
 3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
 4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration

@@ -155,6 +155,10 @@ TRANSACTION_RECEIPT_FIELDS = {
     "push_performed",
     "content_sha256",
 }
+TRANSACTION_RECEIPT_MIGRATION_FIELDS = {
+    "migration_path",
+    "migration_path_sha256",
+}
 BACKUP_REFERENCE_FIELDS = {"backup_id", "index_path", "index_sha256"}
 SEMANTIC_FIELDS = {"topology_state", "authority_state", "reason_codes"}
 

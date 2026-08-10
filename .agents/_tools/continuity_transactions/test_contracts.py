@@ -116,6 +116,16 @@ def main() -> None:
         "valid-json-parity-and-read-boundary",
         contracts.strict_document(b'{"x":1}') == {"x": 1} and rejects(oversized),
     )
+    check(
+        "receipt-migration-path-fields-are-additive",
+        contracts.TRANSACTION_RECEIPT_MIGRATION_FIELDS
+        == {"migration_path", "migration_path_sha256"}
+        and contracts.TRANSACTION_RECEIPT_MIGRATION_FIELDS
+        <= contracts.PLAN_METADATA_OPTIONAL
+        and contracts.TRANSACTION_RECEIPT_MIGRATION_FIELDS.isdisjoint(
+            contracts.TRANSACTION_RECEIPT_FIELDS
+        ),
+    )
     result = {
         "ok": all(item["passed"] for item in cases),
         "passed": sum(item["passed"] for item in cases),

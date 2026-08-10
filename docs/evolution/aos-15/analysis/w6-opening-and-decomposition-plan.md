@@ -1,6 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b STOP_AND_SPLIT;
+Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
+P2a3b1a ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -110,8 +111,8 @@ handoff hoàn chỉnh.
 | P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Handed off `f0aa21e`; refresh `0b725ea` |
 | P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Handed off `8943c2d`; refresh `33f84f9` |
 | P2a3a3 | Admit generation 2 trong transaction catalog initialization | Handed off `dbfa14e`; refresh `0e4ea66` |
-| P2a3b | Parent atomic multi-hop apply/rollback và ordered receipt | `STOP_AND_SPLIT`; decomposition active |
-| P2a3b1a | Admit ordered migration fields trong receipt contract | Blocked by P2a3b handoff |
+| P2a3b | Parent atomic multi-hop apply/rollback và ordered receipt | Handed off `339ac33`; refresh `de3a2ab` |
+| P2a3b1a | Admit ordered migration fields trong receipt contract | Active; claim `6776620` |
 | P2a3b1b | Validate ordered generation-2 migration receipt | Blocked by P2a3b1a |
 | P2a3b2 | Emit ordered path/hash trong apply receipt | Blocked by P2a3b1b |
 | P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Blocked by P2a3b2 |
@@ -409,6 +410,32 @@ Decomposition verification đạt documentation/phase `6/6` + `6/6`, portable pa
 `12/12`, manifest provenance `10/10`, lifecycle/Core `428/428`, zero source/data
 mutation và diff sạch. Capacity `ADMITTED` tại `0` source-test, `44/160` docs và `0`
 data; supervised suite chạy attempt một, zero retry và không timeout.
+
+## P2a3b1a receipt migration-field contract
+
+P2a3b1a được claim tại `6776620` trên đúng `contracts.py`, focused
+`test_contracts.py` và ba authority projection. Contract khai báo riêng tập additive
+`TRANSACTION_RECEIPT_MIGRATION_FIELDS` gồm `migration_path` và
+`migration_path_sha256`; hai field thuộc plan metadata optional nhưng tách khỏi
+`TRANSACTION_RECEIPT_FIELDS`, nên chưa đổi legacy receipt validation hoặc apply
+producer trước các owner child kế tiếp. Focused shard đạt `9/9`; P2a3b1b+ vẫn
+blocked đến terminal handoff riêng của P2a3b1a.
+
+Final Review cũng tái hiện trên clean archive của base `de3a2ab` một baseline finding
+ngoài claim: focused repair/tamper aggregate dừng vì generation-2 initializer đi vào
+`plan_refresh("repair")` nhưng `refresh_catalog()` còn chỉ nhận generation `1`, trả
+`CONTINUITY_GENERATION_UNSUPPORTED`. P2a3b1a không sửa owner/shard đó; inventory
+P2a3c phải nhận hoặc tách generation-2 refresh/repair compatibility trước khi claim
+canonical migration hoàn tất.
+
+Final Review P2a3b1a: **PASS_AFTER_REMEDIATION**. Invocation đầu dừng đúng tại
+baseline finding ngoài scope; clean-base reproduction và boundary proof thay aggregate
+không thuộc owner. Exact final suite đạt focused `9/9`, plan/transition `10/10` +
+`10/10`, receipt/apply `8/8` + `8/8`, boundary `4/4`, compile/Ruff/Pyright,
+documentation/phase `6/6` + `6/6`, portable `12/12`, provenance `10/10`, canonical
+no-write, lifecycle/Core `428/428` và diff. Capacity giữ `ADMITTED` tại `14/140`
+source-test line, `39/100` docs line, zero data và cardinality `40`; mọi invocation
+dùng watchdog `120s`, heartbeat `5s`, zero automatic retry.
 
 ## Acceptance theo sub-plan còn mở
 
