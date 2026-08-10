@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a3b2-ordered-receipt-producer",
+      "title": "Emit validated ordered migration evidence in apply receipts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "97f29913425791981eb652ca88f84ea92a4fcac7",
+      "status": "active",
+      "claimed_at": "2026-08-10T13:08:24Z",
+      "updated_at": "2026-08-10T13:08:24Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-7591f599795fe32281128601.json",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        ".agents/core/contracts/continuity-transaction-receipt.schema.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
