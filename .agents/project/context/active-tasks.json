@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a3c-canonical-migration-inventory",
+      "title": "Decompose canonical migration recovery boundaries",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "1be8173621de227a6b5ede2a84f33d1537ba630c",
+      "status": "active",
+      "claimed_at": "2026-08-10T13:47:11Z",
+      "updated_at": "2026-08-10T13:47:11Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-f7ebbf2094c7f07fdf61a9a2.json",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+        ".agents/project/context/continuity.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
