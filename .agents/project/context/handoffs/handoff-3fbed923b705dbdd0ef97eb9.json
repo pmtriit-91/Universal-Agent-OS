@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3fbed923b705dbdd0ef97eb9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-x-readiness-reconciliation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7",
+  "created_at": "2026-08-10T08:07:51Z",
+  "verified_outcomes": [
+    "Current Git and three terminal chains prove NAV-CM B7, NAV-CP F7 and NAV-DOM G8 are durably closed; the W6 boot card and current-status authority now classify NAV-X as inventory eligible while preserving P2a2b frozen until NAV-X terminal handoff.",
+    "The reconciliation changed only three existing governance documents plus the generated working-baseline manifest. It did not mutate roadmap, source, topology, eval, runtime, API, CLI, historical receipt or Cumulative Phase Review authority; direct _tools cardinality remains 41.",
+    "Capacity remained ADMITTED at 0 source-test lines, 56 insertions and 15 deletions across the three documentation paths, zero executable case and one generated manifest. Final Review passed exact scope, commit ancestry, receipt identity and contradiction checks with no open blocker or material finding.",
+    "Local and exact-staged-patch clean-clone supervisors passed documentation 6/6, phase review 6/6, portable paths 12/12, provenance 10/10 and Core 428/428 at attempt one with zero automatic retry. Exact staged patch SHA-256 was 523359c117bfa82f66060285768ccea23a6721b5000d98ce64493b5c1a8eba47; content commit 4bf6fe9 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-X inventory and decomposition remain unstarted. Inventory eligibility is not implementation authority; every later source mutation requires a separate bounded claim, Capacity Gate, Final Review and handoff.",
+    "P2a2b remains frozen until NAV-X terminal handoff, and the AOS-15 Cumulative Phase Review Gate remains scheduled for P3c rather than this W6 reconciliation.",
+    "Project Genesis remains missing by owner state and exactly 23 historical Context Memory evidence references remain known non-blocking legacy warnings outside this task."
+  ],
+  "next_action": "Commit and push this terminal reconciliation handoff, refresh Context Memory to FRESH, then claim NAV-X inventory only on the refreshed base: reproduce the direct-root set/cardinality 41, determine the exact root ceiling, audit topology/eval and clean-clone/path integration, run architecture challenge and persist bounded decomposition before any source mutation. Do not resume P2a2b before NAV-X terminal handoff.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "8bc185d83af1e1cfd8a11a1968d57bff5ea85c909252f911a76910c5bc3a265b",
+      "git_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "f2728f9e09469b95cd2769cea43cc86db9c92ea2473bc239397e307cf8270eb1",
+      "git_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "6d85f1c0c92482ed7251223bf2faa0662d291e5514c496ed262fba900eaf802a",
+      "git_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "35ff0eeec9c7d66ef09ef0c6211a5f8662b048b161f2e4e2bb085ff820dd5448",
+      "git_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-da97947a191c6b5618e56d65.json",
+      "sha256": "43767b087c4e4d849aa8e5a4fca6c5d69486aff1e1c687ae3d2565a3b7e3eeb5",
+      "git_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-976d361777aaf9191a237af6.json",
+      "sha256": "780bb89b85aa18328faf664e6f04b6cfdff1adba6dd416e50f50c62da1eed188",
+      "git_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-90c01f526477f4553e07eab5.json",
+      "sha256": "c4b99e62802cfcb41078b706da1247443108a21eadc0d0bd3dadf342d0bdf6b4",
+      "git_commit": "092de0316ce35ab7eedcb7eefc7292b6882efcb7"
+    }
+  ],
+  "content_sha256": "d7bad3b59f99d19dfed1a0c0ed5f5389533bf5f7e67e8510104040ec5a1fa518"
+}
