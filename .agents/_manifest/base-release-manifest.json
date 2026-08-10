@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-x-inventory-decomposition",
-  "created_at": "2026-08-10T08:16:43Z",
+  "release_id": "aos15-w6-nav-x1-migration-eval-activation",
+  "created_at": "2026-08-10T08:25:47Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ccc3b5c124706f1a0463a02bcef64baeacb17b2e"
+    "created_from_repository_head": "7b6817b28eee13144a8af447aa2fda3c293cd0d2"
   },
   "excluded_scopes": [
     "project/**",
@@ -500,7 +500,7 @@
     {
       "path": "_tools/context_memory/test_task_ledger_v2_migration.py",
       "type": "file",
-      "sha256": "add5994495164198e6f43f497dd8e91605f5b00e20a0d4a21ad71e62f8680cb6"
+      "sha256": "2a4d5b111bfb35051f3f82b655dd943153f9ec3bee0dcc21a7964672b4c36620"
     },
     {
       "path": "_tools/context_memory/test_task_ledger_v2_transition.py",
@@ -1655,7 +1655,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "94094d6601e47867807f968cdc11f0d349488afe4b8dd148379d0ccb6308bd00"
+      "sha256": "a49aa20faa76d277445c37f6319c4c9128c14b755d6618250d61acfc846d9f9e"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

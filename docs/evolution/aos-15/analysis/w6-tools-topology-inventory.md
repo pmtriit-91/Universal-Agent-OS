@@ -5388,11 +5388,12 @@ segment, terminal handoff và manifest history chỉ là evidence bất biến, 
 Eval registry có `62` case nhưng zero case gọi trực tiếp migration shard. Baseline
 local và clean clone đều tái lập đúng `9/10`: chỉ `cli-schema-topology` fail; chín
 case migration/rollback/privacy/capacity khác pass. Nguyên nhân là assertion lịch sử
-dùng `all(item.get("migration_shard", "")...)` khi topology chỉ có facade entry;
-sau extraction, ba owner không tham gia migration được thêm hợp lệ nhưng bị coi là
-failure. Thêm `migration_shard` giả cho owner không liên quan sẽ tạo coupling sai.
-Correct contract là yêu cầu danh sách declaration không rỗng và mọi declaration hiện
-có đều trỏ canonical `v2-migration.py`. Task-ledger baseline `10/10`, target-analysis
+vừa dùng `all(item.get("migration_shard", "")...)` khi topology chỉ có facade entry,
+vừa giữ suffix root cũ `v2-migration.py`; sau extraction, ba owner không tham gia
+migration được thêm hợp lệ và canonical nested shard đã đổi sang underscore. Thêm
+`migration_shard` giả cho owner không liên quan sẽ tạo coupling sai. Correct contract
+là yêu cầu tập declaration bằng đúng canonical
+`_tools/context_memory/test_task_ledger_v2_migration.py`. Task-ledger baseline `10/10`, target-analysis
 `8/8` và portable paths `12/12` pass. Context aggregate attempt 1 đã đóng process
 nhưng orchestration stream tách trước terminal result; không retry và không dùng run
 đó làm PASS evidence.
@@ -5418,7 +5419,7 @@ không có thật; giữ compatibility copy ở root bị bác vì không đạt
 
 | Node | Outcome duy nhất | Exact non-generated scope và capacity | Acceptance |
 | --- | --- | --- | --- |
-| NAV-X1 | sửa migration topology selector và activate canonical eval | migration shard, eval registry, inventory doc; manifest generated riêng; tối đa `80` source/test + `120` docs, `10` case, root giữ `41` | focused `10/10`, temporary canonical eval projection `1/1`, registry/path/JSON và clean clone |
+| NAV-X1 | sửa migration topology selector và activate canonical eval | migration shard, eval registry, inventory doc; manifest generated riêng; tối đa `80` source/test + `120` docs, `10` case, root giữ `41` | exact canonical underscore path, focused `10/10`, temporary canonical eval projection `1/1`, registry/JSON và clean clone |
 | NAV-X2 | canonical nested topology placement, root `41→40` | old/new topology, root index, task-ledger shard, migration shard, target-analysis shard, inventory doc; manifest generated riêng; tối đa `220` source/test/config + `120` docs, zero new case | topology bytes giữ nguyên, focused `10/10 + 10/10 + 8/8`, `13` domain/zero missing path, portable/clean clone và exact root set |
 | NAV-X3 | terminal integration closeout | inventory doc; manifest generated riêng; zero source/test, tối đa `120` docs | root ceiling `40`, NAV-X1/X2 hash replay, isolated eval, clean clone/path, capacity/growth, Core và terminal handoff |
 
@@ -5431,6 +5432,36 @@ root count/hash, ceiling authority, caller/eval inventory, topology existence v�
 baseline failure đều tái lập được. Documentation/phase review `6/6 + 6/6`, portable
 paths/growth `12/12 + 12/12`, provenance `10/10` và Core `428/428` pass ở attempt
 1/zero retry; không còn blocker hoặc material finding chưa có owner trong graph.
+
+## NAV-X1 — migration topology contract và canonical eval activation
+
+NAV-X1 mở từ inventory handoff `handoff-ec06f4ca225f25a416f1e5fe` trên claim base
+`7b6817b`. Primitive Capacity Gate đạt `ADMITTED` trước mutation với budget `80`
+source/test, `120` documentation, zero data, exact bốn path và root cardinality
+`41→41`. Source inspection bổ sung finding inventory: assertion cũ còn giữ cả suffix
+hyphen của root shard trước extraction. Correction vì vậy khóa tập declaration hiện
+có bằng đúng `_tools/context_memory/test_task_ledger_v2_migration.py`; owner không có
+migration dependency tiếp tục được phép bỏ field, không thêm topology edge giả.
+
+Eval registry thêm duy nhất case `context-memory-task-ledger-v2-migration`, dùng
+existing 10-case driver, timeout `120s` và `expected_ok: true`; registry tăng `62→63`
+case, không đổi runner. Focused driver đạt `10/10` và temporary one-case projection
+từ canonical entry đạt `1/1`, attempt 1/zero retry. Ruff lint sạch, Pyright
+`0/0/0`, py_compile pass qua JSON adapter; adapter cần thiết vì supervisor đúng chủ
+đích xem command không phát JSON là protocol failure dù subprocess exit `0`.
+
+Formatter probe phát hiện whole-file legacy format drift và một invocation mutation
+đã chạm nhiều dòng ngoài envelope. Mutation đó được khôi phục ngay bằng `apply_patch`
+rồi chỉ exact ba dòng contract được áp lại; không tăng capacity, không claim formatter
+clean và không đưa bulk normalization vào NAV-X1. Final growth trước manifest là `8`
+source/test line, documentation `1`, root `41→41`, không offending path.
+
+NAV-X1 Final Review: **PASS_AFTER_REMEDIATION**. Formatter overrun đã được loại khỏi
+diff; exact scope còn migration shard, eval registry, document và generated manifest.
+Task-ledger regression `10/10`, documentation/phase `6/6 + 6/6`, portable/growth
+`12/12 + 12/12`, provenance `10/10` và Core `428/428` đều pass attempt 1/zero retry.
+Không có API/runtime behavior change hoặc blocker/material finding mở. Chỉ NAV-X2
+được phép claim sau content commit, durable NAV-X1 handoff và Context refresh.
 
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 

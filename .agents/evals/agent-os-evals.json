@@ -171,6 +171,13 @@
       "expected_ok": true
     },
     {
+      "id": "context-memory-task-ledger-v2-migration",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/context_memory/test_task_ledger_v2_migration.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "cumulative-phase-review-enforcement",
       "type": "command",
       "argv": ["python3", ".agents/_tools/phase_review/test_phase_review_contract.py"],

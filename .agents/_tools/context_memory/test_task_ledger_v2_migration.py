@@ -154,7 +154,8 @@ def case_cli_schema_and_topology_expose_boundary(base: Path) -> bool:
     schema = json.loads((ROOT / "core/contracts/context-memory-plan.schema.json").read_text())
     topology = json.loads((ROOT / "_tools/module-topology.json").read_text())
     operations = schema["properties"]["operation"]["enum"]
-    return {"migrate-task-ledger", "rollback-task-ledger"} <= set(operations) and all(item.get("migration_shard", "").endswith("v2-migration.py") for item in topology["entries"])
+    migration_shards = {item["migration_shard"] for item in topology["entries"] if isinstance(item.get("migration_shard"), str)}
+    return {"migrate-task-ledger", "rollback-task-ledger"} <= set(operations) and migration_shards == {"_tools/context_memory/test_task_ledger_v2_migration.py"}
 
 
 CASES = [
