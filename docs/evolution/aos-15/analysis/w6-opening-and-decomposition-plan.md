@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b1b HANDED_OFF; P2a3b2 SPLIT ACTIVE;
+P2a3b1a–P2a3b1b HANDED_OFF; P2a3b1c ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3b2 schema/producer split]
+            P2a multi-generation [active at P2a3b1c Core receipt schema]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -114,8 +114,8 @@ handoff hoàn chỉnh.
 | P2a3b | Parent atomic multi-hop apply/rollback và ordered receipt | Handed off `339ac33`; refresh `de3a2ab` |
 | P2a3b1a | Admit ordered migration fields trong receipt contract | Handed off `1206b98`; refresh `caf72e7` |
 | P2a3b1b | Validate ordered generation-2 migration receipt | Handed off `99e1c66`; refresh `65e82c1` |
-| P2a3b1c | Admit additive ordered fields trong Core receipt JSON Schema | Mở bởi P2a3b2 inventory split; blocked đến split handoff |
-| P2a3b2 | Emit ordered path/hash trong apply receipt | Inventory trả `STOP_AND_SPLIT`; split claim `c491f11` |
+| P2a3b1c | Admit additive ordered fields trong Core receipt JSON Schema | Active; claim `d27b3fa` |
+| P2a3b2 | Emit ordered path/hash trong apply receipt | Blocked by P2a3b1c |
 | P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Blocked by P2a3b2 |
 | P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Blocked by P2a3b3a |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b3b |
@@ -476,7 +476,9 @@ trên exact legacy property set. Aggregate `test_repair_tamper_contracts.py` đ�
 pin schema properties về `TRANSACTION_RECEIPT_FIELDS`. Gộp schema admission và
 producer emission vì vậy chạm hai owner/test boundary; Final Review trả
 **STOP_AND_SPLIT** trước source/test/Core mutation. Split checkpoint được claim tại
-`c491f11` với zero source/test/data growth.
+`c491f11` với zero source/test/data growth; checkpoint đóng tại content `16f8c6b`,
+handoff `80453ce`, refresh `198997c`, receipt
+`handoff-a931bf082b316504993514d4`.
 
 Execution order mới là `P2a3b1c` schema admission trước `P2a3b2` producer. P2a3b1c
 sở hữu Core schema, exact schema-focused proof và assertion schema liên quan trong
@@ -484,6 +486,30 @@ repair/tamper aggregate; phải giữ legacy receipt hợp lệ, chỉ yêu cầ
 field cho migrate target generation `2`, và cấm chúng trên receipt khác. P2a3b2 sau
 đó chỉ copy exact reviewed `migration_path`/hash từ plan metadata sang receipt và
 giữ atomic rollback/cleanup. P2a3b3a+ tiếp tục blocked tuần tự.
+
+## P2a3b1c Core receipt schema admission
+
+P2a3b1c được claim tại `d27b3fa` trên Core receipt schema, schema-owning
+repair/tamper shard và ba authority projection. Legacy required set giữ nguyên;
+`migration_path` và `migration_path_sha256` chỉ là additive properties. Draft 2020-12
+conditional bắt buộc cả hai field cho `migrate` target generation `2` và cấm một
+hoặc cả hai field trên mọi receipt khác. Path có `1..8` hop, exact item fields,
+`additionalProperties: false`, bounded identifier/provider và lowercase SHA-256.
+
+Vì repair-focused flow còn baseline generation-2 compatibility ngoài child này,
+owner shard bổ sung selector `--schema-focused` riêng thay vì che failure đó. Schema
+focused đạt `4/4`; official `jsonschema 4.26.0` meta-schema và instance contract đạt
+`8/8`, gồm legacy refresh/migrate pass, generation-2 missing/partial evidence fail,
+exact evidence pass, evidence trên refresh fail và malformed hop fail.
+
+Final Review P2a3b1c: **PASS_AFTER_REMEDIATION**. Invocation đầu dừng vì `json.tool`
+trả schema JSON thay vì worker envelope dù exit code `0`; runtime supervisor wrapper
+được sửa và exact suite chạy lại từ đầu, zero automatic retry. Final suite đạt schema
+focused/boundary `4/4` + `4/4`, contract/receipt/plan/transition/apply `9/9` + `10/10`
++ `10/10` + `10/10` + `8/8`, JSON/compile/Ruff/Pyright, documentation/phase
+`6/6` + `6/6`, portable `12/12`, provenance `10/10`, lifecycle/Core `428/428` và
+diff. Official schema validation riêng đạt `8/8`. Capacity giữ `ADMITTED` tại
+`160/220` source-test line, `38/120` docs line, zero data và cardinality `40`.
 
 ## Acceptance theo sub-plan còn mở
 

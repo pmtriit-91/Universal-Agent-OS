@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3b2-schema-producer-split",
-  "created_at": "2026-08-10T12:42:13Z",
+  "release_id": "aos15-w6-p2a3b1c-core-receipt-schema",
+  "created_at": "2026-08-10T13:02:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c491f119e1adcb29614b4e1c0940aaa6d476c503"
+    "created_from_repository_head": "d27b3fae8e0d94f1bd296d010e3a57552e409f42"
   },
   "excluded_scopes": [
     "project/**",
@@ -895,7 +895,7 @@
     {
       "path": "_tools/continuity_transactions/test_repair_tamper_contracts.py",
       "type": "file",
-      "sha256": "45731b63fba32ef44171127c1c50bb6e37759cd6b996e1d92ab1170c18cdb88d"
+      "sha256": "578ba6b27b747e3d6c2e224928f6fca6167f82ef97baaf953c9775c27b533ca6"
     },
     {
       "path": "_tools/continuity_transactions/test_support.py",
@@ -1485,7 +1485,7 @@
     {
       "path": "core/contracts/continuity-transaction-receipt.schema.json",
       "type": "file",
-      "sha256": "8bd701c074bb0189b2fffea6189143ef3d8952a03790e1ea52f15c270a0bc48c"
+      "sha256": "4d20f7668cbde703ca0aba97b00a164076451f587ca112a4cebabc35a5c5706d"
     },
     {
       "path": "core/contracts/handoff-receipt.schema.json",

@@ -65,6 +65,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   boundary khác với apply producer/focused shard, nên đã `STOP_AND_SPLIT` trước mọi
   source/test/Core mutation. Split checkpoint được claim tại `c491f11`; thứ tự mới
   là P2a3b1c schema admission → P2a3b2 producer.
+- Schema/producer split đã đóng tại content `16f8c6b`, handoff `80453ce`, refresh
+  `198997c`, receipt `handoff-a931bf082b316504993514d4`; zero source/test/Core/data
+  mutation trong checkpoint.
+- P2a3b1c được claim tại `d27b3fa`. Core receipt schema giữ legacy required set,
+  thêm conditional ordered migration properties chỉ cho migrate target generation
+  `2`; isolated schema owner proof đạt `4/4`, official Draft 2020-12 meta/instance
+  validation bằng `jsonschema 4.26.0` đạt `8/8`.
+- Final Review P2a3b1c là `PASS_AFTER_REMEDIATION`: supervisor wrapper được sửa sau
+  protocol mismatch không phải schema failure; exact 19-step suite, boundary `4/4`,
+  static/governance/provenance và Core `428/428` đều pass. Capacity `160/220`
+  source-test, `38/120` docs, zero data và cardinality `40`.
 - Clean archive của base `de3a2ab` tái hiện baseline repair/tamper failure:
   generation-2 repair refresh trả `CONTINUITY_GENERATION_UNSUPPORTED` vì
   `refresh_catalog()` còn generation `1`. P2a3c inventory phải nhận hoặc tách owner
@@ -91,10 +102,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất documentation-only split checkpoint, terminal handoff và refresh cho
-   P2a3b2 inventory; giữ zero source/test/Core/data mutation.
-2. Sau split handoff mới inventory/claim P2a3b1c schema admission; P2a3b2 producer
-   chỉ mở sau P2a3b1c handoff, rồi P2a3b3a → P2a3b3b tuần tự.
+1. Hoàn tất supervised regressions, Final Review, content commit, terminal handoff
+   và refresh riêng cho P2a3b1c; không sửa apply producer hoặc canonical data.
+2. Chỉ sau P2a3b1c handoff mới inventory/claim P2a3b2 producer, rồi P2a3b3a →
+   P2a3b3b tuần tự.
 3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
 4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration

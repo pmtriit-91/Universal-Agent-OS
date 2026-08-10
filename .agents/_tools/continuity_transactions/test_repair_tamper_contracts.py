@@ -34,6 +34,15 @@ from continuity_transactions.test_support import (
     write_json,
 )
 
+RECEIPT_MIGRATION_FIELDS = {"migration_path", "migration_path_sha256"}
+MIGRATION_PATH_REQUIRED = {
+    "migration_id",
+    "provider",
+    "source_generation",
+    "target_generation",
+    "unknown_fields_sha256",
+}
+
 
 def evaluate_repair_tamper_contracts() -> list[tuple[str, bool]]:
     cases: list[tuple[str, bool]] = []
@@ -136,16 +145,20 @@ def evaluate_repair_tamper_contracts() -> list[tuple[str, bool]]:
     cases.append(
         (
             "transaction-contracts-pin-privacy-and-non-mutation-boundaries",
-            receipt_schema["properties"]["source_deleted"]["const"] is False
-            and receipt_schema["properties"]["owner_confirmation_performed"]["const"]
-            is False
-            and receipt_schema["properties"]["raw_conversation_stored"]["const"]
-            is False
-            and receipt_schema["properties"]["commit_created"]["const"] is False
-            and receipt_schema["properties"]["push_performed"]["const"] is False
-            and backup_schema["properties"]["raw_conversation_stored"]["const"] is False
+            all(
+                receipt_schema["properties"][field]["const"] is False
+                for field in (
+                    "source_deleted",
+                    "owner_confirmation_performed",
+                    "raw_conversation_stored",
+                    "commit_created",
+                    "push_performed",
+                )
+            )
             and set(receipt_schema["required"]) == TRANSACTION_RECEIPT_FIELDS
-            and set(receipt_schema["properties"]) == TRANSACTION_RECEIPT_FIELDS
+            and set(receipt_schema["properties"])
+            == TRANSACTION_RECEIPT_FIELDS | RECEIPT_MIGRATION_FIELDS
+            and backup_schema["properties"]["raw_conversation_stored"]["const"] is False
             and set(backup_schema["required"]) == BACKUP_INDEX_FIELDS
             and set(backup_schema["properties"]) == BACKUP_INDEX_FIELDS,
         )
@@ -153,16 +166,103 @@ def evaluate_repair_tamper_contracts() -> list[tuple[str, bool]]:
     return cases
 
 
+def evaluate_receipt_schema_contracts() -> list[tuple[str, bool]]:
+    schema = json.loads(
+        (
+            SOURCE_ROOT / "core/contracts/continuity-transaction-receipt.schema.json"
+        ).read_text(encoding="utf-8")
+    )
+    properties = schema["properties"]
+    migration_path = properties["migration_path"]
+    conditional = schema["allOf"]
+    return [
+        (
+            "legacy-required-fields-remain-stable-with-additive-properties",
+            set(schema["required"]) == TRANSACTION_RECEIPT_FIELDS
+            and set(properties)
+            == TRANSACTION_RECEIPT_FIELDS | RECEIPT_MIGRATION_FIELDS
+            and all(
+                properties[field]["const"] is False
+                for field in (
+                    "source_deleted",
+                    "owner_confirmation_performed",
+                    "raw_conversation_stored",
+                    "commit_created",
+                    "push_performed",
+                )
+            ),
+        ),
+        (
+            "migration-path-shape-is-bounded-and-fail-closed",
+            migration_path["type"] == "array"
+            and migration_path["minItems"] == 1
+            and migration_path["maxItems"] == 8
+            and migration_path["items"]["additionalProperties"] is False
+            and set(migration_path["items"]["required"]) == MIGRATION_PATH_REQUIRED
+            and set(migration_path["items"]["properties"])
+            == MIGRATION_PATH_REQUIRED,
+        ),
+        (
+            "generation-two-migrate-requires-both-additive-fields",
+            conditional
+            == [
+                {
+                    "if": {
+                        "properties": {
+                            "operation": {"const": "migrate"},
+                            "target_generation": {"const": 2},
+                        }
+                    },
+                    "then": {
+                        "required": ["migration_path", "migration_path_sha256"]
+                    },
+                    "else": {
+                        "not": {
+                            "anyOf": [
+                                {"required": ["migration_path"]},
+                                {"required": ["migration_path_sha256"]},
+                            ]
+                        }
+                    },
+                }
+            ],
+        ),
+        (
+            "migration-hashes-retain-lowercase-sha256-contract",
+            properties["migration_path_sha256"]["pattern"] == "^[0-9a-f]{64}$"
+            and migration_path["items"]["properties"]["unknown_fields_sha256"][
+                "pattern"
+            ]
+            == "^[0-9a-f]{64}$",
+        ),
+    ]
+
+
 def evaluate_all_contracts() -> list[tuple[str, bool]]:
     cases: list[tuple[str, bool]] = []
     cases.extend(evaluate_initialize_rollback_contracts())
     cases.extend(evaluate_migration_failure_contracts())
     cases.extend(evaluate_repair_tamper_contracts())
+    cases.extend(evaluate_receipt_schema_contracts())
     return cases
 
 
 def run_focused() -> None:
     cases = evaluate_repair_tamper_contracts()
+    failed = [case_id for case_id, passed in cases if not passed]
+    output = {
+        "ok": not failed,
+        "passed": len(cases) - len(failed),
+        "total": len(cases),
+        "cases": [{"id": case_id, "passed": passed} for case_id, passed in cases],
+        "failed": failed,
+    }
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if output["ok"] else 2)
+
+
+def run_schema_focused() -> None:
+    cases = evaluate_receipt_schema_contracts()
     failed = [case_id for case_id, passed in cases if not passed]
     output = {
         "ok": not failed,
@@ -204,7 +304,10 @@ def run_aggregate() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--focused", action="store_true")
+    parser.add_argument("--schema-focused", action="store_true")
     arguments = parser.parse_args()
+    if arguments.schema_focused:
+        run_schema_focused()
     if arguments.focused:
         run_focused()
     run_aggregate()
