@@ -1,44 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-f11-governance-portable-parent-closeout",
-      "title": "Close governance diagnostics and portable topology parent with independent replay",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "bd11fbf889491a58565d565f334dad2f9d86747c",
-      "status": "active",
-      "claimed_at": "2026-08-09T19:28:51Z",
-      "updated_at": "2026-08-09T19:28:51Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-ac65c007669af872bc79bdcc.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/lifecycle/test_committed_whitespace.py",
-        ".agents/_tools/documentation_governance/test_documentation_governance.py",
-        ".agents/_tools/phase_review/test_phase_review_contract.py",
-        ".agents/_tools/eval_diagnostics/test_eval_runner_diagnostics.py",
-        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
-        ".agents/_tools/eval_diagnostics/test_sensitive_diagnostics.py",
-        ".agents/_tools/portable_paths/test_portable_paths.py",
-        ".agents/_tools/portable_paths/test_lexical_policy.py",
-        ".agents/_tools/portable_paths/test_filesystem_checkout.py",
-        ".agents/_tools/lifecycle/topology.json",
-        ".agents/_tools/documentation_governance/topology.json",
-        ".agents/_tools/phase_review/topology.json",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        ".agents/_tools/portable_paths/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "555868f8d90d6aa4bb763bf4bc75188a38fdee8e72d668abdbc5c59ca5efdb8c"
+    "sha256": "729be7a8fbec5b383ae797f12d42fe2d3eabc3efad084c55a4e810db3322f58c"
   }
 }
