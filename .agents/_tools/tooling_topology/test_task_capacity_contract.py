@@ -179,7 +179,7 @@ def main() -> None:
                     ),
                     (
                         "task-file-growth-ratchet",
-                        ".agents/_tools/test-task-growth-ratchet.py",
+                        ".agents/_tools/tooling_topology/test_task_growth_ratchet.py",
                     ),
                 )
             ),

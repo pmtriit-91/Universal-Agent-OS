@@ -4,7 +4,12 @@
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
 from typing import Any
+
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS_ROOT))
 
 from tooling_topology.test_task_growth_contract import evaluate_growth_contract
 from tooling_topology.test_tools_root_cardinality_integration import (

@@ -23,7 +23,7 @@
       "growth_support": "_tools/tooling_topology/task_growth_support.py",
       "growth_contract_shard": "_tools/tooling_topology/test_task_growth_contract.py",
       "root_cardinality_integration_shard": "_tools/tooling_topology/test_tools_root_cardinality_integration.py",
-      "focused_shard": "_tools/test-task-growth-ratchet.py"
+      "focused_shard": "_tools/tooling_topology/test_task_growth_ratchet.py"
     }
   ]
 }
