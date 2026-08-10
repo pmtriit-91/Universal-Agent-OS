@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a3b3a-initialize-rollback-acceptance",
+      "title": "Reconcile generation-two initialize and rollback acceptance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "d7c9a5d7295e2139aa02b0a5a44c6e0213e2a474",
+      "status": "active",
+      "claimed_at": "2026-08-10T13:25:18Z",
+      "updated_at": "2026-08-10T13:25:18Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-f198e3aceb5902881870680c.json",
+        ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+        ".agents/_tools/continuity_transactions/catalog_initialization.py",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/core/contracts/continuity-transaction-receipt.schema.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
