@@ -20,7 +20,7 @@ from agent_os_continuity_transactions import (
     TRANSACTION_DIR_REL,
     ContinuityTransactionService,
 )
-from continuity_transactions.test_support import make_fixture, make_v0
+from continuity_transactions.test_support import make_fixture, make_v0, write_json
 
 
 def evaluate_migration_failure_contracts() -> list[tuple[str, bool]]:
@@ -45,6 +45,9 @@ def evaluate_migration_failure_contracts() -> list[tuple[str, bool]]:
         root = make_fixture(Path(temporary), configured=True)
         source_bytes = make_v0(root, unknown=False)
         source_catalog = json.loads(source_bytes)
+        source_catalog.pop("migration_extensions", None)
+        write_json(root / CATALOG_REL, source_catalog)
+        source_bytes = (root / CATALOG_REL).read_bytes()
         service = ContinuityTransactionService(root)
         plan = service.plan_migrate()
         applied = (
@@ -52,17 +55,49 @@ def evaluate_migration_failure_contracts() -> list[tuple[str, bool]]:
         )
         target_catalog = json.loads((root / CATALOG_REL).read_text(encoding="utf-8"))
         receipt = applied.get("receipt", {})
+        metadata = plan.get("plan", {}).get("metadata", {})
         cases.append(
             (
-                "known-v0-to-v1-migration-preserves-critical-set-and-provenance",
-                applied.get("ok") is True
-                and target_catalog.get("schema_version") == 1
+                "known-v0-to-v2-migration-preserves-evidence",
+                plan.get("ok") is True
+                and applied.get("ok") is True
+                and target_catalog.get("schema_version") == 2
                 and target_catalog.get("catalog_revision") == 1
                 and receipt.get("source_generation") == 0
-                and receipt.get("target_generation") == 1
+                and receipt.get("target_generation") == 2
+                and len(metadata.get("migration_path", [])) == 2
+                and receipt.get("migration_path") == metadata.get("migration_path")
+                and receipt.get("migration_path_sha256")
+                == metadata.get("migration_path_sha256")
                 and receipt.get("critical_set_before")
                 == receipt.get("critical_set_after")
                 and source_catalog["references"] == target_catalog["references"],
+            )
+        )
+
+    with tempfile.TemporaryDirectory(prefix="aos15-w6-multihop-failure-") as temporary:
+        root = make_fixture(Path(temporary), configured=True)
+        source_catalog = json.loads(make_v0(root, unknown=False))
+        source_catalog.pop("migration_extensions", None)
+        write_json(root / CATALOG_REL, source_catalog)
+        source_bytes = (root / CATALOG_REL).read_bytes()
+        service = ContinuityTransactionService(root)
+        plan = service.plan_migrate()
+        transaction_id = plan.get("plan", {}).get("metadata", {}).get("transaction_id", "")
+        with patch.dict(os.environ, {"AGENT_OS_TEST_MODE": "1"}, clear=False):
+            failed = service.apply(plan["plan"]["plan_id"], True, test_fail_after=1)
+        cases.append(
+            (
+                "multi-hop-failure-rolls-back-source-and-removes-receipt",
+                plan.get("ok") is True
+                and failed.get("reason_codes")
+                == ["CONTINUITY_APPLY_FAILED_ROLLED_BACK"]
+                and failed.get("rollback_verified") is True
+                and failed.get("receipt_cleanup_verified") is True
+                and (root / CATALOG_REL).read_bytes() == source_bytes
+                and not (
+                    root / TRANSACTION_DIR_REL / f"{transaction_id}.json"
+                ).exists(),
             )
         )
 

@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b2 HANDED_OFF; P2a3b3a ACTIVE;
+P2a3b1a–P2a3b3a HANDED_OFF; P2a3b3b ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3b3a acceptance]
+            P2a multi-generation [active at P2a3b3b end-to-end acceptance]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -116,8 +116,8 @@ handoff hoàn chỉnh.
 | P2a3b1b | Validate ordered generation-2 migration receipt | Handed off `99e1c66`; refresh `65e82c1` |
 | P2a3b1c | Admit additive ordered fields trong Core receipt JSON Schema | Handed off `53d3617`; refresh `97f2991` |
 | P2a3b2 | Emit ordered path/hash trong apply receipt | Handed off `1d1184f`; refresh `d7c9a5d` |
-| P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Active; claim `080e0ab` |
-| P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Blocked by P2a3b3a |
+| P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Handed off `874e2d7`; refresh `34ad3d0` |
+| P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Active; claim `d3d1460` |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b3b |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
@@ -552,6 +552,28 @@ inventory `9/9` + `10/10`, schema/receipt/plan/transition/contracts/recovery/app
 compile/Ruff/Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance
 `10/10`, lifecycle/Core `428/428` và diff. Capacity giữ `ADMITTED` tại `6/100`
 source-test line, `32/100` docs line, zero data và cardinality `40`.
+
+P2a3b3a đóng tại content `8801427`, handoff `874e2d7`, refresh `34ad3d0`, receipt
+`handoff-24d12e8093edcdedc4de11c7`.
+
+## P2a3b3b multi-hop apply/rollback acceptance
+
+P2a3b3b được claim tại `d3d1460` trên riêng `test_migration_failure_contracts.py`
+và ba authority projection. Owner shard bỏ legacy expectation `0→1`, dựng clean
+generation-0 source không mang generation-2 extension, rồi chứng minh apply `0→1→2`
+bind exact ordered path/hash và giữ critical set/provenance. Một fixture riêng inject
+failure giữa apply chứng minh source bytes được khôi phục và false receipt bị xóa;
+focused shard hiện đạt `6/6` từ baseline `4/5`, không sửa production hoặc canonical
+catalog.
+
+Final Review P2a3b3b: **PASS_AFTER_REMEDIATION**. Exact 23-shard suite đạt mỗi
+invocation với zero automatic retry: owner và regressions cùng boundary đạt `96/96`;
+compile/Ruff/Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance
+`10/10`, lifecycle/Core `428/428`, capacity và diff đều pass. Capacity giữ `ADMITTED`
+tại `35/180` source-test line, `38/120` docs line, zero data và cardinality `40`.
+Review chỉ sửa số liệu docs tạm `24` thành exact `38`; không remediation behavior.
+Explicit post-success rollback về generation `0` còn bị doctor từ chối vì source cần
+migration; P2a3c inventory phải định owner riêng, không thuộc atomic failure proof này.
 
 ## Acceptance theo sub-plan còn mở
 

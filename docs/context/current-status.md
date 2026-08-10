@@ -96,6 +96,19 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   retry/remediation; owner + regressions + boundary `90/90`, static, documentation/
   phase, portable paths, provenance, lifecycle/Core `428/428`, capacity và diff pass.
   Capacity `6/100` source-test, `32/100` docs, zero data và cardinality `40`.
+- P2a3b3a đã đóng tại content `8801427`, handoff `874e2d7`, refresh `34ad3d0`,
+  receipt `handoff-24d12e8093edcdedc4de11c7`.
+- P2a3b3b được claim tại `d3d1460`. Focused shard từ baseline `4/5` lên `6/6`, chứng
+  minh `0→1→2` ordered receipt/critical-set invariance và mid-apply rollback byte-exact
+  cùng receipt cleanup; production và canonical catalog không đổi.
+- Final Review P2a3b3b là `PASS_AFTER_REMEDIATION`: exact 23-shard suite đạt mỗi
+  invocation với zero automatic retry; owner + regressions + boundary `96/96`, static, documentation/
+  phase, portable paths, provenance, lifecycle/Core `428/428`, capacity và diff pass.
+  Review sửa duy nhất số liệu docs tạm `24` thành exact `38/120`; capacity còn lại
+  `35/180` source-test, zero data và cardinality `40`.
+- Explicit rollback sau một transaction migrate đã thành công về generation `0` vẫn
+  bị post-apply doctor từ chối vì trạng thái đó cần migration; P2a3c inventory phải
+  định owner, không được diễn giải bằng chứng atomic failure rollback thành fix này.
 - Clean archive của base `de3a2ab` tái hiện baseline repair/tamper failure:
   generation-2 repair refresh trả `CONTINUITY_GENERATION_UNSUPPORTED` vì
   `refresh_catalog()` còn generation `1`. P2a3c inventory phải nhận hoặc tách owner
@@ -122,13 +135,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Reconcile generation-2 initialize/rollback acceptance, chạy Final Review, content
-   commit, terminal handoff và refresh riêng cho P2a3b3a.
-2. Chỉ sau P2a3b3a handoff mới inventory/claim P2a3b3b end-to-end.
+1. Chạy Final Review, content commit, terminal handoff và refresh riêng cho P2a3b3b.
+2. Chỉ sau P2a3b3b handoff mới inventory P2a3c repair/canonical migration boundary.
 3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
-4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration
-   generation `1` cũ bị route sang P2a3b, các failure/no-write case còn lại pass.
+4. Hai W4 owner shard đã được reconcile lần lượt thành `6/6` tại P2a3b3a và `6/6`
+   tại P2a3b3b; repair-focused compatibility vẫn route riêng sang P2a3c.
 5. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 
