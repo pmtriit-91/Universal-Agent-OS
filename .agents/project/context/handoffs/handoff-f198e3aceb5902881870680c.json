@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f198e3aceb5902881870680c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3b2-ordered-receipt-producer",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "58a4d1899cdde1f2bc71f32f0d29d2e06140a634",
+  "created_at": "2026-08-10T13:19:35Z",
+  "verified_outcomes": [
+    "The apply producer copies the exact reviewed migration_path and migration_path_sha256 from already validated plan metadata only for migrate operations targeting generation 2; legacy and non-migrate receipt shapes remain unchanged.",
+    "The owner shard passed 10/10, proving the durable generation-2 receipt binds the exact ordered path, path hash, and aggregate unknown-field hash from the plan and that a failure immediately after receipt write restores the source catalog byte-exactly and removes the receipt.",
+    "Schema, receipt, plan, transition, contracts, and recovery regressions passed 4/4, 10/10, 10/10, 10/10, 9/9, and 8/8; the producer boundary passed 4/4 and confirmed no Core schema, validator, contract, or canonical application-data ownership escaped this child.",
+    "Compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, manifest provenance 10/10, lifecycle, Core 428/428, capacity, and diff checks passed in the exact 19-shard supervisor on the first invocation with a 120-second watchdog, five-second heartbeat, and zero automatic retry.",
+    "Final Review returned PASS. Capacity remained ADMITTED at 60/220 source-test lines, 36/120 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit 58a4d18 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a3b3a still owns generation-2 initialize/apply/rollback acceptance reconciliation, including the two historical W4 aggregate expectations currently at 5/6 and 4/5; P2a3b2 does not alter those acceptance assertions.",
+    "The repair-focused aggregate still has the known generation-2 repair compatibility failure routed to P2a3c; this producer child does not claim repair compatibility is fixed.",
+    "P2a3b3b must still prove the complete atomic multi-hop flow and ordered receipt end to end after P2a3b3a hands off. Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3b3a generation-2 initialize/apply/rollback acceptance reconciliation. Keep P2a3b3b, P2a3c+, canonical catalog mutation, and deferred W6 shards blocked until their predecessors hand off.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_transactions/apply_engine.py",
+      "sha256": "a9053b5b7641bde6b52c45af76f6bb8ca25213fcb9bc5b47fe9303bfaf7771c2",
+      "git_commit": "58a4d1899cdde1f2bc71f32f0d29d2e06140a634"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_apply_engine.py",
+      "sha256": "84daf81677d0d7aa9e48bbcbc7e38f71c1560ee1031d517e1cd65bb6869c8791",
+      "git_commit": "58a4d1899cdde1f2bc71f32f0d29d2e06140a634"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "fe0a2e708cff987b2d8623132a267dd9a467d654d6daa45b8c626724fb4c3bde",
+      "git_commit": "58a4d1899cdde1f2bc71f32f0d29d2e06140a634"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "5e5ba5b581e6aec92bbf4ec6988515941cf391ef84f8a9b57abd2838063d1edb",
+      "git_commit": "58a4d1899cdde1f2bc71f32f0d29d2e06140a634"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "8ffd2a2cb70998aff49314a536f796525ec97a30d93b527173f161c9acb9014b",
+      "git_commit": "58a4d1899cdde1f2bc71f32f0d29d2e06140a634"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4b9639fb4525c8da9cefed26f33ada888a7c77c9967acbe12de2f2db05339ed2",
+      "git_commit": "58a4d1899cdde1f2bc71f32f0d29d2e06140a634"
+    }
+  ],
+  "content_sha256": "bee30ac1d89f345a8e71816a860d131f05e58be90ef33ae900ab1feda64d2a53"
+}
