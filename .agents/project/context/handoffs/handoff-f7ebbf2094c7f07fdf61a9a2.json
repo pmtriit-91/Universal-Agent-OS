@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f7ebbf2094c7f07fdf61a9a2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3b3b-multihop-apply-rollback-acceptance",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "689353ed1b2166df9d64e13dc348951f833ae5a1",
+  "created_at": "2026-08-10T13:40:53Z",
+  "verified_outcomes": [
+    "The migration-failure owner now proves a clean generation-0 source applies through the exact 0-to-1-to-2 path, binds the reviewed ordered path and hash into the receipt, and preserves the critical set plus reference provenance.",
+    "A separate injected mid-apply failure proves atomic byte-exact source rollback, rollback verification, receipt cleanup verification, and absence of a false durable receipt; the focused owner passed 6/6 from the historical 4/5 baseline without production or canonical catalog mutation.",
+    "Initialize/rollback, catalog initialization/inventory, schema, receipt, plan, transition, contracts, recovery, apply, and boundary regressions all passed; owner plus regressions plus boundary totaled 96/96.",
+    "Compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, manifest provenance 10/10, lifecycle, Core 428/428, capacity, and diff checks passed in the exact 23-shard supervisor with a 120-second watchdog, five-second heartbeat, and zero automatic retry.",
+    "Final Review returned PASS_AFTER_REMEDIATION because the provisional documentation growth count was corrected before commit; no behavior remediation was required. Capacity remained ADMITTED at 35/180 source-test lines, 38/120 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit 689353e was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "Explicit rollback after a successfully completed migration to a generation-0 source remains rejected by the post-apply doctor because that restored source requires migration; P2a3c inventory must assign this separately from the proven atomic failure rollback.",
+    "The repair-focused aggregate still has the known generation-2 repair compatibility failure and the application-owned canonical catalog remains generation 1; both remain routed to P2a3c inventory and were not changed by P2a3b3b.",
+    "Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory only P2a3c repair compatibility, explicit post-success rollback ownership, and application-owned canonical catalog migration on the exact refreshed base. Do not claim implementation, open P2a4+, or activate deferred W6 shards during the inventory transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+      "sha256": "be6e3063cd9cfdf6432aa12c070324c858c0a5043ed99b9e2dafb81f2a089b41",
+      "git_commit": "689353ed1b2166df9d64e13dc348951f833ae5a1"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "b58e10dac69cc3c663c364a1144367e8d4fb7f39c3ff3d9f31f6acd72c783e46",
+      "git_commit": "689353ed1b2166df9d64e13dc348951f833ae5a1"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "3bba829345e01fac96739230a6a784619e86be068c41d52ae4433bbfb8ce1fd7",
+      "git_commit": "689353ed1b2166df9d64e13dc348951f833ae5a1"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "b541acb00a57ae27ae7d8c68a5e095928dfe34b60e25cd938699c1579a275592",
+      "git_commit": "689353ed1b2166df9d64e13dc348951f833ae5a1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9ed0fbbb9f95084b3ed426f2baba21f7ed98db24ff08f9f0ff971b01d6784193",
+      "git_commit": "689353ed1b2166df9d64e13dc348951f833ae5a1"
+    }
+  ],
+  "content_sha256": "4ae38f7641137b803506e72688acf2b5367c4295a792599cc2edf250f6083a12"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000229",
+  "sequence": 229,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3b3b-multihop-apply-rollback-acceptance",
+      "title": "Prove multi-hop apply receipt and rollback acceptance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "689353ed1b2166df9d64e13dc348951f833ae5a1",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T13:33:18Z",
+      "updated_at": "2026-08-10T13:40:53Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-24d12e8093edcdedc4de11c7.json",
+        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000228",
+  "successor": null
+}
