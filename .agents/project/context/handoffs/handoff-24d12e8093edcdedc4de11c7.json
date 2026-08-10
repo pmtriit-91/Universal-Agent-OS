@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-24d12e8093edcdedc4de11c7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3b3a-initialize-rollback-acceptance",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "880142768f659f99448681191cd40c57889613d5",
+  "created_at": "2026-08-10T13:29:53Z",
+  "verified_outcomes": [
+    "The initialize/rollback owner shard now accepts the reviewed target generation 2, proves the durable catalog is generation 2, and proves initialize receipts remain non-migration receipts without ordered migration fields.",
+    "The focused owner passed 6/6 from the exact historical 5/6 baseline while retaining explicit confirmation, containment, durable receipt listing, and byte-exact rollback to the unconfigured state.",
+    "Catalog initialization and inventory passed 9/9 plus 10/10; schema, receipt, plan, transition, contracts, recovery, and apply regressions passed 4/4, 10/10, 10/10, 10/10, 9/9, 8/8, and 10/10. The exact boundary passed 4/4 and kept production owners, repair ownership, and canonical catalog data unchanged.",
+    "Compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, manifest provenance 10/10, lifecycle, Core 428/428, capacity, and diff checks passed in the exact 22-shard supervisor on the first invocation with a 120-second watchdog, five-second heartbeat, and zero automatic retry.",
+    "Final Review returned PASS. Capacity remained ADMITTED at 6/100 source-test lines, 32/100 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit 8801427 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a3b3b still owns the historical migration-failure acceptance currently at 4/5 and must prove the full 0-to-1-to-2 apply, ordered receipt, critical-set invariance, and byte-exact rollback flow.",
+    "The repair-focused aggregate still has the known generation-2 repair compatibility failure routed to P2a3c; P2a3b3a does not claim repair compatibility is fixed.",
+    "Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3b3b end-to-end multi-hop apply, ordered receipt, and rollback acceptance on test_migration_failure_contracts.py. Keep P2a3c+, canonical catalog mutation, and deferred W6 shards blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_transactions/test_initialize_rollback_contracts.py",
+      "sha256": "b35cf36840826048243ad1320ea31b49962a24fa8d5dc5db1f2ec9fd5c55eabc",
+      "git_commit": "880142768f659f99448681191cd40c57889613d5"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "3a2c0f2c2fe768ef3b312d3646a38e25d6b12c34c506c2d85bace09695b2e0da",
+      "git_commit": "880142768f659f99448681191cd40c57889613d5"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "31ac00a0b27bb3f49758328be20871b5c4e2a0850b9b71c4af40ab7b364d60fe",
+      "git_commit": "880142768f659f99448681191cd40c57889613d5"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "de201b81b502ec2930af2f04e3e5453de8c6cb9f36ae6b8d8e6ba31a2657ad58",
+      "git_commit": "880142768f659f99448681191cd40c57889613d5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d0c808799748581894d59c854de486ece26336f52d0e8cd3c85f7a2cd7cc719c",
+      "git_commit": "880142768f659f99448681191cd40c57889613d5"
+    }
+  ],
+  "content_sha256": "00d5f5618011d2556ca89672d874cf8b81881a685f404c923590e62b2562aa8a"
+}
