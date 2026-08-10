@@ -185,6 +185,11 @@ class ApplyEngineMixin:
                     "commit_created": False,
                     "push_performed": False,
                 }
+                if plan["operation"] == "migrate" and metadata["target_generation"] == 2:
+                    receipt["migration_path"] = metadata["migration_path"]
+                    receipt["migration_path_sha256"] = metadata[
+                        "migration_path_sha256"
+                    ]
                 receipt["content_sha256"] = receipt_hash(receipt)
                 receipt_path = self.path(f"{TRANSACTION_DIR_REL}/{transaction_id}.json")
                 if receipt_path.exists():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eight focused checks for continuity apply-engine extraction."""
+"""Ten focused checks for continuity apply-engine extraction."""
 
 from __future__ import annotations
 
@@ -12,10 +12,12 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 TOOLS_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS_ROOT))
 from agent_os_context_memory import encoded, sha256_bytes
+from continuity_transactions.test_support import make_fixture, write_json
 
 facade = importlib.import_module("agent_os_continuity_transactions")
 owner = importlib.import_module("continuity_transactions.apply_engine")
@@ -32,7 +34,7 @@ METHOD_HASHES = {
     "release_lock": "03fc17aa164b368df49eaa4f9e5c23dab81df04cfb8c8e872bfccc905a89f130",
     "verify_change_hashes": "d0f6372fbaded282e7a14bdfaeed84a34ab0d21ede4879e34bba4ff7937b6ab4",
     "restore_changes": "aa1210c71b87d8d388d248bda0af1db05db48202a2ffdf3f021bda72288babdd",
-    "apply": "8734f945fc0c289ae98bd0715fdbc4a3f14573c106be1b0fac8a2ae1d9b3325d",
+    "apply": "5753b83084e80529086c851b4f2f6713fb0ed624cbd8215a630c6f6dcb3e39c0",
     "list_transactions": "033daeef4395463bcb1934e5afddad10a33f940b42b4389c1f31108c6a6f244d",
 }
 SIGNATURES = {
@@ -140,6 +142,59 @@ def main() -> None:
           early == {"ok": False, "reason_codes": ["SENTINEL_INVALID_PLAN"]} and released == [token]
           and listed["transactions"] == [{"transaction_id": good}]
           and listed["errors"] == [{"transaction_id": bad, "code": "BROKEN"}])
+
+    def generation_two_plan(root: Path) -> tuple[Any, dict[str, Any], bytes]:
+        source = json.loads((root / facade.CATALOG_REL).read_text(encoding="utf-8"))
+        source["schema_version"] = 0
+        source.pop("catalog_revision")
+        source.pop("migration_extensions")
+        write_json(root / facade.CATALOG_REL, source)
+        source_bytes = (root / facade.CATALOG_REL).read_bytes()
+        service_instance = service(root)
+        planned = service_instance.plan_migrate()
+        return service_instance, planned, source_bytes
+
+    with tempfile.TemporaryDirectory(prefix="aos15-p2a3b2-receipt-") as temporary:
+        root = make_fixture(Path(temporary), configured=True)
+        service_instance, planned, _source_bytes = generation_two_plan(root)
+        plan = planned.get("plan", {})
+        metadata = plan.get("metadata", {})
+        applied = service_instance.apply(plan.get("plan_id", ""), True)
+        receipt = applied.get("receipt", {})
+        durable_path = root / facade.TRANSACTION_DIR_REL / f"{receipt.get('transaction_id')}.json"
+        durable = json.loads(durable_path.read_text(encoding="utf-8")) if durable_path.is_file() else {}
+    check("generation-two-migration-emits-exact-reviewed-evidence",
+          planned.get("ok") is True and applied.get("ok") is True
+          and metadata.get("target_generation") == 2
+          and len(metadata.get("migration_path", [])) == 2
+          and receipt.get("migration_path") == metadata.get("migration_path")
+          and receipt.get("migration_path_sha256") == metadata.get("migration_path_sha256")
+          and receipt.get("unknown_fields_sha256") == metadata.get("unknown_fields_sha256")
+          and durable == receipt)
+
+    with tempfile.TemporaryDirectory(prefix="aos15-p2a3b2-failure-") as temporary:
+        root = make_fixture(Path(temporary), configured=True)
+        service_instance, planned, source_bytes = generation_two_plan(root)
+        plan = planned.get("plan", {})
+        transaction_id = plan.get("metadata", {}).get("transaction_id", "")
+        with patch.dict("os.environ", {"AGENT_OS_TEST_MODE": "1"}, clear=False):
+            failed = service_instance.apply(
+                plan.get("plan_id", ""),
+                True,
+                test_fail_after=len(plan.get("changes", [])) + 1,
+            )
+        receipt_path = root / facade.TRANSACTION_DIR_REL / f"{transaction_id}.json"
+        failure_contract = (
+            planned.get("ok") is True
+            and failed.get("reason_codes")
+            == ["CONTINUITY_APPLY_FAILED_ROLLED_BACK"]
+            and failed.get("rollback_verified") is True
+            and failed.get("receipt_cleanup_verified") is True
+            and (root / facade.CATALOG_REL).read_bytes() == source_bytes
+            and not receipt_path.exists()
+        )
+    check("generation-two-receipt-failure-rolls-back-and-cleans-up",
+          failure_contract)
 
     result = {"ok": all(item["passed"] for item in cases),
               "passed": sum(item["passed"] for item in cases), "total": len(cases), "cases": cases}

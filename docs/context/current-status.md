@@ -76,6 +76,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   protocol mismatch không phải schema failure; exact 19-step suite, boundary `4/4`,
   static/governance/provenance và Core `428/428` đều pass. Capacity `160/220`
   source-test, `38/120` docs, zero data và cardinality `40`.
+- P2a3b1c đã đóng tại content `903a4ab`, handoff `53d3617`, refresh `97f2991`,
+  receipt `handoff-7591f599795fe32281128601`.
+- P2a3b2 được claim tại `22bba2b`. Apply producer copy exact reviewed ordered
+  path/hash vào generation-2 migrate receipt; focused `10/10` chứng minh persisted
+  receipt binding và failure-after-receipt rollback/cleanup byte-exact. Legacy receipt
+  emission, Core schema, validator và canonical data không đổi trong child này.
+- Final Review P2a3b2 là `PASS`: exact 19-shard suite đạt ngay invocation đầu, zero
+  automatic retry/remediation; owner + regression + boundary đạt `65/65`, static,
+  documentation/phase, portable paths, provenance, lifecycle/Core `428/428`, capacity
+  và diff đều pass. Capacity `60/220` source-test, `36/120` docs, zero data và
+  cardinality `40`.
 - Clean archive của base `de3a2ab` tái hiện baseline repair/tamper failure:
   generation-2 repair refresh trả `CONTINUITY_GENERATION_UNSUPPORTED` vì
   `refresh_catalog()` còn generation `1`. P2a3c inventory phải nhận hoặc tách owner
@@ -102,10 +113,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất supervised regressions, Final Review, content commit, terminal handoff
-   và refresh riêng cho P2a3b1c; không sửa apply producer hoặc canonical data.
-2. Chỉ sau P2a3b1c handoff mới inventory/claim P2a3b2 producer, rồi P2a3b3a →
-   P2a3b3b tuần tự.
+1. Commit content, terminal handoff và refresh riêng cho P2a3b2 sau Final Review
+   `PASS`; không sửa schema/validator hoặc canonical data.
+2. Chỉ sau P2a3b2 handoff mới inventory/claim P2a3b3a acceptance, rồi P2a3b3b tuần
+   tự.
 3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
 4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration

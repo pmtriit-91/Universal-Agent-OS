@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3b1c-core-receipt-schema",
-  "created_at": "2026-08-10T13:02:37Z",
+  "release_id": "aos15-w6-p2a3b2-ordered-receipt-producer",
+  "created_at": "2026-08-10T13:16:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "d27b3fae8e0d94f1bd296d010e3a57552e409f42"
+    "created_from_repository_head": "22bba2b1c5eaf967b62a3ca48a7b4d2720ec31a9"
   },
   "excluded_scopes": [
     "project/**",
@@ -810,7 +810,7 @@
     {
       "path": "_tools/continuity_transactions/apply_engine.py",
       "type": "file",
-      "sha256": "30f8acb934e25daf545f78611d568662a0005f954be808ca5c051d72858ec726"
+      "sha256": "a9053b5b7641bde6b52c45af76f6bb8ca25213fcb9bc5b47fe9303bfaf7771c2"
     },
     {
       "path": "_tools/continuity_transactions/catalog_initialization.py",
@@ -845,7 +845,7 @@
     {
       "path": "_tools/continuity_transactions/test_apply_engine.py",
       "type": "file",
-      "sha256": "8a088cc660f45bca595a61a7ee86b1260aa7896ec289d3314bc64753a043b87a"
+      "sha256": "84daf81677d0d7aa9e48bbcbc7e38f71c1560ee1031d517e1cd65bb6869c8791"
     },
     {
       "path": "_tools/continuity_transactions/test_catalog_initialization.py",
