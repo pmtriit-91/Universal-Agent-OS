@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-dom-g6-root-cardinality-shard",
+      "title": "Extract the three-case tools-root cardinality integration shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/tooling_topology/test_tools_root_cardinality_integration.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/tooling_topology/topology.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f862925c00a42d6bbeae8e521a98de88fa0c3a8f",
+      "status": "active",
+      "claimed_at": "2026-08-10T07:31:28Z",
+      "updated_at": "2026-08-10T07:31:28Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cee4dcc3d06d64216405810f.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/tooling_topology/test_task_growth_contract.py",
+        ".agents/_tools/tooling_topology/task_growth_support.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/tooling_topology/topology.json",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
