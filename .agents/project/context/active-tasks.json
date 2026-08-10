@@ -1,39 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a3a2-transaction-plan-chain",
-      "title": "Bind registered migration chain and ordered generation evidence into the transaction plan",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_transactions/transition_planning.py",
-        ".agents/_tools/continuity_transactions/contracts.py",
-        ".agents/_tools/continuity_transactions/plan_validation.py",
-        ".agents/_tools/continuity_transactions/test_transition_planning.py",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "ca766c4a31a6f369af4d8c1baff53a630fcf1ba7",
-      "status": "active",
-      "claimed_at": "2026-08-10T10:03:44Z",
-      "updated_at": "2026-08-10T10:03:44Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-12b753c5872e24a3d020cb84.json",
-        ".agents/_tools/continuity_transactions/transition_planning.py",
-        ".agents/_tools/continuity_transactions/contracts.py",
-        ".agents/_tools/continuity_transactions/plan_validation.py",
-        ".agents/_tools/continuity_transactions/test_transition_planning.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "71ba2bc95f506904dce334b74dc14c58882d02aed6661be4230bdd1dbf77cf8b"
+    "sha256": "bdfa74129c7f09c8bbdb6b541da18b80b2c8ec4236c0caafc1bd7b10011d4042"
   }
 }
