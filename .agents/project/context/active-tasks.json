@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-nav-x-readiness-reconciliation",
+      "title": "Reconcile completed navigation parents and authorize bounded NAV-X inventory",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5ebbc6c4ec6e631a17aba7e31e54543e07c129cb",
+      "status": "active",
+      "claimed_at": "2026-08-10T08:01:51Z",
+      "updated_at": "2026-08-10T08:01:51Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        ".agents/project/context/handoffs/handoff-da97947a191c6b5618e56d65.json",
+        ".agents/project/context/handoffs/handoff-976d361777aaf9191a237af6.json",
+        ".agents/project/context/handoffs/handoff-90c01f526477f4553e07eab5.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
