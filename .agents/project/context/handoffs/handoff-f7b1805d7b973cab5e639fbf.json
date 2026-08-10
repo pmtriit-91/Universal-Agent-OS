@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f7b1805d7b973cab5e639fbf",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-g0-capacity-ledger-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9",
+  "created_at": "2026-08-10T06:40:20Z",
+  "verified_outcomes": [
+    "DOM-G0 completed the documentation-only inventory of four capacity admission, growth, and task-ledger roots totaling 712 lines, 25,470 bytes, and 36 cases without source, eval, topology, Core contract, or runtime mutation.",
+    "Independent local and exact-final-staged-patch clean-clone replay passed preflight capacity 6/6, task capacity 10/10, growth ratchet 12/12, and task-ledger v2 8/8 at attempt one with zero automatic retry; aggregate root/case order SHA-256 remained 2cadd93d02576862b15d864bb2d2d082e093b6362968732f844000f5779b597f.",
+    "Architecture challenge returned PASS_AFTER_DECOMPOSITION and bounded DOM-G into G1 ledger 8, G2 preflight 6, G3 capacity governance 10, G4 growth support 0, G5 growth core 9, G6 root-cardinality integration 3, G7 aggregate retirement 0, and G8 documentation-only parent closeout 36 plus focused 36.",
+    "Shared/release tree 8/8, documentation/phase review 6/6, capacity 10/10, growth/portable/root-cardinality 12/12, provenance 10/10, and Core 425/425 passed locally and in the clean clone. Direct _tools cardinality remained 45 and all protected artifacts were byte-identical to base e28e25f.",
+    "Capacity remained ADMITTED at zero source-test growth, 76/220 documentation lines, zero data, and no offending path. Content commit 77e7282 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-G1 through DOM-G8 remain intentionally unopened. DOM-G1 requires a fresh bounded claim and must relocate only the eight-case task-ledger v2 contract into its durable Context Memory owner, proving parity before retiring the current no-caller root.",
+    "NAV-X and P2a2b remain blocked; the Cumulative Phase Review Gate has not reached trigger P3c. Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this terminal DOM-G0 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-G1 for the eight-case task-ledger v2 contract relocation. Inventory exact function and case-order hashes, establish one-way Context Memory ownership without a competing facade, prove focused 8/8 and zero live root reference in an exact staged-patch clean clone, and do not open DOM-G2 in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test-preflight-capacity-admission.py",
+      "sha256": "3517061e2fef9ed167cb35bc89109da85330c5d6dd9f06491b3f8da6ea800017",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "d3ac17757215955fa5708a2d4a9acf6b52756d112a999bb1fcba0f4315642434",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/_tools/test-task-growth-ratchet.py",
+      "sha256": "7af55e20720db1139dd40517f7a2a2c7303433c88cb8483fde2b6a6bbeda81f4",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/_tools/test-task-ledger-v2-contract.py",
+      "sha256": "62a26e646abded46baa5454c2b736704317d984944ff845d40178bcb5eec6880",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/_tools/preflight.py",
+      "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capacity.py",
+      "sha256": "8a4262c6f9468a5cfe118bb030ad5875870eb4ae1d9b6672e91e4307ecca3fb7",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/topology.json",
+      "sha256": "240b085aefecd4e1488144d890195b1f43a9d29e3e40b946620c7654b50ee435",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "8a4cf929dda21a7a792c89ee502a109d0e190426d6dce74ac198577b39efa01a",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "3cfbf3d501ead87b8c679b76c41eb25122a03261799dd21e2c64001948509ac1",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7482f4dae274206541bcec57cec82ede8817f31205c1550da561d7942e053801",
+      "git_commit": "77e7282ed593d72c64575fb6fe87ed5af08d02d9"
+    }
+  ],
+  "content_sha256": "80f1221d1929c3f7763da21378564ba53e2219b342dc8ad79e6661db0d9b2e74"
+}

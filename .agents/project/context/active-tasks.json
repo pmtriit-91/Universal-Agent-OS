@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-g0-capacity-ledger-inventory",
-      "title": "Inventory and decompose capacity admission growth and task ledger roots",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "e28e25fb135926500fb3660b68ddbd38b95b617d",
-      "status": "active",
-      "claimed_at": "2026-08-10T06:36:53Z",
-      "updated_at": "2026-08-10T06:36:53Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-73e7239da261c1dbbf3d60d8.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-preflight-capacity-admission.py",
-        ".agents/_tools/test-task-capacity-contract.py",
-        ".agents/_tools/test-task-growth-ratchet.py",
-        ".agents/_tools/test-task-ledger-v2-contract.py",
-        ".agents/_tools/preflight.py",
-        ".agents/_tools/agent_os_capacity.py",
-        ".agents/_tools/tooling_topology/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "729be7a8fbec5b383ae797f12d42fe2d3eabc3efad084c55a4e810db3322f58c"
+    "sha256": "5e9139ee22b338c78acf5b24f274a83a92dc900f55426c3b7d32debd66cb7ecf"
   }
 }
