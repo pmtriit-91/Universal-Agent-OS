@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a2b-doctor-admission",
-  "created_at": "2026-08-10T09:26:46Z",
+  "release_id": "aos15-w6-p2a3a-capacity-split",
+  "created_at": "2026-08-10T09:44:58Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "51c6857461fddb48c576dbfb4458f19d2194a9ea"
+    "created_from_repository_head": "08e202148fb089f71dd01bcc5fd294b4754d1dc0"
   },
   "excluded_scopes": [
     "project/**",

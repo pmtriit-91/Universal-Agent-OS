@@ -23,9 +23,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - W6 SP0 control plane và SP1 safety contracts đã handoff. Windows-path collision,
   dependency-order restore và stale-lock recovery đã pass; multi-generation,
   partial-loss và clean-clone vẫn thuộc dependency chain SP2.
-- P2a2a generation-2 contract đã handoff. BR5 và NAV-X terminal dependencies đã
-  thỏa; P2a2b đang active qua task `aos15-w6-p2a2b-doctor-admission`, claim
-  `51c6857`.
+- P2a2b doctor admission đã hoàn tất tại content `c347408`, handoff `d138381`, refresh
+  `b6ae6d7`, receipt `handoff-510e76de19042a2069c80b83`.
+- Inventory P2a3a trên post-BR5 topology xác nhận tám implementation path/`1.307`
+  dòng nền; cùng bốn authority doc thành `12` path nên đã `STOP_AND_SPLIT`. Planning
+  task `aos15-w6-p2a3a-capacity-split` được claim tại `08e2021`, zero source mutation.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -45,19 +47,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất riêng P2a2b trên exact scope bảy path, `380` source/test line và tối đa
-   `10` focused case; canonical generation 1 phải trả `MIGRATION_REQUIRED` và giữ
-   source hash, generation 2 chỉ được nhận khi extension/hash/payload/budget hợp lệ.
-2. Giữ P2a3a, P2a4a và mọi successor blocked đến P2a2b terminal handoff cùng Context
-   Memory refresh; không sửa consumer hoặc canonical catalog trong task này.
-3. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
+1. Hoàn tất planning checkpoint `aos15-w6-p2a3a-capacity-split` trên đúng bốn authority
+   doc, tối đa `160` docs churn, `0` source/test line, `0` data byte và `0`
+   executable case.
+2. Sau terminal handoff + refresh, chỉ claim P2a3a1: registry/provider admission,
+   catalog-inventory chain binding, focused inventory shard và topology; tối đa tám
+   non-generated path, `220` source/test line, `4.096` data byte, `160` docs line và
+   `10` case.
+3. Giữ P2a3a2, P2a3b+, P2a4+, canonical catalog và deferred W6 shard blocked đến
+   predecessor handoff riêng; P2a3a1 không lập plan hoặc apply write.
+4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 
-Khi resume P2a2b phải khóa exact `MIGRATION_REQUIRED`, content-hash matching,
-recursive forbidden-payload scan và byte budget. Scope không được lấn sang
-transaction, export, restore, retention/archive, canonical catalog hoặc deferred W6
-shard. Vượt `7` non-generated path, `380` dòng source/test churn hoặc `10`
-focused case phải `STOP_AND_SPLIT`.
+P2a3a2 chỉ mở sau P2a3a1 và sở hữu provider-chain target cùng ordered plan evidence;
+P2a3b mới sở hữu apply/rollback và receipt. Mọi command dùng watchdog `120s`,
+heartbeat `5s`, kill toàn process tree và zero retry.
 
 ## Authority và điều hướng
 

@@ -353,7 +353,7 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a2b**.
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE**.
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động mà không cần raw conversation. State sai project, stale,
@@ -387,10 +387,10 @@ Công việc:
 - chứng minh sáu W6 gate: portable Windows path, dependency-ordered restore,
   stale-lock recovery, multi-generation, partial-loss và clean-clone.
 
-Ba W6 safety gate đầu, P2a2a generation-2 contract, BR remediation và NAV containment
-đã handoff. P2a2b doctor admission đang active; nó không được mở
-transaction/portability sớm. Trạng thái task, commit và receipt chi tiết thuộc W6
-registry, Context Memory và current status, không thuộc roadmap.
+Ba W6 safety gate đầu, generation-2 contract/doctor admission, BR remediation và NAV
+containment đã handoff. Multi-generation đang đi qua transaction path trước
+portability và canonical migration. Trạng thái task, decomposition, commit và receipt
+chi tiết thuộc W6 registry, Context Memory và current status, không thuộc roadmap.
 
 Exit gate:
 

@@ -1,11 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b ACTIVE; BR5/NAV
-HANDED_OFF**
+Trạng thái: **P0–P1 HANDED_OFF; P2a2b HANDED_OFF; P2a3a CAPACITY SPLIT ACTIVE;
+BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `51c6857461fddb48c576dbfb4458f19d2194a9ea`
+Base của task: `08e202148fb089f71dd01bcc5fd294b4754d1dc0`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -103,9 +103,11 @@ handoff hoàn chỉnh.
 | P2a1 | Pure bounded migration-chain primitive | Handed off `2c388a0` |
 | P2a2 | Parent split generation contract/doctor admission | Handed off `c899bef` |
 | P2a2a | Generation-2 schema, extension envelope và template | Handed off `6bff064`; refresh `b6473c9` |
-| P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Active; task `aos15-w6-p2a2b-doctor-admission` |
-| P2a3a | Bind registered chain vào transaction planning | Blocked by P2a2b |
-| P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a |
+| P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Handed off `d138381`; refresh `b6ae6d7` |
+| P2a3a | Parent split cho registered chain và transaction planning | Capacity split active; task `aos15-w6-p2a3a-capacity-split` |
+| P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Blocked by P2a3a planning handoff |
+| P2a3a2 | Bind provider chain + ordered evidence vào transaction plan | Blocked by P2a3a1 |
+| P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a2 |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
@@ -113,13 +115,10 @@ handoff hoàn chỉnh.
 | P2b | Partial-loss recovery | Blocked by P2a5 |
 | P2c | Clean-clone recovery proof | Blocked by P2b |
 
-P2a2b giữ exact scope đã quyết định: Continuity doctor, legacy regression, focused
-admission shard và authority docs, tối đa `7` non-generated path, `380` dòng
-source/test churn và `10` focused case. Nó không được sửa transaction, export,
-restore, retention/archive, canonical catalog hoặc deferred W6 shard.
-`unknown_fields_sha256` phải khớp SHA-256 của UTF-8 JSON object `fields` với key đã
-sort, compact separator `,`/`:` và không escape Unicode; thứ tự key nguồn không đổi
-kết quả.
+P2a3a1 và P2a3a2 là hai child tuần tự, mỗi child có tối đa `8` non-generated path,
+đúng một concern, focused case tối đa `10`, watchdog `120s`, heartbeat `5s`, kill
+toàn process tree và zero retry. P2a3a1 không lập transaction plan; P2a3a2 không
+apply, không sửa receipt và không materialize canonical catalog.
 
 ### SP3 — Release và closeout
 
@@ -177,9 +176,11 @@ không sao chép checkpoint detail vào đây.
   `97b64dd`, handoff `c7fe7c1`, refresh `5ebbc6c`; direct root hiện là `41`.
 - NAV-X đã terminal handoff tại `handoff-14100cd8449d02db6340f7bd`, refresh
   `d4a2987`; direct `_tools` root giữ trần `40` và mở dependency P2a2b.
-- P2a2b được claim tại `51c6857` với đúng bảy non-generated path. Capacity
-  `ADMITTED`; implementation khóa exact `MIGRATION_REQUIRED`, content-hash matching,
-  recursive forbidden-payload scan và byte budget, không lấn transaction/portability.
+- P2a2b hoàn tất tại content `c347408`, handoff `d138381`, refresh `b6ae6d7`, receipt
+  `handoff-510e76de19042a2069c80b83`.
+- Inventory P2a3a tại base `b6ae6d7` thấy tám implementation path/`1.307` dòng nền;
+  cộng bốn authority doc thành tối thiểu `12` non-generated path, vượt trần `8`.
+  `STOP_AND_SPLIT` được claim tại `08e2021`; chưa có source mutation.
 - Ba deferred recovery shard giữ blob hash:
   `fc31207bd2d1ffff9b5bda7f98b1f0e0cb90907f`,
   `627c3e939cc0345f60dc6edcd3e3d00d993ae90b`,
@@ -201,7 +202,44 @@ Focused admission đạt `10/10`, Continuity aggregate `40/40`, generation contr
 lifecycle/Core `428/428` và diff check đều pass dưới timeout `120s`, heartbeat `5s`;
 mỗi invocation một attempt, zero automatic retry. Remediation làm rõ canonical hash
 rule và chứng minh key-order independence; không sửa transaction, portability, canonical catalog
-hoặc deferred shard. P2a3+ vẫn blocked đến terminal handoff và refresh.
+hoặc deferred shard. Content `c347408`, handoff `d138381`, refresh `b6ae6d7` đã mở
+inventory P2a3a.
+
+## P2a3a capacity checkpoint
+
+Post-BR5 transaction owner đã tách thành catalog inventory, transition planning,
+shared contracts, plan validation, hai focused shard và topology; cùng migration
+registry tạo tám implementation path. Giữ bốn authority projection khiến claim cũ
+thành `12` path nên Final Review inventory kết luận **STOP_AND_SPLIT** trước behavior
+mutation.
+
+P2a3a được thay bằng hai node:
+
+1. `P2a3a1` — register provider generation `1→2`, bind pure bounded chain primitive
+   vào catalog inventory và focused inventory shard; exact bốn implementation path
+   cộng bốn authority doc, source/test growth tối đa `220` dòng, data growth tối đa
+   `4.096` byte, docs growth tối đa `160` dòng, focused case tối đa `10`.
+2. `P2a3a2` — compute toàn provider chain trong memory, tạo target generation `2` và
+   bind ordered path evidence vào plan/validation; exact bốn implementation path
+   cộng bốn authority doc, source/test churn tối đa `340`, docs churn tối đa `160`,
+   focused case tối đa `10`.
+
+Constitution First không suy diễn mission hoặc user truth mới khi Project Genesis
+vẫn `missing`; boundary kỹ thuật tiếp tục lấy từ roadmap/phase contract đã xác nhận.
+Architecture challenge loại ba alternative: giữ claim 12 path vi phạm capacity, bỏ
+topology/validation tạo dependency hoặc plan evidence không có owner, và kéo apply
+vào planner phá no-write boundary. Risk cần khóa ở child là registry/provider lệch,
+path missing/ambiguous/cycle, intermediate generation bị ghi và ordered evidence
+không khớp target; mọi lỗi phải fail closed trước write.
+
+Mỗi child có Final Review, content commit, terminal handoff và Context Memory refresh
+riêng. P2a3b+, export/restore, canonical catalog và deferred shard tiếp tục blocked.
+
+Final Review planning diff: **PASS**. Exact scope là bốn authority doc và working
+manifest sinh lại; growth `0` source/test, `44/160` documentation, `0` data.
+Documentation `6/6`, phase review `6/6`, portable paths `12/12`, manifest provenance
+`10/10`, capacity `ADMITTED`, lifecycle/Core `428/428` và diff check đều pass ở
+attempt một, zero automatic retry.
 
 ## Acceptance theo sub-plan còn mở
 

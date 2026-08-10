@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a2b**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại transaction-planning split**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates PASS, P2a2b active sau BR5/NAV handoff |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates và P2a2b PASS, P2a3a capacity split active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -99,9 +99,10 @@ W6 đóng đúng sáu gates:
 5. partial-loss recovery;
 6. clean-clone release proof.
 
-Ba gate đầu, BR remediation và NAV containment đã handoff. Multi-generation đang
-active tại P2a2b; partial-loss phụ thuộc multi-generation, clean-clone phụ thuộc cả
-hai. Release chỉ mở sau toàn bộ W6 recovery proofs.
+Ba gate đầu, BR remediation, NAV containment và P2a2b doctor admission đã handoff.
+Multi-generation đang active tại transaction planning; partial-loss phụ thuộc
+multi-generation, clean-clone phụ thuộc cả hai. Release chỉ mở sau toàn bộ W6
+recovery proofs.
 
 ## Dependency và transition gates
 
@@ -168,9 +169,10 @@ acceptance rõ trong authoritative task/handoff.
 ## Current phase dependency
 
 P2a2a đã handoff bền vững tại content `da3349a`, handoff `6bff064`, refresh
-`b6473c9`, receipt `handoff-33089512f004989c8ba8ef41`. Sau BR5 và NAV-X terminal
-handoff, P2a2b được claim tại `51c6857`; task state và exact next action phải đọc từ
-Context Memory cùng W6 parent registry, không từ execution diary trong charter này.
+`b6473c9`, receipt `handoff-33089512f004989c8ba8ef41`. P2a2b đã đóng tại content
+`c347408`, handoff `d138381`, refresh `b6ae6d7`. Inventory post-BR5 buộc P2a3a tách
+thành registry/chain admission rồi transaction-plan binding; task state và exact
+next action phải đọc từ Context Memory cùng W6 parent registry.
 
 ## Final Review BR4c
 
