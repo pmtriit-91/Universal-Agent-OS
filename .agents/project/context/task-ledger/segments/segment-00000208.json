@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000208",
+  "sequence": 208,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-g7-growth-aggregate-relocation",
+      "title": "Relocate the canonical task-growth aggregate and atomically retire its root",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/tooling_topology/test_task_growth_ratchet.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/tooling_topology/test_task_capacity_contract.py",
+        ".agents/_tools/tooling_topology/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e1edfc85132ac13617516eefd25fd33406c4cf39",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T07:39:43Z",
+      "updated_at": "2026-08-10T07:44:14Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-4f10e848c9b7cbb8374ac257.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/tooling_topology/test_task_growth_contract.py",
+        ".agents/_tools/tooling_topology/test_tools_root_cardinality_integration.py",
+        ".agents/_tools/test-task-growth-ratchet.py",
+        ".agents/_tools/tooling_topology/test_task_capacity_contract.py",
+        ".agents/_tools/tooling_topology/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/tooling_topology/test_task_growth_ratchet.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000207",
+  "successor": null
+}
