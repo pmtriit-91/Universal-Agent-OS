@@ -34,6 +34,7 @@ def evaluate_initialize_rollback_contracts() -> list[tuple[str, bool]]:
                 "initialize-plan-is-reviewable-and-non-applying",
                 plan.get("ok") is True
                 and plan["plan"]["operation"] == "initialize"
+                and plan["plan"]["metadata"]["target_generation"] == 2
                 and (root / CATALOG_REL).exists() is False
                 and plan["plan"]["commit_created"] is False
                 and plan["plan"]["push_performed"] is False,
@@ -76,6 +77,7 @@ def evaluate_initialize_rollback_contracts() -> list[tuple[str, bool]]:
         )
         applied = service.apply(plan["plan"]["plan_id"], True)
         receipt = applied.get("receipt", {})
+        target_catalog = json.loads((root / CATALOG_REL).read_text(encoding="utf-8"))
         cases.append(
             (
                 "initialize-materializes-catalog-backup-projection-and-receipt",
@@ -83,11 +85,15 @@ def evaluate_initialize_rollback_contracts() -> list[tuple[str, bool]]:
                 and applied.get("health", {}).get("topology_state") == "complete"
                 and (root / CATALOG_REL).is_file()
                 and (root / PROJECTION_REL).is_file()
+                and target_catalog.get("schema_version") == 2
                 and (
                     root / TRANSACTION_DIR_REL / f"{receipt.get('transaction_id')}.json"
                 ).is_file()
+                and receipt.get("operation") == "initialize"
                 and receipt.get("source_generation") is None
-                and receipt.get("target_generation") == 1
+                and receipt.get("target_generation") == 2
+                and "migration_path" not in receipt
+                and "migration_path_sha256" not in receipt
                 and receipt.get("source_deleted") is False
                 and receipt.get("owner_confirmation_performed") is False
                 and receipt.get("raw_conversation_stored") is False,
