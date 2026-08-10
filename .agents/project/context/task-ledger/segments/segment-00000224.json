@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000224",
+  "sequence": 224,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3b1b-ordered-receipt-validation",
+      "title": "Validate legacy and ordered generation-two migration receipts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        ".agents/_tools/continuity_transactions/test_receipt_validation.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "7043f9d2126eff857893f2603de8bef0ef7b1e8f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T12:16:24Z",
+      "updated_at": "2026-08-10T12:33:50Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-714db3b96d69cecc75a9d3e5.json",
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        ".agents/_tools/continuity_transactions/test_receipt_validation.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/core/contracts/continuity-transaction-receipt.schema.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000223",
+  "successor": null
+}
