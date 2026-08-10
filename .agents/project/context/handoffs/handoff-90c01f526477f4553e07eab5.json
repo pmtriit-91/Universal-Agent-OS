@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "id": "handoff-90c01f526477f4553e07eab5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-g8-capacity-parent-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279",
+  "created_at": "2026-08-10T07:52:59Z",
+  "verified_outcomes": [
+    "DOM-G8 completed the documentation-only capacity/growth parent closeout without source, topology, eval, API, CLI, or runtime mutation. Aggregate acceptance passed 36/36 from preflight 6 + capacity 10 + canonical growth 12 + ledger v2 8; focused acceptance passed 36/36 from preflight 6 + capacity 10 + growth 9 + root-cardinality 3 + ledger v2 8.",
+    "All six durable owner hashes, tooling topology SHA-256 3febcbc8c7523cf362a847132745c304768da5d79864674aa8a3feb6da51a25f, and eval registry SHA-256 94094d6601e47867807f968cdc11f0d349488afe4b8dd148379d0ccb6308bd00 remained byte-identical to the claim base. Retired direct roots remain absent and durable owner/topology/eval acceptance is intact.",
+    "Local and exact-final-staged-patch clean-clone supervisors passed preflight 6/6, capacity 10/10, growth 9/9, root-cardinality 3/3, canonical aggregate 12/12, ledger v2 8/8, shared 8/8, release-tree 8/8, documentation 6/6, phase review 6/6, portable 12/12, and provenance 10/10 at attempt one with zero automatic retry and no timeout or pending cases.",
+    "Final Capacity Gate remained ADMITTED at 0 source-test lines, 39/120 documentation lines, zero data, no offending path, and direct _tools cardinality 41 to 41. Core passed 428/428. Exact final staged patch SHA-256 was 8aad2eba9af84bac2b1f7dc9a51469ab35d55c01fd14945a70e43ca7c245fca7. Content commit 97b64dd was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-DOM-G is closed. NAV-X and P2a2b remain blocked by current durable authority and were not opened or mutated by this closeout; the next leaf must be selected from refreshed roadmap/current-state authority rather than inferred from chat.",
+    "The Cumulative Phase Review Gate has not reached trigger P3c. Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings and require no remediation."
+  ],
+  "next_action": "Commit and push this terminal DOM-G8 handoff, refresh Context Memory to FRESH on the exact handoff base, verify the worktree is clean, then consult refreshed roadmap/current-state authority for the next unblocked leaf. Do not open NAV-X, P2a2b, or a dependent major phase without its declared durable prerequisite and Cumulative Phase Review Gate where applicable.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/tooling_topology/test_preflight_capacity_admission.py",
+      "sha256": "6aa2770eca0ac251d2339fe924ff5a8c197a23ddb97a9158518e92196112241d",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/test_task_capacity_contract.py",
+      "sha256": "f4fccb0307e769fd5306b56710bad7e3b97c94ffa1f46550d0bcd7fe4a9ea0be",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/test_task_growth_contract.py",
+      "sha256": "a83a9e40c65004be4cb4f018f941230e0b87e3e193f0cc411e30b8391bf165d4",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/test_tools_root_cardinality_integration.py",
+      "sha256": "d54c656779a1af931dc8866d7c1f6ef94c2659c488f1c4733d4103c6e96c56d9",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/test_task_growth_ratchet.py",
+      "sha256": "04698191dd781f88bc3e2d722b821476922b521cfdbc9ef29aaf4ac0a98914de",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger_v2_contract.py",
+      "sha256": "9cb6b22a0d8da3295f0513426242dfb6b7fa01ab5114d86768f7228e7822965b",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/topology.json",
+      "sha256": "3febcbc8c7523cf362a847132745c304768da5d79864674aa8a3feb6da51a25f",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "94094d6601e47867807f968cdc11f0d349488afe4b8dd148379d0ccb6308bd00",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "e7ca16e1bef4b2d1d8dec0011002d9471e5fcd922bbe096d83a2f226a1487a56",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "58877f52b6f82bc48462f9736cf6ce4bec3ec25c2add0c22a8eabaaea76a0a57",
+      "git_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279"
+    }
+  ],
+  "content_sha256": "6fc3de80fc191afef686962c0cfe2cbd695aa581377f8d975fdf22135de64cd5"
+}

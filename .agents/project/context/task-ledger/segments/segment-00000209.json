@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000209",
+  "sequence": 209,
+  "records": [
+    {
+      "id": "aos15-w6-nav-dom-g8-capacity-parent-closeout",
+      "title": "Close the capacity and growth topology parent with aggregate and focused replay acceptance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "97b64dde12223ddc705178d06c977bfbbb9bd279",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T07:47:51Z",
+      "updated_at": "2026-08-10T07:52:59Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-2a77907c42f698803535dbc5.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/tooling_topology/test_preflight_capacity_admission.py",
+        ".agents/_tools/tooling_topology/test_task_capacity_contract.py",
+        ".agents/_tools/tooling_topology/test_task_growth_contract.py",
+        ".agents/_tools/tooling_topology/test_tools_root_cardinality_integration.py",
+        ".agents/_tools/tooling_topology/test_task_growth_ratchet.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_contract.py",
+        ".agents/_tools/tooling_topology/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000208",
+  "successor": null
+}
