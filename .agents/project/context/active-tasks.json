@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a3b1c-core-receipt-schema",
+      "title": "Admit conditional ordered migration fields in the Core receipt schema",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/core/contracts/continuity-transaction-receipt.schema.json",
+        ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "198997c3b5574211e21d6a807bf56f441fb115a6",
+      "status": "active",
+      "claimed_at": "2026-08-10T12:48:36Z",
+      "updated_at": "2026-08-10T12:48:36Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-a931bf082b316504993514d4.json",
+        ".agents/core/contracts/continuity-transaction-receipt.schema.json",
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
