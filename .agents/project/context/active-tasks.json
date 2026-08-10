@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a3b3b-multihop-apply-rollback-acceptance",
+      "title": "Prove multi-hop apply receipt and rollback acceptance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "34ad3d025a3b758e2e00abbbdb1984cf1037f194",
+      "status": "active",
+      "claimed_at": "2026-08-10T13:33:18Z",
+      "updated_at": "2026-08-10T13:33:18Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-24d12e8093edcdedc4de11c7.json",
+        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
