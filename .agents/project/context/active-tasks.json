@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-g5-growth-contract-shard",
-      "title": "Extract the nine-case task-growth contract shard while preserving the canonical aggregate",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/tooling_topology/test_task_growth_contract.py",
-        ".agents/_tools/test-task-growth-ratchet.py",
-        ".agents/_tools/tooling_topology/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "9b273cbef81d7a0d69d665a60f0764f56b4db97b",
-      "status": "active",
-      "claimed_at": "2026-08-10T07:23:10Z",
-      "updated_at": "2026-08-10T07:23:10Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-c46d9826945b81db837ff02c.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/tooling_topology/task_growth_support.py",
-        ".agents/_tools/test-task-growth-ratchet.py",
-        ".agents/_tools/agent_os_capacity.py",
-        ".agents/_tools/tooling_topology/topology.json",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "599c3f46d0333d79a8198513a1970191e111a8a0e558a799d2b4d955d7042188"
+    "sha256": "ec1d4d5b83d76bae59d3fe1d68ff56d64b3ab974ee3a5b524af20e7b12fbde92"
   }
 }
