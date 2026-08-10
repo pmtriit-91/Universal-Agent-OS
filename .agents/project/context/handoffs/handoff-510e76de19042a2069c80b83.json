@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-510e76de19042a2069c80b83",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a2b-doctor-admission",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "c347408919712329bbd9b9c0b6733fb1c406af63",
+  "created_at": "2026-08-10T09:34:51Z",
+  "verified_outcomes": [
+    "P2a2b admits continuity catalog generation 2 and its optional bounded migration extension envelope in the read-only doctor. Each extension is strict, shallow and count-bounded; unknown_fields_sha256 must match sorted-key compact UTF-8 JSON fields, duplicate envelopes fail closed, and recursive forbidden-payload plus catalog/profile byte budgets remain enforced.",
+    "The canonical generation-1 catalog now returns exact MIGRATION_REQUIRED with authority unavailable, source_generation 1, target_generation 2, exact preserved source SHA-256 and zero write. Unknown future generation remains UNSUPPORTED with preserved source hash; transaction, export, restore, retention/archive, the canonical catalog and deferred W6 shards were not modified.",
+    "Focused doctor admission passed 10/10, Continuity aggregate 40/40, generation contract 8/8 and canonical doctor proof 5/5. Compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, manifest provenance 10/10, lifecycle, Core 428/428 and diff check passed under 120-second timeout, five-second heartbeat and zero automatic retry.",
+    "Capacity remained ADMITTED with 216/380 source-test growth lines, 17/160 documentation growth lines, zero data, exactly seven non-generated paths, one generated working manifest and direct _tools cardinality 40. Final Review is PASS_AFTER_REMEDIATION after documenting the canonical hash algorithm and proving key-order independence. Content commit c347408 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The application-owned canonical catalog intentionally remains generation 1 and Continuity authority remains unavailable until P2a3 transaction work migrates it through a reviewed plan/apply path; this is the expected fail-closed transition state, not a P2a2b defect.",
+    "P2a3a and all later nodes remain unopened. P2a3a owns registered-chain transaction planning only; atomic apply/rollback, canonical catalog migration, portability and deferred shard activation require their own later claims and handoffs.",
+    "Hosted GitHub Actions were not dispatched or claimed. Project Genesis remains missing and exactly 23 historical Context Memory evidence references remain known non-blocking warnings outside P2a2b."
+  ],
+  "next_action": "Commit and push this P2a2b terminal handoff, refresh Context Memory to FRESH, then inventory and claim only P2a3a on the exact refreshed base: bind the registered unique bounded migration chain into continuity transaction planning without applying writes. Keep P2a3b, P2a3c, P2a4, P2a5, P2b, P2c and hosted CI blocked; run a fresh Capacity Gate before any source mutation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity.py",
+      "sha256": "0d61fc02fe7d5c071fcc0791c3e67644d6cf70feb4305966f4620764c528c5e2",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_support.py",
+      "sha256": "598b51eed31a5252c527e08023ba46b9e5853244a4b5040fd17aa2954d90ab7e",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_payload_drift_contracts.py",
+      "sha256": "4432e67d9490b5a7e0be802e8f897b8d5e6c01046279fe9c844cfb1fc9fda1e2",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "5c95d924d46dbef66a8d251516970079e05a44aede38460e2ff551d220109a03",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "7b88fe37b99dcc4b1d17e459c5e5eb458944b9f3125e9b8cb56210f4943fc793",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "ff50aebe240c1bd83b3250f8d023ef2aeafff94dbb17cd8abe368ca1865a4bca",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "50b305f31bfe229b375916e498d3b8b39e2eafaf4d623daeb06e5834bf4c0afb",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1e63250fc3c5ed65b26f04b6c10c9110023407045bf152e6de30d46978e51caf",
+      "git_commit": "c347408919712329bbd9b9c0b6733fb1c406af63"
+    }
+  ],
+  "content_sha256": "a22a5b84613d7fa432a0d4b6180ff2890790bc1ec2116fd139dae1c1f1d58048"
+}
