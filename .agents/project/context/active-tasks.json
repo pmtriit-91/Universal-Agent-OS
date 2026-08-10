@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-x-inventory-decomposition",
-      "title": "Inventory the exact 40-file ceiling and decompose NAV-X integration correction",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "dd4b6a186191bf89d67f7d02d0c1c3aa3db30b78",
-      "status": "active",
-      "claimed_at": "2026-08-10T08:12:03Z",
-      "updated_at": "2026-08-10T08:12:03Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-3fbed923b705dbdd0ef97eb9.json",
-        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/module-topology.json",
-        ".agents/_tools/module-topology-index.json",
-        ".agents/_tools/context_memory/test_task_ledger_v2_migration.py",
-        ".agents/evals/agent-os-evals.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "96c9ee01ba0b663408ea869fbbcf6631f4e3799b1e245f3ba39de2e62dece97e"
+    "sha256": "50956c55cf034fc6a1b26997df30696b715a5a9c88004df3ec0ecafe79c81b51"
   }
 }

@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ec06f4ca225f25a416f1e5fe",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-x-inventory-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08",
+  "created_at": "2026-08-10T08:18:45Z",
+  "verified_outcomes": [
+    "NAV-X inventory reproduced 41 direct _tools files against the durable maximum ceiling 40 and root-set SHA-256 599b0d2cecb56308f5c2408e64d232382a3d3dccf0d849fd620198e8262d5c5d. The single owner-aligned residual is the 69-line root Context Memory module-topology.json; all other indexed domains already use nested topology placement.",
+    "The 13-domain topology index and all domain documents expose 575 path references, 202 unique paths and zero missing path. Four literal current caller boundaries were identified: root index, task-ledger shard, migration shard and restore target-analysis shard; generic capability-lifecycle, lifecycle and transaction consumers read the index without literal root-topology coupling.",
+    "The eval registry has 62 cases and no direct migration-shard case. Local and clean-clone baseline reproduced the known 9/10 migration result with only cli-schema-topology failing; task-ledger 10/10, target-analysis 8/8 and portable paths 12/12 passed. The root cause is the legacy all-entry assertion after unrelated topology owners were added, not missing migration dependencies on those owners.",
+    "A three-node sequence was admitted: NAV-X1 corrects the migration declaration selector and activates an isolated canonical eval; NAV-X2 relocates the topology and retargets callers to reduce root 41 to 40; NAV-X3 performs terminal integration closeout. Inventory Final Review passed docs/phase 6/6 plus 6/6, portable/growth 12/12 plus 12/12, provenance 10/10 and Core 428/428 at attempt one with zero retry. Exact staged patch SHA-256 was 1c6197713130c72953a4bf024b6b4544e9bf63c9ad67cfdfffe8e28f74896447; content commit 0f09fb1 was pushed."
+  ],
+  "unresolved_risks": [
+    "NAV-X1 through NAV-X3 are unstarted. NAV-X2 and NAV-X3 remain blocked until the immediately preceding durable handoff and Context Memory refresh; P2a2b remains frozen until NAV-X3 terminal handoff.",
+    "The Context Memory aggregate inventory invocation closed its attempt-one process after orchestration detached the terminal stream; it was not retried and is not claimed as PASS evidence. Each implementation leaf must run its declared focused proof independently.",
+    "Historical handoff and task-ledger references to the root topology remain immutable evidence. Project Genesis remains missing and exactly 23 historical unrecoverable references remain known non-blocking warnings outside NAV-X."
+  ],
+  "next_action": "Commit and push this inventory handoff, refresh Context Memory to FRESH, then claim NAV-X1 only: update the migration topology assertion to require a non-empty set of declared migration shards whose paths all end in v2-migration.py, add one canonical eval entry for the existing ten-case driver, and prove focused 10/10 plus a temporary one-case eval projection and clean clone. Keep root cardinality at 41; do not move topology or open NAV-X2 before NAV-X1 handoff.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "5fddd78511885fc7a880225dc7ba33daa4393bd988c9293c8fd6438a36221ae8",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+      "sha256": "3482bb6bf8fb8e18eac4534cc29870996b9a0b7736cadd6e4f895cdcacadd065",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": ".agents/_tools/module-topology.json",
+      "sha256": "f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "f519d7c14407ebe15d936e3c0de43e49d9cef5d8e56f7bada1b35eb12a1941c0",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger.py",
+      "sha256": "06fc9c3ca2b47e0aa7165e6c0b80a7164c17b4868fa10afb4594357636ebbbcc",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger_v2_migration.py",
+      "sha256": "add5994495164198e6f43f497dd8e91605f5b00e20a0d4a21ad71e62f8680cb6",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+      "sha256": "cf45d095b7d0fabb003e4311d28d6e405b5de5a6189a34e2f8505677b95c564e",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "94094d6601e47867807f968cdc11f0d349488afe4b8dd148379d0ccb6308bd00",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "063dbf89a2150632f307869f685d14b80c018c7f8cb77cbae160103946f5f6a4",
+      "git_commit": "0f09fb16e2c61bd3582b3880ff5159b40af5ec08"
+    }
+  ],
+  "content_sha256": "c294a20c5f0146304d73dc3d7a67561c34c637865c81652b5f4a59f9227adabb"
+}
