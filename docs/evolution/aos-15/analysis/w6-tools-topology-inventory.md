@@ -5289,6 +5289,45 @@ Bounded Final Review verdict: **PASS**. Chỉ DOM-G8 parent closeout được ph
 content commit, durable G7 handoff và Context Memory refresh; NAV-X và P2a2b vẫn
 blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
 
+## NAV-DOM-G8 — capacity/growth parent closeout replay acceptance
+
+DOM-G8 mở trên claim commit `f9a82d1` từ handoff
+`handoff-2a77907c42f698803535dbc5` sau Context Memory `FRESH`. Transaction
+documentation-only, không source/eval/topology mutation. Parent aggregate được định
+nghĩa đúng một lần là preflight `6` + capacity `10` + canonical growth `12` + ledger
+v2 `8` = `36`; focused acceptance là preflight `6` + capacity `10` + growth `9` +
+root-cardinality `3` + ledger v2 `8` = `36`.
+
+Durable owner baseline khóa SHA-256: preflight
+`6aa2770eca0ac251d2339fe924ff5a8c197a23ddb97a9158518e92196112241d`, capacity
+`f4fccb0307e769fd5306b56710bad7e3b97c94ffa1f46550d0bcd7fe4a9ea0be`, growth 9
+`a83a9e40c65004be4cb4f018f941230e0b87e3e193f0cc411e30b8391bf165d4`, root 3
+`d54c656779a1af931dc8866d7c1f6ef94c2659c488f1c4733d4103c6e96c56d9`, aggregate 12
+`04698191dd781f88bc3e2d722b821476922b521cfdbc9ef29aaf4ac0a98914de` và ledger 8
+`9cb6b22a0d8da3295f0513426242dfb6b7fa01ab5114d86768f7228e7822965b`.
+Tooling topology giữ SHA-256
+`3febcbc8c7523cf362a847132745c304768da5d79864674aa8a3feb6da51a25f`; eval registry
+giữ `94094d6601e47867807f968cdc11f0d349488afe4b8dd148379d0ccb6308bd00`.
+
+Architecture challenge xác định rủi ro closeout là double-count cùng case như hai bằng
+chứng độc lập, hoặc dùng parent documentation để tự-authorize NAV-X. Control là chạy
+sáu owner duy nhất một lần rồi tính hai acceptance view từ count thật; byte-lock toàn
+bộ source/topology/eval, xác minh retired root absent và giữ NAV-X/P2a2b ngoài scope.
+Không có product, UX, API, CLI hoặc runtime behavior mutation.
+
+### NAV-DOM-G8 parent Final Review
+
+Supervisor replay đạt aggregate `36/36` và focused `36/36`: preflight `6/6`, capacity
+`10/10`, growth `9/9`, root-cardinality `3/3`, canonical aggregate `12/12`, ledger v2
+`8/8`; tất cả attempt 1, zero automatic retry, không timeout hoặc pending case.
+Shared/release-tree `8/8 + 8/8`, documentation/phase review `6/6 + 6/6`, portable
+`12/12` và provenance `10/10` cũng pass. Zero-mutation, Capacity Gate, exact staged-
+patch clean clone và hash proof xác nhận source/topology/eval byte-identical. Capacity
+đạt `ADMITTED` với source-test `0/0`, documentation trong ceiling `120`, zero data;
+direct `_tools` cardinality giữ `41→41`; Core đạt `428/428`. Parent Final Review
+verdict: **PASS**. NAV-DOM-G đã đóng; NAV-X và P2a2b vẫn blocked, không được suy ra
+authority từ closeout này. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-g7-growth-aggregate-relocation",
-  "created_at": "2026-08-10T07:42:13Z",
+  "release_id": "aos15-w6-nav-dom-g8-capacity-parent-closeout",
+  "created_at": "2026-08-10T07:50:28Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c132bf9060226fe4ce2f1eb9f29d4851cc144e32"
+    "created_from_repository_head": "f9a82d1377d0844eaa831723216405f210ea235e"
   },
   "excluded_scopes": [
     "project/**",
