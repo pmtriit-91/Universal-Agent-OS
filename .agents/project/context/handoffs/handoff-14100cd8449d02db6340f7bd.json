@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-14100cd8449d02db6340f7bd",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-x3-terminal-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3",
+  "created_at": "2026-08-10T09:11:25Z",
+  "verified_outcomes": [
+    "NAV-X3 closed the NAV-X integration lane with a documentation-only release transaction: zero source/test/eval/topology mutation, 44/120 documentation growth lines, zero data and working manifest 428/428. Content commit 5c1644f was pushed to origin/main.",
+    "Canonical receipt and evidence replay passed for NAV-X1 content commit b2cfce6 and NAV-X2 content commit 4934c62. Direct _tools cardinality remains exactly 40, retired module-topology.json is absent, Context Memory topology SHA-256 remains f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498, and recursive audit retains 13 domains, 575 references, 202 unique paths and zero missing reference.",
+    "The canonical eval registry remains 63 cases with exactly one context-memory-task-ledger-v2-migration entry; its temporary canonical projection passed 1/1. Task-ledger 10/10, migration 10/10, target-analysis 8/8, portable paths 12/12, documentation and phase review 6/6 plus 6/6, and provenance 10/10 passed.",
+    "Capacity, lifecycle, Core 428/428, diff check and exact two-path working-patch clean clone all passed under timeout 120 seconds, heartbeat 5 seconds and zero automatic retry. Final Review is PASS_AFTER_REMEDIATION because the initial runtime proof emitted multi-line JSON directly; routing it through the existing NDJSON adapter fixed the harness without changing release content or acceptance."
+  ],
+  "unresolved_risks": [
+    "P2a2b has not been inventoried or claimed; it becomes eligible only after this NAV-X3 terminal handoff is committed/pushed and Context Memory is refreshed to FRESH.",
+    "Hosted GitHub Actions were not dispatched or claimed; verification is local and exact clean-clone evidence.",
+    "Project Genesis remains missing and exactly 23 historical Context Memory evidence references remain known non-blocking warnings outside NAV-X3."
+  ],
+  "next_action": "Commit and push this NAV-X3 terminal handoff, refresh Context Memory to FRESH, then re-read the P2a2b authority and inventory/claim only P2a2b doctor admission plus MIGRATION_REQUIRED semantics on the exact refreshed base with a fresh Capacity Gate. Keep P2a3 and later nodes frozen; the Cumulative Phase Review Gate is not due before P3c.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-640506a4bd245882711c5359.json",
+      "sha256": "cbf1ebe1129a8559d62800a8f34b7b6d8e18d21c9afaf5464add65b1df74ac2f",
+      "git_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-1222ed0ca310fd99d30205c6.json",
+      "sha256": "453d2a68c9f73e3d3ff602ede8ea29ce1ec85a106928ee16073e995695de943e",
+      "git_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3"
+    },
+    {
+      "path": ".agents/_tools/context_memory/topology.json",
+      "sha256": "f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498",
+      "git_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "6e4ac565145819895766ac87a85b8288f70714afe7976d13a94c2da6425852be",
+      "git_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "a49aa20faa76d277445c37f6319c4c9128c14b755d6618250d61acfc846d9f9e",
+      "git_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "528c82386122cbd2d366d77c7df462618fe09036d04e5710b7188bdbd66f1436",
+      "git_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4ac653db05813f877b8f88e19878d418d6f413ea91b16dc8d0502932c5233f4f",
+      "git_commit": "5c1644fc6e0984a624dc93bf61cf81beb465e8c3"
+    }
+  ],
+  "content_sha256": "69780a5cd999d3d08b7c43159931315d2f53448455f3464fd344b1b59f56dbe4"
+}
