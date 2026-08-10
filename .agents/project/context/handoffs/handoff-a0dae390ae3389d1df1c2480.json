@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a0dae390ae3389d1df1c2480",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3a-capacity-split",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da",
+  "created_at": "2026-08-10T09:47:53Z",
+  "verified_outcomes": [
+    "P2a2b is durably complete at content c347408, handoff d138381, refresh b6ae6d7 and receipt handoff-510e76de19042a2069c80b83; generation 1 remains the intentional fail-closed canonical state until reviewed transaction migration.",
+    "Post-BR5 inventory found eight implementation paths totaling 1307 baseline lines; together with four authority documents the historical P2a3a claim requires at least 12 non-generated paths and therefore returns STOP_AND_SPLIT before source mutation.",
+    "P2a3a is replaced by two sequential children: P2a3a1 owns registered generation-1-to-2 provider plus bounded catalog-inventory chain admission; P2a3a2 owns in-memory provider-chain target construction plus ordered transaction-plan evidence and validation.",
+    "P2a3a1 is capped at eight non-generated paths, 220 source-test lines, 4096 data bytes, 160 documentation lines and 10 focused cases; P2a3a2 is capped at eight paths, 340 source-test lines, zero data, 160 documentation lines and 10 focused cases.",
+    "Constitution First inferred no product truth while Genesis remains missing. Architecture challenge rejected the 12-path claim, unowned topology or validation, and pulling apply into planning; registry-provider mismatch, ambiguous paths, intermediate writes and ordered-evidence drift must fail closed.",
+    "Final Review passed. Planning changed only four authority documents plus the generated working manifest: zero source-test, 44/160 documentation lines and zero data. Documentation 6/6, phase review 6/6, portable paths 12/12, provenance 10/10, capacity ADMITTED, lifecycle/Core 428/428 and diff check passed at attempt one with zero automatic retry."
+  ],
+  "unresolved_risks": [
+    "Only P2a3a1 may open after this terminal handoff is committed and Context Memory is refreshed; it must not create a transaction plan, apply bytes, modify receipts, or materialize the canonical catalog.",
+    "P2a3a2, P2a3b, P2a3c, P2a4, P2a5, P2b, P2c and hosted CI remain blocked by their declared predecessors and authority.",
+    "The application-owned catalog remains generation 1 and Continuity authority remains unavailable by design. Project Genesis is missing and the 23 historical unrecoverable Context Memory evidence references remain known non-blocking warnings outside this scope."
+  ],
+  "next_action": "Commit and push this terminal planning handoff, refresh Context Memory to FRESH, then inventory replay and claim only P2a3a1 on the exact refreshed base. Its scope is continuity-migrations.json, catalog_inventory.py, test_catalog_inventory.py, continuity_transactions/topology.json and the four authority documents; require at most 220 source-test lines, 4096 data bytes, 160 documentation lines, 10 focused cases, timeout 120 seconds, heartbeat 5 seconds and zero retry. Keep plan construction, apply, receipts, canonical catalog and all successors blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "6b26ac7f4bd5813f514e7ee33104f2a5adaf6c31d3997d4a9cf61a1d40ed4b63",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "b336438e300e90cd8404fde38c34f447aa6adebf1e19e904d311f7b3c4faaa8d",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "007d8c74b5caad61cecbb54940e1f82de95870f2cd0544825c337f1427384b56",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "96dabac7322ac9e10e221b873b381ed31445da0821df85af10130e576ce7313d",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "82a250aceb96e932bb78dbb5ea1dbdd8e95abe22be094aa52dd16964eadaeda4",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-510e76de19042a2069c80b83.json",
+      "sha256": "7594a692ee800ef89c5c4d839429bd1910c136e4c8420459b91e49e67c2140c6",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_migration_chain.py",
+      "sha256": "f9d795333e844a99bb2ce9242fcb6badfc2e1a89202c7c8821f163ee347e25d6",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/memory/continuity-migrations.json",
+      "sha256": "e71b697f22727411d6c536e86491955626e0e67572431bde861536c5d073c5e4",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/catalog_inventory.py",
+      "sha256": "2da45bb6eafef160ab5271492e6570587bef6d8615f7f4f6b0fba14f4177c96b",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/transition_planning.py",
+      "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/contracts.py",
+      "sha256": "3e0dfcd8bc7af5073b7c4f898c3c936776e6ce632ad6929968e977c41b69ee5f",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/plan_validation.py",
+      "sha256": "f1309abf32aeea12b1fcd6048bc5d3687c604076c58b42f4344eb59d308ba85f",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_catalog_inventory.py",
+      "sha256": "5777b14e7d242f6e0aaa582df41b72c9fa95466f49e2b96bcc793e8b8f3050eb",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_transition_planning.py",
+      "sha256": "947e7ae1ae93f7d792eb458db7712e6fbca4fdf573f586f15f5664dffc94858b",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/topology.json",
+      "sha256": "8ff90b5386c45f3eff4e8a2bc2544ff6cea50935d96d45c759321746cd49450a",
+      "git_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da"
+    }
+  ],
+  "content_sha256": "4f4dfaeefa21586e02645e7789dcc6cfa457ad531d8bb0a881811d8cf53d69de"
+}

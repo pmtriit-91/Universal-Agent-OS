@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000216",
+  "sequence": 216,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3a-capacity-split",
+      "title": "Split P2a3a transaction planning after post-BR5 owner inventory",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "c2da946249f877ebea8bb0f8ae8b8dc5a22d15da",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T09:42:23Z",
+      "updated_at": "2026-08-10T09:47:53Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-510e76de19042a2069c80b83.json",
+        ".agents/_tools/agent_os_continuity_migration_chain.py",
+        ".agents/memory/continuity-migrations.json",
+        ".agents/_tools/continuity_transactions/catalog_inventory.py",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/test_catalog_inventory.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        ".agents/_tools/continuity_transactions/topology.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000215",
+  "successor": null
+}
