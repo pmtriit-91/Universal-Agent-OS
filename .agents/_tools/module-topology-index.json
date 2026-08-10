@@ -4,7 +4,7 @@
     {
       "domain": "context-memory",
       "public_facade": "_tools/agent_os_context_memory.py",
-      "topology": "_tools/module-topology.json"
+      "topology": "_tools/context_memory/topology.json"
     },
     {
       "domain": "continuity-core",

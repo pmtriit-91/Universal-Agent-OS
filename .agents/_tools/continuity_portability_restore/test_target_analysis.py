@@ -42,7 +42,7 @@ def main() -> None:
             "tooling-topology",
         }
         <= set(domains)
-        and domains["context-memory"]["topology"] == "_tools/module-topology.json"
+        and domains["context-memory"]["topology"] == "_tools/context_memory/topology.json"
         and domains["continuity-portability-restore"]["topology"]
         == "_tools/continuity_portability_restore/topology.json"
         and domains["continuity-transactions"]["topology"]

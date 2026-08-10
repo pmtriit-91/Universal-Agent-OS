@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-x1-migration-eval-activation",
-  "created_at": "2026-08-10T08:25:47Z",
+  "release_id": "aos15-w6-nav-x2-topology-placement",
+  "created_at": "2026-08-10T08:53:12Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7b6817b28eee13144a8af447aa2fda3c293cd0d2"
+    "created_from_repository_head": "b71eb84754458c0ad05b506a0fb55cfb7525b090"
   },
   "excluded_scopes": [
     "project/**",
@@ -485,7 +485,7 @@
     {
       "path": "_tools/context_memory/test_task_ledger.py",
       "type": "file",
-      "sha256": "06fc9c3ca2b47e0aa7165e6c0b80a7164c17b4868fa10afb4594357636ebbbcc"
+      "sha256": "dcdc5419fd85f3f6eaf8c0f8f92a500322d998eab294045a1d8a0b7097d0635b"
     },
     {
       "path": "_tools/context_memory/test_task_ledger_v2_clean_clone.py",
@@ -500,7 +500,7 @@
     {
       "path": "_tools/context_memory/test_task_ledger_v2_migration.py",
       "type": "file",
-      "sha256": "2a4d5b111bfb35051f3f82b655dd943153f9ec3bee0dcc21a7964672b4c36620"
+      "sha256": "b418ca8e090fcd52f4ae86d08373a285eceb118275a20e212f8ab7579dfb5d95"
     },
     {
       "path": "_tools/context_memory/test_task_ledger_v2_transition.py",
@@ -516,6 +516,11 @@
       "path": "_tools/context_memory/test_transaction_lock.py",
       "type": "file",
       "sha256": "dd79f7462e3c3ec969cecce4e8648b6b30dfd80b968f3d3b445e63d428979cf0"
+    },
+    {
+      "path": "_tools/context_memory/topology.json",
+      "type": "file",
+      "sha256": "f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498"
     },
     {
       "path": "_tools/continuity_core/test_baseline_contracts.py",
@@ -795,7 +800,7 @@
     {
       "path": "_tools/continuity_portability_restore/test_target_analysis.py",
       "type": "file",
-      "sha256": "cf45d095b7d0fabb003e4311d28d6e405b5de5a6189a34e2f8505677b95c564e"
+      "sha256": "466f8c33eb85c21b909bf2f800b9ea347d44f70d7321b00294576de7be95e558"
     },
     {
       "path": "_tools/continuity_portability_restore/topology.json",
@@ -1085,12 +1090,7 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "f519d7c14407ebe15d936e3c0de43e49d9cef5d8e56f7bada1b35eb12a1941c0"
-    },
-    {
-      "path": "_tools/module-topology.json",
-      "type": "file",
-      "sha256": "f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498"
+      "sha256": "6e4ac565145819895766ac87a85b8288f70714afe7976d13a94c2da6425852be"
     },
     {
       "path": "_tools/notebooklm_research/test_behavioral_contract.py",

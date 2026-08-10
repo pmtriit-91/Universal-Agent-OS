@@ -5463,6 +5463,37 @@ Task-ledger regression `10/10`, documentation/phase `6/6 + 6/6`, portable/growth
 Không có API/runtime behavior change hoặc blocker/material finding mở. Chỉ NAV-X2
 được phép claim sau content commit, durable NAV-X1 handoff và Context refresh.
 
+## NAV-X2 — canonical Context Memory topology placement
+
+NAV-X2 được claim trên base `22fb3ac` từ handoff
+`handoff-640506a4bd245882711c5359`. Capacity Gate trước mutation là **ADMITTED** với
+exact old/new topology, root index, ba literal caller, document và manifest generated;
+budget `220` source/test/config, `120` documentation, zero data và zero case mới.
+Sau placement, measured growth là `69/220` dòng do file destination mới được đếm
+riêng; không có undeclared hoặc offending path.
+
+Topology Context Memory được chuyển từ `_tools/module-topology.json` sang
+`_tools/context_memory/topology.json` với byte và SHA-256 giữ nguyên
+`f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498`.
+Root index cùng đúng ba caller inventory được retarget; không sửa entry, dependency,
+eval hoặc behavior. Recursive audit giữ `13` domain, `202` unique `_tools` path và
+zero missing reference. Direct `_tools` file giảm đúng `41→40`, không có direct name
+mới hoặc exception.
+
+Focused supervisor attempt 1/zero retry đạt task-ledger `10/10`, migration `10/10`,
+target-analysis `8/8` và portable paths `12/12`; Ruff, Pyright và `py_compile` sạch.
+Documentation/phase review đạt `6/6 + 6/6`, manifest provenance `10/10`; working
+manifest giữ `428` entry. Exact working-patch clean clone đạt cùng focused/portable
+proof, Core `428/428`, topology byte lock và root `40` dưới timeout `120s`, heartbeat
+`5s`, process-tree kill và zero automatic retry.
+
+NAV-X2 Final Review: **PASS_AFTER_REMEDIATION**. Clean-clone probe đầu dừng fail
+closed vì harness runtime bỏ sót untracked destination khỏi patch; không retry trên
+input cũ. Harness được sửa để đưa explicit new-file diff vào exact patch và replay
+sau remediation đã pass. Không còn blocker/material finding trong task diff. NAV-X3
+và P2a2b vẫn blocked đến content checkpoint, durable NAV-X2 handoff và Context Memory
+refresh; exact next chỉ là NAV-X3 terminal integration closeout.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff

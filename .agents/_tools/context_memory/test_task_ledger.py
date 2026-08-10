@@ -15,7 +15,7 @@ from context_memory import task_ledger
 
 
 def case_topology_declares_one_way_facade() -> bool:
-    topology = json.loads((ROOT / "_tools" / "module-topology.json").read_text(encoding="utf-8"))
+    topology = json.loads((ROOT / "_tools" / "context_memory" / "topology.json").read_text(encoding="utf-8"))
     entries = {item["entrypoint"]: item for item in topology["entries"]}
     return (
         topology["schema_version"] == 1
