@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000213",
+  "sequence": 213,
+  "records": [
+    {
+      "id": "aos15-w6-nav-x2-topology-placement",
+      "title": "Move Context Memory topology to its canonical nested path and retarget exact callers",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/module-topology.json",
+        ".agents/_tools/context_memory/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/context_memory/test_task_ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_migration.py",
+        ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T08:37:42Z",
+      "updated_at": "2026-08-10T08:55:15Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-640506a4bd245882711c5359.json",
+        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+        ".agents/_tools/module-topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_tools/context_memory/test_task_ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_migration.py",
+        ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+        ".agents/_tools/context_memory/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000212",
+  "successor": null
+}

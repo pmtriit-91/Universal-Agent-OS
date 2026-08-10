@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1222ed0ca310fd99d30205c6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-x2-topology-placement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e",
+  "created_at": "2026-08-10T08:55:15Z",
+  "verified_outcomes": [
+    "NAV-X2 moved the Context Memory topology byte-identically from _tools/module-topology.json to _tools/context_memory/topology.json and retargeted the root index plus exactly three inventoried literal callers without changing topology entries, eval behavior or public facades.",
+    "The topology SHA-256 remains f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498; the recursive audit retains 13 domains, 202 unique _tools paths and zero missing reference, while direct _tools cardinality decreases exactly from 41 to 40 with no added direct name or exception.",
+    "Capacity remained ADMITTED at 69/220 source-test/config growth lines and 31/120 documentation lines with zero data, no undeclared path and no offending path. Focused task-ledger 10/10, migration 10/10, target-analysis 8/8, portable paths 12/12, documentation and phase review 6/6 plus 6/6, provenance 10/10, Ruff, Pyright, py_compile, lifecycle, Core 428/428, Adapter, skill validation and exact working-patch clean clone all passed under bounded supervision with zero automatic retry.",
+    "Final Review returned PASS_AFTER_REMEDIATION because the first clean-clone runtime harness omitted the untracked destination from its patch; the harness was corrected to include an explicit new-file diff and the exact final working patch then passed. Content commit 4934c62 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "NAV-X3 remains unstarted and owns terminal integration closeout only; P2a2b stays frozen until NAV-X3 terminal handoff.",
+    "Hosted GitHub Actions were not dispatched or claimed; all verification is local and clean-clone evidence.",
+    "Project Genesis remains missing and exactly 23 historical Context Memory evidence references remain known non-blocking warnings outside NAV-X2."
+  ],
+  "next_action": "Commit and push this NAV-X2 handoff, refresh Context Memory to FRESH, then claim NAV-X3 only: replay the root ceiling 40, NAV-X1/NAV-X2 content hashes, isolated migration eval, recursive topology/path and exact clean-clone proofs, Capacity/growth, Core and terminal handoff with zero source/test mutation and at most 120 documentation lines. Do not open P2a2b before NAV-X3 terminal handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/topology.json",
+      "sha256": "f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498",
+      "git_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "6e4ac565145819895766ac87a85b8288f70714afe7976d13a94c2da6425852be",
+      "git_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger.py",
+      "sha256": "dcdc5419fd85f3f6eaf8c0f8f92a500322d998eab294045a1d8a0b7097d0635b",
+      "git_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger_v2_migration.py",
+      "sha256": "b418ca8e090fcd52f4ae86d08373a285eceb118275a20e212f8ab7579dfb5d95",
+      "git_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_target_analysis.py",
+      "sha256": "466f8c33eb85c21b909bf2f800b9ea347d44f70d7321b00294576de7be95e558",
+      "git_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "ac815fa2667ada314a9cdd55c7d1d3aa7c4cbc9d70676aea7f779bfb5e7904d5",
+      "git_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "90ea39a216f36cc20385f1967ea174cdb8d4586797ccec15c20014f8226e4e23",
+      "git_commit": "4934c62f15bd0d885e5191e2f49c28481947fb7e"
+    }
+  ],
+  "content_sha256": "78fff598e9ab82677ebab7f64cfbe787260c666bdc749b2c262056263c35c609"
+}
