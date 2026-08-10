@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3a2a-path-validation",
-  "created_at": "2026-08-10T11:11:30Z",
+  "release_id": "aos15-w6-p2a3a2b-generation-two-planning",
+  "created_at": "2026-08-10T11:31:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5d42e2be28febf04805b7a2edd9a7751b981870a"
+    "created_from_repository_head": "02aeca3736ffa8dbb4fbe6009ef549e406324b96"
   },
   "excluded_scopes": [
     "project/**",
@@ -905,7 +905,7 @@
     {
       "path": "_tools/continuity_transactions/test_transition_planning.py",
       "type": "file",
-      "sha256": "947e7ae1ae93f7d792eb458db7712e6fbca4fdf573f586f15f5664dffc94858b"
+      "sha256": "f6542bb2cf415b21be69b8a5456027c544be3bb46538e7d6605fc6836cd439d4"
     },
     {
       "path": "_tools/continuity_transactions/topology.json",
@@ -915,7 +915,7 @@
     {
       "path": "_tools/continuity_transactions/transition_planning.py",
       "type": "file",
-      "sha256": "2a7bdb0f43d9a2337d97c62374566671aa304b8a2d8c41c42e2aceacf0544947"
+      "sha256": "2640476c5b515d3b239894f91dd3e707c2f83ba95b5248fb45008632d4e49c04"
     },
     {
       "path": "_tools/control_center/test_security_contracts.py",

@@ -89,37 +89,86 @@ class TransitionPlanningMixin:
         updated["updated_at"] = timestamp
         return updated, []
 
-    def migrate_catalog(self, source: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+    def migration_target(
+        self,
+        source: dict[str, Any],
+    ) -> tuple[dict[str, Any] | None, list[dict[str, Any]] | None, list[str]]:
         source_generation = source.get("schema_version")
-        migrations, registry_errors = self.migration_registry()
-        if registry_errors:
-            return None, registry_errors
-        entry = migrations.get((source_generation, 1))
-        if entry is None:
-            return None, ["CONTINUITY_MIGRATION_NOT_REGISTERED"]
-        expected_fields = set(entry["source_fields"])
-        actual_fields = set(source)
-        if actual_fields != expected_fields:
-            return None, ["CONTINUITY_MIGRATION_UNKNOWN_FIELDS_UNSUPPORTED"]
+        if type(source_generation) is not int or source_generation < 0:
+            return None, None, ["CONTINUITY_MIGRATION_SOURCE_INVALID"]
+        chain, chain_errors = self.migration_chain(source_generation, 2)
+        if chain_errors:
+            return None, None, chain_errors
+        if not chain:
+            return None, None, ["NO_CHANGES"]
         references = source.get("references")
         if not isinstance(references, list):
-            return None, ["CONTINUITY_MIGRATION_SOURCE_INVALID"]
-        reference_errors = [
-            error
-            for index, reference in enumerate(references)
-            for error in validate_reference_shape(reference, index)
-        ]
-        if reference_errors:
-            return None, list(dict.fromkeys(item["code"] for item in reference_errors))
+            return None, None, ["CONTINUITY_MIGRATION_SOURCE_INVALID"]
+        reference_bytes = json_bytes(references)
         target = deepcopy(source)
-        target["schema_version"] = 1
-        target["catalog_revision"] = 1
-        target["record_type_registry"]["registry_sha256"] = sha256_bytes(self.path(REGISTRY_REL).read_bytes())
-        target["recovery_profile"]["profile_sha256"] = sha256_bytes(self.path(PROFILE_REL).read_bytes())
-        target["updated_at"] = iso_time(self.now())
-        if self.critical_set(source) != self.critical_set(target):
-            return None, ["CONTINUITY_MIGRATION_CRITICAL_SET_DRIFT"]
-        return target, []
+        path: list[dict[str, Any]] = []
+        extensions: list[dict[str, Any]] = []
+        for entry in chain:
+            expected_fields = set(entry["source_fields"])
+            actual_fields = set(target)
+            unknown_fields = actual_fields - expected_fields
+            if (
+                target.get("schema_version") != entry["source_generation"]
+                or not isinstance(target.get("record_type_registry"), dict)
+                or not isinstance(target.get("recovery_profile"), dict)
+            ):
+                return None, None, ["CONTINUITY_MIGRATION_SOURCE_INVALID"]
+            if unknown_fields and entry["reject_unknown_fields"]:
+                return None, None, ["CONTINUITY_MIGRATION_UNKNOWN_FIELDS_UNSUPPORTED"]
+            if expected_fields - actual_fields:
+                return None, None, ["CONTINUITY_MIGRATION_SOURCE_INVALID"]
+            reference_errors = [
+                error
+                for index, reference in enumerate(target.get("references", []))
+                for error in validate_reference_shape(reference, index)
+            ]
+            if reference_errors:
+                return None, None, list(dict.fromkeys(item["code"] for item in reference_errors))
+            fields = {key: deepcopy(target[key]) for key in sorted(unknown_fields)}
+            evidence_hash = canonical_hash(fields)
+            hop = {
+                "migration_id": entry["migration_id"],
+                "provider": entry["provider"],
+                "source_generation": entry["source_generation"],
+                "target_generation": entry["target_generation"],
+                "unknown_fields_sha256": evidence_hash,
+            }
+            if entry["provider"] not in {
+                "builtin:continuity-catalog-draft-v0-to-v1",
+                "builtin:continuity-catalog-v1-to-v2",
+            }:
+                return None, None, ["CONTINUITY_MIGRATION_PROVIDER_UNSUPPORTED"]
+            before_critical = self.critical_set(target)
+            target["schema_version"] = entry["target_generation"]
+            if entry["source_generation"] == 0:
+                target["catalog_revision"] = 1
+            target["record_type_registry"]["registry_sha256"] = sha256_bytes(self.path(REGISTRY_REL).read_bytes())
+            target["recovery_profile"]["profile_sha256"] = sha256_bytes(self.path(PROFILE_REL).read_bytes())
+            target["updated_at"] = iso_time(self.now())
+            if before_critical != self.critical_set(target):
+                return None, None, ["CONTINUITY_MIGRATION_CRITICAL_SET_DRIFT"]
+            path.append(hop)
+            extensions.append(
+                {
+                    "source_generation": entry["source_generation"],
+                    "migration_id": entry["migration_id"],
+                    "unknown_fields_sha256": evidence_hash,
+                    "fields": fields,
+                }
+            )
+        target["migration_extensions"] = extensions
+        if json_bytes(target.get("references")) != reference_bytes:
+            return None, None, ["CONTINUITY_MIGRATION_REFERENCE_DRIFT"]
+        return target, path, []
+
+    def migrate_catalog(self, source: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+        target, _path, errors = self.migration_target(source)
+        return target, errors
 
     def change_set(
         self,
@@ -197,7 +246,7 @@ class TransitionPlanningMixin:
                 "target_generation": after_catalog.get("schema_version") if isinstance(after_catalog, dict) else None,
                 "critical_set_before": self.critical_set(before_catalog),
                 "critical_set_after": self.critical_set(after_catalog),
-                "unknown_fields_sha256": None,
+                "unknown_fields_sha256": (metadata or {}).get("unknown_fields_sha256"),
             },
             "commit_created": False,
             "push_performed": False,
@@ -261,8 +310,8 @@ class TransitionPlanningMixin:
             return {"ok": False, "reason_codes": ["CONTINUITY_CATALOG_INVALID_JSON"]}
         if not isinstance(source, dict):
             return {"ok": False, "reason_codes": ["CONTINUITY_MIGRATION_SOURCE_INVALID"]}
-        target, errors = self.migrate_catalog(source)
-        if errors or target is None:
+        target, path, errors = self.migration_target(source)
+        if errors or target is None or path is None:
             return {"ok": False, "reason_codes": errors}
         projection, _health, projection_errors = self.projection_for(target)
         if projection_errors or projection is None:
@@ -273,5 +322,12 @@ class TransitionPlanningMixin:
             before_catalog=source,
             after_catalog=target,
             source_paths=self.catalog_source_paths(target),
-            metadata={"migration_id": "continuity-catalog-draft-v0-to-v1"},
+            metadata={
+                "migration_id": path[-1]["migration_id"],
+                "migration_path": path,
+                "migration_path_sha256": canonical_hash(path),
+                "unknown_fields_sha256": canonical_hash(
+                    [item["unknown_fields_sha256"] for item in path]
+                ),
+            },
         )

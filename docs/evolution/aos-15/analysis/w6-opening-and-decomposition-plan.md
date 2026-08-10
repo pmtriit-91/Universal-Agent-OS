@@ -107,8 +107,8 @@ handoff hoàn chỉnh.
 | P2a3a | Parent split cho registered chain và transaction planning | Handed off `0937daf`; refresh `eef415b` |
 | P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Handed off `ee74c62`; refresh `ca766c4` |
 | P2a3a2 | Parent split cho ordered plan validation và generation-2 target planning | Handed off `28950cd`; refresh `1135f4a` |
-| P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Active; task `aos15-w6-p2a3a2a-ordered-path-validation` |
-| P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Blocked by P2a3a2a |
+| P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Handed off `f0aa21e`; refresh `0b725ea` |
+| P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Active; task `aos15-w6-p2a3a2b-generation-two-planning` |
 | P2a3a3 | Admit generation 2 trong transaction catalog initialization | Blocked by P2a3a2b |
 | P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a3 |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
@@ -269,9 +269,10 @@ Capacity `ADMITTED`, lifecycle/Core `428/428` và diff check pass dưới watchd
 `120s`, heartbeat `5s`, attempt một và zero automatic retry.
 
 Scope split đã đóng tại content `242f73a`, handoff `28950cd`, refresh `1135f4a`,
-receipt `handoff-8aaa863fde0fa0b45be207e8`; P2a3a2a được claim trên exact sáu
-non-generated path tại `5d42e2b`. P2a3a2b tiếp tục blocked đến terminal handoff riêng
-của P2a3a2a.
+receipt `handoff-8aaa863fde0fa0b45be207e8`. P2a3a2a đã đóng tại content `456bddd`,
+handoff `f0aa21e`, refresh `0b725ea`, receipt
+`handoff-623c19f65fecd06b30742cdd`; P2a3a2b được claim tại `02aeca3` trên đúng hai
+implementation owner và ba authority projection.
 
 Mỗi child có Final Review, content commit, terminal handoff và Context Memory refresh
 riêng. P2a3b+, export/restore, canonical catalog và deferred shard tiếp tục blocked.
@@ -324,6 +325,31 @@ Final supervised suite chạy attempt một, zero automatic retry. Capacity gi�
 `ADMITTED` tại `159/220` source/test line, `37/140` documentation line, `0` data và
 đúng sáu non-generated path. Context Memory pre-content dự kiến `STALE` vì active
 task base/projection chỉ được continue, handoff và refresh sau content commit.
+
+## P2a3a2b implementation checkpoint
+
+Planner resolve toàn bộ registered chain đến generation `2` trước khi tạo plan,
+chạy từng built-in provider trong memory và tạo một bounded `migration_extensions`
+entry cho mỗi hop. Plan bind exact path/hash, per-hop unknown-field hash và aggregate
+hash; reference list cùng critical set phải bất biến. Missing chain, malformed source,
+unsupported provider và unknown top-level field đều fail closed trước plan write.
+Canonical catalog, apply/rollback, receipt và initializer không thuộc child này.
+
+Final Review: **PASS_AFTER_REMEDIATION**. Focused producer đạt `10/10`; plan
+validation, contracts, inventory, pure chain, apply, receipt, recovery và initializer
+owner lần lượt đạt `10/10`, `8/8`, `10/10`, `10/10`, `8/8`, `8/8`, `8/8`, `8/8`.
+Draft generation `0` đi đúng `0→1→2`, generation `1` đi đúng `1→2`; target hợp lệ,
+canonical source không đổi và unknown field không tạo thêm plan. Boundary proof đạt
+`6/6`; compile, Ruff, Pyright, documentation/phase `6/6` + `6/6`, portable paths
+`12/12`, provenance `10/10`, lifecycle/Core `428/428`, capacity và diff đều pass.
+
+Remediation chỉ thay P2a3a1 proof đã hết hiệu lực—assertion cũ cố định planner chưa
+được mở—bằng proof P2a3a2b chứng minh canonical generation `1` tạo valid one-hop plan,
+initializer cũ vẫn fail closed và canonical bytes không đổi. Không sửa shard ngoài
+claim. Suite chạy attempt một cho mỗi invocation, timeout `120s`, heartbeat `5s` và
+zero automatic retry. Capacity `ADMITTED` tại `125/260` source-test line, `30/140`
+documentation line, zero data, đúng năm non-generated path và root cardinality `40`.
+P2a3a3 vẫn blocked đến terminal handoff và Context Memory refresh của checkpoint này.
 
 ## Acceptance theo sub-plan còn mở
 

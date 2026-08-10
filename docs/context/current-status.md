@@ -35,9 +35,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - P2a3a2 initial claim `7b8604d` dừng trước source mutation vì validator có owner
   shard riêng ngoài exact scope. Split đã đóng tại content `242f73a`, handoff
   `28950cd`, refresh `1135f4a`, receipt `handoff-8aaa863fde0fa0b45be207e8`.
-- P2a3a2a đã claim tại `5d42e2b` trên exact contract/validator/owner-shard scope.
-  Ordered path và generation-2 target-extension binding đã Final Review
-  `PASS_AFTER_REMEDIATION`, đang chờ content commit/handoff; P2a3a2b vẫn blocked.
+- P2a3a2a đã đóng tại content `456bddd`, handoff `f0aa21e`, refresh `0b725ea`,
+  receipt `handoff-623c19f65fecd06b30742cdd`; ordered path và generation-2
+  target-extension binding đạt `PASS_AFTER_REMEDIATION`.
+- P2a3a2b đã claim tại `02aeca3` trên exact transition-planning owner, focused shard
+  và ba authority projection. Planner hiện compute full registered chain trong memory,
+  tạo generation-2 target/plan cùng ordered evidence; Final Review
+  `PASS_AFTER_REMEDIATION`, đang chờ content commit/handoff.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -57,13 +61,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review P2a3a2a trên `contracts.py`, `plan_validation.py`, owner
-   shard và ba authority projection; giữ tối đa `220` source/test line, `140` docs
-   line và `10` focused case, sau đó content commit + terminal handoff + refresh.
-2. Chỉ sau handoff đó mới claim P2a3a2b trên `transition_planning.py`, owner shard và
-   ba authority projection để compute full chain trong memory và tạo generation-2
-   target/plan.
-3. Giữ P2a3a3, P2a3b+, P2a4+, canonical catalog và deferred W6 shard
+1. Hoàn tất Final Review P2a3a2b trên `transition_planning.py`, owner shard và ba
+   authority projection; giữ tối đa `260` source/test line, `140` docs line và `10`
+   focused case, sau đó content commit + terminal handoff + refresh.
+2. Chỉ sau handoff đó mới inventory/claim P2a3a3 để đổi transaction initializer sang
+   generation `2` và giữ owner shard riêng.
+3. Giữ P2a3b+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
 4. W4 aggregate hiện dừng ở initializer generation `1` với
    `CONTINUITY_GENERATION_UNSUPPORTED`; P2a3a1 đã chứng minh exact fail-closed và
