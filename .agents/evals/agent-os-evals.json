@@ -179,7 +179,7 @@
     {
       "id": "task-capacity-decomposition-enforcement",
       "type": "command",
-      "argv": ["python3", ".agents/_tools/test-task-capacity-contract.py"],
+      "argv": ["python3", ".agents/_tools/tooling_topology/test_task_capacity_contract.py"],
       "expected_ok": true
     },
     {

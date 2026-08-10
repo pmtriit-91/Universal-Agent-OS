@@ -5085,6 +5085,52 @@ Core `425/425`. Bounded Final Review verdict: **PASS**. Chỉ DOM-G2 được ph
 content commit, durable G1 handoff và Context Memory refresh; G3–G8, NAV-X và P2a2b
 vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
 
+## NAV-DOM-G3 — task-capacity governance owner và canonical eval retarget
+
+DOM-G3 mở trên claim commit `302dd45` từ handoff
+`handoff-7bc39b3a39f71b64ab7e3dc0` sau Context Memory refresh `FRESH`. Root baseline có
+213 dòng, 7.169 byte, mode `100755`, SHA-256
+`d3ac17757215955fa5708a2d4a9acf6b52756d112a999bb1fcba0f4315642434`.
+Ba function `read`, `contains_all`, `main` giữ AST SHA-256 lần lượt
+`d84bf4ff8f0b5de98cca7d7e557f428e26aa65115ec499aabdf752d2ae858d22`,
+`fe6a79c8812cf77349abacc3d504123177773334e3028650780f02ffb5ca91c0` và
+`94e1905b2ebc8f5c80afc87fab0abfe8d28fdb68010a6467130202c0040f83f7`;
+10 case giữ order SHA-256
+`0673a1e19a1a3c10d00f2ba935ce3b42c2a73b411af88f8791344cf74c27d713`.
+
+Architecture challenge không có blocker nhưng xác định self-reference trong case
+`aggregate-registers-capacity-fixture` là material coupling: shard kiểm chính path
+canonical trong eval registry. Vì vậy relocation phải đổi đúng một literal path trong
+`main()` đồng thời với eval retarget; không được tuyên bố toàn bộ `main` AST giữ
+byte-identical. Control là giữ exact `read`/`contains_all`, normalize duy nhất literal
+nested về root baseline để `main` quay lại đúng SHA cũ, giữ case order và yêu cầu đúng
+một eval entry cùng đúng một owner `task-capacity-admission`.
+
+Implementation chuyển fixture tới
+`tooling_topology/test_task_capacity_contract.py`, bootstrap nested tools root rõ ràng,
+thêm một `governance_shard`, đổi self-reference và canonical eval atomically rồi retire
+root. `agent_os_capacity.py`, governance authority, boot/reviewer projection, numeric
+threshold, public facade, product, UX, API, CLI và runtime behavior đều không đổi.
+Final parity review phát hiện move ban đầu làm mode `100755→100644`; finding material
+này đã được remediation về `100755` trước checkpoint.
+
+### NAV-DOM-G3 bounded Final Review
+
+Focused và canonical task-capacity đạt `10/10`; preflight regression `6/6`, growth/
+root-cardinality regression `12/12`, attempt 1, zero automatic retry, không timeout,
+không pending case và stream đóng sạch. Exact proof giữ `read`/`contains_all`, normalized
+`main`, 10-case order, một owner, một governance shard, một canonical eval, mode
+`100755`, root cũ absent và zero live reference. Ruff, format, Pyright, compile, JSON,
+diff, governance gates và Core đều sạch.
+
+Final Capacity Gate đạt `ADMITTED` trong ceiling source-test `420`, documentation
+`120`, zero data, không offending path và tools-root cardinality `43→42`. Exact
+staged-patch clean clone lặp lại focused/canonical `10/10`, preflight `6/6`, growth
+`12/12`, exact normalized-AST/order/topology/eval/mode, governance gates và Core
+`425/425`. Bounded Final Review verdict: **PASS_AFTER_REMEDIATION**. Chỉ DOM-G4 được
+phép mở sau content commit, durable G3 handoff và Context Memory refresh; G5–G8,
+NAV-X và P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff

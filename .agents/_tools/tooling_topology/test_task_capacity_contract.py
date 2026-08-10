@@ -6,7 +6,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+TOOLS_ROOT = Path(__file__).resolve().parents[1]
+ROOT = TOOLS_ROOT.parent
 PROJECT_ROOT = ROOT.parent
 
 
@@ -174,7 +175,7 @@ def main() -> None:
                 for identifier, path in (
                     (
                         "task-capacity-decomposition-enforcement",
-                        ".agents/_tools/test-task-capacity-contract.py",
+                        ".agents/_tools/tooling_topology/test_task_capacity_contract.py",
                     ),
                     (
                         "task-file-growth-ratchet",
