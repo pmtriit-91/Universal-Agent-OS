@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3a2 scope split**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3a2a path validation**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a2b và P2a3a1 PASS; P2a3a2 split active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a2b, P2a3a1 và P2a3a2 PASS; P2a3a2a active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -171,7 +171,9 @@ acceptance rõ trong authoritative task/handoff.
 P2a2a đã handoff bền vững tại content `da3349a`, handoff `6bff064`, refresh
 `b6473c9`, receipt `handoff-33089512f004989c8ba8ef41`. P2a2b đã đóng tại content
 `c347408`, handoff `d138381`, refresh `b6ae6d7`. P2a3a planning đã handoff tại
-`0937daf`, refresh `eef415b`; P2a3a1 đã handoff tại `ee74c62`, refresh `ca766c4`.
+`0937daf`, refresh `eef415b`; P2a3a1 đã handoff tại `ee74c62`, refresh `ca766c4`;
+P2a3a2 scope split đã handoff tại `28950cd`, refresh `1135f4a`. P2a3a2a đang active
+trên ordered migration-path validation; P2a3a2b còn blocked đến terminal handoff.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

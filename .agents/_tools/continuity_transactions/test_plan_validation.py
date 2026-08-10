@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eight focused checks for continuity transaction plan validation extraction."""
+"""Ten focused checks for continuity transaction plan and path validation."""
 
 from __future__ import annotations
 
@@ -9,6 +9,8 @@ import importlib
 import inspect
 import json
 import sys
+import tempfile
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -16,11 +18,15 @@ TOOLS_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS_ROOT))
 facade = importlib.import_module("agent_os_continuity_transactions")
 owner = importlib.import_module("continuity_transactions.plan_validation")
+from agent_os_context_memory import canonical_hash, json_bytes, receipt_hash
+from continuity_transactions.test_support import make_fixture, write_json
+
 METHODS = (
     "valid_time",
     "valid_hash",
     "valid_generation",
     "valid_critical_set",
+    "valid_migration_path",
     "render_exact_diff",
     "validate_plan",
 )
@@ -29,14 +35,16 @@ METHOD_HASHES = {
     "valid_hash": "bdcc29820e5c66fd7c139c75386bb8c57a2cb85acd2861faada43c0e06c94387",
     "valid_generation": "13243fd42c4503deccf713d63d5f5449f6c14a62aac90d48966e380db1ecc6d2",
     "valid_critical_set": "b0c33fd1b286d5e4b520cd2880c600b06516da24a0c4ee287a32a1af2d88920a",
+    "valid_migration_path": "34d95ed0962f0d13e160dd52d1e9043fa09faf19586295c49b0e9bb3f6e4a895",
     "render_exact_diff": "a3593e7286af69aba3f82a540187517b6655465a3f425559dc154478d403c37f",
-    "validate_plan": "fa8ac18b089fcdf15718c5245addd5ee28d9b2379da0e2e4967fe56c21c3c9cd",
+    "validate_plan": "ff7f474fdaaa85ae65c21ace54fb851018caf8cfb18aee82dd022a60f6d3ef6f",
 }
 SIGNATURES = {
     "valid_time": "(value: 'Any') -> 'bool'",
     "valid_hash": "(value: 'Any', *, nullable: 'bool' = False) -> 'bool'",
     "valid_generation": "(value: 'Any') -> 'bool'",
     "valid_critical_set": "(value: 'Any') -> 'bool'",
+    "valid_migration_path": "(value: 'Any') -> 'bool'",
     "render_exact_diff": "(changes: 'list[dict[str, Any]]') -> 'str'",
     "validate_plan": "(self, plan: 'Any', plan_id: 'str') -> 'list[str]'",
 }
@@ -48,7 +56,7 @@ REASON_SEQUENCE = tuple(
         "C": "CONTINUITY_PLAN_CHANGES_INVALID",
         "M": "CONTINUITY_PLAN_METADATA_INVALID",
     }[code]
-    for code in "FIVVCIMMMMMIIVVVCCCVCC"
+    for code in "FIVVCIMMMMMMIIVVVCCCMMMVCCM"
 )
 
 
@@ -98,7 +106,7 @@ def main() -> None:
     owner_nodes = method_nodes(owner_source, "PlanValidationMixin")
     facade_nodes = method_nodes(facade_source, "ContinuityTransactionService")
     check(
-        "six-method-family-has-one-source-owner",
+        "seven-method-family-has-one-source-owner",
         tuple(owner_nodes) == METHODS and facade_nodes == {},
     )
     service = facade.ContinuityTransactionService
@@ -158,12 +166,72 @@ def main() -> None:
             "valid_hash",
             "valid_generation",
             "valid_critical_set",
+            "valid_migration_path",
             "render_exact_diff",
         }
         <= calls
         and instance.valid_hash("patched")
         and not instance.valid_hash("other"),
     )
+    empty_hash = canonical_hash({})
+    path = [
+        {"migration_id": "v0-v1", "provider": "builtin:v0-v1", "source_generation": 0,
+         "target_generation": 1, "unknown_fields_sha256": empty_hash},
+        {"migration_id": "v1-v2", "provider": "builtin:v1-v2", "source_generation": 1,
+         "target_generation": 2, "unknown_fields_sha256": empty_hash},
+    ]
+    check(
+        "migration-path-is-bounded-contiguous-and-provider-typed",
+        mixin.valid_migration_path(path)
+        and not mixin.valid_migration_path(list(reversed(path)))
+        and not mixin.valid_migration_path([dict(path[0], provider="external:v0-v1")]),
+    )
+    with tempfile.TemporaryDirectory(prefix="aos15-p2a3a2a-") as temporary:
+        root = make_fixture(Path(temporary), configured=True)
+        service_instance = service(root)
+        before = json.loads((root / facade.CATALOG_REL).read_text(encoding="utf-8"))
+        before["schema_version"] = 1
+        before.pop("migration_extensions", None)
+        write_json(root / facade.CATALOG_REL, before)
+        after = deepcopy(before)
+        after["schema_version"] = 2
+        after["migration_extensions"] = [
+            {"source_generation": 1, "migration_id": "continuity-catalog-v1-to-v2",
+             "unknown_fields_sha256": empty_hash, "fields": {}}
+        ]
+        evidence = [
+            {"migration_id": "continuity-catalog-v1-to-v2",
+             "provider": "builtin:continuity-catalog-v1-to-v2", "source_generation": 1,
+             "target_generation": 2, "unknown_fields_sha256": empty_hash}
+        ]
+        planned = service_instance.create_plan(
+            "migrate", {facade.CATALOG_REL: json_bytes(after)}, before_catalog=before,
+            after_catalog=after, source_paths=service_instance.catalog_source_paths(after),
+            metadata={"migration_path": evidence,
+                      "migration_path_sha256": canonical_hash(evidence)},
+        )["plan"]
+        def seal(plan: dict[str, Any]) -> None:
+            plan["plan_id"], plan["content_sha256"] = "", ""
+            plan["plan_id"] = canonical_hash(
+                {key: value for key, value in plan.items()
+                 if key not in {"plan_id", "content_sha256"}}
+            )[:24]
+            plan["content_sha256"] = receipt_hash(plan)
+        planned["metadata"]["unknown_fields_sha256"] = canonical_hash([empty_hash])
+        seal(planned)
+        valid = service_instance.validate_plan(planned, planned["plan_id"])
+        tampered = deepcopy(planned)
+        tampered["metadata"]["migration_path"][0]["migration_id"] = "tampered"
+        tampered["metadata"]["migration_path_sha256"] = canonical_hash(
+            tampered["metadata"]["migration_path"]
+        )
+        seal(tampered)
+        check(
+            "generation-two-plan-binds-path-order-hashes-and-target-extensions",
+            valid == []
+            and service_instance.validate_plan(tampered, tampered["plan_id"])
+            == ["CONTINUITY_PLAN_METADATA_INVALID"],
+        )
     result = {
         "ok": all(item["passed"] for item in cases),
         "passed": sum(item["passed"] for item in cases),

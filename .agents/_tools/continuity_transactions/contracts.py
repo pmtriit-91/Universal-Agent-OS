@@ -99,8 +99,17 @@ PLAN_METADATA_REQUIRED = {
 }
 PLAN_METADATA_OPTIONAL = {
     "migration_id",
+    "migration_path",
+    "migration_path_sha256",
     "restored_backup_id",
     "rolled_back_transaction_id",
+}
+MIGRATION_PATH_FIELDS = {
+    "migration_id",
+    "provider",
+    "source_generation",
+    "target_generation",
+    "unknown_fields_sha256",
 }
 BACKUP_INDEX_FIELDS = {
     "schema_version",

@@ -20,6 +20,7 @@ from continuity_transactions.contracts import (
     FULL_COMMIT,
     INVENTORY_FIELDS,
     MAX_PLAN_SECONDS,
+    MIGRATION_PATH_FIELDS,
     OPERATIONS,
     PLAN_FIELDS,
     PLAN_ID,
@@ -62,6 +63,37 @@ class PlanValidationMixin:
             and len(value) == len(set(value))
             and all(isinstance(item, str) and 1 <= len(item) <= 128 for item in value)
         )
+
+    @staticmethod
+    def valid_migration_path(value: Any) -> bool:
+        if not isinstance(value, list) or not 1 <= len(value) <= 8:
+            return False
+        identifiers: set[str] = set()
+        previous_target: int | None = None
+        for item in value:
+            if not isinstance(item, dict) or set(item) != MIGRATION_PATH_FIELDS:
+                return False
+            identifier = item.get("migration_id")
+            provider = item.get("provider")
+            source = item.get("source_generation")
+            target = item.get("target_generation")
+            if (
+                not isinstance(identifier, str)
+                or re.fullmatch(r"[a-z0-9][a-z0-9-]{0,127}", identifier) is None
+                or identifier in identifiers
+                or not isinstance(provider, str)
+                or re.fullmatch(r"builtin:[a-z0-9][a-z0-9-]{0,127}", provider) is None
+                or type(source) is not int
+                or type(target) is not int
+                or source < 0
+                or target <= source
+                or (previous_target is not None and source != previous_target)
+                or not PlanValidationMixin.valid_hash(item.get("unknown_fields_sha256"))
+            ):
+                return False
+            identifiers.add(identifier)
+            previous_target = target
+        return True
 
     @staticmethod
     def render_exact_diff(changes: list[dict[str, Any]]) -> str:
@@ -199,6 +231,18 @@ class PlanValidationMixin:
             or not self.valid_hash(metadata.get("unknown_fields_sha256"), nullable=True)
         ):
             return ["CONTINUITY_PLAN_METADATA_INVALID"]
+        migration_path_present = "migration_path" in metadata
+        migration_path_hash_present = "migration_path_sha256" in metadata
+        if migration_path_present != migration_path_hash_present or (
+            migration_path_present
+            and (
+                not self.valid_migration_path(metadata.get("migration_path"))
+                or not self.valid_hash(metadata.get("migration_path_sha256"))
+                or canonical_hash(metadata["migration_path"])
+                != metadata["migration_path_sha256"]
+            )
+        ):
+            return ["CONTINUITY_PLAN_METADATA_INVALID"]
         optional_patterns = {
             "migration_id": re.compile(r"^[a-z0-9][a-z0-9-]{0,127}$"),
             "restored_backup_id": BACKUP_ID,
@@ -216,7 +260,7 @@ class PlanValidationMixin:
         allowed_optional = {
             "initialize": set(),
             "refresh": set(),
-            "migrate": {"migration_id"},
+            "migrate": {"migration_id", "migration_path", "migration_path_sha256"},
             "repair": {"restored_backup_id"},
             "rollback": {"rolled_back_transaction_id"},
         }[plan["operation"]]
@@ -270,5 +314,43 @@ class PlanValidationMixin:
             or metadata["critical_set_after"] != self.critical_set(after_catalog)
             or inventory_paths != self.catalog_source_paths(after_catalog)
         ):
+            return ["CONTINUITY_PLAN_METADATA_INVALID"]
+        path = metadata.get("migration_path")
+        generation_two_migration = (
+            plan["operation"] == "migrate" and metadata["target_generation"] == 2
+        )
+        if generation_two_migration:
+            extensions = (
+                after_catalog.get("migration_extensions")
+                if isinstance(after_catalog, dict)
+                else None
+            )
+            if (
+                not isinstance(path, list)
+                or path[0]["source_generation"] != metadata["source_generation"]
+                or path[-1]["target_generation"] != metadata["target_generation"]
+                or not isinstance(extensions, list)
+                or len(extensions) != len(path)
+            ):
+                return ["CONTINUITY_PLAN_METADATA_INVALID"]
+            for hop, extension in zip(path, extensions, strict=True):
+                fields = extension.get("fields") if isinstance(extension, dict) else None
+                if (
+                    not isinstance(extension, dict)
+                    or set(extension)
+                    != {"source_generation", "migration_id", "unknown_fields_sha256", "fields"}
+                    or extension.get("source_generation") != hop["source_generation"]
+                    or extension.get("migration_id") != hop["migration_id"]
+                    or extension.get("unknown_fields_sha256")
+                    != hop["unknown_fields_sha256"]
+                    or not isinstance(fields, dict)
+                    or canonical_hash(fields) != extension.get("unknown_fields_sha256")
+                ):
+                    return ["CONTINUITY_PLAN_METADATA_INVALID"]
+            if metadata["unknown_fields_sha256"] != canonical_hash(
+                [item["unknown_fields_sha256"] for item in path]
+            ):
+                return ["CONTINUITY_PLAN_METADATA_INVALID"]
+        elif migration_path_present:
             return ["CONTINUITY_PLAN_METADATA_INVALID"]
         return []

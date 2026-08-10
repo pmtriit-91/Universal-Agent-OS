@@ -1,11 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a3a1 HANDED_OFF; P2a3a2 SCOPE SPLIT ACTIVE;
+Trạng thái: **P0–P1 HANDED_OFF; P2a3a2 HANDED_OFF; P2a3a2a ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `7b8604d3e5934424652049593167a899c3e476d8`
+Base của task: `5d42e2be28febf04805b7a2edd9a7751b981870a`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -63,7 +63,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a2b]
+            P2a multi-generation [active at P2a3a2a]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -106,8 +106,8 @@ handoff hoàn chỉnh.
 | P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Handed off `d138381`; refresh `b6ae6d7` |
 | P2a3a | Parent split cho registered chain và transaction planning | Handed off `0937daf`; refresh `eef415b` |
 | P2a3a1 | Register generation 1→2 provider và expose bounded chain inventory | Handed off `ee74c62`; refresh `ca766c4` |
-| P2a3a2 | Parent split cho ordered plan validation và generation-2 target planning | Scope split active; task `aos15-w6-p2a3a2-transaction-plan-chain` |
-| P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Blocked by P2a3a2 planning handoff |
+| P2a3a2 | Parent split cho ordered plan validation và generation-2 target planning | Handed off `28950cd`; refresh `1135f4a` |
+| P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Active; task `aos15-w6-p2a3a2a-ordered-path-validation` |
 | P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Blocked by P2a3a2a |
 | P2a3a3 | Admit generation 2 trong transaction catalog initialization | Blocked by P2a3a2b |
 | P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a3 |
@@ -268,6 +268,11 @@ authority projection và working manifest, zero source/test/data mutation. Docum
 Capacity `ADMITTED`, lifecycle/Core `428/428` và diff check pass dưới watchdog
 `120s`, heartbeat `5s`, attempt một và zero automatic retry.
 
+Scope split đã đóng tại content `242f73a`, handoff `28950cd`, refresh `1135f4a`,
+receipt `handoff-8aaa863fde0fa0b45be207e8`; P2a3a2a được claim trên exact sáu
+non-generated path tại `5d42e2b`. P2a3a2b tiếp tục blocked đến terminal handoff riêng
+của P2a3a2a.
+
 Mỗi child có Final Review, content commit, terminal handoff và Context Memory refresh
 riêng. P2a3b+, export/restore, canonical catalog và deferred shard tiếp tục blocked.
 
@@ -293,6 +298,32 @@ lifecycle/Core `428/428` và diff check pass dưới watchdog. Capacity `ADMITTE
 diagnostic không được claim pass: nó dừng ở legacy initializer
 generation `1`; finding được route sang P2a3a3 và clean suite chạy attempt một, zero
 automatic retry.
+
+## P2a3a2a implementation checkpoint
+
+Ordered migration-path contract giữ từ một đến tám hop, generation tăng và liền kề,
+ID không lặp, provider thuộc namespace `builtin:` và từng unknown-field hash là
+SHA-256 hợp lệ. Generation-2 migrate plan bắt buộc bind canonical path hash, source/
+target generation, ordered target extensions và aggregate unknown-field hash; path
+trên operation hoặc target khác bị từ chối. Child này không resolve provider chain,
+không tạo target/plan, không apply, không sửa receipt và không materialize canonical
+catalog; producer P2a3a2b mới sở hữu `migration_chain()` và plan creation.
+
+Final Review: **PASS_AFTER_REMEDIATION**. Focused owner đạt `10/10`; contracts,
+transition, inventory, apply, receipt, recovery và initializer owner regressions lần
+lượt đạt `8/8`, `8/8`, `10/10`, `8/8`, `8/8`, `8/8`, `8/8`; pure chain `10/10`
+và canonical/known-initializer boundary `6/6`. Compile, Ruff, Pyright,
+documentation/phase `6/6` + `6/6`, portable paths `12/12`, provenance `10/10`,
+lifecycle/Core `428/428`, capacity và diff check pass dưới watchdog.
+
+Remediation chỉ sửa verification scope: W4 migration behavior aggregate phụ thuộc
+legacy initializer generation `1`, nên dừng ở exact
+`CONTINUITY_GENERATION_UNSUPPORTED` và zero write như finding P2a3a1 đã route sang
+P2a3a3; không sửa shard ngoài claim hoặc diễn giải nó thành regression P2a3a2a.
+Final supervised suite chạy attempt một, zero automatic retry. Capacity giữ
+`ADMITTED` tại `159/220` source/test line, `37/140` documentation line, `0` data và
+đúng sáu non-generated path. Context Memory pre-content dự kiến `STALE` vì active
+task base/projection chỉ được continue, handoff và refresh sau content commit.
 
 ## Acceptance theo sub-plan còn mở
 
