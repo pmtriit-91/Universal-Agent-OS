@@ -5359,6 +5359,79 @@ implementation claim hoặc roadmap mutation. Supervisor attempt 1/zero retry đ
 documentation `6/6`, phase review `6/6`, portable paths `12/12`, provenance `10/10`
 và Core `428/428`; không còn blocker hoặc material finding trong scope.
 
+## NAV-X inventory và bounded decomposition
+
+Inventory read-only trên claim base `ccc3b5c` xác nhận authority trong bloat plan
+khóa ceiling tối đa `40` direct `_tools` file trước P2a2b, trong khi current tree có
+đúng `41`; root-set SHA-256 là
+`599b0d2cecb56308f5c2408e64d232382a3d3dccf0d849fd620198e8262d5c5d`.
+Residual duy nhất phù hợp cả ownership và ceiling là Context Memory topology 69 dòng
+`_tools/module-topology.json`: 12 domain khác trong root index đã dùng nested
+`<domain>/topology.json`. Topology này có SHA-256
+`f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498`; index có
+SHA-256 `f519d7c14407ebe15d936e3c0de43e49d9cef5d8e56f7bada1b35eb12a1941c0`.
+
+Index hiện có `13` domain. Recursive existence audit qua index và từng domain
+topology duyệt `575` path reference, `202` path duy nhất và không có path thiếu.
+Current literal caller/disposition của root topology được khóa như sau; task-ledger
+segment, terminal handoff và manifest history chỉ là evidence bất biến, không rewrite:
+
+| Current caller | Vai trò | Disposition |
+| --- | --- | --- |
+| `_tools/module-topology-index.json` | one-hop route của `context-memory` | NAV-X2 đổi sang `_tools/context_memory/topology.json` |
+| `_tools/context_memory/test_task_ledger.py` | đọc topology để khóa facade một chiều | NAV-X2 retarget path, giữ `10/10` |
+| `_tools/context_memory/test_task_ledger_v2_migration.py` | đọc topology và chứa debt `cli-schema-topology` | NAV-X1 sửa selector semantic; NAV-X2 chỉ retarget path |
+| `_tools/continuity_portability_restore/test_target_analysis.py` | khóa root-index routing | NAV-X2 đổi expected path, giữ `8/8` |
+| capability-lifecycle, lifecycle và transaction shared tests | đọc generic root index | không mutation; regression consumer |
+| release manifest | release inventory generated | rebuild sau mỗi content transaction |
+
+Eval registry có `62` case nhưng zero case gọi trực tiếp migration shard. Baseline
+local và clean clone đều tái lập đúng `9/10`: chỉ `cli-schema-topology` fail; chín
+case migration/rollback/privacy/capacity khác pass. Nguyên nhân là assertion lịch sử
+dùng `all(item.get("migration_shard", "")...)` khi topology chỉ có facade entry;
+sau extraction, ba owner không tham gia migration được thêm hợp lệ nhưng bị coi là
+failure. Thêm `migration_shard` giả cho owner không liên quan sẽ tạo coupling sai.
+Correct contract là yêu cầu danh sách declaration không rỗng và mọi declaration hiện
+có đều trỏ canonical `v2-migration.py`. Task-ledger baseline `10/10`, target-analysis
+`8/8` và portable paths `12/12` pass. Context aggregate attempt 1 đã đóng process
+nhưng orchestration stream tách trước terminal result; không retry và không dùng run
+đó làm PASS evidence.
+
+### NAV-X architecture challenge
+
+Không có product, UX, API hoặc CLI change. Blocker kiến trúc là eval registry hiện
+không chạy contract đang fail; NAV-X1 sở hữu correction và activation trước placement.
+Material risk của NAV-X2 là partial move làm index/test hoặc clean clone trỏ path cũ;
+control là exact caller inventory, byte-identical topology move, recursive existence
+audit, focused/local plus clean-clone proof và root-set decrement đúng một. Operational
+cost của full 62-case eval không vừa bounded leaf; control là temporary one-case eval
+projection từ canonical entry cùng direct 10-case driver, còn full eval thuộc release
+gate. Historical receipt giữ immutable. Black-swan Windows/case path được khóa bởi
+portable-path suite và canonical lowercase nested path.
+
+Alternative gộp correction, eval activation, move và terminal closeout bị bác vì
+trộn test semantic với placement/cardinality. Chỉ move file bị bác vì giữ `9/10` và
+eval gap; thêm `migration_shard` vào mọi topology entry bị bác vì khai báo dependency
+không có thật; giữ compatibility copy ở root bị bác vì không đạt ceiling `40`.
+
+### NAV-X execution graph
+
+| Node | Outcome duy nhất | Exact non-generated scope và capacity | Acceptance |
+| --- | --- | --- | --- |
+| NAV-X1 | sửa migration topology selector và activate canonical eval | migration shard, eval registry, inventory doc; manifest generated riêng; tối đa `80` source/test + `120` docs, `10` case, root giữ `41` | focused `10/10`, temporary canonical eval projection `1/1`, registry/path/JSON và clean clone |
+| NAV-X2 | canonical nested topology placement, root `41→40` | old/new topology, root index, task-ledger shard, migration shard, target-analysis shard, inventory doc; manifest generated riêng; tối đa `220` source/test/config + `120` docs, zero new case | topology bytes giữ nguyên, focused `10/10 + 10/10 + 8/8`, `13` domain/zero missing path, portable/clean clone và exact root set |
+| NAV-X3 | terminal integration closeout | inventory doc; manifest generated riêng; zero source/test, tối đa `120` docs | root ceiling `40`, NAV-X1/X2 hash replay, isolated eval, clean clone/path, capacity/growth, Core và terminal handoff |
+
+Graph có ba node tuần tự, không executable parent. Exact next sau durable inventory
+handoff và Context Memory refresh chỉ là **NAV-X1**; NAV-X2/X3 và P2a2b tiếp tục
+blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+Inventory Final Review: **PASS**. Exact scope giữ zero source/test/runtime mutation;
+root count/hash, ceiling authority, caller/eval inventory, topology existence và
+baseline failure đều tái lập được. Documentation/phase review `6/6 + 6/6`, portable
+paths/growth `12/12 + 12/12`, provenance `10/10` và Core `428/428` pass ở attempt
+1/zero retry; không còn blocker hoặc material finding chưa có owner trong graph.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff
