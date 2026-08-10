@@ -41,10 +41,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - P2a3a2b đã đóng tại content `291944c`, handoff `8943c2d`, refresh `33f84f9`, receipt
   `handoff-f04811dcbe51ba8cd5035786`; planner tạo generation-2 target/plan cùng ordered
   evidence và không ghi canonical source.
-- P2a3a3 đã claim tại `4e043bc` trên exact initializer owner, focused shard và bốn
-  authority projection. Initial catalog nay là generation `2` với extension history
-  rỗng; focused `9/9`, boundary `6/6`, Final Review `PASS_AFTER_REMEDIATION`, đang
-  chờ content commit/handoff.
+- P2a3a3 đã đóng tại content `7b946f3`, handoff `dbfa14e`, refresh `0e4ea66`, receipt
+  `handoff-bfce54c00610a292fd048377`; initial catalog là generation `2`, focused
+  `9/9`, boundary `6/6`, canonical catalog generation `1` giữ nguyên byte.
+- P2a3b inventory thấy tám implementation/test path thuộc năm focused shard; cộng
+  bốn authority doc thành `12` path nên đã `STOP_AND_SPLIT`. Decomposition checkpoint
+  được claim tại `0922647`; zero source/test/data mutation.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -64,10 +66,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất content commit, terminal handoff và refresh P2a3a3; giữ tối đa `260`
-   source/test line, `160` docs line, zero data và `10` focused case.
-2. Sau handoff đó mới inventory/claim P2a3b cho atomic multi-hop apply/rollback,
-   ordered receipt và hai W4 expectation generation `1` đã hết hiệu lực.
+1. Hoàn tất Final Review, content commit, terminal handoff và refresh cho checkpoint
+   decomposition P2a3b; growth phải giữ `0` source/test/data và tối đa `160` docs line.
+2. Sau handoff đó mới inventory/claim P2a3b1a trên receipt contract owner và đúng
+   focused shard; các child sau mở tuần tự P2a3b1b → P2a3b2 → P2a3b3a → P2a3b3b.
 3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
 4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration
@@ -76,8 +78,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
    trước AOS-15 release/handoff và AOS-16.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
-target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b mới sở hữu
-apply/rollback và receipt.
+target/plan producer; P2a3a3 sở hữu initializer generation `2`; các child P2a3b sở
+hữu tuần tự receipt contract, validator, producer và acceptance.
 Mọi command dùng watchdog `120s`,
 heartbeat `5s`, kill toàn process tree và zero retry.
 

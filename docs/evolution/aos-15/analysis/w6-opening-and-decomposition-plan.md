@@ -1,6 +1,6 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a3a2b HANDED_OFF; P2a3a3 ACTIVE;
+Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b STOP_AND_SPLIT;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -63,7 +63,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3a3]
+            P2a multi-generation [active at P2a3b decomposition]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -109,9 +109,14 @@ handoff hoàn chỉnh.
 | P2a3a2 | Parent split cho ordered plan validation và generation-2 target planning | Handed off `28950cd`; refresh `1135f4a` |
 | P2a3a2a | Admit + validate ordered migration-path evidence cho target generation 2 | Handed off `f0aa21e`; refresh `0b725ea` |
 | P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Handed off `8943c2d`; refresh `33f84f9` |
-| P2a3a3 | Admit generation 2 trong transaction catalog initialization | Active; task `aos15-w6-p2a3a3-generation-two-initializer` |
-| P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a3 |
-| P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
+| P2a3a3 | Admit generation 2 trong transaction catalog initialization | Handed off `dbfa14e`; refresh `0e4ea66` |
+| P2a3b | Parent atomic multi-hop apply/rollback và ordered receipt | `STOP_AND_SPLIT`; decomposition active |
+| P2a3b1a | Admit ordered migration fields trong receipt contract | Blocked by P2a3b handoff |
+| P2a3b1b | Validate ordered generation-2 migration receipt | Blocked by P2a3b1a |
+| P2a3b2 | Emit ordered path/hash trong apply receipt | Blocked by P2a3b1b |
+| P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Blocked by P2a3b2 |
+| P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Blocked by P2a3b3a |
+| P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b3b |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
 | P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a3c + P2a4b |
@@ -368,6 +373,42 @@ Pyright, documentation/phase, portable paths, provenance, lifecycle/Core, capaci
 canonical no-write và diff check đều pass dưới watchdog `120s`, heartbeat `5s`, một
 attempt và zero retry. Capacity giữ `ADMITTED` tại `20/260` source-test line,
 `21/160` documentation line, zero data, sáu non-generated path và cardinality `40`.
+Content `7b946f3`, handoff `dbfa14e`, refresh `0e4ea66` và receipt
+`handoff-bfce54c00610a292fd048377` đã mở inventory P2a3b.
+
+## P2a3b decomposition checkpoint
+
+Inventory post-P2a3a3 xác nhận tám implementation/test path thuộc năm focused shard:
+contract, receipt validator, apply engine, initialize/rollback acceptance và migration
+failure/atomic acceptance. Cộng bốn authority doc tạo `12` non-generated path, vượt
+trần `8`; gộp chúng cũng vi phạm một focused shard/child. Final Review vì vậy trả
+**STOP_AND_SPLIT** trước mọi source/test/data mutation.
+
+P2a3b được tách tuần tự như sau:
+
+1. `P2a3b1a` — `contracts.py` + `test_contracts.py`; khai báo receipt migration-path
+   fields nhưng chưa validate/emit; tối đa `140` source-test và `100` docs line.
+2. `P2a3b1b` — `receipt_validation.py` + owner shard; nhận legacy receipt không có
+   path nhưng bắt generation-2 migrate receipt có valid ordered path/hash; tối đa
+   `220` source-test và `120` docs line.
+3. `P2a3b2` — `apply_engine.py` + owner shard; copy exact reviewed path/hash từ plan
+   sang receipt, giữ rollback/cleanup; tối đa `240` source-test và `120` docs line.
+4. `P2a3b3a` — riêng `test_initialize_rollback_contracts.py`; reconcile initializer
+   target generation `2`, confirmation và rollback-to-unconfigured; tối đa `100`
+   source-test và `100` docs line.
+5. `P2a3b3b` — riêng `test_migration_failure_contracts.py`; prove `0→1→2` apply,
+   ordered receipt, critical-set invariance và byte-exact rollback; tối đa `180`
+   source-test và `120` docs line.
+
+Mỗi child giữ đúng một focused shard tối đa `10` case, zero data, watchdog `120s`,
+heartbeat `5s`, zero automatic retry, Final Review, content commit, terminal handoff
+và refresh riêng. P2a3c+, export/restore, canonical catalog và deferred W6 shard tiếp
+tục blocked đến predecessor handoff.
+
+Decomposition verification đạt documentation/phase `6/6` + `6/6`, portable paths
+`12/12`, manifest provenance `10/10`, lifecycle/Core `428/428`, zero source/data
+mutation và diff sạch. Capacity `ADMITTED` tại `0` source-test, `44/160` docs và `0`
+data; supervised suite chạy attempt một, zero retry và không timeout.
 
 ## Acceptance theo sub-plan còn mở
 
