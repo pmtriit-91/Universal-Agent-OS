@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-p2a3a-capacity-split` — Split P2a3a transaction planning after post-BR5 owner inventory (owner: `Agent OS Codex`, base: `b6ae6d7b7532`)
+- `aos15-w6-p2a3a-capacity-split` — Split P2a3a transaction planning after post-BR5 owner inventory (owner: `Agent OS Codex`, base: `ba83283304c1`)
