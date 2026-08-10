@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d5b8c3c730178722d169cea6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-g3-task-capacity-governance",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8",
+  "created_at": "2026-08-10T07:07:35Z",
+  "verified_outcomes": [
+    "DOM-G3 relocated the ten-case task-capacity governance contract to tooling_topology/test_task_capacity_contract.py, added exactly one governance_shard under the existing task-capacity-admission owner, atomically retargeted the unique canonical eval, and retired the root without changing agent_os_capacity.py, numeric authority, public API, CLI, or runtime behavior.",
+    "Exact parity preserved read AST SHA-256 d84bf4ff8f0b5de98cca7d7e557f428e26aa65115ec499aabdf752d2ae858d22, contains_all AST SHA-256 fe6a79c8812cf77349abacc3d504123177773334e3028650780f02ffb5ca91c0, the normalized main baseline SHA-256 94e1905b2ebc8f5c80afc87fab0abfe8d28fdb68010a6467130202c0040f83f7, and ten-case order SHA-256 0673a1e19a1a3c10d00f2ba935ce3b42c2a73b411af88f8791344cf74c27d713. Only the self-referential canonical eval literal changed inside main.",
+    "Final parity review found the initial move changed mode 100755 to 100644; this material finding was remediated before checkpoint. Local and exact-final-staged-patch clean-clone proof both confirmed mode 100755, one owner, one governance shard, one canonical eval, root absent, and zero live reference to the retired path.",
+    "Independent local and exact clean-clone supervisors passed task-capacity 10/10, preflight 6/6, growth/root-cardinality 12/12, shared 8/8, release-tree 8/8, documentation 6/6, phase review 6/6, portable 12/12, and provenance 10/10 at attempt one with zero automatic retry; Ruff, Pyright, compile, JSON, diff, and Core 425/425 also passed.",
+    "Capacity remained ADMITTED at 215/420 source-test lines, 46/120 documentation lines, zero data, and no offending path; direct _tools cardinality decreased from 43 to 42. Content commit de6c3c4 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-G4 through DOM-G8 remain intentionally unopened. DOM-G4 may extract only growth fixture/support code with zero executable cases, must preserve the current root aggregate at 12/12, and must not begin the nine-case growth core or three-case root-cardinality extraction.",
+    "NAV-X and P2a2b remain blocked; the Cumulative Phase Review Gate has not reached trigger P3c. Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this terminal DOM-G3 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-G4 for bounded growth fixture/support extraction with zero executable cases. Inventory helper and fixture AST/identity, keep test-task-growth-ratchet.py as the canonical 12/12 aggregate, prove one-way imports and exact aggregate parity locally and in an exact staged-patch clean clone, and do not open DOM-G5 in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/tooling_topology/test_task_capacity_contract.py",
+      "sha256": "ad20735a4097d2185eb3a6a97c28a4aaa8aec074d06149b264c97104e640807e",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/test_preflight_capacity_admission.py",
+      "sha256": "6aa2770eca0ac251d2339fe924ff5a8c197a23ddb97a9158518e92196112241d",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/topology.json",
+      "sha256": "3d3a267f131f634fbd0fc13716ae8466a85ce1b905cf7f768e9040cf3b43649f",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capacity.py",
+      "sha256": "8a4262c6f9468a5cfe118bb030ad5875870eb4ae1d9b6672e91e4307ecca3fb7",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    },
+    {
+      "path": ".agents/_tools/test-task-growth-ratchet.py",
+      "sha256": "7af55e20720db1139dd40517f7a2a2c7303433c88cb8483fde2b6a6bbeda81f4",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "6c4657a9539cf62731a914068dd0033c9eb9804bdd18f7a67196323907b474e0",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "607a79024d47ed9fd2a0a486f4e66115a1cfc9d84a2b42f1457234e91a40775b",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "dc0ed95250b89f629b39fa694df08885564c90b199db13a9919925ede5a4c8d2",
+      "git_commit": "de6c3c405dd5ebfd519756bf821ce57d9709b9b8"
+    }
+  ],
+  "content_sha256": "9cc8d2c27f0c5cf59939c67df279368eb66b8d9c1a8f89bd8261dcde9dd96550"
+}
