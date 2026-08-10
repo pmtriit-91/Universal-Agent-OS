@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-714db3b96d69cecc75a9d3e5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3b1a-receipt-migration-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "8a71ac3d7988bf99ef1d47d057552dd4a99978a7",
+  "created_at": "2026-08-10T12:11:53Z",
+  "verified_outcomes": [
+    "The continuity transaction contract now declares TRANSACTION_RECEIPT_MIGRATION_FIELDS as exactly migration_path and migration_path_sha256.",
+    "The new fields are additive plan-metadata fields and remain disjoint from the legacy TRANSACTION_RECEIPT_FIELDS set, so this child does not change receipt validation or apply emission before their owner tasks.",
+    "Focused contracts passed 9/9; plan and transition regressions passed 10/10 plus 10/10, receipt and apply regressions passed 8/8 plus 8/8, and the exact boundary proof passed 4/4.",
+    "Compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, manifest provenance 10/10, canonical no-write, lifecycle, Core 428/428, and diff checks passed under a 120-second watchdog, five-second heartbeat, and zero automatic retry.",
+    "Final Review returned PASS_AFTER_REMEDIATION. Capacity remained ADMITTED at 14/140 source-test lines, 39/100 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit 87273e9 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a3b1b must validate legacy receipts without the additive fields while requiring a valid ordered path and hash for generation-2 migrate receipts; P2a3b2 remains the producer owner.",
+    "A clean archive of base de3a2ab reproduces a pre-existing repair/tamper failure: generation-2 repair refresh returns CONTINUITY_GENERATION_UNSUPPORTED because refresh_catalog still accepts only generation 1. P2a3c inventory must own or split that compatibility concern before canonical migration completion.",
+    "The two historical W4 generation-one expectations remain routed to P2a3b3a and P2a3b3b. Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3b1b on receipt_validation.py and its focused owner shard plus minimum W6 authority projections. Preserve legacy receipt compatibility, require exact ordered migration path/hash only for generation-2 migrate receipts, and keep P2a3b2+, P2a3c+, P2a4+, canonical catalog mutation, and deferred W6 shards blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_transactions/contracts.py",
+      "sha256": "648e0b2a7a7e52709b2ee5ccac592ae436d9ad1ebd14e68e1590b3ba28c2d083",
+      "git_commit": "8a71ac3d7988bf99ef1d47d057552dd4a99978a7"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_contracts.py",
+      "sha256": "9d5ae1e258dce38fa08178a88b03567632887120299c96855f79bb1377e7f96f",
+      "git_commit": "8a71ac3d7988bf99ef1d47d057552dd4a99978a7"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "b8ad370563fa04d662457f6606646308dc08d870945a38cd21a742f2e18e3ba6",
+      "git_commit": "8a71ac3d7988bf99ef1d47d057552dd4a99978a7"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "854dc9072206cf0a3f791201f60cafcb3afa20714ec2ff66e2748e5550c863d1",
+      "git_commit": "8a71ac3d7988bf99ef1d47d057552dd4a99978a7"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5b5d0bbf85d6beee8fdcd13da6dbae2573d99df4b470fa3bcbf37cd9ed5692fd",
+      "git_commit": "8a71ac3d7988bf99ef1d47d057552dd4a99978a7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6c183c3ec43869c351e4719161b8eb6b3b97ac275a302622727e519fdfd96a4c",
+      "git_commit": "8a71ac3d7988bf99ef1d47d057552dd4a99978a7"
+    }
+  ],
+  "content_sha256": "cbd0643d60734d0a0fc6f5ee56f6ee79e24b7c0381a076b52948736ff21dddc3"
+}

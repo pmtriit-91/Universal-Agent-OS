@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a3b1a-receipt-migration-contract",
-      "title": "Admit ordered migration fields in the continuity transaction receipt contract",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_transactions/contracts.py",
-        ".agents/_tools/continuity_transactions/test_contracts.py",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "87273e9597b890d2aa5d3f8e56df38799fe79e44",
-      "status": "active",
-      "claimed_at": "2026-08-10T12:04:14Z",
-      "updated_at": "2026-08-10T12:09:21Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-419ee0262bd4d56a598b225a.json",
-        ".agents/_tools/continuity_transactions/topology.json",
-        ".agents/_tools/continuity_transactions/contracts.py",
-        ".agents/_tools/continuity_transactions/test_contracts.py",
-        ".agents/_tools/continuity_transactions/receipt_validation.py",
-        ".agents/_tools/continuity_transactions/apply_engine.py",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "6d4c9b23d9e10a687c420e9eacf4d19dd0bed13e7df1bf69d06b9e7230f2d5f8"
+    "sha256": "1b3e639d9822c21af55a599d4cc45c89038baa0c13fc24c156585fa4df654c6f"
   }
 }
