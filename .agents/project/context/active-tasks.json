@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-g1-task-ledger-v2-contract",
-      "title": "Relocate the task-ledger v2 contract into Context Memory ownership",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/context_memory/test_task_ledger_v2_contract.py",
-        ".agents/_tools/test-task-ledger-v2-contract.py",
-        ".agents/_tools/module-topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "8e6f2fa7519a26eb7ca34665022df8e47004c7e5",
-      "status": "active",
-      "claimed_at": "2026-08-10T06:43:39Z",
-      "updated_at": "2026-08-10T06:43:39Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-f7b1805d7b973cab5e639fbf.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-task-ledger-v2-contract.py",
-        ".agents/_tools/context_memory/task_ledger.py",
-        ".agents/_tools/context_memory/test_task_ledger.py",
-        ".agents/_tools/module-topology.json",
-        ".agents/_tools/module-topology-index.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "5e9139ee22b338c78acf5b24f274a83a92dc900f55426c3b7d32debd66cb7ecf"
+    "sha256": "dc98ef74aeb0d4f86964fa386ce7585bfc6b1a068dc99bea2974fde93ca38598"
   }
 }
