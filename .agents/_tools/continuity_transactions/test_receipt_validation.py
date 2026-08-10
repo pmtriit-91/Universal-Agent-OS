@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eight focused checks for continuity receipt validation extraction."""
+"""Ten focused checks for continuity receipt validation extraction."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ owner = importlib.import_module("continuity_transactions.receipt_validation")
 METHODS = ("validate_backup_index", "validate_transaction_receipt")
 METHOD_HASHES = {
     "validate_backup_index": "2579043c877c5b8efffa11e5597120b639372e563e70c66b597764f7bb26da05",
-    "validate_transaction_receipt": "415f0e4910d722151be5cb6fbc1ffeaaf9700af9b676cd1ee3db9161dcdb3d54",
+    "validate_transaction_receipt": "75152479972ec65e29646fd0c044c7413d074a7964e67f8d98ad8ceb310188de",
 }
 SIGNATURES = {
     "validate_backup_index": "(self, index: 'Any', backup_id: 'str') -> 'list[str]'",
@@ -47,7 +47,7 @@ def main() -> None:
     required_dependencies = {
         "_tools/continuity_transactions/contracts.py",
         "_tools/agent_os_context_memory.py",
-        "self:contract_hashes-binding-valid_time-valid_hash-path-backup_index-valid_generation-valid_critical_set",
+        "self:contract_hashes-binding-valid_time-valid_hash-path-backup_index-valid_generation-valid_critical_set-valid_migration_path",
     }
     check("topology-routes-receipt-validation-and-self-dependencies",
           owner_path in entries[topology["public_facade"]]["depends_on"]
@@ -78,7 +78,7 @@ def main() -> None:
     check("method-ast-and-reason-precedence-are-preserved",
           hashes == METHOD_HASHES
           and reasons[METHODS[0]] == ("CONTINUITY_BACKUP_INDEX_INVALID",) * 8
-          and reasons[METHODS[1]] == ("CONTINUITY_TRANSACTION_RECEIPT_INVALID",) * 7)
+          and reasons[METHODS[1]] == ("CONTINUITY_TRANSACTION_RECEIPT_INVALID",) * 9)
     calls = {
         item.func.attr for node in owner_nodes.values() for item in ast.walk(node)
         if isinstance(item, ast.Call) and isinstance(item.func, ast.Attribute)
@@ -87,14 +87,20 @@ def main() -> None:
     instance = service_class.__new__(service_class)
     instance.valid_hash = lambda value, **kwargs: value == "patched"
     check("self-dispatch-and-instance-monkeypatch-remain-open",
-          {"contract_hashes", "binding", "path", "backup_index", "valid_hash"} <= calls
+          {"contract_hashes", "binding", "path", "backup_index", "valid_hash",
+           "valid_migration_path"} <= calls
           and instance.valid_hash("patched") and not instance.valid_hash("other"))
 
     digest, backup_id = "a" * 64, "continuity-backup-" + "1" * 24
     instance.contract_hashes = lambda: {"binding_sha256": digest}
     instance.binding = lambda: {"project_id": "universal-agent-os"}
     instance.valid_time = lambda value: True
-    instance.valid_hash = lambda value, *, nullable=False: value is None if nullable else value == digest
+    instance.valid_hash = lambda value, *, nullable=False: (
+        nullable and value is None
+    ) or (
+        isinstance(value, str) and len(value) == 64
+        and all(character in "0123456789abcdef" for character in value)
+    )
     files = [
         {"path": facade.CATALOG_REL, "present": True, "sha256": digest, "bytes": 1,
          "storage_path": f"{facade.BACKUP_DIR_REL}/{backup_id}/catalog.bin"},
@@ -147,6 +153,51 @@ def main() -> None:
           == ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
           and instance.validate_transaction_receipt(wrong_receipt, transaction_id)
           == ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"])
+    legacy_migration, missing_ordered_evidence = deepcopy(receipt), deepcopy(receipt)
+    legacy_migration.update(operation="migrate", source_generation=0, target_generation=1)
+    legacy_migration["content_sha256"] = owner.receipt_hash(legacy_migration)
+    missing_ordered_evidence.update(operation="migrate", source_generation=0, target_generation=2)
+    missing_ordered_evidence["content_sha256"] = owner.receipt_hash(missing_ordered_evidence)
+    check("legacy-receipt-remains-valid-and-generation-two-requires-ordered-evidence",
+          instance.validate_transaction_receipt(legacy_migration, transaction_id) == []
+          and instance.validate_transaction_receipt(missing_ordered_evidence, transaction_id)
+          == ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"])
+
+    second_digest = "c" * 64
+    migration_path = [
+        {"migration_id": "generation-zero-to-one", "provider": "builtin:zero-to-one",
+         "source_generation": 0, "target_generation": 1,
+         "unknown_fields_sha256": digest},
+        {"migration_id": "generation-one-to-two", "provider": "builtin:one-to-two",
+         "source_generation": 1, "target_generation": 2,
+         "unknown_fields_sha256": second_digest},
+    ]
+    ordered_receipt = deepcopy(missing_ordered_evidence)
+    ordered_receipt.update(
+        migration_path=migration_path,
+        migration_path_sha256=owner.canonical_hash(migration_path),
+        unknown_fields_sha256=owner.canonical_hash([digest, second_digest]),
+    )
+    ordered_receipt["content_sha256"] = owner.receipt_hash(ordered_receipt)
+    reversed_path = deepcopy(ordered_receipt)
+    reversed_path["migration_path"] = list(reversed(reversed_path["migration_path"]))
+    reversed_path["migration_path_sha256"] = owner.canonical_hash(reversed_path["migration_path"])
+    reversed_path["content_sha256"] = owner.receipt_hash(reversed_path)
+    wrong_endpoint = deepcopy(ordered_receipt)
+    wrong_endpoint["source_generation"] = 1
+    wrong_endpoint["content_sha256"] = owner.receipt_hash(wrong_endpoint)
+    wrong_path_hash = deepcopy(ordered_receipt)
+    wrong_path_hash["migration_path_sha256"] = digest
+    wrong_path_hash["content_sha256"] = owner.receipt_hash(wrong_path_hash)
+    fields_on_refresh = deepcopy(ordered_receipt)
+    fields_on_refresh["operation"] = "refresh"
+    fields_on_refresh["content_sha256"] = owner.receipt_hash(fields_on_refresh)
+    check("ordered-generation-two-receipt-valid-and-tampering-fails-closed",
+          instance.validate_transaction_receipt(ordered_receipt, transaction_id) == []
+          and all(instance.validate_transaction_receipt(candidate, transaction_id)
+                  == ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
+                  for candidate in (reversed_path, wrong_endpoint, wrong_path_hash,
+                                    fields_on_refresh)))
     result = {"ok": all(item["passed"] for item in cases),
               "passed": sum(item["passed"] for item in cases), "total": len(cases), "cases": cases}
     print(json.dumps(result, ensure_ascii=False))

@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a ACTIVE;
+P2a3b1a HANDED_OFF; P2a3b1b ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3b decomposition]
+            P2a multi-generation [active at P2a3b1b receipt validation]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -112,8 +112,8 @@ handoff hoàn chỉnh.
 | P2a3a2b | Compute full chain in memory và create generation-2 transaction target/plan | Handed off `8943c2d`; refresh `33f84f9` |
 | P2a3a3 | Admit generation 2 trong transaction catalog initialization | Handed off `dbfa14e`; refresh `0e4ea66` |
 | P2a3b | Parent atomic multi-hop apply/rollback và ordered receipt | Handed off `339ac33`; refresh `de3a2ab` |
-| P2a3b1a | Admit ordered migration fields trong receipt contract | Active; claim `6776620` |
-| P2a3b1b | Validate ordered generation-2 migration receipt | Blocked by P2a3b1a |
+| P2a3b1a | Admit ordered migration fields trong receipt contract | Handed off `1206b98`; refresh `caf72e7` |
+| P2a3b1b | Validate ordered generation-2 migration receipt | Active; claim `e2f17b7` |
 | P2a3b2 | Emit ordered path/hash trong apply receipt | Blocked by P2a3b1b |
 | P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Blocked by P2a3b2 |
 | P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Blocked by P2a3b3a |
@@ -418,8 +418,9 @@ P2a3b1a được claim tại `6776620` trên đúng `contracts.py`, focused
 `TRANSACTION_RECEIPT_MIGRATION_FIELDS` gồm `migration_path` và
 `migration_path_sha256`; hai field thuộc plan metadata optional nhưng tách khỏi
 `TRANSACTION_RECEIPT_FIELDS`, nên chưa đổi legacy receipt validation hoặc apply
-producer trước các owner child kế tiếp. Focused shard đạt `9/9`; P2a3b1b+ vẫn
-blocked đến terminal handoff riêng của P2a3b1a.
+producer trước các owner child kế tiếp. Focused shard đạt `9/9`; child đóng tại
+content `87273e9`, handoff `1206b98`, refresh `caf72e7`, receipt
+`handoff-714db3b96d69cecc75a9d3e5`.
 
 Final Review cũng tái hiện trên clean archive của base `de3a2ab` một baseline finding
 ngoài claim: focused repair/tamper aggregate dừng vì generation-2 initializer đi vào
@@ -436,6 +437,31 @@ documentation/phase `6/6` + `6/6`, portable `12/12`, provenance `10/10`, canonic
 no-write, lifecycle/Core `428/428` và diff. Capacity giữ `ADMITTED` tại `14/140`
 source-test line, `39/100` docs line, zero data và cardinality `40`; mọi invocation
 dùng watchdog `120s`, heartbeat `5s`, zero automatic retry.
+
+## P2a3b1b ordered receipt validation
+
+P2a3b1b được claim tại `e2f17b7`. Inventory bổ sung
+`continuity_transactions/topology.json` vào exact scope vì validator gọi dependency
+`valid_migration_path` qua facade MRO; đây là dependency projection của chính owner,
+không phải mở rộng behavior. Validator tiếp tục nhận exact legacy receipt không có
+additive field. Riêng receipt `migrate` đến generation `2` phải có đúng ordered
+`migration_path` và `migration_path_sha256`; path/hash, hai endpoint và aggregate
+unknown-field hash đều phải bind chính xác. Additive field trên operation khác hoặc
+mọi tamper đã rehash đều fail closed. Focused shard đạt `10/10`.
+
+Final Review P2a3b1b: **PASS_AFTER_REMEDIATION**. Invocation đầu dừng tại aggregate
+initialize/rollback `5/6`, đúng baseline generation-2 materialization đã route sang
+P2a3b3a/P2a3c; validator boundary `4/4` thay aggregate ngoài exact owner. Final suite
+đạt focused `10/10`, contract/plan/transition `9/9` + `10/10` + `10/10`,
+apply/recovery `8/8` + `8/8`, compile/Ruff/Pyright, documentation/phase `6/6` +
+`6/6`, portable `12/12`, provenance `10/10`, canonical no-write, lifecycle/Core
+`428/428` và diff. Capacity giữ `ADMITTED` tại `85/220` source-test line, `37/120`
+docs line, zero data và cardinality `40`; exact final invocation dùng watchdog
+`120s`, heartbeat `5s`, zero automatic retry.
+
+Core receipt JSON Schema chưa được sửa trong child validator này. P2a3b2 inventory
+phải kiểm tra và route schema/producer ownership trước khi emit ordered fields; không
+được diễn giải validator admission thành producer hoặc persisted-receipt proof.
 
 ## Acceptance theo sub-plan còn mở
 

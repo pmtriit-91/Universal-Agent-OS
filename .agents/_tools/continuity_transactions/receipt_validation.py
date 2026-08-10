@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agent_os_context_memory import receipt_hash, sha256_bytes
+from agent_os_context_memory import canonical_hash, receipt_hash, sha256_bytes
 from continuity_transactions.contracts import (
     BACKUP_DIR_REL,
     BACKUP_FILE_FIELDS,
@@ -19,6 +19,7 @@ from continuity_transactions.contracts import (
     TARGETS,
     TRANSACTION_ID,
     TRANSACTION_RECEIPT_FIELDS,
+    TRANSACTION_RECEIPT_MIGRATION_FIELDS,
 )
 
 
@@ -84,7 +85,18 @@ class ReceiptValidationMixin:
         receipt: Any,
         transaction_id: str,
     ) -> list[str]:
-        if not isinstance(receipt, dict) or set(receipt) != TRANSACTION_RECEIPT_FIELDS:
+        if not isinstance(receipt, dict):
+            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
+        receipt_fields = set(receipt)
+        migration_fields_present = receipt_fields == (
+            TRANSACTION_RECEIPT_FIELDS | TRANSACTION_RECEIPT_MIGRATION_FIELDS
+        )
+        if frozenset(receipt_fields) not in {
+            frozenset(TRANSACTION_RECEIPT_FIELDS),
+            frozenset(
+                TRANSACTION_RECEIPT_FIELDS | TRANSACTION_RECEIPT_MIGRATION_FIELDS
+            ),
+        }:
             return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
         hashes = (
             "binding_sha256",
@@ -119,6 +131,28 @@ class ReceiptValidationMixin:
             or receipt.get("commit_created") is not False
             or receipt.get("push_performed") is not False
             or receipt.get("content_sha256") != receipt_hash(receipt)
+        ):
+            return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
+        generation_two_migration = (
+            receipt["operation"] == "migrate" and receipt["target_generation"] == 2
+        )
+        migration_path = receipt.get("migration_path")
+        if generation_two_migration != migration_fields_present or (
+            generation_two_migration
+            and (
+                not self.valid_migration_path(migration_path)
+                or not self.valid_hash(receipt.get("migration_path_sha256"))
+                or canonical_hash(migration_path)
+                != receipt["migration_path_sha256"]
+                or migration_path[0]["source_generation"]
+                != receipt["source_generation"]
+                or migration_path[-1]["target_generation"]
+                != receipt["target_generation"]
+                or receipt["unknown_fields_sha256"]
+                != canonical_hash(
+                    [item["unknown_fields_sha256"] for item in migration_path]
+                )
+            )
         ):
             return ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
         backup = receipt.get("backup")

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3b1a-receipt-migration-contract",
-  "created_at": "2026-08-10T12:05:32Z",
+  "release_id": "aos15-w6-p2a3b1b-ordered-receipt-validation",
+  "created_at": "2026-08-10T12:31:25Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "6776620f4aef4c4c3a109be08619b81087dddcb6"
+    "created_from_repository_head": "e2f17b7b9fbc9b47df71b736f9f698b5acea19f0"
   },
   "excluded_scopes": [
     "project/**",
@@ -835,7 +835,7 @@
     {
       "path": "_tools/continuity_transactions/receipt_validation.py",
       "type": "file",
-      "sha256": "b0b18659b72c6c417ea381ea1f27e9504cbbb9b7910a4b88be70bd1b3e0b7cc2"
+      "sha256": "058efa499eb282e593de20e23b1b8788a0847c7d77cdb31162fe42fcbd207a66"
     },
     {
       "path": "_tools/continuity_transactions/recovery_planning.py",
@@ -885,7 +885,7 @@
     {
       "path": "_tools/continuity_transactions/test_receipt_validation.py",
       "type": "file",
-      "sha256": "ddda02683e1b944b5e648fdf10106557a5dd80bab1dee7be5c1dae068948b066"
+      "sha256": "e04d6e84aaca939c81173b0fcf4cfb856d0ab2fb0e390eca6a570fc3ad8a2b28"
     },
     {
       "path": "_tools/continuity_transactions/test_recovery_planning.py",
@@ -910,7 +910,7 @@
     {
       "path": "_tools/continuity_transactions/topology.json",
       "type": "file",
-      "sha256": "4a3285b2749cf179459296c2d853780f56f20fcf4c279ac09b57ab4c856a5d30"
+      "sha256": "7bd83dfc58e400f1f2d27ccb58913f486143edd210939bcda23fb5c5619c67bd"
     },
     {
       "path": "_tools/continuity_transactions/transition_planning.py",

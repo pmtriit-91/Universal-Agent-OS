@@ -153,7 +153,7 @@
       "depends_on": [
         "_tools/continuity_transactions/contracts.py",
         "_tools/agent_os_context_memory.py",
-        "self:contract_hashes-binding-valid_time-valid_hash-path-backup_index-valid_generation-valid_critical_set"
+        "self:contract_hashes-binding-valid_time-valid_hash-path-backup_index-valid_generation-valid_critical_set-valid_migration_path"
       ],
       "focused_shard": "_tools/continuity_transactions/test_receipt_validation.py"
     }

@@ -48,9 +48,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   bốn authority doc thành `12` path nên đã `STOP_AND_SPLIT`. Decomposition checkpoint
   đóng tại content `bec0828`, handoff `339ac33`, refresh `de3a2ab`, receipt
   `handoff-419ee0262bd4d56a598b225a`; zero source/test/data mutation.
-- P2a3b1a được claim tại `6776620`; receipt migration contract khai báo additive
-  `migration_path`/`migration_path_sha256` tách khỏi legacy required fields. Focused
-  contract đạt `9/9`; validator và producer chưa đổi trong child này.
+- P2a3b1a đã đóng tại content `87273e9`, handoff `1206b98`, refresh `caf72e7`,
+  receipt `handoff-714db3b96d69cecc75a9d3e5`; receipt migration contract khai báo
+  additive `migration_path`/`migration_path_sha256` tách khỏi legacy required fields.
+- P2a3b1b được claim tại `e2f17b7`. Validator giữ exact legacy receipt, nhưng receipt
+  `migrate` đến generation `2` phải bind ordered path/hash, endpoint và aggregate
+  unknown-field hash; focused shard hiện đạt `10/10`. Topology dependency projection
+  được đưa vào exact scope vì owner gọi `valid_migration_path` qua facade MRO.
+- Final Review P2a3b1b là `PASS_AFTER_REMEDIATION`: aggregate initialize/rollback
+  ngoài owner giữ baseline `5/6`; exact validator boundary `4/4`, owner regressions,
+  static/governance/provenance, canonical no-write và Core `428/428` đều pass.
+  Capacity `85/220` source-test, `37/120` docs, zero data và cardinality `40`.
 - Clean archive của base `de3a2ab` tái hiện baseline repair/tamper failure:
   generation-2 repair refresh trả `CONTINUITY_GENERATION_UNSUPPORTED` vì
   `refresh_catalog()` còn generation `1`. P2a3c inventory phải nhận hoặc tách owner
@@ -78,9 +86,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 ## Next action bắt buộc
 
 1. Hoàn tất supervised verification, Final Review, content commit, terminal handoff
-   và refresh riêng cho P2a3b1a; giữ đúng contract owner/focused shard và zero data.
-2. Sau handoff đó mới inventory/claim P2a3b1b; các child sau mở tuần tự P2a3b2 →
-   P2a3b3a → P2a3b3b.
+   và refresh riêng cho P2a3b1b; giữ đúng validator owner/focused shard và zero data.
+2. Sau handoff đó mới inventory/claim P2a3b2; các child sau mở tuần tự P2a3b3a →
+   P2a3b3b.
 3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
 4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration
@@ -89,8 +97,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
    trước AOS-15 release/handoff và AOS-16.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
-target/plan producer; P2a3a3 sở hữu initializer generation `2`; các child P2a3b sở
-hữu tuần tự receipt contract, validator, producer và acceptance.
+target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
+receipt field contract, P2a3b1b sở hữu validator, các child sau sở hữu producer và
+acceptance. Core receipt schema phải được inventory/route trước P2a3b2 emission.
 Mọi command dùng watchdog `120s`,
 heartbeat `5s`, kill toàn process tree và zero retry.
 
