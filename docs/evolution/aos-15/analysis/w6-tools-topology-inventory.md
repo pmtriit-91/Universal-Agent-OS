@@ -4969,3 +4969,79 @@ blocker hoặc material finding trong boundary governance/eval diagnostics/porta
 DOM-F đóng; chỉ DOM-G inventory được phép mở sau content commit, durable DOM-F11
 handoff và Context Memory refresh. NAV-X và P2a2b vẫn blocked; Cumulative Phase
 Review Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-G0 — capacity admission, growth và task-ledger inventory
+
+DOM-G0 mở trên claim commit `c3b7e7c` từ handoff
+`handoff-73e7239da261c1dbbf3d60d8` sau Context Memory refresh `FRESH`. Transaction
+này documentation-only: bốn root, `preflight.py`, `agent_os_capacity.py`, eval,
+topology, Core contracts và runtime behavior freeze. Genesis missing cùng đúng 23
+historical evidence reference tiếp tục là legacy warning không chặn.
+
+Inventory hiện hành khóa bốn root, tổng `712` dòng, `25.470` byte và `36` case:
+
+| Root | Dòng | Byte | Case | SHA-256 root | SHA-256 ID order | Caller sống |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| `test-preflight-capacity-admission.py` | 151 | 5.339 | 6 | `3517061e` | `a1357424` | none found |
+| `test-task-capacity-contract.py` | 213 | 7.169 | 10 | `d3ac1775` | `0673a1e1` | eval |
+| `test-task-growth-ratchet.py` | 269 | 9.509 | 12 | `7af55e20` | `8fcd30a8` | eval + topology |
+| `test-task-ledger-v2-contract.py` | 79 | 3.453 | 8 | `62a26e64` | `e7e820a4` | none found |
+
+Bốn supervisor độc lập đạt `6+10+12+8=36/36`; tuple root/case giữ aggregate-order
+SHA-256 `2cadd93d02576862b15d864bb2d2d082e093b6362968732f844000f5779b597f`.
+Mọi invocation dùng timeout `120` giây, heartbeat `5` giây, attempt 1, zero automatic
+retry, không pending case và stream đóng sạch. Hai root không caller không được suy là
+dead code: preflight chứng minh primitive admission được gắn đúng CLI; ledger chứng
+minh ba Core schema v2 và explicit-history boundary.
+
+### NAV-DOM-G architecture challenge và decomposition
+
+Challenge verdict: **PASS_AFTER_DECOMPOSITION**, chưa cấp quyền implementation.
+Preflight patch `PROJECT_ROOT`/`sys.argv` và import root module; capacity contract đọc
+authority theo `PROJECT_ROOT`; growth dùng Git fixture, CLI subprocess và
+`agent_os_capacity`/root-cardinality identity; ledger resolve Core contracts theo vị
+trí file. Nested relocation phải bootstrap tools root rõ ràng, giữ exact case/order,
+module identity, reason precedence, offending paths, CLI exit/JSON và clean-clone
+parity. Product, UX, API, CLI và runtime behavior là non-goal bất biến.
+
+Material risk là retire hai no-caller root mà không có durable owner, tạo topology
+trùng cho `agent_os_capacity.py`, tách growth làm đổi fixture restore hoặc đếm lại 12
+case, và tự-authorize direct tools-root path qua chính worktree. Controls là owner một
+chiều, atomic eval/topology retarget, exact file/function/ID hash, focused-versus-
+aggregate parity, Git-base root-cardinality proof và zero-live-reference scan.
+
+| Child | Boundary | Case mới | Terminal condition |
+| --- | --- | ---: | --- |
+| DOM-G0 | inventory, hashes, callers, baseline và challenge | 0 | documentation-only |
+| DOM-G1 | task-ledger v2 contract vào Context Memory owner | 8 | focused `8/8`, root absent |
+| DOM-G2 | preflight capacity admission owner | 6 | focused `6/6`, root absent |
+| DOM-G3 | task-capacity governance owner và eval retarget | 10 | focused `10/10`, root absent |
+| DOM-G4 | growth fixture/support extraction | 0 | root aggregate vẫn `12/12` |
+| DOM-G5 | growth/path/budget/byte contracts | 9 | focused `9/9` |
+| DOM-G6 | tools-root cardinality integration | 3 | focused tổng `12/12` |
+| DOM-G7 | growth aggregate/eval/topology retarget và root retirement | 0 | aggregate/focused `12/12` |
+| DOM-G8 | parent closeout replay acceptance `36` + focused `36` | 0 | documentation-only |
+
+Mỗi implementation leaf bị khóa tối đa tám non-generated path, `420` dòng
+source-test growth, `120` documentation, zero data và tối đa 10 executable case. G1
+và G2 phải chứng minh parity trước retirement dù caller scan bằng zero. G3 thiết lập
+một owner capacity duy nhất, không để `agent_os_capacity.py` có topology cạnh tranh.
+G4 đi trước G5–G7; G7 chỉ retire root sau focused đủ 12 và zero-live-reference. G8 là
+parent closeout độc lập trước NAV-X.
+
+Inventory Capacity Gate đạt `ADMITTED` với zero source-test/data, ceiling `220`
+documentation và scope duy nhất inventory này cộng generated manifest/Context Memory.
+Zero-mutation proof giữ bốn root, hai implementation owner, eval và tooling topology
+byte-identical với base `e28e25f`; direct tools-root cardinality giữ `45`.
+
+### NAV-DOM-G0 inventory Final Review
+
+Local và exact staged-patch clean clone cùng lặp lại bốn root `36/36`, exact root/ID
+hash và aggregate order. Shared/release tree `8/8`, documentation/phase-review `6/6`,
+capacity `10/10`, growth/portable/root-cardinality `12/12`, provenance `10/10` và Core
+`425/425` đều pass. Final Capacity Gate giữ source-test `0/0`, documentation trong
+ceiling `220`, zero data và không có offending path. Bounded Final Review verdict:
+**PASS_AFTER_DECOMPOSITION**; không còn blocker hoặc material finding chưa kiểm soát.
+Chỉ DOM-G1 được phép mở sau content commit, durable G0 handoff và Context Memory
+refresh; G2–G8, NAV-X và P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến
+trigger `P3c`.
