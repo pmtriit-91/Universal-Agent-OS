@@ -59,6 +59,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   ngoài owner giữ baseline `5/6`; exact validator boundary `4/4`, owner regressions,
   static/governance/provenance, canonical no-write và Core `428/428` đều pass.
   Capacity `85/220` source-test, `37/120` docs, zero data và cardinality `40`.
+- P2a3b1b đã đóng tại content `7043f9d`, handoff `99e1c66`, refresh `65e82c1`,
+  receipt `handoff-64293ca805e2b1e7c3e7b23d`.
+- P2a3b2 inventory xác nhận Core receipt schema và repair/tamper assertion thuộc
+  boundary khác với apply producer/focused shard, nên đã `STOP_AND_SPLIT` trước mọi
+  source/test/Core mutation. Split checkpoint được claim tại `c491f11`; thứ tự mới
+  là P2a3b1c schema admission → P2a3b2 producer.
 - Clean archive của base `de3a2ab` tái hiện baseline repair/tamper failure:
   generation-2 repair refresh trả `CONTINUITY_GENERATION_UNSUPPORTED` vì
   `refresh_catalog()` còn generation `1`. P2a3c inventory phải nhận hoặc tách owner
@@ -85,10 +91,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất supervised verification, Final Review, content commit, terminal handoff
-   và refresh riêng cho P2a3b1b; giữ đúng validator owner/focused shard và zero data.
-2. Sau handoff đó mới inventory/claim P2a3b2; các child sau mở tuần tự P2a3b3a →
-   P2a3b3b.
+1. Hoàn tất documentation-only split checkpoint, terminal handoff và refresh cho
+   P2a3b2 inventory; giữ zero source/test/Core/data mutation.
+2. Sau split handoff mới inventory/claim P2a3b1c schema admission; P2a3b2 producer
+   chỉ mở sau P2a3b1c handoff, rồi P2a3b3a → P2a3b3b tuần tự.
 3. Giữ P2a3c+, P2a4+, canonical catalog và deferred W6 shard
    blocked đến predecessor handoff riêng; mọi child giữ zero apply/receipt write.
 4. Hai W4 aggregate hiện lần lượt đạt `5/6` và `4/5`; chỉ assertion target migration
@@ -99,7 +105,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
 receipt field contract, P2a3b1b sở hữu validator, các child sau sở hữu producer và
-acceptance. Core receipt schema phải được inventory/route trước P2a3b2 emission.
+acceptance. Core receipt schema đã được route sang P2a3b1c trước P2a3b2 emission.
 Mọi command dùng watchdog `120s`,
 heartbeat `5s`, kill toàn process tree và zero retry.
 

@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3b1b receipt validation**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3b2 schema/producer split**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b decomposition và P2a3b1a handed off; P2a3b1b active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates và P2a3b1a–P2a3b1b handed off; P2a3b2 inventory split active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -179,7 +179,9 @@ handoff `dbfa14e`, refresh `0e4ea66`; P2a3b inventory trả `STOP_AND_SPLIT` vì
 implementation path thuộc năm focused shard. Decomposition đã handoff tại `339ac33`,
 refresh `de3a2ab`; P2a3b1a receipt contract được claim tại `6776620`.
 P2a3b1a đã đóng tại content `87273e9`, handoff `1206b98`, refresh `caf72e7`;
-P2a3b1b ordered receipt validation được claim tại `e2f17b7`.
+P2a3b1b đóng tại content `7043f9d`, handoff `99e1c66`, refresh `65e82c1`.
+P2a3b2 inventory trả `STOP_AND_SPLIT` giữa Core schema admission và apply producer;
+documentation-only split checkpoint được claim tại `c491f11`.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a HANDED_OFF; P2a3b1b ACTIVE;
+P2a3b1a–P2a3b1b HANDED_OFF; P2a3b2 SPLIT ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3b1b receipt validation]
+            P2a multi-generation [active at P2a3b2 schema/producer split]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -113,8 +113,9 @@ handoff hoàn chỉnh.
 | P2a3a3 | Admit generation 2 trong transaction catalog initialization | Handed off `dbfa14e`; refresh `0e4ea66` |
 | P2a3b | Parent atomic multi-hop apply/rollback và ordered receipt | Handed off `339ac33`; refresh `de3a2ab` |
 | P2a3b1a | Admit ordered migration fields trong receipt contract | Handed off `1206b98`; refresh `caf72e7` |
-| P2a3b1b | Validate ordered generation-2 migration receipt | Active; claim `e2f17b7` |
-| P2a3b2 | Emit ordered path/hash trong apply receipt | Blocked by P2a3b1b |
+| P2a3b1b | Validate ordered generation-2 migration receipt | Handed off `99e1c66`; refresh `65e82c1` |
+| P2a3b1c | Admit additive ordered fields trong Core receipt JSON Schema | Mở bởi P2a3b2 inventory split; blocked đến split handoff |
+| P2a3b2 | Emit ordered path/hash trong apply receipt | Inventory trả `STOP_AND_SPLIT`; split claim `c491f11` |
 | P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Blocked by P2a3b2 |
 | P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Blocked by P2a3b3a |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b3b |
@@ -462,6 +463,27 @@ docs line, zero data và cardinality `40`; exact final invocation dùng watchdog
 Core receipt JSON Schema chưa được sửa trong child validator này. P2a3b2 inventory
 phải kiểm tra và route schema/producer ownership trước khi emit ordered fields; không
 được diễn giải validator admission thành producer hoặc persisted-receipt proof.
+
+P2a3b1b đóng tại content `7043f9d`, handoff `99e1c66`, refresh `65e82c1`, receipt
+`handoff-64293ca805e2b1e7c3e7b23d`.
+
+## P2a3b2 schema/producer inventory split
+
+Post-handoff inventory xác nhận `apply_engine.py` và focused `test_apply_engine.py`
+là producer owner, nhưng Core
+`continuity-transaction-receipt.schema.json` vẫn đặt `additionalProperties: false`
+trên exact legacy property set. Aggregate `test_repair_tamper_contracts.py` đồng thời
+pin schema properties về `TRANSACTION_RECEIPT_FIELDS`. Gộp schema admission và
+producer emission vì vậy chạm hai owner/test boundary; Final Review trả
+**STOP_AND_SPLIT** trước source/test/Core mutation. Split checkpoint được claim tại
+`c491f11` với zero source/test/data growth.
+
+Execution order mới là `P2a3b1c` schema admission trước `P2a3b2` producer. P2a3b1c
+sở hữu Core schema, exact schema-focused proof và assertion schema liên quan trong
+repair/tamper aggregate; phải giữ legacy receipt hợp lệ, chỉ yêu cầu hai additive
+field cho migrate target generation `2`, và cấm chúng trên receipt khác. P2a3b2 sau
+đó chỉ copy exact reviewed `migration_path`/hash từ plan metadata sang receipt và
+giữ atomic rollback/cleanup. P2a3b3a+ tiếp tục blocked tuần tự.
 
 ## Acceptance theo sub-plan còn mở
 

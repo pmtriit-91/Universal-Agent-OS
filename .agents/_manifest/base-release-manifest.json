@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3b1b-ordered-receipt-validation",
-  "created_at": "2026-08-10T12:31:25Z",
+  "release_id": "aos15-w6-p2a3b2-schema-producer-split",
+  "created_at": "2026-08-10T12:42:13Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e2f17b7b9fbc9b47df71b736f9f698b5acea19f0"
+    "created_from_repository_head": "c491f119e1adcb29614b4e1c0940aaa6d476c503"
   },
   "excluded_scopes": [
     "project/**",
