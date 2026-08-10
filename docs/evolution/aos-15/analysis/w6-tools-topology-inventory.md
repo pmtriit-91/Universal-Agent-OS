@@ -5211,6 +5211,46 @@ proof; Core đạt `427/427`. Bounded Final Review verdict: **PASS**. Chỉ DOM-
 phép mở sau content commit, durable G5 handoff và Context Memory refresh; DOM-G7–G8,
 NAV-X và P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
 
+## NAV-DOM-G6 — tools-root cardinality integration focused contract
+
+DOM-G6 mở trên claim commit `6374c18` từ handoff
+`handoff-cee4dcc3d06d64216405810f` sau Context Memory `FRESH`. Boundary chỉ tách ba
+case tools-root cuối; growth shard chín case, canonical root, eval và capacity
+implementation vẫn giữ nguyên authority. Root baseline có 105 dòng, 3.463 byte, mode
+`100755`; ba ID giữ order SHA-256
+`084267a7913bc111f45fde4b081380b3705bc900471a5b350ee00d71e0c7a493`, aggregate
+9+3 giữ `8fcd30a890a8d9720ed5b817706c66c1795d3e4eb03880c21ebfc0d2aada9571`.
+
+Architecture challenge xác định material risk là làm đổi Git-base exception behavior,
+reason precedence hoặc aggregate order khi ba case chạy trong fixture riêng. Control
+là chuyển nguyên ba check-call AST vào
+`evaluate_tools_root_cardinality_integration()`, dùng chung
+`build_growth_fixture()`, compose root theo thứ tự growth 9 rồi root-cardinality 3,
+giữ exact output/exit, một owner và zero reverse import. Primitive
+`root_cardinality.py`, `agent_os_capacity.py`, topology exception contract, eval path,
+product, UX, API và CLI đều không đổi; DOM-G7 chưa mở.
+
+Implementation tạo
+`tooling_topology/test_tools_root_cardinality_integration.py`, thêm duy nhất
+`root_cardinality_integration_shard` dưới owner `task-capacity-admission`, và giữ
+`focused_shard` tại root. Exact proof xác nhận cả ba moved check AST bằng baseline,
+focused order bất biến, root không còn assertion ẩn, imports đủ hai evaluator, root
+mode `100755`, shard mode `100644`, một owner và zero reverse import.
+
+### NAV-DOM-G6 bounded Final Review
+
+Focused root-cardinality đạt `3/3`, growth đạt `9/9`, aggregate đạt `12/12`; capacity
+`10/10`, preflight `6/6`, shared/release-tree `8/8 + 8/8`, documentation/phase review
+`6/6 + 6/6`, portable `12/12`, provenance `10/10`. Tất cả supervisor attempt 1,
+zero automatic retry, không timeout; Ruff, Pyright, compile và JSON sạch. Capacity
+Gate ban đầu đạt `ADMITTED` với source-test `116/420`, zero data, không offending path
+và direct `_tools` cardinality giữ `42→42`. Exact staged-patch clean clone lặp lại
+focused `3/3 + 9/9`, aggregate `12/12`, toàn bộ regression,
+AST/order/topology/eval/mode và capacity proof; Core đạt `428/428`. Bounded Final
+Review verdict: **PASS**. Chỉ DOM-G7 được phép mở sau content commit, durable G6
+handoff và Context Memory refresh; DOM-G8, NAV-X và P2a2b vẫn blocked. Cumulative
+Phase Review Gate chưa đến trigger `P3c`.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff
