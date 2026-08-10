@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7bc39b3a39f71b64ab7e3dc0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-dom-g2-preflight-capacity-admission",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "556fd0213c740e070be4024939cce56c71fb6121",
+  "created_at": "2026-08-10T06:58:22Z",
+  "verified_outcomes": [
+    "DOM-G2 relocated the six-case preflight capacity admission contract from the tools root to tooling_topology/test_preflight_capacity_admission.py, registered exactly one preflight_shard under the existing task-capacity-admission owner, and retired the no-caller root without changing preflight.py, agent_os_capacity.py, eval, Core contracts, product, UX, API, CLI, or runtime behavior.",
+    "Exact parity preserved all six function ASTs at aggregate SHA-256 877ec74b8b8a5d1bcc99554a038ea5e2863055717afa2b209db4d5d8bab5fb15, all six ordered case IDs at SHA-256 a1357424faa4b6581f8a2246e95c6b91ebda4d7a31558013197dbbf0a9e3d420, and mode 100644. The nested route is the sole live preflight contract path and references to the retired root are zero.",
+    "Independent local and exact-final-staged-patch clean-clone replay passed the focused contract 6/6, task-capacity regression 10/10, and growth/root-cardinality regression 12/12 at attempt one with zero automatic retry, no timeout, no pending case, and clean stream closure.",
+    "Ruff, Pyright, compile, JSON, diff, shared 8/8, release-tree 8/8, documentation 6/6, phase review 6/6, portable 12/12, provenance 10/10, and Core 425/425 passed locally and in the exact clean clone. Direct _tools cardinality decreased from 44 to 43.",
+    "Capacity remained ADMITTED at 153/420 source-test lines, 45/120 documentation lines, zero data, and no offending path. Content commit 556fd02 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "DOM-G3 through DOM-G8 remain intentionally unopened. DOM-G3 may relocate only the ten-case task-capacity governance contract into the existing task-capacity-admission owner, retarget its canonical eval atomically, and must not create a competing topology or public facade for agent_os_capacity.py.",
+    "NAV-X and P2a2b remain blocked; the Cumulative Phase Review Gate has not reached trigger P3c. Genesis missing and exactly 23 historical unrecoverable evidence references remain non-blocking legacy warnings."
+  ],
+  "next_action": "Commit and push this terminal DOM-G2 handoff, refresh Context Memory to FRESH on the exact handoff base, then open only DOM-G3 for the ten-case task-capacity governance owner and atomic eval retarget. Inventory exact function and case-order hashes, retain the single task-capacity-admission owner, prove focused and canonical 10/10 plus zero live root reference in an exact staged-patch clean clone, and do not open DOM-G4 in the same transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/tooling_topology/test_preflight_capacity_admission.py",
+      "sha256": "6aa2770eca0ac251d2339fe924ff5a8c197a23ddb97a9158518e92196112241d",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": ".agents/_tools/tooling_topology/topology.json",
+      "sha256": "8f4380f4c71bc499133578b420d25ecaffa3abd25514024eb5961da058be1897",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": ".agents/_tools/preflight.py",
+      "sha256": "fc8d9e22b9d7c606db597f0c82519807a3de8bdc18648da38b78507e6f1c3574",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capacity.py",
+      "sha256": "8a4262c6f9468a5cfe118bb030ad5875870eb4ae1d9b6672e91e4307ecca3fb7",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": ".agents/_tools/test-task-capacity-contract.py",
+      "sha256": "d3ac17757215955fa5708a2d4a9acf6b52756d112a999bb1fcba0f4315642434",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": ".agents/_tools/test-task-growth-ratchet.py",
+      "sha256": "7af55e20720db1139dd40517f7a2a2c7303433c88cb8483fde2b6a6bbeda81f4",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "8a4cf929dda21a7a792c89ee502a109d0e190426d6dce74ac198577b39efa01a",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "8e7959b8e05b039dfa5cdf1c5e553310ffdf3f55fb632b635520ec34032db7c6",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d603bef0c45a726bddcd040f2c6c85f97a2d2cc6a253eb27640db5dd9c9039d0",
+      "git_commit": "556fd0213c740e070be4024939cce56c71fb6121"
+    }
+  ],
+  "content_sha256": "41014601004f8cca651dc3f3ec05ec77ad154abd92b4c4955f5d022477cb2aed"
+}

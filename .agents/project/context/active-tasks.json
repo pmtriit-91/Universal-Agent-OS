@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-nav-dom-g2-preflight-capacity-admission",
-      "title": "Relocate the preflight capacity admission contract into its durable owner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/tooling_topology/test_preflight_capacity_admission.py",
-        ".agents/_tools/test-preflight-capacity-admission.py",
-        ".agents/_tools/tooling_topology/topology.json",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "a8bccb1456a2a10a584a8d123b36211e8e3debac",
-      "status": "active",
-      "claimed_at": "2026-08-10T06:54:27Z",
-      "updated_at": "2026-08-10T06:54:27Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-b42c12f30f365916250b95d4.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
-        ".agents/_tools/test-preflight-capacity-admission.py",
-        ".agents/_tools/preflight.py",
-        ".agents/_tools/agent_os_capacity.py",
-        ".agents/_tools/tooling_topology/topology.json",
-        ".agents/_tools/module-topology-index.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "dc98ef74aeb0d4f86964fa386ce7585bfc6b1a068dc99bea2974fde93ca38598"
+    "sha256": "4e5f10eb583bcc249f7cfa5d041aca4c4315830ef5940ef5ce5475189b7ffa76"
   }
 }
