@@ -5131,6 +5131,47 @@ staged-patch clean clone lặp lại focused/canonical `10/10`, preflight `6/6`,
 phép mở sau content commit, durable G3 handoff và Context Memory refresh; G5–G8,
 NAV-X và P2a2b vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
 
+## NAV-DOM-G4 — growth fixture/support extraction
+
+DOM-G4 mở trên claim commit `3dadbf9` từ handoff
+`handoff-d5b8c3c730178722d169cea6` sau Context Memory `FRESH`. Transaction chỉ tách
+support/fixture, không di chuyển executable case và không đổi canonical eval. Root
+baseline có 269 dòng, 9.509 byte, mode `100755`, SHA-256
+`7af55e20720db1139dd40517f7a2a2c7303433c88cb8483fde2b6a6bbeda81f4`; 12 ID giữ
+order SHA-256 `8fcd30a890a8d9720ed5b817706c66c1795d3e4eb03880c21ebfc0d2aada9571`.
+Hai helper `git` và `write` giữ AST SHA-256 lần lượt
+`772a7d3a713126fb291952b6c60080de77a5b7d97e36cfeb0ed6aede6558f5fa` và
+`c82b563e4681350178adece8486e5dcb1f38edb16dec7fa2760eed8c9a835ae3`.
+
+Architecture challenge xác định material risk nằm ở Git fixture lifecycle: thay thứ
+tự init/config/restore/commit, thay closure capture `baseline`, hoặc làm support import
+ngược aggregate/`agent_os_capacity.py` có thể đổi base-bound behavior dù 12 ID không
+đổi. Control là chuyển nguyên helper AST, gom đúng setup/baseline/restore/envelope vào
+`tooling_topology/task_growth_support.py`, giữ `main()` và toàn bộ 12 lời gọi `check`
+ở root, import một chiều aggregate → support, không đổi `TOOL`, CLI probe, output/exit,
+eval hay capacity implementation. DOM-G5 và DOM-G6 vẫn chưa được mở.
+
+Implementation tạo `build_growth_fixture()` trả về đúng `baseline`, `envelope` và
+closure `restore`, đồng thời topology khai báo duy nhất `growth_support` dưới owner
+`task-capacity-admission`. Root giảm còn 198 dòng, support có 88 dòng; support SHA-256
+`c569cd3ef910bfbded719d439978c972001bb94e47a721ddd2ac16a4b07f0c36`.
+Exact proof giữ nguyên AST của `git`, `write` và cả 12 lời gọi case, giữ exact ID order,
+mode root `100755`, một eval entry, một topology owner và zero reverse import từ
+support về aggregate hoặc capacity implementation.
+
+### NAV-DOM-G4 bounded Final Review
+
+Local supervisors đạt growth `12/12`, capacity `10/10`, preflight `6/6`, shared và
+release-tree `8/8 + 8/8`, documentation và phase review `6/6 + 6/6`, portable `12/12`
+và provenance `10/10`; tất cả attempt 1, zero automatic retry, không timeout hoặc
+pending case. Ruff, Pyright, compile và JSON đều sạch. Capacity Gate ban đầu đạt
+`ADMITTED` với source-test `89/420`, zero data, không offending path và direct
+`_tools` cardinality giữ `42→42`. Exact staged-patch clean clone lặp lại toàn bộ count,
+AST/order/topology/eval/mode và capacity proof; Core đạt
+`426/426`. Bounded Final Review verdict: **PASS**. Chỉ DOM-G5 được phép mở sau content
+commit, durable G4 handoff và Context Memory refresh; DOM-G6–G8, NAV-X và P2a2b vẫn
+blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff

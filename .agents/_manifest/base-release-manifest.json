@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-g3-task-capacity-governance",
-  "created_at": "2026-08-10T07:04:09Z",
+  "release_id": "aos15-w6-nav-dom-g4-growth-support-extraction",
+  "created_at": "2026-08-10T07:16:44Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "302dd45786a8402e0a556e15ed5abdb947ceab4e"
+    "created_from_repository_head": "3dadbf917f458f698bdaf238ca2e089844b37b1d"
   },
   "excluded_scopes": [
     "project/**",
@@ -1255,12 +1255,17 @@
     {
       "path": "_tools/test-task-growth-ratchet.py",
       "type": "file",
-      "sha256": "7af55e20720db1139dd40517f7a2a2c7303433c88cb8483fde2b6a6bbeda81f4"
+      "sha256": "d6baeaa88cdc54986141278b2b109d6763a8ade229a0f68cec290deb56a7e73e"
     },
     {
       "path": "_tools/tooling_topology/root_cardinality.py",
       "type": "file",
       "sha256": "3edb7c88e707926e6f35cbcbd03764397764aa6fbcefa81fc019237e7ee24714"
+    },
+    {
+      "path": "_tools/tooling_topology/task_growth_support.py",
+      "type": "file",
+      "sha256": "c569cd3ef910bfbded719d439978c972001bb94e47a721ddd2ac16a4b07f0c36"
     },
     {
       "path": "_tools/tooling_topology/test_preflight_capacity_admission.py",
@@ -1280,7 +1285,7 @@
     {
       "path": "_tools/tooling_topology/topology.json",
       "type": "file",
-      "sha256": "3d3a267f131f634fbd0fc13716ae8466a85ce1b905cf7f768e9040cf3b43649f"
+      "sha256": "c72d76c93212df8ec6aed3d778dfb38b9d9b9b0d78d8473c2bb986baf59fa13c"
     },
     {
       "path": "_tools/update-manifest.py",
