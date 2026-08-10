@@ -304,7 +304,7 @@ def make_fixture(base: Path) -> tuple[Path, dict[str, Any]]:
         ),
     ]
     catalog = {
-        "schema_version": 1,
+        "schema_version": 2,
         "project_id": PROJECT_ID,
         "catalog_id": "continuity-fixture-project",
         "catalog_revision": 1,
@@ -318,6 +318,7 @@ def make_fixture(base: Path) -> tuple[Path, dict[str, Any]]:
             "profile_version": 1,
             "profile_sha256": sha256_file(root / PROFILE_REGISTRY_REL),
         },
+        "migration_extensions": [],
         "references": references,
         "created_at": STAMP,
         "updated_at": STAMP,

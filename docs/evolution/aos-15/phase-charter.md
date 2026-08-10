@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE; P2a2b FROZEN bởi BR remediation**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a2b**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates PASS, P2a2b frozen đến BR5 handoff |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates PASS, P2a2b active sau BR5/NAV handoff |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -99,9 +99,9 @@ W6 đóng đúng sáu gates:
 5. partial-loss recovery;
 6. clean-clone release proof.
 
-Ba gate đầu đã handoff. Multi-generation đang frozen tại P2a2b để BR0–BR5 xử lý
-bloat; partial-loss phụ thuộc multi-generation, clean-clone phụ thuộc cả hai. Release
-chỉ mở sau toàn bộ W6 recovery proofs.
+Ba gate đầu, BR remediation và NAV containment đã handoff. Multi-generation đang
+active tại P2a2b; partial-loss phụ thuộc multi-generation, clean-clone phụ thuộc cả
+hai. Release chỉ mở sau toàn bộ W6 recovery proofs.
 
 ## Dependency và transition gates
 
@@ -168,9 +168,9 @@ acceptance rõ trong authoritative task/handoff.
 ## Current phase dependency
 
 P2a2a đã handoff bền vững tại content `da3349a`, handoff `6bff064`, refresh
-`b6473c9`, receipt `handoff-33089512f004989c8ba8ef41`. P2a2b chưa được claim và
-không được resume trước BR5 handoff. BR child state và exact next action phải đọc từ
-Context Memory cùng W6 parent registry; charter này không nhận execution diary mới.
+`b6473c9`, receipt `handoff-33089512f004989c8ba8ef41`. Sau BR5 và NAV-X terminal
+handoff, P2a2b được claim tại `51c6857`; task state và exact next action phải đọc từ
+Context Memory cùng W6 parent registry, không từ execution diary trong charter này.
 
 ## Final Review BR4c
 

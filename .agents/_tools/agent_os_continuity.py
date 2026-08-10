@@ -37,7 +37,13 @@ CATALOG_FIELDS = {
     "created_at",
     "updated_at",
 }
-CATALOG_OPTIONAL_FIELDS = {"project_record_type_registry"}
+CATALOG_OPTIONAL_FIELDS = {"project_record_type_registry", "migration_extensions"}
+MIGRATION_EXTENSION_FIELDS = {
+    "source_generation",
+    "migration_id",
+    "unknown_fields_sha256",
+    "fields",
+}
 REGISTRY_REFERENCE_FIELDS = {"registry_id", "registry_version", "registry_sha256"}
 PROJECT_REGISTRY_REFERENCE_FIELDS = {"path", *REGISTRY_REFERENCE_FIELDS}
 PROFILE_REFERENCE_FIELDS = {"profile_id", "profile_version", "profile_sha256"}
@@ -105,6 +111,7 @@ PROJECT_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,127}$")
 SHA256 = re.compile(r"^[a-f0-9]{64}$")
 GIT_COMMIT = re.compile(r"^[a-f0-9]{40}$")
 DATE_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$")
+EXTENSION_KEY = re.compile(r"^[a-z][a-z0-9._-]{1,127}$")
 SECRET = re.compile(
     r"(?:BEGIN [A-Z ]*PRIVATE KEY|(?:api[_-]?key|access[_-]?token|password|secret)\s*[:=])",
     re.IGNORECASE,
@@ -134,10 +141,24 @@ FORBIDDEN_KEYS = {
 MAX_JSON_BYTES = 1024 * 1024
 MAX_REFERENCES = 1024
 MAX_LIST_ITEMS = 128
+MAX_MIGRATION_EXTENSIONS = 8
+MAX_MIGRATION_FIELDS = 32
+MAX_MIGRATION_STRING = 4096
+MAX_MIGRATION_NUMBER = 1_000_000_000_000
 
 
 def json_bytes(value: Any) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def canonical_json_bytes(value: Any) -> bytes:
+    return json.dumps(
+        value,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
 
 
 def sha256_bytes(value: bytes) -> str:
@@ -221,6 +242,76 @@ def forbidden_payload(value: Any) -> bool:
     if isinstance(value, list):
         return any(forbidden_payload(item) for item in value)
     return isinstance(value, str) and SECRET.search(value) is not None
+
+
+def valid_migration_scalar(value: Any) -> bool:
+    if value is None or isinstance(value, bool):
+        return True
+    if isinstance(value, str):
+        return len(value) <= MAX_MIGRATION_STRING
+    if type(value) in {int, float}:
+        return -MAX_MIGRATION_NUMBER <= value <= MAX_MIGRATION_NUMBER
+    return False
+
+
+def valid_migration_value(value: Any) -> bool:
+    if valid_migration_scalar(value):
+        return True
+    if isinstance(value, list):
+        return len(value) <= MAX_MIGRATION_FIELDS and all(
+            valid_migration_scalar(item) for item in value
+        )
+    if isinstance(value, dict):
+        return (
+            len(value) <= MAX_MIGRATION_FIELDS
+            and all(
+                isinstance(key, str) and EXTENSION_KEY.fullmatch(key) is not None
+                for key in value
+            )
+            and all(valid_migration_scalar(item) for item in value.values())
+        )
+    return False
+
+
+def validate_migration_extensions(value: Any) -> list[dict[str, Any]]:
+    if not isinstance(value, list) or len(value) > MAX_MIGRATION_EXTENSIONS:
+        return [issue("CONTINUITY_MIGRATION_EXTENSIONS_INVALID")]
+    errors: list[dict[str, Any]] = []
+    canonical_entries: set[bytes] = set()
+    for index, extension in enumerate(value):
+        if not isinstance(extension, dict) or set(extension) != MIGRATION_EXTENSION_FIELDS:
+            errors.append(issue("CONTINUITY_MIGRATION_EXTENSION_INVALID", index=index))
+            continue
+        source_generation = extension.get("source_generation")
+        migration_id = extension.get("migration_id")
+        evidence_hash = extension.get("unknown_fields_sha256")
+        fields = extension.get("fields")
+        if (
+            type(source_generation) is not int
+            or not 0 <= source_generation <= 1
+            or not isinstance(migration_id, str)
+            or SAFE_ID.fullmatch(migration_id) is None
+            or not isinstance(evidence_hash, str)
+            or SHA256.fullmatch(evidence_hash) is None
+            or not isinstance(fields, dict)
+            or len(fields) > MAX_MIGRATION_FIELDS
+            or any(
+                not isinstance(key, str) or EXTENSION_KEY.fullmatch(key) is None
+                for key in fields
+            )
+            or any(not valid_migration_value(item) for item in fields.values())
+        ):
+            errors.append(issue("CONTINUITY_MIGRATION_EXTENSION_INVALID", index=index))
+            continue
+        if sha256_bytes(canonical_json_bytes(fields)) != evidence_hash:
+            errors.append(
+                issue("CONTINUITY_MIGRATION_EXTENSION_HASH_MISMATCH", index=index)
+            )
+        canonical_entry = canonical_json_bytes(extension)
+        if canonical_entry in canonical_entries:
+            errors.append(issue("CONTINUITY_MIGRATION_EXTENSION_DUPLICATE", index=index))
+        canonical_entries.add(canonical_entry)
+    return errors
 
 
 def issue(code: str, **details: Any) -> dict[str, Any]:
@@ -486,7 +577,7 @@ def validate_catalog_shape(document: Any) -> list[dict[str, Any]]:
     errors: list[dict[str, Any]] = []
     if not isinstance(document, dict):
         return [issue("CONTINUITY_CATALOG_NOT_OBJECT")]
-    if document.get("schema_version") != 1:
+    if document.get("schema_version") != 2:
         return [issue("CONTINUITY_GENERATION_UNSUPPORTED", schema_version=document.get("schema_version"))]
     if forbidden_payload(document):
         errors.append(issue("CONTINUITY_CATALOG_FORBIDDEN_PAYLOAD"))
@@ -521,6 +612,7 @@ def validate_catalog_shape(document: Any) -> list[dict[str, Any]]:
     extension = document.get("project_record_type_registry")
     if extension is not None and (not isinstance(extension, dict) or set(extension) != PROJECT_REGISTRY_REFERENCE_FIELDS):
         errors.append(issue("CONTINUITY_REGISTRY_REFERENCE_INVALID", field="project_record_type_registry"))
+    errors.extend(validate_migration_extensions(document.get("migration_extensions", [])))
     return errors
 
 
@@ -861,6 +953,49 @@ def doctor(agent_root: Path = ROOT, catalog_path: Path | None = None) -> dict[st
             "errors": [issue("CONTINUITY_CATALOG_INVALID_JSON", detail=str(exc)[:240])],
             "warnings": [],
             "references": [],
+            **result_base,
+        }
+    try:
+        catalog_forbidden = forbidden_payload(catalog)
+    except RecursionError:
+        catalog_forbidden = False
+        catalog_nesting_invalid = True
+    else:
+        catalog_nesting_invalid = False
+    if catalog_forbidden or catalog_nesting_invalid:
+        code = (
+            "CONTINUITY_CATALOG_FORBIDDEN_PAYLOAD"
+            if catalog_forbidden
+            else "CONTINUITY_CATALOG_NESTING_INVALID"
+        )
+        return {
+            "ok": False,
+            "state": "CORRUPT",
+            "topology_state": "corrupt",
+            "authority_state": "unavailable",
+            "reason_codes": [code],
+            "errors": [issue(code)],
+            "warnings": [],
+            "references": [],
+            **result_base,
+        }
+    if isinstance(catalog, dict) and catalog.get("schema_version") == 1:
+        return {
+            "ok": False,
+            "state": "MIGRATION_REQUIRED",
+            "topology_state": "migration-required",
+            "authority_state": "unavailable",
+            "reason_codes": ["CONTINUITY_MIGRATION_REQUIRED"],
+            "errors": [
+                issue(
+                    "CONTINUITY_MIGRATION_REQUIRED",
+                    source_generation=1,
+                    target_generation=2,
+                )
+            ],
+            "warnings": [],
+            "references": [],
+            "preserved_catalog_sha256": sha256_bytes(raw_catalog),
             **result_base,
         }
     try:

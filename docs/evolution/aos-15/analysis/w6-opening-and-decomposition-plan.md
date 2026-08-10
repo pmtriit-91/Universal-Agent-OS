@@ -1,11 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b FROZEN; BR5 HANDED_OFF;
-NAV-CM/NAV-CP/NAV-DOM HANDED_OFF; NAV-X INVENTORY ELIGIBLE**
+Trạng thái: **P0–P1 HANDED_OFF; P2a2a HANDED_OFF; P2a2b ACTIVE; BR5/NAV
+HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `5b8c5be0a150f2110dcecd1061e35c7e6c947f68`
+Base của task: `51c6857461fddb48c576dbfb4458f19d2194a9ea`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -63,7 +63,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active/frozen at P2a2b]
+            P2a multi-generation [active at P2a2b]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -103,7 +103,7 @@ handoff hoàn chỉnh.
 | P2a1 | Pure bounded migration-chain primitive | Handed off `2c388a0` |
 | P2a2 | Parent split generation contract/doctor admission | Handed off `c899bef` |
 | P2a2a | Generation-2 schema, extension envelope và template | Handed off `6bff064`; refresh `b6473c9` |
-| P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Frozen đến BR5 + NAV-X terminal handoff |
+| P2a2b | Doctor admission và `MIGRATION_REQUIRED` semantics | Active; task `aos15-w6-p2a2b-doctor-admission` |
 | P2a3a | Bind registered chain vào transaction planning | Blocked by P2a2b |
 | P2a3b | Atomic multi-hop apply/rollback và ordered receipt | Blocked by P2a3a |
 | P2a3c | Migrate application-owned canonical catalog | Blocked by P2a3b |
@@ -117,6 +117,9 @@ P2a2b giữ exact scope đã quyết định: Continuity doctor, legacy regressi
 admission shard và authority docs, tối đa `7` non-generated path, `380` dòng
 source/test churn và `10` focused case. Nó không được sửa transaction, export,
 restore, retention/archive, canonical catalog hoặc deferred W6 shard.
+`unknown_fields_sha256` phải khớp SHA-256 của UTF-8 JSON object `fields` với key đã
+sort, compact separator `,`/`:` và không escape Unicode; thứ tự key nguồn không đổi
+kết quả.
 
 ### SP3 — Release và closeout
 
@@ -172,20 +175,33 @@ không sao chép checkpoint detail vào đây.
   handoff `f2228af`, refresh `7352b7a`; direct root kết thúc ở `70`.
 - NAV-DOM đã đóng qua G8 tại `handoff-90c01f526477f4553e07eab5`, content
   `97b64dd`, handoff `c7fe7c1`, refresh `5ebbc6c`; direct root hiện là `41`.
-- Dependency “chỉ sau ba migration parent” đã thỏa. Exact next chỉ là **NAV-X
-  inventory** trên refreshed base: đo exact root ceiling, topology, eval và
-  clone/path integration rồi decomposition hữu hạn; chưa có authority cho source
-  mutation hoặc một NAV-X implementation leaf.
-- P2a2b vẫn frozen đến cả BR5 và NAV-X terminal handoff. Điểm phải khóa khi resume
-  là exact `MIGRATION_REQUIRED`,
-  content-hash matching, recursive forbidden-payload scan và byte budget; không lấn
-  transaction/portability.
+- NAV-X đã terminal handoff tại `handoff-14100cd8449d02db6340f7bd`, refresh
+  `d4a2987`; direct `_tools` root giữ trần `40` và mở dependency P2a2b.
+- P2a2b được claim tại `51c6857` với đúng bảy non-generated path. Capacity
+  `ADMITTED`; implementation khóa exact `MIGRATION_REQUIRED`, content-hash matching,
+  recursive forbidden-payload scan và byte budget, không lấn transaction/portability.
 - Ba deferred recovery shard giữ blob hash:
   `fc31207bd2d1ffff9b5bda7f98b1f0e0cb90907f`,
   `627c3e939cc0345f60dc6edcd3e3d00d993ae90b`,
   `be6c60431f2ebf6d635a872c92b9fcca0a392ba5`.
 - Context Memory task/handoff receipt là runtime authority cho trạng thái task;
   current Git và durable evidence override projection stale.
+
+## P2a2b implementation checkpoint
+
+Final Review: **PASS_AFTER_REMEDIATION**. Doctor nhận generation `2`, kiểm exact
+extension shape, SHA-256 của canonical UTF-8 JSON `fields`, recursive forbidden
+payload và catalog/profile byte budget; canonical generation `1` trả đúng
+`MIGRATION_REQUIRED`, authority unavailable, giữ exact source hash và không ghi byte.
+Future generation tiếp tục `UNSUPPORTED` cùng preserved hash.
+
+Focused admission đạt `10/10`, Continuity aggregate `40/40`, generation contract
+`8/8` và canonical doctor proof `5/5`. Compile, Ruff, Pyright, documentation/phase
+`6/6` + `6/6`, portable paths `12/12`, provenance `10/10`, Capacity `ADMITTED`,
+lifecycle/Core `428/428` và diff check đều pass dưới timeout `120s`, heartbeat `5s`;
+mỗi invocation một attempt, zero automatic retry. Remediation làm rõ canonical hash
+rule và chứng minh key-order independence; không sửa transaction, portability, canonical catalog
+hoặc deferred shard. P2a3+ vẫn blocked đến terminal handoff và refresh.
 
 ## Acceptance theo sub-plan còn mở
 

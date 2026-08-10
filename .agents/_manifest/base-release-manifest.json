@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-x3-terminal-closeout",
-  "created_at": "2026-08-10T09:09:13Z",
+  "release_id": "aos15-w6-p2a2b-doctor-admission",
+  "created_at": "2026-08-10T09:26:46Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "6a200c06710e92072aee9865ff71f4ee520feca3"
+    "created_from_repository_head": "51c6857461fddb48c576dbfb4458f19d2194a9ea"
   },
   "excluded_scopes": [
     "project/**",
@@ -150,7 +150,7 @@
     {
       "path": "_tools/agent_os_continuity.py",
       "type": "file",
-      "sha256": "f3875a309c3fd668a0c83acfb1a6d84f4b4bce12525582bf27386a67b8ca9ca0"
+      "sha256": "0d61fc02fe7d5c071fcc0791c3e67644d6cf70feb4305966f4620764c528c5e2"
     },
     {
       "path": "_tools/agent_os_continuity_dependency_order.py",
@@ -540,7 +540,7 @@
     {
       "path": "_tools/continuity_core/test_payload_drift_contracts.py",
       "type": "file",
-      "sha256": "fbbdc18887d201e95cb422d08aaf0d52f378454839bc17c2569b12b8cf3cb388"
+      "sha256": "4432e67d9490b5a7e0be802e8f897b8d5e6c01046279fe9c844cfb1fc9fda1e2"
     },
     {
       "path": "_tools/continuity_core/test_privacy_terminal_contracts.py",
@@ -550,7 +550,7 @@
     {
       "path": "_tools/continuity_core/test_support.py",
       "type": "file",
-      "sha256": "d62ceb29a375e2c2e63edbc3677bebd1578da40b3a83ab3452fa1fe4e19a5257"
+      "sha256": "598b51eed31a5252c527e08023ba46b9e5853244a4b5040fd17aa2954d90ab7e"
     },
     {
       "path": "_tools/continuity_core/topology.json",

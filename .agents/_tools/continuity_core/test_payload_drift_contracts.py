@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -19,6 +20,21 @@ from continuity_core.test_support import (
     reference,
     write_json,
 )
+
+
+def extension(fields: dict[str, Any], *, digest: str | None = None) -> dict[str, Any]:
+    content = json.dumps(
+        fields,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return {
+        "source_generation": 1,
+        "migration_id": "continuity-catalog-v1-v2",
+        "unknown_fields_sha256": digest or hashlib.sha256(content).hexdigest(),
+        "fields": fields,
+    }
 
 
 def evaluate_payload_drift_contracts(baseline: dict[str, Any]) -> list[tuple[str, bool]]:
@@ -53,6 +69,70 @@ def evaluate_payload_drift_contracts(baseline: dict[str, Any]) -> list[tuple[str
         reference(catalog, "roadmap")["record_type"] = "unknown-record"
 
     cases.append(("C09-unknown-record-type", has_code(derive(unknown_type), "CONTINUITY_RECORD_TYPE_UNSUPPORTED")))
+
+    generation_one_hash: dict[str, str] = {}
+
+    def generation_one(root: Path, catalog: dict[str, Any]) -> None:
+        catalog["schema_version"] = 1
+        catalog.pop("migration_extensions", None)
+        serialized = (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode(
+            "utf-8"
+        )
+        generation_one_hash["value"] = hashlib.sha256(serialized).hexdigest()
+
+    generation_one_result = derive(generation_one)
+    cases.append(
+        (
+            "known-generation-one-requires-migration",
+            generation_one_result.get("state") == "MIGRATION_REQUIRED"
+            and generation_one_result.get("authority_state") == "unavailable"
+            and has_code(generation_one_result, "CONTINUITY_MIGRATION_REQUIRED")
+            and generation_one_result.get("preserved_catalog_sha256")
+            == generation_one_hash["value"],
+        )
+    )
+
+    def matching_extension(root: Path, catalog: dict[str, Any]) -> None:
+        catalog["migration_extensions"] = [
+            extension({"zeta.flag": False, "legacy.flag": True})
+        ]
+
+    cases.append(
+        (
+            "generation-two-extension-hash-matches",
+            derive(matching_extension).get("topology_state") == "complete",
+        )
+    )
+
+    def mismatched_extension(root: Path, catalog: dict[str, Any]) -> None:
+        catalog["migration_extensions"] = [
+            extension({"legacy.flag": True}, digest="0" * 64)
+        ]
+
+    cases.append(
+        (
+            "generation-two-extension-hash-mismatch",
+            has_code(
+                derive(mismatched_extension),
+                "CONTINUITY_MIGRATION_EXTENSION_HASH_MISMATCH",
+            ),
+        )
+    )
+
+    def forbidden_extension(root: Path, catalog: dict[str, Any]) -> None:
+        catalog["migration_extensions"] = [
+            extension({"legacy.metadata": {"secret": "password=do-not-store"}})
+        ]
+
+    cases.append(
+        (
+            "generation-two-extension-forbidden-payload",
+            has_code(
+                derive(forbidden_extension),
+                "CONTINUITY_CATALOG_FORBIDDEN_PAYLOAD",
+            ),
+        )
+    )
 
     def future_generation(root: Path, catalog: dict[str, Any]) -> None:
         catalog["schema_version"] = 99

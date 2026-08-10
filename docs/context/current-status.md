@@ -23,8 +23,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - W6 SP0 control plane và SP1 safety contracts đã handoff. Windows-path collision,
   dependency-order restore và stale-lock recovery đã pass; multi-generation,
   partial-loss và clean-clone vẫn thuộc dependency chain SP2.
-- P2a2a generation-2 contract đã handoff. P2a2b chưa được claim lại và đang
-  **FROZEN** đến cả BR5 và NAV-X terminal handoff.
+- P2a2a generation-2 contract đã handoff. BR5 và NAV-X terminal dependencies đã
+  thỏa; P2a2b đang active qua task `aos15-w6-p2a2b-doctor-admission`, claim
+  `51c6857`.
 - BR0–BR4 đã handoff. BR5 đã hoàn tất tuần tự RS, TX, LC và CL; CL terminal handoff
   là `handoff-50fe06496375783fe29a2f4f`, refresh `ed25d86`.
 - X1 aggregate closeout đã verify trên base `ed25d86` và handoff tại `6c265a0`,
@@ -38,18 +39,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   không được dispatch hoặc claim.
 - Ba migration parent của NAV đã đóng bền vững: NAV-CM B7 handoff `9219ab3`,
   refresh `6b637c7`; NAV-CP F7 handoff `f2228af`, refresh `7352b7a`; NAV-DOM G8
-  handoff `c7fe7c1`, refresh `5ebbc6c`. Direct `_tools` root hiện là `41`.
+  handoff `c7fe7c1`, refresh `5ebbc6c`. NAV-X terminal handoff
+  `handoff-14100cd8449d02db6340f7bd`, refresh `d4a2987`; direct `_tools` root hiện
+  giữ trần `40`.
 
 ## Next action bắt buộc
 
-1. Chỉ mở **NAV-X inventory** trên refreshed base: tái lập direct-root set/ceiling,
-   kiểm topology, eval và clean-clone/path integration, chạy architecture challenge
-   rồi decomposition hữu hạn trước mọi source mutation.
-2. Mỗi NAV-X implementation leaf phải có task claim và Capacity Gate riêng sau
-   durable inventory handoff; không suy ra quyền mutation từ parent closeout.
-3. P2a2b chỉ được inventory/claim lại sau NAV-X terminal handoff; giữ
-   exact scope bảy path, `380` source/test line và tối đa `10` focused case.
-4. Cumulative Phase Review Gate chưa đến hạn tại X1; trigger kế tiếp vẫn là P3c
+1. Hoàn tất riêng P2a2b trên exact scope bảy path, `380` source/test line và tối đa
+   `10` focused case; canonical generation 1 phải trả `MIGRATION_REQUIRED` và giữ
+   source hash, generation 2 chỉ được nhận khi extension/hash/payload/budget hợp lệ.
+2. Giữ P2a3a, P2a4a và mọi successor blocked đến P2a2b terminal handoff cùng Context
+   Memory refresh; không sửa consumer hoặc canonical catalog trong task này.
+3. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 
 Khi resume P2a2b phải khóa exact `MIGRATION_REQUIRED`, content-hash matching,
