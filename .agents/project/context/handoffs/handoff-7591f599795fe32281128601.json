@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7591f599795fe32281128601",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3b1c-core-receipt-schema",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "903a4aba06c8e4b1faa358d28034f3189101cd01",
+  "created_at": "2026-08-10T13:04:14Z",
+  "verified_outcomes": [
+    "The Core receipt Draft 2020-12 schema keeps the exact legacy required field set and adds migration_path plus migration_path_sha256 as conditional properties.",
+    "Both additive fields are required only for migrate receipts targeting generation 2 and are rejected on every other receipt shape; migration paths are bounded to one through eight exact fail-closed hop objects.",
+    "The schema owner now exposes an isolated --schema-focused selector so the known generation-2 repair compatibility failure remains visible and outside this child rather than blocking or weakening schema proof.",
+    "Schema-focused and exact boundary checks passed 4/4 plus 4/4; contracts, receipt, plan, transition, and apply regressions passed 9/9, 10/10, 10/10, 10/10, and 8/8. Official jsonschema 4.26.0 Draft 2020-12 meta-schema and instance proof passed 8/8 in an isolated temporary environment.",
+    "JSON parsing, compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, manifest provenance 10/10, lifecycle, Core 428/428, and diff checks passed under a 120-second watchdog, five-second heartbeat, and zero automatic retry. Final Review returned PASS_AFTER_REMEDIATION; Capacity remained ADMITTED at 160/220 source-test lines, 38/120 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit 903a4ab was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "JSON Schema proves field presence and bounded hop shape but cannot express ordered cross-hop continuity, endpoint binding, or canonical hash equality; receipt_validation.py remains the runtime authority for those checks.",
+    "The repair-focused aggregate still has the known generation-2 repair baseline failure routed to P2a3c; P2a3b1c does not claim that compatibility is fixed.",
+    "P2a3b2 must copy the exact reviewed path and hash from validated plan metadata into the receipt while preserving atomic rollback and receipt cleanup. Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3b2 apply receipt production on apply_engine.py, test_apply_engine.py, and the minimum authority projections. Do not reopen Core schema or validator ownership; keep P2a3b3a+, P2a3c+, canonical catalog mutation, and deferred W6 shards blocked.",
+  "evidence": [
+    {
+      "path": ".agents/core/contracts/continuity-transaction-receipt.schema.json",
+      "sha256": "4d20f7668cbde703ca0aba97b00a164076451f587ca112a4cebabc35a5c5706d",
+      "git_commit": "903a4aba06c8e4b1faa358d28034f3189101cd01"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+      "sha256": "578ba6b27b747e3d6c2e224928f6fca6167f82ef97baaf953c9775c27b533ca6",
+      "git_commit": "903a4aba06c8e4b1faa358d28034f3189101cd01"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "dcfaf00f1e76e07c6121f2b18d13c96ed10dd607f3089180c7294fcf8b34153d",
+      "git_commit": "903a4aba06c8e4b1faa358d28034f3189101cd01"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "b0607df189c46a8f688ab8f80ef2af9a68f6202beb734816274361a186c8c07a",
+      "git_commit": "903a4aba06c8e4b1faa358d28034f3189101cd01"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c723f4fed20a52f0c004bf181395ed59c3af5fa43fe3ca88682c34c71c9c3b7a",
+      "git_commit": "903a4aba06c8e4b1faa358d28034f3189101cd01"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "12903dbadbfb07548c0efa572f3fd9d1057a7e4cf96548912d4c0cfc754b03a2",
+      "git_commit": "903a4aba06c8e4b1faa358d28034f3189101cd01"
+    }
+  ],
+  "content_sha256": "3568ce746e5f30b064cc89659ade3d3f708e5738eaed20bd707811ff4334d6c1"
+}
