@@ -5084,3 +5084,48 @@ trong ceiling `120`, zero data, không offending path và tools-root cardinality
 Core `425/425`. Bounded Final Review verdict: **PASS**. Chỉ DOM-G2 được phép mở sau
 content commit, durable G1 handoff và Context Memory refresh; G3–G8, NAV-X và P2a2b
 vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.
+
+## NAV-DOM-G2 — preflight capacity admission contract relocation
+
+DOM-G2 mở trên claim commit `9afa0ab` từ handoff
+`handoff-b42c12f30f365916250b95d4` sau Context Memory refresh `FRESH`. Root baseline
+có 151 dòng, 5.339 byte, mode `100644`, SHA-256
+`3517061e2fef9ed167cb35bc89109da85330c5d6dd9f06491b3f8da6ea800017`.
+Sáu function giữ aggregate AST SHA-256
+`877ec74b8b8a5d1bcc99554a038ea5e2863055717afa2b209db4d5d8bab5fb15`;
+sáu case giữ order SHA-256
+`a1357424faa4b6581f8a2246e95c6b91ebda4d7a31558013197dbbf0a9e3d420`.
+
+Architecture challenge không có blocker trong bounded boundary. Root không có caller
+sống nhưng không phải dead code: nó khóa binding giữa `preflight.py` và capacity
+primitive cho explicit envelope, normal-mode compatibility, missing/invalid base,
+undeclared path, budget reason precedence, offending paths, CLI exit và JSON output.
+Durable owner đã tồn tại là entry `task-capacity-admission` trong
+`tooling_topology/topology.json`; transaction chỉ thêm một `preflight_shard`, không
+tạo public facade, domain topology hoặc numeric authority cạnh tranh.
+
+Implementation chuyển fixture tới
+`tooling_topology/test_preflight_capacity_admission.py`, bootstrap tools root rõ ràng
+qua `Path(__file__).resolve().parents[1]`, giữ import một chiều tới `preflight.py` và
+retire root cũ. `preflight.py`, `agent_os_capacity.py`, eval registry, Core contracts,
+product, UX, API, CLI và runtime behavior đều không đổi. Exact function AST và case
+order giữ baseline; focused đạt `6/6`, task-capacity regression `10/10` và growth/
+root-cardinality regression `12/12`, attempt 1, zero automatic retry, không timeout,
+không pending case và stream đóng sạch.
+
+### NAV-DOM-G2 bounded Final Review
+
+Topology có đúng một entry `task-capacity-admission` và đúng một `preflight_shard`;
+nested path là route sống duy nhất, root cũ absent và executable scan không còn
+reference cũ. Mode giữ `100644`; Ruff, format, Pyright, compile, JSON và diff checks
+sạch. Shared và release-tree cùng `8/8`; documentation và phase-review cùng `6/6`;
+capacity `10/10`, growth và portable cùng `12/12`, provenance `10/10`, Core
+`425/425` đều pass.
+
+Final Capacity Gate đạt `ADMITTED` với source-test `153/420`, documentation trong
+ceiling `120`, zero data, không offending path và tools-root cardinality `44→43`.
+Exact staged-patch clean clone lặp lại focused `6/6`, capacity `10/10`, growth
+`12/12`, exact AST/order/topology/mode, zero-live-root, governance gates và Core
+`425/425`. Bounded Final Review verdict: **PASS**. Chỉ DOM-G3 được phép mở sau
+content commit, durable G2 handoff và Context Memory refresh; G4–G8, NAV-X và P2a2b
+vẫn blocked. Cumulative Phase Review Gate chưa đến trigger `P3c`.

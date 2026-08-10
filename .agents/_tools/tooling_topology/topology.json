@@ -18,6 +18,7 @@
       "depends_on": [
         "_tools/tooling_topology/root_cardinality.py"
       ],
+      "preflight_shard": "_tools/tooling_topology/test_preflight_capacity_admission.py",
       "focused_shard": "_tools/test-task-growth-ratchet.py"
     }
   ]

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-nav-dom-g1-task-ledger-v2-contract",
-  "created_at": "2026-08-10T06:44:56Z",
+  "release_id": "aos15-w6-nav-dom-g2-preflight-capacity-admission",
+  "created_at": "2026-08-10T06:56:33Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2634dd341db29585bc44bce8ef1d89e587999f3e"
+    "created_from_repository_head": "9afa0ab4c524c6a616c30be42a999c6d19ca1f25"
   },
   "excluded_scopes": [
     "project/**",
@@ -1253,11 +1253,6 @@
       "sha256": "0f71d2bc281a115b1521a21feaaf428c799c5b2aa57aadf2a70d658c6d875a45"
     },
     {
-      "path": "_tools/test-preflight-capacity-admission.py",
-      "type": "file",
-      "sha256": "3517061e2fef9ed167cb35bc89109da85330c5d6dd9f06491b3f8da6ea800017"
-    },
-    {
       "path": "_tools/test-task-capacity-contract.py",
       "type": "file",
       "sha256": "d3ac17757215955fa5708a2d4a9acf6b52756d112a999bb1fcba0f4315642434"
@@ -1273,6 +1268,11 @@
       "sha256": "3edb7c88e707926e6f35cbcbd03764397764aa6fbcefa81fc019237e7ee24714"
     },
     {
+      "path": "_tools/tooling_topology/test_preflight_capacity_admission.py",
+      "type": "file",
+      "sha256": "6aa2770eca0ac251d2339fe924ff5a8c197a23ddb97a9158518e92196112241d"
+    },
+    {
       "path": "_tools/tooling_topology/test_root_cardinality.py",
       "type": "file",
       "sha256": "465c3585a16f6a83c20d6e02e6cc12e5495e80834afe777a722471c7e4d00edc"
@@ -1280,7 +1280,7 @@
     {
       "path": "_tools/tooling_topology/topology.json",
       "type": "file",
-      "sha256": "240b085aefecd4e1488144d890195b1f43a9d29e3e40b946620c7654b50ee435"
+      "sha256": "8f4380f4c71bc499133578b420d25ecaffa3abd25514024eb5961da058be1897"
     },
     {
       "path": "_tools/update-manifest.py",
