@@ -5494,6 +5494,50 @@ sau remediation đã pass. Không còn blocker/material finding trong task diff.
 và P2a2b vẫn blocked đến content checkpoint, durable NAV-X2 handoff và Context Memory
 refresh; exact next chỉ là NAV-X3 terminal integration closeout.
 
+## NAV-X3 — terminal integration closeout
+
+NAV-X3 được claim trên base `711adad` từ handoff
+`handoff-1222ed0ca310fd99d30205c6`, sau NAV-X2 terminal handoff và Context Memory
+refresh `FRESH`. Primitive Capacity Gate trước mutation là **ADMITTED** trên commit
+claim `6a200c0`: exact non-generated scope chỉ có inventory document, manifest được
+phân loại generated; budget giữ zero source/test, tối đa `120` documentation và zero
+data. Không sửa topology, eval registry, source, test, API, CLI hay runtime behavior.
+
+Adversarial replay xác minh cả receipt NAV-X1 và NAV-X2 có canonical content hash hợp
+lệ; từng evidence blob khớp SHA-256 tại content commit tương ứng `b2cfce6` và
+`4934c62`, đồng thời cả hai commit là ancestor của current HEAD. Context Memory
+topology hiện hành vẫn có SHA-256
+`f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498`;
+retired root path absent và direct `_tools` cardinality giữ đúng ceiling `40`.
+Recursive audit tái lập `13` domain, `575` path reference, `202` path duy nhất, zero
+missing và one-hop route `context-memory` đúng `_tools/context_memory/topology.json`.
+
+Canonical eval registry giữ `63` case và đúng một entry
+`context-memory-task-ledger-v2-migration`; temporary projection trực tiếp từ entry
+đó đạt `1/1`. Bounded supervisor sau remediation đạt task-ledger `10/10`, migration
+`10/10`, target-analysis `8/8`, portable paths `12/12`, documentation và phase review
+`6/6 + 6/6`, provenance `10/10`, Capacity, lifecycle, Core và diff check ở attempt
+1/zero automatic retry. Probe đầu trước remediation đã fail-closed chỉ vì proof JSON
+nhiều dòng chưa qua NDJSON adapter; proof nội dung trong probe đó pass toàn bộ và
+harness được sửa đúng lớp adapter trước lần chạy mới.
+
+Architecture challenge không tìm thấy product, UX, compatibility, scale, cost,
+privacy, license hoặc supply-chain change. Material risk duy nhất là partial/stale
+integration evidence; control là immutable receipt replay, recursive path audit,
+isolated canonical eval, exact diff/clean-clone và terminal handoff. Hosted CI không
+được dispatch hoặc claim; Genesis missing và 23 historical evidence warning vẫn là
+known non-blocking risk ngoài scope. P2a2b tiếp tục frozen cho đến khi NAV-X3 content
+checkpoint, terminal handoff và Context Memory refresh đều durable.
+
+Exact two-path working patch clean clone đã replay cùng content-hash/path/eval proof,
+focused regressions, documentation/phase, provenance, Capacity và lifecycle/Core
+`428/428` dưới timeout `120s`, heartbeat `5s`, process-tree kill và zero automatic
+retry. NAV-X3 Final Review: **PASS_AFTER_REMEDIATION**; remediation duy nhất là đưa
+multi-line proof JSON qua adapter NDJSON, không đổi release content hoặc acceptance.
+Không còn blocker/material finding trong task diff. Sau terminal handoff và refresh,
+P2a2b mới trở thành eligible để inventory/claim riêng, không tự động được mở trong
+NAV-X3.
+
 ## NAV-DOM-G2 — preflight capacity admission contract relocation
 
 DOM-G2 mở trên claim commit `9afa0ab` từ handoff
