@@ -13,10 +13,10 @@
         "docs/evolution/aos-15/phase-charter.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "de3a2ab03bb15530bd5ba0e72cfa72d5fefbc212",
+      "base_commit": "87273e9597b890d2aa5d3f8e56df38799fe79e44",
       "status": "active",
       "claimed_at": "2026-08-10T12:04:14Z",
-      "updated_at": "2026-08-10T12:04:14Z",
+      "updated_at": "2026-08-10T12:09:21Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
@@ -25,7 +25,10 @@
         ".agents/_tools/continuity_transactions/contracts.py",
         ".agents/_tools/continuity_transactions/test_contracts.py",
         ".agents/_tools/continuity_transactions/receipt_validation.py",
-        ".agents/_tools/continuity_transactions/apply_engine.py"
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],

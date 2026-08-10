@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-p2a3b1a-receipt-migration-contract` — Admit ordered migration fields in the continuity transaction receipt contract (owner: `Agent OS Codex`, base: `de3a2ab03bb1`)
+- `aos15-w6-p2a3b1a-receipt-migration-contract` — Admit ordered migration fields in the continuity transaction receipt contract (owner: `Agent OS Codex`, base: `87273e9597b8`)
