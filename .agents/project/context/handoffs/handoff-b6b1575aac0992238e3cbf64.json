@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b6b1575aac0992238e3cbf64",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3c-canonical-migration-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "32e7d07d89355b9302cfe0612818dde723f9fb11",
+  "created_at": "2026-08-10T13:51:06Z",
+  "verified_outcomes": [
+    "The canonical continuity doctor remains MIGRATION_REQUIRED from generation 1 to 2, and the reviewed canonical plan preserves the exact seven-reference critical set without writing the source workspace.",
+    "An isolated clean-clone apply reached generation 2 and topology complete, but only one of six required references was available because the canonical source descriptors are stale; generation-2 plan_repair still returned CONTINUITY_GENERATION_UNSUPPORTED.",
+    "Explicit rollback of the successful clone migration produced CONTINUITY_APPLY_FAILED_ROLLED_BACK because the post-apply doctor rejected the restored MIGRATION_REQUIRED predecessor; outer recovery preserved generation 2, proving rollback safety must be admitted before canonical mutation.",
+    "Capacity Gate returned STOP_AND_SPLIT across four sequential children: P2a3c1 generation-2 refresh/repair compatibility, P2a3c2 rollback to a migration-required predecessor, P2a3c3a canonical migration, and P2a3c3b canonical authority refresh.",
+    "Final Review returned PASS. Documentation and phase review passed 6/6 plus 6/6, portable paths 12/12, provenance 10/10, inventory boundary 5/5, lifecycle and Core 428/428, capacity, and diff under the exact nine-shard supervisor on one invocation with zero automatic retry. Capacity remained ADMITTED at zero source-test/data, 61/160 documentation lines, and direct _tools cardinality 40. Content commit 32e7d07 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a3c1 must accept generation 2 for refresh/repair while continuing to fail closed for future generations; the repair aggregate currently crashes after the unsupported plan result and must pass as a regression without becoming the focused owner.",
+    "P2a3c2 must narrowly allow exact rollback to a doctor-confirmed MIGRATION_REQUIRED predecessor and must not weaken post-apply completeness checks for migrate, refresh, repair, initialize, or future generations.",
+    "The application-owned canonical catalog remains byte-unchanged at generation 1. P2a3c3a and P2a3c3b must use separate reviewed plans, backups, receipts, commits, handoffs, and refreshes; P2a4 and deferred W6 shards remain blocked.",
+    "Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal inventory handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3c1 on transition_planning.py, test_transition_planning.py, test_repair_tamper_contracts.py, and the three authority documents. Enforce at most 180 source-test lines, 120 documentation lines, zero data, one focused shard of at most 10 cases, a 120-second watchdog, five-second heartbeat, and zero automatic retry. Keep P2a3c2+, canonical data, P2a4+, and deferred W6 shards blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "0d9ca3f66be629405ef82ab028009fb1478dae4e58b3d253d1d09dcb320d17ae",
+      "git_commit": "32e7d07d89355b9302cfe0612818dde723f9fb11"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "d90fd824151300817534fe5878557409402edc884abeb8e8d4535dd81d3be37c",
+      "git_commit": "32e7d07d89355b9302cfe0612818dde723f9fb11"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "20210583e53ed7d888bf861f61a4e6d0e1997f957ae535a0e3ee64114a9814f8",
+      "git_commit": "32e7d07d89355b9302cfe0612818dde723f9fb11"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "077c12c033795d5492db128f55a89dc04751afebc0b87c8fcafeb6997c35572a",
+      "git_commit": "32e7d07d89355b9302cfe0612818dde723f9fb11"
+    }
+  ],
+  "content_sha256": "8e0e8359fe29fcad1e365d5a440229ae8988453426d57bfdae254e887b65c8e6"
+}
