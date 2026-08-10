@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-640506a4bd245882711c5359",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-nav-x1-migration-eval-activation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "b2cfce688e779a2c026b9e793e9348943693fef9",
+  "created_at": "2026-08-10T08:27:54Z",
+  "verified_outcomes": [
+    "NAV-X1 replaced the stale all-entry and hyphen-suffix assertion with one exact contract: the non-empty set of declared migration shards equals _tools/context_memory/test_task_ledger_v2_migration.py. Unrelated topology owners remain free to omit migration_shard and no false dependency edge was added.",
+    "The canonical eval registry now has 63 cases and exactly one context-memory-task-ledger-v2-migration entry invoking the existing ten-case driver with timeout 120 and expected_ok true. Focused behavior passed 10/10 and a temporary projection of that canonical entry passed 1/1 at attempt one with zero automatic retry.",
+    "Capacity remained ADMITTED at 8/80 source-test growth lines, documentation within 120, zero data, no offending path and direct _tools cardinality 41 to 41. A whole-file formatter overrun discovered during diagnostics was fully removed with apply_patch; the final source diff is exactly two insertions and one deletion in the migration shard, with no bulk normalization or formatter-clean claim.",
+    "Local and exact-final-staged-patch clean clone passed focused 10/10, isolated eval 1/1, task-ledger 10/10 and Core 428/428. Local Ruff lint, Pyright 0/0/0, py_compile, documentation and phase review 6/6 plus 6/6, portable and growth 12/12 plus 12/12, and provenance 10/10 passed. Exact staged patch SHA-256 was 63778cd285ed9be715e1bdbe44d71e074e94c91463440f1db22664437e6f8649; content commit b2cfce6 was pushed."
+  ],
+  "unresolved_risks": [
+    "NAV-X2 remains unstarted and owns the topology move plus four literal caller retargets. Root cardinality intentionally remains 41 until that transaction; NAV-X3 and P2a2b stay blocked.",
+    "The migration shard retains pre-existing whole-file formatter drift. NAV-X2 must not absorb bulk normalization; its allowed edit is only the direct topology path literal already declared in inventory.",
+    "Project Genesis remains missing and exactly 23 historical Context Memory evidence references remain known non-blocking warnings outside NAV-X1."
+  ],
+  "next_action": "Commit and push this NAV-X1 handoff, refresh Context Memory to FRESH, then claim NAV-X2 only with the inventory envelope: move module-topology.json byte-identically to context_memory/topology.json, update module-topology-index.json, retarget the direct literals in test_task_ledger.py, test_task_ledger_v2_migration.py and continuity_portability_restore/test_target_analysis.py, rebuild the manifest, and prove focused 10/10 plus 10/10 plus 8/8, zero missing indexed paths, portable/clean-clone behavior and direct-root 41 to 40. Do not open NAV-X3 or P2a2b before NAV-X2 handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger_v2_migration.py",
+      "sha256": "2a4d5b111bfb35051f3f82b655dd943153f9ec3bee0dcc21a7964672b4c36620",
+      "git_commit": "b2cfce688e779a2c026b9e793e9348943693fef9"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "a49aa20faa76d277445c37f6319c4c9128c14b755d6618250d61acfc846d9f9e",
+      "git_commit": "b2cfce688e779a2c026b9e793e9348943693fef9"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-tools-topology-inventory.md",
+      "sha256": "fcd64720bc5cb40c8abc151b048c63a25d992c1117ed6a9165a959f491f0a4d5",
+      "git_commit": "b2cfce688e779a2c026b9e793e9348943693fef9"
+    },
+    {
+      "path": ".agents/_tools/module-topology.json",
+      "sha256": "f3de3033e489775e5b42fd2a95ff7c26b9e1fc991b009bc6c2969f2d3be6c498",
+      "git_commit": "b2cfce688e779a2c026b9e793e9348943693fef9"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "dbc1c05545459a1642c44b2748d3aa0db2b49a0ccaea5abcda681d7784bf6e63",
+      "git_commit": "b2cfce688e779a2c026b9e793e9348943693fef9"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-ec06f4ca225f25a416f1e5fe.json",
+      "sha256": "da0768e75625aa307796d46abb59584d615c488e7ab3e6ba8867972f6462ba0e",
+      "git_commit": "b2cfce688e779a2c026b9e793e9348943693fef9"
+    }
+  ],
+  "content_sha256": "e35b12659019468dc55c660de0fec7bb2bad95925b4366128279e9412f37877f"
+}
