@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a3a2a-ordered-path-validation",
+      "title": "Admit and validate ordered migration path evidence for generation two plans",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/test_plan_validation.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "1135f4a543ba8025963df328ffa93b626d59964c",
+      "status": "active",
+      "claimed_at": "2026-08-10T10:46:38Z",
+      "updated_at": "2026-08-10T10:46:38Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-8aaa863fde0fa0b45be207e8.json",
+        ".agents/_tools/continuity_transactions/contracts.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/test_plan_validation.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
