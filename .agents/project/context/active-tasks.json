@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a2b-doctor-admission",
+      "title": "Admit generation two and return migration-required for generation one",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity.py",
+        ".agents/_tools/continuity_core/test_support.py",
+        ".agents/_tools/continuity_core/test_payload_drift_contracts.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "d4a29876b31bbafa4057e9315aa71bf36414450b",
+      "status": "active",
+      "claimed_at": "2026-08-10T09:19:02Z",
+      "updated_at": "2026-08-10T09:19:02Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-33089512f004989c8ba8ef41.json",
+        ".agents/project/context/handoffs/handoff-14100cd8449d02db6340f7bd.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/analysis/w6-bloat-containment-plan.md",
+        ".agents/core/contracts/continuity-catalog.schema.json",
+        ".agents/project-template/context/continuity.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
