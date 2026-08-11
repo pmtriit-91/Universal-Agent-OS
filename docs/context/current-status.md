@@ -142,6 +142,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `428` entry. Exact 24-shard suite sau remediation đạt behavior + boundary
   `102/102`, static/governance/provenance, lifecycle/Core `428/428`, capacity và diff;
   capacity `77/180` source-test, `47/120` docs, zero data, cardinality `40`.
+- P2a3c2 đã đóng tại content `f6dcc36`, handoff `30bc1e3`, refresh `315bfb1`, receipt
+  `handoff-fd17abb72d923cf1758c89d2`.
+- P2a3c3a planning/freeze được claim tại `f90dbeb`. Canonical plan specimen
+  `c43e58437b6f53b3c6298758` review generation `1→2`, critical set `7/7`, đúng hai
+  target và sáu apply data path nhưng không được apply vì bind HEAD/TTL. Clean-clone
+  proof `8/8` xác nhận receipt, backup byte-exact, expected authority `1/6` và
+  rollback về exact predecessor. Apply child phải claim trước, regenerate plan tại
+  clean HEAD, đối chiếu stable freeze rồi mới confirm; canonical data hiện không đổi.
+- Final Review P2a3c3a planning/freeze là `PASS`: exact 13-shard suite đạt invocation
+  đầu với zero retry/remediation; clean-clone proof + boundary `14/14`, static,
+  governance/provenance, lifecycle/Core `428/428`, capacity và diff đều pass. Capacity
+  zero source-test/data, `65/120` docs, direct `_tools` cardinality `40`.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -168,11 +180,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, content commit, terminal handoff và refresh riêng cho P2a3c2.
-2. Sau P2a3c2 handoff chỉ planning/freeze exact canonical transaction cho P2a3c3a.
-3. Giữ P2a3c3a+, P2a4+, canonical catalog và deferred W6 shard blocked đến
-   predecessor handoff; P2a3c2 giữ zero canonical apply/receipt write.
-4. Canonical mutation chỉ mở ở P2a3c3a sau rollback safety handoff; refresh
+1. Final Review, content commit, terminal handoff và refresh riêng cho P2a3c3a
+   planning/freeze checkpoint; không apply specimen plan.
+2. Sau planning handoff, claim apply child trước rồi regenerate/review exact plan tại
+   clean HEAD; confirm chỉ khi stable freeze và six-path capacity đều khớp.
+3. Giữ P2a3c3b+, P2a4+, deferred W6 shard blocked đến canonical migrate handoff.
+4. Sau migrate, refresh
    authority phải có transaction/checkpoint riêng tại P2a3c3b.
 5. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.

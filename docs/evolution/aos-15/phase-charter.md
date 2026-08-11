@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c2 predecessor rollback**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3a migration planning**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3c1 handed off; P2a3c2 active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3c2 handed off; P2a3c3a planning active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -214,6 +214,16 @@ Final Review P2a3c2 `PASS_AFTER_REMEDIATION`: invocation đầu dừng tại sta
 manifest sau `21` shard pass; exact 24-shard suite sau regeneration đạt behavior +
 boundary `102/102`, lifecycle/Core `428/428`, capacity `77/180` source-test,
 `47/120` docs, zero data và cardinality `40`.
+P2a3c2 đóng tại content `f6dcc36`, handoff `30bc1e3`, refresh `315bfb1`, receipt
+`handoff-fd17abb72d923cf1758c89d2`; P2a3c3a planning/freeze được claim tại
+`f90dbeb`. Reviewed specimen plan bind generation `1→2`, critical set `7/7`, đúng hai
+target và sáu confirmed-apply data path; clean-clone proof `8/8` xác nhận backup,
+receipt, expected `1/6` authority và rollback byte-exact. Vì plan bind HEAD và TTL,
+apply child phải claim rồi regenerate/review exact plan trước confirm; specimen hiện
+tại không được apply và canonical data vẫn nguyên vẹn.
+Final Review planning/freeze `PASS`: exact 13-shard suite đạt invocation đầu, proof +
+boundary `14/14`, lifecycle/Core `428/428`, zero source-test/data,
+`65/120` docs và direct `_tools` cardinality `40`.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

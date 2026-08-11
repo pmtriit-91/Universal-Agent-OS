@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c1 HANDED_OFF; P2a3c2 ACTIVE;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c2 HANDED_OFF; P2a3c3a PLANNING;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c2 predecessor rollback]
+            P2a multi-generation [active at P2a3c3a migration planning]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -120,8 +120,8 @@ handoff hoàn chỉnh.
 | P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Handed off `c739c7e`; refresh `1be8173` |
 | P2a3c | Parent split cho repair, rollback và canonical state transition | Handed off `98d1df3`; refresh `4d012c7` |
 | P2a3c1 | Admit generation-2 refresh/repair compatibility | Handed off `2f75f3b`; refresh `aa85819` |
-| P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Active; claim `6a5df88` |
-| P2a3c3a | Apply reviewed canonical generation 1→2 migration | Blocked by P2a3c2 |
+| P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Handed off `30bc1e3`; refresh `315bfb1` |
+| P2a3c3a | Apply reviewed canonical generation 1→2 migration | Planning/freeze active; claim `f90dbeb` |
 | P2a3c3b | Refresh canonical generation-2 authority metadata | Blocked by P2a3c3a |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
@@ -666,6 +666,48 @@ Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance `10/10`
 lifecycle/Core `428/428`, capacity và diff; watchdog `120s`, heartbeat `5s`, zero
 automatic retry. Capacity `ADMITTED` tại `77/180` source-test,
 `47/120` docs, zero data và cardinality `40`.
+
+P2a3c2 đóng tại content `f6dcc36`, handoff `30bc1e3`, refresh `315bfb1`, receipt
+`handoff-fd17abb72d923cf1758c89d2`.
+
+## P2a3c3a canonical migration planning/freeze checkpoint
+
+Planning được claim tại `f90dbeb` với zero source-test/data mutation. Canonical doctor
+vẫn trả exact `MIGRATION_REQUIRED` generation `1→2`, catalog SHA-256
+`da383cfc532c78004ecda38ce718775f768108763f149c72b15e53b08ae19bdd`.
+Reviewed runtime specimen `c43e58437b6f53b3c6298758` bind HEAD `f90dbeb`, source
+inventory `5e542a6674100f03340fd9b44abfd630c505177f6f4d8574e38264dac51c2121`,
+critical set `7/7`, migration-path hash
+`2f6c1925cc0d2bc96f6348f5c23ea57e4c55d78ae906f6c6e57ca04500c73a9b`
+và đúng hai target `continuity.json`/`continuity-projection.json`. Specimen dự kiến
+backup `continuity-backup-d697d51987cf9798882a99fc`, transaction receipt
+`continuity-tx-9fc77965180bc2167a327e35`; nó không được apply.
+
+Plan có TTL `15` phút và bind exact Git HEAD/core/source inventory, nên specimen sẽ
+stale ngay khi checkpoint này commit/handoff. Apply child bắt buộc claim trước, giữ
+working tree sạch, regenerate plan tại HEAD mới rồi review lại trước confirm. Stable
+freeze phải giữ source generation `1`, target `2`, critical set trước/sau bằng nhau,
+same registered migration path, exact hai target và hai before hashes
+`da383cfc532c78004ecda38ce718775f768108763f149c72b15e53b08ae19bdd` /
+`c2bca6fd6944b832732aeb63609e6a83fffacee8679b8138607740cda9f41c28`.
+Contract/source hashes, plan/backup/transaction IDs, timestamps và after hashes phải
+được freeze lại từ regenerated plan; bất kỳ drift ngoài các volatile field này là
+stop condition, không apply.
+
+Exact confirmed-apply write set được giới hạn ở sáu data path: hai target; backup
+`index.json`, `catalog.bin`, `projection.bin` dưới đúng planned backup ID; và một
+receipt dưới đúng planned transaction ID. Clean-clone proof `8/8` xác nhận write set,
+generation-2 receipt/health, byte-exact backup và explicit rollback về predecessor;
+post-migrate authority vẫn chỉ `1/6` required available, nên P2a3c3b/P2a4/P2a5 tiếp
+tục blocked. Canonical workspace không có apply/backup/receipt write tại checkpoint
+planning này.
+
+Final Review P2a3c3a planning/freeze: **PASS**. Exact 13-shard suite đạt invocation
+đầu với zero retry/remediation; clean-clone proof + boundary `14/14`, helper compile/
+Ruff/Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance
+`10/10`, lifecycle/Core `428/428`, capacity và diff đều pass. Watchdog `120s`,
+heartbeat `5s`, zero automatic retry. Capacity `ADMITTED` tại zero source-test/data,
+`65/120` docs; direct `_tools` cardinality giữ `40`.
 
 ## Acceptance theo sub-plan còn mở
 
