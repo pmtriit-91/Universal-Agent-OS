@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a4a-export-generation-extension",
-      "title": "Admit continuity generation and migration-extension binding in export manifests",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_continuity_portability_export.py",
-        ".agents/_tools/continuity_portability/test_export_generation_extension.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "58b072ec154d52f766f145a2c8fdf002c2dab502",
-      "status": "active",
-      "claimed_at": "2026-08-11T03:11:41Z",
-      "updated_at": "2026-08-11T03:11:41Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-b2cc3151a5654a2e28b45833.json",
-        ".agents/_tools/continuity_portability/test_generation_contract.py",
-        ".agents/_tools/continuity_portability/test_export_bundle_contract.py",
-        ".agents/_tools/agent_os_continuity_portability_export.py",
-        ".agents/project/context/continuity.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "dda2dc0d4b4f7d6c0a4f77c94623873d6ba100069cd62240643934bfed286243"
+    "sha256": "d4fd8e4e5bc50580856e84a70f48b339ef39cb162645cad1be268dfd8c6f8e08"
   }
 }

@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d1d2241e136f7bc2b428a6d1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a4a-export-generation-extension",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234",
+  "created_at": "2026-08-11T03:37:53Z",
+  "verified_outcomes": [
+    "Export manifests now admit only the active generation-2 catalog descriptor and bind schema generation, catalog revision, exact catalog bytes, and the canonical migration_extensions envelope hash.",
+    "Git provenance independently compares all four catalog descriptor values with the catalog at source_git_head. Legacy generation, missing or extra descriptor fields, malformed hashes, and a self-rehashed forged extension hash fail closed.",
+    "The focused P2a4a shard passed 10/10 and the four W5 export regression shards passed 32/32. Restore generation, migration-path, and extension admission were not changed and remain owned by P2a4b.",
+    "Final Review returned PASS on the exact final working set: generation contract 8/8, scoped compile/Ruff/Pyright, documentation and phase 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core 430/430, capacity, and diff. Capacity was 145/280 source-test lines, 37/120 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit cec1277 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a4b must validate restore-side generation, ordered migration path, and extension evidence before multi-generation activation; P2a4a does not claim restore compatibility.",
+    "Project Genesis remains state-aware missing by owner truth; plan 3a8b56ee836289cc6557a13a and rollback specimen 379caff46316df08cd58b605 remain unapplied and must not be reused.",
+    "The Pyrefly CLI is not installed in the shell, but the IDE-style dynamic imports are guarded and workspace compile plus Pyright previously passed across all 375 runtime/tools Python files with no similar remaining errors. Hosted CI remains unclaimed."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory to FRESH, read the W6 registry and claim only P2a4b restore generation/path/extension validation. Preserve the generation-2 export descriptor, canonical continuity checkpoint, exact six-path transaction/backup evidence, and state-aware missing Genesis. Do not activate the multi-generation shard until P2a4b hands off, and do not reuse the stale refresh or rollback specimens.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_export.py",
+      "sha256": "4e7bf4558a8610f83acd0f111edd4741c1f5239fde8ea328c0dde7d62cfd5ca6",
+      "git_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_export_generation_extension.py",
+      "sha256": "b81843a75bba39c2db60fe6140728be1d6482003f89d0b82c381ce0989f4d645",
+      "git_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "d5c19bba981df3f4065580261a8941165196d5269b706e8a6409c14ebe089362",
+      "git_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "81f6195259c01e00549b5247a0640db21a4a7725be89c3df445f6a14e686fb0c",
+      "git_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "8d17a43f4d1ad74a244d7d2dec4bd858553620d2520b0f02866480ee71419681",
+      "git_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "147d88960474de5415c5f50b001bc877e30aceee0437dbcbc89bebe3841c05f8",
+      "git_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f6f3088de6344e86fcb88f233e1d889bbb2b5f8a6b7e60b9f8f80581e5f3c2e2",
+      "git_commit": "cec1277855a00ba5f93594d43a4ade8daaec2234"
+    }
+  ],
+  "content_sha256": "5b3ca8c5d25318173d8481ea52b4ab5ec4ac8967c319a54fd17f1da381598751"
+}
