@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-92f48142e18aac01a959b32c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3c3a-canonical-migration-apply",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "7c8451940edddc30e152f622c76ff640d38a1525",
+  "created_at": "2026-08-11T02:13:30Z",
+  "verified_outcomes": [
+    "Fresh plan 6a45e66abfafe784cfcd4380 passed admission 8/8 at clean claimed HEAD 541197d and was confirmed exactly once. The canonical catalog migrated from generation 1 to generation 2 with target hashes 0f20560c83e06203fb3f007f185bf5692b56244beed242fbbc2f19b6824df4dd and 1c4aeefac8d39fdf196974d1c04295d1d5e93245bc868735328b2408aef62268.",
+    "Durable transaction continuity-tx-5098339bf3bf5e70ddeb447a and backup continuity-backup-ee3fdfb20c590c9c72675ad5 bind the registered 1 to 2 path, exact predecessor bytes, verified rollback metadata, and the exact six-path canonical write set. Data growth was 12871/65536 bytes with zero source-test change.",
+    "Post-apply doctor returns COMPLETE with complete topology and the expected transitional authority state: 1/6 active required references are available. Rollback specimen 379caff46316df08cd58b605 was planned for evidence only and was not applied.",
+    "Final Review returned PASS_AFTER_REMEDIATION. The first write-set assertion collapsed the untracked backup directory into one status entry; filesystem expansion corrected the evidence counter to exact 6/6 without modifying canonical bytes.",
+    "The exact 18-shard final suite passed on its first invocation with zero automatic retry: behavior plus canonical checkpoint 55/55, helper compile, Ruff, Pyright, documentation and phase checks 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core 428/428, capacity, and diff. Final capacity was zero source-test, 57/120 documentation lines, 12871/65536 data bytes, and direct _tools cardinality 40. Content commit 7c84519 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The canonical generation-2 catalog intentionally has only 1/6 active required authority references available until P2a3c3b performs its separate generation-2 refresh transaction.",
+    "Rollback specimen 379caff46316df08cd58b605 must remain unapplied. Any rollback requires a separately claimed and reviewed recovery task.",
+    "P2a4+, deferred W6 shards, and hosted CI remain blocked until P2a3c3b handoff. Project Genesis remains missing and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal apply handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3c3b generation-2 authority refresh. Generate and review a separate refresh plan at a clean claimed HEAD; it must preserve schema generation 2 and canonical migration receipt/backup, update the five stale required source descriptors so authority reaches 6/6, remain within a separately admitted transaction/checkpoint scope, and pass focused refresh, receipt, lifecycle, static, governance, provenance, capacity, Core, and diff gates. Do not combine this refresh with migration or apply the rollback specimen; keep P2a4+ blocked until the P2a3c3b handoff.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "de92fbce69af46cccde80caf1993eccf6d3c84f69903c4a3221b108b9242762d",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "ccfb06fcd19e9c628349373d38776043fe60d7afa61bbead7f415513898f82ef",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "ca28812491da35f1bbb4c9df632e88671d743fd72be1fb94b39017996d96a994",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ffde518f194e2e2069967ad52439800b4c35a47a0662035f9018c69e2623823d",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    },
+    {
+      "path": ".agents/project/context/continuity.json",
+      "sha256": "0f20560c83e06203fb3f007f185bf5692b56244beed242fbbc2f19b6824df4dd",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    },
+    {
+      "path": ".agents/project/context/continuity-projection.json",
+      "sha256": "1c4aeefac8d39fdf196974d1c04295d1d5e93245bc868735328b2408aef62268",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    },
+    {
+      "path": ".agents/project/context/continuity-transactions/continuity-tx-5098339bf3bf5e70ddeb447a.json",
+      "sha256": "7e2812681f144ba1b7504c9721399fa923b3e198ef15f81fcc0f45bb7e04c12d",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    },
+    {
+      "path": ".agents/project/context/continuity-backups/continuity-backup-ee3fdfb20c590c9c72675ad5/index.json",
+      "sha256": "2580985b679dc3fd52cb5457e5737e9ba341728265dc5c57fbd50b0066d5875c",
+      "git_commit": "7c8451940edddc30e152f622c76ff640d38a1525"
+    }
+  ],
+  "content_sha256": "f928487ed2d630ccecf33f8464305b6d9acb04d7f908b35349fd17b07874d405"
+}

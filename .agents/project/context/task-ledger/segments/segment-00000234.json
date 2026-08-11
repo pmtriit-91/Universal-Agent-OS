@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000234",
+  "sequence": 234,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3c3a-canonical-migration-apply",
+      "title": "Apply the frozen canonical generation-one migration transaction",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/project/context/continuity.json",
+        ".agents/project/context/continuity-projection.json",
+        ".agents/project/context/continuity-backups",
+        ".agents/project/context/continuity-transactions",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "7c8451940edddc30e152f622c76ff640d38a1525",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T02:05:07Z",
+      "updated_at": "2026-08-11T02:13:30Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-f07e17a78eb7935ab58092ac.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/project/context/continuity.json",
+        ".agents/project/context/continuity-projection.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/continuity-transactions/continuity-tx-5098339bf3bf5e70ddeb447a.json",
+        ".agents/project/context/continuity-backups/continuity-backup-ee3fdfb20c590c9c72675ad5/index.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000233",
+  "successor": null
+}
