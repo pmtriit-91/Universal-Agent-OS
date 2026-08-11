@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a4b split handed off; P2a4b0 final review pass |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a4b0 handed off; P2a5 final review pass |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -287,6 +287,14 @@ Final Review P2a4b0 `PASS`: exact 17-step invocation pass behavior, generation,
 static, governance/provenance, lifecycle/Core `431/431`, capacity và diff; capacity
 `261/320` source-test, zero data, docs dưới `120`, cardinality `40`, zero retry.
 P2a5 tiếp tục blocked đến terminal handoff và final refresh của P2a4b0.
+P2a4b0 đã đóng tại content `ff47cce`, handoff `adb5713`, refresh `19ddf9d`. P2a5
+claim `d013dbd` activate riêng multi-generation case bằng bốn handed-off proof:
+chain `10/10`, atomic apply/rollback `6/6`, export `10/10`, restore `10/10`; W6
+selected execution pass `1/1`, case set sáu phần tử không đổi và P2b/P2c còn deferred.
+Final Review P2a5 `PASS`: activation, bốn executable W6 gates, static,
+governance/provenance, lifecycle/Core `431/431`, capacity và diff đều pass; capacity
+`116/160` source-test, `32/120` docs, zero data, cardinality `40`, zero automatic retry. P2b chỉ
+được mở sau P2a5 terminal handoff và final refresh.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

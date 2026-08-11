@@ -238,6 +238,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   compile/Ruff/Pyright, docs/phase, portable/provenance, lifecycle/Core `431/431`,
   capacity và diff; `261/320` source-test, zero data, docs dưới `120`, cardinality
   `40`, attempt một và zero automatic retry. P2a5 vẫn blocked đến terminal handoff.
+- P2a4b0 đã đóng tại content `ff47cce`, handoff `adb5713`, refresh `19ddf9d`, receipt
+  `handoff-0c71bdf3a13d316c7e2d8cb4`. P2a5 claim `d013dbd` activate riêng case
+  multi-generation bằng chain `10/10`, atomic apply/rollback `6/6`, export `10/10`
+  và restore `10/10`; direct/selected W6 execution pass `1/1`, proof `4/4`.
+- Final Review P2a5 là `PASS`: activation, bốn executable W6 gates, compile/Ruff/
+  Pyright, docs/phase, portable/provenance, lifecycle/Core `431/431`, capacity và
+  diff đều pass; registry giữ `4` executable + `2` deferred case, capacity `116/160`
+  source-test, `32/120` docs, zero data, cardinality `40`, attempt một, zero retry.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -264,11 +272,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit và push content P2a4b0 sau exact Final Review; không apply plan
+1. Commit và push content P2a5 sau exact Final Review; không apply plan
    `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
 2. Chạy terminal Context Memory continue → refresh → handoff → commit/push → final
-   refresh cho P2a4b0.
-3. Chỉ claim P2a5/deferred multi-generation sau P2a4b0 handoff và final refresh.
+   refresh cho P2a5.
+3. Chỉ inventory/claim P2b partial-loss sau P2a5 handoff và final refresh; P2c vẫn
+   blocked.
 4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 

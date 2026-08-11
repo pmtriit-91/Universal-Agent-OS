@@ -127,8 +127,8 @@ handoff hoàn chỉnh.
 | P2a3c3b1 | Apply generation-2 canonical authority refresh | Handed off `dc661e9`; refresh `58b072e` |
 | P2a4a | Export generation/extension admission | Handed off `ad4a1cd`; refresh `4bc7836` |
 | P2a4b | Restore generation/path/extension validation | Split handed off `1764669`; refresh `cc5257d` |
-| P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Active; claim `49c64af` |
-| P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a4b0 handoff |
+| P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Handed off `adb5713`; refresh `19ddf9d` |
+| P2a5 | Activate riêng `multi-generation` shard | Active; claim `d013dbd` |
 | P2b | Partial-loss recovery | Blocked by P2a5 |
 | P2c | Clean-clone recovery proof | Blocked by P2b |
 
@@ -867,6 +867,21 @@ provenance, capacity, lifecycle, Core và diff đều pass với watchdog `120s`
 source-test line, không data mutation, documentation dưới `120` line và direct
 `_tools` cardinality giữ `40`; working manifest có `431/431` entry. P2a5 chỉ được
 claim sau content commit, terminal handoff và final Context Memory refresh.
+
+P2a4b0 đóng tại content `ff47cce`, handoff `adb5713`, refresh `19ddf9d`, receipt
+`handoff-0c71bdf3a13d316c7e2d8cb4`. P2a5 claim `d013dbd` chuyển đúng một W6 case
+`multi-generation-portability` từ deferred sang executable, không thay case ID/set
+hash và không mở P2b/P2c. Shard tổng hợp bốn handed-off proof: registered migration
+chain `10/10`, atomic multi-hop apply/rollback `6/6`, export generation/extension
+binding `10/10` và restore generation/path binding `10/10`; direct shard và W6
+selected execution đều pass `1/1`, bốn proof `4/4`, attempt một, zero retry.
+
+Final Review P2a5: **PASS**. Exact activation suite pass direct shard, selected W6
+case, bốn executable W6 gate regression, compile/Ruff/Pyright, docs/phase, portable,
+provenance, capacity, lifecycle, Core `431/431` và diff. Registry giữ sáu case: bốn
+executable, hai deferred; Capacity `116/160` source-test, `32/120` docs, zero data và
+direct `_tools` cardinality `40`. P2b chỉ được claim sau content commit, terminal
+handoff và final Context Memory refresh của P2a5.
 
 ## Acceptance theo sub-plan còn mở
 

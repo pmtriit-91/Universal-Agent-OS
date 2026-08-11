@@ -14,13 +14,18 @@ from typing import Any
 
 from continuity_portability.test_supervisor import supervise_command
 
-HARNESS_VERSION = "aos15-w6-p1c4-v1"
+HARNESS_VERSION = "aos15-w6-p2a5-v1"
 DEFAULT_TIMEOUT_SECONDS = 30
 MAX_TIMEOUT_SECONDS = 120
 HEARTBEAT_SECONDS = 5
 AUTOMATIC_RETRIES = 0
 DEFERRED_REASON_CODE = "W6_CASE_DEFERRED"
-EXECUTABLE_SHARD_IDS = {"windows-path", "dependency-order", "stale-lock"}
+EXECUTABLE_SHARD_IDS = {
+    "windows-path",
+    "dependency-order",
+    "stale-lock",
+    "multi-generation",
+}
 BASELINE_CASE_SET_SHA256 = (
     "711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a"
 )
@@ -141,7 +146,7 @@ def run_selected(
         )
         worker = result.get("worker_result")
         executable = entry["case"]["executable"] is True
-        expected_proofs = 4 if shard_id == "stale-lock" else 3
+        expected_proofs = 4 if shard_id in {"stale-lock", "multi-generation"} else 3
         passed = (
             executable
             and isinstance(worker, dict)

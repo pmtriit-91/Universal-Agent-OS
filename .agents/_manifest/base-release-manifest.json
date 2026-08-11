@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a4b0-restore-generation-evidence",
-  "created_at": "2026-08-11T04:00:56Z",
+  "release_id": "aos15-w6-p2a5-multi-generation-activation",
+  "created_at": "2026-08-11T04:40:03Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "49c64afacec58db4fe63666ece9e6699cce9c876"
+    "created_from_repository_head": "d013dbd917b3a08002317079bd1c9ed9275ab976"
   },
   "excluded_scopes": [
     "project/**",
@@ -635,7 +635,7 @@
     {
       "path": "_tools/continuity_portability/test_multi_generation.py",
       "type": "file",
-      "sha256": "3dc92fb024a4db2c1edf138cab4cdbacbfebad20d0646e5933acf08772028414"
+      "sha256": "b41c74704e0f21202bb00d35af203657e5956c1ada3777f01b7d0770b9da298e"
     },
     {
       "path": "_tools/continuity_portability/test_partial_loss.py",
@@ -720,7 +720,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "d5c19bba981df3f4065580261a8941165196d5269b706e8a6409c14ebe089362"
+      "sha256": "87a7450f06ff440b49f68445e2221d2f1862226ecbc830bd1b17155fd6337e81"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -1260,7 +1260,7 @@
     {
       "path": "_tools/test-continuity-portability-w6.py",
       "type": "file",
-      "sha256": "885f5819028be943f897350d2cacdac7367ecbfc4dcec4860429d0e0e4d5ba59"
+      "sha256": "905659a0cc47f0289940a2ab2778426fac65cdbb44e0b3f62d0d0ce4b760e49b"
     },
     {
       "path": "_tools/test-continuity-portability.py",
