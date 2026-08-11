@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-p3a-local-integration-source-freeze` — Freeze and verify bounded local W6 integration (owner: `Agent OS Codex`, base: `dd9d4260a202`)
+- `aos15-w6-p3a-local-integration-source-freeze` — Freeze and verify bounded local W6 integration (owner: `Agent OS Codex`, base: `fa02e7386426`)
