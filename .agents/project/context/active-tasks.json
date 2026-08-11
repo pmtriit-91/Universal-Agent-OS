@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p3a-local-integration-source-freeze",
+      "title": "Freeze and verify bounded local W6 integration",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/evidence/aos15-w6-p3a-local-integration-verification.json",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "dd9d4260a202bf4436345b4d4127f05ae50bec35",
+      "status": "active",
+      "claimed_at": "2026-08-11T07:08:35Z",
+      "updated_at": "2026-08-11T07:08:35Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-1e7929de276d47d31cc1c531.json",
+        ".agents/_tools/test-context-memory.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/test-continuity-portability-w6.py",
+        ".agents/_tools/lifecycle/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
