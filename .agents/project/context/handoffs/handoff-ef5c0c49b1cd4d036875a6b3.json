@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ef5c0c49b1cd4d036875a6b3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b2a-compact-result-producer",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ddbe366ce310e73410de4422a804d443f7018612",
+  "created_at": "2026-08-11T10:06:20Z",
+  "verified_outcomes": [
+    "P3b2a stopped according to the Capacity Gate after actual source-test growth reached 526/480 lines; the terminal verdict is STOP_AND_SPLIT, not implementation PASS, and no budget was raised or line compaction used to bypass the gate.",
+    "The exact six-path checkpoint was inventory-hashed and preserved in content commit ddbe366d26a5b04fc74467d0cd706c2c4580153c, pushed to origin/main with working manifest release aos15-w6-p3b2a-capacity-split-checkpoint and Core integrity 435/435.",
+    "Read-only audit of the preserved bytes passed Python compilation, eval diagnostics regression 18/18, compact-summary focused tests 10/10, one real cli-integration shard 2/2, Pyright with zero findings, JSON parsing and git diff checks.",
+    "The compact test deliberately exercised fail-closed emission paths; expected bounded stderr contained compact-summary-error ValueError and FileNotFoundError without source secrets or raw logs. The successful CLI sample emitted 648-byte JSON and 146-byte Markdown summaries.",
+    "Documentation governance and phase-review contracts passed 6/6 plus 6/6; Capacity replay returned only CAPACITY_SOURCE_TEST_GROWTH_BUDGET_EXCEEDED, with docs 45/100, zero data and direct _tools cardinality 40/40.",
+    "The W6 parent registry now decomposes the concern sequentially into P3b2a1 primitive isolation, P3b2a2 eval-runner binding and P3b2a3 portability-runner binding; each child requires its own claim, Capacity Gate, Final Review and handoff.",
+    "No GitHub workflow was changed or dispatched, no hosted runner was consumed, and no new platform or P3b release claim was made."
+  ],
+  "unresolved_risks": [
+    "The preserved checkpoint intentionally contains premature eval and portability runner bindings. P3b2a1 must first isolate the primitive by removing both bindings and their topology edges before accepting the primitive independently.",
+    "Ruff reports four unresolved findings to route through P3b2a1: Mapping import ownership, the new test executable mode, the pre-existing root runner executable mode and the DIAGNOSTIC_TEXT_LIMIT compatibility re-export flagged as unused.",
+    "P3b2a1 must revalidate redaction, deterministic JSON/Markdown ceilings, Windows newlines and failure-path source-exit preservation without claiming runner integration; P3b2a2 and P3b2a3 remain blocked in order.",
+    "P3b2b and every hosted dispatch remain blocked. A future release run still requires a fresh exact owner authority tuple after all child handoffs and terminal refresh."
+  ],
+  "next_action": "Commit and push this STOP_AND_SPLIT handoff, refresh Context Memory, then claim P3b2a1 only on the refreshed base. Give P3b2a1 exact scope to isolate and complete the compact-summary primitive, fix the four static findings and remove both premature runner bindings/topology edges; do not implement either runner binding, mutate the workflow or dispatch hosted CI in that child.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "5bb428ec3120d972bf1a9d509d8b77de359139e93fca206f39530cb33296f6e6",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "ba24e2acaa537bff0a55c5eeb0e44b6ac4e1d3fdcff4f38ca8dc70df600059fd",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "1fdb27b5130ee6dc817e762481a4765b57e384f40132bdf5278348bc93efcc75",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "e856300d6cf9d88ed862cc2112bcc2b28cb8c22d3a5c3400aa5efafc9a4073dd",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/compact_summary.py",
+      "sha256": "51b1ec07b60541663f2b549c8901ced8520277b36eacfbe894b5ab0108dd8f94",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_compact_summary.py",
+      "sha256": "50f14868583762256590c43e1b781f7ddace2ff0c2204d40e582f5fda9fdeb64",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "b2b1ad3eae60c0f9b2c12e5d4244e417c9cd59162a4d6e30d1ea9c209c7d2276",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "1c5294c94be21128f725125b66f560689a74809ff4255f558f9c5222bbf3f897",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "689028b96d4ce8588bedcae4a325785806eff35876ee15e79a611c238c6d331b",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "5c19fa19d93e2157d29fd48ebaf050322d02f4057b938e4c6b90fb1c9b727e21",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a44708f901c4da3e7b1171f567aa7fcc3f50c781a3678f2901b9d7576eb906a3",
+      "git_commit": "ddbe366ce310e73410de4422a804d443f7018612"
+    }
+  ],
+  "content_sha256": "f3d0cddcf4e18f734fe561ff6694eef6d7f328764857c7eca06dfd758cbfaca8"
+}
