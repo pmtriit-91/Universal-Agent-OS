@@ -125,8 +125,9 @@ handoff hoàn chỉnh.
 | P2a3c3b | Parent refresh canonical generation-2 authority metadata | `STOP_AND_SPLIT` on claim/self-reference ordering |
 | P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Handed off at `90468d6`; refresh `d83b537` |
 | P2a3c3b1 | Apply generation-2 canonical authority refresh | Handed off `dc661e9`; refresh `58b072e` |
-| P2a4a | Export generation/extension admission | Final Review `PASS`; handoff pending |
-| P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
+| P2a4a | Export generation/extension admission | Handed off `ad4a1cd`; refresh `4bc7836` |
+| P2a4b | Restore generation/path/extension validation | `STOP_AND_SPLIT` on dependency fixture boundary |
+| P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Next; blocked until P2a4b handoff |
 | P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a3c + P2a4b |
 | P2b | Partial-loss recovery | Blocked by P2a5 |
 | P2c | Clean-clone recovery proof | Blocked by P2b |
@@ -825,6 +826,30 @@ compile/Ruff/Pyright, documentation/phase `6/6 + 6/6`, portable `12/12`, provena
 `10/10`, lifecycle/Core `430/430`, capacity và diff. Watchdog `120s`, heartbeat `5s`,
 zero automatic retry; capacity `145/280` source-test, `37/120` docs, zero data và
 direct `_tools` cardinality giữ `40`.
+
+P2a4a đóng tại content `cec1277`, handoff `ad4a1cd`, refresh `4bc7836`, receipt
+`handoff-d1d2241e136f7bc2b428a6d1`. P2a4b claim `d6beb7e` inventory đúng restore
+target-analysis owner, một focused shard và ba authority doc. Candidate strict
+generation/extension/path validation đạt focused `10/10`, nhưng dependency-plan
+owner regression chỉ `5/10`: fixture `test_dependency_plan.py` vẫn dựng descriptor
+ba field của generation `1` và thiếu `migration_extensions_sha256` đã thành required
+từ P2a4a. File fixture nằm ngoài exact claim scope, nên candidate source/test đã được
+hoàn nguyên trước commit; baseline dependency-plan trở lại `10/10`.
+
+Quyết định **STOP_AND_SPLIT**: P2a4b0 được claim sau terminal handoff với đúng bảy
+non-generated path—target analysis, focused generation/path/extension shard,
+dependency-plan fixture, restore topology và ba authority doc. Child phải cập nhật
+fixture lên descriptor generation `2`, giữ dependency-order assertions nguyên vẹn,
+bind extension envelope hash, chứng minh registered contiguous path đến target
+generation và fail closed với hop/registry sai. P2a5 tiếp tục blocked; checkpoint
+split này có zero source-test/data mutation.
+
+Final Review split P2a4b: **PASS**. Exact 13-step suite đạt invocation đầu với
+boundary `2/2`, dependency plan `10/10`, target-analysis `8/8`, export generation
+`10/10`, generation contract `8/8`, documentation/phase `6/6 + 6/6`, portable
+`12/12`, provenance `10/10`, lifecycle/Core `430/430`, capacity và diff. Capacity
+zero source-test/data, `43/120` docs, cardinality `40`, watchdog `120s`, heartbeat
+`5s` và zero automatic retry.
 
 ## Acceptance theo sub-plan còn mở
 

@@ -271,6 +271,14 @@ Final Review P2a4a `PASS`: exact 14-step suite đạt focused `10/10`, generatio
 contract `8/8`, export regression `32/32`, static/governance/provenance,
 lifecycle/Core `430/430`, capacity và diff; zero automatic retry. Handoff đang
 pending, P2a4b vẫn blocked.
+P2a4a đã đóng tại content `cec1277`, handoff `ad4a1cd`, refresh `4bc7836`.
+P2a4b claim `d6beb7e` phát hiện dependency-plan fixture còn descriptor ba field đời
+cũ; candidate strict validation làm regression còn `5/10`. Source/test được hoàn
+nguyên và parent `STOP_AND_SPLIT` thành P2a4b0 với exact bảy path, gồm fixture owner.
+P2a5 vẫn blocked đến P2a4b0 handoff.
+Final Review split P2a4b `PASS`: boundary `2/2`, owner regressions `18/18`, generation
+proof `18/18`, governance/provenance, lifecycle/Core `430/430`, capacity và diff đều
+pass; zero source-test/data, `43/120` docs, zero automatic retry.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

@@ -219,7 +219,16 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   contract `8/8`, export regression `32/32`, compile/Ruff/Pyright, docs/phase
   `6/6 + 6/6`, portable `12/12`, provenance `10/10`, lifecycle/Core `430/430`,
   capacity và diff; zero automatic retry. Capacity `145/280` source-test,
-  `37/120` docs, zero data, cardinality `40`; handoff đang pending.
+  `37/120` docs, zero data, cardinality `40`.
+- P2a4a đã đóng tại content `cec1277`, handoff `ad4a1cd`, refresh `4bc7836`, receipt
+  `handoff-d1d2241e136f7bc2b428a6d1`. P2a4b claim `d6beb7e` phát hiện strict restore
+  admission cần cập nhật thêm dependency-plan fixture ba-field ngoài exact scope:
+  focused candidate `10/10` nhưng owner regression `5/10`. Source/test đã hoàn nguyên,
+  baseline trở lại `10/10`; parent `STOP_AND_SPLIT` thành P2a4b0 exact bảy path.
+- Final Review split P2a4b là `PASS`: boundary `2/2`, dependency plan `10/10`,
+  target-analysis `8/8`, generation proofs `18/18`, docs/phase `6/6 + 6/6`, portable
+  `12/12`, provenance `10/10`, lifecycle/Core `430/430`, capacity và diff; zero
+  source-test/data, `43/120` docs, cardinality `40`, zero automatic retry.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -246,10 +255,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review và handoff P2a4a; không apply plan
+1. Handoff decomposition P2a4b; không apply plan
    `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
-2. Giữ P2a4b/P2a5 và deferred W6 shard blocked đến P2a4a handoff.
-3. Sau handoff, chỉ mở P2a4b restore generation/path/extension validation.
+2. Sau refresh chỉ claim P2a4b0 với target-analysis, focused shard,
+   dependency-plan fixture, restore topology và ba authority doc.
+3. Giữ P2a5/deferred multi-generation blocked đến P2a4b0 handoff.
 4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 
