@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3b1 handoff**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P3b0 hosted authority inventory**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a local verification `PASS_AFTER_REMEDIATION`; handoff pending |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a handed off; P3b0 authority inventory active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -99,10 +99,10 @@ W6 đóng đúng sáu gates:
 5. partial-loss recovery;
 6. clean-clone release proof.
 
-Ba gate đầu, BR remediation, NAV containment và P2a2b doctor admission đã handoff.
-Multi-generation đang active tại apply/receipt decomposition; partial-loss phụ thuộc
-multi-generation, clean-clone phụ thuộc cả hai. Release chỉ mở sau toàn bộ W6
-recovery proofs.
+Cả sáu gate, BR remediation, NAV containment, local integration và exact source
+freeze đã handoff. P3b0 chỉ inventory hosted-run authority/terminal contract; P3b
+hosted proof vẫn cần explicit owner authority. Release chỉ mở sau hosted proof và
+Cumulative Phase Review Gate.
 
 ## Dependency và transition gates
 
@@ -118,6 +118,9 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   mở AOS-16. Reviewer `REMEDIATION_REQUIRED` hoặc missing gate chặn transition.
 - GitHub Actions CI dùng `workflow_dispatch` thủ công. Local proof không được nâng
   thành hosted/cross-platform claim; run hosted cần authority riêng.
+- P3b dispatch phải bind exact terminal `main` head, P3a range base, workflow digest
+  và zero active task; ba platform job phải thuộc cùng một run. Generic continue,
+  commit hoặc push authority không thay thế explicit owner run authority.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 
@@ -323,8 +326,11 @@ local đạt Context Memory `55/55`, Continuity Core `40/40`, restore `81/81`,
 transaction `94/94`, lifecycle `64/64`, capability lifecycle `97/97`, W5 `83/83`
 và sáu W6 gate `20/20` proof. C26 giữ chuẩn năm boot reference bằng terminal fixture
 source-identical thay vì nới assertion cho active-task state. Verdict P3a là
-`PASS_AFTER_REMEDIATION`, zero hosted claim; P3b chỉ mở sau durable P3a handoff cùng
-explicit run authority, còn Cumulative Phase Review Gate vẫn thuộc P3c.
+`PASS_AFTER_REMEDIATION`, zero hosted claim. P3a đóng tại content `bf86722`, handoff
+`a4a85e7`, refresh `7000232`, receipt `handoff-fd74ccfd81473bde23d76d53`. P3b0
+inventory được claim tại `1d78c3a`; workflow manual matrix đã pin nhưng chưa có
+explicit owner run authority và chưa dispatch. Cumulative Phase Review Gate vẫn
+thuộc P3c.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

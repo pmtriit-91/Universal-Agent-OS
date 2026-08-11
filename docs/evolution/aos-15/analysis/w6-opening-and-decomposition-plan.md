@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P2 HANDED_OFF; BR5/NAV HANDED_OFF; P3a LOCAL VERIFICATION
-PASS_AFTER_REMEDIATION, HANDOFF PENDING**
+Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b0 HOSTED AUTHORITY
+INVENTORY ACTIVE; HOSTED DISPATCH WAITING OWNER AUTHORITY**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -67,8 +67,9 @@ SP0 control plane [done]
               -> P2b partial-loss [done]
                 -> P2c clean-clone [done]
                   -> SP3 release
-                       P3a local integration + source freeze [verified; handoff pending]
-                         -> P3b authorized hosted evidence [blocked]
+                       P3a local integration + source freeze [handed off]
+                         -> P3b0 hosted authority inventory [active]
+                           -> P3b authorized hosted evidence [waiting owner authority]
                            -> P3c cumulative review + AOS-15 closeout [blocked]
 ```
 
@@ -140,8 +141,9 @@ không sửa receipt và không materialize canonical catalog.
 
 | Node | Outcome | Trạng thái/Dependency |
 | --- | --- | --- |
-| P3a | Local integration, exact source freeze và bounded aggregate | `PASS_AFTER_REMEDIATION`; handoff pending |
-| P3b | Authorized hosted evidence trên platform bắt buộc | Blocked by P3a handoff + run authority |
+| P3a | Local integration, exact source freeze và bounded aggregate | Handed off `a4a85e7`; refresh `7000232` |
+| P3b0 | Inventory authority, terminal dispatch contract và evidence schema | Active; claim `1d78c3a`; không dispatch |
+| P3b | Authorized hosted evidence trên platform bắt buộc | Waiting explicit owner run authority + terminal P3b0 handoff |
 | P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
 
 ## BR remediation lane
@@ -935,8 +937,33 @@ tạo và không được retry; independent doctor tiếp tục từ checkpoint
 Final Review: **PASS_AFTER_REMEDIATION**, zero blocker/material finding mở, zero
 hosted claim; evidence tại
 [`aos15-w6-p3a-local-integration-verification.json`](../evidence/aos15-w6-p3a-local-integration-verification.json).
-P3b vẫn blocked đến P3a handoff và explicit run authority; P3c vẫn là cumulative
-review trigger.
+P3a đóng tại content `bf86722`, handoff `a4a85e7`, refresh `7000232`, receipt
+`handoff-fd74ccfd81473bde23d76d53`.
+
+P3b0 inventory bind workflow blob `bef37a966d50a41801787fcc20dd352d1de264f2`,
+SHA-256 `2be95ab67c84aa97ce0edad42b878538defc1f2212e2f350954b3417b3b7bffe`.
+Workflow chỉ nhận `workflow_dispatch`, yêu cầu full `base_commit`, dùng
+`contents: read`, job timeout `10` phút và matrix `ubuntu-latest`, `macos-latest`,
+`windows-latest`. Dispatch phải chạy từ terminal commit trên `main` với zero active
+task vì aggregate chứa C26; active-task checkpoint đã được chứng minh fail-closed
+`9/10`. Input range base được pin tại P3a source freeze
+`72d5eabb7004ea6dbeac4b4057cf68bc270b8146`; dispatch HEAD phải là descendant exact
+và trùng `origin/main` khi owner phê duyệt.
+
+Run authority tối thiểu phải là xác nhận riêng của owner cho exact workflow/ref,
+dispatch HEAD và `base_commit`; quyền tiếp tục/commit/push chung không được suy diễn
+thành quyền tiêu hosted runner. Evidence acceptance phải giữ run ID/URL, event,
+workflow digest, input/range base, exact head SHA, timestamps/duration, conclusion và
+kết quả từng OS. Không auto-rerun; failure mở remediation task mới. Evidence sau run
+phải đọc bằng GitHub UI/API đã được authorize. P3b vẫn waiting owner authority; P3c
+vẫn là cumulative review trigger.
+
+Final Review P3b0: **PASS_AFTER_REMEDIATION**. Bản nháp đầu ghi limitation `gh`/API
+của riêng phiên vào authority dài hạn; finding material này đã được loại. Sau sửa,
+documentation `6/6`, phase-review `6/6`, manual-CI/range contract `7/7`, portable
+paths `12/12`, lifecycle `BOUND`, Core `433/433` và exact diff đều pass. Capacity
+`ADMITTED` với zero source-test/data, `48/120` documentation line và đúng ba
+non-generated path; zero hosted dispatch/platform claim.
 
 ## Acceptance theo sub-plan còn mở
 
@@ -946,10 +973,12 @@ review trigger.
   owner truth hoặc raw conversation.
 - P2c: fresh clone từ reachable Git evidence khôi phục critical set và nhận đúng
   Genesis `missing`.
-- P3a: focused suite, Context Memory, Continuity và lifecycle pass trên exact frozen
-  source với zero timeout/retry.
-- P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; không có
-  platform claim thiếu run authority.
+- P3a: handed off với focused suite, Context Memory, Continuity và lifecycle pass
+  trên exact frozen source với zero timeout/retry.
+- P3b0: inventory-only, zero source/test mutation, không dispatch; terminal handoff
+  phải pin exact workflow/ref/head/base và authority request.
+- P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
+  pass trên cùng exact head và không có platform claim thiếu run authority.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.
 

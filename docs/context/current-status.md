@@ -280,6 +280,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - P3a Final Review là `PASS_AFTER_REMEDIATION`, không còn blocker/material finding,
   không dispatch/claim hosted platform. Evidence:
   [P3a local integration](../evolution/aos-15/evidence/aos15-w6-p3a-local-integration-verification.json).
+- P3a đã đóng tại content `bf86722`, handoff `a4a85e7`, final refresh `7000232`,
+  receipt `handoff-fd74ccfd81473bde23d76d53`; Context Memory terminal `FRESH`, zero
+  active task và giữ `23` cảnh báo lịch sử nonblocking.
+- P3b0 inventory được claim tại `1d78c3a`, chỉ sở hữu ba authority doc và zero
+  source/test mutation. Workflow `agent-os-ci.yml` là manual `workflow_dispatch`,
+  blob `bef37a966d50a41801787fcc20dd352d1de264f2`, matrix Ubuntu/macOS/Windows, timeout
+  `10` phút, input full `base_commit`; chưa có hosted run mới hoặc platform claim.
+- P3b dispatch phải dùng terminal `main` commit với zero active task, pin range base
+  `72d5eabb7004ea6dbeac4b4057cf68bc270b8146` và cần xác nhận riêng của owner cho
+  exact workflow/ref/head/base. Run evidence phải lấy qua GitHub UI/API đã được
+  authorize; generic continue/commit/push không được suy diễn thành run authority.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -306,12 +317,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit/push content P3a, rồi chạy terminal Context Memory
-   continue → refresh → handoff → commit/push → final refresh.
-2. Chỉ inventory/claim P3b sau durable P3a handoff; mọi hosted dispatch tiếp tục
-   cần explicit run authority và phải phân biệt với local simulation.
-3. P3c vẫn blocked đến P3b; Cumulative Phase Review Gate chưa đến hạn và trigger
-   kế tiếp vẫn là P3c trước AOS-15 release/handoff và AOS-16.
+1. Final Review, commit/push và terminal handoff/refresh P3b0 inventory; không
+   dispatch trong inventory task.
+2. Yêu cầu owner cấp hoặc từ chối run authority riêng cho exact terminal
+   workflow/ref/head và range base. Nếu được cấp, dispatch đúng một manual run,
+   không auto-rerun; nếu không, giữ P3b ở trạng thái waiting authority.
+3. Chỉ sau khi Ubuntu/macOS/Windows của cùng run pass và evidence được bind exact
+   commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review Gate
+   vẫn là trigger trước AOS-15 release/handoff và AOS-16.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
