@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-227646e9d5b7a5790f4d4e66",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3c3b-generation-two-authority-refresh",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "84999fcf435c034ced5dbb62109a35f0cd4ae25f",
+  "created_at": "2026-08-11T02:33:48Z",
+  "verified_outcomes": [
+    "P2a3c3a canonical migration apply closed at content 7c84519, handoff 974e452, final refresh da97d58, and receipt handoff-92f48142e18aac01a959b32c before this task opened.",
+    "Fresh generation-two refresh specimen 3a8b56ee836289cc6557a13a binds clean claim HEAD ec580c8, source and target generation 2, invariant critical set 7/7, source inventory 7/7 clean, and exactly two canonical targets. It remains pending and was not applied; no backup or transaction receipt was materialized.",
+    "Pre-apply semantic review proved the active-claim target reaches only 4/6 required references available because the claim commit makes the task base one edge stale, which makes both Context Memory and the active task ledger providers unavailable.",
+    "A no-active-task clean-clone control at da97d58 produced a generation-two refresh target with 6/6 required references available and authority_state partial only because actual Project Genesis is state-aware missing. This isolates the blocker to claim/self-reference ordering rather than migration data.",
+    "Capacity returned STOP_AND_SPLIT. P2a3c3b is decomposed into P2a3c3b0 exact claim-only Git-edge freshness admission and P2a3c3b1 canonical refresh. Applying 4/6, skipping task governance, or combining source behavior with canonical data were rejected.",
+    "Final Review returned PASS_AFTER_REMEDIATION. The first evidence helper stopped at 7/8 because working documentation and manifest dirtied the semantic counter; exact-commit evidence corrected the verifier without changing canonical bytes. The final 12-shard suite passed ordering 8/8, compile, Ruff, Pyright, documentation and phase 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core 428/428, capacity, and diff. Capacity was zero source-test/data and 61/120 documentation lines. Content commit 84999fc was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a3c3b0 must admit only a provable immediate single-parent claim-only transition with exact generated paths and new-task-only ledger delta. Arbitrary ancestors, merges, content commits, and unrelated generated changes must remain stale.",
+    "Specimen plan 3a8b56ee836289cc6557a13a and rollback specimen 379caff46316df08cd58b605 must remain unapplied. P2a3c3b1 must regenerate a fresh plan after the predecessor handoff.",
+    "P2a3c3b1, P2a4+, deferred W6 shards, and hosted CI remain blocked. Project Genesis remains missing and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal split handoff and refreshing Context Memory to FRESH, claim only P2a3c3b0 on the task-ledger freshness owner. Admit a bounded source/test task that recognizes an active task base as current only when current HEAD has exactly one parent equal to that base, the Git transition is a valid claim-only Context Memory checkpoint with the exact generated path set, the ledger delta adds only that task, and manifest/projection hashes validate. Keep arbitrary ancestor, merge, content, sibling-task, tamper, and unrelated-path cases stale. Add a focused shard of at most 10 cases, run static/governance/provenance/lifecycle/Core/capacity/diff gates, then hand off before P2a3c3b1 regenerates any canonical refresh plan.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "678f7e9aa3cbbb50d3360e72ff4280c8099829e3096a1b38b51dc6038bc3ceed",
+      "git_commit": "84999fcf435c034ced5dbb62109a35f0cd4ae25f"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "0a268a6bf8e867bafa6d8c8c0d088e54cd23fc6277c796655b2ff0c422228077",
+      "git_commit": "84999fcf435c034ced5dbb62109a35f0cd4ae25f"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6551390bdb6a2bc672b77d2bddf553c343796df9b5d48b4035b4e3af74c8df52",
+      "git_commit": "84999fcf435c034ced5dbb62109a35f0cd4ae25f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4062d93c47cc28c655bee903160ca3a4823522006804c46ad367690584d67b15",
+      "git_commit": "84999fcf435c034ced5dbb62109a35f0cd4ae25f"
+    },
+    {
+      "path": ".agents/_tools/context_memory/task_ledger.py",
+      "sha256": "b3876056f2131afcd7c00538158da66c697d4397234644b484dc1389b80fc7f5",
+      "git_commit": "84999fcf435c034ced5dbb62109a35f0cd4ae25f"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger.py",
+      "sha256": "dcdc5419fd85f3f6eaf8c0f8f92a500322d998eab294045a1d8a0b7097d0635b",
+      "git_commit": "84999fcf435c034ced5dbb62109a35f0cd4ae25f"
+    }
+  ],
+  "content_sha256": "418c0db7844abec27fac68c6030e1332152ef79147060cde6eefda1961201edb"
+}
