@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a/P3b0 HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #107
-REMEDIATION_REQUIRED; P3b1 HOSTED TIMEOUT SHARDING ACTIVE**
+Trạng thái: **P0–P3a/P3b0/P3b1 HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #107
+REMEDIATION_REQUIRED; P3b2 CI OBSERVABILITY PLANNING ACTIVE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -70,8 +70,9 @@ SP0 control plane [done]
                        P3a local integration + source freeze [handed off]
                          -> P3b0 hosted authority inventory [handed off]
                            -> P3b run #107 [failed; zero rerun]
-                             -> P3b1 hosted timeout sharding [active]
-                               -> P3b authorized hosted evidence [blocked by new authority]
+                             -> P3b1 hosted timeout sharding [handed off]
+                               -> P3b2 compact CI observation plan [active]
+                                 -> P3b authorized hosted evidence [blocked by new authority]
                            -> P3c cumulative review + AOS-15 closeout [blocked]
 ```
 
@@ -145,8 +146,9 @@ không sửa receipt và không materialize canonical catalog.
 | --- | --- | --- |
 | P3a | Local integration, exact source freeze và bounded aggregate | Handed off `a4a85e7`; refresh `7000232` |
 | P3b0 | Inventory authority, terminal dispatch contract và evidence schema | Handed off `2528f5e`; refresh `c7a2db5` |
-| P3b | Authorized hosted evidence trên platform bắt buộc | Run #107 failed; blocked by P3b1 + new exact authority |
-| P3b1 | Shard hosted eval scheduling/time budget without dropping coverage | Active; claim `aa3a6ec` |
+| P3b | Authorized hosted evidence trên platform bắt buộc | Run #107 failed; blocked by P3b2 review/implementation + new exact authority |
+| P3b1 | Shard hosted eval scheduling/time budget without dropping coverage | Handed off `6905bb4`; refresh `baef727` |
+| P3b2 | Plan compact hosted CI observation and staged diagnostics | Active; claim `3c2a921` |
 | P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
 
 ## BR remediation lane
@@ -992,6 +994,11 @@ process-tree kill và zero retry; job ceiling là `20m`. Chỉ tăng timeout ho�
 `143/260` source-test, `216/220` docs, cardinality `40`, zero blocker/material và
 zero hosted rerun. Sau handoff/refresh, workflow/ref/head/digest mới phải xin owner
 authority mới trước bất kỳ dispatch kế tiếp nào.
+
+P3b1 đã handoff tại receipt `handoff-d0e591271e242b18b1dbb9f0`. P3b2 tạm dừng mọi
+hosted rerun để chốt compact summary, observation budget và staged diagnostic trong
+[`w6-hosted-ci-observability-plan.md`](w6-hosted-ci-observability-plan.md). Planning
+child không sửa workflow và không tạo run authority.
 
 ## Acceptance theo sub-plan còn mở
 

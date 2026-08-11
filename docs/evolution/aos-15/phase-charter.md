@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P3b1 hosted timeout remediation**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P3b2 CI observability planning**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a/P3b0 handed off; run #107 failed; P3b1 active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a/P3b0/P3b1 handed off; run #107 failed; P3b2 active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -127,6 +127,9 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   [`evidence/aos15-w6-p3b-hosted-verification.json`](evidence/aos15-w6-p3b-hosted-verification.json):
   Ubuntu `success`, macOS `failure`, Windows `cancelled`, zero automatic rerun. Mọi
   workflow/head/digest mới sau P3b1 phải xin lại exact owner authority.
+- P3b2 chỉ lập kế hoạch compact summary và staged diagnostics theo
+  [`analysis/w6-hosted-ci-observability-plan.md`](analysis/w6-hosted-ci-observability-plan.md);
+  zero workflow mutation/dispatch và không hạ release acceptance ba OS cùng run.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

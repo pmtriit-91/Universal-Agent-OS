@@ -303,6 +303,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   budget `260` source-test + `220` docs, cardinality `_tools` `40→40`. P3b/P3c vẫn
   blocked; workflow/ref/head/digest mới phải xin owner authority mới sau terminal
   remediation handoff/refresh.
+- P3b1 đã handoff tại `6905bb4`, receipt `handoff-d0e591271e242b18b1dbb9f0`, refresh
+  `baef727`. P3b2 docs-only được claim tại `3c2a921` để chốt compact summary,
+  observation budget và staged diagnostics; zero hosted dispatch. Plan:
+  [W6 hosted CI observability](../evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md).
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -329,11 +333,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất P3b1 selector/shard scheduling, focused/local verification, manifest,
-   Final Review, content commit, terminal handoff/refresh và push; không rerun hosted.
+1. Owner review P3b2 architecture; sau duyệt mới claim tuần tự compact result producer
+   và workflow summary binding. Không dispatch trong các child này.
 2. Pin exact workflow blob/SHA-256, terminal `main` head và range base rồi xin owner
-   authority mới. Chỉ khi được cấp mới dispatch đúng một manual run tiếp theo.
-3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized run pass và evidence bind
+   authority mới. Chỉ khi được cấp mới dispatch đúng một release run tiếp theo.
+3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.
 

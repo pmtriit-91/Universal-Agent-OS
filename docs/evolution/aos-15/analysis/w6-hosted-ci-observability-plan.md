@@ -1,0 +1,141 @@
+# W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
+
+Trạng thái: **PLANNING COMPLETE; OWNER REVIEW REQUIRED; ZERO HOSTED DISPATCH**
+
+Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
+
+## Vấn đề cần giải quyết
+
+Run #107 cho đủ bằng chứng để không tiếp tục debug bằng cách mở nhiều trang log và
+poll thủ công: Ubuntu pass, macOS chạm timeout của aggregate wrapper, Windows chạm
+job timeout. P3b1 đã sửa scheduling mà không bỏ coverage. Chi phí còn lại nằm ở hai
+chỗ khác nhau:
+
+1. Actions quota: một full matrix dùng ba hosted runner dù lỗi có thể chỉ nằm ở một
+   platform hoặc một step;
+2. agent token/quota: UI và raw log trả quá nhiều trạng thái lặp, trong khi quyết
+   định chỉ cần terminal status, step duration và failure envelope hữu hạn.
+
+Mục tiêu P3b2 là định nghĩa control plane quan sát nhỏ nhất trước lần dispatch kế
+tiếp. Đây không phải platform proof, không sửa workflow và không cấp run authority.
+
+## Kiến trúc được chọn
+
+```mermaid
+flowchart LR
+    L[Local gate\nfull coverage] --> A{Owner authority\nexact head/base/digest}
+    A --> R[Release profile\none 3-OS run]
+    R --> W[Quiet wait\ncompact status only]
+    W --> S[Per-OS summary\nstatus + durations + failures]
+    S -->|all pass| E[P3b evidence\nthen P3c]
+    S -->|one or more fail| B[Bounded remediation task\nno automatic rerun]
+    B --> D[Optional diagnostic profile\nonly affected OS/concern]
+    D --> L
+```
+
+Áp dụng tối thiểu cho lần P3b kế tiếp:
+
+- giữ nguyên release acceptance: Ubuntu, macOS và Windows phải pass trong cùng một
+  authorized run;
+- mỗi OS ghi một JSON summary hữu hạn và một job summary ngắn; summary được tạo cả
+  khi step thất bại nhưng không được nuốt exit code;
+- observer chỉ đọc trạng thái gọn trong lúc chạy, đọc job list đúng một lần sau
+  terminal và chỉ đọc bounded tail của failed step khi summary chưa đủ;
+- zero automatic retry và zero browser screenshot/poll loop;
+- diagnostic profile là child riêng, chỉ mở sau failure hoặc khi owner chủ động cần
+  platform probe; kết quả diagnostic không được dùng làm release acceptance.
+
+## Compact summary contract
+
+Mỗi OS chỉ được emit các field sau:
+
+- run ID/attempt, event, head SHA, range base và workflow digest;
+- OS, profile (`release` hoặc `diagnostic`), status/conclusion;
+- tên step, started/completed/duration;
+- passed/total và danh sách failure hữu hạn: eval/shard/scenario, return code,
+  timeout, bounded diagnostic tail hash;
+- automatic retry count và cờ redaction.
+
+Không chứa environment dump, token, cookie, raw conversation, full stdout/stderr,
+absolute user-home path hoặc secret-shaped value. JSON tối đa `8 KiB/OS`; phần đọc
+vào agent tối đa `4 KiB/OS` và `12 KiB/run`. Job summary dùng `GITHUB_STEP_SUMMARY`
+để thấy kết quả trên run page mà không mở raw logs. Artifact chỉ giữ compact JSON,
+retention đề xuất `5` ngày; action bên thứ ba phải pin exact commit SHA.
+
+## Observation budget
+
+- Sau dispatch lưu đúng run ID/URL rồi dừng UI inspection.
+- Trong lúc chạy chỉ lấy `status`, `conclusion`, `updated_at`; interval tối thiểu
+  `120s`, tối đa `6` lần trước khi chuyển sang quiet wait dài hơn.
+- Sau terminal lấy jobs/steps một lần. Không tải toàn bộ workflow logs khi pass.
+- Khi fail, ưu tiên compact summary. Chỉ khi summary thiếu reason code mới lấy một
+  failed job/step, tail tối đa `200` dòng hoặc `16 KiB`, tùy ngưỡng nào đến trước.
+- Mỗi failure mở đúng một remediation task; không rerun từ cùng phiên quan sát.
+
+GitHub REST có thể cấp run/job status theo trường cấu trúc, nên observer không phụ
+thuộc DOM. Credential thuộc host/user session, chỉ cần Actions read và không được
+ghi vào repo, artifact, command line receipt hoặc Context Memory. Browser vẫn là
+fallback cho một terminal inspection, không phải polling transport mặc định.
+
+## Staged execution
+
+### P3b2a — Compact result producer
+
+Một behavior concern: tạo summary JSON/Markdown deterministically từ kết quả eval
+hiện có, kể cả failure/timeout, giữ exit status gốc. Scope/budget phải được inventory
+trước; focused tests bắt buộc chứng minh redaction, byte ceiling và Windows newline.
+
+### P3b2b — Workflow summary binding
+
+Một behavior concern: bind producer vào ba OS job bằng `if: always()`, job summary và
+artifact retention hữu hạn; pin action SHA. Không đổi test coverage hoặc release
+acceptance. Workflow contract test phải chứng minh summary failure không biến job
+thành pass và artifact upload failure không che failure gốc.
+
+### P3b2c — Optional targeted diagnostic profile
+
+Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
+ghi `diagnostic`; không được satisfy P3b. Không tạo ma trận OS×shard mặc định.
+
+### P3b release evidence
+
+Sau P3b2a/P3b2b handoff và terminal refresh, pin lại exact workflow blob/SHA-256,
+head, base và xin owner authority mới. Chạy đúng một release profile. Nếu pass, ghi
+P3b evidence và mở P3c; nếu fail, ghi terminal summary và mở remediation hữu hạn.
+
+## Architecture challenge
+
+| Class | Finding | Resolution |
+| --- | --- | --- |
+| Blocker | `always()` summary có thể vô tình nuốt exit code | Producer và upload tách khỏi test step; Final Review kiểm job vẫn fail |
+| Blocker | Diagnostic run có thể bị nhầm thành release proof | `profile` nằm trong summary/evidence; chỉ `release` ba OS cùng run được accept |
+| Material | Artifact/log có thể rò secret hoặc tốn storage | Allowlist field, redaction test, `8 KiB/OS`, retention `5` ngày |
+| Material | Thêm action làm tăng supply-chain surface | Pin exact commit SHA và provenance check |
+| Material | REST observer cần credential private-repo | Host-owned Actions-read credential; zero persistence trong repo |
+| Follow-up | Concurrency có thể tránh duplicate manual run | Chỉ xét khi workflow có nguy cơ dispatch trùng; không tự cancel release run |
+
+Các phương án bị loại:
+
+- chỉ tăng timeout: giảm triệu chứng nhưng không giảm token/log và không tạo failure
+  envelope;
+- full OS×shard matrix: nhiều job, nhiều startup/storage và tăng bề mặt quan sát;
+- self-hosted Windows/macOS runner: chi phí vận hành, update và secret boundary vượt
+  nhu cầu P3b;
+- tiếp tục poll UI/raw log: không deterministically bounded và lặp dữ liệu.
+
+## Gate trước implementation
+
+Owner cần duyệt architecture này. Sau duyệt, P3b2a và P3b2b phải là hai child hữu
+hạn, có capacity envelope và Final Review riêng. Không dispatch hosted workflow trong
+P3b2/P3b2a/P3b2b; dispatch vẫn cần authority exact mới sau terminal refresh.
+
+Nguồn nền chính thức:
+
+- [Workflow commands và job summaries](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/workflow-commands-for-github-actions)
+- [Workflow artifacts và retention](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts)
+- [REST endpoints cho workflow runs](https://docs.github.com/en/rest/actions/workflow-runs)
+- [REST endpoints cho workflow jobs](https://docs.github.com/en/rest/actions/workflow-jobs)
+- [Workflow syntax cho matrix/fail-fast](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+
+Các contract repo-local và evidence run #107 vẫn là authority cho acceptance của
+dự án.
