@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000232",
+  "sequence": 232,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3c2-migration-predecessor-rollback",
+      "title": "Admit rollback to a migration-required predecessor",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "f6dcc36441656eb7648042e0d3645128f3360d66",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T01:40:11Z",
+      "updated_at": "2026-08-11T01:50:38Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-c706ec379611c0fcc98ba08b.json",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        ".agents/_tools/continuity_transactions/recovery_planning.py",
+        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
+        ".agents/_tools/continuity_transactions/receipt_validation.py",
+        ".agents/_tools/continuity_transactions/test_receipt_validation.py",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000231",
+  "successor": null
+}

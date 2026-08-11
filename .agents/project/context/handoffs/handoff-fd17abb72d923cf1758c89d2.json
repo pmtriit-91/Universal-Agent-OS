@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-fd17abb72d923cf1758c89d2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3c2-migration-predecessor-rollback",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "f6dcc36441656eb7648042e0d3645128f3360d66",
+  "created_at": "2026-08-11T01:50:38Z",
+  "verified_outcomes": [
+    "The apply owner now admits a post-apply MIGRATION_REQUIRED state only for an exact rollback from generation 2 to the registered generation-1 predecessor with matching plan metadata and doctor source/target evidence.",
+    "The receipt validator admits semantic topology migration-required so the durable rollback receipt accurately preserves the verified doctor state instead of weakening or mislabeling semantic completeness.",
+    "Focused apply and receipt-validation shards remain exactly 10/10. The end-to-end proof restores generation-1 catalog bytes exactly, emits a verified rollback receipt with source generation 2 and target generation 1, and continues to reject generation-0 rollback while outer recovery preserves generation 2.",
+    "The exact 24-shard final-state supervisor passed behavior plus boundary 102/102, compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core 428/428, capacity, and diff with a 120-second watchdog, five-second heartbeat, and zero automatic retry.",
+    "Final Review returned PASS_AFTER_REMEDIATION because the first invocation stopped at lifecycle after 21 passing shards when the generated Core manifest was stale. The manifest was regenerated with exactly 428 entries and every post-remediation final-state invocation passed. Capacity remained ADMITTED at 77/180 source-test lines, 47/120 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit f6dcc36 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The application-owned canonical catalog remains generation 1 and byte-unchanged. P2a3c3a must first plan and freeze the exact canonical migrate transaction before any confirmed apply.",
+    "A successful canonical migration will initially retain stale reference metadata and only 1/6 required authority available; P2a3c3b remains the separately checkpointed generation-2 refresh required before P2a4 or P2a5 can open.",
+    "Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, open only P2a3c3a planning on the canonical generation-1 catalog. Produce and review the exact migration plan, backup paths, transaction receipt path, source inventory, critical set, contract hashes, expiration, Git head, rollback target, capacity envelope, and recovery checkpoint before any confirmed apply. Keep P2a3c3b, P2a4+, deferred W6 shards, hosted CI, and all unrelated source owners blocked. Do not apply the canonical transaction until the planning/freeze checkpoint is durably reviewed and its exact writable data paths are admitted.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_transactions/apply_engine.py",
+      "sha256": "d3f85c1dfdd052aeb721412e3c501fa637177eff9ce90a7c862aa4a5cca7b275",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_apply_engine.py",
+      "sha256": "4a4d417d2e7016fbf84cf64d01a8e21167e6d179b15d8dea94253c2483f2acbf",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/receipt_validation.py",
+      "sha256": "6e49e47e47fbfb8815e8cd78d16bd5f508c5e762c402a62a1e31dbf2158ec06b",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_receipt_validation.py",
+      "sha256": "8e4469715098b55d67d40644e314784a8acbe10f184716b74313a1ebd815a572",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "a1455a5ec1832d787aee2e96b463ba13d2ec6a7ed2f3c939b783c9c97a88375a",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "55321df61c7e1a704fd35f654bf59dd96684407c774c449bd318f14f473a8288",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "e275a7849af0652603400ca784338022433df90cf9889992e53ae38cef29aab6",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fdb5d3e578f54a50a43629d8e59fb12f83ebb9cf9a04e0c2f73294432cf4897a",
+      "git_commit": "f6dcc36441656eb7648042e0d3645128f3360d66"
+    }
+  ],
+  "content_sha256": "98c560c80cc85e70ecb30bcb44704e5ad6bb77abddb6201a21797d2c144ac15f"
+}
