@@ -196,6 +196,19 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   proof. Suite 19 shard sau remediation đạt behavior `64/64`, static, governance,
   provenance, lifecycle/Core, capacity và diff; `257/260` source-test, `16/120`
   docs, zero data, cardinality `40`, zero retry.
+- P2a3c3b0 đã đóng tại content `06b5d39`, handoff `90468d6`, refresh `d83b537`,
+  receipt `handoff-c4a8a1990f5f06f3b4474ab9`. P2a3c3b1 claim `bb64402` giữ doctor
+  `FRESH`; fresh plan `f43eb730547838776f25187e` đạt pre/post-apply `8/8 + 8/8`.
+  Transaction `continuity-tx-599a47fcea167fa76f77fa52` và backup
+  `continuity-backup-8a0a7ca99ff00eca9dab078c` giữ generation `2→2`, exact sáu
+  data path, authority `6/6`; Genesis là state-aware missing duy nhất. Data growth
+  `12369/65536`, zero source-test.
+- Final Review P2a3c3b1 là `PASS_AFTER_REMEDIATION`: live proof đầu dừng `5/8` do
+  working docs/manifest dirty; exact applied plan/receipt proof sau đó đạt `8/8`.
+  Exact 20-shard suite đạt canonical/owner behavior `55/55`, compile/Ruff/Pyright,
+  workspace compile + Pyright `375` Python file, docs/phase `6/6 + 6/6`, portable
+  `12/12`, provenance `10/10`, lifecycle/Core `429/429`, capacity và diff. Capacity
+  zero source-test, `39/120` docs, `12369/65536` data, cardinality `40`, zero retry.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -222,11 +235,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review và handoff P2a3c3b0; không apply plan
+1. Handoff P2a3c3b1; không apply plan
    `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
-2. Sau P2a3c3b0 handoff mới claim P2a3c3b1, regenerate generation-2 refresh tại
-   clean HEAD và yêu cầu receipt checkpoint đạt `6/6` required available.
-3. Giữ P2a4+ và deferred W6 shard blocked đến P2a3c3b1 handoff.
+2. Giữ P2a4+ và deferred W6 shard blocked đến P2a3c3b1 handoff.
+3. Sau handoff, đọc registry để mở đúng next multi-generation/partial-loss child.
 4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 

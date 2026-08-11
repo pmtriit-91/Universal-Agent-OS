@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "transaction_id": "continuity-tx-599a47fcea167fa76f77fa52",
+  "operation": "refresh",
+  "status": "applied",
+  "project_id": "universal-agent-os",
+  "base_commit": "bb644023d4758b538dc3b26df7dc203aa7e66171",
+  "applied_at": "2026-08-11T02:59:14Z",
+  "source_generation": 2,
+  "target_generation": 2,
+  "binding_sha256": "151dc28eb29fc46ef241f583906efd109be804530305f0f21107e00933091db5",
+  "adapter_fingerprint_sha256": "3342b232dfc1f2f7e8e5d8d9b72c2fff75e52e0097ee17c4d39910aee52beed1",
+  "record_type_registry_sha256": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
+  "recovery_profile_sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
+  "migration_registry_sha256": "d8b2af4aee15fcf9e3f2c85c3150f2898e35eb4a31cb5e09130d390c84f867ca",
+  "before_catalog_sha256": "0f20560c83e06203fb3f007f185bf5692b56244beed242fbbc2f19b6824df4dd",
+  "after_catalog_sha256": "7159879226cbe747951bfd3f7d94e70a5f9a8ac4e33fd40aa2078ef67fe576c8",
+  "source_inventory_sha256": "dbedffabe439c41b3f9954f790ada2839a1799924f77306da4f3b1308f813584",
+  "critical_set_before": [
+    "active-task-ledger",
+    "agent-os-release",
+    "context-manifest",
+    "current-status",
+    "project-binding",
+    "project-genesis",
+    "roadmap"
+  ],
+  "critical_set_after": [
+    "active-task-ledger",
+    "agent-os-release",
+    "context-manifest",
+    "current-status",
+    "project-binding",
+    "project-genesis",
+    "roadmap"
+  ],
+  "unknown_fields_sha256": null,
+  "backup": {
+    "backup_id": "continuity-backup-8a0a7ca99ff00eca9dab078c",
+    "index_path": "project/context/continuity-backups/continuity-backup-8a0a7ca99ff00eca9dab078c/index.json",
+    "index_sha256": "fff96d3d694c322c2531df28d434fcaf6382bedda0db52d5eb52c37dc6a134f9"
+  },
+  "semantic_completeness": {
+    "topology_state": "complete",
+    "authority_state": "partial",
+    "reason_codes": [
+      "CONTINUITY_STATE_AWARE_SOURCE_MISSING"
+    ]
+  },
+  "rollback_verified": true,
+  "source_deleted": false,
+  "owner_confirmation_performed": false,
+  "raw_conversation_stored": false,
+  "commit_created": false,
+  "push_performed": false,
+  "content_sha256": "348be1f1fb4d1bffc8cccb6f9694ed798ddd542a59a9ec445f47d36bc554d101"
+}

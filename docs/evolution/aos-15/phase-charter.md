@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3b0 handoff**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3b1 handoff**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates và P2a3c3a handed off; P2a3c3b0 handoff pending |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a3c3b0 handed off; P2a3c3b1 handoff pending |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -253,6 +253,15 @@ Final Review P2a3c3b0 `PASS_AFTER_REMEDIATION`: full doctor pre-commit được 
 exact authority-boundary proof để không trộn historical evidence dirty ngoài scope;
 suite 19 shard đạt behavior `64/64`, static/governance/provenance, lifecycle/Core,
 capacity và diff. P2a3c3b1 chỉ mở sau handoff/refresh checkpoint này.
+P2a3c3b0 đóng tại handoff `90468d6`, refresh `d83b537`. P2a3c3b1 claim `bb64402`
+tạo fresh plan `f43eb730547838776f25187e`, đạt pre/post-apply `8/8 + 8/8` và confirm
+đúng một lần. Canonical generation giữ `2→2`; transaction/backup mới ghi exact sáu
+data path, authority đạt `6/6` required available và chỉ Genesis còn state-aware
+missing.
+Final Review P2a3c3b1 `PASS_AFTER_REMEDIATION`: live pre-commit proof bị docs/manifest
+dirty làm nhiễu và được bind lại bằng applied plan/receipt exact. Suite 20 shard đạt
+behavior `55/55`, workspace compile/Pyright `375` file, static/governance/provenance,
+lifecycle/Core `429/429`, capacity và diff; zero retry. Handoff đang pending.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

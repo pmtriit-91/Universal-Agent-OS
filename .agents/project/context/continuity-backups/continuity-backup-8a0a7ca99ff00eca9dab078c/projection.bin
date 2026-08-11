@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "catalog_id": "continuity-universal-agent-os",
+  "catalog_revision": 4,
+  "catalog_sha256": "0f20560c83e06203fb3f007f185bf5692b56244beed242fbbc2f19b6824df4dd",
+  "registry_sha256": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
+  "profile_sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
+  "boot_references": [
+    {
+      "reference_id": "project-binding",
+      "record_type": "project-binding",
+      "profile_role": "project-binding",
+      "readiness": "available"
+    }
+  ]
+}

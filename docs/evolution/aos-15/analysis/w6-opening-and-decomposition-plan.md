@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c3a HANDED_OFF; P2a3c3b0 HANDOFF PENDING;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c3b0 HANDED_OFF; P2a3c3b1 HANDOFF PENDING;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c3b0 claim-edge admission]
+            P2a multi-generation [active at P2a3c3b1 authority refresh]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -123,8 +123,8 @@ handoff hoàn chỉnh.
 | P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Handed off `30bc1e3`; refresh `315bfb1` |
 | P2a3c3a | Apply reviewed canonical generation 1→2 migration | Handed off `974e452`; refresh `da97d58` |
 | P2a3c3b | Parent refresh canonical generation-2 authority metadata | `STOP_AND_SPLIT` on claim/self-reference ordering |
-| P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Final Review pass; handoff pending |
-| P2a3c3b1 | Apply generation-2 canonical authority refresh | Blocked by P2a3c3b0 |
+| P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Handed off at `90468d6`; refresh `d83b537` |
+| P2a3c3b1 | Apply generation-2 canonical authority refresh | Final Review pass; handoff pending |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
 | P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a3c + P2a4b |
@@ -790,6 +790,24 @@ nhưng tắt handoff-evidence ngoài scope. Exact 19-shard invocation sau remedi
 authority, compile/Ruff/Pyright, docs/phase `6/6 + 6/6`, portable `12/12`, provenance
 `10/10`, lifecycle/Core, capacity và diff; zero automatic retry. Capacity đạt
 `257/260` source-test, `16/120` docs, zero data và cardinality `40`.
+
+P2a3c3b0 đóng tại content `06b5d39`, handoff `90468d6`, refresh `d83b537`, receipt
+`handoff-c4a8a1990f5f06f3b4474ab9`. P2a3c3b1 claim `bb64402` giữ Context Memory
+`FRESH`; fresh plan `f43eb730547838776f25187e` đạt pre-apply `8/8`, generation
+`2→2`, critical set `7/7`, target `6/6` required available và được confirm đúng một
+lần. Transaction `continuity-tx-599a47fcea167fa76f77fa52` cùng backup
+`continuity-backup-8a0a7ca99ff00eca9dab078c` ghi exact sáu data path. Post-apply
+`8/8` xác nhận receipt/backup byte-exact, authority `6/6`, Genesis là state-aware
+missing duy nhất; data growth `12369/65536`, zero source-test.
+
+Final Review P2a3c3b1: **PASS_AFTER_REMEDIATION**. Invocation đầu dừng `5/8` vì
+working docs/manifest làm nhiễu live counter/doctor; exact applied plan/receipt proof
+thay thế bind đủ sáu data path cùng ba docs/manifest và semantic checkpoint. Exact
+20-shard invocation sau remediation đạt canonical/owner behavior `55/55`, helper
+compile/Ruff/Pyright, workspace compile + Pyright trên `375` Python file, docs/phase
+`6/6 + 6/6`, portable `12/12`, provenance `10/10`, lifecycle/Core `429/429`,
+capacity và diff; zero retry. Capacity là zero source-test, `39/120` docs,
+`12369/65536` data bytes và cardinality `40`.
 
 ## Acceptance theo sub-plan còn mở
 

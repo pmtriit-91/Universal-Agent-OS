@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3c3b0-claim-edge-freshness",
-  "created_at": "2026-08-11T02:48:02Z",
+  "release_id": "aos15-w6-p2a3c3b1-generation-two-authority-refresh",
+  "created_at": "2026-08-11T03:04:12Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "92a101b0df33f96f33a7636ac6d599ae3b644884"
+    "created_from_repository_head": "bb644023d4758b538dc3b26df7dc203aa7e66171"
   },
   "excluded_scopes": [
     "project/**",
