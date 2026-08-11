@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0c71bdf3a13d316c7e2d8cb4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a4b0-restore-generation-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89",
+  "created_at": "2026-08-11T04:06:57Z",
+  "verified_outcomes": [
+    "P2a4b0 đã nâng dependency-plan fixture lên descriptor bốn field generation 2 mà không đổi dependency-order assertions; owner shard đạt 10/10.",
+    "Restore admission nay phân biệt generation mismatch, bind canonical migration_extensions envelope hash, và chỉ nhận chuỗi migration liền kề đã đăng ký đi đến generation đích. Focused shard đạt 10/10, target-analysis 8/8 và W5 restore regression 23/23.",
+    "Final Review PASS trên exact 17-step invocation: generation proofs, compile, Ruff, Pyright, documentation/phase, portable paths, provenance, lifecycle, Core 431/431, capacity và diff đều pass với attempt một, watchdog 120s, heartbeat 5s và zero automatic retry.",
+    "Capacity đạt 261/320 source-test line, 34/120 documentation line, zero data mutation và direct _tools cardinality 40. Content commit ff47cce đã push origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a5 multi-generation activation chưa được claim và chỉ được mở sau terminal handoff cùng final Context Memory refresh của P2a4b0.",
+    "Project Genesis tiếp tục state-aware missing theo owner truth; stale refresh plan và rollback specimen lịch sử vẫn không được apply.",
+    "Hosted CI chưa được claim. Context Memory còn 23 historical unrecoverable evidence warnings đã biết và nonblocking."
+  ],
+  "next_action": "Commit/push terminal handoff, refresh Context Memory về FRESH, rồi đọc W6 registry và inventory/claim riêng P2a5 activation. Không kéo partial-loss P2b hoặc clean-clone P2c vào P2a5 và không reuse stale refresh/rollback specimen.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability_restore/target_analysis.py",
+      "sha256": "f9642ccfb61228ab882d914b4d4e771a1dbffaa145ee114b7df873ea56a9b5b6",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_generation_path_extension.py",
+      "sha256": "0a1b779b1dd655e7512c9e456805cbe52eb61355932bbf8ad3b906501e4db5e7",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_dependency_plan.py",
+      "sha256": "62a763b2e3f5d6524f9c11a45afb2ca667eb4b46df6eeb0f7f7b4515850f1ebb",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/topology.json",
+      "sha256": "cdc3a9926053a01e744f30f7bb39a09e234e1963632631c2d433ee9876ebdfe7",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "61b79e30ef50bdeebd5cacc1a2119da0a4d7ec86e82137298da52c19f670f449",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "386bf223d0b8cd680539cd6163f6b148e80e7532adae9f973c7ce7cf829b6737",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "628fa1481aacb82504ac68c4f28694e49d6c652b956ae0fee3f64804e1894040",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "49987df5eb2927ef9850f1db42fbcc6e79d459c6b5c94f2aed57e21211dca1b4",
+      "git_commit": "ff47cce6d88c54a4878907d1938cb87824b83c89"
+    }
+  ],
+  "content_sha256": "c5f19f46a51c515c16c4587a0fd52b1638f9375e340e29d18543dd0c2201dc3b"
+}
