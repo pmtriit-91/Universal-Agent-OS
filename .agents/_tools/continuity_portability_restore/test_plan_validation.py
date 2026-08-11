@@ -65,10 +65,13 @@ def main() -> None:
     with patch.object(service, "validate_restore_plan", return_value=["PATCHED"]):
         patched = service.validate_restore_plan({}, "unused")
     facade = (TOOLS_ROOT / "agent_os_continuity_portability_restore.py").read_text()
+    apply_source = (
+        TOOLS_ROOT / "continuity_portability_restore/apply_orchestration.py"
+    ).read_text()
     check(
         "instance-monkeypatch-and-apply-caller-remain-compatible",
         patched == ["PATCHED"]
-        and "errors = self.validate_restore_plan(plan, plan_id)" in facade,
+        and "errors = self.validate_restore_plan(plan, plan_id)" in apply_source,
     )
     method = method_node(source)
     method_hash = hashlib.sha256(

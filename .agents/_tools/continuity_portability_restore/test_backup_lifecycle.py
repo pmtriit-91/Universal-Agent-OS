@@ -162,7 +162,7 @@ def main() -> None:
         "module-shard-topology-and-facade-ratchets-hold",
         len(source.splitlines()) <= 240
         and len(shard_source.splitlines()) <= 210
-        and len(topology["entries"]) == 10
+        and len(topology["entries"]) == 11
         and len(facade_source.splitlines()) < 849,
     )
 

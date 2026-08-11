@@ -18,6 +18,8 @@ from continuity_portability_restore.backup_validation import (  # noqa: F401
     RestoreBackupValidationMixin,
 )
 from continuity_portability_restore.contracts import (
+    _PLAN_ID,  # noqa: F401 - stable facade re-export
+    _RECEIPT_DIR_AGENT_REL,  # noqa: F401 - stable facade re-export
     BACKUP_ID,  # noqa: F401 - stable facade re-export
     RESTORE_BACKUP_FIELDS,  # noqa: F401 - stable facade re-export
     RESTORE_BACKUP_FILE_FIELDS,  # noqa: F401 - stable facade re-export

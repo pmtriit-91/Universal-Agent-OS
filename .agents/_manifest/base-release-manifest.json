@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2c-clean-clone-recovery",
-  "created_at": "2026-08-11T06:54:44Z",
+  "release_id": "aos15-w6-p3a-r1-restore-owner-contract-repair",
+  "created_at": "2026-08-11T07:23:07Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1dcce9faf5e4bd3a04f70ca5fcc9b80bd10a62ec"
+    "created_from_repository_head": "2d12741e5f80208472e6e3a4d2317eb2021ad02b"
   },
   "excluded_scopes": [
     "project/**",
@@ -180,7 +180,7 @@
     {
       "path": "_tools/agent_os_continuity_portability_restore.py",
       "type": "file",
-      "sha256": "12ac39a27404f4694cbdd5d8af2cec57095986588b9d2f318b15929516d5d154"
+      "sha256": "97de4f4fc1d533d50b3a9e9405438903d92158058a22cd214c383fce97c31bd3"
     },
     {
       "path": "_tools/agent_os_continuity_portability_retention_archive.py",
@@ -785,7 +785,7 @@
     {
       "path": "_tools/continuity_portability_restore/test_backup_lifecycle.py",
       "type": "file",
-      "sha256": "f396d5f5c3b7151ee0275ef06adcaf013331a56e9d5948d8a9d9a324778a00e5"
+      "sha256": "a133fa48f22261fe6a1f5e79dfad832d8f31faca5cbd0d9769053e9295af900f"
     },
     {
       "path": "_tools/continuity_portability_restore/test_backup_validation.py",
@@ -805,17 +805,17 @@
     {
       "path": "_tools/continuity_portability_restore/test_plan_validation.py",
       "type": "file",
-      "sha256": "a900f913a7ce90a132ed2fb2a1abb70803cc9a2813d4c77bc967e7d6ef7c59d4"
+      "sha256": "a8f87ecc967da978727e29af37aeec34e52e9b346e5f196c7cef47e5d6e6266f"
     },
     {
       "path": "_tools/continuity_portability_restore/test_receipt_builder.py",
       "type": "file",
-      "sha256": "a68f2034ca6a0f9dc96d5c8a59c19d4bfc25ce69ab41d7c61467da669547d03f"
+      "sha256": "fe10a81a535bacff714f1ade97363a7c365ef8caf1e604e43c7fe01b96883e37"
     },
     {
       "path": "_tools/continuity_portability_restore/test_receipt_validation.py",
       "type": "file",
-      "sha256": "645a750eed5ad4daac5638658ddbf5b3a2f2b9b9bc5d914552fce66b1f888c36"
+      "sha256": "efd4f36978fcf9ade8cef9448b1933e7bbdc160ec3c6daa03cdc95696d9c472b"
     },
     {
       "path": "_tools/continuity_portability_restore/test_stage_plan.py",
