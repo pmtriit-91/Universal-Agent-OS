@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000248",
+  "sequence": 248,
+  "records": [
+    {
+      "id": "aos15-w6-p3b2-hosted-ci-observability-plan",
+      "title": "Plan token-efficient hosted CI observability and staged diagnostics",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "1abd24d245791296a225ae90353dcc95119af4d4",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T09:43:48Z",
+      "updated_at": "2026-08-11T09:47:29Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".agents/project/context/handoffs/handoff-d0e591271e242b18b1dbb9f0.json",
+        ".github/workflows/agent-os-ci.yml",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000247",
+  "successor": null
+}

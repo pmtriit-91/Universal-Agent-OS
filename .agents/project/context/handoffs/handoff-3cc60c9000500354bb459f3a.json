@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3cc60c9000500354bb459f3a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b2-hosted-ci-observability-plan",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "1abd24d245791296a225ae90353dcc95119af4d4",
+  "created_at": "2026-08-11T09:47:29Z",
+  "verified_outcomes": [
+    "P3b2 defines a minimum architecture that preserves the release gate: Ubuntu, macOS and Windows must pass in the same authorized release run; diagnostic runs cannot satisfy P3b.",
+    "The plan bounds agent-visible observation to compact status polling, one terminal job-list read, 4 KiB per OS and 12 KiB per run, with raw failed-step tail limited to 200 lines or 16 KiB only when the summary lacks a reason code.",
+    "The proposed per-OS result contract is allowlisted, redacted and capped at 8 KiB; it records exact authority fields, durations, pass counts and bounded failure coordinates without environment dumps, secrets, raw logs or user-home paths.",
+    "Implementation is decomposed into P3b2a compact result producer and P3b2b workflow summary binding. Optional P3b2c targeted diagnostics opens only after an ambiguous hosted failure and never creates the default OS-by-shard matrix.",
+    "Architecture challenge resolved two blockers before implementation: summary steps must not swallow the original exit code, and the profile must make diagnostic evidence ineligible for release acceptance. Artifact leakage/storage, action provenance and REST credential ownership remain explicit material controls.",
+    "Final Review passed for the docs-only child: documentation governance 6/6, phase review 6/6, portable paths 12/12, provenance 10/10, Core 433/433 and diff checks. Capacity was ADMITTED at zero source-test/data and 155/180 documentation lines across four non-generated paths.",
+    "Content commit 1abd24d is pushed to origin/main. P3b2 changed no workflow or source, dispatched no hosted runner and made no new platform claim."
+  ],
+  "unresolved_risks": [
+    "Owner review is required before P3b2a or P3b2b implementation because workflow observability changes move the exact workflow digest and therefore the future hosted authority tuple.",
+    "P3b2a must prove deterministic failure/timeout summaries, redaction, byte ceilings and Windows newline compatibility while preserving the original exit status.",
+    "P3b2b must pin any artifact action to an exact commit and prove an always-running summary/upload path cannot turn a failed test job into success or hide the original failure.",
+    "P3b remains REMEDIATION_REQUIRED until one newly authorized release run passes all three OS; P3c remains blocked until then."
+  ],
+  "next_action": "Present the P3b2 architecture and diagram to the owner. If approved, claim P3b2a only with a fresh capacity inventory; do not mutate the workflow, open P3b2b, install a GitHub integration or dispatch hosted CI in the same task.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "5bb428ec3120d972bf1a9d509d8b77de359139e93fca206f39530cb33296f6e6",
+      "git_commit": "1abd24d245791296a225ae90353dcc95119af4d4"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "70dd2c1a5b891515a7f98f9f7a032f7ad01bec5bb25e27618b247dea4c2cee12",
+      "git_commit": "1abd24d245791296a225ae90353dcc95119af4d4"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-d0e591271e242b18b1dbb9f0.json",
+      "sha256": "f74d11ef47da6b9a8e0724dd0ca615df89a802076d6e2b552a5cb1a86cae2629",
+      "git_commit": "1abd24d245791296a225ae90353dcc95119af4d4"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "62d07a65cfa131089ad5604b6e0768826dbebabc9e57c4ca0af01fa20cb05993",
+      "git_commit": "1abd24d245791296a225ae90353dcc95119af4d4"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "1bc3f363cefe48330314f4dde20ff4d5f3e95bab896055c554f4269458544485",
+      "git_commit": "1abd24d245791296a225ae90353dcc95119af4d4"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "cb564c0c055dac0895244205392ae17677fbc8359e1586129182e113eeb407c7",
+      "git_commit": "1abd24d245791296a225ae90353dcc95119af4d4"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d928d4307d32c532e7b3ab8d2c0348f3cb212bb010f2a770cae8fabc55f096be",
+      "git_commit": "1abd24d245791296a225ae90353dcc95119af4d4"
+    }
+  ],
+  "content_sha256": "342def1a9eec445ec325caa1b3a0bf3a46dc6fa9658a2d8b7978a5056b65f3e6"
+}
