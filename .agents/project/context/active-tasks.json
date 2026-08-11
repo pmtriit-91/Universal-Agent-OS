@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a5-multi-generation-activation",
-      "title": "Activate the multi-generation portability shard",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_portability/test_multi_generation.py",
-        ".agents/_tools/test-continuity-portability-w6.py",
-        ".agents/_tools/continuity_portability/topology.json",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "19ddf9da89cf6d00b1f40f364e08ba6d50959c34",
-      "status": "active",
-      "claimed_at": "2026-08-11T04:11:58Z",
-      "updated_at": "2026-08-11T04:11:58Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-0c71bdf3a13d316c7e2d8cb4.json",
-        ".agents/_tools/continuity_portability/test_migration_chain.py",
-        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py",
-        ".agents/_tools/continuity_portability/test_export_generation_extension.py",
-        ".agents/_tools/continuity_portability_restore/test_generation_path_extension.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9eacbde5e8d9a581229c3aa44fc3dad5e64b9c6d511ef2c123cf8f058cdd2769"
+    "sha256": "37acbd7307d2952fdcd17c7d7ca030b0c71212ff087afbd827883fd9ccf975a8"
   }
 }
