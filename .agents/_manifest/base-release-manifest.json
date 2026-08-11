@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3a-r1-restore-owner-contract-repair",
-  "created_at": "2026-08-11T07:23:07Z",
+  "release_id": "aos15-w6-p3b1-hosted-timeout-sharding-remediation",
+  "created_at": "2026-08-11T08:49:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2d12741e5f80208472e6e3a4d2317eb2021ad02b"
+    "created_from_repository_head": "aa3a6eccba25cb2d46059f0891121577358059ac"
   },
   "excluded_scopes": [
     "project/**",
@@ -985,7 +985,7 @@
     {
       "path": "_tools/eval_diagnostics/test_structured_diagnostics.py",
       "type": "file",
-      "sha256": "61db1a219dbfa7d71f43bb7dff83dcba062049a6f827c5c443a4a656487c2b04"
+      "sha256": "e4d7395023eb3b9bfd85f72a96b687c4b6c017c994848cf3b454a2dc73cc4219"
     },
     {
       "path": "_tools/eval_diagnostics/test_support.py",
@@ -1040,7 +1040,7 @@
     {
       "path": "_tools/lifecycle/test_committed_whitespace.py",
       "type": "file",
-      "sha256": "3924a82a402b6098c7dff6c47fe63d7d14a70e93a50e27cc89623875c05ca9c9"
+      "sha256": "14fa40c1002b777ce484b7e96894b8e8cb3b37ed5da5a587c84095fc0076e0bd"
     },
     {
       "path": "_tools/lifecycle/test_core_validation.py",
@@ -1260,7 +1260,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "38cc0c5ddea018c3e5e1f4eef5f7328b3591843591d0daa4737176d28c206fbf"
+      "sha256": "e6afaa3b18bf2954f8030e0cb4984fa8716ff9a40e89bcabb4d0649cccabcc6a"
     },
     {
       "path": "_tools/test-context-memory.py",
@@ -1680,7 +1680,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "a49aa20faa76d277445c37f6319c4c9128c14b755d6618250d61acfc846d9f9e"
+      "sha256": "3d8dded8b10626517c6abd192d11baed617175dafc14f59cc888301046729771"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

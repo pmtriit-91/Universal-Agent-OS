@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P3b0 hosted authority inventory**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P3b1 hosted timeout remediation**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a handed off; P3b0 authority inventory active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a/P3b0 handed off; run #107 failed; P3b1 active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -100,9 +100,11 @@ W6 đóng đúng sáu gates:
 6. clean-clone release proof.
 
 Cả sáu gate, BR remediation, NAV containment, local integration và exact source
-freeze đã handoff. P3b0 chỉ inventory hosted-run authority/terminal contract; P3b
-hosted proof vẫn cần explicit owner authority. Release chỉ mở sau hosted proof và
-Cumulative Phase Review Gate.
+freeze đã handoff. P3b0 đã đóng; authorized run #107 giữ Ubuntu success nhưng macOS
+per-eval timeout và Windows job timeout nên verdict `REMEDIATION_REQUIRED`, zero
+rerun. P3b1 chỉ sửa hosted eval scheduling/time budget, không đổi Continuity semantic
+hoặc bỏ coverage. Release chỉ mở sau một exact authorized hosted proof đạt cả ba OS
+và Cumulative Phase Review Gate.
 
 ## Dependency và transition gates
 
@@ -121,6 +123,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
 - P3b dispatch phải bind exact terminal `main` head, P3a range base, workflow digest
   và zero active task; ba platform job phải thuộc cùng một run. Generic continue,
   commit hoặc push authority không thay thế explicit owner run authority.
+- Run #107 là failure evidence tại
+  [`evidence/aos15-w6-p3b-hosted-verification.json`](evidence/aos15-w6-p3b-hosted-verification.json):
+  Ubuntu `success`, macOS `failure`, Windows `cancelled`, zero automatic rerun. Mọi
+  workflow/head/digest mới sau P3b1 phải xin lại exact owner authority.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

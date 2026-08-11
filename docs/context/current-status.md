@@ -291,6 +291,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `72d5eabb7004ea6dbeac4b4057cf68bc270b8146` và cần xác nhận riêng của owner cho
   exact workflow/ref/head/base. Run evidence phải lấy qua GitHub UI/API đã được
   authorize; generic continue/commit/push không được suy diễn thành run authority.
+- Owner đã authorize exact dispatch và run
+  [`#107`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31473053274)
+  chạy đúng một lần trên `c7a2db5`, range base `72d5eab`, workflow digest
+  `2be95ab6…`. Run terminal `failure` sau `10m13s`, zero rerun: Ubuntu success
+  `1m44s`; macOS fail `5m31s` vì `continuity-offline-portability` timeout `120s`;
+  Windows bị job timeout `10m` và cancelled `10m09s`. Evidence:
+  [P3b hosted verification](../evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json).
+- P3b1 remediation được claim tại `aa3a6ec` với Capacity `ADMITTED`: giữ đủ `63`
+  eval/ba OS, tách offline portability thành shard-aware step, zero automatic rerun,
+  budget `260` source-test + `220` docs, cardinality `_tools` `40→40`. P3b/P3c vẫn
+  blocked; workflow/ref/head/digest mới phải xin owner authority mới sau terminal
+  remediation handoff/refresh.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -317,14 +329,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, commit/push và terminal handoff/refresh P3b0 inventory; không
-   dispatch trong inventory task.
-2. Yêu cầu owner cấp hoặc từ chối run authority riêng cho exact terminal
-   workflow/ref/head và range base. Nếu được cấp, dispatch đúng một manual run,
-   không auto-rerun; nếu không, giữ P3b ở trạng thái waiting authority.
-3. Chỉ sau khi Ubuntu/macOS/Windows của cùng run pass và evidence được bind exact
-   commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review Gate
-   vẫn là trigger trước AOS-15 release/handoff và AOS-16.
+1. Hoàn tất P3b1 selector/shard scheduling, focused/local verification, manifest,
+   Final Review, content commit, terminal handoff/refresh và push; không rerun hosted.
+2. Pin exact workflow blob/SHA-256, terminal `main` head và range base rồi xin owner
+   authority mới. Chỉ khi được cấp mới dispatch đúng một manual run tiếp theo.
+3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized run pass và evidence bind
+   exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
+   Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

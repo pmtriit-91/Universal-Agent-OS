@@ -15,7 +15,7 @@ jobs:
   verify:
     name: Verify (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -38,7 +38,9 @@ jobs:
         run: python .agents/_tools/agent_os_lifecycle.py verify-core
       - name: Validate routing paths
         run: python .agents/_tools/validate-routing-sync.py
-      - name: Run behavioral evals
-        run: python .agents/_tools/run-agent-os-evals.py
+      - name: Run bounded behavioral evals
+        run: python .agents/_tools/run-agent-os-evals.py --exclude-case-id continuity-offline-portability
+      - name: Run offline portability shards
+        run: python .agents/_tools/test-continuity-portability.py
       - name: Check whitespace
         run: python .agents/_tools/check-committed-whitespace.py --base "${{ inputs.base_commit }}"

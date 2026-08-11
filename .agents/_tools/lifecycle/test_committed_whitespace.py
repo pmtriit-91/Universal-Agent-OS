@@ -60,6 +60,16 @@ def main() -> None:
                     and '--base "${{ inputs.base_commit }}"' in workflow
                 ),
             },
+            {
+                "id": "hosted-evals-isolate-offline-portability",
+                "passed": (
+                    "timeout-minutes: 20" in workflow
+                    and "--exclude-case-id continuity-offline-portability" in workflow
+                    and "python .agents/_tools/test-continuity-portability.py" in workflow
+                    and workflow.index("--exclude-case-id continuity-offline-portability")
+                    < workflow.index("python .agents/_tools/test-continuity-portability.py")
+                ),
+            },
         ]
     )
     with tempfile.TemporaryDirectory(prefix="agent-os-whitespace-") as temporary:

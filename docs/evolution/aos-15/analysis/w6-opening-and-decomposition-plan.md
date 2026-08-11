@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b0 HOSTED AUTHORITY
-INVENTORY ACTIVE; HOSTED DISPATCH WAITING OWNER AUTHORITY**
+Trạng thái: **P0–P3a/P3b0 HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #107
+REMEDIATION_REQUIRED; P3b1 HOSTED TIMEOUT SHARDING ACTIVE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -68,8 +68,10 @@ SP0 control plane [done]
                 -> P2c clean-clone [done]
                   -> SP3 release
                        P3a local integration + source freeze [handed off]
-                         -> P3b0 hosted authority inventory [active]
-                           -> P3b authorized hosted evidence [waiting owner authority]
+                         -> P3b0 hosted authority inventory [handed off]
+                           -> P3b run #107 [failed; zero rerun]
+                             -> P3b1 hosted timeout sharding [active]
+                               -> P3b authorized hosted evidence [blocked by new authority]
                            -> P3c cumulative review + AOS-15 closeout [blocked]
 ```
 
@@ -142,8 +144,9 @@ không sửa receipt và không materialize canonical catalog.
 | Node | Outcome | Trạng thái/Dependency |
 | --- | --- | --- |
 | P3a | Local integration, exact source freeze và bounded aggregate | Handed off `a4a85e7`; refresh `7000232` |
-| P3b0 | Inventory authority, terminal dispatch contract và evidence schema | Active; claim `1d78c3a`; không dispatch |
-| P3b | Authorized hosted evidence trên platform bắt buộc | Waiting explicit owner run authority + terminal P3b0 handoff |
+| P3b0 | Inventory authority, terminal dispatch contract và evidence schema | Handed off `2528f5e`; refresh `c7a2db5` |
+| P3b | Authorized hosted evidence trên platform bắt buộc | Run #107 failed; blocked by P3b1 + new exact authority |
+| P3b1 | Shard hosted eval scheduling/time budget without dropping coverage | Active; claim `aa3a6ec` |
 | P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
 
 ## BR remediation lane
@@ -965,6 +968,31 @@ paths `12/12`, lifecycle `BOUND`, Core `433/433` và exact diff đều pass. Cap
 `ADMITTED` với zero source-test/data, `48/120` documentation line và đúng ba
 non-generated path; zero hosted dispatch/platform claim.
 
+Owner đã cấp quyền riêng cho exact terminal `main` head `c7a2db5`, workflow digest
+trên và range base P3a. Manual run
+[`#107`](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31473053274)
+được dispatch đúng một lần, event `workflow_dispatch`, bắt đầu
+`2026-08-11T08:24:25Z`, kết thúc `2026-08-11T08:34:37Z`, conclusion `failure`, zero
+automatic rerun. Ubuntu pass trong `1m44s`; macOS fail sau `5m31s` vì
+`continuity-offline-portability` chạm timeout `120s` tại shard
+`restore-rollback-and-diff-bounds`/scenario `restore-diff-output-bound`; Windows bị
+job timeout `10m` và cancel sau `10m09s`. Bằng chứng bền vững nằm tại
+[`aos15-w6-p3b-hosted-verification.json`](../evidence/aos15-w6-p3b-hosted-verification.json).
+
+Failure mở đúng task `aos15-w6-p3b1-hosted-timeout-sharding-remediation` tại claim
+commit `aa3a6ec`; không diễn giải thành lỗi Continuity logic và không rerun workflow.
+Capacity `ADMITTED` trên `10` non-generated path, budget `260` source-test + `220`
+docs, direct `_tools` cardinality `40→40`. Một outcome duy nhất là giữ đủ `63` eval
+và ba OS job nhưng tách offline portability ra khỏi aggregate runner thành bước dùng
+chính shard-aware harness có heartbeat `5s`, hard timeout `120s` mỗi shard,
+process-tree kill và zero retry; job ceiling là `20m`. Chỉ tăng timeout hoặc bỏ case
+đều bị loại. Final Review P3b1: **PASS** — aggregate `62/62`, offline `83/83` qua
+`11` shard, selector `18/18`, manual-CI `8/8`, docs/phase `6/6 + 6/6`, portable
+`12/12`, provenance `10/10`, static sạch, lifecycle/Core `433/433`; Capacity
+`143/260` source-test, `216/220` docs, cardinality `40`, zero blocker/material và
+zero hosted rerun. Sau handoff/refresh, workflow/ref/head/digest mới phải xin owner
+authority mới trước bất kỳ dispatch kế tiếp nào.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -978,7 +1006,8 @@ non-generated path; zero hosted dispatch/platform claim.
 - P3b0: inventory-only, zero source/test mutation, không dispatch; terminal handoff
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
-  pass trên cùng exact head và không có platform claim thiếu run authority.
+  pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
+  là failure evidence, không thỏa acceptance và không được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.
 

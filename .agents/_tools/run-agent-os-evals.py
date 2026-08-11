@@ -34,6 +34,15 @@ SENSITIVE_ASSIGNMENT = re.compile(
 BEARER_TOKEN = re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]+")
 
 
+class CaseSelectionError(ValueError):
+    """Fail-closed error for an invalid bounded eval selection."""
+
+    def __init__(self, reason_code: str, case_ids: list[str] | None = None) -> None:
+        self.reason_code = reason_code
+        self.case_ids = case_ids or []
+        super().__init__(reason_code)
+
+
 def load_json(path: Path, default: Any) -> Any:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -211,6 +220,43 @@ def mcp_tools() -> list[str]:
     return []
 
 
+def select_cases(
+    cases: list[dict[str, Any]],
+    *,
+    include_case_ids: list[str],
+    exclude_case_ids: list[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Select a deterministic non-empty eval shard without weakening the spec."""
+    if include_case_ids and exclude_case_ids:
+        raise CaseSelectionError("EVAL_CASE_SELECTION_MODES_CONFLICT")
+    case_ids = [case.get("id") for case in cases]
+    if any(not isinstance(case_id, str) or not case_id for case_id in case_ids):
+        raise CaseSelectionError("EVAL_CASE_ID_INVALID")
+    if len(set(case_ids)) != len(case_ids):
+        raise CaseSelectionError("EVAL_CASE_ID_DUPLICATE")
+    requested = include_case_ids or exclude_case_ids
+    unknown = sorted(set(requested) - set(case_ids))
+    if unknown:
+        raise CaseSelectionError("EVAL_CASE_SELECTION_UNKNOWN", unknown)
+
+    include = set(include_case_ids)
+    exclude = set(exclude_case_ids)
+    if include:
+        selected = [case for case in cases if case["id"] in include]
+        mode = "include"
+    else:
+        selected = [case for case in cases if case["id"] not in exclude]
+        mode = "exclude" if exclude else "all"
+    if not selected:
+        raise CaseSelectionError("EVAL_CASE_SELECTION_EMPTY")
+    return selected, {
+        "mode": mode,
+        "requested_case_ids": sorted(requested),
+        "selected_count": len(selected),
+        "spec_count": len(cases),
+    }
+
+
 def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
     case_type = case.get("type")
     result: dict[str, Any] = {"id": case.get("id"), "type": case_type}
@@ -293,10 +339,38 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Agent OS evals")
     parser.add_argument("--evals", default=str(DEFAULT_EVALS))
+    parser.add_argument("--include-case-id", action="append", default=[])
+    parser.add_argument("--exclude-case-id", action="append", default=[])
     args = parser.parse_args()
     spec = load_json(Path(args.evals), {})
     patterns = agentignore_patterns()
-    results = [evaluate(case, patterns) for case in spec.get("cases", [])]
+    cases = spec.get("cases", [])
+    if not isinstance(cases, list):
+        cases = []
+    try:
+        selected_cases, selection = select_cases(
+            cases,
+            include_case_ids=args.include_case_id,
+            exclude_case_ids=args.exclude_case_id,
+        )
+    except CaseSelectionError as error:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "version": spec.get("version"),
+                    "passed": 0,
+                    "total": 0,
+                    "results": [],
+                    "reason_codes": [error.reason_code],
+                    "case_ids": error.case_ids,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        raise SystemExit(2)
+    results = [evaluate(case, patterns) for case in selected_cases]
     passed = sum(1 for result in results if result.get("passed"))
     output = {
         "ok": passed == len(results),
@@ -305,6 +379,8 @@ def main() -> None:
         "total": len(results),
         "results": results,
     }
+    if selection["mode"] != "all":
+        output["selection"] = selection
     print(json.dumps(output, ensure_ascii=False, indent=2))
     sys.exit(0 if output["ok"] else 2)
 

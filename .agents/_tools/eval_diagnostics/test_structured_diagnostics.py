@@ -28,6 +28,37 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
         timeout_result,
         limited_failures,
     ) = structured_scenarios()
+    selected, selection = runner.select_cases(
+        [
+            {"id": "first"},
+            {"id": "offline"},
+            {"id": "last"},
+        ],
+        include_case_ids=[],
+        exclude_case_ids=["offline"],
+    )
+    try:
+        runner.select_cases(
+            [{"id": "first"}],
+            include_case_ids=["unknown"],
+            exclude_case_ids=[],
+        )
+    except runner.CaseSelectionError as error:
+        unknown_reason = error.reason_code
+        unknown_ids = error.case_ids
+    else:
+        unknown_reason = None
+        unknown_ids = []
+    try:
+        runner.select_cases(
+            [{"id": "first"}],
+            include_case_ids=["first"],
+            exclude_case_ids=["first"],
+        )
+    except runner.CaseSelectionError as error:
+        conflict_reason = error.reason_code
+    else:
+        conflict_reason = None
     return [
         {
             "id": "structured-output-keeps-only-failed-child",
@@ -95,6 +126,30 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
                 and "timeout-private" not in timeout_result.get("stderr", "")
                 and "[REDACTED]" in timeout_result.get("stderr", "")
             ),
+        },
+        {
+            "id": "bounded-selection-preserves-spec-order",
+            "passed": bool(
+                [case["id"] for case in selected] == ["first", "last"]
+                and selection
+                == {
+                    "mode": "exclude",
+                    "requested_case_ids": ["offline"],
+                    "selected_count": 2,
+                    "spec_count": 3,
+                }
+            ),
+        },
+        {
+            "id": "bounded-selection-rejects-unknown-case",
+            "passed": bool(
+                unknown_reason == "EVAL_CASE_SELECTION_UNKNOWN"
+                and unknown_ids == ["unknown"]
+            ),
+        },
+        {
+            "id": "bounded-selection-rejects-conflicting-modes",
+            "passed": conflict_reason == "EVAL_CASE_SELECTION_MODES_CONFLICT",
         },
     ]
 
