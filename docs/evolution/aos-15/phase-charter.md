@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a5 handed off; P2b final review pass |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2b handed off; P2c final review pass |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -304,6 +304,17 @@ Final Review P2b `PASS`: partial-loss, năm executable W6 gates, static,
 governance/provenance, lifecycle/Core, capacity và diff đều pass với attempt một,
 watchdog `120s`, heartbeat `5s`, zero retry; Core `432/432`, capacity `296/320`
 source-test, `32/120` docs, zero data, cardinality `40`. P2c chỉ mở sau handoff/refresh.
+P2b đã đóng tại content `90cb899`, handoff `12fefca`, refresh `d2521ee`. P2c claim
+`1dcce9f` activate case cuối `C26`: exact clean clone bind current Git HEAD, giữ
+critical set `7/7`, chứng minh đủ `6/6` required source byte-reachable, năm boot
+reference `available`, roadmap just-in-time và Genesis state-aware `missing` duy
+nhất; canonical continuity bytes và privacy boundary không đổi. Focused/ledger/
+lifecycle đạt `10/10 + 8/8 + 8/8`; direct/selected W6 đạt `1/1`, proof `3/3`.
+Final Review P2c `PASS`: clean-clone và năm predecessor gate, static, governance/
+provenance, lifecycle/Core `433/433`, capacity `390/420` source-test, `41/120` docs,
+zero data, cardinality `40` và diff đều pass với attempt một,
+watchdog `120s`, heartbeat `5s`, zero retry. Registry hiện đủ sáu executable case,
+zero deferred; P3a chỉ mở sau terminal handoff/refresh P2c.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

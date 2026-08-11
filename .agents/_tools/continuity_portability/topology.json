@@ -343,9 +343,23 @@
     {
       "entrypoint": "_tools/continuity_portability/test_clean_clone.py",
       "owner": "continuity-portability-w6-clean-clone",
-      "role": "deferred-registry-shard",
-      "depends_on": [],
+      "role": "executable-registry-shard",
+      "depends_on": [
+        "_tools/continuity_portability/test_clean_clone_recovery.py",
+        "_tools/context_memory/test_task_ledger_v2_clean_clone.py",
+        "_tools/lifecycle/test_health.py"
+      ],
       "focused_shard": "_tools/continuity_portability/test_clean_clone.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_portability/test_clean_clone_recovery.py",
+      "owner": "continuity-portability-w6-clean-clone-recovery-proof",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/agent_os_continuity_transactions.py",
+        "_tools/agent_os_context_memory.py"
+      ],
+      "focused_shard": "_tools/continuity_portability/test_clean_clone_recovery.py"
     }
   ]
 }

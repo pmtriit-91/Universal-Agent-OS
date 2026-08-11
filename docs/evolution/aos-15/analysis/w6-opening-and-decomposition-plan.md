@@ -129,8 +129,8 @@ handoff hoàn chỉnh.
 | P2a4b | Restore generation/path/extension validation | Split handed off `1764669`; refresh `cc5257d` |
 | P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Handed off `adb5713`; refresh `19ddf9d` |
 | P2a5 | Activate riêng `multi-generation` shard | Handed off `ade26a5`; refresh `947334c` |
-| P2b | Partial-loss recovery | Active; claim `573d40d` |
-| P2c | Clean-clone recovery proof | Blocked by P2b |
+| P2b | Partial-loss recovery | Handed off `12fefca`; refresh `d2521ee` |
+| P2c | Clean-clone recovery proof | Active; claim `1dcce9f` |
 
 P2a3a1, P2a3a2a, P2a3a2b và P2a3a3 là các child tuần tự, mỗi child có tối đa `8`
 non-generated path, đúng một concern, một focused shard tối đa `10` case, watchdog
@@ -899,6 +899,24 @@ portable, provenance, capacity, lifecycle, Core và diff; attempt một, watchdo
 deferred; Core `432/432`, capacity `296/320` source-test, `32/120` docs, zero data,
 cardinality `40`. P2c chỉ được claim sau content commit, terminal handoff và final Context
 Memory refresh của P2b.
+
+P2b đóng tại content `90cb899`, handoff `12fefca`, refresh `d2521ee`, receipt
+`handoff-df14b56f3ef3ec5dfc6124da`. P2c claim `1dcce9f` chuyển case cuối `C26`
+sang executable. Focused clone từ exact reachable Git HEAD tạo generation-2 refresh
+target mà không apply canonical data: critical set giữ `7/7`, sáu required source
+đều byte-reachable, năm boot reference đều `available`, roadmap vẫn just-in-time và
+Project Genesis là state-aware `missing` duy nhất. Canonical catalog/projection giữ
+nguyên byte và `raw_conversation_stored=false`. Focused proof đạt `10/10`, Task
+Ledger v2 clean-clone `8/8`, lifecycle/Genesis disclosure `8/8`; direct và selected
+W6 case đạt `1/1`, proof `3/3`.
+
+Final Review P2c: **PASS**. Exact suite pass clean-clone focused/direct/selected,
+năm predecessor W6 gate regression, registry, compile/Ruff/Pyright, docs/phase,
+portable, provenance, capacity, lifecycle, Core và diff; attempt một, watchdog
+`120s`, heartbeat `5s`, zero retry. Registry giữ sáu case đều executable và không
+còn deferred case; Core `433/433`, capacity `390/420` source-test và `41/120` docs,
+zero data, cardinality `40`. P3a chỉ được claim sau content commit, terminal handoff
+và final Context Memory refresh của P2c.
 
 ## Acceptance theo sub-plan còn mở
 

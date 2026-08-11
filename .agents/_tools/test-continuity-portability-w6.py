@@ -14,7 +14,7 @@ from typing import Any
 
 from continuity_portability.test_supervisor import supervise_command
 
-HARNESS_VERSION = "aos15-w6-p2b-v1"
+HARNESS_VERSION = "aos15-w6-p2c-v1"
 DEFAULT_TIMEOUT_SECONDS = 30
 MAX_TIMEOUT_SECONDS = 120
 HEARTBEAT_SECONDS = 5
@@ -26,6 +26,7 @@ EXECUTABLE_SHARD_IDS = {
     "stale-lock",
     "multi-generation",
     "partial-loss",
+    "clean-clone",
 }
 BASELINE_CASE_SET_SHA256 = (
     "711c31ab76f6466e26aeaa2c3955a7c796c951a74a1ab852f1d1f9f05ea67a7a"
@@ -117,7 +118,9 @@ def list_registry(entries: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "ok": True,
         "harness_version": HARNESS_VERSION,
-        "status": "partially_executable",
+        "status": (
+            "executable" if executable == len(entries) else "partially_executable"
+        ),
         "registered_cases": len(entries),
         "executable_cases": executable,
         "passed_cases": 0,

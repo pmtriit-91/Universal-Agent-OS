@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2b-partial-loss-recovery",
-  "created_at": "2026-08-11T06:33:44Z",
+  "release_id": "aos15-w6-p2c-clean-clone-recovery",
+  "created_at": "2026-08-11T06:54:44Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "573d40d8f1f57131caa3fedff80ddd271891ec0f"
+    "created_from_repository_head": "1dcce9faf5e4bd3a04f70ca5fcc9b80bd10a62ec"
   },
   "excluded_scopes": [
     "project/**",
@@ -570,7 +570,12 @@
     {
       "path": "_tools/continuity_portability/test_clean_clone.py",
       "type": "file",
-      "sha256": "1074e7948b670e98a8a6ce69784bdd1b7039b77e3e14647d08096fd739dc6bbb"
+      "sha256": "d75f5a4f1f5948509b2223ccb8d1d37aa59694f5ce8e181bbe61e5ebdd27f164"
+    },
+    {
+      "path": "_tools/continuity_portability/test_clean_clone_recovery.py",
+      "type": "file",
+      "sha256": "a66cb7d9941e6cb1504ebb8df9fd28f4ade83f44715a26b8601b69f353a09bfc"
     },
     {
       "path": "_tools/continuity_portability/test_cli_integration.py",
@@ -725,7 +730,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "a3c522733197b99c8ae4d9183e8768ab0f3b59e367efae95d54df84d86490590"
+      "sha256": "12a8ac645cadb3eefc5d3a91b478c28785f7cadc2831fa2a8a9ea134dd331044"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -1265,7 +1270,7 @@
     {
       "path": "_tools/test-continuity-portability-w6.py",
       "type": "file",
-      "sha256": "19710b0f4eeb3b8518901ab456f586407814046c986be5179e17eb874aebdcea"
+      "sha256": "7ddef338a4761e5b5c9ee46c1d31a03b6879cd9bf048a5e3a1cfa2242e5e4a80"
     },
     {
       "path": "_tools/test-continuity-portability.py",

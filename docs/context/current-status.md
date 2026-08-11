@@ -254,7 +254,19 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `1/1`, proof `3/3`. Final Review P2b `PASS`: năm executable W6 gates, registry,
   static, docs/phase, portable/provenance, lifecycle/Core `432/432`, capacity và
   diff pass; `296/320` source-test, `32/120` docs, zero data, cardinality `40`,
-  attempt một, watchdog `120s`, heartbeat `5s`, zero retry. P2c vẫn blocked.
+  attempt một, watchdog `120s`, heartbeat `5s`, zero retry.
+- P2b đã đóng tại content `90cb899`, handoff `12fefca`, refresh `d2521ee`, receipt
+  `handoff-df14b56f3ef3ec5dfc6124da`. P2c claim `1dcce9f` activate case cuối `C26`.
+  Focused exact clean clone đạt `10/10`: critical set `7/7`, required source `6/6`
+  byte-reachable, năm boot reference `available`, roadmap just-in-time, Genesis
+  state-aware `missing`, canonical continuity bytes và privacy boundary không đổi.
+- Task Ledger v2 clean clone cùng lifecycle/Genesis disclosure đạt `8/8 + 8/8`;
+  direct/selected W6 đạt `1/1`, proof `3/3`. Final Review P2c `PASS`: năm predecessor
+  W6 gates, registry, static, docs/phase, portable/provenance, lifecycle/Core
+  `433/433`, capacity `390/420` source-test, `41/120` docs, zero data, cardinality
+  `40` và diff pass; registry đủ `6` executable, zero deferred,
+  attempt một, watchdog `120s`, heartbeat `5s`, zero retry. P3a vẫn blocked đến
+  terminal handoff/refresh P2c.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -281,12 +293,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit và push content P2b sau exact Final Review; không apply plan
+1. Commit và push content P2c sau exact Final Review; không apply plan
    `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
 2. Chạy terminal Context Memory continue → refresh → handoff → commit/push → final
-   refresh cho P2b.
-3. Chỉ inventory/claim P2c clean-clone sau P2b handoff và final refresh; P3 vẫn
-   blocked.
+   refresh cho P2c.
+3. Chỉ inventory/claim P3a local integration/source freeze sau P2c handoff và final
+   refresh; P3b/P3c vẫn blocked.
 4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 
