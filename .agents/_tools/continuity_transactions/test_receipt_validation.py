@@ -20,7 +20,7 @@ owner = importlib.import_module("continuity_transactions.receipt_validation")
 METHODS = ("validate_backup_index", "validate_transaction_receipt")
 METHOD_HASHES = {
     "validate_backup_index": "2579043c877c5b8efffa11e5597120b639372e563e70c66b597764f7bb26da05",
-    "validate_transaction_receipt": "75152479972ec65e29646fd0c044c7413d074a7964e67f8d98ad8ceb310188de",
+    "validate_transaction_receipt": "3dba92e540fe829d4cea5c746b66b36c0987a7984801363fb78b460176c27f45",
 }
 SIGNATURES = {
     "validate_backup_index": "(self, index: 'Any', backup_id: 'str') -> 'list[str]'",
@@ -142,6 +142,13 @@ def main() -> None:
     instance.valid_critical_set = lambda value: True
     instance.path, instance.backup_index = lambda relative: Path(relative), lambda value: ({}, [])
     owner.read_bytes, owner.sha256_bytes = lambda path: b"index", lambda value: digest
+    migration_required_receipt = deepcopy(receipt)
+    migration_required_receipt["semantic_completeness"] = {
+        "topology_state": "migration-required",
+        "authority_state": "unavailable",
+        "reason_codes": ["CONTINUITY_MIGRATION_REQUIRED"],
+    }
+    migration_required_receipt["content_sha256"] = owner.receipt_hash(migration_required_receipt)
     extra_receipt, wrong_receipt = deepcopy(receipt), deepcopy(receipt)
     extra_receipt["unexpected_authority"] = "fail-closed"
     extra_receipt["content_sha256"] = owner.receipt_hash(extra_receipt)
@@ -149,6 +156,7 @@ def main() -> None:
     wrong_receipt["content_sha256"] = owner.receipt_hash(wrong_receipt)
     check("receipt-valid-and-rehashed-tampering-fails-closed",
           instance.validate_transaction_receipt(receipt, transaction_id) == []
+          and instance.validate_transaction_receipt(migration_required_receipt, transaction_id) == []
           and instance.validate_transaction_receipt(extra_receipt, transaction_id)
           == ["CONTINUITY_TRANSACTION_RECEIPT_INVALID"]
           and instance.validate_transaction_receipt(wrong_receipt, transaction_id)

@@ -130,6 +130,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   Review sửa duy nhất projection lịch sử còn route finding đã resolve; capacity
   `17/180` source-test, `37/120` docs, zero data,
   cardinality `40`.
+- P2a3c1 đã đóng tại content `3f40bb0`, handoff `2f75f3b`, refresh `aa85819`, receipt
+  `handoff-c706ec379611c0fcc98ba08b`.
+- P2a3c2 được claim tại `6a5df88`. Apply owner chỉ admit exact rollback generation
+  `2→1` khi post-apply doctor trả đúng `MIGRATION_REQUIRED` tuple; receipt validator
+  nhận semantic topology `migration-required`. Focused apply và receipt-validation
+  đều `10/10`; rollback generation `0` vẫn bị từ chối và outer recovery giữ
+  generation `2`. Canonical catalog/projection/backup/receipt không bị ghi.
+- Final Review P2a3c2 là `PASS_AFTER_REMEDIATION`: invocation đầu dừng tại lifecycle
+  do generated manifest stale sau `21` shard pass; manifest được regenerate đúng
+  `428` entry. Exact 24-shard suite sau remediation đạt behavior + boundary
+  `102/102`, static/governance/provenance, lifecycle/Core `428/428`, capacity và diff;
+  capacity `77/180` source-test, `47/120` docs, zero data, cardinality `40`.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -156,11 +168,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, content commit, terminal handoff và refresh riêng cho P2a3c1.
-2. Sau P2a3c1 handoff chỉ inventory/claim P2a3c2 rollback predecessor semantics.
-3. Giữ P2a3c2+, P2a4+, canonical catalog và deferred W6 shard blocked đến từng
-   predecessor handoff; P2a3c1/P2a3c2 giữ zero canonical apply/receipt write.
-4. Canonical mutation chỉ mở ở P2a3c3a sau repair và rollback safety handoff; refresh
+1. Final Review, content commit, terminal handoff và refresh riêng cho P2a3c2.
+2. Sau P2a3c2 handoff chỉ planning/freeze exact canonical transaction cho P2a3c3a.
+3. Giữ P2a3c3a+, P2a4+, canonical catalog và deferred W6 shard blocked đến
+   predecessor handoff; P2a3c2 giữ zero canonical apply/receipt write.
+4. Canonical mutation chỉ mở ở P2a3c3a sau rollback safety handoff; refresh
    authority phải có transaction/checkpoint riêng tại P2a3c3b.
 5. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.

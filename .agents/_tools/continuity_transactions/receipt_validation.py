@@ -180,7 +180,15 @@ class ReceiptValidationMixin:
             not isinstance(semantic, dict)
             or set(semantic) != SEMANTIC_FIELDS
             or semantic.get("topology_state")
-            not in {"complete", "incomplete", "corrupt", "contaminated", "unsupported", "unconfigured"}
+            not in {
+                "complete",
+                "incomplete",
+                "corrupt",
+                "contaminated",
+                "migration-required",
+                "unsupported",
+                "unconfigured",
+            }
             or semantic.get("authority_state") not in {"available", "partial", "unavailable"}
             or not isinstance(semantic.get("reason_codes"), list)
             or len(semantic["reason_codes"]) > 256

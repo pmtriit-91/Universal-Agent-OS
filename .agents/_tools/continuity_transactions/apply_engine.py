@@ -137,13 +137,27 @@ class ApplyEngineMixin:
                         raise RuntimeError(f"injected continuity failure after write {index}")
                 if not self.verify_change_hashes(changes, after=True):
                     raise RuntimeError("post-apply byte verification failed")
+                metadata = plan.get("metadata", {})
                 health = doctor(self.root)
+                migration_required_predecessor = (
+                    plan["operation"] == "rollback"
+                    and metadata.get("source_generation") == 2
+                    and metadata.get("target_generation") == 1
+                    and health.get("state") == "MIGRATION_REQUIRED"
+                    and health.get("topology_state") == "migration-required"
+                    and health.get("authority_state") == "unavailable"
+                    and health.get("reason_codes") == ["CONTINUITY_MIGRATION_REQUIRED"]
+                    and health.get("errors") == [{
+                        "code": "CONTINUITY_MIGRATION_REQUIRED",
+                        "source_generation": 1,
+                        "target_generation": 2,
+                    }]
+                )
                 if plan["operation"] == "rollback" and self.target_bytes(CATALOG_REL) is None:
                     if health.get("state") != "UNCONFIGURED":
                         raise RuntimeError("rollback did not restore unconfigured state")
-                elif health.get("topology_state") != "complete":
+                elif health.get("topology_state") != "complete" and not migration_required_predecessor:
                     raise RuntimeError("post-apply continuity doctor failed")
-                metadata = plan.get("metadata", {})
                 transaction_id = str(metadata.get("transaction_id", ""))
                 if not TRANSACTION_ID.fullmatch(transaction_id):
                     raise RuntimeError("transaction id invalid")

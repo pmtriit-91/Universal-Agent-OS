@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c HANDED_OFF; P2a3c1 ACTIVE;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c1 HANDED_OFF; P2a3c2 ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c1 repair compatibility]
+            P2a multi-generation [active at P2a3c2 predecessor rollback]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -119,8 +119,8 @@ handoff hoàn chỉnh.
 | P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Handed off `874e2d7`; refresh `34ad3d0` |
 | P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Handed off `c739c7e`; refresh `1be8173` |
 | P2a3c | Parent split cho repair, rollback và canonical state transition | Handed off `98d1df3`; refresh `4d012c7` |
-| P2a3c1 | Admit generation-2 refresh/repair compatibility | Active; claim `3c331a8` |
-| P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Blocked by P2a3c1 |
+| P2a3c1 | Admit generation-2 refresh/repair compatibility | Handed off `2f75f3b`; refresh `aa85819` |
+| P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Active; claim `6a5df88` |
 | P2a3c3a | Apply reviewed canonical generation 1→2 migration | Blocked by P2a3c2 |
 | P2a3c3b | Refresh canonical generation-2 authority metadata | Blocked by P2a3c3a |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
@@ -600,9 +600,11 @@ transition không thể có một checkpoint/recovery path coherent. P2a3c tách
 1. `P2a3c1` — `transition_planning.py`, focused `test_transition_planning.py`, repair
    aggregate regression và ba authority docs; nhận generation `2` trong refresh mà
    vẫn reject generation tương lai, tối đa `180` source-test, `120` docs, zero data.
-2. `P2a3c2` — `apply_engine.py`, focused `test_apply_engine.py` và ba authority docs;
-   cho rollback exact backup về predecessor migration-required nhưng không nới doctor
-   cho operation khác, tối đa `180` source-test, `120` docs, zero data.
+2. `P2a3c2` — apply/receipt-validation owners, hai focused shard tương ứng và ba
+   authority docs; cho rollback exact backup về predecessor migration-required nhưng
+   không nới doctor cho operation khác, tối đa `180` source-test, `120` docs, zero
+   data. Receipt-validation dependency được admit trước mutation của owner này sau
+   focused proof phát hiện enum semantic-completeness chưa nhận `migration-required`.
 3. `P2a3c3a` — một reviewed canonical migrate transaction với exact plan/backup/
    receipt paths được freeze sau planning; zero source-test, `120` docs, tối đa
    `65536` data bytes. Authority còn stale và P2a4 vẫn blocked.
@@ -640,6 +642,30 @@ lifecycle/Core `428/428`, capacity và diff đều pass. Capacity `ADMITTED` t�
 `17/180` source-test, `37/120` docs, zero data và
 cardinality `40`.
 Review chỉ sửa current-status lịch sử còn route finding đã được P2a3c1 resolve.
+
+P2a3c1 đóng tại content `3f40bb0`, handoff `2f75f3b`, refresh `aa85819`, receipt
+`handoff-c706ec379611c0fcc98ba08b`.
+
+## P2a3c2 rollback về migration-required predecessor
+
+P2a3c2 được claim tại `6a5df88`. Apply owner chỉ nhận post-apply doctor tuple
+`MIGRATION_REQUIRED` khi operation là rollback exact generation `2→1`, metadata plan
+khớp hai endpoint và doctor trả đúng source `1`, target `2`; rollback về generation
+`0`, operation khác hoặc health tuple khác vẫn fail closed. Receipt validator nhận
+thêm đúng semantic topology `migration-required` để durable receipt phản ánh trung
+thực health đã kiểm chứng. Focused apply và receipt-validation shards đều giữ
+`10/10`; proof khôi phục generation-1 bytes exact và xác nhận generation-0 rollback
+bị từ chối rồi outer recovery giữ generation `2`. Canonical catalog, projection,
+backup và transaction receipt không bị ghi trong child này.
+
+Final Review P2a3c2: **PASS_AFTER_REMEDIATION**. Invocation đầu dừng đúng tại
+lifecycle sau `21` shard pass vì generated Core manifest chưa phản ánh bốn source/
+test owner đã đổi; manifest được regenerate với đúng `428` entry. Exact 24-shard
+suite sau remediation đạt owner + regressions + boundary `102/102`, compile/Ruff/
+Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance `10/10`,
+lifecycle/Core `428/428`, capacity và diff; watchdog `120s`, heartbeat `5s`, zero
+automatic retry. Capacity `ADMITTED` tại `77/180` source-test,
+`47/120` docs, zero data và cardinality `40`.
 
 ## Acceptance theo sub-plan còn mở
 

@@ -34,7 +34,7 @@ METHOD_HASHES = {
     "release_lock": "03fc17aa164b368df49eaa4f9e5c23dab81df04cfb8c8e872bfccc905a89f130",
     "verify_change_hashes": "d0f6372fbaded282e7a14bdfaeed84a34ab0d21ede4879e34bba4ff7937b6ab4",
     "restore_changes": "aa1210c71b87d8d388d248bda0af1db05db48202a2ffdf3f021bda72288babdd",
-    "apply": "5753b83084e80529086c851b4f2f6713fb0ed624cbd8215a630c6f6dcb3e39c0",
+    "apply": "f45a3138ce329e6030485ecc6d004a06647e55cc24691344579d87a3e7d1f4bf",
     "list_transactions": "033daeef4395463bcb1934e5afddad10a33f940b42b4389c1f31108c6a6f244d",
 }
 SIGNATURES = {
@@ -96,9 +96,12 @@ def main() -> None:
            "backup_contents", "transaction_receipt", "restore_changes", "verify_change_hashes"} <= calls
           and mixin.restore_changes(instance, []))
 
-    check("confirmation-and-invalid-plan-precedence-remain-stable",
-          mixin.apply(instance, "invalid", False) == {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
-          and mixin.apply(instance, "invalid", True) == {"ok": False, "reason_codes": ["CONTINUITY_PLAN_ID_INVALID"]})
+    confirmation_precedence = (
+        mixin.apply(instance, "invalid", False)
+        == {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
+        and mixin.apply(instance, "invalid", True)
+        == {"ok": False, "reason_codes": ["CONTINUITY_PLAN_ID_INVALID"]}
+    )
 
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory) / ".agents"
@@ -138,8 +141,9 @@ def main() -> None:
         (transaction_dir / f"{bad}.json").touch()
         instance.transaction_receipt = lambda tx: ({"transaction_id": tx}, []) if tx == good else (None, ["BROKEN"])
         listed = instance.list_transactions()
-    check("apply-releases-lock-and-listing-dispatches-through-receipt-owner",
-          early == {"ok": False, "reason_codes": ["SENTINEL_INVALID_PLAN"]} and released == [token]
+    check("apply-precedence-lock-release-and-receipt-listing-remain-stable",
+          confirmation_precedence
+          and early == {"ok": False, "reason_codes": ["SENTINEL_INVALID_PLAN"]} and released == [token]
           and listed["transactions"] == [{"transaction_id": good}]
           and listed["errors"] == [{"transaction_id": bad, "code": "BROKEN"}])
 
@@ -153,6 +157,49 @@ def main() -> None:
         service_instance = service(root)
         planned = service_instance.plan_migrate()
         return service_instance, planned, source_bytes
+
+    with tempfile.TemporaryDirectory(prefix="aos15-p2a3c2-v1-rollback-") as temporary:
+        root = make_fixture(Path(temporary), configured=True)
+        catalog_path = root / facade.CATALOG_REL
+        source = json.loads(catalog_path.read_text(encoding="utf-8"))
+        source["schema_version"] = 1
+        source.pop("migration_extensions", None)
+        write_json(catalog_path, source)
+        source_bytes = catalog_path.read_bytes()
+        service_instance = service(root)
+        migrated_plan = service_instance.plan_migrate()
+        migrated = service_instance.apply(migrated_plan.get("plan", {}).get("plan_id", ""), True)
+        migrated_receipt = migrated.get("receipt", {})
+        rollback_plan = service_instance.plan_rollback(migrated_receipt.get("transaction_id", ""))
+        rolled_back = service_instance.apply(rollback_plan.get("plan", {}).get("plan_id", ""), True)
+        rollback_receipt = rolled_back.get("receipt", {})
+        rollback_health = rolled_back.get("health", {})
+        generation_one_restored_exactly = catalog_path.read_bytes() == source_bytes
+
+    with tempfile.TemporaryDirectory(prefix="aos15-p2a3c2-v0-rollback-") as temporary:
+        root = make_fixture(Path(temporary), configured=True)
+        service_instance, migrated_plan, _source_bytes = generation_two_plan(root)
+        migrated = service_instance.apply(migrated_plan.get("plan", {}).get("plan_id", ""), True)
+        generation_two_bytes = (root / facade.CATALOG_REL).read_bytes()
+        rollback_plan = service_instance.plan_rollback(
+            migrated.get("receipt", {}).get("transaction_id", "")
+        )
+        rejected = service_instance.apply(rollback_plan.get("plan", {}).get("plan_id", ""), True)
+        generation_zero_recovered_to_two = (root / facade.CATALOG_REL).read_bytes() == generation_two_bytes
+    check("rollback-admits-exact-v1-predecessor-and-still-rejects-v0",
+          migrated_plan.get("ok") is True
+          and rolled_back.get("ok") is True
+          and generation_one_restored_exactly
+          and rollback_health.get("state") == "MIGRATION_REQUIRED"
+          and rollback_health.get("topology_state") == "migration-required"
+          and rollback_health.get("reason_codes") == ["CONTINUITY_MIGRATION_REQUIRED"]
+          and rollback_receipt.get("operation") == "rollback"
+          and rollback_receipt.get("source_generation") == 2
+          and rollback_receipt.get("target_generation") == 1
+          and rollback_receipt.get("semantic_completeness", {}).get("topology_state") == "migration-required"
+          and rejected.get("reason_codes") == ["CONTINUITY_APPLY_FAILED_ROLLED_BACK"]
+          and rejected.get("rollback_verified") is True
+          and generation_zero_recovered_to_two)
 
     with tempfile.TemporaryDirectory(prefix="aos15-p2a3b2-receipt-") as temporary:
         root = make_fixture(Path(temporary), configured=True)
