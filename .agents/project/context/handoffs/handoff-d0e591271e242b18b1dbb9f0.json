@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d0e591271e242b18b1dbb9f0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b1-hosted-timeout-sharding-remediation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa",
+  "created_at": "2026-08-11T09:39:49Z",
+  "verified_outcomes": [
+    "Run #107 is durably recorded as REMEDIATION_REQUIRED: Ubuntu passed, macOS exhausted the aggregate wrapper timeout at 62/63 evals, and Windows exhausted the 10-minute job timeout. No automatic rerun occurred.",
+    "P3b1 preserves all 63 evals and the Ubuntu/macOS/Windows matrix while excluding continuity-offline-portability from the aggregate runner and invoking the internally supervised 11-shard portability harness separately.",
+    "The hosted job timeout is now 20 minutes and the standalone offline eval timeout is 300 seconds; each portability shard retains a 120-second hard timeout, 5-second heartbeat and zero automatic retry.",
+    "Local Final Review passed: aggregate 62/62, offline portability 83/83, selector diagnostics 18/18, manual CI and whitespace contract 8/8, documentation 6/6, phase review 6/6, portable paths 12/12, provenance 10/10, Ruff, Pyright, lifecycle BOUND and Core 433/433.",
+    "Capacity remained ADMITTED at 143/260 source-test lines, 216/220 documentation lines, zero data growth, 10 non-generated paths and unchanged direct _tools root cardinality 40.",
+    "The remediated workflow is pinned at Git blob b34567516f12f337a77bd70a368d3c3b129c2ec6 and SHA-256 62d07a65cfa131089ad5604b6e0768826dbebabc9e57c4ca0af01fa20cb05993. Content commit da6da7a67b4dc14bb7c93d423a26637be7d5587b and continuation commit 66ad3b04da1de9c786d45d365bfc9a0f92be5daa are pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly authorized hosted run passes Ubuntu, macOS and Windows in the same run; local macOS evidence cannot claim Windows or hosted success.",
+    "The remediated schedule has not yet been observed on hosted macOS or Windows, so the 20-minute ceiling and isolated portability step remain evidence-backed estimates rather than a passing hosted claim.",
+    "Any workflow-byte or main-head movement invalidates an earlier dispatch tuple and requires new exact owner authorization; no generic continuation authority permits a hosted run.",
+    "P3c remains blocked until P3b succeeds and the required Cumulative Phase Review Gate returns an admissible result."
+  ],
+  "next_action": "Before requesting new hosted authority, open a bounded docs-only P3b2 child to define token- and quota-efficient CI observation, staged diagnostic profiles, compact summaries and fail-closed authority gates. Do not dispatch or mutate the remediated workflow during that planning child.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "70dd2c1a5b891515a7f98f9f7a032f7ad01bec5bb25e27618b247dea4c2cee12",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "62d07a65cfa131089ad5604b6e0768826dbebabc9e57c4ca0af01fa20cb05993",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "3d8dded8b10626517c6abd192d11baed617175dafc14f59cc888301046729771",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "e6afaa3b18bf2954f8030e0cb4984fa8716ff9a40e89bcabb4d0649cccabcc6a",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "0f71d2bc281a115b1521a21feaaf428c799c5b2aa57aadf2a70d658c6d875a45",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "ec8a9742cfa4c0826afaafe314d99a4460f3b07a6109a92848b5cd05d4bae5dc",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "ec276a493d958f0e0971d20daf9463dfbd18dbab1c190078a6db9a5bcd8a8b76",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a90da13a45ec0b1d8035e7451a5c7a53ac8fa8dba8cb763dfcd9dae67a5cefaf",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "65d2991db429973751d7ab7fdef87907bf1851f1f390b1e562b5d1b963744068",
+      "git_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa"
+    }
+  ],
+  "content_sha256": "0ade99da4a644727c898f0d31e5421de2b01b695cbc3cc64555e7f638039b860"
+}

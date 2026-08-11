@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000247",
+  "sequence": 247,
+  "records": [
+    {
+      "id": "aos15-w6-p3b1-hosted-timeout-sharding-remediation",
+      "title": "Remediate hosted eval timeout with bounded offline sharding",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/eval_diagnostics/test_support.py",
+        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+        ".agents/_tools/lifecycle/test_committed_whitespace.py",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "66ad3b04da1de9c786d45d365bfc9a0f92be5daa",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T08:39:31Z",
+      "updated_at": "2026-08-11T09:39:49Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/handoffs/handoff-151ceec575256a148dc3c7f9.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/test-continuity-portability.py",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000246",
+  "successor": null
+}
