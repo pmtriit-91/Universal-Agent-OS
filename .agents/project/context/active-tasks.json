@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p2a3c2-migration-predecessor-rollback",
+      "title": "Admit rollback to a migration-required predecessor",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "aa85819088f67db3a593bf1044437b5b616a886e",
+      "status": "active",
+      "claimed_at": "2026-08-11T01:40:11Z",
+      "updated_at": "2026-08-11T01:40:11Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-c706ec379611c0fcc98ba08b.json",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/_tools/continuity_transactions/test_apply_engine.py",
+        ".agents/_tools/continuity_transactions/recovery_planning.py",
+        ".agents/_tools/continuity_transactions/test_migration_failure_contracts.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
