@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-10
+Cập nhật: 2026-08-11
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -168,6 +168,23 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   exact `6/6`, không sửa canonical bytes. Exact 18-shard suite đạt behavior +
   checkpoint `55/55`, static/governance/provenance, lifecycle/Core `428/428`, capacity
   và diff; zero source-test, `57/120` docs, `12871/65536` data bytes.
+- P2a3c3a apply đã đóng tại content `7c84519`, handoff `974e452`, refresh
+  `da97d58`, receipt `handoff-92f48142e18aac01a959b32c`. P2a3c3b được claim tại
+  `ec580c8`, nhưng fresh refresh plan `3a8b56ee836289cc6557a13a` bị chặn trước
+  confirm: target chỉ đạt `4/6` required available vì active task vừa claim làm
+  Context Memory trả `TASK_BASE_COMMIT_STALE`, kéo `context-manifest` và
+  `active-task-ledger` khỏi authority.
+- Clean-clone control tại no-active-task base `da97d58` tạo target generation `2`
+  đạt đúng `6/6` required available, `authority_state=partial` chỉ vì actual Genesis
+  state-aware missing. Finding là ordering/self-reference thật, không phải migration
+  data defect. P2a3c3b đã `STOP_AND_SPLIT`: P2a3c3b0 phải admit duy nhất exact
+  claim-only Git edge trong task freshness; P2a3c3b1 mới regenerate và apply canonical
+  refresh transaction. Plan `3a8b56ee836289cc6557a13a` không được apply.
+- Final Review split checkpoint là `PASS_AFTER_REMEDIATION`: verifier đầu bị working
+  docs/manifest dirty làm nhiễu counter và dừng `7/8`; exact-commit proof thay thế
+  đạt ordering boundary `8/8`. Suite 12 shard sau remediation đạt compile/Ruff/
+  Pyright, documentation/phase `6/6 + 6/6`, portable `12/12`, provenance `10/10`,
+  lifecycle/Core `428/428`, capacity và diff; zero source-test/data, `61/120` docs.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -194,12 +211,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, content commit, terminal handoff và refresh riêng cho P2a3c3a apply
-   checkpoint; không apply rollback specimen.
-2. Sau apply handoff mới inventory/claim P2a3c3b generation-2 authority refresh.
-3. Giữ P2a4+, deferred W6 shard blocked đến P2a3c3b handoff.
-4. P2a3c3b refresh
-   authority phải có transaction/checkpoint riêng tại P2a3c3b.
+1. Final Review và handoff checkpoint P2a3c3b ordering challenge; không apply plan
+   `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
+2. Claim P2a3c3b0 riêng trên task-ledger freshness owner; chỉ admit exact immediate
+   claim-only Git edge với proof parent/tree/ledger transition, không nới arbitrary
+   ancestor.
+3. Sau P2a3c3b0 handoff mới claim P2a3c3b1, regenerate generation-2 refresh tại
+   clean HEAD và yêu cầu receipt checkpoint đạt `6/6` required available.
+4. Giữ P2a4+ và deferred W6 shard blocked đến P2a3c3b1 handoff.
 5. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 

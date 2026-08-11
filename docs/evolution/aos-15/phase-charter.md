@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3a migration apply verification**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3b ordering remediation**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3c2 handed off; P2a3c3a apply verification active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates và P2a3c3a handed off; P2a3c3b split remediation active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -235,6 +235,16 @@ Final Review apply `PASS_AFTER_REMEDIATION`: evidence counter được sửa đ�
 file trong untracked backup directory; exact 18-shard suite đạt behavior + checkpoint
 `55/55`, lifecycle/Core `428/428`, zero source-test,
 `57/120` docs và `12871/65536` data bytes.
+Apply checkpoint đóng tại content `7c84519`, handoff `974e452`, refresh `da97d58`.
+P2a3c3b claim `ec580c8` lộ ordering blocker trước confirm: canonical refresh target
+chỉ `4/6` required available khi claim commit làm active task stale. No-active-task
+clean-clone control tại `da97d58` đạt `6/6`, nên finding thuộc task freshness
+self-reference. P2a3c3b `STOP_AND_SPLIT` thành P2a3c3b0 exact claim-only Git-edge
+admission rồi P2a3c3b1 canonical refresh; specimen `3a8b56ee836289cc6557a13a`
+không được apply.
+Final Review split `PASS_AFTER_REMEDIATION`: evidence helper đầu dừng `7/8` do đọc
+working docs/manifest dirty; exact-commit proof đạt `8/8`, suite 12 shard đạt static,
+governance/provenance, lifecycle/Core `428/428`, capacity và diff.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

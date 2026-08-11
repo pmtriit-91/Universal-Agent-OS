@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c2 HANDED_OFF; P2a3c3a APPLY VERIFY;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c3a HANDED_OFF; P2a3c3b SPLIT;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c3a migration apply verification]
+            P2a multi-generation [active at P2a3c3b ordering remediation]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -121,8 +121,10 @@ handoff hoàn chỉnh.
 | P2a3c | Parent split cho repair, rollback và canonical state transition | Handed off `98d1df3`; refresh `4d012c7` |
 | P2a3c1 | Admit generation-2 refresh/repair compatibility | Handed off `2f75f3b`; refresh `aa85819` |
 | P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Handed off `30bc1e3`; refresh `315bfb1` |
-| P2a3c3a | Apply reviewed canonical generation 1→2 migration | Applied transaction `continuity-tx-5098339bf3bf5e70ddeb447a`; verification active |
-| P2a3c3b | Refresh canonical generation-2 authority metadata | Blocked by P2a3c3a |
+| P2a3c3a | Apply reviewed canonical generation 1→2 migration | Handed off `974e452`; refresh `da97d58` |
+| P2a3c3b | Parent refresh canonical generation-2 authority metadata | `STOP_AND_SPLIT` on claim/self-reference ordering |
+| P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Active after split handoff |
+| P2a3c3b1 | Apply generation-2 canonical authority refresh | Blocked by P2a3c3b0 |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
 | P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a3c + P2a4b |
@@ -741,6 +743,36 @@ compile/Ruff/Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, prove
 `10/10`, lifecycle/Core `428/428`, capacity và diff. Capacity `ADMITTED` tại zero
 source-test, `57/120` docs, `12871/65536` data bytes và direct
 `_tools` cardinality `40`.
+
+Apply checkpoint đóng tại content `7c84519`, handoff `974e452`, refresh `da97d58`,
+receipt `handoff-92f48142e18aac01a959b32c`. P2a3c3b được claim tại `ec580c8` rồi
+fresh plan `3a8b56ee836289cc6557a13a` freeze generation `2→2`, critical set `7/7`,
+source inventory `7/7` clean và đúng hai canonical target. Pre-apply semantic review
+đã chặn confirm vì target chỉ `4/6` required available: claim commit làm task
+`base_commit` lùi một edge, Context Memory trả `TASK_BASE_COMMIT_STALE`; do đó
+`context-manifest` và `active-task-ledger` không available dù source descriptors mới.
+
+Clean-clone control tại no-active-task base `da97d58` tạo refresh target đạt `6/6`
+required available và `authority_state=partial` đúng expected vì actual Genesis
+state-aware missing. Alternatives bị loại: apply target `4/6` vi phạm acceptance;
+bỏ claim/handoff vi phạm governance; gộp task-ledger source fix với canonical data
+vượt owner/recovery boundary. Quyết định: **STOP_AND_SPLIT** P2a3c3b thành:
+
+1. `P2a3c3b0` — task-ledger freshness owner và focused shard; admit duy nhất active
+   task có base là exact immediate parent khi current HEAD chứng minh claim-only
+   single-parent transition, exact generated path set, new-task-only ledger delta và
+   valid manifest/projection. Arbitrary ancestor, content commit và merge vẫn stale.
+2. `P2a3c3b1` — regenerate generation-2 refresh plan sau P2a3c3b0 handoff, confirm
+   một lần, exact six data path, zero source-test, và receipt checkpoint phải đạt
+   `6/6` required available. Plan `3a8b56ee836289cc6557a13a` không được apply.
+
+Final Review split checkpoint: **PASS_AFTER_REMEDIATION**. Verifier invocation đầu
+dừng `7/8` vì semantic counter đọc working docs/manifest dirty thay vì exact claim
+commit; remediation bind exact commit/projection và giữ canonical bytes nguyên vẹn.
+Exact 12-shard suite sau đó đạt ordering `8/8`, compile/Ruff/Pyright,
+documentation/phase `6/6 + 6/6`, portable `12/12`, provenance `10/10`, lifecycle/
+Core `428/428`, capacity và diff; zero source-test/data, `61/120` docs, watchdog
+`120s`, heartbeat `5s`, zero automatic retry.
 
 ## Acceptance theo sub-plan còn mở
 

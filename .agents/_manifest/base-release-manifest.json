@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3c3a-canonical-migration-apply",
-  "created_at": "2026-08-11T02:09:57Z",
+  "release_id": "aos15-w6-p2a3c3b-ordering-challenge-split",
+  "created_at": "2026-08-11T02:30:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "541197decdb7bb4e6bfcb1ec7e910ec6aaa6089d"
+    "created_from_repository_head": "ec580c82e854729b067e41c22f9e509ca2db8043"
   },
   "excluded_scopes": [
     "project/**",
