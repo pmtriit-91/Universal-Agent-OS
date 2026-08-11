@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000244",
+  "sequence": 244,
+  "records": [
+    {
+      "id": "aos15-w6-p3a-r1-restore-owner-contract-repair",
+      "title": "Repair restore owner-shard compatibility contracts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/test_contracts.py",
+        ".agents/_tools/continuity_portability_restore/test_plan_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_builder.py"
+      ],
+      "base_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T07:21:48Z",
+      "updated_at": "2026-08-11T07:29:45Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-1e7929de276d47d31cc1c531.json",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        ".agents/_tools/continuity_portability_restore/contracts.py",
+        ".agents/_tools/continuity_portability_restore/apply_orchestration.py",
+        ".agents/_tools/agent_os_continuity_portability_restore.py",
+        ".agents/_tools/continuity_portability_restore/test_contracts.py",
+        ".agents/_tools/continuity_portability_restore/test_plan_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+        ".agents/_tools/continuity_portability_restore/test_receipt_builder.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000243",
+  "successor": null
+}

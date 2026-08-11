@@ -26,36 +26,11 @@
         ".agents/_tools/lifecycle/topology.json",
         ".agents/_manifest/base-release-manifest.json"
       ]
-    },
-    {
-      "id": "aos15-w6-p3a-r1-restore-owner-contract-repair",
-      "title": "Repair restore owner-shard compatibility contracts",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_continuity_portability_restore.py",
-        ".agents/_tools/continuity_portability_restore/test_contracts.py",
-        ".agents/_tools/continuity_portability_restore/test_plan_validation.py",
-        ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
-        ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
-        ".agents/_tools/continuity_portability_restore/test_receipt_builder.py"
-      ],
-      "base_commit": "07ea2da7fc2390e5a1e9db002a4911d1e5b91470",
-      "status": "active",
-      "claimed_at": "2026-08-11T07:21:48Z",
-      "updated_at": "2026-08-11T07:21:48Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-1e7929de276d47d31cc1c531.json",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        ".agents/_tools/continuity_portability_restore/contracts.py",
-        ".agents/_tools/continuity_portability_restore/apply_orchestration.py"
-      ]
     }
   ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9909069aed1d9cb2cb3af4df2eae313b74c5840ec86af10089d010b33bc17012"
+    "sha256": "51c996f1554daeaf6dc8ba3304210b7c9839a019771e143aaf8874ecc5206bde"
   }
 }

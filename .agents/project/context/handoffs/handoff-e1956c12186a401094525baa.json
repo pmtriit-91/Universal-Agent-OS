@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e1956c12186a401094525baa",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3a-r1-restore-owner-contract-repair",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7",
+  "created_at": "2026-08-11T07:29:45Z",
+  "verified_outcomes": [
+    "P3a exploratory owner-suite probe found five real restore compatibility-test regressions: two private facade re-exports were dropped when apply orchestration moved, one caller assertion still inspected the old facade, and three topology ratchets retained the pre-generation-extension boundary.",
+    "The repair restored _PLAN_ID and _RECEIPT_DIR_AGENT_REL facade object identity, moved the caller assertion to apply_orchestration, and bound ratchets to the current 11-entry and 112-line topology without changing restore behavior or topology content.",
+    "All five formerly failing focused shards pass 8/8; the complete restore owner aggregate passes 81/81 and the W5 restore integration group passes 23/23 under timeout 120 seconds, heartbeat 5 seconds, attempt one and zero automatic retries.",
+    "Final Review first reached 15/16 because the ignored X1 runtime probe referenced the retired Context Memory topology path. After replacing that probe with current index-driven parity, the complete independent Final Review passed 16/16 across 13 topology domains, compile, Ruff, Pyright, governance, provenance, capacity, lifecycle, Core 433/433 and exact diff.",
+    "Capacity is ADMITTED at 5/40 source-test growth lines, zero documentation/data growth and direct _tools cardinality 40. Content commit a9eac33 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P3a local integration/source-freeze remains active and must be continued on the post-remediation base before its full suite can be accepted.",
+    "P3b hosted evidence remains blocked on explicit run authority; P3c cumulative review/release remains blocked on durable P3b completion.",
+    "Project Genesis remains state-aware missing and the 23 historical Context Memory evidence warnings remain known nonblocking legacy findings."
+  ],
+  "next_action": "Commit/push this remediation handoff, final-refresh Context Memory, then continue the active P3a task onto the refreshed repair base and rerun its frozen local integration suite. Do not dispatch P3b hosted CI or open P3c.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability_restore.py",
+      "sha256": "97de4f4fc1d533d50b3a9e9405438903d92158058a22cd214c383fce97c31bd3",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_contracts.py",
+      "sha256": "d14f3d11335a3c36a2bcb49b0265c542bb441390727a258ec460eff655b57754",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_plan_validation.py",
+      "sha256": "a8f87ecc967da978727e29af37aeec34e52e9b346e5f196c7cef47e5d6e6266f",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_backup_lifecycle.py",
+      "sha256": "a133fa48f22261fe6a1f5e79dfad832d8f31faca5cbd0d9769053e9295af900f",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_receipt_validation.py",
+      "sha256": "efd4f36978fcf9ade8cef9448b1933e7bbdc160ec3c6daa03cdc95696d9c472b",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability_restore/test_receipt_builder.py",
+      "sha256": "fe10a81a535bacff714f1ade97363a7c365ef8caf1e604e43c7fe01b96883e37",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "8e8fc6f7e8bb3a1d201b6ef309e7ec4c8c3bc426e520c11392c8bee3d8cad5c3",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "35b76bcd27b8210f67ae844980855bacc9cfd0435debd5ce3e8f068652b724af",
+      "git_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7"
+    }
+  ],
+  "content_sha256": "e2e36a74aabb9f29eec5c59904f5f21f8e4bb1cad759424c5fc29d8265600058"
+}
