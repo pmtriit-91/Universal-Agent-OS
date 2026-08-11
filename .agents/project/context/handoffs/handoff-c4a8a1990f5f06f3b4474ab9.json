@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c4a8a1990f5f06f3b4474ab9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3c3b0-claim-edge-freshness",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd",
+  "created_at": "2026-08-11T02:50:39Z",
+  "verified_outcomes": [
+    "Exact claim-edge admission now accepts only the immediate single-parent claim checkpoint with the three generated paths, a clean generated tree, a new-task-only ledger delta, and canonical manifest/projection bytes. Arbitrary ancestors, merge commits, unrelated paths, post-claim mutation, and tamper continue to fail closed.",
+    "The schema-v2 validator preserves the committed checkpoint ledger across its schema-v1 normalization boundary. Context Memory authority validation at claim commit 92a101b is clean and the false TASK_BASE_COMMIT_STALE result is removed.",
+    "Focused and owner regression behavior passed 64/64. Final Review returned PASS_AFTER_REMEDIATION: the pre-commit full doctor was replaced by the exact authority-boundary proof because dirty historical handoff evidence was outside this task scope.",
+    "The exact 19-shard final suite passed with zero automatic retry: authority, compile, Ruff, Pyright, documentation and phase 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core, capacity, and diff. Capacity was 257/260 source-test lines, 16/120 documentation lines, zero data, and direct _tools cardinality 40. Content commit 06b5d39 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The admission is intentionally limited to the exact claim checkpoint; content commits and all later descendants remain stale until task continuation or terminal handoff updates the ledger.",
+    "Plan 3a8b56ee836289cc6557a13a and rollback specimen 379caff46316df08cd58b605 remain unapplied and must not be reused.",
+    "Project Genesis remains missing and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, claim only P2a3c3b1. Regenerate the generation-2 canonical authority refresh at its clean claim checkpoint, require 6/6 required authority references before confirmation, preserve generation 2 and the existing migration receipt/backup, and apply exactly the six admitted data paths once. Keep P2a4+ blocked until P2a3c3b1 handoff; do not apply plan 3a8b56ee836289cc6557a13a or rollback specimen 379caff46316df08cd58b605.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/context_memory/task_ledger.py",
+      "sha256": "3777d0ab144f76bb80d287a8b2a320844e8413f82b29aef91de26ad57605bdbb",
+      "git_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_claim_edge_freshness.py",
+      "sha256": "39b78f77be258fcfbfce962b1e21a827913c60e3fe1a1ae3db92de284962c7a7",
+      "git_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd"
+    },
+    {
+      "path": ".agents/_tools/context_memory/topology.json",
+      "sha256": "2abf1bd61c16e434474d0b48de3b89ad9864caa7e3a2517b660fe62ace4957c5",
+      "git_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7a2f98dbe2a25cd0448b78df2751fefb3a98570e05100f87507ad7b198a44897",
+      "git_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "9c179c5d4ab6919c08afdd62ed7f006f82705fe79d81f3ef5c7bf8fe74c4ed76",
+      "git_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "cc9dd88d51af47c1fc4f688f1e4197883d662a02a26235d53f08b8864ae21db7",
+      "git_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "02b7f9fc33bddaab9761060b0c0d29b39c78329d225dac6b9f67e268e6a033ae",
+      "git_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd"
+    }
+  ],
+  "content_sha256": "661f5c590e5b4f14914099b7bce6353539b9f418796e880e4d5547e813636a0e"
+}

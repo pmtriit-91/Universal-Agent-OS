@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000236",
+  "sequence": 236,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3c3b0-claim-edge-freshness",
+      "title": "Admit exact claim-only Git edge in active-task freshness",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/context_memory/test_task_claim_edge_freshness.py",
+        ".agents/_tools/context_memory/topology.json",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "06b5d390d646f21658471f0776fa5aa2fb888ebd",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T02:37:10Z",
+      "updated_at": "2026-08-11T02:50:39Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-227646e9d5b7a5790f4d4e66.json",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger.py",
+        ".agents/_tools/context_memory/topology.json",
+        ".agents/_tools/context_memory/test_task_claim_edge_freshness.py",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000235",
+  "successor": null
+}
