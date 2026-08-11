@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000239",
+  "sequence": 239,
+  "records": [
+    {
+      "id": "aos15-w6-p2a4b-restore-generation-path-extension",
+      "title": "Validate restore generation, migration path, and extension evidence",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_portability_restore/target_analysis.py",
+        ".agents/_tools/continuity_portability_restore/test_generation_path_extension.py",
+        ".agents/_tools/continuity_portability_restore/topology.json",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "e94a96c9edbf473f886a3aed92a02b368c1ca26e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T03:42:21Z",
+      "updated_at": "2026-08-11T03:51:56Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-d1d2241e136f7bc2b428a6d1.json",
+        ".agents/_tools/continuity_portability_restore/target_analysis.py",
+        ".agents/_tools/continuity_portability/test_export_generation_extension.py",
+        ".agents/_tools/continuity_portability/test_generation_contract.py",
+        ".agents/memory/continuity-migrations.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000238",
+  "successor": null
+}

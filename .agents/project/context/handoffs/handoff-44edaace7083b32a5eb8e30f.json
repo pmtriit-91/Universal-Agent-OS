@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-44edaace7083b32a5eb8e30f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a4b-restore-generation-path-extension",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e94a96c9edbf473f886a3aed92a02b368c1ca26e",
+  "created_at": "2026-08-11T03:51:56Z",
+  "verified_outcomes": [
+    "P2a4b stopped before source/test commit after strict restore validation exposed an undeclared dependency-plan fixture boundary. The candidate focused shard passed 10/10, while the old three-field fixture caused dependency-plan regression 5/10.",
+    "All candidate source, focused-test, and topology changes were reverted before the durable split checkpoint. Baseline dependency-plan returned to 10/10 and the checkpoint contains zero source-test or canonical data mutation.",
+    "P2a4b0 is the bounded successor with exactly seven non-generated paths: restore target analysis, focused generation/path/extension shard, dependency-plan fixture, restore topology, and three authority documents. P2a5 remains blocked.",
+    "Final Review returned PASS: boundary 2/2, dependency-plan 10/10, target-analysis 8/8, export-generation 10/10, generation contract 8/8, documentation and phase 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core 430/430, capacity, and diff. Capacity was zero source-test/data, 43/120 documentation lines, direct _tools cardinality 40, and zero automatic retry. Content commit e94a96c was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a4b0 must update the dependency-plan fixture to the generation-2 four-field descriptor without weakening restore admission or changing dependency-order semantics.",
+    "P2a5 multi-generation activation remains blocked until P2a4b0 passes and hands off. Project Genesis remains state-aware missing; stale refresh and rollback specimens remain unapplied.",
+    "Hosted CI remains unclaimed. Historical Context Memory retains the same 23 known unrecoverable evidence warnings."
+  ],
+  "next_action": "After committing and pushing this handoff and refreshing Context Memory to FRESH, claim only P2a4b0 with the exact seven non-generated paths declared in the W6 registry. First update the dependency-plan staged descriptor to include canonical migration_extensions_sha256, then apply strict restore generation/path/extension validation and rerun owner plus restore regressions. Do not activate P2a5 early or weaken missing-field admission.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "1bafdf77970bde2d229b588cc18b7e39db97aa1b269e18561d82aa9792f80baf",
+      "git_commit": "e94a96c9edbf473f886a3aed92a02b368c1ca26e"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "319a45e16778e5c701cb3c49022b609b8969e5c9436a1c57a787ed17b2097d5c",
+      "git_commit": "e94a96c9edbf473f886a3aed92a02b368c1ca26e"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "8cd0b43e68dad83d15e8ae179c0446fc124c977e92dcab1225e76e77e2702746",
+      "git_commit": "e94a96c9edbf473f886a3aed92a02b368c1ca26e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7a558d218711b4ab7df28a881b6eee07bd84c2421bb9edc1098260a35ce053ac",
+      "git_commit": "e94a96c9edbf473f886a3aed92a02b368c1ca26e"
+    }
+  ],
+  "content_sha256": "cde9e0571bc121726b8114073cd52f2e665a85aa8feffb4fcfe5e0f046fe16d9"
+}

@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a4b-restore-generation-path-extension",
-      "title": "Validate restore generation, migration path, and extension evidence",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_portability_restore/target_analysis.py",
-        ".agents/_tools/continuity_portability_restore/test_generation_path_extension.py",
-        ".agents/_tools/continuity_portability_restore/topology.json",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "4bc7836ec4234b77a02074dde9e5f03dab390b16",
-      "status": "active",
-      "claimed_at": "2026-08-11T03:42:21Z",
-      "updated_at": "2026-08-11T03:42:21Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-d1d2241e136f7bc2b428a6d1.json",
-        ".agents/_tools/continuity_portability_restore/target_analysis.py",
-        ".agents/_tools/continuity_portability/test_export_generation_extension.py",
-        ".agents/_tools/continuity_portability/test_generation_contract.py",
-        ".agents/memory/continuity-migrations.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "d4fd8e4e5bc50580856e84a70f48b339ef39cb162645cad1be268dfd8c6f8e08"
+    "sha256": "e3c3ae27d25cba59c81bce03fef58c07e323b5a334c9c4903639a6db00d37290"
   }
 }
