@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3c3b1-generation-two-authority-refresh",
-  "created_at": "2026-08-11T03:04:12Z",
+  "release_id": "aos15-w6-p2a4a-export-generation-extension",
+  "created_at": "2026-08-11T03:20:27Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "bb644023d4758b538dc3b26df7dc203aa7e66171"
+    "created_from_repository_head": "10a71697290d67d52d15bca1862bea98e15ecb23"
   },
   "excluded_scopes": [
     "project/**",
@@ -170,7 +170,7 @@
     {
       "path": "_tools/agent_os_continuity_portability_export.py",
       "type": "file",
-      "sha256": "2b3e0e9576417103380d763d4706088595f3bc2e42cf435399ea81b6a312fea7"
+      "sha256": "4e7bf4558a8610f83acd0f111edd4741c1f5239fde8ea328c0dde7d62cfd5ca6"
     },
     {
       "path": "_tools/agent_os_continuity_portability_foundation.py",
@@ -613,6 +613,11 @@
       "sha256": "079b5febda466ddd307a7d7a6cf14ec11d26ba6d215b80e34ec6310db64ec11e"
     },
     {
+      "path": "_tools/continuity_portability/test_export_generation_extension.py",
+      "type": "file",
+      "sha256": "b81843a75bba39c2db60fe6140728be1d6482003f89d0b82c381ce0989f4d645"
+    },
+    {
       "path": "_tools/continuity_portability/test_export_source_and_plan_guards.py",
       "type": "file",
       "sha256": "51e776a547a1ef41f0c763d901ce4ccb44ed53ba296989096e29887134917eab"
@@ -715,7 +720,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "5bcf6d276c00018d9449b8fdece19a23a9df2a293a1c311486de1f3ef5bfaa78"
+      "sha256": "d5c19bba981df3f4065580261a8941165196d5269b706e8a6409c14ebe089362"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",

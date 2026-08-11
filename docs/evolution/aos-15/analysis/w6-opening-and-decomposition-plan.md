@@ -124,8 +124,8 @@ handoff hoàn chỉnh.
 | P2a3c3a | Apply reviewed canonical generation 1→2 migration | Handed off `974e452`; refresh `da97d58` |
 | P2a3c3b | Parent refresh canonical generation-2 authority metadata | `STOP_AND_SPLIT` on claim/self-reference ordering |
 | P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Handed off at `90468d6`; refresh `d83b537` |
-| P2a3c3b1 | Apply generation-2 canonical authority refresh | Final Review pass; handoff pending |
-| P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
+| P2a3c3b1 | Apply generation-2 canonical authority refresh | Handed off `dc661e9`; refresh `58b072e` |
+| P2a4a | Export generation/extension admission | Final Review `PASS`; handoff pending |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
 | P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a3c + P2a4b |
 | P2b | Partial-loss recovery | Blocked by P2a5 |
@@ -808,6 +808,23 @@ compile/Ruff/Pyright, workspace compile + Pyright trên `375` Python file, docs/
 `6/6 + 6/6`, portable `12/12`, provenance `10/10`, lifecycle/Core `429/429`,
 capacity và diff; zero retry. Capacity là zero source-test, `39/120` docs,
 `12369/65536` data bytes và cardinality `40`.
+
+P2a3c3b1 đóng tại content `bcb4d2f`, handoff `dc661e9`, refresh `58b072e`, receipt
+`handoff-b2cc3151a5654a2e28b45833`. P2a4a claim `10a7169` giữ Context Memory
+`FRESH`. Export manifest generation `2` hiện bind exact catalog generation/revision,
+catalog byte hash và canonical hash của bounded `migration_extensions`; provenance
+đối chiếu cả bốn giá trị với catalog tại `source_git_head`. Descriptor generation
+`1`, thiếu/thừa/malformed extension binding và extension hash tự rehash nhưng khác
+source authority đều fail closed. Focused shard đạt `10/10`; bốn W5 export shard
+đạt `32/32` với watchdog `120s`, heartbeat `5s`, zero retry. Restore-side generation,
+path và extension validation vẫn chưa thay đổi và tiếp tục thuộc P2a4b.
+
+Final Review P2a4a: **PASS**. Exact 14-step suite đạt ngay invocation review đầu:
+focused `10/10`, generation contract `8/8`, W5 export regression `32/32`, scoped
+compile/Ruff/Pyright, documentation/phase `6/6 + 6/6`, portable `12/12`, provenance
+`10/10`, lifecycle/Core `430/430`, capacity và diff. Watchdog `120s`, heartbeat `5s`,
+zero automatic retry; capacity `145/280` source-test, `37/120` docs, zero data và
+direct `_tools` cardinality giữ `40`.
 
 ## Acceptance theo sub-plan còn mở
 

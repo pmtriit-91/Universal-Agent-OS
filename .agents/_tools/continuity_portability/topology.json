@@ -291,6 +291,15 @@
       "focused_shard": "_tools/continuity_portability/test_generation_contract.py"
     },
     {
+      "entrypoint": "_tools/continuity_portability/test_export_generation_extension.py",
+      "owner": "continuity-portability-w6-export-generation-extension",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/continuity_portability/test_support.py"
+      ],
+      "focused_shard": "_tools/continuity_portability/test_export_generation_extension.py"
+    },
+    {
       "entrypoint": "_tools/continuity_portability/test_migration_chain.py",
       "owner": "continuity-portability-w6-migration-chain",
       "role": "focused-test-shard",

@@ -262,6 +262,15 @@ Final Review P2a3c3b1 `PASS_AFTER_REMEDIATION`: live pre-commit proof bị docs/
 dirty làm nhiễu và được bind lại bằng applied plan/receipt exact. Suite 20 shard đạt
 behavior `55/55`, workspace compile/Pyright `375` file, static/governance/provenance,
 lifecycle/Core `429/429`, capacity và diff; zero retry. Handoff đang pending.
+P2a3c3b1 đã đóng tại content `bcb4d2f`, handoff `dc661e9`, refresh `58b072e`.
+P2a4a claim `10a7169` đang giới hạn thay đổi ở export descriptor/provenance: generation
+`2`, catalog revision/bytes và canonical `migration_extensions` hash phải cùng bind
+với source Git authority. Focused `10/10` và W5 export regression `32/32` đã pass;
+restore admission vẫn thuộc P2a4b và chưa được kéo vào child này.
+Final Review P2a4a `PASS`: exact 14-step suite đạt focused `10/10`, generation
+contract `8/8`, export regression `32/32`, static/governance/provenance,
+lifecycle/Core `430/430`, capacity và diff; zero automatic retry. Handoff đang
+pending, P2a4b vẫn blocked.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

@@ -209,6 +209,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   workspace compile + Pyright `375` Python file, docs/phase `6/6 + 6/6`, portable
   `12/12`, provenance `10/10`, lifecycle/Core `429/429`, capacity và diff. Capacity
   zero source-test, `39/120` docs, `12369/65536` data, cardinality `40`, zero retry.
+- P2a3c3b1 đã đóng tại content `bcb4d2f`, handoff `dc661e9`, refresh `58b072e`,
+  receipt `handoff-b2cc3151a5654a2e28b45833`. P2a4a claim `10a7169` giữ Context
+  Memory `FRESH`; export generation `2` bind catalog generation/revision, catalog
+  byte hash và canonical migration-extension hash với source Git authority. Focused
+  shard đạt `10/10`, bốn export regression shard đạt `32/32`; restore admission chưa
+  thay đổi và tiếp tục thuộc P2a4b.
+- Final Review P2a4a là `PASS`: exact 14-step suite đạt focused `10/10`, generation
+  contract `8/8`, export regression `32/32`, compile/Ruff/Pyright, docs/phase
+  `6/6 + 6/6`, portable `12/12`, provenance `10/10`, lifecycle/Core `430/430`,
+  capacity và diff; zero automatic retry. Capacity `145/280` source-test,
+  `37/120` docs, zero data, cardinality `40`; handoff đang pending.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -235,10 +246,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Handoff P2a3c3b1; không apply plan
+1. Hoàn tất Final Review và handoff P2a4a; không apply plan
    `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
-2. Giữ P2a4+ và deferred W6 shard blocked đến P2a3c3b1 handoff.
-3. Sau handoff, đọc registry để mở đúng next multi-generation/partial-loss child.
+2. Giữ P2a4b/P2a5 và deferred W6 shard blocked đến P2a4a handoff.
+3. Sau handoff, chỉ mở P2a4b restore generation/path/extension validation.
 4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 

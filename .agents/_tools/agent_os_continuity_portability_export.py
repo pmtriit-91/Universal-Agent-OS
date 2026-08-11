@@ -88,6 +88,13 @@ EXPORT_ENTRY_FIELDS = {
     "retention_class",
     "reference_ids",
 }
+CATALOG_DESCRIPTOR_FIELDS = {
+    "schema_version",
+    "catalog_revision",
+    "catalog_sha256",
+    "migration_extensions_sha256",
+}
+ACTIVE_CATALOG_GENERATION = 2
 RECOVERY_AUTHORITY_PREFIXES = (
     ".agents/project/context/continuity-archives/",
     ".agents/project/context/continuity-backups/",
@@ -757,9 +764,15 @@ class ContinuityExportMixin:
         }
         if any(manifest.get(field) != expected for field, expected in header_expectations.items()):
             issues.append({"code": "PORTABILITY_SOURCE_AUTHORITY_MISMATCH"})
+        manifest_catalog = manifest.get("catalog", {})
         if (
-            manifest.get("catalog", {}).get("catalog_sha256")
-            != sha256_bytes(raw_catalog)
+            manifest_catalog.get("schema_version")
+            != catalog.get("schema_version")
+            or manifest_catalog.get("catalog_revision")
+            != catalog.get("catalog_revision")
+            or manifest_catalog.get("catalog_sha256") != sha256_bytes(raw_catalog)
+            or manifest_catalog.get("migration_extensions_sha256")
+            != canonical_hash(catalog.get("migration_extensions", []))
             or manifest.get("record_type_registry")
             != catalog.get("record_type_registry")
             or manifest.get("record_type_registry", {}).get("registry_sha256")
@@ -1092,6 +1105,9 @@ class ContinuityExportMixin:
                 "catalog_sha256": sha256_bytes(
                     read_regular(self.agent_path(_CATALOG_AGENT_REL)) or b""
                 ),
+                "migration_extensions_sha256": canonical_hash(
+                    catalog.get("migration_extensions", [])
+                ),
             },
             "entries": entries,
             "entry_count": len(entries),
@@ -1197,12 +1213,12 @@ class ContinuityExportMixin:
             or retention.get("policy_version") != 1
             or not _valid_hash(retention.get("policy_sha256"))
             or not isinstance(catalog, dict)
-            or set(catalog)
-            != {"schema_version", "catalog_revision", "catalog_sha256"}
-            or catalog.get("schema_version") != 1
+            or set(catalog) != CATALOG_DESCRIPTOR_FIELDS
+            or catalog.get("schema_version") != ACTIVE_CATALOG_GENERATION
             or type(catalog.get("catalog_revision")) is not int
             or catalog["catalog_revision"] < 1
             or not _valid_hash(catalog.get("catalog_sha256"))
+            or not _valid_hash(catalog.get("migration_extensions_sha256"))
         ):
             return ["PORTABILITY_MANIFEST_CONTRACTS_INVALID"]
         entries = manifest.get("entries")
