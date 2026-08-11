@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000233",
+  "sequence": 233,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3c3a-canonical-migration-planning-freeze",
+      "title": "Plan and freeze the canonical generation-one migration transaction",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T01:54:46Z",
+      "updated_at": "2026-08-11T02:01:40Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-fd17abb72d923cf1758c89d2.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/project/context/continuity.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000232",
+  "successor": null
+}

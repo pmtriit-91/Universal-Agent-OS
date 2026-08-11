@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f07e17a78eb7935ab58092ac",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3c3a-canonical-migration-planning-freeze",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d",
+  "created_at": "2026-08-11T02:01:40Z",
+  "verified_outcomes": [
+    "The canonical generation-1 catalog remains byte-unchanged and the continuity doctor still returns the exact MIGRATION_REQUIRED generation 1 to 2 contract. No canonical plan was confirmed or applied in this checkpoint.",
+    "Reviewed runtime specimen c43e58437b6f53b3c6298758 freezes source generation 1, target generation 2, an invariant 7/7 critical set, the registered one-hop migration path, exactly two target changes, and the six-path confirmed-apply data envelope.",
+    "The checkpoint records the mandatory transaction ordering: the apply child must claim first, keep a clean working tree, regenerate a fresh plan at the claimed HEAD, and compare all stable freeze fields before confirmation because plan IDs, transaction IDs, backup IDs, timestamps, contract/source hashes, after hashes, HEAD binding, and TTL are per-plan evidence.",
+    "The clean-clone proof passed 8/8 and materialized only the frozen six-path write set. It verified a generation-2 receipt and complete topology with only 1/6 required authority available, byte-exact pre-apply backup, and explicit rollback to the exact MIGRATION_REQUIRED predecessor.",
+    "Final Review returned PASS. The exact 13-shard suite passed on its first invocation and final state with zero retry or remediation: clean-clone proof plus planning boundary 14/14, helper compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core 428/428, capacity, and diff. Capacity was ADMITTED at zero source-test/data, 65/120 documentation lines, and direct _tools cardinality 40. Content commit f159a28 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The reviewed specimen is intentionally non-applicable after this checkpoint because its exact HEAD and 15-minute TTL will be stale. Reusing it is prohibited; a fresh plan must pass stable-freeze comparison after the apply child claim.",
+    "A successful canonical migration is expected to leave only 1/6 required authority available until the separately checkpointed P2a3c3b refresh updates generation-2 source descriptors.",
+    "P2a3c3b, P2a4+, deferred W6 shards, and hosted CI remain blocked. Project Genesis remains missing and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal planning handoff and refreshing Context Memory to FRESH, claim a separate P2a3c3a apply child before generating any new migration plan. Admit exactly the two canonical targets, the fresh plan's three backup files, and its one transaction receipt as the six data paths, with zero source-test mutation and bounded authority documentation. At the clean claimed HEAD, regenerate plan-migrate, require the catalog before hash da383cfc532c78004ecda38ce718775f768108763f149c72b15e53b08ae19bdd and projection before hash c2bca6fd6944b832732aeb63609e6a83fffacee8679b8138607740cda9f41c28, source generation 1, target generation 2, invariant 7/7 critical set, the registered migration-path hash, exactly two changes, clean current contract/source hashes, a valid TTL, and fresh backup/transaction IDs. Stop without apply on any mismatch. Only then confirm once, verify exact target/backup/receipt bytes and generation-2 topology, commit and push the canonical transaction checkpoint, and keep P2a3c3b/P2a4+ blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "36e785b88900b1aef5af89bbfcf3925b44d0e9ea23cd802cf514af40780612c3",
+      "git_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "125a9586c4b8610550356a5db311735eb82cee6ede30d2f03b66b34c72e29cc3",
+      "git_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c08a04c7dfa863222a2ff6f5b7806158088262ffa7358c322ccab9b6d11532d5",
+      "git_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "cf7d06c3ae497683d1baba5e18caaa0046e51c4d3ce985bfa8f3b96181bd34c6",
+      "git_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d"
+    },
+    {
+      "path": ".agents/project/context/continuity.json",
+      "sha256": "da383cfc532c78004ecda38ce718775f768108763f149c72b15e53b08ae19bdd",
+      "git_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d"
+    },
+    {
+      "path": ".agents/project/context/continuity-projection.json",
+      "sha256": "c2bca6fd6944b832732aeb63609e6a83fffacee8679b8138607740cda9f41c28",
+      "git_commit": "f159a28e0c8d66f847f09f0be3ac3a6600fd5c8d"
+    }
+  ],
+  "content_sha256": "cf5347b41da382ac3bc763af412fedca90a20c16ae0bdbbc084651e8b3c017dd"
+}
