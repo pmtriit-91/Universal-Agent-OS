@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p2a3c3a-canonical-migration-planning-freeze",
-  "created_at": "2026-08-11T01:59:53Z",
+  "release_id": "aos15-w6-p2a3c3a-canonical-migration-apply",
+  "created_at": "2026-08-11T02:09:57Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f90dbeb00b98aa0d6eab0e880b708b7acb52a9d9"
+    "created_from_repository_head": "541197decdb7bb4e6bfcb1ec7e910ec6aaa6089d"
   },
   "excluded_scopes": [
     "project/**",

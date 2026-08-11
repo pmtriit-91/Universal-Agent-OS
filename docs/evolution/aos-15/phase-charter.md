@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3a migration planning**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3a migration apply verification**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3c2 handed off; P2a3c3a planning active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3c2 handed off; P2a3c3a apply verification active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -224,6 +224,17 @@ tại không được apply và canonical data vẫn nguyên vẹn.
 Final Review planning/freeze `PASS`: exact 13-shard suite đạt invocation đầu, proof +
 boundary `14/14`, lifecycle/Core `428/428`, zero source-test/data,
 `65/120` docs và direct `_tools` cardinality `40`.
+Planning đóng tại content `f159a28`, handoff `a417c22`, refresh `6a536b7`, receipt
+`handoff-f07e17a78eb7935ab58092ac`. Apply child claim `541197d` tạo fresh plan
+`6a45e66abfafe784cfcd4380`, đạt pre-apply `8/8` và được confirm đúng một lần.
+Transaction `continuity-tx-5098339bf3bf5e70ddeb447a` cùng backup
+`continuity-backup-ee3fdfb20c590c9c72675ad5` materialize đúng sáu data path,
+`12871/65536` bytes, zero source-test; doctor đạt complete topology nhưng authority
+vẫn expected `1/6`. P2a3c3b còn blocked đến apply checkpoint handoff.
+Final Review apply `PASS_AFTER_REMEDIATION`: evidence counter được sửa để expand ba
+file trong untracked backup directory; exact 18-shard suite đạt behavior + checkpoint
+`55/55`, lifecycle/Core `428/428`, zero source-test,
+`57/120` docs và `12871/65536` data bytes.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

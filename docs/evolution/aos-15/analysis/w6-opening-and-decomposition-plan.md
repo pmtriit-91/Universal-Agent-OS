@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c2 HANDED_OFF; P2a3c3a PLANNING;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c2 HANDED_OFF; P2a3c3a APPLY VERIFY;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c3a migration planning]
+            P2a multi-generation [active at P2a3c3a migration apply verification]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -121,7 +121,7 @@ handoff hoàn chỉnh.
 | P2a3c | Parent split cho repair, rollback và canonical state transition | Handed off `98d1df3`; refresh `4d012c7` |
 | P2a3c1 | Admit generation-2 refresh/repair compatibility | Handed off `2f75f3b`; refresh `aa85819` |
 | P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Handed off `30bc1e3`; refresh `315bfb1` |
-| P2a3c3a | Apply reviewed canonical generation 1→2 migration | Planning/freeze active; claim `f90dbeb` |
+| P2a3c3a | Apply reviewed canonical generation 1→2 migration | Applied transaction `continuity-tx-5098339bf3bf5e70ddeb447a`; verification active |
 | P2a3c3b | Refresh canonical generation-2 authority metadata | Blocked by P2a3c3a |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
@@ -708,6 +708,39 @@ Ruff/Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance
 `10/10`, lifecycle/Core `428/428`, capacity và diff đều pass. Watchdog `120s`,
 heartbeat `5s`, zero automatic retry. Capacity `ADMITTED` tại zero source-test/data,
 `65/120` docs; direct `_tools` cardinality giữ `40`.
+
+Planning checkpoint đóng tại content `f159a28`, handoff `a417c22`, refresh `6a536b7`,
+receipt `handoff-f07e17a78eb7935ab58092ac`. Apply child được claim và push tại
+`541197d` trước khi tạo plan mới. Regenerated plan `6a45e66abfafe784cfcd4380`
+đạt pre-apply admission `8/8`: clean exact HEAD, valid TTL, source inventory `7/7`
+clean, registered generation `1→2` path, invariant critical set `7/7`, hai frozen
+before hash và fresh backup/transaction IDs.
+
+Plan được confirm đúng một lần. Canonical catalog/projection đạt planned after hashes
+`0f20560c83e06203fb3f007f185bf5692b56244beed242fbbc2f19b6824df4dd` /
+`1c4aeefac8d39fdf196974d1c04295d1d5e93245bc868735328b2408aef62268`.
+Backup `continuity-backup-ee3fdfb20c590c9c72675ad5` giữ exact predecessor bytes
+trong `catalog.bin`/`projection.bin` và verified index; durable receipt
+`continuity-tx-5098339bf3bf5e70ddeb447a` bind source `1`, target `2`, ordered path,
+backup và `rollback_verified=true`. Filesystem-expanded checkpoint có đúng sáu data
+path, data growth `12871/65536` bytes, zero source-test.
+
+Post-apply doctor trả `COMPLETE`, `topology_state=complete`, nhưng đúng expected chỉ
+`1/6` active required available; năm reference còn stale và actual Genesis vẫn
+state-aware missing. Rollback specimen `379caff46316df08cd58b605` đã plan source
+`2→1` từ durable receipt nhưng không apply; P2a3c2 và clean-clone proof đã chứng minh
+đường rollback byte-exact. P2a3c3b refresh authority vẫn blocked đến apply checkpoint
+handoff/refresh.
+
+Final Review P2a3c3a apply: **PASS_AFTER_REMEDIATION**. Post-apply verification đầu
+đạt target/backup/receipt/doctor `5/6` nhưng assertion write-set đọc `git status` đã
+coi backup directory untracked là một path; filesystem expansion sửa evidence counter
+và trả exact `6/6`, canonical bytes không cần remediation. Exact 18-shard suite sau
+đó đạt invocation đầu với zero automatic retry: behavior + checkpoint `55/55`, helper
+compile/Ruff/Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance
+`10/10`, lifecycle/Core `428/428`, capacity và diff. Capacity `ADMITTED` tại zero
+source-test, `57/120` docs, `12871/65536` data bytes và direct
+`_tools` cardinality `40`.
 
 ## Acceptance theo sub-plan còn mở
 

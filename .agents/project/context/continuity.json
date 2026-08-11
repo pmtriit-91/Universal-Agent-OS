@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project_id": "universal-agent-os",
   "catalog_id": "continuity-universal-agent-os",
   "catalog_revision": 4,
@@ -214,5 +214,13 @@
     }
   ],
   "created_at": "2026-07-27T16:02:14Z",
-  "updated_at": "2026-07-29T06:36:36Z"
+  "updated_at": "2026-08-11T02:05:20Z",
+  "migration_extensions": [
+    {
+      "source_generation": 1,
+      "migration_id": "continuity-catalog-v1-to-v2",
+      "unknown_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "fields": {}
+    }
+  ]
 }

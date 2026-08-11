@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "transaction_id": "continuity-tx-5098339bf3bf5e70ddeb447a",
+  "operation": "migrate",
+  "status": "applied",
+  "project_id": "universal-agent-os",
+  "base_commit": "541197decdb7bb4e6bfcb1ec7e910ec6aaa6089d",
+  "applied_at": "2026-08-11T02:06:14Z",
+  "source_generation": 1,
+  "target_generation": 2,
+  "binding_sha256": "151dc28eb29fc46ef241f583906efd109be804530305f0f21107e00933091db5",
+  "adapter_fingerprint_sha256": "3342b232dfc1f2f7e8e5d8d9b72c2fff75e52e0097ee17c4d39910aee52beed1",
+  "record_type_registry_sha256": "ad5bbd4bfc685883a24d2dbcf037d4357d7de65837dba760059e79c6a2dbbd0a",
+  "recovery_profile_sha256": "bac9a16bee22a42c3587f2e27d0c3731f4be4fe0318e621d4c014faf49b2bd3d",
+  "migration_registry_sha256": "d8b2af4aee15fcf9e3f2c85c3150f2898e35eb4a31cb5e09130d390c84f867ca",
+  "before_catalog_sha256": "da383cfc532c78004ecda38ce718775f768108763f149c72b15e53b08ae19bdd",
+  "after_catalog_sha256": "0f20560c83e06203fb3f007f185bf5692b56244beed242fbbc2f19b6824df4dd",
+  "source_inventory_sha256": "da57166caadc916e51b539cd6892793aea7ef2550b16ef15491228548790a6af",
+  "critical_set_before": [
+    "active-task-ledger",
+    "agent-os-release",
+    "context-manifest",
+    "current-status",
+    "project-binding",
+    "project-genesis",
+    "roadmap"
+  ],
+  "critical_set_after": [
+    "active-task-ledger",
+    "agent-os-release",
+    "context-manifest",
+    "current-status",
+    "project-binding",
+    "project-genesis",
+    "roadmap"
+  ],
+  "unknown_fields_sha256": "55b5d3d3f354ed7d1674a119c074a1995c557fa18d22f692a28906a64e06afec",
+  "backup": {
+    "backup_id": "continuity-backup-ee3fdfb20c590c9c72675ad5",
+    "index_path": "project/context/continuity-backups/continuity-backup-ee3fdfb20c590c9c72675ad5/index.json",
+    "index_sha256": "2580985b679dc3fd52cb5457e5737e9ba341728265dc5c57fbd50b0066d5875c"
+  },
+  "semantic_completeness": {
+    "topology_state": "complete",
+    "authority_state": "unavailable",
+    "reason_codes": [
+      "CONTINUITY_SOURCE_DRIFT",
+      "CONTINUITY_STATE_AWARE_SOURCE_MISSING"
+    ]
+  },
+  "rollback_verified": true,
+  "source_deleted": false,
+  "owner_confirmation_performed": false,
+  "raw_conversation_stored": false,
+  "commit_created": false,
+  "push_performed": false,
+  "migration_path": [
+    {
+      "migration_id": "continuity-catalog-v1-to-v2",
+      "provider": "builtin:continuity-catalog-v1-to-v2",
+      "source_generation": 1,
+      "target_generation": 2,
+      "unknown_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  ],
+  "migration_path_sha256": "2f6c1925cc0d2bc96f6348f5c23ea57e4c55d78ae906f6c6e57ca04500c73a9b",
+  "content_sha256": "c98340194b68b4031f2ee783f1b81d73208864bbbf35d4364572109825277807"
+}
