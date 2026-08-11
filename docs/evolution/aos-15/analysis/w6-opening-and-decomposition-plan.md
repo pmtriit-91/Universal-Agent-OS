@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c3a HANDED_OFF; P2a3c3b SPLIT;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c3a HANDED_OFF; P2a3c3b0 HANDOFF PENDING;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c3b ordering remediation]
+            P2a multi-generation [active at P2a3c3b0 claim-edge admission]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -123,7 +123,7 @@ handoff hoàn chỉnh.
 | P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Handed off `30bc1e3`; refresh `315bfb1` |
 | P2a3c3a | Apply reviewed canonical generation 1→2 migration | Handed off `974e452`; refresh `da97d58` |
 | P2a3c3b | Parent refresh canonical generation-2 authority metadata | `STOP_AND_SPLIT` on claim/self-reference ordering |
-| P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Active after split handoff |
+| P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Final Review pass; handoff pending |
 | P2a3c3b1 | Apply generation-2 canonical authority refresh | Blocked by P2a3c3b0 |
 | P2a4a | Export generation/extension admission | Blocked by P2a2b + P2a3b |
 | P2a4b | Restore generation/path/extension validation | Blocked by P2a4a |
@@ -773,6 +773,23 @@ Exact 12-shard suite sau đó đạt ordering `8/8`, compile/Ruff/Pyright,
 documentation/phase `6/6 + 6/6`, portable `12/12`, provenance `10/10`, lifecycle/
 Core `428/428`, capacity và diff; zero source-test/data, `61/120` docs, watchdog
 `120s`, heartbeat `5s`, zero automatic retry.
+
+P2a3c3b0 được claim tại `92a101b` trên exact edge từ `b76f491`. Admission mới chỉ
+coi task v2 còn current tại chính claim checkpoint khi Git chứng minh single parent,
+exact ba generated path, generated tree sạch, ledger delta chỉ append task mới và
+manifest/projection khớp byte canonical; mọi ancestor tùy ý, merge, unrelated path,
+post-claim mutation hoặc tamper tiếp tục fail closed. Nhánh validator v2 giữ nguyên
+checkpoint ledger thay vì dùng facade v1 normalized, nên Context Memory doctor tại
+claim commit đã chuyển từ false `TASK_BASE_COMMIT_STALE` sang `FRESH`. Focused và
+owner regression hiện đạt `64/64`; canonical continuity data chưa bị ghi.
+
+Final Review P2a3c3b0: **PASS_AFTER_REMEDIATION**. Invocation đầu dừng sau behavior
+`64/64` vì full doctor đọc historical evidence đang dirty trong pre-commit working
+tree; authority-boundary proof thay thế giữ hash/task/projection và exact claim edge
+nhưng tắt handoff-evidence ngoài scope. Exact 19-shard invocation sau remediation đạt
+authority, compile/Ruff/Pyright, docs/phase `6/6 + 6/6`, portable `12/12`, provenance
+`10/10`, lifecycle/Core, capacity và diff; zero automatic retry. Capacity đạt
+`257/260` source-test, `16/120` docs, zero data và cardinality `40`.
 
 ## Acceptance theo sub-plan còn mở
 

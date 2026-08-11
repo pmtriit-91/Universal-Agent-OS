@@ -185,6 +185,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   đạt ordering boundary `8/8`. Suite 12 shard sau remediation đạt compile/Ruff/
   Pyright, documentation/phase `6/6 + 6/6`, portable `12/12`, provenance `10/10`,
   lifecycle/Core `428/428`, capacity và diff; zero source-test/data, `61/120` docs.
+- P2a3c3b0 được claim tại `92a101b`. Task-ledger owner đã admit duy nhất exact
+  claim-only single-parent edge với ba generated path sạch, new-task-only v2 delta
+  và canonical manifest/projection. Validator v2 giữ checkpoint ledger nguyên bản;
+  doctor tại claim commit trả `FRESH` thay vì false `TASK_BASE_COMMIT_STALE`.
+  Focused/owner regressions đạt `64/64`; Final Review đang active và continuity data
+  vẫn nguyên vẹn.
+- Final Review P2a3c3b0 là `PASS_AFTER_REMEDIATION`: full doctor pre-commit bị
+  historical evidence dirty ngoài scope, nên được thay bằng exact authority-boundary
+  proof. Suite 19 shard sau remediation đạt behavior `64/64`, static, governance,
+  provenance, lifecycle/Core, capacity và diff; `257/260` source-test, `16/120`
+  docs, zero data, cardinality `40`, zero retry.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -211,15 +222,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review và handoff checkpoint P2a3c3b ordering challenge; không apply plan
+1. Hoàn tất Final Review và handoff P2a3c3b0; không apply plan
    `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
-2. Claim P2a3c3b0 riêng trên task-ledger freshness owner; chỉ admit exact immediate
-   claim-only Git edge với proof parent/tree/ledger transition, không nới arbitrary
-   ancestor.
-3. Sau P2a3c3b0 handoff mới claim P2a3c3b1, regenerate generation-2 refresh tại
+2. Sau P2a3c3b0 handoff mới claim P2a3c3b1, regenerate generation-2 refresh tại
    clean HEAD và yêu cầu receipt checkpoint đạt `6/6` required available.
-4. Giữ P2a4+ và deferred W6 shard blocked đến P2a3c3b1 handoff.
-5. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
+3. Giữ P2a4+ và deferred W6 shard blocked đến P2a3c3b1 handoff.
+4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain

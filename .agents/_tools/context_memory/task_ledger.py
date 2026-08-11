@@ -22,6 +22,11 @@ V2_SEGMENTS_REL = "project/context/task-ledger/segments"
 V2_RECORD_LIMIT = 256
 V2_BYTE_LIMIT = 65536
 MIGRATION_MAX_SEGMENTS = 3
+CLAIM_CHECKPOINT_PATHS = {
+    ".agents/project/context/active-tasks.json",
+    ".agents/project/context/context-manifest.json",
+    ".agents/skills/project-memory/SKILL.md",
+}
 
 
 def _engine() -> Any:
@@ -77,6 +82,92 @@ def scopes_overlap(left: list[str], right: list[str]) -> bool:
             if a == b or a.startswith(b + "/") or b.startswith(a + "/"):
                 return True
     return False
+
+
+def _claim_checkpoint_is_current(
+    service: Any,
+    ledger: dict[str, Any],
+    task: dict[str, Any],
+    head: str,
+) -> bool:
+    """Admit only the exact Git edge that durably records this task claim."""
+    engine = _engine()
+    base = task.get("base_commit")
+    if not isinstance(base, str) or engine.FULL_COMMIT.fullmatch(base) is None:
+        return False
+    parents = service.git("rev-list", "--parents", "-n", "1", head)
+    if not isinstance(parents, str) or parents.split() != [head, base]:
+        return False
+    changed = service.git("diff-tree", "--no-commit-id", "--name-only", "-r", head)
+    if not isinstance(changed, str) or set(changed.splitlines()) != CLAIM_CHECKPOINT_PATHS:
+        return False
+    if any(not service.git_path_is_clean(path) for path in CLAIM_CHECKPOINT_PATHS):
+        return False
+    ledger_path = ".agents/project/context/active-tasks.json"
+    current_ledger = service.git_blob_bytes(head, ledger_path)
+    parent_ledger = service.git_blob_bytes(base, ledger_path)
+    if current_ledger != engine.json_bytes(ledger) or parent_ledger is None:
+        return False
+    try:
+        predecessor = json.loads(parent_ledger.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    if not isinstance(predecessor, dict):
+        return False
+    predecessor_tasks = predecessor.get("tasks")
+    if not isinstance(predecessor_tasks, list):
+        return False
+    if {key: value for key, value in ledger.items() if key != "tasks"} != {
+        key: value for key, value in predecessor.items() if key != "tasks"
+    }:
+        return False
+    if ledger.get("tasks") != [*predecessor_tasks, task]:
+        return False
+    if (
+        task.get("status") != "active"
+        or task.get("claimed_at") != task.get("updated_at")
+        or any(item.get("id") == task.get("id") for item in predecessor_tasks if isinstance(item, dict))
+    ):
+        return False
+    manifest_content = service.git_blob_bytes(
+        head, ".agents/project/context/context-manifest.json"
+    )
+    projection_content = service.git_blob_bytes(
+        head, ".agents/skills/project-memory/SKILL.md"
+    )
+    try:
+        manifest = json.loads((manifest_content or b"").decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("refreshed_commit") != base
+        or manifest.get("active_task_ledger_sha256") != engine.sha256_bytes(current_ledger)
+        or type(manifest.get("budgets", {}).get("projection_max_bytes")) is not int
+    ):
+        return False
+    try:
+        expected_projection = service.render_projection(
+            str(ledger.get("project_id", "")),
+            service.current_stores(),
+            ledger,
+            manifest["budgets"]["projection_max_bytes"],
+        )
+    except (TypeError, ValueError):
+        return False
+    return projection_content == expected_projection
+
+
+def claim_checkpoint_is_current(
+    service: Any,
+    ledger: dict[str, Any],
+    task: dict[str, Any],
+    head: str,
+) -> bool:
+    try:
+        return _claim_checkpoint_is_current(service, ledger, task, head)
+    except (AttributeError, OSError, TypeError, ValueError):
+        return False
 
 
 def _v2_index(service: Any, ledger: dict[str, Any], project_id: str) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
@@ -299,14 +390,25 @@ def validate_transition_metadata(operation: str, metadata: Any, change_paths: se
     return [] if required_paths <= change_paths <= allowed_paths else ["CONTEXT_PLAN_METADATA_INVALID"]
 
 
-def validate_tasks(service: Any, ledger: Any, project_id: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+def validate_tasks(
+    service: Any,
+    ledger: Any,
+    project_id: str,
+    *,
+    checkpoint_ledger: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     engine = _engine()
     if isinstance(ledger, dict) and ledger.get("schema_version") == 2:
         index, index_errors = _v2_index(service, ledger, project_id)
         if set(ledger) != {"schema_version", "project_id", "tasks", "index"}:
             return [{"code": "TASK_LEDGER_V2_FIELDS_INVALID"}], [], []
         normalized = {"schema_version": 1, "project_id": ledger.get("project_id"), "tasks": ledger.get("tasks")}
-        errors, stale, conflicts = validate_tasks(service, normalized, project_id)
+        errors, stale, conflicts = validate_tasks(
+            service,
+            normalized,
+            project_id,
+            checkpoint_ledger=ledger,
+        )
         errors.extend(index_errors)
         errors.extend({"code": "TASK_LEDGER_V2_ACTIVE_STATUS_INVALID", "id": item.get("id")} for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("status") not in ACTIVE_TASK_STATES)
         return errors, stale, conflicts
@@ -361,7 +463,17 @@ def validate_tasks(service: Any, ledger: Any, project_id: str) -> tuple[list[dic
         base_commit = task.get("base_commit")
         if not isinstance(base_commit, str) or engine.FULL_COMMIT.fullmatch(base_commit) is None:
             errors.append({"code": "TASK_BASE_COMMIT_INVALID", "id": identifier})
-        elif task.get("status") in ACTIVE_TASK_STATES and head and task.get("base_commit") != head:
+        elif (
+            task.get("status") in ACTIVE_TASK_STATES
+            and head
+            and task.get("base_commit") != head
+            and not claim_checkpoint_is_current(
+                service,
+                checkpoint_ledger if checkpoint_ledger is not None else ledger,
+                task,
+                head,
+            )
+        ):
             stale.append({"code": "TASK_BASE_COMMIT_STALE", "id": identifier, "base_commit": task.get("base_commit"), "current_head": head})
         if task.get("status") not in TASK_STATES:
             errors.append({"code": "TASK_STATUS_INVALID", "id": identifier})

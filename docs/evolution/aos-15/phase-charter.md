@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3b ordering remediation**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c3b0 handoff**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates và P2a3c3a handed off; P2a3c3b split remediation active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates và P2a3c3a handed off; P2a3c3b0 handoff pending |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -245,6 +245,14 @@ không được apply.
 Final Review split `PASS_AFTER_REMEDIATION`: evidence helper đầu dừng `7/8` do đọc
 working docs/manifest dirty; exact-commit proof đạt `8/8`, suite 12 shard đạt static,
 governance/provenance, lifecycle/Core `428/428`, capacity và diff.
+P2a3c3b0 claim `92a101b` đã triển khai exact claim-only admission cho ledger v2:
+single-parent edge, exact generated tree, new-task-only delta và canonical
+manifest/projection đều bắt buộc; doctor tại claim checkpoint trả `FRESH`, còn
+ancestor/merge/tamper vẫn fail closed.
+Final Review P2a3c3b0 `PASS_AFTER_REMEDIATION`: full doctor pre-commit được thay bằng
+exact authority-boundary proof để không trộn historical evidence dirty ngoài scope;
+suite 19 shard đạt behavior `64/64`, static/governance/provenance, lifecycle/Core,
+capacity và diff. P2a3c3b1 chỉ mở sau handoff/refresh checkpoint này.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.
