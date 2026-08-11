@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P3a/P3b0/P3b1 HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #107
-REMEDIATION_REQUIRED; P3b2a STOP_AND_SPLIT; ZERO HOSTED DISPATCH**
+REMEDIATION_REQUIRED; P3b2a1 FINAL REVIEW PASS; ZERO HOSTED DISPATCH**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -73,7 +73,7 @@ SP0 control plane [done]
                              -> P3b1 hosted timeout sharding [handed off]
                                -> P3b2 compact CI observation plan [handed off]
                                  -> P3b2a compact result producer [STOP_AND_SPLIT]
-                                   -> P3b2a1 primitive isolation [next]
+                                   -> P3b2a1 primitive isolation [active]
                                    -> P3b2a2 eval binding [blocked by a1]
                                    -> P3b2a3 portability binding [blocked by a2]
                                  -> P3b2b workflow summary binding [blocked by a3]
@@ -155,7 +155,7 @@ không sửa receipt và không materialize canonical catalog.
 | P3b1 | Shard hosted eval scheduling/time budget without dropping coverage | Handed off `6905bb4`; refresh `baef727` |
 | P3b2 | Plan compact hosted CI observation and staged diagnostics | Handed off `5869efd`; refresh `8dbe334` |
 | P3b2a | Compact result producer | `STOP_AND_SPLIT`; claim `f87bb3a`; actual Capacity `526/480` |
-| P3b2a1 | Isolate and complete compact-summary primitive | Next after split handoff/refresh |
+| P3b2a1 | Isolate and complete compact-summary primitive | Final Review `PASS`; claim `068b4b4`; content checkpoint pending |
 | P3b2a2 | Bind compact summary to eval runner | Blocked by P3b2a1 |
 | P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2 |
 | P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
@@ -1035,6 +1035,15 @@ Decomposition tuần tự: P3b2a1 cô lập/hoàn tất primitive và gỡ hai b
 P3b2a2 bind eval runner; P3b2a3 bind portability runner. Mỗi child có claim, capacity
 envelope, acceptance, Final Review và handoff riêng. P3b2b chỉ mở sau P3b2a3; không
 child nào cấp hosted run authority.
+
+P3b2a1 được claim tại `068b4b4`. Module/test summary hiện là owner độc lập; eval
+runner và portability runner đã trở về exact content trước checkpoint, portability
+topology bỏ cross-boundary edge và test summary không còn gọi eval runner. Bốn Ruff
+finding của checkpoint đã resolve. Focused primitive `10/10`, diagnostics `18/18`,
+portability CLI shard `2/2`, Ruff/Pyright/compile sạch; governance `6/6`, phase
+contract `6/6`, portable paths `12/12`, provenance `10/10` và Core `435/435` đều
+pass. Capacity `17/40` source-test, `28/90` docs, zero data; cardinality `_tools`
+`40→40`. Final Review: **PASS**, zero blocker/material finding mở.
 
 ## Acceptance theo sub-plan còn mở
 

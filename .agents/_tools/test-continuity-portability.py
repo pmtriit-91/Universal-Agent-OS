@@ -11,7 +11,6 @@ import subprocess
 import sys
 import time
 import traceback
-from datetime import datetime, timezone
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -20,7 +19,6 @@ from continuity_portability.test_supervisor import (
     supervise_command as _supervise_command,
 )
 from continuity_portability.test_support import initialize_w4
-from eval_diagnostics.compact_summary import add_summary_arguments, emit_summary
 
 HARNESS_VERSION = "aos15-w5-r2-v2"
 DEFAULT_SHARD_TIMEOUT_SECONDS = 120
@@ -445,9 +443,7 @@ def selected_shards(shard_ids: list[str], group_ids: list[str]) -> list[dict[str
     ]
 
 
-def run_supervisor(
-    selection: list[dict[str, Any]], timeout_seconds: int
-) -> tuple[dict[str, Any], int]:
+def run_supervisor(selection: list[dict[str, Any]], timeout_seconds: int) -> int:
     supervised_results: list[dict[str, Any]] = []
     all_cases: list[dict[str, Any]] = []
     all_expected_ids: list[str] = []
@@ -582,9 +578,10 @@ def run_supervisor(
         "failed": failed,
         "harness_errors": harness_errors,
     }
+    print(json.dumps(result, ensure_ascii=False, indent=2))
     if timed_out:
-        return result, 124
-    return result, 0 if ok else 2
+        return 124
+    return 0 if ok else 2
 
 
 def timeout_value(raw: str) -> int:
@@ -631,13 +628,10 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=argparse.SUPPRESS,
     )
-    add_summary_arguments(parser, default_step_name="offline-portability-shards")
     return parser
 
 
 def main() -> int:
-    started_at = datetime.now(timezone.utc)
-    started_monotonic = time.monotonic()
     args = build_parser().parse_args()
     if args.worker_orphan_pipe_probe:
         return run_orphan_pipe_probe()
@@ -674,17 +668,7 @@ def main() -> int:
     selection = selected_shards(args.shard, args.group)
     if not selection:
         raise SystemExit("no shard selected")
-    result, returncode = run_supervisor(selection, args.timeout)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    completed_at = datetime.now(timezone.utc)
-    return emit_summary(
-        args,
-        result,
-        source_returncode=returncode,
-        started_at=started_at.isoformat(),
-        completed_at=completed_at.isoformat(),
-        duration_seconds=time.monotonic() - started_monotonic,
-    )
+    return run_supervisor(selection, args.timeout)
 
 
 if __name__ == "__main__":

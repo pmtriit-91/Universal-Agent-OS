@@ -24,8 +24,7 @@
         "_tools/continuity_portability/test_restore_receipt_and_drift.py",
         "_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py",
         "_tools/continuity_portability/test_support.py",
-        "_tools/continuity_portability/test_supervisor.py",
-        "_tools/eval_diagnostics/compact_summary.py"
+        "_tools/continuity_portability/test_supervisor.py"
       ],
       "focused_shard": "_tools/test-continuity-portability.py"
     },

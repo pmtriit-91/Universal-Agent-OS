@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **PLANNING COMPLETE; OWNER REVIEW REQUIRED; ZERO HOSTED DISPATCH**
+Trạng thái: **OWNER APPROVED; P3b2a1 FINAL REVIEW PASS; ZERO HOSTED DISPATCH**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -85,6 +85,14 @@ Một behavior concern: tạo summary JSON/Markdown deterministically từ kết
 hiện có, kể cả failure/timeout, giữ exit status gốc. Scope/budget phải được inventory
 trước; focused tests bắt buộc chứng minh redaction, byte ceiling và Windows newline.
 
+Claim đầu đã `STOP_AND_SPLIT` tại Capacity `526/480`. Child P3b2a1 chỉ cô lập
+primitive: module summary và focused test không phụ thuộc runner; eval runner,
+portability runner và portability topology trở về exact pre-binding content. Hai
+runner binding lần lượt thuộc P3b2a2 và P3b2a3. Focused primitive đạt `10/10`,
+diagnostics regression `18/18`, portability CLI `2/2`, static/governance/provenance
+và Core `435/435` sạch. Final Review `PASS`; Capacity `17/40` source-test,
+`28/90` docs, zero data và root cardinality `40/40`.
+
 ### P3b2b — Workflow summary binding
 
 Một behavior concern: bind producer vào ba OS job bằng `if: always()`, job summary và
@@ -125,9 +133,11 @@ Các phương án bị loại:
 
 ## Gate trước implementation
 
-Owner cần duyệt architecture này. Sau duyệt, P3b2a và P3b2b phải là hai child hữu
-hạn, có capacity envelope và Final Review riêng. Không dispatch hosted workflow trong
-P3b2/P3b2a/P3b2b; dispatch vẫn cần authority exact mới sau terminal refresh.
+Owner đã duyệt architecture. P3b2a được tách theo Capacity Gate thành P3b2a1
+primitive, P3b2a2 eval binding và P3b2a3 portability binding; P3b2b vẫn là child
+hữu hạn riêng. Mỗi child có capacity envelope và Final Review riêng. Không dispatch
+hosted workflow trong P3b2/P3b2a*/P3b2b; dispatch vẫn cần authority exact mới sau
+terminal refresh.
 
 Nguồn nền chính thức:
 

@@ -312,6 +312,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   behavior mutation. Exact six-path bytes, focused evidence và bốn Ruff finding đã
   được inventory để chuyển tuần tự sang P3b2a1 primitive isolation, P3b2a2 eval
   binding và P3b2a3 portability binding. Zero workflow mutation/hosted dispatch.
+- P3b2a split checkpoint đã đóng tại content `ddbe366`, handoff `851ca15`, receipt
+  `handoff-ef5c0c49b1cd4d036875a6b3`, refresh `a57495d`. P3b2a1 claim `068b4b4`
+  đã cô lập primitive: focused `10/10`, diagnostics `18/18`, portability CLI `2/2`,
+  static/governance/provenance sạch, Core `435/435`, Capacity `17/40` source-test,
+  `28/90` docs, zero data và cardinality `40/40`. Final Review `PASS`, zero
+  blocker/material finding và zero workflow mutation/dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -338,9 +344,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Đóng checkpoint `STOP_AND_SPLIT`, rồi claim tuần tự P3b2a1 primitive isolation,
-   P3b2a2 eval binding và P3b2a3 portability binding; sau đó mới mở P3b2b workflow
-   summary binding. Mỗi child có Capacity Gate/Final Review riêng và zero dispatch.
+1. Commit/handoff/refresh P3b2a1, rồi claim tuần tự P3b2a2 eval
+   binding và P3b2a3 portability binding; sau đó mới mở P3b2b workflow summary
+   binding. Mỗi child có Capacity Gate/Final Review riêng và zero dispatch.
 2. Sau terminal handoff/refresh P3b2b, pin exact workflow blob/SHA-256, terminal
    `main` head và range base rồi xin owner
    authority mới. Chỉ khi được cấp mới dispatch đúng một release run tiếp theo.

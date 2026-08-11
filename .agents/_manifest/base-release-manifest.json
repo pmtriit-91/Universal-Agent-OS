@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b2a-capacity-split-checkpoint",
-  "created_at": "2026-08-11T10:03:12Z",
+  "release_id": "aos15-w6-p3b2a1-compact-summary-primitive",
+  "created_at": "2026-08-11T10:13:44Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f87bb3a574d32f3ce0c1db0051156f5bdc75a10a"
+    "created_from_repository_head": "068b4b4f047cd1510e854a8aecf612e05eaad3c3"
   },
   "excluded_scopes": [
     "project/**",
@@ -730,7 +730,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "5c19fa19d93e2157d29fd48ebaf050322d02f4057b938e4c6b90fb1c9b727e21"
+      "sha256": "12a8ac645cadb3eefc5d3a91b478c28785f7cadc2831fa2a8a9ea134dd331044"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -975,12 +975,12 @@
     {
       "path": "_tools/eval_diagnostics/compact_summary.py",
       "type": "file",
-      "sha256": "51b1ec07b60541663f2b549c8901ced8520277b36eacfbe894b5ab0108dd8f94"
+      "sha256": "f15e3b6abe70f3455342912061bad9c09ff02c59ba0b4cc75f487cd3c8627a5f"
     },
     {
       "path": "_tools/eval_diagnostics/test_compact_summary.py",
       "type": "file",
-      "sha256": "50f14868583762256590c43e1b781f7ddace2ff0c2204d40e582f5fda9fdeb64"
+      "sha256": "2fa60eb912b70ec1e9639fd1bf9081abe76070f04b1d7ce4c0df31e5cde91639"
     },
     {
       "path": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py",
@@ -1005,7 +1005,7 @@
     {
       "path": "_tools/eval_diagnostics/topology.json",
       "type": "file",
-      "sha256": "b2b1ad3eae60c0f9b2c12e5d4244e417c9cd59162a4d6e30d1ea9c209c7d2276"
+      "sha256": "f777d3967d85d99fac88698cff3a9b3a655c5a06ffdba0cddabf42d0264713c6"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
@@ -1270,7 +1270,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "1c5294c94be21128f725125b66f560689a74809ff4255f558f9c5222bbf3f897"
+      "sha256": "e6afaa3b18bf2954f8030e0cb4984fa8716ff9a40e89bcabb4d0649cccabcc6a"
     },
     {
       "path": "_tools/test-context-memory.py",
@@ -1285,7 +1285,7 @@
     {
       "path": "_tools/test-continuity-portability.py",
       "type": "file",
-      "sha256": "689028b96d4ce8588bedcae4a325785806eff35876ee15e79a611c238c6d331b"
+      "sha256": "0f71d2bc281a115b1521a21feaaf428c799c5b2aa57aadf2a70d658c6d875a45"
     },
     {
       "path": "_tools/tooling_topology/root_cardinality.py",

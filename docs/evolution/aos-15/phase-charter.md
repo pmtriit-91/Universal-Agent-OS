@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P3b2a capacity split**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE sau P3b2a1 Final Review PASS**
 
 ## Vai trò và lịch sử projection
 
@@ -132,6 +132,9 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   portability binding theo
   [`analysis/w6-hosted-ci-observability-plan.md`](analysis/w6-hosted-ci-observability-plan.md);
   zero workflow mutation/dispatch và không hạ release acceptance ba OS cùng run.
+- P3b2a1 đã cô lập summary primitive khỏi cả hai runner, resolve static finding và
+  giữ hai integration concern blocked cho P3b2a2/P3b2a3; Final Review `PASS`, zero
+  blocker/material finding mở và zero hosted dispatch.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

@@ -8,8 +8,9 @@ import json
 import os
 import re
 import sys
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 DIAGNOSTIC_TEXT_LIMIT = 2000
 DIAGNOSTIC_FAILURE_LIMIT = 20
