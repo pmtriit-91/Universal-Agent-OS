@@ -20,7 +20,7 @@ sys.path.insert(0, str(TOOLS_ROOT))
 facade = importlib.import_module("agent_os_continuity_transactions")
 owner = importlib.import_module("continuity_transactions.transition_planning")
 from agent_os_context_memory import canonical_hash
-from continuity_transactions.test_support import make_fixture, write_json
+from continuity_transactions.test_support import W3, make_fixture, write_json
 
 METHODS = (
     "refresh_catalog",
@@ -33,7 +33,7 @@ METHODS = (
     "plan_migrate",
 )
 METHOD_HASHES = {
-    "refresh_catalog": "42bf0666f904380d474a91831234757f8f924f89be6bc361be01c61e48836fad",
+    "refresh_catalog": "c7f19417b096d293473dbf7c5ffe6a6dece54f71d9c7a6f7140848e45d30a160",
     "migration_target": "ad6ad5411e8b832591dbbd9eca544d8fb4f3988ca0543b9707fe689965886a27",
     "migrate_catalog": "d3673e537faca24e9da3f8db3f4cef1dff7de780a0b2a18f2fbc0e743e15a108",
     "change_set": "a8baa3331f166d6d947aa7edc022e24a76725c4e40964580e64266122e3baeee",
@@ -99,8 +99,6 @@ def main() -> None:
     instance.render_exact_diff = lambda changes: "patched"
     check("self-dispatch-and-instance-monkeypatch-remain-open", required_calls <= calls
           and instance.change_set({"x": b"after"})[1] == "patched")
-    check("refresh-rejects-unsupported-generation",
-          instance.refresh_catalog({"schema_version": 2}) == (None, ["CONTINUITY_GENERATION_UNSUPPORTED"]))
     instance.migration_chain = lambda source, target: (None, ["CONTINUITY_MIGRATION_CHAIN_NOT_FOUND"])
     check("migration-chain-failure-is-preserved-by-compatibility-entrypoint",
           instance.migrate_catalog({"schema_version": 0})
@@ -167,6 +165,25 @@ def main() -> None:
               and rejected.get("reason_codes")
               == ["CONTINUITY_MIGRATION_UNKNOWN_FIELDS_UNSUPPORTED"]
               and len(list(rejected_service.plans.glob("*.json"))) == plan_count)
+
+    with tempfile.TemporaryDirectory(prefix="aos15-p2a3c1-refresh-v2-") as temporary:
+        root = make_fixture(Path(temporary), configured=True)
+        source = json.loads((root / facade.CATALOG_REL).read_text(encoding="utf-8"))
+        source["schema_version"] = 2
+        source["migration_extensions"] = []
+        write_json(root / facade.CATALOG_REL, source)
+        roadmap = root.parent / "docs/roadmap.md"
+        roadmap.write_text("# Generation-two refresh\n", encoding="utf-8")
+        W3.commit_all(root.parent, "update roadmap for generation-two refresh")
+        refresh_service = service(root)
+        refreshed, refresh_errors = refresh_service.refresh_catalog(source)
+        check("refresh-accepts-generation-two-and-rejects-future-generation",
+              refresh_errors == [] and refreshed is not None
+              and refreshed.get("schema_version") == 2
+              and refreshed.get("catalog_revision") == source["catalog_revision"] + 1
+              and refreshed.get("migration_extensions") == []
+              and refresh_service.refresh_catalog({"schema_version": 3})
+              == (None, ["CONTINUITY_GENERATION_UNSUPPORTED"]))
     result = {"ok": all(item["passed"] for item in cases),
               "passed": sum(item["passed"] for item in cases), "total": len(cases), "cases": cases}
     print(json.dumps(result, ensure_ascii=False))

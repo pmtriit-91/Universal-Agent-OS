@@ -119,10 +119,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - Final Review P2a3c inventory là `PASS`: planning boundary `5/5`, documentation/
   phase, portable paths, provenance, lifecycle/Core `428/428`, capacity và diff pass;
   capacity zero source-test/data, `61/160` docs, cardinality `40`.
-- Clean archive của base `de3a2ab` tái hiện baseline repair/tamper failure:
-  generation-2 repair refresh trả `CONTINUITY_GENERATION_UNSUPPORTED` vì
-  `refresh_catalog()` còn generation `1`. P2a3c inventory phải nhận hoặc tách owner
-  compatibility này; P2a3b1a không sửa file/shard ngoài claim.
+- P2a3c inventory đã đóng tại content `32e7d07`, handoff `98d1df3`, refresh `4d012c7`,
+  receipt `handoff-b6b1575aac0992238e3cbf64`.
+- P2a3c1 được claim tại `3c331a8`. Transition owner nhận generation `2` khi refresh
+  nhưng vẫn reject generation tương lai; focused giữ `10/10`, repair regression từ
+  crash `KeyError: backup` lên `5/5`. Canonical data và apply/rollback owner không đổi.
+- Final Review P2a3c1 là `PASS_AFTER_REMEDIATION`: exact 24-shard suite đạt mỗi
+  invocation với zero automatic retry; owner + regressions + boundary `102/102`, static, documentation/phase,
+  portable paths, provenance, lifecycle/Core `428/428`, capacity và diff pass.
+  Review sửa duy nhất projection lịch sử còn route finding đã resolve; capacity
+  `17/180` source-test, `37/120` docs, zero data,
+  cardinality `40`.
+- Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
+  `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
+  P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
+  và canonical data vẫn không đổi.
 - Final Review P2a3b1a là `PASS_AFTER_REMEDIATION`: focused `9/9`, boundary `4/4`,
   owner regressions, static/governance/provenance, canonical no-write và Core
   `428/428` đều pass; Capacity `14/140` source-test, `39/100` docs, zero data.
@@ -145,8 +156,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, content commit, terminal handoff và refresh riêng cho P2a3c inventory.
-2. Sau inventory handoff chỉ claim P2a3c1 generation-2 refresh/repair compatibility.
+1. Final Review, content commit, terminal handoff và refresh riêng cho P2a3c1.
+2. Sau P2a3c1 handoff chỉ inventory/claim P2a3c2 rollback predecessor semantics.
 3. Giữ P2a3c2+, P2a4+, canonical catalog và deferred W6 shard blocked đến từng
    predecessor handoff; P2a3c1/P2a3c2 giữ zero canonical apply/receipt write.
 4. Canonical mutation chỉ mở ở P2a3c3a sau repair và rollback safety handoff; refresh

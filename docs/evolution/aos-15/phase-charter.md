@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c decomposition**
+Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE tại P2a3c1 repair compatibility**
 
 ## Vai trò và lịch sử projection
 
@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3b3b handed off; P2a3c inventory active |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; first three gates, P2a3b1a–P2a3b3b handed off; P2a3c1 active |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -199,6 +199,12 @@ inventory được claim tại `a8d8494`. Canonical clone proof tách generation
 refresh/repair compatibility, rollback về migration-required predecessor, canonical
 migrate và canonical refresh thành bốn child tuần tự trước P2a4. Final Review
 inventory `PASS`; capacity zero source-test/data, `61/160` docs.
+P2a3c inventory đóng tại content `32e7d07`, handoff `98d1df3`, refresh `4d012c7`;
+P2a3c1 generation-2 refresh/repair compatibility được claim tại `3c331a8`. Final
+Review P2a3c1 `PASS_AFTER_REMEDIATION` với exact 24-shard suite, zero automatic
+retry; capacity `17/180` source-test, `37/120` docs, zero data và
+cardinality `40`.
+Remediation chỉ sửa current-status lịch sử còn route finding đã resolve.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

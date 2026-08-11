@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c INVENTORY ACTIVE;
+P2a3b1a–P2a3b3b HANDED_OFF; P2a3c HANDED_OFF; P2a3c1 ACTIVE;
 BR5/NAV HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -64,7 +64,7 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 SP0 control plane [done]
   -> SP1 safety contracts [done]
        -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c decomposition]
+            P2a multi-generation [active at P2a3c1 repair compatibility]
               -> P2b partial-loss
                 -> P2c clean-clone
                   -> SP3 release
@@ -118,8 +118,8 @@ handoff hoàn chỉnh.
 | P2a3b2 | Emit ordered path/hash trong apply receipt | Handed off `1d1184f`; refresh `d7c9a5d` |
 | P2a3b3a | Reconcile generation-2 initialize/apply/rollback acceptance | Handed off `874e2d7`; refresh `34ad3d0` |
 | P2a3b3b | Prove atomic multi-hop apply/rollback và ordered receipt end-to-end | Handed off `c739c7e`; refresh `1be8173` |
-| P2a3c | Parent split cho repair, rollback và canonical state transition | Inventory active; claim `a8d8494` |
-| P2a3c1 | Admit generation-2 refresh/repair compatibility | Blocked by P2a3c handoff |
+| P2a3c | Parent split cho repair, rollback và canonical state transition | Handed off `98d1df3`; refresh `4d012c7` |
+| P2a3c1 | Admit generation-2 refresh/repair compatibility | Active; claim `3c331a8` |
 | P2a3c2 | Admit rollback về predecessor `MIGRATION_REQUIRED` | Blocked by P2a3c1 |
 | P2a3c3a | Apply reviewed canonical generation 1→2 migration | Blocked by P2a3c2 |
 | P2a3c3b | Refresh canonical generation-2 authority metadata | Blocked by P2a3c3a |
@@ -620,6 +620,26 @@ Final Review P2a3c inventory: **PASS**. Exact planning suite đạt documentatio
 Core `428/428`, capacity và diff; watchdog `120s`, heartbeat `5s`, một invocation và
 zero automatic retry. Capacity `ADMITTED` tại zero source-test/data,
 `61/160` docs và cardinality `40`.
+
+P2a3c inventory đóng tại content `32e7d07`, handoff `98d1df3`, refresh `4d012c7`,
+receipt `handoff-b6b1575aac0992238e3cbf64`.
+
+## P2a3c1 generation-2 refresh/repair compatibility
+
+P2a3c1 được claim tại `3c331a8` trên transition-planning owner, focused owner shard,
+repair aggregate regression và ba authority projection. `refresh_catalog()` nhận
+generation `1` hoặc `2` nhưng vẫn fail closed generation tương lai. Focused shard giữ
+đúng `10/10`, thay legacy generation-2 rejection bằng proof refresh metadata thực và
+future-generation rejection; repair aggregate từ crash `KeyError: backup` lên `5/5`.
+Không sửa repair/apply owner, canonical catalog, projection, backup hoặc receipt.
+
+Final Review P2a3c1: **PASS_AFTER_REMEDIATION**. Exact 24-shard suite đạt mỗi
+invocation với zero automatic retry; owner + regressions + boundary `102/102`, compile/Ruff/
+Pyright, documentation/phase `6/6` + `6/6`, portable `12/12`, provenance `10/10`,
+lifecycle/Core `428/428`, capacity và diff đều pass. Capacity `ADMITTED` tại
+`17/180` source-test, `37/120` docs, zero data và
+cardinality `40`.
+Review chỉ sửa current-status lịch sử còn route finding đã được P2a3c1 resolve.
 
 ## Acceptance theo sub-plan còn mở
 

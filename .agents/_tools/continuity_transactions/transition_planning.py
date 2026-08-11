@@ -33,7 +33,7 @@ from continuity_transactions.contracts import (
 # fmt: off
 class TransitionPlanningMixin:
     def refresh_catalog(self, catalog: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
-        if catalog.get("schema_version") != 1:
+        if catalog.get("schema_version") not in {1, 2}:
             return None, ["CONTINUITY_GENERATION_UNSUPPORTED"]
         updated = deepcopy(catalog)
         timestamp = iso_time(self.now())
