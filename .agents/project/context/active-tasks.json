@@ -1,41 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p2a3c3b1-generation-two-authority-refresh",
-      "title": "Apply canonical generation-two authority refresh after claim-edge admission",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/project/context/continuity.json",
-        ".agents/project/context/continuity-projection.json",
-        ".agents/project/context/continuity-backups",
-        ".agents/project/context/continuity-transactions",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "d83b5373ffa1b7c99010ab8e1a5f4141500db2a6",
-      "status": "active",
-      "claimed_at": "2026-08-11T02:55:38Z",
-      "updated_at": "2026-08-11T02:55:38Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-c4a8a1990f5f06f3b4474ab9.json",
-        ".agents/project/context/handoffs/handoff-92f48142e18aac01a959b32c.json",
-        ".agents/_tools/agent_os_continuity_transactions.py",
-        ".agents/_tools/continuity_transactions/transition_planning.py",
-        ".agents/_tools/continuity_transactions/plan_validation.py",
-        ".agents/_tools/continuity_transactions/apply_engine.py",
-        ".agents/project/context/continuity.json",
-        ".agents/project/context/continuity-projection.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "4cbbed614f3e43636b4eab9ff7c797c6eb6061aff0f9da929d84afa63b014c80"
+    "sha256": "dda2dc0d4b4f7d6c0a4f77c94623873d6ba100069cd62240643934bfed286243"
   }
 }

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000237",
+  "sequence": 237,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3c3b1-generation-two-authority-refresh",
+      "title": "Apply canonical generation-two authority refresh after claim-edge admission",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/project/context/continuity.json",
+        ".agents/project/context/continuity-projection.json",
+        ".agents/project/context/continuity-backups",
+        ".agents/project/context/continuity-transactions",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "bcb4d2f07caf6a6d55c59984d9f54e805165738b",
+      "status": "handed-off",
+      "claimed_at": "2026-08-11T02:55:38Z",
+      "updated_at": "2026-08-11T03:06:47Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-c4a8a1990f5f06f3b4474ab9.json",
+        ".agents/project/context/handoffs/handoff-92f48142e18aac01a959b32c.json",
+        ".agents/_tools/agent_os_continuity_transactions.py",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/plan_validation.py",
+        ".agents/_tools/continuity_transactions/apply_engine.py",
+        ".agents/project/context/continuity.json",
+        ".agents/project/context/continuity-projection.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/project/context/continuity-transactions/continuity-tx-599a47fcea167fa76f77fa52.json",
+        ".agents/project/context/continuity-backups/continuity-backup-8a0a7ca99ff00eca9dab078c/index.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000236",
+  "successor": null
+}
