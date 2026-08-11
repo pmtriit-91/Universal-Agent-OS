@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c706ec379611c0fcc98ba08b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p2a3c1-generation-two-repair-compatibility",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3f40bb0bc85951575093ff8effd344668f49ef21",
+  "created_at": "2026-08-11T01:36:02Z",
+  "verified_outcomes": [
+    "The transition-planning owner now refreshes registered catalog generations 1 and 2 while continuing to reject future generation 3 with CONTINUITY_GENERATION_UNSUPPORTED.",
+    "The focused transition shard remains exactly 10/10 and replaces the obsolete generation-2 rejection with a real committed-source metadata refresh proof that preserves schema version 2 and migration extensions.",
+    "The repair/tamper regression moved from a KeyError after generation-2 plan rejection to 5/5 without modifying the repair test owner, apply engine, recovery planning, topology, canonical catalog, projection, backup, or receipt state.",
+    "Owner plus regressions plus boundary passed 102/102; compile, Ruff, Pyright, documentation and phase review 6/6 plus 6/6, portable paths 12/12, provenance 10/10, lifecycle, Core 428/428, capacity, and diff passed in the exact 24-shard supervisor with a 120-second watchdog, five-second heartbeat, and zero automatic retry.",
+    "Final Review returned PASS_AFTER_REMEDIATION because current-status still routed the now-resolved historical repair finding; that projection alone was corrected and the complete suite passed again. Capacity remained ADMITTED at 17/180 source-test lines, 37/120 documentation lines, zero data bytes, and direct _tools cardinality 40. Content commit 3f40bb0 was pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "P2a3c2 still owns explicit rollback of a successful migration to an exact generation-1 MIGRATION_REQUIRED predecessor; current apply semantics reject that post-apply state and recover back to generation 2.",
+    "The application-owned canonical catalog remains generation 1 and byte-unchanged. P2a3c3a and P2a3c3b remain blocked until P2a3c2 rollback safety hands off.",
+    "Hosted CI was not dispatched, Project Genesis remains missing, and 23 historical Context Memory evidence references remain known non-blocking warnings."
+  ],
+  "next_action": "After committing and pushing this terminal handoff and refreshing Context Memory to FRESH, inventory and claim only P2a3c2 on apply_engine.py, test_apply_engine.py, and the three authority documents. Prove exact rollback to a doctor-confirmed MIGRATION_REQUIRED predecessor without weakening post-apply completeness for any other operation or future generation. Enforce at most 180 source-test lines, 120 documentation lines, zero data, one focused shard of at most 10 cases, a 120-second watchdog, five-second heartbeat, and zero automatic retry. Keep canonical data, P2a3c3+, P2a4+, and deferred W6 shards blocked.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_transactions/transition_planning.py",
+      "sha256": "b4c49f8b6d0af33b7fa42cd704c7275dcfb53a01bf29eb99aee2c0b788e336e6",
+      "git_commit": "3f40bb0bc85951575093ff8effd344668f49ef21"
+    },
+    {
+      "path": ".agents/_tools/continuity_transactions/test_transition_planning.py",
+      "sha256": "3815911a0aabd7f74ca26b0e1dca8a7c02f62d31a40b51fd2d87d604d1c8ed68",
+      "git_commit": "3f40bb0bc85951575093ff8effd344668f49ef21"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "5ef52fa75b7c7accf3470704665268b9d344a4912b806850402a22fc21647166",
+      "git_commit": "3f40bb0bc85951575093ff8effd344668f49ef21"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "3a979726714a12b6db631bdeed7df6fa6ce1c23526686bfa0838082043135167",
+      "git_commit": "3f40bb0bc85951575093ff8effd344668f49ef21"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "3d5acd111884f440a17951d9d9178c356659e7f2600c805b26d5a0663ca5b6c9",
+      "git_commit": "3f40bb0bc85951575093ff8effd344668f49ef21"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ce4314dfe90a48936df5e5440e0a7c3d986f9f478c7a6f2dfacb757f62c3d0ca",
+      "git_commit": "3f40bb0bc85951575093ff8effd344668f49ef21"
+    }
+  ],
+  "content_sha256": "b0487377ecc3257d5523cb28c39f6e67283c7262e3a91c34b7698a69f975086a"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000231",
+  "sequence": 231,
+  "records": [
+    {
+      "id": "aos15-w6-p2a3c1-generation-two-repair-compatibility",
+      "title": "Admit generation-two refresh and repair compatibility",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "3f40bb0bc85951575093ff8effd344668f49ef21",
+      "status": "handed-off",
+      "claimed_at": "2026-08-10T13:54:41Z",
+      "updated_at": "2026-08-11T01:36:02Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-b6b1575aac0992238e3cbf64.json",
+        ".agents/_tools/continuity_transactions/topology.json",
+        ".agents/_tools/continuity_transactions/transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_transition_planning.py",
+        ".agents/_tools/continuity_transactions/test_repair_tamper_contracts.py",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000230",
+  "successor": null
+}
