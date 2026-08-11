@@ -267,6 +267,19 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `40` và diff pass; registry đủ `6` executable, zero deferred,
   attempt một, watchdog `120s`, heartbeat `5s`, zero retry. P3a vẫn blocked đến
   terminal handoff/refresh P2c.
+- P2c đã đóng tại content `1e1ebb0`, handoff `3516339`, refresh `dd9d426`, receipt
+  `handoff-1e7929de276d47d31cc1c531`. P3a source freeze hiện là `72d5eab`: manifest
+  `433` entry và source/test inventory `245` entry đều exact, zero mismatch/delta.
+- P3a exploratory probe phát hiện restore owner-contract drift thật; remediation
+  đã đóng tại content `a9eac33`, handoff `fa02e73`, refresh `72d5eab`, receipt
+  `handoff-e1956c12186a401094525baa`. Sau sửa, restore owner aggregate đạt `81/81`.
+- Local integration đạt Context Memory `55/55`, Continuity Core `40/40`, transaction
+  `94/94`, lifecycle `64/64`, capability lifecycle `97/97`, W5 portability `83/83`.
+  Năm W6 active-checkpoint gate đạt `17/17` proof; terminal source-identical fixture
+  `FRESH`/zero task giữ chuẩn C26 và pass `10/10`, tổng sáu gate `20/20` proof.
+- P3a Final Review là `PASS_AFTER_REMEDIATION`, không còn blocker/material finding,
+  không dispatch/claim hosted platform. Evidence:
+  [P3a local integration](../evolution/aos-15/evidence/aos15-w6-p3a-local-integration-verification.json).
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -293,14 +306,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit và push content P2c sau exact Final Review; không apply plan
-   `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
-2. Chạy terminal Context Memory continue → refresh → handoff → commit/push → final
-   refresh cho P2c.
-3. Chỉ inventory/claim P3a local integration/source freeze sau P2c handoff và final
-   refresh; P3b/P3c vẫn blocked.
-4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
-   trước AOS-15 release/handoff và AOS-16.
+1. Commit/push content P3a, rồi chạy terminal Context Memory
+   continue → refresh → handoff → commit/push → final refresh.
+2. Chỉ inventory/claim P3b sau durable P3a handoff; mọi hosted dispatch tiếp tục
+   cần explicit run authority và phải phân biệt với local simulation.
+3. P3c vẫn blocked đến P3b; Cumulative Phase Review Gate chưa đến hạn và trigger
+   kế tiếp vẫn là P3c trước AOS-15 release/handoff và AOS-16.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

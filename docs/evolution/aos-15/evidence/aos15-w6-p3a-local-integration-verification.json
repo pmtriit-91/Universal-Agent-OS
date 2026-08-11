@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "task_id": "aos15-w6-p3a-local-integration-source-freeze",
+  "checkpoint": "P3a-local-integration-source-freeze",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "base_commit": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+  "scope": {
+    "mode": "local-only",
+    "hosted_run_dispatched": false,
+    "hosted_platform_claimed": false,
+    "source_test_mutation_by_p3a": false,
+    "documentation_paths": 3,
+    "evidence_paths": 1
+  },
+  "source_freeze": {
+    "tree_sha": "c847e9552ba9a31e01c588d20fd932679705bc89",
+    "manifest_path": ".agents/_manifest/base-release-manifest.json",
+    "manifest_sha256": "8e8fc6f7e8bb3a1d201b6ef309e7ec4c8c3bc426e520c11392c8bee3d8cad5c3",
+    "manifest_release_id": "aos15-w6-p3a-r1-restore-owner-contract-repair",
+    "manifest_entries": 433,
+    "manifest_inventory_sha256": "4cf709a06ca33b0a78278b2f20c59a95a90f741e11620ece88a4d5936aaf5829",
+    "source_test_entries": 245,
+    "source_test_inventory_sha256": "f86abe24113b7291313e1d6e30ed548d6b8ffcd8e806c55beb25820bfa7c0f01",
+    "base_manifest_mismatches": [],
+    "working_manifest_mismatches": [],
+    "source_test_changed_since_base": []
+  },
+  "supervision": {
+    "timeout_seconds_per_command": 120,
+    "heartbeat_seconds": 5,
+    "automatic_retries": 0,
+    "kill_process_tree": true,
+    "attempt_policy": "one-attempt-per-content-checkpoint"
+  },
+  "local_verification": [
+    {
+      "id": "context-memory-aggregate",
+      "passed": 55,
+      "total": 55,
+      "duration_seconds": 43.518,
+      "timed_out": false
+    },
+    {
+      "id": "continuity-core-owner-aggregate",
+      "passed": 40,
+      "total": 40,
+      "duration_seconds": 28.143,
+      "timed_out": false
+    },
+    {
+      "id": "continuity-restore-owner-aggregate",
+      "passed": 81,
+      "total": 81,
+      "duration_seconds": 4.773,
+      "timed_out": false
+    },
+    {
+      "id": "continuity-transaction-owner-aggregate",
+      "passed": 94,
+      "total": 94,
+      "duration_seconds": 38.479,
+      "timed_out": false
+    },
+    {
+      "id": "lifecycle-owner-aggregate",
+      "passed": 64,
+      "total": 64,
+      "duration_seconds": 0.638,
+      "timed_out": false
+    },
+    {
+      "id": "capability-lifecycle-owner-aggregate",
+      "passed": 97,
+      "total": 97,
+      "duration_seconds": 5.647,
+      "timed_out": false
+    },
+    {
+      "id": "w5-portability-groups",
+      "passed": 83,
+      "total": 83,
+      "group_results": [
+        {"group": "cli-integration", "passed": 2, "duration_seconds": 6.004},
+        {"group": "path-security", "passed": 9, "duration_seconds": 19.46},
+        {"group": "retention-archive", "passed": 17, "duration_seconds": 5.884},
+        {"group": "export", "passed": 32, "duration_seconds": 41.685},
+        {"group": "restore", "passed": 23, "duration_seconds": 77.644}
+      ],
+      "baseline_case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "timed_out": false
+    },
+    {
+      "id": "w6-active-checkpoint-gates",
+      "passed": 5,
+      "total": 5,
+      "proofs_passed": 17,
+      "proofs_total": 17,
+      "shards": [
+        {"id": "windows-path", "proofs": 3, "duration_seconds": 15.83},
+        {"id": "dependency-order", "proofs": 3, "duration_seconds": 23.88},
+        {"id": "stale-lock", "proofs": 4, "duration_seconds": 16.994},
+        {"id": "multi-generation", "proofs": 4, "duration_seconds": 19.826},
+        {"id": "partial-loss", "proofs": 3, "duration_seconds": 19.459}
+      ],
+      "timed_out": false
+    },
+    {
+      "id": "w6-terminal-clean-clone-c26",
+      "passed": 10,
+      "total": 10,
+      "duration_seconds": 51.736,
+      "fixture_source_commit": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "fixture_terminal_commit": "6febac7a4ea498007fb691a01dd6eeba9a67d495",
+      "fixture_context_state": "FRESH",
+      "fixture_task_count": 0,
+      "source_test_delta_in_fixture": 0,
+      "manifest_delta_in_fixture": 0,
+      "timed_out": false
+    }
+  ],
+  "bounded_aggregate": {
+    "domain_behavior_checks_passed": 514,
+    "domain_behavior_checks_total": 514,
+    "w6_gate_cases_passed": 6,
+    "w6_gate_cases_total": 6,
+    "w6_proofs_passed": 20,
+    "w6_proofs_total": 20,
+    "timeouts": 0,
+    "automatic_retries": 0
+  },
+  "findings_and_remediation": [
+    {
+      "id": "P3A-F01-RESTORE-OWNER-CONTRACT-DRIFT",
+      "material": true,
+      "initial_result": "69/73 counted checks plus one import exception",
+      "resolution": "split remediation restored private facade compatibility, moved the caller assertion to its extracted owner, and rebound three topology ratchets",
+      "content_commit": "a9eac33bb801cc1b2e286b9b1c377d58a8f55cd7",
+      "handoff_commit": "fa02e73",
+      "final_refresh_commit": "72d5eab",
+      "receipt": ".agents/project/context/handoffs/handoff-e1956c12186a401094525baa.json",
+      "post_remediation_result": "81/81"
+    },
+    {
+      "id": "P3A-F02-STALE-X1-RUNTIME-PROBE",
+      "material": false,
+      "initial_result": "Final Review helper 15/16",
+      "cause": "ignored X1 probe referenced the retired Context Memory topology path",
+      "resolution": "current module-topology-index driven probe passed 13/13 domains",
+      "product_files_changed": []
+    },
+    {
+      "id": "P3A-F03-C26-ACTIVE-TASK-PRECONDITION",
+      "material": false,
+      "negative_control": "canonical active-task checkpoint returned 9/10 because Context Memory intentionally withheld active-task-ledger and context-manifest from available boot references",
+      "terminal_fixture_preparation": "the single combined preparation command reached its 120-second outer watchdog after the terminal fixture commit; it was not retried",
+      "checkpoint_recovery": "an independent doctor confirmed FRESH with zero tasks, then unchanged C26 passed 10/10",
+      "resolution": "preserve the five-available-boot-reference standard and bind C26 to terminal release state instead of weakening the assertion",
+      "product_files_changed": []
+    }
+  ],
+  "review": {
+    "verdict": "PASS_AFTER_REMEDIATION",
+    "blockers_open": 0,
+    "material_findings_open": 0,
+    "cumulative_phase_review_triggered": false,
+    "cumulative_phase_review_due_at": "P3c"
+  },
+  "boundaries": {
+    "p3b_status": "blocked-pending-p3a-handoff-and-run-authority",
+    "p3c_status": "blocked-pending-p3b",
+    "hosted_windows_claim": false,
+    "hosted_macos_claim": false,
+    "hosted_linux_claim": false,
+    "raw_conversation_stored": false
+  },
+  "checkpoint_state": {
+    "content_checkpoint_created": false,
+    "push_performed": false,
+    "handoff_created": false
+  }
+}

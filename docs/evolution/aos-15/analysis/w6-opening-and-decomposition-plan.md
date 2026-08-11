@@ -1,12 +1,11 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P1 HANDED_OFF; P2a3a3 HANDED_OFF; P2a3b HANDED_OFF;
-P2a3b1a–P2a3b3b HANDED_OFF; P2a3c–P2a3c3b0 HANDED_OFF; P2a3c3b1 HANDOFF PENDING;
-BR5/NAV HANDED_OFF**
+Trạng thái: **P0–P2 HANDED_OFF; BR5/NAV HANDED_OFF; P3a LOCAL VERIFICATION
+PASS_AFTER_REMEDIATION, HANDOFF PENDING**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
-Base của task: `5d42e2be28febf04805b7a2edd9a7751b981870a`
+Exact source freeze P3a: `72d5eabb7004ea6dbeac4b4057cf68bc270b8146`
 
 Decision: [`AOS15-D-W6-BOUNDED-001`](../decisions/w6-bounded-execution-strategy.md)
 
@@ -63,14 +62,14 @@ task W6 nào tự kích hoạt hosted run; local watchdog evidence vẫn bắt b
 ```text
 SP0 control plane [done]
   -> SP1 safety contracts [done]
-       -> SP2 recovery proofs
-            P2a multi-generation [active at P2a3c3b1 authority refresh]
-              -> P2b partial-loss
-                -> P2c clean-clone
+       -> SP2 recovery proofs [done]
+            P2a multi-generation [done]
+              -> P2b partial-loss [done]
+                -> P2c clean-clone [done]
                   -> SP3 release
-                       P3a local integration + source freeze
-                         -> P3b authorized hosted evidence
-                           -> P3c cumulative review + AOS-15 closeout
+                       P3a local integration + source freeze [verified; handoff pending]
+                         -> P3b authorized hosted evidence [blocked]
+                           -> P3c cumulative review + AOS-15 closeout [blocked]
 ```
 
 SP2 dùng contract ổn định từ SP1. P2c phụ thuộc P2a và P2b. SP3 chỉ mở khi SP1 và
@@ -130,7 +129,7 @@ handoff hoàn chỉnh.
 | P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Handed off `adb5713`; refresh `19ddf9d` |
 | P2a5 | Activate riêng `multi-generation` shard | Handed off `ade26a5`; refresh `947334c` |
 | P2b | Partial-loss recovery | Handed off `12fefca`; refresh `d2521ee` |
-| P2c | Clean-clone recovery proof | Active; claim `1dcce9f` |
+| P2c | Clean-clone recovery proof | Handed off `3516339`; refresh `dd9d426` |
 
 P2a3a1, P2a3a2a, P2a3a2b và P2a3a3 là các child tuần tự, mỗi child có tối đa `8`
 non-generated path, đúng một concern, một focused shard tối đa `10` case, watchdog
@@ -141,8 +140,8 @@ không sửa receipt và không materialize canonical catalog.
 
 | Node | Outcome | Trạng thái/Dependency |
 | --- | --- | --- |
-| P3a | Local integration, exact source freeze và bounded aggregate | Blocked by SP1 + SP2 |
-| P3b | Authorized hosted evidence trên platform bắt buộc | Blocked by P3a + run authority |
+| P3a | Local integration, exact source freeze và bounded aggregate | `PASS_AFTER_REMEDIATION`; handoff pending |
+| P3b | Authorized hosted evidence trên platform bắt buộc | Blocked by P3a handoff + run authority |
 | P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
 
 ## BR remediation lane
@@ -917,6 +916,27 @@ portable, provenance, capacity, lifecycle, Core và diff; attempt một, watchdo
 còn deferred case; Core `433/433`, capacity `390/420` source-test và `41/120` docs,
 zero data, cardinality `40`. P3a chỉ được claim sau content commit, terminal handoff
 và final Context Memory refresh của P2c.
+
+P2c đóng tại content `1e1ebb0`, handoff `3516339`, refresh `dd9d426`, receipt
+`handoff-1e7929de276d47d31cc1c531`. P3a freeze exact repaired source tại `72d5eab`:
+manifest `433` entry, source/test inventory `245` entry, zero mismatch và zero
+source/test delta. Probe mở rộng phát hiện restore owner-contract drift; remediation
+leaf đã đóng tại content `a9eac33`, handoff `fa02e73`, refresh `72d5eab`, receipt
+`handoff-e1956c12186a401094525baa`, sau đó restore owner aggregate đạt `81/81`.
+Context Memory `55/55`, Continuity Core `40/40`, transaction `94/94`, lifecycle
+`64/64`, capability lifecycle `97/97` và W5 portability `83/83` đều pass.
+
+Năm W6 gate pass `17/17` proof tại active checkpoint. C26 negative control giữ
+đúng fail-closed `9/10` vì active task làm hai Context Memory boot reference chưa
+`available`; không hạ chuẩn assertion. Terminal local fixture giữ nguyên source và
+manifest, Context Memory `FRESH`/zero task và C26 pass `10/10`, đủ sáu gate với
+`20/20` proof. Lệnh chuẩn bị fixture chạm outer watchdog sau khi terminal commit đã
+tạo và không được retry; independent doctor tiếp tục từ checkpoint rồi pass. P3a
+Final Review: **PASS_AFTER_REMEDIATION**, zero blocker/material finding mở, zero
+hosted claim; evidence tại
+[`aos15-w6-p3a-local-integration-verification.json`](../evidence/aos15-w6-p3a-local-integration-verification.json).
+P3b vẫn blocked đến P3a handoff và explicit run authority; P3c vẫn là cumulative
+review trigger.
 
 ## Acceptance theo sub-plan còn mở
 

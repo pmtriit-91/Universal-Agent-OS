@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2b handed off; P2c final review pass |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a local verification `PASS_AFTER_REMEDIATION`; handoff pending |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -315,6 +315,16 @@ provenance, lifecycle/Core `433/433`, capacity `390/420` source-test, `41/120` d
 zero data, cardinality `40` và diff đều pass với attempt một,
 watchdog `120s`, heartbeat `5s`, zero retry. Registry hiện đủ sáu executable case,
 zero deferred; P3a chỉ mở sau terminal handoff/refresh P2c.
+
+P2c đã đóng tại content `1e1ebb0`, handoff `3516339`, refresh `dd9d426`. P3a bind
+exact repaired source `72d5eab`, manifest/Core `433/433` và source/test inventory
+`245` entry. Sau remediation restore owner-contract `a9eac33`/`fa02e73`, aggregate
+local đạt Context Memory `55/55`, Continuity Core `40/40`, restore `81/81`,
+transaction `94/94`, lifecycle `64/64`, capability lifecycle `97/97`, W5 `83/83`
+và sáu W6 gate `20/20` proof. C26 giữ chuẩn năm boot reference bằng terminal fixture
+source-identical thay vì nới assertion cho active-task state. Verdict P3a là
+`PASS_AFTER_REMEDIATION`, zero hosted claim; P3b chỉ mở sau durable P3a handoff cùng
+explicit run authority, còn Cumulative Phase Review Gate vẫn thuộc P3c.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.
