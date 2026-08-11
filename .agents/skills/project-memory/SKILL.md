@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-p3b1-hosted-timeout-sharding-remediation` — Remediate hosted eval timeout with bounded offline sharding (owner: `Agent OS Codex`, base: `c7a2db5ca33d`)
+- `aos15-w6-p3b1-hosted-timeout-sharding-remediation` — Remediate hosted eval timeout with bounded offline sharding (owner: `Agent OS Codex`, base: `da6da7a67b4d`)
