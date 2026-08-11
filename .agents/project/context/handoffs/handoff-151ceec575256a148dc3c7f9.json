@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "handoff-151ceec575256a148dc3c7f9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b0-hosted-authority-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368",
+  "created_at": "2026-08-11T08:11:54Z",
+  "verified_outcomes": [
+    "P3a is durably closed at content bf86722, handoff a4a85e7, final refresh 7000232 and receipt handoff-fd74ccfd81473bde23d76d53; the repaired source freeze remains 72d5eabb7004ea6dbeac4b4057cf68bc270b8146.",
+    "P3b0 pinned agent-os-ci.yml at Git blob bef37a966d50a41801787fcc20dd352d1de264f2 and SHA-256 2be95ab67c84aa97ce0edad42b878538defc1f2212e2f350954b3417b3b7bffe. It is manual workflow_dispatch with required full base_commit, contents read, a 10-minute job timeout and Ubuntu/macOS/Windows matrix.",
+    "The hosted dispatch contract requires an exact terminal main head with zero active tasks, range base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and separate owner authorization bound to workflow/ref/head/base. Generic continuation, commit and push authority is not treated as hosted-run authority.",
+    "Hosted acceptance requires one run ID/URL, workflow_dispatch event, exact head and range base, workflow digest, timestamps/duration, conclusion and successful Ubuntu, macOS and Windows jobs from the same run. There is no automatic rerun; a failed run opens a bounded remediation task.",
+    "Final Review passed after removing session-specific gh/API limitations from durable authority: documentation 6/6, phase-review 6/6, manual-CI/range contract 7/7, portable paths 12/12, lifecycle BOUND, Core 433/433 and exact three-path diff. Capacity was ADMITTED at zero source-test/data and 48/120 documentation lines.",
+    "The P3b0 content checkpoint 4826a4a was pushed to origin/main. P3b0 dispatched no hosted job and made no Windows, macOS or Linux platform claim."
+  ],
+  "unresolved_risks": [
+    "P3b remains waiting for explicit owner run authority tied to the exact terminal commit produced after this handoff and final refresh.",
+    "Any movement of main, workflow-byte change or different range base after owner approval invalidates that dispatch authority and requires a new exact request.",
+    "P3c remains blocked until one authorized P3b run supplies passing Ubuntu, macOS and Windows evidence; the Cumulative Phase Review Gate is still due at P3c before AOS-15 release/handoff and AOS-16.",
+    "Project Genesis remains state-aware missing and 23 historical Context Memory evidence warnings remain known nonblocking legacy findings."
+  ],
+  "next_action": "Commit and push this P3b0 handoff, perform final Context Memory refresh, then present the exact terminal main SHA and range base to the owner for a separate yes/no hosted workflow_dispatch authorization. Do not dispatch or open P3c before that response.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "802d174c89280f0d4adb52966396c28ac0ce53463a3e67309784d9278ce3c195",
+      "git_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "64b3d3cb19e669dc722257a76eab9e16535d68e66ac6c9db768dc25903657255",
+      "git_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "bcac2298a183661681f1fc7730925643e7d817773c568d8cbe6677b86deac5a7",
+      "git_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3a-local-integration-verification.json",
+      "sha256": "359f36ed4e3140d1298c81e5eea5b715eec7b5547a3e340eca010ab5de4774e3",
+      "git_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-fd74ccfd81473bde23d76d53.json",
+      "sha256": "845b82911b943a69fc123ade2a21489933c72289e9730530ad2a831a38d65b28",
+      "git_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "2be95ab67c84aa97ce0edad42b878538defc1f2212e2f350954b3417b3b7bffe",
+      "git_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_committed_whitespace.py",
+      "sha256": "3924a82a402b6098c7dff6c47fe63d7d14a70e93a50e27cc89623875c05ca9c9",
+      "git_commit": "4826a4a2d9ab700343288e7ec31c74e42b083368"
+    }
+  ],
+  "content_sha256": "5ef87c4bf9d99bdd15781932c1d856773ffa1e7a13f78d13243f38a4c4351309"
+}

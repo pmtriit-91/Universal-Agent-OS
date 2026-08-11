@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b0-hosted-authority-inventory",
-      "title": "Inventory P3b hosted-run authority and terminal dispatch contract",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "7000232e4a4b8bd04d2a3586f38842e69a79b2b0",
-      "status": "active",
-      "claimed_at": "2026-08-11T08:05:12Z",
-      "updated_at": "2026-08-11T08:05:12Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/decisions/w6-bounded-execution-strategy.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3a-local-integration-verification.json",
-        ".agents/project/context/handoffs/handoff-fd74ccfd81473bde23d76d53.json",
-        ".github/workflows/agent-os-ci.yml",
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/check-committed-whitespace.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "f2cab18bf22422d2f7e08ffbfa0ddcd355d4f7a3abac867418818d12643ff00f"
+    "sha256": "912e24f558967a966106362ca5893909c283c2646c695fd3a28aa71c644d2424"
   }
 }
