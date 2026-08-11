@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a4b0 handed off; P2a5 final review pass |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a5 handed off; P2b final review pass |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -295,6 +295,15 @@ Final Review P2a5 `PASS`: activation, bốn executable W6 gates, static,
 governance/provenance, lifecycle/Core `431/431`, capacity và diff đều pass; capacity
 `116/160` source-test, `32/120` docs, zero data, cardinality `40`, zero automatic retry. P2b chỉ
 được mở sau P2a5 terminal handoff và final refresh.
+P2a5 đã đóng tại content `d9dfc82`, handoff `ade26a5`, refresh `947334c`. P2b claim
+`573d40d` chứng minh required source loss trả missing/incomplete đúng contract;
+repair có/không backup đều không tạo plan, source, owner truth hay raw conversation.
+Focused/doctor/repair proof đạt `9/9 + 9/9 + 5/5`; selected W6 đạt `1/1`, proof
+`3/3`, registry giữ năm executable và clean-clone deferred.
+Final Review P2b `PASS`: partial-loss, năm executable W6 gates, static,
+governance/provenance, lifecycle/Core, capacity và diff đều pass với attempt một,
+watchdog `120s`, heartbeat `5s`, zero retry; Core `432/432`, capacity `296/320`
+source-test, `32/120` docs, zero data, cardinality `40`. P2c chỉ mở sau handoff/refresh.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.

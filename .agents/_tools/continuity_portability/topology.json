@@ -321,9 +321,24 @@
     {
       "entrypoint": "_tools/continuity_portability/test_partial_loss.py",
       "owner": "continuity-portability-w6-partial-loss",
-      "role": "deferred-registry-shard",
-      "depends_on": [],
+      "role": "executable-registry-shard",
+      "depends_on": [
+        "_tools/continuity_portability/test_partial_loss_recovery.py",
+        "_tools/continuity_core/test_identity_path_contracts.py",
+        "_tools/continuity_transactions/test_repair_tamper_contracts.py"
+      ],
       "focused_shard": "_tools/continuity_portability/test_partial_loss.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_portability/test_partial_loss_recovery.py",
+      "owner": "continuity-portability-w6-partial-loss-recovery-proof",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/agent_os_continuity.py",
+        "_tools/agent_os_continuity_transactions.py",
+        "_tools/continuity_transactions/test_support.py"
+      ],
+      "focused_shard": "_tools/continuity_portability/test_partial_loss_recovery.py"
     },
     {
       "entrypoint": "_tools/continuity_portability/test_clean_clone.py",

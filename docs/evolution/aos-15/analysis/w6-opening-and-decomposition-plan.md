@@ -128,8 +128,8 @@ handoff hoàn chỉnh.
 | P2a4a | Export generation/extension admission | Handed off `ad4a1cd`; refresh `4bc7836` |
 | P2a4b | Restore generation/path/extension validation | Split handed off `1764669`; refresh `cc5257d` |
 | P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Handed off `adb5713`; refresh `19ddf9d` |
-| P2a5 | Activate riêng `multi-generation` shard | Active; claim `d013dbd` |
-| P2b | Partial-loss recovery | Blocked by P2a5 |
+| P2a5 | Activate riêng `multi-generation` shard | Handed off `ade26a5`; refresh `947334c` |
+| P2b | Partial-loss recovery | Active; claim `573d40d` |
 | P2c | Clean-clone recovery proof | Blocked by P2b |
 
 P2a3a1, P2a3a2a, P2a3a2b và P2a3a3 là các child tuần tự, mỗi child có tối đa `8`
@@ -882,6 +882,23 @@ provenance, capacity, lifecycle, Core `431/431` và diff. Registry giữ sáu ca
 executable, hai deferred; Capacity `116/160` source-test, `32/120` docs, zero data và
 direct `_tools` cardinality `40`. P2b chỉ được claim sau content commit, terminal
 handoff và final Context Memory refresh của P2a5.
+
+P2a5 đóng tại content `d9dfc82`, handoff `ade26a5`, refresh `947334c`, receipt
+`handoff-93f05f43f84185d58262e65a`. P2b claim `573d40d` chuyển riêng
+`partial-loss-recovery` sang executable và giữ clean-clone deferred. Synthetic loss
+của required roadmap làm topology `incomplete`, reference readiness `missing` và trả
+`CONTINUITY_REQUIRED_SOURCE_MISSING`; repair có hoặc không có reviewed backup đều
+fail trước plan/write, giữ source vắng mặt, catalog/projection byte-stable và
+`raw_conversation_stored=false`. Focused proof đạt `9/9`; doctor owner `9/9`, repair
+privacy/non-mutation `5/5`; direct và selected W6 case đạt `1/1`, proof `3/3`.
+
+Final Review P2b: **PASS**. Exact suite pass partial-loss focused/direct/selected,
+năm executable W6 gate regression, registry, compile/Ruff/Pyright, docs/phase,
+portable, provenance, capacity, lifecycle, Core và diff; attempt một, watchdog
+`120s`, heartbeat `5s`, zero retry. Registry giữ sáu case: năm executable, một
+deferred; Core `432/432`, capacity `296/320` source-test, `32/120` docs, zero data,
+cardinality `40`. P2c chỉ được claim sau content commit, terminal handoff và final Context
+Memory refresh của P2b.
 
 ## Acceptance theo sub-plan còn mở
 
