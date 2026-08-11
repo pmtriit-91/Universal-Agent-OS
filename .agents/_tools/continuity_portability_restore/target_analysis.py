@@ -11,14 +11,17 @@ import json
 from pathlib import Path
 from typing import Any
 
-from agent_os_context_memory import sha256_bytes
+from agent_os_context_memory import canonical_hash, sha256_bytes
 from agent_os_continuity import validate_catalog_shape, validate_reference_shape
 from agent_os_continuity_dependency_order import (
     DependencyOrderError,
     stable_dependency_order,
 )
 from agent_os_continuity_portability_foundation import read_regular_bounded
-from agent_os_continuity_transactions import strict_document
+from agent_os_continuity_transactions import (
+    ContinuityTransactionService,
+    strict_document,
+)
 from agent_os_paths import safe_join
 
 _CATALOG_PROJECT_REL = ".agents/project/context/continuity.json"
@@ -26,6 +29,40 @@ _CATALOG_PROJECT_REL = ".agents/project/context/continuity.json"
 
 class RestoreTargetAnalysisMixin:
     """Compatibility-preserving target analysis methods for restore services."""
+
+    def restore_migration_extension_path(self, catalog: dict[str, Any]) -> list[str]:
+        """Validate that staged migration evidence forms one registered path."""
+        extensions = catalog.get("migration_extensions", [])
+        if not extensions:
+            return []
+        registry, registry_errors = ContinuityTransactionService(
+            self.root
+        ).migration_registry()
+        if registry_errors:
+            return ["PORTABILITY_RESTORE_MIGRATION_REGISTRY_INVALID"]
+        previous_target: int | None = None
+        migration_ids: set[str] = set()
+        for extension in extensions:
+            migration_id = extension["migration_id"]
+            source_generation = extension["source_generation"]
+            candidates = [
+                entry
+                for (source, _target), entry in registry.items()
+                if source == source_generation and entry["migration_id"] == migration_id
+            ]
+            if (
+                len(candidates) != 1
+                or migration_id in migration_ids
+                or (
+                    previous_target is not None and source_generation != previous_target
+                )
+            ):
+                return ["PORTABILITY_RESTORE_MIGRATION_PATH_INVALID"]
+            migration_ids.add(migration_id)
+            previous_target = candidates[0]["target_generation"]
+        if previous_target != catalog.get("schema_version"):
+            return ["PORTABILITY_RESTORE_MIGRATION_PATH_INVALID"]
+        return []
 
     def restore_target_execution_order(
         self,
@@ -65,9 +102,13 @@ class RestoreTargetAnalysisMixin:
             or sha256_bytes(payload) != catalog_entry.get("sha256")
             or not isinstance(catalog, dict)
             or catalog.get("project_id") != manifest.get("project_id")
-            or catalog.get("schema_version")
-            != manifest.get("catalog", {}).get("schema_version")
-            or catalog.get("catalog_revision")
+        ):
+            return None, ["PORTABILITY_RESTORE_CATALOG_INVALID"]
+        manifest_catalog = manifest.get("catalog", {})
+        if catalog.get("schema_version") != manifest_catalog.get("schema_version"):
+            return None, ["PORTABILITY_RESTORE_GENERATION_INVALID"]
+        if (
+            catalog.get("catalog_revision")
             != manifest.get("catalog", {}).get("catalog_revision")
             or catalog.get("record_type_registry")
             != manifest.get("record_type_registry")
@@ -75,6 +116,13 @@ class RestoreTargetAnalysisMixin:
             or validate_catalog_shape(catalog)
         ):
             return None, ["PORTABILITY_RESTORE_CATALOG_INVALID"]
+        if manifest_catalog.get("migration_extensions_sha256") != canonical_hash(
+            catalog.get("migration_extensions", [])
+        ):
+            return None, ["PORTABILITY_RESTORE_EXTENSION_INVALID"]
+        path_errors = self.restore_migration_extension_path(catalog)
+        if path_errors:
+            return None, path_errors
         references = catalog.get("references")
         if not isinstance(references, list) or any(
             validate_reference_shape(reference, index)

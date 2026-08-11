@@ -15,7 +15,7 @@ TOOLS_DIR = Path(__file__).resolve().parents[1]
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from agent_os_context_memory import json_bytes, sha256_bytes
+from agent_os_context_memory import canonical_hash, json_bytes, sha256_bytes
 from agent_os_continuity_portability import (
     RESTORE_PLAN_FIELDS,
     ContinuityPortabilityService,
@@ -70,6 +70,9 @@ def staged_inputs(
             "schema_version": catalog["schema_version"],
             "catalog_revision": catalog["catalog_revision"],
             "catalog_sha256": digest,
+            "migration_extensions_sha256": canonical_hash(
+                catalog.get("migration_extensions", [])
+            ),
         },
         "entries": entries,
     }

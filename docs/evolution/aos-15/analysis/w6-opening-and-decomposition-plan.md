@@ -126,9 +126,9 @@ handoff hoàn chỉnh.
 | P2a3c3b0 | Admit exact claim-only Git edge trong active-task freshness | Handed off at `90468d6`; refresh `d83b537` |
 | P2a3c3b1 | Apply generation-2 canonical authority refresh | Handed off `dc661e9`; refresh `58b072e` |
 | P2a4a | Export generation/extension admission | Handed off `ad4a1cd`; refresh `4bc7836` |
-| P2a4b | Restore generation/path/extension validation | `STOP_AND_SPLIT` on dependency fixture boundary |
-| P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Next; blocked until P2a4b handoff |
-| P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a3c + P2a4b |
+| P2a4b | Restore generation/path/extension validation | Split handed off `1764669`; refresh `cc5257d` |
+| P2a4b0 | Strict restore evidence + generation-2 dependency fixture | Active; claim `49c64af` |
+| P2a5 | Activate riêng `multi-generation` shard | Blocked by P2a4b0 handoff |
 | P2b | Partial-loss recovery | Blocked by P2a5 |
 | P2c | Clean-clone recovery proof | Blocked by P2b |
 
@@ -850,6 +850,23 @@ boundary `2/2`, dependency plan `10/10`, target-analysis `8/8`, export generatio
 `12/12`, provenance `10/10`, lifecycle/Core `430/430`, capacity và diff. Capacity
 zero source-test/data, `43/120` docs, cardinality `40`, watchdog `120s`, heartbeat
 `5s` và zero automatic retry.
+
+P2a4b đóng tại split content `e94a96c`, handoff `1764669`, refresh `cc5257d`, receipt
+`handoff-44edaace7083b32a5eb8e30f`. P2a4b0 claim `49c64af` cập nhật fixture
+dependency-plan lên descriptor bốn field generation `2` mà không đổi assertion
+dependency order. Restore target analysis nay kiểm generation payload khớp descriptor,
+canonical `migration_extensions` hash khớp envelope và từng hop tạo đúng một chuỗi
+liền kề đã đăng ký đến generation đích; registry, hop, source hoặc thứ tự sai đều
+fail closed bằng reason code riêng. Focused generation/path/extension đạt `10/10`,
+dependency plan `10/10`, target-analysis `8/8` và W5 restore regression `23/23`.
+
+Final Review P2a4b0: **PASS**. Exact 17-step invocation gồm focused/owner/restore,
+generation proofs, compile, Ruff, Pyright, documentation/phase, portable paths,
+provenance, capacity, lifecycle, Core và diff đều pass với watchdog `120s`, heartbeat
+`5s`, attempt một và zero automatic retry. Capacity được admit tại `261/320`
+source-test line, không data mutation, documentation dưới `120` line và direct
+`_tools` cardinality giữ `40`; working manifest có `431/431` entry. P2a5 chỉ được
+claim sau content commit, terminal handoff và final Context Memory refresh.
 
 ## Acceptance theo sub-plan còn mở
 

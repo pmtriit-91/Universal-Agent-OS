@@ -42,11 +42,26 @@
       "owner": "continuity-portability-restore-target-analysis",
       "role": "dependency-order-compatibility-and-bounded-diff",
       "depends_on": [
+        "_tools/agent_os_context_memory.py",
+        "_tools/agent_os_continuity.py",
         "_tools/agent_os_continuity_dependency_order.py",
-        "_tools/agent_os_continuity_portability_foundation.py"
-            ],
-            "focused_shard": "_tools/continuity_portability_restore/test_target_analysis.py"
-        },
+        "_tools/agent_os_continuity_portability_foundation.py",
+        "_tools/agent_os_continuity_transactions.py",
+        "_tools/agent_os_paths.py"
+      ],
+      "focused_shard": "_tools/continuity_portability_restore/test_target_analysis.py"
+    },
+    {
+      "entrypoint": "_tools/continuity_portability_restore/test_generation_path_extension.py",
+      "owner": "continuity-portability-restore-generation-evidence-proof",
+      "role": "focused-test-shard",
+      "depends_on": [
+        "_tools/agent_os_context_memory.py",
+        "_tools/continuity_portability/test_support.py",
+        "_tools/continuity_portability_restore/target_analysis.py"
+      ],
+      "focused_shard": "_tools/continuity_portability_restore/test_generation_path_extension.py"
+    },
         {
             "entrypoint": "_tools/continuity_portability_restore/backup_validation.py",
             "owner": "continuity-portability-restore-backup-validation",

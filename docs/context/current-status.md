@@ -229,6 +229,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   target-analysis `8/8`, generation proofs `18/18`, docs/phase `6/6 + 6/6`, portable
   `12/12`, provenance `10/10`, lifecycle/Core `430/430`, capacity và diff; zero
   source-test/data, `43/120` docs, cardinality `40`, zero automatic retry.
+- P2a4b đã handoff tại `1764669`, refresh `cc5257d`, receipt
+  `handoff-44edaace7083b32a5eb8e30f`. P2a4b0 claim `49c64af` cập nhật descriptor
+  fixture lên generation `2`, bind canonical extension hash và chỉ admit registered
+  contiguous migration path đến target generation. Focused/owner/restore đạt
+  `10/10 + 10/10 + 8/8 + 23/23`.
+- Final Review P2a4b0 là `PASS`: exact 17-step invocation pass generation proofs,
+  compile/Ruff/Pyright, docs/phase, portable/provenance, lifecycle/Core `431/431`,
+  capacity và diff; `261/320` source-test, zero data, docs dưới `120`, cardinality
+  `40`, attempt một và zero automatic retry. P2a5 vẫn blocked đến terminal handoff.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -255,11 +264,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Handoff decomposition P2a4b; không apply plan
+1. Commit và push content P2a4b0 sau exact Final Review; không apply plan
    `3a8b56ee836289cc6557a13a` hoặc rollback specimen.
-2. Sau refresh chỉ claim P2a4b0 với target-analysis, focused shard,
-   dependency-plan fixture, restore topology và ba authority doc.
-3. Giữ P2a5/deferred multi-generation blocked đến P2a4b0 handoff.
+2. Chạy terminal Context Memory continue → refresh → handoff → commit/push → final
+   refresh cho P2a4b0.
+3. Chỉ claim P2a5/deferred multi-generation sau P2a4b0 handoff và final refresh.
 4. Cumulative Phase Review Gate chưa đến hạn; trigger kế tiếp vẫn là P3c
    trước AOS-15 release/handoff và AOS-16.
 

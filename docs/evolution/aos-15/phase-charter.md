@@ -81,7 +81,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a3c3b0 handed off; P2a3c3b1 handoff pending |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Active; P2a4b split handed off; P2a4b0 final review pass |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -279,6 +279,14 @@ P2a5 vẫn blocked đến P2a4b0 handoff.
 Final Review split P2a4b `PASS`: boundary `2/2`, owner regressions `18/18`, generation
 proof `18/18`, governance/provenance, lifecycle/Core `430/430`, capacity và diff đều
 pass; zero source-test/data, `43/120` docs, zero automatic retry.
+P2a4b đã handoff tại `1764669`, refresh `cc5257d`; P2a4b0 claim `49c64af` sửa đúng
+fixture owner và giữ dependency-order contract. Restore admission bind generation,
+canonical extension-envelope hash và registered contiguous migration path đến
+generation đích; focused/owner/restore đạt `10/10 + 10/10 + 8/8 + 23/23`.
+Final Review P2a4b0 `PASS`: exact 17-step invocation pass behavior, generation,
+static, governance/provenance, lifecycle/Core `431/431`, capacity và diff; capacity
+`261/320` source-test, zero data, docs dưới `120`, cardinality `40`, zero retry.
+P2a5 tiếp tục blocked đến terminal handoff và final refresh của P2a4b0.
 Post-BR5 owner boundary tách execution thành registry/chain admission, ordered-plan
 validation, generation-2 target planning và initializer admission. Task state và
 exact next action phải đọc từ Context Memory cùng W6 parent registry.
