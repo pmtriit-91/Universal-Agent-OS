@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P3a/P3b0/P3b1 HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #107
-REMEDIATION_REQUIRED; P3b2 CI OBSERVABILITY PLANNING ACTIVE**
+REMEDIATION_REQUIRED; P3b2a STOP_AND_SPLIT; ZERO HOSTED DISPATCH**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -71,7 +71,12 @@ SP0 control plane [done]
                          -> P3b0 hosted authority inventory [handed off]
                            -> P3b run #107 [failed; zero rerun]
                              -> P3b1 hosted timeout sharding [handed off]
-                               -> P3b2 compact CI observation plan [active]
+                               -> P3b2 compact CI observation plan [handed off]
+                                 -> P3b2a compact result producer [STOP_AND_SPLIT]
+                                   -> P3b2a1 primitive isolation [next]
+                                   -> P3b2a2 eval binding [blocked by a1]
+                                   -> P3b2a3 portability binding [blocked by a2]
+                                 -> P3b2b workflow summary binding [blocked by a3]
                                  -> P3b authorized hosted evidence [blocked by new authority]
                            -> P3c cumulative review + AOS-15 closeout [blocked]
 ```
@@ -148,7 +153,12 @@ không sửa receipt và không materialize canonical catalog.
 | P3b0 | Inventory authority, terminal dispatch contract và evidence schema | Handed off `2528f5e`; refresh `c7a2db5` |
 | P3b | Authorized hosted evidence trên platform bắt buộc | Run #107 failed; blocked by P3b2 review/implementation + new exact authority |
 | P3b1 | Shard hosted eval scheduling/time budget without dropping coverage | Handed off `6905bb4`; refresh `baef727` |
-| P3b2 | Plan compact hosted CI observation and staged diagnostics | Active; claim `3c2a921` |
+| P3b2 | Plan compact hosted CI observation and staged diagnostics | Handed off `5869efd`; refresh `8dbe334` |
+| P3b2a | Compact result producer | `STOP_AND_SPLIT`; claim `f87bb3a`; actual Capacity `526/480` |
+| P3b2a1 | Isolate and complete compact-summary primitive | Next after split handoff/refresh |
+| P3b2a2 | Bind compact summary to eval runner | Blocked by P3b2a1 |
+| P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2 |
+| P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
 | P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
 
 ## BR remediation lane
@@ -999,6 +1009,32 @@ P3b1 đã handoff tại receipt `handoff-d0e591271e242b18b1dbb9f0`. P3b2 tạm d
 hosted rerun để chốt compact summary, observation budget và staged diagnostic trong
 [`w6-hosted-ci-observability-plan.md`](w6-hosted-ci-observability-plan.md). Planning
 child không sửa workflow và không tạo run authority.
+
+Owner đã duyệt P3b2 architecture; planning handoff là
+`handoff-3cc60c9000500354bb459f3a`, refresh `8dbe334`. P3b2a được claim tại
+`f87bb3a`, nhưng Capacity Gate sau mutation đo `526/480` source-test nên verdict bắt
+buộc là `STOP_AND_SPLIT`. Checkpoint chỉ bảo toàn bytes và inventory, không phải
+implementation PASS và không được nới budget hoặc compact dòng để lách gate.
+
+| Path tại điểm dừng | SHA-256 |
+| --- | --- |
+| `eval_diagnostics/compact_summary.py` | `51b1ec07b60541663f2b549c8901ced8520277b36eacfbe894b5ab0108dd8f94` |
+| `eval_diagnostics/test_compact_summary.py` | `50f14868583762256590c43e1b781f7ddace2ff0c2204d40e582f5fda9fdeb64` |
+| `eval_diagnostics/topology.json` | `b2b1ad3eae60c0f9b2c12e5d4244e417c9cd59162a4d6e30d1ea9c209c7d2276` |
+| `run-agent-os-evals.py` | `1c5294c94be21128f725125b66f560689a74809ff4255f558f9c5222bbf3f897` |
+| `test-continuity-portability.py` | `689028b96d4ce8588bedcae4a325785806eff35876ee15e79a611c238c6d331b` |
+| `continuity_portability/topology.json` | `5c19fa19d93e2157d29fd48ebaf050322d02f4057b938e4c6b90fb1c9b727e21` |
+
+Read-only audit của exact bytes: compile pass, diagnostics regression `18/18`, compact
+summary `10/10`, CLI integration `2/2`, Pyright zero finding và `diff --check` pass.
+Ruff còn bốn finding phải route sang child đầu: import `Mapping`, executable mode test
+mới, executable mode baseline root runner và compatibility re-export
+`DIAGNOSTIC_TEXT_LIMIT`.
+
+Decomposition tuần tự: P3b2a1 cô lập/hoàn tất primitive và gỡ hai binding sớm;
+P3b2a2 bind eval runner; P3b2a3 bind portability runner. Mỗi child có claim, capacity
+envelope, acceptance, Final Review và handoff riêng. P3b2b chỉ mở sau P3b2a3; không
+child nào cấp hosted run authority.
 
 ## Acceptance theo sub-plan còn mở
 

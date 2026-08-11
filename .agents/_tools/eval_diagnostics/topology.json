@@ -8,12 +8,30 @@
       "owner": "eval-diagnostics-aggregate-acceptance",
       "role": "canonical-fifteen-case-failure-diagnostics-aggregate",
       "depends_on": [
+        "_tools/eval_diagnostics/compact_summary.py",
         "_tools/eval_diagnostics/test_sensitive_diagnostics.py",
         "_tools/eval_diagnostics/test_structured_diagnostics.py",
         "_tools/eval_diagnostics/test_support.py",
         "_tools/run-agent-os-evals.py"
       ],
       "focused_shard": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py"
+    },
+    {
+      "entrypoint": "_tools/eval_diagnostics/compact_summary.py",
+      "owner": "hosted-ci-compact-result-producer",
+      "role": "deterministic-redacted-json-and-markdown-summary-producer",
+      "depends_on": [],
+      "focused_shard": "_tools/eval_diagnostics/test_compact_summary.py"
+    },
+    {
+      "entrypoint": "_tools/eval_diagnostics/test_compact_summary.py",
+      "owner": "hosted-ci-compact-result-acceptance",
+      "role": "bounded-redaction-exit-status-and-newline-contracts",
+      "depends_on": [
+        "_tools/eval_diagnostics/compact_summary.py",
+        "_tools/run-agent-os-evals.py"
+      ],
+      "focused_shard": "_tools/eval_diagnostics/test_compact_summary.py"
     },
     {
       "entrypoint": "_tools/eval_diagnostics/test_structured_diagnostics.py",

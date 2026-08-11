@@ -307,6 +307,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `baef727`. P3b2 docs-only được claim tại `3c2a921` để chốt compact summary,
   observation budget và staged diagnostics; zero hosted dispatch. Plan:
   [W6 hosted CI observability](../evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md).
+- Owner đã duyệt P3b2 architecture. P3b2a claim tại `f87bb3a`; actual Capacity
+  `526/480` source-test buộc `STOP_AND_SPLIT`, không được nới trần hoặc tiếp tục
+  behavior mutation. Exact six-path bytes, focused evidence và bốn Ruff finding đã
+  được inventory để chuyển tuần tự sang P3b2a1 primitive isolation, P3b2a2 eval
+  binding và P3b2a3 portability binding. Zero workflow mutation/hosted dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -333,9 +338,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Owner review P3b2 architecture; sau duyệt mới claim tuần tự compact result producer
-   và workflow summary binding. Không dispatch trong các child này.
-2. Pin exact workflow blob/SHA-256, terminal `main` head và range base rồi xin owner
+1. Đóng checkpoint `STOP_AND_SPLIT`, rồi claim tuần tự P3b2a1 primitive isolation,
+   P3b2a2 eval binding và P3b2a3 portability binding; sau đó mới mở P3b2b workflow
+   summary binding. Mỗi child có Capacity Gate/Final Review riêng và zero dispatch.
+2. Sau terminal handoff/refresh P3b2b, pin exact workflow blob/SHA-256, terminal
+   `main` head và range base rồi xin owner
    authority mới. Chỉ khi được cấp mới dispatch đúng một release run tiếp theo.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
