@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "id": "handoff-29b8be229878c72fb2dea80c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b2a2a-eval-runner-binding-isolation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1",
+  "created_at": "2026-08-12T01:52:10Z",
+  "verified_outcomes": [
+    "P3b2a2a isolated the eval-runner summary binding from integration acceptance expansion. The eval runner retains summary arguments and emission, while the focused compact-summary test returns to ten primitive-only contracts without invoking the runner.",
+    "Eval-diagnostics aggregate topology now declares the runner's dependency on compact_summary; the focused summary entry no longer owns the runner edge, reserving durable CLI success and invalid-selection acceptance for P3b2a2b.",
+    "Capacity remained ADMITTED at zero positive source-test growth, 28/140 documentation lines, zero data bytes and direct _tools cardinality 40/40 under the exact caller-supplied envelope based on 9bbf4ab.",
+    "Final Review passed: compact-summary primitive 10/10, eval diagnostics 18/18, direct eval-runner summary smoke 1/1, selected governance/portability/release/diagnostics 11/11, root-cardinality 12/12, preflight admission 6/6, task-capacity contracts 10/10, Ruff, Pyright, compilation, JSON, diff checks and Core 435/435.",
+    "Content commit c948352 is pushed to origin/main. No workflow was mutated or dispatched, no hosted quota was consumed and no P3b platform or release claim was made."
+  ],
+  "unresolved_risks": [
+    "P3b2a2b must add durable eval-runner CLI success and invalid-selection summary acceptance plus the focused topology edge under its own fresh exact claim, Capacity envelope and primitive admission.",
+    "P3b2a3 must separately bind the summary primitive to the portability runner after P3b2a2b handoff and refresh.",
+    "P3b2b workflow binding and every hosted dispatch remain blocked. A future release run still requires fresh exact workflow/head/range authority after all child handoffs.",
+    "Context Memory retains 23 historical handoff evidence warnings and Project Genesis remains state-aware missing; neither was introduced by P3b2a2a."
+  ],
+  "next_action": "Commit and push this P3b2a2a handoff, refresh Context Memory to FRESH, then claim P3b2a2b only. Add durable CLI success and invalid-selection summary acceptance plus the focused topology runner edge under a fresh caller-supplied Capacity envelope and successful primitive admission; do not touch portability, workflow or hosted CI.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "387321cfb3f9733b745c02a1886f690a184c7891bd131ba0dd139fb9aa1acbac",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "63ebd58a3b9036b523d00d265ac2a3060ff8754b7ca514b5e53177dd7abc5815",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "79fc092cbd02029e9c76491f077c1332fd08b62faa09f43ee652898e13cc84ac",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "83376403eb8621bec466c0d007afa44d76742f66b56dae66ea824c54c47ba548",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-cd23342647e64cd1b2cbb5e9.json",
+      "sha256": "640f7bbd228727a7b61395d5f73a784a7e65778f6928e9f16218124a04b3af63",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/compact_summary.py",
+      "sha256": "f15e3b6abe70f3455342912061bad9c09ff02c59ba0b4cc75f487cd3c8627a5f",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "0ed5ed232aa14c5f1a73be2474a5e6f37201c9efd92ac826d06401ca958fa1de",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_compact_summary.py",
+      "sha256": "2fa60eb912b70ec1e9639fd1bf9081abe76070f04b1d7ce4c0df31e5cde91639",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "8de02108b8d2e8d80f1b7ebd1c3a48ee0ff45389c39b7ecdfa8b35369ce07113",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "65f8f533823a20eed4216a22d1eccf2929d46ab112dd7edf2afa4d175ff8ddc4",
+      "git_commit": "c948352e64aa7ea47b4b311a39abfc3438298dc1"
+    }
+  ],
+  "content_sha256": "356de13f543cbb17c37fec9969be19e85720d2cc5a6a9921de62f38e22c3832e"
+}

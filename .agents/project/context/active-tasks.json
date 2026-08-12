@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b2a2a-eval-runner-binding-isolation",
-      "title": "Isolate eval-runner summary binding from integration acceptance expansion",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/eval_diagnostics/test_compact_summary.py",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "662d643200ca2c349359356d5a09c5be85560132",
-      "status": "active",
-      "claimed_at": "2026-08-12T01:47:54Z",
-      "updated_at": "2026-08-12T01:47:54Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-cd23342647e64cd1b2cbb5e9.json",
-        ".agents/_tools/eval_diagnostics/compact_summary.py",
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/eval_diagnostics/test_compact_summary.py",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "11ce0e6a7ff945974c0b956ecdb9f5f2bbfb32ebf33ae1520d9d020c395c88b2"
+    "sha256": "4bda3ec08246f92e49cbd2031190ce052399c61c3ddcb9dac1aceefc303f1636"
   }
 }
