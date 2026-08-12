@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000256",
+  "sequence": 256,
+  "records": [
+    {
+      "id": "aos15-w6-p3b3-startup-failure-evidence",
+      "title": "Record authorized hosted startup failure and split security-policy remediation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "383f1771cb340043bfccf6a8476034ffe62c3671",
+      "status": "handed-off",
+      "claimed_at": "2026-08-12T02:40:13Z",
+      "updated_at": "2026-08-12T02:50:43Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-355306c3c81c888a4c2943f3.json",
+        ".github/workflows/agent-os-ci.yml",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000255",
+  "successor": null
+}

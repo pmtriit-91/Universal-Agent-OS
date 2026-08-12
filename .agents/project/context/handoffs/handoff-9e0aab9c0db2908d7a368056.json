@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9e0aab9c0db2908d7a368056",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b3-startup-failure-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "383f1771cb340043bfccf6a8476034ffe62c3671",
+  "created_at": "2026-08-12T02:50:43Z",
+  "verified_outcomes": [
+    "Owner-authorized release tuple đã được consume bởi đúng một workflow_dispatch: run #108, id 31557437743, head cc9dba85ab74e4292c8c6acb82c36ff4320c3a, P3a range base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 và workflow SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5; zero automatic rerun.",
+    "Run #108 kết thúc startup_failure trong 1 giây trước scheduler với zero job, zero check-run và logs endpoint 404. GitHub UI annotation cùng Actions permissions API xác nhận selected-actions policy chỉ allow actions/checkout@* và actions/setup-python@*, nên pinned actions/upload-artifact bị chặn; đây là security-policy mismatch, không phải source/test/platform failure.",
+    "P3b3 content checkpoint 383f177 ghi durable evidence và tách P3b4 owner-security gate. Capacity ADMITTED tại 0/0 source-test, 54/140 documentation và 3114/32768 data. Documentation governance 6/6, phase review 6/6, workflow contract 12/12, compact-summary 11/11, portability integration 3/3, publication readiness 4/4, Core 436/436 và Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "P3b4 không được mutate repository selected-actions policy khi chưa có explicit owner authority riêng. Remediation ưu tiên chỉ thêm actions/upload-artifact@* trong khi giữ allowed_actions=selected, github_owned_allowed=false, verified_allowed=false, sha_pinning_required=true, exact action pin và bounded JSON artifact contract.",
+    "Authority của run #108 đã consumed. Sau policy remediation phải pin exact terminal head/range/workflow digest và xin một exact release-dispatch authority mới; không rerun tự động. P3b và P3c vẫn blocked đến khi Ubuntu/macOS/Windows cùng pass trên một authorized run.",
+    "23 historical unrecoverable handoff-evidence references và state-aware Genesis missing không đổi, nằm ngoài P3b3 và vẫn nonblocking cho checkpoint này."
+  ],
+  "next_action": "Commit terminal P3b3 handoff và refresh Context Memory. Sau đó dừng tại P3b4 authority gate: chỉ khi owner cấp quyền explicit mới thêm exact actions/upload-artifact@* vào selected-actions patterns; không đổi workflow, không nới policy rộng hơn và không dispatch. Sau policy checkpoint phải xin exact dispatch authority mới.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "20c4d57ba4395cb72fe7ee3dca6521e4fcf07820441d5097b91fbbeca5c7a58a",
+      "git_commit": "383f1771cb340043bfccf6a8476034ffe62c3671"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "5315d587f90f86e2a685174cf8824cb226a695ed982e2a8956417ff33be35720",
+      "git_commit": "383f1771cb340043bfccf6a8476034ffe62c3671"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "5dc4a69988ddbdb924585d686062b98fb8d04e54b30fcec615a3a30f3915d98b",
+      "git_commit": "383f1771cb340043bfccf6a8476034ffe62c3671"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "693d017e1c2e70a348464ff282d5afd116d8ad10d91f2b92e06fd836c8f36be5",
+      "git_commit": "383f1771cb340043bfccf6a8476034ffe62c3671"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "8eebc92aea33bcbe429f7388d77397c5254a7b5dc27f6f38ca84927219ffb6f2",
+      "git_commit": "383f1771cb340043bfccf6a8476034ffe62c3671"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "383f1771cb340043bfccf6a8476034ffe62c3671"
+    }
+  ],
+  "content_sha256": "20abb5b3c3a3996d36fc1b0472a29c7d83fe1dda4d6d73e0c998774d60167328"
+}

@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b3-startup-failure-evidence",
-      "title": "Record authorized hosted startup failure and split security-policy remediation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "cc9dba85ab74e4292c8c2c6acb82c36ff4320c3a",
-      "status": "active",
-      "claimed_at": "2026-08-12T02:40:13Z",
-      "updated_at": "2026-08-12T02:40:13Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-355306c3c81c888a4c2943f3.json",
-        ".github/workflows/agent-os-ci.yml",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/work-governance-contract.md",
-        "docs/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "c7bcad2b018d5841b6e88c6393a1a34d2169bdb8050267d072342a0754a1a8bd"
+    "sha256": "f16eb006eca332ab571c3216e7fad31259586952cfcdc9f6fc85d7d592574ed3"
   }
 }
