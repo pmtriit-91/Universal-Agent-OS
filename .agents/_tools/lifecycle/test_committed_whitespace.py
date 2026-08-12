@@ -12,10 +12,20 @@ from pathlib import Path
 AGENTS_ROOT = Path(__file__).resolve().parents[2]
 CHECKER = AGENTS_ROOT / "_tools" / "check-committed-whitespace.py"
 WORKFLOW = AGENTS_ROOT.parent / ".github" / "workflows" / "agent-os-ci.yml"
+UPLOAD_ARTIFACT_SHA = "ea165f8d65b6e75b540449e92b4886f43607fa02"
+
+
+def workflow_step(workflow: str, name: str) -> str:
+    marker = f"      - name: {name}\n"
+    start = workflow.index(marker)
+    end = workflow.find("\n      - ", start + len(marker))
+    return workflow[start:] if end < 0 else workflow[start:end]
 
 
 def run(command: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=30, check=False)
+    return subprocess.run(
+        command, cwd=cwd, capture_output=True, text=True, timeout=30, check=False
+    )
 
 
 def git(repository: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
@@ -31,7 +41,9 @@ def commit(repository: Path, message: str) -> str:
     return head.stdout.strip()
 
 
-def check(repository: Path, base: str | None = None) -> subprocess.CompletedProcess[str]:
+def check(
+    repository: Path, base: str | None = None
+) -> subprocess.CompletedProcess[str]:
     command = [sys.executable, str(CHECKER), "--repository", str(repository)]
     if base is not None:
         command.extend(["--base", base])
@@ -42,6 +54,11 @@ def main() -> None:
     results: list[dict[str, object]] = []
     workflow = WORKFLOW.read_text(encoding="utf-8")
     trigger = workflow.split("\npermissions:", 1)[0]
+    eval_step = workflow_step(workflow, "Run bounded behavioral evals")
+    portability_step = workflow_step(workflow, "Run offline portability shards")
+    metadata_step = workflow_step(workflow, "Bind compact summary metadata")
+    publish_step = workflow_step(workflow, "Publish compact job summary")
+    upload_step = workflow_step(workflow, "Upload compact summaries")
     results.extend(
         [
             {
@@ -65,9 +82,63 @@ def main() -> None:
                 "passed": (
                     "timeout-minutes: 20" in workflow
                     and "--exclude-case-id continuity-offline-portability" in workflow
-                    and "python .agents/_tools/test-continuity-portability.py" in workflow
-                    and workflow.index("--exclude-case-id continuity-offline-portability")
-                    < workflow.index("python .agents/_tools/test-continuity-portability.py")
+                    and "python .agents/_tools/test-continuity-portability.py"
+                    in workflow
+                    and workflow.index(
+                        "--exclude-case-id continuity-offline-portability"
+                    )
+                    < workflow.index(
+                        "python .agents/_tools/test-continuity-portability.py"
+                    )
+                ),
+            },
+            {
+                "id": "workflow-binds-range-base-and-exact-workflow-digest",
+                "passed": (
+                    'AGENT_OS_RANGE_BASE: "${{ inputs.base_commit }}"' in workflow
+                    and "shell: python" in metadata_step
+                    and "subprocess.check_output" in metadata_step
+                    and 'git", "show' in metadata_step
+                    and "GITHUB_SHA" in metadata_step
+                    and "hashlib.sha256(blob).hexdigest()" in metadata_step
+                    and "AGENT_OS_WORKFLOW_SHA256={digest}" in metadata_step
+                ),
+            },
+            {
+                "id": "eval-and-portability-steps-emit-release-summary-pairs",
+                "passed": (
+                    "--summary-json agent-os-evals-summary.json" in eval_step
+                    and "--summary-markdown agent-os-evals-summary.md" in eval_step
+                    and "--summary-json agent-os-portability-summary.json"
+                    in portability_step
+                    and "--summary-markdown agent-os-portability-summary.md"
+                    in portability_step
+                    and "--summary-profile release" in eval_step
+                    and "--summary-profile release" in portability_step
+                ),
+            },
+            {
+                "id": "summary-publication-is-always-run-and-non-masking",
+                "passed": (
+                    "if: always()" in publish_step
+                    and "continue-on-error: true" in publish_step
+                    and "$env:GITHUB_STEP_SUMMARY" in publish_step
+                    and "continue-on-error" not in eval_step
+                    and "continue-on-error" not in portability_step
+                ),
+            },
+            {
+                "id": "compact-json-artifact-is-pinned-bounded-and-non-masking",
+                "passed": (
+                    f"actions/upload-artifact@{UPLOAD_ARTIFACT_SHA}" in upload_step
+                    and "if: always()" in upload_step
+                    and "continue-on-error: true" in upload_step
+                    and "retention-days: 5" in upload_step
+                    and "if-no-files-found: ignore" in upload_step
+                    and "agent-os-evals-summary.json" in upload_step
+                    and "agent-os-portability-summary.json" in upload_step
+                    and "agent-os-evals-summary.md" not in upload_step
+                    and "agent-os-portability-summary.md" not in upload_step
                 ),
             },
         ]
@@ -86,7 +157,9 @@ def main() -> None:
         (repository / "README.md").write_text("# Fixture\n", encoding="utf-8")
         baseline = commit(repository, "baseline")
 
-        (repository / "bad.txt").write_text("committed trailing whitespace   \n", encoding="utf-8")
+        (repository / "bad.txt").write_text(
+            "committed trailing whitespace   \n", encoding="utf-8"
+        )
         commit(repository, "introduce whitespace defect")
         clean_checkout_noop = git(repository, "diff", "--check")
         head_detection = check(repository)
@@ -98,7 +171,8 @@ def main() -> None:
                 },
                 {
                     "id": "head-fallback-detects-committed-whitespace",
-                    "passed": head_detection.returncode != 0 and "bad.txt" in head_detection.stdout,
+                    "passed": head_detection.returncode != 0
+                    and "bad.txt" in head_detection.stdout,
                 },
             ]
         )
@@ -115,7 +189,8 @@ def main() -> None:
                 },
                 {
                     "id": "push-range-detects-defect-behind-clean-tip",
-                    "passed": range_detection.returncode != 0 and "bad.txt" in range_detection.stdout,
+                    "passed": range_detection.returncode != 0
+                    and "bad.txt" in range_detection.stdout,
                 },
             ]
         )
@@ -131,7 +206,12 @@ def main() -> None:
         )
 
     passed = sum(1 for item in results if item["passed"])
-    output = {"ok": passed == len(results), "passed": passed, "total": len(results), "results": results}
+    output = {
+        "ok": passed == len(results),
+        "passed": passed,
+        "total": len(results),
+        "results": results,
+    }
     print(json.dumps(output, indent=2))
     raise SystemExit(0 if output["ok"] else 1)
 

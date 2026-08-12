@@ -1104,6 +1104,18 @@ mutation, hosted dispatch hoặc platform claim. Final Review: **PASS** tại ac
 `199/260` source-test, `33/180` docs; focused `3/3`, summary `11/11`, diagnostics
 `18/18`, full W5 `83/83`, static/governance/Core sạch.
 
+P3b2a3 đã handoff/refresh; P3b2b claim tại `b533327` với caller-supplied Capacity
+envelope `ADMITTED`: workflow, focused lifecycle contract, topology, bốn
+documentation path và generated manifest tách riêng; budget `220` source-test,
+`180` docs, zero data, cardinality `_tools` `40→40`. Workflow truyền release summary
+pair vào eval/portability, bind exact range base/workflow digest, publish Markdown
+và upload JSON `always()` với retention `5` ngày; test step giữ failure semantics.
+Upload action pin exact SHA, focused workflow contract `12/12`, zero hosted dispatch.
+Final Review: **PASS_AFTER_REMEDIATION** sau khi workflow digest chuyển sang raw Git
+blob để giữ exact bytes xuyên CRLF và artifact paths bỏ dotfile; actual Capacity
+`108/220` source-test, `36/180` docs. Summary/portability/diagnostics, static, YAML,
+supply-chain và Core sạch.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

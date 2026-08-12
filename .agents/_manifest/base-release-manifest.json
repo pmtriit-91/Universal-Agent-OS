@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b2a3-portability-summary-binding",
-  "created_at": "2026-08-12T02:12:24Z",
+  "release_id": "aos15-w6-p3b2b-workflow-summary-binding",
+  "created_at": "2026-08-12T02:24:52Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "482bc89fbfaa07e8d68ea4f65ffabeb666606926"
+    "created_from_repository_head": "b533327797d17d0a984db4883cef0d0a5de1b509"
   },
   "excluded_scopes": [
     "project/**",
@@ -1055,7 +1055,7 @@
     {
       "path": "_tools/lifecycle/test_committed_whitespace.py",
       "type": "file",
-      "sha256": "14fa40c1002b777ce484b7e96894b8e8cb3b37ed5da5a587c84095fc0076e0bd"
+      "sha256": "3d14d95ecf38971229943eb1a04c4cd9355750c5e9d4216cccd432dd9ad5b55d"
     },
     {
       "path": "_tools/lifecycle/test_core_validation.py",

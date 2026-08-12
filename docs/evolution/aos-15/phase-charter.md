@@ -150,6 +150,11 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   Capacity `ADMITTED`, focused/full W5/static/Core sạch và Final Review `PASS`.
   Zero workflow mutation/hosted dispatch; P3b2b vẫn blocked đến terminal
   handoff/refresh của P3b2a3.
+- P3b2a3 đã handoff/refresh. P3b2b bind release summary vào workflow matrix, giữ
+  failure semantics của eval/portability, publication/upload chạy `always()` nhưng
+  non-masking, artifact retention `5` ngày và action pin exact SHA. Capacity
+  `ADMITTED`, focused workflow contract `12/12`; Final Review
+  `PASS_AFTER_REMEDIATION` sau raw-Git-blob digest fix, zero hosted dispatch.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

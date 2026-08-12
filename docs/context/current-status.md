@@ -347,6 +347,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   zero data, cardinality `_tools` `40/40`. Focused `3/3`, summary `11/11`,
   diagnostics `18/18`, full W5 `83/83`, static/governance/Core sạch; Final Review
   `PASS`, zero workflow mutation/hosted dispatch.
+- P3b2a3 content `a82d994`, handoff `101ddb8`, receipt
+  `handoff-3033be73a821b52a72188fa2`, refresh `724b9db`. P3b2b claim `b533327`
+  bind release summary pair vào eval/portability, exact range base/workflow digest,
+  `always()` job summary và compact JSON artifact retention `5` ngày. Hai test step
+  không dùng `continue-on-error`; publication/upload là non-masking, upload action
+  pin exact SHA. Capacity `ADMITTED` với budget `220/180`, zero data, cardinality
+  `_tools` `40/40`; actual `108/220` source-test, `36/180` docs. Focused workflow
+  `12/12`, summary `11/11`, portability `3/3`, diagnostics `18/18`, static/YAML,
+  governance/supply-chain/Core sạch. Final Review `PASS_AFTER_REMEDIATION` sau khi
+  digest chuyển sang raw Git blob để không lệch CRLF và artifact paths bỏ dotfile;
+  zero hosted dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -373,10 +384,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, commit/handoff/refresh P3b2a3; sau đó mới claim P3b2b workflow
-   summary binding với fresh caller-supplied Capacity envelope/admission. Mỗi child
-   có Final Review/handoff riêng và zero dispatch.
-2. Sau terminal handoff/refresh P3b2b, pin exact workflow blob/SHA-256, terminal
+1. Final Review, commit/handoff/refresh P3b2b; vẫn zero hosted dispatch.
+2. Sau terminal refresh, pin exact workflow blob/SHA-256, terminal
    `main` head và range base rồi xin owner
    authority mới. Chỉ khi được cấp mới dispatch đúng một release run tiếp theo.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind

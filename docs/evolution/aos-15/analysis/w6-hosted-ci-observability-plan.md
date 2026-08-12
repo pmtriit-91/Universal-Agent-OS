@@ -133,10 +133,20 @@ Final Review `PASS`; zero workflow mutation và zero hosted dispatch.
 
 ### P3b2b — Workflow summary binding
 
-Một behavior concern: bind producer vào ba OS job bằng `if: always()`, job summary và
-artifact retention hữu hạn; pin action SHA. Không đổi test coverage hoặc release
-acceptance. Workflow contract test phải chứng minh summary failure không biến job
-thành pass và artifact upload failure không che failure gốc.
+P3b2b bind producer vào job matrix hiện có mà không đổi coverage hoặc release
+acceptance. Eval và portability step ghi hai summary pair với profile `release`,
+range base từ required input và digest của exact workflow blob; hai test step không
+dùng `continue-on-error`, nên source failure vẫn quyết định job. Publication vào
+`GITHUB_STEP_SUMMARY` và upload JSON chạy `always()` nhưng non-masking; artifact giữ
+`5` ngày, missing summary được ignore và `actions/upload-artifact` pin exact SHA
+`ea165f8d65b6e75b540449e92b4886f43607fa02` (`v4.6.2`). Focused workflow contract
+đạt `12/12`; Capacity được admit trên base `b533327` với budget `220` source-test,
+`180` docs, zero data và root cardinality `40/40`. Final Review
+`PASS_AFTER_REMEDIATION`: workflow digest đổi từ worktree hash sang raw Git blob để
+không lệch CRLF trên Windows, artifact paths bỏ dotfile để không bị action loại;
+summary/portability/diagnostics, static, YAML,
+governance, supply-chain và Core đều sạch. Actual `108/220` source-test, `36/180`
+docs; zero hosted dispatch.
 
 ### P3b2c — Optional targeted diagnostic profile
 
