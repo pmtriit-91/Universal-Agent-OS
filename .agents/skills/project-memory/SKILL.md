@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-p3b2a2-eval-runner-summary-binding` — Bind compact CI summaries to the Agent OS eval runner (owner: `Agent OS Codex`, base: `f2ca48812731`)
+- `aos15-w6-p3b2a2-eval-runner-summary-binding` — Bind compact CI summaries to the Agent OS eval runner (owner: `Agent OS Codex`, base: `52572082a954`)
