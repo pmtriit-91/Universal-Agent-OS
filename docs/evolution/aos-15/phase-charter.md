@@ -160,6 +160,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   selected-actions policy chỉ allow checkout/setup-python nên chặn pinned
   upload-artifact trước scheduler. P3b3 ghi evidence; P3b4 policy remediation cần
   owner security authority riêng và một exact dispatch authorization mới.
+- P3b4 đã dùng owner authority để thêm exact `actions/upload-artifact@*` vào
+  selected-actions patterns; read-back giữ selected mode, SHA pinning và cả hai deny
+  flag. Workflow/source không đổi, zero dispatch. Hosted proof kế tiếp chỉ mở sau
+  terminal handoff/refresh và exact tuple pin.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

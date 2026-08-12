@@ -4,7 +4,7 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-12T02:37:01Z",
+  "recorded_at": "2026-08-12T02:59:05Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
@@ -14,6 +14,11 @@
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
       "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
       "consumed_by_run_id": 31557437743
+    },
+    "policy_remediation_authority": {
+      "authorized": true,
+      "scope": "Add only actions/upload-artifact@* to selected-actions patterns while preserving selected mode, SHA pinning, github-owned and verified-action denial, the exact action pin and bounded artifact contract.",
+      "continuing_project_authority": "Owner delegated future project-related handling and commit/push without repeat confirmation, subject to repository governance and host safety boundaries."
     }
   },
   "source_freeze": {
@@ -142,7 +147,7 @@
     },
     {
       "class": "blocker",
-      "status": "active",
+      "status": "remediated_pending_hosted_verification",
       "claim": "The repository selected-actions policy blocks the pinned upload-artifact action before job scheduling, so run 108 creates zero jobs and cannot provide three-platform release evidence."
     }
   ],
@@ -154,7 +159,7 @@
     "next_authority_gate": "The exact dispatch authority was consumed by run 108; no automatic rerun is authorized."
   },
   "remediated_workflow": {
-    "status": "LOCALLY_VERIFIED_POLICY_BLOCKED",
+    "status": "LOCALLY_VERIFIED_POLICY_ADMITTED",
     "path": ".github/workflows/agent-os-ci.yml",
     "git_blob": "36a5d4bcd026e1cdf2af1ca31cb71803ce643255",
     "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
@@ -177,11 +182,38 @@
   },
   "startup_failure_remediation": {
     "task_id": "aos15-w6-p3b4-selected-actions-policy-remediation",
-    "status": "OWNER_SECURITY_AUTHORITY_REQUIRED",
+    "status": "APPLIED_VERIFIED",
     "preferred_outcome": "Add actions/upload-artifact@* to the repository selected-actions patterns while preserving SHA pinning, the exact workflow action pin and the bounded JSON artifact contract.",
     "rejected_shortcut": "Removing compact artifact upload would weaken the accepted P3b2 observability contract and is not an equivalent remediation.",
     "automatic_rerun": false,
-    "next_authority_gate": "Require explicit owner authorization for the selected-actions security-policy mutation, then independently pin and authorize one new release dispatch."
+    "applied_at": "2026-08-12T02:59:05Z",
+    "mutation": {
+      "method": "PUT",
+      "endpoint": "/repos/pmtriit-91/Universal-Agent-OS/actions/permissions/selected-actions",
+      "http_status": 204,
+      "before": {
+        "allowed_actions": "selected",
+        "sha_pinning_required": true,
+        "github_owned_allowed": false,
+        "patterns_allowed": [
+          "actions/checkout@*",
+          "actions/setup-python@*"
+        ],
+        "verified_allowed": false
+      },
+      "after": {
+        "allowed_actions": "selected",
+        "sha_pinning_required": true,
+        "github_owned_allowed": false,
+        "patterns_allowed": [
+          "actions/checkout@*",
+          "actions/setup-python@*",
+          "actions/upload-artifact@*"
+        ],
+        "verified_allowed": false
+      }
+    },
+    "next_authority_gate": "After terminal P3b4 handoff and refresh, pin the exact head, range base and unchanged workflow digest, then use the continuing owner authority for exactly one new release dispatch with zero automatic rerun."
   },
   "local_verification": [
     {

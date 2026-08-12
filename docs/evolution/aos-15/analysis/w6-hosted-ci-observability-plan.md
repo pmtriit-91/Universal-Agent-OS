@@ -169,6 +169,22 @@ bounded JSON artifact contract. Không loại upload để lách gate và không
 authority đã consumed; sau policy mutation phải pin và authorize một release
 dispatch mới.
 
+### P3b4 — Selected-actions policy remediation
+
+Owner đã authorize P3b4 và tiếp tục ủy quyền tự xử trí công việc dự án. Trên base
+`dec7af4`, Capacity Gate admit exact năm documentation/evidence path với zero
+source/workflow mutation. Actions API `PUT` trả `204` lúc
+`2026-08-12T02:59:05Z`; read-back giữ `allowed_actions=selected`,
+`sha_pinning_required=true`, `github_owned_allowed=false`,
+`verified_allowed=false` và chỉ nối `actions/upload-artifact@*` sau hai pattern cũ.
+Workflow vẫn manual-only, pin upload action tại full SHA và giữ digest
+`ad7dd5e6…`; P3b4 không dispatch hoặc rerun.
+
+Security-policy mismatch của run #108 đã được remediate ở repository boundary nhưng
+chỉ hosted execution mới chứng minh scheduler và ba platform. Sau terminal handoff
+và refresh, pin exact terminal head, P3a range base cùng workflow digest rồi dùng
+continuing owner authority cho đúng một release dispatch mới, zero automatic rerun.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải

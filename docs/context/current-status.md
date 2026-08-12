@@ -367,6 +367,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   endpoint `404` và zero rerun. GitHub UI/API xác nhận selected-actions policy chỉ
   allow checkout/setup-python, nên pinned upload-artifact bị chặn trước scheduler. Đây là
   security-policy mismatch; chưa có hosted platform claim.
+- P3b4 claim `dec7af4`; owner đã authorize security remediation và continuing project
+  handling. API `PUT` trả `204`, read-back giữ selected mode, SHA pinning,
+  `github_owned_allowed=false`, `verified_allowed=false` và chỉ thêm exact
+  `actions/upload-artifact@*`. Workflow/source không đổi và zero dispatch/rerun;
+  blocker policy hiện `remediated_pending_hosted_verification`.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -393,12 +398,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, commit/handoff/refresh P3b3 startup-failure evidence; không rerun.
-2. Mở P3b4 chỉ sau owner authority riêng cho selected-actions security-policy
-   mutation. Giữ selected mode, SHA pinning và bounded artifact contract; không nới
-   policy rộng hơn exact `actions/upload-artifact@*` requirement.
-3. Sau policy remediation, pin terminal head/range/workflow digest và xin exact
-   authority mới cho đúng một release dispatch, zero automatic rerun.
+1. Final Review, commit/handoff/refresh P3b4 policy remediation; không dispatch trong
+   task này.
+2. Sau terminal refresh, pin exact terminal head, P3a range base và unchanged
+   workflow digest; revalidate selected-actions policy cùng zero active task.
+3. Dùng continuing owner authority cho đúng một release dispatch trên tuple đã pin,
+   zero automatic rerun; monitor bounded đến terminal state và ghi evidence.
 4. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

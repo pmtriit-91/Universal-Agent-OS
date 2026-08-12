@@ -1132,6 +1132,16 @@ P3b4 theo đúng security authority; zero source/workflow mutation, zero secret/
 zero rerun và không còn blocker/material finding nằm trong P3b3 scope.
 Capacity `ADMITTED`: actual `0/0` source-test, `54/140` docs, `3114/32768` data.
 
+P3b4 dùng explicit owner security authority để thêm đúng
+`actions/upload-artifact@*` vào repository selected-actions patterns. API mutation
+trả `204`; read-back giữ selected mode, SHA pinning, `github_owned_allowed=false`,
+`verified_allowed=false` và ba exact patterns checkout/setup-python/upload-artifact.
+Zero source/workflow mutation, zero dispatch/rerun; exact action SHA, bounded artifact
+contract và workflow digest `ad7dd5e6…` không đổi. Sau handoff/refresh phải pin exact
+terminal release tuple trước một dispatch mới theo continuing owner authority.
+Final Review P3b4: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
+`35/140` docs, `1375/32768` data; zero blocker/material finding trong task scope.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
