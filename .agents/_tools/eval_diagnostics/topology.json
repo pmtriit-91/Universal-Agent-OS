@@ -28,7 +28,8 @@
       "owner": "hosted-ci-compact-result-acceptance",
       "role": "bounded-redaction-exit-status-and-newline-contracts",
       "depends_on": [
-        "_tools/eval_diagnostics/compact_summary.py"
+        "_tools/eval_diagnostics/compact_summary.py",
+        "_tools/run-agent-os-evals.py"
       ],
       "focused_shard": "_tools/eval_diagnostics/test_compact_summary.py"
     },

@@ -75,8 +75,8 @@ SP0 control plane [done]
                                  -> P3b2a compact result producer [STOP_AND_SPLIT]
                                    -> P3b2a1 primitive isolation [handed off]
                                    -> P3b2a2 eval binding [STOP_AND_SPLIT]
-                                      -> P3b2a2a runner binding [Final Review PASS]
-                                      -> P3b2a2b integration acceptance [blocked by a2a]
+                                      -> P3b2a2a runner binding [handed off]
+                                      -> P3b2a2b integration acceptance [Final Review PASS]
                                    -> P3b2a3 portability binding [blocked by a2b]
                                  -> P3b2b workflow summary binding [blocked by a3]
                                  -> P3b authorized hosted evidence [blocked by new authority]
@@ -159,8 +159,8 @@ không sửa receipt và không materialize canonical catalog.
 | P3b2a | Compact result producer | `STOP_AND_SPLIT`; claim `f87bb3a`; actual Capacity `526/480` |
 | P3b2a1 | Isolate and complete compact-summary primitive | Handed off `eca2df6`; refresh `f2ca488` |
 | P3b2a2 | Bind compact summary to eval runner | `STOP_AND_SPLIT`; missing recoverable Capacity admission after mutation |
-| P3b2a2a | Isolate eval-runner binding from acceptance expansion | Final Review `PASS`; claim `9bbf4ab`; content checkpoint pending |
-| P3b2a2b | Add focused CLI integration acceptance and topology edge | Blocked by P3b2a2a |
+| P3b2a2a | Isolate eval-runner binding from acceptance expansion | Handed off `3642801`; refresh `aa5378d` |
+| P3b2a2b | Add focused CLI integration acceptance and topology edge | Final Review `PASS`; claim `f3ecc49`; content checkpoint pending |
 | P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2b |
 | P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
 | P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
@@ -1084,6 +1084,15 @@ edge và trở lại đúng `10` primitive contract, dành CLI integration accep
 P3b2a2b. Verification pass: primitive `10/10`, diagnostics `18/18`, direct runner
 summary smoke `1/1`, Ruff, Pyright, compile, JSON và diff. Final Review: **PASS**,
 zero blocker/material finding, zero workflow mutation/hosted dispatch.
+
+P3b2a2a đã handoff tại `3642801`, refresh `aa5378d`. P3b2a2b claim `f3ecc49` dùng
+fresh envelope/admission `ADMITTED`: hai source-test path, bốn documentation path và
+generated manifest tách riêng; actual `34/100` source-test growth, documentation trong
+budget `140`, zero data, cardinality `_tools` `40→40`. Focused summary shard thêm CLI
+success summary/exit `0` và invalid-selection failure summary/exit `2`; topology bind
+runner edge trực tiếp. Focused `11/11`, diagnostics `18/18`, Ruff, Pyright, compile,
+JSON và diff pass. Final Review: **PASS**, zero blocker/material finding, zero runner
+behavior/portability/workflow mutation và zero hosted dispatch.
 
 ## Acceptance theo sub-plan còn mở
 

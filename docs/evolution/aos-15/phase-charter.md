@@ -142,6 +142,9 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
 - P3b2a2a giữ summary binding trong eval runner nhưng tách CLI acceptance/topology
   edge sang P3b2a2b. Capacity `ADMITTED`, focused/static/direct smoke sạch và Final
   Review `PASS`; P3b2a2b vẫn blocked đến terminal handoff/refresh, zero dispatch.
+- P3b2a2a đã handoff/refresh. P3b2a2b thêm hai CLI acceptance giữ source exit `0/2`
+  và focused topology edge; Capacity `ADMITTED`, focused/diagnostics/static sạch và
+  Final Review `PASS`. P3b2a3 vẫn blocked đến terminal handoff/refresh, zero dispatch.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
 TOOLS_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = TOOLS_ROOT.parent.parent
 sys.path.insert(0, str(TOOLS_ROOT))
 
 from eval_diagnostics import compact_summary as summary
@@ -145,27 +147,57 @@ def evaluate() -> list[dict[str, Any]]:
             completed_at="end",
             duration_seconds=1,
         )
-        selection_json = root / "selection.json"
-        selection_md = root / "selection.md"
-        selection_code = summary.emit_summary(
-            argparse.Namespace(
-                summary_json=str(selection_json),
-                summary_markdown=str(selection_md),
-                summary_profile="release",
-                summary_step_name="bounded-evals",
+        spec = root / "evals.json"
+        spec.write_text(
+            json.dumps(
+                {
+                    "version": 1,
+                    "cases": [
+                        {
+                            "id": "known",
+                            "type": "firewall",
+                            "path": "artifact.png",
+                            "expected_blocked": True,
+                        }
+                    ],
+                }
             ),
-            {
-                "ok": False,
-                "passed": 0,
-                "total": 0,
-                "reason_codes": ["EVAL_SELECTION_UNKNOWN_CASE_ID"],
-            },
-            source_returncode=2,
-            started_at="start",
-            completed_at="end",
-            duration_seconds=0,
+            encoding="utf-8",
         )
-        selection_summary = json.loads(selection_json.read_text(encoding="utf-8"))
+        success_json = root / "eval-success.json"
+        failure_json = root / "eval-failure.json"
+        command = [
+            sys.executable,
+            str(TOOLS_ROOT / "run-agent-os-evals.py"),
+            "--evals",
+            str(spec),
+            "--summary-markdown",
+            str(root / "eval.md"),
+        ]
+        cli_success = subprocess.run(
+            [*command, "--summary-json", str(success_json)],
+            cwd=PROJECT_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        cli_failure = subprocess.run(
+            [
+                *command,
+                "--include-case-id",
+                "unknown",
+                "--summary-json",
+                str(failure_json),
+            ],
+            cwd=PROJECT_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        success_summary = json.loads(success_json.read_text(encoding="utf-8"))
+        failure_summary = json.loads(failure_json.read_text(encoding="utf-8"))
     failed_text = json.dumps(failed, ensure_ascii=False)
     secret_text = json.dumps(secret_metadata, ensure_ascii=False)
     return [
@@ -178,7 +210,8 @@ def evaluate() -> list[dict[str, Any]]:
         {"id": "windows-output-uses-lf-and-terminal-newline", "passed": emitted_code == 0 and b"\r" not in json_raw + markdown_raw and json_raw.endswith(b"\n") and markdown_raw.endswith(b"\n")},
         {"id": "summary-pair-error-preserves-source-timeout", "passed": failed_pair_code == 124},
         {"id": "summary-write-error-fails-passing-source", "passed": write_error_code == 2},
-        {"id": "selection-failure-emission-preserves-exit-two", "passed": selection_code == 2 and selection_summary["source_returncode"] == 2 and selection_summary["conclusion"] == "failure"},
+        {"id": "eval-runner-success-emits-summary-and-exit-zero", "passed": cli_success.returncode == 0 and success_summary["source_returncode"] == 0 and success_summary["conclusion"] == "success"},
+        {"id": "eval-runner-selection-failure-emits-summary-and-exit-two", "passed": cli_failure.returncode == 2 and failure_summary["source_returncode"] == 2 and failure_summary["conclusion"] == "failure"},
     ]
 
 

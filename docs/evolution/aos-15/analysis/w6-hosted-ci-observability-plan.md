@@ -113,6 +113,14 @@ Focused primitive `10/10`, diagnostics `18/18`, direct runner summary smoke `1/1
 Ruff/Pyright/compile/JSON/diff sạch. P3b2a2b vẫn phải thêm acceptance bền vững dưới
 claim riêng; zero workflow mutation và zero hosted dispatch.
 
+P3b2a2b đã thêm đúng hai CLI integration contract vào focused summary shard: success
+phải emit summary và exit `0`; invalid case selection phải emit failure summary và
+giữ exit `2`. Focused topology khai báo runner edge trực tiếp. Capacity `ADMITTED`
+tại `34/100` source-test growth, documentation trong budget `140`, zero data và root
+cardinality `40/40`; focused `11/11`, diagnostics regression `18/18`, Ruff/Pyright/
+compile/JSON/diff sạch. Final Review `PASS`; không đổi runner behavior, portability,
+workflow hoặc hosted state.
+
 ### P3b2b — Workflow summary binding
 
 Một behavior concern: bind producer vào ba OS job bằng `if: always()`, job summary và

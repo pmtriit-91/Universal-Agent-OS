@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b2a2a-runner-binding-isolation",
-  "created_at": "2026-08-12T01:50:12Z",
+  "release_id": "aos15-w6-p3b2a2b-eval-integration-acceptance",
+  "created_at": "2026-08-12T01:57:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "9bbf4ab000db25d561f573e763dda60764257070"
+    "created_from_repository_head": "f3ecc49fdcdd98ff1422fa9d8bd1236b77e2a41f"
   },
   "excluded_scopes": [
     "project/**",
@@ -980,7 +980,7 @@
     {
       "path": "_tools/eval_diagnostics/test_compact_summary.py",
       "type": "file",
-      "sha256": "2fa60eb912b70ec1e9639fd1bf9081abe76070f04b1d7ce4c0df31e5cde91639"
+      "sha256": "60b864fcdd51b505178c333313a813444a2d71fc050143fe760b18592900aa33"
     },
     {
       "path": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py",
@@ -1005,7 +1005,7 @@
     {
       "path": "_tools/eval_diagnostics/topology.json",
       "type": "file",
-      "sha256": "8de02108b8d2e8d80f1b7ebd1c3a48ee0ff45389c39b7ecdfa8b35369ce07113"
+      "sha256": "b2b1ad3eae60c0f9b2c12e5d4244e417c9cd59162a4d6e30d1ea9c209c7d2276"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
