@@ -1116,6 +1116,22 @@ blob để giữ exact bytes xuyên CRLF và artifact paths bỏ dotfile; actual
 `108/220` source-test, `36/180` docs. Summary/portability/diagnostics, static, YAML,
 supply-chain và Core sạch.
 
+P3b3 ghi authorized run #108 trên exact head `cc9dba8`, P3a range base `72d5eab`
+và workflow digest `ad7dd5e6…`. GitHub nhận đúng một dispatch nhưng trả
+`startup_failure` sau `1s`, zero job/check-run, logs endpoint `404` và zero rerun.
+UI annotation cùng permissions API xác nhận repository dùng
+`allowed_actions=selected`, bắt buộc SHA
+pinning và chỉ allow `actions/checkout@*`, `actions/setup-python@*`; pinned
+`actions/upload-artifact` vì thế bị chặn trước scheduler. P3b3 giữ nguyên source,
+phân loại blocker là selected-actions security-policy mismatch và tách P3b4: chỉ
+thay policy khi có owner authority riêng, không bỏ bounded artifact contract để lách
+gate; mọi hosted dispatch sau đó cần exact authority mới.
+
+Final Review P3b3: **PASS**. Whole diff chỉ ghi evidence của authorized run và split
+P3b4 theo đúng security authority; zero source/workflow mutation, zero secret/raw log,
+zero rerun và không còn blocker/material finding nằm trong P3b3 scope.
+Capacity `ADMITTED`: actual `0/0` source-test, `54/140` docs, `3114/32768` data.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -1130,7 +1146,8 @@ supply-chain và Core sạch.
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
   pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
-  là failure evidence, không thỏa acceptance và không được rerun tự động.
+  và startup-failure run #108 là failure evidence, không thỏa acceptance và không
+  được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.
 

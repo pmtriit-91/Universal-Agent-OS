@@ -358,6 +358,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   governance/supply-chain/Core sạch. Final Review `PASS_AFTER_REMEDIATION` sau khi
   digest chuyển sang raw Git blob để không lệch CRLF và artifact paths bỏ dotfile;
   zero hosted dispatch.
+- P3b2b content `e597faa`, handoff `1e97a3c`, receipt
+  `handoff-355306c3c81c888a4c2943f3`, refresh `cc9dba8`. Owner đã authorize exact
+  release tuple và run
+  [#108](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31557437743)
+  được dispatch đúng một lần trên head `cc9dba8`, range base `72d5eab`, workflow
+  digest `ad7dd5e6…`; run trả `startup_failure` sau `1s`, zero job/check-run, logs
+  endpoint `404` và zero rerun. GitHub UI/API xác nhận selected-actions policy chỉ
+  allow checkout/setup-python, nên pinned upload-artifact bị chặn trước scheduler. Đây là
+  security-policy mismatch; chưa có hosted platform claim.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -384,11 +393,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, commit/handoff/refresh P3b2b; vẫn zero hosted dispatch.
-2. Sau terminal refresh, pin exact workflow blob/SHA-256, terminal
-   `main` head và range base rồi xin owner
-   authority mới. Chỉ khi được cấp mới dispatch đúng một release run tiếp theo.
-3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
+1. Final Review, commit/handoff/refresh P3b3 startup-failure evidence; không rerun.
+2. Mở P3b4 chỉ sau owner authority riêng cho selected-actions security-policy
+   mutation. Giữ selected mode, SHA pinning và bounded artifact contract; không nới
+   policy rộng hơn exact `actions/upload-artifact@*` requirement.
+3. Sau policy remediation, pin terminal head/range/workflow digest và xin exact
+   authority mới cho đúng một release dispatch, zero automatic rerun.
+4. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.
 

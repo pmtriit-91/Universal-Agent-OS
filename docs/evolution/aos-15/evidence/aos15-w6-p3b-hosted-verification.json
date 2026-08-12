@@ -4,28 +4,34 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-11T08:39:31Z",
+  "recorded_at": "2026-08-12T02:37:01Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
-    "automatic_rerun_authorized": false
+    "automatic_rerun_authorized": false,
+    "latest_authorized_tuple": {
+      "head_sha": "cc9dba85ab74e4292c8c2c6acb82c36ff4320c3a",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "consumed_by_run_id": 31557437743
+    }
   },
   "source_freeze": {
-    "head_sha": "c7a2db5ca33d38e28c0e732be76ac48de5138037",
+    "head_sha": "cc9dba85ab74e4292c8c2c6acb82c36ff4320c3a",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
     "active_task_count_before_dispatch": 0,
     "context_memory_state_before_dispatch": "FRESH",
     "lifecycle_state_before_dispatch": "BOUND",
-    "core_entries_before_dispatch": "433/433"
+    "core_entries_before_dispatch": "436/436"
   },
   "workflow": {
     "path": ".github/workflows/agent-os-ci.yml",
-    "git_blob": "bef37a966d50a41801787fcc20dd352d1de264f2",
-    "sha256": "2be95ab67c84aa97ce0edad42b878538defc1f2212e2f350954b3417b3b7bffe",
+    "git_blob": "36a5d4bcd026e1cdf2af1ca31cb71803ce643255",
+    "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
     "event": "workflow_dispatch",
-    "job_timeout_minutes": 10,
+    "job_timeout_minutes": 20,
     "matrix": [
       "ubuntu-latest",
       "macos-latest",
@@ -93,13 +99,51 @@
         }
       ],
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 2,
+      "run_id": 31557437743,
+      "run_number": 108,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31557437743",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "cc9dba85ab74e4292c8c2c6acb82c36ff4320c3a",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "started_at": "2026-08-12T02:37:00Z",
+      "completed_at": "2026-08-12T02:37:01Z",
+      "duration_seconds": 1,
+      "conclusion": "startup_failure",
+      "jobs": [],
+      "scheduler_evidence": {
+        "job_count": 0,
+        "check_run_count": 0,
+        "logs_http_status": 404,
+        "annotation_count": 1,
+        "failure_class": "ACTIONS_SELECTED_POLICY_MISMATCH",
+        "blocked_action": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "repository_allowed_actions": "selected",
+        "sha_pinning_required": true,
+        "github_owned_allowed": false,
+        "patterns_allowed": [
+          "actions/checkout@*",
+          "actions/setup-python@*"
+        ]
+      },
+      "automatic_reruns": 0
     }
   ],
   "findings": [
     {
       "class": "blocker",
-      "status": "active",
+      "status": "locally_remediated_unverified",
       "claim": "The hosted schedule is too coarse for the slow platforms: macOS exhausts the aggregate wrapper timeout and Windows exhausts the job timeout while the same source passes Ubuntu."
+    },
+    {
+      "class": "blocker",
+      "status": "active",
+      "claim": "The repository selected-actions policy blocks the pinned upload-artifact action before job scheduling, so run 108 creates zero jobs and cannot provide three-platform release evidence."
     }
   ],
   "remediation": {
@@ -107,28 +151,37 @@
     "status": "LOCALLY_VERIFIED",
     "outcome": "Keep all 63 evals and the three-OS matrix while isolating the internally supervised offline portability harness from the bounded aggregate runner.",
     "automatic_rerun": false,
-    "next_authority_gate": "A new exact owner authorization is required after the remediated workflow, terminal head and digest are committed and pushed."
+    "next_authority_gate": "The exact dispatch authority was consumed by run 108; no automatic rerun is authorized."
   },
   "remediated_workflow": {
-    "status": "LOCALLY_VERIFIED",
+    "status": "LOCALLY_VERIFIED_POLICY_BLOCKED",
     "path": ".github/workflows/agent-os-ci.yml",
-    "git_blob": "b34567516f12f337a77bd70a368d3c3b129c2ec6",
-    "sha256": "62d07a65cfa131089ad5604b6e0768826dbebabc9e57c4ca0af01fa20cb05993",
+    "git_blob": "36a5d4bcd026e1cdf2af1ca31cb71803ce643255",
+    "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
     "job_timeout_minutes": 20,
     "bounded_aggregate": {
-      "command": "python .agents/_tools/run-agent-os-evals.py --exclude-case-id continuity-offline-portability",
+      "command": "python .agents/_tools/run-agent-os-evals.py --exclude-case-id continuity-offline-portability --summary-json agent-os-evals-summary.json --summary-markdown agent-os-evals-summary.md --summary-profile release --summary-step-name bounded-behavioral-evals",
       "selected_evals": 62,
       "spec_evals": 63
     },
     "offline_portability": {
-      "command": "python .agents/_tools/test-continuity-portability.py",
+      "command": "python .agents/_tools/test-continuity-portability.py --summary-json agent-os-portability-summary.json --summary-markdown agent-os-portability-summary.md --summary-profile release --summary-step-name offline-portability-shards",
       "shards": 11,
       "executable_cases": 83,
       "hard_timeout_seconds_per_shard": 120,
       "heartbeat_seconds": 5,
       "automatic_retries": 0
     },
-    "standalone_eval_timeout_seconds": 300
+    "standalone_eval_timeout_seconds": 300,
+    "summary_upload_action": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+  },
+  "startup_failure_remediation": {
+    "task_id": "aos15-w6-p3b4-selected-actions-policy-remediation",
+    "status": "OWNER_SECURITY_AUTHORITY_REQUIRED",
+    "preferred_outcome": "Add actions/upload-artifact@* to the repository selected-actions patterns while preserving SHA pinning, the exact workflow action pin and the bounded JSON artifact contract.",
+    "rejected_shortcut": "Removing compact artifact upload would weaken the accepted P3b2 observability contract and is not an equivalent remediation.",
+    "automatic_rerun": false,
+    "next_authority_gate": "Require explicit owner authorization for the selected-actions security-policy mutation, then independently pin and authorize one new release dispatch."
   },
   "local_verification": [
     {
@@ -160,8 +213,20 @@
     {
       "id": "manual-ci-and-whitespace-contract",
       "ok": true,
-      "passed": 8,
-      "total": 8
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "id": "compact-summary-contract",
+      "ok": true,
+      "passed": 11,
+      "total": 11
+    },
+    {
+      "id": "portability-summary-integration",
+      "ok": true,
+      "passed": 3,
+      "total": 3
     }
   ],
   "raw_conversation_stored": false,

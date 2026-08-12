@@ -155,6 +155,11 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   non-masking, artifact retention `5` ngày và action pin exact SHA. Capacity
   `ADMITTED`, focused workflow contract `12/12`; Final Review
   `PASS_AFTER_REMEDIATION` sau raw-Git-blob digest fix, zero hosted dispatch.
+- Owner-authorized run #108 bind exact head `cc9dba8`, P3a range base và workflow
+  digest nhưng kết thúc `startup_failure` trong `1s`, zero job và zero rerun. GitHub
+  selected-actions policy chỉ allow checkout/setup-python nên chặn pinned
+  upload-artifact trước scheduler. P3b3 ghi evidence; P3b4 policy remediation cần
+  owner security authority riêng và một exact dispatch authorization mới.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

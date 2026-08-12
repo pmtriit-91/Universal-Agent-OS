@@ -148,6 +148,27 @@ summary/portability/diagnostics, static, YAML,
 governance, supply-chain và Core đều sạch. Actual `108/220` source-test, `36/180`
 docs; zero hosted dispatch.
 
+### P3b3 — Authorized startup-failure evidence
+
+Owner đã authorize đúng một release dispatch trên terminal head `cc9dba8`, range
+base P3a `72d5eabb7004ea6dbeac4b4057cf68bc270b8146` và workflow SHA-256
+`ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5`.
+Run [#108](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31557437743)
+được tạo đúng một lần nhưng kết thúc `startup_failure` trong `1s`, zero job,
+zero check-run, logs endpoint `404` và zero automatic rerun. GitHub UI annotation
+và Actions permissions API cùng xác nhận selected-actions policy chỉ allow
+`actions/checkout@*` và `actions/setup-python@*`; vì vậy pinned
+`actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02` bị chặn trước
+scheduler. Đây là security-policy mismatch, không phải failure của source, test hay
+ba platform.
+
+P3b3 chỉ ghi evidence và split remediation. P3b4 phải xin owner authority riêng để
+thêm `actions/upload-artifact@*` vào selected patterns trong khi giữ
+`allowed_actions=selected`, `sha_pinning_required=true`, exact workflow pin và
+bounded JSON artifact contract. Không loại upload để lách gate và không rerun theo
+authority đã consumed; sau policy mutation phải pin và authorize một release
+dispatch mới.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
