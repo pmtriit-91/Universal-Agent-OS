@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p3b5-windows-hosted-failure-evidence",
+      "title": "Record run 109 Windows failure and decompose bounded remediation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "8e8076df7016d484ac528e6f93b4add4efba97e4",
+      "status": "active",
+      "claimed_at": "2026-08-12T03:26:26Z",
+      "updated_at": "2026-08-12T03:26:26Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-f36ff5cea0c309973942663f.json",
+        ".github/workflows/agent-os-ci.yml",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/work-governance-contract.md",
+        "docs/README.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
