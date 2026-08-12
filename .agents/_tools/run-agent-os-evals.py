@@ -6,32 +6,30 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
-import re
 import subprocess
 import sys
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from eval_diagnostics.compact_summary import (
+    DIAGNOSTIC_FAILURE_LIMIT,
+    add_summary_arguments,
+    diagnostic_text,
+    emit_summary,
+    output_text,
+)
+from eval_diagnostics.compact_summary import (
+    DIAGNOSTIC_TEXT_LIMIT as _DIAGNOSTIC_TEXT_LIMIT,
+)
+
+DIAGNOSTIC_TEXT_LIMIT = _DIAGNOSTIC_TEXT_LIMIT
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 DEFAULT_EVALS = ROOT / "evals" / "agent-os-evals.json"
 AGENTIGNORE = ROOT / ".agentignore"
-DIAGNOSTIC_TEXT_LIMIT = 2000
-DIAGNOSTIC_FAILURE_LIMIT = 20
-SENSITIVE_ASSIGNMENT = re.compile(
-    r"(?i)(?<![A-Za-z0-9_])"
-    r"([\"']?(?:(?:[A-Za-z][A-Za-z0-9]*[_-])*(?:"
-    r"secret[_-]?access[_-]?key|access[_-]?key|api[_-]?key|"
-    r"client[_-]?secret|refresh[_-]?token|authorization|password|secret|token"
-    r"))[\"']?"
-    r"\s*[:=]\s*)"
-    r"(?:"
-    r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'"
-    r"|(?:bearer|basic)\s+[A-Za-z0-9._~+/=-]+"
-    r"|[^\s,;}\]\)]+"
-    r")"
-)
-BEARER_TOKEN = re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]+")
 
 
 class CaseSelectionError(ValueError):
@@ -48,31 +46,6 @@ def load_json(path: Path, default: Any) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return default
-
-
-def output_text(value: Any) -> str:
-    if isinstance(value, str):
-        return value
-    if isinstance(value, bytes):
-        return value.decode("utf-8", errors="replace")
-    return ""
-
-
-def diagnostic_text(value: Any) -> str:
-    if isinstance(value, (str, bytes)):
-        text = output_text(value)
-    elif isinstance(value, (bool, int, float)):
-        text = str(value)
-    elif isinstance(value, (dict, list)):
-        text = json.dumps(value, ensure_ascii=False)
-    else:
-        text = ""
-    redacted = SENSITIVE_ASSIGNMENT.sub(
-        lambda match: f"{match.group(1)}[REDACTED]",
-        text,
-    )
-    redacted = BEARER_TOKEN.sub("Bearer [REDACTED]", redacted)
-    return redacted[-DIAGNOSTIC_TEXT_LIMIT:]
 
 
 def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
@@ -336,11 +309,14 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
     return result
 
 
-def main() -> None:
+def main() -> int:
+    started_at = datetime.now(timezone.utc)
+    started_monotonic = time.monotonic()
     parser = argparse.ArgumentParser(description="Run Agent OS evals")
     parser.add_argument("--evals", default=str(DEFAULT_EVALS))
     parser.add_argument("--include-case-id", action="append", default=[])
     parser.add_argument("--exclude-case-id", action="append", default=[])
+    add_summary_arguments(parser, default_step_name="bounded-behavioral-evals")
     args = parser.parse_args()
     spec = load_json(Path(args.evals), {})
     patterns = agentignore_patterns()
@@ -354,22 +330,25 @@ def main() -> None:
             exclude_case_ids=args.exclude_case_id,
         )
     except CaseSelectionError as error:
-        print(
-            json.dumps(
-                {
-                    "ok": False,
-                    "version": spec.get("version"),
-                    "passed": 0,
-                    "total": 0,
-                    "results": [],
-                    "reason_codes": [error.reason_code],
-                    "case_ids": error.case_ids,
-                },
-                ensure_ascii=False,
-                indent=2,
-            )
+        output = {
+            "ok": False,
+            "version": spec.get("version"),
+            "passed": 0,
+            "total": 0,
+            "results": [],
+            "reason_codes": [error.reason_code],
+            "case_ids": error.case_ids,
+        }
+        print(json.dumps(output, ensure_ascii=False, indent=2))
+        completed_at = datetime.now(timezone.utc)
+        return emit_summary(
+            args,
+            output,
+            source_returncode=2,
+            started_at=started_at.isoformat(),
+            completed_at=completed_at.isoformat(),
+            duration_seconds=time.monotonic() - started_monotonic,
         )
-        raise SystemExit(2)
     results = [evaluate(case, patterns) for case in selected_cases]
     passed = sum(1 for result in results if result.get("passed"))
     output = {
@@ -382,8 +361,17 @@ def main() -> None:
     if selection["mode"] != "all":
         output["selection"] = selection
     print(json.dumps(output, ensure_ascii=False, indent=2))
-    sys.exit(0 if output["ok"] else 2)
+    returncode = 0 if output["ok"] else 2
+    completed_at = datetime.now(timezone.utc)
+    return emit_summary(
+        args,
+        output,
+        source_returncode=returncode,
+        started_at=started_at.isoformat(),
+        completed_at=completed_at.isoformat(),
+        duration_seconds=time.monotonic() - started_monotonic,
+    )
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

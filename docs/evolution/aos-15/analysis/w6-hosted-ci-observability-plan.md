@@ -93,6 +93,17 @@ diagnostics regression `18/18`, portability CLI `2/2`, static/governance/provena
 và Core `435/435` sạch. Final Review `PASS`; Capacity `17/40` source-test,
 `28/90` docs, zero data và root cardinality `40/40`.
 
+P3b2a2 đã dừng tại checkpoint inventory sau khi phiên implementation không để lại
+caller-supplied Capacity envelope và primitive admission có thể recovery. Theo
+Capacity Gate, verdict bắt buộc là `STOP_AND_SPLIT`; focused contract hiện pass
+`11/11`, diagnostics regression `18/18`, Ruff/Pyright/compile/JSON/diff sạch và Core
+`435/435`, nhưng các kết quả này không được nâng thành implementation `PASS`. Exact
+dirty scope gồm eval runner, compact-summary focused test, eval topology và generated
+manifest; root cardinality giữ `40/40`, zero workflow mutation và zero hosted
+dispatch. P3b2a2a phải cô lập runner binding khỏi acceptance expansion; P3b2a2b chỉ
+được claim sau handoff đó để sở hữu CLI integration acceptance và topology edge, mỗi
+child có fresh envelope/admission, Final Review và handoff riêng.
+
 ### P3b2b — Workflow summary binding
 
 Một behavior concern: bind producer vào ba OS job bằng `if: always()`, job summary và

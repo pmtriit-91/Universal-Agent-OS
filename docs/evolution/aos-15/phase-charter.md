@@ -135,6 +135,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
 - P3b2a1 đã cô lập summary primitive khỏi cả hai runner, resolve static finding và
   giữ hai integration concern blocked cho P3b2a2/P3b2a3; Final Review `PASS`, zero
   blocker/material finding mở và zero hosted dispatch.
+- P3b2a2 đã `STOP_AND_SPLIT` tại preservation checkpoint vì source mutation không có
+  caller-supplied Capacity envelope/admission recoverable. Focused và static proof
+  sạch không thay thế admission. P3b2a2a runner isolation phải handoff trước
+  P3b2a2b integration acceptance; P3b2a3/P3b2b vẫn blocked và zero hosted dispatch.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

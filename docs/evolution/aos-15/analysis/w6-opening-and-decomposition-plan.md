@@ -73,9 +73,11 @@ SP0 control plane [done]
                              -> P3b1 hosted timeout sharding [handed off]
                                -> P3b2 compact CI observation plan [handed off]
                                  -> P3b2a compact result producer [STOP_AND_SPLIT]
-                                   -> P3b2a1 primitive isolation [active]
-                                   -> P3b2a2 eval binding [blocked by a1]
-                                   -> P3b2a3 portability binding [blocked by a2]
+                                   -> P3b2a1 primitive isolation [handed off]
+                                   -> P3b2a2 eval binding [STOP_AND_SPLIT]
+                                      -> P3b2a2a runner binding [blocked by checkpoint]
+                                      -> P3b2a2b integration acceptance [blocked by a2a]
+                                   -> P3b2a3 portability binding [blocked by a2b]
                                  -> P3b2b workflow summary binding [blocked by a3]
                                  -> P3b authorized hosted evidence [blocked by new authority]
                            -> P3c cumulative review + AOS-15 closeout [blocked]
@@ -155,9 +157,11 @@ không sửa receipt và không materialize canonical catalog.
 | P3b1 | Shard hosted eval scheduling/time budget without dropping coverage | Handed off `6905bb4`; refresh `baef727` |
 | P3b2 | Plan compact hosted CI observation and staged diagnostics | Handed off `5869efd`; refresh `8dbe334` |
 | P3b2a | Compact result producer | `STOP_AND_SPLIT`; claim `f87bb3a`; actual Capacity `526/480` |
-| P3b2a1 | Isolate and complete compact-summary primitive | Final Review `PASS`; claim `068b4b4`; content checkpoint pending |
-| P3b2a2 | Bind compact summary to eval runner | Blocked by P3b2a1 |
-| P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2 |
+| P3b2a1 | Isolate and complete compact-summary primitive | Handed off `eca2df6`; refresh `f2ca488` |
+| P3b2a2 | Bind compact summary to eval runner | `STOP_AND_SPLIT`; missing recoverable Capacity admission after mutation |
+| P3b2a2a | Isolate eval-runner binding from acceptance expansion | Blocked by P3b2a2 preservation checkpoint |
+| P3b2a2b | Add focused CLI integration acceptance and topology edge | Blocked by P3b2a2a |
+| P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2b |
 | P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
 | P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
 
@@ -1044,6 +1048,32 @@ portability CLI shard `2/2`, Ruff/Pyright/compile sạch; governance `6/6`, phas
 contract `6/6`, portable paths `12/12`, provenance `10/10` và Core `435/435` đều
 pass. Capacity `17/40` source-test, `28/90` docs, zero data; cardinality `_tools`
 `40→40`. Final Review: **PASS**, zero blocker/material finding mở.
+
+P3b2a1 đã handoff tại `eca2df6`, refresh `f2ca488`; P3b2a2 được claim tại
+`c35cf41`. Phiên implementation để lại `104` dòng thêm và `81` dòng xóa trên ba
+non-generated source/test path nhưng không có caller-supplied Capacity envelope và
+primitive admission có thể recovery. Missing admission là blocker, nên P3b2a2 bắt
+buộc `STOP_AND_SPLIT`; không suy diễn hoặc nới budget từ actual diff. Checkpoint chỉ
+bảo toàn exact bytes:
+
+| Path tại điểm dừng | SHA-256 |
+| --- | --- |
+| `eval_diagnostics/test_compact_summary.py` | `60b864fcdd51b505178c333313a813444a2d71fc050143fe760b18592900aa33` |
+| `eval_diagnostics/topology.json` | `b2b1ad3eae60c0f9b2c12e5d4244e417c9cd59162a4d6e30d1ea9c209c7d2276` |
+| `run-agent-os-evals.py` | `0ed5ed232aa14c5f1a73be2474a5e6f37201c9efd92ac826d06401ca958fa1de` |
+| generated `base-release-manifest.json` | `395b6f5557ce538950c6293559bc4e2f2ecdae7b2f2e5ebca19455047ce24d9d` |
+
+Read-only verification của bytes này: focused summary/binding `11/11`, diagnostics
+regression `18/18`, Ruff, Pyright, compile, JSON và `diff --check` pass; lifecycle
+Core `435/435`, direct `_tools` cardinality `40→40`. Sau manifest repair,
+release-package purity, provenance, Capacity/decomposition enforcement,
+documentation governance, phase-review enforcement và portable paths replay `6/6`.
+Không workflow mutation, hosted dispatch hoặc platform claim nào xảy ra.
+
+P3b2a2a sở hữu việc cô lập runner binding khỏi phần mở rộng acceptance; exact scope
+và budget phải được caller cung cấp rồi primitive admit trước mọi source mutation.
+P3b2a2b chỉ mở sau handoff P3b2a2a để sở hữu CLI success/selection-failure acceptance
+và topology edge với một envelope/admission mới. P3b2a3 và P3b2b tiếp tục blocked.
 
 ## Acceptance theo sub-plan còn mở
 
