@@ -145,6 +145,11 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
 - P3b2a2a đã handoff/refresh. P3b2a2b thêm hai CLI acceptance giữ source exit `0/2`
   và focused topology edge; Capacity `ADMITTED`, focused/diagnostics/static sạch và
   Final Review `PASS`. P3b2a3 vẫn blocked đến terminal handoff/refresh, zero dispatch.
+- P3b2a2b đã handoff/refresh. P3b2a3 bind compact summary vào W5 portability runner,
+  giữ source exit `0/2/124` và thêm focused acceptance success/failure/timeout;
+  Capacity `ADMITTED`, focused/full W5/static/Core sạch và Final Review `PASS`.
+  Zero workflow mutation/hosted dispatch; P3b2b vẫn blocked đến terminal
+  handoff/refresh của P3b2a3.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

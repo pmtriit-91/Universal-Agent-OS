@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b2a2b-eval-integration-acceptance",
-  "created_at": "2026-08-12T01:57:50Z",
+  "release_id": "aos15-w6-p3b2a3-portability-summary-binding",
+  "created_at": "2026-08-12T02:12:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f3ecc49fdcdd98ff1422fa9d8bd1236b77e2a41f"
+    "created_from_repository_head": "482bc89fbfaa07e8d68ea4f65ffabeb666606926"
   },
   "excluded_scopes": [
     "project/**",
@@ -583,6 +583,11 @@
       "sha256": "5b8af2b81faa4a7973ac2ff5e2cfd454745c645593352791f5fefad419c9521a"
     },
     {
+      "path": "_tools/continuity_portability/test_compact_summary_integration.py",
+      "type": "file",
+      "sha256": "3e192f49edd00df5c7e7615f49a1ee754d9c0fdf7475aa717504d1112cd1107b"
+    },
+    {
       "path": "_tools/continuity_portability/test_dependency_apply.py",
       "type": "file",
       "sha256": "d47b39e96837beee9b3d5fa14d5e5e9b05017e5e4a35b4dfefd57ea38b3cdb82"
@@ -730,7 +735,7 @@
     {
       "path": "_tools/continuity_portability/topology.json",
       "type": "file",
-      "sha256": "12a8ac645cadb3eefc5d3a91b478c28785f7cadc2831fa2a8a9ea134dd331044"
+      "sha256": "766e7656782fa3471603aecef18cc7979c89c403635bb52aa68dd46eb3b22364"
     },
     {
       "path": "_tools/continuity_portability_restore/apply_orchestration.py",
@@ -1285,7 +1290,7 @@
     {
       "path": "_tools/test-continuity-portability.py",
       "type": "file",
-      "sha256": "0f71d2bc281a115b1521a21feaaf428c799c5b2aa57aadf2a70d658c6d875a45"
+      "sha256": "689028b96d4ce8588bedcae4a325785806eff35876ee15e79a611c238c6d331b"
     },
     {
       "path": "_tools/tooling_topology/root_cardinality.py",

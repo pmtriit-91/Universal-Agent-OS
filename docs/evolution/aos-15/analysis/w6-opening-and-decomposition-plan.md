@@ -1094,6 +1094,16 @@ runner edge trực tiếp. Focused `11/11`, diagnostics `18/18`, Ruff, Pyright, 
 JSON và diff pass. Final Review: **PASS**, zero blocker/material finding, zero runner
 behavior/portability/workflow mutation và zero hosted dispatch.
 
+P3b2a2b đã handoff/refresh; P3b2a3 claim tại `482bc89` với caller-supplied Capacity
+envelope `ADMITTED`: ba source-test path, bốn documentation path, generated manifest
+tách riêng; budget `260` source-test, `180` docs, zero data và `_tools` cardinality
+`40→40`. W5 portability runner dùng shared summary arguments/emission và bảo toàn
+source exit `0/2/124`; focused integration acceptance tách riêng khỏi production
+fault path, topology khai báo dependency lên summary primitive. Zero workflow
+mutation, hosted dispatch hoặc platform claim. Final Review: **PASS** tại actual
+`199/260` source-test, `33/180` docs; focused `3/3`, summary `11/11`, diagnostics
+`18/18`, full W5 `83/83`, static/governance/Core sạch.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

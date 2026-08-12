@@ -339,6 +339,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   documentation trong budget `140`, zero data, cardinality `40/40`; focused `11/11`,
   diagnostics `18/18`, static sạch. Final Review `PASS`, zero runner behavior,
   portability, workflow mutation hoặc hosted dispatch.
+- P3b2a2b content `2889a2b`, handoff `838f58a`, receipt
+  `handoff-a4e37184d6caa61feb00ca93`, refresh `2b66c6a`. P3b2a3 claim `482bc89`
+  bind compact summary vào W5 portability runner và bảo toàn source exit `0/2/124`.
+  Focused acceptance riêng kiểm real success cùng synthetic failure/timeout qua
+  `main()`; Capacity `ADMITTED` tại actual `199/260` source-test, `33/180` docs,
+  zero data, cardinality `_tools` `40/40`. Focused `3/3`, summary `11/11`,
+  diagnostics `18/18`, full W5 `83/83`, static/governance/Core sạch; Final Review
+  `PASS`, zero workflow mutation/hosted dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -365,9 +373,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit/handoff/refresh P3b2a2b, rồi claim P3b2a3 portability binding với fresh
-   caller-supplied Capacity envelope/admission; sau đó mới mở P3b2b workflow summary
-   binding. Mỗi child có Final Review/handoff riêng và zero dispatch.
+1. Final Review, commit/handoff/refresh P3b2a3; sau đó mới claim P3b2b workflow
+   summary binding với fresh caller-supplied Capacity envelope/admission. Mỗi child
+   có Final Review/handoff riêng và zero dispatch.
 2. Sau terminal handoff/refresh P3b2b, pin exact workflow blob/SHA-256, terminal
    `main` head và range base rồi xin owner
    authority mới. Chỉ khi được cấp mới dispatch đúng một release run tiếp theo.

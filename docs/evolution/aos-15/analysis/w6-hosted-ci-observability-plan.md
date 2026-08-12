@@ -121,6 +121,16 @@ cardinality `40/40`; focused `11/11`, diagnostics regression `18/18`, Ruff/Pyrig
 compile/JSON/diff sạch. Final Review `PASS`; không đổi runner behavior, portability,
 workflow hoặc hosted state.
 
+P3b2a3 bind cùng primitive vào W5 portability runner sau terminal refresh của
+P3b2a2b. Runner emit summary sau aggregate result và trả nguyên source exit `0`, `2`
+hoặc `124`; focused acceptance riêng chạy real success shard và synthetic
+failure/timeout tại đúng boundary `main()` để không cần fault injection production.
+Topology khai báo dependency primitive và acceptance edge. Capacity được admit trên
+base `482bc89` với budget `260` source-test, `180` docs, zero data và root
+cardinality `40/40`; actual `199/260` source-test và `33/180` docs. Focused `3/3`,
+summary `11/11`, diagnostics `18/18`, full W5 `83/83`, static/governance/Core sạch.
+Final Review `PASS`; zero workflow mutation và zero hosted dispatch.
+
 ### P3b2b — Workflow summary binding
 
 Một behavior concern: bind producer vào ba OS job bằng `if: always()`, job summary và
