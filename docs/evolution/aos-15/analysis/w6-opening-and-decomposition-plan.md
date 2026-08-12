@@ -75,7 +75,7 @@ SP0 control plane [done]
                                  -> P3b2a compact result producer [STOP_AND_SPLIT]
                                    -> P3b2a1 primitive isolation [handed off]
                                    -> P3b2a2 eval binding [STOP_AND_SPLIT]
-                                      -> P3b2a2a runner binding [blocked by checkpoint]
+                                      -> P3b2a2a runner binding [Final Review PASS]
                                       -> P3b2a2b integration acceptance [blocked by a2a]
                                    -> P3b2a3 portability binding [blocked by a2b]
                                  -> P3b2b workflow summary binding [blocked by a3]
@@ -159,7 +159,7 @@ không sửa receipt và không materialize canonical catalog.
 | P3b2a | Compact result producer | `STOP_AND_SPLIT`; claim `f87bb3a`; actual Capacity `526/480` |
 | P3b2a1 | Isolate and complete compact-summary primitive | Handed off `eca2df6`; refresh `f2ca488` |
 | P3b2a2 | Bind compact summary to eval runner | `STOP_AND_SPLIT`; missing recoverable Capacity admission after mutation |
-| P3b2a2a | Isolate eval-runner binding from acceptance expansion | Blocked by P3b2a2 preservation checkpoint |
+| P3b2a2a | Isolate eval-runner binding from acceptance expansion | Final Review `PASS`; claim `9bbf4ab`; content checkpoint pending |
 | P3b2a2b | Add focused CLI integration acceptance and topology edge | Blocked by P3b2a2a |
 | P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2b |
 | P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
@@ -1074,6 +1074,16 @@ P3b2a2a sở hữu việc cô lập runner binding khỏi phần mở rộng acc
 và budget phải được caller cung cấp rồi primitive admit trước mọi source mutation.
 P3b2a2b chỉ mở sau handoff P3b2a2a để sở hữu CLI success/selection-failure acceptance
 và topology edge với một envelope/admission mới. P3b2a3 và P3b2b tiếp tục blocked.
+
+P3b2a2a được claim tại `9bbf4ab` với caller-supplied envelope và primitive admission
+`ADMITTED`: ba source/test path, bốn documentation path, generated manifest tách
+riêng; budget `80` source-test, `140` docs, zero data và `_tools` cardinality
+`40→40`. Eval runner giữ summary arguments/emission; aggregate topology khai báo
+dependency lên summary primitive. Focused summary acceptance đã gỡ subprocess/runner
+edge và trở lại đúng `10` primitive contract, dành CLI integration acceptance cho
+P3b2a2b. Verification pass: primitive `10/10`, diagnostics `18/18`, direct runner
+summary smoke `1/1`, Ruff, Pyright, compile, JSON và diff. Final Review: **PASS**,
+zero blocker/material finding, zero workflow mutation/hosted dispatch.
 
 ## Acceptance theo sub-plan còn mở
 

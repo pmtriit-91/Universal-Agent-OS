@@ -104,6 +104,15 @@ dispatch. P3b2a2a phải cô lập runner binding khỏi acceptance expansion; P
 được claim sau handoff đó để sở hữu CLI integration acceptance và topology edge, mỗi
 child có fresh envelope/admission, Final Review và handoff riêng.
 
+P3b2a2a đã cô lập đúng boundary: eval runner giữ summary arguments/emission và
+aggregate topology khai báo dependency mới lên summary primitive; focused summary
+test trở lại `10` primitive contract và không gọi runner, còn runner edge của focused
+acceptance được giữ cho P3b2a2b. Capacity `ADMITTED` tại zero positive source-test
+growth, budget `80` source-test/`140` docs, zero data và root cardinality `40/40`.
+Focused primitive `10/10`, diagnostics `18/18`, direct runner summary smoke `1/1`,
+Ruff/Pyright/compile/JSON/diff sạch. P3b2a2b vẫn phải thêm acceptance bền vững dưới
+claim riêng; zero workflow mutation và zero hosted dispatch.
+
 ### P3b2b — Workflow summary binding
 
 Một behavior concern: bind producer vào ba OS job bằng `if: always()`, job summary và

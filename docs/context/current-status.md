@@ -325,6 +325,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   static sạch và Core `435/435` chỉ là evidence inventory, không phải implementation
   `PASS`. P3b2a2a runner isolation phải handoff trước P3b2a2b integration acceptance;
   zero workflow mutation/hosted dispatch.
+- P3b2a2 checkpoint đã commit `5257208`, handoff `58dd0e6`, receipt
+  `handoff-cd23342647e64cd1b2cbb5e9`, refresh `662d643`. P3b2a2a claim `9bbf4ab`
+  giữ summary binding trong eval runner, gỡ CLI acceptance/runner edge khỏi focused
+  primitive để chuyển riêng sang P3b2a2b. Capacity `ADMITTED` với zero positive
+  source-test growth, budgets `80/140`, zero data, cardinality `40/40`; primitive
+  `10/10`, diagnostics `18/18`, direct runner smoke `1/1`, static sạch. Final Review
+  `PASS`, zero workflow mutation/hosted dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -351,8 +358,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit preservation checkpoint P3b2a2, handoff/refresh, rồi claim tuần tự
-   P3b2a2a runner isolation và P3b2a2b integration acceptance với fresh
+1. Commit/handoff/refresh P3b2a2a, rồi claim P3b2a2b integration acceptance với fresh
    caller-supplied Capacity envelope/admission; sau đó mới mở P3b2a3 portability
    binding và P3b2b workflow summary binding. Mỗi child có Final Review/handoff riêng
    và zero dispatch.

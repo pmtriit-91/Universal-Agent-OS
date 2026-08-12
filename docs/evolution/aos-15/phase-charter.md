@@ -139,6 +139,9 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   caller-supplied Capacity envelope/admission recoverable. Focused và static proof
   sạch không thay thế admission. P3b2a2a runner isolation phải handoff trước
   P3b2a2b integration acceptance; P3b2a3/P3b2b vẫn blocked và zero hosted dispatch.
+- P3b2a2a giữ summary binding trong eval runner nhưng tách CLI acceptance/topology
+  edge sang P3b2a2b. Capacity `ADMITTED`, focused/static/direct smoke sạch và Final
+  Review `PASS`; P3b2a2b vẫn blocked đến terminal handoff/refresh, zero dispatch.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 
