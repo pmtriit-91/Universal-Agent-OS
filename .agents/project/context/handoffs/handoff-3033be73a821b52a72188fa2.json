@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3033be73a821b52a72188fa2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b2a3-portability-runner-summary-binding",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "a82d994bc39155da71117af962e92b0eb875e58b",
+  "created_at": "2026-08-12T02:14:02Z",
+  "verified_outcomes": [
+    "P3b2a3 bound the shared compact-summary primitive to the W5 portability aggregate: the runner emits summary JSON/Markdown after the aggregate result while preserving source exit codes zero, two and 124.",
+    "A dedicated focused integration acceptance exercises a real successful CLI shard plus synthetic failure and timeout results through the runner main boundary; the portability topology declares both the production primitive dependency and the focused acceptance edge.",
+    "Capacity remained ADMITTED at 199/260 source-test growth, 33/180 documentation lines, zero data bytes and direct _tools cardinality 40/40 under the exact caller-supplied envelope based on 482bc89.",
+    "Final Review passed: focused portability summary 3/3, compact summary 11/11, diagnostics regression 18/18, full W5 portability 83/83, documentation and phase governance 6/6 each, portable paths 12/12, release package 1/1, provenance 10/10, task capacity 10/10, preflight admission 6/6, root cardinality 12/12, Ruff, Pyright, compilation, JSON, diff checks and Core 436/436.",
+    "Content commit a82d994 is pushed to origin/main. No workflow or hosted state was mutated; no hosted quota was consumed and no P3b platform or release claim was made."
+  ],
+  "unresolved_risks": [
+    "P3b2b must separately bind the producer to the hosted workflow with always-run summary publication while proving that summary or artifact handling cannot mask the original test failure.",
+    "Every hosted dispatch remains blocked and requires fresh exact workflow/head/range owner authority after P3b2b terminal handoff and refresh.",
+    "Context Memory retains 23 historical handoff evidence warnings and Project Genesis remains state-aware missing; neither was introduced by P3b2a3."
+  ],
+  "next_action": "Commit and push this P3b2a3 handoff, refresh Context Memory to FRESH, then inventory and claim P3b2b only. Bind compact summaries into the hosted workflow under a fresh exact claim and caller-supplied Capacity admission, preserve the original failure status, pin artifact actions and retain zero hosted dispatch.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "f25eddebdf1665ad46cccc04be96f494177dd1df7bf17de0e4b3663d151a7ec9",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "cb1b4dec1163969e31a22a24ed54e0e1535ec4cb607c993ac6d6120942c29cec",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "5225364feb89a63b49b7601545a8e3a1732ab7902d68c09cb1174d78e2a8175a",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d2fda7eac4ea6581bdfeb16edbc1a0ab9e2dcfdc3cb26ba04d85d086ae29273d",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-a4e37184d6caa61feb00ca93.json",
+      "sha256": "b23bfe7c91b2894d21dc88252d393e4e71c302a789312d2c72677e5133bbf746",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/compact_summary.py",
+      "sha256": "f15e3b6abe70f3455342912061bad9c09ff02c59ba0b4cc75f487cd3c8627a5f",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "689028b96d4ce8588bedcae4a325785806eff35876ee15e79a611c238c6d331b",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_compact_summary_integration.py",
+      "sha256": "3e192f49edd00df5c7e7615f49a1ee754d9c0fdf7475aa717504d1112cd1107b",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "766e7656782fa3471603aecef18cc7979c89c403635bb52aa68dd46eb3b22364",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "56b08f555a4b029ea4f9a0600febc13172e9153c6c28cfbb8cda335a6c7fc49c",
+      "git_commit": "a82d994bc39155da71117af962e92b0eb875e58b"
+    }
+  ],
+  "content_sha256": "52c63a93691e40e14adf2ebe98ec755bc076a3e878898dc03ec3765fa16d32d4"
+}
