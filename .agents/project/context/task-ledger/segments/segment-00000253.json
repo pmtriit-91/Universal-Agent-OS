@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000253",
+  "sequence": 253,
+  "records": [
+    {
+      "id": "aos15-w6-p3b2a2b-eval-runner-integration-acceptance",
+      "title": "Add durable eval-runner compact-summary integration acceptance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/eval_diagnostics/test_compact_summary.py",
+        ".agents/_tools/eval_diagnostics/topology.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "2889a2babccee264eb32ce020138d04e9a947861",
+      "status": "handed-off",
+      "claimed_at": "2026-08-12T01:55:19Z",
+      "updated_at": "2026-08-12T01:59:45Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-29b8be229878c72fb2dea80c.json",
+        ".agents/_tools/eval_diagnostics/compact_summary.py",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/eval_diagnostics/test_compact_summary.py",
+        ".agents/_tools/eval_diagnostics/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000252",
+  "successor": null
+}
