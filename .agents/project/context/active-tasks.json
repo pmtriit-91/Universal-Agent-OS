@@ -1,42 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b2a2-eval-runner-summary-binding",
-      "title": "Bind compact CI summaries to the Agent OS eval runner",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/eval_diagnostics/test_compact_summary.py",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "52572082a9547c9e191d7e69f3629aad0ee4ec31",
-      "status": "active",
-      "claimed_at": "2026-08-11T10:21:48Z",
-      "updated_at": "2026-08-12T01:42:40Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-9bd5e9206dcafbc090f4fe62.json",
-        ".agents/_tools/eval_diagnostics/compact_summary.py",
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/eval_diagnostics/test_compact_summary.py",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "82c73391d493efdd06d7f13df80f326e3ab132a5b43d67e3c86c45bf6be4fedc"
+    "sha256": "11ce0e6a7ff945974c0b956ecdb9f5f2bbfb32ebf33ae1520d9d020c395c88b2"
   }
 }
