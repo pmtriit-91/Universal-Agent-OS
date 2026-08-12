@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000255",
+  "sequence": 255,
+  "records": [
+    {
+      "id": "aos15-w6-p3b2b-workflow-summary-binding",
+      "title": "Publish bounded compact summaries from the hosted CI workflow",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/_tools/lifecycle/test_committed_whitespace.py",
+        ".agents/_tools/lifecycle/topology.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-12T02:17:55Z",
+      "updated_at": "2026-08-12T02:27:18Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-3033be73a821b52a72188fa2.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/_tools/eval_diagnostics/compact_summary.py",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/lifecycle/test_committed_whitespace.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-15/phase-charter.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000254",
+  "successor": null
+}

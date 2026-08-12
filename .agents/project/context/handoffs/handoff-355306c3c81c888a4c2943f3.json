@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "handoff-355306c3c81c888a4c2943f3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b2b-workflow-summary-binding",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e",
+  "created_at": "2026-08-12T02:27:18Z",
+  "verified_outcomes": [
+    "P3b2b bind hai release compact-summary pair vào eval và offline portability trên matrix Ubuntu/macOS/Windows hiện có; test steps giữ nguyên failure semantics, còn job-summary publication và JSON upload chạy always() nhưng non-masking.",
+    "Workflow bind required range base và SHA-256 của exact committed workflow blob. Content commit e597faa5792f9d3d153c9dc2538236c2867a362e có workflow blob SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5.",
+    "Upload chỉ giữ hai JSON không phải dotfile trong 5 ngày, ignore missing summaries và pin actions/upload-artifact v4.6.2 tại exact SHA ea165f8d65b6e75b540449e92b4886f43607fa02.",
+    "Capacity ADMITTED trên base b533327797d17d0a984db4883cef0d0a5de1b509: 108/220 source-test lines, 36/180 documentation lines, zero data growth và direct _tools cardinality 40/40.",
+    "Final Review PASS_AFTER_REMEDIATION: digest đổi từ worktree bytes sang raw Git blob để loại sai lệch CRLF; artifact paths đổi khỏi dotfile vì upload-artifact v4 loại hidden files mặc định.",
+    "Focused workflow 12/12, compact summary 11/11, portability integration 3/3, diagnostics 18/18; documentation, phase, portable paths, release package, provenance, publication, capacity/preflight, Ruff, Pyright, compile, YAML, diff và Core 436/436 đều pass; doctor BOUND.",
+    "Content commit e597faa đã push và origin/main khớp; không có hosted dispatch, quota use hay platform-pass claim trong P3b2b."
+  ],
+  "unresolved_risks": [
+    "Sau terminal handoff/refresh phải pin terminal main head, authorized range base và exact workflow blob digest vào evidence trước khi xin owner authority; broad source-change authority không tự cấp quyền hosted dispatch.",
+    "Chỉ owner authority rõ ràng mới cho phép đúng một release workflow_dispatch; chưa được suy diễn Ubuntu/macOS/Windows pass từ local validation.",
+    "Context Memory còn 23 historical unrecoverable-reference warnings và Project Genesis vẫn missing; đây là trạng thái có trước, không phải regression của P3b2b."
+  ],
+  "next_action": "Commit terminal P3b2b handoff, refresh Context Memory trên exact handoff base, rồi mở đúng một bounded evidence/authority-gate task để pin terminal main head, authorized range base và workflow blob SHA-256. Dừng tại authority gate; không dispatch hosted workflow nếu chưa có owner authorization rõ ràng.",
+  "evidence": [
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_committed_whitespace.py",
+      "sha256": "3d14d95ecf38971229943eb1a04c4cd9355750c5e9d4216cccd432dd9ad5b55d",
+      "git_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b446c53e458839f3aa3d07b2f1581f2f618beda0ffd52c24602863abb6cabe24",
+      "git_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "2ac3b00ea00899fdcb87b13a3acd1816c3a913353efc58a22e85f680e5655f83",
+      "git_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "1915486b1cc79d03cfa45692fb69bc421e0c2046df3d4625c4c83f81f67fa838",
+      "git_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "64863a66e0cfd49a28f7cc73a686cef67107d7835da698d7fd3185011c2ed494",
+      "git_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "42c2c89664252576cfd403df4ad1cfaa0dc3e3dfd46addb5c4d51d64db120ef6",
+      "git_commit": "e597faa5792f9d3d153c9dc2538236c2867a362e"
+    }
+  ],
+  "content_sha256": "e30a368e52b3f6444e6311ac141323fb6da54b575d97ccf5959d662f34531340"
+}
