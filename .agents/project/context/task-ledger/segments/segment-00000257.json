@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000257",
+  "sequence": 257,
+  "records": [
+    {
+      "id": "aos15-w6-p3b4-selected-actions-policy-remediation",
+      "title": "Authorize upload-artifact in selected-actions policy and verify the security boundary",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "144a1f6fd082f08207efe6307a746d97f354cf87",
+      "status": "handed-off",
+      "claimed_at": "2026-08-12T02:58:08Z",
+      "updated_at": "2026-08-12T03:01:46Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-9e0aab9c0db2908d7a368056.json",
+        ".github/workflows/agent-os-ci.yml",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000256",
+  "successor": null
+}

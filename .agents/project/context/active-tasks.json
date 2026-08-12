@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b4-selected-actions-policy-remediation",
-      "title": "Authorize upload-artifact in selected-actions policy and verify the security boundary",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "86e70d4393daf531377705b8a43cbd42125dd157",
-      "status": "active",
-      "claimed_at": "2026-08-12T02:58:08Z",
-      "updated_at": "2026-08-12T02:58:08Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-9e0aab9c0db2908d7a368056.json",
-        ".github/workflows/agent-os-ci.yml",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/work-governance-contract.md",
-        "docs/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "f16eb006eca332ab571c3216e7fad31259586952cfcdc9f6fc85d7d592574ed3"
+    "sha256": "2242ea550e5c0a26d3483e9175b2708d5b78e63962aeee10804b963c3c51704a"
   }
 }

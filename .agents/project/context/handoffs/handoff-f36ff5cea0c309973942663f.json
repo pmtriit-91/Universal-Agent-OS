@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f36ff5cea0c309973942663f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b4-selected-actions-policy-remediation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "144a1f6fd082f08207efe6307a746d97f354cf87",
+  "created_at": "2026-08-12T03:01:46Z",
+  "verified_outcomes": [
+    "Owner authorized P3b4 and delegated continuing project-related handling plus commit/push without repeat confirmation, subject to repository governance and host safety boundaries.",
+    "Repository Actions selected-actions policy was changed through one PUT returning HTTP 204 at 2026-08-12T02:59:05Z. Independent read-back preserved enabled=true, allowed_actions=selected, sha_pinning_required=true, github_owned_allowed=false, verified_allowed=false, and changed patterns only from checkout/setup-python to checkout/setup-python/upload-artifact.",
+    "Workflow remained manual-only and byte-unchanged at SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5 with upload-artifact pinned to ea165f8d65b6e75b540449e92b4886f43607fa02; P3b4 performed zero dispatch and zero rerun.",
+    "P3b4 content checkpoint 144a1f6 recorded durable security-boundary evidence. Capacity was ADMITTED at 0/0 source-test, 35/140 documentation, and 1375/32768 data. Documentation governance 6/6, phase review 6/6, workflow contract 12/12, compact-summary 11/11, portability integration 3/3, publication readiness 4/4, Core 436/436, policy read-back, JSON and diff checks passed; Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "Policy remediation is remediated_pending_hosted_verification until a new authorized run schedules jobs and all Ubuntu/macOS/Windows jobs pass on the same exact head.",
+    "After terminal handoff and refresh, the release tuple must be pinned from exact origin/main head, P3a range base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146, and unchanged workflow digest before one new dispatch. Automatic rerun remains disabled; any failure must be recorded and classified before another action.",
+    "P3b and P3c remain blocked until three-platform hosted evidence passes. The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside P3b4."
+  ],
+  "next_action": "Commit and push this P3b4 terminal handoff, refresh Context Memory to FRESH, then verify clean main equals origin/main, zero active task, exact P3a range-base ancestry, unchanged workflow blob/digest and exact selected-actions policy. Use continuing owner authority for exactly one workflow_dispatch on that pinned tuple, zero automatic rerun, monitor to terminal state and record durable P3b evidence.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "bf39ffef54f205360aeb019a7bd276154392c13ce8468240dc503f1df82a8caa",
+      "git_commit": "144a1f6fd082f08207efe6307a746d97f354cf87"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "e016df0e0104d3cad24bb06e6d32cec2d7011a0bd54ff4fdec7690d87fdcf8c5",
+      "git_commit": "144a1f6fd082f08207efe6307a746d97f354cf87"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "d5240892729415f986a2b70c575dd088c570183b6a77e6073b933d879487be80",
+      "git_commit": "144a1f6fd082f08207efe6307a746d97f354cf87"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "a14cf3d39eff06f4e36dd19072fb2868980b6f0cff30a0ebe1bfcaaaecbe8b53",
+      "git_commit": "144a1f6fd082f08207efe6307a746d97f354cf87"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "0498b043eb83aa1c9df0897545c443b740214f4575f695097bb2c842aa87a2bc",
+      "git_commit": "144a1f6fd082f08207efe6307a746d97f354cf87"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "144a1f6fd082f08207efe6307a746d97f354cf87"
+    }
+  ],
+  "content_sha256": "827cd0d2d2b46dc329686626197caae5b426f9ba9d240cf94cb610d38e1d4142"
+}
