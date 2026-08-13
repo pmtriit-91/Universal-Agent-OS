@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b13-run113-windows-portability-evidence",
-      "title": "Record run 113 Windows retention archive portability evidence",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "ba455ea72673d581ba8105934ab630c19c2e7472",
-      "status": "active",
-      "claimed_at": "2026-08-13T09:50:28Z",
-      "updated_at": "2026-08-13T09:57:01Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-31d28d4b75605583a5b53f0c.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/continuity_portability/test_retention_archive.py",
-        ".github/workflows/agent-os-ci.yml",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "b27864cca46279af4e960526009a540e9b5a80185ba5474d51d2384cd71ace2c"
+    "sha256": "beebbf9ebaed1f40f30a8b7a883f8a45e9c0e3378a8dff517a44ea0937dceb8e"
   }
 }

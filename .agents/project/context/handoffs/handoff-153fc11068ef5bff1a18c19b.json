@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "handoff-153fc11068ef5bff1a18c19b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b13-run113-windows-portability-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558",
+  "created_at": "2026-08-13T10:00:20Z",
+  "verified_outcomes": [
+    "Run 113 is bound to workflow_dispatch attempt 1, exact head 8e5953a1413b05461aac3a7c771fb5d92cbf3ddc, P3a base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and workflow SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5. It was dispatched once and never rerun.",
+    "Linux and macOS passed 62/62 bounded evals plus 83/83 portability cases. Windows passed 62/62 bounded evals in 814.953 seconds with one attempt and zero retry, so P3b12 is hosted-confirmed.",
+    "Windows portability failed without timeout in retention-archive after three emitted results. apply_portability returned without a receipt, the scenario dereferenced applied['receipt'], and the harness emitted KeyError plus two failed cases while five cases did not run. Compact evidence does not expose the underlying apply reason_codes, so the deep cause remains unverified.",
+    "Architecture challenge rejected rerun, timeout increases, exception suppression, acceptance of partial cases and premature archive behavior changes. P3b14 owns only the retention archive apply boundary plus a focused fail-closed scenario contract that preserves seven case IDs, 120-second shard supervision, one attempt, zero retry, workflow and retention semantics.",
+    "Content checkpoints 96069c0 and ba455ea passed Final Review after capacity bookkeeping remediation. Exact capacity is 0/0 source-test lines, 52/90 documentation lines and 6351/12288 data bytes; documentation/phase, workflow/whitespace, portable paths, provenance, publication, capacity/growth and Core 437/437 passed."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact release run passes Ubuntu, macOS and Windows. Run 113 is terminal failure evidence and must not be rerun.",
+    "P3b14 is planned but not claimed. It must first capture the exact non-ok apply result on the refreshed base, then fix only the verified owner and prove the scenario fails closed without hiding missing receipt.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b13 terminal handoff, refresh Context Memory to FRESH, then inventory and claim aos15-w6-p3b14-windows-retention-archive-apply on the refreshed base. Do not dispatch or rerun run 113; P3b14 needs its own Capacity, focused diagnostic, implementation, Final Review, content/handoff/refresh and terminal replay before any newly pinned hosted run.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "7aeabccba98e4a735779a063f24f563729831e8375a9fc175239f8d3eda80afb",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "5c5254d7f928b12644cc681db4bd8e76fc74fc20a83a6ca3db4aff6883f1fe1c",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "d633da22b51ad52d89d06ebea483d0680793cb8ed837418b60315932bf351c9f",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "056bdf505e2202ca841f98a129814c7e3f932f0c69e6cd5eae12056dfe214ecb",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "259577d5553e0cb211ac66bc1bfbd79318323958b0a3404a62057a1c24d051f0",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_retention_archive.py",
+      "sha256": "220b15283aaae7abc00fbf543ef433d44afd3b9bc564db0d695aa43ece9d3d15",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": ".agents/_tools/agent_os_continuity_portability.py",
+      "sha256": "81fe1444a2221377dbaf20939fd159745a11a7c2d6c504911d4cbeaa96b4b6b4",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "689028b96d4ce8588bedcae4a325785806eff35876ee15e79a611c238c6d331b",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "6dd71512833ecabc6ae5ab1abae99cba54a9d558"
+    }
+  ],
+  "content_sha256": "4f8d75460f6a12129f57a1fb089544413a938ee70d95a36c13dc79e4006ca855"
+}
