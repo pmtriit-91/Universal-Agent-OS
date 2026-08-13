@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b15-windows-job-ceiling",
-      "title": "Give Windows hosted verification a platform-specific completion ceiling",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".github/workflows/agent-os-ci.yml",
-        ".agents/_tools/lifecycle/test_committed_whitespace.py",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "72d0b5cd2f3de1a7df0d8b401cbc590e6f3f6ca8",
-      "status": "active",
-      "claimed_at": "2026-08-13T14:34:01Z",
-      "updated_at": "2026-08-13T14:34:01Z",
-      "evidence": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        ".github/workflows/agent-os-ci.yml",
-        ".agents/_tools/lifecycle/test_committed_whitespace.py",
-        "docs/work-governance-contract.md",
-        ".agents/project/context/handoffs/handoff-74f61f4cadf7cb89a5993d51.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "102558e2a56a0e6cb971f2d4a4175c1fd021a2be736a12f70cab1176e523167a"
+    "sha256": "f042c858169183521ed4be0b32071f07255779441f09d36581abc44bfc4020c4"
   }
 }

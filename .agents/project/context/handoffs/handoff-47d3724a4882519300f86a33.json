@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-47d3724a4882519300f86a33",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b15-windows-job-ceiling",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798",
+  "created_at": "2026-08-13T14:42:17Z",
+  "verified_outcomes": [
+    "Run 114 is terminal cancellation evidence bound to exact head 72d0b5cd2f3de1a7df0d8b401cbc590e6f3f6ca8, P3a base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and workflow SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5; it was dispatched once and never rerun.",
+    "Ubuntu and macOS passed 62/62 bounded evals plus 83/83 portability. Windows passed bounded evals 62/62 in 809.469 seconds, retention-policy-bounds 9/9 and retention-archive 8/8 in 11.438 seconds, so P3b14 is hosted-confirmed.",
+    "The sole run 114 failure class is the outer 20-minute Windows job ceiling. GitHub cancelled portability during restore-admission-and-backup-guards at 102.6 seconds while its independent shard ceiling remained 120 seconds; the stack ended in KeyboardInterrupt rather than an assertion or inner timeout.",
+    "P3b15 binds timeout-minutes to the matrix: Ubuntu and macOS remain 20 minutes and Windows receives 45 minutes. Per-eval and per-shard supervision, heartbeat, process-tree termination, cases, commands, expected results, one attempt, zero retry and production behavior are unchanged.",
+    "Final Review passed: exact Capacity is 12/80 source-test lines, 48/100 documentation lines and 5938/16384 data bytes; YAML, workflow contract 12/12, static, governance, provenance, publication, capacity/growth and Core 437/437 are clean."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact release-profile run passes Ubuntu, macOS and Windows. Run 114 is consumed and must not be rerun.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b15 handoff, refresh Context Memory to FRESH, replay the workflow contract and full 62/62 plus 83/83 local suites on the clean exact head, then pin the new head, P3a base and workflow digest and dispatch exactly one new release-profile run. Observe with sparse compact polling; never automatically rerun a consumed tuple.",
+  "evidence": [
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "git_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_committed_whitespace.py",
+      "sha256": "2f03d077683e3c71ca8f0ff4984eff3fd86834f8da03bab8899ee572aa585a0d",
+      "git_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "ac7c60f000c359ed54d7d0e76e3da37b2d23bafc61e1ed84d3da8aa994f61572",
+      "git_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "f80ce43482424c516a891bfd610c275a5996357e09ed27d9563b08d2438d29f5",
+      "git_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "1857777014a777d2383c7341bbc56b31d417820b7d6e96b6b9b53de7d1f3b03c",
+      "git_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "2ad790b70822595c38703b507d5447fe5a6198f8ec6c672de6ac88b9f7a8de3b",
+      "git_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "dfc2cbe6bd0f14df886c08482951da53ae7cdc0bb62529b83f5dc5dfb7883291",
+      "git_commit": "9a4ee137f4fff64734be28b85e70ad773b6b1798"
+    }
+  ],
+  "content_sha256": "8f8390064acc1378bd49d45033e388a2526f53f6f3d6ccdffb284b67560398d8"
+}
