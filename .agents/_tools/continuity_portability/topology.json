@@ -281,7 +281,7 @@
     {
       "entrypoint": "_tools/continuity_portability/test_stale_lock_primitive.py",
       "owner": "continuity-portability-w6-stale-lock-primitive",
-      "role": "focused-test-shard",
+      "role": "kernel-before-metadata-lock-ordering-contract",
       "depends_on": [],
       "focused_shard": "_tools/continuity_portability/test_stale_lock_primitive.py"
     },

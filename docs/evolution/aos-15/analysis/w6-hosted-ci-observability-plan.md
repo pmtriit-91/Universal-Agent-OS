@@ -239,6 +239,19 @@ blob; không normalize newline ở phía kiểm chứng. Baseline pass `5/5` dư
 workflow và retry/dispatch policy không đổi; đây vẫn là local remediation, không
 thay thế hosted Windows proof.
 
+### P3b6c — Windows transaction-lock ordering
+
+P3b6c bỏ metadata read trước kernel ownership trên existing lock file. Contender
+giờ thử `msvcrt.locking(..., LK_NBLCK, 1)` trước, nên live Windows owner được phân
+loại `TRANSACTION_LOCK_BUSY`; chỉ sau khi chiếm kernel lock mới validate metadata và
+ghi owner mới. Legacy/empty/corrupt metadata vẫn fail closed trước mọi successful
+acquisition, không thêm broad `PermissionError` catch hoặc lock bypass.
+
+Focused trace chứng minh thứ tự `kernel-lock → metadata-read`, primitive giữ `10/10`,
+Context Memory adoption `6/6`, Continuity transaction adoption `6/6` và stale-lock
+aggregate pass đủ `4/4` proof. Workflow, action pin và retry/dispatch policy không
+đổi; hosted Windows proof chỉ được mở sau terminal handoff/refresh và local replay.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải

@@ -116,19 +116,15 @@ def acquire_transaction_lock(path: Path, owner: str) -> TransactionLockHandle:
         | getattr(os, "O_NOFOLLOW", 0)
     )
     content = _metadata(owner)
-    created = False
     try:
         try:
             descriptor = os.open(path, flags | os.O_EXCL, 0o600)
-            created = True
             _write(descriptor, content)
         except FileExistsError:
             descriptor = os.open(path, flags, 0o600)
     except OSError as error:
         _fail("TRANSACTION_LOCK_PATH_UNSAFE", str(error))
     try:
-        if not created and not _valid_metadata(descriptor):
-            _fail("TRANSACTION_LOCK_LEGACY_UNVERIFIED", str(path))
         backend = _kernel_lock(descriptor)
         if not _valid_metadata(descriptor):
             _fail("TRANSACTION_LOCK_LEGACY_UNVERIFIED", str(path))

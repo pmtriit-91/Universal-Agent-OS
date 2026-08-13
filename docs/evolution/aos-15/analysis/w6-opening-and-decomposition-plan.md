@@ -1188,6 +1188,17 @@ entry với release ID `aos15-w6-p3b6b-continuity-fixture-bytes`, direct `_tools
 giữ `40/40`. Final Review P3b6b: **PASS**. Capacity `ADMITTED`: actual `46/100`
 source-test, `30/140` docs, `820/32768` data; direct `_tools` root `40/40`.
 
+P3b6c claim tại `a74b90c`. Shared transaction lock nay chiếm kernel lock trước khi
+đọc metadata của existing stable file, rồi vẫn validate metadata trước mọi successful
+acquisition. Không catch rộng `PermissionError`, không bypass lock và legacy/empty/
+corrupt metadata tiếp tục fail closed. Focused primitive giữ `10/10`, trong đó trace
+case chứng minh đúng `kernel-lock → metadata-read`; Context Memory adoption `6/6`,
+Continuity transaction adoption `6/6`, stale-lock aggregate `4/4`; Ruff/Pyright sạch.
+Manifest giữ `436` entry với release ID `aos15-w6-p3b6c-windows-lock-ordering`,
+direct `_tools` root giữ `40/40`. Final Review P3b6c: **PASS**. Capacity `ADMITTED`:
+actual `23/100` source-test, `33/140` documentation, `864/32768` data; zero
+workflow/dispatch/retry mutation.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

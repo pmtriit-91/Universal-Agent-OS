@@ -174,8 +174,12 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   runner `1/1`, bounded aggregate `62/62`; đây chưa phải hosted Windows proof.
 - P3b6b đã local-verify canonical UTF-8/LF fixture bytes mà không normalize hoặc nới
   Git evidence comparison. Focused worktree/blob/digest parity pass `5/5` cả với
-  `core.autocrlf=true`; Continuity Core aggregate pass `41/41`. P3b6c vẫn phải đóng
-  Windows lock ordering trước hosted proof mới.
+  `core.autocrlf=true`; Continuity Core aggregate pass `41/41`. P3b6c vẫn phải có
+  terminal handoff/refresh trước hosted proof mới.
+- P3b6c đã local-verify kernel-lock-before-metadata-read trên existing stable file;
+  successful acquisition vẫn validate metadata, còn legacy/empty/corrupt tiếp tục
+  fail closed. Primitive `10/10`, hai adoption suite `6/6 + 6/6` và aggregate `4/4`;
+  workflow/retry không đổi. Hosted proof mới chỉ mở sau handoff/refresh và local replay.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

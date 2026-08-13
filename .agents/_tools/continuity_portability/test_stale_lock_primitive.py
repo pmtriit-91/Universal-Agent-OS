@@ -11,11 +11,13 @@ import tempfile
 import time
 from collections.abc import Callable
 from pathlib import Path
+from unittest.mock import patch
 
 TOOLS_DIR = Path(__file__).resolve().parents[1]
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+import agent_os_transaction_lock as transaction_lock
 from agent_os_transaction_lock import (
     LOCK_FORMAT,
     MAX_METADATA_BYTES,
@@ -86,11 +88,32 @@ def main() -> None:
         release_transaction_lock(first)
         check("release-is-idempotent", first.released)
 
-        second = acquire_transaction_lock(lock, "second-owner")
+        calls: list[str] = []
+        original_kernel_lock = transaction_lock._kernel_lock
+        original_valid_metadata = transaction_lock._valid_metadata
+
+        def traced_kernel_lock(descriptor: int) -> str:
+            calls.append("kernel-lock")
+            return original_kernel_lock(descriptor)
+
+        def traced_valid_metadata(descriptor: int) -> bool:
+            calls.append("metadata-read")
+            return original_valid_metadata(descriptor)
+
+        with (
+            patch.object(
+                transaction_lock, "_kernel_lock", side_effect=traced_kernel_lock
+            ),
+            patch.object(
+                transaction_lock, "_valid_metadata", side_effect=traced_valid_metadata
+            ),
+        ):
+            second = acquire_transaction_lock(lock, "second-owner")
         release_transaction_lock(second)
         check(
-            "valid-unlocked-file-is-reacquired",
-            json.loads(lock.read_text())["owner"] == "second-owner",
+            "valid-file-reacquires-kernel-before-metadata-read",
+            json.loads(lock.read_text())["owner"] == "second-owner"
+            and calls == ["kernel-lock", "metadata-read"],
         )
 
         other = acquire_transaction_lock(root / "other.lock", "independent")

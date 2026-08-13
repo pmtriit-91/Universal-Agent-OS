@@ -338,7 +338,19 @@
       },
       {
         "task_id": "aos15-w6-p3b6c-windows-lock-ordering",
-        "outcome": "Acquire the kernel lock before reading existing metadata so a live Windows owner returns TRANSACTION_LOCK_BUSY; validate metadata before every successful acquisition and preserve legacy/corrupt fail-closed behavior."
+        "outcome": "Acquire the kernel lock before reading existing metadata so a live Windows owner returns TRANSACTION_LOCK_BUSY; validate metadata before every successful acquisition and preserve legacy/corrupt fail-closed behavior.",
+        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
+        "implementation": {
+          "existing_file_order": [
+            "kernel-lock",
+            "metadata-read",
+            "metadata-write"
+          ],
+          "successful_acquisition_validates_metadata": true,
+          "legacy_corrupt_fail_closed": true,
+          "broad_permission_error_catch_added": false,
+          "manifest_release_id": "aos15-w6-p3b6c-windows-lock-ordering"
+        }
       }
     ],
     "automatic_rerun": false,
@@ -431,6 +443,20 @@
       "passed": 41,
       "total": 41,
       "failed": []
+    },
+    {
+      "id": "p3b6c-kernel-lock-ordering-primitive",
+      "ok": true,
+      "passed": 10,
+      "total": 10,
+      "ordering_case": "valid-file-reacquires-kernel-before-metadata-read"
+    },
+    {
+      "id": "p3b6c-shared-lock-adoption",
+      "ok": true,
+      "context_memory": "6/6",
+      "continuity_transactions": "6/6",
+      "stale_lock_proofs": "4/4"
     }
   ],
   "raw_conversation_stored": false,

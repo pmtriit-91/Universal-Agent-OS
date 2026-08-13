@@ -396,6 +396,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   worktree-vs-Git-blob-vs-catalog-digest parity pass `5/5` ở default và
   `core.autocrlf=true`; Continuity Core aggregate pass `41/41`; evidence comparison,
   workflow và dispatch policy không đổi.
+- P3b6b content `25afd44`, handoff `0c8d7ec` với receipt
+  `handoff-e2c6af6c5d7ff4efee434997`, refresh `256b204`. P3b6c claim `a74b90c` và
+  đã local-verify existing lock acquisition theo thứ tự kernel lock trước metadata
+  read; successful acquisition vẫn validate metadata, legacy/corrupt vẫn fail closed.
+  Primitive `10/10`, Context Memory/Continuity adoption `6/6 + 6/6`, stale-lock
+  aggregate `4/4`; zero workflow/dispatch/retry mutation.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -422,12 +428,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit/handoff/refresh P3b6b sau Final Review; không rerun #109.
-2. Thực hiện P3b6c Windows lock ordering với Capacity/Final Review/handoff riêng.
-3. Sau terminal refresh của cả ba child, replay local acceptance, pin exact terminal
+1. Commit/handoff/refresh P3b6c sau Final Review; không rerun #109.
+2. Sau terminal refresh của cả ba child, replay local acceptance, pin exact terminal
    tuple và dispatch đúng một release run mới theo continuing owner authority, zero
    automatic rerun.
-4. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
+3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.
 
