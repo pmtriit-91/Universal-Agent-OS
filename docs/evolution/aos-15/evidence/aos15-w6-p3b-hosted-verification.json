@@ -738,7 +738,7 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b12-exact-continuity-eval-margins",
-        "status": "PENDING_CLAIM_AFTER_P3B11_HANDOFF",
+        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
         "writable_owner": "eval registry plus focused eval-diagnostics contract",
         "exact_eval_count": 3,
         "timeout_seconds": {
@@ -751,7 +751,30 @@
         "command_changed": false,
         "expected_result_changed": false,
         "workflow_changed": false,
-        "automatic_retry_changed": false
+        "automatic_retry_changed": false,
+        "focused_contract": "13/13",
+        "diagnostics_aggregate": "21/21",
+        "exact_three_replay": "3/3",
+        "exact_three_duration_seconds": 32.098,
+        "bounded_aggregate": "62/62",
+        "bounded_aggregate_duration_seconds": 210.337,
+        "offline_portability": "83/83",
+        "offline_portability_duration_seconds": 144.38,
+        "attempts_each": 1,
+        "automatic_retries": 0,
+        "manifest_release_id": "aos15-w6-p3b12-exact-continuity-eval-margins",
+        "manifest_entries": 437,
+        "final_review": {
+          "verdict": "PASS",
+          "capacity": {
+            "source_test_growth_lines": "26/120",
+            "documentation_growth_lines": "43/140",
+            "data_growth_bytes": "1548/32768"
+          },
+          "blockers": [],
+          "material_findings": [],
+          "hosted_dispatch_performed": false
+        }
       },
       "final_review": {
         "verdict": "PASS",
@@ -1024,6 +1047,34 @@
       "attempts_each": 1,
       "automatic_retries": 0,
       "command_or_expected_result_changed": false
+    },
+    {
+      "id": "p3b12-exact-three-envelope-replay",
+      "ok": true,
+      "passed": 3,
+      "total": 3,
+      "duration_seconds": 32.098,
+      "timeout_seconds": [120, 60, 60],
+      "attempts_each": 1,
+      "automatic_retries": 0,
+      "command_or_expected_result_changed": false
+    },
+    {
+      "id": "p3b12-bounded-aggregate",
+      "ok": true,
+      "passed": 62,
+      "total": 62,
+      "duration_seconds": 210.337,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b12-offline-portability",
+      "ok": true,
+      "passed": 83,
+      "total": 83,
+      "shards": 11,
+      "duration_seconds": 144.38,
+      "automatic_retries": 0
     }
   ],
   "raw_conversation_stored": false,

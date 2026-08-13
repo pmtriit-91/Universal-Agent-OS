@@ -205,6 +205,9 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   P3b11 tách P3b12 chỉ sở hữu exact margin `120/60/60s`, giữ global default,
   command/result, workflow/job timeout và supervisor. P3b/P3c vẫn blocked đến một
   exact three-platform passing run.
+- P3b12 local-verify exact `120/60/60s`: focused/diagnostics `13/13 + 21/21`,
+  exact-three `3/3`, aggregate `62/62`, portability `83/83`; global default,
+  argv/result, production, workflow/job timeout và zero-retry policy không đổi.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

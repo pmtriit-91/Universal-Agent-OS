@@ -14,25 +14,49 @@ sys.path.insert(0, str(TOOLS_ROOT))
 
 from eval_diagnostics.test_support import runner, structured_scenarios
 
-WINDOWS_EXPLICIT_TIMEOUT_COMMANDS = {
-    "v8-v9-migration-transactions": [
-        "python3", ".agents/_tools/migration/test_agent_os_migrations.py"
-    ],
-    "update-transaction-recovery": [
-        "python3", ".agents/_tools/lifecycle/test_update_transaction_integration.py"
-    ],
-    "release-manifest-provenance": [
-        "python3", ".agents/_tools/lifecycle/test_release_manifest_provenance.py"
-    ],
-    "continuity-catalog-lifecycle": [
-        "python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py"
-    ],
-    "continuity-core-dependency-handoff-contracts": [
-        "python3", ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py"
-    ],
-    "continuity-core-privacy-terminal-contracts": [
-        "python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py", "--focused"
-    ],
+EXPLICIT_TIMEOUT_COMMANDS = {
+    "v8-v9-migration-transactions": (
+        90,
+        ["python3", ".agents/_tools/migration/test_agent_os_migrations.py"],
+    ),
+    "update-transaction-recovery": (
+        90,
+        ["python3", ".agents/_tools/lifecycle/test_update_transaction_integration.py"],
+    ),
+    "release-manifest-provenance": (
+        90,
+        ["python3", ".agents/_tools/lifecycle/test_release_manifest_provenance.py"],
+    ),
+    "continuity-catalog-lifecycle": (
+        120,
+        [
+            "python3",
+            ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py",
+        ],
+    ),
+    "continuity-core-identity-path-contracts": (
+        60,
+        ["python3", ".agents/_tools/continuity_core/test_identity_path_contracts.py"],
+    ),
+    "continuity-core-payload-drift-contracts": (
+        60,
+        ["python3", ".agents/_tools/continuity_core/test_payload_drift_contracts.py"],
+    ),
+    "continuity-core-dependency-handoff-contracts": (
+        90,
+        [
+            "python3",
+            ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py",
+        ],
+    ),
+    "continuity-core-privacy-terminal-contracts": (
+        90,
+        [
+            "python3",
+            ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py",
+            "--focused",
+        ],
+    ),
 }
 
 
@@ -211,13 +235,13 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
             "passed": conflict_reason == "EVAL_CASE_SELECTION_MODES_CONFLICT",
         },
         {
-            "id": "exact-windows-evals-have-explicit-bounded-envelopes",
+            "id": "exact-hosted-evals-have-evidence-bound-envelopes",
             "passed": bool(
                 all(
-                    registry_by_id.get(case_id, {}).get("timeout_seconds") == 90
+                    registry_by_id.get(case_id, {}).get("timeout_seconds") == timeout
                     and registry_by_id[case_id].get("argv") == argv
                     and registry_by_id[case_id].get("expected_ok") is True
-                    for case_id, argv in WINDOWS_EXPLICIT_TIMEOUT_COMMANDS.items()
+                    for case_id, (timeout, argv) in EXPLICIT_TIMEOUT_COMMANDS.items()
                 )
                 and registry_by_id[
                     "context-memory-freshness-contamination-and-coordination"

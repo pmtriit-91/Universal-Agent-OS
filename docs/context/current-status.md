@@ -461,6 +461,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - Final Review P3b11 `PASS`: Capacity `0/0` source-test, `70/180` docs,
   `8705/32768` data; governance/portability/provenance/publication/capacity/growth,
   Core `437/437` sạch. Zero source/workflow/dispatch/rerun; blocker có owner P3b12.
+- P3b11 content `b0f2878`, handoff `308baaf` với receipt
+  `handoff-1cc1336b1f57846d2473788d`, refresh `49e40d1`. P3b12 claim `92b19e1`;
+  exact margins `120/60/60s` pass focused/diagnostics `13/13 + 21/21`, exact-three
+  `3/3` trong `32.098s`, aggregate `62/62` trong `210.337s`, portability `83/83`
+  trong `144.38s`, zero retry. Manifest `437/437`; production/case/argv/result/
+  workflow/job timeout/global default không đổi.
+- Final Review P3b12 `PASS`: Capacity `26/120` source-test, `43/140` docs,
+  `1548/32768` data; exact/full/portability, static/governance/provenance/publication,
+  Core `437/437` và lifecycle `BOUND` sạch, zero hosted dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a

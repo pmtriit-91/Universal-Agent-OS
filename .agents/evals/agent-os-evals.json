@@ -326,7 +326,7 @@
       "id": "continuity-catalog-lifecycle",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py"],
-      "timeout_seconds": 90,
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {
@@ -339,12 +339,14 @@
       "id": "continuity-core-identity-path-contracts",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_identity_path_contracts.py"],
+      "timeout_seconds": 60,
       "expected_ok": true
     },
     {
       "id": "continuity-core-payload-drift-contracts",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_payload_drift_contracts.py"],
+      "timeout_seconds": 60,
       "expected_ok": true
     },
     {

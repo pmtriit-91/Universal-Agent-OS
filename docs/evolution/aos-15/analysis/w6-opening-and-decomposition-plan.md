@@ -1276,6 +1276,15 @@ Final Review P3b11: **PASS**. Capacity `ADMITTED`: `0/0` source-test, `70/180` d
 `8705/32768` data; governance/portability/provenance/publication/capacity/growth và
 Core `437/437` sạch. Zero source/workflow/dispatch/rerun; blocker có owner P3b12.
 
+P3b12 claim `92b19e1`; exact registry margins hiện là `120/60/60s`. Focused và
+aggregate diagnostics pass `13/13 + 21/21`; exact-three replay `3/3` trong
+`32.098s`, full aggregate `62/62` trong `210.337s`, portability `83/83` trong
+`144.38s`, zero retry. Case set, argv/result, global default, workflow/job timeout
+và production source không đổi; manifest giữ `437/437` entry.
+Final Review P3b12: **PASS**. Capacity `ADMITTED`: `26/120` source-test, `43/140`
+docs, `1548/32768` data; behavior/static/governance/provenance/publication/Core và
+lifecycle sạch. Zero production/workflow/dispatch/retry mutation.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

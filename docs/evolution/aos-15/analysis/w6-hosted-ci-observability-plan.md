@@ -385,6 +385,28 @@ workflow/whitespace `12/12`, portable paths `12/12`, provenance `10/10`, publica
 `4/4`, capacity/growth `10/10 + 9/9 + 12/12`, Core `437/437` sạch. Zero source,
 workflow, dispatch hoặc rerun mutation; blocker còn lại có exact owner P3b12.
 
+### P3b12 — Exact continuity eval margins
+
+P3b12 đổi đúng ba registry envelope theo run #112: catalog aggregate `90→120s`,
+identity và payload focused từ implicit `30s` thành explicit `60s`. Focused contract
+khóa tám evidence-bound entries cùng argv/result và exact timeout; vẫn chứng minh
+global default `30s`, Context Memory `300s`, attempt `1`, zero retry; pass `13/13`,
+diagnostics aggregate `21/21`. Không đổi production source, case set, workflow hoặc
+job timeout.
+
+Exact-three production-runner replay pass `3/3` trong `32.098s`; full aggregate pass
+`62/62` trong `210.337s`; portability pass `83/83` trong `144.38s`, zero retry.
+Working manifest giữ `437/437` entry với release ID
+`aos15-w6-p3b12-exact-continuity-eval-margins`. Hosted proof chỉ được mở sau Final
+Review, content/handoff/refresh và terminal local replay.
+
+Final Review P3b12: **PASS**. Capacity `ADMITTED`: actual `26/120` source-test,
+`43/140` documentation, `1548/32768` data. Exact-three/full/portability,
+documentation/phase `6/6 + 6/6`, workflow/whitespace `12/12`, portable paths
+`12/12`, provenance `10/10`, publication `4/4`, capacity/growth, Ruff/Pyright, Core
+`437/437` và lifecycle `BOUND` sạch. Zero production/workflow/dispatch/retry
+mutation; không còn blocker/material finding trong P3b12 scope.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải

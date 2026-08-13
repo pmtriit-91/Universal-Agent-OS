@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b10-migration-fixture-git-supervision",
-  "created_at": "2026-08-13T08:01:47Z",
+  "release_id": "aos15-w6-p3b12-exact-continuity-eval-margins",
+  "created_at": "2026-08-13T09:17:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "cd2295120872facabbd1537ba1de72083fe48658"
+    "created_from_repository_head": "92b19e150b31b18223a1c66ea1ef0717baa6c158"
   },
   "excluded_scopes": [
     "project/**",
@@ -1000,7 +1000,7 @@
     {
       "path": "_tools/eval_diagnostics/test_structured_diagnostics.py",
       "type": "file",
-      "sha256": "0f995e704802e58a6ad2a30b99c1829a77a8ecae3060b643d94ade42ecf38d40"
+      "sha256": "2263351e6e2fd7eab959f1afd544df934f505e5edb2072354d62fdf63b91aeee"
     },
     {
       "path": "_tools/eval_diagnostics/test_support.py",
@@ -1010,7 +1010,7 @@
     {
       "path": "_tools/eval_diagnostics/topology.json",
       "type": "file",
-      "sha256": "d44bb81f43df0aebc63cd5c673bb0f617381667301fedc0625643f6e95173a95"
+      "sha256": "510638824d6000c865ed196ee87a150311d14d08da7ebf99566e8ee78dc85d3e"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
@@ -1700,7 +1700,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "d916eed15f2332187c44159a415b3da5a382fa9fc3eca70eff787bf28c7dcd26"
+      "sha256": "4cd9d15bbe0fab03b64eb14b678b7ce405bba29c58e1b8175bd1e5478d80c700"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
