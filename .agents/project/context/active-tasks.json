@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p3b10-migration-fixture-git-supervision",
+      "title": "Bound exact migration fixture Git add supervision",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/migration/test_agent_os_migrations.py",
+        ".agents/_tools/migration/test_fixture_git_timeout_contract.py",
+        ".agents/_tools/migration/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "0f6146cb7d8961c16f3f521128138219c5245777",
+      "status": "active",
+      "claimed_at": "2026-08-13T07:58:29Z",
+      "updated_at": "2026-08-13T07:58:29Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-ef560b577f36960f6218d208.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".agents/_tools/migration/test_agent_os_migrations.py",
+        ".agents/_tools/migration/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
