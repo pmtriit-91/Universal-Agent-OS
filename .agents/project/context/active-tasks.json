@@ -1,39 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b6a-eval-process-supervision",
-      "title": "Supervise bounded eval process trees and Windows Context Memory envelope",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/eval_diagnostics/test_support.py",
-        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "4b7e30a9fa2a9fb7f2a6f4e8c5586f027f122833",
-      "status": "active",
-      "claimed_at": "2026-08-13T04:03:20Z",
-      "updated_at": "2026-08-13T04:03:20Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-a4c0d38b80aee72eeb00c748.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/work-governance-contract.md",
-        "docs/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "314b736b93d37d8e29c4fd936eb70b9f6441b4a6d9e6aa47760fdd49f532f856"
+    "sha256": "61631ca5a3925955eabcf18a706f6eff2b325ca5ffe9a8079eae4c1871d96dea"
   }
 }

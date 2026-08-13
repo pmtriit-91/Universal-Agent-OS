@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1d426fd5e7511150d5b6715b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b6a-eval-process-supervision",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a",
+  "created_at": "2026-08-13T04:17:36Z",
+  "verified_outcomes": [
+    "Every command eval now runs in an isolated Windows process group or POSIX session, drains stdout and stderr concurrently, emits a privacy-bounded heartbeat every five seconds, and terminates the complete descendant tree on timeout.",
+    "Command results bind attempts=1 and automatic_retries=0. Focused tests prove heartbeat shape, decoded/redacted partial output, and that a timed-out descendant cannot write its delayed sentinel after the parent is terminated.",
+    "The 55-case Context Memory command and expected result are unchanged; its explicit hard envelope changed from 120 to 300 seconds. The actual suite passed through the runner 1/1 with five-second heartbeats and the complete bounded aggregate passed 62/62 in 224.118 seconds.",
+    "P3b6a changed neither the hosted workflow, 20-minute job timeout, action pin, case set nor dispatch/retry policy. No hosted dispatch or rerun occurred.",
+    "Content checkpoint 838ed3e passed aggregate diagnostics 20/20, compact summary 11/11, documentation governance 6/6, phase contract 6/6, workflow/whitespace 12/12, publication 4/4, portability summary 3/3, topology 12/12, capacity governance 10/10, growth ratchet 12/12, Ruff, Pyright, Core 436/436 and lifecycle BOUND. Capacity was ADMITTED at 205/260 source-test lines, 39/180 documentation lines, 1331/32768 data bytes, and direct _tools root 40/40."
+  ],
+  "unresolved_risks": [
+    "Windows hosted proof remains blocked until P3b6b canonical fixture bytes and P3b6c Windows lock ordering complete with independent terminal handoffs and refreshes.",
+    "Run #109 remains terminal failure evidence and must not be rerun. The next hosted attempt requires a newly pinned exact tuple after all three children complete; automatic retry remains disabled.",
+    "The upload-artifact Node.js 20 deprecation warning remains a separate follow-up and was not mixed into P3b6a.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b6a terminal handoff, refresh Context Memory to FRESH, then claim P3b6b only. Canonicalize continuity fixture JSON and initial documentation to LF bytes and prove committed-blob/source-digest parity without weakening evidence comparisons. Do not open P3b6c or dispatch hosted CI before P3b6b terminal handoff and refresh.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "d02b30f96d5bcbafe1686f87f81d3b18a090ddf928f1e726c504f1a1581d70ec",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_support.py",
+      "sha256": "ecaf1ce7413332fe389370cf43e53a769765de036f5824bdda0a8a906d6f0de8",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+      "sha256": "e9c3c8d528d74f2415b65c3b8f562d5ebe6a34f3ad5ea31b95cd088081f8bd8a",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "f0115e8299ca97e1f15a74c74b8c6312437c794c4563660beefc83ff45af1607",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7e1049347c3ca12f07fc4f488f1990984508273d511b34191b2f63389837631e",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "1708d9188b5a36662937dfedf71323dab7f87cc62bb65889b931878b510311a4",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "4f7a6e03c66157c8e2cf21660c5401db7877b84006c2cfcaf084f9c356a11db8",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5033f10b44584233789ebcf96c90b5c6090d7fd4e39f876ddc246437caceea5f",
+      "git_commit": "838ed3e75f17c4008ef56ff441096f6676f51e2a"
+    }
+  ],
+  "content_sha256": "16433da9eaed007073b0eb31dfa6b5e183c9102af6bbc722a47b549abbdcb0b4"
+}
