@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000262",
+  "sequence": 262,
+  "records": [
+    {
+      "id": "aos15-w6-p3b7-run110-windows-timeout-evidence",
+      "title": "Record run 110 Windows timeout evidence and bounded remediation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-13T06:51:36Z",
+      "updated_at": "2026-08-13T06:57:57Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5974f8074fbe72fd870711e1.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".github/workflows/agent-os-ci.yml",
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000261",
+  "successor": null
+}

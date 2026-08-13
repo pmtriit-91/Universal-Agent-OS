@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6eff7bc2d0b0614b21b559ea",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b7-run110-windows-timeout-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc",
+  "created_at": "2026-08-13T06:57:57Z",
+  "verified_outcomes": [
+    "Run 110 is durably recorded against exact head 5e3ef2025465c8dc056d1a23e43d3bcd8b92a5b2, P3a base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and workflow SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5; it was attempt 1 with one same-head dispatch and zero reruns.",
+    "Linux and macOS passed 62/62 bounded evals plus 83/83 portability cases. Windows passed 56/62; exactly six non-contiguous command evals timed out at the implicit 30-second default, while all three P3b6 failure classes did not recur.",
+    "All three compact artifacts were redacted, exact-tuple bound, uploaded with five-day retention and inspected without downloading raw logs. P3b remains REMEDIATION_REQUIRED because one three-platform passing run does not yet exist.",
+    "Architecture challenge rejected a global default increase, job-timeout increase, blind rerun, production/expected-result rewrite and partial-pass acceptance. P3b8 owns only explicit 90-second envelopes for the exact six registry entries plus a focused contract preserving the 30-second global default, unchanged commands/cases/results/workflow, five-second heartbeat, one attempt and zero retry.",
+    "Content checkpoint eaf443b passed documentation and phase contracts 6/6 each, workflow/whitespace 12/12, portable paths 12/12, provenance 10/10, publication 4/4, capacity governance 10/10 plus 6/6, growth 9/9 plus 12/12, Core 436/436 and lifecycle BOUND. Capacity was ADMITTED at 0/0 source-test lines, 70/180 documentation lines and 6240/32768 data bytes."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact run passes Ubuntu, macOS and Windows; P3c and the cumulative phase review transition remain blocked until then.",
+    "Run 110 is terminal failure evidence and must not be rerun. A new dispatch is allowed only after P3b8 terminal handoff/refresh and complete local acceptance replay; automatic retry remains disabled.",
+    "The upload-artifact Node.js 20 deprecation warning remains a separate follow-up and was not mixed into P3b7/P3b8.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b7 terminal handoff, refresh Context Memory to FRESH, then claim aos15-w6-p3b8-exact-windows-eval-envelopes only. Give the exact six run-110 timeout eval registry entries explicit 90-second envelopes and add a focused contract that preserves the 30-second default and all command/expected-result bytes. Do not change production behavior, workflow, job timeout or retry policy, and do not dispatch hosted CI before P3b8 terminal handoff/refresh and full local replay.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "93f500186a304aeb3f6fe86189146540fba9b62fc88cbcec9b0f7e970fbab2ce",
+      "git_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "bff5443967e808900d03270e4c4f495c37973b85326e465bf974ea1b2df5fb4c",
+      "git_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "1cef538741aa29cd10271d7b53407199dfc918702acc5426a25b85cd076f80f7",
+      "git_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "36f1c15a79017385801d58f579093a27a0e38af488044987ee00e273d9c79010",
+      "git_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6cd5fa577f1f69202b42ef9fec40fe33aa267cbace78c80ea8d97c95344700da",
+      "git_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "f0115e8299ca97e1f15a74c74b8c6312437c794c4563660beefc83ff45af1607",
+      "git_commit": "eaf443bcd8284c79728d21a22cb1541af94b0dcc"
+    }
+  ],
+  "content_sha256": "a95cb999123cd2aa8d19b15e75a15dabafc71d0d16112ee87edce8888954e53b"
+}

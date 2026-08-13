@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b7-run110-windows-timeout-evidence",
-      "title": "Record run 110 Windows timeout evidence and bounded remediation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "5e3ef2025465c8dc056d1a23e43d3bcd8b92a5b2",
-      "status": "active",
-      "claimed_at": "2026-08-13T06:51:36Z",
-      "updated_at": "2026-08-13T06:51:36Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5974f8074fbe72fd870711e1.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        ".github/workflows/agent-os-ci.yml",
-        "docs/work-governance-contract.md",
-        "docs/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "faf792cfdb9aa6b36f36f34a5cfd7497a082835d073bc662f1a822baddac9795"
+    "sha256": "4a14cdebc18e9d9fa0e782ef0889fc138d526bc21d1b66f2dd7eb23dd798d333"
   }
 }
