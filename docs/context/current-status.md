@@ -517,6 +517,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   case/result và production behavior không đổi. Focused contract `5/5`, shard
   `8/8` trong `30.958s`, aggregate `62/62`, full portability `83/83`. Final Review
   `PASS`; Capacity `52/140` source-test, `95/100` docs, Core `437/437`.
+- P3b16 content `0b1b2ad`, handoff `90b6af0` với receipt
+  `handoff-2fe12138bd7efc6d6655b91e`, refresh `5792782`; terminal replay
+  `5/5 + 62/62 + 83/83`. Run
+  [#116](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31716954881)
+  pass Ubuntu/macOS/Windows trên exact head/base/workflow digest. Mỗi OS đạt
+  `62/62 + 83/83`, source return code `0`, redacted, attempt `1`, zero retry;
+  Windows hoàn tất `22m13s`. P3b đạt `PASS`.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -543,13 +550,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review, content/handoff/refresh P3b16 và terminal replay trên exact
-   clean head; không rerun #115.
-2. Pin exact head/range-base/workflow digest mới rồi dispatch đúng một hosted release
-   run; polling thưa, không automatic rerun.
-3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
-   exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
-   Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.
+1. Đóng evidence/handoff P3b17; không dispatch hoặc rerun thêm cho P3b.
+2. Kích hoạt reviewer P3c và chạy Cumulative Phase Review Gate trên source/evidence
+   hợp nhất hiện tại.
+3. Chỉ release/handoff AOS-15 và mở AOS-16 khi verdict là `PASS` hoặc
+   `PASS_AFTER_REMEDIATION` và không còn blocker.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

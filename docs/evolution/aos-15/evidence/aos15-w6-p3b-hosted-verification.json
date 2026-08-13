@@ -3,17 +3,17 @@
   "id": "aos15-w6-p3b-hosted-verification",
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
-  "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-13T15:13:16Z",
+  "status": "VERIFIED",
+  "recorded_at": "2026-08-13T16:05:55Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
     "automatic_rerun_authorized": false,
     "latest_authorized_tuple": {
-      "head_sha": "ac14d9a8ad3ed257356debf36adf3e7dfe1864a5",
+      "head_sha": "5792782202c37bcde630baec3f9d89d083956ba5",
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
       "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
-      "consumed_by_run_id": 31712245100
+      "consumed_by_run_id": 31716954881
     },
     "policy_remediation_authority": {
       "authorized": true,
@@ -22,7 +22,7 @@
     }
   },
   "source_freeze": {
-    "head_sha": "ac14d9a8ad3ed257356debf36adf3e7dfe1864a5",
+    "head_sha": "5792782202c37bcde630baec3f9d89d083956ba5",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
@@ -652,6 +652,31 @@
       "artifacts": {"count": 3, "retention_days": 5, "all_redacted": true, "all_bound_to_exact_tuple": true, "raw_logs_downloaded": false, "targeted_log_filter_streamed_only": true},
       "same_head_dispatch_count": 1,
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 10,
+      "run_id": 31716954881,
+      "run_number": 116,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31716954881",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "5792782202c37bcde630baec3f9d89d083956ba5",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "started_at": "2026-08-13T15:43:37Z",
+      "completed_at": "2026-08-13T16:05:55Z",
+      "duration_seconds": 1338,
+      "conclusion": "success",
+      "jobs": [
+        {"name": "Verify (ubuntu-latest)", "job_id": 94503980750, "conclusion": "success", "duration_seconds": 113, "bounded_evals": "62/62", "bounded_eval_duration_seconds": 70.137, "offline_portability": "83/83", "offline_portability_duration_seconds": 32.106, "artifact_id": 9187707416, "artifact_size_bytes": 1228},
+        {"name": "Verify (macos-latest)", "job_id": 94503980806, "conclusion": "success", "duration_seconds": 390, "bounded_evals": "62/62", "bounded_eval_duration_seconds": 231.429, "offline_portability": "83/83", "offline_portability_duration_seconds": 145.159, "artifact_id": 9187875125, "artifact_size_bytes": 1231},
+        {"name": "Verify (windows-latest)", "job_id": 94503980978, "conclusion": "success", "duration_seconds": 1333, "bounded_evals": "62/62", "bounded_eval_duration_seconds": 764.078, "offline_portability": "83/83", "offline_portability_duration_seconds": 546.922, "artifact_id": 9188432405, "artifact_size_bytes": 1234}
+      ],
+      "artifacts": {"count": 3, "retention_days": 5, "all_redacted": true, "all_bound_to_exact_tuple": true, "release_profile": true, "source_returncodes_zero": true, "raw_logs_downloaded": false},
+      "same_head_dispatch_count": 1,
+      "automatic_reruns": 0
     }
   ],
   "findings": [
@@ -692,8 +717,8 @@
     },
     {
       "class": "blocker",
-      "status": "active",
-      "claim": "Run 115 hosted-confirms P3b15 because Windows continues beyond 20 minutes, but restore-admission-and-backup-guards exhausts its uniform 120-second shard ceiling after four scenarios use about 80.5 seconds; P3b still lacks one three-platform passing run."
+      "status": "resolved_hosted_verified",
+      "claim": "Run 115 hosted-confirms P3b15; P3b16 and run 116 resolve and hosted-confirm its exact restore shard timeout."
     }
   ],
   "remediation": {
@@ -704,7 +729,7 @@
     "next_authority_gate": "Run 109 verified macOS schedule recovery and removed the Windows job-timeout class, but its exact authority is consumed and no automatic rerun is authorized."
   },
   "remediated_workflow": {
-    "status": "HOSTED_PARTIAL_FAILURE_AFTER_P3B15",
+    "status": "HOSTED_VERIFIED",
     "path": ".github/workflows/agent-os-ci.yml",
     "git_blob": "36a5d4bcd026e1cdf2af1ca31cb71803ce643255",
     "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
@@ -1086,7 +1111,7 @@
     },
     "post_run_114": {
       "task_id": "aos15-w6-p3b15-windows-job-ceiling",
-      "status": "LOCALLY_VERIFIED_PENDING_HANDOFF",
+      "status": "HOSTED_CONFIRMED_BY_RUN_116",
       "material_finding": "Run 114 hosted-confirms P3b14 because Windows retention-policy-bounds passes 9/9 and retention-archive passes 8/8 in 11.438 seconds. Ubuntu and macOS pass their full jobs, and Windows bounded evals pass 62/62 in 809.469 seconds. The only failure class is the outer 20-minute Windows job ceiling, which cancels portability during restore-admission-and-backup-guards after 102.6 of its independent 120-second shard envelope.",
       "architecture_challenge": {
         "rejected": [
@@ -1151,8 +1176,16 @@
       },
       "hosted_dispatch_authorized": false
     },
+    "post_run_116": {
+      "task_id": "aos15-w6-p3b17-run116-hosted-acceptance",
+      "status": "VERIFIED",
+      "acceptance": "One release-profile workflow_dispatch on the exact head, P3a base and workflow digest passed Ubuntu, macOS and Windows. Every OS passed 62/62 bounded evals plus 83/83 portability with source return code 0, redacted compact artifacts, one attempt and zero retry.",
+      "p3b_verdict": "PASS",
+      "final_review": {"verdict": "PASS", "capacity": {"source_test_growth_lines": "0/0", "documentation_growth_lines": "51/140", "data_growth_bytes": "0/0"}, "verification": {"documentation_and_phase": "6/6 + 6/6", "portable_paths": "12/12", "provenance": "10/10", "workflow_and_whitespace": "12/12", "core": "437/437"}, "blockers": [], "material_findings": []},
+      "next_gate": "P3c Cumulative Phase Review Gate before AOS-15 release/handoff and AOS-16."
+    },
     "automatic_rerun": false,
-    "next_dispatch_gate": "Complete P3b16 Final Review, content/handoff/refresh and terminal replay on one clean exact head. Then pin that head, P3a range base and workflow digest and dispatch exactly one new release-profile run; run 115 is consumed and must not be rerun."
+    "next_dispatch_gate": "P3b is complete. Do not dispatch or rerun for this gate; activate reviewer P3c and bind its verdict before AOS-15 release/handoff."
   },
   "local_verification": [
     {

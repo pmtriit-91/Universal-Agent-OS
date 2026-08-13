@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #115
-EXACT SHARD TIMEOUT; P3b16 ACTIVE**
+Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b VERIFIED;
+P3c REVIEW DUE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -153,7 +153,7 @@ không sửa receipt và không materialize canonical catalog.
 | --- | --- | --- |
 | P3a | Local integration, exact source freeze và bounded aggregate | Handed off `a4a85e7`; refresh `7000232` |
 | P3b0 | Inventory authority, terminal dispatch contract và evidence schema | Handed off `2528f5e`; refresh `c7a2db5` |
-| P3b | Authorized hosted evidence trên platform bắt buộc | Run #107 failed; blocked by P3b2 review/implementation + new exact authority |
+| P3b | Authorized hosted evidence trên platform bắt buộc | Verified by exact three-platform run #116 |
 | P3b1 | Shard hosted eval scheduling/time budget without dropping coverage | Handed off `6905bb4`; refresh `baef727` |
 | P3b2 | Plan compact hosted CI observation and staged diagnostics | Handed off `5869efd`; refresh `8dbe334` |
 | P3b2a | Compact result producer | `STOP_AND_SPLIT`; claim `f87bb3a`; actual Capacity `526/480` |
@@ -163,7 +163,7 @@ không sửa receipt và không materialize canonical catalog.
 | P3b2a2b | Add focused CLI integration acceptance and topology edge | Final Review `PASS`; claim `f3ecc49`; content checkpoint pending |
 | P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2b |
 | P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
-| P3c | Cumulative Phase Review, release và AOS-15 handoff | Blocked by P3b |
+| P3c | Cumulative Phase Review, release và AOS-15 handoff | Review due; unblocked by P3b |
 
 ## BR remediation lane
 
@@ -1322,6 +1322,10 @@ P3b15, rồi portability timeout đúng restore-admission shard ở `120s` sau 6
 P3b16 chỉ gán shard này `180s`, giữ mười shard ở `120s`, CLI diagnostic override,
 heartbeat/kill-tree, one attempt, zero retry, case/result và production behavior.
 Focused `5/5 + 8/8`, full portability `83/83`; #115 consumed, không rerun.
+
+Run #116 pass cả ba OS trên exact head/base/workflow digest; mỗi OS đạt
+`62/62 + 83/83`, source return code `0`, redacted, attempt `1`, zero retry. P3b đã
+`VERIFIED`; P3c reviewer gate hiện đến hạn, chưa được coi là pass chỉ từ run này.
 
 ## Acceptance theo sub-plan còn mở
 

@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 P3b15 HOSTED-CONFIRMED, P3b16 ACTIVE**
+Trạng thái phase: **W1–W5 VERIFIED; W6 P3b VERIFIED, P3c REVIEW DUE**
 
 ## Vai trò và lịch sử projection
 
@@ -230,6 +230,9 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   exhaust `120s`; bốn scenario đầu đã pass trong khoảng `80.5s`, không có assertion
   failure. P3b16 chỉ tăng shard đó lên `180s`, giữ mười shard khác `120s`, one
   attempt, zero retry, heartbeat/kill-tree, case/result và production restore.
+- Run #116 pass Ubuntu/macOS/Windows trên cùng exact head/base/workflow digest; mỗi
+  OS đạt `62/62 + 83/83`, release profile, redacted, attempt `1`, zero retry. P3b
+  đạt `PASS`; Cumulative Phase Review Gate P3c hiện đến hạn trước release/handoff.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

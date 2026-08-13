@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **P3b RUN #115 EXACT SHARD TIMEOUT; P3b16 ACTIVE**
+Trạng thái: **P3b VERIFIED BY RUN #116; P3c REVIEW DUE**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -486,6 +486,12 @@ vẫn là diagnostic override toàn selection; summary ghi mapping thực tế. 
 process-tree kill, fail-fast, one attempt, zero retry, 83 case và production restore
 không đổi. Focused contract `5/5`, exact shard `8/8` trong `30.958s` và full
 portability `83/83`; run #115 đã consumed, không rerun.
+
+Run [#116](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31716954881)
+trên exact head `5792782`, base P3a `72d5eab` và workflow digest `306350…` đã pass
+cả Ubuntu, macOS và Windows. Mỗi OS đạt `62/62 + 83/83`, release profile, redacted,
+source return code `0`, attempt `1`, zero retry. Windows hoàn tất trong `22m13s`;
+P3b đạt `PASS`. Không dispatch thêm; next gate là reviewer P3c.
 
 ### P3b2c — Optional targeted diagnostic profile
 
