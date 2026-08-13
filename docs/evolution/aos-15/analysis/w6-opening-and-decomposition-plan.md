@@ -1258,6 +1258,24 @@ documentation, `2295/32768` data, direct root `40/40`; focused/full/portability,
 static, documentation/phase, provenance/publication, capacity/growth, Core `437/437`
 và lifecycle `BOUND` sạch. Zero production/eval/workflow/dispatch/retry mutation.
 
+P3b10 content `632f8eb`, handoff `21feb88`, refresh `9522280`. Terminal replay
+`1/1 + 62/62 + 83/83` pass trên exact head rồi dispatch đúng một lần thành run
+#112, attempt `1`, zero rerun. Linux/macOS pass đủ; Windows đạt `59/62` và migration
+eval đã pass, nên P3b10 được hosted-confirmed. Ba continuity eval còn lại timeout ở
+exact `90/30/30s`, đều terminate process tree sạch; portability skip.
+
+P3b11 architecture challenge trả **STOP_AND_SPLIT** sang
+`aos15-w6-p3b12-exact-continuity-eval-margins`. Run #111 từng pass ba command với
+heartbeat cuối `80.9/25.2/25.2s`; run #112 đạt `85.8/25.3/25.1s` rồi timeout, nên
+đây là exact per-eval margin dưới một heartbeat, không phải behavior regression hay
+descendant contamination. Exact-source diagnostic pass `3/3` trong `31.337s`.
+P3b12 chỉ sở hữu `120s` cho catalog aggregate và `60s` cho hai focused entry; giữ
+global default, argv/result, workflow/job timeout, supervisor và zero retry. Global
+increase, blind rerun #112, bỏ case hoặc đổi production đều bị loại.
+Final Review P3b11: **PASS**. Capacity `ADMITTED`: `0/0` source-test, `70/180` docs,
+`8705/32768` data; governance/portability/provenance/publication/capacity/growth và
+Core `437/437` sạch. Zero source/workflow/dispatch/rerun; blocker có owner P3b12.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -1272,7 +1290,7 @@ và lifecycle `BOUND` sạch. Zero production/eval/workflow/dispatch/retry mutat
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
   pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
-  cùng startup-failure run #108 và Windows-failure runs #109/#110/#111 là failure evidence,
+  cùng startup-failure run #108 và Windows-failure runs #109/#110/#111/#112 là failure evidence,
   không thỏa acceptance và không được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.

@@ -198,8 +198,13 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   passing run.
 - P3b10 đã local-verify exact inner envelope: focused/migration integration
   `3/3 + 3/3`, exact eval `1/1`, aggregate `62/62`, portability `83/83`; mọi
-  production/eval/workflow/result/retry contract giữ nguyên. Hosted proof vẫn pending
-  đến terminal handoff/refresh và exact local replay.
+  production/eval/workflow/result/retry contract giữ nguyên. Run #112 xác nhận
+  migration eval pass trên Windows, nên P3b10 được hosted-confirmed.
+- Run #112 vẫn `REMEDIATION_REQUIRED`: Linux/macOS pass đủ, Windows đạt `59/62` rồi
+  ba continuity eval timeout ở `90/30/30s`; process tree terminate sạch, zero retry.
+  P3b11 tách P3b12 chỉ sở hữu exact margin `120/60/60s`, giữ global default,
+  command/result, workflow/job timeout và supervisor. P3b/P3c vẫn blocked đến một
+  exact three-platform passing run.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

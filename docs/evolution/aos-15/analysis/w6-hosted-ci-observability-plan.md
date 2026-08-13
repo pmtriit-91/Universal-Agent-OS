@@ -353,6 +353,38 @@ Focused/integration/exact/full/portability đều pass; documentation/phase
 Core `437/437` và lifecycle `BOUND` sạch. Zero production/eval-registry/workflow/
 dispatch/retry mutation; không còn blocker/material finding trong P3b10 scope.
 
+### P3b11 — Run #112 và exact continuity margin split
+
+P3b10 đóng tại content `632f8eb`, handoff `21feb88`, refresh `9522280`. Terminal
+replay trên exact head pass migration `1/1` trong `4.069s`, aggregate `62/62` trong
+`227.606s` và portability `83/83` trong `136.422s`, zero retry. Exact tuple được
+dispatch đúng một lần thành run
+[#112](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31682512242),
+attempt `1`, zero rerun. Linux và macOS pass đủ `62/62 + 83/83`; Windows đạt
+`59/62` trong `834.406s`, rồi skip portability. Ba compact artifact đều redacted,
+bind exact tuple, retention `5` ngày và upload thành công; raw log không được persist.
+
+P3b10 được `HOSTED_REMEDIATION_CONFIRMED`: migration eval đã pass. Ba failure mới
+là `continuity-catalog-lifecycle`, `continuity-core-identity-path-contracts` và
+`continuity-core-payload-drift-contracts`; chúng timeout đúng `90/30/30s`, process
+tree được terminate, attempt `1`, zero retry. Ở run #111 ba command từng pass sau
+heartbeat cuối `80.9/25.2/25.2s`; run #112 đạt `85.8/25.3/25.1s` trước timeout,
+tức envelope còn ít hơn một heartbeat `5s`. Exact-source diagnostic giữ nguyên
+registry pass `3/3` trong `31.337s` trên macOS.
+
+Architecture challenge loại tăng global default, tăng mọi explicit envelope, tăng
+job timeout, blind rerun #112, bỏ/skip case hoặc đổi command/result/Continuity
+behavior. P3b12 chỉ được đặt `120s` cho aggregate catalog và `60s` cho hai focused
+entry, cùng focused contract giữ global default `30s`, argv/result, heartbeat,
+process-tree kill, attempt `1`, zero retry và workflow/job timeout. P3b11 phải
+content/handoff/refresh trước khi claim P3b12; run #112 không được rerun.
+
+Final Review P3b11: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
+`70/180` documentation, `8705/32768` data. Documentation/phase `6/6 + 6/6`,
+workflow/whitespace `12/12`, portable paths `12/12`, provenance `10/10`, publication
+`4/4`, capacity/growth `10/10 + 9/9 + 12/12`, Core `437/437` sạch. Zero source,
+workflow, dispatch hoặc rerun mutation; blocker còn lại có exact owner P3b12.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải

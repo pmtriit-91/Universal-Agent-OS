@@ -446,6 +446,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - Final Review P3b10 `PASS`: Capacity `90/160` source-test, `47/140` docs,
   `2295/32768` data, direct root `40/40`; static/governance/provenance/publication,
   Core `437/437` và lifecycle `BOUND` sạch, zero hosted dispatch.
+- P3b10 content `632f8eb`, handoff `21feb88` với receipt
+  `handoff-709a2d624c2b694b5e97264d`, refresh `9522280`. Terminal replay pass
+  `1/1 + 62/62 + 83/83`, rồi exact tuple được dispatch đúng một lần thành run
+  [#112](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31682512242),
+  attempt `1`, zero rerun. Linux/macOS pass đủ; Windows đạt `59/62` trong
+  `834.406s`. Migration eval pass nên P3b10 được hosted-confirmed.
+- P3b11 claim `627d1a0`. Ba failure mới là exact continuity eval timeout
+  `90/30/30s`; process tree terminate sạch, portability skip. Run #111 từng pass
+  chúng sát mép envelope; exact-source diagnostic pass `3/3` trong `31.337s`.
+  Architecture challenge tách `aos15-w6-p3b12-exact-continuity-eval-margins`:
+  chỉ `120s` cho catalog aggregate và `60s` cho hai focused entry, giữ global
+  default, argv/result, workflow/job timeout, supervisor và zero retry.
+- Final Review P3b11 `PASS`: Capacity `0/0` source-test, `70/180` docs,
+  `8705/32768` data; governance/portability/provenance/publication/capacity/growth,
+  Core `437/437` sạch. Zero source/workflow/dispatch/rerun; blocker có owner P3b12.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -472,9 +487,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review rồi content/handoff/refresh P3b10; không rerun #111.
-2. Sau terminal refresh, replay local acceptance, pin exact tuple và dispatch đúng
-   một release run mới, zero automatic rerun.
+1. Final Review rồi content/handoff/refresh P3b11; không rerun #112.
+2. Claim P3b12 với Capacity độc lập, sửa đúng ba registry envelope và focused
+   contract; Final Review/content/handoff/refresh trước mọi dispatch mới.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

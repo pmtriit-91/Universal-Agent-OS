@@ -4,16 +4,16 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-13T07:30:42Z",
+  "recorded_at": "2026-08-13T08:46:53Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
     "automatic_rerun_authorized": false,
     "latest_authorized_tuple": {
-      "head_sha": "2d0fb97e13031f3540914dc26b773374b0547b34",
+      "head_sha": "9522280d6b3392a3623e4357e13750c2047d01a9",
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
       "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
-      "consumed_by_run_id": 31677046255
+      "consumed_by_run_id": 31682512242
     },
     "policy_remediation_authority": {
       "authorized": true,
@@ -22,14 +22,14 @@
     }
   },
   "source_freeze": {
-    "head_sha": "2d0fb97e13031f3540914dc26b773374b0547b34",
+    "head_sha": "9522280d6b3392a3623e4357e13750c2047d01a9",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
     "active_task_count_before_dispatch": 0,
     "context_memory_state_before_dispatch": "FRESH",
     "lifecycle_state_before_dispatch": "BOUND",
-    "core_entries_before_dispatch": "436/436"
+    "core_entries_before_dispatch": "437/437"
   },
   "workflow": {
     "path": ".github/workflows/agent-os-ci.yml",
@@ -368,6 +368,99 @@
       },
       "same_head_dispatch_count": 1,
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 6,
+      "run_id": 31682512242,
+      "run_number": 112,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31682512242",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "9522280d6b3392a3623e4357e13750c2047d01a9",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "started_at": "2026-08-13T08:32:31Z",
+      "completed_at": "2026-08-13T08:46:53Z",
+      "duration_seconds": 862,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "name": "Verify (ubuntu-latest)",
+          "job_id": 94390968001,
+          "conclusion": "success",
+          "duration_seconds": 120,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 73.101,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 32.292,
+          "artifact_id": 9174087809,
+          "artifact_size_bytes": 1227
+        },
+        {
+          "name": "Verify (macos-latest)",
+          "job_id": 94390968066,
+          "conclusion": "success",
+          "duration_seconds": 309,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 183.145,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 110.36,
+          "artifact_id": 9174185865,
+          "artifact_size_bytes": 1226
+        },
+        {
+          "name": "Verify (windows-latest)",
+          "job_id": 94390968175,
+          "conclusion": "failure",
+          "duration_seconds": 857,
+          "bounded_evals": "59/62",
+          "bounded_eval_duration_seconds": 834.406,
+          "offline_portability": "skipped_after_upstream_failure",
+          "artifact_id": 9174466219,
+          "artifact_size_bytes": 787,
+          "failure": {
+            "class": "WINDOWS_CONTINUITY_EVAL_MARGIN_TIMEOUTS",
+            "timed_out": true,
+            "source_returncode": 2,
+            "timed_out_eval_count": 3,
+            "failed_eval_count": 3,
+            "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "evals": [
+              {
+                "id": "continuity-catalog-lifecycle",
+                "timeout_seconds": 90,
+                "last_heartbeat_seconds": 85.8,
+                "process_tree_terminated": true
+              },
+              {
+                "id": "continuity-core-identity-path-contracts",
+                "timeout_seconds": 30,
+                "last_heartbeat_seconds": 25.3,
+                "process_tree_terminated": true
+              },
+              {
+                "id": "continuity-core-payload-drift-contracts",
+                "timeout_seconds": 30,
+                "last_heartbeat_seconds": 25.1,
+                "process_tree_terminated": true
+              }
+            ]
+          }
+        }
+      ],
+      "artifacts": {
+        "count": 3,
+        "retention_days": 5,
+        "all_redacted": true,
+        "all_bound_to_exact_tuple": true,
+        "upload_step_succeeded_on_all_jobs": true,
+        "raw_logs_downloaded": false,
+        "targeted_log_filter_streamed_only": true
+      },
+      "same_head_dispatch_count": 1,
+      "automatic_reruns": 0
     }
   ],
   "findings": [
@@ -393,8 +486,13 @@
     },
     {
       "class": "blocker",
-      "status": "active",
+      "status": "resolved_for_original_failure_class",
       "claim": "Run 111 verifies the P3b8 outer eval envelopes: five formerly timed-out commands and 61 of 62 Windows evals pass, but the v8-v9 migration fixture internally caps git add . at 30 seconds; P3b still lacks one three-platform passing run."
+    },
+    {
+      "class": "blocker",
+      "status": "active",
+      "claim": "Run 112 verifies the P3b10 migration fixture remediation and 59 of 62 Windows evals, but three continuity evals have less than one heartbeat interval of Windows timing margin and exhaust their exact 90/30/30-second envelopes; P3b still lacks one three-platform passing run."
     }
   ],
   "remediation": {
@@ -578,7 +676,7 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b10-migration-fixture-git-supervision",
-        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
+        "status": "HOSTED_REMEDIATION_CONFIRMED",
         "writable_owner": "migration integration fixture plus focused migration contract and topology role",
         "exact_command": ["git", "add", "."],
         "explicit_timeout_seconds": 90,
@@ -613,8 +711,75 @@
         }
       }
     },
+    "post_run_112": {
+      "task_id": "aos15-w6-p3b11-run112-windows-timeout-evidence",
+      "status": "STOP_AND_SPLIT",
+      "material_finding": "The P3b10 migration eval now passes on Windows. The only run 112 failures are three continuity commands whose successful run 111 traces ended after their final 80.9/25.2/25.2-second heartbeats, leaving less than one five-second heartbeat interval before their 90/30/30-second envelopes; run 112 reached 85.8/25.3/25.1 seconds and timed out with clean process-tree termination.",
+      "exact_source_diagnostic": {
+        "head_sha": "9522280d6b3392a3623e4357e13750c2047d01a9",
+        "os": "darwin",
+        "passed": 3,
+        "total": 3,
+        "duration_seconds": 31.337,
+        "attempts_each": 1,
+        "automatic_retries": 0,
+        "command_or_expected_result_changed": false
+      },
+      "architecture_challenge": {
+        "rejected": [
+          "Raise the global 30-second runner default because only two defaulted entries failed and the remaining defaulted commands pass.",
+          "Raise all previously remediated 90-second entries because only continuity-catalog-lifecycle exhausted that envelope in run 112.",
+          "Raise the 20-minute job timeout before assigning exact per-eval margins because run 112 ended the Windows job after 857 seconds and did not exhaust the job envelope.",
+          "Blindly rerun run 112 because its exact authority tuple is consumed and the three failures have deterministic registry owners.",
+          "Remove, skip or change commands, expected results or Continuity behavior because the exact commands pass unchanged locally and passed on Windows in run 111."
+        ],
+        "recovery": "Assign an explicit 120-second envelope only to continuity-catalog-lifecycle and explicit 60-second envelopes only to continuity-core-identity-path-contracts and continuity-core-payload-drift-contracts. Preserve the global 30-second default, all argv and expected results, five-second heartbeat, process-tree termination, one attempt, zero retry, workflow and job timeout.",
+        "rollback": "Restore continuity-catalog-lifecycle to 90 seconds and remove the two new explicit 60-second fields together with their focused contract; no production source or workflow rollback is required."
+      },
+      "child": {
+        "task_id": "aos15-w6-p3b12-exact-continuity-eval-margins",
+        "status": "PENDING_CLAIM_AFTER_P3B11_HANDOFF",
+        "writable_owner": "eval registry plus focused eval-diagnostics contract",
+        "exact_eval_count": 3,
+        "timeout_seconds": {
+          "continuity-catalog-lifecycle": 120,
+          "continuity-core-identity-path-contracts": 60,
+          "continuity-core-payload-drift-contracts": 60
+        },
+        "global_default_timeout_seconds": 30,
+        "case_set_changed": false,
+        "command_changed": false,
+        "expected_result_changed": false,
+        "workflow_changed": false,
+        "automatic_retry_changed": false
+      },
+      "final_review": {
+        "verdict": "PASS",
+        "capacity": {
+          "source_test_growth_lines": "0/0",
+          "documentation_growth_lines": "70/180",
+          "data_growth_bytes": "8705/32768"
+        },
+        "verification": {
+          "documentation_governance": "6/6",
+          "phase_review_contract": "6/6",
+          "portable_paths": "12/12",
+          "release_provenance": "10/10",
+          "publication_readiness": "4/4",
+          "workflow_and_whitespace": "12/12",
+          "capacity_governance": "10/10",
+          "growth_contract": "9/9",
+          "growth_ratchet": "12/12",
+          "core": "437/437"
+        },
+        "blockers": [],
+        "material_findings": [],
+        "source_or_workflow_mutation": false,
+        "hosted_rerun_performed": false
+      }
+    },
     "automatic_rerun": false,
-    "next_dispatch_gate": "Complete P3b9 evidence handoff, then P3b10 with independent Capacity, Final Review, content/handoff/refresh checkpoints; replay all local acceptance, then pin one new exact tuple before one new release dispatch."
+    "next_dispatch_gate": "Complete P3b11 evidence handoff, then P3b12 with independent Capacity, Final Review, content/handoff/refresh checkpoints; replay all local acceptance, then pin one new exact tuple before one new release dispatch."
   },
   "local_verification": [
     {
@@ -819,6 +984,46 @@
       "shards": 11,
       "duration_seconds": 265.682,
       "automatic_retries": 0
+    },
+    {
+      "id": "p3b10-terminal-exact-migration-eval",
+      "source_head": "9522280d6b3392a3623e4357e13750c2047d01a9",
+      "ok": true,
+      "passed": 1,
+      "total": 1,
+      "duration_seconds": 4.069,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b10-terminal-bounded-aggregate",
+      "source_head": "9522280d6b3392a3623e4357e13750c2047d01a9",
+      "ok": true,
+      "passed": 62,
+      "total": 62,
+      "duration_seconds": 227.606,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b10-terminal-offline-portability",
+      "source_head": "9522280d6b3392a3623e4357e13750c2047d01a9",
+      "ok": true,
+      "passed": 83,
+      "total": 83,
+      "shards": 11,
+      "duration_seconds": 136.422,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b11-exact-three-read-only-local-diagnostic",
+      "source_head": "9522280d6b3392a3623e4357e13750c2047d01a9",
+      "ok": true,
+      "passed": 3,
+      "total": 3,
+      "duration_seconds": 31.337,
+      "registry_timeout_seconds": [90, 30, 30],
+      "attempts_each": 1,
+      "automatic_retries": 0,
+      "command_or_expected_result_changed": false
     }
   ],
   "raw_conversation_stored": false,
