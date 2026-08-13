@@ -229,6 +229,16 @@ heartbeat đúng shape, partial diagnostic vẫn redacted; aggregate diagnostics
 `1/1`, và bounded aggregate pass `62/62` trong `224.118s`. Đây là local remediation,
 không phải hosted proof và không cấp quyền rerun #109.
 
+### P3b6b — Continuity fixture canonical bytes
+
+P3b6b chuyển fixture JSON và hai initial documentation source sang direct UTF-8/LF
+bytes để Windows không thể đổi byte stream thành CRLF trước commit. Focused parity
+case dùng chính commit/digest trong catalog để so worktree với raw `git cat-file`
+blob; không normalize newline ở phía kiểm chứng. Baseline pass `5/5` dưới default và
+`core.autocrlf=true`; Continuity Core aggregate pass `41/41`. Evidence comparison,
+workflow và retry/dispatch policy không đổi; đây vẫn là local remediation, không
+thay thế hosted Windows proof.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải

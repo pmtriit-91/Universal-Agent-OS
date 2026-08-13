@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import tempfile
@@ -23,7 +24,7 @@ from agent_os_continuity import (
     sha256_file,
 )
 from agent_os_continuity import ROOT as SOURCE_ROOT
-from continuity_core.test_support import derive, file_snapshot, make_fixture
+from continuity_core.test_support import derive, file_snapshot, git_blob, make_fixture
 
 
 def evaluate_baseline_contracts() -> tuple[dict[str, Any], list[tuple[str, bool]]]:
@@ -74,6 +75,34 @@ def evaluate_baseline_contracts() -> tuple[dict[str, Any], list[tuple[str, bool]
             (
                 "doctor-is-byte-preserving-read-only",
                 read_only_result.get("ok") is True and before == after,
+            )
+        )
+    with tempfile.TemporaryDirectory(prefix="agent-os-continuity-bytes-") as temporary:
+        parity_root, parity_catalog = make_fixture(Path(temporary))
+        parity_project = parity_root.parent
+        parity_results = []
+        for item in parity_catalog["references"]:
+            source = item["source"]
+            relative = source.get("path")
+            commit = source.get("git_commit")
+            expected_digest = source.get("sha256")
+            if not all(
+                isinstance(value, str) and value
+                for value in (relative, commit, expected_digest)
+            ):
+                continue
+            worktree_bytes = parity_project.joinpath(relative).read_bytes()
+            committed_bytes = git_blob(parity_project, commit, relative)
+            parity_results.append(
+                worktree_bytes == committed_bytes
+                and b"\r" not in worktree_bytes
+                and worktree_bytes.endswith(b"\n")
+                and hashlib.sha256(committed_bytes).hexdigest() == expected_digest
+            )
+        cases.append(
+            (
+                "fixture-sources-use-canonical-lf-and-match-committed-blobs",
+                len(parity_results) == 6 and all(parity_results),
             )
         )
     return baseline, cases

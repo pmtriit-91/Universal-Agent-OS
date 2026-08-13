@@ -19,7 +19,7 @@
     {
       "entrypoint": "_tools/continuity_core/test_baseline_contracts.py",
       "owner": "continuity-core-baseline-acceptance",
-      "role": "baseline-schema-template-and-read-only-doctor-contracts",
+      "role": "baseline-schema-template-read-only-and-canonical-fixture-blob-parity-contracts",
       "depends_on": ["_tools/agent_os_continuity.py", "_tools/continuity_core/test_support.py"],
       "focused_shard": "_tools/continuity_core/test_baseline_contracts.py"
     },

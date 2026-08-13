@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b6a-eval-process-supervision",
-  "created_at": "2026-08-13T04:06:36Z",
+  "release_id": "aos15-w6-p3b6b-continuity-fixture-bytes",
+  "created_at": "2026-08-13T04:24:33Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "51d450c5aa825063cdc3b6a263fc89d14c0f4ab9"
+    "created_from_repository_head": "8799305876262354c210ac2797b6e9526e3367e7"
   },
   "excluded_scopes": [
     "project/**",
@@ -530,7 +530,7 @@
     {
       "path": "_tools/continuity_core/test_baseline_contracts.py",
       "type": "file",
-      "sha256": "129c35db613285189de14e40529ee508b1011ddeaa8ae4d71b0d5e4166536359"
+      "sha256": "d9df9dc78f72974b13101ed85762d728d41b790fb5f4fd7267a7b38a28e8a5ad"
     },
     {
       "path": "_tools/continuity_core/test_dependency_handoff_contracts.py",
@@ -555,12 +555,12 @@
     {
       "path": "_tools/continuity_core/test_support.py",
       "type": "file",
-      "sha256": "598b51eed31a5252c527e08023ba46b9e5853244a4b5040fd17aa2954d90ab7e"
+      "sha256": "395041b6c790f6d169dfa5dcf901f7d38dc600cd2dfe13ad921444a1c27d797b"
     },
     {
       "path": "_tools/continuity_core/topology.json",
       "type": "file",
-      "sha256": "4b625aa38490c91518b3a3556dcc03498d76740cc27d4c502d2b13379c554188"
+      "sha256": "2b44abbbeea4e15f456533acff375710305569ebdc8ffe97369f577acfd6cb3b"
     },
     {
       "path": "_tools/continuity_portability/pyrightconfig.json",

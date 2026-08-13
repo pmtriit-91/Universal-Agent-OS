@@ -1177,6 +1177,17 @@ P3b6a không đổi workflow, case set, job timeout hoặc retry policy và khô
 Final Review P3b6a: **PASS**. Capacity `ADMITTED`: actual `205/260` source-test,
 `39/180` docs, `1331/32768` data; direct `_tools` root `40/40`.
 
+P3b6b claim tại `8799305`. Fixture JSON serialize thành UTF-8 bytes với đúng một
+terminal LF; hai initial governance Markdown dùng literal LF bytes. Focused case
+đọc từng source tại catalog commit bằng `git cat-file blob`, bắt buộc worktree bytes
+bằng blob, SHA-256 bằng catalog digest, không CR và có terminal LF; không nới hoặc
+normalize evidence comparison. Baseline pass `5/5` cả default lẫn
+`core.autocrlf=true`; identity `9/9`, payload drift `10/10`, dependency/handoff
+`7/7`, aggregate privacy/terminal `41/41`; Ruff/Pyright sạch. Manifest giữ `436`
+entry với release ID `aos15-w6-p3b6b-continuity-fixture-bytes`, direct `_tools` root
+giữ `40/40`. Final Review P3b6b: **PASS**. Capacity `ADMITTED`: actual `46/100`
+source-test, `30/140` docs, `820/32768` data; direct `_tools` root `40/40`.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

@@ -172,6 +172,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   kill, heartbeat `5s`, `1` attempt/`0` retry và Context Memory hard envelope `300s`;
   case set/workflow không đổi. Focused diagnostics pass `20/20`, Context Memory qua
   runner `1/1`, bounded aggregate `62/62`; đây chưa phải hosted Windows proof.
+- P3b6b đã local-verify canonical UTF-8/LF fixture bytes mà không normalize hoặc nới
+  Git evidence comparison. Focused worktree/blob/digest parity pass `5/5` cả với
+  `core.autocrlf=true`; Continuity Core aggregate pass `41/41`. P3b6c vẫn phải đóng
+  Windows lock ordering trước hosted proof mới.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

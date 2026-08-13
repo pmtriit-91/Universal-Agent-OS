@@ -326,7 +326,15 @@
       },
       {
         "task_id": "aos15-w6-p3b6b-continuity-fixture-bytes",
-        "outcome": "Write continuity fixture JSON and initial documentation as canonical LF bytes and lock committed-blob/source-digest parity across platforms."
+        "outcome": "Write continuity fixture JSON and initial documentation as canonical LF bytes and lock committed-blob/source-digest parity across platforms.",
+        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
+        "implementation": {
+          "json_writer": "UTF-8 write_bytes with one terminal LF",
+          "initial_documentation_writer": "literal LF bytes",
+          "evidence_comparison_weakened": false,
+          "parity_contract": "worktree bytes equal git cat-file blob bytes; SHA-256 equals catalog source digest; CR forbidden; terminal LF required",
+          "manifest_release_id": "aos15-w6-p3b6b-continuity-fixture-bytes"
+        }
       },
       {
         "task_id": "aos15-w6-p3b6c-windows-lock-ordering",
@@ -409,6 +417,20 @@
       "duration_seconds": 224.118,
       "automatic_retries": 0,
       "redacted_compact_summary": true
+    },
+    {
+      "id": "p3b6b-continuity-fixture-byte-parity",
+      "ok": true,
+      "passed": 5,
+      "total": 5,
+      "core_autocrlf_true_replay": "5/5"
+    },
+    {
+      "id": "p3b6b-continuity-core-aggregate",
+      "ok": true,
+      "passed": 41,
+      "total": 41,
+      "failed": []
     }
   ],
   "raw_conversation_stored": false,

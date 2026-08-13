@@ -29,7 +29,9 @@ PROJECT_ID = "fixture-project"
 
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_bytes(
+        (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    )
 
 
 def git(project: Path, *arguments: str) -> str:
@@ -44,6 +46,19 @@ def git(project: Path, *arguments: str) -> str:
     if result.returncode != 0:
         raise RuntimeError(result.stderr)
     return result.stdout.strip()
+
+
+def git_blob(project: Path, commit: str, path: str) -> bytes:
+    result = subprocess.run(
+        ["git", "cat-file", "blob", f"{commit}:{path}"],
+        cwd=project,
+        capture_output=True,
+        timeout=15,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode("utf-8", errors="replace"))
+    return result.stdout
 
 
 def commit_all(project: Path, message: str) -> str:
@@ -197,8 +212,10 @@ def make_fixture(base: Path) -> tuple[Path, dict[str, Any]]:
         "refreshed_commit": None,
     }
     write_json(root / "project/context/context-manifest.json", manifest)
-    project.joinpath("docs/roadmap.md").write_text("# Roadmap\n", encoding="utf-8")
-    project.joinpath("docs/context/current-status.md").write_text("# Current status\n", encoding="utf-8")
+    project.joinpath("docs/roadmap.md").write_bytes(b"# Roadmap\n")
+    project.joinpath("docs/context/current-status.md").write_bytes(
+        b"# Current status\n"
+    )
     write_json(
         project / "evidence/not-a-handoff.json",
         {
