@@ -372,6 +372,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `github_owned_allowed=false`, `verified_allowed=false` và chỉ thêm exact
   `actions/upload-artifact@*`. Workflow/source không đổi và zero dispatch/rerun;
   blocker policy hiện `remediated_pending_hosted_verification`.
+- P3b4 content `144a1f6`, handoff `05cd791`, receipt
+  `handoff-f36ff5cea0c309973942663f`, refresh `8e8076d`. Exact tuple mới được dispatch
+  đúng một lần thành run
+  [#109](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31559108488),
+  attempt `1`, zero rerun. Linux/macOS pass aggregate `62/62` và portability `83/83`;
+  Windows fail aggregate `51/62` sau `709.468s`, portability skip. Cả ba redacted
+  artifact upload thành công nên policy blocker đã resolve.
+- P3b5 claim `7845e68`. Diagnosis tách ba Windows concern: eval process-tree/
+  heartbeat và timeout cascade; Continuity fixture CRLF-vs-Git-blob parity; mandatory
+  byte-range lock ordering. Architecture challenge trả P3b6 `STOP_AND_SPLIT` thành
+  P3b6a/P3b6b/P3b6c, zero rerun #109.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -398,12 +409,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, commit/handoff/refresh P3b4 policy remediation; không dispatch trong
-   task này.
-2. Sau terminal refresh, pin exact terminal head, P3a range base và unchanged
-   workflow digest; revalidate selected-actions policy cùng zero active task.
-3. Dùng continuing owner authority cho đúng một release dispatch trên tuple đã pin,
-   zero automatic rerun; monitor bounded đến terminal state và ghi evidence.
+1. Final Review, commit/handoff/refresh P3b5 run #109 evidence/decomposition; không
+   rerun.
+2. Thực hiện tuần tự P3b6a eval supervision, P3b6b canonical fixture bytes và P3b6c
+   Windows lock ordering; mỗi child có Capacity/Final Review/handoff riêng.
+3. Sau terminal refresh của cả ba child, replay local acceptance, pin exact terminal
+   tuple và dispatch đúng một release run mới theo continuing owner authority, zero
+   automatic rerun.
 4. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

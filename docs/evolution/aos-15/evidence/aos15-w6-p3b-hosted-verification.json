@@ -4,16 +4,16 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-12T02:59:05Z",
+  "recorded_at": "2026-08-12T03:20:19Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
     "automatic_rerun_authorized": false,
     "latest_authorized_tuple": {
-      "head_sha": "cc9dba85ab74e4292c8c2c6acb82c36ff4320c3a",
+      "head_sha": "8e8076df7016d484ac528e6f93b4add4efba97e4",
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
       "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
-      "consumed_by_run_id": 31557437743
+      "consumed_by_run_id": 31559108488
     },
     "policy_remediation_authority": {
       "authorized": true,
@@ -22,7 +22,7 @@
     }
   },
   "source_freeze": {
-    "head_sha": "cc9dba85ab74e4292c8c2c6acb82c36ff4320c3a",
+    "head_sha": "8e8076df7016d484ac528e6f93b4add4efba97e4",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
@@ -137,18 +137,94 @@
         ]
       },
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 3,
+      "run_id": 31559108488,
+      "run_number": 109,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31559108488",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "8e8076df7016d484ac528e6f93b4add4efba97e4",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "started_at": "2026-08-12T03:08:02Z",
+      "completed_at": "2026-08-12T03:20:19Z",
+      "duration_seconds": 737,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "name": "Verify (ubuntu-latest)",
+          "job_id": 93997569998,
+          "conclusion": "success",
+          "duration_seconds": 108,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 61.746,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 32.01,
+          "artifact_id": 9127092317
+        },
+        {
+          "name": "Verify (macos-latest)",
+          "job_id": 93997569958,
+          "conclusion": "success",
+          "duration_seconds": 269,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 165.744,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 88.603,
+          "artifact_id": 9127144207
+        },
+        {
+          "name": "Verify (windows-latest)",
+          "job_id": 93997570027,
+          "conclusion": "failure",
+          "duration_seconds": 733,
+          "bounded_evals": "51/62",
+          "bounded_eval_duration_seconds": 709.468,
+          "offline_portability": "skipped_after_upstream_failure",
+          "artifact_id": 9127288457,
+          "failure": {
+            "class": "WINDOWS_EVAL_SUPERVISION_FIXTURE_AND_LOCK_PORTABILITY",
+            "timed_out_eval_count": 5,
+            "failed_eval_count": 6,
+            "primary_findings": [
+              "context-memory-freshness-contamination-and-coordination exceeded 120 seconds; the aggregate runner does not terminate the full descendant tree or emit per-eval heartbeat.",
+              "Four following 30-second evals timed out after the first timeout, consistent with descendant/process contamination rather than four independent source failures.",
+              "Five continuity-core groups failed Windows-only state/drift cases because fixture text bytes can use host CRLF while committed Git evidence is canonical LF.",
+              "continuity-transaction-lock-contracts failed live-owner-excluded with PermissionError errno 13 because Windows mandatory byte-range locking blocks metadata read before the contender attempts the kernel lock."
+            ]
+          }
+        }
+      ],
+      "artifacts": {
+        "count": 3,
+        "retention_days": 5,
+        "all_redacted": true,
+        "all_bound_to_exact_tuple": true,
+        "upload_step_succeeded_on_all_jobs": true
+      },
+      "same_head_dispatch_count": 1,
+      "automatic_reruns": 0
     }
   ],
   "findings": [
     {
       "class": "blocker",
-      "status": "locally_remediated_unverified",
+      "status": "resolved_for_original_failure_class",
       "claim": "The hosted schedule is too coarse for the slow platforms: macOS exhausts the aggregate wrapper timeout and Windows exhausts the job timeout while the same source passes Ubuntu."
     },
     {
       "class": "blocker",
-      "status": "remediated_pending_hosted_verification",
+      "status": "resolved_hosted_verified",
       "claim": "The repository selected-actions policy blocks the pinned upload-artifact action before job scheduling, so run 108 creates zero jobs and cannot provide three-platform release evidence."
+    },
+    {
+      "class": "blocker",
+      "status": "active",
+      "claim": "Run 109 proves Linux and macOS but Windows fails 11 of 62 bounded evals across process supervision, canonical fixture bytes and mandatory lock ordering; P3b still lacks one three-platform passing run."
     }
   ],
   "remediation": {
@@ -156,10 +232,10 @@
     "status": "LOCALLY_VERIFIED",
     "outcome": "Keep all 63 evals and the three-OS matrix while isolating the internally supervised offline portability harness from the bounded aggregate runner.",
     "automatic_rerun": false,
-    "next_authority_gate": "The exact dispatch authority was consumed by run 108; no automatic rerun is authorized."
+    "next_authority_gate": "Run 109 verified macOS schedule recovery and removed the Windows job-timeout class, but its exact authority is consumed and no automatic rerun is authorized."
   },
   "remediated_workflow": {
-    "status": "LOCALLY_VERIFIED_POLICY_ADMITTED",
+    "status": "HOSTED_PARTIAL_FAILURE",
     "path": ".github/workflows/agent-os-ci.yml",
     "git_blob": "36a5d4bcd026e1cdf2af1ca31cb71803ce643255",
     "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
@@ -182,7 +258,7 @@
   },
   "startup_failure_remediation": {
     "task_id": "aos15-w6-p3b4-selected-actions-policy-remediation",
-    "status": "APPLIED_VERIFIED",
+    "status": "HOSTED_VERIFIED",
     "preferred_outcome": "Add actions/upload-artifact@* to the repository selected-actions patterns while preserving SHA pinning, the exact workflow action pin and the bounded JSON artifact contract.",
     "rejected_shortcut": "Removing compact artifact upload would weaken the accepted P3b2 observability contract and is not an equivalent remediation.",
     "automatic_rerun": false,
@@ -213,7 +289,41 @@
         "verified_allowed": false
       }
     },
-    "next_authority_gate": "After terminal P3b4 handoff and refresh, pin the exact head, range base and unchanged workflow digest, then use the continuing owner authority for exactly one new release dispatch with zero automatic rerun."
+    "verified_by_run_id": 31559108488,
+    "next_authority_gate": "Selected-actions remediation is complete; continue with the independently bounded Windows remediation tasks."
+  },
+  "windows_failure_remediation": {
+    "parent_task_id": "aos15-w6-p3b6-windows-hosted-remediation",
+    "status": "STOP_AND_SPLIT",
+    "architecture_challenge": {
+      "blockers": [
+        "Do not increase timeout or rerun without process-tree termination and heartbeat because timed-out descendants can contaminate later evals.",
+        "Do not weaken Git evidence comparisons; fixture bytes must be canonical across host newline behavior.",
+        "Do not bypass the shared lock or catch PermissionError broadly; preserve fail-closed metadata validation after kernel ownership is established."
+      ],
+      "material_risks": [
+        "The three findings have different owners and rollback surfaces, so one combined implementation would violate focused-task capacity and obscure regression attribution."
+      ],
+      "follow_ups": [
+        "upload-artifact emits a Node.js 20 deprecation warning under the current runner but remains full-SHA pinned and is not the failure cause."
+      ]
+    },
+    "children": [
+      {
+        "task_id": "aos15-w6-p3b6a-eval-process-supervision",
+        "outcome": "Give each command eval bounded process-tree termination, five-second heartbeat and an explicit Windows-safe envelope for the 55-case Context Memory suite without changing expected cases or automatic retry policy."
+      },
+      {
+        "task_id": "aos15-w6-p3b6b-continuity-fixture-bytes",
+        "outcome": "Write continuity fixture JSON and initial documentation as canonical LF bytes and lock committed-blob/source-digest parity across platforms."
+      },
+      {
+        "task_id": "aos15-w6-p3b6c-windows-lock-ordering",
+        "outcome": "Acquire the kernel lock before reading existing metadata so a live Windows owner returns TRANSACTION_LOCK_BUSY; validate metadata before every successful acquisition and preserve legacy/corrupt fail-closed behavior."
+      }
+    ],
+    "automatic_rerun": false,
+    "next_dispatch_gate": "Complete every child with independent Capacity, Final Review, content/handoff/refresh checkpoints; then pin a new exact tuple before one new release dispatch."
   },
   "local_verification": [
     {

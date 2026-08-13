@@ -164,6 +164,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   selected-actions patterns; read-back giữ selected mode, SHA pinning và cả hai deny
   flag. Workflow/source không đổi, zero dispatch. Hosted proof kế tiếp chỉ mở sau
   terminal handoff/refresh và exact tuple pin.
+- Run #109 chứng minh policy remediation và Linux/macOS pass nhưng Windows fail
+  aggregate `51/62`; ba redacted artifact upload thành công, zero rerun. P3b6 phải
+  tuần tự xử lý process supervision, canonical fixture bytes và Windows lock ordering
+  dưới ba bounded child trước hosted proof mới.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

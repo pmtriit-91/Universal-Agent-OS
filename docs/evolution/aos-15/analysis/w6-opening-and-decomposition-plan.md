@@ -1142,6 +1142,28 @@ terminal release tuple trước một dispatch mới theo continuing owner autho
 Final Review P3b4: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
 `35/140` docs, `1375/32768` data; zero blocker/material finding trong task scope.
 
+P3b5 ghi run #109 trên exact head `8e8076d`, P3a base `72d5eab`, workflow digest
+`ad7dd5e6…`: Linux/macOS pass aggregate `62/62` và portability `83/83`; Windows
+fail aggregate `51/62` sau `709.468s`, portability skip, run attempt `1` và zero
+rerun. Ba compact artifact đều redacted, bind exact tuple và upload thành công. Host
+evidence tách ba concern: aggregate subprocess supervision/timeout contamination,
+Continuity fixture newline-vs-Git-blob parity và Windows mandatory lock ordering.
+
+Architecture challenge bắt buộc parent P3b6 **STOP_AND_SPLIT**:
+
+- P3b6a sở hữu eval process-tree termination, heartbeat và Windows-safe Context
+  Memory suite envelope; không đổi case set hoặc thêm retry.
+- P3b6b sở hữu canonical LF fixture bytes và committed-blob/source-digest parity;
+  không làm yếu evidence comparison.
+- P3b6c sở hữu kernel-lock-before-metadata-read trên contender Windows, vẫn validate
+  metadata trước successful acquisition và giữ legacy/corrupt fail closed.
+
+Thứ tự bắt buộc P3b6a → P3b6b → P3b6c, mỗi child có claim/Capacity/Final Review/
+content/handoff/refresh riêng. Chỉ sau cả ba mới pin tuple và dispatch lại một run;
+không rerun #109.
+Final Review P3b5: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
+`66/180` docs, `5494/32768` data; zero blocker/material finding trong evidence scope.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -1156,8 +1178,8 @@ Final Review P3b4: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
   pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
-  và startup-failure run #108 là failure evidence, không thỏa acceptance và không
-  được rerun tự động.
+  cùng startup-failure run #108 và Windows-failure run #109 là failure evidence,
+  không thỏa acceptance và không được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.
 

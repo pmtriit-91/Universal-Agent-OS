@@ -185,6 +185,34 @@ chỉ hosted execution mới chứng minh scheduler và ba platform. Sau termina
 và refresh, pin exact terminal head, P3a range base cùng workflow digest rồi dùng
 continuing owner authority cho đúng một release dispatch mới, zero automatic rerun.
 
+### P3b5 — Run #109 Windows failure evidence và remediation split
+
+Sau P3b4 terminal refresh, exact tuple head `8e8076d`, P3a range base `72d5eab` và
+workflow digest `ad7dd5e6…` được dispatch đúng một lần thành run
+[#109](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31559108488),
+attempt `1`, zero rerun. Scheduler tạo đủ ba job và upload đủ ba redacted artifact,
+chứng minh selected-actions blocker đã resolve. Linux pass aggregate `62/62` và
+portability `83/83`; macOS cũng pass `62/62` và `83/83`. Windows chạy `733s` rồi
+fail aggregate `51/62`; portability bị skip theo upstream failure và không được
+claim pass.
+
+Bounded artifact cùng targeted log/annotation diagnosis xác định ba owner boundary:
+
+1. Context Memory suite vượt `120s`; aggregate runner chưa kill toàn descendant tree
+   hoặc heartbeat theo eval, rồi bốn eval kế tiếp timeout `30s` có dấu hiệu cascade.
+2. Năm Continuity Core group fail các assertion state/drift vì fixture text bytes có
+   thể theo CRLF của host trong khi Git evidence blob là canonical LF.
+3. Transaction-lock `live-owner-excluded` gặp Windows `PermissionError` errno `13`
+   vì contender đọc metadata trong byte-range đang mandatory-lock trước khi thử
+   kernel lock.
+
+Architecture challenge loại phương án tăng timeout/rerun, bỏ Git evidence comparison
+hoặc catch rộng `PermissionError`. Parent P3b6 trả `STOP_AND_SPLIT` thành P3b6a eval
+process supervision, P3b6b canonical fixture bytes và P3b6c Windows lock ordering;
+mỗi child có Capacity, Final Review, content/handoff/refresh riêng. Warning Node 20
+của pinned upload action là follow-up, không phải nguyên nhân failure và không được
+trộn vào ba remediation này.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
