@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2fe12138bd7efc6d6655b91e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b16-windows-restore-shard-margin",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf",
+  "created_at": "2026-08-13T15:34:14Z",
+  "verified_outcomes": [
+    "Run 115 is terminal failure evidence bound to exact head ac14d9a8ad3ed257356debf36adf3e7dfe1864a5, P3a base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and workflow SHA-256 306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82; it was dispatched once and never rerun.",
+    "Ubuntu and macOS passed 62/62 bounded evals plus 83/83 portability. Windows ran for 21m48s and passed bounded evals 62/62, so P3b15 is hosted-confirmed; its only failure is restore-admission-and-backup-guards exhausting 120 seconds after four scenarios passed in about 80.5 seconds.",
+    "P3b16 assigns 180 seconds only to restore-admission-and-backup-guards and keeps ten shards at 120 seconds. Explicit CLI timeout remains a diagnostic override; heartbeat, process-tree termination, fail-fast, one attempt, zero retry, 83 cases and production restore behavior are unchanged.",
+    "Final Review passed: focused 5/5 plus 8/8, aggregate 62/62, portability 83/83, Capacity 52/140 source-test lines and 95/100 documentation lines, static/governance/provenance/publication gates and Core 437/437 are clean."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact release-profile run passes Ubuntu, macOS and Windows. Run 115 is consumed and must not be rerun.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b16 handoff, refresh Context Memory to FRESH, replay focused contract plus full 62/62 and 83/83 suites on the clean exact head, then pin that head, P3a base and workflow digest and dispatch exactly one new release-profile run. Observe with sparse compact polling; never automatically rerun a consumed tuple.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "da5a9b958e46162c10719f666d662f5948b3de2297f570057bb1aec7dfc7ae89",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_restore_admission_and_backup_guards.py",
+      "sha256": "3ec72df670afb9ac31476d3035e6e595baf36f7351d6eebc1a4926ecbe7d893c",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_compact_summary_integration.py",
+      "sha256": "9a392034ec8ece298d79eacd1440f83fcc598be51b48769bdb9b5eb4d126b04c",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "d7d4e895c6f1d4aa318d0bc743f15e6eed6dafc090f5a3b76f95c81473b19904",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "d22c08f6471217cbb03546dee8f5ebea17116c96d0a8e9b0856448d7b5e05645",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "cf5623990a9b276cd99d3a94ed62638c59d4536a9a0576936562ee762f9c7142",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "d12e600c403c4ea94f98cbf04cab600b5b9ba04d2b8458350d5ce978db8798e6",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "871c5a400b2564dca6bdb3f39d4327afb27b47ec46e70143b83e0e52866879de",
+      "git_commit": "0b1b2ade28bc94ef897f36916c626136c9a5e2bf"
+    }
+  ],
+  "content_sha256": "e15e0555882052bbf55a1e6bf0240b67ebc8714414c96eb8873f4b764eab2f96"
+}
