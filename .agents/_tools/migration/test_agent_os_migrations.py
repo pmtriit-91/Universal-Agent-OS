@@ -13,7 +13,6 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = ROOT.parent
 MIGRATE = ROOT / "_tools" / "agent_os_migrate.py"
@@ -28,15 +27,22 @@ def run_json(arguments: list[str], cwd: Path) -> tuple[int, dict[str, Any]]:
     return process.returncode, payload
 
 
-def git(root: Path, *arguments: str) -> None:
-    subprocess.run(["git", *arguments], cwd=root, check=True, capture_output=True, text=True, timeout=30)
+def git(root: Path, *arguments: str, timeout_seconds: int = 30) -> None:
+    subprocess.run(
+        ["git", *arguments],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=timeout_seconds,
+    )
 
 
 def initialize_git(root: Path) -> None:
     git(root, "init", "-q")
     git(root, "config", "user.name", "Agent OS Migration Fixture")
     git(root, "config", "user.email", "migration-fixture@agent-os.invalid")
-    git(root, "add", ".")
+    git(root, "add", ".", timeout_seconds=90)
     git(root, "commit", "-qm", "fixture baseline")
 
 

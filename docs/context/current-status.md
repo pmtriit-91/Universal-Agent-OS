@@ -437,6 +437,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - Final Review P3b9 `PASS`: Capacity actual `0/0` source-test, `67/180` docs,
   `5415/32768` data; governance/portability/provenance/publication/capacity/growth,
   Core `436/436` và lifecycle `BOUND` sạch. Blocker còn lại có exact owner P3b10.
+- P3b9 content `8164456`, handoff `67173e0` với receipt
+  `handoff-ef560b577f36960f6218d208`, refresh `0f6146c`. P3b10 claim `cd22951`;
+  fixture Git helper giữ default `30s`, chỉ exact `git add .` nhận inner `90s`.
+  Focused/migration integration pass `3/3 + 3/3`, exact eval `1/1` trong `3.351s`,
+  full aggregate `62/62` trong `375.355s`, portability `83/83` trong `265.682s`,
+  zero retry. Manifest `437/437`; production/eval/workflow/result/retry không đổi.
+- Final Review P3b10 `PASS`: Capacity `90/160` source-test, `47/140` docs,
+  `2295/32768` data, direct root `40/40`; static/governance/provenance/publication,
+  Core `437/437` và lifecycle `BOUND` sạch, zero hosted dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -463,9 +472,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review rồi content/handoff/refresh P3b9 evidence; không rerun #111.
-2. Claim và hoàn tất bounded P3b10 exact migration-fixture Git supervision. Sau
-   terminal refresh mới replay local acceptance, pin exact tuple và dispatch đúng
+1. Final Review rồi content/handoff/refresh P3b10; không rerun #111.
+2. Sau terminal refresh, replay local acceptance, pin exact tuple và dispatch đúng
    một release run mới, zero automatic rerun.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review

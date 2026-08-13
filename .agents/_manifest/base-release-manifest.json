@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b8-exact-windows-eval-envelopes",
-  "created_at": "2026-08-13T07:10:21Z",
+  "release_id": "aos15-w6-p3b10-migration-fixture-git-supervision",
+  "created_at": "2026-08-13T08:01:47Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7d13103b019886076c8aeb95a9301371bc139755"
+    "created_from_repository_head": "cd2295120872facabbd1537ba1de72083fe48658"
   },
   "excluded_scopes": [
     "project/**",
@@ -1120,12 +1120,17 @@
     {
       "path": "_tools/migration/test_agent_os_migrations.py",
       "type": "file",
-      "sha256": "4e9c971700aa13a8046768e9339371f6c62df48a5f443a7f8dd77badebe90463"
+      "sha256": "7551dab56211acadb206128605f7d652d3bb680f3a7d80ae3432abdc202e35fd"
+    },
+    {
+      "path": "_tools/migration/test_fixture_git_timeout_contract.py",
+      "type": "file",
+      "sha256": "ad35141c067b2146ddc16ee6b8115209801b89868f300c8d413f6d04037d8978"
     },
     {
       "path": "_tools/migration/topology.json",
       "type": "file",
-      "sha256": "b7403141cc96c9246f6c6f544d8a482779bcb614700f6dcd09d8062c651bcf33"
+      "sha256": "16fed46619e3420d4c8f6f79b6e2de6346f6d3e175876b8a726bc206a68f9372"
     },
     {
       "path": "_tools/module-topology-index.json",

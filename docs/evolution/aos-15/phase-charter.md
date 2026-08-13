@@ -196,6 +196,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   fixture Git command khác ở `30s`; production migration, eval registry, workflow,
   job/outer timeout và retry không đổi. P3b/P3c vẫn blocked đến exact three-platform
   passing run.
+- P3b10 đã local-verify exact inner envelope: focused/migration integration
+  `3/3 + 3/3`, exact eval `1/1`, aggregate `62/62`, portability `83/83`; mọi
+  production/eval/workflow/result/retry contract giữ nguyên. Hosted proof vẫn pending
+  đến terminal handoff/refresh và exact local replay.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

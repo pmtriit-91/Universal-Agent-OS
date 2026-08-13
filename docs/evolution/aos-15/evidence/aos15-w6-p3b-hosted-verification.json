@@ -578,7 +578,7 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b10-migration-fixture-git-supervision",
-        "status": "PLANNED_AFTER_P3B9_HANDOFF",
+        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
         "writable_owner": "migration integration fixture plus focused migration contract and topology role",
         "exact_command": ["git", "add", "."],
         "explicit_timeout_seconds": 90,
@@ -586,7 +586,31 @@
         "production_migration_changed": false,
         "eval_registry_changed": false,
         "workflow_changed": false,
-        "automatic_retry_changed": false
+        "automatic_retry_changed": false,
+        "focused_contract": "3/3",
+        "migration_integration": "3/3",
+        "exact_eval_replay": "1/1",
+        "exact_eval_duration_seconds": 3.351,
+        "bounded_aggregate": "62/62",
+        "bounded_aggregate_duration_seconds": 375.355,
+        "offline_portability": "83/83",
+        "offline_portability_duration_seconds": 265.682,
+        "attempts_each": 1,
+        "automatic_retries": 0,
+        "manifest_release_id": "aos15-w6-p3b10-migration-fixture-git-supervision",
+        "manifest_entries": 437,
+        "final_review": {
+          "verdict": "PASS",
+          "capacity": {
+            "source_test_growth_lines": "90/160",
+            "documentation_growth_lines": "47/140",
+            "data_growth_bytes": "2295/32768",
+            "direct_tools_root": "40/40"
+          },
+          "blockers": [],
+          "material_findings": [],
+          "hosted_dispatch_performed": false
+        }
       }
     },
     "automatic_rerun": false,
@@ -751,6 +775,49 @@
       "total": 83,
       "shards": 11,
       "duration_seconds": 151.687,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b10-migration-fixture-git-timeout-contract",
+      "ok": true,
+      "passed": 3,
+      "total": 3,
+      "exact_git_add_timeout_seconds": 90,
+      "other_git_timeout_seconds": 30,
+      "command_order_and_bytes_changed": false
+    },
+    {
+      "id": "p3b10-migration-integration",
+      "ok": true,
+      "passed": 3,
+      "total": 3
+    },
+    {
+      "id": "p3b10-exact-migration-eval",
+      "ok": true,
+      "passed": 1,
+      "total": 1,
+      "duration_seconds": 3.351,
+      "outer_timeout_seconds": 90,
+      "timed_out": false,
+      "attempts": 1,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b10-bounded-aggregate",
+      "ok": true,
+      "passed": 62,
+      "total": 62,
+      "duration_seconds": 375.355,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b10-offline-portability",
+      "ok": true,
+      "passed": 83,
+      "total": 83,
+      "shards": 11,
+      "duration_seconds": 265.682,
       "automatic_retries": 0
     }
   ],

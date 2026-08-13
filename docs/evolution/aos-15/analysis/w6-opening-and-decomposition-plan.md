@@ -1246,6 +1246,18 @@ documentation, `5415/32768` data; governance, portability, provenance, publicati
 capacity/growth, Core và lifecycle sạch. Evidence không chứa raw log/secret; zero
 source/workflow/dispatch/rerun và blocker P3b còn lại có exact owner P3b10.
 
+P3b10 claim tại `cd22951`. Fixture Git helper giữ default `30s` và chỉ exact
+`git add .` nhận explicit inner `90s`. Focused sequence contract pass `3/3`, migration
+integration `3/3`, exact production-runner eval `1/1` trong `3.351s`; full aggregate
+`62/62` trong `375.355s` và portability `83/83` trong `265.682s`, zero retry.
+Manifest working baseline có `437/437` entry; production migration, eval registry,
+outer/global/job timeout, workflow, command/result và retry không đổi. Hosted proof
+chỉ được dispatch sau Final Review, content/handoff/refresh và terminal local replay.
+Final Review P3b10: **PASS**. Capacity `ADMITTED`: `90/160` source-test, `47/140`
+documentation, `2295/32768` data, direct root `40/40`; focused/full/portability,
+static, documentation/phase, provenance/publication, capacity/growth, Core `437/437`
+và lifecycle `BOUND` sạch. Zero production/eval/workflow/dispatch/retry mutation.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

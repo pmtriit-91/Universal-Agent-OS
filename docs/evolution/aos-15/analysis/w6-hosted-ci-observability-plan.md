@@ -330,6 +330,29 @@ Documentation/phase `6/6 + 6/6`, workflow/whitespace `12/12`, portable paths
 `10/10 + 6/6 + 9/9 + 12/12`, Core `436/436` và lifecycle `BOUND`; zero source,
 workflow, dispatch hoặc rerun mutation.
 
+### P3b10 — Exact migration fixture Git supervision
+
+P3b10 đổi helper fixture `git()` thành parameter `timeout_seconds` với default
+`30s`, rồi truyền `90s` duy nhất cho exact `git add .` trong `initialize_git`.
+Command order/bytes giữ nguyên; init, hai config, commit và mọi caller khác tiếp tục
+dùng `30s`. Production migration, eval registry, outer `90s`, workflow/job timeout,
+expected result và retry không đổi.
+
+Focused contract gọi thật helper qua mocked subprocess và pass `3/3`: exact add nhận
+`90s`, mọi command khác giữ `30s`, toàn sequence byte-exact. Migration integration
+pass `3/3`; production runner exact eval pass `1/1` trong `3.351s`, attempt `1`,
+zero retry/timeout. Full aggregate pass `62/62` trong `375.355s`; portability pass
+`83/83` trong `265.682s`, zero retry. Working manifest có `437/437` entry với release
+ID `aos15-w6-p3b10-migration-fixture-git-supervision`.
+
+Final Review P3b10: **PASS**. Capacity `ADMITTED`: actual `90/160` source-test,
+`47/140` documentation, `2295/32768` data; direct `_tools` root `40/40`.
+Focused/integration/exact/full/portability đều pass; documentation/phase
+`6/6 + 6/6`, workflow/whitespace `12/12`, portable paths `12/12`, provenance
+`10/10`, publication `4/4`, capacity/growth và root-cardinality gates, Ruff/Pyright,
+Core `437/437` và lifecycle `BOUND` sạch. Zero production/eval-registry/workflow/
+dispatch/retry mutation; không còn blocker/material finding trong P3b10 scope.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
