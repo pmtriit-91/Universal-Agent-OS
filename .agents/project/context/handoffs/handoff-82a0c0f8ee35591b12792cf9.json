@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "handoff-82a0c0f8ee35591b12792cf9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b8-exact-windows-eval-envelopes",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "ace76872784649177fb978cbc78f93d97502f967",
+  "created_at": "2026-08-13T07:12:02Z",
+  "verified_outcomes": [
+    "Exactly the six non-contiguous Windows timeout cases from run 110 now have explicit 90-second registry envelopes. No other registry timeout, case, command or expected result changed; the runner default remains 30 seconds and Context Memory remains 300 seconds.",
+    "The focused contract passed 13/13 and locks the exact six IDs, argv and expected_ok values while proving the 30-second implicit default, 300-second Context Memory envelope, one attempt and zero automatic retry remain intact. The diagnostics aggregate passed 21/21.",
+    "The exact-six production-runner replay passed 6/6 in 44.412 seconds. The complete bounded aggregate passed 62/62 in 222.709 seconds and offline portability passed 83/83 across 11 shards in 151.687 seconds, all with zero automatic retry.",
+    "The hosted workflow, 20-minute job timeout, action pin, matrix and dispatch state did not change. Run 110 remains terminal failure evidence and was not rerun; no hosted dispatch occurred in P3b8.",
+    "Content checkpoint ace7687 passed documentation/phase 6/6 each, workflow/whitespace 12/12, portable paths 12/12, provenance 10/10, publication 4/4, capacity/growth governance, Ruff, Pyright, Core 436/436 and lifecycle BOUND. Capacity was ADMITTED at 51/100 source-test lines, 39/140 documentation lines, 1396/32768 data bytes and direct _tools root 40/40."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact release run passes Ubuntu, macOS and Windows. Local proof cannot substitute for hosted Windows evidence.",
+    "Automatic retry remains disabled. The next dispatch is exactly one new run after this handoff and terminal refresh, exact local/origin/remote head parity, workflow digest/policy verification and confirmation that no hosted run is queued or in progress.",
+    "The upload-artifact Node.js 20 deprecation warning remains a separate follow-up and is not a release failure cause.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b8 terminal handoff, refresh Context Memory to FRESH, verify exact local/origin/remote terminal head parity, P3a base, workflow Git blob and SHA-256, selected-actions policy, lifecycle/Core/Memory and zero active hosted runs. Then dispatch exactly one new release run under continuing owner authority with zero automatic retry. Monitor only that run and record terminal compact evidence; do not rerun run 110.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "d916eed15f2332187c44159a415b3da5a382fa9fc3eca70eff787bf28c7dcd26",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+      "sha256": "0f995e704802e58a6ad2a30b99c1829a77a8ecae3060b643d94ade42ecf38d40",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "d44bb81f43df0aebc63cd5c673bb0f617381667301fedc0625643f6e95173a95",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "903dcd183285a8d5e3e64f985abbde21519ae1c431be27c04b9abcdd315a9bf1",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "7ca5210aa3c3722a2e8244963c5bdc1ce2d3c9f1c51b12706d4cc18a7ee49846",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "d7341de6eb55bd8f400a761135268458768650462730a725fa34e01626e9d79d",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "91e3e7d0b231a4ed2a28d8615e75a2328a9294ab84ac1696e714b3ffa48f3661",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "7ceac581874008a01239db97b770b52534ddafe2c76fd57f7ec590b06af4fc3f",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "2a5b9e9a953af3f62d86d7b0e8ed7146f6aedd0d2e61b8fe06ec28b9c7a132b6",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "ace76872784649177fb978cbc78f93d97502f967"
+    }
+  ],
+  "content_sha256": "417611f9726740114b74b7213d5d5986aa049dc4643efb2575c01e871aa7bffc"
+}
