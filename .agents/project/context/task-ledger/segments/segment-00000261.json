@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000261",
+  "sequence": 261,
+  "records": [
+    {
+      "id": "aos15-w6-p3b6c-windows-lock-ordering",
+      "title": "Order Windows kernel lock before existing metadata validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-13T04:32:23Z",
+      "updated_at": "2026-08-13T04:38:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e2c6af6c5d7ff4efee434997.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000260",
+  "successor": null
+}

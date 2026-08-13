@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5974f8074fbe72fd870711e1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b6c-windows-lock-ordering",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc",
+  "created_at": "2026-08-13T04:38:53Z",
+  "verified_outcomes": [
+    "Existing stable lock acquisition now obtains kernel ownership before reading metadata, so a live Windows mandatory byte-range owner is classified as TRANSACTION_LOCK_BUSY instead of leaking PermissionError errno 13.",
+    "Every successful acquisition still validates bounded metadata after kernel ownership and before writing the new owner; legacy empty and corrupt files remain TRANSACTION_LOCK_LEGACY_UNVERIFIED, with no broad PermissionError catch or lock bypass.",
+    "The focused primitive retained 10/10 cases and now traces kernel-lock before metadata-read. Context Memory and Continuity transaction adoption passed 6/6 each, and the stale-lock aggregate passed all 4/4 proofs.",
+    "P3b6c changed neither the hosted workflow, action pin, retry policy nor dispatch state. Run #109 remains terminal evidence and was not rerun.",
+    "Content checkpoint 5b46bf5 passed documentation governance 6/6, phase contract 6/6, workflow/whitespace 12/12, publication 4/4, portable paths 12/12, provenance 10/10, capacity governance 10/10, growth ratchet 12/12, Ruff, Pyright, Core 436/436 and lifecycle BOUND. Capacity was ADMITTED at 23/100 source-test lines, 33/140 documentation lines, 864/32768 data bytes, and direct _tools root 40/40."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until a newly pinned exact tuple passes Ubuntu, macOS and Windows in one authorized release run; local verification is not hosted Windows proof.",
+    "Automatic retry remains disabled. Run #109 must not be rerun; the next dispatch is one new run only after terminal refresh and full local replay.",
+    "The upload-artifact Node.js 20 deprecation warning remains a separate follow-up and was not mixed into P3b6c.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b6c terminal handoff, refresh Context Memory to FRESH, replay the complete bounded local aggregate and offline portability acceptance, then pin exact terminal head, P3a range base and workflow blob digest. If every gate remains green and there are zero active hosted runs, dispatch exactly one new release run under continuing owner authority with zero automatic retry.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "119ca4f84198cc084e050a7c444eb89d6d4e4504eafdd366aa4cc88c45ee401d",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+      "sha256": "f956d909be96d7deb287ea443ef4d2c157c715ca62fba7b0c6ad4ae364c0b6a5",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/topology.json",
+      "sha256": "c762f20286e4200aa11d8fe7851a3811e08adfebbec3d15669a17fabb3d48e5f",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "22da04a068dc5bcb32d7aab9c73ffa636df747d7820e278a094a803efa7c55cd",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "787c921b8a116f9e3a91e99de8c81b2b582ac4eb2ca53ee007d9238d1697f764",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "bad23030a2e1170dabf75dafcd67cd40fd8ad03233e5575ea28b3a8d9c3acef0",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "7f9f919b526fb11af566c494b07e6b821aea468a36fe500caf33970895e2cfb5",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "3a01d38cd5165306ded5a3ca06c7eb97b5747e7ea1fb92c1523ac5e7f9a77231",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "ab41992439b9a77a8e45ff0c727b5bcdbc6d72928d4873be5cd694a65e4079e3",
+      "git_commit": "5b46bf5627d700afabd9c62fa470efbfdf2fadfc"
+    }
+  ],
+  "content_sha256": "898ed0d9bdb5897f9c08bef40fde0df9f7932dc9e8b02d8c59e8366af0413902"
+}
