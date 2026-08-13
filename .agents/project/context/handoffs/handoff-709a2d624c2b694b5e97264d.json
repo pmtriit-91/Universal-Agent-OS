@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-709a2d624c2b694b5e97264d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b10-migration-fixture-git-supervision",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "632f8eb0fd96c951f97f59bd846745db13896711",
+  "created_at": "2026-08-13T08:21:23Z",
+  "verified_outcomes": [
+    "The migration fixture Git helper keeps a 30-second default while exact git add . receives a 90-second inner envelope. Init, both config commands, commit and other callers remain at 30 seconds; command order and bytes are unchanged.",
+    "The focused timeout contract passed 3/3 and migration integration passed 3/3. The exact production-runner migration eval passed 1/1 in 3.351 seconds with outer timeout 90 seconds, attempt 1, zero retry and no timeout or process-tree termination.",
+    "The bounded aggregate passed 62/62 in 375.355 seconds and offline portability passed 83/83 across 11 shards in 265.682 seconds; every case used one attempt and zero automatic retry.",
+    "Working manifest release aos15-w6-p3b10-migration-fixture-git-supervision verifies 437/437 entries. Production migration, eval registry, outer/global/job timeout, workflow, expected results and retry policy are unchanged.",
+    "Content checkpoint 632f8eb passed focused/integration/full/portability, Ruff, Pyright, documentation and phase contracts, workflow/whitespace, portable paths, provenance, publication, capacity/growth, root cardinality, Core 437/437 and lifecycle BOUND.",
+    "Final Review returned PASS with no blocker or material finding. Capacity was ADMITTED at 90/160 source-test lines, 47/140 documentation lines, 2295/32768 data bytes and direct tools root 40/40."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact run passes Ubuntu, macOS and Windows; P3c and the cumulative phase review transition remain blocked until then.",
+    "Run 111 is terminal failure evidence and must not be rerun. After this handoff/refresh, one complete terminal local replay and exact tuple pin are required before one new manual release dispatch; automatic retry remains disabled.",
+    "The upload-artifact Node.js 20 deprecation warning remains a separate follow-up and is not a P3b10 failure.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b10 terminal handoff, refresh Context Memory to FRESH, replay the exact migration eval plus full bounded aggregate and portability on terminal source, then pin local/origin/remote head, P3a base and workflow digest. If all pre-dispatch gates remain clean and zero runs are queued or in progress, dispatch exactly one new manual release run with zero automatic rerun.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/migration/test_agent_os_migrations.py",
+      "sha256": "7551dab56211acadb206128605f7d652d3bb680f3a7d80ae3432abdc202e35fd",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": ".agents/_tools/migration/test_fixture_git_timeout_contract.py",
+      "sha256": "ad35141c067b2146ddc16ee6b8115209801b89868f300c8d413f6d04037d8978",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": ".agents/_tools/migration/topology.json",
+      "sha256": "16fed46619e3420d4c8f6f79b6e2de6346f6d3e175876b8a726bc206a68f9372",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b1a2509e7a4dfb6e90edeb5b03e140f59cb31847d761a1d884815d74a8c21f68",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "1d6e9214dcfac72231452d5d158c61eb708e75afaf6f29b6d9f190835f636b7a",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "3390431daed2ed5475f5f76c056ba84fb5e7b0941962b24613748055792b6f7d",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "60a234edb3d4a8bbde5f2a02f63aa889b44f6c5911d802d3a0eba57fc0fadd9a",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "099714bd2fe2f309548eb4860849ee8ad7366454acb42c8229f31d99a827350b",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "07148948e48e2aa7fa78b3000b9f858bdf31570005325e11faafc1f11b12c69e",
+      "git_commit": "632f8eb0fd96c951f97f59bd846745db13896711"
+    }
+  ],
+  "content_sha256": "8a35e6cf094beb2df4dafcda0d522b98a85e544e4d6989c1458fe2d6558d5977"
+}
