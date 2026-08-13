@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p3b6c-windows-lock-ordering",
+      "title": "Order Windows kernel lock before existing metadata validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+        ".agents/_tools/continuity_portability/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "256b204ce23c375421b6beedaa063d16f803e329",
+      "status": "active",
+      "claimed_at": "2026-08-13T04:32:23Z",
+      "updated_at": "2026-08-13T04:32:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e2c6af6c5d7ff4efee434997.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/work-governance-contract.md",
+        "docs/README.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
