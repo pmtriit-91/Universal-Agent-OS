@@ -4,16 +4,16 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-13T06:46:38Z",
+  "recorded_at": "2026-08-13T07:30:42Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
     "automatic_rerun_authorized": false,
     "latest_authorized_tuple": {
-      "head_sha": "5e3ef2025465c8dc056d1a23e43d3bcd8b92a5b2",
+      "head_sha": "2d0fb97e13031f3540914dc26b773374b0547b34",
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
       "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
-      "consumed_by_run_id": 31674285716
+      "consumed_by_run_id": 31677046255
     },
     "policy_remediation_authority": {
       "authorized": true,
@@ -22,7 +22,7 @@
     }
   },
   "source_freeze": {
-    "head_sha": "5e3ef2025465c8dc056d1a23e43d3bcd8b92a5b2",
+    "head_sha": "2d0fb97e13031f3540914dc26b773374b0547b34",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
@@ -292,6 +292,82 @@
       },
       "same_head_dispatch_count": 1,
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 5,
+      "run_id": 31677046255,
+      "run_number": 111,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31677046255",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "2d0fb97e13031f3540914dc26b773374b0547b34",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "started_at": "2026-08-13T07:15:47Z",
+      "completed_at": "2026-08-13T07:30:42Z",
+      "duration_seconds": 895,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "name": "Verify (ubuntu-latest)",
+          "job_id": 94373785752,
+          "conclusion": "success",
+          "duration_seconds": 94,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 56.152,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 24.144,
+          "artifact_id": 9171968816,
+          "artifact_size_bytes": 1228
+        },
+        {
+          "name": "Verify (macos-latest)",
+          "job_id": 94373785745,
+          "conclusion": "success",
+          "duration_seconds": 319,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 184.115,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 121.509,
+          "artifact_id": 9172064686,
+          "artifact_size_bytes": 1230
+        },
+        {
+          "name": "Verify (windows-latest)",
+          "job_id": 94373785705,
+          "conclusion": "failure",
+          "duration_seconds": 890,
+          "bounded_evals": "61/62",
+          "bounded_eval_duration_seconds": 867.609,
+          "offline_portability": "skipped_after_upstream_failure",
+          "artifact_id": 9172306710,
+          "artifact_size_bytes": 735,
+          "failure": {
+            "class": "WINDOWS_MIGRATION_FIXTURE_GIT_ADD_TIMEOUT",
+            "eval_id": "v8-v9-migration-transactions",
+            "returncode": 1,
+            "timed_out": false,
+            "outer_timeout_seconds": 90,
+            "internal_timeout_seconds": 30,
+            "internal_command": ["git", "add", "."],
+            "traceback_owner": ".agents/_tools/migration/test_agent_os_migrations.py:32",
+            "diagnostic_sha256": "4d9f469bcaa0fea87f881ec2edea8845e61290de7463f67f546d23d746fdeb5"
+          }
+        }
+      ],
+      "artifacts": {
+        "count": 3,
+        "retention_days": 5,
+        "all_redacted": true,
+        "all_bound_to_exact_tuple": true,
+        "upload_step_succeeded_on_all_jobs": true,
+        "raw_logs_downloaded": false,
+        "targeted_log_filter_streamed_only": true
+      },
+      "same_head_dispatch_count": 1,
+      "automatic_reruns": 0
     }
   ],
   "findings": [
@@ -312,8 +388,13 @@
     },
     {
       "class": "blocker",
-      "status": "active",
+      "status": "resolved_for_original_failure_class",
       "claim": "Run 110 verifies the P3b6 process-supervision, canonical-byte and lock-ordering remediations, but six independent Windows commands exhaust the unchanged implicit 30-second runner default; P3b still lacks one three-platform passing run."
+    },
+    {
+      "class": "blocker",
+      "status": "active",
+      "claim": "Run 111 verifies the P3b8 outer eval envelopes: five formerly timed-out commands and 61 of 62 Windows evals pass, but the v8-v9 migration fixture internally caps git add . at 30 seconds; P3b still lacks one three-platform passing run."
     }
   ],
   "remediation": {
@@ -459,7 +540,7 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b8-exact-windows-eval-envelopes",
-        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
+        "status": "HOSTED_REMEDIATION_CONFIRMED",
         "writable_owner": "eval registry plus focused eval-diagnostics contract",
         "exact_eval_count": 6,
         "explicit_timeout_seconds_each": 90,
@@ -480,8 +561,36 @@
         "manifest_release_id": "aos15-w6-p3b8-exact-windows-eval-envelopes"
       }
     },
+    "post_run_111": {
+      "task_id": "aos15-w6-p3b9-run111-migration-git-timeout-evidence",
+      "status": "STOP_AND_SPLIT",
+      "material_finding": "The bounded aggregate ran for 867.609 seconds, the exact P3b8 migration eval outer envelope was not exhausted, and five prior timeout cases now pass. The only failure is an inner subprocess.run timeout=30 around git add . while constructing the copied V9 working fixture on Windows.",
+      "architecture_challenge": {
+        "rejected": [
+          "Raise the six 90-second outer eval envelopes because run 111 did not exhaust the migration eval envelope.",
+          "Raise the global 30-second eval default or the 20-minute job timeout because neither owns this internal subprocess failure.",
+          "Blindly rerun run 111 because its exact authority tuple is consumed and the traceback identifies a deterministic fixture owner.",
+          "Raise every fixture Git command timeout because init, config and commit did not fail and a global change would expand unrelated envelopes.",
+          "Change production migration behavior, expected results or suppress the TimeoutExpired exception because the failure occurs before migration execution."
+        ],
+        "recovery": "Give only the migration fixture git add . call an explicit 90-second internal envelope while preserving the helper default at 30 seconds, all commands and expected results, the outer 90-second eval envelope, one attempt and zero retry.",
+        "rollback": "Remove the exact git add . timeout override and its focused contract; no production source, eval registry or workflow rollback is required."
+      },
+      "child": {
+        "task_id": "aos15-w6-p3b10-migration-fixture-git-supervision",
+        "status": "PLANNED_AFTER_P3B9_HANDOFF",
+        "writable_owner": "migration integration fixture plus focused migration contract and topology role",
+        "exact_command": ["git", "add", "."],
+        "explicit_timeout_seconds": 90,
+        "other_git_timeout_seconds": 30,
+        "production_migration_changed": false,
+        "eval_registry_changed": false,
+        "workflow_changed": false,
+        "automatic_retry_changed": false
+      }
+    },
     "automatic_rerun": false,
-    "next_dispatch_gate": "Complete P3b8 with independent Capacity, Final Review, content/handoff/refresh checkpoints; replay all local acceptance, then pin one new exact tuple before one new release dispatch."
+    "next_dispatch_gate": "Complete P3b9 evidence handoff, then P3b10 with independent Capacity, Final Review, content/handoff/refresh checkpoints; replay all local acceptance, then pin one new exact tuple before one new release dispatch."
   },
   "local_verification": [
     {

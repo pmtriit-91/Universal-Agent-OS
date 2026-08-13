@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 P3b RUN #110 REMEDIATION_REQUIRED**
+Trạng thái phase: **W1–W5 VERIFIED; W6 P3b RUN #111 REMEDIATION_REQUIRED**
 
 ## Vai trò và lịch sử projection
 
@@ -190,7 +190,12 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
 - P3b8 đã local-verify exact sáu explicit envelope: focused/aggregate diagnostics
   `13/13 + 21/21`, production-runner replay `6/6` trong `44.412s`; global default,
   full aggregate `62/62`, portability `83/83`; command/result, workflow/job timeout
-  và retry không đổi. Hosted proof vẫn pending.
+  và retry không đổi. Run #111 hosted-confirm outer remediation: năm case trước pass,
+  Windows đạt `61/62` và failure duy nhất là inner fixture `git add .` timeout `30s`.
+- P3b9 tách P3b10 chỉ sở hữu exact-call `git add .` inner envelope `90s`, giữ mọi
+  fixture Git command khác ở `30s`; production migration, eval registry, workflow,
+  job/outer timeout và retry không đổi. P3b/P3c vẫn blocked đến exact three-platform
+  passing run.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

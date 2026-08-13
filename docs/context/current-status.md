@@ -422,6 +422,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   diagnostics `21/21`, exact-six runner replay `6/6` trong `44.412s`; global default
   `30s`, Context Memory `300s`, full aggregate `62/62` trong `222.709s`, portability
   `83/83` trong `151.687s`; command/result/workflow/job timeout/retry không đổi.
+- P3b8 content `ace7687`, handoff `659f5ed` với receipt
+  `handoff-82a0c0f8ee35591b12792cf9`, refresh `2d0fb97`. Exact tuple terminal được
+  dispatch đúng một lần thành run
+  [#111](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31677046255),
+  attempt `1`, zero rerun. Linux/macOS pass `62/62 + 83/83`; Windows đạt `61/62`
+  trong `867.609s`. P3b8 outer `90s` được hosted-confirm; failure duy nhất là inner
+  fixture `git add .` hard-coded `30s`, portability skip. Ba artifact đều redacted,
+  bind exact tuple và upload thành công; raw log không được persist.
+- P3b9 claim `5155736`. Architecture challenge tách
+  `aos15-w6-p3b10-migration-fixture-git-supervision`: chỉ exact `git add .` nhận
+  inner `90s`; helper Git còn lại giữ `30s`. Không tăng outer/global/job timeout,
+  không đổi production/eval/workflow/result/retry và không rerun #111.
+- Final Review P3b9 `PASS`: Capacity actual `0/0` source-test, `67/180` docs,
+  `5415/32768` data; governance/portability/provenance/publication/capacity/growth,
+  Core `436/436` và lifecycle `BOUND` sạch. Blocker còn lại có exact owner P3b10.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -448,10 +463,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất full local aggregate/portability, Final Review và content/handoff/refresh
-   P3b8; không rerun #110.
-2. Sau terminal refresh, pin exact tuple và dispatch đúng một release run mới theo
-   continuing owner authority, zero automatic rerun.
+1. Final Review rồi content/handoff/refresh P3b9 evidence; không rerun #111.
+2. Claim và hoàn tất bounded P3b10 exact migration-fixture Git supervision. Sau
+   terminal refresh mới replay local acceptance, pin exact tuple và dispatch đúng
+   một release run mới, zero automatic rerun.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

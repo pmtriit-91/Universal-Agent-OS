@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **P3b RUN #110 REMEDIATION_REQUIRED; P3b7 FINAL REVIEW PASS**
+Trạng thái: **P3b RUN #111 REMEDIATION_REQUIRED; P3b9 ACTIVE**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -300,6 +300,35 @@ full aggregate và portability đều pass; documentation/phase `6/6 + 6/6`,
 workflow/whitespace `12/12`, portable paths `12/12`, provenance `10/10`, publication
 `4/4`, capacity/growth governance, Ruff/Pyright, Core `436/436` và lifecycle `BOUND`
 đều sạch. Zero production/workflow/dispatch/retry mutation.
+
+### P3b9 — Run #111 và migration fixture Git timeout split
+
+Terminal P3b8 head `2d0fb97`, P3a base `72d5eab` và workflow digest
+`ad7dd5e6…` được dispatch đúng một lần thành run
+[#111](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31677046255),
+attempt `1`, zero rerun. Linux và macOS pass đủ `62/62 + 83/83`; Windows pass
+`61/62` trong bounded aggregate `867.609s`, rồi skip portability. Ba compact
+artifact đều redacted, bind exact tuple, retention `5` ngày và upload thành công.
+
+P3b8 đã đạt hosted remediation proof: năm command còn lại từ run #110 đều pass và
+`v8-v9-migration-transactions` không exhaust outer `90s`. Targeted stream filter của
+job log, không persist raw log, bind failure vào `initialize_git → git add .` tại
+`migration/test_agent_os_migrations.py`: inner `subprocess.run` ném
+`TimeoutExpired` sau `30s`; return code outer là `1`, `timed_out=false`.
+
+Architecture challenge loại tăng outer/global/job timeout, blind rerun, tăng timeout
+mọi fixture Git command, sửa production migration hoặc suppress exception. P3b10 chỉ
+được cho exact `git add .` explicit inner `90s`, giữ helper default `30s`, command,
+expected result, eval registry, workflow, attempt `1` và zero retry. Rollback chỉ bỏ
+override exact-call cùng focused contract; run #111 không được rerun.
+
+Final Review P3b9: **PASS**. Evidence bind đủ năm attempt vào exact tuple, phân biệt
+aggregate elapsed với per-eval envelope và không persist raw log/secret. Capacity
+`ADMITTED`: actual `0/0` source-test, `67/180` documentation, `5415/32768` data.
+Documentation/phase `6/6 + 6/6`, workflow/whitespace `12/12`, portable paths
+`12/12`, provenance `10/10`, publication `4/4`, capacity/growth
+`10/10 + 6/6 + 9/9 + 12/12`, Core `436/436` và lifecycle `BOUND`; zero source,
+workflow, dispatch hoặc rerun mutation.
 
 ### P3b2c — Optional targeted diagnostic profile
 

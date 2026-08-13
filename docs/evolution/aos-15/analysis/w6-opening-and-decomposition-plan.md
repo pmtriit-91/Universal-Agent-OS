@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #110
-REMEDIATION_REQUIRED; P3b7 FINAL REVIEW PASS**
+Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #111
+REMEDIATION_REQUIRED; P3b9 ACTIVE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -1228,6 +1228,24 @@ documentation, `1396/32768` data; direct `_tools` root `40/40`. Exact-six/full/
 portability và toàn bộ governance/static/Core/lifecycle gate sạch; zero production,
 workflow, case-set, dispatch hoặc retry mutation.
 
+P3b8 content `ace7687`, handoff `659f5ed`, refresh `2d0fb97`. Exact tuple terminal
+được dispatch đúng một lần thành run #111, attempt `1`, zero rerun: Linux/macOS pass
+đủ `62/62 + 83/83`; Windows đạt `61/62` trong `867.609s`. Outer explicit `90s`
+không bị exhaust và năm command timeout trước đã pass, nên P3b8 được
+`HOSTED_REMEDIATION_CONFIRMED`. Failure duy nhất là inner `git add .` hard-coded
+`30s` trong migration fixture khi dựng bản sao V9 working baseline; portability skip.
+
+P3b9 architecture challenge trả **STOP_AND_SPLIT** sang
+`aos15-w6-p3b10-migration-fixture-git-supervision`. P3b10 chỉ sở hữu exact-call
+timeout `90s` cho `git add .` và focused contract giữ các fixture Git command khác ở
+default `30s`. Không đổi production migration, eval registry, outer envelope,
+workflow/job timeout, command/expected result hoặc retry. Tăng timeout toàn cục,
+blind rerun #111 và suppress `TimeoutExpired` đều bị loại.
+Final Review P3b9: **PASS**. Capacity `ADMITTED`: `0/0` source-test, `67/180`
+documentation, `5415/32768` data; governance, portability, provenance, publication,
+capacity/growth, Core và lifecycle sạch. Evidence không chứa raw log/secret; zero
+source/workflow/dispatch/rerun và blocker P3b còn lại có exact owner P3b10.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -1242,7 +1260,7 @@ workflow, case-set, dispatch hoặc retry mutation.
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
   pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
-  cùng startup-failure run #108 và Windows-failure runs #109/#110 là failure evidence,
+  cùng startup-failure run #108 và Windows-failure runs #109/#110/#111 là failure evidence,
   không thỏa acceptance và không được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.
