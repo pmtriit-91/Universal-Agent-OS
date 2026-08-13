@@ -4,7 +4,7 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-12T03:20:19Z",
+  "recorded_at": "2026-08-13T04:14:37Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
@@ -311,7 +311,18 @@
     "children": [
       {
         "task_id": "aos15-w6-p3b6a-eval-process-supervision",
-        "outcome": "Give each command eval bounded process-tree termination, five-second heartbeat and an explicit Windows-safe envelope for the 55-case Context Memory suite without changing expected cases or automatic retry policy."
+        "outcome": "Give each command eval bounded process-tree termination, five-second heartbeat and an explicit Windows-safe envelope for the 55-case Context Memory suite without changing expected cases or automatic retry policy.",
+        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
+        "implementation": {
+          "process_group": "CREATE_NEW_PROCESS_GROUP plus taskkill /T /F on Windows; start_new_session plus SIGTERM/SIGKILL process-group termination on POSIX",
+          "heartbeat_seconds": 5,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "context_memory_timeout_seconds_before": 120,
+          "context_memory_timeout_seconds_after": 300,
+          "expected_case_set_changed": false,
+          "manifest_release_id": "aos15-w6-p3b6a-eval-process-supervision"
+        }
       },
       {
         "task_id": "aos15-w6-p3b6b-continuity-fixture-bytes",
@@ -369,6 +380,35 @@
       "ok": true,
       "passed": 3,
       "total": 3
+    },
+    {
+      "id": "p3b6a-eval-supervision-aggregate",
+      "ok": true,
+      "passed": 20,
+      "total": 20,
+      "assertions": [
+        "five-second production heartbeat contract",
+        "complete descendant-tree termination",
+        "one attempt and zero automatic retry"
+      ]
+    },
+    {
+      "id": "p3b6a-context-memory-through-runner",
+      "ok": true,
+      "passed": 1,
+      "total": 1,
+      "timeout_seconds": 300,
+      "observed_heartbeat_seconds": 5,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b6a-bounded-aggregate",
+      "ok": true,
+      "passed": 62,
+      "total": 62,
+      "duration_seconds": 224.118,
+      "automatic_retries": 0,
+      "redacted_compact_summary": true
     }
   ],
   "raw_conversation_stored": false,

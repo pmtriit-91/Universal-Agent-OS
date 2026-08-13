@@ -6,12 +6,16 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import os
+import queue
+import signal
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 from eval_diagnostics.compact_summary import (
     DIAGNOSTIC_FAILURE_LIMIT,
@@ -30,6 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
 DEFAULT_EVALS = ROOT / "evals" / "agent-os-evals.json"
 AGENTIGNORE = ROOT / ".agentignore"
+EVAL_HEARTBEAT_SECONDS = 5
+AUTOMATIC_RETRIES = 0
 
 
 class CaseSelectionError(ValueError):
@@ -48,40 +54,166 @@ def load_json(path: Path, default: Any) -> Any:
         return default
 
 
-def run_json(argv: list[str], timeout: int = 30) -> dict[str, Any]:
+def _read_stream(
+    stream: TextIO, stream_name: str, messages: queue.Queue[tuple[str, str | None]]
+) -> None:
     try:
-        process = subprocess.run(
-            argv,
-            cwd=PROJECT_ROOT,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
+        for chunk in iter(lambda: stream.read(4096), ""):
+            messages.put((stream_name, chunk))
+    finally:
+        messages.put((stream_name, None))
+
+
+def _terminate_process_tree(process: subprocess.Popen[str]) -> None:
+    if os.name == "nt":
+        try:
+            subprocess.run(
+                ["taskkill.exe", "/PID", str(process.pid), "/T", "/F"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        if process.poll() is None:
+            try:
+                process.kill()
+                process.wait(timeout=1)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        return
+
+    # Descendants may retain pipes after the group leader exits. The process group
+    # remains addressable by the leader PID, so signal the complete group twice.
+    try:
+        os.killpg(process.pid, signal.SIGTERM)
+    except OSError:
+        pass
+    if process.poll() is None:
+        try:
+            process.wait(timeout=1)
+        except subprocess.TimeoutExpired:
+            pass
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except OSError:
+        pass
+    if process.poll() is None:
+        try:
+            process.wait(timeout=1)
+        except subprocess.TimeoutExpired:
+            pass
+
+
+def _emit_heartbeat(label: str, elapsed_seconds: float) -> None:
+    event = {
+        "event": "eval_heartbeat",
+        "case_id": diagnostic_text(label),
+        "elapsed_seconds": round(elapsed_seconds, 1),
+        "attempt": 1,
+        "automatic_retries": AUTOMATIC_RETRIES,
+    }
+    print(
+        "AGENT_OS_EVAL_PROGRESS "
+        + json.dumps(event, ensure_ascii=False, separators=(",", ":")),
+        file=sys.stderr,
+        flush=True,
+    )
+
+
+def run_json(
+    argv: list[str],
+    timeout: int = 30,
+    *,
+    label: str = "command",
+    heartbeat_seconds: float = EVAL_HEARTBEAT_SECONDS,
+) -> dict[str, Any]:
+    started = time.monotonic()
+    popen_options: dict[str, Any] = {
+        "cwd": PROJECT_ROOT,
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.PIPE,
+        "text": True,
+        "encoding": "utf-8",
+        "errors": "replace",
+        "bufsize": 1,
+    }
+    if os.name == "nt":
+        popen_options["creationflags"] = getattr(
+            subprocess, "CREATE_NEW_PROCESS_GROUP", 0
         )
-    except subprocess.TimeoutExpired as error:
-        stdout = output_text(error.stdout)
-        stderr = output_text(error.stderr)
-        return {
-            "returncode": 124,
-            "parsed": {},
-            "stdout": diagnostic_text(stdout),
-            "stderr": diagnostic_text(stderr),
-            "timed_out": True,
-            "timeout_seconds": timeout,
-        }
-    stdout = output_text(process.stdout)
-    stderr = output_text(process.stderr)
+    else:
+        popen_options["start_new_session"] = True
+    process = subprocess.Popen(argv, **popen_options)
+    if process.stdout is None or process.stderr is None:
+        _terminate_process_tree(process)
+        raise RuntimeError("eval command pipes unavailable")
+
+    messages: queue.Queue[tuple[str, str | None]] = queue.Queue()
+    readers = [
+        threading.Thread(
+            target=_read_stream,
+            args=(process.stdout, "stdout", messages),
+            daemon=True,
+        ),
+        threading.Thread(
+            target=_read_stream,
+            args=(process.stderr, "stderr", messages),
+            daemon=True,
+        ),
+    ]
+    for reader in readers:
+        reader.start()
+
+    deadline = started + timeout
+    next_heartbeat = started + heartbeat_seconds
+    drain_deadline: float | None = None
+    stream_done: set[str] = set()
+    chunks: dict[str, list[str]] = {"stdout": [], "stderr": []}
+    timed_out = False
+    while True:
+        now = time.monotonic()
+        if not timed_out and now >= deadline:
+            timed_out = True
+            _terminate_process_tree(process)
+            drain_deadline = time.monotonic() + 3
+        if not timed_out and now >= next_heartbeat:
+            _emit_heartbeat(label, now - started)
+            next_heartbeat = now + heartbeat_seconds
+        try:
+            stream_name, chunk = messages.get(timeout=0.1)
+        except queue.Empty:
+            stream_name = ""
+            chunk = ""
+        if stream_name:
+            if chunk is None:
+                stream_done.add(stream_name)
+            else:
+                chunks[stream_name].append(chunk)
+        if process.poll() is not None and stream_done == {"stdout", "stderr"}:
+            break
+        if timed_out and drain_deadline is not None and now >= drain_deadline:
+            break
+
+    for reader in readers:
+        reader.join(timeout=1)
+    stdout = output_text("".join(chunks["stdout"]))
+    stderr = output_text("".join(chunks["stderr"]))
     try:
         parsed = json.loads(stdout) if stdout.strip() else {}
     except json.JSONDecodeError:
         parsed = {}
     return {
-        "returncode": process.returncode,
+        "returncode": 124 if timed_out else process.returncode,
         "parsed": parsed,
         "stdout": diagnostic_text(stdout),
         "stderr": diagnostic_text(stderr),
-        "timed_out": False,
+        "timed_out": timed_out,
         "timeout_seconds": timeout,
+        "attempts": 1,
+        "automatic_retries": AUTOMATIC_RETRIES,
+        "process_tree_terminated": timed_out,
     }
 
 
@@ -286,7 +418,11 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
         if not isinstance(timeout_seconds, int) or not 1 <= timeout_seconds <= 300:
             result.update({"passed": False, "error": "timeout_seconds must be an integer from 1 to 300"})
             return result
-        command_result = run_json(argv, timeout=timeout_seconds)
+        command_result = run_json(
+            argv,
+            timeout=timeout_seconds,
+            label=str(case.get("id", "command")),
+        )
         actual_ok = command_result["parsed"].get("ok") is True
         result.update(
             {
@@ -295,6 +431,11 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
                 "returncode": command_result["returncode"],
                 "timed_out": command_result["timed_out"],
                 "timeout_seconds": timeout_seconds,
+                "attempts": command_result["attempts"],
+                "automatic_retries": command_result["automatic_retries"],
+                "process_tree_terminated": command_result[
+                    "process_tree_terminated"
+                ],
             }
         )
         if result["passed"] is False:

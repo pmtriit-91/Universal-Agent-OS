@@ -168,6 +168,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   aggregate `51/62`; ba redacted artifact upload thành công, zero rerun. P3b6 phải
   tuần tự xử lý process supervision, canonical fixture bytes và Windows lock ordering
   dưới ba bounded child trước hosted proof mới.
+- P3b6a đã local-verify command eval process-group supervision, full descendant-tree
+  kill, heartbeat `5s`, `1` attempt/`0` retry và Context Memory hard envelope `300s`;
+  case set/workflow không đổi. Focused diagnostics pass `20/20`, Context Memory qua
+  runner `1/1`, bounded aggregate `62/62`; đây chưa phải hosted Windows proof.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

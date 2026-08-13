@@ -1164,6 +1164,19 @@ không rerun #109.
 Final Review P3b5: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
 `66/180` docs, `5494/32768` data; zero blocker/material finding trong evidence scope.
 
+P3b6a claim tại `51d450c` và chỉ sửa eval-diagnostics owner surface. Command eval
+hiện chạy trong process group/session riêng, drain hai pipe song song, emit heartbeat
+`5s`, timeout thì kill toàn descendant tree; mọi result bind `attempts=1` và
+`automatic_retries=0`. Context Memory suite giữ nguyên `55` case và expected result,
+chỉ nâng bounded envelope `120s` → `300s`. Focused structured pass `12/12`, aggregate
+diagnostics `20/20`, compact summary `11/11`, Ruff/Pyright sạch; actual Context
+Memory runner pass `1/1` và bounded aggregate pass `62/62` trong `224.118s`. Manifest
+working baseline giữ `436` entry với release ID
+`aos15-w6-p3b6a-eval-process-supervision`; direct `_tools` root giữ `40/40`.
+P3b6a không đổi workflow, case set, job timeout hoặc retry policy và không dispatch.
+Final Review P3b6a: **PASS**. Capacity `ADMITTED`: actual `205/260` source-test,
+`39/180` docs, `1331/32768` data; direct `_tools` root `40/40`.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

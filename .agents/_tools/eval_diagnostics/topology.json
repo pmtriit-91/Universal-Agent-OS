@@ -50,7 +50,7 @@
     {
       "entrypoint": "_tools/eval_diagnostics/test_support.py",
       "owner": "eval-diagnostics-acceptance-support",
-      "role": "shared-structured-timeout-redaction-and-false-positive-scenarios",
+      "role": "shared-structured-timeout-process-tree-heartbeat-redaction-and-false-positive-scenarios",
       "depends_on": ["_tools/run-agent-os-evals.py"],
       "focused_shard": "_tools/eval_diagnostics/test_eval_runner_diagnostics.py"
     }

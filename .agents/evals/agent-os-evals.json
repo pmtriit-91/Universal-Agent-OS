@@ -167,7 +167,7 @@
       "id": "context-memory-freshness-contamination-and-coordination",
       "type": "command",
       "argv": ["python3", ".agents/_tools/test-context-memory.py"],
-      "timeout_seconds": 120,
+      "timeout_seconds": 300,
       "expected_ok": true
     },
     {

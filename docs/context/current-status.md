@@ -383,6 +383,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   heartbeat và timeout cascade; Continuity fixture CRLF-vs-Git-blob parity; mandatory
   byte-range lock ordering. Architecture challenge trả P3b6 `STOP_AND_SPLIT` thành
   P3b6a/P3b6b/P3b6c, zero rerun #109.
+- P3b5 content `20210c4`, handoff `ff4dc45` với receipt
+  `handoff-a4c0d38b80aee72eeb00c748`, refresh `4b7e30a`; Context Memory trở lại
+  `FRESH`, zero task. P3b6a claim `51d450c` và đã local-verify eval process group/tree
+  kill, heartbeat `5s`, `1` attempt/`0` retry cùng Context Memory envelope `300s`.
+  Focused diagnostics `20/20`, compact summary `11/11`, actual Context Memory runner
+  `1/1`, bounded aggregate `62/62` trong `224.118s`; workflow/case set không đổi và
+  zero dispatch.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -409,10 +416,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review, commit/handoff/refresh P3b5 run #109 evidence/decomposition; không
-   rerun.
-2. Thực hiện tuần tự P3b6a eval supervision, P3b6b canonical fixture bytes và P3b6c
-   Windows lock ordering; mỗi child có Capacity/Final Review/handoff riêng.
+1. Commit/handoff/refresh P3b6a sau Final Review; không rerun #109.
+2. Thực hiện tuần tự P3b6b canonical fixture bytes rồi P3b6c Windows lock ordering;
+   mỗi child có Capacity/Final Review/handoff riêng.
 3. Sau terminal refresh của cả ba child, replay local acceptance, pin exact terminal
    tuple và dispatch đúng một release run mới theo continuing owner authority, zero
    automatic rerun.

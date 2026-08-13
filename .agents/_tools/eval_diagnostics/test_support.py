@@ -3,8 +3,12 @@
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import sys
+import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -168,6 +172,36 @@ def structured_scenarios() -> tuple[Any, ...]:
         ],
         timeout=1,
     )
+    heartbeat_output = io.StringIO()
+    with contextlib.redirect_stderr(heartbeat_output):
+        heartbeat_result = runner.run_json(
+            [
+                sys.executable,
+                "-c",
+                "import json,time; time.sleep(.35); print(json.dumps({'ok': True}))",
+            ],
+            timeout=2,
+            label="heartbeat-case",
+            heartbeat_seconds=0.1,
+        )
+    with tempfile.TemporaryDirectory() as temporary:
+        sentinel = Path(temporary) / "descendant-survived.txt"
+        descendant_source = (
+            "import pathlib,time; time.sleep(3); "
+            f"pathlib.Path({str(sentinel)!r}).write_text('survived', encoding='utf-8')"
+        )
+        parent_source = (
+            "import json,subprocess,sys,time; "
+            f"subprocess.Popen([sys.executable, '-c', {descendant_source!r}]); "
+            "print(json.dumps({'ok': False}), flush=True); time.sleep(30)"
+        )
+        process_tree_result = runner.run_json(
+            [sys.executable, "-c", parent_source],
+            timeout=1,
+            label="process-tree-case",
+        )
+        time.sleep(2.5)
+        descendant_survived = sentinel.exists()
     limited_failures = many_failures.get("child_result", {}).get(
         "failed_results", []
     )
@@ -183,6 +217,10 @@ def structured_scenarios() -> tuple[Any, ...]:
         evaluated,
         timeout_result,
         limited_failures,
+        heartbeat_result,
+        heartbeat_output.getvalue(),
+        process_tree_result,
+        descendant_survived,
     )
 
 

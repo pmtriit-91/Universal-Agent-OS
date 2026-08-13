@@ -27,6 +27,10 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
         evaluated,
         timeout_result,
         limited_failures,
+        heartbeat_result,
+        heartbeat_output,
+        process_tree_result,
+        descendant_survived,
     ) = structured_scenarios()
     selected, selection = runner.select_cases(
         [
@@ -125,6 +129,28 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
                 and "timeout-detail" in timeout_result.get("stdout", "")
                 and "timeout-private" not in timeout_result.get("stderr", "")
                 and "[REDACTED]" in timeout_result.get("stderr", "")
+            ),
+        },
+        {
+            "id": "command-supervision-emits-bounded-heartbeat",
+            "passed": bool(
+                heartbeat_result.get("parsed", {}).get("ok") is True
+                and heartbeat_result.get("attempts") == 1
+                and heartbeat_result.get("automatic_retries") == 0
+                and runner.EVAL_HEARTBEAT_SECONDS == 5
+                and '"event":"eval_heartbeat"' in heartbeat_output
+                and '"case_id":"heartbeat-case"' in heartbeat_output
+            ),
+        },
+        {
+            "id": "timeout-terminates-complete-process-tree",
+            "passed": bool(
+                process_tree_result.get("timed_out") is True
+                and process_tree_result.get("returncode") == 124
+                and process_tree_result.get("process_tree_terminated") is True
+                and process_tree_result.get("attempts") == 1
+                and process_tree_result.get("automatic_retries") == 0
+                and descendant_survived is False
             ),
         },
         {

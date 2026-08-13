@@ -213,6 +213,22 @@ mỗi child có Capacity, Final Review, content/handoff/refresh riêng. Warning 
 của pinned upload action là follow-up, không phải nguyên nhân failure và không được
 trộn vào ba remediation này.
 
+### P3b6a — Eval process supervision
+
+P3b6a thay `subprocess.run(timeout=...)` của command eval bằng một supervisor giữ
+đúng `1` attempt và `0` automatic retry. Windows tạo process group mới rồi timeout
+bằng `taskkill /T /F`; POSIX tạo session mới rồi signal toàn process group bằng
+`SIGTERM`/`SIGKILL`. Hai stdout/stderr pipe được drain song song; heartbeat JSON
+privacy-bounded phát mỗi `5s` chỉ mang case ID, elapsed time và retry metadata.
+
+Suite Context Memory `55` case giữ nguyên command/expected result nhưng có hard
+envelope `300s` thay cho `120s`; job timeout `20m`, workflow và hosted action pin
+không đổi. Focused contract chứng minh descendant không thể ghi sentinel sau timeout,
+heartbeat đúng shape, partial diagnostic vẫn redacted; aggregate diagnostics pass
+`20/20`, compact summary `11/11`. Đường chạy thật Context Memory qua runner pass
+`1/1`, và bounded aggregate pass `62/62` trong `224.118s`. Đây là local remediation,
+không phải hosted proof và không cấp quyền rerun #109.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
