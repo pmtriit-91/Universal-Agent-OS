@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e2c6af6c5d7ff4efee434997",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b6b-continuity-fixture-bytes",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "25afd44439a54649182db0a830423dde24bad833",
+  "created_at": "2026-08-13T04:27:50Z",
+  "verified_outcomes": [
+    "Continuity fixture JSON now uses direct UTF-8 bytes with one terminal LF, and initial roadmap/current-status documentation uses literal LF bytes, removing host newline translation before fixture commits.",
+    "The new parity contract reads every durable fixture source through git cat-file at its catalog commit and requires exact worktree/blob equality, catalog SHA-256 equality, no CR byte, and a terminal LF. Git evidence comparison was strengthened, not normalized or weakened.",
+    "Focused baseline passed 5/5 under both default Git configuration and core.autocrlf=true. Identity passed 9/9, payload drift 10/10, dependency/handoff 7/7, and the complete Continuity Core privacy/terminal aggregate passed 41/41.",
+    "P3b6b changed neither runtime Continuity doctor semantics, hosted workflow, action pin, retry policy nor dispatch state. No hosted run or rerun occurred.",
+    "Content checkpoint 25afd44 passed documentation governance 6/6, phase contract 6/6, workflow/whitespace 12/12, publication 4/4, Ruff, Pyright, Core 436/436 and lifecycle BOUND. Capacity was ADMITTED at 46/100 source-test lines, 30/140 documentation lines, 820/32768 data bytes, and direct _tools root 40/40."
+  ],
+  "unresolved_risks": [
+    "Windows hosted proof remains blocked until P3b6c corrects mandatory lock ordering and completes its independent terminal handoff and refresh.",
+    "Run #109 remains terminal failure evidence and must not be rerun. A new hosted attempt requires an exact tuple pinned after P3b6c and local replay; automatic retry remains disabled.",
+    "The upload-artifact Node.js 20 deprecation warning remains a separate follow-up and was not mixed into P3b6b.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b6b terminal handoff, refresh Context Memory to FRESH, then claim P3b6c only. Reorder existing transaction-lock acquisition so kernel ownership precedes metadata reads on existing lock files, while validating metadata before every successful acquisition and preserving legacy/corrupt fail-closed behavior. Do not dispatch hosted CI before P3b6c terminal handoff, refresh, and local replay.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_core/test_support.py",
+      "sha256": "395041b6c790f6d169dfa5dcf901f7d38dc600cd2dfe13ad921444a1c27d797b",
+      "git_commit": "25afd44439a54649182db0a830423dde24bad833"
+    },
+    {
+      "path": ".agents/_tools/continuity_core/test_baseline_contracts.py",
+      "sha256": "d9df9dc78f72974b13101ed85762d728d41b790fb5f4fd7267a7b38a28e8a5ad",
+      "git_commit": "25afd44439a54649182db0a830423dde24bad833"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0fb3f23ac555e9eb0c4dde98551f40da882fb08791482d59ccd6a61ae6d5c7e2",
+      "git_commit": "25afd44439a54649182db0a830423dde24bad833"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "6fe1d63ef4c69d6a8d6a89e11f54d1b0df563ccc6751c811f4bb39d6990489e5",
+      "git_commit": "25afd44439a54649182db0a830423dde24bad833"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "d1f4025db2540b752dcc1d57b7505862cbf1c7dc5ab35b27aade3c287491668b",
+      "git_commit": "25afd44439a54649182db0a830423dde24bad833"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "f67864a457cb410d35269e729c4fdfa0e26aa6dd9e9c5549890d61563f41d774",
+      "git_commit": "25afd44439a54649182db0a830423dde24bad833"
+    }
+  ],
+  "content_sha256": "548b0406e99bb46609b15a6e5ea8c430c3a78665be1f63716cb86d8ba0d114f9"
+}

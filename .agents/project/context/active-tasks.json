@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b6b-continuity-fixture-bytes",
-      "title": "Canonicalize Continuity fixture bytes and Git blob parity",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_core/test_support.py",
-        ".agents/_tools/continuity_core/test_baseline_contracts.py",
-        ".agents/_tools/continuity_core/topology.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "e21c1666af2874c9d9d47c401c1dc275d9a7772f",
-      "status": "active",
-      "claimed_at": "2026-08-13T04:22:03Z",
-      "updated_at": "2026-08-13T04:22:03Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-1d426fd5e7511150d5b6715b.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/work-governance-contract.md",
-        "docs/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "61631ca5a3925955eabcf18a706f6eff2b325ca5ffe9a8079eae4c1871d96dea"
+    "sha256": "f052683df8273f6845931c5e1cb3adbe21d8068463216e7e3326765356834820"
   }
 }
