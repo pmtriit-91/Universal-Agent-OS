@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p3b16-windows-restore-shard-margin",
+      "title": "Give the Windows restore admission shard an exact completion margin",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/test_restore_admission_and_backup_guards.py",
+        ".agents/_tools/continuity_portability/test_compact_summary_integration.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "ac14d9a8ad3ed257356debf36adf3e7dfe1864a5",
+      "status": "active",
+      "claimed_at": "2026-08-13T15:18:55Z",
+      "updated_at": "2026-08-13T15:18:55Z",
+      "evidence": [
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/test_restore_admission_and_backup_guards.py",
+        ".agents/_tools/continuity_portability/test_compact_summary_integration.py",
+        "docs/work-governance-contract.md",
+        ".agents/project/context/handoffs/handoff-47d3724a4882519300f86a33.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
