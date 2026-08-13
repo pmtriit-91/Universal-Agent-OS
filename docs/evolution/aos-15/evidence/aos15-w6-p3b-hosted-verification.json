@@ -459,6 +459,7 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b8-exact-windows-eval-envelopes",
+        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
         "writable_owner": "eval registry plus focused eval-diagnostics contract",
         "exact_eval_count": 6,
         "explicit_timeout_seconds_each": 90,
@@ -467,7 +468,16 @@
         "command_changed": false,
         "expected_result_changed": false,
         "workflow_changed": false,
-        "automatic_retry_changed": false
+        "automatic_retry_changed": false,
+        "focused_contract": "13/13",
+        "diagnostics_aggregate": "21/21",
+        "exact_six_replay": "6/6",
+        "exact_six_duration_seconds": 44.412,
+        "bounded_aggregate": "62/62",
+        "bounded_aggregate_duration_seconds": 222.709,
+        "offline_portability": "83/83",
+        "offline_portability_duration_seconds": 151.687,
+        "manifest_release_id": "aos15-w6-p3b8-exact-windows-eval-envelopes"
       }
     },
     "automatic_rerun": false,
@@ -604,6 +614,35 @@
       "registry_timeout_seconds": 30,
       "all_use_implicit_default": true,
       "source_or_expected_result_changed": false
+    },
+    {
+      "id": "p3b8-exact-six-explicit-envelope-replay",
+      "ok": true,
+      "passed": 6,
+      "total": 6,
+      "duration_seconds": 44.412,
+      "timeout_seconds_each": 90,
+      "attempts_each": 1,
+      "automatic_retries": 0,
+      "process_tree_termination_triggered": false,
+      "command_or_expected_result_changed": false
+    },
+    {
+      "id": "p3b8-bounded-aggregate",
+      "ok": true,
+      "passed": 62,
+      "total": 62,
+      "duration_seconds": 222.709,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b8-offline-portability",
+      "ok": true,
+      "passed": 83,
+      "total": 83,
+      "shards": 11,
+      "duration_seconds": 151.687,
+      "automatic_retries": 0
     }
   ],
   "raw_conversation_stored": false,

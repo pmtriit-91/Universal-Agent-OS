@@ -283,6 +283,24 @@ source-test, `70/180` documentation, `6240/32768` data. Documentation/phase
 `10/10`, publication `4/4`, capacity governance `10/10 + 6/6`, growth
 `9/9 + 12/12`, Core `436/436` và lifecycle `BOUND`; zero source/workflow/dispatch.
 
+### P3b8 — Exact Windows eval envelopes
+
+P3b8 thêm `timeout_seconds: 90` chỉ vào exact sáu registry entry từ run #110. Focused
+contract giữ nguyên sáu argv/expected result, global implicit default `30s`, Context
+Memory `300s`, attempt `1` và zero retry; pass `13/13`, aggregate diagnostics
+`21/21`. Exact-six replay qua production runner pass `6/6` trong `44.412s`, không
+timeout/kill process tree. Full aggregate pass `62/62` trong `222.709s`; portability
+pass `83/83` trong `151.687s`, zero retry. Manifest working baseline giữ `436` entry với release ID
+`aos15-w6-p3b8-exact-windows-eval-envelopes`; workflow/job timeout/action pin không
+đổi và chưa dispatch hosted CI.
+
+Final Review P3b8: **PASS**. Capacity `ADMITTED`: actual `51/100` source-test,
+`39/140` documentation, `1396/32768` data; direct `_tools` root `40/40`. Exact-six,
+full aggregate và portability đều pass; documentation/phase `6/6 + 6/6`,
+workflow/whitespace `12/12`, portable paths `12/12`, provenance `10/10`, publication
+`4/4`, capacity/growth governance, Ruff/Pyright, Core `436/436` và lifecycle `BOUND`
+đều sạch. Zero production/workflow/dispatch/retry mutation.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải

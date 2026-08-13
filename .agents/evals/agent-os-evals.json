@@ -256,6 +256,7 @@
       "id": "v8-v9-migration-transactions",
       "type": "command",
       "argv": ["python3", ".agents/_tools/migration/test_agent_os_migrations.py"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {
@@ -275,6 +276,7 @@
       "id": "update-transaction-recovery",
       "type": "command",
       "argv": ["python3", ".agents/_tools/lifecycle/test_update_transaction_integration.py"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {
@@ -287,6 +289,7 @@
       "id": "release-manifest-provenance",
       "type": "command",
       "argv": ["python3", ".agents/_tools/lifecycle/test_release_manifest_provenance.py"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {
@@ -323,6 +326,7 @@
       "id": "continuity-catalog-lifecycle",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {
@@ -347,12 +351,14 @@
       "id": "continuity-core-dependency-handoff-contracts",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {
       "id": "continuity-core-privacy-terminal-contracts",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py", "--focused"],
+      "timeout_seconds": 90,
       "expected_ok": true
     },
     {

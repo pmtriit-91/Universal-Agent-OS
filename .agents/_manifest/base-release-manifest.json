@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b6c-windows-lock-ordering",
-  "created_at": "2026-08-13T04:37:45Z",
+  "release_id": "aos15-w6-p3b8-exact-windows-eval-envelopes",
+  "created_at": "2026-08-13T07:10:21Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a74b90c716bbb44d216654481458311aff486c79"
+    "created_from_repository_head": "7d13103b019886076c8aeb95a9301371bc139755"
   },
   "excluded_scopes": [
     "project/**",
@@ -1000,7 +1000,7 @@
     {
       "path": "_tools/eval_diagnostics/test_structured_diagnostics.py",
       "type": "file",
-      "sha256": "e9c3c8d528d74f2415b65c3b8f562d5ebe6a34f3ad5ea31b95cd088081f8bd8a"
+      "sha256": "0f995e704802e58a6ad2a30b99c1829a77a8ecae3060b643d94ade42ecf38d40"
     },
     {
       "path": "_tools/eval_diagnostics/test_support.py",
@@ -1010,7 +1010,7 @@
     {
       "path": "_tools/eval_diagnostics/topology.json",
       "type": "file",
-      "sha256": "56556bb4c4fed09a401672b5e66872d926cdcd041eff247b7a93d547595d6c6f"
+      "sha256": "d44bb81f43df0aebc63cd5c673bb0f617381667301fedc0625643f6e95173a95"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
@@ -1695,7 +1695,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "f0115e8299ca97e1f15a74c74b8c6312437c794c4563660beefc83ff45af1607"
+      "sha256": "d916eed15f2332187c44159a415b3da5a382fa9fc3eca70eff787bf28c7dcd26"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

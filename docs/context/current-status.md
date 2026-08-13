@@ -416,6 +416,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   lỗi và tách `aos15-w6-p3b8-exact-windows-eval-envelopes`: exact sáu entry nhận
   explicit `90s`, global default vẫn `30s`, không đổi command/case/expected result,
   workflow/job timeout hoặc retry. Không rerun #110.
+- P3b7 content `eaf443b`, handoff `0f1f33c` với receipt
+  `handoff-6eff7bc2d0b0614b21b559ea`, refresh `da65291`. P3b8 claim `7d13103`; exact
+  sáu registry entry nhận explicit `90s`. Focused contract pass `13/13`, aggregate
+  diagnostics `21/21`, exact-six runner replay `6/6` trong `44.412s`; global default
+  `30s`, Context Memory `300s`, full aggregate `62/62` trong `222.709s`, portability
+  `83/83` trong `151.687s`; command/result/workflow/job timeout/retry không đổi.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -442,10 +448,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review rồi commit/handoff/refresh P3b7 evidence; không rerun #110.
-2. Claim và hoàn tất bounded P3b8 exact Windows eval envelopes; sau terminal refresh
-   replay local acceptance, pin exact tuple và dispatch đúng một release run mới,
-   zero automatic rerun.
+1. Hoàn tất full local aggregate/portability, Final Review và content/handoff/refresh
+   P3b8; không rerun #110.
+2. Sau terminal refresh, pin exact tuple và dispatch đúng một release run mới theo
+   continuing owner authority, zero automatic rerun.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

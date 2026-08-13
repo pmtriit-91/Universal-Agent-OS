@@ -1217,6 +1217,17 @@ Final Review P3b7: **PASS**. Capacity `ADMITTED`: `0/0` source-test, `70/180` do
 `6240/32768` data; governance/static/Core/lifecycle sạch, zero workflow mutation,
 zero dispatch/rerun và blocker P3b còn lại có exact owner P3b8.
 
+P3b8 claim tại `7d13103`. Exact sáu registry entry nhận explicit `90s`; focused
+contract khóa argv/expected result, global default `30s`, Context Memory `300s`, một
+attempt và zero retry. Focused/aggregate diagnostics pass `13/13 + 21/21`; exact-six
+production-runner replay pass `6/6` trong `44.412s`, full aggregate `62/62` trong
+`222.709s` và portability `83/83` trong `151.687s`. Không đổi case set, workflow,
+job timeout, production source hoặc expected result; zero hosted dispatch.
+Final Review P3b8: **PASS**. Capacity `ADMITTED`: `51/100` source-test, `39/140`
+documentation, `1396/32768` data; direct `_tools` root `40/40`. Exact-six/full/
+portability và toàn bộ governance/static/Core/lifecycle gate sạch; zero production,
+workflow, case-set, dispatch hoặc retry mutation.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded

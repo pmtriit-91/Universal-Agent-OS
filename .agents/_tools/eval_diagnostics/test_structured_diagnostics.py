@@ -9,9 +9,31 @@ from pathlib import Path
 from typing import Any
 
 TOOLS_ROOT = Path(__file__).resolve().parents[1]
+EVAL_REGISTRY = TOOLS_ROOT.parent / "evals" / "agent-os-evals.json"
 sys.path.insert(0, str(TOOLS_ROOT))
 
 from eval_diagnostics.test_support import runner, structured_scenarios
+
+WINDOWS_EXPLICIT_TIMEOUT_COMMANDS = {
+    "v8-v9-migration-transactions": [
+        "python3", ".agents/_tools/migration/test_agent_os_migrations.py"
+    ],
+    "update-transaction-recovery": [
+        "python3", ".agents/_tools/lifecycle/test_update_transaction_integration.py"
+    ],
+    "release-manifest-provenance": [
+        "python3", ".agents/_tools/lifecycle/test_release_manifest_provenance.py"
+    ],
+    "continuity-catalog-lifecycle": [
+        "python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py"
+    ],
+    "continuity-core-dependency-handoff-contracts": [
+        "python3", ".agents/_tools/continuity_core/test_dependency_handoff_contracts.py"
+    ],
+    "continuity-core-privacy-terminal-contracts": [
+        "python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py", "--focused"
+    ],
+}
 
 
 def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
@@ -63,6 +85,17 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
         conflict_reason = error.reason_code
     else:
         conflict_reason = None
+    registry = json.loads(EVAL_REGISTRY.read_text(encoding="utf-8"))["cases"]
+    registry_by_id = {case["id"]: case for case in registry}
+    default_result = runner.evaluate(
+        {
+            "id": "implicit-default-timeout-contract",
+            "type": "command",
+            "argv": [sys.executable, "-c", 'print("{\\"ok\\":true}")'],
+            "expected_ok": True,
+        },
+        [],
+    )
     return [
         {
             "id": "structured-output-keeps-only-failed-child",
@@ -176,6 +209,24 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
         {
             "id": "bounded-selection-rejects-conflicting-modes",
             "passed": conflict_reason == "EVAL_CASE_SELECTION_MODES_CONFLICT",
+        },
+        {
+            "id": "exact-windows-evals-have-explicit-bounded-envelopes",
+            "passed": bool(
+                all(
+                    registry_by_id.get(case_id, {}).get("timeout_seconds") == 90
+                    and registry_by_id[case_id].get("argv") == argv
+                    and registry_by_id[case_id].get("expected_ok") is True
+                    for case_id, argv in WINDOWS_EXPLICIT_TIMEOUT_COMMANDS.items()
+                )
+                and registry_by_id[
+                    "context-memory-freshness-contamination-and-coordination"
+                ].get("timeout_seconds")
+                == 300
+                and default_result.get("timeout_seconds") == 30
+                and default_result.get("attempts") == 1
+                and default_result.get("automatic_retries") == 0
+            ),
         },
     ]
 

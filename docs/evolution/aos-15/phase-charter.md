@@ -187,6 +187,10 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
 - P3b7 tách P3b8 chỉ sở hữu explicit `90s` envelope cho exact sáu registry entry và
   focused contract giữ global default `30s`; không đổi behavior, workflow, job timeout
   hoặc retry. P3b/P3c vẫn blocked đến một exact three-platform passing run.
+- P3b8 đã local-verify exact sáu explicit envelope: focused/aggregate diagnostics
+  `13/13 + 21/21`, production-runner replay `6/6` trong `44.412s`; global default,
+  full aggregate `62/62`, portability `83/83`; command/result, workflow/job timeout
+  và retry không đổi. Hosted proof vẫn pending.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

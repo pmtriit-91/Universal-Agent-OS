@@ -36,7 +36,7 @@
     {
       "entrypoint": "_tools/eval_diagnostics/test_structured_diagnostics.py",
       "owner": "eval-diagnostics-structured-acceptance",
-      "role": "structured-bounded-fallback-evaluate-and-timeout-contracts",
+      "role": "structured-bounded-fallback-evaluate-timeout-and-exact-registry-envelope-contracts",
       "depends_on": ["_tools/eval_diagnostics/test_support.py"],
       "focused_shard": "_tools/eval_diagnostics/test_structured_diagnostics.py"
     },
