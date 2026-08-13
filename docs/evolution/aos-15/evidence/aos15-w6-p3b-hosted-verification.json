@@ -10,10 +10,10 @@
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
     "automatic_rerun_authorized": false,
     "latest_authorized_tuple": {
-      "head_sha": "8e5953a1413b05461aac3a7c771fb5d92cbf3ddc",
+      "head_sha": "72d0b5cd2f3de1a7df0d8b401cbc590e6f3f6ca8",
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
       "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
-      "consumed_by_run_id": 31687055212
+      "consumed_by_run_id": 31692165092
     },
     "policy_remediation_authority": {
       "authorized": true,
@@ -22,7 +22,7 @@
     }
   },
   "source_freeze": {
-    "head_sha": "8e5953a1413b05461aac3a7c771fb5d92cbf3ddc",
+    "head_sha": "72d0b5cd2f3de1a7df0d8b401cbc590e6f3f6ca8",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
@@ -547,6 +547,86 @@
       },
       "same_head_dispatch_count": 1,
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 8,
+      "run_id": 31692165092,
+      "run_number": 114,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31692165092",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "72d0b5cd2f3de1a7df0d8b401cbc590e6f3f6ca8",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "started_at": "2026-08-13T10:40:49Z",
+      "completed_at": "2026-08-13T11:01:06Z",
+      "duration_seconds": 1217,
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "name": "Verify (ubuntu-latest)",
+          "job_id": 94421677870,
+          "conclusion": "success",
+          "duration_seconds": 112,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 69.435,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 29.934,
+          "artifact_id": 9177877982,
+          "artifact_size_bytes": 1222
+        },
+        {
+          "name": "Verify (macos-latest)",
+          "job_id": 94421677879,
+          "conclusion": "success",
+          "duration_seconds": 322,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 193.368,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 110.8,
+          "artifact_id": 9177977171,
+          "artifact_size_bytes": 1223
+        },
+        {
+          "name": "Verify (windows-latest)",
+          "job_id": 94421677803,
+          "conclusion": "cancelled",
+          "duration_seconds": 1211,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 809.469,
+          "offline_portability": "INCOMPLETE_AT_OUTER_JOB_CEILING",
+          "artifact_id": 9178398542,
+          "artifact_size_bytes": 617,
+          "verified_before_cancellation": {
+            "retention_policy_bounds": "9/9",
+            "retention_archive": "8/8",
+            "retention_archive_duration_seconds": 11.438,
+            "p3b14_hosted_confirmed": true
+          },
+          "cancellation": {
+            "class": "WINDOWS_OUTER_JOB_TIMEOUT",
+            "job_timeout_minutes": 20,
+            "active_shard": "restore-admission-and-backup-guards",
+            "active_shard_elapsed_seconds": 102.6,
+            "active_shard_timeout_seconds": 120,
+            "exception_type": "KeyboardInterrupt",
+            "automatic_retry": false
+          }
+        }
+      ],
+      "artifacts": {
+        "count": 3,
+        "retention_days": 5,
+        "all_redacted": true,
+        "all_bound_to_exact_tuple": true,
+        "windows_portability_summary_absent_because_step_was_cancelled": true,
+        "raw_logs_downloaded": false,
+        "targeted_log_filter_streamed_only": true
+      },
+      "same_head_dispatch_count": 1,
+      "automatic_reruns": 0
     }
   ],
   "findings": [
@@ -908,7 +988,7 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b14-windows-retention-archive-apply",
-        "status": "LOCALLY_VERIFIED_PENDING_HOSTED_PROOF",
+        "status": "HOSTED_CONFIRMED_BY_RUN_114",
         "writable_owner": "canonical transaction fixture JSON bytes plus focused retention-archive fail-closed scenario contract",
         "root_cause": "On Windows, the shared transaction fixture writer used Path.write_text, which produced CRLF worktree bytes for project/adapter-fingerprint.json. With workflow core.autocrlf=true, Git stored the fixture blob with LF. Retention archive preflight bound the CRLF worktree digest while staged verification read the LF Git blob, so apply failed closed with PORTABILITY_PUBLISH_FAILED and nested RETENTION_ARCHIVE_GIT_AUTHORITY_MISMATCH; the scenario then dereferenced an absent receipt.",
         "remediation": {
@@ -972,8 +1052,56 @@
         "hosted_rerun_performed": false
       }
     },
+    "post_run_114": {
+      "task_id": "aos15-w6-p3b15-windows-job-ceiling",
+      "status": "LOCALLY_VERIFIED_PENDING_HANDOFF",
+      "material_finding": "Run 114 hosted-confirms P3b14 because Windows retention-policy-bounds passes 9/9 and retention-archive passes 8/8 in 11.438 seconds. Ubuntu and macOS pass their full jobs, and Windows bounded evals pass 62/62 in 809.469 seconds. The only failure class is the outer 20-minute Windows job ceiling, which cancels portability during restore-admission-and-backup-guards after 102.6 of its independent 120-second shard envelope.",
+      "architecture_challenge": {
+        "rejected": [
+          "Rerun the consumed run 114 tuple without changing its deterministic 20-minute outer ceiling.",
+          "Remove all job supervision and inherit GitHub's six-hour default because checkout, setup or publication would then lack a practical outer cost bound.",
+          "Raise per-eval, per-shard or retry envelopes because no inner supervisor failed and run 114 used zero retry.",
+          "Raise Linux or macOS ceilings because both platforms completed in under six minutes."
+        ],
+        "recovery": "Bind timeout-minutes to the matrix: retain 20 minutes for Ubuntu and macOS and assign Windows 45 minutes. Preserve all per-eval and 120-second per-shard supervision, one attempt, zero retry, case set, commands, expected results and production behavior.",
+        "quota_observation": "Poll only compact run/job state at sparse intervals while active; inspect bounded artifact summaries once at terminal state and stream only exact diagnostic log patterns when a summary is absent.",
+        "rollback": "Revert only the matrix timeout binding and its contract/evidence if the new run exposes a different deterministic owner. Never rerun a consumed tuple automatically."
+      },
+      "planned_workflow_contract": {
+        "timeout_expression": "matrix.timeout_minutes",
+        "job_timeout_minutes_by_os": {
+          "Linux": 20,
+          "macOS": 20,
+          "Windows": 45
+        },
+        "inner_supervision_changed": false,
+        "production_behavior_changed": false
+      },
+      "final_review": {
+        "verdict": "PASS",
+        "capacity": {
+          "source_test_growth_lines": "12/80",
+          "documentation_growth_lines": "48/100",
+          "data_growth_bytes": "5938/16384"
+        },
+        "verification": {
+          "workflow_and_whitespace": "12/12",
+          "documentation_governance": "6/6",
+          "phase_review_contract": "6/6",
+          "portable_paths": "12/12",
+          "release_provenance": "10/10",
+          "publication_readiness": "4/4",
+          "core": "437/437"
+        },
+        "blockers": [],
+        "material_findings": [],
+        "production_or_inner_supervisor_mutation": false,
+        "hosted_rerun_performed": false
+      },
+      "hosted_dispatch_authorized": false
+    },
     "automatic_rerun": false,
-    "next_dispatch_gate": "Complete P3b14 content/handoff/refresh and terminal replay on one clean exact head. Then pin head, range base and workflow digest and dispatch exactly one new release-profile hosted run; no automatic rerun is authorized."
+    "next_dispatch_gate": "Complete P3b15 Final Review, content/handoff/refresh and terminal workflow-contract replay on one clean exact head. Then pin the new head, P3a range base and new workflow digest and dispatch exactly one new release-profile run under the owner's explicit post-run-114 authority; no automatic rerun is authorized."
   },
   "local_verification": [
     {

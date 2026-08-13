@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #113
-REMEDIATION_REQUIRED; P3b14 LOCAL PASS**
+Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #114
+OUTER TIMEOUT; P3b15 ACTIVE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -1303,6 +1303,18 @@ autocrlf-model đều `8/8`, transaction regressions `63/63`, aggregate `62/62`,
 portability `83/83`, zero retry; production archive, workflow, case set, timeout và
 retention semantics không đổi. Hosted proof vẫn chờ content/handoff/refresh cùng
 terminal replay trên exact clean head.
+
+P3b14 content/handoff/refresh là `2526841`/`4e6d6bf`/`72d0b5c`; terminal replay
+pass `8/8 + 8/8 + 62/62 + 83/83`. Run #114 dispatch đúng một lần trên exact head,
+attempt `1`, zero rerun. Linux/macOS pass toàn job; Windows pass bounded `62/62`,
+`retention-policy-bounds 9/9` và `retention-archive 8/8`, nên P3b14 được
+hosted-confirmed. Outer job ceiling `20m` sau đó cancel portability ở shard restore
+đang chạy `102.6/120s`, không có assertion hoặc inner timeout mới.
+
+P3b15 chỉ đổi workflow timeout sang matrix: Linux/macOS giữ `20m`, Windows `45m`;
+giữ per-eval/per-shard supervisor, case/command/result, attempt `1`, zero retry và
+production behavior. Không rerun tuple #114; hosted run mới cần content/handoff/
+refresh, terminal replay và exact workflow digest mới.
 
 ## Acceptance theo sub-plan còn mở
 

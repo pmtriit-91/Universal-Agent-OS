@@ -494,6 +494,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   apply result và fail closed trước receipt dereference. Focused default/autocrlf
   `8/8 + 8/8`, transaction regressions `63/63`, aggregate `62/62`, portability
   `83/83`, zero retry; production archive/workflow/retention semantics không đổi.
+- P3b14 content `2526841`, handoff `4e6d6bf` với receipt
+  `handoff-74f61f4cadf7cb89a5993d51`, refresh `72d0b5c`; terminal replay pass
+  `8/8 + 8/8 + 62/62 + 83/83`. Run
+  [#114](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31692165092)
+  dispatch đúng một lần, attempt `1`, zero rerun. Linux/macOS pass toàn job;
+  Windows pass bounded `62/62`, retention policy `9/9` và retention archive `8/8`,
+  hosted-confirm P3b14. Outer job ceiling `20m` cancel portability tại
+  `restore-admission-and-backup-guards` sau `102.6/120s`; không có assertion failure
+  hoặc inner timeout mới.
+- P3b15 claim `e6ca04d`: workflow timeout chuyển sang matrix, Linux/macOS giữ `20m`,
+  Windows nhận `45m`. Per-eval/per-shard supervisor, heartbeat, process-tree kill,
+  case/command/result, one attempt, zero retry và production behavior không đổi.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -520,10 +532,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review, content/handoff/refresh P3b14 và terminal replay trên exact
-   clean head; không rerun #113.
-2. Pin exact head/range-base/workflow digest rồi dispatch đúng một hosted release run;
-   không automatic rerun.
+1. Hoàn tất Final Review, content/handoff/refresh P3b15 và terminal replay trên exact
+   clean head; không rerun #114.
+2. Pin exact head/range-base/workflow digest mới rồi dispatch đúng một hosted release
+   run; polling thưa, không automatic rerun.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

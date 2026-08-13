@@ -80,7 +80,13 @@ def main() -> None:
             {
                 "id": "hosted-evals-isolate-offline-portability",
                 "passed": (
-                    "timeout-minutes: 20" in workflow
+                    "timeout-minutes: ${{ matrix.timeout_minutes }}" in workflow
+                    and "- os: ubuntu-latest\n            timeout_minutes: 20"
+                    in workflow
+                    and "- os: macos-latest\n            timeout_minutes: 20"
+                    in workflow
+                    and "- os: windows-latest\n            timeout_minutes: 45"
+                    in workflow
                     and "--exclude-case-id continuity-offline-portability" in workflow
                     and "python .agents/_tools/test-continuity-portability.py"
                     in workflow

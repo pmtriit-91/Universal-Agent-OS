@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 P3b14 LOCAL PASS, HOSTED PROOF PENDING**
+Trạng thái phase: **W1–W5 VERIFIED; W6 P3b14 HOSTED-CONFIRMED, P3b15 ACTIVE**
 
 ## Vai trò và lịch sử projection
 
@@ -220,6 +220,11 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   transaction regressions `63/63`, aggregate `62/62`, portability `83/83`, zero
   retry; production archive, case set, workflow, timeout và retention semantics giữ
   nguyên. Hosted proof mới chỉ được dispatch sau terminal replay trên clean head.
+- Run #114 hosted-confirm P3b14: Windows pass bounded `62/62`, retention policy
+  `9/9` và retention archive `8/8`; Linux/macOS pass toàn job. Failure duy nhất là
+  outer job timeout `20m` cancel Windows giữa restore shard đang còn dưới independent
+  `120s` bound. P3b15 chỉ tăng riêng Windows lên `45m`, giữ Linux/macOS `20m`, mọi
+  inner supervisor, case set, retry và production behavior.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

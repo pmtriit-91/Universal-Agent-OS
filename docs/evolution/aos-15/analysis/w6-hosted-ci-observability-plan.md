@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **P3b RUN #113 REMEDIATION_REQUIRED; P3b14 LOCAL PASS**
+Trạng thái: **P3b RUN #114 OUTER TIMEOUT; P3b15 ACTIVE**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -451,6 +451,25 @@ zero retry. Ruff/Pyright/compile và Core `437/437` sạch. Final Review là
 **PASS_AFTER_REMEDIATION** vì compile/focused replay đã bắt và sửa hai blocker cục bộ
 trước full suite. Chưa dispatch hosted run trong P3b14 working transaction.
 
+### P3b15 — Run #114 và Windows outer job ceiling
+
+P3b14 handoff/refresh `4e6d6bf`/`72d0b5c`; terminal replay pass
+`8/8 + 8/8 + 62/62 + 83/83`. Exact tuple được dispatch đúng một lần thành run
+[#114](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31692165092),
+attempt `1`, zero rerun. Ubuntu pass `62/62 + 83/83` trong `112s`; macOS pass đủ
+trong `322s`. Windows pass bounded evals `62/62` trong `809.469s`; portability tiếp
+tục pass `retention-policy-bounds 9/9` và `retention-archive 8/8` trong `11.438s`,
+hosted-confirm P3b14. Job sau đó bị GitHub cancel đúng outer ceiling `20m11s` khi
+`restore-admission-and-backup-guards` đang ở `102.6/120s`; stack là
+`KeyboardInterrupt`, không phải assertion failure hay inner timeout.
+
+P3b15 giữ Ubuntu/macOS ở `20m`, gán riêng Windows `45m` bằng matrix timeout. Trần
+`45m` đủ cho một lượt hiện tại và vẫn tránh GitHub default `6h`; mọi per-eval,
+per-shard `120s`, heartbeat, process-tree kill, case/command/result, attempt `1`,
+zero retry và production behavior không đổi. Polling hosted chuyển sang nhịp thưa:
+chỉ đọc run/job compact state, đọc artifacts một lần khi terminal và chỉ stream exact
+log pattern nếu compact summary vắng mặt.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
@@ -458,8 +477,8 @@ ghi `diagnostic`; không được satisfy P3b. Không tạo ma trận OS×shard 
 
 ### P3b release evidence
 
-Sau P3b14 content/handoff/refresh và terminal replay trên clean head mới được pin
-exact tuple cho đúng một release profile mới. Nếu pass, ghi P3b evidence rồi chạy
+Sau P3b15 Final Review, content/handoff/refresh và terminal replay trên clean head mới
+được pin exact tuple cho đúng một release profile mới. Nếu pass, ghi P3b evidence rồi chạy
 Cumulative Phase Review Gate trước P3c; nếu fail, không rerun tự động, ghi terminal
 summary và mở remediation hữu hạn.
 

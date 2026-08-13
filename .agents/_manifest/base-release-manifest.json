@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b14-windows-retention-archive-apply",
-  "created_at": "2026-08-13T10:23:59Z",
+  "release_id": "aos15-w6-p3b15-windows-job-ceiling",
+  "created_at": "2026-08-13T14:38:52Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "874076193f2b0ad81ebf5f8aab31cae7d2a853f7"
+    "created_from_repository_head": "e6ca04d41fc7474b0077f86b7e8f447cd971f23a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1055,7 +1055,7 @@
     {
       "path": "_tools/lifecycle/test_committed_whitespace.py",
       "type": "file",
-      "sha256": "3d14d95ecf38971229943eb1a04c4cd9355750c5e9d4216cccd432dd9ad5b55d"
+      "sha256": "2f03d077683e3c71ca8f0ff4984eff3fd86834f8da03bab8899ee572aa585a0d"
     },
     {
       "path": "_tools/lifecycle/test_core_validation.py",
