@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a/P3b0/P3b1 HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #107
-REMEDIATION_REQUIRED; P3b2a1 FINAL REVIEW PASS; ZERO HOSTED DISPATCH**
+Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #110
+REMEDIATION_REQUIRED; P3b7 FINAL REVIEW PASS**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -1199,6 +1199,24 @@ direct `_tools` root giữ `40/40`. Final Review P3b6c: **PASS**. Capacity `ADMI
 actual `23/100` source-test, `33/140` documentation, `864/32768` data; zero
 workflow/dispatch/retry mutation.
 
+P3b6 terminal head `5e3ef20` local-replay aggregate `62/62` trong `207.079s` và
+portability `83/83` trong `152.042s`, zero retry. Exact tuple được dispatch đúng một
+lần thành run #110, attempt `1`, zero rerun: Linux/macOS pass đủ `62/62 + 83/83`;
+Windows pass `56/62`, rồi đúng sáu non-contiguous command eval timeout ở implicit
+default `30s`; portability skip. Ba P3b6 concern không tái xuất hiện, nên các child
+được hosted-confirmed nhưng P3b vẫn `REMEDIATION_REQUIRED`.
+
+P3b7 architecture challenge trả **STOP_AND_SPLIT** sang
+`aos15-w6-p3b8-exact-windows-eval-envelopes`. P3b8 chỉ được đặt explicit `90s` cho
+exact sáu registry entry và thêm focused contract giữ global default `30s`. Không
+đổi command, expected result, case set, production source, workflow, job timeout,
+heartbeat, process supervisor hoặc zero-retry policy. Global timeout increase, blind
+rerun #110 và acceptance `56/62` đều bị loại. P3b8 phải có claim/Capacity/Final
+Review/content/handoff/refresh riêng trước một local replay và exact dispatch mới.
+Final Review P3b7: **PASS**. Capacity `ADMITTED`: `0/0` source-test, `70/180` docs,
+`6240/32768` data; governance/static/Core/lifecycle sạch, zero workflow mutation,
+zero dispatch/rerun và blocker P3b còn lại có exact owner P3b8.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -1213,7 +1231,7 @@ workflow/dispatch/retry mutation.
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
   pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
-  cùng startup-failure run #108 và Windows-failure run #109 là failure evidence,
+  cùng startup-failure run #108 và Windows-failure runs #109/#110 là failure evidence,
   không thỏa acceptance và không được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.

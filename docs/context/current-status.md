@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-11
+Cập nhật: 2026-08-13
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -402,6 +402,20 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   read; successful acquisition vẫn validate metadata, legacy/corrupt vẫn fail closed.
   Primitive `10/10`, Context Memory/Continuity adoption `6/6 + 6/6`, stale-lock
   aggregate `4/4`; zero workflow/dispatch/retry mutation.
+- P3b6c content `5b46bf5`, handoff `9e7e9c5` với receipt
+  `handoff-5974f8074fbe72fd870711e1`, refresh `2d674d3` và warm projection `5e3ef20`.
+  Terminal local replay pass aggregate `62/62` trong `207.079s` và portability
+  `83/83` trong `152.042s`, zero retry.
+- Exact tuple head `5e3ef20`, base `72d5eab`, workflow digest `ad7dd5e6…` được dispatch
+  đúng một lần thành run
+  [#110](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31674285716),
+  attempt `1`, zero rerun. Linux/macOS pass `62/62 + 83/83`; Windows đạt `56/62`
+  rồi sáu non-contiguous command eval timeout ở implicit default `30s`. Ba compact
+  artifact đều redacted, bind exact tuple và upload thành công.
+- P3b7 claim `d797411`. Architecture challenge xác nhận P3b6 remediation không tái
+  lỗi và tách `aos15-w6-p3b8-exact-windows-eval-envelopes`: exact sáu entry nhận
+  explicit `90s`, global default vẫn `30s`, không đổi command/case/expected result,
+  workflow/job timeout hoặc retry. Không rerun #110.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -428,10 +442,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit/handoff/refresh P3b6c sau Final Review; không rerun #109.
-2. Sau terminal refresh của cả ba child, replay local acceptance, pin exact terminal
-   tuple và dispatch đúng một release run mới theo continuing owner authority, zero
-   automatic rerun.
+1. Final Review rồi commit/handoff/refresh P3b7 evidence; không rerun #110.
+2. Claim và hoàn tất bounded P3b8 exact Windows eval envelopes; sau terminal refresh
+   replay local acceptance, pin exact tuple và dispatch đúng một release run mới,
+   zero automatic rerun.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

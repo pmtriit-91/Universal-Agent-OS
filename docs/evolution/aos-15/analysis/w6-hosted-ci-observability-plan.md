@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **OWNER APPROVED; P3b2a1 FINAL REVIEW PASS; ZERO HOSTED DISPATCH**
+Trạng thái: **P3b RUN #110 REMEDIATION_REQUIRED; P3b7 FINAL REVIEW PASS**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -251,6 +251,37 @@ Focused trace chứng minh thứ tự `kernel-lock → metadata-read`, primitive
 Context Memory adoption `6/6`, Continuity transaction adoption `6/6` và stale-lock
 aggregate pass đủ `4/4` proof. Workflow, action pin và retry/dispatch policy không
 đổi; hosted Windows proof chỉ được mở sau terminal handoff/refresh và local replay.
+
+### P3b7 — Run #110 và exact timeout-envelope split
+
+Terminal P3b6 head `5e3ef20`, P3a base `72d5eab` và workflow digest
+`ad7dd5e6…` được dispatch đúng một lần thành run
+[#110](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31674285716),
+attempt `1`, zero rerun. Linux pass `62/62 + 83/83`; macOS pass
+`62/62 + 83/83`. Windows pass `56/62` rồi sáu command eval không liền kề cùng timeout
+ở implicit default `30s`; portability bị skip. Ba compact artifact đều redacted,
+bind exact tuple, retention `5` ngày và upload thành công.
+
+Không còn failure thuộc process contamination, fixture CRLF hay lock ordering của
+P3b6. Sáu command giữ nguyên đều pass local trên exact head; command chậm nhất
+`20.188s`. Chúng là `v8-v9-migration-transactions`, `update-transaction-recovery`,
+`release-manifest-provenance`, `continuity-catalog-lifecycle`,
+`continuity-core-dependency-handoff-contracts` và
+`continuity-core-privacy-terminal-contracts`.
+
+Architecture challenge loại tăng global default, tăng job timeout, blind rerun,
+đổi production/expected result hoặc nhận `56/62` là pass. P3b8 chỉ sở hữu sáu entry
+registry cùng focused contract: đặt explicit `90s`, giữ global default `30s`, case
+set/command/expected result/workflow không đổi, heartbeat `5s`, attempt `1`, zero
+retry. Sau P3b8 terminal refresh mới replay local acceptance và pin một exact tuple
+mới; run #110 không được rerun.
+
+Final Review P3b7: **PASS**. Evidence giữ đủ bốn attempt, bind run #110 vào exact
+head/base/workflow và không lưu raw log/secret. Capacity `ADMITTED`: actual `0/0`
+source-test, `70/180` documentation, `6240/32768` data. Documentation/phase
+`6/6 + 6/6`, whitespace/manual-CI `12/12`, portable paths `12/12`, provenance
+`10/10`, publication `4/4`, capacity governance `10/10 + 6/6`, growth
+`9/9 + 12/12`, Core `436/436` và lifecycle `BOUND`; zero source/workflow/dispatch.
 
 ### P3b2c — Optional targeted diagnostic profile
 

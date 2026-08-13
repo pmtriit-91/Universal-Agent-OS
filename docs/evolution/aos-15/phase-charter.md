@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 ACTIVE sau P3b2a1 Final Review PASS**
+Trạng thái phase: **W1–W5 VERIFIED; W6 P3b RUN #110 REMEDIATION_REQUIRED**
 
 ## Vai trò và lịch sử projection
 
@@ -180,6 +180,13 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   successful acquisition vẫn validate metadata, còn legacy/empty/corrupt tiếp tục
   fail closed. Primitive `10/10`, hai adoption suite `6/6 + 6/6` và aggregate `4/4`;
   workflow/retry không đổi. Hosted proof mới chỉ mở sau handoff/refresh và local replay.
+- Run #110 trên terminal head `5e3ef20` hosted-confirm ba P3b6 remediation: Linux/macOS
+  pass đủ, Windows đạt `56/62` và không tái hiện contamination/CRLF/lock failure. Sáu
+  non-contiguous command eval còn lại cùng timeout ở implicit default `30s`; run
+  attempt `1`, zero rerun, ba compact artifact upload thành công.
+- P3b7 tách P3b8 chỉ sở hữu explicit `90s` envelope cho exact sáu registry entry và
+  focused contract giữ global default `30s`; không đổi behavior, workflow, job timeout
+  hoặc retry. P3b/P3c vẫn blocked đến một exact three-platform passing run.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 
