@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #113
-REMEDIATION_REQUIRED; P3b9 ACTIVE**
+REMEDIATION_REQUIRED; P3b14 LOCAL PASS**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -1293,6 +1293,16 @@ P3b12 được hosted-confirmed. Windows portability sau đó fail không-timeou
 case còn lại chưa chạy. Compact output chưa giữ apply `reason_codes`, nên P3b13 chỉ
 ghi evidence và **STOP_AND_SPLIT** sang P3b14; không timeout increase, blind rerun,
 exception suppression hoặc behavior change trước focused diagnostic.
+
+P3b14 claim `8740761` xác nhận root cause tại fixture authority byte boundary:
+Windows `Path.write_text` tạo CRLF nhưng `core.autocrlf=true` lưu Git blob LF, làm
+archive preflight/staged verifier bind hai byte stream khác nhau. Shared fixture giờ
+dùng canonical `json_bytes`/`write_bytes`; archive scenario kiểm đầy đủ apply result
+và fail closed với outer+nested reason trước receipt dereference. Focused default và
+autocrlf-model đều `8/8`, transaction regressions `63/63`, aggregate `62/62`,
+portability `83/83`, zero retry; production archive, workflow, case set, timeout và
+retention semantics không đổi. Hosted proof vẫn chờ content/handoff/refresh cùng
+terminal replay trên exact clean head.
 
 ## Acceptance theo sub-plan còn mở
 

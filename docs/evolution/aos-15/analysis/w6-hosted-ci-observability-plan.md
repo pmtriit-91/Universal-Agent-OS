@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **P3b RUN #113 REMEDIATION_REQUIRED; P3b13 ACTIVE**
+Trạng thái: **P3b RUN #113 REMEDIATION_REQUIRED; P3b14 LOCAL PASS**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -430,6 +430,27 @@ documentation/phase, portability,
 provenance, publication, workflow/whitespace, capacity/growth và Core `437/437`
 sạch. Zero source/workflow/dispatch/rerun; blocker có exact owner P3b14.
 
+### P3b14 — Canonical Windows fixture và archive fail-closed
+
+Focused diagnostic tái hiện exact apply failure: transaction fixture writer dùng
+`Path.write_text`, nên Windows tạo CRLF cho `project/adapter-fingerprint.json`; với
+`core.autocrlf=true`, Git blob lại canonicalize thành LF. Preflight bind digest
+worktree CRLF nhưng staged archive verifier đọc blob LF, trả
+`PORTABILITY_PUBLISH_FAILED` với nested
+`RETENTION_ARCHIVE_GIT_AUTHORITY_MISMATCH`; scenario cũ dereference receipt vắng mặt.
+
+Remediation chỉ đổi shared test fixture sang canonical `json_bytes` qua
+`Path.write_bytes` và bắt scenario kiểm `ok + artifact_manifest + receipt` trước mọi
+dereference. Failure path giữ bounded outer reason cùng nested error; modeled
+Windows contract khóa việc không gọi text writer. Production archive, retention
+semantics, workflow, case IDs, `120s` shard, attempt `1` và zero retry không đổi.
+
+Focused pass `8/8` ở cả default và `core.autocrlf=true`; transaction regressions
+`63/63`, aggregate `62/62` trong `244.73s`, portability `83/83` trong `280.727s`,
+zero retry. Ruff/Pyright/compile và Core `437/437` sạch. Final Review là
+**PASS_AFTER_REMEDIATION** vì compile/focused replay đã bắt và sửa hai blocker cục bộ
+trước full suite. Chưa dispatch hosted run trong P3b14 working transaction.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
@@ -437,9 +458,9 @@ ghi `diagnostic`; không được satisfy P3b. Không tạo ma trận OS×shard 
 
 ### P3b release evidence
 
-Sau P3b13 handoff/refresh, inventory rồi claim P3b14 độc lập. Chỉ sau P3b14 Final
-Review, content/handoff/refresh và terminal replay mới được pin exact tuple cho một
-release profile mới. Nếu pass, ghi P3b evidence và mở P3c; nếu fail, ghi terminal
+Sau P3b14 content/handoff/refresh và terminal replay trên clean head mới được pin
+exact tuple cho đúng một release profile mới. Nếu pass, ghi P3b evidence rồi chạy
+Cumulative Phase Review Gate trước P3c; nếu fail, không rerun tự động, ghi terminal
 summary và mở remediation hữu hạn.
 
 ## Architecture challenge

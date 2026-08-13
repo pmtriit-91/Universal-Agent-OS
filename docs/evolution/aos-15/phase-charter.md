@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 P3b RUN #113 REMEDIATION_REQUIRED**
+Trạng thái phase: **W1–W5 VERIFIED; W6 P3b14 LOCAL PASS, HOSTED PROOF PENDING**
 
 ## Vai trò và lịch sử projection
 
@@ -213,6 +213,13 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   result thiếu receipt và scenario phát `KeyError`; P3b13 tách P3b14 chỉ sở hữu
   exact archive apply/fail-closed scenario boundary. P3b/P3c vẫn blocked; #113 không
   được rerun và timeout/workflow/retention semantics không được nới.
+- P3b14 đã xác nhận root cause là test fixture JSON dùng host text newline: Windows
+  worktree CRLF khác Git blob LF dưới `core.autocrlf=true`, làm staged archive
+  authority mismatch. Fixture đã chuyển sang canonical byte writer; scenario kiểm
+  apply result và fail closed trước receipt dereference. Focused `8/8 + 8/8`,
+  transaction regressions `63/63`, aggregate `62/62`, portability `83/83`, zero
+  retry; production archive, case set, workflow, timeout và retention semantics giữ
+  nguyên. Hosted proof mới chỉ được dispatch sau terminal replay trên clean head.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

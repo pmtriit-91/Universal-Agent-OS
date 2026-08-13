@@ -10,6 +10,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from agent_os_context_memory import json_bytes
 from agent_os_continuity_transactions import (
     CATALOG_REL,
     MIGRATION_REGISTRY_REL,
@@ -37,9 +38,7 @@ W3 = load_w3_fixture_module()
 
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    path.write_bytes(json_bytes(value))
 
 
 def sha256(path: Path) -> str:

@@ -486,6 +486,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   portability/provenance/publication/capacity/growth,
   workflow/whitespace và Core `437/437` sạch. Zero source/workflow/dispatch/rerun;
   blocker còn lại có exact owner P3b14.
+- P3b14 claim `8740761` đã tái hiện exact Windows mismatch: fixture
+  `project/adapter-fingerprint.json` là CRLF trong worktree nhưng LF trong Git blob
+  khi `core.autocrlf=true`, khiến archive apply trả
+  `PORTABILITY_PUBLISH_FAILED/RETENTION_ARCHIVE_GIT_AUTHORITY_MISMATCH`. Shared test
+  fixture đã dùng canonical `json_bytes` qua byte writer; retention scenario kiểm
+  apply result và fail closed trước receipt dereference. Focused default/autocrlf
+  `8/8 + 8/8`, transaction regressions `63/63`, aggregate `62/62`, portability
+  `83/83`, zero retry; production archive/workflow/retention semantics không đổi.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -512,9 +520,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Final Review rồi content/handoff/refresh P3b13; không rerun #113.
-2. Inventory và claim P3b14 trên refreshed base; capture exact Windows archive apply
-   reason, sửa đúng owner và fail-closed focused contract trước mọi dispatch mới.
+1. Hoàn tất Final Review, content/handoff/refresh P3b14 và terminal replay trên exact
+   clean head; không rerun #113.
+2. Pin exact head/range-base/workflow digest rồi dispatch đúng một hosted release run;
+   không automatic rerun.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind
    exact commit mới hoàn tất P3b. P3c vẫn blocked đến đó; Cumulative Phase Review
    Gate vẫn là trigger trước AOS-15 release/handoff và AOS-16.

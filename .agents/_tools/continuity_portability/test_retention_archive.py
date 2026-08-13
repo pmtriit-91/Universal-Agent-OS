@@ -10,12 +10,14 @@ import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
+from typing import Any
+from unittest.mock import patch
 
 TOOLS_DIR = Path(__file__).resolve().parents[1]
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from agent_os_context_memory import receipt_hash
+from agent_os_context_memory import json_bytes, receipt_hash
 from agent_os_continuity_portability import (
     ARCHIVE_DIR_AGENT_REL,
     ARCHIVE_FIELDS,
@@ -31,6 +33,7 @@ from agent_os_continuity_portability import (
 )
 from continuity_portability.test_support import (
     SOURCE_ROOT,
+    initialize_w4,
     prepare_fixture,
     write_json,
 )
@@ -62,7 +65,7 @@ def scenario_archive_lifecycle_and_provenance(cases: list[tuple[str, bool]]) -> 
             True,
             expected_operation="archive",
         )
-        archive_manifest = applied.get("artifact_manifest", {})
+        archive_manifest, archive_receipt = require_archive_apply(applied)
         archive_path = (
             root
             / "project/context/continuity-archives"
@@ -90,11 +93,11 @@ def scenario_archive_lifecycle_and_provenance(cases: list[tuple[str, bool]]) -> 
                     == archive_manifest["inventory_sha256"]
                     and archive_manifest["summary"]["source_deleted"] is False
                     and (archive_path / "continuity-archive-manifest.json").is_file()
-                    and service.validate_archive_manifest(archive_manifest) == [],
+                    and service.validate_archive_manifest(archive_manifest) == []
+                    and modeled_windows_fixture_json_is_canonical(),
                 ),
             ]
         )
-        archive_receipt = applied["receipt"]
         archive_payload = next(
             archive_path / entry["storage_path"]
             for entry in archive_manifest["entries"]
@@ -151,6 +154,56 @@ def scenario_archive_lifecycle_and_provenance(cases: list[tuple[str, bool]]) -> 
                 ),
             ]
         )
+
+
+def require_archive_apply(
+    result: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    manifest = result.get("artifact_manifest")
+    receipt = result.get("receipt")
+    if (
+        result.get("ok") is not True
+        or not isinstance(manifest, dict)
+        or not isinstance(receipt, dict)
+    ):
+        reason_codes = result.get("reason_codes")
+        bounded_reasons = (
+            ",".join(str(item) for item in reason_codes[:8])
+            if isinstance(reason_codes, list)
+            else "PORTABILITY_ARCHIVE_APPLY_RESULT_INVALID"
+        )
+        bounded_error = str(result.get("error", ""))[:480]
+        detail = f"; {bounded_error}" if bounded_error else ""
+        raise RuntimeError(f"archive apply failed closed: {bounded_reasons}{detail}")
+    return manifest, receipt
+
+
+def modeled_windows_fixture_json_is_canonical() -> bool:
+    document = {"schema_version": 1, "project_id": "windows-newline-model"}
+    with tempfile.TemporaryDirectory(prefix="aos15-p3b14-newline-") as temporary:
+        path = Path(temporary) / "fixture.json"
+        with patch.object(
+            Path,
+            "write_text",
+            side_effect=AssertionError("fixture JSON must not use host text newlines"),
+        ):
+            initialize_w4().write_json(path, document)
+        content = path.read_bytes()
+        try:
+            require_archive_apply(
+                {
+                    "ok": False,
+                    "reason_codes": ["PORTABILITY_PUBLISH_FAILED"],
+                    "error": "RETENTION_ARCHIVE_GIT_AUTHORITY_MISMATCH",
+                }
+            )
+        except RuntimeError as error:
+            fail_closed = "PORTABILITY_PUBLISH_FAILED" in str(
+                error
+            ) and "RETENTION_ARCHIVE_GIT_AUTHORITY_MISMATCH" in str(error)
+        else:
+            fail_closed = False
+        return content == json_bytes(document) and b"\r" not in content and fail_closed
 
 
 def scenario_schema_runtime_field_parity(cases: list[tuple[str, bool]]) -> None:

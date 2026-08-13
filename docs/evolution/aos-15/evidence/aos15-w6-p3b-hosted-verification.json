@@ -908,8 +908,41 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b14-windows-retention-archive-apply",
-        "status": "PLANNED_NOT_CLAIMED",
-        "writable_owner": "retention archive apply boundary plus focused retention-archive scenario contract",
+        "status": "LOCALLY_VERIFIED_PENDING_HOSTED_PROOF",
+        "writable_owner": "canonical transaction fixture JSON bytes plus focused retention-archive fail-closed scenario contract",
+        "root_cause": "On Windows, the shared transaction fixture writer used Path.write_text, which produced CRLF worktree bytes for project/adapter-fingerprint.json. With workflow core.autocrlf=true, Git stored the fixture blob with LF. Retention archive preflight bound the CRLF worktree digest while staged verification read the LF Git blob, so apply failed closed with PORTABILITY_PUBLISH_FAILED and nested RETENTION_ARCHIVE_GIT_AUTHORITY_MISMATCH; the scenario then dereferenced an absent receipt.",
+        "remediation": {
+          "fixture_boundary": "Write fixture JSON with canonical json_bytes through Path.write_bytes so worktree and Git authority bind identical bytes on every host.",
+          "scenario_boundary": "Require ok, artifact_manifest and receipt before dereference; preserve bounded outer reason codes and nested error in a fail-closed exception.",
+          "modeled_windows_contract": "Assert the fixture writer never calls Path.write_text, emits canonical LF bytes and preserves both failure layers.",
+          "production_archive_changed": false,
+          "workflow_changed": false,
+          "retention_semantics_changed": false,
+          "case_ids_changed": false,
+          "timeout_or_retry_changed": false
+        },
+        "verification": {
+          "focused_retention_archive": "8/8",
+          "focused_core_autocrlf_true": "8/8",
+          "transaction_regressions": "63/63",
+          "bounded_aggregate": "62/62",
+          "offline_portability": "83/83",
+          "automatic_retries": 0,
+          "ruff_pyright_compile": "PASS",
+          "core": "437/437"
+        },
+        "final_review": {
+          "verdict": "PASS_AFTER_REMEDIATION",
+          "capacity": {
+            "source_test_growth_lines": "52/140",
+            "documentation_growth_lines": "47/80",
+            "data_growth_bytes": "2768/12288"
+          },
+          "blockers": [],
+          "material_findings": [
+            "Compile and focused replay caught a misplaced helper block and a missing initialize_w4 import during implementation; both were corrected before the full suites and Final Review."
+          ]
+        },
         "hosted_dispatch_authorized": false
       },
       "final_review": {
@@ -940,7 +973,7 @@
       }
     },
     "automatic_rerun": false,
-    "next_dispatch_gate": "Complete P3b13 evidence handoff and refresh, then inventory and claim P3b14 on the refreshed base. No new hosted dispatch is authorized until P3b14 completes independent Capacity, Final Review, content/handoff/refresh and terminal replay."
+    "next_dispatch_gate": "Complete P3b14 content/handoff/refresh and terminal replay on one clean exact head. Then pin head, range base and workflow digest and dispatch exactly one new release-profile hosted run; no automatic rerun is authorized."
   },
   "local_verification": [
     {
@@ -1212,6 +1245,32 @@
       "total": 83,
       "shards": 11,
       "duration_seconds": 144.38,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b14-retention-archive-focused",
+      "ok": true,
+      "passed": 8,
+      "total": 8,
+      "modeled_core_autocrlf_true_passed": "8/8",
+      "hard_timeout_seconds": 120,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b14-bounded-aggregate",
+      "ok": true,
+      "passed": 62,
+      "total": 62,
+      "duration_seconds": 244.73,
+      "automatic_retries": 0
+    },
+    {
+      "id": "p3b14-offline-portability",
+      "ok": true,
+      "passed": 83,
+      "total": 83,
+      "shards": 11,
+      "duration_seconds": 280.727,
       "automatic_retries": 0
     }
   ],
