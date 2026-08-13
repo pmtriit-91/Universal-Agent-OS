@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-w6-p3b8-exact-windows-eval-envelopes",
+      "title": "Assign exact Windows eval timeout envelopes",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+        ".agents/_tools/eval_diagnostics/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "da652918be9c922df36833bb2a6fe64099cfe35f",
+      "status": "active",
+      "claimed_at": "2026-08-13T07:02:22Z",
+      "updated_at": "2026-08-13T07:02:22Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6eff7bc2d0b0614b21b559ea.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
