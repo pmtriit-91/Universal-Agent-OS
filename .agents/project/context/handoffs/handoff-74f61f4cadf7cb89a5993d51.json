@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-74f61f4cadf7cb89a5993d51",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b14-windows-retention-archive-apply",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "25268417e0e275b1e750e1f97449e2821aa019e3",
+  "created_at": "2026-08-13T10:26:49Z",
+  "verified_outcomes": [
+    "Run 113 root cause is verified at the test fixture authority-byte boundary: Windows Path.write_text produced CRLF worktree bytes while workflow core.autocrlf=true stored LF Git blob bytes, causing PORTABILITY_PUBLISH_FAILED with nested RETENTION_ARCHIVE_GIT_AUTHORITY_MISMATCH.",
+    "The shared transaction fixture now emits canonical json_bytes through Path.write_bytes. The retention archive scenario validates ok, artifact_manifest and receipt before dereference and preserves bounded outer and nested failure reasons.",
+    "Focused retention archive passes 8/8 under default and modeled core.autocrlf=true. Transaction regressions pass 63/63, bounded aggregate 62/62 and portability 83/83 with one attempt and zero retry.",
+    "Production archive behavior, retention semantics, case IDs, workflow, shard timeout and retry policy are unchanged. Ruff, Pyright, compile, governance gates and Core 437/437 pass.",
+    "P3b14 Final Review is PASS_AFTER_REMEDIATION. Exact Capacity is 52/140 source-test lines, 47/80 documentation lines and 2768/12288 data bytes; no blocker remains in task scope."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned release-profile run passes Ubuntu, macOS and Windows on the same exact head. Run 113 remains terminal failure evidence and must not be rerun.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b14 handoff, refresh Context Memory to FRESH, replay focused archive plus 62/62 aggregate and 83/83 portability on the clean exact head, then pin the exact head, P3a range base and workflow digest and dispatch exactly one new hosted release run with zero automatic rerun.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_transactions/test_support.py",
+      "sha256": "e4cc73acf8f6dbe1db9d89b242b466f8b70f979f74494ee36780f83cf5992412",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_retention_archive.py",
+      "sha256": "ab610eb93da1efb866e98b158f2283b3fe136842fcaaafb3120d60eb580360db",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "fea8ff1bb3596a2d1b3536e31389d118f76a56b3183669c7469ac812d1c0fb5d",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "b91b450d1c85916b263fc70fb72ae0261831fec6a8edd119c5774c6519dd950a",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "c0c4ccc8380d301ade18b0d0d69ec0420258cd2613570f694e93ddeb30de515d",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "3524a37e7a564c2316fcdb4aeb1c85e84a1c2a7526b6959bcde2e07c8ce0b19d",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "8409aad168ece8a989eb9fe13980b2a23661025afa4273c5ed201988e3af20f7",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "25268417e0e275b1e750e1f97449e2821aa019e3"
+    }
+  ],
+  "content_sha256": "e9c6be2e04cddd9bc1d5a920d4003dbbe4a41c6c9595d24cac87e5e0d37cb32d"
+}

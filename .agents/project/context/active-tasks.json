@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b14-windows-retention-archive-apply",
-      "title": "Canonicalize Windows fixture authority bytes and fail closed archive apply proof",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/continuity_transactions/test_support.py",
-        ".agents/_tools/continuity_portability/test_retention_archive.py",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "5a204fa52111ff3652893c390e1abf5fb44cd75e",
-      "status": "active",
-      "claimed_at": "2026-08-13T10:08:13Z",
-      "updated_at": "2026-08-13T10:08:13Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-153fc11068ef5bff1a18c19b.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        ".agents/_tools/continuity_transactions/test_support.py",
-        ".agents/_tools/continuity_portability/test_retention_archive.py",
-        ".agents/_tools/agent_os_continuity_portability.py",
-        ".agents/_tools/agent_os_continuity_portability_retention_archive.py",
-        ".agents/_tools/test-continuity-portability.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "beebbf9ebaed1f40f30a8b7a883f8a45e9c0e3378a8dff517a44ea0937dceb8e"
+    "sha256": "102558e2a56a0e6cb971f2d4a4175c1fd021a2be736a12f70cab1176e523167a"
   }
 }
