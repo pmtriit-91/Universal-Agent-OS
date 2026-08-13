@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1cc1336b1f57846d2473788d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b11-run112-windows-timeout-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd",
+  "created_at": "2026-08-13T08:58:30Z",
+  "verified_outcomes": [
+    "Run 112 is bound to workflow_dispatch attempt 1, exact head 9522280d6b3392a3623e4357e13750c2047d01a9, P3a base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and workflow SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5. It was dispatched once and never rerun.",
+    "Linux and macOS passed 62/62 bounded evals plus 83/83 portability cases. Windows passed 59/62; P3b10 migration remediation is hosted-confirmed because v8-v9-migration-transactions passed.",
+    "The only failures were continuity-catalog-lifecycle at 90 seconds and continuity-core-identity-path-contracts plus continuity-core-payload-drift-contracts at 30 seconds. All three used one attempt, zero retry, five-second heartbeat and successful process-tree termination; Windows portability was skipped after the upstream failure.",
+    "Run 111 successful traces ended after final 80.9/25.2/25.2-second heartbeats while run 112 reached 85.8/25.3/25.1 seconds before timeout. Exact-source diagnostic passed the same three commands 3/3 in 31.337 seconds on macOS without command or expected-result changes.",
+    "Architecture challenge assigned only exact 120/60/60-second registry margins to P3b12 and rejected global timeout increases, job-timeout changes, blind rerun, case removal and production behavior changes. Final Review passed with Capacity 0/0 source-test lines, 70/180 documentation lines and 8705/32768 data bytes; all governance gates and Core 437/437 passed."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact release run passes Ubuntu, macOS and Windows. Run 112 is terminal failure evidence and must not be rerun.",
+    "P3b12 must preserve the global 30-second default, all commands and expected results, heartbeat, process-tree termination, one attempt, zero retry, workflow and 20-minute job timeout. It needs independent Capacity, Final Review, content, handoff and refresh checkpoints.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b11 terminal handoff, refresh Context Memory to FRESH, then claim aos15-w6-p3b12-exact-continuity-eval-margins. Change only the three exact registry envelopes to 120/60/60 seconds with a focused contract; do not dispatch or rerun run 112 until P3b12 has completed its own verification, Final Review, content, handoff, refresh and terminal local replay.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "8fef82f95504af82f5ef062391087d38e1bed111f50c36fde88205795233cf1f",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "78ec2651392004245a6d638d8d365e4fc4a4cd8d9d7866133b7567bcf9687050",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "c6f78a8832af22b71af62e80d056fa782130069637097f41ed1a9833dcb23913",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "b49e1b1b687669a125320d6023de3053e62eb9261775548c5f01d30f8d7a26ee",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "4544193334cb48ac74e19b43e8fd9c560a95ebc707dd7942413a19e03226a359",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "d916eed15f2332187c44159a415b3da5a382fa9fc3eca70eff787bf28c7dcd26",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "d02b30f96d5bcbafe1686f87f81d3b18a090ddf928f1e726c504f1a1581d70ec",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "b0f2878341c5acdedd4210e997fe1466ee11b9dd"
+    }
+  ],
+  "content_sha256": "5927436272a320b5df07cdac1603b522cd1cda18680e383d40a4f560df443337"
+}

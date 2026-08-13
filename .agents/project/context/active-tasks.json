@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b11-run112-windows-timeout-evidence",
-      "title": "Record run 112 Windows continuity timeout evidence",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "9522280d6b3392a3623e4357e13750c2047d01a9",
-      "status": "active",
-      "claimed_at": "2026-08-13T08:49:52Z",
-      "updated_at": "2026-08-13T08:49:52Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-709a2d624c2b694b5e97264d.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        ".github/workflows/agent-os-ci.yml",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/run-agent-os-evals.py",
-        "docs/work-governance-contract.md",
-        "docs/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "6a359ffcd58ec1d730cbd7e9f1aac1621a878dd3dbabc05dc3eabe4829795454"
+    "sha256": "6304785bdd490e3127e36f24c264315c35857d946cbc827eefdfa12a9c077e68"
   }
 }
