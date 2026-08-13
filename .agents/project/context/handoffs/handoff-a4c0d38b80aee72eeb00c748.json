@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a4c0d38b80aee72eeb00c748",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b5-windows-hosted-failure-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "20210c4f0ff7545546bd732734c04a8af445b0b1",
+  "created_at": "2026-08-13T03:58:18Z",
+  "verified_outcomes": [
+    "Authorized hosted run 31559108488 (run #109, attempt 1) used exact head 8e8076df7016d484ac528e6f93b4add4efba97e4, exact P3a range base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146, exact workflow SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5, and completed failure without automatic rerun.",
+    "Ubuntu passed bounded evals 62/62 and portability 83/83; macOS passed bounded evals 62/62 and portability 83/83. Windows completed 51/62 bounded evals in 709.468 seconds, then failed; offline portability was correctly skipped after the upstream failure.",
+    "All three compact redacted artifacts uploaded successfully and remained bound to the exact tuple. Windows evidence identified three independently owned concerns: eval process supervision/timeout envelope, continuity fixture canonical LF bytes, and shared Windows lock acquisition ordering.",
+    "Architecture challenge rejected blind timeout increase/rerun, weakened Git evidence comparison, broad PermissionError handling, lock bypass, and a combined remediation. The parent remediation was split sequentially into P3b6a, P3b6b, and P3b6c with independent Capacity, Final Review, content, handoff, and refresh checkpoints.",
+    "P3b5 content checkpoint 20210c4 recorded the failure evidence and decomposition. Capacity was ADMITTED at 0/0 source-test, 66/180 documentation, and 5494/32768 data. Documentation governance 6/6, phase review 6/6, workflow contract 12/12, compact-summary 11/11, portability integration 3/3, publication readiness 4/4, Core 436/436, exact GitHub API read-back, JSON and diff checks passed; Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "P3b6a, P3b6b, and P3b6c must complete sequentially before another hosted dispatch. Run #109 is terminal evidence and must not be rerun.",
+    "P3b and P3c remain blocked until one newly pinned exact tuple passes Ubuntu, macOS, and Windows. Automatic retry remains disabled.",
+    "The upload-artifact Node.js 20 deprecation warning is not the run #109 failure cause and remains a separate follow-up; the full-SHA action pin must not be changed inside Windows remediation.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged, nonblocking, and outside P3b5."
+  ],
+  "next_action": "Commit and push this P3b5 terminal handoff, refresh Context Memory to FRESH, then claim P3b6a only. Implement process-tree-safe per-eval supervision, five-second heartbeat, and a bounded Windows-safe envelope for the 55-case Context Memory suite without changing expected cases or automatic retry policy. Do not open P3b6b or dispatch hosted CI before P3b6a terminal handoff and refresh.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "7f77f61b9c6c336f296a28d1728f26d88903ff842bcf4e9a50ce2e584d8feb9d",
+      "git_commit": "20210c4f0ff7545546bd732734c04a8af445b0b1"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "0c78229dcad241b8ee56cf7d602a11422c9f153968cdce77c92665b97bbaf812",
+      "git_commit": "20210c4f0ff7545546bd732734c04a8af445b0b1"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "b2e0811e4d5b2df4e60ac050e1a9038b524f11f5076b79759bde53c4c89ed637",
+      "git_commit": "20210c4f0ff7545546bd732734c04a8af445b0b1"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "882c61d035484000e0b7a007ee651644e3a52a0307c0d378b2c69aad66a12c7f",
+      "git_commit": "20210c4f0ff7545546bd732734c04a8af445b0b1"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "b272a01fad3bb91e1401468e6d698106b5e92b202bc7e73625ea68a1d84dcce5",
+      "git_commit": "20210c4f0ff7545546bd732734c04a8af445b0b1"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "20210c4f0ff7545546bd732734c04a8af445b0b1"
+    }
+  ],
+  "content_sha256": "e744071553306b1abd4ff03941e0d9f952420a7342902d632515aff2838a1310"
+}
