@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b9-run111-migration-git-timeout-evidence",
-      "title": "Record run 111 migration fixture Git timeout evidence",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "2d0fb97e13031f3540914dc26b773374b0547b34",
-      "status": "active",
-      "claimed_at": "2026-08-13T07:34:29Z",
-      "updated_at": "2026-08-13T07:34:29Z",
-      "evidence": [
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        ".github/workflows/agent-os-ci.yml",
-        ".agents/_tools/migration/test_agent_os_migrations.py",
-        "docs/work-governance-contract.md",
-        "docs/README.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "038b882414c201dde5b7562f7cd9ca394b376609139412b4c9a130d1095fde92"
+    "sha256": "4608423b9b09d79e91907ef270b93f1fc1c1deb9fc3e9849962f5c6cb84441f6"
   }
 }

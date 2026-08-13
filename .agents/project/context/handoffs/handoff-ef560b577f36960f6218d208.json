@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ef560b577f36960f6218d208",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b9-run111-migration-git-timeout-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "8164456f5167941321f38062e9e72ec3b436e3e8",
+  "created_at": "2026-08-13T07:54:24Z",
+  "verified_outcomes": [
+    "Run 111 is durably recorded against exact head 2d0fb97e13031f3540914dc26b773374b0547b34, P3a base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and workflow SHA-256 ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5; it was attempt 1 with one same-head dispatch and zero reruns.",
+    "Linux and macOS passed 62/62 bounded evals plus 83/83 portability cases. Windows passed 61/62; the exact P3b8 outer envelopes held and five formerly timed-out commands passed, so P3b8 is hosted-confirmed.",
+    "The only run-111 failure is the migration fixture inner subprocess.run timeout=30 around git add . while constructing the V9 working baseline on Windows. The outer result returned code 1 with timed_out=false; targeted log filtering was streamed and no raw log was persisted.",
+    "All three compact artifacts were redacted, exact-tuple bound, uploaded with five-day retention. P3b remains REMEDIATION_REQUIRED because one three-platform passing run does not yet exist.",
+    "Architecture challenge rejected outer/global/job timeout increases, blind rerun, a global fixture-Git timeout change, production migration changes and exception suppression. P3b10 owns only an explicit 90-second inner envelope for exact git add . plus a focused contract preserving the 30-second helper default, unchanged behavior and zero retry.",
+    "Content checkpoint 8164456 passed documentation and phase contracts 6/6 each, workflow/whitespace 12/12, portable paths 12/12, provenance 10/10, publication 4/4, capacity and growth gates, Core 436/436 and lifecycle BOUND. Capacity was ADMITTED at 0/0 source-test lines, 67/180 documentation lines and 5415/32768 data bytes."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact run passes Ubuntu, macOS and Windows; P3c and the cumulative phase review transition remain blocked until then.",
+    "Run 111 is terminal failure evidence and must not be rerun. A new dispatch is allowed only after P3b10 terminal handoff/refresh and complete local acceptance replay; automatic retry remains disabled.",
+    "The upload-artifact Node.js 20 deprecation warning remains a separate follow-up and was not mixed into P3b9/P3b10.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b9 terminal handoff, refresh Context Memory to FRESH, then claim aos15-w6-p3b10-migration-fixture-git-supervision only. Give exact migration fixture git add . an explicit 90-second inner envelope and add a focused contract preserving the 30-second helper default and all production/eval/workflow behavior. Do not dispatch hosted CI before P3b10 terminal handoff/refresh and full local replay.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "171e9316d8197a2ac9be1a1341112600fe2eeafb576e1b797ff50f3966c394ca",
+      "git_commit": "8164456f5167941321f38062e9e72ec3b436e3e8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "b5affb013a448553c6332f234424394493c550dfa46a956c89e1b48af6ab2e70",
+      "git_commit": "8164456f5167941321f38062e9e72ec3b436e3e8"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "793e41a70259f2b723014bdc4ade2b79e3e523ac240140653afcd460025422b5",
+      "git_commit": "8164456f5167941321f38062e9e72ec3b436e3e8"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "cddda253e08e49c6036dbdc836faa8b7c1dbe2a474fcbc0c69ed1630bef139d2",
+      "git_commit": "8164456f5167941321f38062e9e72ec3b436e3e8"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "cf74d7336026dc2002cff8b63dfac14db76aef3d24d7c1948b02caaa16118612",
+      "git_commit": "8164456f5167941321f38062e9e72ec3b436e3e8"
+    },
+    {
+      "path": ".agents/_tools/migration/test_agent_os_migrations.py",
+      "sha256": "4e9c971700aa13a8046768e9339371f6c62df48a5f443a7f8dd77badebe90463",
+      "git_commit": "8164456f5167941321f38062e9e72ec3b436e3e8"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "d916eed15f2332187c44159a415b3da5a382fa9fc3eca70eff787bf28c7dcd26",
+      "git_commit": "8164456f5167941321f38062e9e72ec3b436e3e8"
+    }
+  ],
+  "content_sha256": "49be46024051c248e1127c9accae58fecd34fe2ddf8b3e95a85828c4c5bece9d"
+}
