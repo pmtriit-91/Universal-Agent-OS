@@ -481,8 +481,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   Compact output không expose apply reason, nên nguyên nhân sâu còn `UNKNOWN`.
   P3b13 claim `0c5de06` chỉ ghi evidence và **STOP_AND_SPLIT** sang P3b14; không
   rerun #113, tăng timeout, nuốt exception hoặc đổi archive behavior trước diagnostic.
-- Final Review P3b13 `PASS`: Capacity `0/0` source-test, `53/90` docs,
-  `5544/12288` data; governance/portability/provenance/publication/capacity/growth,
+- Final Review P3b13 `PASS_AFTER_REMEDIATION`: post-commit replay sửa capacity draft
+  thành exact `0/0` source-test, `52/90` docs, `6351/12288` data; governance/
+  portability/provenance/publication/capacity/growth,
   workflow/whitespace và Core `437/437` sạch. Zero source/workflow/dispatch/rerun;
   blocker còn lại có exact owner P3b14.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả

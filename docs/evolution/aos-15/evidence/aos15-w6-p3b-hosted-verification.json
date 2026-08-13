@@ -868,7 +868,7 @@
         }
       },
       "final_review": {
-        "verdict": "PASS",
+        "verdict": "PASS_AFTER_REMEDIATION",
         "capacity": {
           "source_test_growth_lines": "0/0",
           "documentation_growth_lines": "70/180",
@@ -916,8 +916,8 @@
         "verdict": "PASS",
         "capacity": {
           "source_test_growth_lines": "0/0",
-          "documentation_growth_lines": "53/90",
-          "data_growth_bytes": "5544/12288"
+          "documentation_growth_lines": "52/90",
+          "data_growth_bytes": "6351/12288"
         },
         "verification": {
           "documentation_governance": "6/6",
@@ -932,7 +932,9 @@
           "core": "437/437"
         },
         "blockers": [],
-        "material_findings": [],
+        "material_findings": [
+          "The draft capacity numbers excluded the final verdict bytes and counted documentation net growth one line high; post-commit replay corrected both values before handoff."
+        ],
         "source_or_workflow_mutation": false,
         "hosted_rerun_performed": false
       }

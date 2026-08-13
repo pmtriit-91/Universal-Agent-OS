@@ -424,8 +424,9 @@ archive behavior trước khi capture exact apply reason. P3b14 chỉ được s
 retention archive apply boundary cùng focused fail-closed scenario contract; giữ bảy
 case ID, shard `120s`, attempt `1`, zero retry, workflow và retention semantics.
 
-Final Review P3b13: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
-`53/90` documentation, `5544/12288` data; documentation/phase, portability,
+Final Review P3b13: **PASS_AFTER_REMEDIATION** sau khi post-commit replay sửa exact
+capacity actual: `0/0` source-test, `52/90` documentation, `6351/12288` data;
+documentation/phase, portability,
 provenance, publication, workflow/whitespace, capacity/growth và Core `437/437`
 sạch. Zero source/workflow/dispatch/rerun; blocker có exact owner P3b14.
 
