@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **P3b RUN #111 REMEDIATION_REQUIRED; P3b9 ACTIVE**
+Trạng thái: **P3b RUN #113 REMEDIATION_REQUIRED; P3b13 ACTIVE**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -407,6 +407,28 @@ documentation/phase `6/6 + 6/6`, workflow/whitespace `12/12`, portable paths
 `437/437` và lifecycle `BOUND` sạch. Zero production/workflow/dispatch/retry
 mutation; không còn blocker/material finding trong P3b12 scope.
 
+### P3b13 — Run #113 và Windows retention archive split
+
+Terminal replay trên head `8e5953a` pass `3/3 + 62/62 + 83/83`, rồi exact tuple được
+dispatch đúng một lần thành run
+[#113](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31687055212),
+attempt `1`, zero rerun. Linux/macOS pass `62/62 + 83/83`; Windows bounded evals
+pass `62/62` trong `814.953s`, hosted-confirm P3b12, nhưng portability dừng ở
+`retention-archive`: `apply_portability` trả không có receipt, scenario dereference
+cứng và phát `KeyError: 'receipt'`. Đây là failure không timeout; compact evidence
+chưa expose reason code của apply result nên nguyên nhân sâu vẫn `UNKNOWN`.
+
+Architecture challenge trả **STOP_AND_SPLIT** sang P3b14. Không rerun #113, không
+tăng timeout, không catch/nuốt `KeyError`, không bỏ năm proof chưa chạy và không đổi
+archive behavior trước khi capture exact apply reason. P3b14 chỉ được sở hữu Windows
+retention archive apply boundary cùng focused fail-closed scenario contract; giữ bảy
+case ID, shard `120s`, attempt `1`, zero retry, workflow và retention semantics.
+
+Final Review P3b13: **PASS**. Capacity `ADMITTED`: actual `0/0` source-test,
+`53/90` documentation, `5544/12288` data; documentation/phase, portability,
+provenance, publication, workflow/whitespace, capacity/growth và Core `437/437`
+sạch. Zero source/workflow/dispatch/rerun; blocker có exact owner P3b14.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
@@ -414,9 +436,10 @@ ghi `diagnostic`; không được satisfy P3b. Không tạo ma trận OS×shard 
 
 ### P3b release evidence
 
-Sau P3b2a/P3b2b handoff và terminal refresh, pin lại exact workflow blob/SHA-256,
-head, base và xin owner authority mới. Chạy đúng một release profile. Nếu pass, ghi
-P3b evidence và mở P3c; nếu fail, ghi terminal summary và mở remediation hữu hạn.
+Sau P3b13 handoff/refresh, inventory rồi claim P3b14 độc lập. Chỉ sau P3b14 Final
+Review, content/handoff/refresh và terminal replay mới được pin exact tuple cho một
+release profile mới. Nếu pass, ghi P3b evidence và mở P3c; nếu fail, ghi terminal
+summary và mở remediation hữu hạn.
 
 ## Architecture challenge
 

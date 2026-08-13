@@ -1,6 +1,6 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 P3b RUN #111 REMEDIATION_REQUIRED**
+Trạng thái phase: **W1–W5 VERIFIED; W6 P3b RUN #113 REMEDIATION_REQUIRED**
 
 ## Vai trò và lịch sử projection
 
@@ -208,6 +208,11 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
 - P3b12 local-verify exact `120/60/60s`: focused/diagnostics `13/13 + 21/21`,
   exact-three `3/3`, aggregate `62/62`, portability `83/83`; global default,
   argv/result, production, workflow/job timeout và zero-retry policy không đổi.
+- Run #113 hosted-confirm P3b12 vì Windows bounded evals pass `62/62`; Linux/macOS
+  pass đủ. Windows portability fail không-timeout tại `retention-archive` khi apply
+  result thiếu receipt và scenario phát `KeyError`; P3b13 tách P3b14 chỉ sở hữu
+  exact archive apply/fail-closed scenario boundary. P3b/P3c vẫn blocked; #113 không
+  được rerun và timeout/workflow/retention semantics không được nới.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

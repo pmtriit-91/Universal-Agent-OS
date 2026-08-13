@@ -1,6 +1,6 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #111
+Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #113
 REMEDIATION_REQUIRED; P3b9 ACTIVE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
@@ -1285,6 +1285,15 @@ Final Review P3b12: **PASS**. Capacity `ADMITTED`: `26/120` source-test, `43/140
 docs, `1548/32768` data; behavior/static/governance/provenance/publication/Core và
 lifecycle sạch. Zero production/workflow/dispatch/retry mutation.
 
+P3b12 handoff/refresh xong tại `b2f5069`/`8e5953a`; terminal replay pass
+`3/3 + 62/62 + 83/83`. Run #113 được dispatch đúng một lần trên exact head, attempt
+`1`, zero rerun. Linux/macOS pass đủ; Windows bounded evals cũng pass `62/62`, nên
+P3b12 được hosted-confirmed. Windows portability sau đó fail không-timeout tại
+`retention-archive`: apply result thiếu `receipt`, scenario phát `KeyError` và năm
+case còn lại chưa chạy. Compact output chưa giữ apply `reason_codes`, nên P3b13 chỉ
+ghi evidence và **STOP_AND_SPLIT** sang P3b14; không timeout increase, blind rerun,
+exception suppression hoặc behavior change trước focused diagnostic.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -1299,7 +1308,7 @@ lifecycle sạch. Zero production/workflow/dispatch/retry mutation.
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
   pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
-  cùng startup-failure run #108 và Windows-failure runs #109/#110/#111/#112 là failure evidence,
+  cùng startup-failure run #108 và Windows-failure runs #109/#110/#111/#112/#113 là failure evidence,
   không thỏa acceptance và không được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.

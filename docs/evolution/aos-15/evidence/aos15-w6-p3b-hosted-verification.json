@@ -4,16 +4,16 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-13T08:46:53Z",
+  "recorded_at": "2026-08-13T09:47:07Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
     "automatic_rerun_authorized": false,
     "latest_authorized_tuple": {
-      "head_sha": "9522280d6b3392a3623e4357e13750c2047d01a9",
+      "head_sha": "8e5953a1413b05461aac3a7c771fb5d92cbf3ddc",
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
       "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
-      "consumed_by_run_id": 31682512242
+      "consumed_by_run_id": 31687055212
     },
     "policy_remediation_authority": {
       "authorized": true,
@@ -22,7 +22,7 @@
     }
   },
   "source_freeze": {
-    "head_sha": "9522280d6b3392a3623e4357e13750c2047d01a9",
+    "head_sha": "8e5953a1413b05461aac3a7c771fb5d92cbf3ddc",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
@@ -461,6 +461,92 @@
       },
       "same_head_dispatch_count": 1,
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 7,
+      "run_id": 31687055212,
+      "run_number": 113,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31687055212",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "8e5953a1413b05461aac3a7c771fb5d92cbf3ddc",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "started_at": "2026-08-13T09:32:24Z",
+      "completed_at": "2026-08-13T09:47:07Z",
+      "duration_seconds": 883,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "name": "Verify (ubuntu-latest)",
+          "job_id": 94405466408,
+          "conclusion": "success",
+          "duration_seconds": 103,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 61.808,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 25.633,
+          "artifact_id": 9175872311,
+          "artifact_size_bytes": 1228
+        },
+        {
+          "name": "Verify (macos-latest)",
+          "job_id": 94405466439,
+          "conclusion": "success",
+          "duration_seconds": 340,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 221.289,
+          "offline_portability": "83/83",
+          "offline_portability_duration_seconds": 104.634,
+          "artifact_id": 9175987904,
+          "artifact_size_bytes": 1228
+        },
+        {
+          "name": "Verify (windows-latest)",
+          "job_id": 94405466406,
+          "conclusion": "failure",
+          "duration_seconds": 877,
+          "bounded_evals": "62/62",
+          "bounded_eval_duration_seconds": 814.953,
+          "offline_portability": "12/83",
+          "offline_portability_duration_seconds": 23.968,
+          "artifact_id": 9176247466,
+          "artifact_size_bytes": 1421,
+          "failure": {
+            "class": "WINDOWS_RETENTION_ARCHIVE_APPLY_RESULT",
+            "timed_out": false,
+            "source_returncode": 1,
+            "shard_id": "retention-archive",
+            "scenario_id": "archive-lifecycle-and-provenance",
+            "passed_before_failure": 3,
+            "expected_in_shard": 7,
+            "failed_case_ids": [
+              "archive-requires-confirmation-and-preserves-original",
+              "archive-manifest-summary-and-storage-are-deterministic"
+            ],
+            "harness_error": {
+              "code": "SHARD_SCENARIO_EXCEPTION",
+              "exception_type": "KeyError",
+              "message": "'receipt'",
+              "owner": ".agents/_tools/continuity_portability/test_retention_archive.py:97"
+            },
+            "known_boundary": "apply_portability returned without a receipt; the current compact shard output does not expose its reason_codes, so the underlying Windows archive-apply cause remains unverified"
+          }
+        }
+      ],
+      "artifacts": {
+        "count": 3,
+        "retention_days": 5,
+        "all_redacted": true,
+        "all_bound_to_exact_tuple": true,
+        "upload_step_succeeded_on_all_jobs": true,
+        "raw_logs_downloaded": false,
+        "targeted_log_filter_streamed_only": true
+      },
+      "same_head_dispatch_count": 1,
+      "automatic_reruns": 0
     }
   ],
   "findings": [
@@ -491,8 +577,13 @@
     },
     {
       "class": "blocker",
-      "status": "active",
+      "status": "resolved_for_original_failure_class",
       "claim": "Run 112 verifies the P3b10 migration fixture remediation and 59 of 62 Windows evals, but three continuity evals have less than one heartbeat interval of Windows timing margin and exhaust their exact 90/30/30-second envelopes; P3b still lacks one three-platform passing run."
+    },
+    {
+      "class": "blocker",
+      "status": "active",
+      "claim": "Run 113 hosted-confirms P3b12 with Windows bounded evals at 62/62, but Windows portability stops in retention-archive after apply_portability returns without a receipt and the scenario raises KeyError; P3b still lacks one three-platform passing run."
     }
   ],
   "remediation": {
@@ -738,7 +829,7 @@
       },
       "child": {
         "task_id": "aos15-w6-p3b12-exact-continuity-eval-margins",
-        "status": "LOCAL_VERIFIED_PENDING_HOSTED_PROOF",
+        "status": "HOSTED_REMEDIATION_CONFIRMED",
         "writable_owner": "eval registry plus focused eval-diagnostics contract",
         "exact_eval_count": 3,
         "timeout_seconds": {
@@ -801,8 +892,53 @@
         "hosted_rerun_performed": false
       }
     },
+    "post_run_113": {
+      "task_id": "aos15-w6-p3b13-run113-windows-portability-evidence",
+      "status": "STOP_AND_SPLIT",
+      "material_finding": "Run 113 proves the exact P3b12 margins on Windows at 62/62 with zero retry. The remaining failure is a non-timeout Windows-only retention-archive apply result without receipt; the scenario then raises KeyError before five archive cases can run.",
+      "architecture_challenge": {
+        "rejected": [
+          "Rerun run 113 because its exact authority tuple is consumed and the failure has a deterministic shard owner.",
+          "Increase portability or job timeout because the shard failed in 10.39 seconds without timeout.",
+          "Catch KeyError or mark the two emitted cases as accepted because that would hide the missing apply result and skip five archive proofs.",
+          "Change archive behavior before capturing the exact apply reason and reproducing the Windows path boundary."
+        ],
+        "recovery": "Open one bounded Windows retention-archive apply remediation. First preserve the non-ok apply reason in focused evidence, then fix only the verified archive apply owner and make the scenario fail closed without dereferencing absent receipt. Preserve seven case IDs, 120-second shard supervision, one attempt, zero retry, production retention semantics and workflow.",
+        "rollback": "Revert only the bounded archive apply/test contract child; no eval envelope, workflow or job-timeout rollback is required."
+      },
+      "child": {
+        "task_id": "aos15-w6-p3b14-windows-retention-archive-apply",
+        "status": "PLANNED_NOT_CLAIMED",
+        "writable_owner": "retention archive apply boundary plus focused retention-archive scenario contract",
+        "hosted_dispatch_authorized": false
+      },
+      "final_review": {
+        "verdict": "PASS",
+        "capacity": {
+          "source_test_growth_lines": "0/0",
+          "documentation_growth_lines": "53/90",
+          "data_growth_bytes": "5544/12288"
+        },
+        "verification": {
+          "documentation_governance": "6/6",
+          "phase_review_contract": "6/6",
+          "portable_paths": "12/12",
+          "release_provenance": "10/10",
+          "publication_readiness": "4/4",
+          "workflow_and_whitespace": "12/12",
+          "capacity_governance": "10/10",
+          "growth_contract": "9/9",
+          "growth_ratchet": "12/12",
+          "core": "437/437"
+        },
+        "blockers": [],
+        "material_findings": [],
+        "source_or_workflow_mutation": false,
+        "hosted_rerun_performed": false
+      }
+    },
     "automatic_rerun": false,
-    "next_dispatch_gate": "Complete P3b11 evidence handoff, then P3b12 with independent Capacity, Final Review, content/handoff/refresh checkpoints; replay all local acceptance, then pin one new exact tuple before one new release dispatch."
+    "next_dispatch_gate": "Complete P3b13 evidence handoff and refresh, then inventory and claim P3b14 on the refreshed base. No new hosted dispatch is authorized until P3b14 completes independent Capacity, Final Review, content/handoff/refresh and terminal replay."
   },
   "local_verification": [
     {
