@@ -506,6 +506,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - P3b15 claim `e6ca04d`: workflow timeout chuyển sang matrix, Linux/macOS giữ `20m`,
   Windows nhận `45m`. Per-eval/per-shard supervisor, heartbeat, process-tree kill,
   case/command/result, one attempt, zero retry và production behavior không đổi.
+- P3b15 content `9a4ee13`, handoff `eda3371`, refresh `ac14d9a`; terminal replay
+  `12/12 + 62/62 + 83/83`. Run
+  [#115](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31712245100)
+  dispatch đúng một lần. Linux/macOS pass; Windows chạy `21m48s`, pass bounded
+  `62/62` và hosted-confirm P3b15, rồi portability timeout đúng restore-admission
+  shard ở `120s` sau `60/83` case. Run đã consumed, zero rerun.
+- P3b16 claim `27c68e0`: chỉ restore-admission shard nhận `180s`; mười shard khác
+  giữ `120s`, CLI diagnostic override, heartbeat/kill-tree, one attempt, zero retry,
+  case/result và production behavior không đổi. Focused contract `5/5`, shard
+  `8/8` trong `30.958s`, aggregate `62/62`, full portability `83/83`. Final Review
+  `PASS`; Capacity `52/140` source-test, `95/100` docs, Core `437/437`.
 - Clean archive của base `de3a2ab` từng tái hiện generation-2 repair trả
   `CONTINUITY_GENERATION_UNSUPPORTED` vì refresh chỉ nhận generation `1`.
   P2a3c1 đã resolve finding này tại đúng transition owner; scope lịch sử P2a3b1a
@@ -532,8 +543,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Hoàn tất Final Review, content/handoff/refresh P3b15 và terminal replay trên exact
-   clean head; không rerun #114.
+1. Hoàn tất Final Review, content/handoff/refresh P3b16 và terminal replay trên exact
+   clean head; không rerun #115.
 2. Pin exact head/range-base/workflow digest mới rồi dispatch đúng một hosted release
    run; polling thưa, không automatic rerun.
 3. Chỉ sau khi Ubuntu/macOS/Windows của cùng authorized release run pass và evidence bind

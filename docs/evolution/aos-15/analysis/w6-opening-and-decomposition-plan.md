@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #114
-OUTER TIMEOUT; P3b15 ACTIVE**
+Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b RUN #115
+EXACT SHARD TIMEOUT; P3b16 ACTIVE**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -1316,6 +1316,13 @@ giữ per-eval/per-shard supervisor, case/command/result, attempt `1`, zero retr
 production behavior. Không rerun tuple #114; hosted run mới cần content/handoff/
 refresh, terminal replay và exact workflow digest mới.
 
+P3b15 content/handoff/refresh `9a4ee13`/`eda3371`/`ac14d9a`; run #115 dispatch đúng
+một lần. Linux/macOS pass; Windows chạy `21m48s` và bounded `62/62`, hosted-confirm
+P3b15, rồi portability timeout đúng restore-admission shard ở `120s` sau 60/83 case.
+P3b16 chỉ gán shard này `180s`, giữ mười shard ở `120s`, CLI diagnostic override,
+heartbeat/kill-tree, one attempt, zero retry, case/result và production behavior.
+Focused `5/5 + 8/8`, full portability `83/83`; #115 consumed, không rerun.
+
 ## Acceptance theo sub-plan còn mở
 
 - P2a: ít nhất hai registered migration hop, exact critical set/provenance, bounded
@@ -1330,7 +1337,7 @@ refresh, terminal replay và exact workflow digest mới.
   phải pin exact workflow/ref/head/base và authority request.
 - P3b: evidence phân biệt local simulation với hosted Windows/macOS/Linux; cả ba job
   pass trên cùng exact head và không có platform claim thiếu run authority. Run #107
-  cùng startup-failure run #108 và Windows-failure runs #109/#110/#111/#112/#113 là failure evidence,
+  cùng startup-failure run #108 và Windows-failure runs #109–#115 là failure evidence,
   không thỏa acceptance và không được rerun tự động.
 - P3c: Cumulative Phase Review Gate `PASS` hoặc `PASS_AFTER_REMEDIATION`, không còn
   blocker/material finding chưa có owner; AOS-15 handoff trước AOS-16.

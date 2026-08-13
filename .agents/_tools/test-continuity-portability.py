@@ -24,7 +24,7 @@ from eval_diagnostics.compact_summary import add_summary_arguments, emit_summary
 
 HARNESS_VERSION = "aos15-w5-r2-v2"
 DEFAULT_SHARD_TIMEOUT_SECONDS = 120
-MAX_SHARD_TIMEOUT_SECONDS = 120
+MAX_SHARD_TIMEOUT_SECONDS = 180
 HEARTBEAT_SECONDS = 5
 BASELINE_CASE_COUNT = 83
 # SHA-256 of the sorted 83-case ID registry extracted from the pre-split
@@ -40,66 +40,77 @@ SHARDS: tuple[dict[str, Any], ...] = (
         "file": "continuity_portability/test_retention_policy_bounds.py",
         "groups": ("retention-archive",),
         "case_count": 9,
+        "timeout_seconds": 120,
     },
     {
         "id": "retention-archive",
         "file": "continuity_portability/test_retention_archive.py",
         "groups": ("retention-archive",),
         "case_count": 8,
+        "timeout_seconds": 120,
     },
     {
         "id": "path-security",
         "file": "continuity_portability/test_path_security.py",
         "groups": ("path-security",),
         "case_count": 9,
+        "timeout_seconds": 120,
     },
     {
         "id": "cli-integration",
         "file": "continuity_portability/test_cli_integration.py",
         "groups": ("cli-integration",),
         "case_count": 2,
+        "timeout_seconds": 120,
     },
     {
         "id": "export-bundle-contract",
         "file": "continuity_portability/test_export_bundle_contract.py",
         "groups": ("export",),
         "case_count": 8,
+        "timeout_seconds": 120,
     },
     {
         "id": "export-bundle-adversarial-guards",
         "file": "continuity_portability/test_export_bundle_adversarial_guards.py",
         "groups": ("export",),
         "case_count": 8,
+        "timeout_seconds": 120,
     },
     {
         "id": "export-source-and-plan-guards",
         "file": "continuity_portability/test_export_source_and_plan_guards.py",
         "groups": ("export",),
         "case_count": 8,
+        "timeout_seconds": 120,
     },
     {
         "id": "export-cleanup-and-privacy",
         "file": "continuity_portability/test_export_cleanup_and_privacy.py",
         "groups": ("export",),
         "case_count": 8,
+        "timeout_seconds": 120,
     },
     {
         "id": "restore-admission-and-backup-guards",
         "file": "continuity_portability/test_restore_admission_and_backup_guards.py",
         "groups": ("restore",),
         "case_count": 8,
+        "timeout_seconds": 180,
     },
     {
         "id": "restore-receipt-and-drift",
         "file": "continuity_portability/test_restore_receipt_and_drift.py",
         "groups": ("restore",),
         "case_count": 8,
+        "timeout_seconds": 120,
     },
     {
         "id": "restore-rollback-and-diff-bounds",
         "file": "continuity_portability/test_restore_rollback_and_diff_bounds.py",
         "groups": ("restore",),
         "case_count": 7,
+        "timeout_seconds": 120,
     },
 )
 SHARD_BY_ID = {item["id"]: item for item in SHARDS}
@@ -205,6 +216,8 @@ def run_worker(shard_id: str) -> int:
         )
     if tuple(shard.GROUPS) != tuple(spec["groups"]):
         raise RuntimeError(f"shard group mismatch: {shard_id}")
+    if int(shard.TIMEOUT_SECONDS) != int(spec["timeout_seconds"]):
+        raise RuntimeError(f"shard timeout does not match registry: {shard_id}")
     if int(shard.TIMEOUT_SECONDS) > MAX_SHARD_TIMEOUT_SECONDS:
         raise RuntimeError(f"shard timeout exceeds policy: {shard_id}")
 
@@ -445,20 +458,33 @@ def selected_shards(shard_ids: list[str], group_ids: list[str]) -> list[dict[str
     ]
 
 
+def shard_timeout_seconds(
+    spec: dict[str, Any], timeout_override: int | None
+) -> int:
+    return (
+        timeout_override
+        if timeout_override is not None
+        else int(spec["timeout_seconds"])
+    )
+
+
 def run_supervisor(
-    selection: list[dict[str, Any]], timeout_seconds: int
+    selection: list[dict[str, Any]], timeout_override: int | None
 ) -> tuple[dict[str, Any], int]:
     supervised_results: list[dict[str, Any]] = []
     all_cases: list[dict[str, Any]] = []
     all_expected_ids: list[str] = []
     harness_errors: list[dict[str, Any]] = []
     timed_out = False
+    effective_timeouts: dict[str, int] = {}
 
     for spec in selection:
+        effective_timeout = shard_timeout_seconds(spec, timeout_override)
+        effective_timeouts[spec["id"]] = effective_timeout
         supervised = supervise_command(
             spec["id"],
             [sys.executable, str(SCRIPT_PATH), "--worker", spec["id"]],
-            timeout_seconds,
+            effective_timeout,
         )
         supervised_results.append(supervised)
         timed_out = timed_out or supervised["timed_out"]
@@ -560,7 +586,9 @@ def run_supervisor(
         "selected_shards": [item["id"] for item in selection],
         "selection_complete": selection_complete,
         "fail_fast": True,
-        "hard_timeout_seconds_per_shard": timeout_seconds,
+        "hard_timeout_seconds_per_shard": max(effective_timeouts.values()),
+        "shard_timeout_seconds": effective_timeouts,
+        "timeout_override_seconds": timeout_override,
         "automatic_retries": 0,
         "executable_cases": len(all_cases),
         "expected_executable_cases": expected_selected_count,
@@ -617,8 +645,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--timeout",
         type=timeout_value,
-        default=DEFAULT_SHARD_TIMEOUT_SECONDS,
-        help="hard timeout per shard (maximum: 120 seconds)",
+        default=None,
+        help=(
+            "override every shard hard timeout "
+            f"(maximum: {MAX_SHARD_TIMEOUT_SECONDS} seconds)"
+        ),
     )
     parser.add_argument("--list-shards", action="store_true")
     parser.add_argument("--self-test-timeout", action="store_true")

@@ -34,7 +34,7 @@ from continuity_portability.test_support import (
 
 SHARD_ID = "restore-admission-and-backup-guards"
 GROUPS = ("restore",)
-TIMEOUT_SECONDS = 120
+TIMEOUT_SECONDS = 180
 
 
 def scenario_restore_project_and_core_admission(

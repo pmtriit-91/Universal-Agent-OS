@@ -4,16 +4,16 @@
   "phase_id": "AOS-15",
   "workstream_id": "AOS15-W6-P3b",
   "status": "REMEDIATION_REQUIRED",
-  "recorded_at": "2026-08-13T09:47:07Z",
+  "recorded_at": "2026-08-13T15:13:16Z",
   "owner_authority": {
     "authorized": true,
     "scope": "one manual workflow_dispatch for the pinned workflow, main head and range base",
     "automatic_rerun_authorized": false,
     "latest_authorized_tuple": {
-      "head_sha": "72d0b5cd2f3de1a7df0d8b401cbc590e6f3f6ca8",
+      "head_sha": "ac14d9a8ad3ed257356debf36adf3e7dfe1864a5",
       "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
-      "workflow_sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
-      "consumed_by_run_id": 31692165092
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "consumed_by_run_id": 31712245100
     },
     "policy_remediation_authority": {
       "authorized": true,
@@ -22,7 +22,7 @@
     }
   },
   "source_freeze": {
-    "head_sha": "72d0b5cd2f3de1a7df0d8b401cbc590e6f3f6ca8",
+    "head_sha": "ac14d9a8ad3ed257356debf36adf3e7dfe1864a5",
     "branch": "main",
     "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
     "head_equal_origin_main_before_dispatch": true,
@@ -33,10 +33,10 @@
   },
   "workflow": {
     "path": ".github/workflows/agent-os-ci.yml",
-    "git_blob": "36a5d4bcd026e1cdf2af1ca31cb71803ce643255",
-    "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+    "git_blob": "43c174915bbf2267aa56254a71438623320dabd6",
+    "sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
     "event": "workflow_dispatch",
-    "job_timeout_minutes": 20,
+    "job_timeout_minutes": {"Linux": 20, "macOS": 20, "Windows": 45},
     "matrix": [
       "ubuntu-latest",
       "macos-latest",
@@ -627,6 +627,31 @@
       },
       "same_head_dispatch_count": 1,
       "automatic_reruns": 0
+    },
+    {
+      "attempt": 9,
+      "run_id": 31712245100,
+      "run_number": 115,
+      "run_attempt": 1,
+      "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31712245100",
+      "event": "workflow_dispatch",
+      "actor": "pmtriit-91",
+      "head_sha": "ac14d9a8ad3ed257356debf36adf3e7dfe1864a5",
+      "head_branch": "main",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "started_at": "2026-08-13T14:51:21Z",
+      "completed_at": "2026-08-13T15:13:16Z",
+      "duration_seconds": 1315,
+      "conclusion": "failure",
+      "jobs": [
+        {"name": "Verify (ubuntu-latest)", "job_id": 94487917419, "conclusion": "success", "duration_seconds": 111, "bounded_evals": "62/62", "bounded_eval_duration_seconds": 71.33, "offline_portability": "83/83", "offline_portability_duration_seconds": 31.112, "artifact_id": 9185806066, "artifact_size_bytes": 1223},
+        {"name": "Verify (macos-latest)", "job_id": 94487917189, "conclusion": "success", "duration_seconds": 340, "bounded_evals": "62/62", "bounded_eval_duration_seconds": 215.581, "offline_portability": "83/83", "offline_portability_duration_seconds": 112.517, "artifact_id": 9185941081, "artifact_size_bytes": 1227},
+        {"name": "Verify (windows-latest)", "job_id": 94487917335, "conclusion": "failure", "duration_seconds": 1308, "bounded_evals": "62/62", "bounded_eval_duration_seconds": 855.578, "offline_portability": "60/83", "offline_portability_duration_seconds": 422.187, "artifact_id": 9186520502, "artifact_size_bytes": 1351, "failure": {"class": "WINDOWS_RESTORE_ADMISSION_SHARD_TIMEOUT", "timed_out": true, "source_returncode": 124, "shard_id": "restore-admission-and-backup-guards", "scenario_id": "restore-apply-and-backup-guards", "passed_before_failure": 60, "expected_total": 83, "timeout_seconds": 120, "harness_error": "SHARD_TIMEOUT"}}
+      ],
+      "artifacts": {"count": 3, "retention_days": 5, "all_redacted": true, "all_bound_to_exact_tuple": true, "raw_logs_downloaded": false, "targeted_log_filter_streamed_only": true},
+      "same_head_dispatch_count": 1,
+      "automatic_reruns": 0
     }
   ],
   "findings": [
@@ -662,8 +687,13 @@
     },
     {
       "class": "blocker",
+      "status": "resolved_for_original_failure_class",
+      "claim": "Run 113 hosted-confirms P3b12; P3b14 and run 114 resolve and hosted-confirm its Windows retention-archive failure."
+    },
+    {
+      "class": "blocker",
       "status": "active",
-      "claim": "Run 113 hosted-confirms P3b12 with Windows bounded evals at 62/62, but Windows portability stops in retention-archive after apply_portability returns without a receipt and the scenario raises KeyError; P3b still lacks one three-platform passing run."
+      "claim": "Run 115 hosted-confirms P3b15 because Windows continues beyond 20 minutes, but restore-admission-and-backup-guards exhausts its uniform 120-second shard ceiling after four scenarios use about 80.5 seconds; P3b still lacks one three-platform passing run."
     }
   ],
   "remediation": {
@@ -674,11 +704,11 @@
     "next_authority_gate": "Run 109 verified macOS schedule recovery and removed the Windows job-timeout class, but its exact authority is consumed and no automatic rerun is authorized."
   },
   "remediated_workflow": {
-    "status": "HOSTED_PARTIAL_FAILURE",
+    "status": "HOSTED_PARTIAL_FAILURE_AFTER_P3B15",
     "path": ".github/workflows/agent-os-ci.yml",
     "git_blob": "36a5d4bcd026e1cdf2af1ca31cb71803ce643255",
     "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
-    "job_timeout_minutes": 20,
+    "job_timeout_minutes": {"Linux": 20, "macOS": 20, "Windows": 45},
     "bounded_aggregate": {
       "command": "python .agents/_tools/run-agent-os-evals.py --exclude-case-id continuity-offline-portability --summary-json agent-os-evals-summary.json --summary-markdown agent-os-evals-summary.md --summary-profile release --summary-step-name bounded-behavioral-evals",
       "selected_evals": 62,
@@ -688,7 +718,9 @@
       "command": "python .agents/_tools/test-continuity-portability.py --summary-json agent-os-portability-summary.json --summary-markdown agent-os-portability-summary.md --summary-profile release --summary-step-name offline-portability-shards",
       "shards": 11,
       "executable_cases": 83,
-      "hard_timeout_seconds_per_shard": 120,
+      "hard_timeout_seconds_per_shard": 180,
+      "default_timeout_seconds": 120,
+      "exact_timeout_overrides": {"restore-admission-and-backup-guards": 180},
       "heartbeat_seconds": 5,
       "automatic_retries": 0
     },
@@ -1100,8 +1132,27 @@
       },
       "hosted_dispatch_authorized": false
     },
+    "post_run_115": {
+      "task_id": "aos15-w6-p3b16-windows-restore-shard-margin",
+      "status": "LOCALLY_VERIFIED_PENDING_HANDOFF",
+      "material_finding": "Run 115 proves the Windows 45-minute job ceiling by running for 21m48s. The sole failure is the restore-admission-and-backup-guards inner 120-second ceiling: four passing scenarios consume about 80.5 seconds and the final three-case scenario is interrupted at 120 seconds without an assertion failure.",
+      "architecture_challenge": {
+        "rejected": ["Rerun consumed run 115 without changing its deterministic shard ceiling.", "Raise all eleven shard ceilings or add retry because ten shards did not exhaust 120 seconds.", "Remove the 45-minute job ceiling or change production restore behavior because neither owns the failure."],
+        "recovery": "Assign 180 seconds only to restore-admission-and-backup-guards; keep ten shards at 120 seconds, explicit CLI diagnostic override, heartbeat, process-tree termination, one attempt, zero retry and all cases/results.",
+        "rollback": "Restore the exact shard registry and module constant to 120 seconds together with the focused contract."
+      },
+      "local_verification": {"focused_contract": "5/5", "focused_restore": "8/8", "focused_restore_duration_seconds": 30.958, "bounded_aggregate": "62/62", "bounded_aggregate_duration_seconds": 222.153, "offline_portability": "83/83", "offline_portability_duration_seconds": 183.522, "restore_shard_full_suite_duration_seconds": 33.525, "automatic_retries": 0},
+      "final_review": {
+        "verdict": "PASS",
+        "capacity": {"source_test_growth_lines": "52/140", "documentation_growth_lines": "95/100", "data_growth_bytes": "0/16384", "direct_tools_root": "40/40"},
+        "verification": {"focused": "5/5 + 8/8", "bounded_aggregate": "62/62", "offline_portability": "83/83", "documentation_and_phase": "6/6 + 6/6", "portable_paths": "12/12", "provenance_and_publication": "10/10 + 4/4", "workflow_and_whitespace": "12/12", "capacity_and_growth": "10/10 + 9/9 + 12/12", "ruff_pyright_compile": "PASS", "core": "437/437"},
+        "blockers": [],
+        "material_findings": []
+      },
+      "hosted_dispatch_authorized": false
+    },
     "automatic_rerun": false,
-    "next_dispatch_gate": "Complete P3b15 Final Review, content/handoff/refresh and terminal workflow-contract replay on one clean exact head. Then pin the new head, P3a range base and new workflow digest and dispatch exactly one new release-profile run under the owner's explicit post-run-114 authority; no automatic rerun is authorized."
+    "next_dispatch_gate": "Complete P3b16 Final Review, content/handoff/refresh and terminal replay on one clean exact head. Then pin that head, P3a range base and workflow digest and dispatch exactly one new release-profile run; run 115 is consumed and must not be rerun."
   },
   "local_verification": [
     {
@@ -1400,7 +1451,11 @@
       "shards": 11,
       "duration_seconds": 280.727,
       "automatic_retries": 0
-    }
+    },
+    {"id": "p3b16-timeout-registry-contract", "ok": true, "passed": 5, "total": 5, "exact_180_second_shards": 1, "default_120_second_shards": 10},
+    {"id": "p3b16-focused-restore", "ok": true, "passed": 8, "total": 8, "duration_seconds": 30.958, "hard_timeout_seconds": 180, "automatic_retries": 0},
+    {"id": "p3b16-bounded-aggregate", "ok": true, "passed": 62, "total": 62, "duration_seconds": 222.153, "automatic_retries": 0},
+    {"id": "p3b16-offline-portability", "ok": true, "passed": 83, "total": 83, "shards": 11, "duration_seconds": 183.522, "restore_shard_duration_seconds": 33.525, "automatic_retries": 0}
   ],
   "raw_conversation_stored": false,
   "raw_logs_stored": false,

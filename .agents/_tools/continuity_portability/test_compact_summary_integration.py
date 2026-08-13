@@ -69,6 +69,27 @@ def run_patched(
 def main() -> None:
     runner = load_runner()
     cases: list[dict[str, Any]] = []
+    timeout_registry = {
+        item["id"]: item["timeout_seconds"] for item in runner.SHARDS
+    }
+    restore_shard = runner.SHARD_BY_ID["restore-admission-and-backup-guards"]
+    cases.append(
+        {
+            "id": "only-restore-admission-receives-exact-180-second-default",
+            "passed": runner.DEFAULT_SHARD_TIMEOUT_SECONDS == 120
+            and runner.MAX_SHARD_TIMEOUT_SECONDS == 180
+            and timeout_registry["restore-admission-and-backup-guards"] == 180
+            and sum(value == 180 for value in timeout_registry.values()) == 1
+            and sum(value == 120 for value in timeout_registry.values()) == 10,
+        }
+    )
+    cases.append(
+        {
+            "id": "explicit-timeout-remains-a-global-diagnostic-override",
+            "passed": runner.shard_timeout_seconds(restore_shard, None) == 180
+            and runner.shard_timeout_seconds(restore_shard, 90) == 90,
+        }
+    )
     with tempfile.TemporaryDirectory(prefix="aos15-p3b2a3-") as temporary:
         root = Path(temporary)
         success_json = root / "success.json"

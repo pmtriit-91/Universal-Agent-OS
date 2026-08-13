@@ -1,6 +1,6 @@
 # W6 P3b2 — Kế hoạch quan sát hosted CI tiết kiệm token và quota
 
-Trạng thái: **P3b RUN #114 OUTER TIMEOUT; P3b15 ACTIVE**
+Trạng thái: **P3b RUN #115 EXACT SHARD TIMEOUT; P3b16 ACTIVE**
 
 Task authority: `aos15-w6-p3b2-hosted-ci-observability-plan`
 
@@ -470,6 +470,23 @@ zero retry và production behavior không đổi. Polling hosted chuyển sang n
 chỉ đọc run/job compact state, đọc artifacts một lần khi terminal và chỉ stream exact
 log pattern nếu compact summary vắng mặt.
 
+### P3b16 — Run #115 và exact restore shard margin
+
+P3b15 content/handoff/refresh `9a4ee13`/`eda3371`/`ac14d9a`; terminal replay pass
+`12/12 + 62/62 + 83/83`. Run
+[#115](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31712245100)
+được dispatch đúng một lần, attempt `1`, zero rerun. Ubuntu/macOS pass đủ. Windows
+chạy `21m48s`, qua trần cũ `20m` và pass bounded `62/62`, nên P3b15 được
+hosted-confirmed. Portability pass `60/83` rồi đúng
+`restore-admission-and-backup-guards` timeout `120s`: bốn scenario đầu pass trong
+khoảng `80.5s`, scenario ba case cuối bị ngắt mà không có assertion failure.
+
+P3b16 tăng riêng shard này lên `180s`; mười shard khác giữ `120s`. CLI `--timeout`
+vẫn là diagnostic override toàn selection; summary ghi mapping thực tế. Heartbeat,
+process-tree kill, fail-fast, one attempt, zero retry, 83 case và production restore
+không đổi. Focused contract `5/5`, exact shard `8/8` trong `30.958s` và full
+portability `83/83`; run #115 đã consumed, không rerun.
+
 ### P3b2c — Optional targeted diagnostic profile
 
 Chỉ claim sau một hosted failure còn mơ hồ. Profile chọn đúng một OS/concern và phải
@@ -477,7 +494,7 @@ ghi `diagnostic`; không được satisfy P3b. Không tạo ma trận OS×shard 
 
 ### P3b release evidence
 
-Sau P3b15 Final Review, content/handoff/refresh và terminal replay trên clean head mới
+Sau P3b16 Final Review, content/handoff/refresh và terminal replay trên clean head mới
 được pin exact tuple cho đúng một release profile mới. Nếu pass, ghi P3b evidence rồi chạy
 Cumulative Phase Review Gate trước P3c; nếu fail, không rerun tự động, ghi terminal
 summary và mở remediation hữu hạn.
