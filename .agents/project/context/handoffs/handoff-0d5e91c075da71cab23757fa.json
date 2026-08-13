@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0d5e91c075da71cab23757fa",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b17-run116-hosted-acceptance",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9452469a55737a915feb49ef21ed74ec7488f827",
+  "created_at": "2026-08-13T16:12:31Z",
+  "verified_outcomes": [
+    "Run 116 passed Ubuntu, macOS and Windows on exact head 5792782202c37bcde630baec3f9d89d083956ba5, P3a base 72d5eabb7004ea6dbeac4b4057cf68bc270b8146 and workflow SHA-256 306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82.",
+    "All three release-profile jobs passed 62/62 bounded evals plus 83/83 portability with source return code 0, redacted compact artifacts, attempt 1 and zero retry. Windows completed in 22m13s.",
+    "P3b acceptance is PASS. Final Review passed with zero source mutation, Capacity 51/140 documentation lines, documentation/phase/portable-path/provenance/workflow gates and Core 437/437 clean."
+  ],
+  "unresolved_risks": [
+    "P3c Cumulative Phase Review Gate is now due and must return PASS or PASS_AFTER_REMEDIATION before AOS-15 release/handoff and AOS-16.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain disclosed and require classification by the cumulative reviewer."
+  ],
+  "next_action": "Commit and push this P3b17 handoff, refresh Context Memory, then activate the reviewer workflow for P3c. Review from the last accepted cumulative checkpoint through all AOS-15 workstreams, current source, recovery, privacy, provenance and exact hosted run 116 evidence before any release or AOS-16 transition.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "cd91e799d31d4f80796bbf85e8a935ff820c4e22a03020d350119206c93ae67f",
+      "git_commit": "9452469a55737a915feb49ef21ed74ec7488f827"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "8c833e669fb4388359cd701176ec9fa8f1568a54d8387f17f4cdd7fdc00493d8",
+      "git_commit": "9452469a55737a915feb49ef21ed74ec7488f827"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "5aadd2f921d425bd9313e08aefc74de5ec3c346da151a20c96a41f74beb1f14c",
+      "git_commit": "9452469a55737a915feb49ef21ed74ec7488f827"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "2a24631a8d7f14f0734c503227fbdc10c324fbebb0c3c2e277f63d7f85b01e05",
+      "git_commit": "9452469a55737a915feb49ef21ed74ec7488f827"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "bb5f68ae1718fd2a9a7b6666e3104c79e006a25c8d741a33dbaf9b82680f8078",
+      "git_commit": "9452469a55737a915feb49ef21ed74ec7488f827"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "3c0018dad1a3516f0533ccacefe0dfbd9688a42210aab6a1b2ba67993f06f5ad",
+      "git_commit": "9452469a55737a915feb49ef21ed74ec7488f827"
+    }
+  ],
+  "content_sha256": "452b953dfc247d206caddc29f5707c05f035627e98cf1e0c51fea522576d8705"
+}

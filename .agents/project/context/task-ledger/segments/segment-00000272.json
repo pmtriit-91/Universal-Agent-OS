@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000272",
+  "sequence": 272,
+  "records": [
+    {
+      "id": "aos15-w6-p3b17-run116-hosted-acceptance",
+      "title": "Record exact three-platform run 116 acceptance and close P3b",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md"
+      ],
+      "base_commit": "9452469a55737a915feb49ef21ed74ec7488f827",
+      "status": "handed-off",
+      "claimed_at": "2026-08-13T16:09:12Z",
+      "updated_at": "2026-08-13T16:12:31Z",
+      "evidence": [
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/project/context/handoffs/handoff-2fe12138bd7efc6d6655b91e.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000271",
+  "successor": null
+}
