@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3b12-exact-continuity-eval-margins",
-      "title": "Assign exact continuity eval timeout margins",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "49e40d13ecf42ff254eb8894c04685714df5e1ab",
-      "status": "active",
-      "claimed_at": "2026-08-13T09:01:27Z",
-      "updated_at": "2026-08-13T09:01:27Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-1cc1336b1f57846d2473788d.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/run-agent-os-evals.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "6304785bdd490e3127e36f24c264315c35857d946cbc827eefdfa12a9c077e68"
+    "sha256": "b27864cca46279af4e960526009a540e9b5a80185ba5474d51d2384cd71ace2c"
   }
 }

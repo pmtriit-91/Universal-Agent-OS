@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "id": "handoff-31d28d4b75605583a5b53f0c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-w6-p3b12-exact-continuity-eval-margins",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce",
+  "created_at": "2026-08-13T09:19:55Z",
+  "verified_outcomes": [
+    "Only continuity-catalog-lifecycle changed from 90 to 120 seconds and continuity-core-identity-path-contracts plus continuity-core-payload-drift-contracts changed from implicit 30 to explicit 60 seconds. The global 30-second default, Context Memory 300-second envelope and all other registry timeouts remain unchanged.",
+    "The focused contract passed 13/13 and binds the exact timeout, argv and expected_ok tuple for all eight hosted evidence-bound commands while preserving one attempt and zero automatic retry. The complete diagnostics aggregate passed 21/21.",
+    "The exact-three production-runner replay passed 3/3 in 32.098 seconds. The complete bounded aggregate passed 62/62 in 210.337 seconds and offline portability passed 83/83 across 11 shards in 144.38 seconds, all with zero automatic retry.",
+    "Production Continuity behavior, case set, workflow, 20-minute job timeout, action pin, matrix and expected results did not change. Run 112 remains terminal failure evidence and was not rerun; no hosted dispatch occurred in P3b12.",
+    "Content checkpoint 5aec9d5 passed documentation/phase 6/6 each, workflow/whitespace 12/12, portable paths 12/12, provenance 10/10, publication 4/4, capacity/growth governance, Ruff, Pyright, Core 437/437 and lifecycle BOUND. Capacity was ADMITTED at 26/120 source-test lines, 43/140 documentation lines and 1548/32768 data bytes."
+  ],
+  "unresolved_risks": [
+    "P3b remains blocked until one newly pinned exact release run passes Ubuntu, macOS and Windows. Local proof cannot substitute for hosted Windows evidence.",
+    "Automatic retry remains disabled. The next dispatch is exactly one new run after this handoff, terminal refresh, exact local/origin/remote parity and a fresh terminal local replay.",
+    "The 23 historical unrecoverable handoff references and state-aware Genesis missing remain unchanged and outside this task."
+  ],
+  "next_action": "Commit and push this P3b12 terminal handoff, refresh Context Memory to FRESH, replay exact-three, complete bounded aggregate and portability on the terminal clean head, then verify local/origin/remote head parity, P3a base, workflow blob/digest, selected-actions policy, lifecycle/Core/Memory and zero active hosted runs. Dispatch exactly one new release run with zero automatic retry and record its compact terminal evidence; do not rerun run 112.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "4cd9d15bbe0fab03b64eb14b678b7ce405bba29c58e1b8175bd1e5478d80c700",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+      "sha256": "2263351e6e2fd7eab959f1afd544df934f505e5edb2072354d62fdf63b91aeee",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "510638824d6000c865ed196ee87a150311d14d08da7ebf99566e8ee78dc85d3e",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "859fcf5f3f96fae991a03c80783af2893e3c0b3c3dd6833f587fc458ce2df639",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "b6b4b99eaacbee73bb530c2e22cb33eb5103a181b624b537d05a67cb12cf3a59",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+      "sha256": "a791242fa6b3a6b5b21adcf4942c260a32895b0a12afbe182a5d07a9956c86fb",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "818d3e35fb3e642b3729b259baeb17f5aa9f0e27f2fc308cd7bbfc2a79649ec2",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "7cd757278336b72d65827c5c2e77153d70be65900ff0e418da51bdd0c4e1a652",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "124b0f9870eae58e78a72610bbbfd6ffc773ea9987646c7262b53e3200fd6da8",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "ad7dd5e6f49f959452ff75004ecaee5961d70cde7ad0ab05c7a461cc8bb3abe5",
+      "git_commit": "5aec9d5360a339810b0ed41c30fb7c78d7070bce"
+    }
+  ],
+  "content_sha256": "3880125a3313647a55ffb8d92643f73e1b6016d759dc37297d34723ef8438383"
+}
