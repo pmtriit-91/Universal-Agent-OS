@@ -13,10 +13,10 @@
         "docs/evolution/aos-15/phase-charter.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "8e5953a1413b05461aac3a7c771fb5d92cbf3ddc",
+      "base_commit": "ba455ea72673d581ba8105934ab630c19c2e7472",
       "status": "active",
       "claimed_at": "2026-08-13T09:50:28Z",
-      "updated_at": "2026-08-13T09:50:28Z",
+      "updated_at": "2026-08-13T09:57:01Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-31d28d4b75605583a5b53f0c.json",
         "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
@@ -24,7 +24,11 @@
         ".agents/_tools/test-continuity-portability.py",
         ".agents/_tools/continuity_portability/test_retention_archive.py",
         ".github/workflows/agent-os-ci.yml",
-        "docs/work-governance-contract.md"
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/w6-hosted-ci-observability-plan.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/context/current-status.md"
       ]
     }
   ],

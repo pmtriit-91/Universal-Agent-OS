@@ -24,4 +24,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-p3b13-run113-windows-portability-evidence` — Record run 113 Windows retention archive portability evidence (owner: `Agent OS Codex`, base: `8e5953a1413b`)
+- `aos15-w6-p3b13-run113-windows-portability-evidence` — Record run 113 Windows retention archive portability evidence (owner: `Agent OS Codex`, base: `ba455ea72673`)
