@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from copy import deepcopy
 from pathlib import Path
@@ -13,7 +14,46 @@ TOOLS_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS_ROOT))
 
 from agent_os_genesis import confirmation_ref
-from project_genesis.test_support import RECEIPT_ID, derive
+from project_genesis.test_support import RECEIPT_ID, derive, issue_confirmation
+
+
+def git(root: Path, *arguments: str, input_text: str | None = None) -> str:
+    result = subprocess.run(
+        ["git", *arguments], cwd=root.parent, input=input_text, text=True,
+        capture_output=True, timeout=10, check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr)
+    return result.stdout.strip()
+
+
+def repository_evidence(document: dict[str, Any]) -> list[dict[str, Any]]:
+    return [
+        evidence
+        for claims in document["claims"].values()
+        for claim in claims
+        for evidence in claim["evidence"]
+        if evidence["kind"] != "binding"
+    ]
+
+
+def pin_repository_evidence(root: Path, document: dict[str, Any]) -> str:
+    git(root, "init", "-q")
+    git(root, "config", "user.name", "Genesis Fixture")
+    git(root, "config", "user.email", "genesis-fixture@example.invalid")
+    git(root, "add", ".")
+    git(root, "commit", "-qm", "fixture evidence")
+    commit = git(root, "rev-parse", "HEAD")
+    for evidence in repository_evidence(document):
+        evidence["git_commit"] = commit
+    issue_confirmation(root, document)
+    return commit
+
+
+def stale_has(result: dict[str, Any], fragment: str) -> bool:
+    return result.get("state") == "stale" and any(
+        fragment in item for item in result.get("stale", [])
+    )
 
 
 def main() -> None:
@@ -61,6 +101,73 @@ def main() -> None:
         document["claims"]["problem"][0]["confidence"] = "inferred"
 
     cases.append(("draft", derive(draft).get("state") == "draft"))
+
+    def pinned_current_drift(root: Path, document: dict[str, Any]) -> None:
+        pin_repository_evidence(root, document)
+        root.parent.joinpath("README.md").write_text("# Current drift\r\n", encoding="utf-8")
+
+    pinned_result = derive(pinned_current_drift)
+    cases.append(("reachable-pinned-evidence-survives-current-drift", pinned_result.get("state") == "confirmed"))
+
+    def missing_commit(root: Path, document: dict[str, Any]) -> None:
+        pin_repository_evidence(root, document)
+        for evidence in repository_evidence(document):
+            evidence["git_commit"] = "f" * 40
+        issue_confirmation(root, document)
+
+    cases.append(("missing-pinned-commit-is-stale", stale_has(derive(missing_commit), "commit missing")))
+
+    def unreachable_commit(root: Path, document: dict[str, Any]) -> None:
+        pin_repository_evidence(root, document)
+        orphan = git(root, "commit-tree", git(root, "write-tree"), input_text="orphan\n")
+        for evidence in repository_evidence(document):
+            evidence["git_commit"] = orphan
+        issue_confirmation(root, document)
+
+    cases.append(("unreachable-pinned-commit-is-stale", stale_has(derive(unreachable_commit), "commit unreachable")))
+
+    def missing_pinned_path(root: Path, document: dict[str, Any]) -> None:
+        pin_repository_evidence(root, document)
+        git(root, "rm", "-q", "README.md")
+        git(root, "commit", "-qm", "remove evidence")
+        for evidence in repository_evidence(document):
+            evidence["git_commit"] = git(root, "rev-parse", "HEAD")
+        issue_confirmation(root, document)
+
+    cases.append(("path-absent-at-pinned-commit-is-stale", stale_has(derive(missing_pinned_path), "path absent")))
+
+    def pinned_symlink(root: Path, document: dict[str, Any]) -> None:
+        pin_repository_evidence(root, document)
+        source = root.parent / "README.md"
+        source.unlink()
+        source.symlink_to("linked-evidence")
+        git(root, "add", "README.md")
+        git(root, "commit", "-qm", "replace evidence with symlink")
+        for evidence in repository_evidence(document):
+            evidence["git_commit"] = git(root, "rev-parse", "HEAD")
+        issue_confirmation(root, document)
+
+    cases.append(("symlink-at-pinned-commit-is-stale", stale_has(derive(pinned_symlink), "symlink at commit")))
+
+    def pinned_hash_mismatch(root: Path, document: dict[str, Any]) -> None:
+        pin_repository_evidence(root, document)
+        for evidence in repository_evidence(document):
+            evidence["sha256"] = "0" * 64
+        issue_confirmation(root, document)
+
+    cases.append(("pinned-hash-mismatch-is-stale", stale_has(derive(pinned_hash_mismatch), "Git hash drift")))
+
+    def unpinned_current_drift(root: Path, document: dict[str, Any]) -> None:
+        root.parent.joinpath("README.md").write_text("# Unpinned drift\n", encoding="utf-8")
+
+    cases.append(("unpinned-current-drift-is-stale", stale_has(derive(unpinned_current_drift), "evidence drift")))
+
+    def pinned_binding(root: Path, document: dict[str, Any]) -> None:
+        document["claims"]["identity"][0]["evidence"][0]["git_commit"] = "a" * 40
+
+    binding_result = derive(pinned_binding)
+    cases.append(("binding-cannot-be-historically-pinned", binding_result.get("state") == "draft"))
+
     confirmed = derive()
     cases.append(("confirmed", confirmed.get("state") == "confirmed" and confirmed.get("ok") is True))
 

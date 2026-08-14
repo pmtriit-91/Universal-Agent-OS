@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-post-release-task-id-recovery-working",
-  "created_at": "2026-08-14T02:50:41Z",
+  "release_id": "aos16-r0b-genesis-evidence-working",
+  "created_at": "2026-08-14T08:52:41Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f0e46df5e85c1b454f2c7a7fcc30d2344fc689f8"
+    "created_from_repository_head": "aef791ffcbe9ef38af138091b532d419803bb23e"
   },
   "excluded_scopes": [
     "project/**",
@@ -205,7 +205,7 @@
     {
       "path": "_tools/agent_os_genesis.py",
       "type": "file",
-      "sha256": "596f326d9b18a98f3a60647581914f3454042ed7df299eecda3c99be6bf1ec2c"
+      "sha256": "778ac62dd9a992d11ef610e1498dd83d179fb998be354c8404a96b24d9d2744c"
     },
     {
       "path": "_tools/agent_os_genesis_transactions.py",
@@ -1198,6 +1198,11 @@
       "sha256": "143554b5e63d9cb9558c2103fcbed1d41353eb8c527671516b78b66ff8c80929"
     },
     {
+      "path": "_tools/project_genesis/git_evidence.py",
+      "type": "file",
+      "sha256": "91e83d72a8aaf99551d749909cb9e4526ebb54aecfecb4f6920feabb134cabe3"
+    },
+    {
       "path": "_tools/project_genesis/test_adversarial_authority_budget_extension_uncertainty_contracts.py",
       "type": "file",
       "sha256": "6ab9911b80bebab04a5b40fb3bd95782606e0f49bc2338859033a5d982dd8c24"
@@ -1240,7 +1245,7 @@
     {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
       "type": "file",
-      "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408"
+      "sha256": "034a1a38601e4742be43f393decad6db00bb413be3d4cbcfb4db7704714ad10d"
     },
     {
       "path": "_tools/project_genesis/test_support.py",
@@ -1255,7 +1260,7 @@
     {
       "path": "_tools/project_genesis/topology.json",
       "type": "file",
-      "sha256": "7c0fb384643c8d3e8d7b943812c087adcbe8f8aa8c906ba15ac7473d5a0e9f54"
+      "sha256": "26c467daf70b5badb0c954ce16e02533dcf2ad1a11bec9683a82c9910ed32d67"
     },
     {
       "path": "_tools/publication/test_publication_readiness.py",

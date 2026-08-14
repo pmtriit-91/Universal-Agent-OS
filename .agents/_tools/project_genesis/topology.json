@@ -4,10 +4,17 @@
   "public_facade": "_tools/agent_os_genesis.py",
   "entries": [
     {
+      "entrypoint": "_tools/project_genesis/git_evidence.py",
+      "owner": "project-genesis-git-evidence",
+      "role": "git-canonical-current-and-reachable-immutable-evidence-validation",
+      "depends_on": [],
+      "focused_shard": "_tools/project_genesis/test_lifecycle_contracts.py"
+    },
+    {
       "entrypoint": "_tools/project_genesis/test_lifecycle_contracts.py",
       "owner": "project-genesis-lifecycle-acceptance",
       "role": "derived-lifecycle-state-and-confirmation-acceptance",
-      "depends_on": ["_tools/project_genesis/test_support.py", "_tools/agent_os_genesis.py"],
+      "depends_on": ["_tools/project_genesis/test_support.py", "_tools/project_genesis/git_evidence.py", "_tools/agent_os_genesis.py"],
       "focused_shard": "_tools/project_genesis/test_lifecycle_contracts.py"
     },
     {

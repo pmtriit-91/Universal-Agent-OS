@@ -8,13 +8,12 @@ import hashlib
 import json
 import math
 import re
-import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from agent_os_paths import portable_relative
-
+from project_genesis.git_evidence import pinned_evidence_error, sha256_project_file
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -77,44 +76,6 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
-
-
-def git_canonical_bytes(project_root: Path, path: Path) -> bytes | None:
-    """Return the HEAD blob for a tracked path whose Git-clean content is unchanged."""
-    try:
-        canonical = path.relative_to(project_root).as_posix()
-        if path.is_symlink() or not path.is_file():
-            return None
-        checks = (
-            ["git", "diff", "--quiet", "--no-ext-diff", "--", canonical],
-            ["git", "diff", "--cached", "--quiet", "--no-ext-diff", "--", canonical],
-        )
-        for command in checks:
-            result = subprocess.run(
-                command,
-                cwd=project_root,
-                capture_output=True,
-                timeout=10,
-                check=False,
-            )
-            if result.returncode != 0:
-                return None
-        result = subprocess.run(
-            ["git", "cat-file", "blob", f"HEAD:{canonical}"],
-            cwd=project_root,
-            capture_output=True,
-            timeout=10,
-            check=False,
-        )
-    except (OSError, subprocess.TimeoutExpired, ValueError):
-        return None
-    return result.stdout if result.returncode == 0 else None
-
-
-def sha256_project_file(project_root: Path, path: Path) -> str:
-    """Hash Git-canonical bytes when safe, otherwise hash the transaction bytes."""
-    canonical = git_canonical_bytes(project_root, path)
-    return hashlib.sha256(canonical).hexdigest() if canonical is not None else sha256_file(path)
 
 
 def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -254,6 +215,8 @@ def evidence_item_errors(item: Any, prefix: str) -> list[str]:
         errors.append(f"{prefix}.ref resembles secret material")
     if kind == "binding" and ref != BINDING_REF:
         errors.append(f"{prefix}.binding ref must be {BINDING_REF}")
+    if kind == "binding" and git_commit is not None:
+        errors.append(f"{prefix}.binding evidence must validate current project state")
     if kind == "confirmation-receipt" and (
         not isinstance(ref, str)
         or not ref.startswith(CONFIRMATION_REF_PREFIX)
@@ -491,6 +454,12 @@ def evidence_health(
     resolved_root = project_root.resolve()
     for evidence in claim["evidence"]:
         ref = evidence["ref"]
+        git_commit = evidence["git_commit"]
+        if git_commit is not None:
+            error = pinned_evidence_error(project_root, git_commit, ref, evidence["sha256"])
+            if error:
+                stale.append(f"evidence {error}: {slot}/{claim['claim_id']}:{ref}")
+            continue
         evidence_path = project_root.joinpath(*Path(ref).parts)
         try:
             resolved = evidence_path.resolve(strict=False)
