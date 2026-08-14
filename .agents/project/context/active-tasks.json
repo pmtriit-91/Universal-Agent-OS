@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w3-p1-t2-plan-apply",
+      "title": "Implement governed reasoning plan/apply transactions",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/transactions.py",
+        ".agents/_tools/governed_reasoning/service.py",
+        ".agents/_tools/governed_reasoning/test_transactions.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "515a461e856241118d68ba5ce310339022763136",
+      "status": "active",
+      "claimed_at": "2026-08-14T12:33:48Z",
+      "updated_at": "2026-08-14T12:33:48Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e260f398cbf6c2ab40eeab7e.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+        ".agents/_tools/governed_reasoning/receipts.py",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

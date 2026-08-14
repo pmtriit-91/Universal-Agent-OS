@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w3-receipt-integrity-working",
-  "created_at": "2026-08-14T12:28:08Z",
+  "release_id": "aos16-w3-plan-apply-working",
+  "created_at": "2026-08-14T12:42:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "598466741b0e2e99cb289d2ddb497b621e14ab20"
+    "created_from_repository_head": "515a461e856241118d68ba5ce310339022763136"
   },
   "excluded_scopes": [
     "project/**",
@@ -1053,6 +1053,11 @@
       "sha256": "7c6124688a92574d42be56db47c5a0247f3f8f8ebd5bbc8cdd97bafd3d2ab982"
     },
     {
+      "path": "_tools/governed_reasoning/service.py",
+      "type": "file",
+      "sha256": "969fd8a89d2a57c538a1faed85fbe9274eb3c203e5e040daf15288cfcbedcc99"
+    },
+    {
       "path": "_tools/governed_reasoning/test_authority.py",
       "type": "file",
       "sha256": "6c172f60131c43257f3574ef7b5f4165a90fa7b913ba8d71ae677e62312415f0"
@@ -1088,9 +1093,19 @@
       "sha256": "a32bfde92b07fae103fe21b90309b624027443e72536c9e268c0d1551978e87b"
     },
     {
+      "path": "_tools/governed_reasoning/test_transactions.py",
+      "type": "file",
+      "sha256": "f8277e8368c2716fc16f4fe81858c767f241515485902f271090f643d3eb9ab7"
+    },
+    {
       "path": "_tools/governed_reasoning/topology.json",
       "type": "file",
       "sha256": "21b6c5bcce654ae6eaa653b84d506ec186d464a743fbdbebb913024c657169aa"
+    },
+    {
+      "path": "_tools/governed_reasoning/transactions.py",
+      "type": "file",
+      "sha256": "8d7e4052e8134fe6ae26884f250a99b09546ba3fa131bc7f8784a19984e53d88"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
