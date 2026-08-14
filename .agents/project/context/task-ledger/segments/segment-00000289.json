@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000289",
+  "sequence": 289,
+  "records": [
+    {
+      "id": "aos16-w2-p1-t3-decision",
+      "title": "Implement bounded governed decision and stop policy",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/decision.py",
+        ".agents/_tools/governed_reasoning/policy.py",
+        ".agents/_tools/governed_reasoning/test_decision.py",
+        ".agents/_tools/governed_reasoning/test_policy.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T10:14:07Z",
+      "updated_at": "2026-08-14T10:20:26Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-233bbfd9f941974d79138a5f.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        ".agents/core/contracts/governed-decision-receipt.schema.json",
+        ".agents/core/contracts/governed-reasoning-policy.schema.json",
+        ".agents/_tools/governed_reasoning/authority.py",
+        ".agents/_tools/governed_reasoning/challenge.py",
+        ".agents/_tools/governed_reasoning/decision.py",
+        ".agents/_tools/governed_reasoning/policy.py",
+        ".agents/_tools/governed_reasoning/test_decision.py",
+        ".agents/_tools/governed_reasoning/test_policy.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000288",
+  "successor": null
+}

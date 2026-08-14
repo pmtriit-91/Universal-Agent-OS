@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b2d5ad9eafffc21690781373",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w2-p1-t3-decision",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e",
+  "created_at": "2026-08-14T10:20:26Z",
+  "verified_outcomes": [
+    "Deterministic decision normalization ranks the complete option set with stable tie-breaking, records rejection rationale, and binds request, plan, challenge, authority and policy evidence without allowing scores to override governance gates.",
+    "Restrictive disposition composition preserves the strongest proceed/escalate/block outcome; constitution conflicts and missing irreversible approval block, low confidence escalates or blocks per policy, and every stop clears autonomous retry budget.",
+    "False-negative and excessive escalation are measured separately; focused decision/policy acceptance passes 27/27, aggregate governed-reasoning acceptance passes 69/69, Ruff and Pyright pass, Core is 458/458, and capacity is ADMITTED at 270/480 source-test lines."
+  ],
+  "unresolved_risks": [
+    "The governed-reasoning topology and phase/current-state documentation still describe only the earlier authority slice and require a bounded reconciliation checkpoint before W3.",
+    "Durable receipt storage, plan/apply transaction semantics, rollback/recovery, orchestration, CLI/MCP surfaces, adversarial integration, release verification and cumulative closeout remain in W3 through W6."
+  ],
+  "next_action": "Claim a bounded W2 state/topology reconciliation task; do not start W3 until that independent checkpoint is reviewed and handed off, and do not open AOS-17.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/decision.py",
+      "sha256": "1a47827dddb3944112dcf4668e3574a02af95c666c4129ca74755a50482eb539",
+      "git_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/policy.py",
+      "sha256": "5d59001c3fffdc352f930ac3b9da31dadf9623012ee1a7e6c11bf55df07cb3f4",
+      "git_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_decision.py",
+      "sha256": "db8a83dce854477e987fc3f476582a1f7f39ef68644c1e35c8207a511de2a40f",
+      "git_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_policy.py",
+      "sha256": "923aa03b1796fb0a354f1d23f41dcbd0f68383b23a4f6fb09759a4a591709cbe",
+      "git_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-233bbfd9f941974d79138a5f.json",
+      "sha256": "44c64913822327c7787445f646a5bb7acf3c68a5a427bea06f099d363acd78c1",
+      "git_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e"
+    },
+    {
+      "path": ".agents/core/contracts/governed-decision-receipt.schema.json",
+      "sha256": "ec869df9a47395728021521ed9f3196c78d8efec7d2b1d8c5b11fd9433ff9e4d",
+      "git_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e"
+    },
+    {
+      "path": ".agents/core/contracts/governed-reasoning-policy.schema.json",
+      "sha256": "073d7d5648cdc00a9e997bd29b9f1fb712c8201eed286b0606b0929187f1f547",
+      "git_commit": "65b1a83af88c20af26f197fd2a0b38ae3734e71e"
+    }
+  ],
+  "content_sha256": "4b877a8201eb9a7715163aa8b2e08a5d34606ff91674e8b727dd410e9167c8a8"
+}
