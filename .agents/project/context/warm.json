@@ -31,6 +31,55 @@
     },
     {
       "schema_version": 1,
+      "id": "hosted-verification-failure-discipline",
+      "project_id": "universal-agent-os",
+      "tier": "warm",
+      "kind": "decision",
+      "title": "Kỷ luật xử lý lỗi kiểm thử hosted",
+      "summary": "Quy tắc dài hạn khi hosted CI, remote build hoặc kiểm thử đa nền tảng thất bại: dừng và tuyệt đối không rerun mù quáng hay bật automatic retry cho cùng evidence tuple; đọc compact summary/artifact trước, chỉ lấy đoạn log có mục tiêu và giới hạn khi summary chưa đủ, còn full-log ingestion là phương án cuối; cô lập case nhỏ nhất ở local, sửa nguyên nhân gốc, chạy lại focused check rồi toàn bộ local acceptance liên quan; sau đó pin source head, range base, workflow/config digest, môi trường và bằng chứng local, dispatch tuple mới đúng một lần với zero automatic retry; trong lúc chờ chỉ theo dõi thưa bằng compact status và chỉ đọc terminal artifact một lần. Nếu vẫn lỗi thì quay lại vòng cô lập local. Không được nói quá local pass thành chắc chắn về một hệ điều hành hoặc dịch vụ hosted khác.",
+      "status": "active",
+      "authority": "user-confirmed",
+      "source_refs": [
+        {
+          "path": ".agents/core/runtime-kernel.md",
+          "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+          "git_commit": "111a7ffd455126319b83989e08411216dbee6c9b"
+        },
+        {
+          "path": ".agents/workflows/debugging.md",
+          "sha256": "52f92e5492d056371af676ca7976f2cdf929a48e826a4f5a8559f50345e2fdc4",
+          "git_commit": "111a7ffd455126319b83989e08411216dbee6c9b"
+        },
+        {
+          "path": ".agents/_tools/eval_diagnostics/test_hosted_failure_discipline.py",
+          "sha256": "134f44142d84b41c19a0b34cc1e97d15ddc550ecdee6780fc90e4fb42289e96a",
+          "git_commit": "111a7ffd455126319b83989e08411216dbee6c9b"
+        },
+        {
+          "path": ".agents/evals/agent-os-evals.json",
+          "sha256": "2dedf6fe495b29dce814b4d7e01502ad07653219da23d0a1ac42d41688dad78b",
+          "git_commit": "111a7ffd455126319b83989e08411216dbee6c9b"
+        },
+        {
+          "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+          "sha256": "cd91e799d31d4f80796bbf85e8a935ff820c4e22a03020d350119206c93ae67f",
+          "git_commit": "111a7ffd455126319b83989e08411216dbee6c9b"
+        }
+      ],
+      "created_at": "2026-08-14T02:13:09Z",
+      "updated_at": "2026-08-14T02:13:09Z",
+      "supersedes": [],
+      "tags": [
+        "hosted-ci",
+        "debugging",
+        "compact-summary",
+        "local-first",
+        "zero-blind-rerun",
+        "quota-discipline"
+      ]
+    },
+    {
+      "schema_version": 1,
       "id": "notebooklm-artifact-read-debt",
       "project_id": "universal-agent-os",
       "tier": "warm",
