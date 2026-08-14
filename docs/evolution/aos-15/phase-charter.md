@@ -1,9 +1,11 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **RELEASED — W1–W6 VERIFIED; P3c
-PASS_AFTER_REMEDIATION; DURABLE HANDOFF PENDING**
+Trạng thái phase: **HANDED_OFF — W1–W6 VERIFIED; P3c
+PASS_AFTER_REMEDIATION**
 
 Verified release: `aos15-v9.1.0-canonical`, content `2ce2084`, manifest `38a2679`.
+Terminal P3c: receipt `handoff-37f6c7033294fc0a38972d41`, handoff `877382b`,
+Context Memory refresh `3826859`.
 
 ## Vai trò và lịch sử projection
 
@@ -84,7 +86,7 @@ Kết luận: **PROCEED_WITH_GATES**.
 | AOS15-W3 | Lifecycle doctor cho completeness, graph, corruption và dangling reference | Verified |
 | AOS15-W4 | Schema migration, continuation/rebase, backup, rollback và repair | Verified |
 | AOS15-W5 | Retention, summarize/archive, offline export và restore | Verified; Continuity seal `e9c386b` |
-| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | P3a/P3b0/P3b1 handed off; run #107 failed; P3b2a STOP_AND_SPLIT |
+| AOS15-W6 | Portable paths, dependency order, stale lock, multi-generation, partial loss và clean clone | Verified; run #116 pass ba OS; P3c handed off |
 
 W1 authority:
 [`analysis/durable-context-contract-inventory.md`](analysis/durable-context-contract-inventory.md).
@@ -103,11 +105,10 @@ W6 đóng đúng sáu gates:
 6. clean-clone release proof.
 
 Cả sáu gate, BR remediation, NAV containment, local integration và exact source
-freeze đã handoff. P3b0 đã đóng; authorized run #107 giữ Ubuntu success nhưng macOS
-per-eval timeout và Windows job timeout nên verdict `REMEDIATION_REQUIRED`, zero
-rerun. P3b1 chỉ sửa hosted eval scheduling/time budget, không đổi Continuity semantic
-hoặc bỏ coverage. Release chỉ mở sau một exact authorized hosted proof đạt cả ba OS
-và Cumulative Phase Review Gate.
+freeze đã handoff. Chuỗi lỗi hosted được xử lý bằng zero blind rerun, compact
+diagnostics và local isolation; authorized run #116 cuối cùng pass Ubuntu/macOS/
+Windows trên cùng evidence tuple. Cumulative Phase Review Gate trả
+`PASS_AFTER_REMEDIATION`, verified release và durable handoff đã hoàn tất.
 
 ## Dependency và transition gates
 
@@ -235,7 +236,7 @@ W6 safety gates -> W6 recovery proofs -> local freeze -> authorized hosted proof
   attempt, zero retry, heartbeat/kill-tree, case/result và production restore.
 - Run #116 pass Ubuntu/macOS/Windows trên cùng exact head/base/workflow digest; mỗi
   OS đạt `62/62 + 83/83`, release profile, redacted, attempt `1`, zero retry. P3b
-  đạt `PASS`; Cumulative Phase Review Gate P3c hiện đến hạn trước release/handoff.
+  đạt `PASS`; P3c sau đó đạt `PASS_AFTER_REMEDIATION` và terminal handoff.
 - Mỗi W6 task phải tuân Capacity Gate, bounded watchdog, Final Review, content commit
   và durable handoff; vượt threshold phải `STOP_AND_SPLIT`.
 

@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
-Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b VERIFIED;
-P3c PASS_AFTER_REMEDIATION — RELEASED, DURABLE HANDOFF PENDING**
+Trạng thái: **P0–P3c HANDED_OFF; BR5/NAV HANDED_OFF; P3b VERIFIED;
+P3c PASS_AFTER_REMEDIATION; AOS-15 RELEASED/HANDED_OFF**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -76,16 +76,15 @@ SP0 control plane [done]
                                    -> P3b2a1 primitive isolation [handed off]
                                    -> P3b2a2 eval binding [STOP_AND_SPLIT]
                                       -> P3b2a2a runner binding [handed off]
-                                      -> P3b2a2b integration acceptance [Final Review PASS]
-                                   -> P3b2a3 portability binding [blocked by a2b]
-                                 -> P3b2b workflow summary binding [blocked by a3]
-                                 -> P3b authorized hosted evidence [blocked by new authority]
-                           -> P3c cumulative review + AOS-15 closeout [blocked]
+                                      -> P3b2a2b integration acceptance [handed off]
+                                   -> P3b2a3 portability binding [handed off]
+                                 -> P3b2b workflow summary binding [handed off]
+                                 -> P3b authorized hosted evidence [verified by run #116]
+                           -> P3c cumulative review + AOS-15 closeout [handed off]
 ```
 
-SP2 dùng contract ổn định từ SP1. P2c phụ thuộc P2a và P2b. SP3 chỉ mở khi SP1 và
-SP2 đã handoff; AOS-16 vẫn bị chặn đến Cumulative Phase Review Gate và AOS-15
-handoff hoàn chỉnh.
+SP2 dùng contract ổn định từ SP1. P2c phụ thuộc P2a và P2b. SP3 đã đóng sau P3c;
+AOS-16 đủ dependency nhưng chỉ được mở bằng task claim riêng theo governance.
 
 ## Parent registry
 
@@ -160,10 +159,10 @@ không sửa receipt và không materialize canonical catalog.
 | P3b2a1 | Isolate and complete compact-summary primitive | Handed off `eca2df6`; refresh `f2ca488` |
 | P3b2a2 | Bind compact summary to eval runner | `STOP_AND_SPLIT`; missing recoverable Capacity admission after mutation |
 | P3b2a2a | Isolate eval-runner binding from acceptance expansion | Handed off `3642801`; refresh `aa5378d` |
-| P3b2a2b | Add focused CLI integration acceptance and topology edge | Final Review `PASS`; claim `f3ecc49`; content checkpoint pending |
-| P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2b |
-| P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
-| P3c | Cumulative Phase Review, release và AOS-15 handoff | Review `PASS_AFTER_REMEDIATION`; release `2ce2084`/`38a2679` checkpointed; durable handoff pending |
+| P3b2a2b | Add focused CLI integration acceptance and topology edge | Handed off/refreshed; Final Review `PASS` |
+| P3b2a3 | Bind compact summary to portability runner | Handed off/refreshed; Final Review `PASS` |
+| P3b2b | Bind summaries into hosted workflow | Handed off/refreshed; Final Review `PASS_AFTER_REMEDIATION` |
+| P3c | Cumulative Phase Review, release và AOS-15 handoff | `PASS_AFTER_REMEDIATION`; release `2ce2084`/`38a2679`; receipt `handoff-37f6c7033294fc0a38972d41`; handoff `877382b` |
 
 ## BR remediation lane
 

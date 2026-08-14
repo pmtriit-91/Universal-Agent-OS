@@ -1,7 +1,7 @@
 # Tổng review code và integrity từ đầu roadmap đến AOS15-W6/P3c
 
-Trạng thái: **PASS_AFTER_REMEDIATION — P3C ACCEPTED, AOS-15 RELEASED,
-DURABLE HANDOFF PENDING**
+Trạng thái: **PASS_AFTER_REMEDIATION — P3C ACCEPTED, AOS-15
+RELEASED/HANDED_OFF**
 
 Audit ID: `roadmap-cumulative-review-aos15-w2`
 
@@ -90,9 +90,10 @@ failure evidence bất biến. Run #116 là exact hosted acceptance duy nhất t
 
 1. Actual Genesis của canonical workspace vẫn state-aware `missing`, đúng phase
    boundary; AOS-15 không tự tạo constitution thay owner.
-2. Continuity doctor hiện có topology `complete` nhưng authority `unavailable` vì
-   active P3c làm release/context/roadmap/status/ledger drift khỏi canonical snapshot.
-   Runtime trả `CONTINUITY_SOURCE_DRIFT` và không load state stale làm authority.
+2. Continuity doctor hậu handoff vẫn có topology `complete` nhưng authority
+   `unavailable` vì working baseline và current authorities đã tiến sau canonical
+   continuity snapshot. Runtime trả `CONTINUITY_SOURCE_DRIFT` và không load state
+   stale làm authority.
    Clean-clone, partial-loss, multi-generation và terminal source-identical controls
    đã pass; report không nói quá current drift thành authority `available`.
 3. `23` historical handoff reference mất exact byte là limitation đã được CR-F01
@@ -105,17 +106,19 @@ failure evidence bất biến. Run #116 là exact hosted acceptance duy nhất t
 
 Mọi workstream W1–W6, current source, provenance, durability, privacy/redaction,
 schema/runtime parity, recovery, portability và hosted claim bắt buộc đã được review.
-Không cần rewrite hoặc remediation source mới trong P3c. Bước tiếp theo hợp lệ là
-content checkpoint của verdict, verified manifest AOS-15 trên exact clean content
-head, sau đó cập nhật current authority và durable handoff trước khi mở AOS-16.
+Không cần rewrite hoặc remediation source mới trong P3c. Verdict, verified manifest,
+current authority và durable handoff đều đã hoàn tất; AOS-16 chỉ còn cần task claim
+riêng theo governance.
 
 Release checkpoint đã hoàn tất đúng thứ tự: verdict/content
 `2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9`, sau đó verified manifest
 `38a2679e4d0cae9377aff3e8a5209a01a33d0f1f`, release ID
 `aos15-v9.1.0-canonical`. Manifest có provenance `verified-release`, bind `438/438`
-entry vào exact content commit và configured source locator. Các tài liệu hậu release
-này không thay đổi checkpoint bất biến đó; durable Context Memory handoff là bước
-terminal còn lại trước AOS-16.
+entry vào exact content commit và configured source locator. P3c đã terminal handoff
+qua receipt `handoff-37f6c7033294fc0a38972d41`, commit `877382b`; Context Memory
+refresh `3826859` trả `FRESH`, `0` active task, `0` error/conflict. Bản vá chống tái
+sử dụng terminal task ID hậu release nằm ở working baseline `a9648a7` và receipt
+`handoff-ea734252ecf3a27b0dda40f7`; nó không thay đổi checkpoint verified bất biến.
 
 ## Phạm vi và phương pháp
 

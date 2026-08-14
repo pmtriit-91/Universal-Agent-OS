@@ -353,9 +353,10 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **RELEASED — W1–W6 VERIFIED; P3c
-`PASS_AFTER_REMEDIATION`; durable handoff pending**. Verified release
-`aos15-v9.1.0-canonical` dùng content `2ce2084` và manifest `38a2679`.
+Trạng thái phase: **HANDED_OFF — W1–W6 VERIFIED; P3c
+`PASS_AFTER_REMEDIATION`**. Verified release `aos15-v9.1.0-canonical` dùng content
+`2ce2084` và manifest `38a2679`; terminal receipt P3c
+`handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, refresh `3826859`.
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động mà không cần raw conversation. State sai project, stale,
@@ -367,7 +368,8 @@ Dependency:
 - W1–W5 đã verified, W5 Continuity seal tại `e9c386b`;
 - W6 safety gates phải đóng trước recovery proofs;
 - multi-generation phải đóng trước partial-loss, và partial-loss trước clean-clone;
-- AOS-16 chỉ mở sau AOS-15 release/handoff cùng Cumulative Phase Review Gate hợp lệ.
+- AOS-16 đủ điều kiện dependency sau AOS-15 release/handoff và Cumulative Phase
+  Review Gate hợp lệ; phase mới vẫn cần claim riêng theo governance.
 
 Phase authority và điều hướng:
 
@@ -389,12 +391,10 @@ Công việc:
 - chứng minh sáu W6 gate: portable Windows path, dependency-ordered restore,
   stale-lock recovery, multi-generation, partial-loss và clean-clone.
 
-Ba W6 safety gate đầu, generation-2 contract/doctor admission, BR remediation và NAV
-containment đã handoff. Multi-generation đã qua registered chain, generation-2
-transaction plan và initializer; apply/receipt decomposition đang active trước
-portability và canonical migration. Trạng thái task, decomposition, commit và
-receipt chi tiết thuộc W6
-registry, Context Memory và current status, không thuộc roadmap.
+Cả sáu W6 gate, BR remediation, NAV containment, local/hosted verification, P3c
+cumulative review và durable handoff đã hoàn tất. Trạng thái task, decomposition,
+commit và receipt chi tiết thuộc W6 registry, Context Memory và current status,
+không thuộc roadmap.
 
 Exit gate:
 

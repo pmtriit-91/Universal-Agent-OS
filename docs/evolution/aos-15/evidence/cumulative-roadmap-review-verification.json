@@ -551,11 +551,11 @@
     },
     "context_memory": {
       "state": "FRESH",
-      "active_tasks": 1,
-      "receipts": 363,
-      "git_durable_receipts": 338,
-      "evidence_references": 2367,
-      "recoverable_references": 2344,
+      "active_tasks": 0,
+      "receipts": 365,
+      "git_durable_receipts": 340,
+      "evidence_references": 2387,
+      "recoverable_references": 2364,
       "legacy_unrecoverable_references": 23,
       "raw_conversation_stored": false
     },
@@ -567,7 +567,7 @@
         "CONTINUITY_SOURCE_DRIFT",
         "CONTINUITY_STATE_AWARE_SOURCE_MISSING"
       ],
-      "classification": "expected fail-closed state while P3c and its source authorities are active; not claimed as available authority"
+      "classification": "expected fail-closed state because the post-release working baseline and current authorities are newer than the canonical continuity snapshot; not claimed as available authority"
     },
     "hosted_acceptance": {
       "run_id": 31716954881,
@@ -610,6 +610,23 @@
       "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
       "source_commit": "2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9"
     },
-    "durable_handoff_pending": true
+    "durable_handoff_pending": false,
+    "durable_handoff": {
+      "task_id": "aos15-w6-p3c-cumulative-phase-review-r1",
+      "receipt_id": "handoff-37f6c7033294fc0a38972d41",
+      "handoff_commit": "877382bfc39db475a17b475c0c760c13d7af61c6",
+      "context_refresh_commit": "382685988ac86a7257c115390b137fef28b5ea1e",
+      "context_state": "FRESH",
+      "active_tasks": 0,
+      "errors": 0,
+      "conflicts": 0
+    },
+    "post_release_task_id_reuse_recovery": {
+      "content_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b",
+      "receipt_id": "handoff-ea734252ecf3a27b0dda40f7",
+      "handoff_commit": "514b3b2949a828c0db59ee085a9edcaeae4b266a",
+      "release_provenance": "working-baseline",
+      "included_in_verified_release": false
+    }
   }
 }
