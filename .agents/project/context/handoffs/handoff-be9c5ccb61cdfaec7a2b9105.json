@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "handoff-be9c5ccb61cdfaec7a2b9105",
+  "project_id": "universal-agent-os",
+  "task_id": "universal-hosted-failure-discipline",
+  "from_owner": "Agent OS Codex Maintainer",
+  "to_owner": "",
+  "base_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7",
+  "created_at": "2026-08-14T02:15:52Z",
+  "verified_outcomes": [
+    "The release-owned Runtime Kernel and debugging workflow now forbid blind hosted reruns and automatic retries, require compact-summary-first bounded diagnostics, focused then full local acceptance, sparse monitoring and one exact evidence-bound hosted dispatch.",
+    "A seven-case focused release fixture locks the three owner lessons plus release topology and aggregate registration. Local Final Review passed the focused fixture 7/7, aggregate acceptance 64/64 with zero automatic retries, compact-summary, diagnostics, workflow, documentation, Core, packaging, Ruff, Pyright and Capacity Gate checks.",
+    "Context Memory warm record hosted-verification-failure-discipline preserves the complete filtered lesson with user-confirmed authority and committed source references; raw conversation and private reasoning were not stored."
+  ],
+  "unresolved_risks": [
+    "The previously deferred AOS-15 P3c cumulative phase review remains due and continues to block AOS-15 release handoff and AOS-16 until its independent reviewer verdict is persisted.",
+    "This policy change intentionally did not dispatch hosted CI because the claim is release-contract persistence and local acceptance proved that claim; future hosted evidence remains governed by the new one-dispatch discipline."
+  ],
+  "next_action": "Refresh Context Memory to a clean terminal state, then open a fresh AOS-15 P3c cumulative review task from the latest clean head and resume at the last accepted checkpoint eec3a21.",
+  "evidence": [
+    {
+      "path": ".agents/core/runtime-kernel.md",
+      "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+      "git_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7"
+    },
+    {
+      "path": ".agents/workflows/debugging.md",
+      "sha256": "52f92e5492d056371af676ca7976f2cdf929a48e826a4f5a8559f50345e2fdc4",
+      "git_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_hosted_failure_discipline.py",
+      "sha256": "134f44142d84b41c19a0b34cc1e97d15ddc550ecdee6780fc90e4fb42289e96a",
+      "git_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/topology.json",
+      "sha256": "54bf6f333f080b1e10cecf67a2c220cf56f9ae5a91b693d739d73458d45fa96f",
+      "git_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "2dedf6fe495b29dce814b4d7e01502ad07653219da23d0a1ac42d41688dad78b",
+      "git_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "976fe79c89c3c0ac1c65c9a7de971848456605c129dc0035d22e73cc3afd24b0",
+      "git_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+      "sha256": "cd91e799d31d4f80796bbf85e8a935ff820c4e22a03020d350119206c93ae67f",
+      "git_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7"
+    }
+  ],
+  "content_sha256": "295c164bbc6e4632edaed0c2f8ee679b93cef082fcc9dcacd22c5ad2c224aa48"
+}

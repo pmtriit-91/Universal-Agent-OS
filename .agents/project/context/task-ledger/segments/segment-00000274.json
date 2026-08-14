@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000274",
+  "sequence": 274,
+  "records": [
+    {
+      "id": "universal-hosted-failure-discipline",
+      "title": "Persist and enforce the universal hosted verification failure discipline",
+      "owner": "Agent OS Codex Maintainer",
+      "scope": [
+        ".agents/core/runtime-kernel.md",
+        ".agents/workflows/debugging.md",
+        ".agents/_tools/eval_diagnostics/test_hosted_failure_discipline.py",
+        ".agents/_tools/eval_diagnostics/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/context/warm.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "f753d4ea932c4bf7dc92c3f42e4a1a4798ba0ce7",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T01:57:29Z",
+      "updated_at": "2026-08-14T02:15:52Z",
+      "evidence": [
+        ".agents/core/runtime-kernel.md",
+        ".agents/workflows/debugging.md",
+        ".agents/_tools/eval_diagnostics/test_hosted_failure_discipline.py",
+        ".agents/_tools/eval_diagnostics/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
+        ".agents/project/context/warm.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000273",
+  "successor": null
+}
