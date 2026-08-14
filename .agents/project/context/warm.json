@@ -31,6 +31,73 @@
     },
     {
       "schema_version": 1,
+      "id": "five-strategic-features-conditional-triage",
+      "project_id": "universal-agent-os",
+      "tier": "warm",
+      "kind": "decision",
+      "title": "Triage có điều kiện cho năm đề xuất chiến lược hậu AOS-15",
+      "summary": "Bảo toàn kết luận phân tích độc lập, không tiếp nhận nguyên gói báo cáo trung gian và không coi các nhãn ‘khóa vĩnh viễn’, ‘ưu tiên số 1’ hoặc ‘audit độc lập’ là governance authority. Năm nhu cầu chỉ là candidate, phải challenge lại bằng Genesis hợp lệ, roadmap, source và runtime khi phase tương ứng mở: (1) Source Mapper/MindMap — giữ nhưng tách lõi source graph cục bộ, deterministic, provenance/freshness-aware và ignore/allowlist-safe khỏi các projection Mermaid/UI/NotebookLM; không quét hoặc gửi toàn bộ source mặc định; lõi có thể được đánh giá ở AOS-19, UX ở AOS-20, không chen AOS-16. (2) One-Command Installer — giữ vì giá trị onboarding cao và đã có nền package reproducible, nhưng thiết kế phải là inspect → plan → apply → verify → rollback, bảo toàn application-owned state, hỗ trợ dry-run/offline/signature/version; không khóa sớm vào npx, không tự tạo verified binding/fingerprint hoặc tự tuyên bố BOUND; đánh giá ở AOS-19 hoặc distribution track sau license/publication gate. (3) Telemetry Alerting — giữ local failure/error taxonomy và repeated-failure diagnosis cho AOS-18; outbound email/webhook chỉ là adapter opt-in sau khi có redaction, data minimization, dedupe, rate limit, quiet hours, offline queue, test/disable và tuyệt đối không hardcode endpoint cá nhân hay gửi source/prompt/full log; ‘parent Agent OS’ chưa phải kiến trúc đã định nghĩa. (4) Security/Encryption/IP Protection — bác bỏ dưới dạng monolithic engine hoặc lời hứa bảo vệ tuyệt đối; repo-local OS không thể ngăn tiến trình đã có filesystem access đọc source. Chỉ giữ các bài toán có threat model: host/SCM/sandbox access control, least privilege, outbound DLP/redaction, audit/provenance, optional at-rest encryption cho dữ liệu cụ thể, key rotation/recovery/fail-closed; phải bảo toàn clean-clone, portability, Git/indexing, debugging và offline recovery. (5) Issue & Debt Governance — giữ nhưng không tạo sổ cái thứ hai cạnh tranh Context Memory/handoff/debt record hiện có; nghiên cứu typed issue/debt/risk record hoặc projection với stable ID, severity/state/owner, evidence/scope, target phase, acceptance, supersession/duplicate và resolving commit/receipt; preflight chỉ cảnh báo issue liên quan scope. Mâu thuẫn xuyên đề xuất phải được challenge: gửi source map ra connector đối nghịch bảo vệ IP; outbound alert đối nghịch data-loss prevention. Thứ tự đào sâu đề xuất là issue/debt authority model → installer transaction/supply-chain → local source graph/privacy → AOS-18 telemetry taxonomy → security threat model; thứ tự này không tự thay roadmap. Nguyên tắc cuối: giữ nhu cầu, không đóng băng giải pháp; chỉ activate phần thật sự phù hợp phase qua plan/subplan/task/subtask hữu hạn, dependency và acceptance rõ ràng.",
+      "status": "active",
+      "authority": "user-confirmed",
+      "source_refs": [
+        {
+          "path": ".agents/core/runtime-kernel.md",
+          "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": ".agents/_tools/agent_os_context_memory.py",
+          "sha256": "728a640d60ffe47326bf20975ae32ef86e137490b7f6c4d7b3b25576d2300fc8",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": ".agents/_tools/capability_lifecycle/telemetry.py",
+          "sha256": "98e959cda7223eaf4650701feb82a04ca0d6007263d07e30d2ac9add2b3bee34",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": ".agents/_tools/package-release.py",
+          "sha256": "6a82d189a02f832e8651e6cd53687ee5a11f6ef54e2c9bae77db9a22fa6e0c7f",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": "docs/notebooklm-research-operating-model.md",
+          "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": "docs/release-policy.md",
+          "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": "docs/roadmap.md",
+          "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": "docs/work-governance-contract.md",
+          "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        }
+      ],
+      "created_at": "2026-08-14T04:02:21Z",
+      "updated_at": "2026-08-14T04:02:21Z",
+      "supersedes": [],
+      "tags": [
+        "advisory",
+        "non-roadmap",
+        "strategic-intake",
+        "conditional-triage",
+        "source-map",
+        "installer",
+        "telemetry",
+        "security",
+        "technical-debt"
+      ]
+    },
+    {
+      "schema_version": 1,
       "id": "hosted-verification-failure-discipline",
       "project_id": "universal-agent-os",
       "tier": "warm",
@@ -109,6 +176,49 @@
         "artifact-read",
         "mcp",
         "deferred"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "six-axis-adversarial-review-rubric",
+      "project_id": "universal-agent-os",
+      "tier": "warm",
+      "kind": "decision",
+      "title": "Rubric phản biện sáu câu hỏi cho AOS-16 đến AOS-21",
+      "summary": "Đây là challenge input tham khảo, không phải constitution, roadmap authority, feature commitment, task claim hay completion evidence. Sáu câu hỏi phải được giữ đủ nghĩa để agent mới tự chất vấn khi thật sự liên quan: (1) Hệ thống xử lý, phát hiện và sửa context drift sau hàng trăm hoặc hàng nghìn bước bằng cơ chế cùng bằng chứng nào? (2) Auditor có độc lập thật về context, model, evidence và acceptance oracle hay vẫn có thể mắc cùng reasoning error hoặc correlated blind spot? (3) Khi các agent bất đồng, authority order, cơ chế phân xử, escalation và ranh giới quyết định của owner là gì? (4) Skill/tool selection dựa trên registry, evidence, confidence, cost và failure mode nào, và chất lượng lựa chọn được đo ra sao? (5) State được plan, commit, rollback và recovery bằng transaction nào khi có concurrency, interruption hoặc corruption? (6) Hệ thống xác định task đã hoàn thành đúng bằng acceptance contract, runtime evidence và independent validation như thế nào; trường hợp nào vẫn bắt buộc human confirmation? Cảnh báo adversarial: pipeline giải pháp → phân tích → phản biện → chọn phương án có thể tạo ảo giác đồng thuận nếu các vai trò dùng cùng model/context; số lượng agent không chứng minh independence. Review phải công khai mức tương quan, chủ động falsify bằng clean-context challenge, counterexample, independent test và source/runtime evidence. Mỗi lần sử dụng phải đối chiếu lại với Genesis hợp lệ và bằng chứng hiện hành; rubric không tự tạo task, không chen phase và không thay đổi roadmap.",
+      "status": "active",
+      "authority": "user-confirmed",
+      "source_refs": [
+        {
+          "path": ".agents/core/runtime-kernel.md",
+          "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": "docs/work-governance-contract.md",
+          "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        },
+        {
+          "path": "docs/roadmap.md",
+          "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+          "git_commit": "050b84be649d6f3cc1446cf930260c7a88fe35dc"
+        }
+      ],
+      "created_at": "2026-08-14T03:53:16Z",
+      "updated_at": "2026-08-14T03:59:29Z",
+      "supersedes": [],
+      "tags": [
+        "advisory",
+        "non-authority",
+        "adversarial-review",
+        "context-drift",
+        "auditor-independence",
+        "agent-disagreement",
+        "tool-selection",
+        "state-transaction",
+        "completion-evidence",
+        "false-consensus"
       ]
     }
   ]
