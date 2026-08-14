@@ -14,10 +14,10 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "1893070e1b4e760802e7f628f104807e0928849a",
+      "base_commit": "0ba3c845ccdfde67642c359d10282c86163158fe",
       "status": "active",
       "claimed_at": "2026-08-14T13:16:16Z",
-      "updated_at": "2026-08-14T13:16:16Z",
+      "updated_at": "2026-08-14T13:34:45Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-e260f398cbf6c2ab40eeab7e.json",
         ".agents/project/context/handoffs/handoff-3f5432c2489433afceae277a.json",
@@ -28,7 +28,8 @@
         "docs/evolution/aos-16/phase-charter.md",
         "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
         "docs/context/current-status.md",
-        "docs/work-governance-contract.md"
+        "docs/work-governance-contract.md",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],

@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w3-p3-t1-state-sync` — Reconcile W3 transaction owners and present phase state before W4 (owner: `Agent OS Codex`, base: `1893070e1b4e`)
+- `aos16-w3-p3-t1-state-sync` — Reconcile W3 transaction owners and present phase state before W4 (owner: `Agent OS Codex`, base: `0ba3c845ccdf`)

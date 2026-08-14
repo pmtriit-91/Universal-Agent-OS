@@ -42,8 +42,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   journal, partial target loss và receipt→plan gap đều có fixture. Content
   checkpoint `e3fd40e` và durable handoff đã hoàn tất. W3-P3-T1 đã đăng ký bốn
   executable owner W3 cùng focused shard thành topology `10` entry. Final Review
-  `PASS`: aggregate governed reasoning `125/125`, documentation/phase-review
-  `6/6 + 6/6`, static checks sạch, Capacity `0/100` source-test, `13/360` docs,
+  `PASS_AFTER_REMEDIATION`: aggregate governed reasoning `125/125`, documentation/phase-review
+  `6/6 + 6/6`, static checks sạch, Capacity `0/100` source-test, `17/360` docs,
   `1620/24576` data, root `40/40`, Core `466/466`, lifecycle `BOUND`, Genesis
   revision `2` confirmed; Context transition chỉ `STALE` vì đúng bốn exact-scope
   authority path chưa commit. Content checkpoint và durable handoff còn pending;
