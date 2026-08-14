@@ -17,11 +17,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-14T02:59:14Z",
+      "updated_at": "2026-08-14T03:15:02Z",
       "supersedes": [],
       "tags": [
         "context-memory",
@@ -43,31 +43,31 @@
         {
           "path": ".agents/core/runtime-kernel.md",
           "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         },
         {
           "path": ".agents/workflows/debugging.md",
           "sha256": "52f92e5492d056371af676ca7976f2cdf929a48e826a4f5a8559f50345e2fdc4",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         },
         {
           "path": ".agents/_tools/eval_diagnostics/test_hosted_failure_discipline.py",
           "sha256": "134f44142d84b41c19a0b34cc1e97d15ddc550ecdee6780fc90e4fb42289e96a",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         },
         {
           "path": ".agents/evals/agent-os-evals.json",
           "sha256": "2dedf6fe495b29dce814b4d7e01502ad07653219da23d0a1ac42d41688dad78b",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         },
         {
           "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
           "sha256": "cd91e799d31d4f80796bbf85e8a935ff820c4e22a03020d350119206c93ae67f",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         }
       ],
       "created_at": "2026-08-14T02:13:09Z",
-      "updated_at": "2026-08-14T02:59:14Z",
+      "updated_at": "2026-08-14T03:15:03Z",
       "supersedes": [],
       "tags": [
         "hosted-ci",
@@ -92,16 +92,16 @@
         {
           "path": "docs/evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md",
           "sha256": "21278b4c7c662d56f08a9e27c3d2bad03a8ae4b804fa5b94f2c3e8a99a4527e5",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         },
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "877382bfc39db475a17b475c0c760c13d7af61c6"
+          "git_commit": "65e25d93e76bce16dbe56b1fdf60a8a534c24859"
         }
       ],
       "created_at": "2026-07-21T09:53:16Z",
-      "updated_at": "2026-08-14T02:59:14Z",
+      "updated_at": "2026-08-14T03:15:03Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
