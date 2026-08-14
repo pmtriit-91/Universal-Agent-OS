@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w0-opening-governance` — Open AOS-16 with verified readiness, charter, challenge, and finite decomposition (owner: `Agent OS Codex`, base: `1464b309d1bb`)
+- `aos16-w0-opening-governance` — Open AOS-16 with verified readiness, charter, challenge, and finite decomposition (owner: `Agent OS Codex`, base: `80d2f29c35af`)
