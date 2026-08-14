@@ -1,11 +1,13 @@
 # AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái phase: **ACTIVE — W1 handed off; W2 eligible after state sync**
+Trạng thái phase: **ACTIVE — W2 state-sync checkpoint; W3 gated by durable handoff**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; opening reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
 
-Task hiện hành: `aos16-w1-p2-t1-state-sync` (documentation-only reconciliation).
+Transition owner: `aos16-w2-p2-t1a-state-sync` (bounded
+topology/owner-shard/state reconciliation after an exact-scope split). Runtime
+task ledger quyết định node còn active hay đã handed off.
 
 ## Mục đích và authority
 
@@ -117,8 +119,8 @@ tám executable node và được claim tuần tự:
 | --- | --- | --- | --- |
 | W0 | Readiness, remediation, charter, challenge và finite decomposition | AOS-15 P3c + confirmed Genesis | Handed off `PASS_AFTER_REMEDIATION` |
 | W1 | Domain/authority contract và schemas | W0b handoff | Handed off `handoff-483d4e4eb16eef7f9f07617b` |
-| W2 | Pure planning, critic, ranking, stop/escalation engine | W1 handoff | Eligible after documentation state sync |
-| W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Blocked |
+| W2 | Pure planning, critic, ranking, stop/escalation engine | W1 handoff | P1 handed off `handoff-b2d5ad9eafffc21690781373`; P2 checkpoint gates W3 |
+| W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Eligible only when ledger/handoff proves P2 state-sync terminal |
 | W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Blocked |
 | W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Blocked |
 | W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Blocked |

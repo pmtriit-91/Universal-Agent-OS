@@ -19,11 +19,16 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
   confirmation receipt bind đủ `15` constitutional truth group và projection không
   chiếu assumptions/unknowns.
-- **AOS-16 đang ở opening closeout.** Dependency AOS-15 và cumulative gate đã đạt;
-  lifecycle gap giữa Git-pinned Genesis evidence với mutable current-state đã được
-  remediate tại `9a52aed`, durable handoff
-  `handoff-69fde655b11473525430a643` ở `cabd4b3`. W1 inventory chỉ được claim sau
-  Final Review và durable handoff của task `aos16-w0b-opening-reconciliation`.
+- **AOS-16 đang ACTIVE tại W2 state/topology reconciliation.** W1 đã handoff tại
+  `handoff-483d4e4eb16eef7f9f07617b`; W2 planning, critic và decision/policy lần lượt
+  handoff tại `handoff-a4215e9e705fb33fa5a74d3d`,
+  `handoff-233bbfd9f941974d79138a5f` và
+  `handoff-b2d5ad9eafffc21690781373`. Aggregate governed-reasoning acceptance tại
+  decision checkpoint đạt `69/69`, Core `458/458`, lifecycle `BOUND`. First state
+  sync dừng đúng Exact Scope Gate tại `handoff-7983d42c49665c886bf51519` vì topology
+  owner shard chưa được claim. Replacement `aos16-w2-p2-t1a-state-sync` sở hữu
+  bounded checkpoint; task ledger quyết định nó còn active hay đã handed off, và W3
+  chỉ eligible khi durable handoff của replacement tồn tại.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -559,19 +564,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-W0b đã handoff tại `handoff-72e529d3d14f1d919dfd445f`. W1-P1-T1 inventory đã
-freeze authority/storage/cardinality tại
-[`w1-domain-inventory.md`](../evolution/aos-16/analysis/w1-domain-inventory.md) và
-decision `AOS16-D-W1-AUTHORITY-STORAGE-001`; handoff là
-`handoff-39c7aeab7da5f2aab14be216`. W1 schemas đã checkpoint tại `f7dfb62`, manifest
-omission được split và đóng tại working Core `445/445`, handoff
-`handoff-d2ba708af3b289d9e0a614c6`. W1-P1-T3 đã checkpoint tại `7682cf0`: shared
-contract/authority pass `18/18`, capacity `340/420`, Core `449/449`, Lifecycle
-`BOUND` và Genesis `confirmed`; Final Review là `PASS_AFTER_REMEDIATION`. W1 đã
-durable handoff tại `handoff-483d4e4eb16eef7f9f07617b`; task documentation-only
-`aos16-w1-p2-t1-state-sync` đang đồng bộ phase authority trước claim W2-P1-T1.
-Planning, critic, decision engine và W2 vẫn chưa mở. Không dispatch hoặc rerun hosted
-verification chỉ để xác nhận lại evidence AOS-15 không đổi.
+Đối chiếu task ledger cho `aos16-w2-p2-t1a-state-sync`: nếu còn active thì hoàn tất
+aggregate W2 regression, capacity, doctors, Final Review và durable handoff; nếu đã
+handed off thì claim W3-P1-T1 receipt integrity bằng capacity envelope mới. Không
+dispatch hoặc rerun hosted verification và không mở AOS-17.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
@@ -583,8 +579,10 @@ heartbeat `5s`, kill toàn process tree và zero retry.
 ## Authority và điều hướng
 
 - [Roadmap](../roadmap.md): phase order, purpose, dependency và exit gate.
-- [AOS-15 phase charter](../evolution/aos-15/phase-charter.md): boundary,
+- [AOS-16 phase charter](../evolution/aos-16/phase-charter.md): active boundary,
   workstream, dependency, risk và non-goal.
+- [AOS-16 finite decomposition](../evolution/aos-16/analysis/phase-decomposition-plan.md):
+  active node graph, exact scope và acceptance.
 - [W6 parent registry/current boot card](../evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md):
   node graph, handed-off/current/blocked state và acceptance.
 - [W6 BR plan](../evolution/aos-15/analysis/w6-bloat-containment-plan.md): bloat

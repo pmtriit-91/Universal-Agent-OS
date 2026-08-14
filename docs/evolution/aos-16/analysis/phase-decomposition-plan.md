@@ -1,6 +1,6 @@
 # AOS-16 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W1 inventory accepted; handoff pending**
+Trạng thái: **ACTIVE INDEX — W2-P1 handed off; W2-P2 checkpoint gates W3**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
@@ -76,6 +76,21 @@ Subplan `W2-P1`, tối đa `3` task, depth `3`; chỉ claim sau W1 handoff.
 | W2-P1-T1 plan normalizer | `.agents/_tools/governed_reasoning/planning.py`, `test_planning.py`, `.agents/evals/governed-reasoning-adversarial.json` | Normalize goal hierarchy/options/evidence; enforce bounds; compute deterministic plan hash | Same input → same plan; missing goal/evidence/budget fails |
 | W2-P1-T2 critic | `.agents/_tools/governed_reasoning/challenge.py`, `test_challenge.py` | Require counterexample/finding/remediation; disclose independence/correlation; prevent self-authority | Correlated critic disclosed; unsupported pass rejected |
 | W2-P1-T3 decision | `.agents/_tools/governed_reasoning/decision.py`, `policy.py`, `test_decision.py`, `test_policy.py` | Deterministic ranking; rejection rationale; retry/stop; proceed/escalate/block | Constitution conflict blocks; low-confidence/irreversible escalates; false-negative and excessive escalation measured separately |
+
+W2-P1 đã hoàn tất tuần tự: planning handoff
+`handoff-a4215e9e705fb33fa5a74d3d`, critic handoff
+`handoff-233bbfd9f941974d79138a5f`, decision/policy handoff
+`handoff-b2d5ad9eafffc21690781373`. Acceptance của T3 được diễn giải theo active
+policy: irreversible thiếu matching approval phải `block`; unknown reversibility và
+low confidence `escalate` hoặc `block` theo restrictive overlay. Score không thể
+override authority/challenge và stop xóa autonomous retry budget.
+
+Subplan remediation `W2-P2` giữ depth riêng và không thêm product behavior:
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W2-P2-T1 | topology, charter, decomposition index, current status, manifest | Inventory topology/state drift | `STOP_AND_SPLIT` tại `handoff-7983d42c49665c886bf51519`: owner shard nằm ngoài scope; zero production mutation |
+| W2-P2-T1a | topology, `test_authority.py`, charter, decomposition index, current status, manifest | Reconcile six W1/W2 owners và executable shard; sync present state | Topology/owner test, aggregate W2 regression, doctors và capacity pass; handoff riêng trước W3 |
 
 Parent dependency tiếp tục qua subplan riêng để giữ depth nội bộ ≤3.
 
