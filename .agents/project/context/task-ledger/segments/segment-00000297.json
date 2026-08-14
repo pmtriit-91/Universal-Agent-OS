@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000297",
+  "sequence": 297,
+  "records": [
+    {
+      "id": "aos16-w4-p0-t1-interface-preflight",
+      "title": "Reconcile W4 service and policy prerequisites before adapter mutation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T13:44:39Z",
+      "updated_at": "2026-08-14T13:50:39Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-10763c168dc3fd3026c3d654.json",
+        "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/governed_reasoning/service.py",
+        ".agents/_tools/governed_reasoning/transactions.py",
+        ".agents/project-template/reasoning/.gitkeep",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000296",
+  "successor": null
+}

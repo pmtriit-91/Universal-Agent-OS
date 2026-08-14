@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9ece6daf632bf489273fd191",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w4-p0-t1-interface-preflight",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3",
+  "created_at": "2026-08-14T13:50:39Z",
+  "verified_outcomes": [
+    "W3-P3 terminal handoff handoff-10763c168dc3fd3026c3d654 is reflected in charter, decomposition and current-state authority; W4 is no longer blocked by W3.",
+    "Read-only inventory found CLI at 486 lines, MCP at 591 lines, a transaction-only service boundary and no default policy artifact beyond project-template/reasoning/.gitkeep.",
+    "W4-P0 now separates release-owned restrictive policy scaffold from adapter-neutral service facade; direct CLI domain calls, a new direct-root facade and rollback of immutable applied receipts are rejected alternatives.",
+    "Final Review PASS: zero source/test mutation, documentation growth 30/220, non-generated scope 3/3, documentation and phase-review 6/6 plus 6/6, Core 466/466, Lifecycle BOUND and Genesis revision 2 confirmed. Content commit 7c11a2717a0229f4b389a758137161d5840e0aa3 was pushed."
+  ],
+  "unresolved_risks": [
+    "Default policy scaffold must remain release-owned and unbound; it must not become actual application authority or write project state implicitly.",
+    "Service facade still needs TDD proof for validate/plan/challenge/decide/persist/apply/recover parity, explicit confirmation and interrupted-create-only recovery.",
+    "CLI/MCP/routing, W5 integrated evidence and W6 cumulative review/release/terminal handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff commit and Context Memory refresh are FRESH with zero active task, claim only AOS-16 W4-P0-T2 policy scaffold with a new exact-scope Capacity envelope and TDD; do not mutate service, CLI or MCP in that task.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/phase-charter.md",
+      "sha256": "e771de46a5c3c0d5fb46345a91b49db51eb3ef23e892c4a8805825097cf7c555",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "32c9a4a00e554dde07c648230ec08f94aadad8430145fab19deb1f3b3ecd0c61",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ce83abbac0c5eacbbde9491a3d21d5175c70a5d089482319a562fc2933053850",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "894f525b09d73d4e802ebf7f69af8d84ed7f326a17cdfd3c9eb2e79368edd11d",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": ".agents/_tools/agent_os_mcp_server.py",
+      "sha256": "71684669a40c9034ef6a47062c4a515a98af6cb56b1da61893448cde80f129a7",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/service.py",
+      "sha256": "969fd8a89d2a57c538a1faed85fbe9274eb3c203e5e040daf15288cfcbedcc99",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": ".agents/project-template/reasoning/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "7c11a2717a0229f4b389a758137161d5840e0aa3"
+    }
+  ],
+  "content_sha256": "094920aed7f6d866b441d0232847b28b3bf96e46d218baeec558c202cd087fb2"
+}

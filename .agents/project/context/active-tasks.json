@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w4-p0-t1-interface-preflight",
-      "title": "Reconcile W4 service and policy prerequisites before adapter mutation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "adae0679fd5bb9ee719847135063c1683ccc642e",
-      "status": "active",
-      "claimed_at": "2026-08-14T13:44:39Z",
-      "updated_at": "2026-08-14T13:44:39Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-10763c168dc3fd3026c3d654.json",
-        "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
-        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
-        ".agents/_tools/agent_os_cli.py",
-        ".agents/_tools/governed_reasoning/service.py",
-        ".agents/_tools/governed_reasoning/transactions.py",
-        ".agents/project-template/reasoning/.gitkeep",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "7b534602a36b56d0299afe9f1f6d40e5a816ba796c89b414594ea5e4874932e8"
+    "sha256": "496179b9ff57549f20da3b6daec803360d575e52b3ac43195d61424d2c820643"
   }
 }
