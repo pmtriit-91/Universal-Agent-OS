@@ -1,43 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos15-w6-p3c-cumulative-phase-review-r1",
-      "title": "Run the AOS-15 cumulative phase review before release handoff",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
-        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md"
-      ],
-      "base_commit": "f0e46df5e85c1b454f2c7a7fcc30d2344fc689f8",
-      "status": "active",
-      "claimed_at": "2026-08-14T02:18:36Z",
-      "updated_at": "2026-08-14T02:50:03Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
-        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-p3a-local-integration-verification.json",
-        "docs/evolution/aos-15/evidence/aos15-w6-br5-x1-aggregate-verification.json",
-        "docs/evolution/aos-15/phase-charter.md",
-        "docs/roadmap.md",
-        ".agents/workflows/reviewer.md",
-        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2a38941974681f9859d46f574f72c21ef02937d0d089d0f68371ded67fde0c2a"
+    "sha256": "2953efb4bf3406fe45d77228b9c778577dd2193df3da4258d2183571e211b96e"
   }
 }
