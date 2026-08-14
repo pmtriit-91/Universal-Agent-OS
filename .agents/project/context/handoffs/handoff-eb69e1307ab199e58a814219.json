@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-eb69e1307ab199e58a814219",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-r0-genesis-pinned-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "76604e7a474d32565b422dbd95bf39953870a786",
+  "created_at": "2026-08-14T08:37:51Z",
+  "verified_outcomes": [
+    "Focused prototype proved the seven Git-pinned lifecycle cases, then all prototype source edits were removed after the Capacity Gate rejected growth in the oversized public facade.",
+    "Capacity replay is ADMITTED again with zero source/test growth and root _tools cardinality unchanged at 40."
+  ],
+  "unresolved_risks": [
+    "The remediation requires a production submodule and topology edge so agent_os_genesis.py does not grow beyond its existing 500-line ceiling."
+  ],
+  "next_action": "Claim a smaller replacement task that extracts Git evidence validation into a Project Genesis production module, keeps the public facade net-negative or flat, and reruns the same adversarial acceptance.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_genesis.py",
+      "sha256": "596f326d9b18a98f3a60647581914f3454042ed7df299eecda3c99be6bf1ec2c",
+      "git_commit": "76604e7a474d32565b422dbd95bf39953870a786"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+      "sha256": "4bf926b9bdba756b2b491f969ad746f2877de706a1f3d11563cd41fbd6513408",
+      "git_commit": "76604e7a474d32565b422dbd95bf39953870a786"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "7c0fb384643c8d3e8d7b943812c087adcbe8f8aa8c906ba15ac7473d5a0e9f54",
+      "git_commit": "76604e7a474d32565b422dbd95bf39953870a786"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "76604e7a474d32565b422dbd95bf39953870a786"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/opening-readiness-review.md",
+      "sha256": "bfeccc3426345bc3eb2f38e6c0c341cf0acb0c5fe377810ca97bc86a9058efa9",
+      "git_commit": "76604e7a474d32565b422dbd95bf39953870a786"
+    }
+  ],
+  "content_sha256": "323089308032a3fb72874e48feac0dcdf81da6b18fc4457b8df320aadd0be7c9"
+}
