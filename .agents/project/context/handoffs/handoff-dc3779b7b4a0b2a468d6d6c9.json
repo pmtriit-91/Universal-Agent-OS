@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "handoff-dc3779b7b4a0b2a468d6d6c9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w3-p1-t3-rollback-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62",
+  "created_at": "2026-08-14T13:11:25Z",
+  "verified_outcomes": [
+    "Interrupted governed-reasoning receipt creates now recover deterministically under the shared kernel lock from the exact original plan and recovery journal, with explicit confirmation, current HEAD/authority guards, exact target bytes, and fail-closed path checks.",
+    "Recovery restores the byte-exact absent before-state only when the target is absent already or matches the journal after hash; a diverged target, rehashed-invalid journal, unsafe path, stale guard, or terminal applied transaction is never restored or deleted.",
+    "Partial-loss fixtures cover an already-restored target and the gap after a terminal recovery receipt but before plan-state update; the latter reconciles idempotently before replay becomes terminal.",
+    "Final Review removed a prototype that deleted an already-applied durable receipt because W1 authority requires immutable receipts and successor-based correction. The final recovery surface cannot roll back an applied durable receipt.",
+    "Final verification passed focused recovery 10/10, transaction+recovery 26/26, governed-reasoning aggregate 125/125, Ruff, Pyright, task-scope 8/8, phase-review 6/6, Core 466/466, Lifecycle BOUND, Genesis revision 2 confirmed, Capacity 319/480 source-test and 9/100 docs, and tools-root cardinality 40/40.",
+    "Content checkpoint e3fd40e0690892a20c11d3ded8d1cf440b48fc62 was committed and pushed to origin/main as feat(agent-os): recover governed reasoning transactions."
+  ],
+  "unresolved_risks": [
+    "The runtime topology and present-state indexes still enumerate only earlier W1/W2 owners; a separately claimed exact-scope reconciliation must register W3 receipt, transaction, and recovery owners before W4.",
+    "GovernedReasoningService and external CLI/MCP adapters do not expose recovery yet; that integration belongs to W4 exact scope and must preserve the immutable-applied-receipt boundary.",
+    "W4 through W6, hosted multi-OS verification, cumulative phase review, verified release, and terminal AOS-16 handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "Commit and push this durable handoff, refresh Context Memory to FRESH, then claim a bounded W3 state/topology reconciliation before any W4 implementation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/recovery.py",
+      "sha256": "71c368de360ab3c43b447559a26ca5a5cf0ca66d9e84eec0f0aa35bbaee887f3",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_recovery.py",
+      "sha256": "80690c776bfe6c39ae034d2143cdde67a642cf840ebfee2c51e1e2b96b965023",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/transactions.py",
+      "sha256": "c55bb0f54881e5f4dd459602ac0922d596aad48bc7a707a471f4c15bec93ed13",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_transactions.py",
+      "sha256": "57cd21d8c61ebadcc4ae01577bbb7287ddd0bc957642b953bef0621b523f4383",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+      "sha256": "277b7c7f7d9ec9983ad40ceacfe6203f3be12fe7150a245639231228136a49c2",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "0d919cb6bc169c2d170d848d932582754d6c505e8154ac1fa92d44769f415531",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "e79c32bae4d1c3f62c93c78c106effa45fa85bd356c4abe7762d13c0eef035bd",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "597d9a4d7c7bbca5168fbea5a4b702ace1efb94b0b3687ebf2f4e844e313121f",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-6b58a4a84693c90ad84f5b28.json",
+      "sha256": "9506ef9a8a24fe607a77b89c629ef03751062802e1db85c4f38134e316b767ff",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "e3fd40e0690892a20c11d3ded8d1cf440b48fc62"
+    }
+  ],
+  "content_sha256": "8b66fea39bcb93e01788ad86fd8647244aed867bf095b46b1048d551532d8e62"
+}

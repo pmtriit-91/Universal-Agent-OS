@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w3-p1-t3-rollback-recovery",
-      "title": "Implement deterministic governed reasoning rollback and recovery",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/governed_reasoning/recovery.py",
-        ".agents/_tools/governed_reasoning/test_recovery.py",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "ae2217b01e0f5fc566bb0bb5a6a7e282ff83f523",
-      "status": "active",
-      "claimed_at": "2026-08-14T12:57:41Z",
-      "updated_at": "2026-08-14T12:57:41Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-6b58a4a84693c90ad84f5b28.json",
-        ".agents/project/context/handoffs/handoff-3f5432c2489433afceae277a.json",
-        ".agents/_tools/governed_reasoning/transactions.py",
-        ".agents/_tools/governed_reasoning/test_transactions.py",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2a0d73c61059c77644ef8c03c3e5ecb95e6deb6fb9559f71762c1af28a5672fa"
+    "sha256": "47e59419da0f8235ef6f089bfb5dedc4198c0233c42e5e32abdaaf823da700f2"
   }
 }
