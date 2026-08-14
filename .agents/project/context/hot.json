@@ -10,47 +10,32 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-16 đang ACTIVE sau opening PASS_AFTER_REMEDIATION và W0b durable handoff. W1-P1-T1 đã freeze canonical governed_reasoning service boundary, composite authority order, five-schema split, project/runtime/release ownership, finite cardinality và task capacity; content checkpoint 14edd7c đã push. W1-P1-T2 schemas chỉ đủ điều kiện sau inventory durable handoff; runtime engine, hosted dispatch và AOS-17 vẫn chưa mở. Genesis revision 2 confirmed và Lifecycle BOUND.",
+      "summary": "AOS-16 đang ACTIVE; opening gate PASS_AFTER_REMEDIATION và W1 domain/authority contracts đã durable handoff tại handoff-483d4e4eb16eef7f9f07617b. Five schemas pass 12/12; shared fail-closed authority pass 18/18; capacity ADMITTED; Core 449/449, Lifecycle BOUND và Genesis revision 2 confirmed. W2-P1-T1 plan normalizer là task kế tiếp duy nhất đủ dependency sau khi Context Memory FRESH và capacity mới được admit. W3-W6, hosted dispatch và AOS-17 vẫn chưa mở.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "1fb60e7ae1a2245cb54ce442e04cfd03dfa803c001ef5b6cff28d2c19a8d77f7",
-          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+          "sha256": "278b8f0645e170e5ce476c870303d8704e56ef74cdd65fc900da1e5fd0ef7bd6",
+          "git_commit": "aeefcdec07fdb699bdd7dec0b8af399c3de9ca53"
         },
         {
-          "path": "docs/evolution/aos-16/phase-charter.md",
-          "sha256": "75c5a45af9564b6b60e377bc06e1f61dacf34fa67576ca82e0b9bcb0a16d75c6",
-          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+          "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+          "sha256": "d22175fbb497dd723d628838eebdfb83b307b3be2a704eb10033e0432fb98c6c",
+          "git_commit": "aeefcdec07fdb699bdd7dec0b8af399c3de9ca53"
         },
         {
-          "path": "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
-          "sha256": "272f8aba4d94d8de69148abcd59cda6ec41dca3feb0b6f5ecfd1b228981c38f8",
-          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
-        },
-        {
-          "path": "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
-          "sha256": "277b7c7f7d9ec9983ad40ceacfe6203f3be12fe7150a245639231228136a49c2",
-          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
-        },
-        {
-          "path": ".agents/project/genesis.json",
-          "sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
-          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
-        },
-        {
-          "path": ".agents/project/context/handoffs/handoff-72e529d3d14f1d919dfd445f.json",
-          "sha256": "d6312b6bb6b5e49fb94a53b39c4766aee598c353a80defd115017edab6a17860",
-          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+          "path": ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
+          "sha256": "654992cb738438f9a292f2a2d3ebc3dfd0f0850c6658c524a5f28110ec468800",
+          "git_commit": "aeefcdec07fdb699bdd7dec0b8af399c3de9ca53"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-14T09:11:07Z",
+      "updated_at": "2026-08-14T09:51:14Z",
       "supersedes": [],
       "tags": [
         "aos-16",
-        "w1-inventory-accepted",
+        "w1-handed-off",
         "governed-reasoning",
         "confirmed-genesis",
         "working-baseline"
