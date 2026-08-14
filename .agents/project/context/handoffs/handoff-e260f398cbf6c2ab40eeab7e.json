@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e260f398cbf6c2ab40eeab7e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w3-p1-t1-receipt-integrity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "7a83402394e7f90f7afb610d84ab1ae07b4c50f0",
+  "created_at": "2026-08-14T12:29:58Z",
+  "verified_outcomes": [
+    "Governed reasoning receipts can be canonically sealed and validated as a fail-closed graph across project, request, authority, plan and challenge bindings.",
+    "Supersession lineage rejects dangling, cross-project, out-of-order, cyclic and stale active-set states; tampered and duplicate receipts are rejected.",
+    "Project-owned reasoning storage is declared by the release template while actual project/** reasoning data remains excluded from the release manifest.",
+    "Final Review passes focused receipt integrity 18/18, aggregate governed reasoning 99/99, Ruff, Pyright, phase/capacity contracts and Core 461/461; capacity is ADMITTED at 294/480 source-test lines and 18/20 focused cases."
+  ],
+  "unresolved_risks": [
+    "W3-P1-T2 plan/apply transaction semantics remain unimplemented and must consume the receipt validator without widening receipt integrity authority.",
+    "W3-P1-T3 rollback/recovery, W4-W6, verified release and terminal AOS-16 handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, claim only AOS-16 W3-P1-T2 plan/apply transaction with a new capacity envelope.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/receipts.py",
+      "sha256": "7c6124688a92574d42be56db47c5a0247f3f8f8ebd5bbc8cdd97bafd3d2ab982",
+      "git_commit": "7a83402394e7f90f7afb610d84ab1ae07b4c50f0"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_receipts.py",
+      "sha256": "1023c5b69b87d93e938324c17ae13f739c54fe2e3de19f9509b433be3a380299",
+      "git_commit": "7a83402394e7f90f7afb610d84ab1ae07b4c50f0"
+    },
+    {
+      "path": ".agents/project-template/reasoning/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_commit": "7a83402394e7f90f7afb610d84ab1ae07b4c50f0"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2dc8ee2b4f7e648a0e5b38efd8c895563d9c2395ab530a98c9eab80b5a98a2f7",
+      "git_commit": "7a83402394e7f90f7afb610d84ab1ae07b4c50f0"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-cd92ed3bf58abc5697d60228.json",
+      "sha256": "3f85cbae5ea58d9b32f317f5010dad0d3a5851eabaf9dd12386143ea287d9119",
+      "git_commit": "7a83402394e7f90f7afb610d84ab1ae07b4c50f0"
+    }
+  ],
+  "content_sha256": "6fdebfc29d7458148dd8a4d22c30c7cd59c9f42f3e281e6d8ab00f8909fa426b"
+}
