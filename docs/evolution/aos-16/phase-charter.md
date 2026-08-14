@@ -1,11 +1,11 @@
 # AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái phase: **ACTIVE — W1 inventory accepted; handoff pending**
+Trạng thái phase: **ACTIVE — W1 handed off; W2 eligible after state sync**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; opening reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
 
-Task hiện hành: `aos16-w1-p1-t1-inventory`.
+Task hiện hành: `aos16-w1-p2-t1-state-sync` (documentation-only reconciliation).
 
 ## Mục đích và authority
 
@@ -116,8 +116,8 @@ tám executable node và được claim tuần tự:
 | Workstream | Outcome | Dependency | Trạng thái |
 | --- | --- | --- | --- |
 | W0 | Readiness, remediation, charter, challenge và finite decomposition | AOS-15 P3c + confirmed Genesis | Handed off `PASS_AFTER_REMEDIATION` |
-| W1 | Domain/authority contract và schemas | W0b handoff | Inventory accepted; handoff pending |
-| W2 | Pure planning, critic, ranking, stop/escalation engine | W1 handoff | Blocked |
+| W1 | Domain/authority contract và schemas | W0b handoff | Handed off `handoff-483d4e4eb16eef7f9f07617b` |
+| W2 | Pure planning, critic, ranking, stop/escalation engine | W1 handoff | Eligible after documentation state sync |
 | W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Blocked |
 | W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Blocked |
 | W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Blocked |

@@ -1,7 +1,28 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w1-p2-t1-state-sync",
+      "title": "Reconcile AOS-16 W1 phase state after durable handoff",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "630aec30353f1fafe785fa6ef541954df5065083",
+      "status": "active",
+      "claimed_at": "2026-08-14T09:53:06Z",
+      "updated_at": "2026-08-14T09:53:06Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

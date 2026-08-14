@@ -567,9 +567,11 @@ decision `AOS16-D-W1-AUTHORITY-STORAGE-001`; handoff là
 omission được split và đóng tại working Core `445/445`, handoff
 `handoff-d2ba708af3b289d9e0a614c6`. W1-P1-T3 đã checkpoint tại `7682cf0`: shared
 contract/authority pass `18/18`, capacity `340/420`, Core `449/449`, Lifecycle
-`BOUND` và Genesis `confirmed`; Final Review là `PASS_AFTER_REMEDIATION`. Durable W1
-handoff là gate kế tiếp; planning, critic, decision engine và W2 vẫn chưa mở. Không
-dispatch hoặc rerun hosted verification chỉ để xác nhận lại evidence AOS-15 không đổi.
+`BOUND` và Genesis `confirmed`; Final Review là `PASS_AFTER_REMEDIATION`. W1 đã
+durable handoff tại `handoff-483d4e4eb16eef7f9f07617b`; task documentation-only
+`aos16-w1-p2-t1-state-sync` đang đồng bộ phase authority trước claim W2-P1-T1.
+Planning, critic, decision engine và W2 vẫn chưa mở. Không dispatch hoặc rerun hosted
+verification chỉ để xác nhận lại evidence AOS-15 không đổi.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

@@ -62,6 +62,11 @@ Subplan `W1-P1`, tối đa `3` task, depth `2`; chỉ claim sau W0 handoff.
 | W1-P1-T2 schemas | `.agents/core/contracts/governed-reasoning-request.schema.json`, `governed-plan-receipt.schema.json`, `governed-challenge-receipt.schema.json`, `governed-decision-receipt.schema.json`, `governed-reasoning-policy.schema.json`, `.agents/_tools/governed_reasoning/test_schema_contracts.py` | Define bounded primitives; enforce enums/cardinality/hash/time; schema fixtures | ≤360 source/test lines, ≤48 KiB data, ≤20 cases; malformed/oversized/private payload rejected |
 | W1-P1-T3 shared authority | `.agents/_tools/governed_reasoning/contracts.py`, `authority.py`, `topology.json`, `test_authority.py`, `docs/context/current-status.md` | Bind Genesis/Binding/composite policy/source; classify fact/assumption/unknown; conservative irreversibility | ≤420 source/test lines, ≤18 cases; missing/stale/conflicting authority fail closed; no decision engine yet |
 
+W1-P1 đã durable handoff tại `handoff-483d4e4eb16eef7f9f07617b`. Một remediation
+documentation-only `W1-P2-T1` đồng bộ charter, decomposition index và current status;
+nó không thêm behavior node, không đổi W2 dependency và phải handoff riêng trước khi
+claim W2-P1-T1.
+
 ## W2 — Planning, critic, ranking và stop policy
 
 Subplan `W2-P1`, tối đa `3` task, depth `3`; chỉ claim sau W1 handoff.
