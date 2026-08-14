@@ -1,8 +1,9 @@
 # AOS-16 — Parent index và finite decomposition
 
-Trạng thái: **BLOCKED INDEX — W0 giữ remediation blocker**
+Trạng thái: **ACTIVE INDEX — W0b handoff pending**
 
-Parent base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`.
+Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
+`cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
 
 Tài liệu này là index, không phải task database. `.agents/project/context/**` giữ
 active task authority; mỗi node chỉ chuyển trạng thái sau transaction/handoff riêng.
@@ -24,12 +25,15 @@ active task authority; mỗi node chỉ chuyển trạng thái sau transaction/h
 
 ## W0 — Opening governance
 
-Subplan `W0-P1`, dependency level `1/1`, active task
-`aos16-w0-opening-governance`.
+Subplan `W0-P1`, dependency level `1/1`; blocker task
+`aos16-w0-opening-governance` đã handoff, remediation R0/R0b đã handoff, active
+closeout là `aos16-w0b-opening-reconciliation`.
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W0-P1-T1 | `phase-charter.md`, `opening-readiness-review.md`, `constitution-and-architecture-challenge.md`, `phase-decomposition-plan.md`, `docs/context/current-status.md` | Verify gates; attempt reconciliation; challenge; write finite index; Final Review | `REMEDIATION_REQUIRED`: current-status mutation makes Genesis stale; source mutation blocked |
+| W0-P1-T1 | `phase-charter.md`, `opening-readiness-review.md`, `constitution-and-architecture-challenge.md`, `phase-decomposition-plan.md`, `docs/context/current-status.md` | Verify gates; reproduce blocker; challenge; write finite index; Final Review | Handed off `REMEDIATION_REQUIRED`; zero source mutation |
+| W0-P1-T2 | `.agents/_tools/agent_os_genesis.py`, `.agents/_tools/project_genesis/git_evidence.py`, lifecycle test/topology, generated manifest | Enforce reachable pinned Git evidence; preserve current binding; falsify missing/unreachable/path/symlink/hash/drift cases | Handed off `PASS_AFTER_REMEDIATION`; content `9a52aed`, closeout `cabd4b3` |
+| W0-P1-T3 | same five documentation paths as T1 | Reconcile current authority; rerun doctors/governance/capacity; Final Review; handoff | `PASS_AFTER_REMEDIATION` required before W1-P1-T1 claim |
 
 Capacity envelope W0:
 
@@ -42,9 +46,10 @@ Capacity envelope W0:
 - Final Review boundary: fresh reread theo reviewer workflow trên exact W0 diff;
 - checkpoint/handoff: one content commit, one durable handoff, one refresh.
 
-W0 Final Review giữ `0` source/test mutation và Capacity `ADMITTED`, nhưng không thể
-đạt đồng thời Genesis confirmed và current-status accurate. Successor graph giữ
-blocked đến owner-reviewed remediation transaction; parent index không tự cấp quyền.
+W0 initial review giữ `0` source/test mutation và phát hiện lifecycle gap. R0 first
+attempt bị Capacity Gate buộc split; R0b đóng gap trong bounded module. W0b phải
+chứng minh đồng thời current-status accurate, Genesis confirmed, lifecycle BOUND và
+Context Memory FRESH trước khi successor được claim; parent index không tự cấp quyền.
 
 ## W1 — Domain và authority contracts
 

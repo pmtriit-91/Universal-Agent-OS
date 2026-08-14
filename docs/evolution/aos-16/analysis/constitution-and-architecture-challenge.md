@@ -1,6 +1,6 @@
 # AOS16-W0 — Constitution và architecture challenge
 
-Trạng thái: **REMEDIATION_REQUIRED trước implementation**
+Trạng thái: **PASS_AFTER_REMEDIATION — W0b handoff pending**
 
 Input authority: confirmed Genesis revision `2`, roadmap AOS-16, current Git/runtime
 evidence và work-governance contract. Hai Context Memory record chỉ là advisory
@@ -70,12 +70,15 @@ Genesis stale. Đây là circular authority coupling: constitution cần current
 giữ evidence, còn current state không thể tiến nếu muốn giữ constitution confirmed.
 
 Không được giải bằng cách bỏ doctor, sửa receipt bất biến, coi working-tree drift là
-harmless hoặc tự apply confirmation. Remediation phải giữ owner semantic authority,
-pin evidence bền vững vào source không mutable theo operational status, và chứng
-minh stale/tamper detection vẫn fail closed.
+harmless hoặc tự apply confirmation. Remediation đã giữ owner semantic authority và
+kích hoạt semantics của Git commit đã nằm sẵn trong confirmed claim basis. Exact
+historical blob được validate; stale/tamper, unreachable commit, absent path và
+symlink vẫn fail closed. Genesis source/receipt/projection không đổi.
 
 ## Decision
 
-**REMEDIATION_REQUIRED**. W1 inventory-only cũng chưa được claim vì phase current
-authority đang mâu thuẫn. W0 dừng ở blocker evidence; owner phải review exact Genesis
-remediation transaction trước mọi confirmation mutation.
+**PASS_AFTER_REMEDIATION**. Technical lifecycle gap đã đóng tại `9a52aed` và durable
+handoff `handoff-69fde655b11473525430a643`; current-status có thể tiến trong khi
+Genesis giữ `confirmed`. W1 inventory-only đủ điều kiện sau W0b handoff. Kết luận này
+không cấp quyền tự xác nhận product truth, không activate năm strategic proposal và
+không mở AOS-17.

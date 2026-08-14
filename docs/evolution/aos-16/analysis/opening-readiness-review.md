@@ -1,20 +1,22 @@
 # AOS16-W0 — Opening readiness review
 
-Trạng thái: **REMEDIATION_REQUIRED — dừng trước implementation**
+Trạng thái: **PASS_AFTER_REMEDIATION — W0b handoff pending**
 
-Review base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`.
+Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
+`cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
 
 ## Gate evidence
 
 | Gate | Evidence | Kết quả |
 | --- | --- | --- |
-| Lifecycle | repository-local doctor; Core `438/438`, adapter bound | `BOUND` |
+| Lifecycle | repository-local doctor; working Core `439/439`, adapter bound | `BOUND` |
 | Project Binding | `.agents/project/project-binding.json` | project `universal-agent-os`, canonical workspace |
 | Genesis | source revision `2`, SHA-256 `51271d71…`; confirmation receipt `confirm-55d4e7f382362b9153188881` | `confirmed`, 15 constitutional truth groups bound |
-| Context Memory | doctor tại base, zero task trước W0 claim | `FRESH` |
+| Context Memory | doctor tại reconciliation base, zero task trước W0b claim | `FRESH` |
 | AOS-15 dependency | roadmap và AOS-15 charter | release/handoff hoàn tất |
 | Cumulative gate | `cumulative-roadmap-code-review.md` + machine evidence P3c | `PASS_AFTER_REMEDIATION`; 0 blocker, 0 material finding còn lại |
-| Git state | `HEAD` và `origin/main` tại review base | clean, aligned khi audit |
+| Genesis evidence remediation | content `9a52aed`; handoff `handoff-69fde655b11473525430a643`; closeout `cabd4b3` | lifecycle contracts `17/17`, transaction `7/7`, adversarial `52/52` |
+| Git state | `HEAD` và `origin/main` tại reconciliation base | clean, aligned trước W0b claim |
 | Reviewer workflow | `.agents/workflows/reviewer.md` | resolved |
 
 Verified AOS-15 checkpoint:
@@ -25,7 +27,7 @@ Verified AOS-15 checkpoint:
 - terminal handoff `handoff-37f6c7033294fc0a38972d41` tại `877382b`;
 - refresh `3826859`, state `FRESH`, zero active task.
 
-## Current-state reconciliation và blocker
+## Current-state reconciliation và remediation
 
 `docs/context/current-status.md` tại base vẫn ghi actual Genesis `missing`. Claim đó
 đúng ở AOS-15 P3c nhưng stale sau commit `1464b309`. W0 thử sửa current-state
@@ -34,17 +36,22 @@ authority thành revision `2`, `confirmed`; Genesis doctor lập tức trả
 bind hash `9a8238c0…` của chính current-status tại commit `24ad3126`.
 
 Mutation current-status đã được bỏ khỏi W0 để khôi phục constitutional authority.
-Do đó repository hiện có mâu thuẫn authority: Genesis source/doctor nói `confirmed`,
-trong khi canonical current-state document vẫn nói `missing`. Theo stop condition,
-phase không được mở implementation trước khi mâu thuẫn được owner-review và
-remediate bằng transaction hợp lệ.
+Audit runtime sau đó chứng minh schema/claim basis đã chứa `git_commit` nhưng doctor
+bỏ qua field này và luôn hash current path. Đây là lifecycle implementation gap,
+không phải thiếu owner product truth và không cần Genesis semantic confirmation mới.
+
+Remediation R0b đọc exact blob từ commit đã bind, bắt commit tồn tại và reachable;
+missing/unreachable/path-absent/symlink/hash mismatch đều stale. Binding và unpinned
+evidence vẫn validate current state. Genesis semantic, revision `2`, confirmation
+receipt và projection giữ nguyên byte. Current-status trong W0b nay phản ánh
+Genesis confirmed; doctor sau mutation vẫn `confirmed` là regression proof bắt buộc.
 
 Hai Context Memory warning class không chặn opening:
 
 - đúng `23` immutable legacy evidence reference không còn recoverable đã disclosure;
-- Project Memory hot projection còn câu Genesis `missing` do được sinh trước commit
-  confirmation; current Git/doctor được ưu tiên và projection sẽ được refresh qua
-  transaction sau checkpoint.
+- Project Memory hot record còn historical narrative AOS-15; current Git/doctor và
+  current-status override projection, và record sẽ được cập nhật bằng Context Memory
+  transaction sau W0b content checkpoint.
 
 ## Dependency verdict
 
@@ -53,9 +60,9 @@ Cả hai đã có durable evidence. Confirmed Genesis hiện cung cấp constitu
 authority mà AOS-15 cố ý không tự tạo. Không có active task overlap tại thời điểm
 claim.
 
-Verdict: **REMEDIATION_REQUIRED**. Dependency AOS-15 đạt, nhưng current-state và
-constitutional lifecycle chưa thể cùng đúng sau một normal status update. W0 chỉ
-được giữ như bounded blocker record; implementation, release và AOS-17 chưa mở.
+Verdict: **PASS_AFTER_REMEDIATION**. Dependency AOS-15, confirmed Genesis và
+constitutional lifecycle cùng hợp lệ. W1-P1-T1 inventory-only được phép claim sau
+durable W0b handoff; schema/runtime implementation, release và AOS-17 chưa mở.
 
 ## Advisory challenge inputs
 
@@ -72,20 +79,20 @@ không BOUND, Context Memory không FRESH, base drift không được continuati
 overlap, capacity thiếu admission, evidence/authority mâu thuẫn hoặc reviewer trả
 `REMEDIATION_REQUIRED`.
 
-## Final Review W0
+## Final Review W0b
 
-Verdict: **REMEDIATION_REQUIRED**.
+Verdict: **PASS_AFTER_REMEDIATION**, có hiệu lực sau khi các verification dưới đây
+pass trên exact W0b diff và durable handoff được ghi.
 
-- Capacity primitive: `ADMITTED`, `0` source/test line, `441/900` documentation
-  growth line trước review addendum, zero undeclared path.
-- Documentation governance `6/6`, cumulative phase-review enforcement `6/6`,
-  Capacity enforcement `10/10`.
-- Sau khi bỏ current-status mutation: lifecycle `BOUND`, Genesis revision `2`
-  `confirmed`, Context Memory `FRESH`, `git diff --check` PASS.
-- Trước khi bỏ mutation: Genesis doctor tái hiện chính xác
-  `GENESIS_EVIDENCE_OR_CONFIRMATION_STALE` ở `why-now-v1` và `unknowns-v1`; đây là
-  evidence của blocker, không được đổi thành pass.
-- Zero Core/source/test mutation; AOS-16 implementation và AOS-17 đều chưa mở.
+- Capacity primitive phải `ADMITTED`, zero source/test/data growth và zero undeclared
+  path trong W0b.
+- Documentation/governance/cumulative-phase fixtures, `git diff --check`, lifecycle,
+  Genesis và Context Memory phải pass; Genesis giữ revision/source hash hiện tại.
+- R0b evidence: lifecycle `17/17`, transaction `7/7`, adversarial `52/52`, Pyright
+  và targeted Ruff pass; working manifest `439/439`; Capacity `186/260`.
+- Hai advisory record không được dùng làm constitution/roadmap/task authority; zero
+  strategic feature activation trong opening scope.
+- Zero W0b Core/source/test mutation; W1 source, release và AOS-17 đều chưa mở.
 
-Checkpoint này chỉ persist bounded blocker evidence và finite candidate index. Nó
-không phải phase-open acceptance hoặc permission để sửa Genesis/runtime.
+Checkpoint này mở đúng successor inventory sau handoff; nó không phải permission
+cho W1 schema/runtime trước inventory, không mở AOS-17 và không claim maturity truth.

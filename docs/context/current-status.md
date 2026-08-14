@@ -15,8 +15,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `38a2679e4d0cae9377aff3e8a5209a01a33d0f1f`, release ID
   `aos15-v9.1.0-canonical`; manifest bind `438/438` Core entry vào exact content
   commit và configured source locator.
-- Actual Genesis của canonical workspace vẫn state-aware `missing`; không có
-  product truth hoặc success criterion nào được tự xác nhận từ quyền tiếp tục.
+- Actual Genesis của canonical workspace là revision `2`, state `confirmed`, source
+  SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
+  confirmation receipt bind đủ `15` constitutional truth group và projection không
+  chiếu assumptions/unknowns.
+- **AOS-16 đang ở opening closeout.** Dependency AOS-15 và cumulative gate đã đạt;
+  lifecycle gap giữa Git-pinned Genesis evidence với mutable current-state đã được
+  remediate tại `9a52aed`, durable handoff
+  `handoff-69fde655b11473525430a643` ở `cabd4b3`. W1 inventory chỉ được claim sau
+  Final Review và durable handoff của task `aos16-w0b-opening-reconciliation`.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -552,11 +559,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-AOS-15 đã qua cumulative gate, release và terminal handoff. Context Memory tại
-checkpoint hậu handoff là `FRESH`, `0` active task, `0` error/conflict; Core giữ
-`438/438`. Bước tiếp theo hợp lệ là claim một task AOS-16 mới theo
-constitution-first và dependency gate. Không dispatch hoặc rerun hosted verification
-chỉ để xác nhận lại evidence AOS-15 không đổi.
+Hoàn tất Final Review và durable handoff W0b. Nếu lifecycle `BOUND`, Genesis
+`confirmed`, Context Memory `FRESH`, Capacity `ADMITTED` và opening review vẫn
+`PASS_AFTER_REMEDIATION`, claim đúng W1-P1-T1 inventory-only; chưa có authority sửa
+schema/runtime của governed reasoning trước inventory handoff. Không dispatch hoặc
+rerun hosted verification chỉ để xác nhận lại evidence AOS-15 không đổi.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
@@ -594,8 +601,9 @@ Không tạo archive Markdown song song và không rewrite receipt/evidence lị
 - GitHub Actions CI dùng `workflow_dispatch` thủ công theo quyết định của owner.
   Agent không tự kích hoạt hosted run và không biến local simulation thành hosted
   Windows/macOS/Linux claim.
-- AOS-16 đã đủ dependency từ Cumulative Phase Review Gate và AOS-15
-  release/handoff, nhưng chưa được tự động mở; cần task claim riêng theo governance.
+- AOS-16 đã đủ dependency từ Cumulative Phase Review Gate, AOS-15 release/handoff và
+  confirmed Genesis. Opening chỉ có hiệu lực sau W0b handoff; mọi workstream sau vẫn
+  cần task claim và Capacity Gate riêng.
 - NotebookLM là cold research/advisory surface, không phải boot, project, runtime
   hoặc completion authority. Nợ `AOS-NLM-DEBT-001` vẫn deferred đến cửa sổ AOS-19
   và field proof AOS-21.

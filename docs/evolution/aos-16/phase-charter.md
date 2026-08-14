@@ -1,10 +1,11 @@
 # AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái phase: **OPENING_BLOCKED — Genesis evidence/current-state coupling**
+Trạng thái phase: **OPENING_PASS_AFTER_REMEDIATION — W0b handoff pending**
 
-Base mở phase: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`.
+Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; opening reconciliation base:
+`cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
 
-Task hiện hành: `aos16-w0-opening-governance`.
+Task hiện hành: `aos16-w0b-opening-reconciliation`.
 
 ## Mục đích và authority
 
@@ -40,8 +41,8 @@ Constitution source là `.agents/project/genesis.json` revision `2`, state
 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
 Projection xác nhận cùng revision/hash và không chiếu assumptions/unknowns.
 
-Kết luận ban đầu: **PROCEED_WITH_GATES**. Final Review W0 sau đó phát hiện blocker
-được ghi ở phần `Opening remediation blocker`; chưa có authority mở implementation.
+Kết luận hiện tại: **PROCEED_WITH_GATES**. Blocker W0 đã được remediate mà không đổi
+Genesis semantic/revision/confirmation; W1 inventory chỉ mở sau durable W0b handoff.
 
 ## Dependency và opening gate
 
@@ -50,8 +51,8 @@ Kết luận ban đầu: **PROCEED_WITH_GATES**. Final Review W0 sau đó phát 
 - Verified release: `aos15-v9.1.0-canonical`, content `2ce2084`, manifest `38a2679`.
 - Terminal handoff: `handoff-37f6c7033294fc0a38972d41`, commit `877382b`,
   Context Memory refresh `3826859`.
-- Current boot tại base: lifecycle `BOUND`, Genesis `confirmed`, Context Memory
-  `FRESH`, zero active task trước claim.
+- Current boot tại reconciliation base: lifecycle `BOUND`, working Core `439/439`,
+  Genesis `confirmed`, Context Memory `FRESH`, zero active task trước claim.
 - Hai advisory record chiến lược đã được đọc nhưng không cấp roadmap, task hoặc
   constitution authority.
 
@@ -114,8 +115,8 @@ tám executable node và được claim tuần tự:
 
 | Workstream | Outcome | Dependency | Trạng thái |
 | --- | --- | --- | --- |
-| W0 | Readiness, charter, challenge và finite decomposition | AOS-15 P3c + confirmed Genesis | Active |
-| W1 | Domain/authority contract và schemas | W0 handoff | Blocked |
+| W0 | Readiness, remediation, charter, challenge và finite decomposition | AOS-15 P3c + confirmed Genesis | `PASS_AFTER_REMEDIATION`; W0b handoff pending |
+| W1 | Domain/authority contract và schemas | W0b handoff | Blocked until handoff |
 | W2 | Pure planning, critic, ranking, stop/escalation engine | W1 handoff | Blocked |
 | W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Blocked |
 | W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Blocked |
@@ -125,19 +126,21 @@ tám executable node và được claim tuần tự:
 Chi tiết task/subtask, exact scope và capacity envelope nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
 
-## Opening remediation blocker
+## Opening remediation resolution
 
-Khi W0 cập nhật `docs/context/current-status.md` để phản ánh Genesis confirmed và
-AOS-16 active, Genesis doctor trả `GENESIS_EVIDENCE_OR_CONFIRMATION_STALE`. Hai claim
-`why-now-v1` và `unknowns-v1` bind exact hash của chính current-status tại commit
-`24ad3126`; vì vậy current-state authority không thể tiến mà vẫn giữ constitutional
-authority hiện tại. W0 đã bỏ mutation đó, khôi phục Genesis `confirmed` và dừng trước
-source implementation.
+W0 phát hiện runtime khai báo `evidence.git_commit` nhưng doctor vẫn hash current
+working path. Remediation R0/R0b giữ nguyên toàn bộ Genesis semantic, revision,
+confirmation receipt và projection; runtime nay đọc exact Git blob khi commit tồn
+tại và reachable từ HEAD. Missing/unreachable commit, absent path, historical
+symlink hoặc hash mismatch đều fail stale; unpinned evidence và binding vẫn validate
+current state.
 
-Remediation cần một owner-reviewed Genesis transaction giữ nguyên semantic truth
-nhưng thay evidence strategy để mutable current-state không làm stale constitution,
-hoặc một governance decision khác có cùng tính enforceable. Quyền thực thi AOS-16
-không đồng nghĩa quyền tự xác nhận lại constitution.
+Capacity Gate đầu tiên đã `STOP_AND_SPLIT` vì facade 736 dòng vượt ceiling; prototype
+được bỏ và task đóng tại `aef791f`. Replacement tách production module, giảm facade
+còn 705 dòng, pass lifecycle `17/17`, transaction `7/7`, adversarial `52/52`,
+Capacity `186/260`, working manifest `439/439`; content `9a52aed`, handoff
+`handoff-69fde655b11473525430a643`, closeout `cabd4b3`. Sau mutation current-status
+trong W0b, Genesis vẫn phải `confirmed`; đó là opening regression gate bắt buộc.
 
 ## Challenge gate
 
