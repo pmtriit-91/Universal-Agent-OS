@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000283",
+  "sequence": 283,
+  "records": [
+    {
+      "id": "aos16-w1-p1-t2-schemas",
+      "title": "Define bounded governed reasoning schemas and rejection fixtures",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/core/contracts/governed-reasoning-request.schema.json",
+        ".agents/core/contracts/governed-plan-receipt.schema.json",
+        ".agents/core/contracts/governed-challenge-receipt.schema.json",
+        ".agents/core/contracts/governed-decision-receipt.schema.json",
+        ".agents/core/contracts/governed-reasoning-policy.schema.json",
+        ".agents/_tools/governed_reasoning/test_schema_contracts.py"
+      ],
+      "base_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T09:14:35Z",
+      "updated_at": "2026-08-14T09:23:24Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-39c7aeab7da5f2aab14be216.json",
+        "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+        ".agents/project/genesis.json",
+        ".agents/core/contracts/context-memory-plan.schema.json",
+        ".agents/core/contracts/skill-decision-receipt.schema.json",
+        ".agents/core/contracts/continuity-transaction-receipt.schema.json",
+        ".agents/core/contracts/governed-reasoning-request.schema.json",
+        ".agents/core/contracts/governed-plan-receipt.schema.json",
+        ".agents/core/contracts/governed-challenge-receipt.schema.json",
+        ".agents/core/contracts/governed-decision-receipt.schema.json",
+        ".agents/core/contracts/governed-reasoning-policy.schema.json",
+        ".agents/_tools/governed_reasoning/test_schema_contracts.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000282",
+  "successor": null
+}

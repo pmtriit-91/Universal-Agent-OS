@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-424b72046e3847690dab37fe",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w1-p1-t2-schemas",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12",
+  "created_at": "2026-08-14T09:23:24Z",
+  "verified_outcomes": [
+    "Five closed draft 2020-12 schemas now define bounded request, plan, challenge, decision and restrict-only policy artifacts without implementing the authority or decision engine.",
+    "Focused schema contract passed 12/12, JSON parse passed for all five schemas, targeted Ruff and Pyright passed, and governance/phase-review fixtures passed 6/6 plus 6/6.",
+    "Capacity remained ADMITTED at 116/360 source-test lines, 16172/49152 data bytes, six non-generated paths and twelve focused cases; direct _tools root cardinality remained 40/40.",
+    "Adversarial fixtures reject extra/missing fields, private reasoning attestation, oversized cardinality, unsafe evidence traversal, inconsistent decision disposition and policy authority replacement.",
+    "Schema content checkpoint f7dfb62 was committed and pushed without changing the undeclared working manifest path."
+  ],
+  "unresolved_risks": [
+    "Lifecycle is DEGRADED only because the task claim omitted .agents/_manifest/base-release-manifest.json from generated scope; the six exact new release-owned paths are reported as manifest extras.",
+    "W1-P1-T3 remains blocked until a replacement manifest-sync task rebuilds the working manifest and proves Core BOUND without changing schema bytes.",
+    "Schema validity is covered by a bounded in-repository draft-keyword harness; production runtime validation belongs to W1-P1-T3 contracts.py."
+  ],
+  "next_action": "Claim a finite schema-manifest-sync replacement task owning only .agents/_manifest/base-release-manifest.json plus generated Context Memory paths; rebuild canonically, verify schema bytes unchanged and Lifecycle BOUND, then hand off before W1-P1-T3.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-39c7aeab7da5f2aab14be216.json",
+      "sha256": "3ccf87935871b73737643d640934ff92edfb8cfdfd8ca9f5960af0337b3a275d",
+      "git_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12"
+    },
+    {
+      "path": ".agents/core/contracts/governed-reasoning-request.schema.json",
+      "sha256": "0430d2b2004503892f2049e9ec3dda256cec0f47ab0bbd6b2f3ce145e6443ddf",
+      "git_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12"
+    },
+    {
+      "path": ".agents/core/contracts/governed-plan-receipt.schema.json",
+      "sha256": "76a44a1e4df67d9851e28beb66537f7963af27c51da0ffc8737b2c5ef96384a1",
+      "git_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12"
+    },
+    {
+      "path": ".agents/core/contracts/governed-challenge-receipt.schema.json",
+      "sha256": "4bd06d6c62f526f03deda935cbc56d92b46cb2a09bbb00fa3f2ee08728155045",
+      "git_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12"
+    },
+    {
+      "path": ".agents/core/contracts/governed-decision-receipt.schema.json",
+      "sha256": "ec869df9a47395728021521ed9f3196c78d8efec7d2b1d8c5b11fd9433ff9e4d",
+      "git_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12"
+    },
+    {
+      "path": ".agents/core/contracts/governed-reasoning-policy.schema.json",
+      "sha256": "073d7d5648cdc00a9e997bd29b9f1fb712c8201eed286b0606b0929187f1f547",
+      "git_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_schema_contracts.py",
+      "sha256": "a32bfde92b07fae103fe21b90309b624027443e72536c9e268c0d1551978e87b",
+      "git_commit": "f7dfb6285cd4e43296ff05ff52b211ded60ace12"
+    }
+  ],
+  "content_sha256": "05a595e5d670be02c11f5ded1fa0f07b5fb84363d5b229be2c8cfa512912e626"
+}
