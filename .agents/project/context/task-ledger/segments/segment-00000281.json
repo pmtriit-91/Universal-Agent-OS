@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000281",
+  "sequence": 281,
+  "records": [
+    {
+      "id": "aos16-w0b-opening-reconciliation",
+      "title": "Reconcile AOS-16 opening authorities after Genesis evidence remediation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/opening-readiness-review.md",
+        "docs/evolution/aos-16/analysis/constitution-and-architecture-challenge.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md"
+      ],
+      "base_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T08:57:33Z",
+      "updated_at": "2026-08-14T09:02:01Z",
+      "evidence": [
+        ".agents/project/genesis.json",
+        ".agents/project/genesis-projection.json",
+        ".agents/project/context/handoffs/handoff-69fde655b11473525430a643.json",
+        ".agents/_tools/project_genesis/git_evidence.py",
+        "docs/roadmap.md",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+        ".agents/workflows/reviewer.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/opening-readiness-review.md",
+        "docs/evolution/aos-16/analysis/constitution-and-architecture-challenge.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000280",
+  "successor": null
+}

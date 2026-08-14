@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w0b-opening-reconciliation",
-      "title": "Reconcile AOS-16 opening authorities after Genesis evidence remediation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/opening-readiness-review.md",
-        "docs/evolution/aos-16/analysis/constitution-and-architecture-challenge.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md"
-      ],
-      "base_commit": "cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf",
-      "status": "active",
-      "claimed_at": "2026-08-14T08:57:33Z",
-      "updated_at": "2026-08-14T08:57:33Z",
-      "evidence": [
-        ".agents/project/genesis.json",
-        ".agents/project/genesis-projection.json",
-        ".agents/project/context/handoffs/handoff-69fde655b11473525430a643.json",
-        ".agents/_tools/project_genesis/git_evidence.py",
-        "docs/roadmap.md",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
-        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
-        ".agents/workflows/reviewer.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "f2a1e6722aa4fd6e0bcf6e75a01c88c9fbe789228807960baee76def2d79b0f0"
+    "sha256": "b837a9d35cc5d0882899f7a33a7a77beaefb14ff84f2d2b77982801e4e097312"
   }
 }

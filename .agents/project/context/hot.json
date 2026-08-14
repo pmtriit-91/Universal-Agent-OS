@@ -10,86 +10,49 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-14 Project Genesis là verified release baseline gần nhất. AOS15-W1–W5 đã checkpoint/handoff; W5 Continuity seal ở e9c386b. W6 control plane P0a/P0b đã handoff. P0c vượt ceiling 12 path nên tách thành P0c1 và P0c2; P0c1 shared supervisor đã handoff tại dbb1c21. P0c2 content checkpoint 869a1d7 tạo đúng sáu physical shard/sáu deferred case, 0 executable và 0 pass; selector một hoặc sáu shard đều fail closed W6_CASE_DEFERRED với timeout, process-tree kill và zero retry. Final Review đã bind worker shard_id cùng exact case metadata. Actual scope là 11 non-generated path/427 test-source line; Ruff/Pyright sạch, documentation và phase-review 6/6, working manifest 259/259, lifecycle/Adapter BOUND. P1a vẫn blocked đến durable handoff P0c2. Current manifest là working-baseline; actual Genesis vẫn state-aware missing.",
+      "summary": "AOS-16 opening đạt PASS_AFTER_REMEDIATION sau AOS-15 verified release/cumulative handoff và confirmed Genesis revision 2. Git-pinned Genesis evidence lifecycle gap đã đóng tại content 9a52aed, durable handoff handoff-69fde655b11473525430a643 và closeout cabd4b3; W0b opening reconciliation checkpoint là 49147b4. W1-P1-T1 inventory-only là successor hợp lệ sau W0b durable handoff; schema/runtime implementation, hosted dispatch và AOS-17 vẫn chưa mở. Working manifest hiện 439/439 và Lifecycle BOUND.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
-          "path": "docs/work-governance-contract.md",
-          "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+          "path": "docs/context/current-status.md",
+          "sha256": "e0dfcb3a6ef5ccc01952260e375c69d377789d6e292e8e859c371dff2c42dd0e",
+          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
         },
         {
-          "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
-          "sha256": "fccbd0d0774f34534ec978844232a171b39bed6196005e1419b936fe22380c5c",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+          "path": "docs/evolution/aos-16/phase-charter.md",
+          "sha256": "3d5c4f5f130b09432e9a86eec4322b1c73a2fd8307d32567d1079b049ac66a3a",
+          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
         },
         {
-          "path": ".agents/_tools/test-continuity-portability-w6.py",
-          "sha256": "7ddef338a4761e5b5c9ee46c1d31a03b6879cd9bf048a5e3a1cfa2242e5e4a80",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+          "path": "docs/evolution/aos-16/analysis/opening-readiness-review.md",
+          "sha256": "dec072bf936507e020b2d9239f6e3905411383e0924ac343ef721cb921e24e58",
+          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
         },
         {
-          "path": ".agents/_tools/continuity_portability/test_windows_path.py",
-          "sha256": "95853dc3a91613d02531245c0d5689b8dddb2259d2bc3a960e1186badf9e33d5",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+          "path": ".agents/project/genesis.json",
+          "sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
+          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
         },
         {
-          "path": ".agents/_tools/continuity_portability/test_dependency_order.py",
-          "sha256": "d2abf880305fd1e3f06fe98570b2bb45cada6d18262b55074ab0a3bc068b0486",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
-        },
-        {
-          "path": ".agents/_tools/continuity_portability/test_stale_lock.py",
-          "sha256": "5d3bce31f246567b24bdee6517cac7bab03b54b4e6a970380b87eb342b9a9ebe",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
-        },
-        {
-          "path": ".agents/_tools/continuity_portability/test_multi_generation.py",
-          "sha256": "b41c74704e0f21202bb00d35af203657e5956c1ada3777f01b7d0770b9da298e",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
-        },
-        {
-          "path": ".agents/_tools/continuity_portability/test_partial_loss.py",
-          "sha256": "b827de1cc34d7e03f41a22af497a2ddad4d4cf2586a8c4e0709906cefbbb080b",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
-        },
-        {
-          "path": ".agents/_tools/continuity_portability/test_clean_clone.py",
-          "sha256": "d75f5a4f1f5948509b2223ccb8d1d37aa59694f5ce8e181bbe61e5ebdd27f164",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
-        },
-        {
-          "path": ".agents/_manifest/base-release-manifest.json",
-          "sha256": "7789748835ef753c8166564589e6559051a8fefcec9df55039bcaaf34c1713ad",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
-        },
-        {
-          "path": "docs/evolution/aos-15/phase-charter.md",
-          "sha256": "d51defe8d123835a09d690ed8161314df15852bfa44ee76c9c97137535aa2d4b",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+          "path": ".agents/project/context/handoffs/handoff-69fde655b11473525430a643.json",
+          "sha256": "494db37a22ed6ff664221305cd44199b1e59f7ba6989d6da728a7d976c68c552",
+          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
-        },
-        {
-          "path": "docs/context/current-status.md",
-          "sha256": "9a8238c0aa928006afc97418759789b98b6be14c9057be9c616accb0d66c9bf7",
-          "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-14T08:54:27Z",
+      "updated_at": "2026-08-14T09:01:28Z",
       "supersedes": [],
       "tags": [
-        "aos-15",
-        "context-continuity",
-        "w6-control-plane",
-        "p0c2-checkpoint",
-        "six-shard-registry",
-        "p1a-next",
+        "aos-16",
+        "opening-pass-after-remediation",
+        "confirmed-genesis",
+        "w1-inventory-next",
         "working-baseline"
       ]
     },
