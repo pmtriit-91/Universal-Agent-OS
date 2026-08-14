@@ -15,10 +15,10 @@
         "docs/context/current-status.md",
         "docs/roadmap.md"
       ],
-      "base_commit": "a8ec3ff651420444658050fe5aaa161a526ef554",
+      "base_commit": "5fb4f41db924165f4e5584de98d67dcb1c966f33",
       "status": "active",
       "claimed_at": "2026-08-14T02:18:36Z",
-      "updated_at": "2026-08-14T02:18:36Z",
+      "updated_at": "2026-08-14T02:42:02Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
@@ -28,7 +28,33 @@
         "docs/evolution/aos-15/evidence/aos15-w6-br5-x1-aggregate-verification.json",
         "docs/evolution/aos-15/phase-charter.md",
         "docs/roadmap.md",
-        ".agents/workflows/reviewer.md"
+        ".agents/workflows/reviewer.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    },
+    {
+      "id": "aos15-p3c-task-id-reuse-recovery",
+      "title": "Reject terminal task ID reuse and recover the active P3c duplicate",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_transition.py",
+        ".agents/_tools/context_memory/test_task_scopes.py"
+      ],
+      "base_commit": "5fb4f41db924165f4e5584de98d67dcb1c966f33",
+      "status": "active",
+      "claimed_at": "2026-08-14T02:44:02Z",
+      "updated_at": "2026-08-14T02:44:02Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_transition.py",
+        ".agents/_tools/context_memory/test_task_scopes.py",
+        ".agents/project/context/handoffs/handoff-b8298765d00b4e963b3f7be9.json"
       ]
     }
   ],
