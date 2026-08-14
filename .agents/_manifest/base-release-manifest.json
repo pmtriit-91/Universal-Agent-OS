@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w2-critic-working",
-  "created_at": "2026-08-14T10:08:37Z",
+  "release_id": "aos16-w2-decision-working",
+  "created_at": "2026-08-14T10:18:41Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f75c9b785d94273b5fa3c788f345e5f4ba41aa0a"
+    "created_from_repository_head": "10f8334874066cbde1d790828c8b4c5d80e4025b"
   },
   "excluded_scopes": [
     "project/**",
@@ -1033,9 +1033,19 @@
       "sha256": "ea2e0ff2e49051aa7819e69891c6cfebff10aaaadd4ea9e4d1f3d4c33175a39f"
     },
     {
+      "path": "_tools/governed_reasoning/decision.py",
+      "type": "file",
+      "sha256": "1a47827dddb3944112dcf4668e3574a02af95c666c4129ca74755a50482eb539"
+    },
+    {
       "path": "_tools/governed_reasoning/planning.py",
       "type": "file",
       "sha256": "49ae9520a86792bab6c15451018b2863e0ec971e8f0faa1770e0c3629cd7d56a"
+    },
+    {
+      "path": "_tools/governed_reasoning/policy.py",
+      "type": "file",
+      "sha256": "5d59001c3fffdc352f930ac3b9da31dadf9623012ee1a7e6c11bf55df07cb3f4"
     },
     {
       "path": "_tools/governed_reasoning/test_authority.py",
@@ -1048,9 +1058,19 @@
       "sha256": "94ffce2e9baf00c93fd331c2b296888ddc67e8df21e2f43706eb2796055a8642"
     },
     {
+      "path": "_tools/governed_reasoning/test_decision.py",
+      "type": "file",
+      "sha256": "db8a83dce854477e987fc3f476582a1f7f39ef68644c1e35c8207a511de2a40f"
+    },
+    {
       "path": "_tools/governed_reasoning/test_planning.py",
       "type": "file",
       "sha256": "915959a60502e3b5030f8ca5ceb80fb67f7a03a1ccff0285baad92655ce54b95"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_policy.py",
+      "type": "file",
+      "sha256": "923aa03b1796fb0a354f1d23f41dcbd0f68383b23a4f6fb09759a4a591709cbe"
     },
     {
       "path": "_tools/governed_reasoning/test_schema_contracts.py",
