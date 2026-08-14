@@ -276,6 +276,18 @@ def build_v2_terminal_append(service: Any, ledger: dict[str, Any], task: dict[st
     return {"ok": True, "index_bytes": index_bytes, "segment_bytes": segment_bytes, "segment_path": f"{V2_SEGMENTS_REL}/{segment_id}.json", "segment_id": segment_id, "index_sha256": _engine().sha256_bytes(index_bytes)}
 
 
+def v2_history(service: Any, ledger: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Return validated immutable v2 history without exposing partial results."""
+    if ledger.get("schema_version") != 2:
+        return [], []
+    project_id = str(service.binding().get("project_id", ""))
+    index, errors = _v2_index(service, ledger, project_id)
+    if errors or index is None:
+        return [], errors or [{"code": "TASK_LEDGER_V2_INDEX_INVALID"}]
+    history, history_errors = _v2_history(service, index, project_id)
+    return (history, []) if not history_errors else ([], history_errors)
+
+
 def _migration_bundle(service: Any, ledger: Any) -> dict[str, Any]:
     """Build a deterministic v2 facade/index/segment bundle from a valid v1 ledger."""
     engine = _engine()
@@ -515,6 +527,15 @@ def plan_claim_task(service: Any, proposal: Any) -> dict[str, Any]:
     tasks = ledger.get("tasks") if isinstance(ledger.get("tasks"), list) else []
     if any(item.get("id") == identifier for item in tasks if isinstance(item, dict)):
         return {"ok": False, "reason_codes": ["TASK_ALREADY_EXISTS"]}
+    history, history_errors = v2_history(service, ledger)
+    if history_errors:
+        return {
+            "ok": False,
+            "reason_codes": ["TASK_CLAIM_HISTORY_INVALID"],
+            "errors": history_errors,
+        }
+    if any(item.get("id") == identifier for item in history):
+        return {"ok": False, "reason_codes": ["TASK_TERMINAL_ID_REUSE"]}
     for task in tasks:
         if task.get("status") in ACTIVE_TASK_STATES and scopes_overlap(scope, task.get("scope", [])):
             return {"ok": False, "reason_codes": ["TASK_SCOPE_CONFLICT"], "conflicting_task": task.get("id")}
@@ -523,6 +544,80 @@ def plan_claim_task(service: Any, proposal: Any) -> dict[str, Any]:
     ledger["tasks"] = [*tasks, task]
     desired = service.desired_with_manifest(service.current_stores(), ledger, service.document(engine.MANIFEST_REL, {}))
     return service.create_plan("claim-task", desired, {"task_id": identifier, "owner": task["owner"]})
+
+
+def plan_rekey_task(service: Any, proposal: Any) -> dict[str, Any]:
+    """Recover one active v2 task whose ID already exists in immutable history."""
+    engine = _engine()
+    allowed = {"task_id", "replacement_id", "owner", "replacement_owner"}
+    if not isinstance(proposal, dict) or set(proposal) != allowed or engine.has_forbidden_payload(proposal):
+        return {"ok": False, "reason_codes": ["TASK_REKEY_PROPOSAL_INVALID"]}
+    task_id = proposal.get("task_id")
+    replacement_id = proposal.get("replacement_id")
+    owner = proposal.get("owner")
+    replacement_owner = proposal.get("replacement_owner")
+    if (
+        not isinstance(task_id, str)
+        or SAFE_ID.fullmatch(task_id) is None
+        or not isinstance(replacement_id, str)
+        or SAFE_ID.fullmatch(replacement_id) is None
+        or replacement_id == task_id
+        or not isinstance(owner, str)
+        or not 1 <= len(owner) <= 128
+        or not isinstance(replacement_owner, str)
+        or not 1 <= len(replacement_owner) <= 128
+    ):
+        return {"ok": False, "reason_codes": ["TASK_REKEY_PROPOSAL_INVALID"]}
+    ledger = deepcopy(service.document(engine.TASKS_REL, {}))
+    if ledger.get("schema_version") != 2:
+        return {"ok": False, "reason_codes": ["TASK_REKEY_REQUIRES_V2"]}
+    tasks = ledger.get("tasks") if isinstance(ledger.get("tasks"), list) else []
+    task = next((item for item in tasks if isinstance(item, dict) and item.get("id") == task_id), None)
+    if not isinstance(task, dict) or task.get("status") not in ACTIVE_TASK_STATES:
+        return {"ok": False, "reason_codes": ["TASK_REKEY_NOT_ACTIVE"]}
+    if task.get("owner") != owner:
+        return {"ok": False, "reason_codes": ["TASK_REKEY_OWNER_MISMATCH"]}
+    base = task.get("base_commit")
+    head = service.head()
+    if (
+        not isinstance(base, str)
+        or not isinstance(head, str)
+        or not service.commit_exists(base)
+        or not service.commit_is_ancestor(base)
+    ):
+        return {
+            "ok": False,
+            "reason_codes": ["TASK_REKEY_BASE_DIVERGED"],
+            "base_commit": base,
+            "current_head": head,
+        }
+    history, history_errors = v2_history(service, ledger)
+    if history_errors:
+        return {"ok": False, "reason_codes": ["TASK_REKEY_HISTORY_INVALID"], "errors": history_errors}
+    history_ids = {item.get("id") for item in history}
+    if task_id not in history_ids:
+        return {"ok": False, "reason_codes": ["TASK_REKEY_SOURCE_NOT_TERMINAL_DUPLICATE"]}
+    if replacement_id in history_ids or any(item.get("id") == replacement_id for item in tasks if isinstance(item, dict)):
+        return {"ok": False, "reason_codes": ["TASK_REKEY_TARGET_EXISTS"]}
+    task["id"] = replacement_id
+    task["owner"] = replacement_owner
+    task["base_commit"] = head
+    task["updated_at"] = engine.iso_time(service.now())
+    desired = service.desired_with_manifest(
+        service.current_stores(), ledger, service.document(engine.MANIFEST_REL, {})
+    )
+    return service.create_plan(
+        "rekey-task",
+        desired,
+        {
+            "task_id": task_id,
+            "replacement_id": replacement_id,
+            "owner": owner,
+            "replacement_owner": replacement_owner,
+            "previous_base_commit": base,
+            "continued_base_commit": head,
+        },
+    )
 
 
 def plan_continue_task(service: Any, proposal: Any) -> dict[str, Any]:

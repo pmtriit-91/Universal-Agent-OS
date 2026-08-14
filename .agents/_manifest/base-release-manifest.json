@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-post-release-authority-working",
-  "created_at": "2026-08-14T02:40:03Z",
+  "release_id": "aos15-post-release-task-id-recovery-working",
+  "created_at": "2026-08-14T02:50:41Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "38a2679e4d0cae9377aff3e8a5209a01a33d0f1f"
+    "created_from_repository_head": "f0e46df5e85c1b454f2c7a7fcc30d2344fc689f8"
   },
   "excluded_scopes": [
     "project/**",
@@ -145,7 +145,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "8dcf9787fee2fb5aed6e8c9dcc252b33c4a95489957ff8d2da9bf5e77408989f"
+      "sha256": "728a640d60ffe47326bf20975ae32ef86e137490b7f6c4d7b3b25576d2300fc8"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -440,7 +440,7 @@
     {
       "path": "_tools/context_memory/task_ledger.py",
       "type": "file",
-      "sha256": "3777d0ab144f76bb80d287a8b2a320844e8413f82b29aef91de26ad57605bdbb"
+      "sha256": "7a322f465fbc7f73a0c1b656089062b15be85d63533fcba0ff29737832d63227"
     },
     {
       "path": "_tools/context_memory/test_bounded_load.py",
@@ -510,7 +510,7 @@
     {
       "path": "_tools/context_memory/test_task_ledger_v2_transition.py",
       "type": "file",
-      "sha256": "8518cd1d0e008400fa1371398244c5041cd99138fca6dc956805713f6b49ef33"
+      "sha256": "987bb3c10b1b9f68c0873808a6d193ea07dc472c7afc15e78f575ecd18a7e8bf"
     },
     {
       "path": "_tools/context_memory/test_task_scopes.py",

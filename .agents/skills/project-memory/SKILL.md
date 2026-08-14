@@ -25,5 +25,5 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos15-w6-p3c-cumulative-phase-review` — Run the AOS-15 cumulative phase review before release handoff (owner: `Agent OS Codex Reviewer`, base: `5fb4f41db924`)
-- `aos15-p3c-task-id-reuse-recovery` — Reject terminal task ID reuse and recover the active P3c duplicate (owner: `Agent OS Codex`, base: `5fb4f41db924`)
+- `aos15-w6-p3c-cumulative-phase-review-r1` — Run the AOS-15 cumulative phase review before release handoff (owner: `Agent OS Codex`, base: `f0e46df5e85c`)
+- `aos15-p3c-task-id-reuse-recovery` — Reject terminal task ID reuse and recover the active P3c duplicate (owner: `Agent OS Codex`, base: `f0e46df5e85c`)

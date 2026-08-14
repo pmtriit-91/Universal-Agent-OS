@@ -119,6 +119,7 @@ PLAN_OPERATIONS = {
     "upsert-record",
     "claim-task",
     "continue-task",
+    "rekey-task",
     "handoff",
     "compact",
     "migrate-task-ledger",
@@ -960,6 +961,36 @@ class ContextMemoryService:
             ):
                 return ["CONTEXT_PLAN_METADATA_INVALID"]
             return []
+        if operation == "rekey-task":
+            task_id = metadata.get("task_id")
+            replacement_id = metadata.get("replacement_id")
+            owner = metadata.get("owner")
+            replacement_owner = metadata.get("replacement_owner")
+            return [] if (
+                fields == {
+                    "task_id",
+                    "replacement_id",
+                    "owner",
+                    "replacement_owner",
+                    "previous_base_commit",
+                    "continued_base_commit",
+                }
+                and isinstance(task_id, str)
+                and SAFE_ID.fullmatch(task_id) is not None
+                and isinstance(replacement_id, str)
+                and SAFE_ID.fullmatch(replacement_id) is not None
+                and replacement_id != task_id
+                and isinstance(owner, str)
+                and 1 <= len(owner) <= 128
+                and isinstance(replacement_owner, str)
+                and 1 <= len(replacement_owner) <= 128
+                and all(
+                    isinstance(metadata.get(field), str)
+                    and FULL_COMMIT.fullmatch(metadata[field]) is not None
+                    for field in ("previous_base_commit", "continued_base_commit")
+                )
+                and change_paths == {TASKS_REL, MANIFEST_REL, PROJECTION_REL}
+            ) else ["CONTEXT_PLAN_METADATA_INVALID"]
         if operation == "handoff":
             task_id = metadata.get("task_id")
             handoff_id = metadata.get("handoff_id")
@@ -1587,6 +1618,9 @@ class ContextMemoryService:
     def plan_continue_task(self, proposal: Any) -> dict[str, Any]:
         return task_ledger.plan_continue_task(self, proposal)
 
+    def plan_rekey_task(self, proposal: Any) -> dict[str, Any]:
+        return task_ledger.plan_rekey_task(self, proposal)
+
     def plan_handoff(self, proposal: Any) -> dict[str, Any]:
         return task_ledger.plan_handoff(self, proposal)
 
@@ -1833,6 +1867,8 @@ def main() -> None:
     claim.add_argument("--input", required=True)
     continuation = commands.add_parser("plan-continue")
     continuation.add_argument("--input", required=True)
+    rekey = commands.add_parser("plan-rekey-task")
+    rekey.add_argument("--input", required=True)
     handoff = commands.add_parser("plan-handoff")
     handoff.add_argument("--input", required=True)
     compact = commands.add_parser("plan-compact")
@@ -1862,6 +1898,8 @@ def main() -> None:
             result = service.plan_claim_task(read_input(args.input))
         elif args.command == "plan-continue":
             result = service.plan_continue_task(read_input(args.input))
+        elif args.command == "plan-rekey-task":
+            result = service.plan_rekey_task(read_input(args.input))
         elif args.command == "plan-handoff":
             result = service.plan_handoff(read_input(args.input))
         elif args.command == "plan-compact":
