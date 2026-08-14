@@ -19,7 +19,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
   confirmation receipt bind đủ `15` constitutional truth group và projection không
   chiếu assumptions/unknowns.
-- **AOS-16 đang ACTIVE tại W3-P3-T1 state/topology reconciliation trước W4.** W1 đã handoff tại
+- **AOS-16 đang ACTIVE tại W4 prerequisite reconciliation.** W1 đã handoff tại
   `handoff-483d4e4eb16eef7f9f07617b`; W2 planning, critic và decision/policy lần lượt
   handoff tại `handoff-a4215e9e705fb33fa5a74d3d`,
   `handoff-233bbfd9f941974d79138a5f` và
@@ -46,8 +46,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `6/6 + 6/6`, static checks sạch, Capacity `0/100` source-test, `17/360` docs,
   `1620/24576` data, root `40/40`, Core `466/466`, lifecycle `BOUND`, Genesis
   revision `2` confirmed; Context transition chỉ `STALE` vì đúng bốn exact-scope
-  authority path chưa commit. Content checkpoint và durable handoff còn pending;
-  W4 vẫn bị chặn đến handoff này.
+  authority path chưa commit. W3-P3-T1 sau đó đã commit, handoff tại
+  `handoff-10763c168dc3fd3026c3d654`, refresh FRESH và mở W4 preflight. Preflight
+  phát hiện CLI/MCP facade đã lớn trong khi canonical service chưa expose pure
+  reasoning operations, và default policy scaffold vẫn chỉ là `.gitkeep`. W4-P0
+  tách policy scaffold khỏi service façade trước CLI/MCP mutation; không thêm
+  direct-root facade, permission authority hoặc applied-receipt rollback.
+  Final Review W4-P0-T1 là `PASS`: zero source/test mutation, zero blocker/material
+  finding, documentation growth `30/220`, non-generated scope `3/3`,
+  documentation/phase-review `6/6 + 6/6`, Core `466/466`, lifecycle `BOUND` và
+  Genesis confirmed. Context có thể chuyển `STALE` đúng các authority path chưa
+  commit; handoff/refresh riêng vẫn bắt buộc trước W4-P0-T2.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -583,9 +592,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất bounded `aos16-w3-p3-t1-state-sync`: verify topology mười executable owner,
-aggregate W3, capacity và doctors; commit/push, durable handoff rồi refresh Context
-Memory trước khi W4 được claim. Không dispatch/rerun hosted verification và không mở
+Hoàn tất bounded `aos16-w4-p0-t1-interface-preflight`: verify planning consistency,
+Capacity và doctors; commit/push, durable handoff rồi refresh Context Memory. Sau đó
+claim tuần tự W4-P0-T2 policy scaffold và W4-P0-T3 service façade; không mutation
+CLI/MCP trước hai handoff này. Không dispatch/rerun hosted verification và không mở
 AOS-17.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain

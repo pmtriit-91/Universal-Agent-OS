@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w3-state-working",
-  "created_at": "2026-08-14T13:18:09Z",
+  "release_id": "aos16-w4-preflight-working",
+  "created_at": "2026-08-14T13:48:46Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1893070e1b4e760802e7f628f104807e0928849a"
+    "created_from_repository_head": "adae0679fd5bb9ee719847135063c1683ccc642e"
   },
   "excluded_scopes": [
     "project/**",

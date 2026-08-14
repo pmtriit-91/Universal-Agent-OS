@@ -1,6 +1,6 @@
 # AOS-16 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W3 implementation handed off; P3 state-sync gates W4**
+Trạng thái: **ACTIVE INDEX — W3 handed off; W4 prerequisite reconciliation active**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
@@ -120,13 +120,33 @@ thêm product behavior:
 | --- | --- | --- | --- |
 | W3-P3-T1 | topology, `test_authority.py`, charter, decomposition index, current status, manifest | Register receipt/transaction/service/recovery owners; bind focused shards; sync present state | Exact ten-entry topology, focused owner + aggregate W3 regression, doctors và capacity pass; handoff riêng trước W4 |
 
+W3-P3-T1 đã handoff tại `handoff-10763c168dc3fd3026c3d654`; Context Memory đã
+refresh FRESH trên commit handoff và W4 được phép preflight.
+
 ## W4 — Interface và routing projections
 
-Subplan `W4-P1`, tối đa `3` task.
+Preflight W4 xác nhận CLI hiện `486` dòng, MCP `591` dòng và canonical service chỉ
+expose receipt transaction. CLI không được gọi domain engine trực tiếp vì sẽ phá
+service parity; không thêm direct-root facade vì cardinality đã `40/40`. Default
+reasoning policy/scaffold cũng chưa có ngoài `.gitkeep`, nên apply path chỉ hoạt động
+trong fixture tự seed policy. Hai prerequisite này phải tách khỏi adapter mutation.
+
+Subplan remediation `W4-P0`, tối đa `3` task:
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W4-P1-T1 CLI | `.agents/_tools/agent_os_cli.py`, `.agents/_tools/governed_reasoning/test_cli.py` | Add plan/challenge/decide/validate/apply/rollback commands; regular bounded input | CLI is thin adapter; service parity; no implicit confirmation |
+| W4-P0-T1 preflight | charter, decomposition index, current status, manifest | Inventory service/adapter/policy boundary; chọn split hữu hạn; zero behavior mutation | Planning contradiction được đóng; Capacity, docs review, doctors pass; handoff riêng |
+| W4-P0-T2 policy scaffold | `.agents/project-template/reasoning/policy.json`, `.agents/_tools/governed_reasoning/test_policy_scaffold.py`, topology, `test_authority.py`, manifest | Tạo restrictive unbound template có valid self-hash; chứng minh release-owned scaffold không phải application authority | Schema/hash/privacy pass; actual project policy vẫn application-owned; không implicit write |
+| W4-P0-T3 service façade | `.agents/_tools/governed_reasoning/service.py`, `.agents/_tools/governed_reasoning/test_service.py`, topology, `test_authority.py`, manifest | Expose validate/plan/challenge/decide/persist/apply/recover qua một adapter-neutral service; không thêm permission | Service reason semantics parity; explicit confirmation; applied receipt immutable; interrupted-create recovery only |
+
+Mỗi T2/T3 cần claim, Capacity envelope, TDD, Final Review và handoff riêng. T1 không
+cho phép mutation vào scope của T2/T3.
+
+Sau W4-P0, subplan `W4-P1` có tối đa `3` task.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W4-P1-T1 CLI | `.agents/_tools/agent_os_cli.py`, `.agents/_tools/governed_reasoning/test_cli.py` | Add validate/plan/challenge/decide/persist/apply/recover commands; regular bounded input | CLI is thin adapter; service parity; no implicit confirmation; recovery không rollback terminal receipt |
 | W4-P1-T2 MCP | `.agents/_tools/agent_os_mcp_server.py`, `.agents/_tools/governed_reasoning/test_mcp.py` | Expose read/plan and explicitly confirmed mutations; normalize paths | MCP/CLI return same reason semantics; no ambient authority |
 | W4-P1-T3 routing | `.agents/routing/capability-registry.json`, `.agents/routing/workflow-registry.json`, `.agents/workflows/planner.md`, `.agents/workflows/reviewer.md`, `.agents/_tools/governed_reasoning/test_routing.py` | Route governed decision requests; preserve reviewer boundary; avoid second router | Routing sync/fixture pass; AOS-17 delegation absent |
 
