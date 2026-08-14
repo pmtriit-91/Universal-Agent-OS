@@ -62,9 +62,9 @@
     {
       "entrypoint": "_tools/governed_reasoning/service.py",
       "owner": "governed-reasoning-service-boundary",
-      "role": "canonical-adapter-neutral-receipt-transaction-service",
-      "depends_on": ["_tools/governed_reasoning/authority.py", "_tools/governed_reasoning/transactions.py"],
-      "focused_shard": "_tools/governed_reasoning/test_transactions.py"
+      "role": "canonical-adapter-neutral-validation-normalization-transaction-and-recovery-service",
+      "depends_on": ["_tools/governed_reasoning/authority.py", "_tools/governed_reasoning/challenge.py", "_tools/governed_reasoning/contracts.py", "_tools/governed_reasoning/decision.py", "_tools/governed_reasoning/planning.py", "_tools/governed_reasoning/recovery.py", "_tools/governed_reasoning/transactions.py"],
+      "focused_shard": "_tools/governed_reasoning/test_service.py"
     },
     {
       "entrypoint": "_tools/governed_reasoning/recovery.py",

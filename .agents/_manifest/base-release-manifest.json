@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w4-policy-scaffold-working",
-  "created_at": "2026-08-14T13:58:19Z",
+  "release_id": "aos16-w4-service-facade-working",
+  "created_at": "2026-08-14T14:16:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "353deea12bc3a211da930e868989128f4e5bb6cf"
+    "created_from_repository_head": "3009e33974da3e1723dbb2f657ab3bcd6dd9b639"
   },
   "excluded_scopes": [
     "project/**",
@@ -1060,7 +1060,7 @@
     {
       "path": "_tools/governed_reasoning/service.py",
       "type": "file",
-      "sha256": "969fd8a89d2a57c538a1faed85fbe9274eb3c203e5e040daf15288cfcbedcc99"
+      "sha256": "4c150c7e8c7b3f1d98bbf5eb1a4d0362d05c4934893d71925ffaf9942099fdcd"
     },
     {
       "path": "_tools/governed_reasoning/test_authority.py",
@@ -1108,6 +1108,11 @@
       "sha256": "a32bfde92b07fae103fe21b90309b624027443e72536c9e268c0d1551978e87b"
     },
     {
+      "path": "_tools/governed_reasoning/test_service.py",
+      "type": "file",
+      "sha256": "a0df170e51d3b28a6a736a7921d701bb21d3cda5b2c8696a7ab835c254ef85f3"
+    },
+    {
       "path": "_tools/governed_reasoning/test_transactions.py",
       "type": "file",
       "sha256": "57cd21d8c61ebadcc4ae01577bbb7287ddd0bc957642b953bef0621b523f4383"
@@ -1115,7 +1120,7 @@
     {
       "path": "_tools/governed_reasoning/topology.json",
       "type": "file",
-      "sha256": "6832493b27cd296b069371cdc5d555dc8ab76be2d1c3acd848d5e283782f0cb4"
+      "sha256": "9f48fcde891e3750fd0d7b4ddbc327eca1cf959dac30509cf0b3147da818d3ec"
     },
     {
       "path": "_tools/governed_reasoning/transactions.py",
