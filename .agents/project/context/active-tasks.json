@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w2-p2-t1a-state-sync",
-      "title": "Reconcile W2 topology with its owner shard and phase state",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/governed_reasoning/topology.json",
-        ".agents/_tools/governed_reasoning/test_authority.py",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "e32583314b86fa4fc758574616afd2a8bfb37381",
-      "status": "active",
-      "claimed_at": "2026-08-14T10:26:53Z",
-      "updated_at": "2026-08-14T10:30:32Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-7983d42c49665c886bf51519.json",
-        ".agents/project/context/handoffs/handoff-b2d5ad9eafffc21690781373.json",
-        ".agents/_tools/governed_reasoning/topology.json",
-        ".agents/_tools/governed_reasoning/test_authority.py",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/context/current-status.md",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "39cd574a04b47cc8aa8eac05e2c5a5436359f20c560ee0121388f79d8c151fd9"
+    "sha256": "f1bb4bd1c2824b504342d1ba0c197e3c89f46daf7b8d4fa577dddf595d0f5e2c"
   }
 }
