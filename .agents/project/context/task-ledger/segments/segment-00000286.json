@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000286",
+  "sequence": 286,
+  "records": [
+    {
+      "id": "aos16-w1-p2-t1-state-sync",
+      "title": "Reconcile AOS-16 W1 phase state after durable handoff",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "c80adfd503379a8ad3304f723034d16815588b49",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T09:53:06Z",
+      "updated_at": "2026-08-14T09:54:45Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000285",
+  "successor": null
+}
