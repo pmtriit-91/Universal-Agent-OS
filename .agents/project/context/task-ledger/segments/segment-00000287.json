@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000287",
+  "sequence": 287,
+  "records": [
+    {
+      "id": "aos16-w2-p1-t1-planning",
+      "title": "Implement deterministic governed plan normalization",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/planning.py",
+        ".agents/_tools/governed_reasoning/test_planning.py",
+        ".agents/evals/governed-reasoning-adversarial.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "783d82e577b2c2f3b9d4b8366d1ab39ea33890b4",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T10:00:20Z",
+      "updated_at": "2026-08-14T10:03:47Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
+        ".agents/project/context/handoffs/handoff-5be9fb2b0e1589a022b39650.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        ".agents/core/contracts/governed-reasoning-request.schema.json",
+        ".agents/core/contracts/governed-plan-receipt.schema.json",
+        ".agents/_tools/governed_reasoning/contracts.py",
+        ".agents/_tools/governed_reasoning/authority.py",
+        ".agents/_tools/governed_reasoning/planning.py",
+        ".agents/_tools/governed_reasoning/test_planning.py",
+        ".agents/evals/governed-reasoning-adversarial.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000286",
+  "successor": null
+}

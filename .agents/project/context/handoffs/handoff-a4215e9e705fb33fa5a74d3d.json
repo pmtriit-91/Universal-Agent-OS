@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a4215e9e705fb33fa5a74d3d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w2-p1-t1-planning",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "783d82e577b2c2f3b9d4b8366d1ab39ea33890b4",
+  "created_at": "2026-08-14T10:03:47Z",
+  "verified_outcomes": [
+    "Deterministic plan normalization binds validated request and authority hashes, canonicalizes order-insensitive collections, enforces finite dependencies/evidence/options, and emits a valid privacy-safe plan receipt.",
+    "Focused planning acceptance passes 12/12; authority and schema regressions pass 18/18 and 12/12; Core is 452/452 and capacity is ADMITTED at 206/420 source-test lines and 974/32768 data bytes."
+  ],
+  "unresolved_risks": [
+    "Critic independence/correlation disclosure and decision ranking/stop policy remain unimplemented behind W2-P1-T2 and T3."
+  ],
+  "next_action": "Claim only AOS-16 W2-P1-T2 critic with a new capacity envelope; do not implement ranking, transactions, adapters, or AOS-17.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/planning.py",
+      "sha256": "49ae9520a86792bab6c15451018b2863e0ec971e8f0faa1770e0c3629cd7d56a",
+      "git_commit": "783d82e577b2c2f3b9d4b8366d1ab39ea33890b4"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_planning.py",
+      "sha256": "915959a60502e3b5030f8ca5ceb80fb67f7a03a1ccff0285baad92655ce54b95",
+      "git_commit": "783d82e577b2c2f3b9d4b8366d1ab39ea33890b4"
+    },
+    {
+      "path": ".agents/evals/governed-reasoning-adversarial.json",
+      "sha256": "f6e2986d875f24e977713cc6bbf2517baa68d7972592e6c58f2666321cfda511",
+      "git_commit": "783d82e577b2c2f3b9d4b8366d1ab39ea33890b4"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
+      "sha256": "654992cb738438f9a292f2a2d3ebc3dfd0f0850c6658c524a5f28110ec468800",
+      "git_commit": "783d82e577b2c2f3b9d4b8366d1ab39ea33890b4"
+    }
+  ],
+  "content_sha256": "c8d8be04cddae09ddbd783e8fc3eec8ad384940e3547072f96bad3c9686a4be2"
+}
