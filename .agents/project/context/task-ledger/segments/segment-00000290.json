@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000290",
+  "sequence": 290,
+  "records": [
+    {
+      "id": "aos16-w2-p2-t1-state-sync",
+      "title": "Reconcile W2 topology and phase state authority",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/topology.json",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9e4caaaf68777f95f9b1e367c19ea3161da1b7bf",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T10:23:19Z",
+      "updated_at": "2026-08-14T10:24:31Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b2d5ad9eafffc21690781373.json",
+        ".agents/project/context/handoffs/handoff-a4215e9e705fb33fa5a74d3d.json",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_tools/governed_reasoning/topology.json",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000289",
+  "successor": null
+}

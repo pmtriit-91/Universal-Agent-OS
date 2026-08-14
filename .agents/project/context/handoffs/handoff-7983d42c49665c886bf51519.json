@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7983d42c49665c886bf51519",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w2-p2-t1-state-sync",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9e4caaaf68777f95f9b1e367c19ea3161da1b7bf",
+  "created_at": "2026-08-14T10:24:31Z",
+  "verified_outcomes": [
+    "Read-only dependency inventory found that governed_reasoning/topology.json is enforced by test_authority.py through a hard-coded three-entry assertion.",
+    "The claimed scope omitted that owner shard, so the task stopped before topology, documentation, source/test or manifest mutation; capacity remained ADMITTED at zero growth."
+  ],
+  "unresolved_risks": [
+    "Changing topology without the owner shard would leave the canonical topology inconsistent with its executable acceptance oracle.",
+    "W2 state/topology reconciliation still must complete before W3 is eligible."
+  ],
+  "next_action": "Claim replacement AOS-16 W2-P2-T1a with test_authority.py added to exact scope and a new source-test capacity budget; then reconcile topology and phase/current-state authority before W3.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/topology.json",
+      "sha256": "228da83e64e7e438fed4950db8bf485a1c638dfcc82b27d154e11e2a29a02482",
+      "git_commit": "9e4caaaf68777f95f9b1e367c19ea3161da1b7bf"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_authority.py",
+      "sha256": "94f50ca017abc9583052712debdf708dc431704be51c0fc88a39582d156ee563",
+      "git_commit": "9e4caaaf68777f95f9b1e367c19ea3161da1b7bf"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-b2d5ad9eafffc21690781373.json",
+      "sha256": "8f9a6a88931d3c72e3b6e110393941edef59bcba3018e51ed781bd90baf01edf",
+      "git_commit": "9e4caaaf68777f95f9b1e367c19ea3161da1b7bf"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "3b54f3eea35c419286fbb97f2b7947f478cc725d4e60a4e15b574ac5121c5c79",
+      "git_commit": "9e4caaaf68777f95f9b1e367c19ea3161da1b7bf"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "9e4caaaf68777f95f9b1e367c19ea3161da1b7bf"
+    }
+  ],
+  "content_sha256": "d6bdc765a99a12a87671b4a80f8d35bd802e582a8d2cddb09eed654c19a50fb0"
+}
