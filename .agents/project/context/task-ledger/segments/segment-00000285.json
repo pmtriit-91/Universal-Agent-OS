@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000285",
+  "sequence": 285,
+  "records": [
+    {
+      "id": "aos16-w1-p1-t3-authority",
+      "title": "Implement fail-closed governed reasoning contract and authority resolution",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/contracts.py",
+        ".agents/_tools/governed_reasoning/authority.py",
+        ".agents/_tools/governed_reasoning/topology.json",
+        ".agents/_tools/governed_reasoning/test_authority.py",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "89297ad20b1b30e4cde4a33102f018095503ff25",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T09:37:12Z",
+      "updated_at": "2026-08-14T09:49:02Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-d2ba708af3b289d9e0a614c6.json",
+        "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+        ".agents/project/genesis.json",
+        ".agents/project/project-binding.json",
+        ".agents/routing/capability-policy.json",
+        ".agents/project/skill-config.json",
+        ".agents/_tools/governed_reasoning/contracts.py",
+        ".agents/_tools/governed_reasoning/authority.py",
+        ".agents/_tools/governed_reasoning/test_authority.py",
+        ".agents/_tools/governed_reasoning/topology.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000284",
+  "successor": null
+}
