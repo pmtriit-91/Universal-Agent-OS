@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w1-schema-working",
-  "created_at": "2026-08-14T09:29:32Z",
+  "release_id": "aos16-w1-authority-working",
+  "created_at": "2026-08-14T09:44:49Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b106f2d05646b790f5a13812fee6d631f29c138e"
+    "created_from_repository_head": "94b65ee205619eb9a7b4b4017d29a9e6118fc88c"
   },
   "excluded_scopes": [
     "project/**",
@@ -1018,9 +1018,29 @@
       "sha256": "54bf6f333f080b1e10cecf67a2c220cf56f9ae5a91b693d739d73458d45fa96f"
     },
     {
+      "path": "_tools/governed_reasoning/authority.py",
+      "type": "file",
+      "sha256": "e8669420dc3db376103e81edd82066dffbfc2796b1b48f41b29ce7b1e0cf524b"
+    },
+    {
+      "path": "_tools/governed_reasoning/contracts.py",
+      "type": "file",
+      "sha256": "ea2e0ff2e49051aa7819e69891c6cfebff10aaaadd4ea9e4d1f3d4c33175a39f"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_authority.py",
+      "type": "file",
+      "sha256": "94f50ca017abc9583052712debdf708dc431704be51c0fc88a39582d156ee563"
+    },
+    {
       "path": "_tools/governed_reasoning/test_schema_contracts.py",
       "type": "file",
       "sha256": "a32bfde92b07fae103fe21b90309b624027443e72536c9e268c0d1551978e87b"
+    },
+    {
+      "path": "_tools/governed_reasoning/topology.json",
+      "type": "file",
+      "sha256": "228da83e64e7e438fed4950db8bf485a1c638dfcc82b27d154e11e2a29a02482"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",

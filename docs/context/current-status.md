@@ -562,10 +562,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 W0b đã handoff tại `handoff-72e529d3d14f1d919dfd445f`. W1-P1-T1 inventory đã
 freeze authority/storage/cardinality tại
 [`w1-domain-inventory.md`](../evolution/aos-16/analysis/w1-domain-inventory.md) và
-decision `AOS16-D-W1-AUTHORITY-STORAGE-001`; Final Review và durable handoff đang
-pending. Chỉ sau handoff mới được claim W1-P1-T2 schema task với exact capacity đã
-freeze; chưa có authority sửa schema/runtime trước checkpoint đó. Không dispatch
-hoặc rerun hosted verification chỉ để xác nhận lại evidence AOS-15 không đổi.
+decision `AOS16-D-W1-AUTHORITY-STORAGE-001`; handoff là
+`handoff-39c7aeab7da5f2aab14be216`. W1 schemas đã checkpoint tại `f7dfb62`, manifest
+omission được split và đóng tại working Core `445/445`, handoff
+`handoff-d2ba708af3b289d9e0a614c6`. W1-P1-T3 đang implement shared contract/authority;
+planning, critic và decision engine vẫn chưa mở. Không dispatch hoặc rerun hosted
+verification chỉ để xác nhận lại evidence AOS-15 không đổi.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

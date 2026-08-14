@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "domain": "governed-reasoning",
+  "public_facade": "_tools/agent_os_cli.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/governed_reasoning/contracts.py",
+      "owner": "governed-reasoning-contracts",
+      "role": "bounded-artifact-schema-and-content-hash-validation",
+      "depends_on": ["core/contracts/governed-reasoning-request.schema.json", "core/contracts/governed-plan-receipt.schema.json", "core/contracts/governed-challenge-receipt.schema.json", "core/contracts/governed-decision-receipt.schema.json", "core/contracts/governed-reasoning-policy.schema.json"],
+      "focused_shard": "_tools/governed_reasoning/test_authority.py"
+    },
+    {
+      "entrypoint": "_tools/governed_reasoning/authority.py",
+      "owner": "governed-reasoning-authority",
+      "role": "binding-genesis-intent-approval-policy-and-transaction-gate-composition",
+      "depends_on": ["_tools/agent_os_genesis.py", "_tools/agent_os_genesis_transactions.py", "_tools/governed_reasoning/contracts.py", "_tools/lifecycle/binding_validation.py"],
+      "focused_shard": "_tools/governed_reasoning/test_authority.py"
+    },
+    {
+      "entrypoint": "_tools/governed_reasoning/test_authority.py",
+      "owner": "governed-reasoning-authority-acceptance",
+      "role": "wrong-project-stale-conflict-escalation-and-policy-boundary-fixtures",
+      "depends_on": ["_tools/governed_reasoning/authority.py", "_tools/governed_reasoning/contracts.py"],
+      "focused_shard": "_tools/governed_reasoning/test_authority.py"
+    }
+  ]
+}
