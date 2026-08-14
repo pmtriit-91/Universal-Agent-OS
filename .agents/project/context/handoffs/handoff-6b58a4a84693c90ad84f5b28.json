@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6b58a4a84693c90ad84f5b28",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w3-p2-t1-recovery-journal-binding",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "c2beab6beabc140b257a0162c690615a9c95a240",
+  "created_at": "2026-08-14T12:53:17Z",
+  "verified_outcomes": [
+    "Incomplete governed-reasoning transaction backup journals now bind the exact transaction ID, plan ID, pre-apply plan SHA-256, Git HEAD, project ID, canonical target path, and before/after content hashes required for deterministic recovery.",
+    "A test-only injected crash after the target write leaves exactly one incomplete transaction journal and proves the shared kernel lock can be reacquired without issuing a second target write.",
+    "The AOS-16 decomposition and current-status authorities now record this remediation as a prerequisite for W3-P1-T3; no rollback or completed recovery behavior is claimed by this task.",
+    "Final Review passed the focused transaction suite 16/16, governed-reasoning aggregate 115/115, Ruff and Pyright for changed Python files, phase/capacity checks, Core 464/464, source-test capacity 12/120, documentation capacity 9/120, and tools-root cardinality 40/40.",
+    "Content checkpoint c2beab6beabc140b257a0162c690615a9c95a240 was committed and pushed to origin/main as fix(agent-os): bind recovery transaction journals."
+  ],
+  "unresolved_risks": [
+    "W3-P1-T3 still owns recovery.py, test_recovery.py, current-status integration, backup validation, recovery/rollback semantics, corruption handling, and partial-loss behavior.",
+    "Runtime topology and durable phase-state reconciliation remain separate governed work after recovery is complete; W4 through W6 remain pending and AOS-17 is unopened.",
+    "The injected crash seam is restricted to AGENT_OS_TEST_MODE and is not a production recovery interface."
+  ],
+  "next_action": "After this handoff is durable and Context Memory is FRESH with zero active tasks, claim only W3-P1-T3 rollback and recovery with a new bounded capacity envelope.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/transactions.py",
+      "sha256": "c55bb0f54881e5f4dd459602ac0922d596aad48bc7a707a471f4c15bec93ed13",
+      "git_commit": "c2beab6beabc140b257a0162c690615a9c95a240"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_transactions.py",
+      "sha256": "57cd21d8c61ebadcc4ae01577bbb7287ddd0bc957642b953bef0621b523f4383",
+      "git_commit": "c2beab6beabc140b257a0162c690615a9c95a240"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "0d919cb6bc169c2d170d848d932582754d6c505e8154ac1fa92d44769f415531",
+      "git_commit": "c2beab6beabc140b257a0162c690615a9c95a240"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "4758394fc1685b9f77bfa2a29ecf8db49f171f8a517fc3b09ce9b6e980730567",
+      "git_commit": "c2beab6beabc140b257a0162c690615a9c95a240"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9c2b9c72c668dc0b1491c038a1075d44dc43e249de6d4d57fd0dfd0994fff02a",
+      "git_commit": "c2beab6beabc140b257a0162c690615a9c95a240"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-3f5432c2489433afceae277a.json",
+      "sha256": "8d824e59bbde32d7761043f6fb5dd031e27ae4d7051fabb5ceba687d62f4d4c6",
+      "git_commit": "c2beab6beabc140b257a0162c690615a9c95a240"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "c2beab6beabc140b257a0162c690615a9c95a240"
+    }
+  ],
+  "content_sha256": "9fe2cd3a388dbaec07f78e615c54ad425cfa76a7c0388c1aa274bc3505b5855c"
+}

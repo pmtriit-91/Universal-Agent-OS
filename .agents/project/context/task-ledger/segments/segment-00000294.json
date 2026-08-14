@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000294",
+  "sequence": 294,
+  "records": [
+    {
+      "id": "aos16-w3-p2-t1-recovery-journal-binding",
+      "title": "Bind incomplete reasoning transactions for deterministic recovery",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/transactions.py",
+        ".agents/_tools/governed_reasoning/test_transactions.py",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "c2beab6beabc140b257a0162c690615a9c95a240",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T12:48:07Z",
+      "updated_at": "2026-08-14T12:53:17Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3f5432c2489433afceae277a.json",
+        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+        ".agents/_tools/governed_reasoning/transactions.py",
+        ".agents/_tools/governed_reasoning/test_transactions.py",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000293",
+  "successor": null
+}
