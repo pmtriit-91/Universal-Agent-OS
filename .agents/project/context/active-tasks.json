@@ -1,32 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w1-p1-t2a-schema-manifest-sync",
-      "title": "Synchronize the working Core manifest for governed reasoning schemas",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "b106f2d05646b790f5a13812fee6d631f29c138e",
-      "status": "active",
-      "claimed_at": "2026-08-14T09:29:07Z",
-      "updated_at": "2026-08-14T09:29:07Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-424b72046e3847690dab37fe.json",
-        ".agents/core/contracts/governed-reasoning-request.schema.json",
-        ".agents/core/contracts/governed-plan-receipt.schema.json",
-        ".agents/core/contracts/governed-challenge-receipt.schema.json",
-        ".agents/core/contracts/governed-decision-receipt.schema.json",
-        ".agents/core/contracts/governed-reasoning-policy.schema.json",
-        ".agents/_tools/governed_reasoning/test_schema_contracts.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "65d6248823f15ca6184212cf891023696ae9d0f0d876b928e59e4ffbc435f060"
+    "sha256": "d74916aae60f93f50f4102ad96b37fcd88ab79d0373e9421c5a62328dc5a9b17"
   }
 }
