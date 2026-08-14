@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000280",
+  "sequence": 280,
+  "records": [
+    {
+      "id": "aos16-r0b-genesis-evidence-module",
+      "title": "Extract and enforce reachable Git-pinned Project Genesis evidence validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/_tools/project_genesis/git_evidence.py",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T08:40:04Z",
+      "updated_at": "2026-08-14T08:54:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-eb69e1307ab199e58a814219.json",
+        ".agents/project/genesis.json",
+        ".agents/core/contracts/project-genesis.schema.json",
+        ".agents/_tools/context_memory/evidence.py",
+        "docs/evolution/aos-14/analysis/genesis-schema-proposal.md",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/analysis/opening-readiness-review.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_genesis.py",
+        ".agents/_tools/project_genesis/git_evidence.py",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000279",
+  "successor": null
+}

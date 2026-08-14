@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "id": "handoff-69fde655b11473525430a643",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-r0b-genesis-evidence-module",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2",
+  "created_at": "2026-08-14T08:54:53Z",
+  "verified_outcomes": [
+    "Project Genesis now validates pinned repository evidence from the exact Git blob only when the commit exists and is reachable from HEAD.",
+    "Missing commit, unreachable commit, absent path, historical symlink, and blob hash mismatch fail stale; current unpinned drift still fails stale and binding evidence cannot be historically pinned.",
+    "Focused lifecycle acceptance passed 17/17, transaction acceptance passed 7/7, adversarial aggregate passed 52/52, Pyright passed, targeted Ruff I/F/E9 passed, and git diff check passed.",
+    "Capacity Gate passed at 186 source/test growth lines, 347 data bytes, zero direct _tools cardinality change; public facade decreased from 736 to 705 lines.",
+    "Working manifest aos16-r0b-genesis-evidence-working verifies 439/439 entries; Lifecycle is BOUND and Genesis revision 2 remains confirmed with constitutional authority."
+  ],
+  "unresolved_risks": [
+    "Full Ruff continues to report ten pre-existing findings outside this task: executable-bit findings and legacy SIM114/B023 findings in existing files."
+  ],
+  "next_action": "Reconcile current-status and AOS-16 opening artifacts against the now-enforced pinned-evidence contract, then rerun the cumulative opening gate before any AOS-16 feature source work.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_genesis.py",
+      "sha256": "778ac62dd9a992d11ef610e1498dd83d179fb998be354c8404a96b24d9d2744c",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/git_evidence.py",
+      "sha256": "91e83d72a8aaf99551d749909cb9e4526ebb54aecfecb4f6920feabb134cabe3",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+      "sha256": "034a1a38601e4742be43f393decad6db00bb413be3d4cbcfb4db7704714ad10d",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_transaction_contracts.py",
+      "sha256": "5aaa63029d681b876e098d566e86744de520cd46f82f8155c469eb71ae27f376",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/test_adversarial_contracts.py",
+      "sha256": "dd7cc5e75c554895cd1076b6ac06c019ccab66c2215e8733b26559b3b854ffda",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    },
+    {
+      "path": ".agents/_tools/project_genesis/topology.json",
+      "sha256": "26c467daf70b5badb0c954ce16e02533dcf2ad1a11bec9683a82c9910ed32d67",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7789748835ef753c8166564589e6559051a8fefcec9df55039bcaaf34c1713ad",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    },
+    {
+      "path": ".agents/project/genesis.json",
+      "sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
+      "git_commit": "9a52aed1eb38f52419190ffe154d69ad09f7f3b2"
+    }
+  ],
+  "content_sha256": "1dddf57e81df5a9f82b894b1e42f5b4cbd226055a19dda008f553e766a9be4b3"
+}
