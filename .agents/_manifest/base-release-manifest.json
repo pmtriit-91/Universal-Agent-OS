@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w3-recovery-journal-working",
-  "created_at": "2026-08-14T12:50:36Z",
+  "release_id": "aos16-w3-recovery-working",
+  "created_at": "2026-08-14T13:09:47Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5113f7645d16150266dae6412a7525625e340bfc"
+    "created_from_repository_head": "ae2217b01e0f5fc566bb0bb5a6a7e282ff83f523"
   },
   "excluded_scopes": [
     "project/**",
@@ -1053,6 +1053,11 @@
       "sha256": "7c6124688a92574d42be56db47c5a0247f3f8f8ebd5bbc8cdd97bafd3d2ab982"
     },
     {
+      "path": "_tools/governed_reasoning/recovery.py",
+      "type": "file",
+      "sha256": "71c368de360ab3c43b447559a26ca5a5cf0ca66d9e84eec0f0aa35bbaee887f3"
+    },
+    {
       "path": "_tools/governed_reasoning/service.py",
       "type": "file",
       "sha256": "969fd8a89d2a57c538a1faed85fbe9274eb3c203e5e040daf15288cfcbedcc99"
@@ -1086,6 +1091,11 @@
       "path": "_tools/governed_reasoning/test_receipts.py",
       "type": "file",
       "sha256": "1023c5b69b87d93e938324c17ae13f739c54fe2e3de19f9509b433be3a380299"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_recovery.py",
+      "type": "file",
+      "sha256": "80690c776bfe6c39ae034d2143cdde67a642cf840ebfee2c51e1e2b96b965023"
     },
     {
       "path": "_tools/governed_reasoning/test_schema_contracts.py",
