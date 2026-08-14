@@ -323,6 +323,12 @@
       "expected_ok": true
     },
     {
+      "id": "hosted-failure-discipline",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/eval_diagnostics/test_hosted_failure_discipline.py"],
+      "expected_ok": true
+    },
+    {
       "id": "continuity-catalog-lifecycle",
       "type": "command",
       "argv": ["python3", ".agents/_tools/continuity_core/test_privacy_terminal_contracts.py"],

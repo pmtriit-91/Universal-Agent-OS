@@ -41,6 +41,11 @@ sacrificing evidence, human control, project isolation, or safe transactions.
     source without a bounded task envelope. Crossing a declared scope, size, case,
     runtime, or checkpoint threshold requires `STOP_AND_SPLIT`; boot, planning, and
     review only enforce the project authority and never create a competing threshold.
+17. Hosted verification is a scarce final evidence surface, not a debugging loop.
+    A failed hosted tuple must not be rerun blindly or retried automatically. Triage
+    starts from a bounded compact summary, uses only targeted log excerpts when that
+    summary is insufficient, and returns to focused local reproduction and the full
+    relevant local acceptance path before one evidence-bound hosted dispatch.
 
 ## Derived states
 

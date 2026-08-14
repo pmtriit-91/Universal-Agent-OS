@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos15-w6-p3b17-run116-hosted-acceptance",
-  "created_at": "2026-08-13T16:11:16Z",
+  "release_id": "aos15-universal-hosted-failure-discipline",
+  "created_at": "2026-08-14T02:00:19Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b094ce3c81d7fd54a4a65720f9153fe0238741b4"
+    "created_from_repository_head": "57cf1f0c8ecc7c7f62e303bbb0838e706128abdb"
   },
   "excluded_scopes": [
     "project/**",
@@ -993,6 +993,11 @@
       "sha256": "2dcb4aeecb75a4f8bf1922824a74b3950b2ef23161e7b3c058c28eae0783d00c"
     },
     {
+      "path": "_tools/eval_diagnostics/test_hosted_failure_discipline.py",
+      "type": "file",
+      "sha256": "134f44142d84b41c19a0b34cc1e97d15ddc550ecdee6780fc90e4fb42289e96a"
+    },
+    {
       "path": "_tools/eval_diagnostics/test_sensitive_diagnostics.py",
       "type": "file",
       "sha256": "13ccaec2d4447c95e9f442925ec028009901c81a5de0cb47ab02158269f1e278"
@@ -1010,7 +1015,7 @@
     {
       "path": "_tools/eval_diagnostics/topology.json",
       "type": "file",
-      "sha256": "510638824d6000c865ed196ee87a150311d14d08da7ebf99566e8ee78dc85d3e"
+      "sha256": "54bf6f333f080b1e10cecf67a2c220cf56f9ae5a91b693d739d73458d45fa96f"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
@@ -1640,7 +1645,7 @@
     {
       "path": "core/runtime-kernel.md",
       "type": "file",
-      "sha256": "dab633c2f197557697c265eab7cec41ae1bd46f293ce18578963ed7bfe7eb5e9"
+      "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858"
     },
     {
       "path": "core/runtime-state.md",
@@ -1700,7 +1705,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "4cd9d15bbe0fab03b64eb14b678b7ce405bba29c58e1b8175bd1e5478d80c700"
+      "sha256": "2dedf6fe495b29dce814b4d7e01502ad07653219da23d0a1ac42d41688dad78b"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -2170,7 +2175,7 @@
     {
       "path": "workflows/debugging.md",
       "type": "file",
-      "sha256": "1e6de63756bd39be1ce1a7cb97cc44b77c8554c9b8e6a459c0d59f84d1c34e37"
+      "sha256": "52f92e5492d056371af676ca7976f2cdf929a48e826a4f5a8559f50345e2fdc4"
     },
     {
       "path": "workflows/executor.md",
