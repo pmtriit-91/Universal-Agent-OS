@@ -10,15 +10,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
-- Verified release baseline gần nhất là **AOS-14 — Project Genesis và
-  Constitution**: implementation `78175aa88103cbd8bc29ee1e6360562cb0be9da7`,
-  content `15858b59c7b9715224aa89e177ac6c3efb93cc9d`, manifest
-  `5d9389fe118609bb87b75991ba5cdef758846962`, release ID
-  `aos14-v9.1.0-canonical`.
+- Verified release baseline gần nhất là **AOS-15 — Context Continuity dài hạn**:
+  content `2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9`, manifest
+  `38a2679e4d0cae9377aff3e8a5209a01a33d0f1f`, release ID
+  `aos15-v9.1.0-canonical`; manifest bind `438/438` Core entry vào exact content
+  commit và configured source locator.
 - Actual Genesis của canonical workspace vẫn state-aware `missing`; không có
   product truth hoặc success criterion nào được tự xác nhận từ quyền tiếp tục.
-- **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; release checkpoint đang
-  chờ publish.** W5 Continuity seal ở `e9c386b`;
+- **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release đã
+  checkpoint, durable handoff đang chờ đóng.** W5 Continuity seal ở `e9c386b`;
   catalog topology `complete`, `6/6` required reference available và rollback
   đã verify.
 - W6 SP0 control plane và SP1 safety contracts đã handoff. Windows-path collision,
@@ -551,12 +551,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Commit exact P3c verdict/evidence trên review head; không dispatch hoặc rerun thêm
-   cho P3b.
-2. Tạo verified manifest AOS-15 từ exact clean content head, sau đó ghi current
-   authority và durable handoff.
-3. Chỉ mở AOS-16 sau khi release/handoff AOS-15 hoàn chỉnh và Context Memory trở lại
-   terminal `FRESH` không còn active task AOS-15.
+1. Ghi current authority hậu release và durable handoff P3c/AOS-15; không dispatch
+   hoặc rerun thêm hosted verification.
+2. Xác nhận Context Memory trở lại terminal `FRESH`, không còn active task AOS-15,
+   và giữ disclosure fail-closed/legacy/publication đúng nguyên trạng.
+3. Chỉ sau đó mới claim task mở AOS-16 theo constitution-first và dependency gate.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

@@ -1,6 +1,7 @@
 # Tổng review code và integrity từ đầu roadmap đến AOS15-W6/P3c
 
-Trạng thái: **PASS_AFTER_REMEDIATION — P3C ACCEPTED, AOS-15 RELEASE READY**
+Trạng thái: **PASS_AFTER_REMEDIATION — P3C ACCEPTED, AOS-15 RELEASED,
+DURABLE HANDOFF PENDING**
 
 Audit ID: `roadmap-cumulative-review-aos15-w2`
 
@@ -107,6 +108,14 @@ schema/runtime parity, recovery, portability và hosted claim bắt buộc đã 
 Không cần rewrite hoặc remediation source mới trong P3c. Bước tiếp theo hợp lệ là
 content checkpoint của verdict, verified manifest AOS-15 trên exact clean content
 head, sau đó cập nhật current authority và durable handoff trước khi mở AOS-16.
+
+Release checkpoint đã hoàn tất đúng thứ tự: verdict/content
+`2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9`, sau đó verified manifest
+`38a2679e4d0cae9377aff3e8a5209a01a33d0f1f`, release ID
+`aos15-v9.1.0-canonical`. Manifest có provenance `verified-release`, bind `438/438`
+entry vào exact content commit và configured source locator. Các tài liệu hậu release
+này không thay đổi checkpoint bất biến đó; durable Context Memory handoff là bước
+terminal còn lại trước AOS-16.
 
 ## Phạm vi và phương pháp
 

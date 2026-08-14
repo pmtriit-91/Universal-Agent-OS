@@ -600,6 +600,16 @@
       "public publication remains separately blocked by project license and public-boundary gates"
     ],
     "release_eligible": true,
-    "verified_release_claimed": false
+    "verified_release_claimed": true,
+    "release_checkpoint": {
+      "release_id": "aos15-v9.1.0-canonical",
+      "content_commit": "2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9",
+      "manifest_commit": "38a2679e4d0cae9377aff3e8a5209a01a33d0f1f",
+      "manifest_entries": 438,
+      "provenance_status": "verified-release",
+      "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
+      "source_commit": "2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9"
+    },
+    "durable_handoff_pending": true
   }
 }

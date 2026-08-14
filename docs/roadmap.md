@@ -353,8 +353,9 @@ Exit gate:
 
 ### AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; release/handoff
-checkpoint pending**.
+Trạng thái phase: **RELEASED — W1–W6 VERIFIED; P3c
+`PASS_AFTER_REMEDIATION`; durable handoff pending**. Verified release
+`aos15-v9.1.0-canonical` dùng content `2ce2084` và manifest `38a2679`.
 
 Mục đích: bảo toàn đúng tri thức dự án qua nhiều agent, máy, thế hệ schema và thời
 gian dài không hoạt động mà không cần raw conversation. State sai project, stale,

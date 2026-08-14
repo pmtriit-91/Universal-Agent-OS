@@ -1,7 +1,9 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6/P3b VERIFIED; P3c
-PASS_AFTER_REMEDIATION, RELEASE CHECKPOINT PENDING**
+Trạng thái phase: **RELEASED — W1–W6 VERIFIED; P3c
+PASS_AFTER_REMEDIATION; DURABLE HANDOFF PENDING**
+
+Verified release: `aos15-v9.1.0-canonical`, content `2ce2084`, manifest `38a2679`.
 
 ## Vai trò và lịch sử projection
 
