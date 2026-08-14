@@ -19,7 +19,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
   confirmation receipt bind đủ `15` constitutional truth group và projection không
   chiếu assumptions/unknowns.
-- **AOS-16 đang ACTIVE tại W2 state/topology reconciliation.** W1 đã handoff tại
+- **AOS-16 đang ACTIVE tại W3 recovery-journal remediation.** W1 đã handoff tại
   `handoff-483d4e4eb16eef7f9f07617b`; W2 planning, critic và decision/policy lần lượt
   handoff tại `handoff-a4215e9e705fb33fa5a74d3d`,
   `handoff-233bbfd9f941974d79138a5f` và
@@ -27,8 +27,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   decision checkpoint đạt `69/69`, Core `458/458`, lifecycle `BOUND`. First state
   sync dừng đúng Exact Scope Gate tại `handoff-7983d42c49665c886bf51519` vì topology
   owner shard chưa được claim. Replacement `aos16-w2-p2-t1a-state-sync` sở hữu
-  bounded checkpoint; task ledger quyết định nó còn active hay đã handed off, và W3
-  chỉ eligible khi durable handoff của replacement tồn tại.
+  bounded checkpoint và đã handoff. W3 receipt integrity handoff tại
+  `handoff-e260f398cbf6c2ab40eeab7e`; plan/apply transaction handoff tại
+  `handoff-3f5432c2489433afceae277a`, focused `15/15`, aggregate `114/114`, Core
+  `464/464`. T3 đang bị chặn bởi remediation hữu hạn: backup index phải bind exact
+  transaction/plan/after bytes để crash recovery không suy đoán giữa nhiều plan.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -564,10 +567,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Đối chiếu task ledger cho `aos16-w2-p2-t1a-state-sync`: nếu còn active thì hoàn tất
-aggregate W2 regression, capacity, doctors, Final Review và durable handoff; nếu đã
-handed off thì claim W3-P1-T1 receipt integrity bằng capacity envelope mới. Không
-dispatch hoặc rerun hosted verification và không mở AOS-17.
+Hoàn tất và handoff `aos16-w3-p2-t1-recovery-journal-binding`; chỉ khi Context Memory
+`FRESH` với zero active task mới claim W3-P1-T3 rollback/recovery bằng capacity
+envelope mới. Không dispatch/rerun hosted verification và không mở AOS-17.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

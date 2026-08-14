@@ -136,6 +136,16 @@ def main() -> None:
         os.environ.pop("AGENT_OS_TEST_MODE", None)
         target = agent / "project/reasoning/receipts" / plan_receipt()["receipt_id"]
         check("post-write-failure-rolls-back-created-target", not failed["ok"] and failed["receipt"]["rollback_verified"] and not target.exists())
+        crash_receipt = plan_receipt("plan-" + "4" * 24); crash_plan = service.plan_receipt("plan", crash_receipt)["plan"]
+        os.environ["AGENT_OS_TEST_MODE"] = "1"
+        try:
+            service.transactions.apply(crash_plan["plan_id"], True, test_crash_after_write=True)
+        except KeyboardInterrupt:
+            pass
+        os.environ.pop("AGENT_OS_TEST_MODE", None)
+        incomplete = [path for path in (agent / "_runtime/governed-reasoning/transactions").iterdir() if not (path / "receipt.json").exists()]
+        journal = json.loads((incomplete[0] / "backup-index.json").read_text())
+        check("crash-journal-binds-plan-transaction-and-bytes", len(incomplete) == 1 and journal["transaction_id"] == incomplete[0].name and journal["plan_id"] == crash_plan["plan_id"] and journal["plan_sha256"] == crash_plan["content_sha256"] and journal["after_sha256"] == crash_plan["input"]["after_sha256"] and service.apply_receipt(crash_plan["plan_id"], confirm=True)["reason_codes"] == ["STALE_TARGET_OR_DIFF"])
 
     result = {"ok": all(item["passed"] for item in cases), "passed": sum(item["passed"] for item in cases), "total": len(cases), "cases": cases}
     print(json.dumps(result, ensure_ascii=False, indent=2))

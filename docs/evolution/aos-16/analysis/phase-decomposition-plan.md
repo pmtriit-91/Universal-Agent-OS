@@ -1,6 +1,6 @@
 # AOS-16 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W2-P1 handed off; W2-P2 checkpoint gates W3**
+Trạng thái: **ACTIVE INDEX — W3 T1/T2 handed off; recovery-journal remediation gates T3**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
@@ -103,6 +103,13 @@ Subplan `W3-P1`, tối đa `3` task.
 | W3-P1-T1 receipt integrity | `.agents/_tools/governed_reasoning/receipts.py`, `test_receipts.py`, `.agents/project-template/reasoning/.gitkeep` | Build/validate content hash, predecessor/supersession, cross-receipt bindings; define project storage | Tamper/wrong-project/dangling/stale rejected; project data excluded from release payload |
 | W3-P1-T2 plan/apply | `.agents/_tools/governed_reasoning/transactions.py`, `service.py`, `test_transactions.py` | Plan exact diff; HEAD/source/policy guards; lock/backup/atomic apply/receipt | No write before confirm; stale plan rejected; exact bounded writes only |
 | W3-P1-T3 rollback/recovery | `.agents/_tools/governed_reasoning/recovery.py`, `test_recovery.py`, `docs/context/current-status.md` | Recover stale lock; validate backup; rollback byte-for-byte; partial-loss fixtures | Crash/corruption recovery deterministic; invalid backup never restores |
+
+W3-P1-T1 đã handoff tại `handoff-e260f398cbf6c2ab40eeab7e`; W3-P1-T2 tại
+`handoff-3f5432c2489433afceae277a`. T3 preflight review phát hiện backup index chưa bind
+đủ plan/transaction/after bytes để T3 phân giải nhiều pending plan cùng target sau
+crash. Subplan remediation `W3-P2`, một task `W3-P2-T1`, chỉ sửa transaction journal,
+focused fixture, index/current state và manifest. T3 bị chặn đến durable handoff của
+remediation; remediation không claim rollback/recovery behavior.
 
 ## W4 — Interface và routing projections
 

@@ -208,7 +208,7 @@ class ReasoningTransactions:
             return None, ["PLAN_INTEGRITY_FAILED"]
         return plan, []
 
-    def apply(self, plan_id: str, confirm: bool, *, test_fail_after_write: bool = False) -> dict[str, Any]:
+    def apply(self, plan_id: str, confirm: bool, *, test_fail_after_write: bool = False, test_crash_after_write: bool = False) -> dict[str, Any]:
         if not confirm:
             return {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
         if not _safe_parent(self.root, self.runtime / "apply.lock"):
@@ -256,12 +256,14 @@ class ReasoningTransactions:
                 return {"ok": False, "reason_codes": ["STALE_TARGET_OR_DIFF"]}
             transaction_id = secrets.token_hex(12)
             directory = self.transactions / transaction_id
-            backup = {"schema_version": 1, "project_id": inputs["authority"]["project_id"], "target": inputs["target"], "before_sha256": None, "existed": False}
+            backup = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan["content_sha256"], "project_id": inputs["authority"]["project_id"], "git_head": inputs["git_head"], "target": inputs["target"], "before_sha256": None, "after_sha256": inputs["after_sha256"], "existed": False}
             backup["content_sha256"] = content_hash(backup)
             _atomic(directory / "backup-index.json", _json_bytes(backup))
             transaction = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan["content_sha256"], "project_id": inputs["authority"]["project_id"], "policy_sha256": inputs["authority"]["policy_sha256"], "source_receipt_hashes": inputs["source_receipt_hashes"], "status": "applying", "target": inputs["target"], "after_sha256": inputs["after_sha256"], "git_head": inputs["git_head"]}
             try:
                 _atomic(target, after)
+                if test_crash_after_write and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                    raise KeyboardInterrupt("injected crash after write")
                 if test_fail_after_write and os.environ.get("AGENT_OS_TEST_MODE") == "1":
                     raise OSError("injected post-write failure")
                 if _hash_bytes(target.read_bytes()) != inputs["after_sha256"]:

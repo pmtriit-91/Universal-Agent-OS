@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w3-plan-apply-working",
-  "created_at": "2026-08-14T12:42:37Z",
+  "release_id": "aos16-w3-recovery-journal-working",
+  "created_at": "2026-08-14T12:50:36Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "515a461e856241118d68ba5ce310339022763136"
+    "created_from_repository_head": "5113f7645d16150266dae6412a7525625e340bfc"
   },
   "excluded_scopes": [
     "project/**",
@@ -1095,7 +1095,7 @@
     {
       "path": "_tools/governed_reasoning/test_transactions.py",
       "type": "file",
-      "sha256": "f8277e8368c2716fc16f4fe81858c767f241515485902f271090f643d3eb9ab7"
+      "sha256": "57cd21d8c61ebadcc4ae01577bbb7287ddd0bc957642b953bef0621b523f4383"
     },
     {
       "path": "_tools/governed_reasoning/topology.json",
@@ -1105,7 +1105,7 @@
     {
       "path": "_tools/governed_reasoning/transactions.py",
       "type": "file",
-      "sha256": "8d7e4052e8134fe6ae26884f250a99b09546ba3fa131bc7f8784a19984e53d88"
+      "sha256": "c55bb0f54881e5f4dd459602ac0922d596aad48bc7a707a471f4c15bec93ed13"
     },
     {
       "path": "_tools/lifecycle/binding_validation.py",
