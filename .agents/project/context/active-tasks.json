@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos15-final-authority-closeout",
+      "title": "Synchronize AOS-15 terminal handoff across current project authorities",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-15/phase-charter.md",
+        "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json"
+      ],
+      "base_commit": "382685988ac86a7257c115390b137fef28b5ea1e",
+      "status": "active",
+      "claimed_at": "2026-08-14T03:00:52Z",
+      "updated_at": "2026-08-14T03:00:52Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/project/context/handoffs/handoff-37f6c7033294fc0a38972d41.json",
+        ".agents/project/context/handoffs/handoff-ea734252ecf3a27b0dda40f7.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
