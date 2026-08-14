@@ -10,28 +10,33 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-16 đang ACTIVE; opening gate PASS_AFTER_REMEDIATION và W1 domain/authority contracts đã durable handoff tại handoff-483d4e4eb16eef7f9f07617b. Five schemas pass 12/12; shared fail-closed authority pass 18/18; capacity ADMITTED; Core 449/449, Lifecycle BOUND và Genesis revision 2 confirmed. W2-P1-T1 plan normalizer là task kế tiếp duy nhất đủ dependency sau khi Context Memory FRESH và capacity mới được admit. W3-W6, hosted dispatch và AOS-17 vẫn chưa mở.",
+      "summary": "AOS-16 đang ACTIVE; opening gate PASS_AFTER_REMEDIATION, W1 domain/authority contracts đã handoff tại handoff-483d4e4eb16eef7f9f07617b và documentation state sync đã handoff tại handoff-5be9fb2b0e1589a022b39650. Five schemas pass 12/12; shared fail-closed authority pass 18/18; capacity ADMITTED; Core 449/449, Lifecycle BOUND và Genesis revision 2 confirmed. W2-P1-T1 plan normalizer là task kế tiếp duy nhất đủ dependency sau capacity admission. W3-W6, hosted dispatch và AOS-17 vẫn chưa mở.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "278b8f0645e170e5ce476c870303d8704e56ef74cdd65fc900da1e5fd0ef7bd6",
-          "git_commit": "aeefcdec07fdb699bdd7dec0b8af399c3de9ca53"
+          "sha256": "8f3e8bc61a13d18e3550bbc2a759996db19ef202f23237a4755dacf10d29b598",
+          "git_commit": "dfff4802fd533c101279cb26cb0c71c73650da11"
         },
         {
           "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-          "sha256": "d22175fbb497dd723d628838eebdfb83b307b3be2a704eb10033e0432fb98c6c",
-          "git_commit": "aeefcdec07fdb699bdd7dec0b8af399c3de9ca53"
+          "sha256": "3b54f3eea35c419286fbb97f2b7947f478cc725d4e60a4e15b574ac5121c5c79",
+          "git_commit": "dfff4802fd533c101279cb26cb0c71c73650da11"
         },
         {
           "path": ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
           "sha256": "654992cb738438f9a292f2a2d3ebc3dfd0f0850c6658c524a5f28110ec468800",
-          "git_commit": "aeefcdec07fdb699bdd7dec0b8af399c3de9ca53"
+          "git_commit": "dfff4802fd533c101279cb26cb0c71c73650da11"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-5be9fb2b0e1589a022b39650.json",
+          "sha256": "7ba2d6ecb4bf6c1f47080adf6ad37f7de6bd63c755f819691976b644414f763b",
+          "git_commit": "dfff4802fd533c101279cb26cb0c71c73650da11"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-14T09:51:14Z",
+      "updated_at": "2026-08-14T09:57:01Z",
       "supersedes": [],
       "tags": [
         "aos-16",

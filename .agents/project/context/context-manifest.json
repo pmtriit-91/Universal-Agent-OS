@@ -23,7 +23,7 @@
       "format": "context-store-json",
       "load_policy": "boot",
       "authority": "git-evidence",
-      "content_sha256": "5762264eae116bcf1c0a80c002900cb84f516adb94d4019b24377fa46c7ac9e2",
+      "content_sha256": "8097cd712d8a1a6de8a4088a51f031504fd45b0d5590fa1339f573db594dfb25",
       "canonical_keys": [
         "identity",
         "current-state",
@@ -71,6 +71,6 @@
     "cold_max_records": 5000,
     "projection_max_bytes": 16384
   },
-  "refreshed_at": "2026-08-14T09:54:45Z",
-  "refreshed_commit": "c80adfd503379a8ad3304f723034d16815588b49"
+  "refreshed_at": "2026-08-14T09:57:01Z",
+  "refreshed_commit": "dfff4802fd533c101279cb26cb0c71c73650da11"
 }
