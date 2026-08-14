@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a7b859e3138fd7b6e0acee69",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-final-authority-closeout",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "e2285648937951734c9badc23608a621c8285f80",
+  "created_at": "2026-08-14T03:13:09Z",
+  "verified_outcomes": [
+    "All six current AOS-15 authorities now record the phase as HANDED_OFF after P3c PASS_AFTER_REMEDIATION, verified release aos15-v9.1.0-canonical, terminal receipt handoff-37f6c7033294fc0a38972d41, handoff checkpoint 877382b and Context Memory refresh 3826859.",
+    "The evidence record now marks durable_handoff_pending=false and preserves exact release, handoff, refresh, Context Memory and post-release task-ID recovery provenance without retroactively changing the immutable verified release checkpoint.",
+    "AOS-16 is recorded as dependency-eligible but not automatically opened; a new constitution-first governance-routed task claim remains mandatory.",
+    "Final Review passed Capacity ADMITTED with zero source-test growth, five documentation lines and 793 data bytes; documentation governance 6/6, phase review 6/6, JSON parsing, diff check and Core 438/438 all passed.",
+    "No hosted verification was dispatched or rerun during closeout. The long-term hosted-failure discipline remains active in Runtime Kernel, debugging workflow and Project Memory."
+  ],
+  "unresolved_risks": [
+    "Canonical workspace Genesis remains state-aware missing by design.",
+    "Continuity remains fail-closed with authority unavailable because the post-release working baseline and current authorities are newer than the canonical continuity snapshot; stale authority is not loaded.",
+    "Exactly 23 immutable legacy handoff references remain unrecoverable and disclosed.",
+    "Public publication remains blocked by PROJECT_LICENSE_MISSING and owner/security public-boundary gates.",
+    "The post-release terminal task-ID reuse fix remains working-baseline provenance and must enter the next normal verified release boundary rather than rewriting AOS-15 release history."
+  ],
+  "next_action": "Commit and push this terminal authority-closeout handoff, refresh Context Memory and confirm FRESH with zero active task and Core 438/438. AOS-16 may then be opened only through a new constitution-first, governance-routed task claim; do not rerun unchanged hosted CI evidence.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "9a8238c0aa928006afc97418759789b98b6be14c9057be9c616accb0d66c9bf7",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": "docs/evolution/aos-15/phase-charter.md",
+      "sha256": "d51defe8d123835a09d690ed8161314df15852bfa44ee76c9c97137535aa2d4b",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md",
+      "sha256": "fccbd0d0774f34534ec978844232a171b39bed6196005e1419b936fe22380c5c",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
+      "sha256": "891a726e22bfc2fe76bfc957fd21a32e742900591f4443852af88b5668fbf71a",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
+      "sha256": "980cda77e36290d39fd90c3ab84432e5cc87ed15af727e9ef4ed89d095722268",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-37f6c7033294fc0a38972d41.json",
+      "sha256": "1472a3b051aa51d59313b7e883906c9c64f98b7133c5aaeeba67f20cdab4b88f",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-ea734252ecf3a27b0dda40f7.json",
+      "sha256": "e25e5dcf46f1066be0ee3cad9ec17b738f4ddac9a0caee1d47b20a4c2bdae292",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "e2285648937951734c9badc23608a621c8285f80"
+    }
+  ],
+  "content_sha256": "7dcff04b19e8b0e9cf961a2248b26385ea4fb685de43857b1ac4920a13439181"
+}
