@@ -1,42 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w0-opening-governance",
-      "title": "Open AOS-16 with verified readiness, charter, challenge, and finite decomposition",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/opening-readiness-review.md",
-        "docs/evolution/aos-16/analysis/constitution-and-architecture-challenge.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "80d2f29c35af0cceb29905d3d834c80ab9fa8912",
-      "status": "active",
-      "claimed_at": "2026-08-14T08:13:33Z",
-      "updated_at": "2026-08-14T08:21:22Z",
-      "evidence": [
-        ".agents/project/genesis.json",
-        ".agents/project/genesis-projection.json",
-        "docs/roadmap.md",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-15/analysis/cumulative-roadmap-code-review.md",
-        "docs/evolution/aos-15/evidence/cumulative-roadmap-review-verification.json",
-        "docs/evolution/aos-15/phase-charter.md",
-        ".agents/workflows/reviewer.md",
-        ".agents/project/context/warm.json",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/opening-readiness-review.md",
-        "docs/evolution/aos-16/analysis/constitution-and-architecture-challenge.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e1d3d1196570f25dd15a3b31e22b76b0b8033f2225a8c5b59bc2ff2c441a0ed2"
+    "sha256": "e06b041665f380a2d4f1ae680fe82888f46f6ef13428075a062f5d3835b138a8"
   }
 }
