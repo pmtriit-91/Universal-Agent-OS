@@ -1,6 +1,6 @@
 # AOS-16 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W0b handoff pending**
+Trạng thái: **ACTIVE INDEX — W1 inventory accepted; handoff pending**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
@@ -27,7 +27,8 @@ active task authority; mỗi node chỉ chuyển trạng thái sau transaction/h
 
 Subplan `W0-P1`, dependency level `1/1`; blocker task
 `aos16-w0-opening-governance` đã handoff, remediation R0/R0b đã handoff, active
-closeout là `aos16-w0b-opening-reconciliation`.
+closeout `aos16-w0b-opening-reconciliation` đã handoff; current task là
+`aos16-w1-p1-t1-inventory`.
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
@@ -57,9 +58,9 @@ Subplan `W1-P1`, tối đa `3` task, depth `2`; chỉ claim sau W0 handoff.
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W1-P1-T1 inventory | `docs/evolution/aos-16/analysis/w1-domain-inventory.md`, `docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md`, `docs/context/current-status.md` | Inventory existing transaction/schema/CLI/MCP patterns; freeze ownership/path/cardinality; reject competing authority | Zero source/test mutation; exact future paths and budgets frozen |
-| W1-P1-T2 schemas | `.agents/core/contracts/governed-reasoning-request.schema.json`, `governed-plan-receipt.schema.json`, `governed-challenge-receipt.schema.json`, `governed-decision-receipt.schema.json`, `governed-reasoning-policy.schema.json`, `.agents/_tools/governed_reasoning/test_schema_contracts.py` | Define bounded primitives; enforce enums/cardinality/hash/time; schema fixtures | Schema/runtime vocabulary exact; malformed/oversized/private payload rejected |
-| W1-P1-T3 shared authority | `.agents/_tools/governed_reasoning/contracts.py`, `authority.py`, `topology.json`, `test_authority.py`, `docs/context/current-status.md` | Bind Genesis/Binding/policy/source; classify fact/assumption/unknown; conservative irreversibility | Missing/stale/conflicting authority fail closed; no decision engine yet |
+| W1-P1-T1 inventory | `docs/evolution/aos-16/analysis/w1-domain-inventory.md`, `docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md`, charter/index/current-status | Inventory existing transaction/schema/CLI/MCP patterns; freeze ownership/path/cardinality; reject competing authority | Accepted; zero source/test mutation; durable handoff pending |
+| W1-P1-T2 schemas | `.agents/core/contracts/governed-reasoning-request.schema.json`, `governed-plan-receipt.schema.json`, `governed-challenge-receipt.schema.json`, `governed-decision-receipt.schema.json`, `governed-reasoning-policy.schema.json`, `.agents/_tools/governed_reasoning/test_schema_contracts.py` | Define bounded primitives; enforce enums/cardinality/hash/time; schema fixtures | ≤360 source/test lines, ≤48 KiB data, ≤20 cases; malformed/oversized/private payload rejected |
+| W1-P1-T3 shared authority | `.agents/_tools/governed_reasoning/contracts.py`, `authority.py`, `topology.json`, `test_authority.py`, `docs/context/current-status.md` | Bind Genesis/Binding/composite policy/source; classify fact/assumption/unknown; conservative irreversibility | ≤420 source/test lines, ≤18 cases; missing/stale/conflicting authority fail closed; no decision engine yet |
 
 ## W2 — Planning, critic, ranking và stop policy
 

@@ -1,7 +1,38 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w1-p1-t1-inventory",
+      "title": "Inventory governed reasoning authorities, storage ownership, and finite implementation boundaries",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "9fd1103017a9f8d8ce628effe220494c060d114a",
+      "status": "active",
+      "claimed_at": "2026-08-14T09:05:42Z",
+      "updated_at": "2026-08-14T09:05:42Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-72e529d3d14f1d919dfd445f.json",
+        ".agents/project/genesis.json",
+        "docs/roadmap.md",
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        ".agents/core/runtime-kernel.md",
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/workflow-registry.json",
+        ".agents/_tools/agent_os_genesis_transactions.py",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
