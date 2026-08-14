@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3f5432c2489433afceae277a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w3-p1-t2-plan-apply",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "3970fa3869b1551822df52ceebc153b19afe3890",
+  "created_at": "2026-08-14T12:44:34Z",
+  "verified_outcomes": [
+    "Governed reasoning can plan an exact immutable receipt diff without project write, bind Git HEAD, confirmed Binding/Genesis, active policy and source receipt hashes, then require explicit apply confirmation.",
+    "Confirmed apply uses the shared cross-platform kernel lock, revalidates canonical target and receipt graph, writes a backup index before atomic project mutation, verifies exact bytes and emits a hashed runtime transaction receipt.",
+    "Stale HEAD, expired plan, changed policy/source, wrong project, dangling lineage, forged traversal, symlinked project/runtime roots, replay and duplicate immutable targets fail closed; an injected post-write failure removes only the unchanged created target.",
+    "Final Review is PASS_AFTER_REMEDIATION with no remaining blocker/material finding: focused transactions 15/15, aggregate governed reasoning 114/114, Ruff/Pyright clean on changed files, phase/capacity contracts pass, Core 464/464 and Capacity ADMITTED at 467/480 source-test lines with root cardinality 40."
+  ],
+  "unresolved_risks": [
+    "W3-P1-T3 still owns stale-lock/crash recovery, backup validation, byte-exact rollback and partial-loss/corruption fixtures; T2 does not claim interruption recovery complete.",
+    "Governed reasoning topology/state reconciliation, W4-W6, verified release and terminal AOS-16 handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, claim only AOS-16 W3-P1-T3 rollback/recovery with its own Capacity Gate.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/transactions.py",
+      "sha256": "8d7e4052e8134fe6ae26884f250a99b09546ba3fa131bc7f8784a19984e53d88",
+      "git_commit": "3970fa3869b1551822df52ceebc153b19afe3890"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/service.py",
+      "sha256": "969fd8a89d2a57c538a1faed85fbe9274eb3c203e5e040daf15288cfcbedcc99",
+      "git_commit": "3970fa3869b1551822df52ceebc153b19afe3890"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_transactions.py",
+      "sha256": "f8277e8368c2716fc16f4fe81858c767f241515485902f271090f643d3eb9ab7",
+      "git_commit": "3970fa3869b1551822df52ceebc153b19afe3890"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "234a80069272005d3260a16b0ce0e06a5825de00603a6103cf81ca04cc643d92",
+      "git_commit": "3970fa3869b1551822df52ceebc153b19afe3890"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-e260f398cbf6c2ab40eeab7e.json",
+      "sha256": "88ec7d62c2af2b6d2a12bcd045e5cb98b478f4b9add97cba5df4b69cf8e70ec9",
+      "git_commit": "3970fa3869b1551822df52ceebc153b19afe3890"
+    }
+  ],
+  "content_sha256": "082aa63425356f65c4760a09700934cdfe2aa93ed66ebc3749b1e34581b8ccab"
+}
