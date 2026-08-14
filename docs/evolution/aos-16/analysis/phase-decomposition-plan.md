@@ -1,6 +1,6 @@
 # AOS-16 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W3 T1/T2 handed off; recovery-journal remediation gates T3**
+Trạng thái: **ACTIVE INDEX — W3 implementation handed off; P3 state-sync gates W4**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
@@ -110,6 +110,15 @@ W3-P1-T1 đã handoff tại `handoff-e260f398cbf6c2ab40eeab7e`; W3-P1-T2 tại
 crash. Subplan remediation `W3-P2`, một task `W3-P2-T1`, chỉ sửa transaction journal,
 focused fixture, index/current state và manifest. T3 bị chặn đến durable handoff của
 remediation; remediation không claim rollback/recovery behavior.
+
+W3-P2-T1 đã handoff tại `handoff-6b58a4a84693c90ad84f5b28`; W3-P1-T3 đã
+handoff tại `handoff-dc3779b7b4a0b2a468d6d6c9` sau Final Review
+`PASS_AFTER_REMEDIATION`. Subplan reconciliation `W3-P3` có đúng một task và không
+thêm product behavior:
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W3-P3-T1 | topology, `test_authority.py`, charter, decomposition index, current status, manifest | Register receipt/transaction/service/recovery owners; bind focused shards; sync present state | Exact ten-entry topology, focused owner + aggregate W3 regression, doctors và capacity pass; handoff riêng trước W4 |
 
 ## W4 — Interface và routing projections
 

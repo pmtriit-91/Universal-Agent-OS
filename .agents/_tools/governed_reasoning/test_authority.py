@@ -78,7 +78,7 @@ def main() -> None:
     check("tampered-request-blocks", "GOVERNED_CONTENT_HASH_INVALID" in evaluate(tampered)["reason_codes"])
     topology = json.loads((PACKAGE / "topology.json").read_text(encoding="utf-8"))
     entries = {item["entrypoint"]: item for item in topology["entries"]}
-    expected = {"_tools/governed_reasoning/contracts.py", "_tools/governed_reasoning/authority.py", "_tools/governed_reasoning/planning.py", "_tools/governed_reasoning/challenge.py", "_tools/governed_reasoning/policy.py", "_tools/governed_reasoning/decision.py"}
+    expected = {"_tools/governed_reasoning/contracts.py", "_tools/governed_reasoning/authority.py", "_tools/governed_reasoning/planning.py", "_tools/governed_reasoning/challenge.py", "_tools/governed_reasoning/policy.py", "_tools/governed_reasoning/decision.py", "_tools/governed_reasoning/receipts.py", "_tools/governed_reasoning/transactions.py", "_tools/governed_reasoning/service.py", "_tools/governed_reasoning/recovery.py"}
     check("topology-has-one-way-owners", topology["domain"] == "governed-reasoning" and set(entries) == expected and all(item["owner"] and item["focused_shard"] for item in entries.values()))
     result = {"ok": all(item["passed"] for item in cases), "passed": sum(item["passed"] for item in cases), "total": len(cases), "cases": cases}
     print(json.dumps(result, ensure_ascii=False, indent=2)); raise SystemExit(0 if result["ok"] else 1)

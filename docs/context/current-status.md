@@ -19,7 +19,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
   confirmation receipt bind đủ `15` constitutional truth group và projection không
   chiếu assumptions/unknowns.
-- **AOS-16 đang ACTIVE tại W3-P1-T3 rollback/recovery.** W1 đã handoff tại
+- **AOS-16 đang ACTIVE tại W3-P3-T1 state/topology reconciliation trước W4.** W1 đã handoff tại
   `handoff-483d4e4eb16eef7f9f07617b`; W2 planning, critic và decision/policy lần lượt
   handoff tại `handoff-a4215e9e705fb33fa5a74d3d`,
   `handoff-233bbfd9f941974d79138a5f` và
@@ -33,13 +33,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `464/464`. Recovery-journal remediation đã handoff tại
   `handoff-6b58a4a84693c90ad84f5b28`: backup index bind exact
   transaction/plan/HEAD/target/before-after bytes và crash fixture pass. T3 hiện
-  triển khai fail-closed crash rollback/recovery từ original confirmed plan. Final
+  đã handoff tại `handoff-dc3779b7b4a0b2a468d6d6c9` sau khi triển khai fail-closed
+  crash recovery từ original confirmed plan. Final
   Review là `PASS_AFTER_REMEDIATION`: prototype xóa receipt đã apply bị loại vì
   trái immutable-receipt authority; focused recovery `10/10`, aggregate governed
   reasoning `125/125`, Core `466/466`, Capacity `319/480`, root `40/40`. Durable
   receipt đã apply không bị recovery xóa; target divergence, rehashed-invalid
   journal, partial target loss và receipt→plan gap đều có fixture. Content
-  checkpoint và durable handoff vẫn chưa hoàn tất.
+  checkpoint `e3fd40e` và durable handoff đã hoàn tất. W3-P3-T1 đã đăng ký bốn
+  executable owner W3 cùng focused shard thành topology `10` entry. Final Review
+  `PASS`: aggregate governed reasoning `125/125`, documentation/phase-review
+  `6/6 + 6/6`, static checks sạch, Capacity `0/100` source-test, `13/360` docs,
+  `1620/24576` data, root `40/40`, Core `466/466`, lifecycle `BOUND`, Genesis
+  revision `2` confirmed; Context transition chỉ `STALE` vì đúng bốn exact-scope
+  authority path chưa commit. Content checkpoint và durable handoff còn pending;
+  W4 vẫn bị chặn đến handoff này.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -575,10 +583,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Commit/push content checkpoint rồi durable handoff
-`aos16-w3-p1-t3-rollback-recovery`; sau đó reconciliation riêng phải cập nhật runtime
-topology/present state trước khi W4 được claim. Không dispatch/rerun hosted
-verification và không mở AOS-17.
+Hoàn tất bounded `aos16-w3-p3-t1-state-sync`: verify topology mười executable owner,
+aggregate W3, capacity và doctors; commit/push, durable handoff rồi refresh Context
+Memory trước khi W4 được claim. Không dispatch/rerun hosted verification và không mở
+AOS-17.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

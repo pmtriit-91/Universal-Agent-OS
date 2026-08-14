@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w3-recovery-working",
-  "created_at": "2026-08-14T13:09:47Z",
+  "release_id": "aos16-w3-state-working",
+  "created_at": "2026-08-14T13:18:09Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ae2217b01e0f5fc566bb0bb5a6a7e282ff83f523"
+    "created_from_repository_head": "1893070e1b4e760802e7f628f104807e0928849a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1065,7 +1065,7 @@
     {
       "path": "_tools/governed_reasoning/test_authority.py",
       "type": "file",
-      "sha256": "6c172f60131c43257f3574ef7b5f4165a90fa7b913ba8d71ae677e62312415f0"
+      "sha256": "f31d8344693d4ebf62f13753ef7204a5d1b2bd100f98d7370b47b89ea673c549"
     },
     {
       "path": "_tools/governed_reasoning/test_challenge.py",
@@ -1110,7 +1110,7 @@
     {
       "path": "_tools/governed_reasoning/topology.json",
       "type": "file",
-      "sha256": "21b6c5bcce654ae6eaa653b84d506ec186d464a743fbdbebb913024c657169aa"
+      "sha256": "6832493b27cd296b069371cdc5d555dc8ab76be2d1c3acd848d5e283782f0cb4"
     },
     {
       "path": "_tools/governed_reasoning/transactions.py",
