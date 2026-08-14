@@ -14,10 +14,10 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "b1fd115da9cbced1613f934410b62c06ab857eee",
+      "base_commit": "e32583314b86fa4fc758574616afd2a8bfb37381",
       "status": "active",
       "claimed_at": "2026-08-14T10:26:53Z",
-      "updated_at": "2026-08-14T10:26:53Z",
+      "updated_at": "2026-08-14T10:30:32Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-7983d42c49665c886bf51519.json",
         ".agents/project/context/handoffs/handoff-b2d5ad9eafffc21690781373.json",

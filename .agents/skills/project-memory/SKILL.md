@@ -12,7 +12,7 @@ canonical project evidence override stale or conflicting memory.
 
 ## Hot context
 
-- **Phase triển khai hiện tại**: AOS-16 đang ACTIVE; opening gate PASS_AFTER_REMEDIATION, W1 domain/authority contracts đã handoff tại handoff-483d4e4eb16eef7f9f07617b và documentation state sync đã handoff tại handoff-5be9fb2b0e1589a022b39650. Five schemas pass 12/12; shared fail-closed authority pass 18/18; capacity ADMITTED; Core 449/449, Lifecycle BOUND và Genesis revision 2 confirmed. W2-P1-T1 plan normalizer là task kế tiếp duy nhất đủ dependency sau capacity admission. W3-W6, hosted dispatch và AOS-17 vẫn chưa mở.
+- **Phase triển khai hiện tại**: AOS-16 đang ACTIVE tại W2 state/topology reconciliation sau opening PASS_AFTER_REMEDIATION. W1 đã handoff tại handoff-483d4e4eb16eef7f9f07617b; W2 planning, critic và decision/policy đã handoff lần lượt tại handoff-a4215e9e705fb33fa5a74d3d, handoff-233bbfd9f941974d79138a5f và handoff-b2d5ad9eafffc21690781373. Exact-scope split handoff là handoff-7983d42c49665c886bf51519; replacement aos16-w2-p2-t1a-state-sync sở hữu bounded state-sync checkpoint tại content e325833. Runtime task ledger quyết định replacement còn active hay đã handed off; W3 chỉ eligible khi durable handoff của replacement tồn tại. W3-W6, hosted dispatch và AOS-17 vẫn chưa mở; Lifecycle BOUND và Genesis revision 2 confirmed.
 - **NotebookLM direct research operating model**: Use the release-owned NotebookLM skill as the universal consumer behavior projection. Prefer live MCP over CLI and query existing notebooks with the smallest relevant source scope; preserve conversation continuity and use Studio artifacts as exploration surfaces. If an exact Studio UI action is unavailable through MCP, use an authorized browser or a disclosed semantic query fallback instead of bulk-downloading the corpus. External mutations require matching user intent; deletion requires explicit confirmation. Persist only filtered findings and minimal provenance, verify technical claims locally, and never treat NotebookLM as boot, project, runtime, or completion authority.
 - **Universal Agent OS source identity**: This repository is the canonical, project-agnostic Universal Agent OS source workspace; consumer project facts never belong to its release payload.
 - **Release and ownership guardrails**: Core release manifests exclude Project Adapter, actual Project Memory, project-local skills, and runtime state. Verified releases use separate content and manifest commits.
@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w2-p2-t1a-state-sync` — Reconcile W2 topology with its owner shard and phase state (owner: `Agent OS Codex`, base: `b1fd115da9cb`)
+- `aos16-w2-p2-t1a-state-sync` — Reconcile W2 topology with its owner shard and phase state (owner: `Agent OS Codex`, base: `e32583314b86`)
