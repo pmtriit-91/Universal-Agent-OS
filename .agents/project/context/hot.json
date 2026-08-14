@@ -10,49 +10,49 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-16 opening đạt PASS_AFTER_REMEDIATION sau AOS-15 verified release/cumulative handoff và confirmed Genesis revision 2. Git-pinned Genesis evidence lifecycle gap đã đóng tại content 9a52aed, durable handoff handoff-69fde655b11473525430a643 và closeout cabd4b3; W0b opening reconciliation checkpoint là 49147b4. W1-P1-T1 inventory-only là successor hợp lệ sau W0b durable handoff; schema/runtime implementation, hosted dispatch và AOS-17 vẫn chưa mở. Working manifest hiện 439/439 và Lifecycle BOUND.",
+      "summary": "AOS-16 đang ACTIVE sau opening PASS_AFTER_REMEDIATION và W0b durable handoff. W1-P1-T1 đã freeze canonical governed_reasoning service boundary, composite authority order, five-schema split, project/runtime/release ownership, finite cardinality và task capacity; content checkpoint 14edd7c đã push. W1-P1-T2 schemas chỉ đủ điều kiện sau inventory durable handoff; runtime engine, hosted dispatch và AOS-17 vẫn chưa mở. Genesis revision 2 confirmed và Lifecycle BOUND.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "e0dfcb3a6ef5ccc01952260e375c69d377789d6e292e8e859c371dff2c42dd0e",
-          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
+          "sha256": "1fb60e7ae1a2245cb54ce442e04cfd03dfa803c001ef5b6cff28d2c19a8d77f7",
+          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
         },
         {
           "path": "docs/evolution/aos-16/phase-charter.md",
-          "sha256": "3d5c4f5f130b09432e9a86eec4322b1c73a2fd8307d32567d1079b049ac66a3a",
-          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
+          "sha256": "75c5a45af9564b6b60e377bc06e1f61dacf34fa67576ca82e0b9bcb0a16d75c6",
+          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
         },
         {
-          "path": "docs/evolution/aos-16/analysis/opening-readiness-review.md",
-          "sha256": "dec072bf936507e020b2d9239f6e3905411383e0924ac343ef721cb921e24e58",
-          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
+          "path": "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
+          "sha256": "272f8aba4d94d8de69148abcd59cda6ec41dca3feb0b6f5ecfd1b228981c38f8",
+          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+        },
+        {
+          "path": "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+          "sha256": "277b7c7f7d9ec9983ad40ceacfe6203f3be12fe7150a245639231228136a49c2",
+          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
         },
         {
           "path": ".agents/project/genesis.json",
           "sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
-          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
+          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-69fde655b11473525430a643.json",
-          "sha256": "494db37a22ed6ff664221305cd44199b1e59f7ba6989d6da728a7d976c68c552",
-          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
-        },
-        {
-          "path": "docs/roadmap.md",
-          "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
-          "git_commit": "49147b491cb7893c8cf5b31b1c44b43ff0a98aa6"
+          "path": ".agents/project/context/handoffs/handoff-72e529d3d14f1d919dfd445f.json",
+          "sha256": "d6312b6bb6b5e49fb94a53b39c4766aee598c353a80defd115017edab6a17860",
+          "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-14T09:01:28Z",
+      "updated_at": "2026-08-14T09:11:07Z",
       "supersedes": [],
       "tags": [
         "aos-16",
-        "opening-pass-after-remediation",
+        "w1-inventory-accepted",
+        "governed-reasoning",
         "confirmed-genesis",
-        "w1-inventory-next",
         "working-baseline"
       ]
     },

@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "id": "handoff-39c7aeab7da5f2aab14be216",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w1-p1-t1-inventory",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd",
+  "created_at": "2026-08-14T09:11:41Z",
+  "verified_outcomes": [
+    "Governed reasoning is frozen as one canonical service subordinate to Binding, confirmed Genesis, matching user intent/approval, active composite permission/risk rules, roadmap/task authority and current evidence.",
+    "Five separate request/plan/challenge/decision/policy schemas were retained; generic blobs, a coupled oneOf receipt schema, Context Memory storage and a competing permission service were rejected.",
+    "Actual policy, immutable receipts, derived index and projection are application-owned under .agents/project/reasoning; expiring plans, lock, backup and runtime transaction receipts are runtime-only; Core owns schemas, engine and templates.",
+    "Direct _tools root cardinality remains 40; future implementation is confined to the governed_reasoning package and thin existing CLI/MCP facades.",
+    "Capacity was ADMITTED at zero source/test/data growth and 222/500 documentation growth lines; documentation governance passed 6/6, phase-review enforcement 6/6, preflight fixture 6/6 and capacity contract 10/10.",
+    "Genesis remained confirmed revision 2 and Lifecycle remained BOUND with Core 439/439 after the current-state documentation update; no hosted claim, AOS-17 surface or maturity threshold was activated."
+  ],
+  "unresolved_risks": [
+    "Composite permission semantics are not implemented until W1-P1-T3 and must fail closed when intent, approval, risk or irreversibility is missing or conflicting.",
+    "The five-schema task must STOP_AND_SPLIT if it exceeds 360 source/test lines, 48 KiB schema data, six non-generated paths or twenty focused cases.",
+    "Twenty-three immutable legacy Context Memory evidence references remain unrecoverable and disclosed; they do not block current AOS-16 authority."
+  ],
+  "next_action": "Claim only W1-P1-T2 schemas at the inventory checkpoint, run its exact Capacity Gate, and do not implement authority or decision behavior in the schema task.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
+      "sha256": "272f8aba4d94d8de69148abcd59cda6ec41dca3feb0b6f5ecfd1b228981c38f8",
+      "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+    },
+    {
+      "path": "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
+      "sha256": "277b7c7f7d9ec9983ad40ceacfe6203f3be12fe7150a245639231228136a49c2",
+      "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+    },
+    {
+      "path": "docs/evolution/aos-16/phase-charter.md",
+      "sha256": "75c5a45af9564b6b60e377bc06e1f61dacf34fa67576ca82e0b9bcb0a16d75c6",
+      "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "d22175fbb497dd723d628838eebdfb83b307b3be2a704eb10033e0432fb98c6c",
+      "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "1fb60e7ae1a2245cb54ce442e04cfd03dfa803c001ef5b6cff28d2c19a8d77f7",
+      "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+    },
+    {
+      "path": ".agents/project/genesis.json",
+      "sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
+      "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-72e529d3d14f1d919dfd445f.json",
+      "sha256": "d6312b6bb6b5e49fb94a53b39c4766aee598c353a80defd115017edab6a17860",
+      "git_commit": "14edd7c7d4850f0001ce3ad2b0ea59d76f6a08dd"
+    }
+  ],
+  "content_sha256": "62ac702b73819b42dedd2e45ca087ab9ca5d185ed2592c1f67d0eaa0bebbc2b4"
+}
