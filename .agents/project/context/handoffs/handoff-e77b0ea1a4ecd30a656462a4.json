@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e77b0ea1a4ecd30a656462a4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w4-p0-t3-service-facade",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2",
+  "created_at": "2026-08-14T14:19:42Z",
+  "verified_outcomes": [
+    "TDD RED was observed while validate/normalize/recover methods were absent; GREEN reached 14/14 after the thin canonical service composition and topology binding were implemented.",
+    "The service exposes validate, deterministic plan/challenge/decision normalization, receipt plan/apply and interrupted-create recovery without creating policy, permission or application authority.",
+    "Pure validate/normalize paths are no-write and have exact result parity with canonical domain functions; persistence requires explicit confirmation, applied receipts remain immutable and recovery is bounded to interrupted creates.",
+    "Capacity Gate ADMITTED: source/test growth 345/360 lines, topology data growth 232/4096 bytes, focused cases 14/20 and direct _tools root 40/40.",
+    "All 11 governed_reasoning test scripts returned ok; ten numeric shards reported 127/127 and the receipt shard returned ok without numeric counters. Scoped Ruff and Pyright passed; Core matched 469/469; Lifecycle was BOUND and Genesis revision 2 confirmed.",
+    "Final Review PASS_AFTER_REMEDIATION: import ordering was corrected and all verification was rerun on final bytes. Content commit 8db9b8e46fe226f618a0cd24d3ead075f865ecd2 was pushed."
+  ],
+  "unresolved_risks": [
+    "Context Memory remains expectedly stale until the post-handoff refresh because current-phase hot evidence still binds the predecessor topology hash.",
+    "The actual project policy remains application-owned; adapters must not initialize it implicitly or treat the unbound release template as current authority.",
+    "CLI, MCP and routing remain W4-P1 tasks; W5 integrated evidence and W6 cumulative review/release/terminal handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff commit and Context Memory refresh restore FRESH with zero active task, claim only AOS-16 W4-P1-T1 CLI adapter with a new exact-scope Capacity envelope and TDD; do not mutate MCP or routing in that task.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/service.py",
+      "sha256": "4c150c7e8c7b3f1d98bbf5eb1a4d0362d05c4934893d71925ffaf9942099fdcd",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_service.py",
+      "sha256": "a0df170e51d3b28a6a736a7921d701bb21d3cda5b2c8696a7ab835c254ef85f3",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/topology.json",
+      "sha256": "9f48fcde891e3750fd0d7b4ddbc327eca1cf959dac30509cf0b3147da818d3ec",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d2c3b5899034d0c0e3defc9aa77444b03370b24c0825cbfd84ede7eccef4d593",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/planning.py",
+      "sha256": "49ae9520a86792bab6c15451018b2863e0ec971e8f0faa1770e0c3629cd7d56a",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/challenge.py",
+      "sha256": "340177fb4e11441205b1a51d1e220ec3a2befdb1b418e97c5fa5e8115022d3a6",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/decision.py",
+      "sha256": "1a47827dddb3944112dcf4668e3574a02af95c666c4129ca74755a50482eb539",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/transactions.py",
+      "sha256": "c55bb0f54881e5f4dd459602ac0922d596aad48bc7a707a471f4c15bec93ed13",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/recovery.py",
+      "sha256": "71c368de360ab3c43b447559a26ca5a5cf0ca66d9e84eec0f0aa35bbaee887f3",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "8db9b8e46fe226f618a0cd24d3ead075f865ecd2"
+    }
+  ],
+  "content_sha256": "bb945a0decb9e9ce51bf3fb4693a7484e0a44e9c61f673735441f10cd9c80411"
+}

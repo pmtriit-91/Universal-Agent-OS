@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w4-p0-t3-service-facade",
-      "title": "Expose one adapter-neutral governed reasoning service facade",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/governed_reasoning/service.py",
-        ".agents/_tools/governed_reasoning/test_service.py",
-        ".agents/_tools/governed_reasoning/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "3009e33974da3e1723dbb2f657ab3bcd6dd9b639",
-      "status": "active",
-      "claimed_at": "2026-08-14T14:12:41Z",
-      "updated_at": "2026-08-14T14:12:41Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-c818ce1902fb6e6efa2cdf7e.json",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        ".agents/_tools/governed_reasoning/service.py",
-        ".agents/_tools/governed_reasoning/planning.py",
-        ".agents/_tools/governed_reasoning/challenge.py",
-        ".agents/_tools/governed_reasoning/decision.py",
-        ".agents/_tools/governed_reasoning/transactions.py",
-        ".agents/_tools/governed_reasoning/recovery.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "094fcca32811c8e84b341ebe14579c5fa54fb472f71d70eb580b139571153c52"
+    "sha256": "691647fb570a511f4b795875a2d865d7e289844a58a8fdd4b28ed5e0a6c33a9f"
   }
 }
