@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w2-p1-t1-planning",
+      "title": "Implement deterministic governed plan normalization",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/planning.py",
+        ".agents/_tools/governed_reasoning/test_planning.py",
+        ".agents/evals/governed-reasoning-adversarial.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "718b6ac4b537a10640cd23ad82b1aede6239c459",
+      "status": "active",
+      "claimed_at": "2026-08-14T10:00:20Z",
+      "updated_at": "2026-08-14T10:00:20Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
+        ".agents/project/context/handoffs/handoff-5be9fb2b0e1589a022b39650.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        ".agents/core/contracts/governed-reasoning-request.schema.json",
+        ".agents/core/contracts/governed-plan-receipt.schema.json",
+        ".agents/_tools/governed_reasoning/contracts.py",
+        ".agents/_tools/governed_reasoning/authority.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

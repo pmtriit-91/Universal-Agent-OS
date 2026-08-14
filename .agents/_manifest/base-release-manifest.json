@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w1-authority-working",
-  "created_at": "2026-08-14T09:44:49Z",
+  "release_id": "aos16-w2-planning-working",
+  "created_at": "2026-08-14T10:02:17Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "94b65ee205619eb9a7b4b4017d29a9e6118fc88c"
+    "created_from_repository_head": "718b6ac4b537a10640cd23ad82b1aede6239c459"
   },
   "excluded_scopes": [
     "project/**",
@@ -1028,9 +1028,19 @@
       "sha256": "ea2e0ff2e49051aa7819e69891c6cfebff10aaaadd4ea9e4d1f3d4c33175a39f"
     },
     {
+      "path": "_tools/governed_reasoning/planning.py",
+      "type": "file",
+      "sha256": "49ae9520a86792bab6c15451018b2863e0ec971e8f0faa1770e0c3629cd7d56a"
+    },
+    {
       "path": "_tools/governed_reasoning/test_authority.py",
       "type": "file",
       "sha256": "94f50ca017abc9583052712debdf708dc431704be51c0fc88a39582d156ee563"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_planning.py",
+      "type": "file",
+      "sha256": "915959a60502e3b5030f8ca5ceb80fb67f7a03a1ccff0285baad92655ce54b95"
     },
     {
       "path": "_tools/governed_reasoning/test_schema_contracts.py",
@@ -1771,6 +1781,11 @@
       "path": "evals/cross-project-fixtures.json",
       "type": "file",
       "sha256": "9df5c147613f6008b9ce05c0c9360bf2380b125a3013f4ca8c3d6bf27f79cd2a"
+    },
+    {
+      "path": "evals/governed-reasoning-adversarial.json",
+      "type": "file",
+      "sha256": "f6e2986d875f24e977713cc6bbf2517baa68d7972592e6c58f2666321cfda511"
     },
     {
       "path": "evals/notebooklm-behavioral-evals.json",
