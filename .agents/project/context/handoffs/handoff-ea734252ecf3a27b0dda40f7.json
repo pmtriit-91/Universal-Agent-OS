@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ea734252ecf3a27b0dda40f7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos15-p3c-task-id-reuse-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b",
+  "created_at": "2026-08-14T02:54:05Z",
+  "verified_outcomes": [
+    "Root cause was an asymmetric v2 lifecycle gate: plan-claim checked only the active facade, so it could reuse an immutable terminal task ID; plan-handoff rejected the duplicate only at terminal append with TASK_LEDGER_V2_TERMINAL_DUPLICATE.",
+    "plan-claim now validates bounded immutable v2 history before accepting a new ID and fails closed with TASK_TERMINAL_ID_REUSE. Corrupt or unreadable history fails closed with TASK_CLAIM_HISTORY_INVALID instead of admitting a claim.",
+    "A new transactional plan-rekey-task operation recovers only an active v2 task whose old ID is proven present in validated terminal history. It requires a unique replacement ID, exact current owner, ancestor-valid base, explicit replacement owner, bounded task/manifest/projection paths, and records old/new ID, owner and base metadata without rewriting terminal segments.",
+    "The live P3c duplicate was recovered atomically from aos15-w6-p3c-cumulative-phase-review to aos15-w6-p3c-cumulative-phase-review-r1, rebased to f0e46df and transferred to Agent OS Codex. Existing handoff-b8298765d00b4e963b3f7be9 and segment-00000273 remain immutable.",
+    "Final Review passed Context Memory 55/55, v2 transition 14/14, legacy task ledger 10/10, task scopes 8/8, claim-edge 10/10, provenance 10/10, Ruff, Pyright, compile, diff and Core 438/438. Capacity was ADMITTED at 280/340 source-test lines, zero docs/data growth and tools-root 40/40.",
+    "Atomic content checkpoint a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b was pushed to origin/main with working manifest aos15-post-release-task-id-recovery-working; the earlier verified release checkpoint 2ce2084/38a2679 remains unchanged."
+  ],
+  "unresolved_risks": [
+    "The recovery transaction is intentionally narrow and does not provide arbitrary rename, owner transfer or history rewrite. Nonduplicate sources, reused targets, diverged bases and malformed metadata remain blocked.",
+    "The post-release fix is represented by a working baseline and is not retroactively inserted into verified release aos15-v9.1.0-canonical. It must be included in the next normal verified release boundary.",
+    "The 23 immutable legacy handoff references, state-aware Genesis missing and public publication gates remain unchanged and outside this remediation."
+  ],
+  "next_action": "Commit and push this remediation handoff, then continue and terminally hand off aos15-w6-p3c-cumulative-phase-review-r1 using the already accepted P3c and AOS-15 release evidence. Confirm Context Memory returns FRESH with zero active task before opening AOS-16.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_context_memory.py",
+      "sha256": "728a640d60ffe47326bf20975ae32ef86e137490b7f6c4d7b3b25576d2300fc8",
+      "git_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b"
+    },
+    {
+      "path": ".agents/_tools/context_memory/task_ledger.py",
+      "sha256": "7a322f465fbc7f73a0c1b656089062b15be85d63533fcba0ff29737832d63227",
+      "git_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_ledger_v2_transition.py",
+      "sha256": "987bb3c10b1b9f68c0873808a6d193ea07dc472c7afc15e78f575ecd18a7e8bf",
+      "git_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_task_scopes.py",
+      "sha256": "47816275705e39bfc5385dde765f69893d88fea630cf9f739e84fa059f4374c2",
+      "git_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1d234349b7d57554178bd3191c69dac530b7923000b4fd693b6c9f53009e173a",
+      "git_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-b8298765d00b4e963b3f7be9.json",
+      "sha256": "237a32859229cd04518588e3d8348c06d1cf3fe2ac027a00a2f052b2cf7ccafb",
+      "git_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b"
+    }
+  ],
+  "content_sha256": "2c9d6b8536f49ebcdbc767a9a3545b3bb4752cd76c806db778ae6bffb4b138fc"
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000275",
+  "sequence": 275,
+  "records": [
+    {
+      "id": "aos15-p3c-task-id-reuse-recovery",
+      "title": "Reject terminal task ID reuse and recover the active P3c duplicate",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_transition.py",
+        ".agents/_tools/context_memory/test_task_scopes.py"
+      ],
+      "base_commit": "a9648a73b0fe031a5c24f9b0381ac1bc1a59ed7b",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T02:44:02Z",
+      "updated_at": "2026-08-14T02:54:05Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/context_memory/test_task_ledger_v2_transition.py",
+        ".agents/_tools/context_memory/test_task_scopes.py",
+        ".agents/project/context/handoffs/handoff-b8298765d00b4e963b3f7be9.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000274",
+  "successor": null
+}
