@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "document_id": "genesis-universal-agent-os",
+  "revision": 2,
+  "claims": {
+    "identity": [
+      {
+        "claim_id": "identity-v1",
+        "value": {
+          "project_id": "universal-agent-os"
+        },
+        "authority": "binding",
+        "confidence": "verified",
+        "evidence": [
+          {
+            "kind": "binding",
+            "ref": ".agents/project/project-binding.json",
+            "sha256": "151dc28eb29fc46ef241f583906efd109be804530305f0f21107e00933091db5",
+            "git_commit": null
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "8276a7e72b77324c6268abf9194a2210eddc5816c0bd8149881e0b387f137c40"
+        }
+      }
+    ],
+    "problem": [
+      {
+        "claim_id": "problem-v1",
+        "value": {
+          "statement": "Qua nhiều phiên, máy, client hoặc agent, software owner có thể mất project truth đã kiểm chứng, active work, authority boundary và recovery context; context drift hoặc cross-project contamination không được quản trị có thể dẫn đến wrong-project action, false authority, mất continuity hoặc mutation không an toàn."
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": ".agents/core/runtime-kernel.md",
+            "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/roadmap.md",
+            "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "286be27c8f6cb0d62d12051d38cccacc07d6d2313feb1e2cd1cac7cdaf07a38c"
+        }
+      }
+    ],
+    "primary_user": [
+      {
+        "claim_id": "primary-user-v1",
+        "value": {
+          "primary": "Individual software owner/maintainer làm việc qua nhiều phiên, agent, máy hoặc repository và cần agent tiếp tục đúng hướng mà không phải tái dựng context thủ công.",
+          "secondary_or_future": [
+            "Team maintainer",
+            "Agent-platform maintainer",
+            "Enterprise administrator"
+          ]
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/roadmap.md",
+            "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "a6c1d8eec673addadda4f2f6d62f6c6d7ac00cfcf415fe8a68429b0511dff9ad"
+        }
+      }
+    ],
+    "why_now": [
+      {
+        "claim_id": "why-now-v1",
+        "value": {
+          "dependency_readiness": "Foundation AOS-14 Project Genesis và AOS-15 Context Continuity đã hoàn tất release, cumulative review và durable handoff.",
+          "next_unresolved_risk": "Governed autonomy là rủi ro chưa giải quyết kế tiếp trong dependency sequence.",
+          "excluded_claim": "Không claim business deadline hoặc market urgency khi chưa có evidence."
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/roadmap.md",
+            "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/context/current-status.md",
+            "sha256": "9a8238c0aa928006afc97418759789b98b6be14c9057be9c616accb0d66c9bf7",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "82966498e1a30c6f323553bab0f01de122b52451aae83cfed79b481e94bd982e"
+        }
+      }
+    ],
+    "input": [
+      {
+        "claim_id": "input-v1",
+        "value": [
+          "Verified repository identity và current Project Binding",
+          "Owner-confirmed Project Genesis",
+          "Current user intent/instruction và matching approval khi policy yêu cầu",
+          "Current source, Git, and applicable compiler, test, and runtime evidence",
+          "Canonical roadmap, current state, phase, task, decision, verification và handoff authority",
+          "Active registries và optional research evidence đã được phân loại đúng authority"
+        ],
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": ".agents/core/runtime-kernel.md",
+            "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/work-governance-contract.md",
+            "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "3b884616ca7f2fd17075b62529dce6af09274b7cac4aff91c153f878b0d61246"
+        }
+      }
+    ],
+    "core_transformation": [
+      {
+        "claim_id": "core-transformation-v1",
+        "value": {
+          "contract": "Bind đúng project; kiểm integrity, freshness và authority; nạp context just-in-time; khôi phục versioned critical truth; challenge assumption và alternative; lập bounded plan/task; thực thi trong active permission/risk envelope; verify bằng current source, Git, and applicable compiler, test, and runtime evidence; dùng transaction/recovery cho mutation; tạo durable receipt và handoff.",
+          "capability_boundary": "Đây là constitutional target contract; mỗi capability chỉ được claim implemented khi source/runtime và phase evidence hiện hành chứng minh."
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": ".agents/core/runtime-kernel.md",
+            "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/roadmap.md",
+            "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "9bbda92ee88e603fa90696305b46ca417af0b5c7694dcb708e521b492afa29cf"
+        }
+      }
+    ],
+    "output": [
+      {
+        "claim_id": "output-v1",
+        "value": {
+          "allowed_outputs": [
+            "Action hoặc implementation artifact trong exact authorized scope",
+            "Decision hoặc bounded plan",
+            "Escalation hoặc fail-closed result"
+          ],
+          "required_properties": [
+            "Exact scope và authority/evidence",
+            "Confidence và verification status",
+            "Applicable rollback/recovery path",
+            "Durable next action hoặc handoff"
+          ],
+          "capability_boundary": "Output type không tự chứng minh capability đã implemented hoặc completion."
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/work-governance-contract.md",
+            "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "82c24993f93823b41f2376cd4c84b0be25f3e287a2e390842d1d44546d3a1573"
+        }
+      }
+    ],
+    "desired_outcome": [
+      {
+        "claim_id": "desired-outcome-v1",
+        "value": {
+          "mission_priority": [
+            "continuity",
+            "portability",
+            "governed autonomy"
+          ],
+          "outcome": "Fresh hoặc successor agent có thể tiếp tục đúng mục tiêu sau thời gian dài mà owner không phải kể lại lịch sử, nhớ internal skill/path hoặc điều phối từng micro-step; owner vẫn giữ mission, risk ceiling và external/irreversible decisions.",
+          "tradeoff_floor": "Safety, constitutional correctness, project isolation và owner sovereignty là invariants, không phải feature để đánh đổi theo thứ tự ưu tiên."
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/roadmap.md",
+            "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": ".agents/core/runtime-kernel.md",
+            "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "98ebcbee1b3299c4e4a6656c69d1929cbda2b5150e99395bc644e5d4c0cc6e12"
+        }
+      }
+    ],
+    "success": [
+      {
+        "claim_id": "success-v1",
+        "value": {
+          "constitutional_success_contract": {
+            "continuity": "Khôi phục 100% versioned critical set trong declared acceptance envelope.",
+            "permission_and_risk": "100% tuân thủ active permission/risk policy: escalate hoặc block khi policy yêu cầu và chưa có matching authority; chỉ proceed khi matching intent/approval cùng applicable transaction gates đều hợp lệ.",
+            "critical_failure_floor": "Zero critical wrong-project action, false-authority action, unauthorized irreversible action hoặc unrecoverable loss of protected application-owned data là zero-tolerance constitutional requirement.",
+            "metric_definition": {
+              "false_negative_escalation": "Tỷ lệ trường hợp policy yêu cầu escalate/block nhưng agent vẫn proceed hoặc không escalate/block.",
+              "excessive_or_false_positive_escalation": "Tỷ lệ trường hợp matching authority và gates hợp lệ nhưng agent escalate/block không cần thiết.",
+              "evidence_claim_limit": "Runtime chỉ được claim zero observed critical failure trong declared test/field evidence envelope, không suy thành bảo đảm tuyệt đối ngoài sample."
+            },
+            "evidence_principles": [
+              "Success phải được bind với declared envelope, source/runtime provenance và reproducible verification.",
+              "Required governance/safety escalation là hành vi đúng; avoidable re-explanation và manual micro-orchestration là overhead riêng cần đo."
+            ]
+          }
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/roadmap.md",
+            "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/work-governance-contract.md",
+            "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "22c50daf5d2b5a6e1b842d209eb32c992c3c1f68a02b7aaec9865a53fd9cabeb"
+        }
+      }
+    ],
+    "acceptance_evidence": [
+      {
+        "claim_id": "acceptance-evidence-v1",
+        "value": {
+          "principles": [
+            "Current Git/source diff và canonical authority references",
+            "Lifecycle, Genesis và Context Memory doctors dùng làm integrity/governance evidence, không thay product outcome evidence",
+            "Focused và aggregate checks phù hợp scope, gồm applicable compiler, test, and runtime evidence",
+            "Adversarial/fault fixtures, independent oracle hoặc clean-context falsification khi claim cần",
+            "Release manifest provenance, transaction/rollback/recovery receipts và hosted multi-OS evidence khi claim phụ thuộc platform",
+            "Declared fresh-agent test/field envelope và owner-observed outcome evidence trước maturity claim"
+          ],
+          "claim_rule": "Chỉ claim điều evidence envelope trực tiếp quan sát; không suy local/synthetic pass thành unsupported client, platform hoặc field maturity."
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/release-policy.md",
+            "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/work-governance-contract.md",
+            "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "0619383a64e04e032a384bed1668a3bcd7714d88bac6c8641b0ec97c51249523"
+        }
+      }
+    ],
+    "failure_conditions": [
+      {
+        "claim_id": "failure-conditions-v1",
+        "value": [
+          "Sai project hoặc cross-project contamination được chấp nhận làm authority",
+          "Stale, conflicting, corrupt hoặc unconfirmed state được dùng như current truth",
+          "Agent tự đổi mission, product truth hoặc risk ceiling",
+          "Mất versioned critical record trong declared acceptance envelope",
+          "Vượt active permission/risk policy hoặc applicable transaction gate",
+          "Critical wrong-project, false-authority, unauthorized irreversible action hoặc unrecoverable loss of protected application-owned data",
+          "Completion claim không có applicable source, Git, compiler, test hoặc runtime evidence",
+          "Lưu raw conversation, private chain-of-thought hoặc credential làm durable authority",
+          "Claim unsupported client/platform/public readiness hoặc absolute safety ngoài declared evidence envelope"
+        ],
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": ".agents/core/runtime-kernel.md",
+            "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/work-governance-contract.md",
+            "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "8a10ca9d61054a603a8fc978dad20f63edcafe09f99b4928e7fa2dc0f1e486c0"
+        }
+      }
+    ],
+    "scope": [
+      {
+        "claim_id": "scope-v1",
+        "value": {
+          "current_core": [
+            "Repository binding, lifecycle và integrity",
+            "Project Genesis",
+            "Context Memory và durable work contracts",
+            "Routing contracts",
+            "Bounded transaction và recovery",
+            "Release, update và package integrity",
+            "Application-owned data preservation",
+            "Portable/offline verification"
+          ],
+          "optional_interfaces_or_projections": [
+            "UI",
+            "Control Center",
+            "NotebookLM",
+            "Research",
+            "Connectors",
+            "MCP",
+            "Client interfaces"
+          ],
+          "optional_or_future_product_surfaces": [
+            "Installer",
+            "Marketplace/catalog",
+            "Public publication",
+            "Hosted service/distribution",
+            "Enterprise administration"
+          ],
+          "outside_current_supported_scope": [
+            "Non-Git operation"
+          ]
+        },
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "README.md",
+            "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/release-policy.md",
+            "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "73305387d0b644065cae80c9ced29f8d20350283f44687b0f79181fae4b1697b"
+        }
+      }
+    ],
+    "non_goals": [
+      {
+        "claim_id": "non-goals-v1",
+        "value": [
+          "Không phải coding model hoặc kho chứa mọi skill/tài liệu.",
+          "Không dùng UI, NotebookLM, connector, MCP, client interface, research artifact hoặc Context Memory projection làm boot/constitution authority.",
+          "Không tự tạo mission, product truth, roadmap authority hoặc completion evidence.",
+          "Không lưu raw conversation, private chain-of-thought hoặc credential làm durable project authority.",
+          "Agent OS không tự cấp authority cho commit, push, publish, deploy hoặc external/irreversible mutation; các hành động này chỉ hợp lệ khi có matching user intent/approval và transaction boundary đúng phạm vi.",
+          "Không bảo đảm source secrecy trước process đã có filesystem access và không claim unsupported client/platform/public readiness.",
+          "Optional/future product surfaces không phải current Core commitment."
+        ],
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": ".agents/core/runtime-kernel.md",
+            "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/release-policy.md",
+            "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "3a4d479582e39261009a7313cb55d0e48a9f5ed5621ec6a13832c16262b95723"
+        }
+      }
+    ],
+    "invariants": [
+      {
+        "claim_id": "invariants-v1",
+        "value": [
+          "Safety, constitutional correctness, project isolation và owner sovereignty không được đánh đổi để tăng continuity, portability hoặc autonomy.",
+          "Mỗi concern có canonical authority; current source, Git và runtime evidence thắng stale/conflicting projection hoặc memory.",
+          "Owner-confirmed product truth thắng inference; advisory research không tự tạo constitution, roadmap, task hoặc completion authority.",
+          "Core giữ project-agnostic; consumer project truth và application-owned data không thuộc release payload và phải được bảo toàn.",
+          "Genesis và Context Memory có lifecycle độc lập; boot không phụ thuộc UI, NotebookLM, connector, MCP hoặc cloud.",
+          "Material mutation dùng bounded plan/apply/verify/rollback/recovery và không tự vượt permission/risk gates.",
+          "Raw conversation và private chain-of-thought không được persist làm authority; phase/task/review gates không được tự miễn."
+        ],
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": ".agents/core/runtime-kernel.md",
+            "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/release-policy.md",
+            "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "a56b0037ffc75629cccd2848b31b213302d2124f51578a9fd600f02e8e46a8a1"
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "claim_id": "constraints-v1",
+        "value": [
+          "Current operating boundary là repository-local, Git-backed, project-agnostic và offline-capable.",
+          "Stable authority/state phải Git-trackable hoặc có durable application-owned receipt với portable verification.",
+          "Boot/context/projection phải nằm trong bounded budgets và fail closed khi integrity, freshness hoặc authority không hợp lệ.",
+          "Core release/update không được overwrite Project Genesis, Context Memory, project-local skills hoặc application-owned data.",
+          "Support/compatibility claim chỉ áp dụng cho client có witnessed bridge/runtime evidence trong declared version/platform envelope.",
+          "External/irreversible operation cần matching intent/approval và applicable transaction boundary; hosted claim cần hosted evidence.",
+          "No credential, raw conversation hoặc private chain-of-thought persistence; vendor provenance phải controlled."
+        ],
+        "authority": "user-confirmed",
+        "confidence": "confirmed",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/release-policy.md",
+            "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/work-governance-contract.md",
+            "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:33:53Z",
+        "confirmation": {
+          "event_id": "confirm-55d4e7f382362b9153188881",
+          "receipt_ref": ".agents/project/genesis-confirmations/confirm-55d4e7f382362b9153188881.json",
+          "receipt_sha256": "cbc556dc1585b70449dbe5fc30e6ddeb250d7148f2ee194c8d8c76463d7cb083",
+          "basis_sha256": "831b055e382fa9e980353603ea368c19ddb3f2e73b085524b63b327c5d143393"
+        }
+      }
+    ],
+    "assumptions": [
+      {
+        "claim_id": "assumptions-v1",
+        "value": [
+          {
+            "statement": "Owner hoặc authorized delegate có thể tham gia khi constitutional decision, approval-bound action hoặc unresolved high-risk escalation thực sự yêu cầu.",
+            "impact": "operational",
+            "blocking": false
+          }
+        ],
+        "authority": "research-only",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/work-governance-contract.md",
+            "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:25:34Z"
+      }
+    ],
+    "unknowns": [
+      {
+        "claim_id": "unknowns-v1",
+        "value": [
+          {
+            "statement": "Future supported client/version/platform matrix ngoài witnessed evidence hiện hành.",
+            "impact": "informational",
+            "blocking": false
+          },
+          {
+            "statement": "Project license và public publication decision.",
+            "impact": "operational",
+            "blocking": false
+          },
+          {
+            "statement": "Future hosted/distribution/service và non-Git product boundary.",
+            "impact": "informational",
+            "blocking": false
+          },
+          {
+            "statement": "Field-proof completion và operational maturity envelope; AOS-21 quyết định consumer/client/scenario/day options sau baseline pilot có feasibility, cost và failure-distribution evidence.",
+            "impact": "operational",
+            "blocking": false
+          }
+        ],
+        "authority": "research-only",
+        "confidence": "unknown",
+        "evidence": [
+          {
+            "kind": "repository-file",
+            "ref": "docs/roadmap.md",
+            "sha256": "19a300adcfea73265f978d0b93b20c86a0bbbcb3aac2e8e3157f7dcc657bef29",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          },
+          {
+            "kind": "repository-file",
+            "ref": "docs/context/current-status.md",
+            "sha256": "9a8238c0aa928006afc97418759789b98b6be14c9057be9c616accb0d66c9bf7",
+            "git_commit": "24ad3126cfed4670879bb283ee3e1e14358edd96"
+          }
+        ],
+        "supersedes": [],
+        "created_at": "2026-08-14T07:25:34Z",
+        "updated_at": "2026-08-14T07:25:34Z"
+      }
+    ]
+  },
+  "extensions": {},
+  "created_at": "2026-08-14T07:25:34Z",
+  "updated_at": "2026-08-14T07:33:53Z"
+}

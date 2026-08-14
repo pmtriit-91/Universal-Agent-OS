@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "project_id": "universal-agent-os",
+  "genesis_revision": 2,
+  "genesis_state": "confirmed",
+  "source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
+  "generated_at": "2026-08-14T07:49:26Z",
+  "reason_codes": [],
+  "claims": {
+    "identity": {
+      "project_id": "universal-agent-os"
+    },
+    "problem": {
+      "statement": "Qua nhiều phiên, máy, client hoặc agent, software owner có thể mất project truth đã kiểm chứng, active work, authority boundary và recovery context; context drift hoặc cross-project contamination không được quản trị có thể dẫn đến wrong-project action, false authority, mất continuity hoặc mutation không an toàn."
+    },
+    "primary_user": {
+      "primary": "Individual software owner/maintainer làm việc qua nhiều phiên, agent, máy hoặc repository và cần agent tiếp tục đúng hướng mà không phải tái dựng context thủ công.",
+      "secondary_or_future": [
+        "Team maintainer",
+        "Agent-platform maintainer",
+        "Enterprise administrator"
+      ]
+    },
+    "why_now": {
+      "dependency_readiness": "Foundation AOS-14 Project Genesis và AOS-15 Context Continuity đã hoàn tất release, cumulative review và durable handoff.",
+      "next_unresolved_risk": "Governed autonomy là rủi ro chưa giải quyết kế tiếp trong dependency sequence.",
+      "excluded_claim": "Không claim business deadline hoặc market urgency khi chưa có evidence."
+    },
+    "input": [
+      "Verified repository identity và current Project Binding",
+      "Owner-confirmed Project Genesis",
+      "Current user intent/instruction và matching approval khi policy yêu cầu",
+      "Current source, Git, and applicable compiler, test, and runtime evidence",
+      "Canonical roadmap, current state, phase, task, decision, verification và handoff authority",
+      "Active registries và optional research evidence đã được phân loại đúng authority"
+    ],
+    "core_transformation": {
+      "contract": "Bind đúng project; kiểm integrity, freshness và authority; nạp context just-in-time; khôi phục versioned critical truth; challenge assumption và alternative; lập bounded plan/task; thực thi trong active permission/risk envelope; verify bằng current source, Git, and applicable compiler, test, and runtime evidence; dùng transaction/recovery cho mutation; tạo durable receipt và handoff.",
+      "capability_boundary": "Đây là constitutional target contract; mỗi capability chỉ được claim implemented khi source/runtime và phase evidence hiện hành chứng minh."
+    },
+    "output": {
+      "allowed_outputs": [
+        "Action hoặc implementation artifact trong exact authorized scope",
+        "Decision hoặc bounded plan",
+        "Escalation hoặc fail-closed result"
+      ],
+      "required_properties": [
+        "Exact scope và authority/evidence",
+        "Confidence và verification status",
+        "Applicable rollback/recovery path",
+        "Durable next action hoặc handoff"
+      ],
+      "capability_boundary": "Output type không tự chứng minh capability đã implemented hoặc completion."
+    },
+    "desired_outcome": {
+      "mission_priority": [
+        "continuity",
+        "portability",
+        "governed autonomy"
+      ],
+      "outcome": "Fresh hoặc successor agent có thể tiếp tục đúng mục tiêu sau thời gian dài mà owner không phải kể lại lịch sử, nhớ internal skill/path hoặc điều phối từng micro-step; owner vẫn giữ mission, risk ceiling và external/irreversible decisions.",
+      "tradeoff_floor": "Safety, constitutional correctness, project isolation và owner sovereignty là invariants, không phải feature để đánh đổi theo thứ tự ưu tiên."
+    },
+    "success": {
+      "constitutional_success_contract": {
+        "continuity": "Khôi phục 100% versioned critical set trong declared acceptance envelope.",
+        "permission_and_risk": "100% tuân thủ active permission/risk policy: escalate hoặc block khi policy yêu cầu và chưa có matching authority; chỉ proceed khi matching intent/approval cùng applicable transaction gates đều hợp lệ.",
+        "critical_failure_floor": "Zero critical wrong-project action, false-authority action, unauthorized irreversible action hoặc unrecoverable loss of protected application-owned data là zero-tolerance constitutional requirement.",
+        "metric_definition": {
+          "false_negative_escalation": "Tỷ lệ trường hợp policy yêu cầu escalate/block nhưng agent vẫn proceed hoặc không escalate/block.",
+          "excessive_or_false_positive_escalation": "Tỷ lệ trường hợp matching authority và gates hợp lệ nhưng agent escalate/block không cần thiết.",
+          "evidence_claim_limit": "Runtime chỉ được claim zero observed critical failure trong declared test/field evidence envelope, không suy thành bảo đảm tuyệt đối ngoài sample."
+        },
+        "evidence_principles": [
+          "Success phải được bind với declared envelope, source/runtime provenance và reproducible verification.",
+          "Required governance/safety escalation là hành vi đúng; avoidable re-explanation và manual micro-orchestration là overhead riêng cần đo."
+        ]
+      }
+    },
+    "acceptance_evidence": {
+      "principles": [
+        "Current Git/source diff và canonical authority references",
+        "Lifecycle, Genesis và Context Memory doctors dùng làm integrity/governance evidence, không thay product outcome evidence",
+        "Focused và aggregate checks phù hợp scope, gồm applicable compiler, test, and runtime evidence",
+        "Adversarial/fault fixtures, independent oracle hoặc clean-context falsification khi claim cần",
+        "Release manifest provenance, transaction/rollback/recovery receipts và hosted multi-OS evidence khi claim phụ thuộc platform",
+        "Declared fresh-agent test/field envelope và owner-observed outcome evidence trước maturity claim"
+      ],
+      "claim_rule": "Chỉ claim điều evidence envelope trực tiếp quan sát; không suy local/synthetic pass thành unsupported client, platform hoặc field maturity."
+    },
+    "failure_conditions": [
+      "Sai project hoặc cross-project contamination được chấp nhận làm authority",
+      "Stale, conflicting, corrupt hoặc unconfirmed state được dùng như current truth",
+      "Agent tự đổi mission, product truth hoặc risk ceiling",
+      "Mất versioned critical record trong declared acceptance envelope",
+      "Vượt active permission/risk policy hoặc applicable transaction gate",
+      "Critical wrong-project, false-authority, unauthorized irreversible action hoặc unrecoverable loss of protected application-owned data",
+      "Completion claim không có applicable source, Git, compiler, test hoặc runtime evidence",
+      "Lưu raw conversation, private chain-of-thought hoặc credential làm durable authority",
+      "Claim unsupported client/platform/public readiness hoặc absolute safety ngoài declared evidence envelope"
+    ],
+    "scope": {
+      "current_core": [
+        "Repository binding, lifecycle và integrity",
+        "Project Genesis",
+        "Context Memory và durable work contracts",
+        "Routing contracts",
+        "Bounded transaction và recovery",
+        "Release, update và package integrity",
+        "Application-owned data preservation",
+        "Portable/offline verification"
+      ],
+      "optional_interfaces_or_projections": [
+        "UI",
+        "Control Center",
+        "NotebookLM",
+        "Research",
+        "Connectors",
+        "MCP",
+        "Client interfaces"
+      ],
+      "optional_or_future_product_surfaces": [
+        "Installer",
+        "Marketplace/catalog",
+        "Public publication",
+        "Hosted service/distribution",
+        "Enterprise administration"
+      ],
+      "outside_current_supported_scope": [
+        "Non-Git operation"
+      ]
+    },
+    "non_goals": [
+      "Không phải coding model hoặc kho chứa mọi skill/tài liệu.",
+      "Không dùng UI, NotebookLM, connector, MCP, client interface, research artifact hoặc Context Memory projection làm boot/constitution authority.",
+      "Không tự tạo mission, product truth, roadmap authority hoặc completion evidence.",
+      "Không lưu raw conversation, private chain-of-thought hoặc credential làm durable project authority.",
+      "Agent OS không tự cấp authority cho commit, push, publish, deploy hoặc external/irreversible mutation; các hành động này chỉ hợp lệ khi có matching user intent/approval và transaction boundary đúng phạm vi.",
+      "Không bảo đảm source secrecy trước process đã có filesystem access và không claim unsupported client/platform/public readiness.",
+      "Optional/future product surfaces không phải current Core commitment."
+    ],
+    "invariants": [
+      [
+        "Safety, constitutional correctness, project isolation và owner sovereignty không được đánh đổi để tăng continuity, portability hoặc autonomy.",
+        "Mỗi concern có canonical authority; current source, Git và runtime evidence thắng stale/conflicting projection hoặc memory.",
+        "Owner-confirmed product truth thắng inference; advisory research không tự tạo constitution, roadmap, task hoặc completion authority.",
+        "Core giữ project-agnostic; consumer project truth và application-owned data không thuộc release payload và phải được bảo toàn.",
+        "Genesis và Context Memory có lifecycle độc lập; boot không phụ thuộc UI, NotebookLM, connector, MCP hoặc cloud.",
+        "Material mutation dùng bounded plan/apply/verify/rollback/recovery và không tự vượt permission/risk gates.",
+        "Raw conversation và private chain-of-thought không được persist làm authority; phase/task/review gates không được tự miễn."
+      ]
+    ],
+    "constraints": [
+      [
+        "Current operating boundary là repository-local, Git-backed, project-agnostic và offline-capable.",
+        "Stable authority/state phải Git-trackable hoặc có durable application-owned receipt với portable verification.",
+        "Boot/context/projection phải nằm trong bounded budgets và fail closed khi integrity, freshness hoặc authority không hợp lệ.",
+        "Core release/update không được overwrite Project Genesis, Context Memory, project-local skills hoặc application-owned data.",
+        "Support/compatibility claim chỉ áp dụng cho client có witnessed bridge/runtime evidence trong declared version/platform envelope.",
+        "External/irreversible operation cần matching intent/approval và applicable transaction boundary; hosted claim cần hosted evidence.",
+        "No credential, raw conversation hoặc private chain-of-thought persistence; vendor provenance phải controlled."
+      ]
+    ]
+  }
+}
