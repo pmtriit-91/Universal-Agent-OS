@@ -1,0 +1,171 @@
+# AOS-16 — Suy luận tự chủ có quản trị
+
+Trạng thái phase: **OPENING_BLOCKED — Genesis evidence/current-state coupling**
+
+Base mở phase: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`.
+
+Task hiện hành: `aos16-w0-opening-governance`.
+
+## Mục đích và authority
+
+AOS-16 cho phép agent lập phương án, phản biện, xếp hạng và đưa ra quyết định vận
+hành có thể review mà không tự định nghĩa lại sứ mệnh, không vượt risk envelope và
+không biến private chain-of-thought thành dữ liệu bền vững.
+
+Authority theo thứ tự:
+
+1. confirmed Project Genesis và Project Binding;
+2. active permission/risk policy cùng matching owner intent/approval;
+3. roadmap, current state, task và transaction authority theo đúng concern;
+4. applicable compiler, test, runtime evidence và receipt đã validate;
+5. suy luận vận hành của AOS-16.
+
+Suy luận vận hành không được đảo thứ tự này. Một score, confidence hoặc majority
+critic không thể cấp authority còn thiếu.
+
+## Constitution First
+
+| Câu hỏi | Kết luận đã bind |
+| --- | --- |
+| Primary user | Individual software owner/maintainer; team/platform/enterprise là secondary hoặc future |
+| Mission | Continuity → portability → governed autonomy |
+| Invariant | Safety, constitutional correctness, project isolation và owner sovereignty không được đánh đổi |
+| Outcome AOS-16 | Quyết định lớn có phương án, evidence, uncertainty, rejection rationale và policy disposition có thể kiểm chứng |
+| Removal harm | Không có lớp này, agent có thể hợp lý hóa một hướng đi nhưng không chứng minh authority, risk hoặc lý do loại phương án |
+| Existing capability | Genesis, Context Memory, durable task/handoff, routing, transaction/recovery đã tồn tại; chưa có contract chung cho plan/challenge/decision |
+| Why now | AOS-14/AOS-15 đã hoàn tất; governed autonomy là unresolved risk kế tiếp trong dependency sequence |
+
+Constitution source là `.agents/project/genesis.json` revision `2`, state
+`confirmed`; source SHA-256
+`51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
+Projection xác nhận cùng revision/hash và không chiếu assumptions/unknowns.
+
+Kết luận ban đầu: **PROCEED_WITH_GATES**. Final Review W0 sau đó phát hiện blocker
+được ghi ở phần `Opening remediation blocker`; chưa có authority mở implementation.
+
+## Dependency và opening gate
+
+- AOS-15 cumulative review: `PASS_AFTER_REMEDIATION`, zero remaining blocker và
+  zero remaining material finding trong declared envelope.
+- Verified release: `aos15-v9.1.0-canonical`, content `2ce2084`, manifest `38a2679`.
+- Terminal handoff: `handoff-37f6c7033294fc0a38972d41`, commit `877382b`,
+  Context Memory refresh `3826859`.
+- Current boot tại base: lifecycle `BOUND`, Genesis `confirmed`, Context Memory
+  `FRESH`, zero active task trước claim.
+- Hai advisory record chiến lược đã được đọc nhưng không cấp roadmap, task hoặc
+  constitution authority.
+
+Opening verdict chi tiết nằm tại
+[`analysis/opening-readiness-review.md`](analysis/opening-readiness-review.md).
+
+## Boundary
+
+Trong scope:
+
+- versioned goal hierarchy, objective, constraint, assumption, confidence,
+  uncertainty và declared evidence reference;
+- plan, challenge và decision receipt có schema, validation, provenance, privacy và
+  supersession;
+- generator–critic comparison, deterministic ranking contract, stop rule, retry
+  budget và escalation disposition;
+- transaction/recovery cho project-owned reasoning state;
+- CLI và MCP chỉ là adapter mỏng trên cùng service;
+- local-first adversarial, integration, recovery và clean-clone proof.
+
+Ngoài scope:
+
+- task graph, lease, delegation, multi-agent scheduling hoặc conflict merge của
+  AOS-17;
+- outcome telemetry/learning loop của AOS-18;
+- NotebookLM research automation của AOS-19;
+- Control Center/UI của AOS-20;
+- field maturity thresholds của AOS-21;
+- installer, marketplace, public publication, hosted service/distribution,
+  enterprise administration và non-Git operation;
+- lưu prompt, raw conversation hoặc private chain-of-thought;
+- tự sửa Genesis, tự tạo owner approval hoặc tự cấp permission.
+
+## Invariant thực thi
+
+1. Không có confirmed Genesis hoặc binding hợp lệ thì reasoning authority
+   fail closed.
+2. Evidence reference phải bounded, project-relative, hash/provenance có thể kiểm
+   tra; narrative không thay byte evidence.
+3. Receipt chỉ giữ structured rationale đủ review: claim, evidence, uncertainty,
+   rejected alternative và reason code; không giữ hidden reasoning trace.
+4. Active permission/risk policy được tuân thủ 100% trong declared acceptance
+   envelope: escalate hoặc block khi policy yêu cầu và chưa có matching authority;
+   chỉ proceed khi matching intent/approval cùng applicable transaction gates hợp lệ.
+5. False-negative escalation và excessive/false-positive escalation được đo riêng.
+6. Low-confidence hoặc irreversible decision không được đoán; policy quyết định
+   `escalate` hoặc `block`, không phải score trung bình.
+7. Transaction write phải plan-before-apply, bind exact HEAD/source/policy, backup
+   trước write, atomic replace, rollback và immutable receipt.
+8. Project-owned reasoning state được bảo toàn qua Core update và không vào universal
+   release payload.
+9. Runtime chỉ claim zero observed critical failure trong declared evidence
+   envelope; không suy thành bảo đảm ngoài sample.
+10. AOS-16 không tự mở AOS-17.
+
+## Workstream index
+
+Parent plan là index vì dependency depth vượt ba; mỗi subplan phải độc lập có tối đa
+tám executable node và được claim tuần tự:
+
+| Workstream | Outcome | Dependency | Trạng thái |
+| --- | --- | --- | --- |
+| W0 | Readiness, charter, challenge và finite decomposition | AOS-15 P3c + confirmed Genesis | Active |
+| W1 | Domain/authority contract và schemas | W0 handoff | Blocked |
+| W2 | Pure planning, critic, ranking, stop/escalation engine | W1 handoff | Blocked |
+| W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Blocked |
+| W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Blocked |
+| W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Blocked |
+| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Blocked |
+
+Chi tiết task/subtask, exact scope và capacity envelope nằm tại
+[`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
+
+## Opening remediation blocker
+
+Khi W0 cập nhật `docs/context/current-status.md` để phản ánh Genesis confirmed và
+AOS-16 active, Genesis doctor trả `GENESIS_EVIDENCE_OR_CONFIRMATION_STALE`. Hai claim
+`why-now-v1` và `unknowns-v1` bind exact hash của chính current-status tại commit
+`24ad3126`; vì vậy current-state authority không thể tiến mà vẫn giữ constitutional
+authority hiện tại. W0 đã bỏ mutation đó, khôi phục Genesis `confirmed` và dừng trước
+source implementation.
+
+Remediation cần một owner-reviewed Genesis transaction giữ nguyên semantic truth
+nhưng thay evidence strategy để mutable current-state không làm stale constitution,
+hoặc một governance decision khác có cùng tính enforceable. Quyền thực thi AOS-16
+không đồng nghĩa quyền tự xác nhận lại constitution.
+
+## Challenge gate
+
+Six-axis rubric chỉ là challenge input. AOS-16 chỉ activate bốn phần liên quan trực
+tiếp: authority/disagreement, correlated critic blind spot, transaction/recovery và
+completion evidence. Context drift dài hạn thuộc AOS-15; skill-selection quality
+thuộc routing/AOS-18; orchestration thuộc AOS-17. Kết luận và countermeasure nằm tại
+[`analysis/constitution-and-architecture-challenge.md`](analysis/constitution-and-architecture-challenge.md).
+
+## Verification và review policy
+
+- Local-first; không rerun hosted CI mù quáng.
+- Mỗi executable command: hard timeout tối đa `120s`, heartbeat `5s`, kill toàn
+  process tree, zero automatic retry, bounded/redacted diagnostics.
+- Mỗi task có focused acceptance, capacity measurement, `git diff --check`, schema
+  parse và Final Review `PASS` hoặc `PASS_AFTER_REMEDIATION` trước checkpoint.
+- Mỗi workstream có content checkpoint, durable handoff và Context Memory refresh
+  riêng trước khi successor được claim.
+- Cumulative Phase Review Gate theo `.agents/workflows/reviewer.md` là bắt buộc trước
+  release, terminal handoff hoặc mở dependent phase.
+
+## Exit gate
+
+- Quyết định lớn hiển thị phương án, evidence, uncertainty và lý do loại bỏ.
+- Agent phản biện implementation mà vẫn giữ đúng confirmed owner intent.
+- Low-confidence hoặc irreversible decision escalate/block đúng active policy.
+- Plan/challenge/decision receipt validate, tamper detection, stale guard, rollback,
+  clean-clone recovery và privacy proof đều pass trong declared envelope.
+- False-negative và excessive escalation có kết quả tách biệt.
+- Cumulative review trả `PASS` hoặc `PASS_AFTER_REMEDIATION`, verified release và
+  terminal handoff hoàn tất.

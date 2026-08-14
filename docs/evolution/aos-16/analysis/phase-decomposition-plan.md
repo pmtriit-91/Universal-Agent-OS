@@ -1,0 +1,116 @@
+# AOS-16 — Parent index và finite decomposition
+
+Trạng thái: **BLOCKED INDEX — W0 giữ remediation blocker**
+
+Parent base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`.
+
+Tài liệu này là index, không phải task database. `.agents/project/context/**` giữ
+active task authority; mỗi node chỉ chuyển trạng thái sau transaction/handoff riêng.
+
+## Global execution contract
+
+- Một active task, một behavior concern, một exact scope tại một thời điểm.
+- Mỗi subplan tối đa tám executable node và tối đa ba dependency level nội bộ.
+- Mỗi source task ≤ `500` non-generated source/test growth line, ≤ `12`
+  non-generated path, ≤ `20` focused case; vượt trần là `STOP_AND_SPLIT`.
+- Mọi potentially long command: timeout `120s`, heartbeat `5s`, kill process tree,
+  zero automatic retry; tổng unsharded verification ≤ `10m`.
+- `.agents/_tools` mutation phải record base root cardinality; không thêm direct-root
+  name nếu thiếu committed exact-name exception.
+- Mỗi node: claim → capacity admission → implementation → focused verification →
+  Final Review → content checkpoint → handoff → Context Memory refresh.
+- Hosted CI chỉ chạy khi evidence thật sự cần và có exact dispatch authority; không
+  rerun mù quáng.
+
+## W0 — Opening governance
+
+Subplan `W0-P1`, dependency level `1/1`, active task
+`aos16-w0-opening-governance`.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W0-P1-T1 | `phase-charter.md`, `opening-readiness-review.md`, `constitution-and-architecture-challenge.md`, `phase-decomposition-plan.md`, `docs/context/current-status.md` | Verify gates; attempt reconciliation; challenge; write finite index; Final Review | `REMEDIATION_REQUIRED`: current-status mutation makes Genesis stale; source mutation blocked |
+
+Capacity envelope W0:
+
+- non-generated paths: `5` documentation; generated claim/projection/manifest paths
+  are transaction output and counted separately;
+- source/test budget: `0` line, `0` path, `0` executable case;
+- documentation growth budget: `900` lines; maximum file bytes `131072`;
+- verification: JSON parse, documentation/governance fixtures, lifecycle, Genesis,
+  Context Memory, diff/whitespace; watchdog contract toàn cục;
+- Final Review boundary: fresh reread theo reviewer workflow trên exact W0 diff;
+- checkpoint/handoff: one content commit, one durable handoff, one refresh.
+
+W0 Final Review giữ `0` source/test mutation và Capacity `ADMITTED`, nhưng không thể
+đạt đồng thời Genesis confirmed và current-status accurate. Successor graph giữ
+blocked đến owner-reviewed remediation transaction; parent index không tự cấp quyền.
+
+## W1 — Domain và authority contracts
+
+Subplan `W1-P1`, tối đa `3` task, depth `2`; chỉ claim sau W0 handoff.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W1-P1-T1 inventory | `docs/evolution/aos-16/analysis/w1-domain-inventory.md`, `docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md`, `docs/context/current-status.md` | Inventory existing transaction/schema/CLI/MCP patterns; freeze ownership/path/cardinality; reject competing authority | Zero source/test mutation; exact future paths and budgets frozen |
+| W1-P1-T2 schemas | `.agents/core/contracts/governed-reasoning-request.schema.json`, `governed-plan-receipt.schema.json`, `governed-challenge-receipt.schema.json`, `governed-decision-receipt.schema.json`, `governed-reasoning-policy.schema.json`, `.agents/_tools/governed_reasoning/test_schema_contracts.py` | Define bounded primitives; enforce enums/cardinality/hash/time; schema fixtures | Schema/runtime vocabulary exact; malformed/oversized/private payload rejected |
+| W1-P1-T3 shared authority | `.agents/_tools/governed_reasoning/contracts.py`, `authority.py`, `topology.json`, `test_authority.py`, `docs/context/current-status.md` | Bind Genesis/Binding/policy/source; classify fact/assumption/unknown; conservative irreversibility | Missing/stale/conflicting authority fail closed; no decision engine yet |
+
+## W2 — Planning, critic, ranking và stop policy
+
+Subplan `W2-P1`, tối đa `3` task, depth `3`; chỉ claim sau W1 handoff.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W2-P1-T1 plan normalizer | `.agents/_tools/governed_reasoning/planning.py`, `test_planning.py`, `.agents/evals/governed-reasoning-adversarial.json` | Normalize goal hierarchy/options/evidence; enforce bounds; compute deterministic plan hash | Same input → same plan; missing goal/evidence/budget fails |
+| W2-P1-T2 critic | `.agents/_tools/governed_reasoning/challenge.py`, `test_challenge.py` | Require counterexample/finding/remediation; disclose independence/correlation; prevent self-authority | Correlated critic disclosed; unsupported pass rejected |
+| W2-P1-T3 decision | `.agents/_tools/governed_reasoning/decision.py`, `policy.py`, `test_decision.py`, `test_policy.py` | Deterministic ranking; rejection rationale; retry/stop; proceed/escalate/block | Constitution conflict blocks; low-confidence/irreversible escalates; false-negative and excessive escalation measured separately |
+
+Parent dependency tiếp tục qua subplan riêng để giữ depth nội bộ ≤3.
+
+## W3 — Durable transaction và recovery
+
+Subplan `W3-P1`, tối đa `3` task.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W3-P1-T1 receipt integrity | `.agents/_tools/governed_reasoning/receipts.py`, `test_receipts.py`, `.agents/project-template/reasoning/.gitkeep` | Build/validate content hash, predecessor/supersession, cross-receipt bindings; define project storage | Tamper/wrong-project/dangling/stale rejected; project data excluded from release payload |
+| W3-P1-T2 plan/apply | `.agents/_tools/governed_reasoning/transactions.py`, `service.py`, `test_transactions.py` | Plan exact diff; HEAD/source/policy guards; lock/backup/atomic apply/receipt | No write before confirm; stale plan rejected; exact bounded writes only |
+| W3-P1-T3 rollback/recovery | `.agents/_tools/governed_reasoning/recovery.py`, `test_recovery.py`, `docs/context/current-status.md` | Recover stale lock; validate backup; rollback byte-for-byte; partial-loss fixtures | Crash/corruption recovery deterministic; invalid backup never restores |
+
+## W4 — Interface và routing projections
+
+Subplan `W4-P1`, tối đa `3` task.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W4-P1-T1 CLI | `.agents/_tools/agent_os_cli.py`, `.agents/_tools/governed_reasoning/test_cli.py` | Add plan/challenge/decide/validate/apply/rollback commands; regular bounded input | CLI is thin adapter; service parity; no implicit confirmation |
+| W4-P1-T2 MCP | `.agents/_tools/agent_os_mcp_server.py`, `.agents/_tools/governed_reasoning/test_mcp.py` | Expose read/plan and explicitly confirmed mutations; normalize paths | MCP/CLI return same reason semantics; no ambient authority |
+| W4-P1-T3 routing | `.agents/routing/capability-registry.json`, `.agents/routing/workflow-registry.json`, `.agents/workflows/planner.md`, `.agents/workflows/reviewer.md`, `.agents/_tools/governed_reasoning/test_routing.py` | Route governed decision requests; preserve reviewer boundary; avoid second router | Routing sync/fixture pass; AOS-17 delegation absent |
+
+## W5 — Integrated evidence envelope
+
+Subplan `W5-P1`, tối đa `3` task.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W5-P1-T1 adversarial | `.agents/_tools/governed_reasoning/test_adversarial.py`, `.agents/evals/governed-reasoning-adversarial.json`, `docs/evolution/aos-16/evidence/w5-adversarial-verification.json` | Mission drift, circular score, authority conflict, private payload, false escalation matrix | Declared cases pass; FN/FP escalation separate; zero observed critical failure wording |
+| W5-P1-T2 portability/recovery | `.agents/_tools/governed_reasoning/test_portability_recovery.py`, `docs/evolution/aos-16/evidence/w5-portability-recovery-verification.json` | Clean clone, path safety, CRLF, interruption, rollback | Exact critical set recovery within declared envelope; wrong-project fails closed |
+| W5-P1-T3 aggregate | `.agents/evals/agent-os-evals.json`, `.agents/_tools/run-agent-os-evals.py`, `docs/evolution/aos-16/evidence/w5-aggregate-verification.json`, `docs/context/current-status.md` | Register bounded shards; run local aggregate; freeze source tuple | Aggregate/local proof pass; no hosted claim; zero retry |
+
+## W6 — Review, release và handoff
+
+Subplan `W6-P1`, tối đa `3` task. W6 không mở AOS-17.
+
+| Task | Exact scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W6-P1-T1 cumulative review | `docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md`, `docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json`, `docs/evolution/aos-16/phase-charter.md`, `docs/context/current-status.md` | Review from accepted checkpoint; reconcile roadmap/code/receipts; remediate or stop | Reviewer verdict `PASS`/`PASS_AFTER_REMEDIATION`; zero unowned blocker/material finding |
+| W6-P1-T2 release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Freeze exact content; purity/provenance; build/verify manifest | Verified release binds exact content; application data preserved/excluded |
+| W6-P1-T3 terminal handoff | `docs/evolution/aos-16/handoff.md`, `docs/evolution/aos-16/phase-charter.md`, `docs/context/current-status.md`, `.agents/project/context/**` transaction output | Final review; durable handoff; refresh; zero active task | AOS-16 terminal state durable, doctors pass, Git clean/pushed; AOS-17 remains unopened |
+
+## Claim discipline
+
+Các exact scope trên là upper-bound candidate cho từng task, không phải quyền sửa
+trước claim. Inventory có quyền thu hẹp hoặc `STOP_AND_SPLIT`; mở rộng path, budget,
+behavior domain hoặc executable cases bắt buộc tạo/supersede subplan và claim mới.
+Không workstream nào được tự suy completion từ parent index.
