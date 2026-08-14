@@ -1,7 +1,7 @@
 # AOS-15 W6 — Parent registry và current boot card
 
 Trạng thái: **P0–P3a HANDED_OFF; BR5/NAV HANDED_OFF; P3b VERIFIED;
-P3c REVIEW DUE**
+P3c PASS_AFTER_REMEDIATION — RELEASE CHECKPOINT PENDING**
 
 Task authority hiện tại: Context Memory active task hoặc terminal handoff mới nhất
 
@@ -163,7 +163,7 @@ không sửa receipt và không materialize canonical catalog.
 | P3b2a2b | Add focused CLI integration acceptance and topology edge | Final Review `PASS`; claim `f3ecc49`; content checkpoint pending |
 | P3b2a3 | Bind compact summary to portability runner | Blocked by P3b2a2b |
 | P3b2b | Bind summaries into hosted workflow | Blocked by P3b2a3 |
-| P3c | Cumulative Phase Review, release và AOS-15 handoff | Review due; unblocked by P3b |
+| P3c | Cumulative Phase Review, release và AOS-15 handoff | Review `PASS_AFTER_REMEDIATION`; release checkpoint pending |
 
 ## BR remediation lane
 

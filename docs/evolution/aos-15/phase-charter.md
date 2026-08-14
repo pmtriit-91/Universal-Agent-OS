@@ -1,6 +1,7 @@
 # AOS-15 — Context Continuity dài hạn
 
-Trạng thái phase: **W1–W5 VERIFIED; W6 P3b VERIFIED, P3c REVIEW DUE**
+Trạng thái phase: **W1–W5 VERIFIED; W6/P3b VERIFIED; P3c
+PASS_AFTER_REMEDIATION, RELEASE CHECKPOINT PENDING**
 
 ## Vai trò và lịch sử projection
 

@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-13
+Cập nhật: 2026-08-14
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -17,7 +17,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `aos14-v9.1.0-canonical`.
 - Actual Genesis của canonical workspace vẫn state-aware `missing`; không có
   product truth hoặc success criterion nào được tự xác nhận từ quyền tiếp tục.
-- **AOS-15 W1–W5 VERIFIED; W6 ACTIVE.** W5 Continuity seal ở `e9c386b`;
+- **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; release checkpoint đang
+  chờ publish.** W5 Continuity seal ở `e9c386b`;
   catalog topology `complete`, `6/6` required reference available và rollback
   đã verify.
 - W6 SP0 control plane và SP1 safety contracts đã handoff. Windows-path collision,
@@ -550,11 +551,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-1. Đóng evidence/handoff P3b17; không dispatch hoặc rerun thêm cho P3b.
-2. Kích hoạt reviewer P3c và chạy Cumulative Phase Review Gate trên source/evidence
-   hợp nhất hiện tại.
-3. Chỉ release/handoff AOS-15 và mở AOS-16 khi verdict là `PASS` hoặc
-   `PASS_AFTER_REMEDIATION` và không còn blocker.
+1. Commit exact P3c verdict/evidence trên review head; không dispatch hoặc rerun thêm
+   cho P3b.
+2. Tạo verified manifest AOS-15 từ exact clean content head, sau đó ghi current
+   authority và durable handoff.
+3. Chỉ mở AOS-16 sau khi release/handoff AOS-15 hoàn chỉnh và Context Memory trở lại
+   terminal `FRESH` không còn active task AOS-15.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

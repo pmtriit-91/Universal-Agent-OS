@@ -517,5 +517,89 @@
       "AOS-15": "make the gate result a recoverable typed continuity reference",
       "AOS-17": "automate phase-transition orchestration and hard state-machine enforcement"
     }
+  },
+  "p3c_final_review": {
+    "schema_version": 1,
+    "audit_id": "roadmap-cumulative-review-aos15-w6-p3c",
+    "reviewed_at": "2026-08-14",
+    "checkpoint_start": "eec3a21b2d73ef5c952c3035c58503395bb30ed4",
+    "review_head": "c02633810e3725376eea38b66444d6057f16de41",
+    "interval": {
+      "commits": 1111,
+      "changed_paths": 947,
+      "added_lines": 102300,
+      "deleted_lines": 7224
+    },
+    "verdict": "pass-after-remediation",
+    "remaining_blockers": 0,
+    "remaining_material_findings": 0,
+    "current_verification": {
+      "lifecycle": "BOUND",
+      "core": "438/438 pass",
+      "aggregate_release_profile": "64/64 pass",
+      "aggregate_source_returncode": 0,
+      "aggregate_automatic_retries": 0,
+      "offline_portability": "83/83 pass",
+      "portability_source_returncode": 0,
+      "phase_review": "6/6 pass",
+      "documentation": "6/6 pass",
+      "portable_paths": "12/12 pass",
+      "release_provenance": "10/10 pass",
+      "publication": "4/4 pass",
+      "workflow_and_whitespace": "12/12 pass",
+      "release_package_purity": "1/1 pass"
+    },
+    "context_memory": {
+      "state": "FRESH",
+      "active_tasks": 1,
+      "receipts": 363,
+      "git_durable_receipts": 338,
+      "evidence_references": 2367,
+      "recoverable_references": 2344,
+      "legacy_unrecoverable_references": 23,
+      "raw_conversation_stored": false
+    },
+    "continuity_doctor": {
+      "state": "COMPLETE",
+      "topology_state": "complete",
+      "authority_state": "unavailable",
+      "reason_codes": [
+        "CONTINUITY_SOURCE_DRIFT",
+        "CONTINUITY_STATE_AWARE_SOURCE_MISSING"
+      ],
+      "classification": "expected fail-closed state while P3c and its source authorities are active; not claimed as available authority"
+    },
+    "hosted_acceptance": {
+      "run_id": 31716954881,
+      "run_number": 116,
+      "run_attempt": 1,
+      "head_sha": "5792782202c37bcde630baec3f9d89d083956ba5",
+      "range_base": "72d5eabb7004ea6dbeac4b4057cf68bc270b8146",
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "ubuntu": "62/62 + 83/83 pass",
+      "macos": "62/62 + 83/83 pass",
+      "windows": "62/62 + 83/83 pass",
+      "release_profile": true,
+      "redacted": true,
+      "source_returncodes_zero": true,
+      "automatic_reruns": 0
+    },
+    "post_hosted_delta": {
+      "production_continuity_changed": false,
+      "hosted_workflow_changed": false,
+      "added_eval_ids": [
+        "hosted-failure-discipline"
+      ],
+      "added_eval_focused": "7/7 pass",
+      "current_aggregate": "64/64 pass"
+    },
+    "nonblocking_disclosures": [
+      "canonical workspace Genesis remains state-aware missing",
+      "current continuity authority is unavailable under detected source drift and is not loaded",
+      "23 immutable legacy handoff evidence references remain unrecoverable and disclosed",
+      "public publication remains separately blocked by project license and public-boundary gates"
+    ],
+    "release_eligible": true,
+    "verified_release_claimed": false
   }
 }

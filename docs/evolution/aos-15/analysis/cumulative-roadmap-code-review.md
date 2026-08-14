@@ -1,8 +1,10 @@
-# Tổng review code và integrity từ đầu roadmap đến AOS15-W2
+# Tổng review code và integrity từ đầu roadmap đến AOS15-W6/P3c
 
-Trạng thái: **PASS_AFTER_REMEDIATION — CHECKPOINTED, AOS15-W3 READY**
+Trạng thái: **PASS_AFTER_REMEDIATION — P3C ACCEPTED, AOS-15 RELEASE READY**
 
 Audit ID: `roadmap-cumulative-review-aos15-w2`
+
+P3c audit ID: `roadmap-cumulative-review-aos15-w6-p3c`
 
 Base được review: `f944abe76465444dfec63b9ebb9dd3073609ca27`
 
@@ -47,6 +49,64 @@ không trở thành authority thứ hai.
 
 Evidence máy đọc được:
 [`cumulative-roadmap-review-verification.json`](../evidence/cumulative-roadmap-review-verification.json).
+
+## P3c final cumulative review — 2026-08-14
+
+### Verdict
+
+**PASS_AFTER_REMEDIATION.** Review từ durable checkpoint đã chấp nhận
+`eec3a21b2d73ef5c952c3035c58503395bb30ed4` đến exact review head
+`c02633810e3725376eea38b66444d6057f16de41`: `1.111` commit, `947` path,
+`102.300` dòng thêm và `7.224` dòng xóa. Không còn blocker hoặc material finding
+chưa có owner trong phạm vi AOS-15. Phase đủ điều kiện tạo verified release riêng;
+verdict này chưa tự nhận manifest release đã được publish.
+
+Kết quả `PASS_AFTER_REMEDIATION` bảo toàn lịch sử CR-F01–CR-F10 và toàn bộ W6
+remediation; nó không đổi các failure run thành pass. Runs #107–#115 tiếp tục là
+failure evidence bất biến. Run #116 là exact hosted acceptance duy nhất thỏa gate.
+
+### Bằng chứng hiện tại
+
+- Core/release tree `438/438`, lifecycle `BOUND`; manifest hiện tại là
+  `working-baseline`, chưa phải verified release AOS-15.
+- Aggregate release profile trên review head đạt `64/64`, source return code `0`,
+  zero failure và zero automatic retry. Direct offline portability đạt `83/83`,
+  source return code `0` và zero failure.
+- Phase-review `6/6`, documentation `6/6`, portable paths `12/12`, release
+  provenance `10/10`, publication `4/4`, workflow/committed-whitespace `12/12` và
+  release package purity `1/1` đều pass.
+- Context Memory `FRESH`, đúng một active task P3c, `363` receipt và `2.367`
+  evidence reference; `2.344` recoverable, đúng `23` legacy reference không thể
+  phục hồi đã disclosure, không rewrite. `raw_conversation_stored=false`.
+- Run #116 (`31716954881`) bind head `5792782`, range base `72d5eab` và workflow
+  digest `306350f2…`; Ubuntu/macOS/Windows cùng đạt `62/62 + 83/83`, release profile,
+  redacted, source return code `0`, attempt `1`, zero rerun.
+- Từ head #116 đến review head không đổi production Continuity hoặc hosted workflow.
+  Delta release-owned duy nhất là Runtime Kernel/debugging contract và một focused
+  eval `hosted-failure-discipline`; fixture đạt `7/7` và nằm trong aggregate hiện tại.
+
+### Disclosure không chặn release
+
+1. Actual Genesis của canonical workspace vẫn state-aware `missing`, đúng phase
+   boundary; AOS-15 không tự tạo constitution thay owner.
+2. Continuity doctor hiện có topology `complete` nhưng authority `unavailable` vì
+   active P3c làm release/context/roadmap/status/ledger drift khỏi canonical snapshot.
+   Runtime trả `CONTINUITY_SOURCE_DRIFT` và không load state stale làm authority.
+   Clean-clone, partial-loss, multi-generation và terminal source-identical controls
+   đã pass; report không nói quá current drift thành authority `available`.
+3. `23` historical handoff reference mất exact byte là limitation đã được CR-F01
+   checkpoint; validator tiếp tục disclosure đúng số lượng và mọi receipt v2 mới
+   vẫn Git-durable. Đây không phải finding mới và không được dựng provenance giả.
+4. Public publication vẫn bị chặn độc lập bởi `PROJECT_LICENSE_MISSING` cùng các
+   owner/security gate liên quan; verified engineering release không tự bật public.
+
+### Kết luận gate
+
+Mọi workstream W1–W6, current source, provenance, durability, privacy/redaction,
+schema/runtime parity, recovery, portability và hosted claim bắt buộc đã được review.
+Không cần rewrite hoặc remediation source mới trong P3c. Bước tiếp theo hợp lệ là
+content checkpoint của verdict, verified manifest AOS-15 trên exact clean content
+head, sau đó cập nhật current authority và durable handoff trước khi mở AOS-16.
 
 ## Phạm vi và phương pháp
 
