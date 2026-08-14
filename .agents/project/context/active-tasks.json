@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w4-p0-t2-policy-scaffold",
-      "title": "Add a restrictive unbound governed reasoning policy scaffold",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/project-template/reasoning/policy.json",
-        ".agents/_tools/governed_reasoning/test_policy_scaffold.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "353deea12bc3a211da930e868989128f4e5bb6cf",
-      "status": "active",
-      "claimed_at": "2026-08-14T13:54:58Z",
-      "updated_at": "2026-08-14T13:54:58Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-9ece6daf632bf489273fd191.json",
-        "docs/evolution/aos-16/analysis/w1-domain-inventory.md",
-        "docs/evolution/aos-16/decisions/w1-authority-and-storage-decision.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        ".agents/core/contracts/governed-reasoning-policy.schema.json",
-        ".agents/_tools/governed_reasoning/contracts.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "496179b9ff57549f20da3b6daec803360d575e52b3ac43195d61424d2c820643"
+    "sha256": "094fcca32811c8e84b341ebe14579c5fa54fb472f71d70eb580b139571153c52"
   }
 }

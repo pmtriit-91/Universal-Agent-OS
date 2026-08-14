@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c818ce1902fb6e6efa2cdf7e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w4-p0-t2-policy-scaffold",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660",
+  "created_at": "2026-08-14T14:08:40Z",
+  "verified_outcomes": [
+    "TDD RED observed 0/6 before the policy artifact existed; GREEN reached 6/6 after the artifact and release-manifest binding were added.",
+    "The release-owned template is unbound-consumer, restrict-only and fail-closed; it is not current project authority and no application-owned project/reasoning/policy.json was created.",
+    "Capacity Gate ADMITTED: source/test growth 63/160 lines, documentation growth 0/0, data growth 842/8192 bytes and direct _tools root 40/40.",
+    "All governed_reasoning test scripts returned ok/exit 0; scoped Ruff and Pyright passed; Core matched 468/468; Lifecycle was BOUND, Genesis revision 2 confirmed and Context Memory FRESH.",
+    "Final Review PASS_AFTER_REMEDIATION: manifest-key, unused-import and Capacity-envelope harness defects were corrected without changing policy semantics. Content commit 919795f5bd6ebb211e9c9c680cac2ca8773ee660 was pushed."
+  ],
+  "unresolved_risks": [
+    "An actual project policy remains application-owned and must not be initialized or treated as authority implicitly.",
+    "The adapter-neutral governed-reasoning service facade remains W4-P0-T3 and must preserve explicit confirmation, immutable applied receipts and interrupted-create-only recovery.",
+    "CLI/MCP/routing W4-P1, W5 integrated evidence and W6 cumulative review/release/terminal handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff commit and Context Memory refresh are FRESH with zero active task, claim only AOS-16 W4-P0-T3 adapter-neutral service facade with a new exact-scope Capacity envelope and TDD; do not mutate CLI or MCP in that task.",
+  "evidence": [
+    {
+      "path": ".agents/project-template/reasoning/policy.json",
+      "sha256": "57d482147573c18e993043aa5620816b0aed6e95ad352fc175825ecf682284ce",
+      "git_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_policy_scaffold.py",
+      "sha256": "c95c6e7d707345d90ca82eae112601ca2be7cca9fee38362c7b9c6e0b5deb420",
+      "git_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "36652088a5a07d7b2467871c76e99426250657acd959f379710e431824d456cc",
+      "git_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660"
+    },
+    {
+      "path": ".agents/core/contracts/governed-reasoning-policy.schema.json",
+      "sha256": "073d7d5648cdc00a9e997bd29b9f1fb712c8201eed286b0606b0929187f1f547",
+      "git_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/contracts.py",
+      "sha256": "ea2e0ff2e49051aa7819e69891c6cfebff10aaaadd4ea9e4d1f3d4c33175a39f",
+      "git_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "919795f5bd6ebb211e9c9c680cac2ca8773ee660"
+    }
+  ],
+  "content_sha256": "f82127e3f6689a7044c866b48abf5f6c633e94e83094d0438ddf73121ccd3065"
+}
