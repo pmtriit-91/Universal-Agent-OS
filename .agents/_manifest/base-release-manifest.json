@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w2-planning-working",
-  "created_at": "2026-08-14T10:02:17Z",
+  "release_id": "aos16-w2-critic-working",
+  "created_at": "2026-08-14T10:08:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "718b6ac4b537a10640cd23ad82b1aede6239c459"
+    "created_from_repository_head": "f75c9b785d94273b5fa3c788f345e5f4ba41aa0a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1023,6 +1023,11 @@
       "sha256": "e8669420dc3db376103e81edd82066dffbfc2796b1b48f41b29ce7b1e0cf524b"
     },
     {
+      "path": "_tools/governed_reasoning/challenge.py",
+      "type": "file",
+      "sha256": "340177fb4e11441205b1a51d1e220ec3a2befdb1b418e97c5fa5e8115022d3a6"
+    },
+    {
       "path": "_tools/governed_reasoning/contracts.py",
       "type": "file",
       "sha256": "ea2e0ff2e49051aa7819e69891c6cfebff10aaaadd4ea9e4d1f3d4c33175a39f"
@@ -1036,6 +1041,11 @@
       "path": "_tools/governed_reasoning/test_authority.py",
       "type": "file",
       "sha256": "94f50ca017abc9583052712debdf708dc431704be51c0fc88a39582d156ee563"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_challenge.py",
+      "type": "file",
+      "sha256": "94ffce2e9baf00c93fd331c2b296888ddc67e8df21e2f43706eb2796055a8642"
     },
     {
       "path": "_tools/governed_reasoning/test_planning.py",
