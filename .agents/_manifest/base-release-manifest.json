@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w4-preflight-working",
-  "created_at": "2026-08-14T13:48:46Z",
+  "release_id": "aos16-w4-policy-scaffold-working",
+  "created_at": "2026-08-14T13:58:19Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "adae0679fd5bb9ee719847135063c1683ccc642e"
+    "created_from_repository_head": "353deea12bc3a211da930e868989128f4e5bb6cf"
   },
   "excluded_scopes": [
     "project/**",
@@ -1088,6 +1088,11 @@
       "sha256": "923aa03b1796fb0a354f1d23f41dcbd0f68383b23a4f6fb09759a4a591709cbe"
     },
     {
+      "path": "_tools/governed_reasoning/test_policy_scaffold.py",
+      "type": "file",
+      "sha256": "c95c6e7d707345d90ca82eae112601ca2be7cca9fee38362c7b9c6e0b5deb420"
+    },
+    {
       "path": "_tools/governed_reasoning/test_receipts.py",
       "type": "file",
       "sha256": "1023c5b69b87d93e938324c17ae13f739c54fe2e3de19f9509b433be3a380299"
@@ -2021,6 +2026,11 @@
       "path": "project-template/reasoning/.gitkeep",
       "type": "file",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "project-template/reasoning/policy.json",
+      "type": "file",
+      "sha256": "57d482147573c18e993043aa5620816b0aed6e95ad352fc175825ecf682284ce"
     },
     {
       "path": "project-template/skill-config.json",
