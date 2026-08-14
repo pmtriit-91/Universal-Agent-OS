@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "id": "handoff-10763c168dc3fd3026c3d654",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w3-p3-t1-state-sync",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367",
+  "created_at": "2026-08-14T13:38:10Z",
+  "verified_outcomes": [
+    "Governed-reasoning topology now registers ten explicit one-way executable owners and focused shards, including W3 receipt integrity, receipt transaction, canonical service boundary and interrupted-create recovery modules.",
+    "AOS-16 charter, finite decomposition and current-state authority now record all W3 implementation/remediation handoffs and keep W4 blocked until this exact reconciliation handoff is durable; the six-axis rubric remains advisory challenge input only.",
+    "Final Review is PASS_AFTER_REMEDIATION because the first status summary understated documentation growth; replayed Capacity is ADMITTED at 0/100 source-test lines, 17/360 documentation lines, 1620/24576 data bytes and root 40/40.",
+    "Fresh verification passed governed-reasoning aggregate 125/125, documentation and phase-review 6/6 plus 6/6, scoped Ruff, Pyright, Core 466/466, Lifecycle BOUND and Genesis revision 2 confirmed. Content checkpoints 0ba3c845ccdfde67642c359d10282c86163158fe and d05a6ecc0e5fddcf9b8e0751eec58195107a2367 were committed and pushed."
+  ],
+  "unresolved_risks": [
+    "GovernedReasoningService recovery exposure and CLI/MCP/routing adapters remain W4 work; no interface may add ambient authority or weaken the immutable applied-receipt boundary.",
+    "W5 integrated evidence, W6 cumulative review/release/terminal handoff and any required hosted multi-OS evidence remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff is committed, Context Memory is refreshed to FRESH and zero active task is confirmed, claim only AOS-16 W4-P1-T1 CLI with a new exact-scope Capacity envelope; do not open AOS-17.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/topology.json",
+      "sha256": "6832493b27cd296b069371cdc5d555dc8ab76be2d1c3acd848d5e283782f0cb4",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_authority.py",
+      "sha256": "f31d8344693d4ebf62f13753ef7204a5d1b2bd100f98d7370b47b89ea673c549",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": "docs/evolution/aos-16/phase-charter.md",
+      "sha256": "6b19382cdadeb97c07d24e429490ad27c1d10e95057f4517de6a1ea5e9f08490",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ff8d35bd565302e5414111af036fefd430f8dee93484920a915b80a1a333a08e",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "b4edda77002210a8e2507a27e167b3b137704ea4a6398170f44bdaf1f8f79832",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "03310e19b260f94622aa0e3f668223ea227015faa9b912f0b1bd2b40a6b27182",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-e260f398cbf6c2ab40eeab7e.json",
+      "sha256": "88ec7d62c2af2b6d2a12bcd045e5cb98b478f4b9add97cba5df4b69cf8e70ec9",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-3f5432c2489433afceae277a.json",
+      "sha256": "8d824e59bbde32d7761043f6fb5dd031e27ae4d7051fabb5ceba687d62f4d4c6",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-6b58a4a84693c90ad84f5b28.json",
+      "sha256": "9506ef9a8a24fe607a77b89c629ef03751062802e1db85c4f38134e316b767ff",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-dc3779b7b4a0b2a468d6d6c9.json",
+      "sha256": "6d6c538678602279702848675692d0445c1801dbba11301c485379ef14e197de",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "d05a6ecc0e5fddcf9b8e0751eec58195107a2367"
+    }
+  ],
+  "content_sha256": "790ab8f21a22914218903b0d9111f323cf4e81b059e286212d1978bbecfd18d7"
+}

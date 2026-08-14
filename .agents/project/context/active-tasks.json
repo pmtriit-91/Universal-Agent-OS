@@ -1,41 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w3-p3-t1-state-sync",
-      "title": "Reconcile W3 transaction owners and present phase state before W4",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/governed_reasoning/topology.json",
-        ".agents/_tools/governed_reasoning/test_authority.py",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "0ba3c845ccdfde67642c359d10282c86163158fe",
-      "status": "active",
-      "claimed_at": "2026-08-14T13:16:16Z",
-      "updated_at": "2026-08-14T13:34:45Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-e260f398cbf6c2ab40eeab7e.json",
-        ".agents/project/context/handoffs/handoff-3f5432c2489433afceae277a.json",
-        ".agents/project/context/handoffs/handoff-6b58a4a84693c90ad84f5b28.json",
-        ".agents/project/context/handoffs/handoff-dc3779b7b4a0b2a468d6d6c9.json",
-        ".agents/_tools/governed_reasoning/topology.json",
-        ".agents/_tools/governed_reasoning/test_authority.py",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/context/current-status.md",
-        "docs/work-governance-contract.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "47e59419da0f8235ef6f089bfb5dedc4198c0233c42e5e32abdaaf823da700f2"
+    "sha256": "7b534602a36b56d0299afe9f1f6d40e5a816ba796c89b414594ea5e4874932e8"
   }
 }
