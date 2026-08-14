@@ -565,9 +565,11 @@ freeze authority/storage/cardinality tại
 decision `AOS16-D-W1-AUTHORITY-STORAGE-001`; handoff là
 `handoff-39c7aeab7da5f2aab14be216`. W1 schemas đã checkpoint tại `f7dfb62`, manifest
 omission được split và đóng tại working Core `445/445`, handoff
-`handoff-d2ba708af3b289d9e0a614c6`. W1-P1-T3 đang implement shared contract/authority;
-planning, critic và decision engine vẫn chưa mở. Không dispatch hoặc rerun hosted
-verification chỉ để xác nhận lại evidence AOS-15 không đổi.
+`handoff-d2ba708af3b289d9e0a614c6`. W1-P1-T3 đã checkpoint tại `7682cf0`: shared
+contract/authority pass `18/18`, capacity `340/420`, Core `449/449`, Lifecycle
+`BOUND` và Genesis `confirmed`; Final Review là `PASS_AFTER_REMEDIATION`. Durable W1
+handoff là gate kế tiếp; planning, critic, decision engine và W2 vẫn chưa mở. Không
+dispatch hoặc rerun hosted verification chỉ để xác nhận lại evidence AOS-15 không đổi.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

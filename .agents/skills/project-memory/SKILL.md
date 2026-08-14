@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w1-p1-t3-authority` — Implement fail-closed governed reasoning contract and authority resolution (owner: `Agent OS Codex`, base: `94b65ee20561`)
+- `aos16-w1-p1-t3-authority` — Implement fail-closed governed reasoning contract and authority resolution (owner: `Agent OS Codex`, base: `7682cf0fdf89`)
