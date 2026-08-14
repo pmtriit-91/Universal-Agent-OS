@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000288",
+  "sequence": 288,
+  "records": [
+    {
+      "id": "aos16-w2-p1-t2-critic",
+      "title": "Implement bounded governed critic normalization",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/challenge.py",
+        ".agents/_tools/governed_reasoning/test_challenge.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d40b9b0756810e8178177a102e7e2e7017f0651f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-14T10:06:07Z",
+      "updated_at": "2026-08-14T10:10:04Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a4215e9e705fb33fa5a74d3d.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        ".agents/core/contracts/governed-challenge-receipt.schema.json",
+        ".agents/_tools/governed_reasoning/contracts.py",
+        ".agents/_tools/governed_reasoning/planning.py",
+        ".agents/_tools/governed_reasoning/challenge.py",
+        ".agents/_tools/governed_reasoning/test_challenge.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000287",
+  "successor": null
+}
