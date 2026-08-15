@@ -1,7 +1,35 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w5-p1-t1-adversarial",
+      "title": "Verify governed reasoning against the bounded adversarial envelope",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/test_adversarial.py",
+        ".agents/evals/governed-reasoning-adversarial.json",
+        "docs/evolution/aos-16/evidence/w5-adversarial-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "c7cfe89b90418b460ea8bf1ed7ed28721126097c",
+      "status": "active",
+      "claimed_at": "2026-08-15T02:33:25Z",
+      "updated_at": "2026-08-15T02:33:25Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-f3fd863d6d52868e22462cfc.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/analysis/constitution-and-architecture-challenge.md",
+        ".agents/project/genesis-projection.json",
+        ".agents/_tools/governed_reasoning/authority.py",
+        ".agents/_tools/governed_reasoning/challenge.py",
+        ".agents/_tools/governed_reasoning/decision.py",
+        ".agents/_tools/governed_reasoning/policy.py",
+        ".agents/_tools/governed_reasoning/contracts.py",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
