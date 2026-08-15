@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6d6c76f834133d6387e70f96",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w5-p1-t1-adversarial",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996",
+  "created_at": "2026-08-15T02:39:22Z",
+  "verified_outcomes": [
+    "TDD RED was observed at 17/19 because the integrated fixture envelope and verification evidence were absent; GREEN reached 19/19 after those exact bounded artifacts were added.",
+    "The local test-fixture-only envelope covers mission drift, correlated critic clearance, circular success scoring, constitution and stale-intent conflicts, irreversible action without approval, invalid transaction gates, matching authority, raw/private payload rejection and escalation metrics.",
+    "The six-row permission/risk disposition matrix observed the expected proceed/escalate/block result in every row: false-negative escalation count 0 and excessive escalation count 0, while an injected-error fixture proved the two metrics remain independently observable.",
+    "Evidence claims only zero observed critical failure in the declared local adversarial envelope and explicitly denies absolute guarantee, field maturity and hosted/platform coverage; no application-owned policy was initialized or inferred.",
+    "Capacity Gate was ADMITTED at 400/420 source-test lines, 0 documentation lines, 3436/32768 data bytes, 19/20 executable cases and direct _tools root cardinality 40/40.",
+    "All 15 governed_reasoning test scripts returned ok; fourteen numeric shards reported 193/193 and the receipt shard returned ok without numeric counters. Documentation 6/6, phase-review 6/6, portable paths 12/12, provenance 10/10, routing sync, Ruff, Pyright, JSON, compile and diff checks passed. Core matched 473/473; Lifecycle was BOUND, Genesis revision 2 confirmed and Context Memory FRESH.",
+    "Final Review PASS: fixture authority, privacy boundary, constitutional wording, scope and successor separation were clean with no blocker or material finding. Content commit d969e7a6dcad75b77d7e2bd4799a3024435c7996 was pushed."
+  ],
+  "unresolved_risks": [
+    "The actual project reasoning policy remains application-owned and absent; this local fixture evidence is not policy authority.",
+    "The handoff commit requires a Context Memory refresh before the portability/recovery task claim so refreshed Git evidence remains FRESH.",
+    "W5-P1-T2 portability/recovery, W5-P1-T3 aggregate and all W6 nodes remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff is committed/pushed and Context Memory is refreshed to FRESH with zero active task, claim only AOS-16 W5-P1-T2 portability/recovery under its exact-scope Capacity envelope and TDD; preserve the declared critical-set boundary and do not open AOS-17.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/test_adversarial.py",
+      "sha256": "d754daf2287d1f57abc2627a73c2fa145de629357a6a3a7a335951f05fa89c9a",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": ".agents/evals/governed-reasoning-adversarial.json",
+      "sha256": "566ad5f7d7326372b86bf5b58206e9ca26c229c74b2aa97976060fb87312986d",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/w5-adversarial-verification.json",
+      "sha256": "01a883db15e0abb7309590543800bd26606aa3437ae3dceaa5f6db31bf59fc5f",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/authority.py",
+      "sha256": "e8669420dc3db376103e81edd82066dffbfc2796b1b48f41b29ce7b1e0cf524b",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/challenge.py",
+      "sha256": "340177fb4e11441205b1a51d1e220ec3a2befdb1b418e97c5fa5e8115022d3a6",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/decision.py",
+      "sha256": "1a47827dddb3944112dcf4668e3574a02af95c666c4129ca74755a50482eb539",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/policy.py",
+      "sha256": "5d59001c3fffdc352f930ac3b9da31dadf9623012ee1a7e6c11bf55df07cb3f4",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": ".agents/project/genesis-projection.json",
+      "sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e42b0493f9aeac2977b5a2ebdde77c91a5c0873724562dcb78415a2853797ddb",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "d969e7a6dcad75b77d7e2bd4799a3024435c7996"
+    }
+  ],
+  "content_sha256": "f3458f49ff0e7591a19cf7cacc9caf3e5b134e5b11a41ac4618feb9e63a4ccbf"
+}
