@@ -33,6 +33,7 @@ from agent_os_genesis_transactions import GenesisService
 from agent_os_lifecycle import doctor
 from agent_os_publication import audit as publication_audit
 from agent_os_transactions import TransactionService
+from governed_reasoning.service import GovernedReasoningService
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -189,6 +190,24 @@ def main() -> None:
     genesis_apply_projection.add_argument("--confirm", action="store_true")
     genesis_recover = genesis.add_parser("recover")
     genesis_recover.add_argument("--confirm", action="store_true")
+
+    reasoning = top.add_parser("reasoning").add_subparsers(dest="action", required=True)
+    reasoning_validate = reasoning.add_parser("validate")
+    reasoning_validate.add_argument("kind", choices=["request", "plan", "challenge", "decision", "policy"])
+    reasoning_validate.add_argument("input")
+    for action in ("plan", "challenge", "decide"):
+        reasoning.add_parser(action).add_argument("input")
+    reasoning_persist = reasoning.add_parser("persist")
+    reasoning_persist.add_argument("kind", choices=["plan", "challenge", "decision"])
+    reasoning_persist.add_argument("input")
+    reasoning_persist.add_argument("--source-receipt-id", action="append", default=[])
+    reasoning_persist.add_argument("--expiry-seconds", type=int, default=900)
+    reasoning_apply = reasoning.add_parser("apply")
+    reasoning_apply.add_argument("--plan", required=True)
+    reasoning_apply.add_argument("--confirm", action="store_true")
+    reasoning_recover = reasoning.add_parser("recover")
+    reasoning_recover.add_argument("--transaction", required=True)
+    reasoning_recover.add_argument("--confirm", action="store_true")
 
     memory = top.add_parser("memory").add_subparsers(dest="action", required=True)
     memory.add_parser("doctor")
@@ -366,6 +385,47 @@ def main() -> None:
             result = service.apply_projection(args.plan, args.confirm)
         else:
             result = service.recover(args.confirm)
+    elif args.area == "reasoning":
+        working_agent_root = Path.cwd() / ".agents"
+        service = GovernedReasoningService(
+            working_agent_root
+            if working_agent_root.is_dir() and not working_agent_root.is_symlink()
+            else ROOT
+        )
+        if args.action == "apply":
+            result = service.apply_receipt(args.plan, confirm=args.confirm)
+        elif args.action == "recover":
+            result = service.recover_receipt(args.transaction, confirm=args.confirm)
+        else:
+            document, input_error = read_json_input(args.input)
+            if input_error:
+                result = {"ok": False, "error": {"code": "GOVERNED_REASONING_INPUT_INVALID", "message": input_error}}
+            elif args.action == "validate":
+                result = service.validate_artifact(args.kind, document)
+            elif args.action == "persist":
+                result = service.plan_receipt(
+                    args.kind,
+                    document,
+                    args.source_receipt_id,
+                    expiry_seconds=args.expiry_seconds,
+                )
+            else:
+                required = {
+                    "plan": {"request", "policy", "snapshot", "draft"},
+                    "challenge": {"request", "plan", "policy", "draft"},
+                    "decide": {"request", "plan", "challenge", "policy", "draft", "snapshot"},
+                }[args.action]
+                authority = document.get("authority", {}) if isinstance(document, dict) else None
+                authority_required = {"expected_authority_sha256"} if args.action == "challenge" else {"current_intent_sha256"}
+                authority_allowed = authority_required if args.action == "challenge" else authority_required | {"current_approval_sha256", "approval_required", "transaction_gates_valid", "constitution_conflict"}
+                if not isinstance(document, dict) or not required <= set(document) or not isinstance(authority, dict) or not authority_required <= set(authority) <= authority_allowed:
+                    result = {"ok": False, "error": {"code": "GOVERNED_REASONING_INPUT_INVALID", "message": "input envelope or authority is invalid"}}
+                elif args.action == "plan":
+                    result = service.normalize_plan(document["request"], document["policy"], document["snapshot"], document["draft"], **authority)
+                elif args.action == "challenge":
+                    result = service.normalize_challenge(document["request"], document["plan"], document["policy"], document["draft"], **authority)
+                else:
+                    result = service.normalize_decision(document["request"], document["plan"], document["challenge"], document["policy"], document["draft"], document["snapshot"], **authority)
     elif args.area == "memory":
         service = ContextMemoryService()
         if args.action == "doctor":

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w4-service-facade-working",
-  "created_at": "2026-08-14T14:16:24Z",
+  "release_id": "aos16-w4-cli-working",
+  "created_at": "2026-08-15T02:07:06Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "3009e33974da3e1723dbb2f657ab3bcd6dd9b639"
+    "created_from_repository_head": "ba1e0b96232be93e3cd17a8b1281692752b55394"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "894f525b09d73d4e802ebf7f69af8d84ed7f326a17cdfd3c9eb2e79368edd11d"
+      "sha256": "a16497975d64d9544f4a37b52a7642794c7d39580e94d9acdd244c724297517a"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -1071,6 +1071,11 @@
       "path": "_tools/governed_reasoning/test_challenge.py",
       "type": "file",
       "sha256": "94ffce2e9baf00c93fd331c2b296888ddc67e8df21e2f43706eb2796055a8642"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_cli.py",
+      "type": "file",
+      "sha256": "65ec062ef9dbe1bb50a43a9c3d7155b4429275b4b9c24dac022f0805099e0511"
     },
     {
       "path": "_tools/governed_reasoning/test_decision.py",
