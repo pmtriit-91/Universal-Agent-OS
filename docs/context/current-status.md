@@ -19,7 +19,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
   confirmation receipt bind đủ `15` constitutional truth group và projection không
   chiếu assumptions/unknowns.
-- **AOS-16 đang ACTIVE tại W6 cumulative review checkpoint.** W1–W3 và toàn bộ W4 đã có
+- **AOS-16 đang ACTIVE tại W6 release remediation.** W1–W3 và toàn bộ W4 đã có
   durable handoff. W4 routing handoff tại `handoff-f3fd863d6d52868e22462cfc`;
   planner sở hữu governed decision, reviewer giữ adversarial/cumulative boundary,
   không tạo router thứ hai và AOS-17 vẫn chưa mở. W5 adversarial handoff tại
@@ -39,7 +39,16 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `1/1 + 3/3 + 10/10 + 4/4 + 2/2`, Core `474/474`. Gate trả
   `PASS_AFTER_REMEDIATION` sau khi đồng bộ phase charter/current status đang lag;
   còn `0` blocker/material/unowned material finding. Review checkpoint/handoff và
-  refresh phải đóng trước W6-P1-T2 release.
+  refresh đã đóng tại content `5433828`, handoff
+  `handoff-56f52807073175ab46e0d666`, refresh `f05fa5b`. W6-P1-T2 local release
+  replay đạt aggregate `66/66`, portability `83/83`, package/provenance/update
+  `1/1 + 3/3 + 10/10 + 4/4 + 2/2` và Core `474/474`. Hosted run
+  [#117](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31862772432)
+  trên exact head `a8773eb`, AOS-15 range base `38a2679` và workflow digest
+  `306350f…` pass Ubuntu/macOS nhưng Windows chỉ đạt aggregate `63/65`; portability
+  và whitespace bị skip theo upstream failure. Hai blocker thuộc Genesis fixture
+  Git-canonical newline và lifecycle-eval supervision/diagnostics; zero rerun,
+  verified manifest chưa được tạo và task trả `STOP_AND_SPLIT`.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -575,10 +584,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất bounded `aos16-w6-p1-t1-cumulative-review`: Final Review, content
-checkpoint, commit/push, durable handoff rồi refresh Context Memory. Chỉ sau đó mới
-claim `aos16-w6-p1-t2-release`; không dispatch hosted verification và không mở
-AOS-17.
+Checkpoint và handoff bounded failure evidence của `aos16-w6-p1-t2-release`, sau đó
+claim một decomposition child để tách riêng Genesis fixture portability và lifecycle
+eval supervision/diagnostics. Mỗi remediation có Capacity envelope, focused local
+reproduction, full relevant local acceptance, Final Review và handoff riêng. Chỉ
+sau đó mới pin một tuple mới và dispatch đúng một hosted release run; không rerun
+run #117, không build verified manifest và không mở AOS-17 khi ba-platform gate còn
+đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
