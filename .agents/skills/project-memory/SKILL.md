@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w6-p1-t2-release` — Publish the verified AOS-16 governed reasoning release (owner: `Agent OS Codex`, base: `f05fa5b50521`)
+- `aos16-w6-p1-t2-release` — Publish the verified AOS-16 governed reasoning release (owner: `Agent OS Codex`, base: `5c11b5429281`)
