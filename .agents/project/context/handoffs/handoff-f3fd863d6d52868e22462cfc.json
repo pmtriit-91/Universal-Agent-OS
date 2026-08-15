@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f3fd863d6d52868e22462cfc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w4-p1-t3-routing",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688",
+  "created_at": "2026-08-15T02:29:30Z",
+  "verified_outcomes": [
+    "TDD RED was observed at 6/16 before routing projections were implemented; focused routing acceptance reached 16/16 after the existing architecture_refactor capability and planner/reviewer workflows were extended.",
+    "Governed decision requests route explicitly to planner and adversarial challenge requests route explicitly to reviewer while both select the existing DEEP architecture_refactor capability; no second router, capability owner or workflow owner was introduced.",
+    "Planner and reviewer boundaries require confirmed authority evidence, preserve explicit persistence/recovery confirmation, disclose correlated critic relation, require counterexample/falsification and keep the Cumulative Phase Review Gate separate.",
+    "Ordinary feature routing remains standard_feature; AOS-17 and delegation are absent, and the application-owned reasoning policy was not initialized or inferred from the release template.",
+    "Capacity Gate was ADMITTED at 202/280 source-test lines, 34/120 documentation lines, 490/8192 data bytes and direct _tools root cardinality 40/40.",
+    "All 14 governed_reasoning test scripts returned ok; thirteen numeric shards reported 174/174 and the receipt shard returned ok without numeric counters. Routing sync, documentation 6/6, phase-review 6/6, portable paths 12/12, provenance 10/10, Ruff, Pyright and compile checks passed. Core matched 472/472; Lifecycle was BOUND, Genesis revision 2 confirmed and Context Memory FRESH.",
+    "Final Review PASS_AFTER_REMEDIATION: a real resolver probe exposed governed-decision workflow fallback despite correct capability routing; the planner trigger and regression fixture were tightened, then focused, aggregate, governance, capacity and doctor verification were rerun clean. Content commit 4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688 was pushed."
+  ],
+  "unresolved_risks": [
+    "The actual project reasoning policy remains application-owned and absent; W5 must continue to fail closed and must not treat the unbound release template as current authority.",
+    "The handoff commit requires a Context Memory refresh before the W5 task claim so refreshed Git evidence remains FRESH.",
+    "W5 integrated adversarial/privacy/recovery/portability evidence and W6 cumulative review/release/terminal handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff is committed/pushed and Context Memory is refreshed to FRESH with zero active task, claim only AOS-16 W5-P1-T1 adversarial verification under its exact-scope Capacity envelope and TDD; keep field maturity thresholds non-constitutional and do not open AOS-17.",
+  "evidence": [
+    {
+      "path": ".agents/routing/capability-registry.json",
+      "sha256": "0bb8705df50d9cfe7bd0997dd95f1bb05f43eb53382bfe98ba62073e1fe86c4c",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": ".agents/routing/workflow-registry.json",
+      "sha256": "61874bd863826f864ef687c98b91af1e91127552a8fa9a8e9c7edd50d360ee84",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": ".agents/workflows/planner.md",
+      "sha256": "9e18c54995f39093327952928a5f1167d93f0d3468ab2d3c8a926bcae130c12a",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": ".agents/workflows/reviewer.md",
+      "sha256": "175c34de2fb8f48c5f5b99afff289c5ae5c230d868503e3836931ac8fd14fa20",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_routing.py",
+      "sha256": "5918e9b63592d06291757774f54979064ee044169bcf6ec3ff9cda06c6e9b4e8",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": ".agents/_tools/agent_os_resolver.py",
+      "sha256": "77442cd46d5ebfdda30c4bef4623e91de42ca0765bbd62ebfeddb11c1ef501ce",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/service.py",
+      "sha256": "4c150c7e8c7b3f1d98bbf5eb1a4d0362d05c4934893d71925ffaf9942099fdcd",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "28e8cea6cdd15be1e3d570cf1c1d6ee078b47d406284c4d267eb932492c17cdf",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688"
+    }
+  ],
+  "content_sha256": "d45efe5d134eac1bc6a697ef824ac5b60305cd444684d7c0d33b7e097a691711"
+}

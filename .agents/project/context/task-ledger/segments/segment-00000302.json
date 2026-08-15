@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000302",
+  "sequence": 302,
+  "records": [
+    {
+      "id": "aos16-w4-p1-t3-routing",
+      "title": "Route governed decisions through existing planner and reviewer boundaries",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/workflow-registry.json",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_tools/governed_reasoning/test_routing.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4e31cc69f3dbd00ecc0cf2af4f6ab38cfd410688",
+      "status": "handed-off",
+      "claimed_at": "2026-08-15T02:22:47Z",
+      "updated_at": "2026-08-15T02:29:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5986feb62778bc47208544d6.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/workflow-registry.json",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_tools/agent_os_resolver.py",
+        ".agents/_tools/governed_reasoning/service.py",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/governed_reasoning/test_routing.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000301",
+  "successor": null
+}
