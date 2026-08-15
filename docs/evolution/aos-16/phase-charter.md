@@ -1,6 +1,6 @@
 # AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái phase: **ACTIVE — W6 cumulative review PASS_AFTER_REMEDIATION; release pending**
+Trạng thái phase: **ACTIVE — W6 release remediation; hosted gate red**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; opening reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
@@ -123,7 +123,7 @@ tám executable node và được claim tuần tự:
 | W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Handed off; P3 terminal `handoff-10763c168dc3fd3026c3d654` |
 | W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Handed off `handoff-f3fd863d6d52868e22462cfc` |
 | W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Handed off `handoff-295319a2e9db14dbe86ea679` |
-| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Cumulative review `PASS_AFTER_REMEDIATION`; release pending |
+| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Review `PASS_AFTER_REMEDIATION`; run #117 failed Windows `63/65`; remediation subplan W6-P2 active |
 
 Chi tiết task/subtask, exact scope và capacity envelope nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -183,6 +183,19 @@ và machine companion
 Verified release chỉ được claim sau durable handoff/refresh của review task. Gate
 không claim hosted/multi-platform, field maturity, absolute safety hoặc phase
 completion; AOS-17 vẫn unopened.
+
+## Hosted release remediation hiện tại
+
+W6-P1-T2 đã `STOP_AND_SPLIT` sau run #117: Ubuntu/macOS pass nhưng Windows aggregate
+fail hai case và các stage sau bị skip. Exact failure tuple, artifacts và bounded
+hypotheses nằm tại [`evidence/release-verification.json`](evidence/release-verification.json).
+
+W6-P2 xử lý tuần tự ba boundary: Genesis fixture portability, lifecycle eval
+supervision/diagnostics, rồi replacement hosted release proof. Mỗi boundary có task
+claim, Capacity, focused reproduction, relevant aggregate verification, Final
+Review, checkpoint và handoff riêng. Không rerun #117; không build manifest hoặc
+claim release trước khi một tuple mới pass đồng thời Ubuntu, macOS và Windows.
+W6-P1-T3 cùng AOS-17 vẫn blocked.
 
 ## Exit gate
 

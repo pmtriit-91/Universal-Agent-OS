@@ -1,6 +1,6 @@
 # AOS-16 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W3 handed off; W4 prerequisite reconciliation active**
+Trạng thái: **ACTIVE INDEX — W6 hosted release remediation decomposed**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
@@ -167,8 +167,53 @@ Subplan `W6-P1`, tối đa `3` task. W6 không mở AOS-17.
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
 | W6-P1-T1 cumulative review | `docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md`, `docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json`, `docs/evolution/aos-16/phase-charter.md`, `docs/context/current-status.md` | Review from accepted checkpoint; reconcile roadmap/code/receipts; remediate or stop | Reviewer verdict `PASS`/`PASS_AFTER_REMEDIATION`; zero unowned blocker/material finding |
-| W6-P1-T2 release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Freeze exact content; purity/provenance; build/verify manifest | Verified release binds exact content; application data preserved/excluded |
+| W6-P1-T2 release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Freeze exact content; purity/provenance; build/verify manifest | `STOP_AND_SPLIT` sau hosted run #117; release chưa được claim |
 | W6-P1-T3 terminal handoff | `docs/evolution/aos-16/handoff.md`, `docs/evolution/aos-16/phase-charter.md`, `docs/context/current-status.md`, `.agents/project/context/**` transaction output | Final review; durable handoff; refresh; zero active task | AOS-16 terminal state durable, doctors pass, Git clean/pushed; AOS-17 remains unopened |
+
+Hosted run #117 là exact tuple head `a8773eb`, range base `38a2679`, workflow digest
+`306350f2…`, attempt `1`, zero rerun. Ubuntu và macOS pass; Windows aggregate chỉ
+đạt `63/65`. Failure evidence và giới hạn claim nằm tại
+[`../evidence/release-verification.json`](../evidence/release-verification.json).
+Final Review của T2 chỉ `PASS` cho việc lưu failure evidence và split an toàn; nó
+không pass release acceptance.
+
+Subplan remediation `W6-P2` có đúng `3` task, depth `2`, chạy tuần tự. Đây là
+successor của W6-P1-T2; không phải workstream sản phẩm mới:
+
+| Task | Exact writable scope | Subtasks | Acceptance |
+| --- | --- | --- | --- |
+| W6-P2-T1 Genesis fixture portability | `.agents/_tools/project_genesis/test_support.py`, `.agents/_tools/project_genesis/test_lifecycle_contracts.py`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/context/current-status.md`; generated: `.agents/_manifest/base-release-manifest.json` | Reproduce Git-blob/checkout-byte newline mismatch; derive repository evidence hash from canonical Git bytes after pinning; add Windows/CRLF-focused falsification; retain binding and reachable-commit semantics | Focused Genesis lifecycle pass under LF and CRLF-aware fixture; Project Genesis aggregate and full relevant local aggregate pass; no production Genesis semantic change |
+| W6-P2-T2 lifecycle eval supervision | `.agents/_tools/run-agent-os-evals.py`, `.agents/_tools/eval_diagnostics/test_structured_diagnostics.py`, `.agents/_tools/eval_diagnostics/test_eval_runner_diagnostics.py`, `.agents/evals/agent-os-evals.json`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/context/current-status.md`; generated: `.agents/_manifest/base-release-manifest.json` | Make lifecycle cases honor a validated per-case timeout; preserve bounded heartbeat/process-tree kill/zero retry; attach timeout, return code and redacted failure diagnostics instead of null-only result; pin an explicit lifecycle envelope | Focused synthetic timeout/failure/success cases and real lifecycle case pass; diagnostics stay bounded/redacted; aggregate and portability regressions pass; default command envelope unchanged |
+| W6-P2-T3 replacement release proof | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Rerun full local release acceptance after both handoffs; pin a new head/base/workflow tuple; dispatch exactly once with zero automatic retry; inspect compact terminal artifacts; only then build the two-commit manifest and publish authority state | Same new run passes Ubuntu, macOS and Windows; manifest binds the exact content commit; package/update/provenance and application-data exclusion pass; otherwise `STOP_AND_SPLIT` again |
+
+Capacity envelope của decomposition task hiện tại: đúng một outcome docs-only, `3`
+non-generated documentation path, `0` source/test line, `0` executable case, tối đa
+`180` dòng tài liệu và không quá `131072` byte/file. Verification dùng JSON parse,
+documentation governance, phase-review contract, portable-path/provenance checks,
+ba doctor, `git diff --check`; hard timeout `120s`, heartbeat tối đa `5s`, kill toàn
+bộ process tree, zero automatic retry và tổng dưới `10m`. Checkpoint, Final Review,
+handoff và refresh đều riêng.
+
+Capacity của mỗi child:
+
+- T1: tối đa `5` path kể cả generated manifest, `100` non-generated source/test
+  line, `2` focused case, `12 KiB` evidence/data; direct `_tools` root giữ `40/40`.
+- T2: tối đa `7` path kể cả generated manifest, `180` non-generated source/test
+  line, `4` focused case, `12 KiB` evidence/data; direct `_tools` root giữ `40/40`.
+- T3: `4` path, `0` source/test line, `0` case mới; local verification chia shard
+  dưới `120s` mỗi command, hosted dispatch đúng một lần và không automatic retry.
+
+Challenge kết luận: rerun mù quáng không tạo evidence mới về root cause; chỉ tăng
+timeout sẽ che F1 và làm F2 khó chẩn đoán; gộp hai behavior fix với hosted release sẽ
+vi phạm Capacity/Final Review boundary. Alternative đáng tin duy nhất là hai
+remediation độc lập rồi một replacement tuple. T1 không được sửa runner; T2 không
+được sửa Genesis fixture; T3 không được sửa production behavior. W6-P1-T3 và AOS-17
+tiếp tục blocked đến durable handoff/refresh của W6-P2-T3.
+
+Final Review của decomposition: `PASS`. Không có blocker/material finding trong
+exact docs-only scope; dependency hữu hạn, owner/scope không chồng lấn, acceptance
+không circular, hosted claim không bị suy diễn và rollback là Git revert của đúng
+checkpoint tài liệu. Hai hypothesis vẫn là `INFERRED` cho đến focused runtime proof.
 
 ## Claim discipline
 

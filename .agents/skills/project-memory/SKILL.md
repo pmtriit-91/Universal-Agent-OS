@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w6-p1-t2a-remediation-decomposition` — Decompose the failed AOS-16 hosted release gate into bounded remediation children (owner: `Agent OS Codex`, base: `30458ace6081`)
+- `aos16-w6-p1-t2a-remediation-decomposition` — Decompose the failed AOS-16 hosted release gate into bounded remediation children (owner: `Agent OS Codex`, base: `e6b7f372bdd9`)

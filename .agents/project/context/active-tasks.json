@@ -11,10 +11,10 @@
         "docs/evolution/aos-16/phase-charter.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "30458ace6081fdc03dc7e4e95ecb67a1e52a2bea",
+      "base_commit": "e6b7f372bdd90c7451396e6dbe231c84a036666d",
       "status": "active",
       "claimed_at": "2026-08-15T07:02:44Z",
-      "updated_at": "2026-08-15T07:02:44Z",
+      "updated_at": "2026-08-15T07:03:11Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/README.md",
@@ -23,7 +23,10 @@
         "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
         "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
         ".github/workflows/agent-os-ci.yml",
-        ".agents/evals/agent-os-evals.json"
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/context/current-status.md"
       ]
     }
   ],

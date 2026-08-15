@@ -584,13 +584,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và handoff bounded failure evidence của `aos16-w6-p1-t2-release`, sau đó
-claim một decomposition child để tách riêng Genesis fixture portability và lifecycle
-eval supervision/diagnostics. Mỗi remediation có Capacity envelope, focused local
-reproduction, full relevant local acceptance, Final Review và handoff riêng. Chỉ
-sau đó mới pin một tuple mới và dispatch đúng một hosted release run; không rerun
-run #117, không build verified manifest và không mở AOS-17 khi ba-platform gate còn
-đỏ.
+Hoàn tất Final Review, checkpoint và handoff task docs-only
+`aos16-w6-p1-t2a-remediation-decomposition`. Sau handoff/refresh, claim duy nhất
+`W6-P2-T1` để sửa Genesis fixture portability theo exact scope/capacity trong finite
+decomposition. Chỉ sau T1 handoff mới claim lifecycle eval supervision/diagnostics;
+chỉ sau cả hai remediation mới pin tuple mới và dispatch đúng một hosted release
+run. Không rerun #117, không build verified manifest và không mở AOS-17 khi
+ba-platform gate còn đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
