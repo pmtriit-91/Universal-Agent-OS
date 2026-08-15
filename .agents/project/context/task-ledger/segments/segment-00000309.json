@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000309",
+  "sequence": 309,
+  "records": [
+    {
+      "id": "aos16-w6-p2-t1-genesis-fixture-portability",
+      "title": "Repair Project Genesis fixture evidence hashing across Git newline normalization",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_support.py",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "18c02529d5355cec652d7362ab14bc020d7afe45",
+      "status": "handed-off",
+      "claimed_at": "2026-08-15T07:09:43Z",
+      "updated_at": "2026-08-15T07:23:40Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        ".agents/project/context/handoffs/handoff-9739f6546049cf20cddea45f.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        ".agents/_tools/project_genesis/topology.json",
+        ".agents/_tools/project_genesis/test_support.py",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000308",
+  "successor": null
+}
