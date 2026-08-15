@@ -1,12 +1,12 @@
 # AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái phase: **ACTIVE — W4 prerequisite reconciliation trước adapter mutation**
+Trạng thái phase: **ACTIVE — W6 cumulative review PASS_AFTER_REMEDIATION; release pending**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; opening reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
 
-Transition owner: `aos16-w4-p0-t1-interface-preflight` (inventory/planning-only;
-zero product behavior mutation).
+Transition owner: `aos16-w6-p1-t1-cumulative-review` (review/evidence-only; zero
+product behavior mutation).
 Runtime task ledger quyết định node còn active hay đã handed off.
 
 ## Mục đích và authority
@@ -121,9 +121,9 @@ tám executable node và được claim tuần tự:
 | W1 | Domain/authority contract và schemas | W0b handoff | Handed off `handoff-483d4e4eb16eef7f9f07617b` |
 | W2 | Pure planning, critic, ranking, stop/escalation engine | W1 handoff | Handed off; P2 state-sync terminal `handoff-cd92ed3bf58abc5697d60228` |
 | W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Handed off; P3 terminal `handoff-10763c168dc3fd3026c3d654` |
-| W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | P0 prerequisite reconciliation active |
-| W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Blocked |
-| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Blocked |
+| W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Handed off `handoff-f3fd863d6d52868e22462cfc` |
+| W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Handed off `handoff-295319a2e9db14dbe86ea679` |
+| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Cumulative review `PASS_AFTER_REMEDIATION`; release pending |
 
 Chi tiết task/subtask, exact scope và capacity envelope nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -163,6 +163,26 @@ thuộc routing/AOS-18; orchestration thuộc AOS-17. Kết luận và counterme
   riêng trước khi successor được claim.
 - Cumulative Phase Review Gate theo `.agents/workflows/reviewer.md` là bắt buộc trước
   release, terminal handoff hoặc mở dependent phase.
+
+## Cumulative review hiện tại
+
+Gate tại review base `2b9e41eb3f657c0b6e95cb3378b660db233a1fab` trả
+`PASS_AFTER_REMEDIATION`. Material finding duy nhất là phase charter/current status
+còn mô tả W4 active và W5 blocked sau khi durable handoff đã hoàn tất; hai authority
+này được đồng bộ trong chính task review. Sau remediation còn `0` blocker, `0`
+material finding và `0` unowned material finding.
+
+Review replay `228/228` governed-reasoning case, release/package/update evidence
+`1/1 + 3/3 + 10/10 + 4/4 + 2/2`, documentation/phase-review `6/6 + 6/6`, Core
+`474/474`, Lifecycle `BOUND`, Genesis revision `2` confirmed và Context Memory
+`FRESH` trước review-doc mutation. Chi tiết và claim limits nằm tại
+[`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md)
+và machine companion
+[`evidence/cumulative-roadmap-review-verification.json`](evidence/cumulative-roadmap-review-verification.json).
+
+Verified release chỉ được claim sau durable handoff/refresh của review task. Gate
+không claim hosted/multi-platform, field maturity, absolute safety hoặc phase
+completion; AOS-17 vẫn unopened.
 
 ## Exit gate
 

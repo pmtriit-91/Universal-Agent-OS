@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w6-p1-t1-cumulative-review",
+      "title": "Run the AOS-16 cumulative roadmap and code review gate",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "2b9e41eb3f657c0b6e95cb3378b660db233a1fab",
+      "status": "active",
+      "claimed_at": "2026-08-15T03:15:53Z",
+      "updated_at": "2026-08-15T03:15:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-295319a2e9db14dbe86ea679.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/evidence/w5-aggregate-verification.json",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/work-governance-contract.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/project/genesis-projection.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
