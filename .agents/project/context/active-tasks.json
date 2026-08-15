@@ -1,40 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w6-p2-t2-lifecycle-eval-supervision",
-      "title": "Add bounded lifecycle eval supervision and failure diagnostics",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
-        ".agents/_tools/eval_diagnostics/test_eval_runner_diagnostics.py",
-        ".agents/evals/agent-os-evals.json",
-        "docs/evolution/aos-16/evidence/release-verification.json",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "fd07705eafeea205f1b991c5bd4eddd2c1e0e5fc",
-      "status": "active",
-      "claimed_at": "2026-08-15T07:26:03Z",
-      "updated_at": "2026-08-15T07:26:25Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        ".agents/project/context/handoffs/handoff-70bd537bf9536035fe91aa2d.json",
-        "docs/evolution/aos-16/evidence/release-verification.json",
-        ".agents/_tools/eval_diagnostics/topology.json",
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
-        ".agents/evals/agent-os-evals.json",
-        "docs/context/current-status.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "01ccc85c3129cb7ef15d6a80567090b3c796c2e2f32a199b1af63aa2b8d84666"
+    "sha256": "77e40a3f9c81ae7d3571da89a9bc7592981459db8a61fa68e33e2bca13148c93"
   }
 }

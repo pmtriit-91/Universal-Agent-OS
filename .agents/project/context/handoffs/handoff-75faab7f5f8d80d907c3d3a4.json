@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-75faab7f5f8d80d907c3d3a4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p2-t2-lifecycle-eval-supervision",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125",
+  "created_at": "2026-08-15T07:45:23Z",
+  "verified_outcomes": [
+    "AOS16-REL-F2 supervision gap is VERIFIED and locally remediated; the exact terminal cause of run #117 remains UNKNOWN because that run did not retain distinguishing evidence.",
+    "Lifecycle evals now validate and pass an explicit 1..300 second envelope, case label, return code, timeout, attempt, automatic-retry and process-tree fields through the shared supervisor.",
+    "Failed lifecycle cases attach the existing bounded redacted diagnostics; no second diagnostic authority or global timeout change was introduced.",
+    "The canonical lifecycle-state-is-derived case declares 120 seconds. The global command default and workflow/job timeouts remain unchanged.",
+    "TDD moved from 12/13 RED to 13/13 GREEN; diagnostics aggregate 21/21 and real lifecycle replay 1/1 BOUND with one attempt and zero automatic retry.",
+    "Full aggregate 66/66, canonical portability 83/83, package/cross-project/provenance/update 1/1 + 3/3 + 10/10 + 4/4 + 8/8 and static/governance/Core 474/474 passed.",
+    "Capacity was ADMITTED at 148/180 source-test lines, four synthetic scenarios inside one existing case, two of three source/test paths, one registry line and direct _tools root 40/40.",
+    "Final Review PASS_AFTER_REMEDIATION: an expected real replay failed closed on working-manifest drift after mutation; rebuild restored BOUND and the same case passed without hiding a lifecycle failure.",
+    "Content commit 3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125 is pushed to origin/main; no hosted dispatch, release claim or AOS-17 transition occurred."
+  ],
+  "unresolved_risks": [
+    "Only a newly pinned hosted tuple can determine whether Windows now passes; run #117 must not be rerun or reinterpreted.",
+    "The three-platform release gate remains red until Ubuntu, macOS and Windows all pass the same W6-P2-T3 tuple.",
+    "A verified manifest and terminal handoff remain blocked until hosted proof succeeds."
+  ],
+  "next_action": "Refresh Context Memory, then claim only W6-P2-T3 replacement release proof. Replay local release acceptance, pin a fresh exact tuple and dispatch it once with zero automatic retry; do not open AOS-17.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "3c412fcf490d06c54e8dd44d4a04c50cbf0292ec5fb6eda0800d642e4528625a",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "3e0c33b9df4d70dd9f72ae4950b8c0083e54ad94229be07bd303d9754433726a",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "4387c8ee180b92a9918c542ee0d9d0d421f1ef68e610aa2cae0beb4196792596",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    },
+    {
+      "path": ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
+      "sha256": "157e05f3cfb75f3729f3ebca13ea7188f60e30151229e4eb73644d5a466c3868",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "42b23b339a388e15806cddabb60d9f63bb7ec2e289956508745c1e6dbb91cb71",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c5501dca4355c041610fdafb6e83900853bb91e9d836b12cdfe8d2012275208c",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "478e5ccf01e34de3281722f69d11bed80e23f4039760dd78113428f1230b33e5",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-70bd537bf9536035fe91aa2d.json",
+      "sha256": "0071ecb4b52717b70cbee123de30aede3acf09143f039f353c80a496ec43a23d",
+      "git_commit": "3de17ed5c5519a0db9cdc9b41ef9229bb9e5e125"
+    }
+  ],
+  "content_sha256": "6316cbcf914efe05fafb68837117ec1277caf6b0824686023355c61ba550aad6"
+}
