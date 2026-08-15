@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w6-p2-t3-replacement-release",
+      "title": "Verify and publish the replacement AOS-16 governed reasoning release",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "a86f6e314e78561f7963403ef2db05a1b4c06841",
+      "status": "active",
+      "claimed_at": "2026-08-15T07:48:01Z",
+      "updated_at": "2026-08-15T07:48:01Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        ".agents/project/context/handoffs/handoff-70bd537bf9536035fe91aa2d.json",
+        ".agents/project/context/handoffs/handoff-75faab7f5f8d80d907c3d3a4.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/project/genesis-projection.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
