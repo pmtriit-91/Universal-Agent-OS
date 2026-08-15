@@ -412,6 +412,20 @@
       "expected_ok": true
     },
     {
+      "id": "aos16-governed-reasoning-adversarial",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/governed_reasoning/test_adversarial.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
+      "id": "aos16-governed-reasoning-portability-recovery",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/governed_reasoning/test_portability_recovery.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "mcp-lifecycle-and-transaction-tools",
       "type": "mcp",
       "expect_tools": [

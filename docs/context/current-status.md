@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-14
+Cập nhật: 2026-08-15
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -19,44 +19,22 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
   confirmation receipt bind đủ `15` constitutional truth group và projection không
   chiếu assumptions/unknowns.
-- **AOS-16 đang ACTIVE tại W4 prerequisite reconciliation.** W1 đã handoff tại
-  `handoff-483d4e4eb16eef7f9f07617b`; W2 planning, critic và decision/policy lần lượt
-  handoff tại `handoff-a4215e9e705fb33fa5a74d3d`,
-  `handoff-233bbfd9f941974d79138a5f` và
-  `handoff-b2d5ad9eafffc21690781373`. Aggregate governed-reasoning acceptance tại
-  decision checkpoint đạt `69/69`, Core `458/458`, lifecycle `BOUND`. First state
-  sync dừng đúng Exact Scope Gate tại `handoff-7983d42c49665c886bf51519` vì topology
-  owner shard chưa được claim. Replacement `aos16-w2-p2-t1a-state-sync` sở hữu
-  bounded checkpoint và đã handoff. W3 receipt integrity handoff tại
-  `handoff-e260f398cbf6c2ab40eeab7e`; plan/apply transaction handoff tại
-  `handoff-3f5432c2489433afceae277a`, focused `15/15`, aggregate `114/114`, Core
-  `464/464`. Recovery-journal remediation đã handoff tại
-  `handoff-6b58a4a84693c90ad84f5b28`: backup index bind exact
-  transaction/plan/HEAD/target/before-after bytes và crash fixture pass. T3 hiện
-  đã handoff tại `handoff-dc3779b7b4a0b2a468d6d6c9` sau khi triển khai fail-closed
-  crash recovery từ original confirmed plan. Final
-  Review là `PASS_AFTER_REMEDIATION`: prototype xóa receipt đã apply bị loại vì
-  trái immutable-receipt authority; focused recovery `10/10`, aggregate governed
-  reasoning `125/125`, Core `466/466`, Capacity `319/480`, root `40/40`. Durable
-  receipt đã apply không bị recovery xóa; target divergence, rehashed-invalid
-  journal, partial target loss và receipt→plan gap đều có fixture. Content
-  checkpoint `e3fd40e` và durable handoff đã hoàn tất. W3-P3-T1 đã đăng ký bốn
-  executable owner W3 cùng focused shard thành topology `10` entry. Final Review
-  `PASS_AFTER_REMEDIATION`: aggregate governed reasoning `125/125`, documentation/phase-review
-  `6/6 + 6/6`, static checks sạch, Capacity `0/100` source-test, `17/360` docs,
-  `1620/24576` data, root `40/40`, Core `466/466`, lifecycle `BOUND`, Genesis
-  revision `2` confirmed; Context transition chỉ `STALE` vì đúng bốn exact-scope
-  authority path chưa commit. W3-P3-T1 sau đó đã commit, handoff tại
-  `handoff-10763c168dc3fd3026c3d654`, refresh FRESH và mở W4 preflight. Preflight
-  phát hiện CLI/MCP facade đã lớn trong khi canonical service chưa expose pure
-  reasoning operations, và default policy scaffold vẫn chỉ là `.gitkeep`. W4-P0
-  tách policy scaffold khỏi service façade trước CLI/MCP mutation; không thêm
-  direct-root facade, permission authority hoặc applied-receipt rollback.
-  Final Review W4-P0-T1 là `PASS`: zero source/test mutation, zero blocker/material
-  finding, documentation growth `30/220`, non-generated scope `3/3`,
-  documentation/phase-review `6/6 + 6/6`, Core `466/466`, lifecycle `BOUND` và
-  Genesis confirmed. Context có thể chuyển `STALE` đúng các authority path chưa
-  commit; handoff/refresh riêng vẫn bắt buộc trước W4-P0-T2.
+- **AOS-16 đang ACTIVE tại W5 aggregate checkpoint.** W1–W3 và toàn bộ W4 đã có
+  durable handoff. W4 routing handoff tại `handoff-f3fd863d6d52868e22462cfc`;
+  planner sở hữu governed decision, reviewer giữ adversarial/cumulative boundary,
+  không tạo router thứ hai và AOS-17 vẫn chưa mở. W5 adversarial handoff tại
+  `handoff-6d6c76f834133d6387e70f96`: `19/19`, false-negative escalation `0/5`,
+  excessive escalation `0/1`, chỉ claim zero observed critical failure trong
+  declared local envelope. W5 portability/recovery handoff tại
+  `handoff-427700958a58f4c13897d1ca`: focused `17/17`, actual-source clean-clone
+  shards `26/26`, declared critical set recovery `5/5`; không claim hosted,
+  multi-platform hoặc field maturity. W5 aggregate đã đăng ký hai shard thành
+  registry `66` case; TDD RED là unknown case ID, focused GREEN `2/2`. Initial full
+  run `58/66` fail closed vì manifest còn bind registry predecessor; sau rebuild
+  working manifest, failed slice đạt `8/8` và full local aggregate đạt `66/66`,
+  mỗi case một attempt, zero automatic retry, zero hosted dispatch. Final Review
+  `PASS_AFTER_REMEDIATION`; task còn cần content checkpoint, durable handoff và
+  refresh trước W6.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -592,11 +570,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất bounded `aos16-w4-p0-t1-interface-preflight`: verify planning consistency,
-Capacity và doctors; commit/push, durable handoff rồi refresh Context Memory. Sau đó
-claim tuần tự W4-P0-T2 policy scaffold và W4-P0-T3 service façade; không mutation
-CLI/MCP trước hai handoff này. Không dispatch/rerun hosted verification và không mở
-AOS-17.
+Hoàn tất bounded `aos16-w5-p1-t3-aggregate`: Final Review, content checkpoint,
+commit/push, durable handoff rồi refresh Context Memory. Chỉ sau khi W5 có durable
+handoff mới claim `aos16-w6-p1-t1-cumulative-review`; không dispatch hosted
+verification và không mở AOS-17.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

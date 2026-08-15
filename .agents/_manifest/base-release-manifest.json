@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w5-portability-recovery-working",
-  "created_at": "2026-08-15T02:46:29Z",
+  "release_id": "aos16-w5-aggregate-working",
+  "created_at": "2026-08-15T03:00:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c0b762f5db57881c3702e25cd07968809e300f38"
+    "created_from_repository_head": "bdeed70e7b6474a459d524906797466c63cec310"
   },
   "excluded_scopes": [
     "project/**",
@@ -1870,7 +1870,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "2dedf6fe495b29dce814b4d7e01502ad07653219da23d0a1ac42d41688dad78b"
+      "sha256": "ee058c8448ac155af7eab04c711f9085e8370890fc65c7c369d8b5e875e86880"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

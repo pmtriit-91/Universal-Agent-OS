@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-16",
+  "workstream": "W5",
+  "task_id": "aos16-w5-p1-t3-aggregate",
+  "status": "verified",
+  "authority": "local-test-evidence-only",
+  "source_tuple": {
+    "git_head_at_execution": "bdeed70e7b6474a459d524906797466c63cec310",
+    "registry_sha256": "ee058c8448ac155af7eab04c711f9085e8370890fc65c7c369d8b5e875e86880",
+    "runner_sha256": "d02b30f96d5bcbafe1686f87f81d3b18a090ddf928f1e726c504f1a1581d70ec",
+    "manifest_sha256": "28cdd48f0cf91ff3540ec9ecb275c4fcbf9e062b1cb4be1479b8b1a4ec1aab03",
+    "manifest_release_id": "aos16-w5-aggregate-working",
+    "manifest_entries": 474,
+    "adversarial_test_sha256": "d754daf2287d1f57abc2627a73c2fa145de629357a6a3a7a335951f05fa89c9a",
+    "portability_recovery_test_sha256": "a9af5fc040127fcabb649a6fb91010a2c1c210921c10d3decbedb18d3f8132dc",
+    "genesis_projection_sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb"
+  },
+  "declared_envelope": {
+    "execution": "local",
+    "registered_cases": 66,
+    "new_case_ids": [
+      "aos16-governed-reasoning-adversarial",
+      "aos16-governed-reasoning-portability-recovery"
+    ],
+    "automatic_retries": 0,
+    "hosted_dispatches": 0
+  },
+  "tdd_and_remediation": {
+    "red": {
+      "passed": 0,
+      "total": 0,
+      "reason_code": "EVAL_CASE_SELECTION_UNKNOWN"
+    },
+    "focused_green": {
+      "passed": 2,
+      "total": 2,
+      "attempts_per_case": 1,
+      "automatic_retries": 0
+    },
+    "initial_full_run": {
+      "passed": 58,
+      "total": 66,
+      "attempts_per_case": 1,
+      "automatic_retries": 0,
+      "root_cause": "The Core eval registry changed while the release manifest still bound the predecessor registry digest; integrity-dependent release, migration and update cases failed closed on that stale tuple."
+    },
+    "remediation": "Rebuilt the working-baseline Core manifest after the registry mutation; no runner or product logic changed.",
+    "failed_slice_after_remediation": {
+      "passed": 8,
+      "total": 8,
+      "attempts_per_case": 1,
+      "automatic_retries": 0
+    }
+  },
+  "result": {
+    "focused_registered_shards": "2/2",
+    "remediated_failed_slice": "8/8",
+    "local_aggregate": "66/66",
+    "lifecycle_state": "BOUND",
+    "core_manifest": "474/474",
+    "automatic_retries": 0,
+    "timed_out_cases": 0
+  },
+  "final_review": {
+    "verdict": "PASS_AFTER_REMEDIATION",
+    "finding": "The first full aggregate ran against a stale Core manifest after the eval registry changed.",
+    "resolution": "The mismatch failed closed, was traced to the exact registry digest, and was resolved by rebuilding the working manifest before a bounded failed-slice check and final full aggregate.",
+    "remaining_material_findings": 0
+  },
+  "claims": {
+    "aggregate_local_proof": true,
+    "zero_observed_critical_failure": "Only within the declared local W5 adversarial, portability/recovery and aggregate evidence envelopes.",
+    "absolute_guarantee": false,
+    "hosted_or_platform_coverage": false,
+    "field_maturity": false
+  },
+  "limitations": [
+    "The source tuple uses the pre-commit Git HEAD plus explicit working-tree content hashes; the durable handoff will bind the resulting content commit.",
+    "No hosted CI or multi-platform run was dispatched, and local success is not projected as hosted or field evidence.",
+    "The application-owned reasoning policy remains absent; fixture policies are test inputs, not current project authority.",
+    "AOS-16 release and terminal claims remain gated by W6 cumulative review, release verification and handoff."
+  ],
+  "evidence": [
+    ".agents/evals/agent-os-evals.json",
+    ".agents/_tools/run-agent-os-evals.py",
+    ".agents/_tools/governed_reasoning/test_adversarial.py",
+    ".agents/_tools/governed_reasoning/test_portability_recovery.py",
+    "docs/evolution/aos-16/evidence/w5-adversarial-verification.json",
+    "docs/evolution/aos-16/evidence/w5-portability-recovery-verification.json",
+    ".agents/_manifest/base-release-manifest.json",
+    ".agents/project/genesis-projection.json"
+  ]
+}
