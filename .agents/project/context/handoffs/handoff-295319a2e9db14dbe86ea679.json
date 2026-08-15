@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-295319a2e9db14dbe86ea679",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w5-p1-t3-aggregate",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "e52f897012d1cac6319092271d5980abe44e8ee0",
+  "created_at": "2026-08-15T03:12:01Z",
+  "verified_outcomes": [
+    "Registered the bounded AOS-16 adversarial and portability/recovery shards in the canonical 66-case local aggregate without changing the already sufficient eval runner supervision logic.",
+    "TDD RED observed EVAL_CASE_SELECTION_UNKNOWN for both IDs; focused GREEN reached 2/2 with one attempt per case, zero automatic retry and no timeout.",
+    "The first full run failed closed at 58/66 because the Core manifest still bound the predecessor registry digest. Root-cause verification identified only evals/agent-os-evals.json as changed in Core; rebuilding the working manifest was the complete remediation.",
+    "After remediation the exact eight-case failed slice passed 8/8 and the final full local aggregate passed 66/66, one attempt per case, zero automatic retry and zero hosted dispatch.",
+    "Source tuple was frozen in w5-aggregate-verification.json: pre-commit HEAD bdeed70e7b6474a459d524906797466c63cec310 plus explicit registry, runner, manifest, W5 test and Genesis projection SHA-256 values. Content commit e52f897012d1cac6319092271d5980abe44e8ee0 was pushed.",
+    "Capacity Gate remained ADMITTED at 0/220 source-test lines, 0/180 documentation-growth lines, 4565/32768 data bytes and direct _tools root cardinality 40/40. Core matched 474/474; routing, JSON, diff, documentation and phase-review checks passed; Lifecycle was BOUND and Genesis revision 2 confirmed.",
+    "Final Review PASS_AFTER_REMEDIATION with zero remaining material findings. Claims remain local-envelope only: no absolute safety, hosted/platform or field-maturity claim."
+  ],
+  "unresolved_risks": [
+    "The actual project reasoning policy remains application-owned and absent; fixture policies are not project authority.",
+    "Context Memory is expected STALE between content checkpoint and refresh because current-status and the eval registry changed; a post-handoff refresh is mandatory before W6 claim.",
+    "W6 cumulative review, release and terminal handoff remain pending; AOS-17 is unopened and no hosted evidence is claimed."
+  ],
+  "next_action": "After this handoff is committed/pushed and Context Memory is refreshed to FRESH with zero active task, claim only AOS-16 W6-P1-T1 cumulative review under its exact-scope Capacity envelope; do not open AOS-17.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "ee058c8448ac155af7eab04c711f9085e8370890fc65c7c369d8b5e875e86880",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "d02b30f96d5bcbafe1686f87f81d3b18a090ddf928f1e726c504f1a1581d70ec",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/w5-aggregate-verification.json",
+      "sha256": "4bf161f967b73a716cfd9ee3dbda10ba32339539e44de9aa941a7158b7e96408",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/w5-adversarial-verification.json",
+      "sha256": "01a883db15e0abb7309590543800bd26606aa3437ae3dceaa5f6db31bf59fc5f",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/w5-portability-recovery-verification.json",
+      "sha256": "b6a736c1b9488977b7e534b1be6795c2a9eb0adb109a8d544b089e7e63e6ad41",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5e0bf95d89c1158e062370c0fd801dd22adabcedc2aa08cbb492a178f736be87",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "28cdd48f0cf91ff3540ec9ecb275c4fcbf9e062b1cb4be1479b8b1a4ec1aab03",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": ".agents/project/genesis-projection.json",
+      "sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "e52f897012d1cac6319092271d5980abe44e8ee0"
+    }
+  ],
+  "content_sha256": "ddabe6270b03e57fbaca597732a398f6e0efe570283c8ebebaa1cc38c0031e0a"
+}

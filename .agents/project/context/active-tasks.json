@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w5-p1-t3-aggregate",
-      "title": "Register and verify the AOS-16 governed reasoning aggregate envelope",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/run-agent-os-evals.py",
-        "docs/evolution/aos-16/evidence/w5-aggregate-verification.json",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "bdeed70e7b6474a459d524906797466c63cec310",
-      "status": "active",
-      "claimed_at": "2026-08-15T02:53:04Z",
-      "updated_at": "2026-08-15T02:53:04Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-427700958a58f4c13897d1ca.json",
-        ".agents/project/context/handoffs/handoff-6d6c76f834133d6387e70f96.json",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        "docs/evolution/aos-16/evidence/w5-adversarial-verification.json",
-        "docs/evolution/aos-16/evidence/w5-portability-recovery-verification.json",
-        ".agents/_tools/governed_reasoning/test_adversarial.py",
-        ".agents/_tools/governed_reasoning/test_portability_recovery.py",
-        ".agents/project/genesis-projection.json",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "ebf5cc7b4f840625eca7d34ccf9a4b45d9e009cc67f235a761fe87630f9a9189"
+    "sha256": "5d6198207f167c8bb1c0cd6c64f29f4537379a4185bf6cd8a3981ba72a373162"
   }
 }
