@@ -47,9 +47,9 @@
     },
     "architecture_refactor": {
       "mode": "DEEP",
-      "triggers": ["architecture", "system design", "large refactor", "migration", "multi-module"],
+      "triggers": ["architecture", "system design", "large refactor", "migration", "multi-module", "governed reasoning", "governed decision", "permission/risk policy", "adversarial challenge", "reasoning receipt"],
       "load": ["skills/thinking/constitution-first/SKILL.md", "skills/thinking/architecture-challenge-framework/SKILL.md"],
-      "checks": ["ownership", "compatibility", "rollback", "integration validation"]
+      "checks": ["ownership", "compatibility", "rollback", "integration validation", "confirmed Genesis and current binding", "matching intent, approval and transaction gates", "critic correlation disclosure and counterexample", "explicit confirmation for persistence or recovery"]
     },
     "agent_os_maintenance": {
       "mode": "DEEP",

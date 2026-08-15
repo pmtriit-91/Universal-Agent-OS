@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w4-mcp-working",
-  "created_at": "2026-08-15T02:16:55Z",
+  "release_id": "aos16-w4-routing-working",
+  "created_at": "2026-08-15T02:26:30Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c1bd039b2577dd15ea4b8f46da6e96d495ad3fa2"
+    "created_from_repository_head": "8f24145be1965d3d191db6f0051c8a259c3354f4"
   },
   "excluded_scopes": [
     "project/**",
@@ -1113,6 +1113,11 @@
       "sha256": "80690c776bfe6c39ae034d2143cdde67a642cf840ebfee2c51e1e2b96b965023"
     },
     {
+      "path": "_tools/governed_reasoning/test_routing.py",
+      "type": "file",
+      "sha256": "5918e9b63592d06291757774f54979064ee044169bcf6ec3ff9cda06c6e9b4e8"
+    },
+    {
       "path": "_tools/governed_reasoning/test_schema_contracts.py",
       "type": "file",
       "sha256": "a32bfde92b07fae103fe21b90309b624027443e72536c9e268c0d1551978e87b"
@@ -2150,7 +2155,7 @@
     {
       "path": "routing/capability-registry.json",
       "type": "file",
-      "sha256": "b541cd73ee3b697b827de9387c0b38fa5c51ea176708d1c7ec1f5f0fb3e6cb2d"
+      "sha256": "0bb8705df50d9cfe7bd0997dd95f1bb05f43eb53382bfe98ba62073e1fe86c4c"
     },
     {
       "path": "routing/capability-routing-guide.md",
@@ -2170,7 +2175,7 @@
     {
       "path": "routing/workflow-registry.json",
       "type": "file",
-      "sha256": "9fd6e3751d8be02e36bca75d10847e018e214fd8088c96752519ba678056b4df"
+      "sha256": "61874bd863826f864ef687c98b91af1e91127552a8fa9a8e9c7edd50d360ee84"
     },
     {
       "path": "safety/advanced-security-scan.md",
@@ -2365,7 +2370,7 @@
     {
       "path": "workflows/planner.md",
       "type": "file",
-      "sha256": "648c5dcd0b4dd27f3bacf7ebd6b40b1388cfde29ff5498dffccc2e68b75c8190"
+      "sha256": "9e18c54995f39093327952928a5f1167d93f0d3468ab2d3c8a926bcae130c12a"
     },
     {
       "path": "workflows/refactoring.md",
@@ -2375,7 +2380,7 @@
     {
       "path": "workflows/reviewer.md",
       "type": "file",
-      "sha256": "374042a357c2b31fd1a2ab784eb43922f66aeaf12407c4ac7abcae97c8471920"
+      "sha256": "175c34de2fb8f48c5f5b99afff289c5ae5c230d868503e3836931ac8fd14fa20"
     }
   ]
 }

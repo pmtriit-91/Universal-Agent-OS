@@ -39,6 +39,23 @@ The remedy for a capacity blocker is to preserve/inventory current bytes and cre
 bounded sub-plan/sub-task claims. Review must not waive or raise project thresholds
 merely because implementation is already in progress.
 
+## Governed reasoning review boundary
+
+Với governed challenge hoặc decision review, reviewer dùng cùng canonical
+governed-reasoning service nhưng giữ ownership khác planner. Reviewer phải khai báo
+`critic relation`; cùng model, context hoặc acceptance oracle phải được ghi là
+`correlated`, không được gọi là independent chỉ vì đổi vai trò.
+
+Review phải chủ động falsify bằng counterexample, current source/Git và applicable
+test/runtime evidence; kiểm mission drift, circular success criteria, outcome không
+đo được, scope quá rộng, invariant không enforce được và product truth bị suy diễn.
+Rubric hay research chỉ là challenge input và không tự tạo authority.
+
+Reviewer không tự cấp authority, không tự apply persistence/recovery, không thay
+matching intent/approval hoặc transaction gate. Kết quả challenge/decision giữ
+nguyên reason semantics của service. Cumulative Phase Review Gate vẫn là gate riêng
+theo work-governance contract; một governed challenge không thay thế gate đó.
+
 ## Documentation integrity review
 
 When durable project documentation changed, verify:

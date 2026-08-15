@@ -12,7 +12,7 @@
     "planner": {
       "path": "workflows/planner.md",
       "mode": "STANDARD",
-      "triggers": ["plan", "implementation plan", "scope", "design before coding", "task breakdown"],
+      "triggers": ["plan", "implementation plan", "scope", "design before coding", "task breakdown", "governed plan", "governed decision", "decision alternatives", "reasoning plan"],
       "load_conditions": ["Before non-trivial implementation when the approach or impacted files must be scoped."],
       "forbidden_when": ["The user asks for a direct factual answer with no implementation or planning need."]
     },
@@ -26,7 +26,7 @@
     "reviewer": {
       "path": "workflows/reviewer.md",
       "mode": "STANDARD",
-      "triggers": ["review", "audit code", "check changes", "risk review", "self-review", "cumulative phase review", "major phase handoff", "phase transition gate", "release review"],
+      "triggers": ["review", "audit code", "check changes", "risk review", "self-review", "cumulative phase review", "major phase handoff", "phase transition gate", "release review", "adversarial challenge", "governed challenge", "critic correlation", "reasoning receipt review"],
       "load_conditions": ["After significant changes, when the user requests review, or before a dependent major-phase open, phase release, or final phase handoff whose cumulative review gate is due."],
       "forbidden_when": ["The task is a trivial one-line answer with no artifact to inspect."]
     },

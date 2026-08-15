@@ -51,6 +51,23 @@ smaller scopes.
 When no repository Capacity Gate is declared, still produce the bounded fields above
 but do not invent project thresholds or a second governance authority.
 
+## Governed reasoning boundary
+
+Khi yêu cầu có nhiều phương án, uncertainty, authority hoặc permission/risk đáng kể,
+planner phải dùng canonical governed-reasoning service qua adapter hiện hành; không
+tạo router thứ hai hoặc một nguồn decision authority cạnh tranh.
+
+Planner chỉ chuẩn hóa request và governed plan sau khi Binding, confirmed Genesis,
+current intent, policy cùng applicable approval/transaction gates có evidence hợp
+lệ. Thiếu application-owned policy hoặc authority thì fail closed; release template
+không tự trở thành policy của project.
+
+Planner phải công khai alternative, assumption, unknown, confidence, exact scope,
+acceptance và evidence. Planner không được tự phát hành challenge/reviewer verdict,
+không tự tạo product truth và không dùng score để vượt constitution hay risk policy.
+Persistence chỉ bắt đầu bằng reviewable plan; apply/recovery luôn cần explicit
+confirmation đúng transaction.
+
 ## Durable documentation routing
 
 When the task will create, rename, move, or materially restructure durable project
