@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w5-p1-t2-portability-recovery",
+      "title": "Verify governed reasoning portability and interrupted-write recovery",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/governed_reasoning/test_portability_recovery.py",
+        "docs/evolution/aos-16/evidence/w5-portability-recovery-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "c0b762f5db57881c3702e25cd07968809e300f38",
+      "status": "active",
+      "claimed_at": "2026-08-15T02:43:03Z",
+      "updated_at": "2026-08-15T02:43:03Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6d6c76f834133d6387e70f96.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/evidence/w5-adversarial-verification.json",
+        ".agents/_tools/governed_reasoning/transactions.py",
+        ".agents/_tools/governed_reasoning/recovery.py",
+        ".agents/_tools/governed_reasoning/test_transactions.py",
+        ".agents/_tools/governed_reasoning/test_recovery.py",
+        ".agents/project/genesis-projection.json",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

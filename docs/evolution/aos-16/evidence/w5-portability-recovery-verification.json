@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-16",
+  "workstream": "W5",
+  "task_id": "aos16-w5-p1-t2-portability-recovery",
+  "status": "verified",
+  "authority": "local-test-evidence-only",
+  "declared_envelope": {
+    "source_base_commit": "c0b762f5db57881c3702e25cd07968809e300f38",
+    "execution": "local",
+    "policy": "test-fixture-only",
+    "executable_cases": 17,
+    "automatic_retries": 0,
+    "portability_surfaces": [
+      "local clean clone",
+      "CRLF policy input",
+      "canonical LF receipt output",
+      "relative path and symlink containment"
+    ],
+    "versioned_critical_set": [
+      "protected target post-state",
+      "transaction plan terminal state",
+      "backup journal integrity",
+      "recovery receipt integrity",
+      "rollback verification flag"
+    ]
+  },
+  "result": {
+    "passed": 17,
+    "total": 17,
+    "actual_source_clean_clone_shards": "26/26",
+    "critical_set_recovered": "5/5",
+    "wrong_project": "failed-closed",
+    "interrupted_create": "recovered-rolled-back",
+    "diverged_target": "preserved-and-rejected",
+    "stale_guard": "failed-closed"
+  },
+  "claims": {
+    "critical_set_recovery": "100% observed recovery for the declared versioned critical set",
+    "outside_envelope_guarantee": false,
+    "hosted_or_platform_coverage": false,
+    "field_maturity": false
+  },
+  "limitations": [
+    "This is a local synthetic clean-clone and fault-injection envelope, not hosted or multi-OS evidence.",
+    "Only the five-item versioned critical set declared here is covered by the 100% observed recovery claim.",
+    "The fixture policy is not application-owned project authority.",
+    "W5 aggregate registration and source-tuple freeze remain a separate successor task."
+  ],
+  "evidence": [
+    ".agents/_tools/governed_reasoning/test_portability_recovery.py",
+    ".agents/_tools/governed_reasoning/transactions.py",
+    ".agents/_tools/governed_reasoning/recovery.py",
+    ".agents/_tools/governed_reasoning/test_transactions.py",
+    ".agents/_tools/governed_reasoning/test_recovery.py",
+    ".agents/project/genesis-projection.json"
+  ]
+}

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w5-adversarial-working",
-  "created_at": "2026-08-15T02:37:14Z",
+  "release_id": "aos16-w5-portability-recovery-working",
+  "created_at": "2026-08-15T02:46:29Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c7cfe89b90418b460ea8bf1ed7ed28721126097c"
+    "created_from_repository_head": "c0b762f5db57881c3702e25cd07968809e300f38"
   },
   "excluded_scopes": [
     "project/**",
@@ -1106,6 +1106,11 @@
       "path": "_tools/governed_reasoning/test_policy_scaffold.py",
       "type": "file",
       "sha256": "c95c6e7d707345d90ca82eae112601ca2be7cca9fee38362c7b9c6e0b5deb420"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_portability_recovery.py",
+      "type": "file",
+      "sha256": "a9af5fc040127fcabb649a6fb91010a2c1c210921c10d3decbedb18d3f8132dc"
     },
     {
       "path": "_tools/governed_reasoning/test_receipts.py",
