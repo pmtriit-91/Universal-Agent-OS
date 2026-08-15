@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-427700958a58f4c13897d1ca",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w5-p1-t2-portability-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221",
+  "created_at": "2026-08-15T02:48:13Z",
+  "verified_outcomes": [
+    "TDD RED was observed at 15/16 because the portability/recovery evidence artifact was absent; GREEN reached 16/16, then Final Review remediation added actual-source clean-clone execution and the final focused result reached 17/17.",
+    "The declared local envelope covers fixture-state clone portability, actual source clean-clone transaction/recovery shards 26/26, CRLF policy input, canonical LF output, traversal and symlink containment, wrong-project rejection, interruption, divergence, stale guards and post-write rollback.",
+    "Interrupted create recovery restored the declared five-item versioned critical set at 5/5: protected target post-state, terminal plan state, journal integrity, recovery receipt integrity and rollback verification.",
+    "The evidence claims 100% observed recovery only for that declared versioned critical set and explicitly denies outside-envelope guarantee, hosted/platform coverage and field maturity; the fixture policy remains non-authoritative.",
+    "Capacity Gate was ADMITTED at 329/420 source-test lines, 0 documentation lines, 2111/24576 data bytes, 17/20 executable cases and direct _tools root cardinality 40/40.",
+    "All 16 governed_reasoning test scripts returned ok; fifteen numeric shards reported 210/210 and the receipt shard returned ok without numeric counters. Documentation 6/6, phase-review 6/6, portable paths 12/12, provenance 10/10, routing sync, Ruff, Pyright, JSON and diff checks passed. Core matched 474/474; Lifecycle was BOUND, Genesis revision 2 confirmed and Context Memory FRESH.",
+    "Final Review PASS_AFTER_REMEDIATION: clean-clone proof was strengthened from cloned state only to actual HEAD source-clone execution of transaction and recovery shards, then all relevant verification was rerun clean. Content commit 5b3b49d00b41d5f27c4b95bc5fe028873fa3f221 was pushed."
+  ],
+  "unresolved_risks": [
+    "The actual project reasoning policy remains application-owned and absent; fixture policy evidence is not project authority.",
+    "The handoff commit requires a Context Memory refresh before aggregate registration so refreshed Git evidence remains FRESH.",
+    "W5-P1-T3 aggregate and all W6 nodes remain pending; hosted evidence is not claimed and AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff is committed/pushed and Context Memory is refreshed to FRESH with zero active task, claim only AOS-16 W5-P1-T3 aggregate registration and local source-tuple freeze under its exact-scope Capacity envelope; use zero automatic retry and do not open AOS-17.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/governed_reasoning/test_portability_recovery.py",
+      "sha256": "a9af5fc040127fcabb649a6fb91010a2c1c210921c10d3decbedb18d3f8132dc",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/w5-portability-recovery-verification.json",
+      "sha256": "b6a736c1b9488977b7e534b1be6795c2a9eb0adb109a8d544b089e7e63e6ad41",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/transactions.py",
+      "sha256": "c55bb0f54881e5f4dd459602ac0922d596aad48bc7a707a471f4c15bec93ed13",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/recovery.py",
+      "sha256": "71c368de360ab3c43b447559a26ca5a5cf0ca66d9e84eec0f0aa35bbaee887f3",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_transactions.py",
+      "sha256": "57cd21d8c61ebadcc4ae01577bbb7287ddd0bc957642b953bef0621b523f4383",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_recovery.py",
+      "sha256": "80690c776bfe6c39ae034d2143cdde67a642cf840ebfee2c51e1e2b96b965023",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": ".agents/project/genesis-projection.json",
+      "sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7da70e0976b15c145bfa72d6c10639241c5b49495c0c2082b8b02c9ebfa75d42",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "5b3b49d00b41d5f27c4b95bc5fe028873fa3f221"
+    }
+  ],
+  "content_sha256": "2b281fe2a065cc370c6a86c8ef552fdbc02eb38250acb223c5fa9c6aea69bdec"
+}
