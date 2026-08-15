@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5986feb62778bc47208544d6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w4-p1-t2-mcp",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86",
+  "created_at": "2026-08-15T02:18:42Z",
+  "verified_outcomes": [
+    "TDD RED was observed at 0/16 before governed-reasoning MCP tools existed; GREEN reached 16/16 after the thin MCP adapter was implemented.",
+    "Seven closed-schema MCP tools expose validate, plan, challenge, decide, persist, apply and recover through GovernedReasoningService; a live MCP validate call returned the canonical successful policy result.",
+    "MCP authority is release-root bound and never selected from ambient CWD; normalize and persistence-plan results preserve service semantics, while mutation and recovery require literal confirm=true.",
+    "Malformed or extra fields, invalid authority envelopes and invalid or oversized source-receipt sets fail before service invocation; terminal recovery refusal and reason codes pass through unchanged.",
+    "Capacity Gate ADMITTED at 400/500 source-test growth lines, focused cases 16/20 and direct _tools root 40/40. Ruff and Pyright passed.",
+    "All 13 governed_reasoning test scripts returned ok; twelve numeric shards reported 158/158 and the receipt shard returned ok without numeric counters. Core matched 471/471; Lifecycle was BOUND, Genesis revision 2 confirmed and Context Memory FRESH.",
+    "Final Review PASS_AFTER_REMEDIATION: legacy Callable import placement was corrected and the MCP source-receipt schema/handler ceiling was reconciled from 32 to the canonical transaction limit of 16, then all verification was rerun. Content commit b7ae6d792b09499faebf0bf45a0e32b5338dcd86 was pushed."
+  ],
+  "unresolved_risks": [
+    "The actual project reasoning policy remains application-owned and absent; routing must not initialize it implicitly or treat the unbound release template as current authority.",
+    "The handoff commit requires a Context Memory refresh before the next task claim so refreshed Git evidence remains FRESH.",
+    "Routing remains W4-P1-T3; W5 integrated evidence and W6 cumulative review/release/terminal handoff remain pending; AOS-17 is unopened."
+  ],
+  "next_action": "After this handoff is committed/pushed and Context Memory is refreshed to FRESH with zero active task, claim only AOS-16 W4-P1-T3 routing under a new exact-scope Capacity envelope and TDD; preserve the reviewer boundary and do not add AOS-17 delegation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_mcp_server.py",
+      "sha256": "ae0df69cef5368903f5e2ef52e9c373e4b443ddacf45c44a693d405bebc93fe2",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_mcp.py",
+      "sha256": "d9443d48ca651af5e7761d6dddc4a37542385dea433114e6a8cdfe9b68aba760",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/service.py",
+      "sha256": "4c150c7e8c7b3f1d98bbf5eb1a4d0362d05c4934893d71925ffaf9942099fdcd",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    },
+    {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "a16497975d64d9544f4a37b52a7642794c7d39580e94d9acdd244c724297517a",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    },
+    {
+      "path": ".agents/_tools/governed_reasoning/test_cli.py",
+      "sha256": "65ec062ef9dbe1bb50a43a9c3d7155b4429275b4b9c24dac022f0805099e0511",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6e7ad68c10fb6f34f2ab2bb89a09af52fdeac846d7ff503fa4351aed03913975",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ad53a7ddfe98c919ac88109c0230e2ea4e18134c5413e7c9839cdeec302b4a41",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "b7ae6d792b09499faebf0bf45a0e32b5338dcd86"
+    }
+  ],
+  "content_sha256": "892952c481a4bb4c2ecb21c22644ff50c74d92aaf93312224a9236a5b714a9dd"
+}

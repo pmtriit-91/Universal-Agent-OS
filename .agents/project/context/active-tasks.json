@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w4-p1-t2-mcp",
-      "title": "Expose governed reasoning through the canonical MCP adapter",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_mcp_server.py",
-        ".agents/_tools/governed_reasoning/test_mcp.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "c1bd039b2577dd15ea4b8f46da6e96d495ad3fa2",
-      "status": "active",
-      "claimed_at": "2026-08-15T02:13:11Z",
-      "updated_at": "2026-08-15T02:13:11Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-066b4981768f5d6ea6b21531.json",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        ".agents/_tools/governed_reasoning/service.py",
-        ".agents/_tools/agent_os_cli.py",
-        ".agents/_tools/governed_reasoning/test_cli.py",
-        ".agents/_tools/agent_os_mcp_server.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "49d640b5166119c1d162da6f5a06df6319b7acf8e9101a83973bea828ed22a73"
+    "sha256": "065450d97d7ca8c69a42e1961fa852e1583cb9ed26d28e25f8660002ff4a6d78"
   }
 }
