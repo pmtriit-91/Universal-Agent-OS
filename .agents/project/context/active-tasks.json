@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w6-p1-t2a-remediation-decomposition",
+      "title": "Decompose the failed AOS-16 hosted release gate into bounded remediation children",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "30458ace6081fdc03dc7e4e95ecb67a1e52a2bea",
+      "status": "active",
+      "claimed_at": "2026-08-15T07:02:44Z",
+      "updated_at": "2026-08-15T07:02:44Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        ".agents/project/context/handoffs/handoff-92c0bf40d9ee2d764cfa7daa.json",
+        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
