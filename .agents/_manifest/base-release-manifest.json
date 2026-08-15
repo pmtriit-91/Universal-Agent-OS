@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-w4-cli-working",
-  "created_at": "2026-08-15T02:07:06Z",
+  "release_id": "aos16-w4-mcp-working",
+  "created_at": "2026-08-15T02:16:55Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ba1e0b96232be93e3cd17a8b1281692752b55394"
+    "created_from_repository_head": "c1bd039b2577dd15ea4b8f46da6e96d495ad3fa2"
   },
   "excluded_scopes": [
     "project/**",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "71684669a40c9034ef6a47062c4a515a98af6cb56b1da61893448cde80f129a7"
+      "sha256": "ae0df69cef5368903f5e2ef52e9c373e4b443ddacf45c44a693d405bebc93fe2"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -1081,6 +1081,11 @@
       "path": "_tools/governed_reasoning/test_decision.py",
       "type": "file",
       "sha256": "db8a83dce854477e987fc3f476582a1f7f39ef68644c1e35c8207a511de2a40f"
+    },
+    {
+      "path": "_tools/governed_reasoning/test_mcp.py",
+      "type": "file",
+      "sha256": "d9443d48ca651af5e7761d6dddc4a37542385dea433114e6a8cdfe9b68aba760"
     },
     {
       "path": "_tools/governed_reasoning/test_planning.py",

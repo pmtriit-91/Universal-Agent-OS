@@ -6,12 +6,14 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from agent_os_context_memory import ContextMemoryService
 from agent_os_continuity_transactions import ContinuityTransactionService
 from agent_os_paths import portable_relative
+from governed_reasoning.service import GovernedReasoningService
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -267,6 +269,103 @@ def tool_publication_audit(_arguments: dict[str, Any]) -> dict[str, Any]:
     return run_script([".agents/_tools/agent_os_publication.py", "audit"])
 
 
+def _closed(arguments: Any, required: set[str], optional: set[str] | None = None) -> bool:
+    return isinstance(arguments, dict) and required <= set(arguments) <= required | (optional or set())
+
+
+def _reasoning_normalize(action: str, arguments: Any) -> dict[str, Any]:
+    fields = {
+        "plan": {"request", "policy", "snapshot", "draft", "authority"},
+        "challenge": {"request", "plan", "policy", "draft", "authority"},
+        "decide": {"request", "plan", "challenge", "policy", "draft", "snapshot", "authority"},
+    }[action]
+    if not _closed(arguments, fields):
+        return error("INVALID_ARGUMENT", "reasoning normalization envelope is invalid")
+    authority = arguments["authority"]
+    required = {"expected_authority_sha256"} if action == "challenge" else {"current_intent_sha256"}
+    allowed = required if action == "challenge" else required | {"current_approval_sha256", "approval_required", "transaction_gates_valid", "constitution_conflict"}
+    if not isinstance(authority, dict) or not required <= set(authority) <= allowed:
+        return error("INVALID_ARGUMENT", "reasoning authority envelope is invalid")
+    service = GovernedReasoningService(ROOT)
+    if action == "plan":
+        return service.normalize_plan(arguments["request"], arguments["policy"], arguments["snapshot"], arguments["draft"], **authority)
+    if action == "challenge":
+        return service.normalize_challenge(arguments["request"], arguments["plan"], arguments["policy"], arguments["draft"], **authority)
+    return service.normalize_decision(arguments["request"], arguments["plan"], arguments["challenge"], arguments["policy"], arguments["draft"], arguments["snapshot"], **authority)
+
+
+def tool_reasoning_validate(arguments: dict[str, Any]) -> dict[str, Any]:
+    if not _closed(arguments, {"kind", "artifact"}) or arguments.get("kind") not in {"request", "plan", "challenge", "decision", "policy"}:
+        return error("INVALID_ARGUMENT", "kind and artifact are required")
+    return GovernedReasoningService(ROOT).validate_artifact(arguments["kind"], arguments["artifact"])
+
+
+def tool_reasoning_plan(arguments: dict[str, Any]) -> dict[str, Any]:
+    return _reasoning_normalize("plan", arguments)
+
+
+def tool_reasoning_challenge(arguments: dict[str, Any]) -> dict[str, Any]:
+    return _reasoning_normalize("challenge", arguments)
+
+
+def tool_reasoning_decide(arguments: dict[str, Any]) -> dict[str, Any]:
+    return _reasoning_normalize("decide", arguments)
+
+
+def tool_reasoning_persist(arguments: dict[str, Any]) -> dict[str, Any]:
+    required, optional = {"kind", "receipt"}, {"source_receipt_ids", "expiry_seconds"}
+    sources, expiry = arguments.get("source_receipt_ids", []) if isinstance(arguments, dict) else None, arguments.get("expiry_seconds", 900) if isinstance(arguments, dict) else None
+    if not _closed(arguments, required, optional) or arguments.get("kind") not in {"plan", "challenge", "decision"} or not isinstance(arguments.get("receipt"), dict) or not isinstance(sources, list) or len(sources) > 16 or not all(isinstance(item, str) and item for item in sources) or type(expiry) is not int:
+        return error("INVALID_ARGUMENT", "receipt persistence envelope is invalid")
+    return GovernedReasoningService(ROOT).plan_receipt(arguments["kind"], arguments["receipt"], sources, expiry_seconds=expiry)
+
+
+def tool_reasoning_apply(arguments: dict[str, Any]) -> dict[str, Any]:
+    if not _closed(arguments, {"plan"}, {"confirm"}) or not isinstance(arguments.get("plan"), str) or not arguments["plan"]:
+        return error("INVALID_ARGUMENT", "plan is required")
+    if arguments.get("confirm") is not True:
+        return error("WRITE_CONFIRMATION_REQUIRED", "confirm must be true")
+    return GovernedReasoningService(ROOT).apply_receipt(arguments["plan"], confirm=True)
+
+
+def tool_reasoning_recover(arguments: dict[str, Any]) -> dict[str, Any]:
+    if not _closed(arguments, {"transaction"}, {"confirm"}) or not isinstance(arguments.get("transaction"), str) or not arguments["transaction"]:
+        return error("INVALID_ARGUMENT", "transaction is required")
+    if arguments.get("confirm") is not True:
+        return error("WRITE_CONFIRMATION_REQUIRED", "confirm must be true")
+    return GovernedReasoningService(ROOT).recover_receipt(arguments["transaction"], confirm=True)
+
+
+def _closed_schema(required: list[str], properties: dict[str, Any]) -> dict[str, Any]:
+    return {"type": "object", "additionalProperties": False, "required": required, "properties": properties}
+
+
+_OBJECT = {"type": "object"}
+_HASH = {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+_IDENTIFIER = {"type": "string", "pattern": "^[0-9a-f]{24}$"}
+_RECEIPT_IDENTIFIER = {"type": "string", "pattern": "^(plan|challenge|decision)-[0-9a-f]{24}$"}
+_AUTHORITY = _closed_schema(
+    ["current_intent_sha256"],
+    {
+        "current_intent_sha256": _HASH,
+        "current_approval_sha256": {"oneOf": [_HASH, {"type": "null"}]},
+        "approval_required": {"type": "boolean"},
+        "transaction_gates_valid": {"type": "boolean"},
+        "constitution_conflict": {"type": "boolean"},
+    },
+)
+_CHALLENGE_AUTHORITY = _closed_schema(["expected_authority_sha256"], {"expected_authority_sha256": _HASH})
+REASONING_TOOLS = [
+    {"name": "agent_os/reasoning_validate", "description": "Validate one governed-reasoning artifact without writing.", "inputSchema": _closed_schema(["kind", "artifact"], {"kind": {"type": "string", "enum": ["request", "plan", "challenge", "decision", "policy"]}, "artifact": _OBJECT})},
+    {"name": "agent_os/reasoning_plan", "description": "Normalize one bounded governed plan without writing.", "inputSchema": _closed_schema(["request", "policy", "snapshot", "draft", "authority"], {"request": _OBJECT, "policy": _OBJECT, "snapshot": _OBJECT, "draft": _OBJECT, "authority": _AUTHORITY})},
+    {"name": "agent_os/reasoning_challenge", "description": "Normalize one adversarial challenge without writing.", "inputSchema": _closed_schema(["request", "plan", "policy", "draft", "authority"], {"request": _OBJECT, "plan": _OBJECT, "policy": _OBJECT, "draft": _OBJECT, "authority": _CHALLENGE_AUTHORITY})},
+    {"name": "agent_os/reasoning_decide", "description": "Normalize one deterministic governed decision without writing.", "inputSchema": _closed_schema(["request", "plan", "challenge", "policy", "draft", "snapshot", "authority"], {"request": _OBJECT, "plan": _OBJECT, "challenge": _OBJECT, "policy": _OBJECT, "draft": _OBJECT, "snapshot": _OBJECT, "authority": _AUTHORITY})},
+    {"name": "agent_os/reasoning_persist", "description": "Plan persistence of one immutable reasoning receipt without applying it.", "inputSchema": _closed_schema(["kind", "receipt"], {"kind": {"type": "string", "enum": ["plan", "challenge", "decision"]}, "receipt": _OBJECT, "source_receipt_ids": {"type": "array", "maxItems": 16, "items": _RECEIPT_IDENTIFIER}, "expiry_seconds": {"type": "integer", "minimum": 60, "maximum": 3600}})},
+    {"name": "agent_os/reasoning_apply", "description": "Apply one reviewed reasoning persistence plan with explicit confirmation.", "inputSchema": _closed_schema(["plan", "confirm"], {"plan": _IDENTIFIER, "confirm": {"const": True}})},
+    {"name": "agent_os/reasoning_recover", "description": "Recover one interrupted reasoning transaction with explicit confirmation.", "inputSchema": _closed_schema(["transaction", "confirm"], {"transaction": _IDENTIFIER, "confirm": {"const": True}})},
+]
+
+
 HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/doctor": tool_doctor,
     "agent_os/verify_core": tool_verify_core,
@@ -298,9 +397,17 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/client_bridges": tool_client_bridges,
     "agent_os/migration_inspect": tool_migration_inspect,
     "agent_os/publication_audit": tool_publication_audit,
+    "agent_os/reasoning_validate": tool_reasoning_validate,
+    "agent_os/reasoning_plan": tool_reasoning_plan,
+    "agent_os/reasoning_challenge": tool_reasoning_challenge,
+    "agent_os/reasoning_decide": tool_reasoning_decide,
+    "agent_os/reasoning_persist": tool_reasoning_persist,
+    "agent_os/reasoning_apply": tool_reasoning_apply,
+    "agent_os/reasoning_recover": tool_reasoning_recover,
 }
 
 TOOLS = [
+    *REASONING_TOOLS,
     {
         "name": "agent_os/doctor",
         "description": "Derive Agent OS state and report Core, Adapter, bridge, Genesis source/projection, vendor, and skill evidence.",
