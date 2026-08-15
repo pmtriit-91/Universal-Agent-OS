@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000307",
+  "sequence": 307,
+  "records": [
+    {
+      "id": "aos16-w6-p1-t2-release",
+      "title": "Publish the verified AOS-16 governed reasoning release",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "56183e8a1cc5a40c215b17455f7265006eb5cf31",
+      "status": "handed-off",
+      "claimed_at": "2026-08-15T03:30:32Z",
+      "updated_at": "2026-08-15T06:59:48Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-56f52807073175ab46e0d666.json",
+        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/release-policy.md",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/project/genesis-projection.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000306",
+  "successor": null
+}
