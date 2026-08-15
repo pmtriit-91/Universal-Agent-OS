@@ -15,10 +15,10 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "0ea26ead2850d7c75b0dc5ee0de1c690f1b42ed4",
+      "base_commit": "fd07705eafeea205f1b991c5bd4eddd2c1e0e5fc",
       "status": "active",
       "claimed_at": "2026-08-15T07:26:03Z",
-      "updated_at": "2026-08-15T07:26:03Z",
+      "updated_at": "2026-08-15T07:26:25Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
@@ -27,7 +27,8 @@
         ".agents/_tools/eval_diagnostics/topology.json",
         ".agents/_tools/run-agent-os-evals.py",
         ".agents/_tools/eval_diagnostics/test_structured_diagnostics.py",
-        ".agents/evals/agent-os-evals.json"
+        ".agents/evals/agent-os-evals.json",
+        "docs/context/current-status.md"
       ]
     }
   ],

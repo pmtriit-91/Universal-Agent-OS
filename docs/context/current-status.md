@@ -58,7 +58,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `PASS_AFTER_REMEDIATION`: invocation portability đầu dùng nhầm default parent
   ceiling `30s`, không có assertion failure; canonical runner sau đó pass đủ với
   declared shard envelopes. Capacity `53/100` source-test, `1/2` case, root
-  `40/40`. Đây mới là local proof; F2 và hosted gate vẫn đỏ.
+  `40/40`. T1 content `18c0252`, handoff `handoff-70bd537bf9536035fe91aa2d`.
+  T2 đã verify supervision gap của F2: lifecycle branch trước đây bỏ qua per-case
+  timeout và làm mất return code/timeout/diagnostics. Synthetic RED `12/13` lên
+  GREEN `13/13`, diagnostics `21/21`, real lifecycle `1/1` với explicit `120s`,
+  full aggregate `66/66` và portability `83/83`. Capacity `148/180`, bốn synthetic
+  scenario trong một existing case, root `40/40`; package/cross-project/provenance/
+  update `1/1 + 3/3 + 10/10 + 4/4 + 8/8`, static/docs/governance sạch. Final Review
+  `PASS_AFTER_REMEDIATION`: real replay đầu fail closed vì expected working-manifest
+  drift sau mutation, rebuild manifest rồi cùng case pass `1/1`; không che lifecycle
+  failure. Exact terminal cause của #117 vẫn `UNKNOWN`; đây chưa phải hosted proof
+  và hosted gate vẫn đỏ.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -594,11 +604,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất full relevant verification, Final Review, checkpoint và handoff
-`aos16-w6-p2-t1-genesis-fixture-portability`. Sau handoff/refresh, claim duy nhất
-`W6-P2-T2` lifecycle eval supervision/diagnostics. Chỉ sau T2 handoff mới pin tuple
-mới và dispatch đúng một hosted release run. Không rerun #117, không build verified
-manifest và không mở AOS-17 khi ba-platform gate còn đỏ.
+Hoàn tất static/release/governance checks, Final Review, checkpoint và handoff
+`aos16-w6-p2-t2-lifecycle-eval-supervision`. Sau handoff/refresh, claim duy nhất
+`W6-P2-T3` replacement release proof: replay local release acceptance, pin tuple mới
+rồi dispatch đúng một hosted run. Không rerun #117, không claim verified manifest và
+không mở AOS-17 khi ba-platform gate còn đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

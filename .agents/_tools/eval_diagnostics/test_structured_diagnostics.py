@@ -60,6 +60,95 @@ EXPLICIT_TIMEOUT_COMMANDS = {
 }
 
 
+def lifecycle_supervision_scenarios() -> tuple[
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+    dict[str, Any],
+    list[dict[str, Any]],
+]:
+    responses = iter(
+        [
+            {
+                "returncode": 0,
+                "parsed": {
+                    "ok": True,
+                    "state": "BOUND",
+                    "core": {"ok": True},
+                    "adapter": {"ok": True, "state": "BOUND"},
+                    "client_bridge": {"ok": True},
+                },
+                "stdout": "",
+                "stderr": "",
+                "timed_out": False,
+                "timeout_seconds": 47,
+                "attempts": 1,
+                "automatic_retries": 0,
+                "process_tree_terminated": False,
+            },
+            {
+                "returncode": 124,
+                "parsed": {},
+                "stdout": "",
+                "stderr": "token=lifecycle-timeout-private",
+                "timed_out": True,
+                "timeout_seconds": 47,
+                "attempts": 1,
+                "automatic_retries": 0,
+                "process_tree_terminated": True,
+            },
+            {
+                "returncode": 2,
+                "parsed": {},
+                "stdout": "not-json",
+                "stderr": "lifecycle child failed",
+                "timed_out": False,
+                "timeout_seconds": 47,
+                "attempts": 1,
+                "automatic_retries": 0,
+                "process_tree_terminated": False,
+            },
+        ]
+    )
+    calls: list[dict[str, Any]] = []
+    original = runner.run_json
+
+    def fake_run_json(
+        argv: list[str],
+        timeout: int = 30,
+        *,
+        label: str = "command",
+        heartbeat_seconds: float = runner.EVAL_HEARTBEAT_SECONDS,
+    ) -> dict[str, Any]:
+        calls.append(
+            {
+                "argv": argv,
+                "timeout": timeout,
+                "label": label,
+                "heartbeat_seconds": heartbeat_seconds,
+            }
+        )
+        return next(responses)
+
+    case = {
+        "id": "synthetic-lifecycle",
+        "type": "lifecycle",
+        "command": "doctor",
+        "expected_state": "derived",
+        "expected_core_ok": True,
+        "timeout_seconds": 47,
+    }
+    runner.run_json = fake_run_json
+    try:
+        success = runner.evaluate(case, [])
+        timeout = runner.evaluate(case, [])
+        malformed = runner.evaluate(case, [])
+        invalid = runner.evaluate({**case, "timeout_seconds": 0}, [])
+    finally:
+        runner.run_json = original
+    return success, timeout, malformed, invalid, calls
+
+
 def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
     (
         structured,
@@ -120,6 +209,13 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
         },
         [],
     )
+    (
+        lifecycle_success,
+        lifecycle_timeout,
+        lifecycle_malformed,
+        lifecycle_invalid,
+        lifecycle_calls,
+    ) = lifecycle_supervision_scenarios()
     return [
         {
             "id": "structured-output-keeps-only-failed-child",
@@ -250,6 +346,33 @@ def evaluate_structured_diagnostics() -> list[dict[str, Any]]:
                 and default_result.get("timeout_seconds") == 30
                 and default_result.get("attempts") == 1
                 and default_result.get("automatic_retries") == 0
+                and registry_by_id["lifecycle-state-is-derived"].get(
+                    "timeout_seconds"
+                )
+                == 120
+                and all(call["timeout"] == 47 for call in lifecycle_calls)
+                and all(
+                    call["label"] == "synthetic-lifecycle"
+                    for call in lifecycle_calls
+                )
+                and lifecycle_success.get("passed") is True
+                and "diagnostics" not in lifecycle_success
+                and lifecycle_timeout.get("passed") is False
+                and lifecycle_timeout.get("returncode") == 124
+                and lifecycle_timeout.get("timed_out") is True
+                and lifecycle_timeout.get("process_tree_terminated") is True
+                and "lifecycle-timeout-private"
+                not in json.dumps(lifecycle_timeout)
+                and "[REDACTED]" in json.dumps(lifecycle_timeout)
+                and lifecycle_malformed.get("passed") is False
+                and lifecycle_malformed.get("returncode") == 2
+                and lifecycle_malformed.get("timed_out") is False
+                and lifecycle_malformed.get("diagnostics", {}).get("stdout_tail")
+                == "not-json"
+                and lifecycle_invalid.get("passed") is False
+                and lifecycle_invalid.get("error")
+                == "timeout_seconds must be an integer from 1 to 300"
+                and len(lifecycle_calls) == 3
             ),
         },
     ]

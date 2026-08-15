@@ -82,6 +82,7 @@
       "id": "lifecycle-state-is-derived",
       "type": "lifecycle",
       "command": "doctor",
+      "timeout_seconds": 120,
       "expected_state": "derived",
       "expected_core_ok": true
     },

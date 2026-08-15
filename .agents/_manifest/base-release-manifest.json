@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos16-w5-aggregate-working",
-  "created_at": "2026-08-15T07:21:03Z",
+  "created_at": "2026-08-15T07:37:42Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b003210448aae03d9e50dee4fca9503b243893e4"
+    "created_from_repository_head": "fd07705eafeea205f1b991c5bd4eddd2c1e0e5fc"
   },
   "excluded_scopes": [
     "project/**",
@@ -1005,7 +1005,7 @@
     {
       "path": "_tools/eval_diagnostics/test_structured_diagnostics.py",
       "type": "file",
-      "sha256": "2263351e6e2fd7eab959f1afd544df934f505e5edb2072354d62fdf63b91aeee"
+      "sha256": "157e05f3cfb75f3729f3ebca13ea7188f60e30151229e4eb73644d5a466c3868"
     },
     {
       "path": "_tools/eval_diagnostics/test_support.py",
@@ -1425,7 +1425,7 @@
     {
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
-      "sha256": "d02b30f96d5bcbafe1686f87f81d3b18a090ddf928f1e726c504f1a1581d70ec"
+      "sha256": "4387c8ee180b92a9918c542ee0d9d0d421f1ef68e610aa2cae0beb4196792596"
     },
     {
       "path": "_tools/test-context-memory.py",
@@ -1870,7 +1870,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "ee058c8448ac155af7eab04c711f9085e8370890fc65c7c369d8b5e875e86880"
+      "sha256": "42b23b339a388e15806cddabb60d9f63bb7ec2e289956508745c1e6dbb91cb71"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",

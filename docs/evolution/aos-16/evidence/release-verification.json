@@ -149,10 +149,11 @@
     {
       "id": "AOS16-REL-F2",
       "severity": "blocker",
-      "status": "reproduction-required",
-      "claim_status": "INFERRED",
+      "status": "locally-remediated-pending-hosted-proof",
+      "claim_status": "VERIFIED",
       "confidence": "high",
-      "summary": "The lifecycle eval returned null state/ok/core fields, consistent with its hard-coded 30-second run_json budget expiring or otherwise returning no parseable JSON on Windows; the lifecycle case currently drops return code, timeout and bounded diagnostics.",
+      "summary": "The hosted lifecycle eval returned null state/ok/core fields. Source inspection and focused tests verify that this case ignored per-case timeout configuration and discarded return code, timeout and bounded diagnostics; the exact terminal cause on run #117 remains unknown because that evidence was not retained.",
+      "hosted_terminal_cause_status": "UNKNOWN",
       "observed_case": "lifecycle-state-is-derived",
       "evidence": [
         "Windows aggregate recorded actual_state=null, actual_ok=null and actual_core_ok=null.",
@@ -163,7 +164,7 @@
         "The lifecycle subprocess crashed before emitting JSON.",
         "The lifecycle subprocess emitted malformed or non-JSON output."
       ],
-      "required_falsification": "Add bounded lifecycle-result diagnostics and a Windows-representative focused reproduction before changing timeout policy.",
+      "required_falsification": "Satisfied locally for the supervision gap with synthetic success, timeout, malformed-output and invalid-envelope cases plus a real lifecycle replay. A new hosted tuple is still required to resolve the Windows outcome.",
       "remediation_owner": "bounded eval lifecycle supervision child"
     }
   ],
@@ -220,6 +221,58 @@
         "Production Project Genesis semantics, evidence validation and confirmation authority were not changed.",
         "AOS16-REL-F2 and the hosted three-platform release gate remain unresolved."
       ]
+    },
+    {
+      "task_id": "aos16-w6-p2-t2-lifecycle-eval-supervision",
+      "finding_id": "AOS16-REL-F2",
+      "status": "local-verification-passed",
+      "claim_status": "VERIFIED",
+      "root_cause": "The lifecycle eval branch called run_json with its implicit 30-second default, did not validate or pass a case-specific timeout and retained only parsed state fields. Timeout, child failure or malformed output therefore collapsed into the same null-only result.",
+      "change": "Lifecycle cases now validate a 1..300 second envelope, pass the explicit timeout and case label into the shared supervisor, preserve return code/timeout/attempt/process-tree fields and attach the existing bounded redacted failure diagnostics. The canonical lifecycle case declares 120 seconds.",
+      "tdd": {
+        "red": "12/13; the existing exact-hosted-envelope case rejected lifecycle calls that ignored 47 seconds and returned no timeout or malformed-output diagnostics.",
+        "green": "13/13 structured and 21/21 diagnostics aggregate; synthetic success, timeout, malformed output and invalid timeout are distinguished without adding a second diagnostics authority."
+      },
+      "verification": {
+        "real_lifecycle_eval": "1/1 BOUND with timeout_seconds=120, attempt=1 and automatic_retries=0",
+        "structured_diagnostics": "13/13",
+        "diagnostics_aggregate": "21/21",
+        "full_local_aggregate": "66/66",
+        "full_offline_portability": "83/83",
+        "release_package_purity": "1/1",
+        "cross_project_preservation": "3/3",
+        "manifest_provenance": "10/10",
+        "update_planner_preservation": "4/4",
+        "update_transaction_contracts": "8/8",
+        "documentation_governance": "6/6",
+        "phase_review_contract": "6/6",
+        "tools_root_cardinality": "3/3 and 40/40",
+        "static": "py_compile pass; Ruff pass with the repository's existing EXE001 convention excluded; Pyright 0 errors",
+        "attempts": "one canonical aggregate and one canonical portability invocation; zero automatic retry"
+      },
+      "capacity": {
+        "non_generated_source_test_growth_lines": "148/180",
+        "synthetic_scenarios": "4/4 inside one existing focused contract case",
+        "non_generated_source_test_paths_changed": "2/3",
+        "registry_data_growth_lines": "1",
+        "evidence_data_growth_bytes": "within 12288-byte envelope",
+        "direct_tools_root_files": "40/40",
+        "verdict": "ADMITTED"
+      },
+      "claim_limits": [
+        "This verifies the local supervision and diagnostic contract; it does not retroactively prove whether run #117 timed out, crashed or emitted malformed output.",
+        "The explicit 120-second lifecycle envelope does not change the global 30-second command default or any workflow/job timeout.",
+        "Hosted Windows and the three-platform release gate remain unverified until W6-P2-T3."
+      ],
+      "final_review": {
+        "verdict": "PASS_AFTER_REMEDIATION",
+        "blockers": 0,
+        "material_findings": 0,
+        "follow_ups": [
+          "Resolve the exact hosted outcome only from a newly pinned W6-P2-T3 tuple; do not rewrite run #117 history."
+        ],
+        "remediation": "The first real lifecycle replay correctly failed closed on CORE_MANIFEST_MISMATCH after source/registry mutation. Rebuilding the authorized working manifest restored BOUND and the same selected case passed 1/1; no lifecycle failure was hidden."
+      }
     }
   ],
   "decision": {

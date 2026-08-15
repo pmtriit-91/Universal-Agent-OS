@@ -382,7 +382,21 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
         result.update({"passed": actual == case["expected_blocked"], "actual_blocked": actual})
         return result
     if case_type == "lifecycle":
-        actual = run_json([sys.executable, ".agents/_tools/agent_os_lifecycle.py", case["command"]])["parsed"]
+        timeout_seconds = case.get("timeout_seconds", 30)
+        if not isinstance(timeout_seconds, int) or not 1 <= timeout_seconds <= 300:
+            result.update(
+                {
+                    "passed": False,
+                    "error": "timeout_seconds must be an integer from 1 to 300",
+                }
+            )
+            return result
+        command_result = run_json(
+            [sys.executable, ".agents/_tools/agent_os_lifecycle.py", case["command"]],
+            timeout=timeout_seconds,
+            label=str(case.get("id", "lifecycle")),
+        )
+        actual = command_result["parsed"]
         expected_state = case.get("expected_state")
         if expected_state == "derived":
             adapter_state = actual.get("adapter", {}).get("state")
@@ -407,8 +421,18 @@ def evaluate(case: dict[str, Any], patterns: list[str]) -> dict[str, Any]:
                 "actual_state": actual.get("state"),
                 "actual_ok": actual.get("ok"),
                 "actual_core_ok": actual.get("core", {}).get("ok"),
+                "returncode": command_result["returncode"],
+                "timed_out": command_result["timed_out"],
+                "timeout_seconds": timeout_seconds,
+                "attempts": command_result["attempts"],
+                "automatic_retries": command_result["automatic_retries"],
+                "process_tree_terminated": command_result[
+                    "process_tree_terminated"
+                ],
             }
         )
+        if result["passed"] is False:
+            result["diagnostics"] = failure_diagnostics(command_result)
         return result
     if case_type == "command":
         argv = list(case["argv"])

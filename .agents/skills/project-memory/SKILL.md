@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w6-p2-t2-lifecycle-eval-supervision` — Add bounded lifecycle eval supervision and failure diagnostics (owner: `Agent OS Codex`, base: `0ea26ead2850`)
+- `aos16-w6-p2-t2-lifecycle-eval-supervision` — Add bounded lifecycle eval supervision and failure diagnostics (owner: `Agent OS Codex`, base: `fd07705eafee`)
