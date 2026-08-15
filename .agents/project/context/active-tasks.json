@@ -12,10 +12,10 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "a86f6e314e78561f7963403ef2db05a1b4c06841",
+      "base_commit": "3b3986240c69855b77955d3a0ce4d814e45e74a8",
       "status": "active",
       "claimed_at": "2026-08-15T07:48:01Z",
-      "updated_at": "2026-08-15T07:48:01Z",
+      "updated_at": "2026-08-15T07:48:23Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/release-policy.md",
@@ -27,7 +27,10 @@
         ".agents/project/context/handoffs/handoff-75faab7f5f8d80d907c3d3a4.json",
         ".github/workflows/agent-os-ci.yml",
         ".agents/evals/agent-os-evals.json",
-        ".agents/project/genesis-projection.json"
+        ".agents/project/genesis-projection.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ],
