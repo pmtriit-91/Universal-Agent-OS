@@ -130,8 +130,8 @@
     {
       "id": "AOS16-REL-F1",
       "severity": "blocker",
-      "status": "reproduction-required",
-      "claim_status": "INFERRED",
+      "status": "locally-remediated-pending-hosted-proof",
+      "claim_status": "VERIFIED",
       "confidence": "high",
       "summary": "The Project Genesis lifecycle fixture hashes README working bytes before committing them, while Windows core.autocrlf normalizes the committed Git blob; the pinned-evidence case then compares unlike byte authorities.",
       "observed_case": "reachable-pinned-evidence-survives-current-drift",
@@ -143,7 +143,7 @@
       ],
       "alternative": "Treat CRLF working bytes as immutable evidence after commit.",
       "alternative_rejected_because": "Pinned evidence authority is the exact Git blob, so preserving a pre-normalization working-byte hash would make the fixture contradict the production contract.",
-      "required_falsification": "Reproduce the pre-commit working-byte versus committed-blob digest under a Windows-equivalent newline policy, then prove the corrected fixture against exact Git blob bytes.",
+      "required_falsification": "Satisfied locally by forcing core.autocrlf=true over a CRLF working file, proving the pre-commit digest differs from the committed blob digest, and requiring the confirmed lifecycle to bind the exact committed blob.",
       "remediation_owner": "bounded Genesis fixture portability child"
     },
     {
@@ -165,6 +165,61 @@
       ],
       "required_falsification": "Add bounded lifecycle-result diagnostics and a Windows-representative focused reproduction before changing timeout policy.",
       "remediation_owner": "bounded eval lifecycle supervision child"
+    }
+  ],
+  "remediation_checkpoints": [
+    {
+      "task_id": "aos16-w6-p2-t1-genesis-fixture-portability",
+      "finding_id": "AOS16-REL-F1",
+      "status": "local-verification-passed",
+      "claim_status": "VERIFIED",
+      "root_cause": "The test fixture attached a pre-commit working-tree SHA-256 to evidence later pinned to a Git commit. With CRLF checkout bytes and core.autocrlf normalization, that digest did not identify the committed blob used by the production verifier.",
+      "change": "After the fixture commit is created, every repository-file evidence item is rebound to the SHA-256 of its exact commit:path Git blob before the confirmation receipt is issued.",
+      "tdd": {
+        "red": "17/18; pinned-evidence-uses-canonical-git-blob-after-crlf-normalization failed before the helper change.",
+        "green": "18/18; the forced-CRLF checkout digest differs from the canonical blob digest, evidence binds the blob digest and lifecycle remains confirmed."
+      },
+      "verification": {
+        "project_genesis_lifecycle": "18/18",
+        "project_genesis_transactions": "7/7",
+        "project_genesis_adversarial": "52/52",
+        "selected_eval_wrapper": "1/1",
+        "full_local_aggregate": "66/66",
+        "full_offline_portability": "83/83",
+        "release_package_purity": "1/1",
+        "cross_project_preservation": "3/3",
+        "manifest_provenance": "10/10",
+        "update_planner_preservation": "4/4",
+        "update_transaction_contracts": "8/8",
+        "documentation_governance": "6/6",
+        "phase_review_contract": "6/6",
+        "tools_root_cardinality": "3/3 and 40/40",
+        "static": "py_compile pass; Ruff pass with the repository's existing EXE001 convention excluded; Pyright 0 errors",
+        "attempts": "one canonical aggregate and one canonical portability invocation; zero automatic retry",
+        "noncanonical_probe": "The W6 parent wrapper was initially invoked without its required shard envelope and stopped at its 30-second clean-clone default. It observed no assertion failure and was replaced by the canonical W5 portability runner, not retried as release evidence."
+      },
+      "capacity": {
+        "non_generated_source_test_growth_lines": "53/100",
+        "focused_cases_added": "1/2",
+        "non_generated_source_test_paths_changed": "1/2",
+        "direct_tools_root_files": "40/40",
+        "data_growth": "within 12 KiB",
+        "verdict": "ADMITTED"
+      },
+      "final_review": {
+        "verdict": "PASS_AFTER_REMEDIATION",
+        "blockers": 0,
+        "material_findings": 0,
+        "follow_ups": [
+          "Hosted Windows confirmation belongs only to W6-P2-T3 after W6-P2-T2 handoff."
+        ],
+        "remediation": "Corrected the initial portability verification invocation to the canonical runner with declared per-shard envelopes; no test or product failure was suppressed."
+      },
+      "claim_limits": [
+        "This proves the fixture contract locally on the current host with an explicit Git normalization policy; it does not claim hosted Windows success.",
+        "Production Project Genesis semantics, evidence validation and confirmation authority were not changed.",
+        "AOS16-REL-F2 and the hosted three-platform release gate remain unresolved."
+      ]
     }
   ],
   "decision": {

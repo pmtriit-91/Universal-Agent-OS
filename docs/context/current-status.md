@@ -48,7 +48,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `306350f…` pass Ubuntu/macOS nhưng Windows chỉ đạt aggregate `63/65`; portability
   và whitespace bị skip theo upstream failure. Hai blocker thuộc Genesis fixture
   Git-canonical newline và lifecycle-eval supervision/diagnostics; zero rerun,
-  verified manifest chưa được tạo và task trả `STOP_AND_SPLIT`.
+  verified manifest chưa được tạo và task trả `STOP_AND_SPLIT`. Decomposition
+  W6-P2 đã handoff tại `handoff-9739f6546049cf20cddea45f`. T1 đã reproduce F1 bằng
+  CRLF checkout với `core.autocrlf=true`: pre-commit digest khác exact Git blob;
+  test RED `17/18`, sau khi rebind evidence về commit:path blob thì GREEN `18/18`.
+  Genesis transaction/adversarial đạt `7/7 + 52/52`, selected wrapper `1/1`, full
+  aggregate `66/66` và canonical portability `83/83`; package/cross-project/
+  provenance/update đạt `1/1 + 3/3 + 10/10 + 4/4 + 8/8`. Final Review
+  `PASS_AFTER_REMEDIATION`: invocation portability đầu dùng nhầm default parent
+  ceiling `30s`, không có assertion failure; canonical runner sau đó pass đủ với
+  declared shard envelopes. Capacity `53/100` source-test, `1/2` case, root
+  `40/40`. Đây mới là local proof; F2 và hosted gate vẫn đỏ.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -584,13 +594,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất Final Review, checkpoint và handoff task docs-only
-`aos16-w6-p1-t2a-remediation-decomposition`. Sau handoff/refresh, claim duy nhất
-`W6-P2-T1` để sửa Genesis fixture portability theo exact scope/capacity trong finite
-decomposition. Chỉ sau T1 handoff mới claim lifecycle eval supervision/diagnostics;
-chỉ sau cả hai remediation mới pin tuple mới và dispatch đúng một hosted release
-run. Không rerun #117, không build verified manifest và không mở AOS-17 khi
-ba-platform gate còn đỏ.
+Hoàn tất full relevant verification, Final Review, checkpoint và handoff
+`aos16-w6-p2-t1-genesis-fixture-portability`. Sau handoff/refresh, claim duy nhất
+`W6-P2-T2` lifecycle eval supervision/diagnostics. Chỉ sau T2 handoff mới pin tuple
+mới và dispatch đúng một hosted release run. Không rerun #117, không build verified
+manifest và không mở AOS-17 khi ba-platform gate còn đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

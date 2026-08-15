@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w6-p2-t1-genesis-fixture-portability` — Repair Project Genesis fixture evidence hashing across Git newline normalization (owner: `Agent OS Codex`, base: `152bc20e4793`)
+- `aos16-w6-p2-t1-genesis-fixture-portability` — Repair Project Genesis fixture evidence hashing across Git newline normalization (owner: `Agent OS Codex`, base: `b003210448aa`)

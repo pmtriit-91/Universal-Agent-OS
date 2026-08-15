@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -27,6 +28,19 @@ def git(root: Path, *arguments: str, input_text: str | None = None) -> str:
     return result.stdout.strip()
 
 
+def git_bytes(root: Path, *arguments: str) -> bytes:
+    result = subprocess.run(
+        ["git", *arguments],
+        cwd=root.parent,
+        capture_output=True,
+        timeout=10,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode("utf-8", errors="replace"))
+    return result.stdout
+
+
 def repository_evidence(document: dict[str, Any]) -> list[dict[str, Any]]:
     return [
         evidence
@@ -46,6 +60,9 @@ def pin_repository_evidence(root: Path, document: dict[str, Any]) -> str:
     commit = git(root, "rev-parse", "HEAD")
     for evidence in repository_evidence(document):
         evidence["git_commit"] = commit
+        evidence["sha256"] = hashlib.sha256(
+            git_bytes(root, "show", f"{commit}:{evidence['ref']}")
+        ).hexdigest()
     issue_confirmation(root, document)
     return commit
 
@@ -108,6 +125,42 @@ def main() -> None:
 
     pinned_result = derive(pinned_current_drift)
     cases.append(("reachable-pinned-evidence-survives-current-drift", pinned_result.get("state") == "confirmed"))
+
+    normalization_observed: list[bool] = []
+
+    def pinned_crlf_normalization(root: Path, document: dict[str, Any]) -> None:
+        source = root.parent / "README.md"
+        source.write_bytes(b"# Fixture\r\n")
+        checkout_digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        for evidence in repository_evidence(document):
+            evidence["sha256"] = checkout_digest
+        git(root, "init", "-q")
+        git(root, "config", "core.autocrlf", "true")
+        commit = pin_repository_evidence(root, document)
+        blob = subprocess.run(
+            ["git", "show", f"{commit}:README.md"],
+            cwd=root.parent,
+            capture_output=True,
+            timeout=10,
+            check=True,
+        ).stdout
+        pinned_digest = hashlib.sha256(blob).hexdigest()
+        normalization_observed.append(
+            checkout_digest != pinned_digest
+            and all(
+                evidence["sha256"] == pinned_digest
+                for evidence in repository_evidence(document)
+            )
+        )
+
+    normalized_result = derive(pinned_crlf_normalization)
+    cases.append(
+        (
+            "pinned-evidence-uses-canonical-git-blob-after-crlf-normalization",
+            normalization_observed == [True]
+            and normalized_result.get("state") == "confirmed",
+        )
+    )
 
     def missing_commit(root: Path, document: dict[str, Any]) -> None:
         pin_repository_evidence(root, document)
