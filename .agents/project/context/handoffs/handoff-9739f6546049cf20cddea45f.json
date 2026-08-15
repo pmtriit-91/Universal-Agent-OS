@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9739f6546049cf20cddea45f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p1-t2a-remediation-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "9459e042b76284e58cd3ba2bb982d396fd0f2be1",
+  "created_at": "2026-08-15T07:07:28Z",
+  "verified_outcomes": [
+    "W6-P1-T2 remains STOP_AND_SPLIT after hosted run #117; no release or three-platform claim was made.",
+    "W6-P2 is a finite three-task remediation subplan ordered as Genesis fixture portability, lifecycle eval supervision/diagnostics, then one replacement hosted release proof.",
+    "Each child has exact non-overlapping scope, Capacity envelope, acceptance, watchdog verification, Final Review and independent handoff boundary.",
+    "Blind rerun, timeout-only inflation and a combined repair-plus-release task were rejected by the challenge gate.",
+    "The docs-only checkpoint changed zero source/test lines, added zero cases and used 58 net documentation lines within the 180-line envelope.",
+    "Final Review PASS: documentation governance 6/6, phase-review contract 6/6, portable paths 12/12, provenance 10/10, Lifecycle BOUND, Genesis confirmed and diff checks clean.",
+    "Content commit 9459e042b76284e58cd3ba2bb982d396fd0f2be1 is pushed to origin/main; AOS-17 remains unopened."
+  ],
+  "unresolved_risks": [
+    "F1 remains INFERRED until W6-P2-T1 proves the Git-blob versus checkout-byte newline boundary with a CRLF-aware focused fixture.",
+    "F2 remains INFERRED until W6-P2-T2 proves lifecycle timeout, child failure and malformed or absent JSON diagnostics separately.",
+    "The hosted three-platform gate remains red and W6-P1-T3 remains blocked until W6-P2-T3 passes one new exact tuple on Ubuntu, macOS and Windows."
+  ],
+  "next_action": "Refresh Context Memory, then claim only W6-P2-T1 Genesis fixture portability. Do not edit the eval runner, dispatch hosted CI, build a verified release manifest or open AOS-17 in that task.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "3e0c33b9df4d70dd9f72ae4950b8c0083e54ad94229be07bd303d9754433726a",
+      "git_commit": "9459e042b76284e58cd3ba2bb982d396fd0f2be1"
+    },
+    {
+      "path": "docs/evolution/aos-16/phase-charter.md",
+      "sha256": "4f4a1c7a401d8d2d6bf391272570ea42094335f7942da38bfb6247e15a1e17a9",
+      "git_commit": "9459e042b76284e58cd3ba2bb982d396fd0f2be1"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "0c38e966d873f9a551110667496ba2cdbc3e9c11bb4726592e5d163cac444dcc",
+      "git_commit": "9459e042b76284e58cd3ba2bb982d396fd0f2be1"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "e5191f8c9350eff905f1d4da8107e72fdca57da6edd2aa7e0166e161c2c6d170",
+      "git_commit": "9459e042b76284e58cd3ba2bb982d396fd0f2be1"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-92c0bf40d9ee2d764cfa7daa.json",
+      "sha256": "979e0975476e6d80b028bbddf353c177ccb71448bd87c171ebc781c7d7bfb7c1",
+      "git_commit": "9459e042b76284e58cd3ba2bb982d396fd0f2be1"
+    }
+  ],
+  "content_sha256": "373bc880075af8ddf9b0b11559d66bcf8be41a0e48abfaf46e6afa39b844d7af"
+}
