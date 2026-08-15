@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w4-p1-t1-cli",
-      "title": "Expose governed reasoning through the canonical CLI",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/agent_os_cli.py",
-        ".agents/_tools/governed_reasoning/test_cli.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "ba1e0b96232be93e3cd17a8b1281692752b55394",
-      "status": "active",
-      "claimed_at": "2026-08-15T02:03:30Z",
-      "updated_at": "2026-08-15T02:03:30Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-e77b0ea1a4ecd30a656462a4.json",
-        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-        ".agents/_tools/governed_reasoning/service.py",
-        ".agents/_tools/governed_reasoning/test_service.py",
-        ".agents/_tools/agent_os_cli.py",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "691647fb570a511f4b795875a2d865d7e289844a58a8fdd4b28ed5e0a6c33a9f"
+    "sha256": "49d640b5166119c1d162da6f5a06df6319b7acf8e9101a83973bea828ed22a73"
   }
 }
