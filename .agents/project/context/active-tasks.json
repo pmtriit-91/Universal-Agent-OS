@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w6-p4-t5-terminal-phase-handoff",
-      "title": "Final Review and terminal handoff for AOS-16",
-      "owner": "codex-maintainer",
-      "scope": [
-        "docs/evolution/aos-16/handoff.md",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md"
-      ],
-      "base_commit": "48df209de5e13d96424a25534292ae4f0906f50a",
-      "status": "active",
-      "claimed_at": "2026-08-17T04:49:53Z",
-      "updated_at": "2026-08-17T04:49:53Z",
-      "evidence": [
-        "docs/evolution/aos-16/evidence/release-verification.json",
-        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
-        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "abfd60c7b5e977cf8df9c1711d57b07da3d3a5c32be1a9e0a77796c797968995"
+    "sha256": "f8a9968998802adf605a0795c066fb69164d5452d9b25b9c2ade7369783ca993"
   }
 }
