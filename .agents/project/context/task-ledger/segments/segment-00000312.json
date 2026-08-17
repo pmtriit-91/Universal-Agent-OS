@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000312",
+  "sequence": 312,
+  "records": [
+    {
+      "id": "aos16-w6-p3-t0-windows-failure-decomposition",
+      "title": "Decompose the persistent Windows hosted lifecycle failure",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "302293c1a170ce6a802c33f305682b26b1723491",
+      "status": "handed-off",
+      "claimed_at": "2026-08-17T01:54:37Z",
+      "updated_at": "2026-08-17T02:01:40Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/project/context/handoffs/handoff-a8297fa5604bff9e40286d99.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/project/genesis.json",
+        ".agents/project/genesis-projection.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000311",
+  "successor": null
+}

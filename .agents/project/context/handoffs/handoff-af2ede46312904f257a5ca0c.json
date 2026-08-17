@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-af2ede46312904f257a5ca0c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p3-t0-windows-failure-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "302293c1a170ce6a802c33f305682b26b1723491",
+  "created_at": "2026-08-17T02:01:40Z",
+  "verified_outcomes": [
+    "Run #118 evidence remains bounded to two Windows failure IDs and fingerprints; neither run #117 nor #118 was rerun.",
+    "One-shot local probes separated lifecycle machine-JSON transport from the Genesis pinned-symlink fixture without mutating executable source.",
+    "W6-P3 is decomposed into two sequential remediation tasks and one fresh replacement release proof with exact scope, Capacity, acceptance and Final Review boundaries.",
+    "Docs-only Final Review passed with zero blocker or material finding; Lifecycle is BOUND, Genesis confirmed and Context Memory FRESH at content 302293c."
+  ],
+  "unresolved_risks": [
+    "AOS16-REL-F5 and F6 are locally reproducible candidate causes but hosted causality remains UNKNOWN until a fresh exact tuple observes Windows after both remediations.",
+    "The three-platform hosted gate remains red and no verified AOS-16 manifest may be built yet.",
+    "The upload-artifact Node.js warning remains a separate deferred follow-up and is outside W6-P3 remediation."
+  ],
+  "next_action": "Claim W6-P3-T1 lifecycle JSON transport only; preserve Genesis fixture scope for T2 and do not dispatch hosted CI before both remediation handoffs.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "ecac2618e25672a2de5f3a2bb7a9011cd4a84d283b07687a3873578bf1f535cc",
+      "git_commit": "302293c1a170ce6a802c33f305682b26b1723491"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "29fdc4da16463216d933966f44dcf622b7ac2726f755445740aa9086cbdfbf6f",
+      "git_commit": "302293c1a170ce6a802c33f305682b26b1723491"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c79b8959695611e20e735feb531f23de9ecb918beec83d8ba20698bf90931e45",
+      "git_commit": "302293c1a170ce6a802c33f305682b26b1723491"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-a8297fa5604bff9e40286d99.json",
+      "sha256": "74a48e01f45fd952c31a58f72643667e3f631d478a3b0adadf54a93d3d1c9e34",
+      "git_commit": "302293c1a170ce6a802c33f305682b26b1723491"
+    }
+  ],
+  "content_sha256": "46ab55c0854e88a7a4c99d19ac7b6ef0e4198fa89f59007dd9d2ba5a72f0d4a6"
+}
