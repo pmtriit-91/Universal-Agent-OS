@@ -124,7 +124,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   đạt `7/7 + 52/52`, full aggregate `66/66` trong một invocation, mọi case attempt
   `1`, zero automatic retry. Static, provenance `10/10`, docs/phase review
   `6/6 + 6/6` và Core `474/474` sạch; Final Review `PASS`, zero hosted dispatch.
-  F7 hiện locally remediated nhưng hosted gate vẫn đỏ cho đến một fresh exact tuple.
+  Fresh exact tuple tại head `a2b107c`, range base `38a2679`, workflow digest
+  `306350f…` được dispatch đúng một lần ở hosted
+  [run #120](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31992750187),
+  attempt `1`, zero rerun. Ubuntu, macOS và Windows đều pass bounded aggregate
+  `65/65` cùng portability `83/83`; mỗi compact artifact ghi zero failure và zero
+  automatic retry. F7 vì vậy `hosted-remediated` trong declared three-platform
+  envelope. Verified manifest chưa được tạo: remediation sau cumulative checkpoint
+  là material change, nên current Cumulative Phase Review Gate phải chạy lại trước
+  two-commit release. Không claim field maturity, absolute safety hoặc AOS-17.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory

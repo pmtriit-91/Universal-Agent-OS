@@ -1,28 +1,27 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-16",
-  "task_id": "aos16-w6-p3-t3-fresh-replacement-release-proof",
+  "task_id": "aos16-w6-p4-t2-fresh-replacement-release-proof",
   "release_id": "aos16-v9.1.0-canonical",
-  "status": "remediation-required",
-  "verdict": "STOP_AND_SPLIT",
+  "status": "hosted-verified-awaiting-current-cumulative-review",
+  "verdict": "PASS",
   "recorded_at": "2026-08-15T04:01:01Z",
-  "updated_at": "2026-08-17T03:20:18Z",
+  "updated_at": "2026-08-17T04:16:32Z",
   "previous_verified_release": {
     "release_id": "aos15-v9.1.0-canonical",
     "content_commit": "2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9",
     "manifest_commit": "38a2679e4d0cae9377aff3e8a5209a01a33d0f1f"
   },
   "source_freeze": {
-    "claim_base": "f05fa5b505216de6f343600a06fa5b9f2134600e",
-    "hosted_head": "a8773ebea343a3ea29eaf8088060ade9d6f31a7d",
+    "claim_base": "a2b107cfed725b1d45f548de5d4dc2f0b768d8f9",
+    "hosted_head": "a2b107cfed725b1d45f548de5d4dc2f0b768d8f9",
     "branch": "main",
     "head_equal_origin_main_before_dispatch": true,
     "range_base": "38a2679e4d0cae9377aff3e8a5209a01a33d0f1f",
     "workflow_path": ".github/workflows/agent-os-ci.yml",
     "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
-    "working_manifest_release_id": "aos16-w5-aggregate-working",
-    "working_manifest_sha256": "28cdd48f0cf91ff3540ec9ecb275c4fcbf9e062b1cb4be1479b8b1a4ec1aab03",
-    "release_entry_set_sha256": "4be42f19850d7846c8dbd65503d7eebb138874902bbce47eedb362b62d062ad2",
+    "working_manifest_release_id": "aos16-w6-p4-binding-fixture-working",
+    "working_manifest_sha256": "7e3d918a83335afcc3a1003d5d345a2b3ace0f53a4cedab42a03c4eb1e56e5ef",
     "core_entries": 474,
     "genesis_projection_sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb"
   },
@@ -760,7 +759,7 @@
   "w6_p3_replacement_finding": {
     "id": "AOS16-REL-F7",
     "severity": "blocker",
-    "status": "locally-remediated-pending-hosted-proof",
+    "status": "hosted-remediated-by-run-120",
     "claim_status": "VERIFIED",
     "confidence": "high",
     "summary": "Run #119 reduced Windows from two top-level eval failures to one, but the Project Genesis pinned-evidence fixture still fails two child contracts because its identity binding digest crosses a raw-CRLF to Git-canonical-LF boundary.",
@@ -862,6 +861,126 @@
       "No workflow, timeout, release claim, roadmap order or AOS-17 state changed."
     ]
   },
+  "w6_p4_fresh_hosted_verification": {
+    "task_id": "aos16-w6-p4-t2-fresh-replacement-release-proof",
+    "status": "verified",
+    "verdict": "PASS",
+    "workflow_dispatch_count_for_tuple": 1,
+    "automatic_reruns": 0,
+    "run_id": 31992750187,
+    "run_number": 120,
+    "run_attempt": 1,
+    "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31992750187",
+    "event": "workflow_dispatch",
+    "actor": "pmtriit-91",
+    "triggered_at": "2026-08-17T03:56:17Z",
+    "terminal_observed_at": "2026-08-17T04:16:32Z",
+    "conclusion": "success",
+    "source_freeze": {
+      "hosted_head": "a2b107cfed725b1d45f548de5d4dc2f0b768d8f9",
+      "branch": "main",
+      "head_equal_origin_main_before_dispatch": true,
+      "range_base": "38a2679e4d0cae9377aff3e8a5209a01a33d0f1f",
+      "range_base_is_ancestor": true,
+      "workflow_path": ".github/workflows/agent-os-ci.yml",
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "working_manifest_release_id": "aos16-w6-p4-binding-fixture-working",
+      "working_manifest_sha256": "7e3d918a83335afcc3a1003d5d345a2b3ace0f53a4cedab42a03c4eb1e56e5ef",
+      "core_entries": 474,
+      "genesis_projection_sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb"
+    },
+    "local_preflight": {
+      "exact_hosted_envelope_bounded_evals": "65/65",
+      "offline_portability": "83/83 across 11/11 shards",
+      "release_package_purity": "1/1",
+      "cross_project_preservation": "3/3",
+      "manifest_provenance": "10/10",
+      "update_planner_preservation": "4/4",
+      "update_transaction_integration": "2/2",
+      "update_transaction_contracts": "8/8",
+      "update_planning_contracts": "8/8",
+      "documentation_governance": "6/6",
+      "phase_review_contract": "6/6",
+      "core": "474/474",
+      "routing": "pass",
+      "automatic_retries": 0
+    },
+    "jobs": [
+      {
+        "name": "Verify (ubuntu-latest)",
+        "job_id": 95279064041,
+        "conclusion": "success",
+        "bounded_evals": "65/65",
+        "offline_portability": "83/83",
+        "run_attempt": 1,
+        "automatic_retries": 0,
+        "artifact": {
+          "id": 9275886772,
+          "name": "agent-os-ci-summary-Linux",
+          "size_bytes": 1229,
+          "digest": "sha256:81cc1d7cd737c081a3823e27d55b3f959882491bf8ecbb1870b45dbd1e4ebe61"
+        }
+      },
+      {
+        "name": "Verify (macos-latest)",
+        "job_id": 95279063931,
+        "conclusion": "success",
+        "bounded_evals": "65/65",
+        "offline_portability": "83/83",
+        "run_attempt": 1,
+        "automatic_retries": 0,
+        "artifact": {
+          "id": 9275946641,
+          "name": "agent-os-ci-summary-macOS",
+          "size_bytes": 1230,
+          "digest": "sha256:87381976ddcb121f1a359a50f4ea677ae2452584ddb5377bc8936ddd0a856a60"
+        }
+      },
+      {
+        "name": "Verify (windows-latest)",
+        "job_id": 95279063928,
+        "conclusion": "success",
+        "bounded_evals": "65/65",
+        "offline_portability": "83/83",
+        "run_attempt": 1,
+        "automatic_retries": 0,
+        "artifact": {
+          "id": 9276185291,
+          "name": "agent-os-ci-summary-Windows",
+          "size_bytes": 1234,
+          "digest": "sha256:67b200f9146fd6851a3fd29495946bab8f57d243d599c4910edf5b2bfa18da94"
+        }
+      }
+    ],
+    "finding_resolution": {
+      "finding_id": "AOS16-REL-F7",
+      "status": "hosted-remediated",
+      "evidence": "The exact two previously failing Windows child contracts passed inside the 65/65 bounded aggregate; the same job completed portability 83/83."
+    },
+    "claim_limits": [
+      "This is hosted evidence for the declared Ubuntu, macOS and Windows release envelope at the exact source tuple only.",
+      "It does not claim field maturity, absolute safety, application-owned policy activation or future platform behavior.",
+      "It does not create the verified manifest or complete AOS-16; current cumulative review and the two-commit release transaction remain required.",
+      "AOS-17 remains unopened."
+    ]
+  },
+  "w6_p4_fresh_hosted_final_review": {
+    "verdict": "PASS",
+    "verdict_scope": "fresh-three-platform-hosted-proof-checkpoint-only",
+    "release_acceptance": "hosted-gate-passed; verified-manifest-pending",
+    "blockers": 0,
+    "material_findings": 0,
+    "unowned_findings": 0,
+    "capacity": {
+      "source_test_growth_lines": "0/0",
+      "executable_cases_added": "0/0",
+      "non_generated_paths": "3/4",
+      "manifest_release_published": false,
+      "hosted_dispatches": "1/1",
+      "automatic_retries": 0
+    },
+    "next_action": "Commit and hand off this proof checkpoint, refresh Context Memory, then run the current Cumulative Phase Review Gate before any verified manifest build."
+  },
   "replacement_final_review": {
     "reviewed_scope": [
       "docs/evolution/aos-16/evidence/release-verification.json",
@@ -885,20 +1004,19 @@
     }
   },
   "decision": {
-    "outcome": "STOP_AND_SPLIT",
-    "reason": "The active release claim owns manifest/evidence/roadmap/current-status only; two independent release-owned source/test boundaries require separate Capacity envelopes and Final Reviews.",
+    "outcome": "CONTINUE_TO_CURRENT_CUMULATIVE_REVIEW",
+    "reason": "Run #120 passed the exact hosted release envelope on Ubuntu, macOS and Windows with one attempt and zero automatic retry. Significant remediation occurred after the previous cumulative checkpoint, so the gate must be replayed before the two-commit verified release.",
     "rejected_actions": [
-      "Rerun run 117 or dispatch the same tuple again.",
-      "Increase the entire workflow or aggregate timeout without focused evidence.",
-      "Skip Genesis lifecycle coverage or reinterpret 63/65 as release success.",
-      "Build a verified manifest while the hosted three-platform gate is red."
+      "Rerun run #120 after its successful terminal proof.",
+      "Treat hosted success alone as a verified manifest or terminal phase handoff.",
+      "Reuse the pre-remediation cumulative gate without a current review.",
+      "Open AOS-17 before AOS-16 verified release and terminal handoff."
     ],
     "successor_order": [
-      "Persist this failure checkpoint and hand off the original release claim.",
-      "Create a bounded decomposition checkpoint for the two remediation boundaries and the replacement release task.",
-      "Remediate and verify each boundary locally with one attempt and zero automatic retry.",
-      "After a fresh exact tuple is pinned, dispatch one hosted release run.",
-      "Only after all three platforms pass, create the two-commit verified release and terminal handoff."
+      "Persist and hand off the fresh hosted-proof checkpoint.",
+      "Refresh Context Memory and claim a current cumulative phase review with exact bounded scope.",
+      "If the current gate returns PASS or PASS_AFTER_REMEDIATION with zero unowned blocker/material finding, create the content commit and then the verified manifest commit.",
+      "Run final phase review, durable terminal handoff and Context Memory refresh while keeping AOS-17 unopened."
     ]
   },
   "final_review": {
@@ -928,7 +1046,7 @@
   "claims": {
     "verified_release_created": false,
     "manifest_mutated": false,
-    "hosted_three_platform_gate_passed": false,
+    "hosted_three_platform_gate_passed": true,
     "application_owned_data_mutated_by_release": false,
     "absolute_safety": false,
     "field_maturity": false,

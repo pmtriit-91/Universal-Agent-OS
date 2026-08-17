@@ -413,9 +413,9 @@ authority, các phase ngoài AOS-15 không thay đổi.
 
 ### AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái: **ACTIVE — W6 hosted release remediation, `STOP_AND_SPLIT` sau run
-#119; Ubuntu/macOS pass nhưng Windows còn `64/65`, verified release chưa được
-claim.**
+Trạng thái: **ACTIVE — W6 fresh hosted proof `PASS` tại run #120 trên Ubuntu,
+macOS và Windows (`65/65 + 83/83`, attempt 1, zero retry); current Cumulative Phase
+Review Gate và two-commit verified release vẫn pending.**
 
 Mục đích: cho phép agent chọn hướng phát triển tốt hơn mà không âm thầm định nghĩa lại
 sứ mệnh của chủ sở hữu hoặc vượt quá risk envelope được duyệt.
