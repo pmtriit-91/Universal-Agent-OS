@@ -10,10 +10,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
-- Verified release baseline gần nhất là **AOS-15 — Context Continuity dài hạn**:
-  content `2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9`, manifest
-  `38a2679e4d0cae9377aff3e8a5209a01a33d0f1f`, release ID
-  `aos15-v9.1.0-canonical`; manifest bind `438/438` Core entry vào exact content
+- Verified release baseline gần nhất là **AOS-16 — Suy luận tự chủ có quản trị**:
+  content `340b63407e10f645e38342e40c269e2f2be44eba`, manifest
+  `0637f53c725b05cbd80f98c2b348c54514749dd9`, release ID
+  `aos16-v9.1.0-canonical`; manifest bind `474/474` Core entry vào exact content
   commit và configured source locator.
 - Actual Genesis của canonical workspace là revision `2`, state `confirmed`, source
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
@@ -139,9 +139,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `handoff-eb5b8df9d3743d5a23ea9624` và Context checkpoint `9c06d2b` đã hoàn tất.
   Canonical manifest preflight với source `40704db` fail-closed
   `SOURCE_COMMIT_NOT_HEAD` vì app-only handoff commit đã là HEAD; zero manifest
-  mutation. Next là commit exact release-state content checkpoint tại current HEAD,
-  rồi build manifest bind đúng commit đó. Không claim field maturity, absolute
-  safety hoặc AOS-17.
+  mutation. Exact release-state content sau đó commit tại `340b634`; canonical
+  manifest bind đúng commit này và được commit tại `0637f53`, SHA-256 `442173c9…`.
+  Core/provenance/package/cross-project đạt `474/474 + 10/10 + 1/1 + 3/3`, Final
+  Review `PASS`. Verified release đã tạo; chỉ terminal phase review/handoff và
+  Context refresh còn pending. Không claim field maturity, absolute safety hoặc
+  AOS-17.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory

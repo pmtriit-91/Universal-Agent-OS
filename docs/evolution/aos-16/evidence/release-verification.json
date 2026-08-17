@@ -3,10 +3,10 @@
   "phase_id": "AOS-16",
   "task_id": "aos16-w6-p4-t2-fresh-replacement-release-proof",
   "release_id": "aos16-v9.1.0-canonical",
-  "status": "release-content-checkpoint-ready",
+  "status": "verified-release-created-awaiting-terminal-handoff",
   "verdict": "PASS",
   "recorded_at": "2026-08-15T04:01:01Z",
-  "updated_at": "2026-08-17T04:41:53Z",
+  "updated_at": "2026-08-17T04:42:13Z",
   "previous_verified_release": {
     "release_id": "aos15-v9.1.0-canonical",
     "content_commit": "2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9",
@@ -1045,7 +1045,8 @@
   },
   "w6_p4_verified_release_content_checkpoint": {
     "task_id": "aos16-w6-p4-t4-two-commit-verified-release",
-    "status": "ready-for-content-commit",
+    "status": "committed",
+    "content_commit": "340b63407e10f645e38342e40c269e2f2be44eba",
     "content_commit_rule": "The manifest provenance source_commit must equal the exact commit containing this checkpoint.",
     "release_id": "aos16-v9.1.0-canonical",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
@@ -1073,9 +1074,47 @@
       "automatic_retries": 0
     }
   },
+  "w6_p4_verified_release_manifest": {
+    "status": "verified",
+    "verdict": "PASS",
+    "release_id": "aos16-v9.1.0-canonical",
+    "content_commit": "340b63407e10f645e38342e40c269e2f2be44eba",
+    "manifest_commit": "0637f53c725b05cbd80f98c2b348c54514749dd9",
+    "manifest_sha256": "442173c9f1968ca99815500dd9d8956d28d62296d454b483d89ab1448aca2e9c",
+    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
+    "provenance_status": "verified-release",
+    "entries": 474,
+    "verification": {
+      "core": "474/474",
+      "manifest_provenance": "10/10",
+      "release_package_purity": "1/1",
+      "cross_project_preservation": "3/3 BOUND/FRESH",
+      "json_parse": "pass",
+      "git_diff_check": "pass"
+    },
+    "capacity": {
+      "content_paths": "3/3",
+      "generated_manifest_paths": "1/1",
+      "manifest_diff": "6 additions and 6 deletions",
+      "source_test_growth_lines": "0/0",
+      "hosted_dispatches": "0/0",
+      "automatic_retries": 0
+    },
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 0,
+      "unowned_findings": 0
+    },
+    "claim_limits": [
+      "The verified release binds exact release-owned bytes at the content commit; it does not claim phase terminal handoff.",
+      "Hosted evidence remains limited to run #120 and the declared three-platform envelope.",
+      "Field maturity, absolute safety and application-owned policy activation are not claimed; AOS-17 remains unopened."
+    ]
+  },
   "claims": {
-    "verified_release_created": false,
-    "manifest_mutated": false,
+    "verified_release_created": true,
+    "manifest_mutated": true,
     "hosted_three_platform_gate_passed": true,
     "application_owned_data_mutated_by_release": false,
     "absolute_safety": false,

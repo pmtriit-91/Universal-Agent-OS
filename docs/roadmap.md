@@ -413,9 +413,9 @@ authority, các phase ngoài AOS-15 không thay đổi.
 
 ### AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái: **ACTIVE — W6 fresh hosted proof `PASS` tại run #120 và current
-Cumulative Phase Review Gate `PASS`; release-state content checkpoint đang chuẩn bị
-cho canonical verified manifest, terminal handoff vẫn pending.**
+Trạng thái: **ACTIVE — W6 fresh hosted proof và current Cumulative Phase Review Gate
+đều `PASS`; verified release `aos16-v9.1.0-canonical` đã bind content `340b634` bằng
+manifest `0637f53`, terminal phase handoff vẫn pending.**
 
 Mục đích: cho phép agent chọn hướng phát triển tốt hơn mà không âm thầm định nghĩa lại
 sứ mệnh của chủ sở hữu hoặc vượt quá risk envelope được duyệt.
