@@ -215,6 +215,44 @@ exact docs-only scope; dependency hữu hạn, owner/scope không chồng lấn,
 không circular, hosted claim không bị suy diễn và rollback là Git revert của đúng
 checkpoint tài liệu. Hai hypothesis vẫn là `INFERRED` cho đến focused runtime proof.
 
+### W6-P3 — Windows lifecycle transport và fixture portability
+
+Run #118 giữ F3 mở nhưng hai local falsification probe đã chứng minh hai concern
+độc lập ở cùng failure boundary. Lifecycle doctor thoát `1` và không phát JSON khi
+chạy với `PYTHONIOENCODING=cp1252`, do `lifecycle.shared.dump()` serialize claim
+tiếng Việt bằng `ensure_ascii=False`; cùng encoding đó Genesis lifecycle shard vẫn
+pass. Probe thứ hai inject host từ chối `Path.symlink_to()` và Genesis lifecycle
+shard crash trước result vì fixture symlink không có Git-index fallback. Hai probe
+chứng minh portability defects cục bộ; chúng chưa chứng minh fingerprint hosted là
+cùng root cause vì artifact/log #118 chưa đọc được qua bounded authenticated path.
+
+Subplan `W6-P3` có đúng `3` task, depth `2`, chạy tuần tự:
+
+| Task | Exact writable scope | Outcome và acceptance |
+| --- | --- | --- |
+| W6-P3-T1 lifecycle JSON transport | `.agents/_tools/lifecycle/shared.py`, `.agents/_tools/lifecycle/test_shared.py`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/context/current-status.md`; generated: `.agents/_manifest/base-release-manifest.json` | Giữ machine JSON hợp lệ khi stdout dùng encoding hẹp mà không đổi semantic payload; focused strict-encoding case, real lifecycle qua `cp1252`, lifecycle aggregate và full local aggregate pass |
+| W6-P3-T2 Genesis symlink fixture | `.agents/_tools/project_genesis/test_lifecycle_contracts.py`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/context/current-status.md`; generated: `.agents/_manifest/base-release-manifest.json` | Dựng pinned symlink Git mode `120000` bằng portable Git plumbing, không cần filesystem symlink privilege; existing symlink contract pass khi `Path.symlink_to` bị từ chối; Genesis focused/transaction/adversarial và full aggregate pass |
+| W6-P3-T3 replacement release proof | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-16/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Replay local release gate sau hai handoff; pin fresh head/base/workflow tuple; dispatch đúng một lần, zero rerun; chỉ build verified two-commit manifest nếu Ubuntu/macOS/Windows cùng pass, nếu không tiếp tục `STOP_AND_SPLIT` |
+
+Capacity của decomposition T0: đúng `3` documentation path, `0` source/test line,
+`0` executable case, tối đa `180` dòng và `49152` byte growth; zero hosted dispatch.
+T1 tối đa `5` path kể cả generated manifest, `80` non-generated source/test line,
+`1` focused case và `8 KiB` evidence/data. T2 tối đa `4` path kể cả manifest, `70`
+source/test line, `0` case mới và `8 KiB` evidence/data. T3 là `4` path, `0`
+source/test line, `0` case mới và đúng `1` fresh hosted dispatch. Mỗi executable
+task dùng watchdog `120s`, heartbeat tối đa `5s`, process-tree kill và zero retry.
+
+Challenge giữ hai claim ở `INFERRED`: encoding probe không chứng minh encoding thật
+của Windows runner; symlink-denied probe không chứng minh runner thiếu privilege.
+Alternative còn lại là một Windows cause khác trong projection, path hoặc subprocess.
+Vì vậy task không được suppress case, nới timeout hay claim hosted fix từ local pass.
+Mỗi child cần claim, TDD/falsification, Final Review, content checkpoint và handoff
+riêng; W6-P1-T3 và AOS-17 tiếp tục blocked đến W6-P3-T3 terminal evidence.
+
+Final Review W6-P3-T0: `PASS`. Hai concern có owner/path/acceptance riêng, claim
+hosted vẫn `UNKNOWN`, alternative còn mở, dependency không circular và không có
+blocker/material finding trong exact docs-only scope.
+
 ## Claim discipline
 
 Các exact scope trên là upper-bound candidate cho từng task, không phải quyền sửa

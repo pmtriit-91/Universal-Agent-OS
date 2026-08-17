@@ -81,6 +81,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   build verified manifest; internal terminal fields chưa được claim vì compact
   summary không disclose và browser policy chặn artifact-content read. Warning
   `upload-artifact`/Node 20 được defer riêng, không coi là nguyên nhân Windows.
+  W6-P3 decomposition đã tách hai portability concern cục bộ, chưa claim hosted
+  causality: lifecycle doctor dưới `PYTHONIOENCODING=cp1252` crash tại
+  `lifecycle.shared.dump` trước JSON trong khi Genesis shard cùng encoding pass;
+  Genesis shard riêng crash khi inject symlink privilege denial vì pinned-symlink
+  fixture gọi `Path.symlink_to` trực tiếp. Dependency hữu hạn là T1 machine-JSON
+  transport → T2 portable Git-mode-120000 fixture → T3 một fresh replacement tuple;
+  decomposition Final Review `PASS`, zero blocker/material finding trong docs scope.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -616,11 +623,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Final Review, commit/push và handoff
-`aos16-w6-p2-t3-replacement-release` ở verdict `STOP_AND_SPLIT`. Sau refresh, claim
-một decomposition task docs-only để inventory bounded evidence của Windows run #118,
-phân biệt một shared cause với hai independent cause và cấp Capacity envelope riêng
-trước mọi source mutation. Không rerun #117/#118, không claim verified manifest và
+Hoàn tất Final Review, commit/push và handoff
+`aos16-w6-p3-t0-windows-failure-decomposition`, rồi claim đúng
+`W6-P3-T1 lifecycle JSON transport`. T1 không được sửa Genesis fixture; T2 chỉ được
+claim sau T1 handoff và không được sửa lifecycle transport; T3 chỉ được claim sau cả
+hai remediation handoff. Không rerun #117/#118, không claim verified manifest và
 không mở AOS-17 khi ba-platform gate còn đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain

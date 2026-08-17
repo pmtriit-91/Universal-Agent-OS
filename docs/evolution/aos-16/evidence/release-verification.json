@@ -451,6 +451,81 @@
       "Create the verified two-commit manifest only after Ubuntu, macOS and Windows all pass."
     ]
   },
+  "w6_p3_decomposition": {
+    "task_id": "aos16-w6-p3-t0-windows-failure-decomposition",
+    "status": "complete-pending-handoff",
+    "outcome": "two-independent-remediation-concerns-plus-replacement-proof",
+    "hosted_claim_status": "UNKNOWN",
+    "evidence_inventory": [
+      "Run #118 proves only the two Windows failure IDs and their diagnostic fingerprints; Ubuntu and macOS passed the same bounded registry.",
+      "The authenticated artifact body was unavailable through the completed browser read and unauthenticated REST returned 401/404; no full-log ingestion or rerun was used.",
+      ".agents/.gitattributes enforces LF for release-owned .agents content, and W6-P2-T1 already binds pinned repository evidence to canonical Git blobs.",
+      "A one-shot PYTHONIOENCODING=cp1252 lifecycle doctor probe exited 1 with zero stdout and UnicodeEncodeError at lifecycle.shared.dump ensure_ascii=False.",
+      "The Project Genesis lifecycle shard passed under the same cp1252 environment, separating JSON transport from its ASCII-only aggregate output.",
+      "A one-shot symlink-denied injection exited 1 at test_lifecycle_contracts.pinned_symlink because Path.symlink_to has no portable fallback."
+    ],
+    "candidate_findings": [
+      {
+        "id": "AOS16-REL-F5",
+        "claim_status": "INFERRED",
+        "confidence": "high",
+        "concern": "lifecycle-machine-json-transport",
+        "local_observation": "VERIFIED: non-UTF-8 stdout can crash lifecycle doctor before it emits JSON when confirmed Genesis contains Vietnamese text.",
+        "hosted_causality": "UNKNOWN",
+        "credible_alternative": "The hosted lifecycle subprocess may have failed for another Windows-specific projection, path or process reason.",
+        "required_falsification": "Add one strict-encoding transport contract, preserve parsed semantic values, and require a real cp1252 lifecycle doctor plus normal lifecycle/aggregate checks before any hosted claim."
+      },
+      {
+        "id": "AOS16-REL-F6",
+        "claim_status": "INFERRED",
+        "confidence": "high",
+        "concern": "project-genesis-pinned-symlink-fixture",
+        "local_observation": "VERIFIED: the existing pinned-symlink case crashes instead of returning a bounded result when the host denies filesystem symlink creation.",
+        "hosted_causality": "UNKNOWN",
+        "credible_alternative": "The hosted runner may permit symlink creation and a different Genesis lifecycle case may be failing.",
+        "required_falsification": "Construct Git mode 120000 through portable Git plumbing, prohibit dependency on Path.symlink_to, and pass the existing symlink contract under injected privilege denial."
+      }
+    ],
+    "dependency_order": [
+      "W6-P3-T1 lifecycle JSON transport",
+      "W6-P3-T2 Genesis symlink fixture portability",
+      "W6-P3-T3 fresh replacement release proof"
+    ],
+    "capacity": {
+      "decomposition_docs": "3/3 paths; <=180 lines; <=49152 bytes; 0 source/test; 0 cases; 0 hosted dispatch",
+      "t1": "<=5 paths including manifest; <=80 source/test lines; <=1 focused case; <=8 KiB evidence/data",
+      "t2": "<=4 paths including manifest; <=70 source/test lines; 0 new cases; <=8 KiB evidence/data",
+      "t3": "4 paths; 0 source/test lines; 0 new cases; exactly one fresh hosted dispatch; zero rerun"
+    },
+    "prohibited": [
+      "Rerun run #117 or #118.",
+      "Treat either local probe as proof of the hosted root cause.",
+      "Suppress a failing eval, broaden timeout, or mix both fixes into one task.",
+      "Build the verified manifest or open AOS-17 before the three-platform gate passes."
+    ],
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 0,
+      "unowned_findings": 0,
+      "verification": {
+        "json_parse": "pass",
+        "documentation_governance": "6/6",
+        "phase_review_contract": "6/6",
+        "lifecycle": "BOUND",
+        "genesis": "confirmed",
+        "diff_check": "pass"
+      },
+      "capacity": {
+        "documentation_paths": "3/3",
+        "documentation_growth_lines": "within 180",
+        "source_test_growth_lines": "0/0",
+        "executable_cases_added": "0/0",
+        "hosted_dispatches": "0/0"
+      },
+      "rollback": "Git revert of the exact documentation checkpoint; no executable or runtime behavior changed."
+    }
+  },
   "replacement_final_review": {
     "reviewed_scope": [
       "docs/evolution/aos-16/evidence/release-verification.json",
