@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-15
+Cập nhật: 2026-08-17
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -68,7 +68,19 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `PASS_AFTER_REMEDIATION`: real replay đầu fail closed vì expected working-manifest
   drift sau mutation, rebuild manifest rồi cùng case pass `1/1`; không che lifecycle
   failure. Exact terminal cause của #117 vẫn `UNKNOWN`; đây chưa phải hosted proof
-  và hosted gate vẫn đỏ.
+  và hosted gate vẫn đỏ. W6-P2-T3 sau đó replay local gate trên exact head
+  `e08070a`: aggregate `66/66`, portability `83/83`, package/cross-project/
+  provenance/update `1/1 + 3/3 + 10/10 + 4/4 + 8/8`, docs/phase-review
+  `6/6 + 6/6` và Core `474/474`. Hosted replacement run
+  [#118](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31985016970)
+  dùng cùng range base `38a2679`, workflow digest `306350f…`, attempt `1`, zero
+  rerun: Ubuntu/macOS pass `65/65 + 83/83`, nhưng Windows vẫn chỉ đạt aggregate
+  `63/65`; portability và whitespace bị skip. Hai case terminal là
+  `lifecycle-state-is-derived` (`809d6d…`) và
+  `project-genesis-derived-lifecycle` (`0a484c…`). T3 trả `STOP_AND_SPLIT`, không
+  build verified manifest; internal terminal fields chưa được claim vì compact
+  summary không disclose và browser policy chặn artifact-content read. Warning
+  `upload-artifact`/Node 20 được defer riêng, không coi là nguyên nhân Windows.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -604,10 +616,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất static/release/governance checks, Final Review, checkpoint và handoff
-`aos16-w6-p2-t2-lifecycle-eval-supervision`. Sau handoff/refresh, claim duy nhất
-`W6-P2-T3` replacement release proof: replay local release acceptance, pin tuple mới
-rồi dispatch đúng một hosted run. Không rerun #117, không claim verified manifest và
+Final Review, commit/push và handoff
+`aos16-w6-p2-t3-replacement-release` ở verdict `STOP_AND_SPLIT`. Sau refresh, claim
+một decomposition task docs-only để inventory bounded evidence của Windows run #118,
+phân biệt một shared cause với hai independent cause và cấp Capacity envelope riêng
+trước mọi source mutation. Không rerun #117/#118, không claim verified manifest và
 không mở AOS-17 khi ba-platform gate còn đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
