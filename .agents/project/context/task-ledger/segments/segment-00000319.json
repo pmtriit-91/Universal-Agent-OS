@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000319",
+  "sequence": 319,
+  "records": [
+    {
+      "id": "aos16-w6-p4-t4-two-commit-verified-release",
+      "title": "Create the AOS-16 two-commit verified release after current cumulative PASS",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "d82b0668243cd0a52a48d55752c2a67b92f24120",
+      "status": "handed-off",
+      "claimed_at": "2026-08-17T04:41:01Z",
+      "updated_at": "2026-08-17T04:45:53Z",
+      "evidence": [
+        "docs/release-policy.md",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/project/context/handoffs/handoff-eb5b8df9d3743d5a23ea9624.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000318",
+  "successor": null
+}
