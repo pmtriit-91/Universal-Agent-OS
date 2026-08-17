@@ -135,9 +135,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   two-commit release. Current re-review tại base `910aa02` đã kiểm span từ `f05fa5b`,
   replay aggregate `66/66`, changed focused boundaries `9/9 + 13/13 + 18/18`,
   Core `474/474` và durable chain; verdict `PASS`, còn `0` blocker/material/unowned
-  material finding. Review content checkpoint, handoff và Context Memory refresh
-  vẫn phải hoàn tất trước khi claim two-commit release. Không claim field maturity,
-  absolute safety hoặc AOS-17.
+  material finding. Review content `40704db`, handoff
+  `handoff-eb5b8df9d3743d5a23ea9624` và Context checkpoint `9c06d2b` đã hoàn tất.
+  Canonical manifest preflight với source `40704db` fail-closed
+  `SOURCE_COMMIT_NOT_HEAD` vì app-only handoff commit đã là HEAD; zero manifest
+  mutation. Next là commit exact release-state content checkpoint tại current HEAD,
+  rồi build manifest bind đúng commit đó. Không claim field maturity, absolute
+  safety hoặc AOS-17.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory

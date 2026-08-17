@@ -3,10 +3,10 @@
   "phase_id": "AOS-16",
   "task_id": "aos16-w6-p4-t2-fresh-replacement-release-proof",
   "release_id": "aos16-v9.1.0-canonical",
-  "status": "hosted-verified-awaiting-current-cumulative-review",
+  "status": "release-content-checkpoint-ready",
   "verdict": "PASS",
   "recorded_at": "2026-08-15T04:01:01Z",
-  "updated_at": "2026-08-17T04:16:32Z",
+  "updated_at": "2026-08-17T04:41:53Z",
   "previous_verified_release": {
     "release_id": "aos15-v9.1.0-canonical",
     "content_commit": "2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9",
@@ -1041,6 +1041,36 @@
         "source_test_growth_lines": "0/0",
         "manifest_mutated": false
       }
+    }
+  },
+  "w6_p4_verified_release_content_checkpoint": {
+    "task_id": "aos16-w6-p4-t4-two-commit-verified-release",
+    "status": "ready-for-content-commit",
+    "content_commit_rule": "The manifest provenance source_commit must equal the exact commit containing this checkpoint.",
+    "release_id": "aos16-v9.1.0-canonical",
+    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
+    "gates": {
+      "current_cumulative_review": "PASS",
+      "review_report_sha256": "8896e6e25a0396ea8d67d684c7913d1c7e163505952fb6f481d8fd16530d1feb",
+      "review_evidence_sha256": "3cef56411a0a1b6c0740b82d7007f27dd25e827891ae144efb33d5632362c351",
+      "review_handoff_sha256": "7c4fa9bdb6924db228f6ac5e40cf6d5fbb1a2ddde342587193fff8a74d90b423",
+      "hosted_three_platform": "run #120 PASS",
+      "local_aggregate": "66/66",
+      "core": "474/474"
+    },
+    "failed_preflight": {
+      "reason_code": "SOURCE_COMMIT_NOT_HEAD",
+      "requested_source_commit": "40704db49aebe479bd9f00a30a543552cbfc30ee",
+      "repository_head": "9c06d2b6a61ce76afd8896b3456813c834a9625b",
+      "mutation_observed": false,
+      "resolution": "Create a real release-state content checkpoint at HEAD, then invoke the canonical builder against that exact commit."
+    },
+    "capacity": {
+      "non_generated_paths": "3/3 content paths before generated manifest",
+      "source_test_growth_lines": "0/0",
+      "generated_manifest_paths": "pending 1/1",
+      "hosted_dispatches": "0/0",
+      "automatic_retries": 0
     }
   },
   "claims": {
