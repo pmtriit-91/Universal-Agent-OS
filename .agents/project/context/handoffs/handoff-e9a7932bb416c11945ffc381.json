@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e9a7932bb416c11945ffc381",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p4-t2-fresh-replacement-release-proof",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "a223d845298d74b2eb25ae4083185a4ebb0d51a6",
+  "created_at": "2026-08-17T04:22:50Z",
+  "verified_outcomes": [
+    "Hosted run #120 at exact head a2b107cfed725b1d45f548de5d4dc2f0b768d8f9 passed Ubuntu, macOS and Windows.",
+    "Each platform compact artifact reports bounded evals 65/65 and offline portability 83/83 at run attempt 1 with zero automatic retry.",
+    "AOS16-REL-F7 is hosted-remediated within the declared three-platform envelope; no verified manifest was created and AOS-17 remains unopened.",
+    "Proof checkpoint capacity was admitted at zero source/test growth, three of four scoped non-generated paths, 5530 evidence/documentation bytes, one hosted dispatch and zero rerun; Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "Significant release remediation occurred after the previous cumulative checkpoint, so a current Cumulative Phase Review Gate is mandatory before the verified manifest build.",
+    "Field maturity, absolute safety and application-owned policy activation remain outside this hosted evidence claim."
+  ],
+  "next_action": "Claim and execute one current AOS-16 cumulative phase review over the accepted checkpoint through run #120; proceed to the two-commit verified release only on PASS or PASS_AFTER_REMEDIATION with zero unowned blocker or material finding.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "6f5872e318bc499a1c4c00a38951d49b91782aab94142fb6b7d874d2a9225022",
+      "git_commit": "a223d845298d74b2eb25ae4083185a4ebb0d51a6"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "9b4d06f6ecc1d9967adc0412e3de5a4894a253643ef20b572fdf534b597165b4",
+      "git_commit": "a223d845298d74b2eb25ae4083185a4ebb0d51a6"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "d45192af6a7079af7002cd5ef712bd5bbf99383505c21a5ac0ea51e315caafd9",
+      "git_commit": "a223d845298d74b2eb25ae4083185a4ebb0d51a6"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "git_commit": "a223d845298d74b2eb25ae4083185a4ebb0d51a6"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7e3d918a83335afcc3a1003d5d345a2b3ace0f53a4cedab42a03c4eb1e56e5ef",
+      "git_commit": "a223d845298d74b2eb25ae4083185a4ebb0d51a6"
+    },
+    {
+      "path": ".agents/project/genesis-projection.json",
+      "sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb",
+      "git_commit": "a223d845298d74b2eb25ae4083185a4ebb0d51a6"
+    }
+  ],
+  "content_sha256": "b91ea76ad71ffff12254270ac2967cff0b994fd82d9cdd0c77a39836733f1b93"
+}

@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos16-w6-p4-t2-fresh-replacement-release-proof",
-      "title": "Produce a fresh three-platform release proof after binding fixture remediation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-16/evidence/release-verification.json",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "a48706b80b322de49067245aefeefb0de3532d76",
-      "status": "active",
-      "claimed_at": "2026-08-17T03:46:47Z",
-      "updated_at": "2026-08-17T03:46:47Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/release-policy.md",
-        "docs/evolution/aos-16/phase-charter.md",
-        "docs/evolution/aos-16/evidence/release-verification.json",
-        "docs/context/current-status.md",
-        ".agents/project/context/handoffs/handoff-4e40d55cdf7a5137f32d58d7.json",
-        ".github/workflows/agent-os-ci.yml",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/run-agent-os-evals.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a0565144e4176d51572a262219095bdd30cacb29eadc35040a591a8c03c5ba64"
+    "sha256": "214fba5fed1f1a89cde8f7d3be533e93ce1792b20b87d81c8ca9c383660e2f6e"
   }
 }
