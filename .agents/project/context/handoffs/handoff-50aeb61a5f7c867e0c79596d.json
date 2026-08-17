@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "id": "handoff-50aeb61a5f7c867e0c79596d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p3-t3-fresh-replacement-release-proof",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9a6eb4b6a2096eb34089cbb28fe601a71277eff3",
+  "created_at": "2026-08-17T03:27:22Z",
+  "verified_outcomes": [
+    "Run #119 was dispatched exactly once at head 6d1400ff with zero rerun; Ubuntu and macOS passed 65/65 plus 83/83 while Windows passed Core/routing and failed bounded evals 64/65.",
+    "Bounded diagnostics identified only project-genesis-derived-lifecycle and its two failed child cases; local Windows-newline emulation reproduced the pair as identity binding evidence drift.",
+    "Release gate remains failed; no verified manifest was built and AOS-17 remains unopened. T3 Final Review passed for the immutable failure checkpoint and safe split only."
+  ],
+  "unresolved_risks": [
+    "AOS16-REL-F7 blocks verified release until a fixture-only canonical binding digest remediation passes local and fresh hosted evidence.",
+    "Hosted causality is inferred with high confidence, not absolute; the successor must preserve a credible alternative and falsify it through RED/GREEN verification."
+  ],
+  "next_action": "Claim one bounded fixture-only task to canonicalize identity binding evidence after the fixture Git commit, pass normal and Windows-newline-emulated Genesis lifecycle suites, then replay local release gates before any new hosted tuple.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "84f54ea7f701e3bd9cb2ee017c4a0cc5220cdd61330f8a7a17f1db2dd22461ba",
+      "git_commit": "9a6eb4b6a2096eb34089cbb28fe601a71277eff3"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "4b15b82e372bbc5e06decdb4ebebe6fd0f8207678f359554d0a6cd202584ac7a",
+      "git_commit": "9a6eb4b6a2096eb34089cbb28fe601a71277eff3"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "18a2c849d0adf53f82ea01af5ed9b71a73923b070dbbaaba3719a1288c85fdcb",
+      "git_commit": "9a6eb4b6a2096eb34089cbb28fe601a71277eff3"
+    }
+  ],
+  "content_sha256": "ae37e5bc50ad57e5b22bc427f9daab18188fc8578ac24754d7a9ecd0cf2caa83"
+}

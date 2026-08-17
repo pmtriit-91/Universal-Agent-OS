@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000315",
+  "sequence": 315,
+  "records": [
+    {
+      "id": "aos16-w6-p3-t3-fresh-replacement-release-proof",
+      "title": "Produce one fresh three-platform replacement release proof after bounded Windows remediations",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "9a6eb4b6a2096eb34089cbb28fe601a71277eff3",
+      "status": "handed-off",
+      "claimed_at": "2026-08-17T02:44:16Z",
+      "updated_at": "2026-08-17T03:27:22Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/analysis/cumulative-roadmap-code-review.md",
+        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/project/context/handoffs/handoff-da4f7c2f10e8a71241d190eb.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/roadmap.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000314",
+  "successor": null
+}
