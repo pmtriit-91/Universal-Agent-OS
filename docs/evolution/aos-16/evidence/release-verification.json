@@ -453,7 +453,7 @@
   },
   "w6_p3_decomposition": {
     "task_id": "aos16-w6-p3-t0-windows-failure-decomposition",
-    "status": "complete-pending-handoff",
+    "status": "handed-off",
     "outcome": "two-independent-remediation-concerns-plus-replacement-proof",
     "hosted_claim_status": "UNKNOWN",
     "evidence_inventory": [
@@ -526,6 +526,56 @@
       "rollback": "Git revert of the exact documentation checkpoint; no executable or runtime behavior changed."
     }
   },
+  "w6_p3_remediation_checkpoints": [
+    {
+      "task_id": "aos16-w6-p3-t1-lifecycle-json-transport",
+      "finding_id": "AOS16-REL-F5",
+      "status": "local-verification-passed",
+      "claim_status": "VERIFIED",
+      "root_cause_scope": "local-portability-contract",
+      "root_cause": "lifecycle.shared.dump serialized machine JSON with ensure_ascii=False, so a confirmed Genesis containing Vietnamese truth could raise UnicodeEncodeError before any JSON was emitted when stdout used a narrow encoding such as cp1252.",
+      "change": "The canonical lifecycle dump now emits ASCII-safe JSON escapes while preserving the exact Unicode semantic value after JSON parsing.",
+      "tdd": {
+        "red": "8/9; the new strict cp1252 stdout round-trip case failed only at dump-is-portable-through-narrow-stdout.",
+        "green": "9/9; the cp1252 stream contains valid JSON and parses back to the exact original Unicode payload."
+      },
+      "verification": {
+        "real_cp1252_lifecycle_doctor": "BOUND; Core ok; Genesis confirmed; constitutional authority available",
+        "selected_lifecycle_eval": "1/1; returncode 0; timeout 120s; attempt 1; automatic_retries 0",
+        "full_local_aggregate": "66/66 in one invocation; automatic retries 0",
+        "core": "474/474",
+        "skills": "12/12",
+        "routing": "pass",
+        "static": "py_compile pass; Ruff pass with repository EXE001 convention excluded; Pyright 0 errors",
+        "documentation_governance": "6/6",
+        "phase_review_contract": "6/6",
+        "diff_check": "pass"
+      },
+      "capacity": {
+        "non_generated_source_test_paths_changed": "2/2",
+        "non_generated_source_test_growth_lines": "13/80",
+        "focused_cases_added": "1/1",
+        "evidence_data_growth": "3341/8192 bytes",
+        "generated_manifest_paths": "1/1",
+        "direct_tools_root_files": "unchanged 40/40",
+        "verdict": "ADMITTED"
+      },
+      "final_review": {
+        "verdict": "PASS_AFTER_REMEDIATION",
+        "blockers": 0,
+        "material_findings": 0,
+        "remediation": "Doctor correctly failed closed on working-manifest drift after the behavior mutation and again after the post-aggregate Eight-to-Nine test-docstring alignment. Each exact byte change was followed by an authorized working-manifest rebuild; the final tree then passed Core 474/474, focused 9/9, cp1252 BOUND, selected lifecycle 1/1 and manifest provenance 10/10.",
+        "follow_ups": [
+          "Hosted causality remains UNKNOWN; only W6-P3-T3 may claim Windows proof after the independent T2 handoff."
+        ]
+      },
+      "claim_limits": [
+        "This proves lifecycle machine-JSON portability under a strict cp1252 local envelope; it does not claim the run #118 fingerprint was caused by stdout encoding.",
+        "The wire representation uses standard JSON Unicode escapes; parsed constitutional claims are unchanged.",
+        "Project Genesis fixture behavior, timeout policy, workflow configuration and hosted state were not changed."
+      ]
+    }
+  ],
   "replacement_final_review": {
     "reviewed_scope": [
       "docs/evolution/aos-16/evidence/release-verification.json",

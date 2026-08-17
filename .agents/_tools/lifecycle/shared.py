@@ -34,7 +34,7 @@ def load_json(path: Path, default: Any = None) -> Any:
 
 
 def dump(data: Any) -> None:
-    print(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=False))
+    print(json.dumps(data, ensure_ascii=True, indent=2, sort_keys=False))
 
 
 def sha256_bytes(data: bytes) -> str:

@@ -88,6 +88,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   fixture gọi `Path.symlink_to` trực tiếp. Dependency hữu hạn là T1 machine-JSON
   transport → T2 portable Git-mode-120000 fixture → T3 một fresh replacement tuple;
   decomposition Final Review `PASS`, zero blocker/material finding trong docs scope.
+  W6-P3-T1 sau đó TDD RED `8/9` tại strict `cp1252` stdout, GREEN `9/9` sau khi
+  lifecycle `dump` dùng ASCII-safe JSON escape; parsed Unicode semantic không đổi.
+  Real cp1252 doctor đạt `BOUND`/Genesis `confirmed`, selected lifecycle `1/1` và
+  full local aggregate đạt `66/66` trong một invocation, zero retry. Final Review
+  `PASS_AFTER_REMEDIATION`: post-change doctor đầu fail closed đúng vì working
+  manifest drift, rebuild authorized working manifest rồi cùng proof pass; hosted
+  causality vẫn `UNKNOWN` và T2 vẫn là dependency kế tiếp.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -623,11 +630,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất Final Review, commit/push và handoff
-`aos16-w6-p3-t0-windows-failure-decomposition`, rồi claim đúng
-`W6-P3-T1 lifecycle JSON transport`. T1 không được sửa Genesis fixture; T2 chỉ được
-claim sau T1 handoff và không được sửa lifecycle transport; T3 chỉ được claim sau cả
-hai remediation handoff. Không rerun #117/#118, không claim verified manifest và
+Commit/push và handoff `aos16-w6-p3-t1-lifecycle-json-transport`, rồi claim đúng
+`W6-P3-T2 Genesis symlink fixture`. T2 không được sửa lifecycle transport; T3 chỉ
+được claim sau T2 handoff. Không rerun #117/#118, không claim verified manifest và
 không mở AOS-17 khi ba-platform gate còn đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain

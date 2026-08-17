@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Eight focused checks for lifecycle shared-foundation extraction."""
+"""Nine focused checks for lifecycle shared-foundation extraction."""
 
 from __future__ import annotations
 
 import ast
+import contextlib
 import hashlib
 import importlib
 import inspect
+import io
 import json
 import re
 import sys
@@ -27,7 +29,7 @@ NAMES = (
     "utc_now",
     "git_output",
 )
-ORDERED_AST_SHA256 = "473a65582302e5036be244bcfe7f27f900ea2c1054fd44494a48e915492a1b3d"
+ORDERED_AST_SHA256 = "75becddc647fbbd027964f87b47fcc5581f069aca09322654d667640fdccfa42"
 
 
 def main() -> None:
@@ -60,6 +62,17 @@ def main() -> None:
         and str(inspect.signature(shared.git_output))
         == "(*args: 'str') -> 'str | None'",
     )
+    narrow_buffer = io.BytesIO()
+    narrow_stdout = io.TextIOWrapper(narrow_buffer, encoding="cp1252", errors="strict")
+    narrow_payload = {"project_truth": "continuity → tiếng Việt"}
+    try:
+        with contextlib.redirect_stdout(narrow_stdout):
+            shared.dump(narrow_payload)
+        narrow_stdout.flush()
+        narrow_round_trip = json.loads(narrow_buffer.getvalue().decode("cp1252"))
+    except (UnicodeEncodeError, json.JSONDecodeError):
+        narrow_round_trip = None
+    check("dump-is-portable-through-narrow-stdout", narrow_round_trip == narrow_payload)
     with tempfile.TemporaryDirectory(prefix="lifecycle-shared-") as temporary:
         path = Path(temporary) / "value.json"
         path.write_text('{"x":1}', encoding="utf-8")

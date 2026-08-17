@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos16-w5-aggregate-working",
-  "created_at": "2026-08-15T07:37:42Z",
+  "created_at": "2026-08-17T02:13:19Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "fd07705eafeea205f1b991c5bd4eddd2c1e0e5fc"
+    "created_from_repository_head": "3170bccc8121133a8ea7303cfe54463b66626fcd"
   },
   "excluded_scopes": [
     "project/**",
@@ -1180,7 +1180,7 @@
     {
       "path": "_tools/lifecycle/shared.py",
       "type": "file",
-      "sha256": "296bec6b66455f85b90d945b1cfec3751ae34d8db82da6e7a5b4edc4424c7818"
+      "sha256": "cbb87a595affcaba443985b9d6c972d659b8c52b46f2bb68d98591083fb6789e"
     },
     {
       "path": "_tools/lifecycle/test_binding_validation.py",
@@ -1220,7 +1220,7 @@
     {
       "path": "_tools/lifecycle/test_shared.py",
       "type": "file",
-      "sha256": "4262a3987a9810243895927cedd83889718d099ddc5aa80d8c94abc05e76b188"
+      "sha256": "fbd46eb1389d7efb27ee9027d1e6ce092939e35be260ab28bafd4be42382416f"
     },
     {
       "path": "_tools/lifecycle/test_update_planner_integration.py",
