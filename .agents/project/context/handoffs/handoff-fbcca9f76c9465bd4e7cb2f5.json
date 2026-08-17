@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-fbcca9f76c9465bd4e7cb2f5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p3-t1-lifecycle-json-transport",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "eec919265fdd45414ad571019a57bf434246d8e3",
+  "created_at": "2026-08-17T02:16:50Z",
+  "verified_outcomes": [
+    "Strict cp1252 TDD moved from 8/9 to 9/9 while preserving semantic Unicode round-trip through JSON parsing.",
+    "The real lifecycle doctor under cp1252 is BOUND and reports confirmed Genesis with constitutional authority available.",
+    "Selected lifecycle evaluation passed 1/1 and the full local aggregate passed 66/66 in one invocation with zero automatic retries; manifest provenance passed 10/10.",
+    "Final Review is PASS_AFTER_REMEDIATION; capacity stayed within net 13/80 source-test lines and 1/1 new case."
+  ],
+  "unresolved_risks": [
+    "Causality for hosted Windows run 31985016970 remains UNKNOWN because complete hosted logs were unavailable.",
+    "The independent Project Genesis symlink fixture portability defect remains pending in W6-P3-T2.",
+    "The required three-platform release gate remains red until a fresh eligible hosted tuple passes."
+  ],
+  "next_action": "Claim and execute only AOS-16 W6-P3-T2 for the portable Project Genesis symlink fixture; do not dispatch hosted CI yet.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/lifecycle/shared.py",
+      "sha256": "cbb87a595affcaba443985b9d6c972d659b8c52b46f2bb68d98591083fb6789e",
+      "git_commit": "eec919265fdd45414ad571019a57bf434246d8e3"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_shared.py",
+      "sha256": "fbd46eb1389d7efb27ee9027d1e6ce092939e35be260ab28bafd4be42382416f",
+      "git_commit": "eec919265fdd45414ad571019a57bf434246d8e3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6616d39ef5d563e64d083150d956815aceefa632242d38e4248cf36eb1aa278d",
+      "git_commit": "eec919265fdd45414ad571019a57bf434246d8e3"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "a26f31b576650c536c7adf090dbfa52e89c4231721f6a4367e3df0c00edf876f",
+      "git_commit": "eec919265fdd45414ad571019a57bf434246d8e3"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "ca5187ed87d979cdb9c482c717efbf2ab33f976117b5452d352fcdb75cb395ae",
+      "git_commit": "eec919265fdd45414ad571019a57bf434246d8e3"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-af2ede46312904f257a5ca0c.json",
+      "sha256": "56061152bd3c8764749de9586d43b77994809922fa2252aac046c812d144b0d2",
+      "git_commit": "eec919265fdd45414ad571019a57bf434246d8e3"
+    }
+  ],
+  "content_sha256": "68533721f27c733bfe926f8a0e47f22aa6b24a6a3de05819ae54e6f9a06ee673"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000313",
+  "sequence": 313,
+  "records": [
+    {
+      "id": "aos16-w6-p3-t1-lifecycle-json-transport",
+      "title": "Make lifecycle machine JSON portable across narrow stdout encodings",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/lifecycle/shared.py",
+        ".agents/_tools/lifecycle/test_shared.py",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "eec919265fdd45414ad571019a57bf434246d8e3",
+      "status": "handed-off",
+      "claimed_at": "2026-08-17T02:04:05Z",
+      "updated_at": "2026-08-17T02:16:50Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/project/context/handoffs/handoff-af2ede46312904f257a5ca0c.json",
+        ".agents/_tools/lifecycle/shared.py",
+        ".agents/_tools/lifecycle/test_shared.py",
+        ".agents/_tools/agent_os_lifecycle.py",
+        ".agents/project/genesis.json",
+        ".agents/project/genesis-projection.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000312",
+  "successor": null
+}
