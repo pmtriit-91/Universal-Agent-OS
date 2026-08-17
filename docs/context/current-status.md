@@ -19,7 +19,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   SHA-256 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`;
   confirmation receipt bind đủ `15` constitutional truth group và projection không
   chiếu assumptions/unknowns.
-- **AOS-16 đang ACTIVE tại W6 release remediation.** W1–W3 và toàn bộ W4 đã có
+- **AOS-16 đã HANDED_OFF; W1–W6 VERIFIED, current Cumulative Phase Review Gate và
+  terminal Final Review đều `PASS`.** W1–W3 và toàn bộ W4 đã có
   durable handoff. W4 routing handoff tại `handoff-f3fd863d6d52868e22462cfc`;
   planner sở hữu governed decision, reviewer giữ adversarial/cumulative boundary,
   không tạo router thứ hai và AOS-17 vẫn chưa mở. W5 adversarial handoff tại
@@ -142,9 +143,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   mutation. Exact release-state content sau đó commit tại `340b634`; canonical
   manifest bind đúng commit này và được commit tại `0637f53`, SHA-256 `442173c9…`.
   Core/provenance/package/cross-project đạt `474/474 + 10/10 + 1/1 + 3/3`, Final
-  Review `PASS`. Verified release đã tạo; chỉ terminal phase review/handoff và
-  Context refresh còn pending. Không claim field maturity, absolute safety hoặc
-  AOS-17.
+  Review `PASS`. Verified release đã tạo và terminal Final Review không phát hiện
+  blocker/material/unowned material finding. Terminal summary ở
+  `docs/evolution/aos-16/handoff.md`; Context Memory transaction sở hữu durable
+  task receipt. Không claim field maturity, absolute safety hoặc AOS-17.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -680,11 +682,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Commit/push và handoff `aos16-w6-p3-t2-genesis-symlink-fixture`, rồi claim đúng
-`W6-P3-T3 fresh replacement release proof`. T3 phải replay local gate, pin fresh
-head/range-base/workflow digest/environment và dispatch đúng một hosted tuple với
-zero rerun. Không rerun #117/#118, không claim verified manifest và không mở AOS-17
-khi ba-platform gate còn đỏ.
+AOS-16 đã kết thúc bằng verified release và terminal handoff. Giữ AOS-17 unopened;
+chỉ audit/open phase đó bằng transaction riêng khi owner yêu cầu, confirmed Genesis
+và Cumulative Phase Review Gate hiện hành vẫn cho phép. Informational follow-up về
+`actions/upload-artifact`/Node runtime không tự tạo phase hoặc task.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

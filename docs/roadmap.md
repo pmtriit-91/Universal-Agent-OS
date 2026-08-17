@@ -413,9 +413,9 @@ authority, các phase ngoài AOS-15 không thay đổi.
 
 ### AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái: **ACTIVE — W6 fresh hosted proof và current Cumulative Phase Review Gate
-đều `PASS`; verified release `aos16-v9.1.0-canonical` đã bind content `340b634` bằng
-manifest `0637f53`, terminal phase handoff vẫn pending.**
+Trạng thái: **HANDED_OFF — W1–W6 VERIFIED; current Cumulative Phase Review Gate và
+terminal Final Review đều `PASS`; verified release `aos16-v9.1.0-canonical` bind
+content `340b634` bằng manifest `0637f53`. AOS-17 chưa mở.**
 
 Mục đích: cho phép agent chọn hướng phát triển tốt hơn mà không âm thầm định nghĩa lại
 sứ mệnh của chủ sở hữu hoặc vượt quá risk envelope được duyệt.
@@ -434,6 +434,9 @@ Exit gate:
 - Quyết định lớn hiển thị phương án, bằng chứng, bất định và lý do loại bỏ.
 - Agent có thể phản biện implementation được đề xuất mà vẫn giữ owner intent.
 - Quyết định confidence thấp hoặc không thể đảo ngược phải escalate thay vì đoán.
+
+Terminal summary và claim limits:
+[`evolution/aos-16/handoff.md`](evolution/aos-16/handoff.md).
 
 ### AOS-17 — Điều phối đa agent
 

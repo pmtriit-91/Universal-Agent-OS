@@ -1,11 +1,12 @@
 # AOS-16 — Suy luận tự chủ có quản trị
 
-Trạng thái phase: **ACTIVE — W6 release remediation; hosted gate red**
+Trạng thái phase: **HANDED_OFF — W1–W6 VERIFIED; verified release và Final Review
+`PASS`**
 
 Request base: `1464b309d1bb4b94ed2a68ef6c01d41c2dea6c4f`; opening reconciliation base:
 `cabd4b3bd7ba5865cf9dd9a718aa9fa8cd93aaaf`.
 
-Transition owner: `aos16-w6-p1-t1-cumulative-review` (review/evidence-only; zero
+Terminal owner: `aos16-w6-p4-t5-terminal-phase-handoff` (review/handoff-only; zero
 product behavior mutation).
 Runtime task ledger quyết định node còn active hay đã handed off.
 
@@ -123,7 +124,7 @@ tám executable node và được claim tuần tự:
 | W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Handed off; P3 terminal `handoff-10763c168dc3fd3026c3d654` |
 | W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Handed off `handoff-f3fd863d6d52868e22462cfc` |
 | W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Handed off `handoff-295319a2e9db14dbe86ea679` |
-| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Current cumulative re-review `PASS`; run #120 passed three-platform proof; verified manifest pending |
+| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Handed off; current review `PASS`, run #120 three-platform proof pass, release `aos16-v9.1.0-canonical` |
 
 Chi tiết task/subtask, exact scope và capacity envelope nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -182,8 +183,8 @@ và machine companion
 [`evidence/cumulative-roadmap-review-verification.json`](evidence/cumulative-roadmap-review-verification.json).
 
 Verified release chỉ được claim sau durable handoff/refresh của review task. Gate
-không claim field maturity, absolute safety hoặc phase completion; hosted evidence
-chỉ bind exact run #120 tuple. AOS-17 vẫn unopened.
+không claim field maturity hoặc absolute safety; hosted evidence chỉ bind exact run
+#120 tuple. Terminal Final Review trả `PASS`; AOS-17 vẫn unopened.
 
 ## Hosted release proof hiện tại
 
@@ -195,8 +196,9 @@ Chuỗi W6-P2 đến W6-P4 đã xử lý tuần tự Genesis fixture portability
 supervision/diagnostics, cp1252 JSON transport, Git-mode symlink fixture và binding
 newline canonicalization. Mỗi boundary có task claim, Capacity, focused reproduction,
 aggregate verification, Final Review, checkpoint và handoff riêng. Fresh run #120
-đã pass đồng thời Ubuntu, macOS và Windows. Verified manifest chỉ được tạo sau
-current review handoff/refresh; terminal handoff và AOS-17 vẫn blocked.
+đã pass đồng thời Ubuntu, macOS và Windows. Verified manifest được tạo sau current
+review handoff/refresh và bind exact content commit. Terminal handoff hoàn tất;
+AOS-17 vẫn unopened.
 
 ## Exit gate
 
@@ -208,3 +210,5 @@ current review handoff/refresh; terminal handoff và AOS-17 vẫn blocked.
 - False-negative và excessive escalation có kết quả tách biệt.
 - Cumulative review trả `PASS` hoặc `PASS_AFTER_REMEDIATION`, verified release và
   terminal handoff hoàn tất.
+
+Terminal summary và claim limits nằm tại [`handoff.md`](handoff.md).
