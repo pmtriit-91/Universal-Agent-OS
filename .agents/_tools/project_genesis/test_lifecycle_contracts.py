@@ -63,6 +63,13 @@ def pin_repository_evidence(root: Path, document: dict[str, Any]) -> str:
         evidence["sha256"] = hashlib.sha256(
             git_bytes(root, "show", f"{commit}:{evidence['ref']}")
         ).hexdigest()
+    for claims in document["claims"].values():
+        for claim in claims:
+            for evidence in claim["evidence"]:
+                if evidence["kind"] == "binding":
+                    evidence["sha256"] = hashlib.sha256(
+                        git_bytes(root, "show", f"{commit}:{evidence['ref']}")
+                    ).hexdigest()
     issue_confirmation(root, document)
     return commit
 
@@ -134,6 +141,11 @@ def main() -> None:
         checkout_digest = hashlib.sha256(source.read_bytes()).hexdigest()
         for evidence in repository_evidence(document):
             evidence["sha256"] = checkout_digest
+        binding = root.parent / ".agents/project/project-binding.json"
+        binding.write_bytes(binding.read_bytes().replace(b"\n", b"\r\n"))
+        document["claims"]["identity"][0]["evidence"][0]["sha256"] = hashlib.sha256(
+            binding.read_bytes()
+        ).hexdigest()
         git(root, "init", "-q")
         git(root, "config", "core.autocrlf", "true")
         commit = pin_repository_evidence(root, document)
@@ -145,12 +157,17 @@ def main() -> None:
             check=True,
         ).stdout
         pinned_digest = hashlib.sha256(blob).hexdigest()
+        binding_blob = git_bytes(
+            root, "show", f"{commit}:.agents/project/project-binding.json"
+        )
         normalization_observed.append(
             checkout_digest != pinned_digest
             and all(
                 evidence["sha256"] == pinned_digest
                 for evidence in repository_evidence(document)
             )
+            and document["claims"]["identity"][0]["evidence"][0]["sha256"]
+            == hashlib.sha256(binding_blob).hexdigest()
         )
 
     normalized_result = derive(pinned_crlf_normalization)

@@ -118,6 +118,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   case này thành `16/18`: identity binding giữ raw pre-Git CRLF digest trong khi
   doctor đọc canonical LF blob sau fixture commit. T3 trả `STOP_AND_SPLIT`; blocker
   `AOS16-REL-F7` phải được sửa trong một fixture-only task trước bất kỳ tuple mới nào.
+  W6-P4-T1 đã strengthen existing CRLF case để tạo RED `17/18`, rồi refresh identity
+  binding digest từ exact fixture commit blob mà vẫn giữ `git_commit=null`. GREEN đạt
+  `18/18` normal và `18/18` dưới Windows-newline emulation; transaction/adversarial
+  đạt `7/7 + 52/52`, full aggregate `66/66` trong một invocation, mọi case attempt
+  `1`, zero automatic retry. Static, provenance `10/10`, docs/phase review
+  `6/6 + 6/6` và Core `474/474` sạch; Final Review `PASS`, zero hosted dispatch.
+  F7 hiện locally remediated nhưng hosted gate vẫn đỏ cho đến một fresh exact tuple.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
