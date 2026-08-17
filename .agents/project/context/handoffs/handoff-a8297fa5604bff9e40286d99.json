@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a8297fa5604bff9e40286d99",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p2-t3-replacement-release",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ea4e88486bc60bf7cf0375006f04e6a73984050c",
+  "created_at": "2026-08-17T01:50:49Z",
+  "verified_outcomes": [
+    "Local replacement preflight passed aggregate 66/66, portability 83/83 and all focused release/governance gates with zero automatic retry.",
+    "Hosted run #118 bound head ea4e predecessor e08070a, range base 38a2679 and workflow digest 306350f; Ubuntu and macOS passed while Windows returned bounded evals 63/65.",
+    "The Windows terminal summary identified lifecycle-state-is-derived and project-genesis-derived-lifecycle; run #118 was not rerun and no verified manifest was built.",
+    "Failure checkpoint Final Review passed for evidence and safe split scope only; release acceptance remains failed and AOS-17 remains unopened."
+  ],
+  "unresolved_risks": [
+    "AOS16-REL-F3 remains an open blocker: the internal Windows terminal fields are not yet available and one shared cause versus two independent causes is unresolved.",
+    "The hosted three-platform release gate remains red; local and Linux/macOS success cannot substitute for Windows evidence.",
+    "The upload-artifact Node.js 20 deprecation is a separate follow-up and must not be mixed into the Windows remediation."
+  ],
+  "next_action": "Claim one docs-only W6-P3 decomposition task to inventory bounded Windows run #118 evidence, determine the concern split and assign exact Capacity envelopes before any source mutation or new hosted dispatch.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "a27c776c89b82f90c387a225c2872da3334610f7fc05744820f145500ba30a52",
+      "git_commit": "ea4e88486bc60bf7cf0375006f04e6a73984050c"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "e534afa4bffac64c657d88819588cdf16f02a906af398dfdd021d3f31aed73ee",
+      "git_commit": "ea4e88486bc60bf7cf0375006f04e6a73984050c"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "d2ad2356d264adc6cb32dce7e80b61aa0c888d548d8d1e8a7c411b3d73eeac1a",
+      "git_commit": "ea4e88486bc60bf7cf0375006f04e6a73984050c"
+    },
+    {
+      "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+      "sha256": "3e0c33b9df4d70dd9f72ae4950b8c0083e54ad94229be07bd303d9754433726a",
+      "git_commit": "ea4e88486bc60bf7cf0375006f04e6a73984050c"
+    }
+  ],
+  "content_sha256": "137b64fd6eb1b5e6eb5f94889084354184d0dc0bf0fd901453fe3a0f62c35db7"
+}
