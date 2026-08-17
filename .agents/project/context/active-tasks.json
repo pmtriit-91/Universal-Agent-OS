@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos16-w6-p4-t1-genesis-binding-fixture",
+      "title": "Canonicalize Project Genesis fixture binding evidence after Git normalization",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "63d1631573bfee7aecaf5a991b9546e40507cc0c",
+      "status": "active",
+      "claimed_at": "2026-08-17T03:30:49Z",
+      "updated_at": "2026-08-17T03:30:49Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-16/phase-charter.md",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/project/context/handoffs/handoff-50aeb61a5f7c867e0c79596d.json",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_tools/project_genesis/git_evidence.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
