@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos16-w6-p3-t3-fresh-replacement-release-proof` — Produce one fresh three-platform replacement release proof after bounded Windows remediations (owner: `Agent OS Codex`, base: `2ad0e01c8a58`)
+- `aos16-w6-p3-t3-fresh-replacement-release-proof` — Produce one fresh three-platform replacement release proof after bounded Windows remediations (owner: `Agent OS Codex`, base: `b07d199505cd`)
