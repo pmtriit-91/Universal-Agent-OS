@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4e40d55cdf7a5137f32d58d7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos16-w6-p4-t1-genesis-binding-fixture",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "3ce64e73c0de1075c1b6003e1e9d5b96555693fc",
+  "created_at": "2026-08-17T03:44:26Z",
+  "verified_outcomes": [
+    "The existing CRLF normalization case produced RED 17/18 when the fixture binding crossed raw CRLF to canonical Git LF.",
+    "The fixture now refreshes binding SHA-256 from the exact commit blob while preserving git_commit=null; normal and Windows-newline-emulated lifecycle suites both passed 18/18.",
+    "Genesis transactions 7/7, adversarial 52/52, full aggregate 66/66, static checks, provenance 10/10, documentation/phase review 6/6 plus 6/6 and Core 474/474 passed at attempt one with zero automatic retry.",
+    "Capacity remained ADMITTED at 17/40 source-test lines, zero new cases, 3382/8192 evidence bytes and one generated working manifest; Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "Hosted three-platform proof remains red until one newly pinned exact tuple passes Windows as well as Ubuntu and macOS.",
+    "The local diagnosis is high-confidence but hosted causality remains bounded by the next fresh run; do not rerun #119."
+  ],
+  "next_action": "Claim a fresh release-proof task, replay the exact clean committed 65-case hosted envelope and 83 portability shards, pin head/range/workflow/manifest hashes, then dispatch one new tuple with zero rerun.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+      "sha256": "7f840d47657afb3f85b5b8c0ea90ff0b7864820742a1805da355fd91b10afcd6",
+      "git_commit": "3ce64e73c0de1075c1b6003e1e9d5b96555693fc"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7e3d918a83335afcc3a1003d5d345a2b3ace0f53a4cedab42a03c4eb1e56e5ef",
+      "git_commit": "3ce64e73c0de1075c1b6003e1e9d5b96555693fc"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/release-verification.json",
+      "sha256": "9736726441ed205cf2abc16344a361cab41dfc7c4b08e5e637dde7dc66bb20a6",
+      "git_commit": "3ce64e73c0de1075c1b6003e1e9d5b96555693fc"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "921ba085f58690d1d4790d3d2b9b72d4daba1cbb55157ba44915d08d0fc3b87e",
+      "git_commit": "3ce64e73c0de1075c1b6003e1e9d5b96555693fc"
+    }
+  ],
+  "content_sha256": "072dafd841d8976457f85489b6a55b61e11244da1e095b635433d896a3c16d1c"
+}
