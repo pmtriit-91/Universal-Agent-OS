@@ -1,68 +1,109 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-16",
-  "task_id": "aos16-w6-p1-t1-cumulative-review",
+  "task_id": "aos16-w6-p4-t3-current-cumulative-review",
   "status": "verified",
-  "verdict": "PASS_AFTER_REMEDIATION",
+  "verdict": "PASS",
   "reviewer_relation": "correlated",
-  "review_base": "2b9e41eb3f657c0b6e95cb3378b660db233a1fab",
+  "review_base": "910aa020481352b6563cf06847ee8d3fda827b9a",
   "previous_cumulative_checkpoint": {
-    "phase_id": "AOS-15",
+    "phase_id": "AOS-16",
     "verdict": "PASS_AFTER_REMEDIATION",
-    "release_id": "aos15-v9.1.0-canonical",
-    "terminal_handoff_id": "handoff-37f6c7033294fc0a38972d41"
+    "content_commit": "5433828c4fc1a7dc296a1dbc7c61a587d95f1fa3",
+    "handoff_id": "handoff-56f52807073175ab46e0d666",
+    "refresh_commit": "f05fa5b505216de6f343600a06fa5b9f2134600e"
+  },
+  "review_span": {
+    "from_commit": "f05fa5b505216de6f343600a06fa5b9f2134600e",
+    "through_commit": "910aa020481352b6563cf06847ee8d3fda827b9a",
+    "commit_count": 33,
+    "changed_release_boundaries": [
+      "lifecycle ASCII-safe JSON transport",
+      "bounded eval supervision and diagnostics",
+      "Project Genesis Git/newline/symlink fixture portability",
+      "aggregate registry and hosted release evidence"
+    ]
   },
   "source_tuple": {
     "genesis_revision": 2,
     "genesis_source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
     "genesis_projection_sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb",
-    "core_manifest_sha256": "28cdd48f0cf91ff3540ec9ecb275c4fcbf9e062b1cb4be1479b8b1a4ec1aab03",
-    "core_manifest_release_id": "aos16-w5-aggregate-working",
+    "core_manifest_sha256": "7e3d918a83335afcc3a1003d5d345a2b3ace0f53a4cedab42a03c4eb1e56e5ef",
+    "core_manifest_release_id": "aos16-w6-p4-binding-fixture-working",
     "core_entries": 474,
     "governed_topology_sha256": "9f48fcde891e3750fd0d7b4ddbc327eca1cf959dac30509cf0b3147da818d3ec",
     "w5_aggregate_evidence_sha256": "4bf161f967b73a716cfd9ee3dbda10ba32339539e44de9aa941a7158b7e96408",
-    "w5_handoff_sha256": "49b2f0d448015bc6863a86eaac32c2d6068d659a2f645d36b0ec2bd496a3f0ee"
+    "release_evidence_sha256": "6f5872e318bc499a1c4c00a38951d49b91782aab94142fb6b7d874d2a9225022",
+    "hosted_proof_handoff_sha256": "5ab13e5efc1e6efba3565ae994a8081f2248635fe4293cb7a28103c3606da8ba"
   },
   "durable_evidence": {
-    "aos16_handoff_receipts": 28,
-    "aos16_handoff_evidence_references": 210,
+    "aos16_handoff_receipts": 40,
+    "aos16_handoff_evidence_references": 277,
     "current_context_state_before_review_doc_mutation": "FRESH",
+    "current_context_task_count": 1,
     "current_context_blockers": 0,
     "historical_unrecoverable_warnings": 23,
     "historical_warning_scope": "legacy AOS-13/AOS-14 only"
   },
   "verification": {
-    "governed_reasoning": {"passed": 228, "total": 228, "scripts": 16},
-    "local_aggregate": {"passed": 66, "total": 66, "automatic_retries": 0},
+    "current_local_aggregate": {"passed": 66, "total": 66, "automatic_retries": 0},
+    "changed_focused_boundaries": {
+      "lifecycle_shared": {"passed": 9, "total": 9},
+      "structured_diagnostics": {"passed": 13, "total": 13},
+      "project_genesis_lifecycle": {"passed": 18, "total": 18}
+    },
+    "hosted_release": {
+      "run_id": 31992750187,
+      "run_number": 120,
+      "head_sha": "a2b107cfed725b1d45f548de5d4dc2f0b768d8f9",
+      "range_base": "38a2679e4d0cae9377aff3e8a5209a01a33d0f1f",
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "platforms": {
+        "ubuntu": {"bounded_evals": "65/65", "offline_portability": "83/83"},
+        "macos": {"bounded_evals": "65/65", "offline_portability": "83/83"},
+        "windows": {"bounded_evals": "65/65", "offline_portability": "83/83"}
+      },
+      "run_attempt": 1,
+      "automatic_reruns": 0,
+      "automatic_retries": 0
+    },
     "release_package_purity": {"passed": 1, "total": 1},
     "cross_project_preservation": {"passed": 3, "total": 3},
     "manifest_provenance": {"passed": 10, "total": 10},
     "update_planner_preservation": {"passed": 4, "total": 4},
-    "update_transaction_recovery": {"passed": 2, "total": 2},
+    "update_transaction_contracts": {"passed": 8, "total": 8},
     "documentation_governance": {"passed": 6, "total": 6},
     "phase_review_contract": {"passed": 6, "total": 6},
-    "ruff_critical": "pass",
-    "pyright": {"errors": 0, "warnings": 0}
+    "core": {"passed": 474, "total": 474},
+    "lifecycle": "BOUND",
+    "genesis": "confirmed",
+    "context_memory": "FRESH before review document mutation"
   },
+  "review_harness_observations": [
+    {
+      "severity": "informational",
+      "summary": "Optional compact-summary output returned ValueError because the reviewer supplied only --summary-json while the contract requires a JSON/Markdown pair.",
+      "effect": "The canonical runner itself completed 66/66; no case failed and no rerun was used."
+    }
+  ],
   "findings": [
     {
-      "id": "AOS16-CR-F1",
-      "severity": "material",
-      "status": "remediated",
-      "summary": "Phase charter and current-status lagged durable W4/W5 handoffs.",
-      "remediation": "Synchronize both authorities to W6 cumulative review and preserve W6-P1-T2 as the sole successor."
-    },
-    {
-      "id": "AOS16-CR-F2",
+      "id": "AOS16-CR-F4",
       "severity": "informational",
       "status": "active-constraint",
       "summary": "Application-owned reasoning policy is absent; the release template remains unbound and non-authoritative."
     },
     {
-      "id": "AOS16-CR-F3",
+      "id": "AOS16-CR-F5",
       "severity": "informational",
       "status": "claim-limitation",
-      "summary": "No hosted, multi-platform or field-maturity evidence is claimed."
+      "summary": "Run #120 proves the declared three-platform tuple only; no field-duration, future-platform or absolute-safety claim is admissible."
+    },
+    {
+      "id": "AOS16-CR-F6",
+      "severity": "informational",
+      "status": "deferred-follow-up",
+      "summary": "The upload-artifact Node.js runtime deprecation warning requires separate dependency maintenance and is not part of the AOS-16 release mutation."
     }
   ],
   "remaining": {
@@ -70,13 +111,35 @@
     "material_findings": 0,
     "unowned_material_findings": 0
   },
+  "capacity": {
+    "non_generated_paths": "4/4",
+    "source_test_growth_lines": "0/0",
+    "documentation_growth_lines": "17/260 positive net lines",
+    "data_growth_bytes": "2635/16384 positive net bytes",
+    "new_executable_cases": "0/0",
+    "hosted_dispatches": "0/0",
+    "manifest_mutated": false
+  },
+  "final_review": {
+    "verdict": "PASS",
+    "blockers": 0,
+    "material_findings": 0,
+    "unowned_findings": 0,
+    "scope_match": true,
+    "api_or_runtime_mutation": false,
+    "documentation_governance": "6/6",
+    "phase_review_contract": "6/6",
+    "json_parse": "pass",
+    "git_diff_check": "pass"
+  },
   "claims": {
     "release_gate_available_after_review_handoff_and_refresh": true,
+    "hosted_three_platform_gate_passed": true,
+    "verified_release_created": false,
     "phase_complete": false,
     "absolute_safety": false,
-    "hosted_or_platform_coverage": false,
     "field_maturity": false,
     "aos17_opened": false
   },
-  "next_action": "Complete this review checkpoint, durable handoff and Context Memory refresh, then claim only AOS-16 W6-P1-T2 verified release."
+  "next_action": "Commit and hand off this current cumulative review, refresh Context Memory, then claim only the two-commit AOS-16 verified release transaction."
 }

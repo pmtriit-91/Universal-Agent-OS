@@ -123,7 +123,7 @@ tám executable node và được claim tuần tự:
 | W3 | Durable receipt transaction, recovery và project projection | W2 handoff | Handed off; P3 terminal `handoff-10763c168dc3fd3026c3d654` |
 | W4 | CLI/MCP/routing adapters trên canonical service | W3 handoff | Handed off `handoff-f3fd863d6d52868e22462cfc` |
 | W5 | Adversarial integration, privacy, recovery và portability proof | W4 handoff | Handed off `handoff-295319a2e9db14dbe86ea679` |
-| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Review `PASS_AFTER_REMEDIATION`; run #117 failed Windows `63/65`; remediation subplan W6-P2 active |
+| W6 | Cumulative review, verified release và terminal handoff | W5 handoff | Current cumulative re-review `PASS`; run #120 passed three-platform proof; verified manifest pending |
 
 Chi tiết task/subtask, exact scope và capacity envelope nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -166,36 +166,37 @@ thuộc routing/AOS-18; orchestration thuộc AOS-17. Kết luận và counterme
 
 ## Cumulative review hiện tại
 
-Gate tại review base `2b9e41eb3f657c0b6e95cb3378b660db233a1fab` trả
-`PASS_AFTER_REMEDIATION`. Material finding duy nhất là phase charter/current status
-còn mô tả W4 active và W5 blocked sau khi durable handoff đã hoàn tất; hai authority
-này được đồng bộ trong chính task review. Sau remediation còn `0` blocker, `0`
+Current gate tại review base `910aa020481352b6563cf06847ee8d3fda827b9a` trả
+`PASS`. Review span bắt đầu từ accepted AOS-16 checkpoint refresh `f05fa5b`, bao phủ
+toàn bộ hosted failure/remediation chain và fresh run #120. Còn `0` blocker, `0`
 material finding và `0` unowned material finding.
 
-Review replay `228/228` governed-reasoning case, release/package/update evidence
-`1/1 + 3/3 + 10/10 + 4/4 + 2/2`, documentation/phase-review `6/6 + 6/6`, Core
+Current replay đạt aggregate `66/66`; changed focused boundaries đạt
+`9/9 + 13/13 + 18/18`; package/cross-project/provenance/update evidence giữ
+`1/1 + 3/3 + 10/10 + 4/4 + 8/8`, documentation/phase-review `6/6 + 6/6`, Core
 `474/474`, Lifecycle `BOUND`, Genesis revision `2` confirmed và Context Memory
-`FRESH` trước review-doc mutation. Chi tiết và claim limits nằm tại
+`FRESH` trước review-doc mutation. Hosted run #120 đạt `65/65 + 83/83` trên Ubuntu,
+macOS và Windows, attempt 1, zero rerun/retry. Chi tiết và claim limits nằm tại
 [`analysis/cumulative-roadmap-code-review.md`](analysis/cumulative-roadmap-code-review.md)
 và machine companion
 [`evidence/cumulative-roadmap-review-verification.json`](evidence/cumulative-roadmap-review-verification.json).
 
 Verified release chỉ được claim sau durable handoff/refresh của review task. Gate
-không claim hosted/multi-platform, field maturity, absolute safety hoặc phase
-completion; AOS-17 vẫn unopened.
+không claim field maturity, absolute safety hoặc phase completion; hosted evidence
+chỉ bind exact run #120 tuple. AOS-17 vẫn unopened.
 
-## Hosted release remediation hiện tại
+## Hosted release proof hiện tại
 
 W6-P1-T2 đã `STOP_AND_SPLIT` sau run #117: Ubuntu/macOS pass nhưng Windows aggregate
 fail hai case và các stage sau bị skip. Exact failure tuple, artifacts và bounded
 hypotheses nằm tại [`evidence/release-verification.json`](evidence/release-verification.json).
 
-W6-P2 xử lý tuần tự ba boundary: Genesis fixture portability, lifecycle eval
-supervision/diagnostics, rồi replacement hosted release proof. Mỗi boundary có task
-claim, Capacity, focused reproduction, relevant aggregate verification, Final
-Review, checkpoint và handoff riêng. Không rerun #117; không build manifest hoặc
-claim release trước khi một tuple mới pass đồng thời Ubuntu, macOS và Windows.
-W6-P1-T3 cùng AOS-17 vẫn blocked.
+Chuỗi W6-P2 đến W6-P4 đã xử lý tuần tự Genesis fixture portability, lifecycle eval
+supervision/diagnostics, cp1252 JSON transport, Git-mode symlink fixture và binding
+newline canonicalization. Mỗi boundary có task claim, Capacity, focused reproduction,
+aggregate verification, Final Review, checkpoint và handoff riêng. Fresh run #120
+đã pass đồng thời Ubuntu, macOS và Windows. Verified manifest chỉ được tạo sau
+current review handoff/refresh; terminal handoff và AOS-17 vẫn blocked.
 
 ## Exit gate
 
