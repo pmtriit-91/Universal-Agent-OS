@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000314",
+  "sequence": 314,
+  "records": [
+    {
+      "id": "aos16-w6-p3-t2-genesis-symlink-fixture",
+      "title": "Make the Project Genesis pinned-symlink fixture portable without filesystem symlink privilege",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1f2127457f3f926fd77d9caddb022ea1f32fcb39",
+      "status": "handed-off",
+      "claimed_at": "2026-08-17T02:19:58Z",
+      "updated_at": "2026-08-17T02:41:46Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-16/evidence/release-verification.json",
+        "docs/context/current-status.md",
+        ".agents/project/context/handoffs/handoff-fbcca9f76c9465bd4e7cb2f5.json",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_tools/project_genesis/test_support.py",
+        ".agents/_tools/project_genesis/git_evidence.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000313",
+  "successor": null
+}
