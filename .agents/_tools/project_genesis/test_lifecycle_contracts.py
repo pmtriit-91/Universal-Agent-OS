@@ -193,8 +193,8 @@ def main() -> None:
         pin_repository_evidence(root, document)
         source = root.parent / "README.md"
         source.unlink()
-        source.symlink_to("linked-evidence")
-        git(root, "add", "README.md")
+        target_blob = git(root, "hash-object", "-w", "--stdin", input_text="linked-evidence")
+        git(root, "update-index", "--add", "--cacheinfo", f"120000,{target_blob},README.md")
         git(root, "commit", "-qm", "replace evidence with symlink")
         for evidence in repository_evidence(document):
             evidence["git_commit"] = git(root, "rev-parse", "HEAD")

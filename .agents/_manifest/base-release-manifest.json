@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos16-w5-aggregate-working",
-  "created_at": "2026-08-17T02:13:19Z",
+  "created_at": "2026-08-17T02:39:49Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "3170bccc8121133a8ea7303cfe54463b66626fcd"
+    "created_from_repository_head": "4a1c952d5a1c90a05bc9fca17c844f9d0bac2f29"
   },
   "excluded_scopes": [
     "project/**",
@@ -1380,7 +1380,7 @@
     {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
       "type": "file",
-      "sha256": "e36807928f5b4f4dca4f8245d28b7d0887f1a222b1492bb3750cfa7dff75ca8c"
+      "sha256": "95bb53629e7c0c362437d57d05cfe2b4019e6f7856caaf70ae98f9e50c96afd3"
     },
     {
       "path": "_tools/project_genesis/test_support.py",

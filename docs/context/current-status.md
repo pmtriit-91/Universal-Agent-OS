@@ -94,7 +94,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   full local aggregate đạt `66/66` trong một invocation, zero retry. Final Review
   `PASS_AFTER_REMEDIATION`: post-change doctor đầu fail closed đúng vì working
   manifest drift, rebuild authorized working manifest rồi cùng proof pass; hosted
-  causality vẫn `UNKNOWN` và T2 vẫn là dependency kế tiếp.
+  causality vẫn `UNKNOWN`. W6-P3-T2 đã thay filesystem `Path.symlink_to` trong
+  pinned-symlink fixture bằng Git blob/index mode `120000`, giữ nguyên case
+  `symlink-at-pinned-commit-is-stale`. Baseline normal đạt `18/18` nhưng injection
+  từ chối quyền symlink làm suite abort; sau sửa, cả normal và permission-denied
+  đều đạt `18/18`. Transaction/adversarial đạt `7/7 + 52/52`, selected lifecycle
+  `1/1`, full aggregate `66/66` trong đúng một invocation, attempt `1`, zero retry;
+  Core `474/474`, provenance `10/10`, docs/phase review `6/6 + 6/6`, Lifecycle
+  `BOUND`, Genesis `confirmed`. Context Memory đã `FRESH` trước evidence write và
+  fail closed đúng thành `STALE/CONTEXT_EVIDENCE_UNCOMMITTED` trên final pre-commit
+  tree; phải refresh canonical sau content commit rồi mới handoff. Final Review
+  `PASS`, zero hosted dispatch; hosted causality vẫn `UNKNOWN` cho đến fresh T3
+  evidence.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
@@ -630,10 +641,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Commit/push và handoff `aos16-w6-p3-t1-lifecycle-json-transport`, rồi claim đúng
-`W6-P3-T2 Genesis symlink fixture`. T2 không được sửa lifecycle transport; T3 chỉ
-được claim sau T2 handoff. Không rerun #117/#118, không claim verified manifest và
-không mở AOS-17 khi ba-platform gate còn đỏ.
+Commit/push và handoff `aos16-w6-p3-t2-genesis-symlink-fixture`, rồi claim đúng
+`W6-P3-T3 fresh replacement release proof`. T3 phải replay local gate, pin fresh
+head/range-base/workflow digest/environment và dispatch đúng một hosted tuple với
+zero rerun. Không rerun #117/#118, không claim verified manifest và không mở AOS-17
+khi ba-platform gate còn đỏ.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

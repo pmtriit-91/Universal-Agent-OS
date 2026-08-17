@@ -574,6 +574,60 @@
         "The wire representation uses standard JSON Unicode escapes; parsed constitutional claims are unchanged.",
         "Project Genesis fixture behavior, timeout policy, workflow configuration and hosted state were not changed."
       ]
+    },
+    {
+      "task_id": "aos16-w6-p3-t2-genesis-symlink-fixture",
+      "finding_id": "AOS16-REL-F6",
+      "status": "local-verification-passed",
+      "claim_status": "VERIFIED",
+      "root_cause_scope": "local-portability-contract",
+      "root_cause": "The pinned-symlink lifecycle fixture depended on Path.symlink_to, so an environment without filesystem symlink privilege could abort before the existing Git-symlink rejection assertion ran.",
+      "change": "The fixture now writes the symlink target as a Git blob and stages it directly with index mode 120000; it exercises the same pinned-commit rejection without creating a working-tree symlink.",
+      "tdd": {
+        "red": "The normal lifecycle suite passed 18/18, while the same suite under injected Path.symlink_to permission denial aborted at the pinned-symlink fixture.",
+        "green": "Both the normal suite and the permission-denied suite passed 18/18; the existing symlink-at-pinned-commit-is-stale case remained unchanged."
+      },
+      "verification": {
+        "project_genesis_lifecycle": "18/18 normal plus 18/18 with Path.symlink_to forced to raise PermissionError",
+        "project_genesis_transactions": "7/7",
+        "project_genesis_adversarial": "52/52",
+        "selected_genesis_lifecycle_eval": "1/1; returncode 0; timeout 30s; attempt 1; automatic_retries 0",
+        "full_local_aggregate": "66/66 in one invocation; every executable case attempt 1; automatic retries 0",
+        "core": "474/474",
+        "skills": "12/12",
+        "routing": "pass",
+        "static": "py_compile pass; Ruff pass with repository EXE001 convention excluded; Pyright 0 errors",
+        "manifest_provenance": "10/10",
+        "documentation_governance": "6/6",
+        "phase_review_contract": "6/6",
+        "lifecycle": "BOUND",
+        "genesis": "confirmed",
+        "context_memory": "FRESH before the evidence write; expected STALE with CONTEXT_EVIDENCE_UNCOMMITTED on the final pre-commit tree; canonical refresh is required after the content commit and before handoff",
+        "hosted_dispatches": "0"
+      },
+      "capacity": {
+        "non_generated_source_test_paths_changed": "1/1",
+        "non_generated_source_test_growth_lines": "0/70",
+        "focused_cases_added": "0/0",
+        "evidence_data_growth": "4179/8192 bytes",
+        "generated_manifest_paths": "1/1",
+        "direct_tools_root_files": "unchanged 40/40",
+        "verdict": "ADMITTED"
+      },
+      "final_review": {
+        "verdict": "PASS",
+        "blockers": 0,
+        "material_findings": 0,
+        "unowned_findings": 0,
+        "follow_ups": [
+          "Commit the exact content checkpoint, refresh Context Memory to that HEAD, continue and hand off T2, then allow only W6-P3-T3 to create a fresh hosted evidence tuple."
+        ]
+      },
+      "claim_limits": [
+        "This proves the local fixture no longer requires filesystem symlink privilege; it does not prove hosted Windows run #118 failed for this reason.",
+        "Production Genesis evidence validation and the existing symlink rejection contract are unchanged.",
+        "No timeout, workflow, runtime behavior, release manifest, roadmap or hosted state was changed."
+      ]
     }
   ],
   "replacement_final_review": {
