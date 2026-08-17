@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-16",
-  "task_id": "aos16-w6-p1-t2-release",
+  "task_id": "aos16-w6-p3-t3-fresh-replacement-release-proof",
   "release_id": "aos16-v9.1.0-canonical",
   "status": "remediation-required",
   "verdict": "STOP_AND_SPLIT",
   "recorded_at": "2026-08-15T04:01:01Z",
-  "updated_at": "2026-08-17T01:46:11Z",
+  "updated_at": "2026-08-17T03:20:18Z",
   "previous_verified_release": {
     "release_id": "aos15-v9.1.0-canonical",
     "content_commit": "2ce2084bc59d7acef9acc8ad59e6e3a81ac0e3c9",
@@ -630,6 +630,184 @@
       ]
     }
   ],
+  "w6_p3_replacement_hosted_verification": {
+    "task_id": "aos16-w6-p3-t3-fresh-replacement-release-proof",
+    "status": "remediation-required",
+    "verdict": "STOP_AND_SPLIT",
+    "workflow_dispatch_count_for_tuple": 1,
+    "automatic_reruns": 0,
+    "run_id": 31990034426,
+    "run_number": 119,
+    "run_attempt": 1,
+    "url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31990034426",
+    "event": "workflow_dispatch",
+    "actor": "pmtriit-91",
+    "triggered_at": "2026-08-17T03:05:56Z",
+    "terminal_observed_at": "2026-08-17T03:20:18Z",
+    "total_duration": "14m22s",
+    "conclusion": "failure",
+    "source_freeze": {
+      "hosted_head": "6d1400ff5e79fc12cf895eddd240c3ab7fb7f70f",
+      "branch": "main",
+      "head_equal_origin_main_before_dispatch": true,
+      "range_base": "38a2679e4d0cae9377aff3e8a5209a01a33d0f1f",
+      "range_base_is_ancestor": true,
+      "workflow_path": ".github/workflows/agent-os-ci.yml",
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "working_manifest_release_id": "aos16-w5-aggregate-working",
+      "working_manifest_sha256": "399e86e9cd9c4a330e2b62fb69eb4acd379777a7cf4d2f1e3c0acf29e3d432f5",
+      "core_entries": 474,
+      "genesis_projection_sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb"
+    },
+    "local_preflight": {
+      "exact_hosted_envelope_bounded_evals": "65/65",
+      "full_local_aggregate_before_exact_replay": "66/66",
+      "offline_portability": "83/83",
+      "release_package_purity": "1/1",
+      "cross_project_preservation": "3/3",
+      "manifest_provenance": "10/10",
+      "update_planner_preservation": "4/4",
+      "update_transaction_integration": "2/2",
+      "update_transaction_contracts": "8/8",
+      "update_planning_contracts": "8/8",
+      "documentation_governance": "6/6",
+      "phase_review_contract": "6/6",
+      "core": "474/474",
+      "routing": "pass",
+      "committed_whitespace": "pass",
+      "git_diff_check": "pass",
+      "automatic_retries": 0
+    },
+    "jobs": [
+      {
+        "name": "Verify (ubuntu-latest)",
+        "job_id": 95271815337,
+        "conclusion": "success",
+        "bounded_evals": "65/65",
+        "offline_portability": "83/83",
+        "artifact": {
+          "id": 9275038573,
+          "name": "agent-os-ci-summary-Linux",
+          "size_bytes": 1227,
+          "digest": "sha256:854bff4219ee57526ac6379baacb5e9100b18564aa85c4ad66cef63cdfc1ff53"
+        }
+      },
+      {
+        "name": "Verify (macos-latest)",
+        "job_id": 95271815474,
+        "conclusion": "success",
+        "bounded_evals": "65/65",
+        "offline_portability": "83/83",
+        "artifact": {
+          "id": 9275179391,
+          "name": "agent-os-ci-summary-macOS",
+          "size_bytes": 1230,
+          "digest": "sha256:0848f48b7229a046a916370f3c1edb32ce7c6155c4f84b5151a3cabccf06ae4c"
+        }
+      },
+      {
+        "name": "Verify (windows-latest)",
+        "job_id": 95271815309,
+        "conclusion": "failure",
+        "job_duration": "14m19s",
+        "core": "success",
+        "routing": "success",
+        "bounded_evals": "64/65",
+        "bounded_evals_duration_seconds": 834.094,
+        "offline_portability": "skipped-after-upstream-failure",
+        "whitespace": "skipped-after-upstream-failure",
+        "failure": {
+          "case_id": "project-genesis-derived-lifecycle",
+          "returncode": 2,
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "diagnostic_sha256": "0a484cfd50b93776bb982b314178b955586b3f78c0c788edce4950db93a70c00",
+          "child_failed_results": [
+            "reachable-pinned-evidence-survives-current-drift",
+            "pinned-evidence-uses-canonical-git-blob-after-crlf-normalization"
+          ]
+        },
+        "artifact": {
+          "id": 9275240877,
+          "name": "agent-os-ci-summary-Windows",
+          "size_bytes": 742,
+          "digest": "sha256:e9bd23d52c6fc3149c46406602d8118c6116b8cbc64565b975399b63bbde2e49"
+        }
+      }
+    ],
+    "bounded_diagnostics": {
+      "compact_artifact_read": true,
+      "targeted_job_log_lines": "75/1220 around the exact failed child result; no unrestricted log review",
+      "local_falsification": "A process-local Windows text-newline emulator plus inherited core.autocrlf=true reproduced exactly the same two failed child cases; global Git config injection alone passed 18/18.",
+      "observed_state": "Both reproduced cases became stale only because identity binding evidence reported evidence drift at .agents/project/project-binding.json.",
+      "causal_boundary": "Fixture binding digest is captured from raw pre-Git bytes, then Git normalization makes the tracked clean binding canonical LF while identity binding remains unpinned and retains the raw CRLF digest."
+    },
+    "warnings": [
+      {
+        "severity": "follow-up",
+        "summary": "actions/upload-artifact@v4.6.2 continues to emit its Node.js runtime deprecation warning.",
+        "scope": "workflow dependency maintenance; not the Genesis fixture failure"
+      }
+    ],
+    "claims": {
+      "hosted_three_platform_gate_passed": false,
+      "verified_release_created": false,
+      "manifest_mutated_after_failure": false,
+      "automatic_rerun_used": false,
+      "aos17_opened": false
+    }
+  },
+  "w6_p3_replacement_finding": {
+    "id": "AOS16-REL-F7",
+    "severity": "blocker",
+    "status": "open",
+    "claim_status": "VERIFIED",
+    "confidence": "high",
+    "summary": "Run #119 reduced Windows from two top-level eval failures to one, but the Project Genesis pinned-evidence fixture still fails two child contracts because its identity binding digest crosses a raw-CRLF to Git-canonical-LF boundary.",
+    "evidence": [
+      "Ubuntu and macOS passed bounded evals 65/65 and portability 83/83; Windows passed Core and routing, then bounded evals returned 64/65.",
+      "The prior lifecycle-state-is-derived failure is absent, so W6-P3-T1 is hosted-falsified as fixed within this tuple.",
+      "The remaining top-level fingerprint is unchanged at 0a484cfd50b93776bb982b314178b955586b3f78c0c788edce4950db93a70c00.",
+      "Bounded Windows diagnostics name exactly reachable-pinned-evidence-survives-current-drift and pinned-evidence-uses-canonical-git-blob-after-crlf-normalization.",
+      "A no-write local Windows-newline emulation reproduces exactly those two cases and reports only identity binding evidence drift at .agents/project/project-binding.json."
+    ],
+    "hosted_causality": "INFERRED",
+    "credible_alternative": "A second Windows-specific fixture condition could produce the same two child failures, although the exact case pair and local stale reason make that alternative lower confidence.",
+    "required_falsification": "Rebind fixture identity evidence to the canonical Git blob after the fixture repository commit without adding a git_commit to binding evidence; pass the existing 18-case suite under explicit Windows newline emulation and normal execution, then replay the bounded aggregate before any new hosted tuple.",
+    "owner": "bounded successor task"
+  },
+  "w6_p3_replacement_decision": {
+    "outcome": "STOP_AND_SPLIT",
+    "reason": "The T3 release-proof claim owns evidence and release state, not a new source/test correction. Run #119 failed the required Windows gate, so no verified manifest or phase-completion claim is admissible.",
+    "rejected_actions": [
+      "Rerun run #119 or only its Windows job.",
+      "Treat the improved Windows count 64/65 as release success.",
+      "Build the verified manifest before all three hosted jobs pass.",
+      "Fold the binding-fixture mutation into this release-proof task."
+    ],
+    "successor_order": [
+      "Commit and hand off this immutable run #119 failure checkpoint.",
+      "Claim one fixture-only task with its own Capacity envelope and Windows-newline RED/GREEN acceptance.",
+      "Replay local Genesis, aggregate, portability and release gates with zero automatic retry.",
+      "Only after the remediation handoff, pin and dispatch one new exact tuple; never rerun #119."
+    ]
+  },
+  "w6_p3_replacement_final_review": {
+    "verdict": "PASS",
+    "verdict_scope": "run-119-failure-evidence-and-safe-split-checkpoint-only",
+    "release_acceptance": "failed",
+    "blockers": 1,
+    "material_findings": 0,
+    "unowned_blockers": 0,
+    "capacity": {
+      "source_test_growth_lines": "0/0",
+      "executable_cases_added": "0/0",
+      "non_generated_paths": "3/4",
+      "manifest_release_published": false,
+      "hosted_dispatches": "1/1",
+      "automatic_retries": 0
+    }
+  },
   "replacement_final_review": {
     "reviewed_scope": [
       "docs/evolution/aos-16/evidence/release-verification.json",

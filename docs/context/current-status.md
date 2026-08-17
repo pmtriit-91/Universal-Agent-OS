@@ -105,7 +105,19 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   fail closed đúng thành `STALE/CONTEXT_EVIDENCE_UNCOMMITTED` trên final pre-commit
   tree; phải refresh canonical sau content commit rồi mới handoff. Final Review
   `PASS`, zero hosted dispatch; hosted causality vẫn `UNKNOWN` cho đến fresh T3
-  evidence.
+  evidence. W6-P3-T3 đã khóa exact head `6d1400f`, range base `38a2679`, workflow
+  digest `306350f…` và dispatch đúng một hosted replacement
+  [run #119](https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/31990034426),
+  attempt `1`, zero rerun. Ubuntu/macOS pass `65/65 + 83/83`; Windows pass Core và
+  routing nhưng aggregate chỉ đạt `64/65`, nên portability/whitespace bị skip và
+  verified manifest không được tạo. Failure duy nhất là
+  `project-genesis-derived-lifecycle` với fingerprint `0a484c…`; bounded diagnostic
+  chỉ ra hai child case `reachable-pinned-evidence-survives-current-drift` và
+  `pinned-evidence-uses-canonical-git-blob-after-crlf-normalization`. Local
+  Windows-newline emulation cùng inherited `core.autocrlf=true` reproduce đúng hai
+  case này thành `16/18`: identity binding giữ raw pre-Git CRLF digest trong khi
+  doctor đọc canonical LF blob sau fixture commit. T3 trả `STOP_AND_SPLIT`; blocker
+  `AOS16-REL-F7` phải được sửa trong một fixture-only task trước bất kỳ tuple mới nào.
 - **AOS-15 W1–W6 VERIFIED; P3c `PASS_AFTER_REMEDIATION`; verified release và
   durable handoff đã hoàn tất.** P3c terminal receipt là
   `handoff-37f6c7033294fc0a38972d41`, handoff commit `877382b`, Context Memory
