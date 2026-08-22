@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w2-graph-working",
-  "created_at": "2026-08-22T03:21:56Z",
+  "release_id": "aos17-w2-capacity-working",
+  "created_at": "2026-08-22T03:26:26Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4cee1c8d9a77e5f2a639889a9d6443b55715e423"
+    "created_from_repository_head": "ce84fa1a75846abd7765ca8d2096c721fc1289d8"
   },
   "excluded_scopes": [
     "project/**",
@@ -1283,6 +1283,11 @@
       "sha256": "35bd479653bfbe0068fc2e2b6dc17a5e3eb98ef902e923bb35d2bb6b088abaf6"
     },
     {
+      "path": "_tools/multi_agent_orchestration/capacity.py",
+      "type": "file",
+      "sha256": "c6c7a8a93e6369a163bb15cce37a565600a8477c7ea57e42a7fdc8c632ef0b96"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/contracts.py",
       "type": "file",
       "sha256": "dc44a27cdc5d2af36f6e0a081942b78f8631134c6dc16def086b75d632475178"
@@ -1296,6 +1301,11 @@
       "path": "_tools/multi_agent_orchestration/test_authority.py",
       "type": "file",
       "sha256": "f9d65f3fc96d542ddde8d36d70ce0528a646c9e12e9c42395532b9931fb6bf99"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_capacity.py",
+      "type": "file",
+      "sha256": "11a538b8f08f3b2003141de6b169037cd654c2c92dbfd8e6e93e6bf82eb4e8c0"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
