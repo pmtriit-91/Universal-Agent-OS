@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w4-recovery-working",
-  "created_at": "2026-08-22T04:17:45Z",
+  "release_id": "aos17-w4-validation-working",
+  "created_at": "2026-08-22T04:22:53Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "275aa4aef8c6f80c67ab7b2baceedd0cbf95996d"
+    "created_from_repository_head": "c27f2f7fcc33e525d648ded2ac245ced495e917b"
   },
   "excluded_scopes": [
     "project/**",
@@ -1298,6 +1298,11 @@
       "sha256": "c6c7a8a93e6369a163bb15cce37a565600a8477c7ea57e42a7fdc8c632ef0b96"
     },
     {
+      "path": "_tools/multi_agent_orchestration/conflicts.py",
+      "type": "file",
+      "sha256": "054409da6f44df48e33e01e2ca73180cbc4e00d94ed32a49a273b01cab844954"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/contracts.py",
       "type": "file",
       "sha256": "dc44a27cdc5d2af36f6e0a081942b78f8631134c6dc16def086b75d632475178"
@@ -1383,6 +1388,11 @@
       "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_validation_conflicts.py",
+      "type": "file",
+      "sha256": "3e2669704b25339d1bdbfc151cd223a82d9b31e8a7db665d7de19de22a3ee11a"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
       "sha256": "7ca94cf8bcb6a5c0a4a583503de64f4a4730d6a35b0a787f36f9f1f536e00516"
@@ -1391,6 +1401,11 @@
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
       "sha256": "ea00590c6a6fdc615d5ab1f72bb4dba24c32d55b48cc8d171c864121aeb1f01e"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/validation.py",
+      "type": "file",
+      "sha256": "b103725998b45f5658d61b92ae290583211d36a256ef9406eb28b6f3daabf376"
     },
     {
       "path": "_tools/notebooklm_research/test_behavioral_contract.py",
