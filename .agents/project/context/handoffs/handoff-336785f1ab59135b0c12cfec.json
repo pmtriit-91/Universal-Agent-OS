@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-336785f1ab59135b0c12cfec",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w1-p1-t2-schema-contracts",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "1de6658d1b69a18e95282db57148933328eff0a1",
+  "created_at": "2026-08-22T02:53:42Z",
+  "verified_outcomes": [
+    "STOP_AND_SPLIT trước source mutation: bốn Core contracts mới cần base-release-manifest trong exact writable scope để lifecycle vẫn BOUND."
+  ],
+  "unresolved_risks": [
+    "Replacement task chưa được claim; decomposition phải bổ sung generated Core manifest vào exact scope trước khi triển khai schema."
+  ],
+  "next_action": "Claim bounded scope-correction task, amend AOS-17 decomposition, then claim a manifest-bound replacement schema task.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "eb7bab7d61bbea5f6cd87713fbfaa6c4e71eb335312f7ed6f5d37ce3bd8781f9",
+      "git_commit": "1de6658d1b69a18e95282db57148933328eff0a1"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
+      "sha256": "92f75ba45e930ea71c9e104b1c6aca08a57e678b813b4baabe1b4aaafaf3ccde",
+      "git_commit": "1de6658d1b69a18e95282db57148933328eff0a1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "442173c9f1968ca99815500dd9d8956d28d62296d454b483d89ab1448aca2e9c",
+      "git_commit": "1de6658d1b69a18e95282db57148933328eff0a1"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/core_validation.py",
+      "sha256": "ce8efb7ebbcd783f569d49da1b7c5e7eea42620b4010fb7f714460b065730638",
+      "git_commit": "1de6658d1b69a18e95282db57148933328eff0a1"
+    }
+  ],
+  "content_sha256": "5ddc7bda02453431edd448966a6039bccb7c14b3059f7fb09bd210728131b78d"
+}

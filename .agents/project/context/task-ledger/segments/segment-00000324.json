@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000324",
+  "sequence": 324,
+  "records": [
+    {
+      "id": "aos17-w1-p1-t2-schema-contracts",
+      "title": "Define bounded orchestration graph lease attempt and validation schemas",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/core/contracts/orchestration-graph.schema.json",
+        ".agents/core/contracts/orchestration-lease.schema.json",
+        ".agents/core/contracts/orchestration-attempt.schema.json",
+        ".agents/core/contracts/orchestration-validation.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_schema_contracts.py"
+      ],
+      "base_commit": "1de6658d1b69a18e95282db57148933328eff0a1",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T02:52:00Z",
+      "updated_at": "2026-08-22T02:53:42Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-984033bef4a97b8baccf00d3.json",
+        "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/project/genesis.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000323",
+  "successor": null
+}
