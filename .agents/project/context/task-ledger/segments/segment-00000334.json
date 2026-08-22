@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000334",
+  "sequence": 334,
+  "records": [
+    {
+      "id": "aos17-w3-p1-t2-attempt",
+      "title": "Enforce bounded execution attempt transitions budgets and timeout",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/attempts.py",
+        ".agents/_tools/multi_agent_orchestration/test_attempts.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e5a63f555e683652332b737f4f5a93d280eed9a9",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:44:36Z",
+      "updated_at": "2026-08-22T03:47:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-57418d5ec5f62ec3fc6ac6f4.json",
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        ".agents/core/contracts/orchestration-attempt.schema.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/attempts.py",
+        ".agents/_tools/multi_agent_orchestration/test_attempts.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000333",
+  "successor": null
+}

@@ -23,7 +23,7 @@
       "format": "context-store-json",
       "load_policy": "boot",
       "authority": "git-evidence",
-      "content_sha256": "9b6b26120b1e80eb9598e90089cf798ce80130399c269ed8c8b3a54e0d7f434c",
+      "content_sha256": "b105804cfaa4d88676e30f76e5a6e7d79e741dfb076df18c860e0ebb15c1c609",
       "canonical_keys": [
         "identity",
         "current-state",
@@ -38,7 +38,7 @@
       "format": "context-store-json",
       "load_policy": "just-in-time",
       "authority": "project-decision",
-      "content_sha256": "b7be41594fc7bb5cdb63e857e909244faebaf525e41890bf2353441ff1840434",
+      "content_sha256": "300f9db36aeca66092eee17be9a433919f6162231058bb4aef3ccd2bc7499f9b",
       "canonical_keys": [
         "decisions",
         "architecture",
@@ -62,7 +62,7 @@
     }
   ],
   "active_task_ledger": "project/context/active-tasks.json",
-  "active_task_ledger_sha256": "a8a6c4bda60660951de27734fe39f6f01bbc34a8d716609a3736aa5b5f0dcbd9",
+  "active_task_ledger_sha256": "752685cc501ad21e60ed8a069b52d1fbbde84257a5ac41d10ec07b672cc5ff2f",
   "handoff_directory": "project/context/handoffs",
   "projection": "skills/project-memory/SKILL.md",
   "budgets": {
@@ -71,6 +71,6 @@
     "cold_max_records": 5000,
     "projection_max_bytes": 16384
   },
-  "refreshed_at": "2026-08-22T03:41:58Z",
-  "refreshed_commit": "6d6112b8bc1ae86f2cdeff80494c2fa4436eb162"
+  "refreshed_at": "2026-08-22T03:47:53Z",
+  "refreshed_commit": "e5a63f555e683652332b737f4f5a93d280eed9a9"
 }

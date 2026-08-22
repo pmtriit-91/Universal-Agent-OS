@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8f576373b0bca852dc1e0217",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w3-p1-t2-attempt",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "e5a63f555e683652332b737f4f5a93d280eed9a9",
+  "created_at": "2026-08-22T03:47:53Z",
+  "verified_outcomes": [
+    "Attempt creation, legal transitions, terminal immutability, evidence retention, budget and timeout checks pass 16/16."
+  ],
+  "unresolved_risks": [
+    "Zero-default retry and explicit successor attempt policy remain W3-P1-T3 scope."
+  ],
+  "next_action": "Claim W3-P1-T3 cancel/retry policy.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/attempts.py",
+      "sha256": "94731d7f165392d5b62523f19d5809074252bdf5ef15ba8e120557f3707526e8",
+      "git_commit": "e5a63f555e683652332b737f4f5a93d280eed9a9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempts.py",
+      "sha256": "2dcec39031f1085c3becbc46198c65d05813a03dbfa600f6c6329dbe8ae8d31e",
+      "git_commit": "e5a63f555e683652332b737f4f5a93d280eed9a9"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1234af3362e2275e42081845e1d34b887be99b960ea3b6620722e236b815e2aa",
+      "git_commit": "e5a63f555e683652332b737f4f5a93d280eed9a9"
+    }
+  ],
+  "content_sha256": "5524486c1467258435e7c89ad7ad85ecb563de6e5e909db6eb884c95cea0d8da"
+}
