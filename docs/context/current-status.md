@@ -8,8 +8,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE tại W1 domain inventory; source implementation chưa được phép cho
-  đến durable W1 inventory handoff.** Transition Cumulative Phase Review Gate tại base `83b2769`
+- **AOS-17 ACTIVE tại W1 versioned contracts; inventory đã durable handoff.**
+  Transition Cumulative Phase Review Gate tại base `83b2769`
   trả `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`;
   lifecycle `BOUND`, Core `474/474`, Genesis confirmed revision `2`, Context Memory
   `FRESH` và local aggregate `66/66` với zero retry. Roadmap đã giữ phase nhưng sửa
@@ -19,6 +19,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   W1 inventory chọn separate application-owned orchestration state tham chiếu task
   ledger, giữ direct `_tools` root `40`, split transaction/service trước mutation và
   mặc định host adapter `NOT_ACTIVATED` vì client registry chưa witness spawn/cancel.
+  Inventory handoff là `handoff-984033bef4a97b8baccf00d3`. Schema task đầu tiên
+  `STOP_AND_SPLIT` trước mutation tại `handoff-336785f1ab59135b0c12cfec` vì thiếu
+  generated Core manifest trong exact scope; next action là manifest-bound replacement.
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
 - Verified release baseline gần nhất là **AOS-16 — Suy luận tự chủ có quản trị**:

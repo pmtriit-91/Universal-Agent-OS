@@ -32,12 +32,14 @@ dispatch và zero manifest rebuild.
 
 ## W1-P1 — Domain inventory và authority decision
 
-Dependency: W0 handoff. Ba node tuần tự.
+Dependency: W0 handoff. Ba product node tuần tự; một remediation node docs-only đã
+được chèn sau Capacity Gate để sửa exact scope mà không đổi outcome W1.
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
 | W1-P1-T1 inventory | `docs/evolution/aos-17/analysis/w1-domain-inventory.md`, `docs/evolution/aos-17/decisions/w1-authority-storage-decision.md`, charter, parent index, current status | Inventory ledger/transaction/routing/adapter; freeze root cardinality and ownership; choose storage | Zero source mutation; no second task DB/router; explicit rejected alternatives |
-| W1-P1-T2 schemas | `.agents/core/contracts/orchestration-graph.schema.json`, `orchestration-lease.schema.json`, `orchestration-attempt.schema.json`, `orchestration-validation.schema.json`, `.agents/_tools/multi_agent_orchestration/test_schema_contracts.py` | Define bounded IDs, refs, states, generation, time, evidence and correlation enums | ≤360 source/test lines; ≤48 KiB schema; ≤20 cases; private/oversized/invalid payload rejected |
+| W1-P1-T2 schemas — superseded before mutation | Bốn schema và focused test như dưới nhưng thiếu generated Core manifest | Capacity Gate phát hiện lifecycle sẽ mất `BOUND`; handoff `handoff-336785f1ab59135b0c12cfec` | `STOP_AND_SPLIT`; zero source/schema mutation |
+| W1-P1-T2R manifest-bound replacement | `.agents/core/contracts/orchestration-graph.schema.json`, `orchestration-lease.schema.json`, `orchestration-attempt.schema.json`, `orchestration-validation.schema.json`, `.agents/_tools/multi_agent_orchestration/test_schema_contracts.py`, `.agents/_manifest/base-release-manifest.json` | Define bounded IDs, refs, states, generation, time, evidence and correlation enums; rebuild authorized working manifest | ≤360 source/test lines; ≤48 KiB schema; ≤20 cases; private/oversized/invalid payload rejected; lifecycle `BOUND` |
 | W1-P1-T3 authority | `.agents/_tools/multi_agent_orchestration/contracts.py`, `authority.py`, `topology.json`, `test_authority.py`, `.agents/_tools/module-topology-index.json`, current status | Bind ledger task IDs, Genesis/Binding, capability facts and acceptance oracle; register one-way owners | ≤420 lines; missing/stale/conflicting task/authority fails closed; no scheduler yet; topology index valid |
 
 ## W2-P1 — Dependency graph và assignment

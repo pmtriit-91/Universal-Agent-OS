@@ -126,7 +126,7 @@ Chưa có:
 | Workstream | Outcome | Dependency | Trạng thái |
 | --- | --- | --- | --- |
 | W0 | Current gate, revised roadmap, charter, architecture challenge và finite decomposition | AOS-16 terminal + current cumulative gate | Handed off — `handoff-69dbf34f0b7c2f5512d9195b` |
-| W1 | Domain inventory, authority/storage decision và versioned contracts | W0 handoff | Active — inventory only |
+| W1 | Domain inventory, authority/storage decision và versioned contracts | W0 handoff | Active — inventory handed off; schema scope remediation |
 | W2 | Pure dependency graph, ready set, assignment và capacity admission | W1 handoff | Blocked |
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Blocked |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Blocked |
@@ -135,6 +135,9 @@ Chưa có:
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
+Inventory handoff là `handoff-984033bef4a97b8baccf00d3`. Schema task đầu tiên đã
+`STOP_AND_SPLIT` trước mutation tại `handoff-336785f1ab59135b0c12cfec`; replacement
+phải bind generated Core manifest trong exact scope để giữ lifecycle `BOUND`.
 
 ## Verification contract
 
