@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/contracts/orchestration-attempt.schema.json",
+  "title": "Orchestration Execution Attempt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "attempt_id", "task_id", "lease_id", "generation", "predecessor_attempt_id", "status", "created_at", "started_at", "ended_at", "budget", "failure_reason", "cancellation_reason", "retry_reason", "evidence_refs", "evidence_tuple_sha256", "privacy", "content_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"$ref": "#/$defs/project_id"},
+    "attempt_id": {"$ref": "#/$defs/attempt_id"},
+    "task_id": {"$ref": "#/$defs/task_id"},
+    "lease_id": {"type": "string", "pattern": "^lease-[0-9a-f]{24}$"},
+    "generation": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "predecessor_attempt_id": {"type": ["string", "null"], "pattern": "^attempt-[0-9a-f]{24}$"},
+    "status": {"type": "string", "enum": ["pending", "running", "blocked", "failed", "cancelled", "succeeded"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "started_at": {"type": ["string", "null"], "format": "date-time"},
+    "ended_at": {"type": ["string", "null"], "format": "date-time"},
+    "budget": {"$ref": "#/$defs/budget"},
+    "failure_reason": {"type": ["string", "null"], "minLength": 1, "maxLength": 1000},
+    "cancellation_reason": {"type": ["string", "null"], "minLength": 1, "maxLength": 1000},
+    "retry_reason": {"type": ["string", "null"], "minLength": 1, "maxLength": 1000},
+    "evidence_refs": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/evidence_ref"}},
+    "evidence_tuple_sha256": {"$ref": "#/$defs/sha256"},
+    "privacy": {"$ref": "#/$defs/privacy"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "cancelled"}}}, "then": {"properties": {"cancellation_reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"status": {"const": "failed"}}}, "then": {"properties": {"failure_reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"predecessor_attempt_id": {"type": "string"}}}, "then": {"properties": {"retry_reason": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"status": {"const": "succeeded"}}}, "then": {"properties": {"ended_at": {"type": "string", "format": "date-time"}}}}
+  ],
+  "$defs": {
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "task_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,95}$"},
+    "attempt_id": {"type": "string", "pattern": "^attempt-[0-9a-f]{24}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._@:+/-]{1,512}$"},
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_seconds", "max_cases", "max_source_test_lines", "max_paths"],
+      "properties": {
+        "max_seconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+        "max_cases": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "max_source_test_lines": {"type": "integer", "minimum": 0, "maximum": 100000},
+        "max_paths": {"type": "integer", "minimum": 1, "maximum": 256}
+      }
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "sha256"],
+      "properties": {
+        "reference": {"$ref": "#/$defs/reference"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contains_raw_conversation", "contains_private_chain_of_thought", "contains_credentials", "contains_unredacted_private_data"],
+      "properties": {
+        "contains_raw_conversation": {"const": false},
+        "contains_private_chain_of_thought": {"const": false},
+        "contains_credentials": {"const": false},
+        "contains_unredacted_private_data": {"const": false}
+      }
+    }
+  }
+}

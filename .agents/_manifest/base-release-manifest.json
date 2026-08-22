@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos16-v9.1.0-canonical",
-  "created_at": "2026-08-17T04:42:11Z",
+  "release_id": "aos17-w1-schema-contracts-working",
+  "created_at": "2026-08-22T03:04:59Z",
   "hash_algorithm": "sha256",
   "provenance": {
-    "status": "verified-release",
-    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "340b63407e10f645e38342e40c269e2f2be44eba",
-    "created_from_repository_head": "340b63407e10f645e38342e40c269e2f2be44eba"
+    "status": "working-baseline",
+    "source_locator": null,
+    "source_commit": null,
+    "created_from_repository_head": "2d90fd9da7b222905dc54c261c15ba265f0969c1"
   },
   "excluded_scopes": [
     "project/**",
@@ -1278,6 +1278,11 @@
       "sha256": "6e4ac565145819895766ac87a85b8288f70714afe7976d13a94c2da6425852be"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_schema_contracts.py",
+      "type": "file",
+      "sha256": "9eb1cb3709f75d937a065283058dd9a56be8039072310ba3b97c7275eb32eb12"
+    },
+    {
       "path": "_tools/notebooklm_research/test_behavioral_contract.py",
       "type": "file",
       "sha256": "93091f3f4d38679b76923b1e988396724ae91c175958b36ec28dd203105601da"
@@ -1716,6 +1721,26 @@
       "path": "core/contracts/notebooklm-research-trace.schema.json",
       "type": "file",
       "sha256": "499e0e7eebf6e45ab3b2fd9ad8b7da9ed86a0eada35ca68d92a760cbc9968edb"
+    },
+    {
+      "path": "core/contracts/orchestration-attempt.schema.json",
+      "type": "file",
+      "sha256": "c892126bf2f56aff3c21bcd13c1c4b600e975a3e01d7527fa62bfbd3507d46a4"
+    },
+    {
+      "path": "core/contracts/orchestration-graph.schema.json",
+      "type": "file",
+      "sha256": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1"
+    },
+    {
+      "path": "core/contracts/orchestration-lease.schema.json",
+      "type": "file",
+      "sha256": "659667acfc10b16b1f0039a1ec4aa043e01d93e87fee6c814f47da81bf9e126a"
+    },
+    {
+      "path": "core/contracts/orchestration-validation.schema.json",
+      "type": "file",
+      "sha256": "fa22d0b887bf760f095e3522ab362c8d9efb6af80894fd25510cae9621556928"
     },
     {
       "path": "core/contracts/ownership-policy.json",

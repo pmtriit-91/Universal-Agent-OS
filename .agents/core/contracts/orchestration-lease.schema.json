@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/contracts/orchestration-lease.schema.json",
+  "title": "Orchestration Task Lease",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "lease_id", "task_id", "task_sha256", "scope_sha256", "holder_id", "generation", "issued_at", "expires_at", "heartbeat_at", "renewal_count", "status", "authority_sha256", "privacy", "content_sha256"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"$ref": "#/$defs/project_id"},
+    "lease_id": {"type": "string", "pattern": "^lease-[0-9a-f]{24}$"},
+    "task_id": {"$ref": "#/$defs/task_id"},
+    "task_sha256": {"$ref": "#/$defs/sha256"},
+    "scope_sha256": {"$ref": "#/$defs/sha256"},
+    "holder_id": {"$ref": "#/$defs/safe_id"},
+    "generation": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "heartbeat_at": {"type": ["string", "null"], "format": "date-time"},
+    "renewal_count": {"type": "integer", "minimum": 0, "maximum": 64},
+    "status": {"type": "string", "enum": ["active", "released", "revoked", "expired"]},
+    "authority_sha256": {"$ref": "#/$defs/sha256"},
+    "privacy": {"$ref": "#/$defs/privacy"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "task_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,95}$"},
+    "safe_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contains_raw_conversation", "contains_private_chain_of_thought", "contains_credentials", "contains_unredacted_private_data"],
+      "properties": {
+        "contains_raw_conversation": {"const": false},
+        "contains_private_chain_of_thought": {"const": false},
+        "contains_credentials": {"const": false},
+        "contains_unredacted_private_data": {"const": false}
+      }
+    }
+  }
+}
