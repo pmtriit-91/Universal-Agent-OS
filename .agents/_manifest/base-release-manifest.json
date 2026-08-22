@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w3-attempt-working",
-  "created_at": "2026-08-22T03:46:16Z",
+  "release_id": "aos17-w3-retry-working",
+  "created_at": "2026-08-22T03:51:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "af03ac2b26e4a8cde2e8fd01c01360244b3e2a99"
+    "created_from_repository_head": "9a911258236a937ec593186800b5cfce9d3c0924"
   },
   "excluded_scopes": [
     "project/**",
@@ -1313,6 +1313,11 @@
       "sha256": "02f4f37b1be0f7a574b95c1aac8378e18007ad80cdcd48ba98ef6db7bdd7bc24"
     },
     {
+      "path": "_tools/multi_agent_orchestration/retry.py",
+      "type": "file",
+      "sha256": "038d2092bdea7b583a61373f7f04c5eacc91b6eac5e04dd065a88ce296a118ad"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
       "type": "file",
       "sha256": "74324f79b00c7255e5bf87c96375e7cc198f69ffd7d128f633911845ff2037db"
@@ -1341,6 +1346,11 @@
       "path": "_tools/multi_agent_orchestration/test_leases.py",
       "type": "file",
       "sha256": "44a20ad2eaeccf9a805242b6d92cf3c7e0e20ae9117e27d928fad83e0286679c"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_retry.py",
+      "type": "file",
+      "sha256": "cc0f358ef63d499833b77a461953b11bb5f95fb7d8059f3021d0345f97a49385"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_schema_contracts.py",
