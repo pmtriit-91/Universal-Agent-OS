@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d3cb81028f6ddeabc005cbe5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w4-p1-t2-recovery",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "24d4ecb7d3f9545c1b492c2e2c7bf9be7f334ac2",
+  "created_at": "2026-08-22T04:19:11Z",
+  "verified_outcomes": [
+    "Interrupted create/update recovery restores the declared before-state deterministically, rejects tampered or ambiguous journals, coordinates through the shared lock, and emits terminal recovery receipts; focused verification passes 17/17.",
+    "Expired leases and non-terminal orphan attempts are recovered through existing state machines without mutating task authority; all orchestration shards pass within the 460-line envelope."
+  ],
+  "unresolved_risks": [
+    "Validation provenance, correlation-aware evidence merge and conflict resolution planning remain W4-P1-T3 scope; recovery persistence must remain routed through service integration in W5."
+  ],
+  "next_action": "Claim W4-P1-T3 validation/conflict and block false independence or semantic auto-merge.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/recovery.py",
+      "sha256": "46387240610969f6a8e4ab030add6dd626ef4c2b9184a264d53a20fd06958e0a",
+      "git_commit": "24d4ecb7d3f9545c1b492c2e2c7bf9be7f334ac2"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_recovery.py",
+      "sha256": "2887257e3397cefe42836a578981f394431832b17c9daffa69f3baedd13f9835",
+      "git_commit": "24d4ecb7d3f9545c1b492c2e2c7bf9be7f334ac2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7e016af4939a3ffb01a84af797ba48ba208dc33b5a0d984a19ca7027e7d0d060",
+      "git_commit": "24d4ecb7d3f9545c1b492c2e2c7bf9be7f334ac2"
+    }
+  ],
+  "content_sha256": "0a60f25d8b7e6a34ed0c153e000447a1378cf29295f392c095d202d441a21075"
+}
