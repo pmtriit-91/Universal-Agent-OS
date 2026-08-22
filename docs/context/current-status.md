@@ -25,7 +25,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `handoff-6177ad3b19f55c43e292a5ec`: focused schema contracts `18/18`, schema
   `12,870/49,152` byte, direct `_tools` root `40/40`. Toàn phase nay áp dụng rule:
   mọi release-owned mutation task phải claim generated Core manifest; next action là
-  W1 authority binding, không phải scheduler.
+  W1 authority binding, không phải scheduler. Authority binding hiện đã GREEN
+  `14/14`: canonical Binding + confirmed Genesis, active Context task, capability
+  fact và acceptance oracle được hash-bind; missing/stale/conflicting authority fail
+  closed. Source/test `336/420` dòng; W1 Final Review tương quan đã `PASS`, zero
+  blocker/material/unowned finding; durable handoff đang chờ content checkpoint.
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
 - Verified release baseline gần nhất là **AOS-16 — Suy luận tự chủ có quản trị**:

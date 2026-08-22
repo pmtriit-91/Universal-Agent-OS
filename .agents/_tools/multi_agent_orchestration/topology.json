@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "domain": "multi-agent-orchestration",
+  "public_facade": "_tools/multi_agent_orchestration/authority.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/multi_agent_orchestration/contracts.py",
+      "owner": "multi-agent-orchestration-contracts",
+      "role": "bounded-graph-lease-attempt-and-validation-record-integrity",
+      "depends_on": [
+        "core/contracts/orchestration-graph.schema.json",
+        "core/contracts/orchestration-lease.schema.json",
+        "core/contracts/orchestration-attempt.schema.json",
+        "core/contracts/orchestration-validation.schema.json"
+      ],
+      "focused_shard": "_tools/multi_agent_orchestration/test_schema_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/multi_agent_orchestration/authority.py",
+      "owner": "multi-agent-orchestration-authority",
+      "role": "binding-genesis-task-capability-and-acceptance-oracle-composition",
+      "depends_on": [
+        "_tools/agent_os_genesis.py",
+        "_tools/agent_os_genesis_transactions.py",
+        "_tools/lifecycle/binding_validation.py",
+        "_tools/multi_agent_orchestration/contracts.py",
+        "core/contracts/project-binding.schema.json",
+        "core/contracts/project-genesis.schema.json",
+        "core/contracts/task-ledger-v2.schema.json",
+        "routing/capability-registry.json"
+      ],
+      "focused_shard": "_tools/multi_agent_orchestration/test_authority.py"
+    }
+  ]
+}

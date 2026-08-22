@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w1-schema-contracts-working",
-  "created_at": "2026-08-22T03:04:59Z",
+  "release_id": "aos17-w1-authority-working",
+  "created_at": "2026-08-22T03:16:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2d90fd9da7b222905dc54c261c15ba265f0969c1"
+    "created_from_repository_head": "1f218028f3fe49064f0adb5a6f3a0867baac351a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1275,12 +1275,32 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "6e4ac565145819895766ac87a85b8288f70714afe7976d13a94c2da6425852be"
+      "sha256": "952b2c564da7b0c8a07ec689ade8799b44892cc7d28a52de255cca6868e3942d"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/authority.py",
+      "type": "file",
+      "sha256": "35bd479653bfbe0068fc2e2b6dc17a5e3eb98ef902e923bb35d2bb6b088abaf6"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/contracts.py",
+      "type": "file",
+      "sha256": "dc44a27cdc5d2af36f6e0a081942b78f8631134c6dc16def086b75d632475178"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_authority.py",
+      "type": "file",
+      "sha256": "f9d65f3fc96d542ddde8d36d70ce0528a646c9e12e9c42395532b9931fb6bf99"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_schema_contracts.py",
       "type": "file",
       "sha256": "9eb1cb3709f75d937a065283058dd9a56be8039072310ba3b97c7275eb32eb12"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/topology.json",
+      "type": "file",
+      "sha256": "852941a0ac99d99b6db45f42056695cb8ec2397ae79dfba29af1240fbc547d1a"
     },
     {
       "path": "_tools/notebooklm_research/test_behavioral_contract.py",
