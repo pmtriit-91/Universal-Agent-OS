@@ -1,0 +1,162 @@
+# AOS-17 — Điều phối đa agent
+
+Trạng thái: **ACTIVE — W0 phase opening; source implementation blocked pending W0
+durable handoff**
+
+Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
+
+## Outcome và constitutional alignment
+
+AOS-17 cho phép một owner điều phối nhiều bounded work attempt đồng thời mà không
+phải quản lý từng micro-step, nhưng vẫn giữ continuity → portability → governed
+autonomy. Safety, constitutional correctness, project isolation và owner sovereignty
+là invariant, không phải throughput trade-off.
+
+Primary user là individual software owner/maintainer. Outcome của phase là **safe
+coordination**, không phải “càng nhiều agent càng tốt” và không phải autonomous
+execution không giới hạn.
+
+Constitution source là confirmed Genesis revision `2`, SHA-256
+`51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
+Không có product truth mới được tạo trong charter này.
+
+## Dependency và opening gate
+
+- AOS-16 verified release: `aos16-v9.1.0-canonical`, content `340b634`, manifest
+  `0637f53`, Core `474/474`.
+- AOS-16 terminal handoff: `handoff-8b968639ccff5aea984d1692`.
+- Current transition Cumulative Phase Review Gate:
+  `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`.
+- Opening boot: lifecycle `BOUND`, Genesis `confirmed`, Context Memory `FRESH`.
+- AOS-18 và mọi dependent phase vẫn unopened.
+
+Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W1 chỉ được claim sau W0 content commit,
+Final Review, durable handoff và Context Memory refresh.
+
+## Current capability baseline
+
+Đã có:
+
+- task ledger v2 với active facade, immutable terminal history, exact scope,
+  base-commit check, overlap rejection và task handoff;
+- governed plan/challenge/decision cùng transaction/recovery từ AOS-16;
+- lifecycle, routing/capability registry, release/update/package preservation và
+  portable local verification.
+
+Chưa có:
+
+- dependency graph và deterministic ready set;
+- expiring lease, heartbeat, generation, revoke/reclaim;
+- assignment/capacity decision và explicit attempt lifecycle;
+- cancellation/retry semantics, validator separation, evidence merge/conflict plan;
+- durable crash-safe orchestration transaction và witnessed host adapter.
+
+## Authority và ownership boundary
+
+1. Genesis/Binding và matching owner intent/approval giữ authority cao nhất.
+2. Canonical task authority vẫn là Context Memory task ledger và immutable handoff
+   history. Orchestration graph chỉ tham chiếu/project task IDs; không sao chép task
+   truth thành database thứ hai.
+3. Host-neutral orchestration service sở hữu graph validation, ready set, assignment
+   recommendation, lease/attempt transition, evidence/validation disposition và
+   transaction/recovery.
+4. Capability registry cung cấp facts về capability đã đăng ký; witnessed host
+   adapter cung cấp availability. Không thành phần nào tự cấp permission.
+5. CLI/MCP/client bridge/spawn/cancel là adapter. Adapter không được bypass service
+   hoặc trở thành boot/constitution authority.
+6. Application-owned orchestration state nằm ngoài universal Core payload và phải
+   được release/update bảo toàn.
+
+## In scope
+
+- finite acyclic dependency graph, ready/blocked/terminal projection và cycle/missing
+  dependency detection;
+- bounded assignment recommendation dựa trên declared task need, capability,
+  capacity, availability và deterministic tie-break;
+- lease `{task, scope, base, owner, generation, issued, expires, heartbeat}` cùng
+  renew, revoke, expire, reclaim và overlap check;
+- explicit attempt lifecycle, capacity/time budget, cancellation reason và retry chỉ
+  bằng attempt mới có reason/evidence tuple mới;
+- validation record bind acceptance oracle, evidence provenance, correlation
+  disclosure và pass/fail/escalate disposition;
+- fail-closed evidence conflict, explicit resolution plan và durable handoff;
+- plan-before-apply, exact HEAD/state guards, lock, backup, atomic apply, immutable
+  receipt, rollback/recovery và clean-clone portability;
+- host-neutral service, thin CLI/MCP và tối đa một witnessed local host adapter nếu
+  current host contracts thực sự hỗ trợ.
+
+## Out of scope / non-goals
+
+- automatic semantic merge, autonomous conflict arbitration hoặc last-writer-wins;
+- host-global configuration, vendor meta-router, model marketplace hoặc scheduler
+  service từ xa;
+- tự chọn model/host, tự spawn/cancel khi không có matching host capability/intent;
+- autonomous irreversible/external action hoặc self-issued approval;
+- guarantee rằng validator độc lập chỉ vì khác role/agent;
+- outcome telemetry/learning của AOS-18, scale claim của AOS-19, UI của AOS-20 và
+  maturity thresholds của AOS-21;
+- non-Git operation, hosted distribution, installer, marketplace, public publication
+  và enterprise administration.
+
+## Runtime invariants
+
+1. Không task ID hợp lệ trong canonical ledger thì không có graph node/lease/attempt.
+2. Dependency cycle, missing dependency, stale base, expired lease, scope overlap,
+   insufficient capacity hoặc invalid authority đều fail closed.
+3. Cùng một `{project, task, scope, base, generation}` không có hai active lease.
+4. Heartbeat không tự gia hạn vô hạn; renew là guarded transition có ceiling.
+5. Retry mặc định bằng `0`; retry hợp lệ tạo attempt mới và giữ predecessor/failure
+   reason. Không replay cùng evidence tuple mù quáng.
+6. Cancellation không xóa evidence/risk/next action và không biến task thành success.
+7. Completion chỉ được project khi acceptance oracle và evidence provenance hợp lệ.
+8. Validator relation luôn là `independent`, `partially-correlated` hoặc `correlated`
+   kèm basis; unknown/correlated không được quảng bá thành independent.
+9. Conflict không tự merge. Resolution cần explicit plan, authority và verification.
+10. Crash/interruption không làm mất active state; invalid recovery artifact không
+    được restore.
+11. Raw conversation, prompt, private chain-of-thought và credential không được persist.
+12. AOS-17 không tự mở AOS-18.
+
+## Workstream index
+
+| Workstream | Outcome | Dependency | Trạng thái |
+| --- | --- | --- | --- |
+| W0 | Current gate, revised roadmap, charter, architecture challenge và finite decomposition | AOS-16 terminal + current cumulative gate | Active phase-opening task |
+| W1 | Domain inventory, authority/storage decision và versioned contracts | W0 handoff | Blocked |
+| W2 | Pure dependency graph, ready set, assignment và capacity admission | W1 handoff | Blocked |
+| W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Blocked |
+| W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Blocked |
+| W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Blocked |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | Blocked |
+
+Exact task/subtask scope và Capacity Gate nằm tại
+[`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
+
+## Verification contract
+
+- Mỗi task: claim → Capacity admission → TDD/implementation → focused verification →
+  Final Review → content commit → durable handoff → Context Memory refresh.
+- Source/test task: tối đa `500` positive net source/test line, `12` non-generated
+  path, `20` focused case; vượt trần là `STOP_AND_SPLIT` trước mutation tiếp theo.
+- Data/schema task: tối đa `64 KiB` positive net machine data trừ khi child envelope
+  đặt trần thấp hơn.
+- Long command: declared timeout tối đa `120s` mỗi shard, heartbeat `5s`, kill process
+  tree, zero automatic retry; full local aggregate dùng registry envelope hiện hành.
+- Hosted CI chỉ dispatch khi claim phụ thuộc platform và sau exact local tuple;
+  không rerun mù quáng.
+- Mỗi workstream có Final Review và handoff riêng. Cumulative Phase Review Gate bắt
+  buộc trước release và terminal handoff.
+
+## Exit gate
+
+- Overlapping/stale/expired work không thể cùng được admit hoặc overwrite âm thầm.
+- Dependency/readiness/assignment/lease/attempt/validation result deterministic trên
+  cùng canonical input và có reason code.
+- Completion bind acceptance oracle, provenance và validator relation; false
+  independence bị reject.
+- Agent loss/interruption recovery giữ task, lease/attempt, evidence, risk và next
+  action trong declared critical set.
+- Package/update bảo toàn application-owned orchestration state; clean clone và
+  supported witnessed platforms pass.
+- Current cumulative review, verified release và terminal handoff hoàn tất; AOS-18
+  vẫn unopened.

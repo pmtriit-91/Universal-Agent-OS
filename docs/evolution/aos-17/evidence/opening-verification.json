@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w0-p1-t1-phase-opening",
+  "status": "verified-opening-awaiting-handoff",
+  "opening_base": "245693a8885f6179dedc6f72e5b79bc8cfae10fb",
+  "decision": "PROCEED_WITH_REVISED_SCOPE",
+  "constitutional_authority": {
+    "genesis_revision": 2,
+    "state": "confirmed",
+    "source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
+    "available": true
+  },
+  "dependency_gate": {
+    "aos16_release_id": "aos16-v9.1.0-canonical",
+    "aos16_terminal_handoff": "handoff-8b968639ccff5aea984d1692",
+    "current_cumulative_verdict": "PASS_AFTER_REMEDIATION",
+    "current_cumulative_handoff": "handoff-5327d9cb2db1e2c3e4ee57c9",
+    "lifecycle": "BOUND",
+    "core": "474/474",
+    "context_memory": "FRESH"
+  },
+  "roadmap_review": {
+    "phase_necessary": true,
+    "keep_verbatim": false,
+    "selected_action": "retain-phase-revise-semantics",
+    "rejected": [
+      "delete-or-delay-phase",
+      "retain-host-spawning-and-independent-validator-wording-without-contract",
+      "automatic-semantic-merge",
+      "second-task-database-or-router"
+    ]
+  },
+  "activated_challenge_input": [
+    "authority and disagreement",
+    "validator correlation and completion oracle",
+    "transaction and recovery under concurrency",
+    "bounded capability-based assignment"
+  ],
+  "advisory_not_authority": [
+    "five-strategic-features-conditional-triage",
+    "six-axis-adversarial-review-rubric"
+  ],
+  "scope_corrections": [
+    "project the canonical task ledger instead of creating a second task database",
+    "separate host-neutral Core decisions from host-specific spawning and cancellation",
+    "represent retry as a new explicit attempt with reason and evidence tuple",
+    "fail closed on conflicts and require an explicit resolution plan",
+    "bind completion to an acceptance oracle and disclose validator correlation",
+    "exclude automatic semantic merge, host-global configuration and autonomous irreversible action"
+  ],
+  "finite_plan": {
+    "workstreams": 7,
+    "dependency_order": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6"
+    ],
+    "first_implementation_task": "W1-P1-T1-domain-inventory",
+    "implementation_blocked_until_w0_handoff": true,
+    "aos18_opened": false
+  },
+  "findings": {
+    "blockers": 0,
+    "material_open": 0,
+    "unowned_material": 0,
+    "reviewer_relation": "correlated"
+  },
+  "final_review": {
+    "verdict": "PASS",
+    "roadmap_charter_alignment": true,
+    "genesis_alignment": true,
+    "dependency_finite": true,
+    "exact_scope_declared": true,
+    "source_or_runtime_mutated": false,
+    "aos17_opened": true,
+    "aos18_opened": false
+  },
+  "capacity": {
+    "non_generated_paths": "6/6",
+    "source_test_growth_lines": "0/0",
+    "documentation_growth_lines": "417/900",
+    "machine_data_bytes": "3191/16384",
+    "new_executable_cases": "0/0",
+    "hosted_dispatches": "0/0",
+    "manifest_mutated": false
+  },
+  "next_action": "Complete W0 Final Review, commit, hand off and refresh Context Memory. Only then claim W1-P1-T1 domain inventory; do not mutate orchestration source in W0."
+}

@@ -440,23 +440,42 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Mục đích: tự động hóa phân rã task, phân công, điều phối, validation và handoff giữa
-nhiều agent đồng thời.
+Trạng thái: **ACTIVE — W0 phase opening; source implementation chưa được phép cho
+đến W0 durable handoff.**
+
+Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
+micro-orchestration, đồng thời giữ task authority, owner sovereignty, project
+isolation và evidence-based completion.
 
 Công việc:
 
-- Task graph nhận biết dependency và kích thước task hữu hạn.
-- Chọn role và subagent theo nhu cầu task, không theo nghi thức cố định.
-- Scope lease, base commit, phát hiện overlap, budget, timeout, retry, cancellation và
-  crash recovery.
-- Trạng thái task graph bền vững, validator độc lập, hợp nhất bằng chứng, xử lý xung
-  đột và handoff bền vững.
+- Dependency graph hữu hạn là projection trên canonical task ledger; không tạo task
+  database thứ hai.
+- Deterministic readiness và bounded assignment recommendation dựa trên dependency,
+  capability registry, declared capacity và witnessed host availability. Core không
+  tự chọn model/host hoặc tự cấp quyền spawn.
+- Versioned scope lease, base commit, overlap detection, budget, timeout, heartbeat,
+  cancellation, explicit retry attempt và crash recovery. Blind replay bị cấm.
+- Durable orchestration state, evidence merge có provenance, validator
+  correlation/oracle disclosure, conflict fail-closed, explicit resolution plan và
+  durable handoff. Automatic semantic merge ngoài scope.
+- Host-neutral service là authority; CLI, MCP và client/agent spawning chỉ là adapter
+  được witness riêng, không phải boot hoặc constitution authority.
 
 Exit gate:
 
-- Agent không âm thầm làm trùng hoặc ghi đè công việc có scope chồng lấn.
-- Claim được phân công phải được xác minh độc lập trước khi hoàn thành.
-- Mất một agent không làm mất active task, bằng chứng, rủi ro hoặc next action.
+- Hai attempt có scope/base/lease xung đột không thể cùng được admit hoặc ghi đè âm
+  thầm; resolution luôn có reason và durable evidence.
+- Assigned claim chỉ hoàn thành khi acceptance oracle, evidence provenance và
+  validator-separation disclosure hợp lệ; correlated validation không được gọi là
+  independent.
+- Mất một agent hoặc interruption không làm mất active task, lease state, attempt,
+  evidence, rủi ro hoặc next action; recovery deterministic trong declared envelope.
+- Core package giữ project-agnostic và bảo toàn application-owned orchestration data;
+  Cumulative Phase Review Gate, verified release và terminal handoff đều hoàn tất.
+
+Charter và finite decomposition:
+[`evolution/aos-17/phase-charter.md`](evolution/aos-17/phase-charter.md).
 
 ### AOS-18 — Tự đánh giá và học có kiểm soát
 
