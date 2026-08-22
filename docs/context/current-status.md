@@ -11,7 +11,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 - **AOS-17 ACTIVE tại W1 versioned contracts; inventory đã durable handoff.**
   Transition Cumulative Phase Review Gate tại base `83b2769`
   trả `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`;
-  lifecycle `BOUND`, Core `474/474`, Genesis confirmed revision `2`, Context Memory
+  lifecycle `BOUND`, Core `479/479`, Genesis confirmed revision `2`, Context Memory
   `FRESH` và local aggregate `66/66` với zero retry. Roadmap đã giữ phase nhưng sửa
   semantics: graph là projection trên task ledger, Core không sở hữu host spawn,
   retry là attempt mới, conflict fail closed và validator phải disclose correlation.
@@ -21,7 +21,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   mặc định host adapter `NOT_ACTIVATED` vì client registry chưa witness spawn/cancel.
   Inventory handoff là `handoff-984033bef4a97b8baccf00d3`. Schema task đầu tiên
   `STOP_AND_SPLIT` trước mutation tại `handoff-336785f1ab59135b0c12cfec` vì thiếu
-  generated Core manifest trong exact scope; next action là manifest-bound replacement.
+  generated Core manifest trong exact scope. Replacement đã handoff tại
+  `handoff-6177ad3b19f55c43e292a5ec`: focused schema contracts `18/18`, schema
+  `12,870/49,152` byte, direct `_tools` root `40/40`. Toàn phase nay áp dụng rule:
+  mọi release-owned mutation task phải claim generated Core manifest; next action là
+  W1 authority binding, không phải scheduler.
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
 - Verified release baseline gần nhất là **AOS-16 — Suy luận tự chủ có quản trị**:

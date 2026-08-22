@@ -1,7 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W1 domain inventory; source implementation blocked pending
-W1 inventory handoff**
+Trạng thái: **ACTIVE — W1 versioned contracts; authority binding next**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -138,11 +137,16 @@ Exact task/subtask scope và Capacity Gate nằm tại
 Inventory handoff là `handoff-984033bef4a97b8baccf00d3`. Schema task đầu tiên đã
 `STOP_AND_SPLIT` trước mutation tại `handoff-336785f1ab59135b0c12cfec`; replacement
 phải bind generated Core manifest trong exact scope để giữ lifecycle `BOUND`.
+Rule áp dụng cho toàn phase: mọi task mutate release-owned path phải claim thêm
+`.agents/_manifest/base-release-manifest.json`; docs-only/application-owned task
+không được dùng rule này để mở rộng scope.
 
 ## Verification contract
 
 - Mỗi task: claim → Capacity admission → TDD/implementation → focused verification →
   Final Review → content commit → durable handoff → Context Memory refresh.
+- Release-owned mutation phải rebuild authorized working manifest trong chính exact
+  scope của task và trả lifecycle về `BOUND` trước handoff.
 - Source/test task: tối đa `500` positive net source/test line, `12` non-generated
   path, `20` focused case; vượt trần là `STOP_AND_SPLIT` trước mutation tiếp theo.
 - Data/schema task: tối đa `64 KiB` positive net machine data trừ khi child envelope

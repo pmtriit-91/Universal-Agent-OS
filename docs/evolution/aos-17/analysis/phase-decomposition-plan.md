@@ -1,6 +1,6 @@
 # AOS-17 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W1 domain inventory**
+Trạng thái: **ACTIVE INDEX — W1 versioned contracts**
 
 Tài liệu này là parent index, không phải task database. Context Memory task ledger
 giữ active/terminal task authority. Mỗi subplan tối đa tám executable node và ba
@@ -17,6 +17,10 @@ dependency level nội bộ.
   retry. Retry task/runtime luôn là explicit attempt mới.
 - Generated manifest/projection/receipt được ghi rõ nhưng không dùng để che scope
   growth. Hosted dispatch chỉ xuất hiện trong release subplan khi thật sự cần.
+- Với mọi row mutate ít nhất một release-owned path, exact writable scope là hợp hữu
+  hạn của path ghi trong row và `.agents/_manifest/base-release-manifest.json`; đây
+  là generated integrity path bắt buộc, không tăng non-generated path count. Row
+  docs-only/application-owned không tự nhận manifest scope.
 
 ## W0-P1 — Phase opening
 
