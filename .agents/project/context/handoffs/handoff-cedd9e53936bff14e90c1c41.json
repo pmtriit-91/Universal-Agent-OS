@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-cedd9e53936bff14e90c1c41",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w3-p1-t3-retry",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "7d685ffac25976a8e4b8651bde6b61adc15fb87a",
+  "created_at": "2026-08-22T03:53:11Z",
+  "verified_outcomes": [
+    "W3 lease, attempt and explicit cancel/retry state machines are complete; shards pass 16/16, 16/16 and 14/14 with zero default retry."
+  ],
+  "unresolved_risks": [
+    "Durable plan/apply storage, recovery and evidence conflict handling remain W4 scope."
+  ],
+  "next_action": "Record W3 checkpoint, then claim W4-P1-T1a transaction primitive.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retry.py",
+      "sha256": "038d2092bdea7b583a61373f7f04c5eacc91b6eac5e04dd065a88ce296a118ad",
+      "git_commit": "7d685ffac25976a8e4b8651bde6b61adc15fb87a"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/attempts.py",
+      "sha256": "94731d7f165392d5b62523f19d5809074252bdf5ef15ba8e120557f3707526e8",
+      "git_commit": "7d685ffac25976a8e4b8651bde6b61adc15fb87a"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "02f4f37b1be0f7a574b95c1aac8378e18007ad80cdcd48ba98ef6db7bdd7bc24",
+      "git_commit": "7d685ffac25976a8e4b8651bde6b61adc15fb87a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "de860888da10e2bac2941128bdf5e3a7b627f55bacb0ce072800b7f0c66fd450",
+      "git_commit": "7d685ffac25976a8e4b8651bde6b61adc15fb87a"
+    }
+  ],
+  "content_sha256": "45bed1db066ec09f61404b93f7084aa08b577c82a80c3ca231c36d7990521fa2"
+}

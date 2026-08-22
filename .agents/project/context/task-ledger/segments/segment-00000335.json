@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000335",
+  "sequence": 335,
+  "records": [
+    {
+      "id": "aos17-w3-p1-t3-retry",
+      "title": "Require explicit cancellation and successor retry attempts",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retry.py",
+        ".agents/_tools/multi_agent_orchestration/test_retry.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "7d685ffac25976a8e4b8651bde6b61adc15fb87a",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:50:27Z",
+      "updated_at": "2026-08-22T03:53:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8f576373b0bca852dc1e0217.json",
+        ".agents/_tools/multi_agent_orchestration/attempts.py",
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/retry.py",
+        ".agents/_tools/multi_agent_orchestration/test_retry.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000334",
+  "successor": null
+}
