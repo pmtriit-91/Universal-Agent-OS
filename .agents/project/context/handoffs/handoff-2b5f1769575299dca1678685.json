@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2b5f1769575299dca1678685",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w4-p1-t3-validation-conflict",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "5a05276a321fbdc977a531de3dcbea9817d0030e",
+  "created_at": "2026-08-22T04:24:30Z",
+  "verified_outcomes": [
+    "Validation binds the acceptance oracle, evidence provenance and four-dimension correlation basis; false independence, invalid provenance and unresolved pass conflicts fail closed in 18/18 focused cases.",
+    "Evidence merge only deduplicates exact identities; divergent claim hashes create deterministic conflict records and an evidence-first resolution plan with no semantic auto-merge."
+  ],
+  "unresolved_risks": [
+    "W5 must expose graph, authority, assignment, lease, attempt, validation, transaction and recovery through one service before any CLI/MCP adapter or routing activation."
+  ],
+  "next_action": "Record the W4 checkpoint, then claim W5-P1-T1 canonical service expansion.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/validation.py",
+      "sha256": "b103725998b45f5658d61b92ae290583211d36a256ef9406eb28b6f3daabf376",
+      "git_commit": "5a05276a321fbdc977a531de3dcbea9817d0030e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/conflicts.py",
+      "sha256": "054409da6f44df48e33e01e2ca73180cbc4e00d94ed32a49a273b01cab844954",
+      "git_commit": "5a05276a321fbdc977a531de3dcbea9817d0030e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_conflicts.py",
+      "sha256": "3e2669704b25339d1bdbfc151cd223a82d9b31e8a7db665d7de19de22a3ee11a",
+      "git_commit": "5a05276a321fbdc977a531de3dcbea9817d0030e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "eddfbd750f54abb8faa3adbd49235fe6957afdd5bfad6711c23236fbe81b8249",
+      "git_commit": "5a05276a321fbdc977a531de3dcbea9817d0030e"
+    }
+  ],
+  "content_sha256": "78e0439d50ad6933054212f3d039876a6c1db6b0c46c66874518916e5d9754d0"
+}

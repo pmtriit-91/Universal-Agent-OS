@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000341",
+  "sequence": 341,
+  "records": [
+    {
+      "id": "aos17-w4-p1-t3-validation-conflict",
+      "title": "Validate correlated evidence and plan conflict resolution",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/validation.py",
+        ".agents/_tools/multi_agent_orchestration/conflicts.py",
+        ".agents/_tools/multi_agent_orchestration/test_validation_conflicts.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5a05276a321fbdc977a531de3dcbea9817d0030e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T04:21:15Z",
+      "updated_at": "2026-08-22T04:24:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-d3cb81028f6ddeabc005cbe5.json",
+        ".agents/core/contracts/orchestration-validation.schema.json",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/validation.py",
+        ".agents/_tools/multi_agent_orchestration/conflicts.py",
+        ".agents/_tools/multi_agent_orchestration/test_validation_conflicts.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000340",
+  "successor": null
+}
