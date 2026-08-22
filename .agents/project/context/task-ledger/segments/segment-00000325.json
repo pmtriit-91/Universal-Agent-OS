@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000325",
+  "sequence": 325,
+  "records": [
+    {
+      "id": "aos17-w1-p1-t2-scope-correction",
+      "title": "Correct AOS-17 schema task scope to preserve lifecycle binding",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "7dd509f7d743694e5e484e2e342473def1ae9f86",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T02:57:49Z",
+      "updated_at": "2026-08-22T02:59:15Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-336785f1ab59135b0c12cfec.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000324",
+  "successor": null
+}

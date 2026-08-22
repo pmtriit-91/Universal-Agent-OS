@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6acd90f5b3487c65994831c0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w1-p1-t2-scope-correction",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "7dd509f7d743694e5e484e2e342473def1ae9f86",
+  "created_at": "2026-08-22T02:59:15Z",
+  "verified_outcomes": [
+    "AOS-17 W1 schema replacement exact scope now includes the generated Core manifest and preserves the original bounded schema outcome."
+  ],
+  "unresolved_risks": [],
+  "next_action": "Claim aos17-w1-p1-t2r-schema-contracts and implement four schemas plus the focused contract test with an authorized working-manifest rebuild.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "5ff8818a0a5be9bee56ac6c4b0048492b93cb06fa45e6c92bafc3a7da96659a8",
+      "git_commit": "7dd509f7d743694e5e484e2e342473def1ae9f86"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "efa98b089d6695db6e67bc24fc92161e6dfcaa65d1e76fd43a2dbf16b93ba958",
+      "git_commit": "7dd509f7d743694e5e484e2e342473def1ae9f86"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "57c9aeeeeb508f9425e21dec6d51f472e125887d9bc7080e0243a0811254110d",
+      "git_commit": "7dd509f7d743694e5e484e2e342473def1ae9f86"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-336785f1ab59135b0c12cfec.json",
+      "sha256": "8b011d9eb8dc2b4a6d82ec956fb7f5a6faac406ba094acd00e7ada38ef96fe29",
+      "git_commit": "7dd509f7d743694e5e484e2e342473def1ae9f86"
+    }
+  ],
+  "content_sha256": "3935a8df3af8661534a0e25430e4b5d1afa0b6be73438102d2d999386239a545"
+}
