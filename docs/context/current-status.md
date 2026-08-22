@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-17
+Cập nhật: 2026-08-22
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,6 +8,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
+- **AOS-17 đủ điều kiện mở nhưng chưa mở.** Current transition Cumulative Phase
+  Review Gate tại base `83b2769` trả `PASS`: AOS-16 verified release và terminal
+  handoff hợp lệ, post-gate delta không có production source/test mutation, replay
+  đạt lifecycle `BOUND`, Core `474/474`, Genesis confirmed revision `2`, Context
+  Memory `FRESH` và local aggregate `66/66` với zero retry. Decision là giữ AOS-17
+  trong roadmap nhưng phải hiệu chỉnh semantics ở phase-opening transaction; source
+  implementation vẫn bị block cho đến khi charter/decomposition riêng pass review.
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
 - Verified release baseline gần nhất là **AOS-16 — Suy luận tự chủ có quản trị**:

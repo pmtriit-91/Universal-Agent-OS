@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "transition": "AOS-16-to-AOS-17",
+  "task_id": "aos17-w0-p0-t1-opening-cumulative-review",
+  "status": "verified",
+  "authority": "cumulative-phase-review-gate",
+  "review_base": "83b27690b784699c3326e2b210efdfca168fc61f",
+  "previous_accepted_review_base": "910aa020481352b6563cf06847ee8d3fda827b9a",
+  "verdict": "PASS",
+  "transition_state": "aos17-eligible-not-opened",
+  "reviewer_relation": {
+    "independence": "correlated",
+    "disclosure": "The same agent and overlapping context performed the audit; independent status is not claimed.",
+    "falsification": [
+      "current Git diff and commit history",
+      "immutable release and terminal handoff receipts",
+      "current lifecycle, Genesis and Context Memory doctors",
+      "manifest provenance, package and cross-project tests",
+      "canonical local aggregate"
+    ]
+  },
+  "constitutional_authority": {
+    "available": true,
+    "genesis_revision": 2,
+    "state": "confirmed",
+    "source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
+    "projection_sha256": "ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb"
+  },
+  "release_tuple": {
+    "release_id": "aos16-v9.1.0-canonical",
+    "content_commit": "340b63407e10f645e38342e40c269e2f2be44eba",
+    "manifest_commit": "0637f53c725b05cbd80f98c2b348c54514749dd9",
+    "manifest_sha256": "442173c9f1968ca99815500dd9d8956d28d62296d454b483d89ab1448aca2e9c",
+    "entries": 474,
+    "terminal_content_commit": "56b59951bf0b861ed2cde02134ca0150ee1b0a5c",
+    "terminal_handoff_id": "handoff-8b968639ccff5aea984d1692",
+    "terminal_handoff_sha256": "05195beb50ffb4db3023c6001bcc3c95495e5854eecbed6e6ba299429e0f0cc6"
+  },
+  "post_gate_delta": {
+    "commit_count": 8,
+    "production_source_or_test_changed": false,
+    "classifications": [
+      "verified release manifest",
+      "AOS-16 governance and terminal documentation",
+      "application-owned Context Memory transactions and projections"
+    ]
+  },
+  "current_replay": {
+    "lifecycle": "BOUND",
+    "core": "474/474",
+    "genesis": "confirmed-revision-2",
+    "context_memory_before_claim": "FRESH-task-count-0",
+    "documentation_governance": "6/6",
+    "phase_review_contract": "6/6",
+    "manifest_provenance": "10/10",
+    "release_package": "1/1",
+    "cross_project_release": "3/3",
+    "local_aggregate": "66/66",
+    "attempts_per_case": 1,
+    "automatic_retries": 0,
+    "timed_out_cases": 0,
+    "hosted_dispatches": 0,
+    "eval_registry_sha256": "42b23b339a388e15806cddabb60d9f63bb7ec2e289956508745c1e6dbb91cb71",
+    "eval_runner_sha256": "4387c8ee180b92a9918c542ee0d9d0d421f1ef68e610aa2cae0beb4196792596"
+  },
+  "findings": {
+    "blockers": 0,
+    "material": 0,
+    "unowned_material": 0,
+    "historical_context_warnings": 23
+  },
+  "aos17_decision": {
+    "necessary": true,
+    "roadmap_action": "retain-phase-revise-semantics",
+    "required_corrections": [
+      "use the task ledger as the task authority and project graph state from it",
+      "separate host-neutral orchestration contracts from host-specific agent execution",
+      "make retry an explicit new attempt rather than blind replay",
+      "fail closed on conflicts instead of automatic semantic merge",
+      "disclose validator correlation and evidence-oracle separation"
+    ],
+    "opened": false,
+    "implementation_authorized": false
+  },
+  "claims": {
+    "aos16_phase_complete": true,
+    "verified_release_created": true,
+    "aos17_opening_gate_available_after_handoff_and_refresh": true,
+    "aos17_opened": false,
+    "absolute_safety": false,
+    "field_maturity": false
+  },
+  "capacity": {
+    "non_generated_paths": "3/3",
+    "source_test_growth_lines": "0/0",
+    "documentation_growth_ceiling_lines": 260,
+    "data_growth_ceiling_bytes": 16384,
+    "new_executable_cases": "0/0",
+    "hosted_dispatches": "0/0",
+    "manifest_mutated": false
+  },
+  "next_action": "Commit and hand off this gate, refresh Context Memory, then claim a separate AOS-17 phase-opening task that revises roadmap semantics and creates the finite charter/decomposition before source implementation."
+}
