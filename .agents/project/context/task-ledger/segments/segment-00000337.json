@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000337",
+  "sequence": 337,
+  "records": [
+    {
+      "id": "aos17-w4-p1-t1a-transaction-primitive",
+      "title": "Implement guarded orchestration transaction primitive",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3106846f363178d548a98bce8b1efe062aa0e6ef",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T04:00:54Z",
+      "updated_at": "2026-08-22T04:05:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3a261c11637038b98400ce0d.json",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000336",
+  "successor": null
+}

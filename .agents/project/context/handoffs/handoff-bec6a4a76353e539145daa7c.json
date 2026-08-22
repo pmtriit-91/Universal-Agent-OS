@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bec6a4a76353e539145daa7c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w4-p1-t1a-transaction-primitive",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "3106846f363178d548a98bce8b1efe062aa0e6ef",
+  "created_at": "2026-08-22T04:05:23Z",
+  "verified_outcomes": [
+    "Read-only orchestration planning and confirmed apply now enforce HEAD, state and target guards under the shared stable lock; backup, atomic replacement, terminal receipt and byte-exact rollback pass 17/17 focused cases.",
+    "All nine AOS-17 orchestration test shards pass; Lifecycle is BOUND, Genesis is confirmed, Context Memory is FRESH, and source plus test remain within the 460-line capacity envelope."
+  ],
+  "unresolved_risks": [
+    "Canonical service integration and application-owned orchestration storage remain W4-P1-T1b scope; recovery scanning and conflict validation remain blocked until their declared tasks."
+  ],
+  "next_action": "Claim W4-P1-T1b and integrate the primitive through the canonical service without allowing adapters to bypass it.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "ea00590c6a6fdc615d5ab1f72bb4dba24c32d55b48cc8d171c864121aeb1f01e",
+      "git_commit": "3106846f363178d548a98bce8b1efe062aa0e6ef"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+      "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74",
+      "git_commit": "3106846f363178d548a98bce8b1efe062aa0e6ef"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "cb5625fa51d0f596da66b6fe050e33cadf1b61a409690692aa0f4a4615818b0a",
+      "git_commit": "3106846f363178d548a98bce8b1efe062aa0e6ef"
+    }
+  ],
+  "content_sha256": "365677d5545d87d9fcd324c4e489e12467f79c428ef4586800b84c4f90163e84"
+}
