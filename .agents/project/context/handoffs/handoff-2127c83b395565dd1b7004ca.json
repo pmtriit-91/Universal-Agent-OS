@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2127c83b395565dd1b7004ca",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w1-release-manifest-scope-rule",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "ec87d782cc50b77d83369a5cc07e7380cfa776c9",
+  "created_at": "2026-08-22T03:11:12Z",
+  "verified_outcomes": [
+    "Every AOS-17 task that mutates a release-owned path now has a finite exact-scope rule that also includes the generated base release manifest."
+  ],
+  "unresolved_risks": [],
+  "next_action": "Claim W1-P1-T3 authority with its listed paths plus the generated base release manifest.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "fb7e20eb53c037a8e7d7df29ed01965b4af9f0bebb0d7c1ac4d51c8a1ea6f34e",
+      "git_commit": "ec87d782cc50b77d83369a5cc07e7380cfa776c9"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "7f3b3f39a644914291fa718d3f72f4191b8865d430780db355668dc86c3b582d",
+      "git_commit": "ec87d782cc50b77d83369a5cc07e7380cfa776c9"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "67c2641dde8dd4d2728ed7be0379c515d1ec3b65e7fdc677aab52bc12a8b0126",
+      "git_commit": "ec87d782cc50b77d83369a5cc07e7380cfa776c9"
+    }
+  ],
+  "content_sha256": "10cf8c94c88e62e26c6cc5194552337f65199d936038ba674b6d583422336666"
+}

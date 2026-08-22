@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000327",
+  "sequence": 327,
+  "records": [
+    {
+      "id": "aos17-w1-release-manifest-scope-rule",
+      "title": "Bind every release-owned AOS-17 mutation task to the generated Core manifest",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "ec87d782cc50b77d83369a5cc07e7380cfa776c9",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:09:25Z",
+      "updated_at": "2026-08-22T03:11:12Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6177ad3b19f55c43e292a5ec.json",
+        ".agents/project/context/handoffs/handoff-336785f1ab59135b0c12cfec.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000326",
+  "successor": null
+}
