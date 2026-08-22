@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000333",
+  "sequence": 333,
+  "records": [
+    {
+      "id": "aos17-w3-p1-t1-lease",
+      "title": "Enforce bounded lease generation heartbeat expiry revocation and reclaim",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        ".agents/_tools/multi_agent_orchestration/test_leases.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6d6112b8bc1ae86f2cdeff80494c2fa4436eb162",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:38:56Z",
+      "updated_at": "2026-08-22T03:41:58Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6a47bb6fd26b78f2f956e782.json",
+        ".agents/core/contracts/orchestration-lease.schema.json",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        ".agents/_tools/multi_agent_orchestration/test_leases.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000332",
+  "successor": null
+}

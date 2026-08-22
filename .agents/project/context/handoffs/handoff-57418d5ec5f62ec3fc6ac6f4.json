@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-57418d5ec5f62ec3fc6ac6f4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w3-p1-t1-lease",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "6d6112b8bc1ae86f2cdeff80494c2fa4436eb162",
+  "created_at": "2026-08-22T03:41:58Z",
+  "verified_outcomes": [
+    "Clock- and generation-guarded issue, heartbeat, renewal, expiry, revocation and reclaim pass 16/16 with active overlap impossible."
+  ],
+  "unresolved_risks": [
+    "Execution attempt transitions and budget timeout remain W3-P1-T2 scope."
+  ],
+  "next_action": "Claim W3-P1-T2 attempt lifecycle.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "02f4f37b1be0f7a574b95c1aac8378e18007ad80cdcd48ba98ef6db7bdd7bc24",
+      "git_commit": "6d6112b8bc1ae86f2cdeff80494c2fa4436eb162"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_leases.py",
+      "sha256": "44a20ad2eaeccf9a805242b6d92cf3c7e0e20ae9117e27d928fad83e0286679c",
+      "git_commit": "6d6112b8bc1ae86f2cdeff80494c2fa4436eb162"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e5861fbe25e6df90c601b693a4d9716d8d7cfe51fb528a5abe89ea9f59360da7",
+      "git_commit": "6d6112b8bc1ae86f2cdeff80494c2fa4436eb162"
+    }
+  ],
+  "content_sha256": "d107a311179869d0a06e51dc009de9aba8e089b34e17140051e7990fdab9e04d"
+}

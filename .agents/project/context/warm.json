@@ -17,11 +17,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-22T03:34:33Z",
+      "updated_at": "2026-08-22T03:38:35Z",
       "supersedes": [],
       "tags": [
         "context-memory",
@@ -43,46 +43,46 @@
         {
           "path": ".agents/core/runtime-kernel.md",
           "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": ".agents/_tools/agent_os_context_memory.py",
           "sha256": "728a640d60ffe47326bf20975ae32ef86e137490b7f6c4d7b3b25576d2300fc8",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": ".agents/_tools/capability_lifecycle/telemetry.py",
           "sha256": "98e959cda7223eaf4650701feb82a04ca0d6007263d07e30d2ac9add2b3bee34",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": ".agents/_tools/package-release.py",
           "sha256": "6a82d189a02f832e8651e6cd53687ee5a11f6ef54e2c9bae77db9a22fa6e0c7f",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "0db617ffcde925e32b4d2ce1ff92e810904ac0688d796805751db59b098e95ff",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         }
       ],
       "created_at": "2026-08-14T04:02:21Z",
-      "updated_at": "2026-08-22T03:34:33Z",
+      "updated_at": "2026-08-22T03:38:36Z",
       "supersedes": [],
       "tags": [
         "advisory",
@@ -110,31 +110,31 @@
         {
           "path": ".agents/core/runtime-kernel.md",
           "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": ".agents/workflows/debugging.md",
           "sha256": "52f92e5492d056371af676ca7976f2cdf929a48e826a4f5a8559f50345e2fdc4",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": ".agents/_tools/eval_diagnostics/test_hosted_failure_discipline.py",
           "sha256": "134f44142d84b41c19a0b34cc1e97d15ddc550ecdee6780fc90e4fb42289e96a",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": ".agents/evals/agent-os-evals.json",
           "sha256": "42b23b339a388e15806cddabb60d9f63bb7ec2e289956508745c1e6dbb91cb71",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json",
           "sha256": "cd91e799d31d4f80796bbf85e8a935ff820c4e22a03020d350119206c93ae67f",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         }
       ],
       "created_at": "2026-08-14T02:13:09Z",
-      "updated_at": "2026-08-22T03:34:34Z",
+      "updated_at": "2026-08-22T03:38:36Z",
       "supersedes": [],
       "tags": [
         "hosted-ci",
@@ -159,16 +159,16 @@
         {
           "path": "docs/evolution/aos-13-2/analysis/notebooklm-artifact-read-debt.md",
           "sha256": "21278b4c7c662d56f08a9e27c3d2bad03a8ae4b804fa5b94f2c3e8a99a4527e5",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         }
       ],
       "created_at": "2026-07-21T09:53:16Z",
-      "updated_at": "2026-08-22T03:34:34Z",
+      "updated_at": "2026-08-22T03:38:36Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -192,21 +192,21 @@
         {
           "path": ".agents/core/runtime-kernel.md",
           "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/work-governance-contract.md",
           "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "0db617ffcde925e32b4d2ce1ff92e810904ac0688d796805751db59b098e95ff",
-          "git_commit": "5d0ac1b3d213c8a1a1494fc0921cf91f38064dcf"
+          "git_commit": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
         }
       ],
       "created_at": "2026-08-14T03:53:16Z",
-      "updated_at": "2026-08-22T03:34:34Z",
+      "updated_at": "2026-08-22T03:38:36Z",
       "supersedes": [],
       "tags": [
         "advisory",
