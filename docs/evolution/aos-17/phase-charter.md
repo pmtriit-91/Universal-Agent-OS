@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W3 handed off; W4 transaction primitive eligible**
+Trạng thái: **ACTIVE — W4 handed off; W5 canonical service eligible**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -40,15 +40,18 @@ Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
   base-commit check, overlap rejection và task handoff;
 - governed plan/challenge/decision cùng transaction/recovery từ AOS-16;
 - lifecycle, routing/capability registry, release/update/package preservation và
-  portable local verification.
+  portable local verification;
+- finite DAG/ready projection, bounded capacity và deterministic assignment;
+- lease/attempt/cancel/retry state machines với zero default retry;
+- guarded orchestration transaction, application/runtime storage boundary,
+  deterministic rollback/recovery và correlation-aware validation/conflict plan.
 
 Chưa có:
 
-- dependency graph và deterministic ready set;
-- expiring lease, heartbeat, generation, revoke/reclaim;
-- assignment/capacity decision và explicit attempt lifecycle;
-- cancellation/retry semantics, validator separation, evidence merge/conflict plan;
-- durable crash-safe orchestration transaction và witnessed host adapter.
+- một canonical service expose toàn domain surface;
+- thin CLI/MCP routing qua service;
+- witnessed host spawn/cancel/heartbeat adapter;
+- adversarial/concurrency/portability phase evidence và verified AOS-17 release.
 
 ## Authority và ownership boundary
 
@@ -128,8 +131,8 @@ Chưa có:
 | W1 | Domain inventory, authority/storage decision và versioned contracts | W0 handoff | Handed off — `handoff-857222ef5a28e0f700895e1a` |
 | W2 | Pure dependency graph, ready set, assignment và capacity admission | W1 handoff | Handed off — `handoff-a63984074765079a32a11414` |
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
-| W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Eligible — transaction primitive next |
-| W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Blocked |
+| W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
+| W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Eligible — canonical service next |
 | W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | Blocked |
 
 Exact task/subtask scope và Capacity Gate nằm tại
