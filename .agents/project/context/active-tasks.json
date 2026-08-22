@@ -1,39 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-w0-p1-t1-phase-opening",
-      "title": "Open AOS-17 with revised roadmap semantics and finite decomposition",
-      "owner": "codex-primary",
-      "scope": [
-        "docs/roadmap.md",
-        "docs/context/current-status.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/evolution/aos-17/analysis/opening-readiness-and-architecture-challenge.md",
-        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
-        "docs/evolution/aos-17/evidence/opening-verification.json"
-      ],
-      "base_commit": "245693a8885f6179dedc6f72e5b79bc8cfae10fb",
-      "status": "active",
-      "claimed_at": "2026-08-22T02:35:06Z",
-      "updated_at": "2026-08-22T02:35:06Z",
-      "evidence": [
-        ".agents/project/genesis.json",
-        ".agents/project/genesis-projection.json",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-16/analysis/aos17-opening-cumulative-review.md",
-        "docs/evolution/aos-16/evidence/aos17-opening-cumulative-verification.json",
-        ".agents/project/context/handoffs/handoff-5327d9cb2db1e2c3e4ee57c9.json",
-        ".agents/core/contracts/task-ledger-v2.schema.json",
-        ".agents/core/contracts/handoff-receipt.schema.json",
-        ".agents/_tools/context_memory/task_ledger.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8c09c3b2d10c074f7f75c7cc37c9d59fd005302ffc8d7bf0828f0184741990cf"
+    "sha256": "41419f7e17c2d60c30e95a75c52029bd9540e99ad0347a128b60e2a88e88a173"
   }
 }

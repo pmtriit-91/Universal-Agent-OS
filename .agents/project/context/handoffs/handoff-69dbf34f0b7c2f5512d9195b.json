@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-69dbf34f0b7c2f5512d9195b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w0-p1-t1-phase-opening",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "0988009d125d71ca263e58de9495c1e7f510eaba",
+  "created_at": "2026-08-22T02:40:12Z",
+  "verified_outcomes": [
+    "AOS-17 được giữ trong roadmap nhưng semantic đã thu hẹp: graph là projection trên task ledger; Core host-neutral; retry phải là attempt mới; conflict fail-closed; validator phải công bố quan hệ evidence/oracle.",
+    "Genesis revision 2 confirmed, current transition cumulative gate PASS_AFTER_REMEDIATION và AOS-17 opening Final Review PASS.",
+    "Phân rã hữu hạn W0-W6 đã khóa dependency; opening dùng 6/6 path, 417/900 dòng tài liệu, 3191/16384 byte machine evidence, không mutation source/test/hosted/manifest.",
+    "W1 chỉ được phép bắt đầu bằng domain inventory sau durable handoff và Context Memory FRESH; AOS-18 vẫn chưa mở."
+  ],
+  "unresolved_risks": [
+    "Host matrix, concurrency scale, cost và field maturity vẫn UNKNOWN/non-blocking cho opening.",
+    "Không được suy diễn validator independence từ số role hoặc số agent.",
+    "Exact source paths dự kiến phải được W1 inventory xác minh và áp dụng Capacity STOP_AND_SPLIT nếu vượt envelope."
+  ],
+  "next_action": "Commit/push durable W0 handoff, xác minh Lifecycle BOUND, Genesis confirmed và Context Memory FRESH, rồi claim duy nhất aos17-w1-p1-t1-domain-inventory.",
+  "evidence": [
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "0db617ffcde925e32b4d2ce1ff92e810904ac0688d796805751db59b098e95ff",
+      "git_commit": "0988009d125d71ca263e58de9495c1e7f510eaba"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d62b48b7d47cb35b4267981536be1e6ba78756b7f185b0f211101cb3f38af7e1",
+      "git_commit": "0988009d125d71ca263e58de9495c1e7f510eaba"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "0c44f79bd4a5b1bb6b9cc181dfb97513abe55ae935a40a5f3d921e5f8584ddef",
+      "git_commit": "0988009d125d71ca263e58de9495c1e7f510eaba"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/opening-readiness-and-architecture-challenge.md",
+      "sha256": "fae6e879a798df4182b0c563f7e679ea8af18ada3383d62a82df59edfaae5b76",
+      "git_commit": "0988009d125d71ca263e58de9495c1e7f510eaba"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "babc2ac5197842b0b0bf3e86c23c4e53983bb671a78b53017f862aed8d347273",
+      "git_commit": "0988009d125d71ca263e58de9495c1e7f510eaba"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/opening-verification.json",
+      "sha256": "7d294778aa72acb4c826663082cd3defdb6cc6a45237c97e53fd51d845db8087",
+      "git_commit": "0988009d125d71ca263e58de9495c1e7f510eaba"
+    }
+  ],
+  "content_sha256": "51ec2d03c1ea2383ec111135874918a48c9938dde6b7bdfe295a03871b7ef7e3"
+}
