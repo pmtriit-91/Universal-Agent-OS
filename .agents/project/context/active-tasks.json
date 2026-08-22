@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-w1-p1-t1-domain-inventory",
-      "title": "Inventory orchestration domains and decide authority and storage boundaries",
-      "owner": "codex-primary",
-      "scope": [
-        "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
-        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "6b1fa53fb4f4021961892f5503ed073fe988e450",
-      "status": "active",
-      "claimed_at": "2026-08-22T02:43:36Z",
-      "updated_at": "2026-08-22T02:43:36Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-69dbf34f0b7c2f5512d9195b.json",
-        "docs/evolution/aos-17/analysis/opening-readiness-and-architecture-challenge.md",
-        "docs/evolution/aos-17/evidence/opening-verification.json",
-        ".agents/project/genesis.json",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "41419f7e17c2d60c30e95a75c52029bd9540e99ad0347a128b60e2a88e88a173"
+    "sha256": "3affb4a85a282b6509a9babf9bdf8628030cafe67e5777e0a02e428fdd7e02ad"
   }
 }

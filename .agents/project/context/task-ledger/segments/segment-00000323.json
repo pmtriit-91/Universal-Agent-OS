@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000323",
+  "sequence": 323,
+  "records": [
+    {
+      "id": "aos17-w1-p1-t1-domain-inventory",
+      "title": "Inventory orchestration domains and decide authority and storage boundaries",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "addb9a5c6ce3d742ff6197a66ef2a7ca103625ba",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T02:43:36Z",
+      "updated_at": "2026-08-22T02:49:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-69dbf34f0b7c2f5512d9195b.json",
+        "docs/evolution/aos-17/analysis/opening-readiness-and-architecture-challenge.md",
+        "docs/evolution/aos-17/evidence/opening-verification.json",
+        ".agents/project/genesis.json",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000322",
+  "successor": null
+}
