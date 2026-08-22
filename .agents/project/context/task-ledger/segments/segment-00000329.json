@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000329",
+  "sequence": 329,
+  "records": [
+    {
+      "id": "aos17-w2-p1-t1-graph",
+      "title": "Derive deterministic bounded dependency graphs and ready sets",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1ceb9300536932d4f960cc92a93a53c9d0ce2380",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:20:43Z",
+      "updated_at": "2026-08-22T03:23:21Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-857222ef5a28e0f700895e1a.json",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        ".agents/core/contracts/orchestration-graph.schema.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/graph.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000328",
+  "successor": null
+}

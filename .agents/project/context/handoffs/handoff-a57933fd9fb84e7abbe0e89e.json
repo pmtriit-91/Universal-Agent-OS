@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a57933fd9fb84e7abbe0e89e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w2-p1-t1-graph",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "1ceb9300536932d4f960cc92a93a53c9d0ce2380",
+  "created_at": "2026-08-22T03:23:21Z",
+  "verified_outcomes": [
+    "Pure bounded DAG normalization and ready-set derivation pass 14/14 with deterministic output and fail-closed dependency validation."
+  ],
+  "unresolved_risks": [
+    "Capacity admission and capability assignment remain blocked until their dedicated W2 tasks."
+  ],
+  "next_action": "Claim W2-P1-T2 capacity and reject over-budget work before assignment.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph.py",
+      "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be",
+      "git_commit": "1ceb9300536932d4f960cc92a93a53c9d0ce2380"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph.py",
+      "sha256": "7975bd5ce304bf83fdae5fb5376c396d7e2e81a4b21364c954148662550392f8",
+      "git_commit": "1ceb9300536932d4f960cc92a93a53c9d0ce2380"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3387b191fb338add2cd1fc460508821cfd0defcb6a02858a19c7db54379c487c",
+      "git_commit": "1ceb9300536932d4f960cc92a93a53c9d0ce2380"
+    }
+  ],
+  "content_sha256": "1403b65008e5d34a7640375ed313516b0a4bdc626e98ee976f04e8f47cd13325"
+}
