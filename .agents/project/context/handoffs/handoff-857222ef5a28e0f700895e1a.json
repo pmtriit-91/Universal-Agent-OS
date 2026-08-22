@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-857222ef5a28e0f700895e1a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w1-p1-t3-authority",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "1791f9abd78446ef82f865a419320528937a61ce",
+  "created_at": "2026-08-22T03:18:18Z",
+  "verified_outcomes": [
+    "W1 establishes one-way ownership: Context Memory remains task truth while orchestration records bind current Binding, confirmed Genesis, active task, capability fact and acceptance oracle.",
+    "Authority and schema shards pass 14/14 and 18/18; shared/topology checks pass 9/9, 8/8 and 3/3; Core is 483/483 and lifecycle BOUND."
+  ],
+  "unresolved_risks": [
+    "Dependency-cycle detection, deterministic ready-set derivation and capacity admission remain W2 scope; no scheduler or host spawn is claimed."
+  ],
+  "next_action": "Claim W2-P1-T1 graph and implement pure graph construction, cycle rejection and deterministic ready-set derivation from authority-bound task references.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "dc44a27cdc5d2af36f6e0a081942b78f8631134c6dc16def086b75d632475178",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/authority.py",
+      "sha256": "35bd479653bfbe0068fc2e2b6dc17a5e3eb98ef902e923bb35d2bb6b088abaf6",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "852941a0ac99d99b6db45f42056695cb8ec2397ae79dfba29af1240fbc547d1a",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority.py",
+      "sha256": "f9d65f3fc96d542ddde8d36d70ce0528a646c9e12e9c42395532b9931fb6bf99",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-graph.schema.json",
+      "sha256": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-6177ad3b19f55c43e292a5ec.json",
+      "sha256": "d41be3e0ded1d7f21bcbb9a9b4e23249acb2780bde8dcd8e5ccf74e7df400c1c",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "af3fabace431fe298a884937ecc74c231f3c566cb9907ef05c439d2734af865a",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "47927f9670bd3ef13f5c2490af8f75c2fc7781865b2b647dab54e25852257dcb",
+      "git_commit": "1791f9abd78446ef82f865a419320528937a61ce"
+    }
+  ],
+  "content_sha256": "f90fccd014f1ae9e9b8f9e651a68bd1c64bb98522d02387ca131f19a908204e4"
+}

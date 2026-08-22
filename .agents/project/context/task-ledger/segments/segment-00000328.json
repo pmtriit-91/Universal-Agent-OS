@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000328",
+  "sequence": 328,
+  "records": [
+    {
+      "id": "aos17-w1-p1-t3-authority",
+      "title": "Bind orchestration records to canonical project and task authority",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_tools/multi_agent_orchestration/test_authority.py",
+        ".agents/_tools/module-topology-index.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1791f9abd78446ef82f865a419320528937a61ce",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:13:35Z",
+      "updated_at": "2026-08-22T03:18:18Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6177ad3b19f55c43e292a5ec.json",
+        ".agents/project/context/handoffs/handoff-2127c83b395565dd1b7004ca.json",
+        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/project/genesis.json",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_tools/multi_agent_orchestration/test_authority.py",
+        ".agents/_tools/module-topology-index.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000327",
+  "successor": null
+}
