@@ -1,7 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W0 phase opening; source implementation blocked pending W0
-durable handoff**
+Trạng thái: **ACTIVE — W1 domain inventory; source implementation blocked pending
+W1 inventory handoff**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -30,8 +30,8 @@ Không có product truth mới được tạo trong charter này.
 - Opening boot: lifecycle `BOUND`, Genesis `confirmed`, Context Memory `FRESH`.
 - AOS-18 và mọi dependent phase vẫn unopened.
 
-Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W1 chỉ được claim sau W0 content commit,
-Final Review, durable handoff và Context Memory refresh.
+Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
+`handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
 
 ## Current capability baseline
 
@@ -66,6 +66,10 @@ Chưa có:
    hoặc trở thành boot/constitution authority.
 6. Application-owned orchestration state nằm ngoài universal Core payload và phải
    được release/update bảo toàn.
+7. W1 decision đặt actual state tại `.agents/project/orchestration/**`, runtime
+   transaction tại `.agents/_runtime/orchestration/**`; Core chỉ sở hữu
+   schema/service/template. Transaction reuse stable primitives, không reuse sai
+   state machine hoặc tạo generic framework chưa có evidence.
 
 ## In scope
 
@@ -121,8 +125,8 @@ Chưa có:
 
 | Workstream | Outcome | Dependency | Trạng thái |
 | --- | --- | --- | --- |
-| W0 | Current gate, revised roadmap, charter, architecture challenge và finite decomposition | AOS-16 terminal + current cumulative gate | Active phase-opening task |
-| W1 | Domain inventory, authority/storage decision và versioned contracts | W0 handoff | Blocked |
+| W0 | Current gate, revised roadmap, charter, architecture challenge và finite decomposition | AOS-16 terminal + current cumulative gate | Handed off — `handoff-69dbf34f0b7c2f5512d9195b` |
+| W1 | Domain inventory, authority/storage decision và versioned contracts | W0 handoff | Active — inventory only |
 | W2 | Pure dependency graph, ready set, assignment và capacity admission | W1 handoff | Blocked |
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Blocked |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Blocked |

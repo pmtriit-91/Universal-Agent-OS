@@ -1,6 +1,6 @@
 # AOS-17 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W0 phase opening**
+Trạng thái: **ACTIVE INDEX — W1 domain inventory**
 
 Tài liệu này là parent index, không phải task database. Context Memory task ledger
 giữ active/terminal task authority. Mỗi subplan tối đa tám executable node và ba
@@ -38,7 +38,7 @@ Dependency: W0 handoff. Ba node tuần tự.
 | --- | --- | --- | --- |
 | W1-P1-T1 inventory | `docs/evolution/aos-17/analysis/w1-domain-inventory.md`, `docs/evolution/aos-17/decisions/w1-authority-storage-decision.md`, charter, parent index, current status | Inventory ledger/transaction/routing/adapter; freeze root cardinality and ownership; choose storage | Zero source mutation; no second task DB/router; explicit rejected alternatives |
 | W1-P1-T2 schemas | `.agents/core/contracts/orchestration-graph.schema.json`, `orchestration-lease.schema.json`, `orchestration-attempt.schema.json`, `orchestration-validation.schema.json`, `.agents/_tools/multi_agent_orchestration/test_schema_contracts.py` | Define bounded IDs, refs, states, generation, time, evidence and correlation enums | ≤360 source/test lines; ≤48 KiB schema; ≤20 cases; private/oversized/invalid payload rejected |
-| W1-P1-T3 authority | `.agents/_tools/multi_agent_orchestration/contracts.py`, `authority.py`, `topology.json`, `test_authority.py`, current status | Bind ledger task IDs, Genesis/Binding, capability facts and acceptance oracle; one-way owners | ≤420 lines; missing/stale/conflicting task/authority fails closed; no scheduler yet |
+| W1-P1-T3 authority | `.agents/_tools/multi_agent_orchestration/contracts.py`, `authority.py`, `topology.json`, `test_authority.py`, `.agents/_tools/module-topology-index.json`, current status | Bind ledger task IDs, Genesis/Binding, capability facts and acceptance oracle; register one-way owners | ≤420 lines; missing/stale/conflicting task/authority fails closed; no scheduler yet; topology index valid |
 
 ## W2-P1 — Dependency graph và assignment
 
@@ -66,13 +66,14 @@ Dependency: W3 handoff. Ba node tuần tự.
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W4-P1-T1 transaction | `.agents/_tools/multi_agent_orchestration/transactions.py`, `service.py`, `test_transactions.py`, `.agents/project-template/orchestration/.gitkeep` | Plan/apply with HEAD/state guards, lock, backup, atomic replace, receipt | No write before confirm; stale/tamper/partial write fail; project data excluded from release; ≤500 lines |
+| W4-P1-T1a transaction primitive | `.agents/_tools/multi_agent_orchestration/transactions.py`, `test_transactions.py` | Plan/apply with HEAD/state guards, shared stable lock, backup, atomic replace, receipt | No write before confirm; stale/tamper/partial write fail; ≤460 lines |
+| W4-P1-T1b transaction integration | `.agents/_tools/multi_agent_orchestration/service.py`, `test_service_transactions.py`, `topology.json`, `.agents/project-template/orchestration/.gitkeep` | Integrate canonical service and application/runtime storage boundary | Project data excluded from release; adapter cannot bypass service; ≤420 lines |
 | W4-P1-T2 recovery | `.agents/_tools/multi_agent_orchestration/recovery.py`, `test_recovery.py` | Interrupted create/update, stale lock, rollback, orphan lease/attempt recovery | Declared critical set restores byte/state deterministically; invalid backup rejected; ≤460 lines |
 | W4-P1-T3 validation/conflict | `.agents/_tools/multi_agent_orchestration/validation.py`, `conflicts.py`, `test_validation_conflicts.py` | Bind oracle/provenance/correlation; merge evidence refs; create resolution plan | False independence rejected; evidence conflict blocks; no semantic auto-merge; ≤500 lines, ≤20 cases |
 
-Nếu W4-P1-T1 vượt `500` dòng hoặc trộn transaction và service authority, task phải
-`STOP_AND_SPLIT` thành transaction primitive và service integration trước mutation
-tiếp theo; W4-P1-T2/T3 vẫn blocked.
+W1 inventory đã split W4-P1-T1 trước source mutation vì transaction và service có
+authority/focused shard khác nhau. Nếu T1a/T1b vẫn vượt envelope, tiếp tục
+`STOP_AND_SPLIT`; W4-P1-T2/T3 vẫn blocked.
 
 ## W5-P1 — Service và adapters
 
@@ -81,10 +82,10 @@ runtime không có witnessed primitive.
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W5-P1-T1 service | `.agents/_tools/multi_agent_orchestration/service.py`, `test_service.py`, topology, authority test | Expose graph/assign/lease/attempt/validate/transaction through one service | Domain modules không bị adapter gọi vòng; reason semantics parity; ≤420 lines |
+| W5-P1-T1 service | `.agents/_tools/multi_agent_orchestration/service.py`, `test_service.py`, `topology.json`, `test_authority.py` | Expose graph/assign/lease/attempt/validate/transaction through one service | Domain modules không bị adapter gọi vòng; reason semantics parity; ≤420 lines |
 | W5-P1-T2 CLI/MCP | `.agents/_tools/agent_os_cli.py`, `.agents/_tools/agent_os_mcp_server.py`, `.agents/_tools/multi_agent_orchestration/test_cli_mcp.py` | Thin read/plan/apply commands; explicit confirmation for writes | No ambient authority; same service result; ≤420 changed lines, ≤18 cases |
-| W5-P1-T3 routing | capability/workflow registries, planner/reviewer workflow, `.agents/_tools/multi_agent_orchestration/test_routing.py` | Route orchestration intent; preserve reviewer and AOS-16 decision boundary | One router; no automatic spawn; registry sync pass; ≤260 lines |
-| W5-P1-T4 witnessed host adapter | exact adapter path selected by W5 inventory, focused adapter test, topology | Translate execution intent only if current host capability is witnessed | Unsupported host fails closed; no host-global mutation; otherwise record `NOT_ACTIVATED` with zero code |
+| W5-P1-T3 routing | `.agents/routing/capability-registry.json`, `.agents/routing/workflow-registry.json`, `.agents/workflows/planner.md`, `.agents/workflows/reviewer.md`, `.agents/_tools/multi_agent_orchestration/test_routing.py` | Route orchestration intent; preserve reviewer and AOS-16 decision boundary | One router; no automatic spawn; registry sync pass; ≤260 lines |
+| W5-P1-T4 witnessed host boundary | `docs/evolution/aos-17/evidence/host-boundary-verification.json`, `docs/evolution/aos-17/phase-charter.md`, `docs/context/current-status.md`; adapter path chỉ bằng replacement task sau evidence | Recheck versioned client/runtime contract; current inventory records no spawn/cancel protocol | Default `NOT_ACTIVATED`; unsupported host fails closed; no host-global mutation hoặc chat-capability inference |
 
 ## W6 — Evidence, review, release và handoff
 
@@ -95,21 +96,21 @@ Dependency: W5 handoff.
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
 | W6-P1-T1 adversarial concurrency | `.agents/_tools/multi_agent_orchestration/test_adversarial.py`, `docs/evolution/aos-17/evidence/adversarial-verification.json` | Overlap race, cycle, stale base, lease expiry, duplicate heartbeat, invalid validation, conflict | Declared matrix pass; zero observed critical failure only in envelope; ≤20 scenarios |
-| W6-P1-T2 recovery/portability | `.agents/_tools/multi_agent_orchestration/test_portability_recovery.py`, evidence JSON | Agent loss, orphan attempt, interrupted write, CRLF/path/symlink, clean clone, package preservation | 100% declared critical set recovery; application data preserved; no hosted claim |
-| W6-P1-T3 aggregate | eval registry, eval runner only if needed, aggregate evidence, current status | Register bounded shards; run one local aggregate; freeze tuple | Every case attempt 1; zero automatic retry; Core/doctor pass |
+| W6-P1-T2 recovery/portability | `.agents/_tools/multi_agent_orchestration/test_portability_recovery.py`, `docs/evolution/aos-17/evidence/portability-recovery-verification.json` | Agent loss, orphan attempt, interrupted write, CRLF/path/symlink, clean clone, package preservation | 100% declared critical set recovery; application data preserved; no hosted claim |
+| W6-P1-T3 aggregate | `.agents/evals/agent-os-evals.json`, `.agents/_tools/run-agent-os-evals.py` only if needed, `docs/evolution/aos-17/evidence/local-aggregate-verification.json`, `docs/context/current-status.md` | Register bounded shards; run one local aggregate; freeze tuple | Every case attempt 1; zero automatic retry; Core/doctor pass |
 
 ### W6-P2 — Current cumulative review
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W6-P2-T1 | cumulative review report/evidence, charter, roadmap, current status | Review all workstreams/receipts/source/evals; architecture challenge; findings ownership | `PASS`/`PASS_AFTER_REMEDIATION`; zero unowned blocker/material finding |
+| W6-P2-T1 | `docs/evolution/aos-17/analysis/cumulative-phase-review.md`, `docs/evolution/aos-17/evidence/cumulative-phase-review.json`, `docs/evolution/aos-17/phase-charter.md`, `docs/roadmap.md`, `docs/context/current-status.md` | Review all workstreams/receipts/source/evals; architecture challenge; findings ownership | `PASS`/`PASS_AFTER_REMEDIATION`; zero unowned blocker/material finding |
 
 ### W6-P3 — Verified release và terminal handoff
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W6-P3-T1 release | manifest, release evidence, roadmap/current status; generated manifest | Freeze content commit; local release gates; hosted tuple only if platform claim requires; build manifest commit | Provenance/package/update/cross-project pass; application state preserved; otherwise split |
-| W6-P3-T2 terminal | handoff, charter, roadmap/current status, Context transaction output | Final Review; durable receipt; zero active task; no AOS-18 opening | Verified release exists; doctors pass; Git clean/pushed; AOS-18 remains unopened |
+| W6-P3-T1 release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Freeze content commit; local release gates; hosted tuple only if platform claim requires; build generated manifest commit | Provenance/package/update/cross-project pass; application state preserved; otherwise split |
+| W6-P3-T2 terminal | `docs/evolution/aos-17/handoff.md`, `docs/evolution/aos-17/phase-charter.md`, `docs/roadmap.md`, `docs/context/current-status.md`, Context transaction output | Final Review; durable receipt; zero active task; no AOS-18 opening | Verified release exists; doctors pass; Git clean/pushed; AOS-18 remains unopened |
 
 ## Dependency summary
 
