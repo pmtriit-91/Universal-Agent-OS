@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w3-lease-working",
-  "created_at": "2026-08-22T03:40:11Z",
+  "release_id": "aos17-w3-attempt-working",
+  "created_at": "2026-08-22T03:46:16Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "3f39c7998e8cb45b2ebc3673e4835fdb164d997b"
+    "created_from_repository_head": "af03ac2b26e4a8cde2e8fd01c01360244b3e2a99"
   },
   "excluded_scopes": [
     "project/**",
@@ -1283,6 +1283,11 @@
       "sha256": "1bb294986e85ab7bfaad34bf2347e94ed334260fefd9eed42bd2df6bd0bac128"
     },
     {
+      "path": "_tools/multi_agent_orchestration/attempts.py",
+      "type": "file",
+      "sha256": "94731d7f165392d5b62523f19d5809074252bdf5ef15ba8e120557f3707526e8"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/authority.py",
       "type": "file",
       "sha256": "35bd479653bfbe0068fc2e2b6dc17a5e3eb98ef902e923bb35d2bb6b088abaf6"
@@ -1311,6 +1316,11 @@
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
       "type": "file",
       "sha256": "74324f79b00c7255e5bf87c96375e7cc198f69ffd7d128f633911845ff2037db"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_attempts.py",
+      "type": "file",
+      "sha256": "2dcec39031f1085c3becbc46198c65d05813a03dbfa600f6c6329dbe8ae8d31e"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_authority.py",
