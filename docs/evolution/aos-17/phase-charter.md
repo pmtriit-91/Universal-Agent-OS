@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W2 handed off; W3 lease lifecycle eligible**
+Trạng thái: **ACTIVE — W3 handed off; W4 transaction primitive eligible**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -127,8 +127,8 @@ Chưa có:
 | W0 | Current gate, revised roadmap, charter, architecture challenge và finite decomposition | AOS-16 terminal + current cumulative gate | Handed off — `handoff-69dbf34f0b7c2f5512d9195b` |
 | W1 | Domain inventory, authority/storage decision và versioned contracts | W0 handoff | Handed off — `handoff-857222ef5a28e0f700895e1a` |
 | W2 | Pure dependency graph, ready set, assignment và capacity admission | W1 handoff | Handed off — `handoff-a63984074765079a32a11414` |
-| W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Eligible — lease next |
-| W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Blocked |
+| W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
+| W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Eligible — transaction primitive next |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Blocked |
 | W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | Blocked |
 
