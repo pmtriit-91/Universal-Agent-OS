@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a63984074765079a32a11414",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w2-p1-t3-assignment",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "09cd0aceaf14fe467ec684a5479f8d568c62dcd9",
+  "created_at": "2026-08-22T03:32:36Z",
+  "verified_outcomes": [
+    "W2 deterministic graph, explicit capacity admission and fact-only assignment recommendation are complete; focused W2 shards pass 14/14, 12/12 and 14/14."
+  ],
+  "unresolved_risks": [
+    "No lease or attempt state exists yet; recommendations confer no execution or host authority."
+  ],
+  "next_action": "Record the W2 checkpoint in current status, then claim W3-P1-T1 lease lifecycle.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/assignment.py",
+      "sha256": "1bb294986e85ab7bfaad34bf2347e94ed334260fefd9eed42bd2df6bd0bac128",
+      "git_commit": "09cd0aceaf14fe467ec684a5479f8d568c62dcd9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_assignment.py",
+      "sha256": "74324f79b00c7255e5bf87c96375e7cc198f69ffd7d128f633911845ff2037db",
+      "git_commit": "09cd0aceaf14fe467ec684a5479f8d568c62dcd9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/capacity.py",
+      "sha256": "c6c7a8a93e6369a163bb15cce37a565600a8477c7ea57e42a7fdc8c632ef0b96",
+      "git_commit": "09cd0aceaf14fe467ec684a5479f8d568c62dcd9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph.py",
+      "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be",
+      "git_commit": "09cd0aceaf14fe467ec684a5479f8d568c62dcd9"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "208d5de439999deb57e0afaa8b0e91975e33b3d73a53daea393c820ad8066657",
+      "git_commit": "09cd0aceaf14fe467ec684a5479f8d568c62dcd9"
+    }
+  ],
+  "content_sha256": "29ee568ab69e4e3c34c35a086bb7be9fa47fbf25568737d45ce1b972ad555283"
+}

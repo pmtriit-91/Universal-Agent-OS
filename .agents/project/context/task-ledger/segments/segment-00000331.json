@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000331",
+  "sequence": 331,
+  "records": [
+    {
+      "id": "aos17-w2-p1-t3-assignment",
+      "title": "Recommend deterministic capability-bound assignments from declared facts",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/assignment.py",
+        ".agents/_tools/multi_agent_orchestration/test_assignment.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "09cd0aceaf14fe467ec684a5479f8d568c62dcd9",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:30:10Z",
+      "updated_at": "2026-08-22T03:32:36Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-78e304e1fd1586868d1ba215.json",
+        ".agents/_tools/multi_agent_orchestration/capacity.py",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/assignment.py",
+        ".agents/_tools/multi_agent_orchestration/test_assignment.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000330",
+  "successor": null
+}
