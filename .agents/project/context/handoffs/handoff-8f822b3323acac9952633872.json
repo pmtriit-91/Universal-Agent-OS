@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8f822b3323acac9952633872",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w4-p1-t1b-transaction-integration-r1",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "9dc19b24a92f845562d813e0949b5cd58c124801",
+  "created_at": "2026-08-22T04:13:38Z",
+  "verified_outcomes": [
+    "Canonical service confines actual orchestration state to application-owned project/orchestration and journals to runtime-only _runtime/orchestration; plan remains read-only and confirmed writes retain primitive guard parity.",
+    "Template seed is release-owned while actual project state remains excluded; service/topology shard passes 12/12 and all orchestration shards pass with Lifecycle BOUND."
+  ],
+  "unresolved_risks": [
+    "Interrupted transaction discovery and deterministic recovery remain W4-P1-T2 scope; evidence validation and semantic conflict resolution remain W4-P1-T3 scope."
+  ],
+  "next_action": "Claim W4-P1-T2 recovery and implement bounded journal validation plus deterministic rollback/recovery.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "a62e03807a8df36c14a4459126445bd0ee2655f3fa9dbce6d64101dff2081e9d",
+      "git_commit": "9dc19b24a92f845562d813e0949b5cd58c124801"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+      "sha256": "3fc793d3d244cbcd94cde68b397b87c054189d2900c97f0d8f806e13776d3704",
+      "git_commit": "9dc19b24a92f845562d813e0949b5cd58c124801"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "7ca94cf8bcb6a5c0a4a583503de64f4a4730d6a35b0a787f36f9f1f536e00516",
+      "git_commit": "9dc19b24a92f845562d813e0949b5cd58c124801"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority.py",
+      "sha256": "53a7743b228b5253f932ae961beb670a0fd7c8068dc160f345b363ae8e3af1e1",
+      "git_commit": "9dc19b24a92f845562d813e0949b5cd58c124801"
+    },
+    {
+      "path": ".agents/project-template/orchestration/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_commit": "9dc19b24a92f845562d813e0949b5cd58c124801"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "044492432233105e7f99b3d0bca867b155b67a6b1f26e69826d8b7bcb2680da3",
+      "git_commit": "9dc19b24a92f845562d813e0949b5cd58c124801"
+    }
+  ],
+  "content_sha256": "ee7fd5b489079ca89ec2bc95e23a885d34c65145df7e1d30e6debc56a471384c"
+}
