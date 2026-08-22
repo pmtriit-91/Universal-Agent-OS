@@ -1,9 +1,9 @@
 # AOS-16 → AOS-17 — Cumulative Opening Review
 
-Ngày review: 2026-08-22  
-Task: `aos17-w0-p0-t1-opening-cumulative-review`  
-Review base: `83b27690b784699c3326e2b210efdfca168fc61f`  
-Verdict: **PASS — AOS-17 ELIGIBLE, CHƯA MỞ**
+Ngày review: 2026-08-22
+Task: `aos17-w0-p0-t1-opening-cumulative-review`
+Review base: `83b27690b784699c3326e2b210efdfca168fc61f`
+Verdict: **PASS_AFTER_REMEDIATION — AOS-17 ELIGIBLE, CHƯA MỞ**
 
 ## Kết luận
 
@@ -103,8 +103,13 @@ workstream → subplan → task → subtask hữu hạn, exact scope, dependency
 Gate, acceptance, verification, Final Review và handoff. Source implementation vẫn
 bị block cho đến khi opening artifacts pass review.
 
-## Final Review và capacity
+## Finding, Final Review và capacity
 
-Final Review: **PASS**. Task chỉ sở hữu ba non-generated documentation/evidence path,
-zero source/test growth, zero executable case, zero hosted dispatch và zero manifest
-mutation. Evidence claim chỉ nằm trong declared current local/release envelope.
+Cached diff check phát hiện ba Markdown hard-break có trailing space trong report
+đầu tiên. Remediation chỉ bỏ ba whitespace đó, không đổi gate semantics; replay
+`git diff --check` sau sửa phải pass trước handoff.
+
+Final Review: **PASS_AFTER_REMEDIATION**. Task chỉ sở hữu ba non-generated
+documentation/evidence path, zero source/test growth, zero executable case, zero
+hosted dispatch và zero manifest mutation. Evidence claim chỉ nằm trong declared
+current local/release envelope.

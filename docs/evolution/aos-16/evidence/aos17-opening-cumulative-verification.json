@@ -6,7 +6,7 @@
   "authority": "cumulative-phase-review-gate",
   "review_base": "83b27690b784699c3326e2b210efdfca168fc61f",
   "previous_accepted_review_base": "910aa020481352b6563cf06847ee8d3fda827b9a",
-  "verdict": "PASS",
+  "verdict": "PASS_AFTER_REMEDIATION",
   "transition_state": "aos17-eligible-not-opened",
   "reviewer_relation": {
     "independence": "correlated",
@@ -67,7 +67,15 @@
     "blockers": 0,
     "material": 0,
     "unowned_material": 0,
-    "historical_context_warnings": 23
+    "historical_context_warnings": 23,
+    "remediated": [
+      {
+        "id": "AOS17-OPEN-F1",
+        "severity": "non-material",
+        "finding": "The initial cached diff contained three Markdown trailing-space hard breaks.",
+        "resolution": "Removed the three trailing spaces and required a clean diff check before handoff."
+      }
+    ]
   },
   "aos17_decision": {
     "necessary": true,
