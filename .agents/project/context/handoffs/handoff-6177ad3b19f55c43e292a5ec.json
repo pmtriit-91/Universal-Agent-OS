@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6177ad3b19f55c43e292a5ec",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w1-p1-t2r-schema-contracts",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "e83160bca1ba30c03b223d219a65adcaf8a0ba63",
+  "created_at": "2026-08-22T03:06:57Z",
+  "verified_outcomes": [
+    "Four Draft 2020-12 closed orchestration contracts and one dependency-free focused validator pass 18/18 within the declared capacity envelope.",
+    "Authorized working manifest binds 479/479 release-owned paths; lifecycle remains BOUND and direct _tools root remains 40/40."
+  ],
+  "unresolved_risks": [
+    "Cross-record uniqueness, temporal ordering and current authority freshness intentionally remain for W1-P1-T3 authority validation."
+  ],
+  "next_action": "Claim W1-P1-T3 authority and implement ledger/Genesis/Binding/capability/oracle binding without adding a scheduler.",
+  "evidence": [
+    {
+      "path": ".agents/core/contracts/orchestration-graph.schema.json",
+      "sha256": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1",
+      "git_commit": "e83160bca1ba30c03b223d219a65adcaf8a0ba63"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-lease.schema.json",
+      "sha256": "659667acfc10b16b1f0039a1ec4aa043e01d93e87fee6c814f47da81bf9e126a",
+      "git_commit": "e83160bca1ba30c03b223d219a65adcaf8a0ba63"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-attempt.schema.json",
+      "sha256": "c892126bf2f56aff3c21bcd13c1c4b600e975a3e01d7527fa62bfbd3507d46a4",
+      "git_commit": "e83160bca1ba30c03b223d219a65adcaf8a0ba63"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-validation.schema.json",
+      "sha256": "fa22d0b887bf760f095e3522ab362c8d9efb6af80894fd25510cae9621556928",
+      "git_commit": "e83160bca1ba30c03b223d219a65adcaf8a0ba63"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_schema_contracts.py",
+      "sha256": "9eb1cb3709f75d937a065283058dd9a56be8039072310ba3b97c7275eb32eb12",
+      "git_commit": "e83160bca1ba30c03b223d219a65adcaf8a0ba63"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4ba32c12ec7f11bf40a377bc4e121fa34904524d7a8406afaaf0c838f8dc2ca0",
+      "git_commit": "e83160bca1ba30c03b223d219a65adcaf8a0ba63"
+    }
+  ],
+  "content_sha256": "2526e82aaec5b41a663fc47d0c80d186b789e077f7915242c36bf1a546a0c69e"
+}
