@@ -8,7 +8,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE tại W1 versioned contracts; inventory đã durable handoff.**
+- **AOS-17 ACTIVE; W2 đã durable handoff, W3 lease lifecycle là next action.**
   Transition Cumulative Phase Review Gate tại base `83b2769`
   trả `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`;
   lifecycle `BOUND`, Core `479/479`, Genesis confirmed revision `2`, Context Memory
@@ -28,8 +28,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   W1 authority binding, không phải scheduler. Authority binding hiện đã GREEN
   `14/14`: canonical Binding + confirmed Genesis, active Context task, capability
   fact và acceptance oracle được hash-bind; missing/stale/conflicting authority fail
-  closed. Source/test `336/420` dòng; W1 Final Review tương quan đã `PASS`, zero
-  blocker/material/unowned finding; durable handoff đang chờ content checkpoint.
+  closed. W1 handoff là `handoff-857222ef5a28e0f700895e1a`. W2 graph/capacity/
+  assignment đạt `14/14 + 12/12 + 14/14`, Core `489/489`, lifecycle `BOUND`, Final
+  Review `PASS`; handoff `handoff-a63984074765079a32a11414`. Recommendation không
+  cấp execution, model hay host authority; W3 phải bắt đầu bằng lease lifecycle.
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
 - Verified release baseline gần nhất là **AOS-16 — Suy luận tự chủ có quản trị**:
