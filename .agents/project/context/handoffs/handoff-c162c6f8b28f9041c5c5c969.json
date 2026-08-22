@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c162c6f8b28f9041c5c5c969",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w4-p1-t1b-transaction-integration",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "869c25041373b3f8457e034be75056e6a49a1607",
+  "created_at": "2026-08-22T04:09:34Z",
+  "verified_outcomes": [
+    "STOP_AND_SPLIT: the service boundary shard passes 12/12, but the W1 authority shard correctly exposes a stale exact-cardinality topology assertion after adding the declared service and transaction owners."
+  ],
+  "unresolved_risks": [
+    "The replacement must add test_authority.py to exact scope and update only the obsolete topology cardinality assertion while preserving registry and one-way dependency checks."
+  ],
+  "next_action": "Claim the bounded replacement aos17-w4-p1-t1b-transaction-integration-r1 with test_authority.py added to scope, then rerun all orchestration shards.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority.py",
+      "sha256": "f9d65f3fc96d542ddde8d36d70ce0528a646c9e12e9c42395532b9931fb6bf99",
+      "git_commit": "869c25041373b3f8457e034be75056e6a49a1607"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "fb7e20eb53c037a8e7d7df29ed01965b4af9f0bebb0d7c1ac4d51c8a1ea6f34e",
+      "git_commit": "869c25041373b3f8457e034be75056e6a49a1607"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-bec6a4a76353e539145daa7c.json",
+      "sha256": "98351c13143fd3d73f903bef5b3f7d410f224442249ab79f0f809f04a18eda37",
+      "git_commit": "869c25041373b3f8457e034be75056e6a49a1607"
+    }
+  ],
+  "content_sha256": "40400c337c4ed10125b302fafeadd690cb85c979c972bd0781cc213469c749d8"
+}

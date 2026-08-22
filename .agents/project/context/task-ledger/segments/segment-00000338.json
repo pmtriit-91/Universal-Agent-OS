@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000338",
+  "sequence": 338,
+  "records": [
+    {
+      "id": "aos17-w4-p1-t1b-transaction-integration",
+      "title": "Integrate orchestration transactions through canonical service",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/project-template/orchestration/.gitkeep",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "869c25041373b3f8457e034be75056e6a49a1607",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T04:07:43Z",
+      "updated_at": "2026-08-22T04:09:34Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-bec6a4a76353e539145daa7c.json",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000337",
+  "successor": null
+}
