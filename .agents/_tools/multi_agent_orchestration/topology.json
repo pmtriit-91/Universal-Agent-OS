@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "domain": "multi-agent-orchestration",
-  "public_facade": "_tools/multi_agent_orchestration/authority.py",
+  "public_facade": "_tools/multi_agent_orchestration/service.py",
   "entries": [
     {
       "entrypoint": "_tools/multi_agent_orchestration/contracts.py",
@@ -30,6 +30,26 @@
         "routing/capability-registry.json"
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_authority.py"
+    },
+    {
+      "entrypoint": "_tools/multi_agent_orchestration/transactions.py",
+      "owner": "multi-agent-orchestration-transactions",
+      "role": "guarded-application-state-plan-apply-backup-rollback-and-receipt",
+      "depends_on": [
+        "_tools/agent_os_transaction_lock.py",
+        "_tools/multi_agent_orchestration/contracts.py"
+      ],
+      "focused_shard": "_tools/multi_agent_orchestration/test_transactions.py"
+    },
+    {
+      "entrypoint": "_tools/multi_agent_orchestration/service.py",
+      "owner": "multi-agent-orchestration-service",
+      "role": "canonical-host-neutral-application-and-runtime-storage-boundary",
+      "depends_on": [
+        "_tools/multi_agent_orchestration/transactions.py",
+        "project-template/orchestration/.gitkeep"
+      ],
+      "focused_shard": "_tools/multi_agent_orchestration/test_service_transactions.py"
     }
   ]
 }

@@ -125,7 +125,9 @@ def main() -> int:
     topology = json.loads((TOOLS / "multi_agent_orchestration/topology.json").read_text(encoding="utf-8"))
     index = json.loads((TOOLS / "module-topology-index.json").read_text(encoding="utf-8"))
     registered = any(item.get("domain") == "multi-agent-orchestration" and item.get("topology") == "_tools/multi_agent_orchestration/topology.json" for item in index["domains"])
-    cases.append(("C14-one-way-topology-registered", topology.get("domain") == "multi-agent-orchestration" and len(topology.get("entries", [])) == 2 and registered))
+    entrypoints = [item.get("entrypoint") for item in topology.get("entries", [])]
+    required = {f"_tools/multi_agent_orchestration/{name}.py" for name in ("contracts", "authority", "transactions", "service")}
+    cases.append(("C14-one-way-topology-registered", topology.get("domain") == "multi-agent-orchestration" and required <= set(entrypoints) and len(entrypoints) == len(set(entrypoints)) and topology.get("public_facade") == "_tools/multi_agent_orchestration/service.py" and registered))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))
