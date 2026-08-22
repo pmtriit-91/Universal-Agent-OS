@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000336",
+  "sequence": 336,
+  "records": [
+    {
+      "id": "aos17-w3-status-checkpoint",
+      "title": "Record the verified W3 checkpoint before W4",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/phase-charter.md"
+      ],
+      "base_commit": "1c457525e8d5ab6d8d046023a47c9940b7421080",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:55:39Z",
+      "updated_at": "2026-08-22T03:57:18Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cedd9e53936bff14e90c1c41.json",
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        ".agents/_tools/multi_agent_orchestration/attempts.py",
+        ".agents/_tools/multi_agent_orchestration/retry.py",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/phase-charter.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000335",
+  "successor": null
+}

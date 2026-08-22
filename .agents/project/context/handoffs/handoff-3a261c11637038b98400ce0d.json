@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3a261c11637038b98400ce0d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w3-status-checkpoint",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "1c457525e8d5ab6d8d046023a47c9940b7421080",
+  "created_at": "2026-08-22T03:57:18Z",
+  "verified_outcomes": [
+    "Current status and charter record W3 terminal handoff and only make W4 transaction primitive eligible."
+  ],
+  "unresolved_risks": [],
+  "next_action": "Claim W4-P1-T1a transaction primitive.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "2c86675e407aec276ecf1fa8629c7971684edac052ede2c9363441af0b41eb0c",
+      "git_commit": "1c457525e8d5ab6d8d046023a47c9940b7421080"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "8ce80a87c5d47f89e98436b5c1c0b8149bc2af35be599cbc72b3991fcf52d32f",
+      "git_commit": "1c457525e8d5ab6d8d046023a47c9940b7421080"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-cedd9e53936bff14e90c1c41.json",
+      "sha256": "bd8f30ba7a417b2ca5c696d4d675c8b2f7eceef0749c3cca0ef0aa2282459585",
+      "git_commit": "1c457525e8d5ab6d8d046023a47c9940b7421080"
+    }
+  ],
+  "content_sha256": "504a8d8ffa69799022e635b9c48905fc2c0ecbf1dc24ea0139db3646852b95fb"
+}
