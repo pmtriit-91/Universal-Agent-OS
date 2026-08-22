@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w1-authority-working",
-  "created_at": "2026-08-22T03:16:50Z",
+  "release_id": "aos17-w2-graph-working",
+  "created_at": "2026-08-22T03:21:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1f218028f3fe49064f0adb5a6f3a0867baac351a"
+    "created_from_repository_head": "4cee1c8d9a77e5f2a639889a9d6443b55715e423"
   },
   "excluded_scopes": [
     "project/**",
@@ -1288,9 +1288,19 @@
       "sha256": "dc44a27cdc5d2af36f6e0a081942b78f8631134c6dc16def086b75d632475178"
     },
     {
+      "path": "_tools/multi_agent_orchestration/graph.py",
+      "type": "file",
+      "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_authority.py",
       "type": "file",
       "sha256": "f9d65f3fc96d542ddde8d36d70ce0528a646c9e12e9c42395532b9931fb6bf99"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph.py",
+      "type": "file",
+      "sha256": "7975bd5ce304bf83fdae5fb5376c396d7e2e81a4b21364c954148662550392f8"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_schema_contracts.py",
