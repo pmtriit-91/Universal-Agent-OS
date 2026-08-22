@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-w0-p0-t1-opening-cumulative-review",
-      "title": "Refresh the current cumulative phase gate before opening AOS-17",
-      "owner": "codex-primary",
-      "scope": [
-        "docs/evolution/aos-16/analysis/aos17-opening-cumulative-review.md",
-        "docs/evolution/aos-16/evidence/aos17-opening-cumulative-verification.json",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "83b27690b784699c3326e2b210efdfca168fc61f",
-      "status": "active",
-      "claimed_at": "2026-08-22T02:28:29Z",
-      "updated_at": "2026-08-22T02:28:29Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        ".agents/workflows/reviewer.md",
-        "docs/evolution/aos-16/evidence/cumulative-roadmap-review-verification.json",
-        "docs/evolution/aos-16/evidence/release-verification.json",
-        "docs/evolution/aos-16/handoff.md",
-        ".agents/project/context/handoffs/handoff-8b968639ccff5aea984d1692.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "f8a9968998802adf605a0795c066fb69164d5452d9b25b9c2ade7369783ca993"
+    "sha256": "8c09c3b2d10c074f7f75c7cc37c9d59fd005302ffc8d7bf0828f0184741990cf"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5327d9cb2db1e2c3e4ee57c9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w0-p0-t1-opening-cumulative-review",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "a2e2b89ad368104f098caeb38eb73668100f6700",
+  "created_at": "2026-08-22T02:32:42Z",
+  "verified_outcomes": [
+    "The current AOS-16 to AOS-17 Cumulative Phase Review Gate returned PASS_AFTER_REMEDIATION with zero blocker, material finding, or unowned material finding.",
+    "AOS-16 verified release and terminal handoff are valid; the post-gate delta contains no production source or test mutation.",
+    "Current replay passed Lifecycle BOUND, Core 474/474, Genesis confirmed revision 2, documentation and phase-review 6/6 each, provenance 10/10, package 1/1, cross-project 3/3, and local aggregate 66/66 with zero automatic retry.",
+    "AOS-17 remains necessary and eligible but unopened; its roadmap semantics must be revised at a separate phase-opening checkpoint before source implementation."
+  ],
+  "unresolved_risks": [
+    "Reviewer correlation is disclosed; this checkpoint does not claim independent review.",
+    "Hosted proof remains limited to the exact AOS-16 run #120 envelope and field maturity remains unclaimed.",
+    "AOS-17 source implementation remains blocked until its revised charter and finite decomposition pass opening review."
+  ],
+  "next_action": "Claim a separate AOS-17 phase-opening task on the refreshed base; revise roadmap semantics and persist the finite charter/decomposition before any source implementation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/analysis/aos17-opening-cumulative-review.md",
+      "sha256": "da89e40f8e7b89b38a969a7c91c092c28859c1b2c947ad7ccd205554e2ed0463",
+      "git_commit": "a2e2b89ad368104f098caeb38eb73668100f6700"
+    },
+    {
+      "path": "docs/evolution/aos-16/evidence/aos17-opening-cumulative-verification.json",
+      "sha256": "703f464d20b7a1c4c4e164702a5d354f31aaa0c145fb7c995645d84abaafee60",
+      "git_commit": "a2e2b89ad368104f098caeb38eb73668100f6700"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "4625afa88ade186a5191491ae4ac470bc5c9c7c79f37ab1162aa35c3fa9e424b",
+      "git_commit": "a2e2b89ad368104f098caeb38eb73668100f6700"
+    }
+  ],
+  "content_sha256": "ef9ca87a053954aeaa569f248ca2b5803b683126d0c2a122ce856fe55dbfa354"
+}
