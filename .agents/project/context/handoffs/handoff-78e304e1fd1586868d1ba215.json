@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-78e304e1fd1586868d1ba215",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w2-p1-t2-capacity",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "644ab3922e260cbdddf72a41f33244973f81553f",
+  "created_at": "2026-08-22T03:27:49Z",
+  "verified_outcomes": [
+    "Explicit path, line, case, time and concurrency admission passes 12/12 and rejects over-capacity work without elastic fallback."
+  ],
+  "unresolved_risks": [
+    "Capability matching and availability tie-break remain W2 assignment scope."
+  ],
+  "next_action": "Claim W2-P1-T3 assignment and derive a deterministic recommendation from declared capability and availability facts.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/capacity.py",
+      "sha256": "c6c7a8a93e6369a163bb15cce37a565600a8477c7ea57e42a7fdc8c632ef0b96",
+      "git_commit": "644ab3922e260cbdddf72a41f33244973f81553f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_capacity.py",
+      "sha256": "11a538b8f08f3b2003141de6b169037cd654c2c92dbfd8e6e93e6bf82eb4e8c0",
+      "git_commit": "644ab3922e260cbdddf72a41f33244973f81553f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "96cbd63f6072466b42d93930a42cd23201ea55ee4eb27afa38ec4bbac370d90a",
+      "git_commit": "644ab3922e260cbdddf72a41f33244973f81553f"
+    }
+  ],
+  "content_sha256": "bdb25a283c6e85a181376f3832d49c34e0f14f4239da4d3d051af492e48a09cc"
+}

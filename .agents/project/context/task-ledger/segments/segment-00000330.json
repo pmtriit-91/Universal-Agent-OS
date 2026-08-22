@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000330",
+  "sequence": 330,
+  "records": [
+    {
+      "id": "aos17-w2-p1-t2-capacity",
+      "title": "Reject orchestration work that exceeds declared capacity",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/capacity.py",
+        ".agents/_tools/multi_agent_orchestration/test_capacity.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "644ab3922e260cbdddf72a41f33244973f81553f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-22T03:25:38Z",
+      "updated_at": "2026-08-22T03:27:49Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a57933fd9fb84e7abbe0e89e.json",
+        ".agents/_tools/multi_agent_orchestration/graph.py",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/capacity.py",
+        ".agents/_tools/multi_agent_orchestration/test_capacity.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000329",
+  "successor": null
+}
