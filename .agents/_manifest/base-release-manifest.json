@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w3-retry-working",
-  "created_at": "2026-08-22T03:51:37Z",
+  "release_id": "aos17-w4-transaction-working",
+  "created_at": "2026-08-22T04:03:34Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "9a911258236a937ec593186800b5cfce9d3c0924"
+    "created_from_repository_head": "0af7b715a25bb54a2e153bb29e8f323dd56d0012"
   },
   "excluded_scopes": [
     "project/**",
@@ -1358,9 +1358,19 @@
       "sha256": "9eb1cb3709f75d937a065283058dd9a56be8039072310ba3b97c7275eb32eb12"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_transactions.py",
+      "type": "file",
+      "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
       "sha256": "852941a0ac99d99b6db45f42056695cb8ec2397ae79dfba29af1240fbc547d1a"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/transactions.py",
+      "type": "file",
+      "sha256": "ea00590c6a6fdc615d5ab1f72bb4dba24c32d55b48cc8d171c864121aeb1f01e"
     },
     {
       "path": "_tools/notebooklm_research/test_behavioral_contract.py",
