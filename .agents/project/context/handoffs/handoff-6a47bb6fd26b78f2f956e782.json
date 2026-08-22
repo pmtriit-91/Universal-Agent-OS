@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6a47bb6fd26b78f2f956e782",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w2-status-checkpoint",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "47e6095ec83c108e08783716b58aa1218a0a1616",
+  "created_at": "2026-08-22T03:36:23Z",
+  "verified_outcomes": [
+    "Current status and phase charter now record W1/W2 durable handoffs and make only W3 lease lifecycle eligible."
+  ],
+  "unresolved_risks": [],
+  "next_action": "Claim W3-P1-T1 lease lifecycle.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "3da28006f679f36b0ec49204a5e153417763bdf07464f84d6835bfdd5120d1f4",
+      "git_commit": "47e6095ec83c108e08783716b58aa1218a0a1616"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "1d06e8f77c08543c637821dd0a288aefec44e65cc7d4826f4427f5458ff658fa",
+      "git_commit": "47e6095ec83c108e08783716b58aa1218a0a1616"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-a63984074765079a32a11414.json",
+      "sha256": "af7d94aadf2d24178158e3951b2ea8bc31b13b459e2593da1d2371f45c720c4f",
+      "git_commit": "47e6095ec83c108e08783716b58aa1218a0a1616"
+    }
+  ],
+  "content_sha256": "699424a14c70cdeff69d8fe927797f3db7e59469c3864b081dc63834385b0e52"
+}
