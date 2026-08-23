@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000343",
+  "sequence": 343,
+  "records": [
+    {
+      "id": "aos17-w5-p1-t1-service",
+      "title": "Expose orchestration domain through one canonical service",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_tools/multi_agent_orchestration/test_authority.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5f39ad4cca86635d5aecb3c9bc11aa68f8ee671e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T01:29:44Z",
+      "updated_at": "2026-08-23T01:32:39Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-7b6bf1539f37a3ee71b2fad4.json",
+        ".agents/project/context/handoffs/handoff-2b5f1769575299dca1678685.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_tools/multi_agent_orchestration/test_authority.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000342",
+  "successor": null
+}

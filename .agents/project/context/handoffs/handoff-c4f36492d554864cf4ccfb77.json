@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c4f36492d554864cf4ccfb77",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w5-p1-t1-service",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "5f39ad4cca86635d5aecb3c9bc11aa68f8ee671e",
+  "created_at": "2026-08-23T01:32:39Z",
+  "verified_outcomes": [
+    "One host-neutral canonical service now exposes authority, graph, capacity, assignment, lease, attempt/retry, validation/conflict, transaction and recovery with direct reason/result parity; focused parity passes 14/14.",
+    "Topology binds the service as the sole public facade with one-way domain dependencies; all orchestration shards pass and service plus test use 211/420 lines."
+  ],
+  "unresolved_risks": [
+    "CLI/MCP adapters are not yet wired and must remain thin with explicit confirmation; routing is still blocked until adapter parity passes."
+  ],
+  "next_action": "Claim W5-P1-T2 CLI/MCP and expose read/plan/apply through the canonical service only.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "7b217bf2749edcf8c39124b8bca678778b1cb3835c70f8912ed3caa0f4d72727",
+      "git_commit": "5f39ad4cca86635d5aecb3c9bc11aa68f8ee671e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "c58f1aebc59bc175a883dc7db650ddf84bf9b37134ae911d8f95728a9b00f45e",
+      "git_commit": "5f39ad4cca86635d5aecb3c9bc11aa68f8ee671e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "8c89cad61a77fa6fcbac26b52339481d1ed949ec45f005a1d219eb683777adf3",
+      "git_commit": "5f39ad4cca86635d5aecb3c9bc11aa68f8ee671e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority.py",
+      "sha256": "574d0640fca5ae4b0b06de89e33a1694a78b279621fa6ccc34568743a5c1d821",
+      "git_commit": "5f39ad4cca86635d5aecb3c9bc11aa68f8ee671e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "666c7b1d0bc6bfbcb2c67cdb985cd5445e48cd665afe2bc1ab17b59b5d869cc4",
+      "git_commit": "5f39ad4cca86635d5aecb3c9bc11aa68f8ee671e"
+    }
+  ],
+  "content_sha256": "bc97e15dad34c491eba0724f1c0655b369ba0e6cbdfd2a1f87de5ea87e17b2d2"
+}
