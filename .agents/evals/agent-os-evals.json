@@ -427,6 +427,20 @@
       "expected_ok": true
     },
     {
+      "id": "aos17-orchestration-adversarial-concurrency",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/multi_agent_orchestration/test_adversarial.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
+      "id": "aos17-orchestration-portability-recovery",
+      "type": "command",
+      "argv": ["python3", ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "mcp-lifecycle-and-transaction-tools",
       "type": "mcp",
       "expect_tools": [

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w6-p1-t3-local-aggregate",
+  "observed_at": "2026-08-23T11:07:25Z",
+  "base_commit": "f4d34ea3a487dcadce6ccc63e88014cf9adeb970",
+  "verdict": "STOP_AND_SPLIT",
+  "registration": {
+    "registry_cases_before": 66,
+    "registry_cases_after": 68,
+    "added_case_ids": [
+      "aos17-orchestration-adversarial-concurrency",
+      "aos17-orchestration-portability-recovery"
+    ],
+    "focused_registry_selection": "2/2",
+    "attempts_per_case": 1,
+    "automatic_retries": 0
+  },
+  "initial_aggregate": {
+    "command": "python3 .agents/_tools/run-agent-os-evals.py",
+    "passed": 66,
+    "total": 68,
+    "attempt": 1,
+    "automatic_retries": 0,
+    "process_tree_termination_verified": true,
+    "hosted_dispatches": 0,
+    "failures": [
+      {
+        "case_id": "update-planner-preservation",
+        "returncode": 124,
+        "timed_out": true,
+        "timeout_seconds": 30,
+        "attempts": 1,
+        "automatic_retries": 0,
+        "process_tree_terminated": true,
+        "assertion_failure_observed": false
+      },
+      {
+        "case_id": "continuity-offline-portability",
+        "returncode": 124,
+        "timed_out": true,
+        "timeout_seconds": 300,
+        "attempts": 1,
+        "automatic_retries": 0,
+        "process_tree_terminated": true,
+        "active_shard": "restore-receipt-and-drift",
+        "assertion_failure_observed": false
+      }
+    ]
+  },
+  "triage": [
+    {
+      "case_id": "update-planner-preservation",
+      "status": "VERIFIED",
+      "finding": "The registry omits timeout_seconds, so the canonical runner applies its 30-second default to a four-case integration shard whose isolated child completed 4/4 in 75.639 seconds under a 120-second process-tree supervisor.",
+      "evidence": [
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/lifecycle/test_update_planner_integration.py"
+      ],
+      "diagnostic_limit": "The timing observer emitted the child terminal result and return code 0, then its ad-hoc adapter exited non-zero because it referenced returncode instead of return_code. This observer is timing diagnosis only; replacement acceptance must use the canonical eval runner."
+    },
+    {
+      "case_id": "continuity-offline-portability",
+      "status": "VERIFIED",
+      "finding": "The eval wraps an internally supervised aggregate of 11 sequential shards in one 300-second outer ceiling. The shard active when the outer ceiling expired passed independently 8/8 in 33.365 seconds under its declared 120-second watchdog, one attempt and zero retry.",
+      "evidence": [
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/test-continuity-portability.py",
+        ".github/workflows/agent-os-ci.yml",
+        "docs/evolution/aos-15/evidence/aos15-w6-p3b-hosted-verification.json"
+      ],
+      "alternative_rejected": "Do not increase an indivisible outer eval ceiling or rerun the consumed tuple. Preserve per-shard watchdogs and use the already versioned composite pattern: bounded registry aggregate excluding this monolithic case, followed by the standalone internally supervised portability aggregate."
+    }
+  ],
+  "replacement_tasks": [
+    {
+      "id": "aos17-w6-p1-t3a-update-planner-envelope",
+      "dependency": "durable STOP_AND_SPLIT handoff for aos17-w6-p1-t3-local-aggregate",
+      "outcome": "Bind update-planner-preservation to its witnessed 120-second case envelope without changing command, result semantics, global default or retry policy.",
+      "exact_scope": [
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "acceptance": "Canonical selected eval passes 1/1, attempt 1, zero automatic retry; lifecycle remains BOUND; Final Review and independent handoff complete."
+    },
+    {
+      "id": "aos17-w6-p1-t3b-composite-local-acceptance",
+      "dependency": "durable handoff for aos17-w6-p1-t3a-update-planner-envelope",
+      "outcome": "Freeze a complete local acceptance tuple without nesting the 11-shard portability aggregate inside the bounded eval aggregate.",
+      "exact_scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "One new bounded eval aggregate excludes only continuity-offline-portability and passes every other registered case; one standalone portability aggregate passes 83/83 with declared per-shard watchdogs; union coverage, attempts, zero retry, Core and doctors are disclosed; Final Review and independent handoff complete."
+    }
+  ],
+  "tuple": {
+    "git_head": "f4d34ea3a487dcadce6ccc63e88014cf9adeb970",
+    "registry_sha256": "032ea8455745b424a9c32c523f6c485f0276b5ddd2ac9d1cf069a18ecd52ef5d",
+    "manifest_sha256": "f22fa91b8b2beb56e30d48e61e0dc1eb6a08f7df698c2e0987ce161e0130b603",
+    "release_id": "aos17-w6-aggregate-working",
+    "release_entries": 510,
+    "release_diff_sha256": "f83db5dfceac1052d883cda6d1e18bfd552bf7ecca1c1f702dcca377915881ae"
+  },
+  "claim_boundary": {
+    "aggregate_pass_claimed": false,
+    "runtime_regression_claimed": false,
+    "hosted_claim": false,
+    "multi_platform_claim": false,
+    "field_maturity_claim": false,
+    "aos18_opened": false
+  },
+  "final_review": {
+    "verdict": "PASS",
+    "scope_preserved": true,
+    "failures_disclosed": true,
+    "blind_rerun_performed": false,
+    "source_or_runtime_mutation": false,
+    "replacement_owners_and_acceptance_declared": true
+  },
+  "next_action": "Commit the preserved registry and failure evidence, refresh Context Memory, hand off this task as STOP_AND_SPLIT, then claim only aos17-w6-p1-t3a-update-planner-envelope."
+}

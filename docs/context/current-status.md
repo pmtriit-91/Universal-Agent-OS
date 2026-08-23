@@ -8,8 +8,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; W5 đã durable handoff, W6 adversarial concurrency là next
-  action.**
+- **AOS-17 ACTIVE; W5 đã durable handoff, W6 integrated evidence đang ở bounded
+  remediation sau local aggregate.**
   Transition Cumulative Phase Review Gate tại base `83b2769`
   trả `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`;
   lifecycle `BOUND`, Core `479/479`, Genesis confirmed revision `2`, Context Memory
@@ -50,8 +50,22 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   service/CLI/MCP không có versioned spawn/cancel/heartbeat entrypoint. Vì vậy host
   adapter **`NOT_ACTIVATED`**, unsupported host fail closed và không suy availability
   hay permission từ chat/session capability. Host-boundary/W5 terminal handoff là
-  `handoff-e9de048750d4a71af8cfd409`; W6 chỉ được mở bằng bounded adversarial
-  concurrency task, chưa phải release/cumulative gate và không mở AOS-18. Evidence:
+  `handoff-e9de048750d4a71af8cfd409`. W6 adversarial concurrency đã handoff tại
+  `handoff-ee01afe97ad759a457314ffd`: focused `20/20`, repeated envelope
+  `500/500`, orchestration aggregate `247/247`, attempt một và zero retry. W6
+  portability/recovery đã handoff tại `handoff-261f42cbdc469924fdf752eb`:
+  focused `18/18`, declared critical recovery set `5/5`, orchestration aggregate
+  `265/265`, actual clean clone/package/update preservation pass và không claim
+  hosted, multi-platform, non-Git hoặc field maturity. Aggregate task đã đăng ký
+  hai shard thành registry `68` case và focused selection đạt `2/2`, nhưng exact
+  full tuple đầu tiên chỉ đạt `66/68`: update planner bị default outer timeout
+  `30s`, còn offline portability bị outer `300s` cắt khi đang ở shard thứ mười;
+  cả hai process tree được terminate, attempt một, zero retry, zero hosted dispatch.
+  Isolated evidence cho thấy planner child đạt `4/4` trong `75.639s` và exact
+  portability shard đạt `8/8` trong `33.365s`, nên task trả `STOP_AND_SPLIT` sang
+  explicit planner envelope rồi composite local acceptance; chưa claim aggregate
+  PASS, chưa chạy cumulative/release và không mở AOS-18. Evidence:
+  [local aggregate verification](../evolution/aos-17/evidence/local-aggregate-verification.json),
   [host boundary verification](../evolution/aos-17/evidence/host-boundary-verification.json).
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
@@ -727,10 +741,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-AOS-16 đã kết thúc bằng verified release và terminal handoff. Giữ AOS-17 unopened;
-chỉ audit/open phase đó bằng transaction riêng khi owner yêu cầu, confirmed Genesis
-và Cumulative Phase Review Gate hiện hành vẫn cho phép. Informational follow-up về
-`actions/upload-artifact`/Node runtime không tự tạo phase hoặc task.
+AOS-17 W6-P1-T3 phải checkpoint và handoff `STOP_AND_SPLIT`, sau đó claim riêng
+`aos17-w6-p1-t3a-update-planner-envelope`. Chỉ sau khi T3a handoff mới claim
+`aos17-w6-p1-t3b-composite-local-acceptance`; composite phải chạy một bounded eval
+aggregate loại đúng monolithic `continuity-offline-portability`, rồi chạy standalone
+portability `83/83` dưới per-shard watchdog. Không rerun tuple `66/68`, không tăng
+global timeout, không dispatch hosted, không chạy cumulative/release và không mở
+AOS-18 trước các handoff này.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
