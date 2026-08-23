@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000361",
+  "sequence": 361,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1c-fresh-verified-release",
+      "title": "Create the fresh two-commit verified AOS-17 release",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "a53790935597f986d48f943abfd7a814ff5fb589",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T14:20:56Z",
+      "updated_at": "2026-08-23T14:56:06Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-aa8bf1cd50d95c64109373a7.json",
+        "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000360",
+  "successor": null
+}

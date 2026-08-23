@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1719068ac0b308906e057e1d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1c-fresh-verified-release",
+  "from_owner": "codex-primary",
+  "to_owner": "",
+  "base_commit": "a53790935597f986d48f943abfd7a814ff5fb589",
+  "created_at": "2026-08-23T14:56:06Z",
+  "verified_outcomes": [
+    "Pinned source and origin/main at 1ae40aec3f74d319fa2e4db4034e569caf81b091 with previous verified manifest base 0637f53c725b05cbd80f98c2b348c54514749dd9, workflow digest 306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82 and working Core manifest 510/510.",
+    "Fresh local attempt one passed bounded behavioral evals 67/67 and offline portability 83/83 across 11 shards with zero automatic retry; pre-dispatch whitespace, Core, routing, vendor and skill gates passed.",
+    "Dispatched Agent OS CI exactly once. Hosted run 32645511033, run number 121 and attempt one bound exact head 1ae40aec3f74d319fa2e4db4034e569caf81b091 and range base 0637f53c725b05cbd80f98c2b348c54514749dd9; zero rerun was used.",
+    "macOS and Windows each passed bounded behavioral evals 67/67 and portability 83/83. Ubuntu failed the bounded aggregate at 66/67 on the sole case aos17-orchestration-adversarial-concurrency; its diagnostic SHA-256 is f3120ebe3f4ffe3d48e0e4f3b18029f725c7a87b33f7b143c4c5383d05afd893 and Ubuntu portability was skipped by fail-fast.",
+    "Compact Linux, macOS and Windows artifact digests and member hashes are recorded at content commit a53790935597f986d48f943abfd7a814ff5fb589. The run is consumed; no full logs were ingested.",
+    "Final Review is PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY. The release acceptance failed, the manifest was not mutated, no verified release or terminal handoff is claimed, and AOS-18 remains unopened."
+  ],
+  "unresolved_risks": [
+    "The Linux-only concurrency case failure cause is not yet proven. Passing local, macOS and Windows results cannot substitute for the required Ubuntu gate.",
+    "Run 32645511033 must not be rerun or treated as partial release success; a separately claimed diagnosis/remediation and a wholly fresh replacement tuple are required.",
+    "The working manifest remains non-verified. W6-P3-T2 terminal and AOS-18 remain blocked."
+  ],
+  "next_action": "After this failure handoff is Git-durable and Context Memory is FRESH, claim only docs-only aos17-w6-p3-t1d-hosted-failure-remediation-plan. Bind a finite diagnosis/remediation/fresh-release graph before any source mutation or hosted dispatch.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "40e94e26070589a7a1500f67a8d61e209d67ad65da6e744463a53b0972d3dad3",
+      "git_commit": "a53790935597f986d48f943abfd7a814ff5fb589"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "7599c476cab13286e3c3b5c83e4142552ca0030252539709aedbce6262bf47f9",
+      "git_commit": "a53790935597f986d48f943abfd7a814ff5fb589"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "dd743119d00698ea8441dd49b25b53f427281aa712fb23294816e23861aeb2ae",
+      "git_commit": "a53790935597f986d48f943abfd7a814ff5fb589"
+    },
+    {
+      "path": ".github/workflows/agent-os-ci.yml",
+      "sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "git_commit": "a53790935597f986d48f943abfd7a814ff5fb589"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "a53790935597f986d48f943abfd7a814ff5fb589"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad",
+      "git_commit": "a53790935597f986d48f943abfd7a814ff5fb589"
+    }
+  ],
+  "content_sha256": "da37120293f951ec1e88140c816ca17fe9694c5fa7d9cddab5d96bf00ae3b778"
+}
