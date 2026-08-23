@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000349",
+  "sequence": 349,
+  "records": [
+    {
+      "id": "aos17-w6-p1-t2-portability-recovery",
+      "title": "Prove orchestration portability and declared critical recovery set",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        "docs/evolution/aos-17/evidence/portability-recovery-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9d5a5b01d64dc0de500c15c696aff72c36fa145d",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T10:11:41Z",
+      "updated_at": "2026-08-23T10:20:22Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-ee01afe97ad759a457314ffd.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        "docs/evolution/aos-17/evidence/portability-recovery-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000348",
+  "successor": null
+}

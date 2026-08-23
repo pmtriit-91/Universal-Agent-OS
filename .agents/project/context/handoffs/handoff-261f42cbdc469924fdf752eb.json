@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "id": "handoff-261f42cbdc469924fdf752eb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p1-t2-portability-recovery",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "9d5a5b01d64dc0de500c15c696aff72c36fa145d",
+  "created_at": "2026-08-23T10:20:22Z",
+  "verified_outcomes": [
+    "The portability matrix passes 18/18 and the declared critical recovery set passes 5/5, including agent loss and byte-exact interrupted-write recovery.",
+    "Actual clean clone at dddcc95 passes focused 18/18, package 1/1 and update preservation 2/2; full orchestration passes 265/265, Lifecycle is BOUND and Context Memory is FRESH at evidence commit 9d5a5b0."
+  ],
+  "unresolved_risks": [
+    "No hosted, multi-platform, non-Git or field-maturity claim is established; the bounded local aggregate checkpoint remains unrecorded."
+  ],
+  "next_action": "Claim W6-P1-T3 aggregate to register the new shards if needed, run one bounded local aggregate and freeze its evidence tuple; do not claim cumulative review or AOS-18.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "7376ebf45fe7154074d71863f54dd43ad657562da4465989d71f6ee8a0cfa734",
+      "git_commit": "9d5a5b01d64dc0de500c15c696aff72c36fa145d"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/portability-recovery-verification.json",
+      "sha256": "60cc0c59aa62e3be28d71eb5aee711384e431c16f0b1662a95d6ccc1919f0ef2",
+      "git_commit": "9d5a5b01d64dc0de500c15c696aff72c36fa145d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "460d615f75afdd6a260f2a74ee5cd900890331fedb8c2ec2f0b1d470956c8a01",
+      "git_commit": "9d5a5b01d64dc0de500c15c696aff72c36fa145d"
+    }
+  ],
+  "content_sha256": "83486ddf0fc8a8eb6f0694dd7e0be82f0f3d791d8560ce9e43f60732de5684e4"
+}
