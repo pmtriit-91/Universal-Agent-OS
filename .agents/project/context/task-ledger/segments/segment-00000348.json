@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000348",
+  "sequence": 348,
+  "records": [
+    {
+      "id": "aos17-w6-p1-t1-adversarial-concurrency",
+      "title": "Prove bounded adversarial orchestration concurrency behavior",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        "docs/evolution/aos-17/evidence/adversarial-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4fc46b34010a6c02fb716283776c4de6462a0a6d",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T09:56:19Z",
+      "updated_at": "2026-08-23T10:03:24Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a38f675be0fb837dfe487aa8.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        "docs/evolution/aos-17/evidence/adversarial-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000347",
+  "successor": null
+}
