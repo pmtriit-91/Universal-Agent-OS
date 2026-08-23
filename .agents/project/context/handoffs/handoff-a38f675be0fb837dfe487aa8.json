@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a38f675be0fb837dfe487aa8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w5-status-checkpoint",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "700bb9c544d813f806bb37ca6bb73c250c6789e8",
+  "created_at": "2026-08-23T09:47:52Z",
+  "verified_outcomes": [
+    "W5 canonical service, CLI/MCP, routing and host-boundary tasks are durably handed off; charter and current status now make W6 adversarial concurrency the sole next action.",
+    "The host adapter remains NOT_ACTIVATED under the witnessed-contract boundary; no automatic spawn, host-global mutation or AOS-18 opening occurred."
+  ],
+  "unresolved_risks": [
+    "W6 adversarial concurrency, portability/recovery, aggregate proof, cumulative review, verified release and terminal handoff remain unverified."
+  ],
+  "next_action": "Claim W6-P1-T1 adversarial concurrency with its exact source/test/evidence/manifest scope; do not claim release or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c76aa28c7212101092e4e073f719fcf540c8efa2014f646d453b2cc6a0c66745",
+      "git_commit": "700bb9c544d813f806bb37ca6bb73c250c6789e8"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "87726193426ae78df8298e35096a6e969932ee627a8f0f3e43b4bed7cc8d112c",
+      "git_commit": "700bb9c544d813f806bb37ca6bb73c250c6789e8"
+    }
+  ],
+  "content_sha256": "5f0b642c0155b65666aee08bcacf6a5abfa1d4325328a3d92e3f860eedfc47c4"
+}
