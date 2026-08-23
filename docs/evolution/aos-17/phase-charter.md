@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W5 implementation complete; host adapter NOT_ACTIVATED; durable handoff pending**
+Trạng thái: **ACTIVE — W5 handed off; W6 adversarial concurrency eligible**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -145,8 +145,8 @@ evidence hoặc verified AOS-17 release.
 | W2 | Pure dependency graph, ready set, assignment và capacity admission | W1 handoff | Handed off — `handoff-a63984074765079a32a11414` |
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
-| W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Final Review PASS — host adapter `NOT_ACTIVATED`; durable handoff pending |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | Blocked |
+| W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | Eligible — adversarial concurrency next |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).

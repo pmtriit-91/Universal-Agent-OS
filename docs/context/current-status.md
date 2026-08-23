@@ -8,8 +8,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; W5 implementation đã hoàn tất, host adapter giữ
-  `NOT_ACTIVATED`, durable W5 handoff là next action.**
+- **AOS-17 ACTIVE; W5 đã durable handoff, W6 adversarial concurrency là next
+  action.**
   Transition Cumulative Phase Review Gate tại base `83b2769`
   trả `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`;
   lifecycle `BOUND`, Core `479/479`, Genesis confirmed revision `2`, Context Memory
@@ -49,7 +49,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   client registry chỉ có boot bridge, Project Binding có `commands: []`, còn
   service/CLI/MCP không có versioned spawn/cancel/heartbeat entrypoint. Vì vậy host
   adapter **`NOT_ACTIVATED`**, unsupported host fail closed và không suy availability
-  hay permission từ chat/session capability. Evidence:
+  hay permission từ chat/session capability. Host-boundary/W5 terminal handoff là
+  `handoff-e9de048750d4a71af8cfd409`; W6 chỉ được mở bằng bounded adversarial
+  concurrency task, chưa phải release/cumulative gate và không mở AOS-18. Evidence:
   [host boundary verification](../evolution/aos-17/evidence/host-boundary-verification.json).
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
