@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w6-genesis-lifecycle-envelope-working",
-  "created_at": "2026-08-23T12:34:51Z",
+  "release_id": "aos17-w6-t1e2-shared-lock-preservation-working",
+  "created_at": "2026-08-23T15:20:14Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "8405ce15a3c901d8962a5b2561e4e9c5ecf84595"
+    "created_from_repository_head": "20a9c1c45ba4768635160101e5ba10454381ee7f"
   },
   "excluded_scopes": [
     "project/**",
@@ -250,7 +250,7 @@
     {
       "path": "_tools/agent_os_transaction_lock.py",
       "type": "file",
-      "sha256": "119ca4f84198cc084e050a7c444eb89d6d4e4504eafdd366aa4cc88c45ee401d"
+      "sha256": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e"
     },
     {
       "path": "_tools/agent_os_transactions.py",
@@ -700,7 +700,7 @@
     {
       "path": "_tools/continuity_portability/test_stale_lock_primitive.py",
       "type": "file",
-      "sha256": "f956d909be96d7deb287ea443ef4d2c157c715ca62fba7b0c6ad4ae364c0b6a5"
+      "sha256": "e00fde65f359d0fc98b83954babb6827a49dd32e3ae15d0fce5b26c1f8fd64e9"
     },
     {
       "path": "_tools/continuity_portability/test_supervisor.py",

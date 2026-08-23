@@ -55,7 +55,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   khi contender nhận `TRANSACTION_LOCK_LEGACY_UNVERIFIED`; forced interleaving xác
   nhận canonical lock path bị visible khi còn rỗng trước metadata/kernel ownership.
   Target vẫn hợp lệ và đúng một writer thắng. Không lấy hosted log, không sửa source,
-  zero retry/dispatch. T1e2 được mở theo exact TDD scope và phải giữ nguyên C15/C20;
+  zero retry/dispatch. T1e2 đã đi RED `10/11`, GREEN focused `11/11` và stress sau
+  fix `500/500`: mỗi invocation có đúng một winner, một loser
+  `TRANSACTION_LOCK_BUSY` và target hợp lệ. Consumer regressions đã pass, nhưng
+  wrapper stale-lock vẫn khóa cứng cardinality `10`; path owner của contract này
+  nằm ngoài exact seven-path claim. Capacity Gate vì vậy trả `STOP_AND_SPLIT`, bảo
+  toàn source/test bytes theo hash trong diagnosis evidence, zero hosted dispatch.
+  Replacement chỉ được nhận wrapper cardinality, working manifest và evidence;
+  C15/C20 cùng source fix giữ read-only trừ khi verification chứng minh defect khác.
   T1f vẫn blocked.
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
@@ -818,11 +825,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và durable handoff
-`aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis`; sau khi Context Memory
-`FRESH`, claim `aos17-w6-p3-t1e2-tdd-shared-lock-remediation` theo exact seven-path
-scope. Không nới adversarial oracle, không rerun run #121, không tái sử dụng passing
-partial tuple, không claim terminal trước verified manifest và không mở AOS-18.
+Checkpoint, commit và durable `STOP_AND_SPLIT` handoff cho
+`aos17-w6-p3-t1e2-tdd-shared-lock-remediation`; sau khi Context Memory `FRESH`,
+claim bounded replacement sở hữu `.agents/_tools/continuity_portability/test_stale_lock.py`,
+working manifest, diagnosis/release evidence và current status. Replacement chỉ sửa
+expected primitive cardinality `10 → 11`, replay verification và giữ source fix cùng
+primitive regression read-only. Không nới adversarial oracle, không rerun run #121,
+không tái sử dụng passing partial tuple, không claim terminal trước verified manifest
+và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

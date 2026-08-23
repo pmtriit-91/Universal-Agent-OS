@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1c-fresh-verified-release",
-  "status": "hosted-failed-awaiting-stop-and-split-handoff",
+  "task_id": "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+  "status": "t1e2-stop-and-split-preservation-checkpoint",
   "verdict": "STOP_AND_SPLIT",
   "recorded_at": "2026-08-23T14:50:00Z",
   "source_freeze": {
@@ -229,6 +229,18 @@
       "material_findings": 0,
       "unowned_material_findings": 0,
       "reviewer_relation": "correlated-self-review"
+    },
+    "t1e2_preservation_checkpoint": {
+      "verdict": "STOP_AND_SPLIT",
+      "source_test_growth_lines": "75/160",
+      "focused_cases": "1/16",
+      "post_fix_c15_stress": "500/500",
+      "hosted_dispatches": 0,
+      "automatic_retries": 0,
+      "scope_blocker": ".agents/_tools/continuity_portability/test_stale_lock.py owns the exact primitive count and is not in the active seven-path claim",
+      "preserved_source_sha256": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e",
+      "preserved_test_sha256": "e00fde65f359d0fc98b83954babb6827a49dd32e3ae15d0fce5b26c1f8fd64e9",
+      "replacement_acceptance": "Update only the dependent 10-to-11 cardinality contract, rebuild the working manifest and replay focused, owner, Core, portable, static and governance verification without changing C15/C20 or adding retry."
     }
   },
   "whitespace_remediation": {

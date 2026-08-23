@@ -95,6 +95,45 @@
       "Do not weaken legacy, corrupt, symlink, live-owner or crash-recovery guards."
     ]
   },
+  "t1e2_preservation_checkpoint": {
+    "task_id": "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+    "verdict": "STOP_AND_SPLIT",
+    "reason": "The deterministic regression increased the primitive proof from 10 to 11 cases, but the aggregate stale-lock wrapper with the corresponding exact-cardinality contract is outside the admitted seven-path scope.",
+    "preserved_bytes": {
+      ".agents/_tools/agent_os_transaction_lock.py": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e",
+      ".agents/_tools/continuity_portability/test_stale_lock_primitive.py": "e00fde65f359d0fc98b83954babb6827a49dd32e3ae15d0fce5b26c1f8fd64e9"
+    },
+    "tdd": {
+      "red": "10/11 with only new-path-initialization-never-exposes-empty-canonical-lock failing on the predecessor implementation",
+      "green_focused": "11/11",
+      "post_fix_c15_stress": "500/500; exactly one winner, one TRANSACTION_LOCK_BUSY loser and valid target on every invocation; zero retry",
+      "consumer_regressions": [
+        "context-memory lock adoption 6/6",
+        "continuity transaction lock adoption 6/6",
+        "governed reasoning transactions 16/16",
+        "orchestration transactions 17/17",
+        "orchestration adversarial 20/20",
+        "stale-lock coordination 7/7"
+      ],
+      "type_check": "pyright continuity_portability 0 errors",
+      "static_baseline_finding": "ruff EXE001 is unchanged from HEAD because the primitive test already had a shebang and non-executable mode"
+    },
+    "failing_dependent_contract": {
+      "path": ".agents/_tools/continuity_portability/test_stale_lock.py",
+      "sha256": "5d3bce31f246567b24bdee6517cac7bab03b54b4e6a970380b87eb342b9a9ebe",
+      "observed": "wrapper reports 0/1 because expected_handed_off_cases remains 10 while the primitive now correctly reports 11",
+      "behavioral_failure": false,
+      "scope_admitted": false
+    },
+    "capacity": {
+      "source_test_growth_lines": "75/160",
+      "focused_cases": "1/16",
+      "stress_invocations": "500/500",
+      "hosted_dispatches": 0,
+      "automatic_retries": 0
+    },
+    "next_task": "Claim a bounded replacement that owns the wrapper cardinality, working manifest, evidence and current-state projection; retain the preserved source/test bytes read-only unless verification exposes a separate defect."
+  },
   "capacity": {
     "stress_invocations": "156/600",
     "targeted_hosted_log_retrievals": "0/1",

@@ -104,6 +104,29 @@ def _kernel_lock(descriptor: int) -> str:
         _fail("TRANSACTION_LOCK_IO_FAILED", str(error))
 
 
+def _publish_initialized(path: Path, content: bytes, flags: int) -> None:
+    temporary = path.with_name(f".{path.name}.init-{secrets.token_hex(12)}")
+    descriptor: int | None = None
+    try:
+        descriptor = os.open(temporary, flags | os.O_CREAT | os.O_EXCL, 0o600)
+        _write(descriptor, content)
+        os.close(descriptor)
+        descriptor = None
+        try:
+            os.link(temporary, path)
+        except FileExistsError:
+            pass
+    except OSError as error:
+        _fail("TRANSACTION_LOCK_PATH_UNSAFE", str(error))
+    finally:
+        if descriptor is not None:
+            os.close(descriptor)
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError as error:
+            _fail("TRANSACTION_LOCK_PATH_UNSAFE", str(error))
+
+
 def acquire_transaction_lock(path: Path, owner: str) -> TransactionLockHandle:
     """Acquire a stable lock file; legacy files without valid metadata fail closed."""
     path = Path(path)
@@ -111,16 +134,15 @@ def acquire_transaction_lock(path: Path, owner: str) -> TransactionLockHandle:
         _fail("TRANSACTION_LOCK_PATH_UNSAFE", str(path))
     flags = (
         os.O_RDWR
-        | os.O_CREAT
         | getattr(os, "O_BINARY", 0)
         | getattr(os, "O_NOFOLLOW", 0)
     )
     content = _metadata(owner)
     try:
         try:
-            descriptor = os.open(path, flags | os.O_EXCL, 0o600)
-            _write(descriptor, content)
-        except FileExistsError:
+            descriptor = os.open(path, flags, 0o600)
+        except FileNotFoundError:
+            _publish_initialized(path, content, flags)
             descriptor = os.open(path, flags, 0o600)
     except OSError as error:
         _fail("TRANSACTION_LOCK_PATH_UNSAFE", str(error))

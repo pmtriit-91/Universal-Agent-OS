@@ -10,7 +10,9 @@ import sys
 import tempfile
 import time
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event, Lock
 from unittest.mock import patch
 
 TOOLS_DIR = Path(__file__).resolve().parents[1]
@@ -114,6 +116,53 @@ def main() -> None:
             "valid-file-reacquires-kernel-before-metadata-read",
             json.loads(lock.read_text())["owner"] == "second-owner"
             and calls == ["kernel-lock", "metadata-read"],
+        )
+
+        initialization_lock = root / "initialization.lock"
+        write_started = Event()
+        resume_first_write = Event()
+        write_guard = Lock()
+        write_calls = 0
+
+        def gated_first_write(descriptor: int, content: bytes) -> None:
+            nonlocal write_calls
+            with write_guard:
+                write_calls += 1
+                current_call = write_calls
+            if current_call == 1:
+                write_started.set()
+                if not resume_first_write.wait(5):
+                    raise RuntimeError("initialization interleaving timed out")
+            original_write(descriptor, content)
+
+        def acquire_for_race(owner: str) -> tuple[str, object]:
+            try:
+                return "acquired", acquire_transaction_lock(initialization_lock, owner)
+            except TransactionLockError as error:
+                return "rejected", error.reason_code
+
+        original_write = transaction_lock._write
+        with (
+            patch.object(transaction_lock, "_write", side_effect=gated_first_write),
+            ThreadPoolExecutor(max_workers=2) as pool,
+        ):
+            creator = pool.submit(acquire_for_race, "initializing-owner")
+            initialization_started = write_started.wait(5)
+            contender = pool.submit(acquire_for_race, "initialization-contender")
+            contender_result = contender.result(timeout=5)
+            resume_first_write.set()
+            creator_result = creator.result(timeout=5)
+        race_results = [creator_result, contender_result]
+        handles = [result[1] for result in race_results if result[0] == "acquired"]
+        for handle in handles:
+            release_transaction_lock(handle)  # type: ignore[arg-type]
+        rejected_codes = [result[1] for result in race_results if result[0] == "rejected"]
+        check(
+            "new-path-initialization-never-exposes-empty-canonical-lock",
+            initialization_started
+            and len(handles) == 1
+            and rejected_codes == ["TRANSACTION_LOCK_BUSY"]
+            and json.loads(initialization_lock.read_text())["format"] == LOCK_FORMAT,
         )
 
         other = acquire_transaction_lock(root / "other.lock", "independent")
