@@ -103,7 +103,18 @@ Dependency: W5 handoff.
 | --- | --- | --- | --- |
 | W6-P1-T1 adversarial concurrency | `.agents/_tools/multi_agent_orchestration/test_adversarial.py`, `docs/evolution/aos-17/evidence/adversarial-verification.json` | Overlap race, cycle, stale base, lease expiry, duplicate heartbeat, invalid validation, conflict | Declared matrix pass; zero observed critical failure only in envelope; ≤20 scenarios |
 | W6-P1-T2 recovery/portability | `.agents/_tools/multi_agent_orchestration/test_portability_recovery.py`, `docs/evolution/aos-17/evidence/portability-recovery-verification.json` | Agent loss, orphan attempt, interrupted write, CRLF/path/symlink, clean clone, package preservation | 100% declared critical set recovery; application data preserved; no hosted claim |
-| W6-P1-T3 aggregate | `.agents/evals/agent-os-evals.json`, `.agents/_tools/run-agent-os-evals.py` only if needed, `docs/evolution/aos-17/evidence/local-aggregate-verification.json`, `docs/context/current-status.md` | Register bounded shards; run one local aggregate; freeze tuple | Every case attempt 1; zero automatic retry; Core/doctor pass |
+| W6-P1-T3 initial aggregate — handed off `STOP_AND_SPLIT` | `.agents/evals/agent-os-evals.json`, `docs/evolution/aos-17/evidence/local-aggregate-verification.json`, `docs/context/current-status.md`, generated manifest | Register bounded shards; consume one 68-case tuple; triage two outer timeout failures | Registry `68`, focused `2/2`, initial `66/68`, one attempt, zero retry; no aggregate PASS claim; durable replacement scopes |
+| W6-P1-T3a planner envelope — handed off | `.agents/evals/agent-os-evals.json`, local aggregate evidence, current status, generated manifest | Bind only `update-planner-preservation` to witnessed `120s` ceiling | Canonical selected eval `1/1`; command/global default/retry unchanged; Core/doctor pass |
+| W6-P1-T3b composite local acceptance — handed off `STOP_AND_SPLIT` | phase decomposition plan, local aggregate evidence, current status | Consume one bounded aggregate tuple, fail fast before standalone portability, record exact new timeout and split planning from mutation | Bounded eval observed `66/67`; only `project-genesis-derived-lifecycle` hit default `30s`; portability `NOT_RUN_FAIL_FAST`; attempt one, zero retry; no aggregate PASS claim |
+| W6-P1-T3c remediation subplan | phase decomposition plan, `w6-local-acceptance-remediation.md`, local aggregate evidence, current status | Create two-node finite remediation plan with exact scope/capacity/acceptance/verification/review/handoff | Docs-only; one envelope node then one fresh composite node; no registry/source mutation |
+
+T3b dùng composite pattern đã versioned trong CI, không xóa case
+`continuity-offline-portability` khỏi registry và không làm yếu per-shard watchdog.
+Nó thay một outer ceiling không biểu diễn đúng mười một sequential shards bằng hai
+terminal invocation độc lập, có fail-fast và evidence riêng. Một failure tiêu thụ
+tuple T3b; vì invocation đầu dừng ở `66/67`, invocation portability không chạy.
+T3c phải tạo subplan replacement trước mọi registry mutation; không rerun mù hoặc
+âm thầm tăng timeout trong task đã fail.
 
 ### W6-P2 — Current cumulative review
 

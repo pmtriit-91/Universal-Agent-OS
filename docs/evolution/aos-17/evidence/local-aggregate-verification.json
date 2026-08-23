@@ -101,6 +101,54 @@
     "manifest_entries": 510,
     "hosted_dispatches": 0
   },
+  "composite_attempt": {
+    "task_id": "aos17-w6-p1-t3b-composite-local-acceptance",
+    "observed_at": "2026-08-23T11:47:58Z",
+    "verdict": "STOP_AND_SPLIT",
+    "invocation_a": {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py --exclude-case-id continuity-offline-portability --summary-profile diagnostic --summary-step-name aos17-bounded-local-evals",
+      "passed": 66,
+      "total": 67,
+      "returncode": 2,
+      "attempt": 1,
+      "automatic_retries": 0,
+      "hosted_dispatches": 0,
+      "failure": {
+        "case_id": "project-genesis-derived-lifecycle",
+        "returncode": 124,
+        "timed_out": true,
+        "timeout_seconds": 30,
+        "attempts": 1,
+        "automatic_retries": 0,
+        "process_tree_terminated": true,
+        "assertion_failure_observed": false
+      }
+    },
+    "invocation_b": {
+      "command": "python3 .agents/_tools/test-continuity-portability.py --summary-profile diagnostic --summary-step-name aos17-offline-portability",
+      "status": "NOT_RUN_FAIL_FAST",
+      "reason": "Invocation A failed and consumed the T3b tuple; running B could not make the composite acceptance pass."
+    },
+    "triage": {
+      "status": "VERIFIED",
+      "finding": "The registry leaves project-genesis-derived-lifecycle on the canonical runner's 30-second default. The aggregate emitted heartbeats until the supervisor killed the process tree at 30 seconds; the same current child suite then passed 18/18 with return code 0 in 8.86 seconds outside the consumed tuple.",
+      "evidence": [
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/project_genesis/test_lifecycle_contracts.py",
+        ".agents/_tools/run-agent-os-evals.py",
+        "docs/evolution/aos-16/evidence/release-verification.json"
+      ],
+      "credible_alternative": "A transient local resource-pressure or predecessor-process condition may have prolonged this normally short fixture suite; the terminal aggregate evidence cannot prove which timing factor dominated.",
+      "remediation_boundary": "Do not claim an assertion fix or replay T3b. Give the lifecycle case the same explicit bounded supervision ceiling already used by its Genesis transaction sibling and prior lifecycle eval contract, validate it once through a new selected canonical tuple, then create a fresh composite acceptance tuple."
+    },
+    "claim_boundary": {
+      "composite_pass_claimed": false,
+      "standalone_portability_pass_claimed": false,
+      "runtime_regression_claimed": false,
+      "hosted_claim": false,
+      "aos18_opened": false
+    }
+  },
   "replacement_tasks": [
     {
       "id": "aos17-w6-p1-t3a-update-planner-envelope",
@@ -124,6 +172,18 @@
         "docs/context/current-status.md"
       ],
       "acceptance": "One new bounded eval aggregate excludes only continuity-offline-portability and passes every other registered case; one standalone portability aggregate passes 83/83 with declared per-shard watchdogs; union coverage, attempts, zero retry, Core and doctors are disclosed; Final Review and independent handoff complete."
+    },
+    {
+      "id": "aos17-w6-p1-t3c-local-acceptance-remediation-plan",
+      "dependency": "durable STOP_AND_SPLIT handoff for aos17-w6-p1-t3b-composite-local-acceptance",
+      "outcome": "Create a bounded W6 local-acceptance remediation subplan so the parent index does not hide capacity growth after the second consumed aggregate tuple.",
+      "exact_scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "The subplan contains only a Genesis lifecycle envelope node and a dependent fresh composite acceptance node, each with exact scope, capacity, acceptance, verification, Final Review and handoff; no source or registry mutation."
     }
   ],
   "tuple": {
@@ -150,5 +210,5 @@
     "source_or_runtime_mutation": false,
     "replacement_owners_and_acceptance_declared": true
   },
-  "next_action": "Commit and hand off aos17-w6-p1-t3a-update-planner-envelope, then claim only aos17-w6-p1-t3b-composite-local-acceptance."
+  "next_action": "Commit and hand off the T3b STOP_AND_SPLIT checkpoint, then claim only aos17-w6-p1-t3c-local-acceptance-remediation-plan."
 }

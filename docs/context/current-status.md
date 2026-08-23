@@ -66,8 +66,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   explicit planner envelope rồi composite local acceptance. T3a đã bind riêng
   planner case vào witnessed ceiling `120s`; canonical selected eval đạt `1/1`,
   return code `0`, attempt một, zero retry, không đổi command/global default và
-  working manifest `510/510`. Full composite vẫn chưa chạy, nên chưa claim aggregate
-  PASS, chưa chạy cumulative/release và không mở AOS-18. Evidence:
+  working manifest `510/510`. T3b đã consume đúng một composite tuple: invocation A
+  loại monolithic portability chỉ đạt `66/67`; failure duy nhất
+  `project-genesis-derived-lifecycle` bị process-tree supervisor kill tại default
+  `30s`, attempt một, zero retry và không có assertion failure. Fail-fast giữ
+  invocation B portability ở `NOT_RUN`; cùng current child suite sau đó pass
+  `18/18` trong `8.86s`, nên triage chỉ chứng minh supervision envelope chưa explicit,
+  không chứng minh runtime regression hoặc nguyên nhân resource-pressure. T3b trả
+  `STOP_AND_SPLIT`; full composite chưa PASS, cumulative/release chưa chạy và AOS-18
+  chưa mở. Evidence:
   [local aggregate verification](../evolution/aos-17/evidence/local-aggregate-verification.json),
   [host boundary verification](../evolution/aos-17/evidence/host-boundary-verification.json).
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
@@ -744,12 +751,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và handoff `aos17-w6-p1-t3a-update-planner-envelope`, rồi claim riêng
-`aos17-w6-p1-t3b-composite-local-acceptance`. Composite phải chạy một bounded eval
-aggregate loại đúng monolithic `continuity-offline-portability`, rồi chạy standalone
-portability `83/83` dưới per-shard watchdog. Không rerun tuple `66/68`, không tăng
-global timeout, không dispatch hosted, không chạy cumulative/release và không mở
-AOS-18 trước handoff T3b.
+Checkpoint và handoff failure evidence của
+`aos17-w6-p1-t3b-composite-local-acceptance`, rồi claim duy nhất task docs-only
+`aos17-w6-p1-t3c-local-acceptance-remediation-plan`. Subplan chỉ được tách explicit
+Genesis lifecycle case envelope và một fresh composite tuple phụ thuộc; không mutate
+registry trong T3c. Không rerun tuple `66/68` hoặc `66/67`, không tăng global timeout,
+không dispatch hosted, không chạy cumulative/release và không mở AOS-18 trước các
+replacement handoff.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
