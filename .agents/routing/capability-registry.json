@@ -7,7 +7,13 @@
     "do_not_scan_all_vendor_skills": true,
     "project_memory_requires_bound": true,
     "vendor_meta_routers_enabled": false,
-    "external_tools_require_user_intent_or_verification_need": true
+    "external_tools_require_user_intent_or_verification_need": true,
+    "orchestration_routing": {
+      "router": "_tools/agent_os_resolver.py",
+      "service": "_tools/multi_agent_orchestration/service.py",
+      "automatic_spawn": false,
+      "host_adapter": "witness-required"
+    }
   },
   "host_skill_precedence": {
     "default_rule": "registered-repository-capability-wins",
@@ -53,9 +59,9 @@
     },
     "agent_os_maintenance": {
       "mode": "DEEP",
-      "triggers": ["Agent OS", ".agents", "project binding", "vendor skill", "skill provenance", "OS update"],
+      "triggers": ["Agent OS", ".agents", "project binding", "vendor skill", "skill provenance", "OS update", "multi-agent orchestration", "orchestration plan", "orchestration review", "task graph", "worker lease", "orchestration recovery"],
       "load": ["skills/agent-os-maintenance/SKILL.md"],
-      "checks": ["doctor", "ownership boundary", "vendor lock", "manifest", "Git diff"]
+      "checks": ["doctor", "ownership boundary", "vendor lock", "manifest", "Git diff", "canonical orchestration service", "no automatic spawn", "witnessed host boundary"]
     },
     "notebooklm_research": {
       "mode": "DEEP",

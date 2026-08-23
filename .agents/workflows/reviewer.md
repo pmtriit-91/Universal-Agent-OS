@@ -56,6 +56,19 @@ matching intent/approval hoặc transaction gate. Kết quả challenge/decision
 nguyên reason semantics của service. Cumulative Phase Review Gate vẫn là gate riêng
 theo work-governance contract; một governed challenge không thay thế gate đó.
 
+## Orchestration routing review
+
+Reviewer xác minh orchestration intent được chọn bởi router duy nhất
+`_tools/agent_os_resolver.py` và mọi operation đi qua
+`_tools/multi_agent_orchestration/service.py`; adapter, registry hoặc workflow không
+được bypass service hay tự cấp authority. No automatic spawn: thiếu witnessed host
+contract phải fail closed, không suy chat/client capability thành spawn support.
+
+Giữ nguyên AOS-16 decision boundary: planner và reviewer có ownership khác nhau;
+reviewer phải khai báo critic relation, và cùng model/context/oracle vẫn là
+`correlated`, không phải independent. Reviewer không apply state/recovery và không
+thay explicit confirmation, matching intent/approval hoặc transaction gates.
+
 ## Documentation integrity review
 
 When durable project documentation changed, verify:

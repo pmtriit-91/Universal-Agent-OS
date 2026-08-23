@@ -68,6 +68,19 @@ không tự tạo product truth và không dùng score để vượt constitutio
 Persistence chỉ bắt đầu bằng reviewable plan; apply/recovery luôn cần explicit
 confirmation đúng transaction.
 
+## Orchestration routing boundary
+
+Orchestration intent vẫn đi qua router duy nhất `_tools/agent_os_resolver.py`; router
+chỉ chọn workflow/capability, không cấp authority và không tự thực thi. Mọi read,
+plan hoặc apply orchestration phải đi qua
+`_tools/multi_agent_orchestration/service.py` bằng adapter hiện hành. Apply/recovery
+vẫn cần explicit confirmation ngoài payload và matching transaction gates.
+
+Planner không automatic spawn agent. Spawn/cancel/heartbeat host adapter chỉ eligible
+khi có versioned witnessed host contract; nếu chưa có thì ghi `witness-required` và
+fail closed. Ranh giới AOS-16 được giữ nguyên: planner tạo bounded plan, không tự phát
+hành reviewer verdict, challenge authority hoặc product truth.
+
 ## Durable documentation routing
 
 When the task will create, rename, move, or materially restructure durable project
