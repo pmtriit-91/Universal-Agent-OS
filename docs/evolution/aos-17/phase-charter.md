@@ -1,6 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W5 handed off; W6 adversarial concurrency eligible**
+Trạng thái: **ACTIVE — W6-P2 Cumulative Phase Review
+`PASS_AFTER_REMEDIATION`; verified release pending**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -146,7 +147,7 @@ evidence hoặc verified AOS-17 release.
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | Eligible — adversarial concurrency next |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | P1 handed off; P2 `PASS_AFTER_REMEDIATION`; P3 release pending |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -187,3 +188,14 @@ không được dùng rule này để mở rộng scope.
   supported witnessed platforms pass.
 - Current cumulative review, verified release và terminal handoff hoàn tất; AOS-18
   vẫn unopened.
+
+## Current cumulative gate
+
+W6-P2 review tại base `c66b3a5` trả `PASS_AFTER_REMEDIATION`. Finding vật chất duy
+nhất là state projection lag trong charter, roadmap và current status; ba path được
+đồng bộ trong chính review task. Sau remediation còn `0` blocker, `0` material
+finding mở và `0` unowned material finding. Gate chỉ cho phép claim W6-P3 sau durable
+handoff và Context Memory `FRESH`; nó không tự tạo verified release, terminal
+handoff, hosted/multi-platform claim hoặc AOS-18 authority. Evidence:
+[`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
+[`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).

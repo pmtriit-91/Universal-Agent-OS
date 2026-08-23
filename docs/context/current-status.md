@@ -8,8 +8,24 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; W5 đã durable handoff, W6 integrated evidence đang ở bounded
-  remediation sau local aggregate.**
+- **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate hiện
+  `PASS_AFTER_REMEDIATION`, verified release chưa chạy.** Review tại base `c66b3a5`
+  đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
+  handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
+  W6 đạt adversarial `20/20`, repeated `500/500`, declared critical recovery set
+  `5/5`, full orchestration `265/265` và fresh composite acceptance `67/67 + 83/83`
+  phủ registry union `68/68`, attempt một, zero automatic retry. Finding vật chất
+  duy nhất là phase/roadmap/status projection lag và đã được remediate trong exact
+  review scope; còn `0` blocker, `0` material finding mở, `0` unowned material
+  finding. Reviewer relation là `correlated`, không claim independent review.
+  Host adapter vẫn `NOT_ACTIVATED`; không claim hosted, multi-platform, field,
+  non-Git, absolute safety hoặc AOS-18 authority. W6-P3 chỉ eligible sau content
+  checkpoint, durable review handoff và Context Memory `FRESH`. Evidence:
+  [cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
+  [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
+
+- **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
+  W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
   Transition Cumulative Phase Review Gate tại base `83b2769`
   trả `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`;
   lifecycle `BOUND`, Core `479/479`, Genesis confirmed revision `2`, Context Memory
@@ -768,10 +784,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và durable handoff duy nhất
-`aos17-w6-p1-t3e-composite-local-acceptance`; sau khi Context Memory `FRESH` ở content
-commit mới được claim W6-P2 Cumulative Phase Review Gate. Không rerun các tuple đã
-consume, không dispatch hosted, không chạy release và không mở AOS-18 trước handoff.
+Checkpoint và durable handoff duy nhất cho
+`aos17-w6-p2-t1-cumulative-phase-review`; sau khi Context Memory `FRESH` ở content
+commit mới được claim bounded W6-P3 verified release. Không dispatch hosted nếu
+release claim không phụ thuộc platform, không claim terminal handoff trước verified
+release và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
