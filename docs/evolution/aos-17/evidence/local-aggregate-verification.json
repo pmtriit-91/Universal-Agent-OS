@@ -149,6 +149,60 @@
       "aos18_opened": false
     }
   },
+  "genesis_lifecycle_envelope_progress": {
+    "task_id": "aos17-w6-p1-t3d-genesis-lifecycle-envelope",
+    "verified_at": "2026-08-23T12:35:58Z",
+    "verdict": "PASS",
+    "change": {
+      "case_id": "project-genesis-derived-lifecycle",
+      "timeout_seconds_before": 30,
+      "timeout_seconds_after": 120,
+      "command_changed": false,
+      "child_suite_changed": false,
+      "expected_result_changed": false,
+      "global_default_changed": false,
+      "retry_policy_changed": false
+    },
+    "canonical_selected_eval": {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py --include-case-id project-genesis-derived-lifecycle --summary-profile diagnostic --summary-step-name aos17-genesis-lifecycle-envelope",
+      "passed": 1,
+      "total": 1,
+      "returncode": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "attempts": 1,
+      "automatic_retries": 0,
+      "spec_count": 68
+    },
+    "registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "manifest_sha256": "4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad",
+    "manifest_release_id": "aos17-w6-genesis-lifecycle-envelope-working",
+    "manifest_entries": 510,
+    "hosted_dispatches": 0,
+    "credible_alternative_preserved": "The consumed T3b timeout may have been amplified by transient resource pressure or predecessor-process conditions; this task binds supervision capacity and does not claim a runtime defect or prove a unique prior cause.",
+    "final_review": {
+      "verdict": "PASS",
+      "scope_preserved": true,
+      "capacity": {
+        "registry_positive_lines": 1,
+        "registry_positive_line_ceiling": 4,
+        "python_source_or_test_lines": 0,
+        "executable_cases": 1
+      },
+      "checks": {
+        "structured_diagnostics": "13/13",
+        "documentation_governance": "6/6",
+        "phase_review_contract": "6/6",
+        "lifecycle": "BOUND",
+        "core_manifest": "510/510",
+        "genesis": "confirmed-revision-2",
+        "json_and_diff": "PASS"
+      },
+      "blocker_findings": 0,
+      "material_findings": 0,
+      "unowned_material_findings": 0
+    }
+  },
   "replacement_tasks": [
     {
       "id": "aos17-w6-p1-t3a-update-planner-envelope",
@@ -234,5 +288,5 @@
     "source_or_runtime_mutation": false,
     "replacement_owners_and_acceptance_declared": true
   },
-  "next_action": "Commit and hand off the T3c docs-only remediation subplan, then claim only aos17-w6-p1-t3d-genesis-lifecycle-envelope."
+  "next_action": "Complete T3d Final Review, checkpoint and durable handoff; then claim only aos17-w6-p1-t3e-composite-local-acceptance for one fresh composite tuple."
 }

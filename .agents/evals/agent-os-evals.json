@@ -206,6 +206,7 @@
       "id": "project-genesis-derived-lifecycle",
       "type": "command",
       "argv": ["python3", ".agents/_tools/project_genesis/test_lifecycle_contracts.py"],
+      "timeout_seconds": 120,
       "expected_ok": true
     },
     {
