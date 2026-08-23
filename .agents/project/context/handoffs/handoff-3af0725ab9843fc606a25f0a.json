@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3af0725ab9843fc606a25f0a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
+  "from_owner": "codex-primary",
+  "to_owner": "",
+  "base_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8",
+  "created_at": "2026-08-23T15:11:42Z",
+  "verified_outcomes": [
+    "At content commit 0e68cddbcce39b92ab38768c330c763941bec6e8, canonical adversarial fixture passed 100/100 sequential invocations with zero retry.",
+    "Instrumented C15 stress stopped at first anomaly on invocation 56: exactly one writer won, one contender lost with TRANSACTION_LOCK_LEGACY_UNVERIFIED and the target remained valid.",
+    "A deterministic forced interleaving proved the mechanism: the creator publishes an empty canonical lock inode before metadata and kernel ownership, allowing a contender to lock and classify the transient empty bytes as legacy-unverified.",
+    "Alternatives involving two winners, target corruption or runner timeout were falsified for the reproduced mechanism. Accepting legacy-unverified in C15 was rejected because it would weaken the oracle.",
+    "No canonical source, test, manifest or workflow was mutated; no hosted log was retrieved and no hosted run was dispatched. Capacity used 156/600 invocations and 5837/16384 evidence bytes.",
+    "Correlated Final Review PASS found zero blocker, material or unowned finding. Root cause is PROVEN and the exact T1e2 source/test surface is eligible after this handoff and FRESH refresh."
+  ],
+  "unresolved_risks": [
+    "The remediation is not implemented. It must atomically publish initialized canonical lock bytes without replacing an inode after a contender may hold it, and preserve all legacy/corrupt/live-owner/crash/symlink guards.",
+    "Run 32645511033 remains consumed and release-blocking; T1f and terminal remain blocked."
+  ],
+  "next_action": "After this handoff is Git-durable and Context Memory is FRESH, claim only aos17-w6-p3-t1e2-tdd-shared-lock-remediation under its exact seven-path scope. Start with a deterministic RED regression and do not weaken C15/C20 or add retry/sleep.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+      "sha256": "545914fbc638f25b6ecd2a02e942f248b8683f4ef697bf715824bcfbd3cd1f1f",
+      "git_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "265c3fa4ca6f566b689935d15a7a595d17172a9f12dc06bab082de28cfadb087",
+      "git_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "4c4dd0d25bce392966d9fee7acde32c1c2e33be8652a397bffbcf80ff3d4cbff",
+      "git_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8"
+    },
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "119ca4f84198cc084e050a7c444eb89d6d4e4504eafdd366aa4cc88c45ee401d",
+      "git_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+      "sha256": "f956d909be96d7deb287ea443ef4d2c157c715ca62fba7b0c6ad4ae364c0b6a5",
+      "git_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "e53530b9d25bd7613e92a0c354dfd2fbb48c9eeeb2e7b6604d9f7aa318a4d9fe",
+      "git_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8"
+    }
+  ],
+  "content_sha256": "aa90c8fab602026413addc3c6f181a6320aadc2a46d7188cfc4c90eae241554d"
+}

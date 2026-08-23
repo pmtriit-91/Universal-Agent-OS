@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000363",
+  "sequence": 363,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
+      "title": "Prove the Linux hosted adversarial concurrency failure root cause without source mutation",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "0e68cddbcce39b92ab38768c330c763941bec6e8",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T15:07:37Z",
+      "updated_at": "2026-08-23T15:11:42Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        ".agents/project/context/handoffs/handoff-afd53e5c02f04df3026f4e69.json",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+        "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000362",
+  "successor": null
+}
