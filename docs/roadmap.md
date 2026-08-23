@@ -447,8 +447,9 @@ và Linux shared-lock remediation đã pass. Fresh hosted run #122 vẫn
 nhưng portability chỉ `76/83` vì `restore-diff-output-bound` timeout tại declared
 ceiling `120s`. Verified release và terminal handoff còn pending; run đã consumed,
 không rerun. Finite successor bắt đầu bằng bounded diagnosis, chỉ cho phép TDD
-mutation nếu chứng minh defect rồi mới chạy fresh replacement release. Root cause
-Windows còn `UNKNOWN`; AOS-18 chưa mở.**
+mutation nếu chứng minh exact cause rồi mới chạy fresh replacement release. T1g đã
+khóa graph docs-only diagnosis → conditional remediation → fresh release; root cause
+Windows còn `UNKNOWN`, source/timeout chưa được phép đổi và AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project

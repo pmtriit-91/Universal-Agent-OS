@@ -88,7 +88,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   Root cause còn `UNKNOWN`; chưa có quyền sửa source hoặc nới timeout. Verified
   manifest không được tạo. Successor bắt buộc là docs-only finite remediation plan
   → read-only focused Windows diagnosis → conditional bounded TDD remediation nếu
-  defect được chứng minh → fresh replacement release tuple.
+  exact cause được chứng minh → fresh replacement release tuple. T1f đã durable
+  handoff tại `handoff-380555ec45d1ed0551b4becd`; refresh `ef07ae5` đưa Context
+  Memory về `FRESH`. T1g hiện đã claim đúng năm path docs-only và khóa graph tại
+  [Windows restore timeout remediation](../evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md);
+  chưa có source, timeout, manifest hoặc hosted mutation authority.
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -850,13 +854,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Commit và durable handoff failure evidence cho
-`aos17-w6-p3-t1f-fresh-verified-release`; sau khi Context Memory `FRESH`, claim
-`aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan` với scope docs-only. Plan
-phải phân rã hữu hạn diagnosis → conditional TDD remediation → fresh replacement
-release; không suy timeout thành runtime defect, không nới envelope trước evidence,
-không rerun run #122, không tái sử dụng passing partial tuple, không claim terminal
-trước verified manifest và không mở AOS-18.
+Verify, commit và durable handoff
+`aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan`; sau khi Context Memory
+`FRESH`, claim riêng T1h1 với ba evidence/status path. T1h1 phải diagnosis read-only,
+tối đa một targeted Windows log excerpt và runtime-only instrumentation; không suy
+timeout thành runtime defect, không nới envelope trước evidence, không rerun run
+#122, không tái sử dụng passing partial tuple, không claim terminal trước verified
+manifest và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

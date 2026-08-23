@@ -149,8 +149,14 @@ fail duy nhất adversarial concurrency case `66/67`. Successor graph là T1d pl
 T1e1 bounded diagnosis → T1e2 conditional TDD remediation → T1f fresh release.
 Exact scope, capacity, acceptance, verification, Final Review và handoff nằm tại
 [whitespace remediation](w6-release-whitespace-remediation.md) và
-[hosted concurrency remediation](w6-hosted-concurrency-remediation.md). T2 terminal
-vẫn blocked; không node nào tạo AOS-18 authority.
+[hosted concurrency remediation](w6-hosted-concurrency-remediation.md). T1f sau đó
+`STOP_AND_SPLIT` tại `handoff-380555ec45d1ed0551b4becd`: run #122 pass đầy đủ
+Linux/macOS và Windows behavioral, nhưng Windows portability chỉ `76/83` do
+`restore-diff-output-bound` timeout tại `120s`. Successor graph là T1g docs-only
+plan → T1h1 bounded diagnosis → conditional T1h2 remediation → T1i fresh release.
+Exact contract nằm tại
+[Windows restore timeout remediation](w6-windows-restore-timeout-remediation.md).
+T2 terminal vẫn blocked; không node nào tạo AOS-18 authority.
 
 ## Dependency summary
 

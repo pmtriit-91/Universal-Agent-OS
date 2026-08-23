@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1f-fresh-verified-release",
-  "status": "t1f-hosted-failed-awaiting-durable-handoff",
+  "task_id": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
+  "status": "t1g-planned-awaiting-durable-handoff",
   "verdict": "STOP_AND_SPLIT",
-  "recorded_at": "2026-08-23T16:20:00Z",
+  "recorded_at": "2026-08-23T16:31:00Z",
   "source_freeze": {
     "head": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
     "origin_main": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
@@ -211,10 +211,74 @@
     {
       "id": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
       "dependency": "aos17-w6-p3-t1f-fresh-verified-release STOP_AND_SPLIT handoff",
-      "provisional_scope": "documentation-only finite diagnosis/remediation/replacement-release graph",
-      "acceptance": "Bind a read-only focused Windows diagnosis first, allow bounded TDD mutation only if evidence proves a defect, and require another fresh local plus one new hosted tuple before verified-release provenance."
+      "exact_scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "Bind a read-only focused Windows diagnosis first, allow bounded mutation only for a proven exact cause, preserve a no-mutation branch when evidence does not justify change, and require another fresh local plus one new hosted tuple before verified-release provenance."
+    },
+    {
+      "id": "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
+      "dependency": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan handoff",
+      "provisional_scope": [
+        "docs/evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "Classify the Windows timeout with bounded runtime-only instrumentation and at most one targeted log excerpt; distinguish proven remediation from NO_MUTATION_JUSTIFIED without claiming absence of defect; zero canonical source, manifest or hosted mutation."
+    },
+    {
+      "id": "aos17-w6-p3-t1h2-conditional-restore-shard-remediation",
+      "dependency": "T1h1 handoff with PROVEN_ENVELOPE_UNDERSPECIFIED; otherwise STOP_AND_SPLIT before mutation",
+      "provisional_scope": "three timeout-contract owners, working manifest and bounded evidence only",
+      "acceptance": "TDD RED/GREEN changes only the proven shard/module timeout contract and dependent cardinality; global maximum/default, assertions and retry policy remain unchanged; full portability and Core pass."
+    },
+    {
+      "id": "aos17-w6-p3-t1i-fresh-verified-release",
+      "dependency": "T1h2 remediation handoff or explicit T1h1 NO_MUTATION_JUSTIFIED handoff, plus Context Memory FRESH",
+      "provisional_scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "A completely fresh local tuple and exactly one new hosted Ubuntu/macOS/Windows tuple pass before two-commit verified-release provenance."
     }
   ],
+  "windows_restore_timeout_remediation_plan": {
+    "task_id": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
+    "status": "planned-awaiting-durable-handoff",
+    "path": "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+    "root_cause": "UNKNOWN",
+    "dependency_order": [
+      "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
+      "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
+      "aos17-w6-p3-t1h2-conditional-restore-shard-remediation-or-no-mutation-checkpoint-or-exact-scope-replacement",
+      "aos17-w6-p3-t1i-fresh-verified-release",
+      "aos17-w6-p3-t2-terminal"
+    ],
+    "source_mutation_authorized_before_t1h1_handoff": false,
+    "timeout_change_authorized_before_t1h1_handoff": false,
+    "hosted_dispatches_authorized_before_t1i": 0,
+    "automatic_retries": 0,
+    "capacity": {
+      "documentation_growth_lines": "259/260",
+      "machine_data_growth_bytes": "3380/8192",
+      "source_test_growth_lines": "0/0",
+      "manifest_mutated": false,
+      "hosted_dispatches": 0
+    },
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 0,
+      "unowned_material_findings": 0,
+      "reviewer_relation": "correlated-self-review"
+    }
+  },
   "replacement_plan": {
     "task_id": "aos17-w6-p3-t1a-release-remediation-plan",
     "status": "superseded-by-hosted-failure-split",
@@ -352,14 +416,14 @@
     ]
   },
   "final_review": {
-    "verdict": "PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY",
-    "release_acceptance": "failed-hosted-windows-portability-76-of-83",
-    "blockers": 1,
-    "material_findings": 1,
+    "verdict": "PASS_FOR_BOUNDED_REMEDIATION_PLAN",
+    "release_acceptance": "blocked-by-consumed-hosted-windows-portability-76-of-83",
+    "blockers": 0,
+    "material_findings": 0,
     "unowned_material_findings": 0,
     "scope_paths": 4,
     "manifest_mutated": false,
-    "hosted_dispatches": 1,
+    "hosted_dispatches": 0,
     "automatic_retries": 0
   },
   "claim_limits": [
@@ -367,6 +431,6 @@
     "Run 32649916177 is consumed and will not be rerun; its Windows timeout remains release-blocking until a separately claimed diagnosis/remediation graph and fresh replacement tuple pass.",
     "The timeout is observed evidence, not proof of a canonical runtime defect or permission to enlarge an acceptance envelope.",
     "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
-    "The replacement graph is bounded remediation authority only after this task receives a durable handoff."
+    "T1g authorizes documentation planning only; the replacement graph becomes claimable only after this task receives a durable handoff."
   ]
 }
