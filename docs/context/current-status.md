@@ -82,8 +82,16 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   registry vẫn `68` case và working manifest `510/510`. Command, child suite,
   expected result, global default và retry policy không đổi. T3d Final Review
   `PASS`: diagnostics `13/13`, docs/phase review `6/6 + 6/6`, Lifecycle `BOUND`,
-  Core `510/510`, zero blocker/material/unowned material finding. Full composite
-  chưa PASS, cumulative/release chưa chạy và AOS-18 chưa mở. Evidence:
+  Core `510/510`, zero blocker/material/unowned material finding. Sau handoff T3d
+  `handoff-c1ecee77136aae974978257b`, T3e đã pin exact HEAD `2569329`, registry
+  `e0a6fa8…`, manifest `4fb3a6b…` rồi pass fresh composite: invocation A `67/67`
+  loại duy nhất monolithic portability, invocation B `83/83` trên đủ `11` shard,
+  union `68/68`, attempt một, zero automatic retry và zero hosted dispatch. Final
+  Review T3e `PASS`; Lifecycle `BOUND`, Genesis confirmed revision `2`, còn Context
+  doctor chỉ báo expected `CONTEXT_EVIDENCE_UNCOMMITTED` tại current-status trong
+  exact scope. Claim chỉ thuộc local declared envelope; content checkpoint, Context
+  refresh `FRESH` và durable T3e handoff vẫn bắt buộc. Cumulative/release chưa chạy
+  và AOS-18 chưa mở. Evidence:
   [local aggregate verification](../evolution/aos-17/evidence/local-aggregate-verification.json),
   [host boundary verification](../evolution/aos-17/evidence/host-boundary-verification.json).
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
@@ -760,13 +768,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất Final Review, checkpoint và durable handoff cho
-`aos17-w6-p1-t3d-genesis-lifecycle-envelope`, rồi claim duy nhất
-`aos17-w6-p1-t3e-composite-local-acceptance`. T3e phải dùng một fresh tuple gồm
-bounded registry aggregate loại đúng monolithic portability, rồi chỉ khi invocation
-A pass mới chạy standalone portability. Không rerun tuple `66/68` hoặc `66/67`,
-không tăng global timeout, không dispatch hosted, không chạy cumulative/release và
-không mở AOS-18 trước các replacement handoff.
+Checkpoint và durable handoff duy nhất
+`aos17-w6-p1-t3e-composite-local-acceptance`; sau khi Context Memory `FRESH` ở content
+commit mới được claim W6-P2 Cumulative Phase Review Gate. Không rerun các tuple đã
+consume, không dispatch hosted, không chạy release và không mở AOS-18 trước handoff.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

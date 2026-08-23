@@ -1,6 +1,6 @@
 # AOS-17 W6 — Remediation subplan cho local acceptance
 
-Trạng thái: **ACTIVE SUBPLAN — planning task T3c**
+Trạng thái: **T3d HANDED OFF; T3e VERIFIED — durable handoff pending**
 
 ## Authority và failure basis
 
@@ -86,6 +86,10 @@ Verification và Final Review:
 Handoff riêng phải bind exact content commit, selected invocation result, registry và
 manifest SHA-256; T3e chưa eligible trước durable handoff này.
 
+Kết quả: `PASS`; content checkpoint `44752b6`, Context handoff
+`handoff-c1ecee77136aae974978257b`, registry giữ `68` case và chỉ target case dùng
+explicit `120s` envelope.
+
 ## T3e — Fresh composite local acceptance
 
 Task ID: `aos17-w6-p1-t3e-composite-local-acceptance`.
@@ -134,6 +138,21 @@ Verification và Final Review:
 - lifecycle/Core, Genesis và Context doctors;
 - exact scope/capacity replay, claim-boundary challenge và zero unowned finding;
 - handoff riêng mới mở W6-P2 Cumulative Phase Review Gate.
+
+Kết quả verification tại tuple HEAD
+`2569329894304ffd5af7fd7cbe582c18ed4e690d`:
+
+- registry SHA-256 `e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1`;
+- manifest SHA-256 `4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad`,
+  Core `510/510`;
+- invocation A PASS `67/67`, exclude duy nhất `continuity-offline-portability`;
+- invocation B PASS `83/83`, đủ `11` shard và aggregate parity;
+- cả hai terminal invocation dùng attempt một, zero automatic retry và zero hosted
+  dispatch; union cover `68/68` registered case;
+- Pre-check Final Review `PASS`, zero blocker/material/unowned material finding;
+  Context doctor chỉ báo expected `CONTEXT_EVIDENCE_UNCOMMITTED` cho current-status
+  trong exact scope. Content checkpoint, refresh `FRESH` và durable T3e handoff vẫn
+  là prerequisite duy nhất trước W6-P2.
 
 ## Stop conditions
 

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "phase_id": "AOS-17",
   "task_id": "aos17-w6-p1-t3-local-aggregate",
-  "observed_at": "2026-08-23T11:07:25Z",
+  "observed_at": "2026-08-23T13:04:55Z",
   "base_commit": "f4d34ea3a487dcadce6ccc63e88014cf9adeb970",
-  "verdict": "STOP_AND_SPLIT",
+  "verdict": "PASS_AFTER_REMEDIATION",
   "registration": {
     "registry_cases_before": 66,
     "registry_cases_after": 68,
@@ -17,6 +17,7 @@
     "automatic_retries": 0
   },
   "initial_aggregate": {
+    "verdict": "STOP_AND_SPLIT",
     "command": "python3 .agents/_tools/run-agent-os-evals.py",
     "passed": 66,
     "total": 68,
@@ -203,6 +204,88 @@
       "unowned_material_findings": 0
     }
   },
+  "fresh_composite_acceptance": {
+    "task_id": "aos17-w6-p1-t3e-composite-local-acceptance",
+    "observed_at": "2026-08-23T13:04:55Z",
+    "verdict": "PASS",
+    "dependency_handoff": "handoff-c1ecee77136aae974978257b",
+    "tuple": {
+      "git_head": "2569329894304ffd5af7fd7cbe582c18ed4e690d",
+      "registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "manifest_sha256": "4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad",
+      "registry_cases": 68,
+      "manifest_entries": 510
+    },
+    "invocation_a": {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py --exclude-case-id continuity-offline-portability --summary-profile diagnostic --summary-step-name aos17-bounded-local-evals",
+      "passed": 67,
+      "total": 67,
+      "returncode": 0,
+      "selection_mode": "exclude",
+      "excluded_case_ids": [
+        "continuity-offline-portability"
+      ],
+      "spec_count": 68,
+      "attempt": 1,
+      "automatic_retries": 0,
+      "hosted_dispatches": 0
+    },
+    "invocation_b": {
+      "command": "python3 .agents/_tools/test-continuity-portability.py --summary-profile diagnostic --summary-step-name aos17-offline-portability",
+      "passed": 83,
+      "total": 83,
+      "returncode": 0,
+      "selected_shards": 11,
+      "selection_complete": true,
+      "aggregate_parity": true,
+      "case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "case_registry_sha256": "c55ed233053776e5d4e62f8a58943c63bf3ceda1bfcd8de8f888b88b163b27f8",
+      "attempts_per_shard": 1,
+      "automatic_retries": 0,
+      "failed": [],
+      "harness_errors": [],
+      "hosted_dispatches": 0
+    },
+    "coverage": {
+      "registered_case_union": "68/68",
+      "bounded_registry_cases": "67/67",
+      "excluded_registered_case_represented_by_standalone_portability": "continuity-offline-portability",
+      "standalone_portability_internal_cases": "83/83",
+      "orchestration_adversarial_and_recovery_cases_covered": true
+    },
+    "claim_boundary": {
+      "local_declared_envelope": true,
+      "hosted_claim": false,
+      "multi_platform_claim": false,
+      "field_maturity_claim": false,
+      "non_git_claim": false,
+      "aos18_opened": false
+    },
+    "final_review": {
+      "verdict": "PASS",
+      "scope_preserved": true,
+      "capacity": {
+        "writable_paths": 4,
+        "source_registry_or_manifest_mutation": 0,
+        "documentation_data_positive_line_ceiling": 260,
+        "terminal_invocations": 2,
+        "automatic_retries": 0,
+        "hosted_dispatches": 0
+      },
+      "checks": {
+        "documentation_governance": "6/6",
+        "phase_review_contract": "6/6",
+        "lifecycle": "BOUND",
+        "core_manifest": "510/510",
+        "genesis": "confirmed-revision-2",
+        "context_memory": "STALE_EXPECTED_CONTEXT_EVIDENCE_UNCOMMITTED; refresh required after content checkpoint",
+        "json_and_diff": "PASS"
+      },
+      "blocker_findings": 0,
+      "material_findings": 0,
+      "unowned_material_findings": 0
+    }
+  },
   "replacement_tasks": [
     {
       "id": "aos17-w6-p1-t3a-update-planner-envelope",
@@ -273,7 +356,8 @@
     "release_diff_sha256": "f83db5dfceac1052d883cda6d1e18bfd552bf7ecca1c1f702dcca377915881ae"
   },
   "claim_boundary": {
-    "aggregate_pass_claimed": false,
+    "initial_aggregate_pass_claimed": false,
+    "fresh_composite_local_acceptance_pass_claimed": true,
     "runtime_regression_claimed": false,
     "hosted_claim": false,
     "multi_platform_claim": false,
@@ -288,5 +372,5 @@
     "source_or_runtime_mutation": false,
     "replacement_owners_and_acceptance_declared": true
   },
-  "next_action": "Complete T3d Final Review, checkpoint and durable handoff; then claim only aos17-w6-p1-t3e-composite-local-acceptance for one fresh composite tuple."
+  "next_action": "Checkpoint and durably hand off aos17-w6-p1-t3e-composite-local-acceptance; only then claim W6-P2 cumulative review. Do not dispatch hosted verification, release AOS-17 or open AOS-18 from this local tuple."
 }
