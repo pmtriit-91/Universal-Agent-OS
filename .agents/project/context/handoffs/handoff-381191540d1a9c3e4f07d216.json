@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "handoff-381191540d1a9c3e4f07d216",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+  "from_owner": "codex-primary",
+  "to_owner": "",
+  "base_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2",
+  "created_at": "2026-08-23T15:21:44Z",
+  "verified_outcomes": [
+    "At content commit 5b3ad5ed33e21c6b05f18b9c7aed8968224663b2, TDD RED observed 10/11 with only the deterministic new-path initialization race regression failing on predecessor bytes.",
+    "The preserved smallest source fix writes initialized metadata to a unique same-directory file and atomically hard-links it into the absent canonical path without replacing a canonical inode after publication.",
+    "Focused GREEN is 11/11; post-fix C15 stress is 500/500 with exactly one winner, one TRANSACTION_LOCK_BUSY loser and a valid target on every invocation, with zero retry.",
+    "Shared-lock consumer regressions pass 6/6 + 6/6 + 16/16 + 17/17 + 20/20 + 7/7, and all orchestration owner suites pass 265/265.",
+    "Core and lifecycle pass 510/510 and BOUND with working manifest aos17-w6-t1e2-shared-lock-preservation-working; documentation and phase-review contracts pass 6/6 + 6/6.",
+    "Capacity used 75/160 source-test growth lines, 1/16 focused cases and 500/500 stress invocations; no hosted run or automatic retry was used.",
+    "STOP_AND_SPLIT was triggered because the aggregate stale-lock wrapper owns an exact expected count of 10 while the primitive now has 11 cases, and that wrapper is outside the admitted seven-path scope. Preserved source/test hashes and the failing dependent contract are recorded in diagnosis evidence."
+  ],
+  "unresolved_risks": [
+    "The aggregate stale-lock wrapper currently reports failure solely because expected_handed_off_cases remains 10; full portability acceptance and T1e2 completion are therefore not claimed.",
+    "The local ruff EXE001 finding on the primitive fixture is byte-for-byte present at HEAD and is not introduced by T1e2; any hygiene remediation must be separately admitted rather than absorbed into this concurrency fix.",
+    "Cross-platform hard-link behavior has not yet received a fresh hosted tuple. Run 32645511033 remains consumed and release-blocking; T1f and terminal remain blocked."
+  ],
+  "next_action": "Commit this STOP_AND_SPLIT handoff and refresh Context Memory to FRESH. Then claim a bounded T1e2b replacement owning only the stale-lock wrapper cardinality, working manifest, diagnosis/release evidence, current status and the remediation plan projection. Keep the preserved source fix and primitive regression read-only unless verification proves a separate defect; replay full focused, portable, Core, static and governance checks before T1f.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e",
+      "git_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+      "sha256": "e00fde65f359d0fc98b83954babb6827a49dd32e3ae15d0fce5b26c1f8fd64e9",
+      "git_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2"
+    },
+    {
+      "path": ".agents/_tools/continuity_portability/test_stale_lock.py",
+      "sha256": "5d3bce31f246567b24bdee6517cac7bab03b54b4e6a970380b87eb342b9a9ebe",
+      "git_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+      "sha256": "47011e57399011011710d742075c317dfd8518e81476495e8f647c1c94fced31",
+      "git_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "2cf58913b8149b88e94c4e364a9dfe7442745635aa98af7d13791d47fda054c5",
+      "git_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "aaf7bae69875ee2682d727f685e05601970d50b5cd30793006d5fa1e98ad8171",
+      "git_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2"
+    }
+  ],
+  "content_sha256": "218c9fc6fe6632959934098ae0a0045d3ffe0bb8c9b86c95faaf45806c051abf"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000364",
+  "sequence": 364,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+      "title": "TDD-remediate the shared transaction lock initialization race",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "5b3ad5ed33e21c6b05f18b9c7aed8968224663b2",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T15:15:11Z",
+      "updated_at": "2026-08-23T15:21:44Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+        "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+        ".agents/project/context/handoffs/handoff-3af0725ab9843fc606a25f0a.json",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000363",
+  "successor": null
+}
