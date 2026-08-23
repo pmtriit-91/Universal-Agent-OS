@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000352",
+  "sequence": 352,
+  "records": [
+    {
+      "id": "aos17-w6-p1-t3b-composite-local-acceptance",
+      "title": "Freeze complete composite local acceptance without nested aggregate timeout",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "7a9b73aa7549dd0a8f34fe8ced94860133912e19",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T11:30:33Z",
+      "updated_at": "2026-08-23T11:52:24Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8fbb7de159cb95421f5f7fd4.json",
+        ".agents/project/context/handoffs/handoff-eb01cb3b61c4b7763fc97afa.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000351",
+  "successor": null
+}

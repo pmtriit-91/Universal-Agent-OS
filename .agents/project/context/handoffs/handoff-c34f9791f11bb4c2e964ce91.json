@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c34f9791f11bb4c2e964ce91",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p1-t3b-composite-local-acceptance",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "7a9b73aa7549dd0a8f34fe8ced94860133912e19",
+  "created_at": "2026-08-23T11:52:24Z",
+  "verified_outcomes": [
+    "The bounded aggregate excluding only continuity-offline-portability completed 66/67; project-genesis-derived-lifecycle alone timed out at the registry default 30-second ceiling with process-tree termination, attempt one and zero automatic retry.",
+    "Fail-fast discipline kept the standalone portability invocation NOT_RUN because invocation A had already consumed the composite tuple; no aggregate, portability, hosted or runtime-regression PASS was claimed.",
+    "The same current Genesis lifecycle child suite passed 18/18 in 8.86 seconds outside the consumed tuple, so triage identifies an implicit supervision envelope and retains transient resource pressure as a credible alternative rather than claiming an assertion defect."
+  ],
+  "unresolved_risks": [
+    "Complete local acceptance remains unverified. A replacement plan must isolate the Genesis lifecycle case envelope from a later fresh composite tuple without changing the global timeout or retry policy."
+  ],
+  "next_action": "Claim only aos17-w6-p1-t3c-local-acceptance-remediation-plan. Create a docs-only two-node subplan for an explicit Genesis lifecycle eval envelope followed by one fresh composite acceptance tuple; do not mutate the registry inside T3c, rerun either consumed tuple, dispatch hosted verification, start cumulative review or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "d6af042beffe07e9c5ec20f0320a2dcce1875fc7795603c0c24f0bca5d1f7f51",
+      "git_commit": "7a9b73aa7549dd0a8f34fe8ced94860133912e19"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+      "sha256": "cf72c5fe85b01a60deb6496cac638b83788c88ff28dcfe1a7441e86b1ff25731",
+      "git_commit": "7a9b73aa7549dd0a8f34fe8ced94860133912e19"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5749fe656a61e942e133a4ff6fe83e3e3f516388ee379506d98f822a2c426ff9",
+      "git_commit": "7a9b73aa7549dd0a8f34fe8ced94860133912e19"
+    }
+  ],
+  "content_sha256": "9c8a383d697378bb854c326874049a75fae63370408d7aadb7862ac668f56577"
+}
