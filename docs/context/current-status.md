@@ -24,16 +24,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   [cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
   [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
 
-- **Release preflight fail-fast trước hosted dispatch.** Fresh local tuple tại
+- **Release preflight fail-fast đã có bounded whitespace remediation.** Fresh local
+  tuple tại
   `63c6c6b` pass `67/67 + 83/83`, attempt một, zero retry, Core `510/510`; nhưng
   committed-whitespace range từ verified manifest AOS-16 `0637f53` phát hiện
   `docs/evolution/aos-16/handoff.md:77` có surplus blank line ở EOF từ commit
   `56b5995`. Hosted dispatch count giữ `0`, working manifest không đổi và chưa có
-  verified-release claim. Finding `AOS17-REL-F1` có owner trong finite replacement
-  graph; phải handoff failure evidence, lập docs-only remediation plan, sửa đúng một
-  dòng lịch sử rồi chạy fresh release tuple. Evidence:
+  verified-release claim. Finding `AOS17-REL-F1` đã có failure handoff và docs-only
+  remediation plan; graph giữ fresh release tuple là successor bắt buộc. Evidence:
   [release verification](../evolution/aos-17/evidence/release-verification.json),
   [remediation plan](../evolution/aos-17/analysis/w6-release-whitespace-remediation.md).
+  T1b sau đó xóa đúng một surplus EOF blank line tại commit `46740e2`; current SHA
+  là `e7476e…`, original SHA `25188f…` cùng terminal receipt `handoff-8b968…` vẫn
+  Git-reachable. Committed whitespace `0637f53..46740e2`, docs/phase `6/6 + 6/6`,
+  Lifecycle `BOUND`, Core `510/510` và Genesis confirmed đều pass. Đây chưa phải
+  release: T1c bắt buộc chạy fresh local/hosted tuple và two-commit provenance.
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -795,11 +800,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và durable handoff docs-only
-`aos17-w6-p3-t1a-release-remediation-plan`; sau khi Context Memory `FRESH`, claim
-đúng `aos17-w6-p3-t1b-remediate-committed-whitespace`. Không dispatch hosted trong
-T1b, không sửa whitespace ngoài exact scope, không claim terminal handoff và không
-mở AOS-18.
+Checkpoint và durable handoff
+`aos17-w6-p3-t1b-remediate-committed-whitespace`; sau khi Context Memory `FRESH`,
+claim đúng `aos17-w6-p3-t1c-fresh-verified-release`. Không tái sử dụng local tuple
+cũ, không claim terminal handoff trước verified manifest và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

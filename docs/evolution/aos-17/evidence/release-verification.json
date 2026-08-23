@@ -2,7 +2,7 @@
   "schema_version": 1,
   "phase_id": "AOS-17",
   "task_id": "aos17-w6-p3-t1-verified-release",
-  "status": "replacement-plan-defined-before-remediation",
+  "status": "whitespace-remediated-awaiting-t1b-handoff",
   "verdict": "STOP_AND_SPLIT",
   "recorded_at": "2026-08-23T13:55:18Z",
   "source_freeze": {
@@ -99,7 +99,7 @@
   ],
   "replacement_plan": {
     "task_id": "aos17-w6-p3-t1a-release-remediation-plan",
-    "status": "planned-awaiting-durable-handoff",
+    "status": "t1b-verified-awaiting-durable-handoff",
     "path": "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
     "dependency_order": [
       "aos17-w6-p3-t1a-release-remediation-plan",
@@ -109,6 +109,47 @@
     ],
     "hosted_dispatches_authorized_before_t1c": 0,
     "manifest_mutations_authorized_before_t1c": 0
+  },
+  "whitespace_remediation": {
+    "task_id": "aos17-w6-p3-t1b-remediate-committed-whitespace",
+    "status": "verified",
+    "content_commit": "46740e28fa165b53f58079c793369c01a1172311",
+    "path": "docs/evolution/aos-16/handoff.md",
+    "change": "0 insertions, 1 semantic-neutral EOF blank-line deletion",
+    "before_sha256": "25188f2b19a1075e3625578fd654f0bd60ae00eff3f88704bde562735d95f9c6",
+    "after_sha256": "e7476e16587068a0f3dfd22b00a4ebde7f6fb44bdb6e3cffe47277ee6ccbf306",
+    "historical_receipt_id": "handoff-8b968639ccff5aea984d1692",
+    "historical_evidence_commit": "56b59951bf0b861ed2cde02134ca0150ee1b0a5c",
+    "historical_blob_reachable": true,
+    "historical_blob_sha256": "25188f2b19a1075e3625578fd654f0bd60ae00eff3f88704bde562735d95f9c6",
+    "verification": {
+      "committed_whitespace_range": "0637f53c725b05cbd80f98c2b348c54514749dd9..46740e28fa165b53f58079c793369c01a1172311 pass",
+      "git_diff_check": "pass",
+      "documentation_governance": "6/6",
+      "phase_review_contract": "6/6",
+      "lifecycle": "BOUND",
+      "core": "510/510",
+      "genesis": "confirmed revision 2"
+    },
+    "capacity": {
+      "historical_document_delta": "1/1 deletion",
+      "source_test_growth_lines": "0/0",
+      "manifest_mutated": false,
+      "hosted_dispatches": 0,
+      "automatic_retries": 0
+    },
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 0,
+      "unowned_material_findings": 0,
+      "reviewer_relation": "correlated-self-review"
+    },
+    "claim_limits": [
+      "The current projection is whitespace-clean; the immutable historical blob and receipt remain Git-reachable at their original hash.",
+      "This remediation does not create a verified release or authorize reuse of the earlier local tuple.",
+      "Hosted CI, manifest mutation, terminal handoff and AOS-18 remain blocked until their declared successors."
+    ]
   },
   "final_review": {
     "verdict": "PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY",
