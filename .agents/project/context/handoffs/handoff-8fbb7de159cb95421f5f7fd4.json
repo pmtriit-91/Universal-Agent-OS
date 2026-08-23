@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8fbb7de159cb95421f5f7fd4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p1-t3a-update-planner-envelope",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "9a464e55bd45a1e62cb988a8d2ea4f7bbf0c8ffb",
+  "created_at": "2026-08-23T11:24:31Z",
+  "verified_outcomes": [
+    "update-planner-preservation now declares its witnessed 120-second case envelope while command, global default, result semantics and zero-retry policy remain unchanged.",
+    "The canonical selected eval passes 1/1 with return code 0, no timeout, one attempt and zero automatic retry; diagnostics contracts pass 13/13 and working manifest remains valid at 510/510 entries.",
+    "Final Review passes with documentation and phase-review contracts 6/6 plus 6/6, Core 510/510 and zero hosted dispatch."
+  ],
+  "unresolved_risks": [
+    "Complete local acceptance remains unverified until the bounded non-monolithic eval aggregate and standalone 83-case portability aggregate pass in one new composite tuple."
+  ],
+  "next_action": "Claim only aos17-w6-p1-t3b-composite-local-acceptance, update the decomposition acceptance to the versioned composite pattern, run one new bounded eval aggregate excluding only continuity-offline-portability and then one standalone 83-case portability aggregate. Do not dispatch hosted verification, start cumulative review, release AOS-17 or open AOS-18.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "fdbb7c8c53be475f7fec6fab30d032486a288333576ddfaf74d16e1646995d74",
+      "git_commit": "9a464e55bd45a1e62cb988a8d2ea4f7bbf0c8ffb"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+      "sha256": "8a9f9426c42a36e3725bbd87ee01016a6baa30b85bdfa18baf23c98c0e5f4381",
+      "git_commit": "9a464e55bd45a1e62cb988a8d2ea4f7bbf0c8ffb"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "4863c2363576539a1b887212f09afc07b0b35910db689c000b338418ec53c05b",
+      "git_commit": "9a464e55bd45a1e62cb988a8d2ea4f7bbf0c8ffb"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b381b0ee086126541b156df9e28719e3728c44da78851b3fb16252fcb1d4dd87",
+      "git_commit": "9a464e55bd45a1e62cb988a8d2ea4f7bbf0c8ffb"
+    }
+  ],
+  "content_sha256": "abd557e5f788d29c15a35a2afc9d108d2bac0ebffbe13b65d8e3e7b8fed7c32c"
+}

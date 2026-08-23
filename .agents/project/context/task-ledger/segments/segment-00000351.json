@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000351",
+  "sequence": 351,
+  "records": [
+    {
+      "id": "aos17-w6-p1-t3a-update-planner-envelope",
+      "title": "Bind update planner eval to its witnessed bounded timeout",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9a464e55bd45a1e62cb988a8d2ea4f7bbf0c8ffb",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T11:18:58Z",
+      "updated_at": "2026-08-23T11:24:31Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-eb01cb3b61c4b7763fc97afa.json",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        ".agents/evals/agent-os-evals.json",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000350",
+  "successor": null
+}
