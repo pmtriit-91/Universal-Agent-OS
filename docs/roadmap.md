@@ -442,11 +442,13 @@ Terminal summary và claim limits:
 
 Trạng thái: **ACTIVE — W0–W5 và W6 local evidence đã durable handoff; current
 Cumulative Phase Review Gate `PASS_AFTER_REMEDIATION`. W6-P3 whitespace remediation
-đã pass, nhưng fresh hosted run #121 `STOP_AND_SPLIT`: macOS/Windows pass, Ubuntu
-fail duy nhất case `aos17-orchestration-adversarial-concurrency` tại `66/67`.
-Verified release và terminal handoff còn pending; run đã consumed, không rerun.
-Finite successor giữ thứ tự plan → bounded diagnosis → conditional TDD shared-lock
-remediation → fresh release. Root cause còn `UNKNOWN`; AOS-18 chưa mở.**
+và Linux shared-lock remediation đã pass. Fresh hosted run #122 vẫn
+`STOP_AND_SPLIT`: Linux/macOS pass `67/67 + 83/83`; Windows behavioral pass `67/67`
+nhưng portability chỉ `76/83` vì `restore-diff-output-bound` timeout tại declared
+ceiling `120s`. Verified release và terminal handoff còn pending; run đã consumed,
+không rerun. Finite successor bắt đầu bằng bounded diagnosis, chỉ cho phép TDD
+mutation nếu chứng minh defect rồi mới chạy fresh replacement release. Root cause
+Windows còn `UNKNOWN`; AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project

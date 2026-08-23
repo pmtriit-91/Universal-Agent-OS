@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
-  "status": "t1e2b-verified-awaiting-durable-handoff",
+  "task_id": "aos17-w6-p3-t1f-fresh-verified-release",
+  "status": "t1f-hosted-failed-awaiting-durable-handoff",
   "verdict": "STOP_AND_SPLIT",
-  "recorded_at": "2026-08-23T14:50:00Z",
+  "recorded_at": "2026-08-23T16:20:00Z",
   "source_freeze": {
-    "head": "1ae40aec3f74d319fa2e4db4034e569caf81b091",
-    "origin_main": "1ae40aec3f74d319fa2e4db4034e569caf81b091",
+    "head": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
+    "origin_main": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
     "previous_verified_manifest_commit": "0637f53c725b05cbd80f98c2b348c54514749dd9",
     "previous_verified_manifest_commit_is_ancestor": true,
-    "working_manifest_release_id": "aos17-w6-genesis-lifecycle-envelope-working",
-    "working_manifest_sha256": "4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad",
+    "working_manifest_release_id": "aos17-w6-t1e2b-cardinality-verification-working",
+    "working_manifest_sha256": "69866dbacc24fb43b677c3bfc109391c6f571a1135960bd7cc4ccee9ea1f2e88",
     "working_manifest_entries": 510,
     "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
     "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82"
@@ -19,19 +19,23 @@
   "local_tuple": {
     "attempt": 1,
     "automatic_retries": 0,
+    "invocation_disclosure": {
+      "initial_invocation": "behavioral output reported 67/67 but the compact-summary sink failed because its declared runtime output directory did not exist; stdout was not accepted as release evidence",
+      "accepted_invocation": "manually invoked after creating the ignored runtime output directory; every underlying case remained attempt 1 and automatic retries remained zero"
+    },
     "bounded_behavioral_evals": {
       "passed": 67,
       "total": 67,
-      "duration_seconds": 223.264,
-      "summary_sha256": "f6fbab051824ffeb2a0ee0ed8f3875efc36b982450d50b51ab995092ff208a2d"
+      "duration_seconds": 218.287,
+      "summary_sha256": "1ef2b02a70c97a82f808aa8f0a4ef5437474ad7fc5b4268b43bb98e7060a78d7"
     },
     "offline_portability": {
       "passed": 83,
       "total": 83,
       "shards_passed": 11,
       "shards_total": 11,
-      "duration_seconds": 135.261,
-      "summary_sha256": "7fe022b78a0b1b8a98c4f07dea3de75b55693330a365587fdccca5895c9c7de8"
+      "duration_seconds": 133.911,
+      "summary_sha256": "b93cdf603eae0dd90cb84a97bd5005405af2e8dac6f1b2b10d4343f89ca40568"
     },
     "union_registry_cases": "68/68",
     "core": "510/510",
@@ -53,7 +57,7 @@
     }
   },
   "pre_dispatch_gate": {
-    "committed_whitespace_range": "0637f53c725b05cbd80f98c2b348c54514749dd9..1ae40aec3f74d319fa2e4db4034e569caf81b091 pass",
+    "committed_whitespace_range": "0637f53c725b05cbd80f98c2b348c54514749dd9..c00eac1a6c239c3e4299676892a70cf75209fb2a pass",
     "git_diff_check": "pass",
     "core": "510/510",
     "routing": "pass",
@@ -65,47 +69,64 @@
     "automatic_retries": 0,
     "status": "completed",
     "conclusion": "failure",
-    "run_id": 32645511033,
-    "run_number": 121,
+    "run_id": 32649916177,
+    "run_number": 122,
     "run_attempt": 1,
-    "run_url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/32645511033",
-    "head_sha": "1ae40aec3f74d319fa2e4db4034e569caf81b091",
+    "run_url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/32649916177",
+    "head_sha": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
     "range_base": "0637f53c725b05cbd80f98c2b348c54514749dd9",
-    "created_at": "2026-08-23T14:28:00Z",
-    "completed_at": "2026-08-23T14:49:32Z",
+    "created_at": "2026-08-23T15:52:35Z",
+    "completed_at": "2026-08-23T16:18:44Z",
     "jobs": {
       "ubuntu": {
-        "job_id": 97209058760,
-        "conclusion": "failure",
-        "bounded_behavioral_evals": "66/67",
-        "failed_case": "aos17-orchestration-adversarial-concurrency",
-        "diagnostic_sha256": "f3120ebe3f4ffe3d48e0e4f3b18029f725c7a87b33f7b143c4c5383d05afd893",
-        "portability": "not-run-after-fail-fast",
-        "artifact_id": 9494766823,
-        "artifact_sha256": "e4f28a2972d3c15e1924bb9e2a3818b958e93fc0d868d34df919c340a7a808bc",
-        "summary_sha256": "228b8cef8e473fea2809e77041ae932a625a95e6767148ae8cb4cd898b48b50d"
+        "job_id": 97219780355,
+        "conclusion": "success",
+        "bounded_behavioral_evals": "67/67",
+        "portability": "83/83",
+        "artifact_id": 9495902655,
+        "artifact_sha256": "9335ff75966a47563659e6f33c5650ff069aecb3bcde852a263cf8fef9b580f5",
+        "eval_summary_sha256": "2985731e5b89f60f3017641d5ff5e2f189214f8d67743253237c17848cf37400",
+        "portability_summary_sha256": "374ef766cb0f7ac35590eef8a8f633742283cc87eec6718230c56ed086a46aa5"
       },
       "macos": {
-        "job_id": 97209058851,
+        "job_id": 97219780379,
         "conclusion": "success",
         "bounded_behavioral_evals": "67/67",
         "portability": "83/83",
-        "artifact_id": 9494811193,
-        "artifact_sha256": "b689080f01390541b02d665e335d172f528e71aea97dbe5854ce94cbb61da2ff",
-        "eval_summary_sha256": "cb46a59f1e72df331cf5b03bbfecd66b437a9884791eacb5d9ca0db927be3065",
-        "portability_summary_sha256": "54c7bc3fc211812e6c315d6cfde74796a4edfe1a0d0d0bbbfc7c9837b5e99449"
+        "artifact_id": 9495937523,
+        "artifact_sha256": "11a6f941a4ecabe3a32e265fe075db93c62b1a2e7e9e3f29a99aa7625f4470be",
+        "eval_summary_sha256": "748be51fc24bf95bc27519f460bfc6e49432193146d89f2585b26cb59a299780",
+        "portability_summary_sha256": "a3b2c383a244cc7fc2fb10160a3de180a0afcd1202915da2d2cdabe5a38aad7e"
       },
       "windows": {
-        "job_id": 97209058840,
-        "conclusion": "success",
+        "job_id": 97219780263,
+        "conclusion": "failure",
         "bounded_behavioral_evals": "67/67",
-        "portability": "83/83",
-        "artifact_id": 9495029318,
-        "artifact_sha256": "c0189e8ee89fc47d1830282bd67b7b2ad5d626976fa432f1f3fac8c9decff581",
-        "eval_summary_sha256": "7ad96b3ed036989e311090d59c91919c2c909dcf2a40efa3ad9743cab412e243",
-        "portability_summary_sha256": "38cd1a02adfb90720398ed07277606b85505200c68fae1c63b35a82da36cd04a"
+        "portability": "76/83",
+        "failed_shard": "restore-rollback-and-diff-bounds",
+        "failed_scenario": "restore-diff-output-bound",
+        "timeout_seconds": 120,
+        "portability_conclusion": "timed_out",
+        "whitespace": "skipped-after-portability-failure",
+        "artifact_id": 9496239173,
+        "artifact_sha256": "feb6cfda964c8e4bc00c72e9f94a25d7b8f7c7ea21ba0df6af6d292cd4b9a3c8",
+        "eval_summary_sha256": "df77490e5ad162fa2cb319abc0b3d42e550abf10efcb2f633d8cabacc7ab7526",
+        "portability_summary_sha256": "76435988b7460558ce90251354841d91f8af73a86fca61ee8a0849dd8111c1e1"
       }
     }
+  },
+  "windows_portability_failure": {
+    "reason_code": "WINDOWS_RESTORE_DIFF_OUTPUT_BOUND_TIMEOUT",
+    "observed": "restore-rollback-and-diff-bounds timed out in restore-diff-output-bound at the declared 120-second shard ceiling",
+    "aggregate_effect": [
+      "SHARD_TIMEOUT",
+      "AGGREGATE_CASE_REGISTRY_MISMATCH",
+      "AGGREGATE_PARITY_FAILED"
+    ],
+    "root_cause": "UNKNOWN",
+    "canonical_source_mutated": false,
+    "claim_boundary": "Compact evidence proves the hosted Windows timeout and its aggregate effect only; it does not prove whether the cause is a runtime defect, fixture behavior, process supervision, output-volume cost, or a Windows-specific acceptance-envelope mismatch.",
+    "required_successor": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan"
   },
   "manifest_transaction": {
     "mutated": false,
@@ -186,6 +207,12 @@
         "docs/context/current-status.md"
       ],
       "acceptance": "A new local tuple and one new hosted Ubuntu/macOS/Windows tuple pass at a new pinned source freeze before two-commit verified-release provenance is created."
+    },
+    {
+      "id": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
+      "dependency": "aos17-w6-p3-t1f-fresh-verified-release STOP_AND_SPLIT handoff",
+      "provisional_scope": "documentation-only finite diagnosis/remediation/replacement-release graph",
+      "acceptance": "Bind a read-only focused Windows diagnosis first, allow bounded TDD mutation only if evidence proves a defect, and require another fresh local plus one new hosted tuple before verified-release provenance."
     }
   ],
   "replacement_plan": {
@@ -326,7 +353,7 @@
   },
   "final_review": {
     "verdict": "PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY",
-    "release_acceptance": "failed-hosted-linux-66-of-67",
+    "release_acceptance": "failed-hosted-windows-portability-76-of-83",
     "blockers": 1,
     "material_findings": 1,
     "unowned_material_findings": 0,
@@ -336,8 +363,9 @@
     "automatic_retries": 0
   },
   "claim_limits": [
-    "The passing local, macOS and Windows results do not override the failed required Ubuntu result.",
-    "Run 32645511033 is consumed and will not be rerun; its Linux failure remains release-blocking until a separately claimed remediation and fresh replacement tuple pass.",
+    "The passing local, Linux and macOS tuples plus the passing Windows behavioral result do not override the failed required Windows portability result.",
+    "Run 32649916177 is consumed and will not be rerun; its Windows timeout remains release-blocking until a separately claimed diagnosis/remediation graph and fresh replacement tuple pass.",
+    "The timeout is observed evidence, not proof of a canonical runtime defect or permission to enlarge an acceptance envelope.",
     "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
     "The replacement graph is bounded remediation authority only after this task receives a durable handoff."
   ]

@@ -9,7 +9,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 ## Trạng thái hiện tại đã verify
 
 - **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate hiện
-  `PASS_AFTER_REMEDIATION`; W6-P3 hosted release đang `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
+  `PASS_AFTER_REMEDIATION`; W6-P3 hosted release vẫn `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
   W6 đạt adversarial `20/20`, repeated `500/500`, declared critical recovery set
@@ -19,8 +19,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   review scope; còn `0` blocker, `0` material finding mở, `0` unowned material
   finding. Reviewer relation là `correlated`, không claim independent review.
   Host adapter vẫn `NOT_ACTIVATED`; không claim field,
-  non-Git, absolute safety hoặc AOS-18 authority. W6-P3 chỉ eligible sau content
-  checkpoint, durable review handoff và Context Memory `FRESH`. Evidence:
+  non-Git, absolute safety hoặc AOS-18 authority. W6-P3 đã vượt content checkpoint,
+  durable review handoff và Context Memory `FRESH`, nhưng hosted Windows portability
+  ở run #122 đang là blocker mới. Evidence:
   [cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
   [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
 
@@ -67,8 +68,27 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   full portability đạt `83/83` trên `11/11` shard trong `135.98s`, attempt một và
   zero retry. Shared-lock source SHA `9efd4acd…` và primitive SHA `e00fde65…` không
   đổi; working manifest `aos17-w6-t1e2b-cardinality-verification-working` giữ Core
-  `510/510`. Task hiện verified chờ durable handoff, zero hosted dispatch; T1f vẫn
-  blocked đến handoff và Context Memory `FRESH`.
+  `510/510`. Task đã durable handoff tại
+  `handoff-e238572b8bff1e09c0f40c05`; Context Memory sau refresh `c00eac1` là
+  `FRESH`, nên T1f đã được claim trên exact source freeze đó.
+
+- **Fresh T1f hosted run #122 fail Windows portability và đã bị consume.** Local
+  accepted tuple đạt `67/67 + 83/83`, attempt một, zero automatic retry; invocation
+  behavioral đầu cũng báo `67/67` nhưng compact-summary sink không tồn tại nên stdout
+  không được dùng làm release evidence, sau đó mới chạy manual accepted invocation
+  với output directory ignored hợp lệ. Pre-dispatch Core `510/510`, routing,
+  vendor/skills, committed whitespace và Git diff đều pass. Hosted run
+  `32649916177` dùng exact head/origin `c00eac1`, range base `0637f53`, workflow
+  digest `306350f…`, dispatch đúng một lần, attempt một, zero retry. Linux/macOS cùng
+  pass `67/67 + 83/83`; Windows behavioral pass `67/67` nhưng portability chỉ
+  `76/83`: shard `restore-rollback-and-diff-bounds` timeout tại scenario
+  `restore-diff-output-bound` với declared ceiling `120s`, kéo theo
+  `SHARD_TIMEOUT`, registry mismatch và parity failure; whitespace Windows bị skip
+  sau upstream failure. Compact artifacts đã hash-bind trong release evidence.
+  Root cause còn `UNKNOWN`; chưa có quyền sửa source hoặc nới timeout. Verified
+  manifest không được tạo. Successor bắt buộc là docs-only finite remediation plan
+  → read-only focused Windows diagnosis → conditional bounded TDD remediation nếu
+  defect được chứng minh → fresh replacement release tuple.
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -830,13 +850,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Commit và durable handoff cho
-`aos17-w6-p3-t1e2b-stale-lock-cardinality-verification`; sau khi Context Memory
-`FRESH`, claim T1f fresh verified-release replacement trên source freeze mới. T1f
-phải chạy lại toàn bộ local tuple, release-policy gates và đúng một hosted
-Ubuntu/macOS/Windows tuple; không nới adversarial oracle, không rerun run #121,
-không tái sử dụng passing partial tuple, không claim terminal trước verified manifest
-và không mở AOS-18.
+Commit và durable handoff failure evidence cho
+`aos17-w6-p3-t1f-fresh-verified-release`; sau khi Context Memory `FRESH`, claim
+`aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan` với scope docs-only. Plan
+phải phân rã hữu hạn diagnosis → conditional TDD remediation → fresh replacement
+release; không suy timeout thành runtime defect, không nới envelope trước evidence,
+không rerun run #122, không tái sử dụng passing partial tuple, không claim terminal
+trước verified manifest và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
