@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
+  "status": "diagnosed-awaiting-durable-handoff",
+  "verdict": "STOP_AND_SPLIT",
+  "recorded_at": "2026-08-23T17:02:10Z",
+  "source": {
+    "head": "1524e05a58dbb7aa09aa12e7fa52e05585767c87",
+    "origin_main": "1524e05a58dbb7aa09aa12e7fa52e05585767c87",
+    "hosted_run_id": 32649916177,
+    "hosted_run_number": 122,
+    "hosted_job_id": 97219780263,
+    "hosted_source_head": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
+    "hosted_range_base": "0637f53c725b05cbd80f98c2b348c54514749dd9",
+    "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+    "windows_portability_summary_sha256": "76435988b7460558ce90251354841d91f8af73a86fca61ee8a0849dd8111c1e1",
+    "windows_artifact_sha256": "feb6cfda964c8e4bc00c72e9f94a25d7b8f7c7ea21ba0df6af6d292cd4b9a3c8",
+    "targeted_job_log_sha256": "d33a8dfc2f46e6748fa3738f2afd07fc62601c607c37e3e5979deda0b4619809",
+    "redacted_timing_excerpt_lines": "1460-1495",
+    "redacted_timing_excerpt_sha256": "eff63aaa39c86e017736a73d764dbd1ed3588175985ba3cd43debe2f067ed233",
+    "source_sha256": {
+      "aggregate_runner": "da5a9b958e46162c10719f666d662f5948b3de2297f570057bb1aec7dfc7ae89",
+      "supervisor": "660413ac8559e35aca19560a8d02de8e3e12dd553e009564b9b26f800907d9fb",
+      "restore_shard": "f2957d71b0cd96c25cd83e4cfdf84501e33b6e46adcbc9340066f3adcc444207",
+      "restore_test_support": "d4fbf013e26c854242419c3786311341bbab8538f3d00e8c16caf3b9af881148",
+      "portability_facade": "81fe1444a2221377dbaf20939fd159745a11a7c2d6c504911d4cbeaa96b4b6b4",
+      "export_service": "4e7bf4558a8610f83acd0f111edd4741c1f5239fde8ea328c0dde7d62cfd5ca6",
+      "restore_stage_plan": "85e408794385ae994dda1236b88659b6d64dc1c940f3f6b2f2e58a367b4c689e",
+      "restore_target_analysis": "f9642ccfb61228ab882d914b4d4e771a1dbffaa145ee114b7df873ea56a9b5b6",
+      "restore_plan_validation": "a01a3024bf89facadeefae4fe95cf05962a3ddae05603dbcc857f391b7a16fd6",
+      "transaction_lock": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e"
+    }
+  },
+  "classification": {
+    "cause": "UNKNOWN",
+    "cause_confidence": "medium",
+    "pressure_signal": "STRONG_ENVELOPE_PRESSURE",
+    "mutation_disposition": "NO_MUTATION_JUSTIFIED",
+    "canonical_source_mutated": false,
+    "timeout_contract_mutated": false,
+    "reason": "The evidence proves that a shard-wide 120-second budget was exhausted after the first scenario consumed 100.5 seconds, leaving the final scenario about 18.906 seconds. It does not prove final-scenario completion on current Windows source, a 120-to-180 success boundary, or an exact defective primitive.",
+    "claim_boundary": "NO_MUTATION_JUSTIFIED means current evidence does not authorize mutation; it does not mean absence of a runtime defect has been proven."
+  },
+  "observations": {
+    "hosted_windows_boundary": {
+      "supervisor_started_at": "2026-08-23T16:16:32.4210148Z",
+      "first_scenario_started_at": "2026-08-23T16:16:32.6620709Z",
+      "first_scenario_duration_seconds": 100.5,
+      "first_scenario_cases": "6/6",
+      "final_scenario_started_at": "2026-08-23T16:18:13.1922064Z",
+      "timeout_at": "2026-08-23T16:18:32.0985346Z",
+      "final_scenario_observed_window_seconds": 18.906,
+      "last_heartbeat_elapsed_seconds": 117.9,
+      "last_heartbeat_worker_exited": false,
+      "aggregate_portability": "76/83",
+      "automatic_retries": 0
+    },
+    "protocol_semantics": {
+      "deadline": "The 120-second deadline covers worker startup, both sequential scenarios, result emission, process exit and stream closure.",
+      "active_scenario": "The value is the last processed scenario protocol event, not a program counter and not a per-scenario elapsed-time claim.",
+      "missing_case_result": "The final case result is emitted only after the scenario function and TemporaryDirectory context return, so its absence cannot distinguish unfinished assertion work from in-worker cleanup.",
+      "post_timeout": "Aggregate output began about 0.173 seconds after timeout and the last heartbeat still reported the worker alive, which argues against post-timeout termination or a classic leader-exited orphan pipe as the threshold cause; in-worker cleanup remains unresolved."
+    },
+    "local_current_source": {
+      "platform": "macOS 26.6.2 arm64; Darwin 25.6.0; Python 3.14.6; git 2.50.1 Apple Git-155",
+      "captured_rollback_iterations": {
+        "passed": "18/18 case observations across 3 iterations",
+        "durations_seconds": [
+          26.121769,
+          25.766659,
+          25.73872
+        ],
+        "runtime_summary_sha256": "6bce6b2b1bc877f6bc18a41b2785d48ad50ed779154f9f6e578355480583015a"
+      },
+      "captured_diff_iterations": {
+        "passed": "5/5",
+        "durations_seconds": [
+          5.409403,
+          5.40904,
+          5.407073,
+          5.449028,
+          5.581705
+        ],
+        "runtime_summary_sha256": "a7a5cd2ec67848870095355fd97fde5f95d255d174905b131c979b0cbe101807"
+      },
+      "canonical_supervisor_self_test": "PASS: leader-alive and leader-exited-descendant-holds-pipes probes were both terminated with streams_closed=true; attempt 1, zero retry.",
+      "accepted_full_shard_runs": [
+        {
+          "passed": "7/7",
+          "duration_seconds": 30.574,
+          "diff_scenario_seconds": 5.455,
+          "timeout_seconds": 180,
+          "attempt": 1,
+          "automatic_retries": 0
+        },
+        {
+          "passed": "7/7",
+          "duration_seconds": 33.422,
+          "diff_scenario_seconds": 5.849,
+          "timeout_seconds": 180,
+          "attempt": 1,
+          "automatic_retries": 0
+        }
+      ],
+      "excluded_invocations": [
+        "Five completed rollback timing iterations had no retained summary and are counted against capacity but not used as evidence.",
+        "One full shard produced 7/7 in 32.559 seconds, but the optional compact-summary sink returned ValueError and the command exited 2; the underlying cases are disclosed but excluded from accepted local proof."
+      ],
+      "inference_limit": "Local completion falsifies an obvious deterministic local assertion defect but cannot prove the current Windows completion envelope."
+    },
+    "source_cost_path": {
+      "bounded_diff": "The binary payload contains NUL and exceeds 65536 bytes, so render_restore_diff bypasses difflib and emits a bounded hash summary; this path is not supported as the timeout root cause.",
+      "dominant_candidates": [
+        "fixture construction and repeated Git process/object operations",
+        "repeated export provenance validation and bundle inspection",
+        "Windows process-start, filesystem and antivirus overhead",
+        "TemporaryDirectory or synchronous child/handle cleanup before scenario return",
+        "three domain-lock acquisitions using atomic initialized publication"
+      ],
+      "live_regression_alternative": "The atomic lock publication path changed between the nearby passing Windows run #121 source and run #122 source; current evidence does not attribute or falsify its Windows cost."
+    },
+    "targeted_hosted_log_retrievals": 1,
+    "full_hosted_log_retrievals": 0,
+    "hosted_dispatches": 0,
+    "automatic_retries": 0,
+    "raw_log_persisted": false,
+    "signed_download_headers_persisted": false
+  },
+  "alternatives": [
+    {
+      "hypothesis": "The final restore diff algorithm has a deterministic runtime or assertion defect.",
+      "status": "NOT_SUPPORTED",
+      "evidence": "The bounded hash-summary branch and repeated local current-source cases pass in about 5.4 to 5.8 seconds. This does not exclude a Windows-only defect."
+    },
+    {
+      "hypothesis": "The 120-second shard envelope is underspecified for correct Windows completion.",
+      "status": "PLAUSIBLE_NOT_PROVEN",
+      "evidence": "The first correct scenario consumed 100.5 seconds and left only 18.906 seconds; historical nearby Windows runs completed the full suite, but no current-source Windows execution has proved 7/7 completion inside 180 seconds."
+    },
+    {
+      "hypothesis": "Post-timeout process-tree termination or classic orphan-pipe handling caused the threshold crossing.",
+      "status": "DISFAVORED",
+      "evidence": "The worker was alive at the 117.9-second heartbeat and aggregate output followed timeout in about 0.173 seconds. In-worker cleanup remains possible."
+    },
+    {
+      "hypothesis": "Atomic lock publication or another Windows-specific service primitive regressed performance.",
+      "status": "UNRESOLVED",
+      "evidence": "The lock implementation is a relevant transitive delta and has no exact current-source Windows phase timing."
+    },
+    {
+      "hypothesis": "Run #122 was tail load variance rather than a stable source defect.",
+      "status": "UNRESOLVED",
+      "evidence": "Run #121 passed Windows 83/83 and run #116 passed in 546.922 seconds, close to run #122 total Windows portability duration 549.594 seconds; one failed sample cannot choose this alternative."
+    }
+  ],
+  "successor_contract": {
+    "required_next_task": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
+    "reason": "UNKNOWN requires an exact-scope replacement before any source mutation or hosted dispatch, and the current cumulative review at c66b3a5 does not cover the later atomic-lock remediation and hosted failure evidence.",
+    "required_graph": [
+      "docs-only successor correction plan",
+      "fresh local plus exactly one hosted Ubuntu/macOS/Windows evidence tuple with no manifest mutation",
+      "current cumulative re-review covering every commit after c66b3a5 and the fresh tuple",
+      "separate two-commit verified release with stale-source guards",
+      "terminal Final Review and durable handoff while AOS-18 remains closed"
+    ],
+    "minimum_windows_evidence_for_timeout_mutation": [
+      "exact current-source isolated final scenario completes under a 180-second watchdog",
+      "exact current-source full shard passes 7/7 after 120 seconds but no later than 180 seconds",
+      "assertion completion, lock cost, cleanup and worker/stream closure are separated",
+      "no primitive stall, assertion failure, process leak or automatic retry is hidden"
+    ],
+    "forbidden_before_successor_claim": [
+      "Do not claim T1h2 or change 120 to 180.",
+      "Do not mutate restore, export, lock, supervisor, test or manifest bytes.",
+      "Do not rerun consumed run #122 or dispatch another hosted tuple.",
+      "Do not reuse passing partial jobs as a release tuple.",
+      "Do not claim current cumulative authority, verified release, terminal handoff or AOS-18."
+    ]
+  },
+  "governance_findings": [
+    {
+      "id": "AOS17-REL-F4",
+      "severity": "material-release-sequencing",
+      "status": "OWNED_BY_SUCCESSOR",
+      "finding": "The accepted cumulative review at c66b3a5 predates material atomic-lock remediation and both hosted release failures; it is not current authority for verified release or terminal handoff.",
+      "owner": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan"
+    },
+    {
+      "id": "AOS17-REL-F5",
+      "severity": "projection-correction",
+      "status": "REMEDIATED_IN_SCOPE",
+      "finding": "The previous T1g Final Review recorded scope_paths 4 although the exact task changed five paths; the release evidence is corrected to 5."
+    }
+  ],
+  "capacity": {
+    "diagnostic_scenario_or_shard_executions": "18/40 conservative count",
+    "targeted_hosted_log_retrievals": "1/1",
+    "durable_machine_evidence_bytes": "12705/16384",
+    "source_test_growth_lines": "0/0",
+    "manifest_mutated": false,
+    "hosted_dispatches": 0,
+    "automatic_retries": 0
+  },
+  "final_review": {
+    "verdict": "PASS",
+    "blockers": 0,
+    "material_findings": 1,
+    "owned_material_findings": 1,
+    "unowned_material_findings": 0,
+    "reviewer_relation": "correlated-self-review-with-read-only-adversarial-subreviews"
+  },
+  "claim_limits": [
+    "The evidence proves shard-wide budget exhaustion and strong envelope pressure, not the exact Windows root cause.",
+    "Local current-source pass evidence does not prove Windows completion or justify a timeout mutation.",
+    "NO_MUTATION_JUSTIFIED is a disposition under uncertainty, not a no-defect guarantee.",
+    "Raw hosted logs, signed URLs and runtime instrumentation remain ignored and are not durable authority.",
+    "AOS-17 phase purpose and exit gate remain unchanged; only the operational successor sequence must be corrected before release.",
+    "No verified release, terminal handoff, field-maturity or AOS-18 claim is made."
+  ]
+}

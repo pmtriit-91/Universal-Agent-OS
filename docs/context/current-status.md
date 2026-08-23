@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-23
+Cập nhật: 2026-08-24
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,8 +8,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate hiện
-  `PASS_AFTER_REMEDIATION`; W6-P3 hosted release vẫn `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
+- **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate được chấp nhận tại
+  `c66b3a5`, nhưng không còn current authority cho release; W6-P3 vẫn
+  `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
   W6 đạt adversarial `20/20`, repeated `500/500`, declared critical recovery set
@@ -21,7 +22,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   Host adapter vẫn `NOT_ACTIVATED`; không claim field,
   non-Git, absolute safety hoặc AOS-18 authority. W6-P3 đã vượt content checkpoint,
   durable review handoff và Context Memory `FRESH`, nhưng hosted Windows portability
-  ở run #122 đang là blocker mới. Evidence:
+  ở run #122 đang là blocker mới. Tại T1h1 diagnostic base `1524e05`, khoảng từ
+  gate này đã có `35` commit, gồm atomic-lock source remediation và hai hosted
+  failure chain; vì vậy phải chạy fresh evidence tuple rồi cumulative re-review hiện
+  hành trước verified release. Evidence:
   [cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
   [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
 
@@ -90,9 +94,21 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   → read-only focused Windows diagnosis → conditional bounded TDD remediation nếu
   exact cause được chứng minh → fresh replacement release tuple. T1f đã durable
   handoff tại `handoff-380555ec45d1ed0551b4becd`; refresh `ef07ae5` đưa Context
-  Memory về `FRESH`. T1g hiện đã claim đúng năm path docs-only và khóa graph tại
-  [Windows restore timeout remediation](../evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md);
-  chưa có source, timeout, manifest hoặc hosted mutation authority.
+  Memory về `FRESH`. T1g đã durable handoff tại
+  `handoff-883c61d148d9db8e094854be`; refresh `1524e05` đưa Context Memory về
+  `FRESH`. T1h1 sau đó dùng đúng một targeted Windows log retrieval và runtime-only
+  local probes. Timing chứng minh deadline `120s` áp cho toàn shard: scenario đầu
+  pass `6/6` trong `100.5s`, scenario cuối chỉ còn khoảng `18.906s`; local
+  current-source full shard pass lặp lại `7/7` trong `30.574s` và `33.422s`. Cause
+  vẫn `UNKNOWN`, pressure signal là `STRONG_ENVELOPE_PRESSURE`, disposition là
+  `NO_MUTATION_JUSTIFIED`: không claim defect vắng mặt, không đổi `120 → 180`, không
+  sửa source/manifest và không dispatch hosted. Material release-sequencing finding
+  mới: cumulative gate tại `c66b3a5` không phủ atomic-lock remediation cùng failure
+  evidence sau đó. Successor bắt buộc là docs-only graph correction → fresh local +
+  một hosted evidence tuple không sửa manifest → current cumulative re-review →
+  separate two-commit verified release. Evidence:
+  [Windows timeout diagnosis](../evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json),
+  [remediation plan](../evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md).
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -854,13 +870,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Verify, commit và durable handoff
-`aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan`; sau khi Context Memory
-`FRESH`, claim riêng T1h1 với ba evidence/status path. T1h1 phải diagnosis read-only,
-tối đa một targeted Windows log excerpt và runtime-only instrumentation; không suy
-timeout thành runtime defect, không nới envelope trước evidence, không rerun run
-#122, không tái sử dụng passing partial tuple, không claim terminal trước verified
-manifest và không mở AOS-18.
+Verify, content commit/push và durable handoff
+`aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis`; refresh Context Memory
+về `FRESH`, rồi claim riêng
+`aos17-w6-p3-t1h1b-post-diagnosis-successor-plan` trên năm path docs đã khai báo.
+T1h1b phải giữ nguyên purpose/exit gate AOS-17 nhưng sửa operational graph thành
+fresh local + đúng một hosted evidence tuple không sửa manifest → current cumulative
+re-review phủ mọi commit sau `c66b3a5` → separate stale-guarded two-commit verified
+release → terminal handoff. Không claim T1h2, không đổi timeout/source trước Windows
+proof, không rerun run #122, không tái sử dụng partial tuple và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
