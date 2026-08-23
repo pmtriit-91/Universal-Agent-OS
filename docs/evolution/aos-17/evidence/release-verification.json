@@ -2,7 +2,7 @@
   "schema_version": 1,
   "phase_id": "AOS-17",
   "task_id": "aos17-w6-p3-t1-verified-release",
-  "status": "stop-and-split-before-hosted-dispatch",
+  "status": "replacement-plan-defined-before-remediation",
   "verdict": "STOP_AND_SPLIT",
   "recorded_at": "2026-08-23T13:55:18Z",
   "source_freeze": {
@@ -97,6 +97,19 @@
       "acceptance": "A fresh local tuple and one hosted Ubuntu/macOS/Windows tuple pass at one pinned source freeze; then a content commit and generated manifest commit establish verified provenance."
     }
   ],
+  "replacement_plan": {
+    "task_id": "aos17-w6-p3-t1a-release-remediation-plan",
+    "status": "planned-awaiting-durable-handoff",
+    "path": "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
+    "dependency_order": [
+      "aos17-w6-p3-t1a-release-remediation-plan",
+      "aos17-w6-p3-t1b-remediate-committed-whitespace",
+      "aos17-w6-p3-t1c-fresh-verified-release",
+      "aos17-w6-p3-t2-terminal"
+    ],
+    "hosted_dispatches_authorized_before_t1c": 0,
+    "manifest_mutations_authorized_before_t1c": 0
+  },
   "final_review": {
     "verdict": "PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY",
     "release_acceptance": "failed",

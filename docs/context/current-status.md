@@ -32,7 +32,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   verified-release claim. Finding `AOS17-REL-F1` có owner trong finite replacement
   graph; phải handoff failure evidence, lập docs-only remediation plan, sửa đúng một
   dòng lịch sử rồi chạy fresh release tuple. Evidence:
-  [release verification](../evolution/aos-17/evidence/release-verification.json).
+  [release verification](../evolution/aos-17/evidence/release-verification.json),
+  [remediation plan](../evolution/aos-17/analysis/w6-release-whitespace-remediation.md).
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -794,10 +795,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và durable handoff task `aos17-w6-p3-t1-verified-release` với verdict
-`STOP_AND_SPLIT`; sau khi Context Memory `FRESH`, claim đúng docs-only
-`aos17-w6-p3-t1a-release-remediation-plan`. Không dispatch hosted, không sửa
-whitespace ngoài replacement scope, không claim terminal handoff và không mở AOS-18.
+Checkpoint và durable handoff docs-only
+`aos17-w6-p3-t1a-release-remediation-plan`; sau khi Context Memory `FRESH`, claim
+đúng `aos17-w6-p3-t1b-remediate-committed-whitespace`. Không dispatch hosted trong
+T1b, không sửa whitespace ngoài exact scope, không claim terminal handoff và không
+mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

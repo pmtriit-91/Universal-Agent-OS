@@ -137,8 +137,16 @@ tại [W6 local acceptance remediation](w6-local-acceptance-remediation.md).
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W6-P3-T1 release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Freeze content commit; local release gates; hosted tuple only if platform claim requires; build generated manifest commit | Provenance/package/update/cross-project pass; application state preserved; otherwise split |
+| W6-P3-T1 release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Freeze source; local release gates; required hosted Ubuntu/macOS/Windows tuple; content commit; generated manifest commit | Provenance/package/update/cross-project/hosted pass; application state preserved; otherwise split |
 | W6-P3-T2 terminal | `docs/evolution/aos-17/handoff.md`, `docs/evolution/aos-17/phase-charter.md`, `docs/roadmap.md`, `docs/context/current-status.md`, Context transaction output | Final Review; durable receipt; zero active task; no AOS-18 opening | Verified release exists; doctors pass; Git clean/pushed; AOS-18 remains unopened |
+
+W6-P3-T1 đã `STOP_AND_SPLIT` tại handoff
+`handoff-816c3ee8eabc05b37df77705`: local tuple pass nhưng committed-whitespace gate
+fail trước hosted dispatch. Replacement graph tuần tự là T1a plan → T1b one-line
+whitespace remediation → T1c fresh verified release. Exact scope, capacity,
+acceptance, verification, Final Review và handoff của ba node nằm tại
+[W6 release whitespace remediation](w6-release-whitespace-remediation.md). T2 terminal
+vẫn blocked; không node nào tạo AOS-18 authority.
 
 ## Dependency summary
 
