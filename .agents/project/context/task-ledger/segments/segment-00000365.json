@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000365",
+  "sequence": 365,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
+      "title": "Reconcile stale-lock aggregate cardinality and verify preserved remediation",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/continuity_portability/test_stale_lock.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+        "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T15:26:16Z",
+      "updated_at": "2026-08-23T15:34:34Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-381191540d1a9c3e4f07d216.json",
+        ".agents/_tools/agent_os_transaction_lock.py",
+        ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+        ".agents/_tools/continuity_portability/test_stale_lock.py",
+        "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+        "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000364",
+  "successor": null
+}

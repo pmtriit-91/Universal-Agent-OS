@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e238572b8bff1e09c0f40c05",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548",
+  "created_at": "2026-08-23T15:34:34Z",
+  "verified_outcomes": [
+    "The only task-owned source/test change updates the stale-lock aggregate primitive cardinality from 10 to 11; shared-lock source and primitive regression bytes remain unchanged at their preserved hashes.",
+    "Focused stale-lock verification passes 4/4 proofs with primitive 11/11, Context Memory adoption 6/6, Continuity adoption 6/6 and coordination 7/7.",
+    "Fresh offline portability passes 83/83 across 11/11 shards in 135.98 seconds on attempt one with zero automatic retry; Core passes 510/510 and lifecycle is BOUND.",
+    "Ruff excluding unchanged EXE001 mode baseline, Pyright, documentation governance 6/6, phase review 6/6 and git diff checks pass; correlated Final Review reports zero blocker, material or unowned finding.",
+    "Content commit 0476ee6f6031ae83d6012f991f410fa1ab43a548 is pushed to origin/main; no hosted workflow was dispatched and no verified release or AOS-18 claim was made."
+  ],
+  "unresolved_risks": [
+    "The remediated concurrency behavior has not yet passed a fresh hosted Ubuntu/macOS/Windows tuple; local evidence cannot substitute for that release gate.",
+    "T1f must use a new pinned source freeze, fresh local tuple and exactly one hosted dispatch with zero automatic retry before verified release provenance can be created."
+  ],
+  "next_action": "Commit and push this T1e2b handoff, refresh Context Memory to FRESH, then claim only aos17-w6-p3-t1f-fresh-verified-release with its four declared paths. Do not reuse run 121, claim terminal completion or open AOS-18.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/continuity_portability/test_stale_lock.py",
+      "sha256": "53934f4e839622a8a2938d7b3e9b5ad71cb28990af50c72406c0f4056e3e49ea",
+      "git_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "69866dbacc24fb43b677c3bfc109391c6f571a1135960bd7cc4ccee9ea1f2e88",
+      "git_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+      "sha256": "661bb84f9d22dab73a2e442ebb65fe4ae4758f8b816d3c40779cb74c079b31f6",
+      "git_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+      "sha256": "f542a355d4c323427f5de9e31e8cc698bd618fc3728170ccac1a5b102de7ca22",
+      "git_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "a9677b52522c3ec46ee85b3e61827f834eee06a1aba05a225277d6e86763e4e5",
+      "git_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "d3ed9329e9d673665901341b678afb28fb9333e7aa62e1dfd762e94de57e3845",
+      "git_commit": "0476ee6f6031ae83d6012f991f410fa1ab43a548"
+    }
+  ],
+  "content_sha256": "2105e18fc583afa4059507fc50b3d98aadd98c7dbb6ae26791bf64a2a6d30610"
+}
