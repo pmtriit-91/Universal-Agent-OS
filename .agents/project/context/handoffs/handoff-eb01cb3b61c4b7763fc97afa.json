@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "id": "handoff-eb01cb3b61c4b7763fc97afa",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p1-t3-local-aggregate",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "8d7c79d850695db43b08cfb5d203abbf5f308e82",
+  "created_at": "2026-08-23T11:12:54Z",
+  "verified_outcomes": [
+    "The two AOS-17 proof shards are registered and focused registry selection passes 2/2; working manifest remains valid at 510/510 entries.",
+    "The only full 68-case tuple reached 66/68, terminated both timed-out process trees, used one attempt per case, zero automatic retry and zero hosted dispatch; no aggregate PASS is claimed.",
+    "Bounded triage verified an undersized 30-second update-planner envelope and an indivisible 300-second wrapper around 11 independently supervised portability shards; exact replacement tasks, scopes and acceptance gates are durable."
+  ],
+  "unresolved_risks": [
+    "update-planner-preservation still lacks an explicit witnessed 120-second registry envelope.",
+    "Complete local acceptance remains unverified until the bounded eval aggregate and standalone 83-case portability aggregate both pass in one new composite tuple."
+  ],
+  "next_action": "Claim only aos17-w6-p1-t3a-update-planner-envelope; after its durable handoff, claim aos17-w6-p1-t3b-composite-local-acceptance. Do not rerun the consumed 66/68 tuple, dispatch hosted verification, start cumulative review, release AOS-17 or open AOS-18.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "032ea8455745b424a9c32c523f6c485f0276b5ddd2ac9d1cf069a18ecd52ef5d",
+      "git_commit": "8d7c79d850695db43b08cfb5d203abbf5f308e82"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+      "sha256": "5976b8e5f069e1d9fa65579f7fd3bab7aa0e54cf6c5129b2e4217cc0ea71c60f",
+      "git_commit": "8d7c79d850695db43b08cfb5d203abbf5f308e82"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "b4f729586e64519332260fadfdec78f6681a6dfd6a94af5985907a7bfdf6797b",
+      "git_commit": "8d7c79d850695db43b08cfb5d203abbf5f308e82"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f22fa91b8b2beb56e30d48e61e0dc1eb6a08f7df698c2e0987ce161e0130b603",
+      "git_commit": "8d7c79d850695db43b08cfb5d203abbf5f308e82"
+    }
+  ],
+  "content_sha256": "17fb1d715e11b8e67fd161c8bff13f55de8b18da4f79d680a66ad21214b3b100"
+}
