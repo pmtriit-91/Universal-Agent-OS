@@ -8,6 +8,8 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Callable
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +36,7 @@ from agent_os_lifecycle import doctor
 from agent_os_publication import audit as publication_audit
 from agent_os_transactions import TransactionService
 from governed_reasoning.service import GovernedReasoningService
+from multi_agent_orchestration.service import OrchestrationService
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -61,6 +64,64 @@ def read_json_input(path: str) -> tuple[Any | None, str | None]:
         return json.loads(content.decode("utf-8")), None
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         return None, str(exc)
+
+
+def _orchestration_service(
+    agent_root: Path,
+    head_reader: Callable[[], str | None] | None,
+    now: Callable[[], datetime] | None,
+) -> OrchestrationService:
+    def current_head() -> str | None:
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD"],
+            cwd=agent_root.parent,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        candidate = result.stdout.strip()
+        return candidate if result.returncode == 0 and len(candidate) == 40 else None
+
+    return OrchestrationService(
+        agent_root,
+        head_reader or current_head,
+        now or (lambda: datetime.now(timezone.utc)),
+    )
+
+
+def orchestration_dispatch(
+    action: str,
+    envelope: Any,
+    *,
+    confirm: bool = False,
+    agent_root: Path = ROOT,
+    head_reader: Callable[[], str | None] | None = None,
+    now: Callable[[], datetime] | None = None,
+) -> dict[str, Any]:
+    """Validate one thin adapter envelope and return the canonical service result."""
+    if not isinstance(envelope, dict) or not isinstance(envelope.get("operation"), str):
+        return {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"]}
+    operation = envelope["operation"]
+    service = _orchestration_service(agent_root, head_reader, now)
+    if action == "read" and operation == "authority" and set(envelope) == {"operation"}:
+        return service.inspect_authority()
+    if action == "read" and operation == "ready-set" and set(envelope) == {"operation", "graph", "completed_task_ids"}:
+        return service.ready_set(envelope["graph"], envelope["completed_task_ids"])
+    if action == "plan" and operation == "state" and {"operation", "target", "document", "state_sha256"} <= set(envelope) <= {"operation", "target", "document", "state_sha256", "expiry_seconds"}:
+        return service.plan_state(
+            envelope["target"],
+            envelope["document"],
+            envelope["state_sha256"],
+            envelope.get("expiry_seconds", 900),
+        )
+    if action == "plan" and operation == "recovery" and set(envelope) == {"operation", "transaction_id"}:
+        return service.plan_recovery(envelope["transaction_id"])
+    if action == "apply" and operation == "state" and set(envelope) == {"operation", "plan", "state_sha256"}:
+        return service.apply_state(envelope["plan"], confirm, envelope["state_sha256"])
+    if action == "apply" and operation == "recovery" and set(envelope) == {"operation", "plan"}:
+        return service.apply_recovery(envelope["plan"], confirm)
+    return {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"]}
 
 
 def main() -> None:
@@ -208,6 +269,13 @@ def main() -> None:
     reasoning_recover = reasoning.add_parser("recover")
     reasoning_recover.add_argument("--transaction", required=True)
     reasoning_recover.add_argument("--confirm", action="store_true")
+
+    orchestration = top.add_parser("orchestration").add_subparsers(dest="action", required=True)
+    for action in ("read", "plan", "apply"):
+        command = orchestration.add_parser(action)
+        command.add_argument("input")
+        if action == "apply":
+            command.add_argument("--confirm", action="store_true")
 
     memory = top.add_parser("memory").add_subparsers(dest="action", required=True)
     memory.add_parser("doctor")
@@ -426,6 +494,17 @@ def main() -> None:
                     result = service.normalize_challenge(document["request"], document["plan"], document["policy"], document["draft"], **authority)
                 else:
                     result = service.normalize_decision(document["request"], document["plan"], document["challenge"], document["policy"], document["draft"], document["snapshot"], **authority)
+    elif args.area == "orchestration":
+        document, input_error = read_json_input(args.input)
+        result = (
+            {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"], "error": input_error}
+            if input_error
+            else orchestration_dispatch(
+                args.action,
+                document,
+                confirm=getattr(args, "confirm", False),
+            )
+        )
     elif args.area == "memory":
         service = ContextMemoryService()
         if args.action == "doctor":

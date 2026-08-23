@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w5-service-working",
-  "created_at": "2026-08-23T01:31:13Z",
+  "release_id": "aos17-w5-cli-mcp-working",
+  "created_at": "2026-08-23T01:56:12Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "af253543833ea70315b3e921f16e0cebbd692c45"
+    "created_from_repository_head": "027fbe82ae4784c2f4a25cc7571cd88ebb9d8824"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "a16497975d64d9544f4a37b52a7642794c7d39580e94d9acdd244c724297517a"
+      "sha256": "5716f70154f10861880a97a03300424f330ad373fb30f05f035711ab04896c24"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "ae0df69cef5368903f5e2ef52e9c373e4b443ddacf45c44a693d405bebc93fe2"
+      "sha256": "bf97db61d98b932353e28bd90ca649b0c7b044000af62933afd939a1a5b01461"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -1351,6 +1351,11 @@
       "path": "_tools/multi_agent_orchestration/test_capacity.py",
       "type": "file",
       "sha256": "11a538b8f08f3b2003141de6b169037cd654c2c92dbfd8e6e93e6bf82eb4e8c0"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "type": "file",
+      "sha256": "5c86a8d3a4c5ac2ab8ea0de8985589e978138269fcca200825e46fc89cffe422"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",

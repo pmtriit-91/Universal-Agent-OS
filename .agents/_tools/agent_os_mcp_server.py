@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 from collections.abc import Callable
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,7 @@ from agent_os_context_memory import ContextMemoryService
 from agent_os_continuity_transactions import ContinuityTransactionService
 from agent_os_paths import portable_relative
 from governed_reasoning.service import GovernedReasoningService
+from multi_agent_orchestration.service import OrchestrationService
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -273,6 +275,84 @@ def _closed(arguments: Any, required: set[str], optional: set[str] | None = None
     return isinstance(arguments, dict) and required <= set(arguments) <= required | (optional or set())
 
 
+def _orchestration_service(
+    agent_root: Path,
+    head_reader: Callable[[], str | None] | None,
+    now: Callable[[], datetime] | None,
+) -> OrchestrationService:
+    def current_head() -> str | None:
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD"],
+            cwd=agent_root.parent,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        candidate = result.stdout.strip()
+        return candidate if result.returncode == 0 and len(candidate) == 40 else None
+
+    return OrchestrationService(
+        agent_root,
+        head_reader or current_head,
+        now or (lambda: datetime.now(timezone.utc)),
+    )
+
+
+def orchestration_call(
+    action: str,
+    envelope: Any,
+    *,
+    confirm: bool = False,
+    agent_root: Path = ROOT,
+    head_reader: Callable[[], str | None] | None = None,
+    now: Callable[[], datetime] | None = None,
+) -> dict[str, Any]:
+    """Validate one MCP adapter envelope and return the canonical service result."""
+    if not isinstance(envelope, dict) or not isinstance(envelope.get("operation"), str):
+        return {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"]}
+    operation = envelope["operation"]
+    service = _orchestration_service(agent_root, head_reader, now)
+    if action == "read" and operation == "authority" and set(envelope) == {"operation"}:
+        return service.inspect_authority()
+    if action == "read" and operation == "ready-set" and set(envelope) == {"operation", "graph", "completed_task_ids"}:
+        return service.ready_set(envelope["graph"], envelope["completed_task_ids"])
+    if action == "plan" and operation == "state" and {"operation", "target", "document", "state_sha256"} <= set(envelope) <= {"operation", "target", "document", "state_sha256", "expiry_seconds"}:
+        return service.plan_state(
+            envelope["target"],
+            envelope["document"],
+            envelope["state_sha256"],
+            envelope.get("expiry_seconds", 900),
+        )
+    if action == "plan" and operation == "recovery" and set(envelope) == {"operation", "transaction_id"}:
+        return service.plan_recovery(envelope["transaction_id"])
+    if action == "apply" and operation == "state" and set(envelope) == {"operation", "plan", "state_sha256"}:
+        return service.apply_state(envelope["plan"], confirm, envelope["state_sha256"])
+    if action == "apply" and operation == "recovery" and set(envelope) == {"operation", "plan"}:
+        return service.apply_recovery(envelope["plan"], confirm)
+    return {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"]}
+
+
+def tool_orchestration_read(arguments: dict[str, Any]) -> dict[str, Any]:
+    if not _closed(arguments, {"payload"}) or not isinstance(arguments.get("payload"), dict):
+        return error("INVALID_ARGUMENT", "payload is required")
+    return orchestration_call("read", arguments["payload"])
+
+
+def tool_orchestration_plan(arguments: dict[str, Any]) -> dict[str, Any]:
+    if not _closed(arguments, {"payload"}) or not isinstance(arguments.get("payload"), dict):
+        return error("INVALID_ARGUMENT", "payload is required")
+    return orchestration_call("plan", arguments["payload"])
+
+
+def tool_orchestration_apply(arguments: dict[str, Any]) -> dict[str, Any]:
+    if not _closed(arguments, {"payload"}, {"confirm"}) or not isinstance(arguments.get("payload"), dict):
+        return error("INVALID_ARGUMENT", "payload is required")
+    if arguments.get("confirm") is not True:
+        return error("WRITE_CONFIRMATION_REQUIRED", "confirm must be true")
+    return orchestration_call("apply", arguments["payload"], confirm=True)
+
+
 def _reasoning_normalize(action: str, arguments: Any) -> dict[str, Any]:
     fields = {
         "plan": {"request", "policy", "snapshot", "draft", "authority"},
@@ -355,6 +435,11 @@ _AUTHORITY = _closed_schema(
     },
 )
 _CHALLENGE_AUTHORITY = _closed_schema(["expected_authority_sha256"], {"expected_authority_sha256": _HASH})
+ORCHESTRATION_TOOLS = [
+    {"name": "agent_os/orchestration_read", "description": "Read canonical orchestration authority or a deterministic ready set without writing.", "inputSchema": _closed_schema(["payload"], {"payload": _OBJECT})},
+    {"name": "agent_os/orchestration_plan", "description": "Plan a guarded orchestration state write or interrupted-transaction recovery without applying it.", "inputSchema": _closed_schema(["payload"], {"payload": _OBJECT})},
+    {"name": "agent_os/orchestration_apply", "description": "Apply one reviewed orchestration state or recovery plan with explicit confirmation.", "inputSchema": _closed_schema(["payload", "confirm"], {"payload": _OBJECT, "confirm": {"const": True}})},
+]
 REASONING_TOOLS = [
     {"name": "agent_os/reasoning_validate", "description": "Validate one governed-reasoning artifact without writing.", "inputSchema": _closed_schema(["kind", "artifact"], {"kind": {"type": "string", "enum": ["request", "plan", "challenge", "decision", "policy"]}, "artifact": _OBJECT})},
     {"name": "agent_os/reasoning_plan", "description": "Normalize one bounded governed plan without writing.", "inputSchema": _closed_schema(["request", "policy", "snapshot", "draft", "authority"], {"request": _OBJECT, "policy": _OBJECT, "snapshot": _OBJECT, "draft": _OBJECT, "authority": _AUTHORITY})},
@@ -397,6 +482,9 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/client_bridges": tool_client_bridges,
     "agent_os/migration_inspect": tool_migration_inspect,
     "agent_os/publication_audit": tool_publication_audit,
+    "agent_os/orchestration_read": tool_orchestration_read,
+    "agent_os/orchestration_plan": tool_orchestration_plan,
+    "agent_os/orchestration_apply": tool_orchestration_apply,
     "agent_os/reasoning_validate": tool_reasoning_validate,
     "agent_os/reasoning_plan": tool_reasoning_plan,
     "agent_os/reasoning_challenge": tool_reasoning_challenge,
@@ -407,6 +495,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
 }
 
 TOOLS = [
+    *ORCHESTRATION_TOOLS,
     *REASONING_TOOLS,
     {
         "name": "agent_os/doctor",
