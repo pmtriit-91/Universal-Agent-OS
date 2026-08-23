@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w6-p1-t2-portability-recovery",
+  "verified_at": "2026-08-23T10:15:17Z",
+  "content_commit": "dddcc95a674790f5fff763737cc43cb81f05e5b6",
+  "verdict": "PASS",
+  "declared_critical_recovery_set": {
+    "passed": 5,
+    "total": 5,
+    "rate": "100%",
+    "cases": [
+      "R01-agent-loss-expires-lease",
+      "R02-running-orphan-fails-with-evidence",
+      "R03-pending-orphan-cancels",
+      "R04-interrupted-replace-restores-exact-bytes",
+      "R05-interrupted-create-removes-partial-target"
+    ]
+  },
+  "verification": {
+    "focused": "18/18",
+    "orchestration_aggregate": "265/265",
+    "orchestration_shards": "17/17",
+    "release_package": "1/1",
+    "update_preservation": "2/2",
+    "lifecycle": "BOUND",
+    "manifest_release_id": "aos17-w6-portability-working",
+    "manifest_entries": 510,
+    "automatic_retries": 0,
+    "hosted_dispatches": 0
+  },
+  "clean_clone": {
+    "method": "git clone --local --no-hardlinks",
+    "source_commit": "dddcc95a674790f5fff763737cc43cb81f05e5b6",
+    "initial_status_clean": true,
+    "focused": "18/18",
+    "critical_recovery": "5/5",
+    "release_package": "1/1",
+    "update_preservation": "2/2",
+    "final_status_clean": true
+  },
+  "application_data_preservation": {
+    "project_orchestration_excluded_from_release_manifest": true,
+    "runtime_orchestration_excluded_from_release_manifest": true,
+    "project_template_seed_release_owned": true,
+    "package_application_scopes_included": false,
+    "update_apply_and_rollback_preserved_protected_digest": true,
+    "injected_update_failure_auto_rollback_preserved_protected_digest": true
+  },
+  "portability_guards": {
+    "crlf_backup_restored_byte_exact": true,
+    "parent_traversal_rejected": true,
+    "backslash_path_rejected": true,
+    "symlink_path_rejected": true,
+    "nested_posix_path_verified": true,
+    "tampered_plan_rejected": true
+  },
+  "source_evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "7376ebf45fe7154074d71863f54dd43ad657562da4465989d71f6ee8a0cfa734"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/recovery.py",
+      "sha256": "46387240610969f6a8e4ab030add6dd626ef4c2b9184a264d53a20fd06958e0a"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "ea00590c6a6fdc615d5ab1f72bb4dba24c32d55b48cc8d171c864121aeb1f01e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "02f4f37b1be0f7a574b95c1aac8378e18007ad80cdcd48ba98ef6db7bdd7bc24"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/attempts.py",
+      "sha256": "94731d7f165392d5b62523f19d5809074252bdf5ef15ba8e120557f3707526e8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "460d615f75afdd6a260f2a74ee5cd900890331fedb8c2ec2f0b1d470956c8a01"
+    }
+  ],
+  "claim_boundary": {
+    "runtime_claim": "100% recovery for the declared five-case critical set in the declared local acceptance envelope",
+    "general_recovery_guarantee": false,
+    "hosted_claim": false,
+    "multi_platform_claim": false,
+    "field_maturity_claim": false,
+    "non_git_claim": false
+  },
+  "capacity": {
+    "new_test_lines": "108/500",
+    "focused_cases": "18/20",
+    "new_release_owned_paths": "1/12",
+    "machine_json_bytes_limit": 16384
+  },
+  "final_review": {
+    "verdict": "PASS",
+    "critical_set_complete": true,
+    "application_data_preserved": true,
+    "actual_clean_clone_verified": true,
+    "unsupported_platform_claim_made": false,
+    "aos18_opened": false
+  },
+  "next_action": "Commit this evidence, continue and hand off W6-P1-T2, then claim the bounded local aggregate registry task."
+}
