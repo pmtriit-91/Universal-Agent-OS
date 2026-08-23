@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w6-p1-t1-adversarial-concurrency",
+  "verified_at": "2026-08-23T09:57:57Z",
+  "base_commit": "0214cdced791a4173619302726209121e3fedc92",
+  "verdict": "PASS",
+  "declared_envelope": {
+    "environment": "local",
+    "matrix_kind": "deterministic pure-domain checks plus bounded two-thread transaction race",
+    "scenarios": 20,
+    "repetitions": 25,
+    "assertions": 500,
+    "automatic_retries": 0,
+    "hosted_dispatches": 0
+  },
+  "matrix": [
+    "C01-cycle-fails-closed",
+    "C02-missing-dependency-fails-closed",
+    "C03-tampered-ready-projection",
+    "C04-active-lease-overlap",
+    "C05-expired-lease-heartbeat",
+    "C06-duplicate-heartbeat",
+    "C07-stale-lease-generation",
+    "C08-invalid-attempt-transition",
+    "C09-timeout-is-terminal-failure",
+    "C10-terminal-attempt-immutable",
+    "C11-false-independence-rejected",
+    "C12-invalid-oracle-rejected",
+    "C13-conflicted-pass-rejected",
+    "C14-resolution-needs-new-evidence",
+    "C15-concurrent-apply-single-winner",
+    "C16-write-confirmation-required",
+    "C17-stale-head-rejected",
+    "C18-stale-state-rejected",
+    "C19-plan-integrity-rejected",
+    "C20-race-keeps-target-valid"
+  ],
+  "results": {
+    "focused": "20/20",
+    "repetition_runs": "25/25",
+    "repetition_assertions": "500/500",
+    "critical_failures_observed": 0,
+    "single_winner_race_observed": true,
+    "corrupt_target_observed": false
+  },
+  "source_evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "e53530b9d25bd7613e92a0c354dfd2fbb48c9eeeb2e7b6604d9f7aa318a4d9fe"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph.py",
+      "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "02f4f37b1be0f7a574b95c1aac8378e18007ad80cdcd48ba98ef6db7bdd7bc24"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/attempts.py",
+      "sha256": "94731d7f165392d5b62523f19d5809074252bdf5ef15ba8e120557f3707526e8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/validation.py",
+      "sha256": "b103725998b45f5658d61b92ae290583211d36a256ef9406eb28b6f3daabf376"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/conflicts.py",
+      "sha256": "054409da6f44df48e33e01e2ca73180cbc4e00d94ed32a49a273b01cab844954"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "ea00590c6a6fdc615d5ab1f72bb4dba24c32d55b48cc8d171c864121aeb1f01e"
+    }
+  ],
+  "claim_boundary": {
+    "zero_tolerance_requirement_preserved": true,
+    "runtime_claim": "zero observed critical failure in the declared local adversarial envelope",
+    "absolute_guarantee_outside_sample": false,
+    "process_race_claim": false,
+    "multi_platform_claim": false,
+    "hosted_claim": false,
+    "field_maturity_claim": false
+  },
+  "capacity": {
+    "new_test_lines": "127/500",
+    "focused_cases": "20/20",
+    "new_release_owned_paths": "1/12",
+    "machine_json_bytes_limit": 16384
+  },
+  "final_review": {
+    "verdict": "PASS",
+    "all_declared_scenarios_pass": true,
+    "fail_closed_cases_present": true,
+    "validator_correlation_challenged": true,
+    "conflict_semantic_merge_rejected": true,
+    "automatic_retry_observed": false,
+    "aos18_opened": false
+  },
+  "next_action": "Rebuild the working release manifest, replay the full orchestration suite and doctors, then durably hand off W6-P1-T1 before claiming portability/recovery."
+}

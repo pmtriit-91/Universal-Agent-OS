@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w5-routing-working",
-  "created_at": "2026-08-23T02:20:48Z",
+  "release_id": "aos17-w6-adversarial-working",
+  "created_at": "2026-08-23T09:58:25Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "913d51dac80ef526e35487b69e6ad855d4b3a388"
+    "created_from_repository_head": "0214cdced791a4173619302726209121e3fedc92"
   },
   "excluded_scopes": [
     "project/**",
@@ -1331,6 +1331,11 @@
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
       "sha256": "7b217bf2749edcf8c39124b8bca678778b1cb3835c70f8912ed3caa0f4d72727"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_adversarial.py",
+      "type": "file",
+      "sha256": "e53530b9d25bd7613e92a0c354dfd2fbb48c9eeeb2e7b6604d9f7aa318a4d9fe"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
