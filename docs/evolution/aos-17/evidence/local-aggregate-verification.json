@@ -73,6 +73,34 @@
       "alternative_rejected": "Do not increase an indivisible outer eval ceiling or rerun the consumed tuple. Preserve per-shard watchdogs and use the already versioned composite pattern: bounded registry aggregate excluding this monolithic case, followed by the standalone internally supervised portability aggregate."
     }
   ],
+  "remediation_progress": {
+    "task_id": "aos17-w6-p1-t3a-update-planner-envelope",
+    "verified_at": "2026-08-23T11:20:29Z",
+    "verdict": "PASS",
+    "change": {
+      "case_id": "update-planner-preservation",
+      "timeout_seconds_before": 30,
+      "timeout_seconds_after": 120,
+      "command_changed": false,
+      "global_default_changed": false,
+      "retry_policy_changed": false
+    },
+    "canonical_selected_eval": {
+      "command": "python3 .agents/_tools/run-agent-os-evals.py --include-case-id update-planner-preservation --summary-profile diagnostic --summary-step-name aos17-update-planner-envelope",
+      "passed": 1,
+      "total": 1,
+      "returncode": 0,
+      "timed_out": false,
+      "attempts": 1,
+      "automatic_retries": 0,
+      "spec_count": 68
+    },
+    "registry_sha256": "fdbb7c8c53be475f7fec6fab30d032486a288333576ddfaf74d16e1646995d74",
+    "manifest_sha256": "b381b0ee086126541b156df9e28719e3728c44da78851b3fb16252fcb1d4dd87",
+    "manifest_release_id": "aos17-w6-planner-envelope-working",
+    "manifest_entries": 510,
+    "hosted_dispatches": 0
+  },
   "replacement_tasks": [
     {
       "id": "aos17-w6-p1-t3a-update-planner-envelope",
@@ -122,5 +150,5 @@
     "source_or_runtime_mutation": false,
     "replacement_owners_and_acceptance_declared": true
   },
-  "next_action": "Commit the preserved registry and failure evidence, refresh Context Memory, hand off this task as STOP_AND_SPLIT, then claim only aos17-w6-p1-t3a-update-planner-envelope."
+  "next_action": "Commit and hand off aos17-w6-p1-t3a-update-planner-envelope, then claim only aos17-w6-p1-t3b-composite-local-acceptance."
 }

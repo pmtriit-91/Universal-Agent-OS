@@ -63,7 +63,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   cả hai process tree được terminate, attempt một, zero retry, zero hosted dispatch.
   Isolated evidence cho thấy planner child đạt `4/4` trong `75.639s` và exact
   portability shard đạt `8/8` trong `33.365s`, nên task trả `STOP_AND_SPLIT` sang
-  explicit planner envelope rồi composite local acceptance; chưa claim aggregate
+  explicit planner envelope rồi composite local acceptance. T3a đã bind riêng
+  planner case vào witnessed ceiling `120s`; canonical selected eval đạt `1/1`,
+  return code `0`, attempt một, zero retry, không đổi command/global default và
+  working manifest `510/510`. Full composite vẫn chưa chạy, nên chưa claim aggregate
   PASS, chưa chạy cumulative/release và không mở AOS-18. Evidence:
   [local aggregate verification](../evolution/aos-17/evidence/local-aggregate-verification.json),
   [host boundary verification](../evolution/aos-17/evidence/host-boundary-verification.json).
@@ -741,13 +744,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-AOS-17 W6-P1-T3 phải checkpoint và handoff `STOP_AND_SPLIT`, sau đó claim riêng
-`aos17-w6-p1-t3a-update-planner-envelope`. Chỉ sau khi T3a handoff mới claim
-`aos17-w6-p1-t3b-composite-local-acceptance`; composite phải chạy một bounded eval
+Checkpoint và handoff `aos17-w6-p1-t3a-update-planner-envelope`, rồi claim riêng
+`aos17-w6-p1-t3b-composite-local-acceptance`. Composite phải chạy một bounded eval
 aggregate loại đúng monolithic `continuity-offline-portability`, rồi chạy standalone
 portability `83/83` dưới per-shard watchdog. Không rerun tuple `66/68`, không tăng
 global timeout, không dispatch hosted, không chạy cumulative/release và không mở
-AOS-18 trước các handoff này.
+AOS-18 trước handoff T3b.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

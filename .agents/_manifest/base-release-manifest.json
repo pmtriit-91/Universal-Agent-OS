@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w6-aggregate-working",
-  "created_at": "2026-08-23T10:34:24Z",
+  "release_id": "aos17-w6-planner-envelope-working",
+  "created_at": "2026-08-23T11:19:25Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f4d34ea3a487dcadce6ccc63e88014cf9adeb970"
+    "created_from_repository_head": "19737e8afc2a4aff01e79d4c095ff5af505e0e80"
   },
   "excluded_scopes": [
     "project/**",
@@ -2045,7 +2045,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "032ea8455745b424a9c32c523f6c485f0276b5ddd2ac9d1cf069a18ecd52ef5d"
+      "sha256": "fdbb7c8c53be475f7fec6fab30d032486a288333576ddfaf74d16e1646995d74"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
