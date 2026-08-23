@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000360",
+  "sequence": 360,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1b-remediate-committed-whitespace",
+      "title": "Remove the single committed whitespace blocker from the AOS-17 release range",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-16/handoff.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "4695affda74c52706676b3cab36c8cc3f5ea37dd",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T14:14:40Z",
+      "updated_at": "2026-08-23T14:17:35Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-d8fc132fd2cf9164feb7ad8b.json",
+        "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/evolution/aos-16/handoff.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000359",
+  "successor": null
+}

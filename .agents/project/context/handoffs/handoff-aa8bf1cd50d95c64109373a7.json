@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "handoff-aa8bf1cd50d95c64109373a7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1b-remediate-committed-whitespace",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "4695affda74c52706676b3cab36c8cc3f5ea37dd",
+  "created_at": "2026-08-23T14:17:35Z",
+  "verified_outcomes": [
+    "Exactly one semantic-neutral surplus EOF blank line was removed from docs/evolution/aos-16/handoff.md at content commit 46740e28fa165b53f58079c793369c01a1172311; no other historical text changed.",
+    "The original SHA-256 25188f2b19a1075e3625578fd654f0bd60ae00eff3f88704bde562735d95f9c6 remains Git-reachable at commit 56b59951bf0b861ed2cde02134ca0150ee1b0a5c and is still bound by terminal receipt handoff-8b968639ccff5aea984d1692; the current SHA-256 is e7476e16587068a0f3dfd22b00a4ebde7f6fb44bdb6e3cffe47277ee6ccbf306.",
+    "Committed whitespace from verified manifest commit 0637f53c725b05cbd80f98c2b348c54514749dd9 through 4695affda74c52706676b3cab36c8cc3f5ea37dd passes; docs and phase contracts pass 6/6 plus 6/6, Lifecycle BOUND, Core 510/510 and Genesis confirmed revision 2. Final Review PASS with zero blocker/material/unowned finding, zero hosted dispatch and zero manifest mutation."
+  ],
+  "unresolved_risks": [
+    "The verified release is still absent. T1c must use a fresh source freeze, fresh local tuple and one hosted Ubuntu/macOS/Windows tuple; the earlier diagnostic local tuple cannot be reused as completion evidence."
+  ],
+  "next_action": "After this remediation handoff is Git-durable and Context Memory is FRESH, claim only aos17-w6-p3-t1c-fresh-verified-release with the exact four-path scope. Follow the two-commit release policy, stop on any new local or hosted failure, and do not claim terminal handoff or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-16/handoff.md",
+      "sha256": "e7476e16587068a0f3dfd22b00a4ebde7f6fb44bdb6e3cffe47277ee6ccbf306",
+      "git_commit": "4695affda74c52706676b3cab36c8cc3f5ea37dd"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "a3e336ea696c870b2a04c44f03cd7b60208511cc3dd1340d3dc8efcb7047244e",
+      "git_commit": "4695affda74c52706676b3cab36c8cc3f5ea37dd"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a7a3478773154a826a9c15c8eaddef5e72200ef0e240201bdb8af1a18f053cc5",
+      "git_commit": "4695affda74c52706676b3cab36c8cc3f5ea37dd"
+    }
+  ],
+  "content_sha256": "51a0ec3d9b57c9fd5e705bee1000055753194e30f14f5d2e238c8099054b4fa0"
+}
