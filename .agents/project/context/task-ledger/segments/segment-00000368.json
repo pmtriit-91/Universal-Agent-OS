@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000368",
+  "sequence": 368,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
+      "title": "Diagnose hosted Windows restore diff timeout without source mutation",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "8d7b16852be2162def2df153460b658f3e586a62",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T16:44:15Z",
+      "updated_at": "2026-08-23T17:09:49Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-883c61d148d9db8e094854be.json",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/continuity_portability/test_restore_rollback_and_diff_bounds.py",
+        ".agents/_tools/continuity_portability/test_supervisor.py",
+        "docs/evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000367",
+  "successor": null
+}

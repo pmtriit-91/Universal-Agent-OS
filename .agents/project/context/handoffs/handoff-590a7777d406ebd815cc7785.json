@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-590a7777d406ebd815cc7785",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "8d7b16852be2162def2df153460b658f3e586a62",
+  "created_at": "2026-08-23T17:09:49Z",
+  "verified_outcomes": [
+    "T1h1 proves a shard-wide deadline boundary for hosted Windows run 122: the first restore scenario passed 6/6 in 100.5 seconds and left restore-diff-output-bound about 18.906 seconds before the 120-second supervisor kill.",
+    "The formal cause remains UNKNOWN with STRONG_ENVELOPE_PRESSURE and mutation disposition NO_MUTATION_JUSTIFIED; this does not claim defect absence and authorizes no timeout, source, manifest or hosted mutation.",
+    "Current-source local probes passed the supervisor process-tree self-test, five captured diff iterations, three captured rollback iterations and two accepted full-shard runs at 7/7 in 30.574 and 33.422 seconds; local evidence is not treated as Windows completion proof.",
+    "Exactly one targeted job-log retrieval was consumed, zero full-log retrieval and zero hosted dispatch/retry occurred; only a bounded timing excerpt and hashes entered durable evidence, while raw log, signed headers and instrumentation remain ignored.",
+    "Final Review is PASS for the bounded diagnosis with zero blocker and zero unowned material finding. Material release-sequencing finding AOS17-REL-F4 is owned by the exact T1h1b successor because cumulative review c66b3a5 predates atomic-lock remediation and later hosted failure evidence.",
+    "JSON, documentation-governance 6/6, phase-review 6/6, Core 510/510, Lifecycle BOUND, Genesis confirmed revision 2 and diff checks pass. Content commit 8d7b16852be2162def2df153460b658f3e586a62 is pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "No exact-current-source Windows run proves whether the final scenario and full shard complete inside 180 seconds, so T1h2 and a 120-to-180 timeout change are not claimable.",
+    "Atomic initialized lock publication cost and in-worker Windows cleanup remain live alternatives without exact phase timing.",
+    "The previous direct T1i release edge is superseded; release and terminal handoff remain blocked until the current cumulative gate is re-established after a fresh cross-platform tuple."
+  ],
+  "next_action": "Commit and push this T1h1 handoff, refresh Context Memory to FRESH, then claim only aos17-w6-p3-t1h1b-post-diagnosis-successor-plan on its five declared documentation paths. Keep the AOS-17 purpose and exit gate, but correct the operational graph to fresh local plus exactly one hosted evidence tuple without manifest mutation, current cumulative re-review over post-c66b3a5 work and that tuple, separate stale-guarded two-commit verified release, then terminal handoff. Do not claim T1h2, change timeout/source, rerun run 122, reuse partial jobs, create a verified manifest or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json",
+      "sha256": "9d03ee2cdaa00c96f2c45d3763433f34b6085c4e52bf8e7cfac4cba18a14f248",
+      "git_commit": "8d7b16852be2162def2df153460b658f3e586a62"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "0510a94506bd8999723107b0f9189e933ba03b2078e6d97d09e6cc0674324eaa",
+      "git_commit": "8d7b16852be2162def2df153460b658f3e586a62"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "3d104a85ac95398809c0d9fd193783785a345e163da7d9405e40e1758b2784cd",
+      "git_commit": "8d7b16852be2162def2df153460b658f3e586a62"
+    }
+  ],
+  "content_sha256": "bcd0467e22133ab0cd76d0f676e656a92a7fe5e4344664972f7d1f613cac5414"
+}
