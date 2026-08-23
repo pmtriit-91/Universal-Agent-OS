@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000362",
+  "sequence": 362,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
+      "title": "Plan bounded remediation for the AOS-17 Linux hosted concurrency failure",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T15:00:29Z",
+      "updated_at": "2026-08-23T15:04:03Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        ".agents/project/context/handoffs/handoff-1719068ac0b308906e057e1d.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000361",
+  "successor": null
+}

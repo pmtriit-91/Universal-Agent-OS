@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-afd53e5c02f04df3026f4e69",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
+  "from_owner": "codex-primary",
+  "to_owner": "",
+  "base_commit": "ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6",
+  "created_at": "2026-08-23T15:04:03Z",
+  "verified_outcomes": [
+    "Created the finite T1d to T1e1 to T1e2 to T1f to terminal dependency graph at content commit ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6.",
+    "T1e1 is a bounded zero-source-mutation diagnosis task. It must classify the root cause as PROVEN, INFERRED or UNKNOWN and only PROVEN with an exact remediation surface can open T1e2.",
+    "T1e2 preserves the C15 single-winner/single-loser and C20 valid-target oracles; it cannot broaden accepted error states, add retry or hide a race with timeout changes.",
+    "T1f requires a wholly fresh local and one wholly fresh hosted Ubuntu/macOS/Windows tuple before separate content and generated manifest commits.",
+    "Capacity was ADMITTED at 150/240 documentation growth lines, 696/8192 machine-data bytes before final-review fields, zero source/test lines, zero manifest mutation and zero hosted dispatch.",
+    "Documentation and phase-review contracts passed 6/6 plus 6/6. Correlated Final Review PASS found zero blocker, material or unowned finding."
+  ],
+  "unresolved_risks": [
+    "The Linux-only concurrency root cause remains UNKNOWN. Shared lock initialization ordering is a medium-confidence hypothesis, not a product or implementation fact.",
+    "Run 32645511033 remains consumed and release-blocking. No partial tuple, verified release, terminal handoff or AOS-18 authority exists."
+  ],
+  "next_action": "After this handoff is Git-durable and Context Memory is FRESH, claim only aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis with its three-path evidence scope. Do not mutate source or retrieve full logs during diagnosis.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "e8c3283a5e253f4edc08055dff854b8acb72031f816d4db84674477f3ad45c87",
+      "git_commit": "ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+      "sha256": "eb04e2678ebcd0808cf7873ed76a13bfcd717e0af062d030b6a69b005f95cb90",
+      "git_commit": "ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "bd06b504c97c736cb1db28c103643c32b8b9f19787224e99b820f8c79e697f62",
+      "git_commit": "ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "8de7cea7b1f101de29f2fa1ee5acc7efe8b8d96460d47b187b504bbf9af3ed0a",
+      "git_commit": "ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a123b1f88b504c8a477ddf887ce06a3ce4ba9a479e97b202793c07d2a5e27ec7",
+      "git_commit": "ab8bd7651c0b49418e384ad5d3dea2a6bfb8c5b6"
+    }
+  ],
+  "content_sha256": "62e3b724a8d3c03f301b175ad11fd2ddedab816c4199864b832294379cdfd68f"
+}
