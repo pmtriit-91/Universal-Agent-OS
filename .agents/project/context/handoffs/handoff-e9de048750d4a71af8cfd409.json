@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e9de048750d4a71af8cfd409",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w5-p1-t4-host-boundary",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "9a91d33ba79ef8d71d4cfc6a5f6737861394eea0",
+  "created_at": "2026-08-23T05:42:09Z",
+  "verified_outcomes": [
+    "The versioned client registry, Project Binding, canonical service, CLI/MCP and routing contracts do not witness a host spawn/cancel/heartbeat adapter; the bounded activation decision is NOT_ACTIVATED and unsupported hosts fail closed.",
+    "Host-boundary evidence validates 12/12 source hashes with zero production adapter entrypoint match, the full orchestration suite passes 227/227, Lifecycle is BOUND and Context Memory is FRESH at content commit 9a91d33."
+  ],
+  "unresolved_risks": [
+    "Future host support remains informationally unknown; activation requires a new replacement task bound to a versioned host contract, matching owner intent/approval and runtime verification."
+  ],
+  "next_action": "Claim a bounded W5 status checkpoint to record this durable handoff in the phase charter/current status and make W6 eligible; do not create a host adapter or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/host-boundary-verification.json",
+      "sha256": "1f9599b889bbec1b397aa497797a0c4dde74a13087fc48408805bb917ce1dc8f",
+      "git_commit": "9a91d33ba79ef8d71d4cfc6a5f6737861394eea0"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "fd901aa3b141e6cf98143e6996a2cd6fb4bdade3b94d880aa26038c5aa986161",
+      "git_commit": "9a91d33ba79ef8d71d4cfc6a5f6737861394eea0"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "8561dd3e0dbb4e8f02ae7a270d83737611d2ac896d8c2fdbaf1dac45b884f282",
+      "git_commit": "9a91d33ba79ef8d71d4cfc6a5f6737861394eea0"
+    }
+  ],
+  "content_sha256": "797b354d655716e3f84f9f658e21d99fc3ebe155ec3cca43d3ba98c1a1c37dae"
+}

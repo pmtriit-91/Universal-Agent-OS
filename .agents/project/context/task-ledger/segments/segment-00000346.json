@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000346",
+  "sequence": 346,
+  "records": [
+    {
+      "id": "aos17-w5-p1-t4-host-boundary",
+      "title": "Verify the witnessed host boundary and activation state",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/evidence/host-boundary-verification.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "9a91d33ba79ef8d71d4cfc6a5f6737861394eea0",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T02:32:04Z",
+      "updated_at": "2026-08-23T05:42:09Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-7e526501b6a48c3db356c7bc.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/evidence/host-boundary-verification.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000345",
+  "successor": null
+}
