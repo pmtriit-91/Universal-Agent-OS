@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9d8374c3d76c00a0a3c84a01",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p1-t3c-local-acceptance-remediation-plan",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "e2ace68fa8437e33bdfb2708ed203cb8663cca6b",
+  "created_at": "2026-08-23T12:27:26Z",
+  "verified_outcomes": [
+    "The docs-only remediation subplan decomposes the consumed T3b tuple into exactly two sequential executable nodes: T3d explicit Genesis lifecycle eval envelope and T3e fresh composite local acceptance.",
+    "Each node declares exact writable scope, finite subtasks, capacity, acceptance, verification, Final Review, content checkpoint and independent handoff; T3e remains blocked on durable T3d handoff.",
+    "Final Review passed JSON and diff checks, documentation and phase-review contracts 6/6 plus 6/6, lifecycle BOUND, Genesis confirmed and Core 510/510 with zero source, registry, manifest or hosted mutation in T3c."
+  ],
+  "unresolved_risks": [
+    "Complete local acceptance remains unverified until T3d passes its selected canonical eval and T3e later passes a fresh 67/67 plus 83/83 composite tuple."
+  ],
+  "next_action": "Claim only aos17-w6-p1-t3d-genesis-lifecycle-envelope. Add timeout_seconds 120 only to project-genesis-derived-lifecycle, rebuild the scoped working manifest and run one selected canonical eval; do not change the command, child suite, global timeout, retry policy, dispatch hosted verification, start cumulative review or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "2e952531fba28171b7f25e341ee3607c178a81547a78b1d597d2874146ce8cdc",
+      "git_commit": "e2ace68fa8437e33bdfb2708ed203cb8663cca6b"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+      "sha256": "aea680a52b71e9d32c22e1c28846c168ef2ba0be77f7cbba4ab0a5e9b809028c",
+      "git_commit": "e2ace68fa8437e33bdfb2708ed203cb8663cca6b"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+      "sha256": "81be67c1263e4a57e717d0db7f63e9719a0211c039c902b9ba2ba62499031006",
+      "git_commit": "e2ace68fa8437e33bdfb2708ed203cb8663cca6b"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "33f6bbfbcb654dcdcb71f2db34db0e1f51f961d5b110e943642f59e2db54841e",
+      "git_commit": "e2ace68fa8437e33bdfb2708ed203cb8663cca6b"
+    }
+  ],
+  "content_sha256": "1329ac939493935b81249814948b8d23d67595580b63d84274a4da833126900e"
+}

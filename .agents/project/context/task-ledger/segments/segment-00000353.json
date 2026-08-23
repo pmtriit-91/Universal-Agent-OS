@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000353",
+  "sequence": 353,
+  "records": [
+    {
+      "id": "aos17-w6-p1-t3c-local-acceptance-remediation-plan",
+      "title": "Decompose bounded local acceptance remediation after the second consumed tuple",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "e2ace68fa8437e33bdfb2708ed203cb8663cca6b",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T11:58:19Z",
+      "updated_at": "2026-08-23T12:27:26Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c34f9791f11bb4c2e964ce91.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000352",
+  "successor": null
+}
