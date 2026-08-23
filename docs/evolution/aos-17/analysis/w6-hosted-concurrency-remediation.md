@@ -3,7 +3,7 @@
 Ngày lập: 2026-08-23
 Task lập kế hoạch: `aos17-w6-p3-t1d-hosted-failure-remediation-plan`
 Predecessor: `handoff-1719068ac0b308906e057e1d`
-Trạng thái: **T1d CURRENT; T1e1, T1e2, T1f và terminal BLOCKED**
+Trạng thái: **T1e2b VERIFIED, chờ handoff; T1f và terminal BLOCKED**
 
 ## Failure contract và quyết định
 
@@ -29,7 +29,7 @@ không tải full hosted log trước khi bounded local falsification không đ�
 
 ## Dependency graph hữu hạn
 
-`T1c failure handoff → T1d plan handoff → T1e1 diagnosis handoff → T1e2 TDD remediation handoff → T1f fresh release handoff → W6-P3-T2 terminal`
+`T1c failure handoff → T1d plan handoff → T1e1 diagnosis handoff → T1e2 STOP_AND_SPLIT → T1e2b cardinality verification handoff → T1f fresh release handoff → W6-P3-T2 terminal`
 
 ### T1d — Lập bounded remediation plan
 
@@ -102,6 +102,30 @@ corrupt lock vẫn fail closed; live owner không bị steal; crash recovery gi�
 focused và owner regressions pass; Core `BOUND`; Final Review zero blocker/material/
 unowned finding.
 
+### T1e2b — Bounded wrapper-cardinality verification
+
+Exact scope:
+
+- `.agents/_tools/continuity_portability/test_stale_lock.py`
+- `.agents/_manifest/base-release-manifest.json`
+- `docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md`
+- `docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json`
+- `docs/evolution/aos-17/evidence/release-verification.json`
+- `docs/context/current-status.md`
+
+Thay đổi duy nhất trong source/test của task là expected primitive cardinality
+`10 → 11` tại wrapper. Shared-lock source và primitive regression giữ read-only theo
+hash đã handoff từ T1e2; không nới C15/C20, không thêm retry hoặc timeout.
+
+Capacity envelope: `1/20` changed source/test line, zero new case, một generated
+working manifest, tối đa `80` dòng documentation growth, zero hosted dispatch và
+zero automatic retry.
+
+Acceptance: wrapper aggregate `4/4`; portable aggregate `83/83` trên `11/11` shard;
+shared-lock source/primitive hashes không đổi; Core `510/510`, lifecycle `BOUND`,
+static và governance checks pass; Final Review zero blocker/material/unowned finding
+và durable handoff riêng trước khi claim T1f.
+
 ### T1f — Fresh verified release replacement
 
 Exact scope:
@@ -111,7 +135,7 @@ Exact scope:
 - `docs/roadmap.md`
 - `docs/context/current-status.md`
 
-Sau T1e2 handoff và Context Memory `FRESH`, pin source freeze mới; chạy fresh local
+Sau T1e2b handoff và Context Memory `FRESH`, pin source freeze mới; chạy fresh local
 `67/67 + 83/83`, toàn bộ release-policy gates và đúng một hosted Ubuntu/macOS/
 Windows tuple mới, zero rerun. Chỉ khi cả ba job pass mới tạo content commit rồi
 generated canonical manifest commit riêng và replay provenance/package/doctors.
@@ -128,5 +152,5 @@ field maturity, absolute safety hoặc AOS-18.
 
 Mỗi task có Final Review correlated self-review, content checkpoint và durable
 Context Memory handoff riêng. Cùng model/session không được gọi là independent.
-T1e2 blocked nếu T1e1 chưa `PROVEN`; T1f blocked đến T1e2 handoff; terminal blocked
+T1e2 blocked nếu T1e1 chưa `PROVEN`; T1f blocked đến T1e2b handoff; terminal blocked
 đến verified release handoff. AOS-18 không được mở trong graph này.

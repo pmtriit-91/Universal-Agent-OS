@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
-  "status": "t1e2-stop-and-split-preservation-checkpoint",
+  "task_id": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
+  "status": "t1e2b-verified-awaiting-durable-handoff",
   "verdict": "STOP_AND_SPLIT",
   "recorded_at": "2026-08-23T14:50:00Z",
   "source_freeze": {
@@ -159,14 +159,26 @@
       "acceptance": "A docs-only finite plan binds Linux root-cause diagnosis, bounded source/test remediation if proven necessary, fresh release replacement, capacity, verification, Final Review and separate handoffs."
     },
     {
-      "id": "aos17-w6-p3-t1e-diagnose-remediate-linux-concurrency",
+      "id": "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
       "dependency": "aos17-w6-p3-t1d-hosted-failure-remediation-plan handoff",
-      "provisional_scope": "must be derived from source/test root-cause evidence before claim",
-      "acceptance": "Reproduce or otherwise prove the Linux-only failure cause; apply only the smallest evidence-backed remediation; focused and owner regressions pass with no weakened concurrency oracle."
+      "provisional_scope": "bounded diagnosis evidence only",
+      "acceptance": "Prove the Linux-only failure cause and exact remediation surface without canonical source mutation."
+    },
+    {
+      "id": "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+      "dependency": "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis handoff",
+      "provisional_scope": "shared lock source, deterministic primitive regression and admitted consumers/evidence",
+      "acceptance": "Apply the smallest TDD remediation without weakening concurrency or fail-closed contracts; STOP_AND_SPLIT if a dependent owner lies outside scope."
+    },
+    {
+      "id": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
+      "dependency": "aos17-w6-p3-t1e2-tdd-shared-lock-remediation STOP_AND_SPLIT handoff",
+      "provisional_scope": "aggregate wrapper cardinality, working manifest and durable evidence",
+      "acceptance": "Change only 10 to 11, preserve remediated source/test bytes and pass focused, portable, Core, static and governance verification."
     },
     {
       "id": "aos17-w6-p3-t1f-fresh-verified-release",
-      "dependency": "aos17-w6-p3-t1e-diagnose-remediate-linux-concurrency handoff",
+      "dependency": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification handoff",
       "provisional_scope": [
         ".agents/_manifest/base-release-manifest.json",
         "docs/evolution/aos-17/evidence/release-verification.json",
@@ -185,7 +197,9 @@
       "aos17-w6-p3-t1b-remediate-committed-whitespace",
       "aos17-w6-p3-t1c-fresh-verified-release",
       "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
-      "aos17-w6-p3-t1e-diagnose-remediate-linux-concurrency",
+      "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
+      "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+      "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
       "aos17-w6-p3-t1f-fresh-verified-release",
       "aos17-w6-p3-t2-terminal"
     ],
@@ -201,6 +215,7 @@
       "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
       "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
       "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+      "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
       "aos17-w6-p3-t1f-fresh-verified-release",
       "aos17-w6-p3-t2-terminal"
     ],
@@ -241,6 +256,31 @@
       "preserved_source_sha256": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e",
       "preserved_test_sha256": "e00fde65f359d0fc98b83954babb6827a49dd32e3ae15d0fce5b26c1f8fd64e9",
       "replacement_acceptance": "Update only the dependent 10-to-11 cardinality contract, rebuild the working manifest and replay focused, owner, Core, portable, static and governance verification without changing C15/C20 or adding retry."
+    },
+    "t1e2b_verification": {
+      "task_id": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
+      "verdict": "PASS",
+      "change": "wrapper expected primitive cardinality 10 to 11 only",
+      "wrapper_sha256_before": "5d3bce31f246567b24bdee6517cac7bab03b54b4e6a970380b87eb342b9a9ebe",
+      "wrapper_sha256_after": "53934f4e839622a8a2938d7b3e9b5ad71cb28990af50c72406c0f4056e3e49ea",
+      "preserved_source_sha256": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e",
+      "preserved_test_sha256": "e00fde65f359d0fc98b83954babb6827a49dd32e3ae15d0fce5b26c1f8fd64e9",
+      "stale_lock_aggregate": "4/4",
+      "offline_portability": "83/83 on 11/11 shards",
+      "offline_portability_duration_seconds": 135.98,
+      "offline_portability_summary_sha256": "0c5d0c9fc78a34db58442310ed5619131d0b6682c47c22b2bebb242ab73c78fd",
+      "core": "510/510",
+      "working_manifest_release_id": "aos17-w6-t1e2b-cardinality-verification-working",
+      "changed_source_test_lines": "1/20",
+      "hosted_dispatches": 0,
+      "automatic_retries": 0,
+      "final_review": {
+        "verdict": "PASS",
+        "blockers": 0,
+        "material_findings": 0,
+        "unowned_material_findings": 0,
+        "reviewer_relation": "correlated-self-review"
+      }
     }
   },
   "whitespace_remediation": {

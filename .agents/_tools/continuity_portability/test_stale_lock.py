@@ -24,7 +24,7 @@ PROOFS = (
     (
         "kernel-lock-primitive",
         "continuity_portability/test_stale_lock_primitive.py",
-        10,
+        11,
     ),
     (
         "context-memory-lock-adoption",

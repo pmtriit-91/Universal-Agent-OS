@@ -134,6 +134,44 @@
     },
     "next_task": "Claim a bounded replacement that owns the wrapper cardinality, working manifest, evidence and current-state projection; retain the preserved source/test bytes read-only unless verification exposes a separate defect."
   },
+  "t1e2b_verification": {
+    "task_id": "aos17-w6-p3-t1e2b-stale-lock-cardinality-verification",
+    "verdict": "PASS",
+    "change": "The aggregate wrapper expected primitive cardinality changed from 10 to 11 only.",
+    "wrapper_sha256_before": "5d3bce31f246567b24bdee6517cac7bab03b54b4e6a970380b87eb342b9a9ebe",
+    "wrapper_sha256_after": "53934f4e839622a8a2938d7b3e9b5ad71cb28990af50c72406c0f4056e3e49ea",
+    "preserved_bytes": {
+      ".agents/_tools/agent_os_transaction_lock.py": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e",
+      ".agents/_tools/continuity_portability/test_stale_lock_primitive.py": "e00fde65f359d0fc98b83954babb6827a49dd32e3ae15d0fce5b26c1f8fd64e9"
+    },
+    "verification": {
+      "stale_lock_aggregate": "4/4",
+      "primitive": "11/11",
+      "context_memory_lock_adoption": "6/6",
+      "continuity_transaction_lock_adoption": "6/6",
+      "stale_lock_coordination": "7/7",
+      "offline_portability": "83/83 on 11/11 shards",
+      "offline_portability_duration_seconds": 135.98,
+      "offline_portability_summary_sha256": "0c5d0c9fc78a34db58442310ed5619131d0b6682c47c22b2bebb242ab73c78fd",
+      "core": "510/510",
+      "working_manifest_release_id": "aos17-w6-t1e2b-cardinality-verification-working",
+      "hosted_dispatches": 0,
+      "automatic_retries": 0
+    },
+    "capacity": {
+      "changed_source_test_lines": "1/20",
+      "new_cases": "0/0",
+      "generated_working_manifests": "1/1",
+      "hosted_dispatches": 0
+    },
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 0,
+      "unowned_material_findings": 0,
+      "reviewer_relation": "correlated-self-review"
+    }
+  },
   "capacity": {
     "stress_invocations": "156/600",
     "targeted_hosted_log_retrievals": "0/1",
@@ -150,8 +188,8 @@
     "reviewer_relation": "correlated-self-review"
   },
   "claim_limits": [
-    "The diagnosis proves the reproduced initialization race and exact unexpected reason code; it does not claim a remediation has been implemented.",
-    "No canonical source, test, manifest or hosted workflow was mutated or dispatched.",
-    "T1e2 remains a separately claimed TDD task and T1f remains blocked."
+    "The historical diagnosis proves the reproduced initialization race and exact unexpected reason code; T1e2/T1e2b now provide bounded local remediation evidence.",
+    "No fresh hosted tuple or verified release has been created from the remediation.",
+    "T1f remains blocked until the T1e2b durable handoff and fresh Context Memory projection."
   ]
 }

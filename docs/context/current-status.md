@@ -63,7 +63,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   toàn source/test bytes theo hash trong diagnosis evidence, zero hosted dispatch.
   Replacement chỉ được nhận wrapper cardinality, working manifest và evidence;
   C15/C20 cùng source fix giữ read-only trừ khi verification chứng minh defect khác.
-  T1f vẫn blocked.
+  Bounded T1e2b sau đó chỉ sửa expected cardinality `10 → 11`; wrapper đạt `4/4`,
+  full portability đạt `83/83` trên `11/11` shard trong `135.98s`, attempt một và
+  zero retry. Shared-lock source SHA `9efd4acd…` và primitive SHA `e00fde65…` không
+  đổi; working manifest `aos17-w6-t1e2b-cardinality-verification-working` giữ Core
+  `510/510`. Task hiện verified chờ durable handoff, zero hosted dispatch; T1f vẫn
+  blocked đến handoff và Context Memory `FRESH`.
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -825,12 +830,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint, commit và durable `STOP_AND_SPLIT` handoff cho
-`aos17-w6-p3-t1e2-tdd-shared-lock-remediation`; sau khi Context Memory `FRESH`,
-claim bounded replacement sở hữu `.agents/_tools/continuity_portability/test_stale_lock.py`,
-working manifest, diagnosis/release evidence và current status. Replacement chỉ sửa
-expected primitive cardinality `10 → 11`, replay verification và giữ source fix cùng
-primitive regression read-only. Không nới adversarial oracle, không rerun run #121,
+Commit và durable handoff cho
+`aos17-w6-p3-t1e2b-stale-lock-cardinality-verification`; sau khi Context Memory
+`FRESH`, claim T1f fresh verified-release replacement trên source freeze mới. T1f
+phải chạy lại toàn bộ local tuple, release-policy gates và đúng một hosted
+Ubuntu/macOS/Windows tuple; không nới adversarial oracle, không rerun run #121,
 không tái sử dụng passing partial tuple, không claim terminal trước verified manifest
 và không mở AOS-18.
 
