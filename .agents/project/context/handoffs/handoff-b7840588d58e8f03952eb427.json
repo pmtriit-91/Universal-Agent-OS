@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b7840588d58e8f03952eb427",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p1-t3e-composite-local-acceptance",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "1a53a6dd0f9a694ce2d4920211290d4b0700a41c",
+  "created_at": "2026-08-23T13:13:41Z",
+  "verified_outcomes": [
+    "A fresh tuple pinned HEAD 2569329894304ffd5af7fd7cbe582c18ed4e690d, eval registry SHA-256 e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1 and manifest SHA-256 4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad without source, registry or manifest mutation.",
+    "Canonical bounded invocation A passed 67/67 excluding only continuity-offline-portability; standalone invocation B passed 83/83 across all 11 shards with aggregate parity. Both used attempt one, zero automatic retry and zero hosted dispatch, so union coverage is 68/68 registered cases in the local declared envelope.",
+    "Final Review passes documentation and phase-review contracts 6/6 plus 6/6, Lifecycle BOUND, Core 510/510, Genesis confirmed revision 2, exact scope and capacity; zero blocker, material or unowned material finding. The result does not claim hosted, multi-platform, field, non-Git or AOS-18 authority."
+  ],
+  "unresolved_risks": [
+    "AOS-17 cumulative phase review and release verification remain unperformed; local composite acceptance alone cannot authorize either transition or any hosted, multi-platform or field-maturity claim."
+  ],
+  "next_action": "Claim only AOS-17 W6-P2 cumulative review after this handoff is durable and Context Memory is FRESH. Resolve the reviewer workflow and architecture challenge, review all workstream evidence and findings ownership, and do not dispatch release verification or open AOS-18 before a passing cumulative gate and its own handoff.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "76e86147fe5469d1ca51894df7cfcc9c414b136742d2eabcb0efdc8a3b6dfa40",
+      "git_commit": "1a53a6dd0f9a694ce2d4920211290d4b0700a41c"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+      "sha256": "5cf244e4677bf3abddd9af39ce95683cd5c2ef445e0d35608db5f308bd2ee772",
+      "git_commit": "1a53a6dd0f9a694ce2d4920211290d4b0700a41c"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+      "sha256": "2eaa2eda6e94226ce07063f048f512139e3d14c4528ddbf4d2c7454410c37178",
+      "git_commit": "1a53a6dd0f9a694ce2d4920211290d4b0700a41c"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c30c20226f1709df00eb96504a67e95a6b6b484d89c7354b7fc3a054424aa1d6",
+      "git_commit": "1a53a6dd0f9a694ce2d4920211290d4b0700a41c"
+    }
+  ],
+  "content_sha256": "716ba624f54ef5d291994770ced4d1e24342041be00399f999102e152df368bd"
+}

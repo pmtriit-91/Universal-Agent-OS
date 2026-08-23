@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000355",
+  "sequence": 355,
+  "records": [
+    {
+      "id": "aos17-w6-p1-t3e-composite-local-acceptance",
+      "title": "Verify one fresh complete composite local acceptance tuple",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "1a53a6dd0f9a694ce2d4920211290d4b0700a41c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T12:47:17Z",
+      "updated_at": "2026-08-23T13:13:41Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c1ecee77136aae974978257b.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000354",
+  "successor": null
+}
