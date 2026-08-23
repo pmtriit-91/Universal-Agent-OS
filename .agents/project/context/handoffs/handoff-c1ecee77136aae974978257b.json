@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c1ecee77136aae974978257b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p1-t3d-genesis-lifecycle-envelope",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "44752b6a683c2eca482ffcfad83bcdcae43ee4d1",
+  "created_at": "2026-08-23T12:41:27Z",
+  "verified_outcomes": [
+    "project-genesis-derived-lifecycle now declares an explicit 120-second canonical eval envelope while its command, child suite, expected result, global default and zero-retry policy remain unchanged.",
+    "The canonical selected eval passes 1/1 with return code 0, no timeout, one attempt and zero automatic retry; registry remains 68 cases and the working manifest is valid at 510/510 entries.",
+    "Final Review passes diagnostics 13/13, documentation and phase-review contracts 6/6 plus 6/6, Lifecycle BOUND, Genesis confirmed revision 2 and zero blocker, material or unowned material finding."
+  ],
+  "unresolved_risks": [
+    "Complete local acceptance remains unverified until one fresh composite tuple passes bounded registry invocation A at 67/67 and standalone portability invocation B at 83/83."
+  ],
+  "next_action": "Claim only aos17-w6-p1-t3e-composite-local-acceptance. Pin the fresh tuple, run invocation A excluding only continuity-offline-portability, and only after A passes run standalone portability; use attempt one and zero automatic retry, do not dispatch hosted verification, start cumulative review, release AOS-17 or open AOS-18.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "44752b6a683c2eca482ffcfad83bcdcae43ee4d1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad",
+      "git_commit": "44752b6a683c2eca482ffcfad83bcdcae43ee4d1"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+      "sha256": "90a1478d7ef94384e4c19a27a4601842121af17be589b21d6d4201dc39825784",
+      "git_commit": "44752b6a683c2eca482ffcfad83bcdcae43ee4d1"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "1e50d0928288dc4cb6f5101474033f9397c966107bc864cb147fc3bb89d73f59",
+      "git_commit": "44752b6a683c2eca482ffcfad83bcdcae43ee4d1"
+    }
+  ],
+  "content_sha256": "7ec1fcb54ed9a3b5570357b6efba98df317bd419f6d468f5200530e9973a3220"
+}
