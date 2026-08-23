@@ -184,6 +184,30 @@
         "docs/context/current-status.md"
       ],
       "acceptance": "The subplan contains only a Genesis lifecycle envelope node and a dependent fresh composite acceptance node, each with exact scope, capacity, acceptance, verification, Final Review and handoff; no source or registry mutation."
+    },
+    {
+      "id": "aos17-w6-p1-t3d-genesis-lifecycle-envelope",
+      "dependency": "durable handoff for aos17-w6-p1-t3c-local-acceptance-remediation-plan",
+      "outcome": "Bind only project-genesis-derived-lifecycle to an explicit 120-second canonical eval envelope.",
+      "exact_scope": [
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "Canonical selected eval passes 1/1 at attempt one and zero retry; command, child suite, expected result, global default and retry policy remain unchanged; Core/lifecycle and separate handoff pass."
+    },
+    {
+      "id": "aos17-w6-p1-t3e-composite-local-acceptance",
+      "dependency": "durable handoff for aos17-w6-p1-t3d-genesis-lifecycle-envelope",
+      "outcome": "Create one fresh complete composite local acceptance tuple.",
+      "exact_scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-local-acceptance-remediation.md",
+        "docs/evolution/aos-17/evidence/local-aggregate-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "Invocation A passes 67/67, then standalone portability passes 83/83; union covers all 68 registry cases; attempt one, zero automatic retry, Core/doctors and separate handoff pass with no hosted claim."
     }
   ],
   "tuple": {
@@ -210,5 +234,5 @@
     "source_or_runtime_mutation": false,
     "replacement_owners_and_acceptance_declared": true
   },
-  "next_action": "Commit and hand off the T3b STOP_AND_SPLIT checkpoint, then claim only aos17-w6-p1-t3c-local-acceptance-remediation-plan."
+  "next_action": "Commit and hand off the T3c docs-only remediation subplan, then claim only aos17-w6-p1-t3d-genesis-lifecycle-envelope."
 }

@@ -73,8 +73,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   invocation B portability ở `NOT_RUN`; cùng current child suite sau đó pass
   `18/18` trong `8.86s`, nên triage chỉ chứng minh supervision envelope chưa explicit,
   không chứng minh runtime regression hoặc nguyên nhân resource-pressure. T3b trả
-  `STOP_AND_SPLIT`; full composite chưa PASS, cumulative/release chưa chạy và AOS-18
-  chưa mở. Evidence:
+  `STOP_AND_SPLIT`, handoff `handoff-c34f9791f11bb4c2e964ce91`. T3c đang lập
+  subplan docs-only gồm T3d explicit Genesis lifecycle envelope rồi T3e fresh
+  composite acceptance; mỗi node có exact scope, Capacity, acceptance, verification,
+  Final Review và handoff riêng. Full composite chưa PASS, cumulative/release chưa
+  chạy và AOS-18 chưa mở. Evidence:
   [local aggregate verification](../evolution/aos-17/evidence/local-aggregate-verification.json),
   [host boundary verification](../evolution/aos-17/evidence/host-boundary-verification.json).
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
@@ -751,13 +754,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và handoff failure evidence của
-`aos17-w6-p1-t3b-composite-local-acceptance`, rồi claim duy nhất task docs-only
-`aos17-w6-p1-t3c-local-acceptance-remediation-plan`. Subplan chỉ được tách explicit
-Genesis lifecycle case envelope và một fresh composite tuple phụ thuộc; không mutate
-registry trong T3c. Không rerun tuple `66/68` hoặc `66/67`, không tăng global timeout,
-không dispatch hosted, không chạy cumulative/release và không mở AOS-18 trước các
-replacement handoff.
+Hoàn tất Final Review, checkpoint và handoff task docs-only
+`aos17-w6-p1-t3c-local-acceptance-remediation-plan`, rồi claim duy nhất
+`aos17-w6-p1-t3d-genesis-lifecycle-envelope`. T3d chỉ được bind explicit `120s` cho
+đúng Genesis lifecycle registry case và selected canonical verification; T3e vẫn
+blocked tới handoff T3d. Không rerun tuple `66/68` hoặc `66/67`, không tăng global
+timeout, không dispatch hosted, không chạy cumulative/release và không mở AOS-18
+trước các replacement handoff.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

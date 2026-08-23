@@ -106,7 +106,9 @@ Dependency: W5 handoff.
 | W6-P1-T3 initial aggregate — handed off `STOP_AND_SPLIT` | `.agents/evals/agent-os-evals.json`, `docs/evolution/aos-17/evidence/local-aggregate-verification.json`, `docs/context/current-status.md`, generated manifest | Register bounded shards; consume one 68-case tuple; triage two outer timeout failures | Registry `68`, focused `2/2`, initial `66/68`, one attempt, zero retry; no aggregate PASS claim; durable replacement scopes |
 | W6-P1-T3a planner envelope — handed off | `.agents/evals/agent-os-evals.json`, local aggregate evidence, current status, generated manifest | Bind only `update-planner-preservation` to witnessed `120s` ceiling | Canonical selected eval `1/1`; command/global default/retry unchanged; Core/doctor pass |
 | W6-P1-T3b composite local acceptance — handed off `STOP_AND_SPLIT` | phase decomposition plan, local aggregate evidence, current status | Consume one bounded aggregate tuple, fail fast before standalone portability, record exact new timeout and split planning from mutation | Bounded eval observed `66/67`; only `project-genesis-derived-lifecycle` hit default `30s`; portability `NOT_RUN_FAIL_FAST`; attempt one, zero retry; no aggregate PASS claim |
-| W6-P1-T3c remediation subplan | phase decomposition plan, `w6-local-acceptance-remediation.md`, local aggregate evidence, current status | Create two-node finite remediation plan with exact scope/capacity/acceptance/verification/review/handoff | Docs-only; one envelope node then one fresh composite node; no registry/source mutation |
+| W6-P1-T3c remediation subplan | phase decomposition plan, `w6-local-acceptance-remediation.md`, local aggregate evidence, current status | Create two-node finite remediation plan with exact scope/capacity/acceptance/verification/review/handoff | Docs-only; T3d envelope then T3e fresh composite; no registry/source mutation |
+| W6-P1-T3d Genesis lifecycle envelope | registry, local aggregate evidence, current status, generated manifest | Bind only `project-genesis-derived-lifecycle` to explicit `120s`; selected canonical verification | `1/1`, one attempt, zero retry; command/global policy unchanged; Core/lifecycle pass; separate handoff |
+| W6-P1-T3e fresh composite acceptance | phase plan, remediation subplan, local aggregate evidence, current status | New invocation A `67/67`, then B portability `83/83`; union and doctors | Complete local declared envelope; zero retry/hosted claim; separate handoff opens W6-P2 |
 
 T3b dùng composite pattern đã versioned trong CI, không xóa case
 `continuity-offline-portability` khỏi registry và không làm yếu per-shard watchdog.
@@ -115,6 +117,9 @@ terminal invocation độc lập, có fail-fast và evidence riêng. Một failu
 tuple T3b; vì invocation đầu dừng ở `66/67`, invocation portability không chạy.
 T3c phải tạo subplan replacement trước mọi registry mutation; không rerun mù hoặc
 âm thầm tăng timeout trong task đã fail.
+
+Chi tiết Capacity, subtasks, verification, Final Review và handoff của T3d/T3e nằm
+tại [W6 local acceptance remediation](w6-local-acceptance-remediation.md).
 
 ### W6-P2 — Current cumulative review
 
