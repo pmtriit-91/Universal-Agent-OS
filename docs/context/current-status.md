@@ -9,7 +9,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 ## Trạng thái hiện tại đã verify
 
 - **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate hiện
-  `PASS_AFTER_REMEDIATION`; W6-P3 release preflight đang `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
+  `PASS_AFTER_REMEDIATION`; W6-P3 hosted release đang `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
   W6 đạt adversarial `20/20`, repeated `500/500`, declared critical recovery set
@@ -18,7 +18,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   duy nhất là phase/roadmap/status projection lag và đã được remediate trong exact
   review scope; còn `0` blocker, `0` material finding mở, `0` unowned material
   finding. Reviewer relation là `correlated`, không claim independent review.
-  Host adapter vẫn `NOT_ACTIVATED`; không claim hosted, multi-platform, field,
+  Host adapter vẫn `NOT_ACTIVATED`; không claim field,
   non-Git, absolute safety hoặc AOS-18 authority. W6-P3 chỉ eligible sau content
   checkpoint, durable review handoff và Context Memory `FRESH`. Evidence:
   [cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
@@ -38,7 +38,18 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   là `e7476e…`, original SHA `25188f…` cùng terminal receipt `handoff-8b968…` vẫn
   Git-reachable. Committed whitespace `0637f53..46740e2`, docs/phase `6/6 + 6/6`,
   Lifecycle `BOUND`, Core `510/510` và Genesis confirmed đều pass. Đây chưa phải
-  release: T1c bắt buộc chạy fresh local/hosted tuple và two-commit provenance.
+  release; successor T1c đã chạy fresh tuple và kết quả được ghi riêng bên dưới.
+
+- **Fresh T1c tuple pass local nhưng hosted run #121 fail Linux.** Source freeze và
+  origin/main cùng `1ae40ae`; local attempt một đạt `67/67 + 83/83`, zero retry.
+  Hosted workflow dispatch đúng một lần với run `32645511033`, range base
+  `0637f53`, workflow digest `306350f…`: macOS và Windows cùng pass `67/67 +
+  83/83`; Ubuntu fail-fast tại bounded aggregate `66/67`, duy nhất case
+  `aos17-orchestration-adversarial-concurrency`, diagnostic SHA-256 `f3120ebe…`.
+  Compact artifact digests đã bind trong release evidence; portability Ubuntu
+  không chạy sau fail-fast. Run đã consumed, không rerun; manifest không đổi và
+  không có verified-release claim. Successor bắt buộc là docs-only remediation plan
+  → focused Linux root-cause/remediation → fresh local/hosted replacement tuple.
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -800,10 +811,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và durable handoff
-`aos17-w6-p3-t1b-remediate-committed-whitespace`; sau khi Context Memory `FRESH`,
-claim đúng `aos17-w6-p3-t1c-fresh-verified-release`. Không tái sử dụng local tuple
-cũ, không claim terminal handoff trước verified manifest và không mở AOS-18.
+Checkpoint và durable failure handoff
+`aos17-w6-p3-t1c-fresh-verified-release`; sau khi Context Memory `FRESH`, claim
+docs-only `aos17-w6-p3-t1d-hosted-failure-remediation-plan`. Không rerun run #121,
+không tái sử dụng passing partial tuple, không claim terminal handoff trước verified
+manifest và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

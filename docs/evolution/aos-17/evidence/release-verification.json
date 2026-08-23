@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1-verified-release",
-  "status": "whitespace-remediated-awaiting-t1b-handoff",
+  "task_id": "aos17-w6-p3-t1c-fresh-verified-release",
+  "status": "hosted-failed-awaiting-stop-and-split-handoff",
   "verdict": "STOP_AND_SPLIT",
-  "recorded_at": "2026-08-23T13:55:18Z",
+  "recorded_at": "2026-08-23T14:50:00Z",
   "source_freeze": {
-    "head": "63c6c6bbdc5b195cce6c2ee1379744d27c2bfeb1",
-    "origin_main": "63c6c6bbdc5b195cce6c2ee1379744d27c2bfeb1",
+    "head": "1ae40aec3f74d319fa2e4db4034e569caf81b091",
+    "origin_main": "1ae40aec3f74d319fa2e4db4034e569caf81b091",
     "previous_verified_manifest_commit": "0637f53c725b05cbd80f98c2b348c54514749dd9",
     "previous_verified_manifest_commit_is_ancestor": true,
     "working_manifest_release_id": "aos17-w6-genesis-lifecycle-envelope-working",
@@ -22,23 +22,23 @@
     "bounded_behavioral_evals": {
       "passed": 67,
       "total": 67,
-      "duration_seconds": 228.923,
-      "summary_sha256": "18f3ca4fbbc4f1da992b96d56ebe70f5ce3888a9a03a4e90b18088069984f156"
+      "duration_seconds": 223.264,
+      "summary_sha256": "f6fbab051824ffeb2a0ee0ed8f3875efc36b982450d50b51ab995092ff208a2d"
     },
     "offline_portability": {
       "passed": 83,
       "total": 83,
       "shards_passed": 11,
       "shards_total": 11,
-      "duration_seconds": 145.729,
-      "summary_sha256": "7927ef7993f80dd846a1e283b191c1f39238e45a482ab5d19bc99cef4497c084"
+      "duration_seconds": 135.261,
+      "summary_sha256": "7fe022b78a0b1b8a98c4f07dea3de75b55693330a365587fdccca5895c9c7de8"
     },
     "union_registry_cases": "68/68",
     "core": "510/510",
     "routing": "pass",
     "git_diff_check": "pass"
   },
-  "pre_dispatch_gate": {
+  "prior_pre_dispatch_failure": {
     "command": "python3 .agents/_tools/check-committed-whitespace.py --base 0637f53c725b05cbd80f98c2b348c54514749dd9",
     "result": "failure",
     "reason_code": "COMMITTED_WHITESPACE_VIOLATION",
@@ -52,15 +52,65 @@
       "owner": "aos17-w6-release-whitespace-remediation"
     }
   },
+  "pre_dispatch_gate": {
+    "committed_whitespace_range": "0637f53c725b05cbd80f98c2b348c54514749dd9..1ae40aec3f74d319fa2e4db4034e569caf81b091 pass",
+    "git_diff_check": "pass",
+    "core": "510/510",
+    "routing": "pass",
+    "vendor_and_skills": "pass",
+    "result": "pass"
+  },
   "hosted_verification": {
-    "dispatch_count": 0,
-    "status": "NOT_DISPATCHED_FAIL_FAST",
-    "reason": "The local committed-whitespace gate failed before the hosted transaction boundary."
+    "dispatch_count": 1,
+    "automatic_retries": 0,
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 32645511033,
+    "run_number": 121,
+    "run_attempt": 1,
+    "run_url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/32645511033",
+    "head_sha": "1ae40aec3f74d319fa2e4db4034e569caf81b091",
+    "range_base": "0637f53c725b05cbd80f98c2b348c54514749dd9",
+    "created_at": "2026-08-23T14:28:00Z",
+    "completed_at": "2026-08-23T14:49:32Z",
+    "jobs": {
+      "ubuntu": {
+        "job_id": 97209058760,
+        "conclusion": "failure",
+        "bounded_behavioral_evals": "66/67",
+        "failed_case": "aos17-orchestration-adversarial-concurrency",
+        "diagnostic_sha256": "f3120ebe3f4ffe3d48e0e4f3b18029f725c7a87b33f7b143c4c5383d05afd893",
+        "portability": "not-run-after-fail-fast",
+        "artifact_id": 9494766823,
+        "artifact_sha256": "e4f28a2972d3c15e1924bb9e2a3818b958e93fc0d868d34df919c340a7a808bc",
+        "summary_sha256": "228b8cef8e473fea2809e77041ae932a625a95e6767148ae8cb4cd898b48b50d"
+      },
+      "macos": {
+        "job_id": 97209058851,
+        "conclusion": "success",
+        "bounded_behavioral_evals": "67/67",
+        "portability": "83/83",
+        "artifact_id": 9494811193,
+        "artifact_sha256": "b689080f01390541b02d665e335d172f528e71aea97dbe5854ce94cbb61da2ff",
+        "eval_summary_sha256": "cb46a59f1e72df331cf5b03bbfecd66b437a9884791eacb5d9ca0db927be3065",
+        "portability_summary_sha256": "54c7bc3fc211812e6c315d6cfde74796a4edfe1a0d0d0bbbfc7c9837b5e99449"
+      },
+      "windows": {
+        "job_id": 97209058840,
+        "conclusion": "success",
+        "bounded_behavioral_evals": "67/67",
+        "portability": "83/83",
+        "artifact_id": 9495029318,
+        "artifact_sha256": "c0189e8ee89fc47d1830282bd67b7b2ad5d626976fa432f1f3fac8c9decff581",
+        "eval_summary_sha256": "7ad96b3ed036989e311090d59c91919c2c909dcf2a40efa3ad9743cab412e243",
+        "portability_summary_sha256": "38cd1a02adfb90720398ed07277606b85505200c68fae1c63b35a82da36cd04a"
+      }
+    }
   },
   "manifest_transaction": {
     "mutated": false,
     "verified_release_created": false,
-    "reason": "All required pre-manifest gates must pass first."
+    "reason": "The required hosted Ubuntu/macOS/Windows tuple did not pass."
   },
   "replacement_graph": [
     {
@@ -95,16 +145,48 @@
         "docs/context/current-status.md"
       ],
       "acceptance": "A fresh local tuple and one hosted Ubuntu/macOS/Windows tuple pass at one pinned source freeze; then a content commit and generated manifest commit establish verified provenance."
+    },
+    {
+      "id": "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
+      "dependency": "aos17-w6-p3-t1c-fresh-verified-release failure handoff",
+      "provisional_scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "A docs-only finite plan binds Linux root-cause diagnosis, bounded source/test remediation if proven necessary, fresh release replacement, capacity, verification, Final Review and separate handoffs."
+    },
+    {
+      "id": "aos17-w6-p3-t1e-diagnose-remediate-linux-concurrency",
+      "dependency": "aos17-w6-p3-t1d-hosted-failure-remediation-plan handoff",
+      "provisional_scope": "must be derived from source/test root-cause evidence before claim",
+      "acceptance": "Reproduce or otherwise prove the Linux-only failure cause; apply only the smallest evidence-backed remediation; focused and owner regressions pass with no weakened concurrency oracle."
+    },
+    {
+      "id": "aos17-w6-p3-t1f-fresh-verified-release",
+      "dependency": "aos17-w6-p3-t1e-diagnose-remediate-linux-concurrency handoff",
+      "provisional_scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "A new local tuple and one new hosted Ubuntu/macOS/Windows tuple pass at a new pinned source freeze before two-commit verified-release provenance is created."
     }
   ],
   "replacement_plan": {
     "task_id": "aos17-w6-p3-t1a-release-remediation-plan",
-    "status": "t1b-verified-awaiting-durable-handoff",
+    "status": "superseded-by-hosted-failure-split",
     "path": "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
     "dependency_order": [
       "aos17-w6-p3-t1a-release-remediation-plan",
       "aos17-w6-p3-t1b-remediate-committed-whitespace",
       "aos17-w6-p3-t1c-fresh-verified-release",
+      "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
+      "aos17-w6-p3-t1e-diagnose-remediate-linux-concurrency",
+      "aos17-w6-p3-t1f-fresh-verified-release",
       "aos17-w6-p3-t2-terminal"
     ],
     "hosted_dispatches_authorized_before_t1c": 0,
@@ -153,18 +235,19 @@
   },
   "final_review": {
     "verdict": "PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY",
-    "release_acceptance": "failed",
+    "release_acceptance": "failed-hosted-linux-66-of-67",
     "blockers": 1,
     "material_findings": 1,
     "unowned_material_findings": 0,
-    "scope_paths": 3,
+    "scope_paths": 4,
     "manifest_mutated": false,
-    "hosted_dispatches": 0,
+    "hosted_dispatches": 1,
     "automatic_retries": 0
   },
   "claim_limits": [
-    "The passing local tuple does not override the failed committed-whitespace release gate.",
-    "No hosted, multi-platform, verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
+    "The passing local, macOS and Windows results do not override the failed required Ubuntu result.",
+    "Run 32645511033 is consumed and will not be rerun; its Linux failure remains release-blocking until a separately claimed remediation and fresh replacement tuple pass.",
+    "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
     "The replacement graph is bounded remediation authority only after this task receives a durable handoff."
   ]
 }
