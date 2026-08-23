@@ -74,4 +74,3 @@ canonical transaction.
 AOS-16 kết thúc tại terminal handoff này. AOS-17 cố ý chưa mở; chỉ được audit/open
 bằng transaction riêng theo roadmap, confirmed Genesis và một Cumulative Phase
 Review Gate còn hợp lệ. Không tự suy phase activation từ handoff này.
-
