@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
+  "status": "verified",
+  "verdict": "PROVEN",
+  "recorded_at": "2026-08-23T15:10:00Z",
+  "source": {
+    "head": "e5a0a8b2a375bc135e42f987498208dc3d73cb81",
+    "origin_main": "e5a0a8b2a375bc135e42f987498208dc3d73cb81",
+    "hosted_run_id": 32645511033,
+    "hosted_job_id": 97209058760,
+    "hosted_case": "aos17-orchestration-adversarial-concurrency",
+    "hosted_diagnostic_sha256": "f3120ebe3f4ffe3d48e0e4f3b18029f725c7a87b33f7b143c4c5383d05afd893",
+    "linux_compact_summary_sha256": "228b8cef8e473fea2809e77041ae932a625a95e6767148ae8cb4cd898b48b50d",
+    "transaction_lock_sha256": "119ca4f84198cc084e050a7c444eb89d6d4e4504eafdd366aa4cc88c45ee401d",
+    "orchestration_transactions_sha256": "ea00590c6a6fdc615d5ab1f72bb4dba24c32d55b48cc8d171c864121aeb1f01e",
+    "adversarial_fixture_sha256": "e53530b9d25bd7613e92a0c354dfd2fbb48c9eeeb2e7b6604d9f7aa318a4d9fe",
+    "primitive_fixture_sha256": "f956d909be96d7deb287ea443ef4d2c157c715ca62fba7b0c6ad4ae364c0b6a5",
+    "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82"
+  },
+  "observations": {
+    "canonical_sequential_fixture": {
+      "passed": 100,
+      "total": 100,
+      "duration_seconds": 5.985,
+      "first_failure": null,
+      "automatic_retries": 0
+    },
+    "instrumented_c15_stress": {
+      "budget": 500,
+      "completed_before_stop": 56,
+      "normal_outcomes": 55,
+      "first_anomaly_iteration": 56,
+      "winner_count": 1,
+      "loser_count": 1,
+      "loser_reason_code": "TRANSACTION_LOCK_LEGACY_UNVERIFIED",
+      "target_valid": true,
+      "duration_seconds": 0.151,
+      "automatic_retries": 0
+    },
+    "forced_interleaving": {
+      "steps": [
+        "creator creates the canonical empty lock file",
+        "creator metadata write is paused",
+        "contender opens the visible file and acquires the kernel lock",
+        "contender validates empty metadata and returns TRANSACTION_LOCK_LEGACY_UNVERIFIED",
+        "creator resumes, writes metadata and completes"
+      ],
+      "creator": "success-posix-flock",
+      "contender": "TRANSACTION_LOCK_LEGACY_UNVERIFIED",
+      "canonical_source_mutated": false
+    },
+    "targeted_hosted_log_retrievals": 0,
+    "full_hosted_log_retrievals": 0,
+    "hosted_dispatches": 0
+  },
+  "root_cause": {
+    "classification": "PROVEN",
+    "failure_contract": "C15 rejects a loser code outside TRANSACTION_LOCK_BUSY or STALE_TARGET even though one writer wins and C20 target validity is preserved.",
+    "mechanism": "For a previously absent lock path, acquire_transaction_lock publishes an empty canonical file with O_CREAT|O_EXCL and writes metadata before acquiring the kernel lock. A contender can open that visible-but-uninitialized inode, acquire the kernel lock first and fail metadata validation as legacy-unverified.",
+    "scope": [
+      ".agents/_tools/agent_os_transaction_lock.py",
+      ".agents/_tools/continuity_portability/test_stale_lock_primitive.py",
+      ".agents/_tools/multi_agent_orchestration/test_adversarial.py"
+    ],
+    "confidence": "high"
+  },
+  "alternatives": [
+    {
+      "hypothesis": "Orchestration target state can admit two successful writers or corrupt C20 target bytes.",
+      "result": "FALSIFIED_IN_REPRODUCTION",
+      "evidence": "Every observed anomaly retained exactly one winner, one loser and a valid target."
+    },
+    {
+      "hypothesis": "Hosted runner timeout or aggregate supervision caused the case failure.",
+      "result": "FALSIFIED_FOR_OBSERVED_LOCAL_MECHANISM",
+      "evidence": "The same C15 oracle fails in-process in 0.151 seconds with the unexpected reason code."
+    },
+    {
+      "hypothesis": "The C15 oracle should accept TRANSACTION_LOCK_LEGACY_UNVERIFIED.",
+      "result": "REJECTED",
+      "evidence": "That would normalize a transient uninitialized canonical lock file as legacy corruption and weaken the intended single-owner initialization contract."
+    }
+  ],
+  "remediation_contract": {
+    "objective": "Publish fully initialized canonical lock bytes atomically before any contender can observe the path, while retaining one stable inode for kernel ownership and preserving legacy/corrupt fail-closed behavior.",
+    "tdd_red": "A deterministic create/open interleaving regression must fail on current bytes with TRANSACTION_LOCK_LEGACY_UNVERIFIED.",
+    "tdd_green": "The same interleaving yields one valid owner and one TRANSACTION_LOCK_BUSY or later STALE_TARGET loser; metadata is always valid whenever the canonical path is visible.",
+    "forbidden_shortcuts": [
+      "Do not add TRANSACTION_LOCK_LEGACY_UNVERIFIED to the C15 accepted loser codes.",
+      "Do not add retry or sleep to the orchestration fixture.",
+      "Do not replace the stable canonical inode after a contender may hold it.",
+      "Do not weaken legacy, corrupt, symlink, live-owner or crash-recovery guards."
+    ]
+  },
+  "capacity": {
+    "stress_invocations": "156/600",
+    "targeted_hosted_log_retrievals": "0/1",
+    "machine_data_bytes": "5837/16384",
+    "source_test_growth_lines": "0/0",
+    "manifest_mutated": false,
+    "hosted_dispatches": 0
+  },
+  "final_review": {
+    "verdict": "PASS",
+    "blockers": 0,
+    "material_findings": 0,
+    "unowned_material_findings": 0,
+    "reviewer_relation": "correlated-self-review"
+  },
+  "claim_limits": [
+    "The diagnosis proves the reproduced initialization race and exact unexpected reason code; it does not claim a remediation has been implemented.",
+    "No canonical source, test, manifest or hosted workflow was mutated or dispatched.",
+    "T1e2 remains a separately claimed TDD task and T1f remains blocked."
+  ]
+}

@@ -196,7 +196,7 @@
     "task_id": "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
     "status": "planned-awaiting-durable-handoff",
     "path": "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
-    "root_cause": "UNKNOWN",
+    "root_cause": "PROVEN_LOCK_FILE_INITIALIZATION_RACE",
     "dependency_order": [
       "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
       "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
@@ -207,6 +207,15 @@
     "source_mutation_authorized_before_t1e1_handoff": false,
     "hosted_dispatches_authorized_before_t1f": 0,
     "automatic_retries": 0,
+    "diagnosis": {
+      "task_id": "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
+      "status": "verified-awaiting-durable-handoff",
+      "path": "docs/evolution/aos-17/evidence/hosted-concurrency-diagnosis.json",
+      "first_anomaly_iteration": 56,
+      "loser_reason_code": "TRANSACTION_LOCK_LEGACY_UNVERIFIED",
+      "target_valid": true,
+      "canonical_source_mutated": false
+    },
     "capacity": {
       "documentation_growth_lines": "150/240",
       "machine_data_growth_bytes_before_final_review": "696/8192",
