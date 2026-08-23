@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000369",
+  "sequence": 369,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
+      "title": "Correct the AOS-17 post-diagnosis release successor graph",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T17:14:18Z",
+      "updated_at": "2026-08-23T17:34:40Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-590a7777d406ebd815cc7785.json",
+        "docs/evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000368",
+  "successor": null
+}

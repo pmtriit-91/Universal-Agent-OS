@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0b009f1f265c27b3c56f26fe",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61",
+  "created_at": "2026-08-23T17:34:40Z",
+  "verified_outcomes": [
+    "T1h1b preserves the AOS-17 purpose, phase scope and exit gate while superseding the direct T1i release edge with two bounded child subplans: T1h1c to T1j, then W6-P2-T1k to T1l to terminal T2.",
+    "T1h2 remains not claimable because the Windows cause is UNKNOWN with NO_MUTATION_JUSTIFIED; no source, timeout, manifest or hosted mutation occurred.",
+    "The historical cumulative gate at c66b3a5 is not current release authority. Material finding AOS17-REL-F6 is owned by exact-scope T1h1c, which must synchronize the phase charter gate trigger and versioned timeout wording before T1j can be claimed.",
+    "T1k requires zero blocker and zero unowned material finding; any material deferral requires an explicit owner, target phase and finite acceptance gate. T1l has stale-proof guards and T2 has a separate terminal Capacity, verification, Final Review and handoff contract.",
+    "Final Review PASS has zero blocker and zero unowned material finding; the correlated adversarial subreview found one owned material finding, AOS17-REL-F6. Capacity is 270/300 documentation lines and 11863/12288 machine-data bytes, with zero source/test, manifest, hosted dispatch or automatic retry.",
+    "JSON/diff checks, documentation governance 6/6, phase-review 6/6, Core 510/510, Lifecycle BOUND and Genesis confirmed revision 2 pass. Content commit 17f02d2d257a13a7e76aed6a9da8dd1375ad4e61 is pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "Phase charter still labels c66b3a5 as current and uses generic 120-second wording that does not disclose existing versioned registry exceptions; T1h1c owns this material projection correction and blocks T1j.",
+    "No current-source Windows evidence proves the exact completion envelope, so T1h2, a restore timeout change and any runtime remediation remain unauthorized.",
+    "Fresh cross-platform evidence, current cumulative re-review, verified release and terminal handoff remain separate blocked successors; AOS-18 remains unopened."
+  ],
+  "next_action": "Commit and push this T1h1b handoff, refresh Context Memory to FRESH, then claim only aos17-w6-p3-t1h1c-charter-gate-trigger-sync on docs/evolution/aos-17/phase-charter.md, docs/evolution/aos-17/evidence/release-verification.json, docs/roadmap.md and docs/context/current-status.md. Do not claim T1j before T1h1c handoff, change the restore shard timeout, mutate source or manifest, dispatch hosted CI, claim release/terminal completion or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "0021a5ce4377cd9f2361d245924eef8801eab0c4cf9cdc61d148ba2b788eabc5",
+      "git_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+      "sha256": "7d1c26db313a90b6c47ef949fefa3b4cfe36c3a2a9e150b170130c3d26e03ca2",
+      "git_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "8c4166b1c6e8cab9ec1bbbac378a311e3c1272bc8fa7022af58a6e2472f1a706",
+      "git_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "c94c10d4d76050f15c956acf951f91047e1d1d4b9c59688c691f4f7d633fa10c",
+      "git_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "110534a30559eb8ddbfd73ecb51bb82c11a45a91922b57227f203e8f0626202a",
+      "git_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61"
+    }
+  ],
+  "content_sha256": "efd577ba6e0b78bc2d718a890f2bbdf6257dc37bb90828f5a0555b21f0bc1926"
+}

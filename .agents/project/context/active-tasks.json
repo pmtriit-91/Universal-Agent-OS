@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
-      "title": "Correct the AOS-17 post-diagnosis release successor graph",
-      "owner": "codex-primary",
-      "scope": [
-        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
-        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
-        "docs/evolution/aos-17/evidence/release-verification.json",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "b4c725c7dc0c3ccde4ea66a752016f3fbdd1b828",
-      "status": "active",
-      "claimed_at": "2026-08-23T17:14:18Z",
-      "updated_at": "2026-08-23T17:14:18Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-590a7777d406ebd815cc7785.json",
-        "docs/evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/work-governance-contract.md",
-        "docs/release-policy.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "b8eb0d5f40cd784c3a3b76eb03b09f684663bf3b68fa1361e0bf98b0d143aa02"
+    "sha256": "e389ebd0429087927ffbb1a505b7698d3b51bdb2b1e5edbe509872af7cba3e76"
   }
 }
