@@ -127,7 +127,9 @@ def main() -> int:
     registered = any(item.get("domain") == "multi-agent-orchestration" and item.get("topology") == "_tools/multi_agent_orchestration/topology.json" for item in index["domains"])
     entrypoints = [item.get("entrypoint") for item in topology.get("entries", [])]
     required = {f"_tools/multi_agent_orchestration/{name}.py" for name in ("contracts", "authority", "transactions", "service")}
-    cases.append(("C14-one-way-topology-registered", topology.get("domain") == "multi-agent-orchestration" and required <= set(entrypoints) and len(entrypoints) == len(set(entrypoints)) and topology.get("public_facade") == "_tools/multi_agent_orchestration/service.py" and registered))
+    service_entry = next((item for item in topology.get("entries", []) if item.get("entrypoint") == "_tools/multi_agent_orchestration/service.py"), {})
+    service_dependencies = {f"_tools/multi_agent_orchestration/{name}.py" for name in ("authority", "graph", "capacity", "assignment", "leases", "attempts", "retry", "validation", "conflicts", "transactions", "recovery")}
+    cases.append(("C14-one-way-topology-registered", topology.get("domain") == "multi-agent-orchestration" and required <= set(entrypoints) and service_dependencies <= set(service_entry.get("depends_on", [])) and len(entrypoints) == len(set(entrypoints)) and topology.get("public_facade") == "_tools/multi_agent_orchestration/service.py" and registered))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))

@@ -46,10 +46,20 @@
       "owner": "multi-agent-orchestration-service",
       "role": "canonical-host-neutral-application-and-runtime-storage-boundary",
       "depends_on": [
+        "_tools/multi_agent_orchestration/assignment.py",
+        "_tools/multi_agent_orchestration/attempts.py",
+        "_tools/multi_agent_orchestration/authority.py",
+        "_tools/multi_agent_orchestration/capacity.py",
+        "_tools/multi_agent_orchestration/conflicts.py",
+        "_tools/multi_agent_orchestration/graph.py",
+        "_tools/multi_agent_orchestration/leases.py",
+        "_tools/multi_agent_orchestration/recovery.py",
+        "_tools/multi_agent_orchestration/retry.py",
         "_tools/multi_agent_orchestration/transactions.py",
+        "_tools/multi_agent_orchestration/validation.py",
         "project-template/orchestration/.gitkeep"
       ],
-      "focused_shard": "_tools/multi_agent_orchestration/test_service_transactions.py"
+      "focused_shard": "_tools/multi_agent_orchestration/test_service.py"
     }
   ]
 }

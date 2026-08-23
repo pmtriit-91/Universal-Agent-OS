@@ -7,7 +7,17 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from multi_agent_orchestration.assignment import recommend_assignment
+from multi_agent_orchestration.attempts import create_attempt, enforce_timeout, evaluate_usage, transition_attempt
+from multi_agent_orchestration.authority import evaluate_task_authority, inspect_project_authority
+from multi_agent_orchestration.capacity import admit_capacity
+from multi_agent_orchestration.conflicts import detect_conflicts, merge_evidence, plan_resolution
+from multi_agent_orchestration.graph import derive_graph, derive_ready_set
+from multi_agent_orchestration.leases import expire_lease, heartbeat_lease, issue_lease, reclaim_lease, renew_lease, revoke_lease
+from multi_agent_orchestration.recovery import apply_recovery, plan_recovery, recover_orphans
+from multi_agent_orchestration.retry import cancel_attempt, plan_retry, retry_policy
 from multi_agent_orchestration.transactions import OrchestrationTransactions
+from multi_agent_orchestration.validation import assess_relation, build_validation
 
 
 class OrchestrationService:
@@ -35,6 +45,57 @@ class OrchestrationService:
             "runtime_owner": "runtime",
         }
 
+    def inspect_authority(self) -> dict[str, Any]:
+        return inspect_project_authority(self._agent_root)
+
+    def evaluate_authority(self, snapshot: Any, ledger: Any, registry: Any, **request: Any) -> dict[str, Any]:
+        return evaluate_task_authority(snapshot, ledger, registry, **request)
+
+    def build_graph(self, project_id: str, ledger_sha256: str, source_commit: str, generation: int, created_at: str, nodes: Any) -> dict[str, Any]:
+        return derive_graph(project_id, ledger_sha256, source_commit, generation, created_at, nodes)
+
+    def ready_set(self, graph: Any, completed_task_ids: Any) -> dict[str, Any]:
+        return derive_ready_set(graph, completed_task_ids)
+
+    def admit(self, need: Any, envelope: Any) -> dict[str, Any]:
+        return admit_capacity(need, envelope)
+
+    def assign(self, need: Any, candidates: Any) -> dict[str, Any]:
+        return recommend_assignment(need, candidates)
+
+    def lease(self, operation: str, lease_or_existing: Any, **request: Any) -> dict[str, Any]:
+        operations = {
+            "issue": lambda: issue_lease(lease_or_existing, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at")),
+            "heartbeat": lambda: heartbeat_lease(lease_or_existing, request.get("generation"), request.get("heartbeat_at")),
+            "renew": lambda: renew_lease(lease_or_existing, request.get("generation"), request.get("renewed_at"), request.get("new_expires_at")),
+            "expire": lambda: expire_lease(lease_or_existing, request.get("observed_at")),
+            "revoke": lambda: revoke_lease(lease_or_existing, request.get("generation"), request.get("revoked_at")),
+            "reclaim": lambda: reclaim_lease(lease_or_existing, request.get("holder_id"), request.get("issued_at"), request.get("expires_at")),
+        }
+        return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["LEASE_OPERATION_UNSUPPORTED"]}
+
+    def attempt(self, operation: str, attempt_or_lease: Any, **request: Any) -> dict[str, Any]:
+        operations = {
+            "create": lambda: create_attempt(attempt_or_lease, request.get("budget"), request.get("created_at"), request.get("evidence_tuple_sha256"), predecessor_attempt_id=request.get("predecessor_attempt_id"), retry_reason=request.get("retry_reason")),
+            "transition": lambda: transition_attempt(attempt_or_lease, request.get("target"), request.get("observed_at"), reason=request.get("reason"), evidence_refs=request.get("evidence_refs")),
+            "usage": lambda: evaluate_usage(attempt_or_lease, request.get("usage")),
+            "timeout": lambda: enforce_timeout(attempt_or_lease, request.get("observed_at")),
+            "cancel": lambda: cancel_attempt(attempt_or_lease, request.get("cancelled_at"), request.get("reason")),
+            "retry-policy": lambda: {"ok": True, "reason_codes": ["RETRY_POLICY_VALID"], "policy": retry_policy(attempt_or_lease)},
+            "retry": lambda: plan_retry(attempt_or_lease, request.get("lease"), request.get("created_at"), request.get("evidence_tuple_sha256"), request.get("reason")),
+        }
+        return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["ATTEMPT_OPERATION_UNSUPPORTED"]}
+
+    def relation(self, producer_profile: Any, validator_profile: Any) -> dict[str, Any]:
+        return assess_relation(producer_profile, validator_profile)
+
+    def validate(self, attempt: Any, oracle: Any, evidence: Any, producer_profile: Any, validator_profile: Any, claimed_relation: str, disposition: str, **request: Any) -> dict[str, Any]:
+        return build_validation(attempt, oracle, evidence, producer_profile, validator_profile, claimed_relation, disposition, reason_codes=request.get("reason_codes"), conflicts=request.get("conflicts"))
+
+    def evidence(self, operation: str, value: Any, oracle: Any = None) -> dict[str, Any]:
+        operations = {"merge": lambda: merge_evidence(value), "detect-conflicts": lambda: detect_conflicts(value), "plan-resolution": lambda: plan_resolution(value, oracle)}
+        return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["EVIDENCE_OPERATION_UNSUPPORTED"]}
+
     def plan_state(
         self,
         target: str,
@@ -58,3 +119,12 @@ class OrchestrationService:
             state_sha256,
             test_fail_stage=test_fail_stage,
         )
+
+    def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
+        return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id)
+
+    def apply_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
+        return apply_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", plan, confirm)
+
+    def recover_orphans(self, leases: Any, attempts: Any, observed_at: str) -> dict[str, Any]:
+        return recover_orphans(leases, attempts, observed_at)

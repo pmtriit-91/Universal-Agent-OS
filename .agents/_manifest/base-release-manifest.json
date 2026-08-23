@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w4-validation-working",
-  "created_at": "2026-08-22T04:22:53Z",
+  "release_id": "aos17-w5-service-working",
+  "created_at": "2026-08-23T01:31:13Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c27f2f7fcc33e525d648ded2ac245ced495e917b"
+    "created_from_repository_head": "af253543833ea70315b3e921f16e0cebbd692c45"
   },
   "excluded_scopes": [
     "project/**",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "a62e03807a8df36c14a4459126445bd0ee2655f3fa9dbce6d64101dff2081e9d"
+      "sha256": "7b217bf2749edcf8c39124b8bca678778b1cb3835c70f8912ed3caa0f4d72727"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
@@ -1345,7 +1345,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_authority.py",
       "type": "file",
-      "sha256": "53a7743b228b5253f932ae961beb670a0fd7c8068dc160f345b363ae8e3af1e1"
+      "sha256": "574d0640fca5ae4b0b06de89e33a1694a78b279621fa6ccc34568743a5c1d821"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_capacity.py",
@@ -1378,6 +1378,11 @@
       "sha256": "9eb1cb3709f75d937a065283058dd9a56be8039072310ba3b97c7275eb32eb12"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_service.py",
+      "type": "file",
+      "sha256": "c58f1aebc59bc175a883dc7db650ddf84bf9b37134ae911d8f95728a9b00f45e"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
       "type": "file",
       "sha256": "3fc793d3d244cbcd94cde68b397b87c054189d2900c97f0d8f806e13776d3704"
@@ -1395,7 +1400,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "7ca94cf8bcb6a5c0a4a583503de64f4a4730d6a35b0a787f36f9f1f536e00516"
+      "sha256": "8c89cad61a77fa6fcbac26b52339481d1ed949ec45f005a1d219eb683777adf3"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
