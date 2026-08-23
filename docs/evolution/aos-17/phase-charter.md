@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W4 handed off; W5 canonical service eligible**
+Trạng thái: **ACTIVE — W5 implementation complete; host adapter NOT_ACTIVATED; durable handoff pending**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -46,12 +46,25 @@ Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 - guarded orchestration transaction, application/runtime storage boundary,
   deterministic rollback/recovery và correlation-aware validation/conflict plan.
 
-Chưa có:
+W5 hiện đã có canonical service, thin CLI/MCP adapters và single-router binding qua
+service. Host spawn/cancel/heartbeat adapter không được tạo: current versioned
+client/runtime contract chưa witness các primitive này, nên boundary giữ
+`NOT_ACTIVATED` và fail closed. Vẫn chưa có adversarial/concurrency/portability phase
+evidence hoặc verified AOS-17 release.
 
-- một canonical service expose toàn domain surface;
-- thin CLI/MCP routing qua service;
-- witnessed host spawn/cancel/heartbeat adapter;
-- adversarial/concurrency/portability phase evidence và verified AOS-17 release.
+## W5 witnessed host boundary
+
+- Audit tại base `0a9c218` xác minh client registry chỉ sở hữu boot bridge/discovery;
+  Project Binding có `commands: []`; canonical service cùng CLI/MCP không expose host
+  spawn/cancel/heartbeat entrypoint.
+- Hai routing registry đặt `automatic_spawn: false` và
+  `host_adapter: witness-required`. Availability hoặc permission không được suy từ
+  chat/session capability.
+- Quyết định hiện hành là **`NOT_ACTIVATED`**. Không source adapter, host-global
+  configuration hoặc replacement task nào được tạo.
+- Activation trong tương lai chỉ hợp lệ qua replacement task mới, versioned host
+  contract, matching owner intent/approval và runtime verification. Evidence:
+  [`evidence/host-boundary-verification.json`](evidence/host-boundary-verification.json).
 
 ## Authority và ownership boundary
 
@@ -132,7 +145,7 @@ Chưa có:
 | W2 | Pure dependency graph, ready set, assignment và capacity admission | W1 handoff | Handed off — `handoff-a63984074765079a32a11414` |
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
-| W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Eligible — canonical service next |
+| W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Final Review PASS — host adapter `NOT_ACTIVATED`; durable handoff pending |
 | W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | Blocked |
 
 Exact task/subtask scope và Capacity Gate nằm tại

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w5-p1-t4-host-boundary",
+  "verified_at": "2026-08-23T02:33:33Z",
+  "base_commit": "0a9c2185d3bf4a73dddc0e3302f9be5bda94525d",
+  "verdict": "PASS_FAIL_CLOSED",
+  "activation_decision": {
+    "state": "NOT_ACTIVATED",
+    "adapter_created": false,
+    "replacement_task_required_before_activation": true,
+    "reason_codes": [
+      "NO_VERSIONED_HOST_SPAWN_CONTRACT",
+      "NO_VERSIONED_HOST_CANCEL_CONTRACT",
+      "NO_VERSIONED_HOST_HEARTBEAT_CONTRACT",
+      "PROJECT_BINDING_HAS_NO_HOST_COMMAND",
+      "HOST_AVAILABILITY_NOT_WITNESSED"
+    ]
+  },
+  "findings": {
+    "client_registry": "The versioned registry declares boot bridges and discovery policy only; it does not declare spawn, cancel, heartbeat or host availability primitives.",
+    "project_binding": "The canonical binding has an empty commands array and therefore grants no repository-bound host execution command.",
+    "canonical_service": "The service and its CLI/MCP adapters expose orchestration read, plan and guarded apply operations but no host spawn, cancel or heartbeat adapter entrypoint.",
+    "routing_policy": "Both routing registries bind the canonical service, prohibit automatic spawn and require a witnessed host adapter.",
+    "runtime_authority": "Ephemeral chat/session tool availability is not a versioned repository contract and cannot be inferred as host capability, owner intent or transaction authority."
+  },
+  "source_evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
+      "sha256": "92f75ba45e930ea71c9e104b1c6aca08a57e678b813b4baabe1b4aaafaf3ccde"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "fb7e20eb53c037a8e7d7df29ed01965b4af9f0bebb0d7c1ac4d51c8a1ea6f34e"
+    },
+    {
+      "path": ".agents/project/project-binding.json",
+      "sha256": "151dc28eb29fc46ef241f583906efd109be804530305f0f21107e00933091db5"
+    },
+    {
+      "path": ".agents/project-template/client-bridges.json",
+      "sha256": "bccffc9f0354a86bdbbb56f6111a1303524feea8ba810f9b222481601059466b"
+    },
+    {
+      "path": ".agents/core/runtime-kernel.md",
+      "sha256": "3f4543287558438598772874377691b904942b8b97b4f66e48f1594a2a681858"
+    },
+    {
+      "path": ".agents/_tools/agent_os_clients.py",
+      "sha256": "76a040da4d199043a307f72804e5ca6b2bd7eea2abf73ca62876f91786b1b7a0"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "7b217bf2749edcf8c39124b8bca678778b1cb3835c70f8912ed3caa0f4d72727"
+    },
+    {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "5716f70154f10861880a97a03300424f330ad373fb30f05f035711ab04896c24"
+    },
+    {
+      "path": ".agents/_tools/agent_os_mcp_server.py",
+      "sha256": "bf97db61d98b932353e28bd90ca649b0c7b044000af62933afd939a1a5b01461"
+    },
+    {
+      "path": ".agents/routing/capability-registry.json",
+      "sha256": "dfb3a3021809461691a2749819971e381c9a99e2b7a9be5c2089ca75a5b0ada8"
+    },
+    {
+      "path": ".agents/routing/workflow-registry.json",
+      "sha256": "175f428eff70e001a91a4d016f52dc1412af93ef27d8c7d35c8548594d410adf"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_routing.py",
+      "sha256": "b2347080ca58d2a2ca77ebb474f070398b8f75c4d3b3b1ff79986478d6a73ca9"
+    }
+  ],
+  "negative_checks": {
+    "adapter_entrypoint_pattern": "spawn|host[_ -]?adapter|host capability|cancel protocol|heartbeat protocol",
+    "production_entrypoint_matches": 0,
+    "project_binding_command_count": 0,
+    "automatic_spawn": false,
+    "host_adapter_policy": "witness-required"
+  },
+  "acceptance": {
+    "unsupported_host_fails_closed": true,
+    "host_global_mutation": false,
+    "chat_capability_inference": false,
+    "automatic_spawn": false,
+    "host_adapter_source_mutated": false,
+    "aos18_opened": false
+  },
+  "limitations": [
+    "This evidence does not claim a witnessed host integration or hosted execution proof.",
+    "NOT_ACTIVATED is the current bounded decision, not a claim that every future host is unsupported.",
+    "A future adapter requires a replacement task bound to a versioned contract, matching owner intent and runtime verification."
+  ],
+  "final_review": {
+    "verdict": "PASS",
+    "scope_exact": true,
+    "repository_sources_match_base_commit": true,
+    "unsupported_authority_inferred": false,
+    "replacement_source_task_opened": false
+  },
+  "next_action": "Durably hand off W5, refresh Context Memory and only then claim W6-P1-T1 adversarial concurrency."
+}

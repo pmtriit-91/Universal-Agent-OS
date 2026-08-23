@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-22
+Cập nhật: 2026-08-23
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,7 +8,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; W4 đã durable handoff, W5 canonical service là next action.**
+- **AOS-17 ACTIVE; W5 implementation đã hoàn tất, host adapter giữ
+  `NOT_ACTIVATED`, durable W5 handoff là next action.**
   Transition Cumulative Phase Review Gate tại base `83b2769`
   trả `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`;
   lifecycle `BOUND`, Core `479/479`, Genesis confirmed revision `2`, Context Memory
@@ -39,8 +40,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   Review từng task `PASS`. Handoff W4 terminal là
   `handoff-2b5f1769575299dca1678685`; T1a/T1b/T2 handoff lần lượt tại
   `handoff-bec6a4a76353e539145daa7c`, `handoff-8f822b3323acac9952633872` và
-  `handoff-d3cb81028f6ddeabc005cbe5`. W5 phải mở bằng canonical service expansion;
-  chưa được thêm adapter hoặc routing trước service proof.
+  `handoff-d3cb81028f6ddeabc005cbe5`. W5 canonical service đã handoff tại
+  `handoff-c4f36492d554864cf4ccfb77`; CLI/MCP adapters tại
+  `handoff-8189bb10d692c505555c62e6`; single-router/service binding tại
+  `handoff-7e526501b6a48c3db356c7bc`. Toàn bộ `15` orchestration shard pass
+  `227/227`; focused routing pass `15/15`; routing giữ `automatic_spawn: false` và
+  `host_adapter: witness-required`. Host-boundary audit tại base `0a9c218` xác minh
+  client registry chỉ có boot bridge, Project Binding có `commands: []`, còn
+  service/CLI/MCP không có versioned spawn/cancel/heartbeat entrypoint. Vì vậy host
+  adapter **`NOT_ACTIVATED`**, unsupported host fail closed và không suy availability
+  hay permission từ chat/session capability. Evidence:
+  [host boundary verification](../evolution/aos-17/evidence/host-boundary-verification.json).
 - Repository này là canonical, project-agnostic Universal Agent OS source workspace,
   bind với project ID `universal-agent-os`.
 - Verified release baseline gần nhất là **AOS-16 — Suy luận tự chủ có quản trị**:
