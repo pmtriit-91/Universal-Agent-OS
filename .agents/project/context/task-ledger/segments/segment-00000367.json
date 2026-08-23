@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000367",
+  "sequence": 367,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
+      "title": "Plan bounded remediation for hosted Windows restore timeout",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "a7503f61e003b360bbbd38be4fa981b2ad36b5eb",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T16:29:28Z",
+      "updated_at": "2026-08-23T16:34:02Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-380555ec45d1ed0551b4becd.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/release-policy.md",
+        "docs/work-governance-contract.md",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/_tools/test-continuity-portability.py",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000366",
+  "successor": null
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-883c61d148d9db8e094854be",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "a7503f61e003b360bbbd38be4fa981b2ad36b5eb",
+  "created_at": "2026-08-23T16:34:02Z",
+  "verified_outcomes": [
+    "A docs-only finite graph binds T1h1 bounded diagnosis, conditional T1h2 exact-scope remediation or explicit no-mutation checkpoint, T1i fresh replacement release, and terminal handoff dependencies.",
+    "Run 32649916177 remains consumed: Linux/macOS pass 67/67 plus 83/83, Windows behavioral passes 67/67, and Windows portability fails 76/83 at restore-diff-output-bound with a 120-second timeout.",
+    "The plan keeps root cause UNKNOWN and distinguishes PROVEN_ENVELOPE_UNDERSPECIFIED, PROVEN_RUNTIME_DEFECT, NO_MUTATION_JUSTIFIED and UNKNOWN without treating local or other-platform pass as Windows proof.",
+    "T1g changes only five documentation paths: 259/260 documentation-growth lines and 3380/8192 machine-data bytes; zero source/test, manifest or hosted mutation and zero automatic retry.",
+    "JSON, documentation governance 6/6, phase-review contract 6/6, Core 510/510, routing, Lifecycle BOUND, Genesis confirmed revision 2 and diff checks pass.",
+    "Correlated Final Review is PASS with zero blocker, material finding or unowned material finding; content commit a7503f61e003b360bbbd38be4fa981b2ad36b5eb is pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "The cause of the hosted Windows timeout remains UNKNOWN; T1h1 may not mutate source or enlarge a timeout.",
+    "AOS-17 verified release and terminal handoff remain blocked until bounded diagnosis and the required fresh replacement tuple complete."
+  ],
+  "next_action": "Commit and push this T1g handoff, refresh Context Memory to FRESH, then claim only aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis with its three declared evidence/status paths. Do not mutate canonical source, rerun run 122, dispatch hosted CI, create a verified manifest, claim terminal AOS-17 or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "aac7fbd6d1e015639628dbecc0da7b65d0fea3ba59e202a060d5fb99118e2e25",
+      "git_commit": "a7503f61e003b360bbbd38be4fa981b2ad36b5eb"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+      "sha256": "850536a72b96462c9316ff9cd27970b02de24bff6ad77db851fe5da97ff25ba2",
+      "git_commit": "a7503f61e003b360bbbd38be4fa981b2ad36b5eb"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "548f04bd2eec3e08ab138edc3c77e52062b8f7ae89c3eda5dc7519abd60d6fa1",
+      "git_commit": "a7503f61e003b360bbbd38be4fa981b2ad36b5eb"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "c485881f40c512bfc0a276307d90128fef772f7cc5f1bd7773dce08bb8c6310d",
+      "git_commit": "a7503f61e003b360bbbd38be4fa981b2ad36b5eb"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a99aaeb085713846ff3e5b327f0ed7675cc35eb31851ad463d98718ccb91d06e",
+      "git_commit": "a7503f61e003b360bbbd38be4fa981b2ad36b5eb"
+    }
+  ],
+  "content_sha256": "27f7eb2905cc4ec1f0aed01b67bcd027cd9634962ae52087e4f5d4a64d5a6275"
+}
