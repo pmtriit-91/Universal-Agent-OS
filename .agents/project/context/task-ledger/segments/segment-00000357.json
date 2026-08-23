@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000357",
+  "sequence": 357,
+  "records": [
+    {
+      "id": "aos17-w6-t3e-handoff-state-sync",
+      "title": "Synchronize the durable T3e handoff state in the AOS-17 decomposition plan",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md"
+      ],
+      "base_commit": "6f6ef85e71aedbc0f55defdb6e946b659576ca6a",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T13:42:14Z",
+      "updated_at": "2026-08-23T13:44:12Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b7840588d58e8f03952eb427.json",
+        ".agents/project/context/handoffs/handoff-e2e78c4472d5ae8befcb58d6.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000356",
+  "successor": null
+}

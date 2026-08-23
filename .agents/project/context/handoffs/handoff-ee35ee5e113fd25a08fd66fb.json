@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ee35ee5e113fd25a08fd66fb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-t3e-handoff-state-sync",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "6f6ef85e71aedbc0f55defdb6e946b659576ca6a",
+  "created_at": "2026-08-23T13:44:12Z",
+  "verified_outcomes": [
+    "The AOS-17 decomposition plan now records W6-P1-T3e as handed off and binds the transition to durable handoff-b7840588d58e8f03952eb427.",
+    "The correction changed exactly one governed documentation line, preserved the 68/68 local-only evidence limit, and passed diff, documentation, phase-review and Lifecycle BOUND checks.",
+    "This state sync changes no roadmap outcome, product truth, release claim or AOS-18 authority."
+  ],
+  "unresolved_risks": [
+    "AOS-17 verified release and terminal handoff remain pending and must execute sequentially under the release policy."
+  ],
+  "next_action": "After this handoff is Git-durable and Context Memory is FRESH, claim only AOS-17 W6-P3-T1 verified release. Do not claim terminal handoff or open AOS-18 before verified release exists.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "091ce042c1833624aa745081475cc2aa2cd7e9487ad76a6dd4c6cff09b98a015",
+      "git_commit": "6f6ef85e71aedbc0f55defdb6e946b659576ca6a"
+    }
+  ],
+  "content_sha256": "91c525e3fe8ac02d1cac20805073592ec95ef3a1010bf0cce00e9cb92227b15e"
+}
