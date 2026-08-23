@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000344",
+  "sequence": 344,
+  "records": [
+    {
+      "id": "aos17-w5-p1-t2-cli-mcp",
+      "title": "Expose orchestration read plan apply through thin CLI and MCP adapters",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "68ac3e0d05c97bc7f24e28fb06831c69504869a8",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T01:53:11Z",
+      "updated_at": "2026-08-23T02:09:54Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c4f36492d554864cf4ccfb77.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000343",
+  "successor": null
+}
