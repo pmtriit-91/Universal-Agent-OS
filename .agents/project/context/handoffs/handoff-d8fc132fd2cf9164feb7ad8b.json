@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d8fc132fd2cf9164feb7ad8b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1a-release-remediation-plan",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "2ded0557d74e2f3a880f60234bd0b39ab45bd3e0",
+  "created_at": "2026-08-23T14:05:14Z",
+  "verified_outcomes": [
+    "The failed release preflight is decomposed into the finite sequence T1b one-line whitespace remediation, T1c fresh verified release, then W6-P3-T2 terminal handoff.",
+    "Each replacement node binds exact scope, capacity, acceptance, verification, Final Review and a separate durable handoff; the release row now correctly requires the hosted Ubuntu/macOS/Windows tuple under release-policy authority.",
+    "Docs and phase-review contracts passed 6/6 plus 6/6, Lifecycle is BOUND with Core 510/510, Genesis is confirmed, capacity is 112/220 documentation lines and 5502/8192 machine-data bytes, zero source/test or manifest mutation and zero hosted dispatch. Correlated self-review is disclosed."
+  ],
+  "unresolved_risks": [
+    "AOS17-REL-F1 remains an active release blocker until T1b removes exactly the surplus EOF blank line and the committed range gate passes.",
+    "T1c must run an entirely fresh local and hosted tuple; earlier local PASS is diagnostic evidence only and cannot be reused as release completion."
+  ],
+  "next_action": "After this plan handoff is Git-durable and Context Memory is FRESH, claim only aos17-w6-p3-t1b-remediate-committed-whitespace with the exact three-path scope in the remediation plan. Do not dispatch hosted CI, mutate the manifest, claim terminal handoff or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "74d6a5317d72f6cdc2b362f55a98e870d4cbaad81d1fc521206ed07a945fdb4c",
+      "git_commit": "2ded0557d74e2f3a880f60234bd0b39ab45bd3e0"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
+      "sha256": "a6f467e137a6dac3fd4b0e6dd75a390b86a05ba50e153cbbb436279c41fb2c7a",
+      "git_commit": "2ded0557d74e2f3a880f60234bd0b39ab45bd3e0"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "45a2a862f442498efa35ad4a83bacf5f036b6532df191c7c55d7a4bdcab90ee7",
+      "git_commit": "2ded0557d74e2f3a880f60234bd0b39ab45bd3e0"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "c12963db6e60284cd98fca908c3f2ba7fc21a0295eda23a58c2ad73fc8d9efdb",
+      "git_commit": "2ded0557d74e2f3a880f60234bd0b39ab45bd3e0"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "222186260ba8beeba6689cd0c47137f17f842386c0998515431b3021c4bba0e4",
+      "git_commit": "2ded0557d74e2f3a880f60234bd0b39ab45bd3e0"
+    }
+  ],
+  "content_sha256": "bb8fa8212c8abf3e03dd90924f9926d6f4264788fb2a0b76e2cd1989c79f8137"
+}
