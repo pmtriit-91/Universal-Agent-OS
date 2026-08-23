@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
-  "status": "t1h1-diagnosed-awaiting-durable-handoff",
-  "verdict": "STOP_AND_SPLIT",
-  "recorded_at": "2026-08-23T17:02:10Z",
+  "task_id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
+  "status": "t1h1b-verified-awaiting-handoff",
+  "verdict": "PASS",
+  "recorded_at": "2026-08-23T17:29:47Z",
   "source_freeze": {
     "head": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
     "origin_main": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
@@ -242,7 +242,7 @@
     },
     {
       "id": "aos17-w6-p3-t1i-fresh-verified-release",
-      "status": "superseded-pending-current-gate-successor-plan",
+      "status": "superseded",
       "dependency": "The original direct-release edge is blocked because the cumulative review at c66b3a5 predates material remediation and failure evidence",
       "provisional_scope": [
         ".agents/_manifest/base-release-manifest.json",
@@ -250,10 +250,11 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "acceptance": "Do not claim this legacy node; T1h1b must replace it with fresh evidence, current cumulative re-review and a separate guarded two-commit release."
+      "acceptance": "Do not claim this legacy node; T1h1b replaces it with T1h1c charter sync, T1j fresh evidence, W6-P2-T1k current cumulative re-review and T1l guarded two-commit release."
     },
     {
       "id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
+      "status": "verified-awaiting-handoff",
       "dependency": "T1h1 durable handoff with cause UNKNOWN, mutation disposition NO_MUTATION_JUSTIFIED and Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
@@ -262,31 +263,165 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "acceptance": "Correct the operational graph without changing the AOS-17 purpose or exit gate: fresh local plus one hosted evidence tuple with no manifest mutation, current cumulative re-review over every post-c66b3a5 commit and that tuple, then a separate stale-guarded two-commit verified release and terminal handoff."
+      "acceptance": "Bind finite T1h1c -> T1j -> W6-P2-T1k -> T1l contracts; preserve phase boundaries and make zero source/manifest/hosted mutation."
+    },
+    {
+      "id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+      "status": "blocked-by-t1h1b-handoff",
+      "dependency": "T1h1b durable handoff and Context Memory FRESH",
+      "exact_scope": [
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "capacity": {
+        "documentation_growth_lines_max": 100,
+        "machine_data_growth_bytes_max": 4096,
+        "source_test_growth_lines_max": 0,
+        "manifest_mutations": 0,
+        "hosted_dispatches": 0,
+        "automatic_retries": 0,
+        "local_verification_budget_seconds_max": 600,
+        "command_timeout_seconds": 120,
+        "heartbeat_seconds": 5,
+        "process_tree_kill": true
+      },
+      "acceptance": "Sync historical/current gate and versioned timeout semantics; keep restore shard 120s and phase boundaries unchanged."
+    },
+    {
+      "id": "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+      "status": "blocked-by-t1h1c-handoff",
+      "dependency": "T1h1c durable handoff and Context Memory FRESH",
+      "exact_scope": [
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "capacity": {
+        "documentation_growth_lines_max": 180,
+        "machine_data_growth_bytes_max": 16384,
+        "source_test_growth_lines_max": 0,
+        "manifest_mutations": 0,
+        "hosted_dispatches": 1,
+        "automatic_retries": 0,
+        "local_behavioral_case_timeout_seconds_max": 300,
+        "local_portability_shard_timeout_seconds_max": 180,
+        "heartbeat_seconds": 5,
+        "process_tree_kill": true,
+        "hosted_job_timeout_minutes": {
+          "ubuntu": 20,
+          "macos": 20,
+          "windows": 45
+        }
+      },
+      "acceptance": "One pinned local+hosted matrix passes 67/67 + 83/83 with hashes; no manifest/release. Failure consumes and splits without rerun."
+    },
+    {
+      "id": "aos17-w6-p2-t1k-current-cumulative-rereview",
+      "status": "blocked-by-t1j-handoff",
+      "dependency": "Successful T1j durable handoff and Context Memory FRESH",
+      "exact_scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "capacity": {
+        "documentation_growth_lines_max": 360,
+        "machine_data_growth_bytes_max": 32768,
+        "source_test_growth_lines_max": 0,
+        "manifest_mutations": 0,
+        "hosted_dispatches": 0,
+        "automatic_retries": 0,
+        "local_verification_budget_seconds_max": 600,
+        "command_timeout_seconds": 120,
+        "heartbeat_seconds": 5,
+        "process_tree_kill": true
+      },
+      "acceptance": "Review c66b3a5..T1j: PASS/PASS_AFTER_REMEDIATION, zero blocker/unowned material; defer material only with owner+target+acceptance."
+    },
+    {
+      "id": "aos17-w6-p3-t1l-two-commit-verified-release",
+      "status": "blocked-by-t1k-handoff",
+      "dependency": "Accepted T1k current cumulative gate handoff, Context Memory FRESH and current T1j stale guards",
+      "exact_scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "capacity": {
+        "documentation_growth_lines_max": 220,
+        "machine_data_growth_bytes_max": 16384,
+        "generated_manifest_paths": 1,
+        "source_test_growth_lines_max": 0,
+        "hosted_dispatches": 0,
+        "automatic_retries": 0,
+        "local_verification_budget_seconds_max": 600,
+        "command_timeout_seconds": 120,
+        "heartbeat_seconds": 5,
+        "process_tree_kill": true
+      },
+      "acceptance": "T1j guards stay current; local gates pass; content then bound manifest commits pass provenance/package/update/doctors. Mismatch splits."
+    },
+    {
+      "id": "aos17-w6-p3-t2-terminal",
+      "status": "blocked-by-t1l-handoff",
+      "dependency": "T1l verified-release handoff and Context Memory FRESH",
+      "exact_scope": [
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "generated_context_paths": "resolved-by-canonical-plan",
+      "capacity": {
+        "documentation_growth_lines_max": 120,
+        "machine_data_growth_bytes_max": 8192,
+        "source_test_growth_lines_max": 0,
+        "manifest_mutations": 0,
+        "hosted_dispatches": 0,
+        "automatic_retries": 0,
+        "local_verification_budget_seconds_max": 600,
+        "command_timeout_seconds": 120,
+        "heartbeat_seconds": 5,
+        "process_tree_kill": true
+      },
+      "acceptance": "Verified release; terminal Final Review; BOUND/confirmed/FRESH; zero active task; Git clean+pushed; AOS-18 unopened."
     }
   ],
   "windows_restore_timeout_remediation_plan": {
     "task_id": "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
-    "status": "diagnosed-stop-and-split-awaiting-t1h1-handoff",
+    "status": "diagnosed-with-no-mutation-successor-graph-active",
     "path": "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
     "root_cause": "UNKNOWN",
-    "dependency_order": [
+    "coordination_only": true,
+    "child_subplans": [
+      "aos17-w6-p3-sp4-pre-evidence-authority-and-tuple",
+      "aos17-w6-closeout-sp5-current-gate-release-terminal"
+    ],
+    "coordination_route": [
       "aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan",
       "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
       "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
-      "fresh-local-and-one-hosted-evidence-tuple-without-manifest-mutation",
-      "current-cumulative-rereview-after-c66b3a5",
-      "separate-stale-guarded-two-commit-verified-release",
+      "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+      "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+      "aos17-w6-p2-t1k-current-cumulative-rereview",
+      "aos17-w6-p3-t1l-two-commit-verified-release",
       "aos17-w6-p3-t2-terminal"
     ],
     "source_mutation_authorized_before_t1h1_handoff": false,
     "timeout_change_authorized_before_t1h1_handoff": false,
-    "hosted_dispatches_authorized_before_t1i": 0,
+    "hosted_dispatches_authorized_before_t1j": 0,
+    "t1h2_claimable_from_current_diagnosis": false,
     "automatic_retries": 0,
     "diagnosis": {
       "task_id": "aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis",
-      "status": "diagnosed-awaiting-durable-handoff",
+      "status": "durable-handoff-complete",
       "path": "docs/evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json",
+      "handoff_id": "handoff-590a7777d406ebd815cc7785",
       "cause": "UNKNOWN",
       "pressure_signal": "STRONG_ENVELOPE_PRESSURE",
       "mutation_disposition": "NO_MUTATION_JUSTIFIED",
@@ -308,6 +443,170 @@
       "unowned_material_findings": 0,
       "scope_paths": 5,
       "reviewer_relation": "correlated-self-review"
+    }
+  },
+  "post_diagnosis_successor_plan": {
+    "task_id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
+    "status": "verified-awaiting-handoff",
+    "plan_base": "b4c725c7dc0c3ccde4ea66a752016f3fbdd1b828",
+    "dependency": {
+      "handoff_id": "handoff-590a7777d406ebd815cc7785",
+      "diagnosis_cause": "UNKNOWN",
+      "pressure_signal": "STRONG_ENVELOPE_PRESSURE",
+      "mutation_disposition": "NO_MUTATION_JUSTIFIED",
+      "context_memory": "FRESH"
+    },
+    "phase_boundary": {
+      "purpose_changed": false,
+      "phase_scope_changed": false,
+      "exit_gate_changed": false,
+      "aos18_opened": false
+    },
+    "coordination_route": [
+      "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
+      "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+      "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+      "aos17-w6-p2-t1k-current-cumulative-rereview",
+      "aos17-w6-p3-t1l-two-commit-verified-release",
+      "aos17-w6-p3-t2-terminal"
+    ],
+    "successor_subplans": [
+      {
+        "id": "aos17-w6-p3-sp4-pre-evidence-authority-and-tuple",
+        "nodes": [
+          "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+          "aos17-w6-p3-t1j-fresh-cross-platform-evidence"
+        ],
+        "entry": "T1h1b handoff + FRESH",
+        "exit": "successful T1j handoff or STOP_AND_SPLIT"
+      },
+      {
+        "id": "aos17-w6-closeout-sp5-current-gate-release-terminal",
+        "nodes": [
+          "aos17-w6-p2-t1k-current-cumulative-rereview",
+          "aos17-w6-p3-t1l-two-commit-verified-release",
+          "aos17-w6-p3-t2-terminal"
+        ],
+        "entry": "successful T1j handoff + FRESH",
+        "exit": "terminal handoff or STOP_AND_SPLIT"
+      }
+    ],
+    "generated_context_transactions": {
+      "engine": "canonical-plan-apply",
+      "tracked_path_templates": [
+        ".agents/project/context/active-tasks.json",
+        ".agents/project/context/context-manifest.json",
+        ".agents/project/context/task-ledger/index.json",
+        ".agents/project/context/task-ledger/segments/<planned-segment>.json",
+        ".agents/project/context/handoffs/<planned-handoff>.json",
+        ".agents/project/context/hot.json",
+        ".agents/project/context/warm.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "runtime_root": ".agents/_runtime/context-memory/**",
+      "rule": "plan resolves exact subset and generated IDs before apply; any extra path stops",
+      "expands_non_generated_scope": false
+    },
+    "legacy_t1i_status": "superseded",
+    "t1h2_status": "not-claimable-from-current-diagnosis",
+    "t1h1c_charter_sync_contract": {
+      "finding_id": "AOS17-REL-F6",
+      "historical_gate": "c66b3a5",
+      "historical_gate_release_authority": "STALE",
+      "next_cumulative_trigger": "successful T1j evidence handoff then aos17-w6-p2-t1k-current-cumulative-rereview",
+      "default_timeout_seconds": 120,
+      "existing_versioned_behavioral_case_ceiling_seconds": 300,
+      "existing_versioned_portability_shard_ceiling_seconds": 180,
+      "restore_shard_timeout_change_authorized": false
+    },
+    "t1j_fresh_evidence_contract": {
+      "head_equals_origin_main": true,
+      "local_tuple": "67/67 + 83/83",
+      "hosted_matrix": "Ubuntu/macOS/Windows each 67/67 + 83/83",
+      "hosted_dispatches": 1,
+      "automatic_retries": 0,
+      "manifest_mutated": false,
+      "failure_disposition": "CONSUME_AND_STOP_AND_SPLIT"
+    },
+    "t1k_current_gate_contract": {
+      "review_base": "c66b3a5",
+      "review_end": "successful T1j evidence handoff and refresh",
+      "accepted_verdicts": [
+        "PASS",
+        "PASS_AFTER_REMEDIATION"
+      ],
+      "maximum_blockers": 0,
+      "maximum_unowned_material_findings": 0,
+      "material_defer_requirements": [
+        "explicit owner",
+        "target phase",
+        "finite acceptance gate"
+      ],
+      "missing_or_remediation_required_disposition": "BLOCK_T1L"
+    },
+    "t1l_stale_guards": {
+      "required_equal_to_t1j_freeze": [
+        "release-owned source/test/runtime bytes represented by the working manifest",
+        "release packaging/update/config tooling bytes represented by the working manifest",
+        "eval registry digest",
+        "hosted workflow digest",
+        "working manifest digest",
+        "previous verified range base"
+      ],
+      "allowed_post_t1j_changes": [
+        ".agents/project/context/**",
+        ".agents/skills/project-memory/SKILL.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "mismatch_disposition": "STOP_AND_SPLIT_TO_FRESH_EVIDENCE",
+      "silent_reuse_allowed": false
+    },
+    "capacity": {
+      "documentation_growth_lines": "270/300",
+      "machine_data_growth_bytes": "11863/12288",
+      "source_test_growth_lines": "0/0",
+      "manifest_mutated": false,
+      "hosted_dispatches": 0,
+      "automatic_retries": 0,
+      "local_verification_budget_seconds_max": 600,
+      "command_timeout_seconds": 120,
+      "heartbeat_seconds": 5,
+      "process_tree_kill": true
+    },
+    "verification": [
+      "JSON parse",
+      "documentation governance 6/6",
+      "phase-review contract 6/6",
+      "Core suite 510/510",
+      "Git diff check",
+      "Lifecycle BOUND",
+      "Genesis confirmed",
+      "Context Memory FRESH after handoff refresh"
+    ],
+    "material_findings": [
+      {
+        "id": "AOS17-REL-F6",
+        "severity": "material-authority-projection",
+        "status": "OWNED_BY_SUCCESSOR",
+        "finding": "Phase charter still calls c66b3a5 current and its generic 120s rule conflicts with versioned registry ceilings.",
+        "owner": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+        "target": "AOS-17 W6-P3 pre-evidence",
+        "acceptance": "All authority projections agree on gate and timeout semantics before T1j."
+      }
+    ],
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 1,
+      "owned_material_findings": 1,
+      "unowned_material_findings": 0,
+      "scope_paths": 5,
+      "reviewer_relation": "correlated"
     }
   },
   "replacement_plan": {
@@ -448,12 +747,12 @@
   },
   "final_review": {
     "verdict": "PASS",
-    "release_acceptance": "blocked-by-consumed-hosted-windows-portability-76-of-83",
+    "release_acceptance": "blocked-by-t1h1c-t1j-t1k-t1l-successor-chain",
     "blockers": 0,
     "material_findings": 1,
     "owned_material_findings": 1,
     "unowned_material_findings": 0,
-    "scope_paths": 3,
+    "scope_paths": 5,
     "manifest_mutated": false,
     "hosted_dispatches": 0,
     "automatic_retries": 0
@@ -462,8 +761,9 @@
     "The passing local, Linux and macOS tuples plus the passing Windows behavioral result do not override the failed required Windows portability result.",
     "Run 32649916177 is consumed and will not be rerun; its Windows timeout remains release-blocking until a separately claimed diagnosis/remediation graph and fresh replacement tuple pass.",
     "The timeout is observed shard-wide envelope pressure, not proof of a canonical runtime defect or permission to enlarge an acceptance envelope.",
-    "The accepted cumulative review at c66b3a5 is stale for release sequencing because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1h1b owns the correction.",
+    "The accepted cumulative review at c66b3a5 is historical but stale for release sequencing because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1h1c must correct the charter trigger and W6-P2-T1k must establish current authority after successful T1j evidence.",
     "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
-    "T1h1 authorizes no source, timeout, manifest or hosted mutation; only its exact-scope successor plan becomes claimable after durable handoff and Context Memory refresh."
+    "T1h1b authorizes no source, timeout, manifest or hosted mutation; only T1h1c becomes claimable after its durable handoff and Context Memory refresh.",
+    "T1h1c cannot change the restore shard timeout; T1j evidence cannot bypass W6-P2-T1k, and T1k cannot bypass T1l stale guards or the required two-commit release transaction."
   ]
 }

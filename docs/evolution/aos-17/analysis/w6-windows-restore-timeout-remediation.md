@@ -1,9 +1,11 @@
 # AOS-17 W6 — Remediation Windows restore timeout trước release
 
 Ngày lập: 2026-08-23
-Task lập kế hoạch: `aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan`
-Predecessor: `handoff-380555ec45d1ed0551b4becd`
-Trạng thái: **PLAN ACTIVE; diagnosis, source mutation, release và terminal BLOCKED**
+Task lập kế hoạch gốc: `aos17-w6-p3-t1g-windows-restore-timeout-remediation-plan`
+Task hiện hành: `aos17-w6-p3-t1h1b-post-diagnosis-successor-plan`
+Predecessor hiện hành: `handoff-590a7777d406ebd815cc7785`
+Trạng thái: **T1h1 DIAGNOSED; T1h1b SUCCESSOR GRAPH ACTIVE; source mutation,
+release và terminal BLOCKED**
 
 ## Failure contract và challenge
 
@@ -33,10 +35,31 @@ khi T1h1 chứng minh classification cùng exact source/test surface thì succes
 
 ## Dependency graph hữu hạn
 
-`T1f failure handoff → T1g plan handoff → T1h1 diagnosis handoff → conditional T1h2 remediation hoặc no-mutation checkpoint → T1i fresh release handoff → W6-P3-T2 terminal`
+`T1f failure handoff → T1g plan handoff → T1h1 diagnosis handoff → T1h1b graph correction handoff → T1h1c charter-trigger sync handoff → T1j fresh evidence handoff → W6-P2-T1k current cumulative re-review handoff → T1l guarded two-commit release handoff → W6-P3-T2 terminal`
 
-Nếu T1h1 kết luận `UNKNOWN`, hoặc root cause nằm ngoài provisional T1h2 scope, T1h2
-không được claim; phải `STOP_AND_SPLIT` thành task exact-scope mới.
+T1h1 đã kết luận cause `UNKNOWN`, pressure `STRONG_ENVELOPE_PRESSURE` và mutation
+disposition `NO_MUTATION_JUSTIFIED`. Vì vậy T1h2 không claimable từ evidence hiện
+tại. T1j là no-mutation evidence branch, không phải ngầm xác nhận absence of defect.
+Nếu tuple T1j lại fail và chứng minh exact cause hoặc cần source path, T1j phải
+`STOP_AND_SPLIT` thành remediation task exact-scope mới; sau mutation phải tạo fresh
+evidence tuple khác và cumulative re-review khác, không nhảy thẳng sang T1l.
+
+Tài liệu này là coordination index cho successor route, không phải một claim sở hữu
+toàn bộ chuỗi hơn ba dependency level. Hai child subplan hữu hạn là:
+
+- `aos17-w6-p3-sp4-pre-evidence-authority-and-tuple`: T1h1c → T1j; mở sau T1h1b
+  handoff, đóng bằng successful T1j handoff hoặc `STOP_AND_SPLIT`.
+- `aos17-w6-closeout-sp5-current-gate-release-terminal`: W6-P2-T1k → T1l → T2;
+  mở sau successful T1j handoff, giữ current gate, release và terminal làm ba task
+  có claim/Final Review/handoff riêng.
+
+Mọi Context Memory claim/continue/handoff/refresh dùng canonical plan/apply. Trước
+mỗi apply, plan phải resolve và liệt kê exact subset của generated paths:
+`active-tasks.json`, `context-manifest.json`, `task-ledger/index.json`, một generated
+ledger segment, một generated handoff receipt, `hot.json`, `warm.json`, generated
+`project-memory/SKILL.md`, cùng runtime plan/lock/transaction/receipt dưới
+`.agents/_runtime/context-memory/**`. Các path này là application-owned transaction
+side effects, không mở rộng non-generated task scope; path/ID ngoài plan phải dừng.
 
 ### T1g — Docs-only finite remediation plan
 
@@ -95,9 +118,9 @@ mutation, zero hosted dispatch và zero automatic retry.
 Acceptance: classification có evidence, exact smallest remediation surface và hash;
 không dùng local/macOS/Linux pass để suy Windows completion. Chỉ
 `PROVEN_ENVELOPE_UNDERSPECIFIED` trong provisional scope dưới đây mới mở T1h2.
-`NO_MUTATION_JUSTIFIED` có thể handoff thẳng sang T1i no-mutation replacement tuple;
-`PROVEN_RUNTIME_DEFECT` hoặc `UNKNOWN` phải tạo replacement exact-scope task trước
-mutation hoặc hosted dispatch.
+`NO_MUTATION_JUSTIFIED` chỉ mở T1h1b để lập nhánh no-mutation; `UNKNOWN` không cấp
+quyền source/timeout mutation. Mọi remediation về sau phải có replacement exact-scope
+task trước mutation và phải làm stale mọi evidence tuple đã chạy trước mutation.
 
 ### T1h2 — Conditional TDD restore-shard remediation
 
@@ -127,7 +150,129 @@ full portability `83/83`, Core `510/510`, lifecycle/static/governance pass; khô
 thay assertion semantics; Final Review zero blocker/material/unowned finding và
 durable handoff riêng.
 
-### T1i — Fresh verified-release replacement
+### T1h1b — Post-diagnosis successor graph correction
+
+Exact scope:
+
+- `docs/evolution/aos-17/analysis/phase-decomposition-plan.md`
+- `docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md`
+- `docs/evolution/aos-17/evidence/release-verification.json`
+- `docs/roadmap.md`
+- `docs/context/current-status.md`
+
+Task này chỉ sửa operational graph. Purpose, scope, dependency order cấp phase và
+exit gate AOS-17 giữ nguyên; cumulative review `c66b3a5` vẫn là accepted historical
+gate nhưng không còn current release authority sau atomic-lock remediation và hai
+hosted failure chain.
+
+Capacity envelope: tối đa `300` dòng documentation growth, `12288` byte machine-data
+growth, zero source/test line, zero manifest mutation, zero hosted dispatch và zero
+automatic retry.
+
+Subtasks hữu hạn: bind predecessor/classification; supersede T1i và giữ T1h2
+unclaimable; khai báo T1h1c/T1j/W6-P2-T1k/T1l; chạy verification/Final Review rồi content
+checkpoint và handoff riêng. Verification budget tối đa `10m`, từng command có
+watchdog `120s`, heartbeat `5s`, process-tree kill và zero automatic retry.
+
+Acceptance: T1i legacy bị supersede; hai bounded child subplan và
+T1h1c/T1j/T1k/T1l có dependency, exact scope,
+capacity, acceptance, verification, stale guard, Final Review và handoff riêng;
+T1h2 giữ `not-claimable`; docs/governance/Core/doctors/diff pass; Final Review zero
+blocker và zero unowned finding. Material charter drift `AOS17-REL-F6` phải bind
+owner T1h1c, target W6-P3 pre-evidence và acceptance dưới đây.
+
+### T1h1c — Charter current-gate-trigger synchronization
+
+Exact scope:
+
+- `docs/evolution/aos-17/phase-charter.md`
+- `docs/evolution/aos-17/evidence/release-verification.json`
+- `docs/roadmap.md`
+- `docs/context/current-status.md`
+
+Dependency là T1h1b durable handoff và Context Memory `FRESH`. Task chỉ đồng bộ
+authority projection: giữ gate `c66b3a5` là historical accepted evidence nhưng đánh
+dấu stale cho release; chỉ rõ T1j là evidence-only predecessor và W6-P2-T1k là next
+cumulative trigger trước T1l. Đồng thời reconcile charter supervision wording với
+versioned registry hiện hành: default `120s`, existing explicit `300s` behavioral/
+`180s` portability ceiling, không đổi restore shard `120s`. Purpose, phase scope và
+exit gate không đổi.
+
+Capacity envelope: tối đa `100` dòng documentation growth, `4096` byte machine-data
+growth, zero source/test line, zero manifest mutation, zero hosted dispatch và zero
+automatic retry. Subtasks hữu hạn: update charter trigger; sync evidence/roadmap/
+status; replay contradiction/governance checks; Final Review, checkpoint và handoff.
+Verification budget tối đa `10m`, từng command watchdog `120s`, heartbeat `5s`,
+process-tree kill và zero retry.
+
+Acceptance: charter, roadmap, phase plan, release evidence và current status thống
+nhất rằng `c66b3a5` không còn current release authority và không còn mâu thuẫn
+timeout supervision; T1j chỉ claimable sau T1h1c handoff; docs/phase-review/Core/
+doctors/diff pass; Final Review zero blocker/material/unowned finding và handoff
+riêng.
+
+### T1j — Fresh cross-platform evidence, không tạo release
+
+Exact scope:
+
+- `docs/evolution/aos-17/evidence/release-verification.json`
+- `docs/roadmap.md`
+- `docs/context/current-status.md`
+
+Dependency là T1h1c durable handoff và Context Memory `FRESH`. Pin một source freeze
+có `HEAD == origin/main`, previous verified range base, workflow digest, eval
+registry digest và working-manifest digest. Trên đúng freeze đó, chạy fresh local
+accepted tuple `67/67 + 83/83`, release-policy pre-dispatch gates và đúng một hosted
+Ubuntu/macOS/Windows tuple `67/67 + 83/83`. Attempt một, zero automatic retry; run
+#122 và mọi partial pass cũ không được tái dùng.
+
+Capacity envelope: tối đa `180` dòng documentation growth, `16384` byte machine
+evidence, zero source/test growth, zero manifest mutation, đúng một hosted dispatch
+và zero automatic retry.
+
+Subtasks hữu hạn: pin tuple; chạy hai local invocation độc lập; chạy pre-dispatch
+gates; dispatch đúng một hosted matrix; hash-bind evidence rồi Final Review,
+checkpoint và handoff. Local behavioral case và portability shard dùng canonical
+per-case/per-shard watchdog tối đa `300s`/`180s`, heartbeat `5s`, process-tree kill;
+hosted jobs là ba shard độc lập với workflow ceiling `20m/20m/45m`, zero retry.
+
+Acceptance: local và cả ba hosted job pass trên exact freeze; artifact/summary hash,
+run/job ID và timing envelope được bind. Đây chỉ là evidence checkpoint, không tạo
+verified manifest hoặc release claim. Bất kỳ failure nào consume tuple và trả
+`STOP_AND_SPLIT`; không rerun, không sửa source trong task này và không mở T1k.
+
+### T1k — Current cumulative phase re-review
+
+Exact scope:
+
+- `docs/evolution/aos-17/analysis/cumulative-phase-review.md`
+- `docs/evolution/aos-17/evidence/cumulative-phase-review.json`
+- `docs/evolution/aos-17/phase-charter.md`
+- `docs/roadmap.md`
+- `docs/context/current-status.md`
+
+Dependency là successful T1j durable handoff và Context Memory `FRESH`. Resolve
+canonical reviewer rồi review đầy đủ từ accepted gate `c66b3a5` qua mọi commit,
+source/test mutation, failure/remediation receipt và exact T1j tuple. Nếu finding
+chỉ là projection lag trong exact scope, remediate và re-review; finding cần path
+khác phải `STOP_AND_SPLIT` trước mutation.
+
+Capacity envelope: tối đa `360` dòng documentation growth, `32768` byte machine
+evidence, zero source/test/manifest mutation, zero hosted dispatch và zero automatic
+retry.
+
+Subtasks hữu hạn: inventory commit/receipt span; resolve reviewer; challenge mọi
+workstream và T1j proof; own/remediate finding trong scope; replay gates rồi Final
+Review, checkpoint và handoff. Local verification chia thành invocation độc lập,
+tổng budget `10m`; từng command dự kiến dưới `120s`, hoặc phải dùng watchdog,
+heartbeat `5s`, process-tree kill và zero retry.
+
+Acceptance: reviewer verdict `PASS` hoặc `PASS_AFTER_REMEDIATION`, zero blocker và
+zero unowned material finding; material defer chỉ khi có explicit owner, target
+phase và acceptance. Correlation disclosure, applicable Core/release evidence,
+Final Review và durable handoff phải được bind. Gate này không tự tạo release.
+
+### T1l — Stale-guarded two-commit verified release
 
 Exact scope:
 
@@ -136,26 +281,64 @@ Exact scope:
 - `docs/roadmap.md`
 - `docs/context/current-status.md`
 
-Sau diagnosis/remediation hoặc no-mutation checkpoint handoff và Context Memory
-`FRESH`, pin source freeze mới;
-chạy fresh local `67/67 + 83/83`, mọi release-policy gate và đúng một hosted
-Ubuntu/macOS/Windows tuple mới. Không tái dùng partial pass từ run #122. Chỉ khi cả
-ba job pass mới tạo content commit, rồi generated verified manifest commit riêng và
-replay provenance/package/doctors.
+Dependency là T1k accepted current-gate handoff và Context Memory `FRESH`. T1l không
+dispatch hosted run mới nếu và chỉ nếu T1j tuple còn current: release-owned
+source/test/runtime/workflow/package/update/config digests, eval registry, working
+manifest và T1j source freeze phải giữ nguyên. Diff từ T1j freeze chỉ được chứa
+declared governance/evidence projections của T1j/T1k và Context Memory. Bất kỳ thay
+đổi release-owned nào làm tuple stale và bắt buộc `STOP_AND_SPLIT` về fresh evidence,
+không reuse proof im lặng.
+
+Khi guards khớp, replay local Core, docs/governance, committed-whitespace,
+provenance, package/update, cross-project/application-data preservation và doctors.
+Sau đó tạo content commit chỉ cho release evidence/roadmap/status, rồi generated
+manifest commit riêng có `source_commit` đúng content commit; replay provenance,
+package/update và doctors trên manifest commit.
 
 Capacity envelope: tối đa `220` dòng documentation growth, `16384` byte machine
-evidence, một generated manifest path, zero source/test growth, một hosted dispatch
-và zero automatic retry.
+evidence, đúng một generated manifest path, zero source/test growth, zero hosted
+dispatch và zero automatic retry.
 
-Acceptance: local/hosted tuple pass trên exact source; manifest
+Subtasks hữu hạn: verify stale guards; replay local gates; tạo content commit; sinh
+manifest bind đúng content commit; replay post-manifest gates rồi Final Review và
+handoff. Local verification chia thành invocation độc lập, tổng budget `10m`; từng
+command dự kiến dưới `120s`, hoặc phải dùng watchdog, heartbeat `5s`, process-tree
+kill và zero retry.
+
+Acceptance: current T1j local/hosted tuple và stale guards pass; manifest
 `aos17-v9.1.0-canonical` bind content commit và verified payload; no field maturity,
 absolute-safety hoặc AOS-18 claim.
+
+### W6-P3-T2 — Terminal phase handoff
+
+Exact scope:
+
+- `docs/evolution/aos-17/handoff.md`
+- `docs/evolution/aos-17/phase-charter.md`
+- `docs/roadmap.md`
+- `docs/context/current-status.md`
+- generated Context transaction paths theo global contract ở trên
+
+Dependency là T1l verified-release handoff và Context Memory `FRESH`. Subtasks hữu
+hạn: reconcile release/phase evidence; chạy terminal Final Review; cập nhật bốn
+authority docs; tạo durable terminal handoff; refresh Context Memory và xác minh Git
+clean/pushed. Không mở, claim hoặc decompose AOS-18.
+
+Capacity envelope: tối đa `120` dòng documentation growth, `8192` byte machine-data
+growth, zero source/test line, zero manifest mutation, zero hosted dispatch và zero
+retry. Verification budget tối đa `10m`, từng command watchdog `120s`, heartbeat
+`5s`, process-tree kill.
+
+Acceptance: verified release tồn tại; terminal Final Review zero blocker/unowned
+material; Lifecycle `BOUND`, Genesis confirmed, Context Memory `FRESH`; zero active
+task, Git clean/pushed và AOS-18 vẫn unopened. Content checkpoint và terminal
+handoff là hai boundary riêng.
 
 ## Final Review và handoff
 
 Mỗi node có correlated self-review, content checkpoint và durable Context Memory
-handoff riêng; không gọi cùng model/session là independent. T1h2 bị block đến T1h1
-handoff `PROVEN_ENVELOPE_UNDERSPECIFIED`; T1i bị block đến T1h2 hoặc explicit
-`NO_MUTATION_JUSTIFIED` handoff. Nếu T1i fail, run bị consume và phải split lại,
-không dispatch lặp đến khi pass. Terminal bị block đến verified release handoff;
-AOS-18 không được mở trong graph.
+handoff riêng; không gọi cùng model/session là independent. T1h2 không claimable từ
+current `UNKNOWN`; T1h1c/T1j/T1k/T1l tuần tự và không gộp authority. Nếu T1j fail, run bị
+consume và phải split lại, không dispatch lặp đến khi pass. T1k gate thiếu hoặc
+`REMEDIATION_REQUIRED` block T1l. Terminal bị block đến T1l verified-release
+handoff; AOS-18 không được mở trong graph.

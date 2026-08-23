@@ -440,16 +440,20 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W0–W5 và W6 local evidence đã durable handoff; current
-Cumulative Phase Review Gate `PASS_AFTER_REMEDIATION`. W6-P3 whitespace remediation
-và Linux shared-lock remediation đã pass. Fresh hosted run #122 vẫn
+Trạng thái: **ACTIVE — W0–W5 và W6 local evidence đã durable handoff; accepted
+Cumulative Phase Review Gate lịch sử tại `c66b3a5` là
+`PASS_AFTER_REMEDIATION`, nhưng không còn current release authority. W6-P3
+whitespace remediation và Linux shared-lock remediation đã pass. Fresh hosted run #122 vẫn
 `STOP_AND_SPLIT`: Linux/macOS pass `67/67 + 83/83`; Windows behavioral pass `67/67`
 nhưng portability chỉ `76/83` vì `restore-diff-output-bound` timeout tại declared
 ceiling `120s`. Verified release và terminal handoff còn pending; run đã consumed,
-không rerun. Finite successor bắt đầu bằng bounded diagnosis, chỉ cho phép TDD
-mutation nếu chứng minh exact cause rồi mới chạy fresh replacement release. T1g đã
-khóa graph docs-only diagnosis → conditional remediation → fresh release; root cause
-Windows còn `UNKNOWN`, source/timeout chưa được phép đổi và AOS-18 chưa mở.**
+không rerun. T1h1 diagnosis trả cause `UNKNOWN`, pressure
+`STRONG_ENVELOPE_PRESSURE` và `NO_MUTATION_JUSTIFIED`; do đó T1h2 không claimable,
+source/timeout chưa được phép đổi. Direct T1i edge đã supersede. Finite successor là
+T1h1b graph correction → T1h1c charter current-trigger sync → T1j fresh local +
+exactly one hosted evidence tuple không manifest mutation → W6-P2-T1k current
+cumulative re-review → T1l stale-guarded two-commit verified release → terminal
+handoff. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project

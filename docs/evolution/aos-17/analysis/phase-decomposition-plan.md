@@ -1,6 +1,6 @@
 # AOS-17 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — W1 versioned contracts**
+Trạng thái: **ACTIVE INDEX — W6-P3 release successor repair**
 
 Tài liệu này là parent index, không phải task database. Context Memory task ledger
 giữ active/terminal task authority. Mỗi subplan tối đa tám executable node và ba
@@ -13,8 +13,11 @@ dependency level nội bộ.
   focused case; vượt trần là `STOP_AND_SPLIT`.
 - Mỗi node có Capacity, acceptance, verification, Final Review, content commit,
   handoff và Context Memory refresh riêng.
-- Long shard timeout ≤ `120s`, heartbeat `5s`, process-tree kill, zero automatic
-  retry. Retry task/runtime luôn là explicit attempt mới.
+- Long verification dùng versioned per-case/per-shard timeout hiện hành, heartbeat
+  `5s`, process-tree kill và zero automatic retry. Default giữ `120s`; existing
+  registry exceptions tối đa `300s` behavioral case và `180s` portability shard
+  không cấp quyền nới thêm hoặc đổi restore shard `120s`. Mọi timeout mutation là
+  task exact-scope riêng. Retry task/runtime luôn là explicit attempt mới.
 - Generated manifest/projection/receipt được ghi rõ nhưng không dùng để che scope
   growth. Hosted dispatch chỉ xuất hiện trong release subplan khi thật sự cần.
 - Với mọi row mutate ít nhất một release-owned path, exact writable scope là hợp hữu
@@ -131,13 +134,17 @@ tại [W6 local acceptance remediation](w6-local-acceptance-remediation.md).
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W6-P2-T1 | `docs/evolution/aos-17/analysis/cumulative-phase-review.md`, `docs/evolution/aos-17/evidence/cumulative-phase-review.json`, `docs/evolution/aos-17/phase-charter.md`, `docs/roadmap.md`, `docs/context/current-status.md` | Review all workstreams/receipts/source/evals; architecture challenge; findings ownership | `PASS`/`PASS_AFTER_REMEDIATION`; zero unowned blocker/material finding |
+| W6-P2-T1 historical gate | `docs/evolution/aos-17/analysis/cumulative-phase-review.md`, `docs/evolution/aos-17/evidence/cumulative-phase-review.json`, `docs/evolution/aos-17/phase-charter.md`, `docs/roadmap.md`, `docs/context/current-status.md` | Review all workstreams/receipts/source/evals through `c66b3a5`; architecture challenge; findings ownership | Accepted historical `PASS_AFTER_REMEDIATION`; stale for release after later material remediation/failure evidence |
+| W6-P2-T1k current re-review | `docs/evolution/aos-17/analysis/cumulative-phase-review.md`, `docs/evolution/aos-17/evidence/cumulative-phase-review.json`, `docs/evolution/aos-17/phase-charter.md`, `docs/roadmap.md`, `docs/context/current-status.md` | Reconcile every commit and durable receipt after `c66b3a5`, including successful T1j cross-platform tuple; resolve canonical reviewer | `PASS`/`PASS_AFTER_REMEDIATION`; zero blocker và zero unowned material finding; material defer chỉ khi có owner, target phase và acceptance |
 
 ### W6-P3 — Verified release và terminal handoff
 
 | Task | Exact scope | Subtasks | Acceptance |
 | --- | --- | --- | --- |
-| W6-P3-T1 release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Freeze source; local release gates; required hosted Ubuntu/macOS/Windows tuple; content commit; generated manifest commit | Provenance/package/update/cross-project/hosted pass; application state preserved; otherwise split |
+| W6-P3-T1 legacy release family | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Earlier attempts T1/T1c/T1f and direct T1i edge are consumed or superseded; preserve immutable failure evidence | Không claim release từ partial pass hoặc stale cumulative gate |
+| W6-P3-T1h1c charter trigger sync | `docs/evolution/aos-17/phase-charter.md`, `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Mark `c66b3a5` historical/stale for release; bind T1j evidence then W6-P2-T1k as next cumulative trigger | Charter/roadmap/status agree; zero source/manifest/hosted mutation; separate handoff before T1j |
+| W6-P3-T1j fresh evidence | `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Pin clean source; fresh local `67/67 + 83/83`; exactly one hosted Ubuntu/macOS/Windows tuple; no manifest mutation | All jobs pass exact freeze, attempt one, zero retry; evidence-only handoff, otherwise consume and split |
+| W6-P3-T1l guarded release | `.agents/_manifest/base-release-manifest.json`, `docs/evolution/aos-17/evidence/release-verification.json`, `docs/roadmap.md`, `docs/context/current-status.md` | Require current T1k gate; verify T1j stale guards; replay local release gates; content commit; generated manifest commit | Provenance/package/update/cross-project pass; application data preserved; zero new hosted dispatch; otherwise split |
 | W6-P3-T2 terminal | `docs/evolution/aos-17/handoff.md`, `docs/evolution/aos-17/phase-charter.md`, `docs/roadmap.md`, `docs/context/current-status.md`, Context transaction output | Final Review; durable receipt; zero active task; no AOS-18 opening | Verified release exists; doctors pass; Git clean/pushed; AOS-18 remains unopened |
 
 W6-P3-T1 đã `STOP_AND_SPLIT` tại handoff
@@ -153,14 +160,34 @@ Exact scope, capacity, acceptance, verification, Final Review và handoff nằm 
 `STOP_AND_SPLIT` tại `handoff-380555ec45d1ed0551b4becd`: run #122 pass đầy đủ
 Linux/macOS và Windows behavioral, nhưng Windows portability chỉ `76/83` do
 `restore-diff-output-bound` timeout tại `120s`. Successor graph là T1g docs-only
-plan → T1h1 bounded diagnosis → conditional T1h2 remediation → T1i fresh release.
-Exact contract nằm tại
+plan → T1h1 bounded diagnosis. Diagnosis trả cause `UNKNOWN`, pressure
+`STRONG_ENVELOPE_PRESSURE`, disposition `NO_MUTATION_JUSTIFIED`; T1h2 vì vậy không
+claimable. Direct T1i release edge bị supersede vì gate `c66b3a5` predates material
+atomic-lock remediation và later failure evidence. T1h1b thay bằng graph T1h1c
+charter current-trigger sync → T1j fresh local + exactly one hosted evidence tuple,
+không manifest mutation → W6-P2-T1k current cumulative re-review → T1l
+stale-guarded two-commit verified release. Exact scope,
+capacity, acceptance, verification, Final Review và handoff nằm tại
 [Windows restore timeout remediation](w6-windows-restore-timeout-remediation.md).
-T2 terminal vẫn blocked; không node nào tạo AOS-18 authority.
+Nếu T1j fail hoặc stale guard T1l lệch, tuple bị consume và task phải split; không
+rerun mù. T2 terminal vẫn blocked; không node nào tạo AOS-18 authority.
+
+Route này là coordination projection, được chia thành child subplan tối đa ba level:
+`aos17-w6-p3-sp4-pre-evidence-authority-and-tuple` sở hữu T1h1c→T1j;
+`aos17-w6-closeout-sp5-current-gate-release-terminal` sở hữu
+W6-P2-T1k→T1l→T2. Không claim nào sở hữu cả hai subplan.
+T2 có envelope riêng `120` documentation line, `8192` machine-data byte, zero
+source/manifest/hosted, verification budget `10m`; exact contract nằm trong Windows
+restore timeout coordination index.
 
 ## Dependency summary
 
 `W0 → W1 → W2 → W3 → W4 → W5 → W6-P1 → W6-P2 → W6-P3`.
+
+Trong closeout W6, failure material phát sinh sau historical W6-P2 gate buộc task
+DAG tạm quay lại governance lane: `W6-P3 planning/evidence → W6-P2 current re-review
+→ W6-P3 release`. Đây là gate re-entry bắt buộc, không mở lại workstream đã đóng và
+không đổi phase-level dependency order.
 
 Không node nào được claim theo chat status. Chỉ durable predecessor handoff và fresh
 Context Memory mới mở dependency kế tiếp. Inventory/final review có quyền dừng hoặc

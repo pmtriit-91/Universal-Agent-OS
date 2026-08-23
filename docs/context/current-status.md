@@ -106,7 +106,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   mới: cumulative gate tại `c66b3a5` không phủ atomic-lock remediation cùng failure
   evidence sau đó. Successor bắt buộc là docs-only graph correction → fresh local +
   một hosted evidence tuple không sửa manifest → current cumulative re-review →
-  separate two-commit verified release. Evidence:
+  separate two-commit verified release. T1h1 đã content checkpoint tại `8d7b168`,
+  durable handoff `handoff-590a7777d406ebd815cc7785`, rồi refresh `b4c725c` đưa
+  Context Memory về `FRESH`. T1h1b hiện sở hữu đúng năm path docs để thay direct T1i
+  edge bằng T1h1c/T1j/T1k/T1l; purpose và exit gate AOS-17 không đổi. Phase charter
+  vẫn gọi `c66b3a5` là current gate, nên T1h1c exact-scope phải đồng bộ trigger trước
+  khi T1j được claim. Evidence:
   [Windows timeout diagnosis](../evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json),
   [remediation plan](../evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md).
 
@@ -871,14 +876,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 ## Next action bắt buộc
 
 Verify, content commit/push và durable handoff
-`aos17-w6-p3-t1h1-bounded-windows-restore-timeout-diagnosis`; refresh Context Memory
-về `FRESH`, rồi claim riêng
-`aos17-w6-p3-t1h1b-post-diagnosis-successor-plan` trên năm path docs đã khai báo.
-T1h1b phải giữ nguyên purpose/exit gate AOS-17 nhưng sửa operational graph thành
-fresh local + đúng một hosted evidence tuple không sửa manifest → current cumulative
-re-review phủ mọi commit sau `c66b3a5` → separate stale-guarded two-commit verified
-release → terminal handoff. Không claim T1h2, không đổi timeout/source trước Windows
-proof, không rerun run #122, không tái sử dụng partial tuple và không mở AOS-18.
+`aos17-w6-p3-t1h1b-post-diagnosis-successor-plan`; refresh Context Memory về
+`FRESH`, rồi claim riêng `aos17-w6-p3-t1h1c-charter-gate-trigger-sync` để sửa phase
+charter và đồng bộ projections trên exact four-path scope. Chỉ durable T1h1c handoff
+mới mở `aos17-w6-p3-t1j-fresh-cross-platform-evidence`. T1j phải pin exact
+source/workflow/registry/working-manifest tuple, chạy fresh local
+`67/67 + 83/83` và đúng một hosted Ubuntu/macOS/Windows tuple, không sửa manifest,
+attempt một và zero retry. Chỉ successful T1j handoff mới mở T1k current cumulative
+re-review phủ mọi commit sau `c66b3a5`; chỉ accepted T1k handoff cùng current stale
+guards mới mở T1l two-commit verified release. Không claim T1h2, không đổi
+timeout/source từ current `UNKNOWN`, không rerun run #122, không tái sử dụng partial
+tuple và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
