@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "id": "handoff-816c3ee8eabc05b37df77705",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1-verified-release",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "df19bb320fc8a29e2cac5712f24bdaa00eb196ba",
+  "created_at": "2026-08-23T13:57:47Z",
+  "verified_outcomes": [
+    "A fresh local release tuple at source freeze 63c6c6bbdc5b195cce6c2ee1379744d27c2bfeb1 passed bounded behavioral evals 67/67 and portability 83/83 across 11/11 shards, attempt one and zero automatic retry.",
+    "Pre-dispatch committed-whitespace verification from the previous verified manifest commit 0637f53c725b05cbd80f98c2b348c54514749dd9 failed on one surplus EOF blank line in docs/evolution/aos-16/handoff.md introduced by 56b59951bf0b861ed2cde02134ca0150ee1b0a5c.",
+    "The task failed fast before hosted dispatch or manifest mutation, recorded owned material finding AOS17-REL-F1 and a finite three-node replacement graph, and reached PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY."
+  ],
+  "unresolved_risks": [
+    "AOS17-REL-F1 blocks every hosted platform job and verified manifest until the historical whitespace is remediated and the complete fresh release tuple is replayed.",
+    "Verified release and terminal handoff remain absent; no hosted, multi-platform, field, absolute-safety or AOS-18 claim exists."
+  ],
+  "next_action": "After this failure handoff is Git-durable and Context Memory is FRESH, claim only aos17-w6-p3-t1a-release-remediation-plan with the five-path exact scope recorded in release-verification.json. Do not edit the historical handoff, dispatch hosted CI, build a manifest, claim terminal handoff or open AOS-18 before that docs-only plan is handed off.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "af4164f8a3344844d4b726de7f0feb77ede353485b8b01d916537d68bccf3af3",
+      "git_commit": "df19bb320fc8a29e2cac5712f24bdaa00eb196ba"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "fcb94268aff0c3e4006cc154e19661d340675ef6e4de26ec4bdf0d7d2d04b20b",
+      "git_commit": "df19bb320fc8a29e2cac5712f24bdaa00eb196ba"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "7cdabd585d018dced4097146295ff063238eaffe2c76450b551fe9356b826f2a",
+      "git_commit": "df19bb320fc8a29e2cac5712f24bdaa00eb196ba"
+    }
+  ],
+  "content_sha256": "7a549efb8990d2d33c8a0efc79a00c4613cc2a54480e8fe8e1c8940fb9e773c8"
+}
