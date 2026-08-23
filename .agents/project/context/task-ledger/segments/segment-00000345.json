@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000345",
+  "sequence": 345,
+  "records": [
+    {
+      "id": "aos17-w5-p1-t3-routing",
+      "title": "Route orchestration intent through the canonical resolver and service boundary",
+      "owner": "codex-primary",
+      "scope": [
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/workflow-registry.json",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_tools/multi_agent_orchestration/test_routing.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d",
+      "status": "handed-off",
+      "claimed_at": "2026-08-23T02:18:14Z",
+      "updated_at": "2026-08-23T02:23:40Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8189bb10d692c505555c62e6.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        ".agents/routing/capability-registry.json",
+        ".agents/routing/workflow-registry.json",
+        ".agents/workflows/planner.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_tools/multi_agent_orchestration/test_routing.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000344",
+  "successor": null
+}

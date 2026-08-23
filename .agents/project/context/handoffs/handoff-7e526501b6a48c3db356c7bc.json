@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7e526501b6a48c3db356c7bc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w5-p1-t3-routing",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d",
+  "created_at": "2026-08-23T02:23:40Z",
+  "verified_outcomes": [
+    "The existing resolver is the sole orchestration intent router and both registries bind the canonical service, no automatic spawn and witness-required host adapter; focused routing passes 15/15.",
+    "All 15 orchestration shards pass 227/227; routing sync/catalog/governed-routing regressions pass; changed scope remains within 260 lines; Lifecycle BOUND and Context FRESH at content commit 5ae5c2b."
+  ],
+  "unresolved_risks": [
+    "No versioned witnessed host spawn/cancel/heartbeat contract has yet been proven; host adapter remains not activated."
+  ],
+  "next_action": "Claim W5-P1-T4 and perform the read-only witnessed host-boundary audit; default NOT_ACTIVATED unless versioned runtime evidence proves support.",
+  "evidence": [
+    {
+      "path": ".agents/routing/capability-registry.json",
+      "sha256": "dfb3a3021809461691a2749819971e381c9a99e2b7a9be5c2089ca75a5b0ada8",
+      "git_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d"
+    },
+    {
+      "path": ".agents/routing/workflow-registry.json",
+      "sha256": "175f428eff70e001a91a4d016f52dc1412af93ef27d8c7d35c8548594d410adf",
+      "git_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d"
+    },
+    {
+      "path": ".agents/workflows/planner.md",
+      "sha256": "0a4f8221ec31c2aafce493a826a3575317d0b36f9796dc101629389d56d4f884",
+      "git_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d"
+    },
+    {
+      "path": ".agents/workflows/reviewer.md",
+      "sha256": "791a4ca4ee1008e84ab75d8343092e970de95a527b655dbfdeb603955ee2ede9",
+      "git_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_routing.py",
+      "sha256": "b2347080ca58d2a2ca77ebb474f070398b8f75c4d3b3b1ff79986478d6a73ca9",
+      "git_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "01cd9d2cbbbdcbcb168443420d5e416a086b44d517fde2ded99de02de32b49a3",
+      "git_commit": "5ae5c2ba224d093e4c690987776d1444f868b40d"
+    }
+  ],
+  "content_sha256": "68f24838fecd62494b4949538c61e1831b7cc22a15bf7ce3084072098fd22b6e"
+}
