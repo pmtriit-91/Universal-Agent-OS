@@ -441,8 +441,9 @@ Terminal summary và claim limits:
 ### AOS-17 — Điều phối đa agent
 
 Trạng thái: **ACTIVE — W0–W5 và W6 local evidence đã durable handoff; current
-Cumulative Phase Review Gate `PASS_AFTER_REMEDIATION`; verified release và terminal
-handoff còn pending. AOS-18 chưa mở.**
+Cumulative Phase Review Gate `PASS_AFTER_REMEDIATION`. W6-P3 release preflight đã
+`STOP_AND_SPLIT` trước hosted dispatch vì committed whitespace lịch sử; verified
+release và terminal handoff còn pending. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project

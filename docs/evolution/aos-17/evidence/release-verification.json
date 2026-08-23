@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "task_id": "aos17-w6-p3-t1-verified-release",
+  "status": "stop-and-split-before-hosted-dispatch",
+  "verdict": "STOP_AND_SPLIT",
+  "recorded_at": "2026-08-23T13:55:18Z",
+  "source_freeze": {
+    "head": "63c6c6bbdc5b195cce6c2ee1379744d27c2bfeb1",
+    "origin_main": "63c6c6bbdc5b195cce6c2ee1379744d27c2bfeb1",
+    "previous_verified_manifest_commit": "0637f53c725b05cbd80f98c2b348c54514749dd9",
+    "previous_verified_manifest_commit_is_ancestor": true,
+    "working_manifest_release_id": "aos17-w6-genesis-lifecycle-envelope-working",
+    "working_manifest_sha256": "4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad",
+    "working_manifest_entries": 510,
+    "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82"
+  },
+  "local_tuple": {
+    "attempt": 1,
+    "automatic_retries": 0,
+    "bounded_behavioral_evals": {
+      "passed": 67,
+      "total": 67,
+      "duration_seconds": 228.923,
+      "summary_sha256": "18f3ca4fbbc4f1da992b96d56ebe70f5ce3888a9a03a4e90b18088069984f156"
+    },
+    "offline_portability": {
+      "passed": 83,
+      "total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "duration_seconds": 145.729,
+      "summary_sha256": "7927ef7993f80dd846a1e283b191c1f39238e45a482ab5d19bc99cef4497c084"
+    },
+    "union_registry_cases": "68/68",
+    "core": "510/510",
+    "routing": "pass",
+    "git_diff_check": "pass"
+  },
+  "pre_dispatch_gate": {
+    "command": "python3 .agents/_tools/check-committed-whitespace.py --base 0637f53c725b05cbd80f98c2b348c54514749dd9",
+    "result": "failure",
+    "reason_code": "COMMITTED_WHITESPACE_VIOLATION",
+    "finding": {
+      "id": "AOS17-REL-F1",
+      "path": "docs/evolution/aos-16/handoff.md",
+      "line": 77,
+      "detail": "new blank line at EOF",
+      "introduced_by": "56b59951bf0b861ed2cde02134ca0150ee1b0a5c",
+      "severity": "material-release-blocker",
+      "owner": "aos17-w6-release-whitespace-remediation"
+    }
+  },
+  "hosted_verification": {
+    "dispatch_count": 0,
+    "status": "NOT_DISPATCHED_FAIL_FAST",
+    "reason": "The local committed-whitespace gate failed before the hosted transaction boundary."
+  },
+  "manifest_transaction": {
+    "mutated": false,
+    "verified_release_created": false,
+    "reason": "All required pre-manifest gates must pass first."
+  },
+  "replacement_graph": [
+    {
+      "id": "aos17-w6-p3-t1a-release-remediation-plan",
+      "dependency": "durable handoff of the failed preflight task",
+      "exact_scope": [
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-release-whitespace-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "Finite docs-only replacement plan binds remediation, fresh verification, exact capacity, Final Review and separate handoffs; no source, manifest or hosted mutation."
+    },
+    {
+      "id": "aos17-w6-p3-t1b-remediate-committed-whitespace",
+      "dependency": "aos17-w6-p3-t1a-release-remediation-plan handoff",
+      "provisional_scope": [
+        "docs/evolution/aos-16/handoff.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "Remove only the final surplus blank line; committed whitespace from the previous verified manifest commit passes; historical Git blob and receipt provenance remain reachable; documentation and phase-review contracts pass."
+    },
+    {
+      "id": "aos17-w6-p3-t1c-fresh-verified-release",
+      "dependency": "aos17-w6-p3-t1b-remediate-committed-whitespace handoff",
+      "provisional_scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "acceptance": "A fresh local tuple and one hosted Ubuntu/macOS/Windows tuple pass at one pinned source freeze; then a content commit and generated manifest commit establish verified provenance."
+    }
+  ],
+  "final_review": {
+    "verdict": "PASS_FOR_FAILURE_EVIDENCE_AND_SAFE_SPLIT_ONLY",
+    "release_acceptance": "failed",
+    "blockers": 1,
+    "material_findings": 1,
+    "unowned_material_findings": 0,
+    "scope_paths": 3,
+    "manifest_mutated": false,
+    "hosted_dispatches": 0,
+    "automatic_retries": 0
+  },
+  "claim_limits": [
+    "The passing local tuple does not override the failed committed-whitespace release gate.",
+    "No hosted, multi-platform, verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
+    "The replacement graph is bounded remediation authority only after this task receives a durable handoff."
+  ]
+}

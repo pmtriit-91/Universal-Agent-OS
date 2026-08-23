@@ -9,7 +9,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 ## Trạng thái hiện tại đã verify
 
 - **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate hiện
-  `PASS_AFTER_REMEDIATION`, verified release chưa chạy.** Review tại base `c66b3a5`
+  `PASS_AFTER_REMEDIATION`; W6-P3 release preflight đang `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
   W6 đạt adversarial `20/20`, repeated `500/500`, declared critical recovery set
@@ -23,6 +23,16 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   checkpoint, durable review handoff và Context Memory `FRESH`. Evidence:
   [cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
   [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
+
+- **Release preflight fail-fast trước hosted dispatch.** Fresh local tuple tại
+  `63c6c6b` pass `67/67 + 83/83`, attempt một, zero retry, Core `510/510`; nhưng
+  committed-whitespace range từ verified manifest AOS-16 `0637f53` phát hiện
+  `docs/evolution/aos-16/handoff.md:77` có surplus blank line ở EOF từ commit
+  `56b5995`. Hosted dispatch count giữ `0`, working manifest không đổi và chưa có
+  verified-release claim. Finding `AOS17-REL-F1` có owner trong finite replacement
+  graph; phải handoff failure evidence, lập docs-only remediation plan, sửa đúng một
+  dòng lịch sử rồi chạy fresh release tuple. Evidence:
+  [release verification](../evolution/aos-17/evidence/release-verification.json).
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -784,11 +794,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và durable handoff duy nhất cho
-`aos17-w6-p2-t1-cumulative-phase-review`; sau khi Context Memory `FRESH` ở content
-commit mới được claim bounded W6-P3 verified release. Không dispatch hosted nếu
-release claim không phụ thuộc platform, không claim terminal handoff trước verified
-release và không mở AOS-18.
+Checkpoint và durable handoff task `aos17-w6-p3-t1-verified-release` với verdict
+`STOP_AND_SPLIT`; sau khi Context Memory `FRESH`, claim đúng docs-only
+`aos17-w6-p3-t1a-release-remediation-plan`. Không dispatch hosted, không sửa
+whitespace ngoài replacement scope, không claim terminal handoff và không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
