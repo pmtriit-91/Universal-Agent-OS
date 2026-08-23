@@ -192,6 +192,36 @@
     "hosted_dispatches_authorized_before_t1c": 0,
     "manifest_mutations_authorized_before_t1c": 0
   },
+  "hosted_failure_remediation_plan": {
+    "task_id": "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
+    "status": "planned-awaiting-durable-handoff",
+    "path": "docs/evolution/aos-17/analysis/w6-hosted-concurrency-remediation.md",
+    "root_cause": "UNKNOWN",
+    "dependency_order": [
+      "aos17-w6-p3-t1d-hosted-failure-remediation-plan",
+      "aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis",
+      "aos17-w6-p3-t1e2-tdd-shared-lock-remediation",
+      "aos17-w6-p3-t1f-fresh-verified-release",
+      "aos17-w6-p3-t2-terminal"
+    ],
+    "source_mutation_authorized_before_t1e1_handoff": false,
+    "hosted_dispatches_authorized_before_t1f": 0,
+    "automatic_retries": 0,
+    "capacity": {
+      "documentation_growth_lines": "150/240",
+      "machine_data_growth_bytes_before_final_review": "696/8192",
+      "source_test_growth_lines": "0/0",
+      "manifest_mutated": false,
+      "hosted_dispatches": 0
+    },
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 0,
+      "unowned_material_findings": 0,
+      "reviewer_relation": "correlated-self-review"
+    }
+  },
   "whitespace_remediation": {
     "task_id": "aos17-w6-p3-t1b-remediate-committed-whitespace",
     "status": "verified",

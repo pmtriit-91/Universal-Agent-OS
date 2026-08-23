@@ -50,6 +50,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   không chạy sau fail-fast. Run đã consumed, không rerun; manifest không đổi và
   không có verified-release claim. Successor bắt buộc là docs-only remediation plan
   → focused Linux root-cause/remediation → fresh local/hosted replacement tuple.
+  T1d đã lập finite graph: T1e1 diagnosis zero-mutation phải chứng minh root cause;
+  T1e2 chỉ được claim khi diagnosis `PROVEN` và giữ nguyên adversarial oracle; T1f
+  mới được dispatch một fresh tuple. Root cause hiện vẫn `UNKNOWN`.
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.
@@ -811,11 +814,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Checkpoint và durable failure handoff
-`aos17-w6-p3-t1c-fresh-verified-release`; sau khi Context Memory `FRESH`, claim
-docs-only `aos17-w6-p3-t1d-hosted-failure-remediation-plan`. Không rerun run #121,
-không tái sử dụng passing partial tuple, không claim terminal handoff trước verified
-manifest và không mở AOS-18.
+Checkpoint và durable handoff
+`aos17-w6-p3-t1d-hosted-failure-remediation-plan`; sau khi Context Memory `FRESH`,
+claim zero-mutation `aos17-w6-p3-t1e1-bounded-linux-concurrency-diagnosis`. Không
+claim T1e2 nếu root cause chưa `PROVEN`, không rerun run #121, không tái sử dụng
+passing partial tuple, không claim terminal trước verified manifest và không mở
+AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

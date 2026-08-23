@@ -143,9 +143,13 @@ tại [W6 local acceptance remediation](w6-local-acceptance-remediation.md).
 W6-P3-T1 đã `STOP_AND_SPLIT` tại handoff
 `handoff-816c3ee8eabc05b37df77705`: local tuple pass nhưng committed-whitespace gate
 fail trước hosted dispatch. Replacement graph tuần tự là T1a plan → T1b one-line
-whitespace remediation → T1c fresh verified release. Exact scope, capacity,
-acceptance, verification, Final Review và handoff của ba node nằm tại
-[W6 release whitespace remediation](w6-release-whitespace-remediation.md). T2 terminal
+whitespace remediation → T1c fresh verified release. T1c sau đó `STOP_AND_SPLIT` tại
+`handoff-1719068ac0b308906e057e1d`: hosted run #121 pass macOS/Windows nhưng Ubuntu
+fail duy nhất adversarial concurrency case `66/67`. Successor graph là T1d plan →
+T1e1 bounded diagnosis → T1e2 conditional TDD remediation → T1f fresh release.
+Exact scope, capacity, acceptance, verification, Final Review và handoff nằm tại
+[whitespace remediation](w6-release-whitespace-remediation.md) và
+[hosted concurrency remediation](w6-hosted-concurrency-remediation.md). T2 terminal
 vẫn blocked; không node nào tạo AOS-18 authority.
 
 ## Dependency summary

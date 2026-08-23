@@ -445,8 +445,8 @@ Cumulative Phase Review Gate `PASS_AFTER_REMEDIATION`. W6-P3 whitespace remediat
 đã pass, nhưng fresh hosted run #121 `STOP_AND_SPLIT`: macOS/Windows pass, Ubuntu
 fail duy nhất case `aos17-orchestration-adversarial-concurrency` tại `66/67`.
 Verified release và terminal handoff còn pending; run đã consumed, không rerun.
-Finite successor giữ thứ tự plan → root-cause/remediation → fresh release. AOS-18
-chưa mở.**
+Finite successor giữ thứ tự plan → bounded diagnosis → conditional TDD shared-lock
+remediation → fresh release. Root cause còn `UNKNOWN`; AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project
