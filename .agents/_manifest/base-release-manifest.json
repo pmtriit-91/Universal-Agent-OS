@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-d-exact-conflict-composition-working",
-  "created_at": "2026-08-24T10:04:31Z",
+  "release_id": "aos17-r1-dr-exact-conflict-fixture-working",
+  "created_at": "2026-08-24T10:12:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "32e9d2a25d14d279360c27ddcb711d99731f596a"
+    "created_from_repository_head": "270874bcc591b9b72a0dc2cbf4240f7a9225a996"
   },
   "excluded_scopes": [
     "project/**",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
       "type": "file",
-      "sha256": "d260bd0e287c92bf0da636cd3a11cc506faa5da9a0b29c674ea8f15e45252238"
+      "sha256": "970c03b7f426e84121503e19b42dc90a633e8da2a0ac734d20268d07eedd5101"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_assignment.py",

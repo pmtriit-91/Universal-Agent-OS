@@ -79,7 +79,7 @@ def main() -> int:
     cases.append(("C11-false-independence-rejected", has(build_validation(attempt, oracle, [evidence_a], producer, correlated, "independent", "pass"), "VALIDATOR_RELATION_MISMATCH")))
     cases.append(("C12-invalid-oracle-rejected", has(build_validation(attempt, {**oracle, "sha256": "bad"}, [evidence_a], producer, independent, "independent", "pass"), "VALIDATION_ORACLE_INVALID")))
     conflicts = detect_conflicts([evidence_a, evidence_b])["conflicts"]
-    cases.append(("C13-conflicted-pass-rejected", has(build_validation(attempt, oracle, [evidence_a], producer, independent, "independent", "pass", conflicts=conflicts), "VALIDATION_CONFLICT_UNRESOLVED")))
+    cases.append(("C13-conflicted-pass-rejected", has(build_validation(attempt, oracle, [evidence_a, evidence_b], producer, independent, "independent", "pass", conflicts=conflicts), "VALIDATION_CONFLICT_UNRESOLVED")))
     resolution = plan_resolution(conflicts, oracle)["plan"]
     cases.append(("C14-resolution-needs-new-evidence", resolution["status"] == "requires-evidence" and "obtain-clean-context-validation" in resolution["actions"] and "owner-decision-if-unresolved" in resolution["actions"] and "semantic-merge" not in resolution["actions"]))
 
