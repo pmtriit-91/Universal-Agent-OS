@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
 import re
+from copy import deepcopy
 from typing import Any
 
-from multi_agent_orchestration.conflicts import _valid_oracle, merge_evidence
+from multi_agent_orchestration.conflicts import (
+    _valid_oracle,
+    detect_conflicts,
+    merge_evidence,
+)
 from multi_agent_orchestration.contracts import content_hash, validate_record
 
 SHA = re.compile(r"^[0-9a-f]{64}$")
@@ -56,7 +60,12 @@ def build_validation(
         return _fail("CORRELATION_PROFILE_INVALID")
     if claimed_relation not in RELATIONS or claimed_relation != relation["relation"]:
         return _fail("VALIDATOR_RELATION_MISMATCH")
-    conflict_set = conflicts or []
+    scanned = detect_conflicts(merged["evidence"])
+    if not scanned.get("ok"):
+        return _fail(scanned.get("reason_codes", ["EVIDENCE_INVALID"])[0])
+    conflict_set = scanned["conflicts"]
+    if conflicts is not None and conflicts != conflict_set:
+        return _fail("VALIDATION_CONFLICT_SET_MISMATCH")
     if disposition not in {"pass", "fail", "escalate"}:
         return _fail("VALIDATION_DISPOSITION_INVALID")
     if disposition == "pass" and conflict_set:

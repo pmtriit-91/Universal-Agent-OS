@@ -70,6 +70,8 @@ def main() -> int:
         producer = {"context_sha256": SHA_A, "model_id": "model-a", "oracle_id": "oracle-a", "evidence_set_sha256": SHA_A}
         validator = {"context_sha256": SHA_B, "model_id": "model-b", "oracle_id": "oracle-b", "evidence_set_sha256": SHA_B}
         cases.append(("C10-validation-parity", service.validate(direct_attempt["attempt"], oracle, evidence, producer, validator, "independent", "pass") == build_validation(direct_attempt["attempt"], oracle, evidence, producer, validator, "independent", "pass")))
+        conflicting = {**evidence[0], "evidence_id": "run-two", "sha256": SHA_A}
+        cases.append(("C10b-conflict-set-must-match-canonical-scan", service.validate(direct_attempt["attempt"], oracle, [*evidence, conflicting], producer, validator, "independent", "pass", conflicts=[]).get("reason_codes") == ["VALIDATION_CONFLICT_SET_MISMATCH"]))
         merged = service.evidence("merge", [evidence])
         detected = service.evidence("detect-conflicts", evidence)
         cases.append(("C11-evidence-surface", merged.get("ok") and detected.get("ok") and service.evidence("unknown", {})["reason_codes"] == ["EVIDENCE_OPERATION_UNSUPPORTED"]))

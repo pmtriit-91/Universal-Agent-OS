@@ -3,17 +3,21 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
 import json
-from pathlib import Path
 import sys
+from copy import deepcopy
+from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from multi_agent_orchestration.attempts import create_attempt
-from multi_agent_orchestration.conflicts import detect_conflicts, merge_evidence, plan_resolution
+from multi_agent_orchestration.conflicts import (
+    detect_conflicts,
+    merge_evidence,
+    plan_resolution,
+)
 from multi_agent_orchestration.contracts import validate_record
 from multi_agent_orchestration.leases import issue_lease
 from multi_agent_orchestration.validation import assess_relation, build_validation
@@ -57,7 +61,8 @@ def main() -> int:
     same_claim = {**evidence, "evidence_id": "second-run", "sha256": SHA_C}
     detected = detect_conflicts([evidence, same_claim])
     cases.append(("C11-claim-conflict", detected.get("ok") and len(detected["conflicts"]) == 1))
-    cases.append(("C12-pass-conflict-blocked", has(build_validation(attempt, oracle, [evidence], producer, separate, "independent", "pass", conflicts=detected["conflicts"]), "VALIDATION_CONFLICT_UNRESOLVED")))
+    cases.append(("C12-pass-conflict-blocked", has(build_validation(attempt, oracle, [evidence, same_claim], producer, separate, "independent", "pass", conflicts=detected["conflicts"]), "VALIDATION_CONFLICT_UNRESOLVED")))
+    cases.append(("C12b-omitted-conflict-derived-and-blocked", has(build_validation(attempt, oracle, [evidence, same_claim], producer, separate, "independent", "pass"), "VALIDATION_CONFLICT_UNRESOLVED")))
     resolution = plan_resolution(detected["conflicts"], oracle)
     cases.append(("C13-resolution-plan", resolution.get("ok") and resolution["plan"]["status"] == "requires-evidence"))
     cases.append(("C14-no-semantic-merge", "semantic-merge" not in resolution["plan"]["actions"] and "owner-decision-if-unresolved" in resolution["plan"]["actions"]))

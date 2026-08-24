@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-a2r-canonical-persistence-fixture-working",
-  "created_at": "2026-08-24T09:55:39Z",
+  "release_id": "aos17-r1-d-exact-conflict-composition-working",
+  "created_at": "2026-08-24T10:04:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c63948019be950b9a27770153a217dbf9c331b69"
+    "created_from_repository_head": "32e9d2a25d14d279360c27ddcb711d99731f596a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1400,7 +1400,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service.py",
       "type": "file",
-      "sha256": "d9429a6359c57da84874374352e18e33a96426e275b955b70314ee31802d59f4"
+      "sha256": "505ec09c789bce2a19f1cb205801f9f79ebd66b6ac6d50e5ee700c8a0c0ba627"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
@@ -1415,7 +1415,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_validation_conflicts.py",
       "type": "file",
-      "sha256": "3e2669704b25339d1bdbfc151cd223a82d9b31e8a7db665d7de19de22a3ee11a"
+      "sha256": "de81cb549877a882186aa56164f0430518ad5eeaa81f60c7cfc9ee267aecf099"
     },
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
@@ -1430,7 +1430,7 @@
     {
       "path": "_tools/multi_agent_orchestration/validation.py",
       "type": "file",
-      "sha256": "b103725998b45f5658d61b92ae290583211d36a256ef9406eb28b6f3daabf376"
+      "sha256": "984efa80a233eab836bb7996261aa2c526a23ea83161ad04fa372f0eb05b7b5b"
     },
     {
       "path": "_tools/notebooklm_research/test_behavioral_contract.py",
