@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c72fec6b6af93d20a610897f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-a2-canonical-persistence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c",
+  "created_at": "2026-08-24T09:47:55Z",
+  "verified_outcomes": [
+    "Pre-fix service, CLI and MCP each planned and confirmed arbitrary JSON persistence; the A2 checkpoint now rejects unsupported targets and schema-invalid orchestration records through the canonical service boundary.",
+    "The transaction engine remains unchanged and its path-safety, explicit-confirmation, stale HEAD/state, plan integrity, backup, atomic replace, rollback and receipt behavior are preserved by focused tests.",
+    "Focused service transaction, CLI/MCP parity and portability/recovery gates passed 15/15, 17/17 and 18/18; the versioned critical recovery set passed 5/5. Ruff, Pyright and Lifecycle BOUND 510/510 passed.",
+    "Capacity was ADMITTED at 56/420 positive source-test lines with direct tools root cardinality 40/40. Content checkpoint c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c preserves the exact claimed bytes.",
+    "Final Review returned STOP_AND_SPLIT because the full orchestration regression reaches an out-of-scope adversarial consumer fixture that still writes arbitrary lease/attempt dictionaries; the failure is deterministic at test_adversarial.py line 87 before its 20-case matrix can run."
+  ],
+  "unresolved_risks": [
+    "A2 is not complete until the existing adversarial fixture uses canonical lease and attempt records and all 20 cases plus the full orchestration aggregate pass.",
+    "The replacement may modify only test_adversarial.py and the generated release manifest; it must not change production behavior, transactions.py, case count, acceptance semantics or the R1 boundary.",
+    "D, F and every later node remain blocked until the A2 replacement has its own Capacity replay, Final Review, content commit and terminal handoff."
+  ],
+  "next_action": "Refresh Context Memory, then claim one bounded A2 replacement at fresh HEAD with writable scope limited to test_adversarial.py and the generated base release manifest. Convert only persistence fixtures to canonical lease/attempt documents, preserve all 20 adversarial assertions, and replay the full orchestration regression with zero automatic retry.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-0ebb21d90ca74f30483081ce.json",
+      "sha256": "e7bfccc0664044fdd93484cec6c1e8fb525cb4f2ce1bf280d6b423be5914a4c6",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+      "sha256": "e511e5fc9e2f79447c430dffaf78694232295370a86da1254bac42055d277d08",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "f797936106aec5dab2adf7d4ba7c25b2066589107d97562010fe997c79aa7768",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "35dbaf17a3a28af1990cacdeb049ddecaaa5f8462a813b7c1cf2433e2ccd2068",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+      "sha256": "43f05501dc7a2c2afd75bc6245ba4911f19a20a5ec54204904d271639df38e4a",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "b73fb5ed739bedba73045b9eb5be1a41dfe049fb7a981a6b122f0e449a363cf0",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "469e5c0c99f4cda49fbeee2f4849c00dc9f71128f135e15afce0e2f6c874d235",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "e53530b9d25bd7613e92a0c354dfd2fbb48c9eeeb2e7b6604d9f7aa318a4d9fe",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "96aed0b0735175bb92deff5dc0a1fd1aa8748e70106ab4667524d156473b9d3e",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "652ab4966bd965e6e56cb45ff0d13cdd49f661ea0b787cfe0394d38d8308f249",
+      "git_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c"
+    }
+  ],
+  "content_sha256": "2d75cb632de843ad263a931f763f28115755410f7fb28049ffcffa401f76aa53"
+}

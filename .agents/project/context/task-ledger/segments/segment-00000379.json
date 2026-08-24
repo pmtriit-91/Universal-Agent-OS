@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000379",
+  "sequence": 379,
+  "records": [
+    {
+      "id": "aos17-r1-a2-canonical-persistence",
+      "title": "Enforce canonical orchestration persistence validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T09:41:37Z",
+      "updated_at": "2026-08-24T09:47:55Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0ebb21d90ca74f30483081ce.json",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000378",
+  "successor": null
+}
