@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "handoff-cc24dde9efdc1b7b1da60946",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-e1-evidence-recovery-precision",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63",
+  "created_at": "2026-08-24T10:55:11Z",
+  "verified_outcomes": [
+    "Fresh local AOS17-R1 composition at source 97fec23095a9 passed all 18 orchestration drivers and 294/294 cases with zero observed critical failures inside the declared local deterministic envelope.",
+    "The durable machine evidence separates orchestration application transaction recovery from Context Memory Git-durable receipt recovery and preserves the 23 historical unrecoverable-reference warnings as disclosed non-current findings.",
+    "Orchestration portability/recovery passed 18/18 with the declared critical set 5/5, while the dedicated recovery driver passed 17/17; these claims cover only the versioned orchestration application transaction envelope.",
+    "Capacity remained ADMITTED at zero source/test growth, 34 documentation lines and 4488 data bytes; documentation governance and phase-review contract fixtures passed 12/12.",
+    "Core manifest verification passed at 511/511 entries, Lifecycle was BOUND and Genesis revision 2 was confirmed; no hosted dispatch or hosted/cross-platform claim was made.",
+    "E1 records evidence only and explicitly does not claim the E2 cumulative verdict, phase completion or canonical verified release."
+  ],
+  "unresolved_risks": [
+    "E2 must independently review the complete historical AOS-17 range plus AOS17-R1 and issue the current cumulative/Final Review verdict before E3 can be claimed.",
+    "Hosted CI remains deferred by owner directive; local deterministic evidence does not establish hosted-platform behavior or canonical verified release.",
+    "Context Memory still reports 23 disclosed historical unrecoverable evidence references that predate R1 and are not current remediation failures."
+  ],
+  "next_action": "Refresh Context Memory, then claim E2 only after fresh Capacity replay; review the entire historical AOS-17 range plus AOS17-R1 and require zero unowned material finding before any terminal handoff.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-bebb4b99b4b4b18c220fe42c.json",
+      "sha256": "6277bc0fc43470a13a7fbd1495d16db74778ee004f25028c1b4a352c4da3ab45",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r1-remediation-verification.json",
+      "sha256": "303cde50c48f04bbd9b2982ceb4deb9d9048e6fdc32e45ca391f4343268d7d82",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "f2c54ab994425ccc0849672a1ba9fd5910d320cc21403a15e31d6b6e944e9a75",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+      "sha256": "2b48fd422061f8a142be2293af0cd5a715cb8c4b95606ebeb3f43a8c837cda43",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "945dc237354c2f43b9a758b3526d460a357cfd8ec28345c1a39f23058d4f6467",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "e01ac7dca585eae3238a437f41197896ef10148bdefc078dd5c191d5ef0504c2",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "970c03b7f426e84121503e19b42dc90a633e8da2a0ac734d20268d07eedd5101",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "469e5c0c99f4cda49fbeee2f4849c00dc9f71128f135e15afce0e2f6c874d235",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_recovery.py",
+      "sha256": "2887257e3397cefe42836a578981f394431832b17c9daffa69f3baedd13f9835",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4e7a0175408498da8a44e8c56150efa32816c3a9f85f3e947c147b5a29d646d7",
+      "git_commit": "848e9240deeadcc9a3698bc1686e08ccb0c99c63"
+    }
+  ],
+  "content_sha256": "58a2a1cbc634a2ab2fe465d1944d94f83bcdcd4b557654448ec677c275a81901"
+}
