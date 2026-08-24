@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-69ad598b43ee231633883238",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-g0-remediation-activation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1",
+  "created_at": "2026-08-24T08:48:55Z",
+  "verified_outcomes": [
+    "AOS-17 current authority is durably set to REMEDIATION_REQUIRED while the prior Local-Verified Baseline completion remains preserved as historical evidence inside its declared envelope.",
+    "The finite R1 graph G0 to A1 to A2 to serial D and F to B1 to B2 to E1 to E2 to E3 is recorded with concern boundaries, dependencies, provisional successor scopes, capacity envelopes, acceptance, verification, Final Review and per-node handoff requirements.",
+    "Only G0 was active. AOS-18 remains unopened, hosted AOS-17 dispatch remains prohibited, and no successor task was automatically activated.",
+    "G0 Capacity replay was ADMITTED at 117 of 300 documentation lines, zero source/test lines and zero data growth across exactly five non-generated paths; root cardinality was not applicable.",
+    "Portable documentation governance and cumulative phase review enforcement passed 2/2 with one attempt and zero automatic retry. Final Review returned PASS with no blocker or material out-of-scope mutation."
+  ],
+  "unresolved_risks": [
+    "A1 through E3 remain unimplemented and must each obtain a fresh canonical task claim after predecessor handoff, Capacity replay and fresh boot checks.",
+    "The independently reproduced authority, persistence, conflict, retry and completion composition bypasses remain present until their owning nodes are completed.",
+    "Hosted proof remains deferred; historical unrecoverable Context evidence warnings remain unchanged and outside R1."
+  ],
+  "next_action": "Refresh Context Memory to FRESH with zero active task, then replay fresh HEAD, Capacity and root-cardinality for A1 only and claim its exact authority/cross-task/topology scope. Do not activate A2 or any later node.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+      "sha256": "e511e5fc9e2f79447c430dffaf78694232295370a86da1254bac42055d277d08",
+      "git_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+      "sha256": "f9269d87f80e56343046bd66ba553f7e8fd6fdf5dcb3cd3b868da9177194cb3a",
+      "git_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "9759fd3252e2f8dcc1c3f0393463771719fdf75457ac271736c4fc3dfe4f5848",
+      "git_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "bd2eaa0625d2ce8f0073bad10ff0584ecf406ce6cdf0d6e957584ee50e1f65fe",
+      "git_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "06b1364a34116fcc6b9837941e1756321b7f5c2fe7a0824b5490fd06db3c9bf4",
+      "git_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1"
+    }
+  ],
+  "content_sha256": "bd34d6f4152131818545692beea9a5215d57ba46523afb4f26cb84ccc46f1917"
+}

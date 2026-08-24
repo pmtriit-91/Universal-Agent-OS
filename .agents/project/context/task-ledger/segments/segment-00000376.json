@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000376",
+  "sequence": 376,
+  "records": [
+    {
+      "id": "aos17-r1-g0-remediation-activation",
+      "title": "Activate and decompose the bounded AOS17-R1 remediation lane",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T08:44:12Z",
+      "updated_at": "2026-08-24T08:48:55Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000375",
+  "successor": null
+}
