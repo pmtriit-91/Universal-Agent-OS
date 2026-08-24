@@ -319,8 +319,8 @@
     },
     {
       "id": "aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence",
-      "status": "blocked-by-owner-billing-remediation-and-t1j-handoff",
-      "dependency": "Owner confirms GitHub Actions billing/spending availability is restored; T1j STOP_AND_SPLIT durable handoff and Context Memory FRESH",
+      "status": "superseded-by-owner-directed-local-baseline-closeout",
+      "dependency": "Historical proposal only; no AOS-17 hosted dispatch before 2026-09-01 Asia/Ho_Chi_Minh and fresh owner confirmation",
       "exact_scope": [
         "docs/evolution/aos-17/evidence/release-verification.json",
         "docs/roadmap.md",
@@ -343,12 +343,46 @@
           "windows": 45
         }
       },
-      "acceptance": "Current guards remain pinned; one fresh local and exactly one hosted matrix pass 67/67 + 83/83 with hashes; no manifest/release. Any failure consumes and splits without rerun."
+      "acceptance": "Superseded in AOS-17. Hosted promotion moved to AOS-19 under decision AOS17-W6-D2; no dispatch is authorized by this node."
+    },
+    {
+      "id": "aos17-w6-p3-t1m-local-baseline-governance-amendment",
+      "status": "verified-awaiting-durable-handoff",
+      "dependency": "Owner Directive 2026-08-24; T1j STOP_AND_SPLIT durable handoff; Context Memory FRESH",
+      "exact_scope": [
+        "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "capacity": {
+        "documentation_growth_lines_max": 300,
+        "machine_data_growth_bytes_max": 16384,
+        "source_test_growth_lines_max": 0,
+        "workflow_mutations": 0,
+        "manifest_mutations": 0,
+        "hosted_dispatches": 0,
+        "automatic_retries": 0,
+        "actual_documentation_growth_lines": 142,
+        "actual_machine_data_growth_bytes": 4191,
+        "capacity_admission": "ADMITTED"
+      },
+      "acceptance": "Bind Local-Verified Baseline as a non-release closeout classification; defer hosted/canonical release to AOS-19 with owner, not-before guard and finite acceptance; open only T1k after handoff.",
+      "final_review": {
+        "verdict": "PASS",
+        "blockers": 0,
+        "material_findings": 0,
+        "unowned_material_findings": 0,
+        "reviewer_relation": "correlated-self-review"
+      }
     },
     {
       "id": "aos17-w6-p2-t1k-current-cumulative-rereview",
-      "status": "blocked-by-successful-t1j-replacement",
-      "dependency": "Successful T1j1 replacement durable handoff and Context Memory FRESH",
+      "status": "blocked-by-t1m-handoff",
+      "dependency": "T1m governance amendment durable handoff and Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
         "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
@@ -368,12 +402,12 @@
         "heartbeat_seconds": 5,
         "process_tree_kill": true
       },
-      "acceptance": "Review c66b3a5..T1j: PASS/PASS_AFTER_REMEDIATION, zero blocker/unowned material; defer material only with owner+target+acceptance."
+      "acceptance": "Review c66b3a5..HEAD including T1j and Owner Directive: PASS/PASS_AFTER_REMEDIATION, zero blocker/unowned material; hosted defer must bind project owner, AOS-19 and decision acceptance."
     },
     {
       "id": "aos17-w6-p3-t1l-two-commit-verified-release",
-      "status": "blocked-by-t1k-handoff",
-      "dependency": "Accepted T1k current cumulative gate handoff, Context Memory FRESH and current T1j stale guards",
+      "status": "deferred-to-aos19",
+      "dependency": "AOS-19 activation; not before 2026-09-01 Asia/Ho_Chi_Minh; owner confirms hosted runner allocation restored; fresh guards and accepted cumulative gate",
       "exact_scope": [
         ".agents/_manifest/base-release-manifest.json",
         "docs/evolution/aos-17/evidence/release-verification.json",
@@ -392,12 +426,35 @@
         "heartbeat_seconds": 5,
         "process_tree_kill": true
       },
-      "acceptance": "T1j guards stay current; local gates pass; content then bound manifest commits pass provenance/package/update/doctors. Mismatch splits."
+      "acceptance": "Fresh local and one hosted Ubuntu/macOS/Windows 67/67 + 83/83 tuple pass after quota restoration; content then bound manifest commits pass provenance/package/update/doctors. Mismatch or failure consumes and splits with zero retry."
+    },
+    {
+      "id": "aos17-w6-p3-t1n-local-verified-baseline-package",
+      "status": "blocked-by-t1k-handoff",
+      "dependency": "Accepted T1k current cumulative gate handoff and Context Memory FRESH",
+      "exact_scope": [
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "capacity": {
+        "documentation_growth_lines_max": 180,
+        "machine_data_growth_bytes_max": 16384,
+        "source_test_growth_lines_max": 0,
+        "manifest_mutations": 0,
+        "hosted_dispatches": 0,
+        "automatic_retries": 0,
+        "local_verification_budget_seconds_max": 600,
+        "command_timeout_seconds": 120,
+        "heartbeat_seconds": 5,
+        "process_tree_kill": true
+      },
+      "acceptance": "Local Core/package/update/cross-project/application-data-preservation gates pass and hashes are bound; classification LOCAL_VERIFIED_BASELINE; verified_release=false; hosted_claim=false."
     },
     {
       "id": "aos17-w6-p3-t2-terminal",
-      "status": "blocked-by-t1l-handoff",
-      "dependency": "T1l verified-release handoff and Context Memory FRESH",
+      "status": "blocked-by-t1k-and-t1n-handoffs",
+      "dependency": "Accepted T1k and T1n durable handoffs; Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/handoff.md",
         "docs/evolution/aos-17/phase-charter.md",
@@ -417,7 +474,7 @@
         "heartbeat_seconds": 5,
         "process_tree_kill": true
       },
-      "acceptance": "Verified release; terminal Final Review; BOUND/confirmed/FRESH; zero active task; Git clean+pushed; AOS-18 unopened."
+      "acceptance": "Local-Verified Baseline terminal handoff with verified_release=false and hosted_ci=DEFERRED; Final Review; BOUND/confirmed/FRESH; zero active task; Git clean+pushed; AOS-18 unopened."
     }
   ],
   "windows_restore_timeout_remediation_plan": {
@@ -436,8 +493,9 @@
       "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
       "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
       "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+      "aos17-w6-p3-t1m-local-baseline-governance-amendment",
       "aos17-w6-p2-t1k-current-cumulative-rereview",
-      "aos17-w6-p3-t1l-two-commit-verified-release",
+      "aos17-w6-p3-t1n-local-verified-baseline-package",
       "aos17-w6-p3-t2-terminal"
     ],
     "source_mutation_authorized_before_t1h1_handoff": false,
@@ -543,7 +601,7 @@
       "finding_id": "AOS17-REL-F6",
       "historical_gate": "c66b3a5",
       "historical_gate_release_authority": "STALE",
-      "next_cumulative_trigger": "successful T1j evidence handoff then aos17-w6-p2-t1k-current-cumulative-rereview",
+      "next_cumulative_trigger": "T1m owner-directed governance amendment handoff then aos17-w6-p2-t1k-current-cumulative-rereview",
       "default_timeout_seconds": 120,
       "existing_versioned_behavioral_case_ceiling_seconds": 300,
       "existing_versioned_portability_shard_ceiling_seconds": 180,
@@ -582,15 +640,15 @@
       "hosted_dispatches": 1,
       "automatic_retries": 0,
       "manifest_mutated": false,
-      "replacement_condition": "Owner restores GitHub Actions billing/spending availability, then a separately claimed fresh replacement tuple pins current guards and dispatches once.",
-      "replacement_task_id": "aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence",
+      "replacement_condition": "Deferred to AOS-19; not before 2026-09-01 Asia/Ho_Chi_Minh; owner confirms runner allocation restored, then a fresh guarded tuple dispatches once.",
+      "replacement_task_id": "future-aos19-hosted-promotion-task-not-yet-claimed",
       "t1k_claimable": false,
       "t1l_claimable": false,
       "aos18_opened": false
     },
     "t1k_current_gate_contract": {
       "review_base": "c66b3a5",
-      "review_end": "successful T1j evidence handoff and refresh",
+      "review_end": "T1m governance amendment handoff after T1j evidence and Owner Directive",
       "accepted_verdicts": [
         "PASS",
         "PASS_AFTER_REMEDIATION"
@@ -602,7 +660,7 @@
         "target phase",
         "finite acceptance gate"
       ],
-      "missing_or_remediation_required_disposition": "BLOCK_T1L"
+      "missing_or_remediation_required_disposition": "BLOCK_T1N_AND_TERMINAL"
     },
     "t1l_stale_guards": {
       "required_equal_to_t1j_freeze": [
@@ -813,7 +871,8 @@
     "replacement": {
       "task_id": "aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence",
       "blocker_owner": "repository owner / GitHub account billing administrator",
-      "dependency": "Owner confirms GitHub Actions billing/spending availability is restored; T1j STOP_AND_SPLIT durable handoff exists; Context Memory is FRESH.",
+      "status": "superseded-by-owner-directed-local-baseline-closeout",
+      "dependency": "Deferred to AOS-19; no AOS-17 dispatch before 2026-09-01 Asia/Ho_Chi_Minh and fresh owner confirmation.",
       "exact_scope": [
         "docs/evolution/aos-17/evidence/release-verification.json",
         "docs/roadmap.md",
@@ -829,8 +888,8 @@
         "local_behavioral_case_timeout_seconds_max": 300,
         "local_portability_shard_timeout_seconds_max": 180
       },
-      "acceptance": "Pin current HEAD/origin, range base, registry, workflow and working-manifest guards; one fresh local 67/67 + 83/83 tuple and exactly one hosted Ubuntu/macOS/Windows 67/67 + 83/83 tuple pass with hashes. Any failure consumes and splits without rerun.",
-      "t1k_remains_blocked": true,
+      "acceptance": "In AOS-19, pin fresh guards; one fresh local and exactly one hosted Ubuntu/macOS/Windows 67/67 + 83/83 tuple pass. Any failure consumes and splits without rerun.",
+      "t1k_remains_blocked": "until T1m durable handoff, not until this superseded task",
       "verified_release_claimed": false,
       "aos18_opened": false
     }
@@ -971,9 +1030,46 @@
       "Hosted CI, manifest mutation, terminal handoff and AOS-18 remain blocked until their declared successors."
     ]
   },
+  "owner_directed_local_baseline_closeout": {
+    "decision_id": "AOS17-W6-D2",
+    "directive_date": "2026-08-24",
+    "classification": "LOCAL_VERIFIED_BASELINE",
+    "status": "governance-amendment-verified-awaiting-handoff",
+    "technical_basis": {
+      "source_freeze": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+      "bounded_behavioral_evals": "67/67",
+      "bounded_behavioral_summary_sha256": "f62686fc8b63e5a7cc4a90ed408ed582f99078ee166a66ba388d1f178aebd9ca",
+      "offline_portability": "83/83 on 11/11 shards",
+      "offline_portability_summary_sha256": "3e434a740e7e6f957aaa8e115cda4168596d6aa4f96080e360d5efebf29c5847",
+      "attempt": 1,
+      "automatic_retries": 0
+    },
+    "claim_flags": {
+      "local_verified_baseline": true,
+      "verified_release": false,
+      "hosted_claim": false,
+      "cross_platform_runtime_claim": false,
+      "manifest_mutated": false,
+      "aos18_opened": false
+    },
+    "hosted_deferral": {
+      "owner": "project owner",
+      "target_phase": "AOS-19",
+      "not_before": "2026-09-01T00:00:00+07:00",
+      "requires_owner_runner_restoration_confirmation": true,
+      "acceptance": "Pin fresh source/workflow/registry/manifest guards; local 67/67 + 83/83 and exactly one hosted Ubuntu/macOS/Windows 67/67 + 83/83 tuple pass; then follow the two-commit verified-release policy. Any failure consumes and splits with zero retry."
+    },
+    "successor_order": [
+      "aos17-w6-p3-t1m-local-baseline-governance-amendment",
+      "aos17-w6-p2-t1k-current-cumulative-rereview",
+      "aos17-w6-p3-t1n-local-verified-baseline-package",
+      "aos17-w6-p3-t2-terminal"
+    ]
+  },
   "final_review": {
     "verdict": "STOP_AND_SPLIT",
     "release_acceptance": "blocked-by-hosted-preexecution-billing",
+    "scope": "historical T1j evidence attempt; not the current T1m closeout review",
     "blockers": 1,
     "material_findings": 1,
     "owned_material_findings": 1,
@@ -987,11 +1083,12 @@
     "The passing local, Linux and macOS tuples plus the passing Windows behavioral result do not override the failed required Windows portability result.",
     "Run 32649916177 is consumed and will not be rerun; its Windows timeout remains release-blocking until a separately claimed diagnosis/remediation graph and fresh replacement tuple pass.",
     "The timeout is observed shard-wide envelope pressure, not proof of a canonical runtime defect or permission to enlarge an acceptance envelope.",
-    "The accepted cumulative review at c66b3a5 is historical but stale for release sequencing because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1h1c corrected the charter trigger, while W6-P2-T1k must still establish current authority after successful T1j evidence.",
+    "The accepted cumulative review at c66b3a5 is historical but stale because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1m must hand off before W6-P2-T1k establishes current authority.",
     "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
     "T1h1c authorizes no source, timeout, manifest or hosted mutation; only T1j becomes claimable after its durable handoff and Context Memory refresh.",
-    "T1h1c cannot change the restore shard timeout; T1j evidence cannot bypass W6-P2-T1k, and T1k cannot bypass T1l stale guards or the required two-commit release transaction.",
+    "T1h1c cannot change the restore shard timeout; T1m cannot bypass W6-P2-T1k, and T1k cannot bypass T1n or terminal Final Review.",
     "T1j local evidence passes, but hosted run 32681462380 executed no steps because GitHub Actions billing/spending availability blocked runner allocation; the run is consumed and cannot establish cross-platform acceptance.",
-    "T1k, T1l, terminal handoff and AOS-18 remain blocked until owner billing remediation and a separately claimed fresh hosted replacement tuple succeed."
+    "Owner approval permits only a Local-Verified Baseline closeout classification; verified_release and hosted_claim remain false.",
+    "T1k remains blocked until T1m handoff; T1n and terminal remain blocked until their declared predecessors; AOS-18 remains unopened."
   ]
 }

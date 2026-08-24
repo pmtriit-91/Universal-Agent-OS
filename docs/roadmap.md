@@ -451,12 +451,12 @@ successor graph và gate trigger. T1j local fresh tuple tại `4238634` pass
 lần nhưng cả ba job fail trước execution với `runner_id=0`, zero steps; GitHub
 annotation xác nhận account payment/spending-limit đang chặn runner allocation.
 Run #123 đã consumed và T1j `STOP_AND_SPLIT`; đây không phải source/test failure và
-không tạo hosted platform PASS. Owner phải khôi phục GitHub Actions billing/spending
-availability, rồi một separately claimed fresh replacement tuple mới được dispatch.
-Successor hữu hạn là `aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence`,
-chỉ claimable sau owner xác nhận runner allocation đã được khôi phục và T1j handoff
-`FRESH`. Chỉ successful T1j1 handoff mới mở W6-P2-T1k current cumulative re-review →
-T1l stale-guarded two-commit verified release → terminal handoff. AOS-18 chưa mở.**
+không tạo hosted platform PASS. Owner Directive ngày 2026-08-24 defer mọi AOS-17
+hosted dispatch đến đầu tháng 09/2026 và chấp nhận exact local tuple làm basis cho
+classification hẹp `Local-Verified Baseline`. T1m governance amendment phải handoff
+trước W6-P2-T1k current cumulative re-review → T1n local package checkpoint → T2
+terminal. Canonical two-commit verified release và hosted proof defer sang AOS-19
+với owner/acceptance rõ; manifest không mutate trong closeout này. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project
@@ -487,7 +487,9 @@ Exit gate:
 - Mất một agent hoặc interruption không làm mất active task, lease state, attempt,
   evidence, rủi ro hoặc next action; recovery deterministic trong declared envelope.
 - Core package giữ project-agnostic và bảo toàn application-owned orchestration data;
-  Cumulative Phase Review Gate, verified release và terminal handoff đều hoàn tất.
+  Cumulative Phase Review Gate, Local-Verified Baseline package checkpoint và
+  terminal handoff đều hoàn tất. Hosted/canonical verified release có thể defer chỉ
+  với owner, phase đích và finite acceptance; baseline không được gọi là release.
 
 Charter và finite decomposition:
 [`evolution/aos-17/phase-charter.md`](evolution/aos-17/phase-charter.md).

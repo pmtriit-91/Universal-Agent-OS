@@ -8,9 +8,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate lịch sử được chấp nhận tại
-  `c66b3a5`, nhưng không còn current authority cho release; W6-P3 vẫn
-  `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
+- **AOS-17 ACTIVE; Owner Directive đã mở Local-Verified Baseline closeout, current
+  cumulative re-review vẫn pending.** W6-P2 gate lịch sử tại `c66b3a5` không còn
+  current release authority. Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
   W6 đạt adversarial `20/20`, repeated `500/500`, declared critical recovery set
@@ -23,6 +23,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   non-Git, absolute safety hoặc AOS-18 authority. W6-P3 đã vượt content checkpoint,
   durable review handoff và Context Memory `FRESH`, nhưng current hosted replacement
   run #123 bị chặn trước execution bởi GitHub Actions billing/spending availability.
+  Owner Directive ngày 2026-08-24 defer hosted dispatch đến đầu tháng 09/2026 và
+  chấp nhận local `67/67 + 83/83` tại `4238634` làm technical basis hẹp cho
+  `Local-Verified Baseline`. Đây không phải hosted/cross-platform PASS hoặc canonical
+  verified release. T1m governance amendment → T1k current review → T1n local
+  package → T2 terminal là successor hiện hành; T1l verified release defer AOS-19.
   Tại T1h1 diagnostic base `1524e05`, khoảng từ
   gate này đã có `35` commit, gồm atomic-lock source remediation và hai hosted
   failure chain; vì vậy phải chạy fresh evidence tuple rồi cumulative re-review hiện
@@ -131,11 +136,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   spending limit cần tăng. Vì không có hosted test nào chạy, đây là platform-account
   pre-execution blocker, không chứng minh source defect cũng không tạo cross-platform
   acceptance. Contract bắt buộc `STOP_AND_SPLIT`, không rerun và không sửa manifest.
-  Owner/billing administrator phải khôi phục GitHub Actions runner allocation; sau đó
-  successor hữu hạn `aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence`
-  mới được claim trên cùng ba docs sau T1j handoff `FRESH`; task này pin current
-  guards, chạy một fresh local tuple và đúng một hosted dispatch, zero retry/manifest
-  mutation. T1k, T1l, terminal handoff và AOS-18 vẫn bị chặn. Evidence:
+  Owner Directive supersede immediate T1j1 edge: không dispatch lại AOS-17 trước
+  `2026-09-01` local và fresh owner confirmation. T1m phải durable handoff rồi mới
+  mở T1k; T1n/T2 và AOS-18 vẫn bị chặn. Hosted/canonical verified release được defer
+  sang AOS-19 với finite acceptance, không bị gọi là PASS. Evidence:
   [release verification](../evolution/aos-17/evidence/release-verification.json).
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
@@ -898,16 +902,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Verify, content commit/push và durable handoff
-`aos17-w6-p3-t1h1c-charter-gate-trigger-sync`; refresh Context Memory về `FRESH`,
-rồi mới claim `aos17-w6-p3-t1j-fresh-cross-platform-evidence`. T1j phải pin exact
-source/workflow/registry/working-manifest tuple, chạy fresh local
-`67/67 + 83/83` và đúng một hosted Ubuntu/macOS/Windows tuple, không sửa manifest,
-attempt một và zero retry. Chỉ successful T1j handoff mới mở T1k current cumulative
-re-review phủ mọi commit sau `c66b3a5`; chỉ accepted T1k handoff cùng current stale
-guards mới mở T1l two-commit verified release. Không claim T1h2, không đổi
-timeout/source từ current `UNKNOWN`, không rerun run #122, không tái sử dụng partial
-tuple và không mở AOS-18.
+Hoàn tất Final Review, content checkpoint/push và durable handoff
+`aos17-w6-p3-t1m-local-baseline-governance-amendment`; refresh Context Memory về
+`FRESH`, rồi claim W6-P2-T1k current cumulative re-review phủ mọi commit sau
+`c66b3a5`, T1j evidence và Owner Directive. Chỉ accepted T1k handoff mới mở T1n
+Local-Verified Baseline package; chỉ T1k+T1n handoff mới mở T2 terminal. Không
+dispatch hosted AOS-17 trước quota reset/fresh owner confirmation, không build
+verified manifest, không claim T1h2, không đổi timeout/source từ current `UNKNOWN`,
+không mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

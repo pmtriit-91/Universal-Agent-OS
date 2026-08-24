@@ -1,7 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W6-P2 gate tại `c66b3a5` là historical
-`PASS_AFTER_REMEDIATION`; fresh evidence và current re-review pending**
+Trạng thái: **ACTIVE — owner-directed Local-Verified Baseline closeout;
+current cumulative re-review pending**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -45,13 +45,15 @@ Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 - finite DAG/ready projection, bounded capacity và deterministic assignment;
 - lease/attempt/cancel/retry state machines với zero default retry;
 - guarded orchestration transaction, application/runtime storage boundary,
-  deterministic rollback/recovery và correlation-aware validation/conflict plan.
+  deterministic rollback/recovery và correlation-aware validation/conflict plan;
+- fresh local acceptance tại `4238634`: behavioral `67/67`, portability `83/83`
+  trên `11/11` shard, attempt một, zero retry.
 
 W5 hiện đã có canonical service, thin CLI/MCP adapters và single-router binding qua
 service. Host spawn/cancel/heartbeat adapter không được tạo: current versioned
 client/runtime contract chưa witness các primitive này, nên boundary giữ
-`NOT_ACTIVATED` và fail closed. Vẫn chưa có adversarial/concurrency/portability phase
-evidence hoặc verified AOS-17 release.
+`NOT_ACTIVATED` và fail closed. Hosted run #123 không execute test do billing/spending
+limit; vì vậy vẫn chưa có current hosted proof hoặc verified AOS-17 release.
 
 ## W5 witnessed host boundary
 
@@ -147,7 +149,7 @@ evidence hoặc verified AOS-17 release.
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | P1 handed off; historical P2 accepted; T1j fresh evidence → current P2 re-review → P3 release pending |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | P1 handed off; historical P2 accepted; T1j local PASS/hosted pre-execution failure; T1m → current P2 re-review → T1n → T2 pending |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -172,8 +174,8 @@ không được dùng rule này để mở rộng scope.
   tree và zero automatic retry. Registry hiện hành đã version hóa riêng ceiling
   `300s` cho behavioral case và `180s` cho portability shard khi case contract khai
   báo; đây không phải global default và không cấp quyền đổi restore shard `120s`.
-- Hosted CI chỉ dispatch khi claim phụ thuộc platform và sau exact local tuple;
-  không rerun mù quáng.
+- Không dispatch thêm AOS-17 hosted CI trước `2026-09-01` Asia/Ho_Chi_Minh và owner
+  xác nhận runner allocation restored; không rerun mù quáng.
 - Mỗi workstream có Final Review và handoff riêng. Cumulative Phase Review Gate bắt
   buộc trước release và terminal handoff.
 
@@ -187,9 +189,10 @@ không được dùng rule này để mở rộng scope.
 - Agent loss/interruption recovery giữ task, lease/attempt, evidence, risk và next
   action trong declared critical set.
 - Package/update bảo toàn application-owned orchestration state; clean clone và
-  supported witnessed platforms pass.
-- Current cumulative review, verified release và terminal handoff hoàn tất; AOS-18
-  vẫn unopened.
+  declared local portability envelope pass.
+- Current cumulative review, Local-Verified Baseline package checkpoint và terminal
+  handoff hoàn tất; canonical verified release/hosted proof được defer có owner,
+  target AOS-19 và finite acceptance; AOS-18 vẫn unopened.
 
 ## Cumulative gate state và current trigger
 
@@ -198,12 +201,17 @@ W6-P2 review tại base `c66b3a5` trả `PASS_AFTER_REMEDIATION` với `0` block
 lịch sử hợp lệ cho transition khi đó, nhưng không còn current release authority vì
 atomic-lock remediation và các hosted failure/evidence chain phát sinh sau review.
 
-Current trigger là: T1j phải durable handoff một fresh local `67/67 + 83/83` cùng
-đúng một hosted Ubuntu/macOS/Windows tuple thành công, Context Memory trở lại
-`FRESH`, rồi W6-P2-T1k re-review toàn khoảng `c66b3a5..T1j`. Chỉ T1k verdict
+T1j đã durable handoff `STOP_AND_SPLIT`: local `67/67 + 83/83` pass nhưng hosted
+run #123 execute zero test vì account billing/spending limit. Owner Directive ngày
+2026-08-24 chấp nhận local tuple làm basis hẹp cho Local-Verified Baseline và defer
+hosted dispatch. Current trigger là T1m governance amendment handoff, Context Memory
+`FRESH`, rồi W6-P2-T1k re-review toàn khoảng `c66b3a5..HEAD`. Chỉ T1k verdict
 `PASS`/`PASS_AFTER_REMEDIATION` với `0` blocker và `0` unowned material finding mới
-cấp current cumulative authority cho T1l; material deferral phải có owner, target
-phase và finite acceptance gate. Không gate nào tự tạo verified release, terminal
-handoff, field maturity hoặc AOS-18 authority. Evidence lịch sử:
+cấp authority cho T1n local package và T2; hosted material defer phải giữ owner
+`project owner`, target `AOS-19` và finite acceptance trong decision `AOS17-W6-D2`.
+Không gate nào tự tạo verified release, hosted/cross-platform claim, field maturity
+hoặc AOS-18 authority. Decision:
+[`decisions/local-verified-baseline-closeout.md`](decisions/local-verified-baseline-closeout.md).
+Evidence lịch sử:
 [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
 [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).
