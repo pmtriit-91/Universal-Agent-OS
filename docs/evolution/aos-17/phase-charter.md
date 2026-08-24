@@ -1,7 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — owner-directed Local-Verified Baseline closeout;
-current cumulative re-review pending**
+Trạng thái: **ACTIVE — current cumulative re-review accepted;
+Local-Verified Baseline package checkpoint pending**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -149,7 +149,7 @@ limit; vì vậy vẫn chưa có current hosted proof hoặc verified AOS-17 rel
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | P1 handed off; historical P2 accepted; T1j local PASS/hosted pre-execution failure; T1m → current P2 re-review → T1n → T2 pending |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | P1 handed off; current P2 T1k `PASS_AFTER_REMEDIATION`; T1n → T2 pending |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -205,13 +205,14 @@ T1j đã durable handoff `STOP_AND_SPLIT`: local `67/67 + 83/83` pass nhưng hos
 run #123 execute zero test vì account billing/spending limit. Owner Directive ngày
 2026-08-24 chấp nhận local tuple làm basis hẹp cho Local-Verified Baseline và defer
 hosted dispatch. Current trigger là T1m governance amendment handoff, Context Memory
-`FRESH`, rồi W6-P2-T1k re-review toàn khoảng `c66b3a5..HEAD`. Chỉ T1k verdict
-`PASS`/`PASS_AFTER_REMEDIATION` với `0` blocker và `0` unowned material finding mới
-cấp authority cho T1n local package và T2; hosted material defer phải giữ owner
-`project owner`, target `AOS-19` và finite acceptance trong decision `AOS17-W6-D2`.
+`FRESH`, rồi W6-P2-T1k re-review toàn khoảng `c66b3a5..890365f`. T1k đã trả
+`PASS_AFTER_REMEDIATION` với `0` blocker, `0` unowned material finding và cấp
+authority cho T1n local package; T2 chỉ mở sau accepted T1n handoff. Hosted material
+defer giữ owner `project owner`, target `AOS-19` và finite acceptance trong decision
+`AOS17-W6-D2`.
 Không gate nào tự tạo verified release, hosted/cross-platform claim, field maturity
 hoặc AOS-18 authority. Decision:
 [`decisions/local-verified-baseline-closeout.md`](decisions/local-verified-baseline-closeout.md).
-Evidence lịch sử:
+Current gate evidence:
 [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
 [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).

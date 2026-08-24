@@ -1,138 +1,138 @@
-# AOS-17 — Cumulative Phase Review
+# AOS-17 — Current Cumulative Phase Review
 
-Ngày review: 2026-08-23
-Review task: `aos17-w6-p2-t1-cumulative-phase-review`
+Ngày review: 2026-08-24
+Review task: `aos17-w6-p2-t1k-current-cumulative-rereview`
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
-Review base: `c66b3a5a772e44b3f0ffbc9fe6ea4385d109f9a0`
+Prior review base: `c66b3a5a772e44b3f0ffbc9fe6ea4385d109f9a0`
+Current review end: `890365fa3c271cdb2b16d651b09cd2fba7840b44`
 Verdict: **PASS_AFTER_REMEDIATION**
 
 ## Kết luận
 
-AOS-17 đã hoàn tất W0–W5 cùng W6 local adversarial, recovery, portability và
-composite acceptance trong declared local envelope. Gate không còn blocker,
-material finding mở hoặc material finding chưa có owner. W6-P3 verified release chỉ
-được phép claim sau content checkpoint, durable handoff và Context Memory refresh
-của review này. Terminal handoff và AOS-18 vẫn chưa được phép.
+AOS-17 đủ điều kiện tiếp tục đúng hai bước closeout còn lại: T1n đóng gói
+**Local-Verified Baseline**, rồi T2 terminal handoff. Gate hiện hành không còn
+blocker hoặc material finding chưa có owner. Hosted CI gap vẫn là material finding
+chưa resolved, nhưng được Owner chủ động defer sang AOS-19 với thời điểm sớm nhất,
+fresh guards và acceptance hữu hạn. Vì review đồng thời sửa các projection trạng
+thái đang lag và chấp nhận một material defer, verdict là
+`PASS_AFTER_REMEDIATION`, không phải `PASS`.
 
-Finding vật chất duy nhất là phase charter, roadmap và current status còn chiếu trạng
-thái cũ. Review này sửa đúng ba projection đó trong exact task scope; không sửa
-source, schema, runtime, registry, manifest hoặc product truth. Vì có remediation
-trong chính gate task, verdict là `PASS_AFTER_REMEDIATION`, không phải `PASS`.
-
-Claim chỉ áp dụng cho Git-backed, repository-local, offline-capable local evidence
-envelope đã khai báo. Không claim host spawning, hosted/multi-platform support,
-field maturity, non-Git operation, absolute safety hoặc AOS-18 authority.
+Authority chỉ giới hạn ở local baseline closeout. Gate không tạo verified release,
+không chứng minh Ubuntu/macOS/Windows runtime support, không cho mutate canonical
+manifest, không mở AOS-18 và không hạ release policy.
 
 ## Authority và reviewer relation
 
-Normative gate là `docs/work-governance-contract.md`; reviewer workflow là
-enforcement projection. Constitutional authority là confirmed Genesis revision `2`,
-source SHA-256
+Normative gate là `docs/work-governance-contract.md`; reviewer workflow được resolve
+từ `.agents/workflows/reviewer.md`. Constitutional authority là confirmed Genesis
+revision `2`, source SHA-256
 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
+Owner Directive ngày 2026-08-24 là authority cho classification/deferral; test,
+Git, package và runtime evidence vẫn phải tự chứng minh technical claims.
 
-Reviewer relation là **correlated**: cùng model, workspace và phần lớn context với
-execution. Verdict không được gọi là independent. Falsification dựa trên current
-Git/source, versioned schemas, focused/aggregate runtime evidence, clean-clone và
-fault fixtures, immutable handoff receipts, release manifest và doctors.
+Reviewer relation là **correlated**: cùng model, workspace và phần lớn execution
+context; không claim independent review. Falsification dựa trên Git object/range,
+immutable handoff receipts, versioned tests, current hashes, doctors và exact claim
+limits. Hai Context Memory record chiến lược/rubric chỉ là challenge input; chúng
+không tạo constitution, roadmap, feature, task hoặc completion authority.
 
-Hai Context Memory record `five-strategic-features-conditional-triage` và
-`six-axis-adversarial-review-rubric` chỉ được dùng làm challenge input. Không feature
-đề xuất nào được activate, không record nào tạo constitution, roadmap, task hoặc
-completion authority.
-
-## Review span và source tuple
+## Review span và reconciliation
 
 | Thành phần | Giá trị đã verify |
 | --- | --- |
-| Review span | `245693a…c66b3a5`, `68` commit, `131` path, `8557` insertions, `98` deletions |
-| Working Core manifest | `aos17-w6-genesis-lifecycle-envelope-working`, `510/510`, SHA-256 `4fb3a6b11476c116f7ea143184f5e91634d777d2ebdee9dfa76d3393f7bca0ad` |
-| Genesis projection | confirmed, SHA-256 `ad679aa6bde0d654957dc0dac6e24a813280ded20fdcc552b0e13ab8e4fb16bb` |
-| Module topology index | direct `_tools` root `40`; SHA-256 `952b2c564da7b0c8a07ec689ade8799b44892cc7d28a52de255cca6868e3942d` |
-| Durable AOS-17 task history | `35` handoff receipt trước gate; current active task duy nhất là review này |
-| Git object integrity | `git fsck --no-dangling --no-progress` pass |
+| Review range | `c66b3a5…890365f`, `51` commit, `57` path, `4504` insertions, `97` deletions |
+| Durable handoff receipt thêm trong range | `17` |
+| Release-owned mutation sau prior gate | atomic transaction-lock fix + focused tests + authorized working-manifest rebuild |
+| T1j source freeze | `42386345722ce9f1dcdb86ea3f85e83b17deeac4` |
+| Post-freeze release-owned drift | `0` path |
+| Eval registry | SHA-256 `e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1` |
+| Hosted workflow | SHA-256 `306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82` |
+| Working Core manifest | `510/510`, SHA-256 `69866dbacc24fb43b677c3bfc109391c6f571a1135960bd7cc4ccee9ea1f2e88` |
+| Context before review mutation | `FRESH`, active task duy nhất là T1k |
+| Git object integrity | pass |
 
-Orchestration source/schema không đổi từ full `265/265` evidence checkpoint; adapter
-và routing source không đổi từ host-boundary checkpoint. Hai historical hashes đã
-thay đổi sau checkpoint là expected evolution: working manifest được rebuild có
-thẩm quyền và phase plan được cập nhật bởi T3e. Cả predecessor blob vẫn reachable ở
-commit đã bind; không có corruption hoặc evidence rewrite.
+Review phủ đủ các chain sau prior gate: release whitespace remediation; hosted run
+#121 Linux concurrency failure; atomic-lock root-cause/fix/cardinality verification;
+hosted run #122 Windows restore timeout; bounded no-mutation diagnosis; successor và
+gate-trigger correction; T1j fresh local/hosted tuple; billing split; và Owner
+Directive/Local-Verified Baseline decision T1m.
 
-Context Memory trước review-doc mutation là `FRESH`, task count `1`, không stale hay
-conflict hiện hành. `23` warning `HISTORICAL_HANDOFF_EVIDENCE_UNRECOVERABLE` chỉ
-thuộc legacy AOS-13/AOS-14 và không tham gia AOS-17 authority tuple.
+Atomic-lock source fix tại `5b3ad5e` cùng focused verification tại `0476ee6` là
+material source evolution sau gate cũ. T1j chạy sau fix trên freeze `4238634`, đạt
+behavioral `67/67` và portability `83/83` trên `11/11` shard, attempt một, zero
+retry. Từ freeze đến review end không có release-owned source, test, registry,
+workflow hoặc manifest byte nào đổi; vì vậy evidence không stale đối với T1n.
 
-## Reconciliation theo workstream
-
-| Workstream | Outcome đối chiếu | Handoff/evidence chính | Kết quả |
-| --- | --- | --- | --- |
-| W0 | Opening gate, revised charter, architecture challenge và finite decomposition | `handoff-69dbf34f0b7c2f5512d9195b` | PASS_AFTER_REMEDIATION |
-| W1 | Domain authority/storage, bounded schemas và fail-closed authority binding | `handoff-857222ef5a28e0f700895e1a` | PASS_AFTER_REMEDIATION |
-| W2 | Deterministic graph/ready set, capacity admission và assignment recommendation | `handoff-a63984074765079a32a11414` | PASS |
-| W3 | Lease/attempt lifecycle, timeout/cancel và zero-default-retry successor | `handoff-cedd9e53936bff14e90c1c41` | PASS |
-| W4 | Guarded transaction/recovery, validation, evidence conflict và explicit resolution plan | `handoff-2b5f1769575299dca1678685` | PASS_AFTER_REMEDIATION |
-| W5 | Canonical service, thin CLI/MCP, single router và witnessed host boundary | `handoff-e9de048750d4a71af8cfd409` | PASS; host adapter `NOT_ACTIVATED` |
-| W6-P1 | Adversarial `20/20`, repeated `500/500`, critical recovery `5/5`, full orchestration `265/265` | `handoff-ee01afe97ad759a457314ffd`, `handoff-261f42cbdc469924fdf752eb` | PASS |
-| W6 local acceptance | Fresh invocation A `67/67`, B `83/83`, registry union `68/68`, attempt one, zero retry | `handoff-b7840588d58e8f03952eb427` | PASS_AFTER_REMEDIATION |
+Hosted run #123 (`32681462380`) không chạy test: Ubuntu, macOS và Windows đều
+`runner_id=0`, zero steps, failure trước execution do account billing/spending limit.
+Run đã consumed. Không có source-failure inference hoặc hosted PASS nào được tạo.
 
 ## Exit-gate mapping
 
-| Exit claim | Evidence hiện tại | Kết luận |
+| Exit claim | Evidence | Kết luận |
 | --- | --- | --- |
-| Conflict scope/base/lease không overwrite âm thầm | authority, graph, lease, transaction và adversarial shards | Satisfied trong local contract envelope |
-| Readiness/assignment/lease/attempt/validation deterministic | focused shards cùng canonical input/hash assertions | Satisfied |
-| Completion bind oracle, provenance và validator relation | validation schema/service; false independence rejected | Satisfied; reviewer relation disclosed `correlated` |
-| Agent loss/interruption recovery giữ declared critical set | focused `18/18`, critical set `5/5`, orchestration `265/265` | Satisfied trong declared local envelope |
-| Package/update bảo toàn application-owned state | clean-clone/package/update preservation evidence | Satisfied locally; release replay vẫn pending |
-| Current cumulative gate | report này cùng machine companion | PASS_AFTER_REMEDIATION |
-| Verified release và terminal handoff | W6-P3 rồi terminal task | Pending; gate không tự claim completion |
+| Conflict scope/base/lease không overwrite âm thầm | W1–W4 contracts, adversarial/recovery suites | Satisfied trong declared local contract envelope |
+| Readiness/assignment/lease/attempt/validation deterministic | focused orchestration shards và canonical hashes | Satisfied |
+| Completion bind oracle/provenance/reviewer relation | validation records và correlated disclosure | Satisfied locally; false independence bị reject |
+| Recovery giữ declared critical set | critical `5/5`, orchestration `265/265`, portability `83/83` | Satisfied trong acceptance envelope |
+| Local package/update bảo toàn application-owned state | historical proof; T1n phải replay current checkpoint | Pending đúng một bounded task |
+| Hosted/canonical verified release | run #123 pre-execution; Owner defer AOS-19 | Material defer, không phải PASS |
+| Terminal handoff | phụ thuộc accepted T1k + T1n handoff | Chưa mở trước T1n |
 
-## Architecture và six-axis challenge
+## Architecture challenge
 
-| Trục | Falsification và kết luận |
+| Trục | Challenge và disposition |
 | --- | --- |
-| Product/mission | Outcome vẫn là safe coordination và giảm manual micro-orchestration; không đổi mission thành tối đa agent/throughput. |
-| UX | CLI/MCP chỉ expose read/plan/confirmed-apply và reason semantics; không claim UI, host automation hoặc field usability. |
-| Architecture | Task ledger giữ task truth; orchestration state chỉ reference task; một host-neutral service; adapter không bypass; không router/database thứ hai. |
-| Scale | Graph/candidate/record/payload, task capacity và retry đều bounded. Large-scale throughput thuộc AOS-19, chưa claim. |
-| Operations | HEAD/state guards, explicit confirmation, lock, backup, atomic replace, receipt, rollback/recovery và orphan handling đều có fixture. |
-| Cost | Assignment có declared cost ceiling và deterministic tie-break; repository chưa có field cost baseline nên không hiến định maturity threshold. |
-| Compliance/privacy | Schema cấm raw conversation, private chain-of-thought, credential và unredacted private data; project/runtime state ngoài release payload. |
-| Black swan | Cycle, stale base, overlap, expiry, duplicate heartbeat, blind retry, symlink/path, tamper, corruption và interruption fail closed/recover trong envelope. |
+| Product/mission | Local baseline giữ continuity/portability/governed-autonomy boundary; không đổi phase thành release marketing hoặc throughput goal. |
+| UX | Classification phải hiển thị rõ `LOCAL_VERIFIED_BASELINE`; không gọi là hosted, cross-platform hoặc canonical release. |
+| Architecture | Canonical orchestration capability không đổi; host adapter vẫn `NOT_ACTIVATED`; manifest không mutate trong closeout. |
+| Scale | Không thêm consumer/client/scenario/day hoặc throughput claim; field baseline thuộc AOS-19/AOS-21. |
+| Operations/cost | Defer tránh retry vô ích khi quota exhausted; resume cần owner xác nhận allocation restored và fresh tuple guards. |
+| Compliance/policy | Release policy không bị sửa: local không thay hosted; verified release vẫn cần required three-OS gate. |
+| Black swan | Shared local context có correlated blind spot; zero observed chỉ thuộc declared sample, không bảo đảm ngoài envelope. |
 
-Six-axis rubric không phát hiện mission drift, circular success criterion, outcome
-không đo được, scope expansion, unenforceable invariant hoặc inferred product truth
-còn mở. Success được bind vào deterministic/recovery/authority outcomes và declared
-sample; local zero-observed failure không bị suy thành bảo đảm tuyệt đối.
+Challenge không phát hiện mission drift, circular success criterion, outcome không đo
+được, scope expansion, invariant không enforce được hoặc inferred product truth còn
+unowned. Owner approval không tự làm test pass; T1n vẫn có package/update oracle riêng.
 
 ## Findings và disposition
 
-### AOS17-CPR-F1 — Material, remediated
+### AOS17-CPR-F4 — Material, deferred có authority
 
-Phase charter vẫn ghi W6 “eligible”, roadmap vẫn ghi W0 opening và current status
-vẫn yêu cầu handoff T3e dù handoff đó đã durable. Owner là current cumulative-review
-task. Remediation đồng bộ ba projection sang W6-P2 gate
-`PASS_AFTER_REMEDIATION`, release pending và AOS-18 unopened.
+Current hosted Ubuntu/macOS/Windows evidence thiếu vì run #123 fail trước runner
+execution. Owner: `project owner`. Target: `AOS-19`. Earliest dispatch:
+`2026-09-01T00:00:00+07:00`, và chỉ sau owner xác nhận runner allocation restored.
+Acceptance: pin fresh source/workflow/registry/manifest guards; local
+`67/67 + 83/83`; đúng một hosted Ubuntu/macOS/Windows tuple cũng đạt
+`67/67 + 83/83`; attempt một, zero retry; rồi mới chạy canonical release policy.
+Failure consume tuple. Finding không block Local-Verified Baseline, nhưng tiếp tục
+block mọi verified-release/hosted claim.
 
-### AOS17-CPR-F2 — Informational claim limit
+### AOS17-CPR-F5 — Material, remediated trong T1k
 
-Không có witnessed host spawn/cancel/heartbeat contract; adapter giữ
-`NOT_ACTIVATED`. Local evidence không được dùng cho hosted/multi-platform claim.
-W6-P3 chỉ phải dispatch hosted evidence nếu release claim thực sự phụ thuộc platform.
+Phase charter, roadmap, current status và prior cumulative report vẫn chiếu T1k là
+pending hoặc nói terminal bắt buộc chờ verified release. T1k đồng bộ đúng năm path
+trong exact scope sang accepted current gate, T1n next và AOS-18 unopened. Không sửa
+source, test, workflow, manifest hoặc product truth.
 
-### AOS17-CPR-F3 — Informational follow-up
+### AOS17-CPR-F6 — Informational claim limit
 
-Scale, field cost, future client matrix và maturity-duration threshold chưa có
-baseline. Chúng thuộc AOS-19/AOS-21 hoặc replacement task được activate riêng;
-không phải AOS-17 release blocker và không được thêm vào Genesis truth.
+Offline portability không chứng minh runner thực trên ba OS; `zero critical failure`
+chỉ được nói là zero observed trong declared evidence envelope. Non-Git, field
+maturity, hosted service, public distribution và future client matrix vẫn ngoài
+AOS-17 claim.
 
 ## Gate decision và Final Review
 
-Blocker `0`, material finding còn mở `0`, unowned material finding `0`. W6-P3 release
-được phép claim chỉ sau durable handoff và Context Memory `FRESH` của review này.
-Terminal handoff phải chờ verified release. AOS-18 vẫn unopened.
+Blocker `0`; material finding mở không owner `0`; material finding remediated `1`;
+material finding deferred có owner/target/finite acceptance `1`. Gate cấp authority
+cho T1n, rồi T2 nếu T1n handoff accepted. Nó không cấp authority cho release,
+manifest mutation, hosted dispatch hoặc AOS-18.
 
-Final Review: **PASS_AFTER_REMEDIATION**. Exact scope `5/5`, positive net docs
-`178/260` dòng, machine data `6390/16384` byte, source/test mutation `0`, executable
-case `0`, hosted dispatch `0`, manifest mutation `false`. JSON parse,
-`git diff --check`, documentation governance, phase-review contract, Lifecycle,
-Genesis và Context Memory phải được replay trước content checkpoint.
+Final Review: **PASS_AFTER_REMEDIATION**. Reviewer relation `correlated-self-review`.
+Capacity envelope: non-generated scope `5/5`, documentation tối đa `360` positive
+net lines, machine data tối đa `32768` byte, source/test/workflow/manifest mutation
+`0`, hosted dispatch/retry `0`. JSON parse, diff check, documentation governance,
+phase-review contract, Lifecycle và Genesis đã pass trước content checkpoint.
+Context Memory fail closed `STALE` đúng dự kiến do roadmap/current-status chưa commit;
+T1k chỉ handoff sau content commit và refresh phải đưa doctor về `FRESH`.
