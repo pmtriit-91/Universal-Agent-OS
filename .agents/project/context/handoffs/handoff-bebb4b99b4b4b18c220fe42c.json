@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bebb4b99b4b4b18c220fe42c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-b2-adapter-completion-parity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f",
+  "created_at": "2026-08-24T10:42:17Z",
+  "verified_outcomes": [
+    "Negative reproduction showed both adapters accepted the stale completed_task_ids envelope while rejecting the canonical completion_proofs envelope.",
+    "CLI and MCP ready-set envelopes now accept only graph plus completion_proofs and delegate unchanged to the canonical service.",
+    "Legacy completed_task_ids, mixed legacy/canonical fields, and malformed proof payloads fail closed with CLI/MCP/service parity; adapters do not compose ambient authority.",
+    "Focused adapter parity passed 20/20; the complete 18-driver local orchestration suite passed 294/294 with zero observed critical failures in its declared local deterministic envelope.",
+    "Capacity Gate remained ADMITTED at 6/160 source-test growth lines and tools-root cardinality remained 40/40.",
+    "Ruff with the declared pre-existing MCP-boundary lint exclusions, Pyright, 511-entry manifest verification, Lifecycle BOUND, Genesis confirmed, and Context Memory FRESH passed."
+  ],
+  "unresolved_risks": [
+    "A fresh one-shot adapter process has no ambient issued authority, so a non-empty proof correctly fails closed unless a future separately governed session/state design supplies canonical authority; this phase does not invent that surface.",
+    "Hosted CI remains intentionally deferred by owner directive; no hosted platform claim is made from this local evidence."
+  ],
+  "next_action": "Proceed to E1 fresh R1 evidence and recovery-precision documentation under a docs/data-only claim, preserving local-only evidence limits.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-48dd33aae2adc112e9f433a0.json",
+      "sha256": "588bb8c1e351342dc2fa2ce898fa4cb3908cdb3a7e987765bfc481c818d505b6",
+      "git_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+      "sha256": "e511e5fc9e2f79447c430dffaf78694232295370a86da1254bac42055d277d08",
+      "git_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f"
+    },
+    {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "58c7efdc8e819acff71e78e5e08357dea5dcc09629d89499434344440b5868f4",
+      "git_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f"
+    },
+    {
+      "path": ".agents/_tools/agent_os_mcp_server.py",
+      "sha256": "6cd3e1ba910d2fbdfc5d6facd24ba36c3f6b1c44fd4f4572a9e699e8e656a910",
+      "git_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "81df3f6207ac484a43088a708ee7d5ac05c209b8677f3629908ec423f3976faf",
+      "git_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "c9ce6e9c4c903a5c3d10c221115b52628f52eb302a9406ffbbc808c7741dc3b6",
+      "git_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4de360101cf212d393c00cd66c55f266b7d42edcc7ae21a3341ec66a03d293c8",
+      "git_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f"
+    }
+  ],
+  "content_sha256": "49fc7fd7c9fc03498c673f39d2053fa7c93c4dc9fce9634b11c350f627a58336"
+}

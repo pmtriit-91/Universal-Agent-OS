@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000385",
+  "sequence": 385,
+  "records": [
+    {
+      "id": "aos17-r1-b2-adapter-completion-parity",
+      "title": "Align CLI and MCP completion proof parity",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T10:39:26Z",
+      "updated_at": "2026-08-24T10:42:17Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-48dd33aae2adc112e9f433a0.json",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000384",
+  "successor": null
+}
