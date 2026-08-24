@@ -22,6 +22,7 @@
       "depends_on": [
         "_tools/agent_os_genesis.py",
         "_tools/agent_os_genesis_transactions.py",
+        "_tools/context_memory/task_ledger.py",
         "_tools/lifecycle/binding_validation.py",
         "_tools/multi_agent_orchestration/contracts.py",
         "core/contracts/project-binding.schema.json",
@@ -44,7 +45,7 @@
     {
       "entrypoint": "_tools/multi_agent_orchestration/service.py",
       "owner": "multi-agent-orchestration-service",
-      "role": "canonical-host-neutral-application-and-runtime-storage-boundary",
+      "role": "canonical-host-neutral-authority-validated-application-and-runtime-boundary",
       "depends_on": [
         "_tools/multi_agent_orchestration/assignment.py",
         "_tools/multi_agent_orchestration/attempts.py",

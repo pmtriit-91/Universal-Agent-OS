@@ -2,19 +2,43 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from multi_agent_orchestration.assignment import recommend_assignment
-from multi_agent_orchestration.attempts import create_attempt, enforce_timeout, evaluate_usage, transition_attempt
-from multi_agent_orchestration.authority import evaluate_task_authority, inspect_project_authority
+from multi_agent_orchestration.attempts import (
+    create_attempt,
+    enforce_timeout,
+    evaluate_usage,
+    transition_attempt,
+)
+from multi_agent_orchestration.authority import (
+    evaluate_task_authority,
+    inspect_project_authority,
+)
 from multi_agent_orchestration.capacity import admit_capacity
-from multi_agent_orchestration.conflicts import detect_conflicts, merge_evidence, plan_resolution
+from multi_agent_orchestration.conflicts import (
+    detect_conflicts,
+    merge_evidence,
+    plan_resolution,
+)
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
-from multi_agent_orchestration.leases import expire_lease, heartbeat_lease, issue_lease, reclaim_lease, renew_lease, revoke_lease
-from multi_agent_orchestration.recovery import apply_recovery, plan_recovery, recover_orphans
+from multi_agent_orchestration.leases import (
+    expire_lease,
+    heartbeat_lease,
+    issue_lease,
+    reclaim_lease,
+    renew_lease,
+    revoke_lease,
+)
+from multi_agent_orchestration.recovery import (
+    apply_recovery,
+    plan_recovery,
+    recover_orphans,
+)
 from multi_agent_orchestration.retry import cancel_attempt, plan_retry, retry_policy
 from multi_agent_orchestration.transactions import OrchestrationTransactions
 from multi_agent_orchestration.validation import assess_relation, build_validation
@@ -23,35 +47,77 @@ from multi_agent_orchestration.validation import assess_relation, build_validati
 class OrchestrationService:
     """Confine application state and runtime journals to their declared roots."""
 
-    def __init__(
-        self,
-        agent_root: Path,
-        head_reader: Callable[[], str | None],
-        now: Callable[[], datetime],
-    ) -> None:
+    def __init__(self, agent_root: Path, head_reader: Callable[[], str | None], now: Callable[[], datetime]) -> None:
         self._agent_root = Path(agent_root)
-        self._transactions = OrchestrationTransactions(
-            self._agent_root / "project/orchestration",
-            self._agent_root / "_runtime/orchestration",
-            head_reader,
-            now,
-        )
+        self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now)
+        self._issued_authorities: dict[str, dict[str, Any]] = {}
 
     def storage_boundary(self) -> dict[str, str]:
-        return {
-            "state": "project/orchestration",
-            "runtime": "_runtime/orchestration",
-            "state_owner": "application",
-            "runtime_owner": "runtime",
-        }
+        return {"state": "project/orchestration", "runtime": "_runtime/orchestration", "state_owner": "application", "runtime_owner": "runtime"}
 
     def inspect_authority(self) -> dict[str, Any]:
         return inspect_project_authority(self._agent_root)
 
-    def evaluate_authority(self, snapshot: Any, ledger: Any, registry: Any, **request: Any) -> dict[str, Any]:
+    def _canonical_authority_inputs(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+        documents: list[dict[str, Any]] = []
+        for relative in ("project/context/active-tasks.json", "routing/capability-registry.json"):
+            path = self._agent_root / relative
+            try:
+                if not path.is_file() or path.is_symlink():
+                    raise ValueError
+                value = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(value, dict):
+                    raise TypeError
+                documents.append(value)
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError):
+                documents.append({})
+        return self.inspect_authority(), documents[0], documents[1]
+
+    def _evaluate_canonical_authority(self, request: dict[str, Any]) -> dict[str, Any]:
+        snapshot, ledger, registry = self._canonical_authority_inputs()
         return evaluate_task_authority(snapshot, ledger, registry, **request)
 
-    def build_graph(self, project_id: str, ledger_sha256: str, source_commit: str, generation: int, created_at: str, nodes: Any) -> dict[str, Any]:
+    def evaluate_authority(self, snapshot: Any, ledger: Any, registry: Any, **request: Any) -> dict[str, Any]:
+        del snapshot, ledger, registry
+        result = self._evaluate_canonical_authority(request)
+        if result.get("ok") is True:
+            self._issued_authorities[result["authority_sha256"]] = dict(request)
+        return result
+
+    @staticmethod
+    def _service_failure(code: str) -> dict[str, Any]:
+        return {"ok": False, "reason_codes": [code]}
+
+    def _revalidate_authority(self, authority_sha256: Any, expected: dict[str, Any]) -> dict[str, Any]:
+        request = self._issued_authorities.get(str(authority_sha256))
+        if request is None:
+            return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+        result = self._evaluate_canonical_authority(request)
+        if not result.get("ok") or result.get("authority_sha256") != authority_sha256:
+            return self._service_failure("SERVICE_AUTHORITY_STALE")
+        bindings = result.get("bindings", {})
+        if any(bindings.get(field) != value for field, value in expected.items()):
+            return self._service_failure("SERVICE_AUTHORITY_MISMATCH")
+        return result
+
+    def _validate_lease_authority(self, lease_or_binding: Any) -> dict[str, Any]:
+        if not isinstance(lease_or_binding, dict):
+            return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+        fields = ("project_id", "task_id", "task_sha256", "scope_sha256")
+        if any(field not in lease_or_binding for field in (*fields, "authority_sha256")):
+            return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+        return self._revalidate_authority(lease_or_binding["authority_sha256"], {field: lease_or_binding[field] for field in fields})
+
+    def build_graph(self, project_id: str, ledger_sha256: str, source_commit: str, generation: int, created_at: str, nodes: Any, *, authorities_by_task: Any = None) -> dict[str, Any]:
+        if not isinstance(nodes, list) or not isinstance(authorities_by_task, dict):
+            return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+        for node in nodes:
+            if not isinstance(node, dict):
+                return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+            task_id = node.get("task_id")
+            authority = self._revalidate_authority(authorities_by_task.get(task_id), {"project_id": project_id, "task_id": task_id, "task_sha256": node.get("task_sha256"), "scope_sha256": node.get("scope_sha256")})
+            if not authority.get("ok"):
+                return authority
         return derive_graph(project_id, ledger_sha256, source_commit, generation, created_at, nodes)
 
     def ready_set(self, graph: Any, completed_task_ids: Any) -> dict[str, Any]:
@@ -64,27 +130,23 @@ class OrchestrationService:
         return recommend_assignment(need, candidates)
 
     def lease(self, operation: str, lease_or_existing: Any, **request: Any) -> dict[str, Any]:
-        operations = {
-            "issue": lambda: issue_lease(lease_or_existing, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at")),
-            "heartbeat": lambda: heartbeat_lease(lease_or_existing, request.get("generation"), request.get("heartbeat_at")),
-            "renew": lambda: renew_lease(lease_or_existing, request.get("generation"), request.get("renewed_at"), request.get("new_expires_at")),
-            "expire": lambda: expire_lease(lease_or_existing, request.get("observed_at")),
-            "revoke": lambda: revoke_lease(lease_or_existing, request.get("generation"), request.get("revoked_at")),
-            "reclaim": lambda: reclaim_lease(lease_or_existing, request.get("holder_id"), request.get("issued_at"), request.get("expires_at")),
-        }
-        return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["LEASE_OPERATION_UNSUPPORTED"]}
+        operations = {"issue": lambda: issue_lease(lease_or_existing, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at")), "heartbeat": lambda: heartbeat_lease(lease_or_existing, request.get("generation"), request.get("heartbeat_at")), "renew": lambda: renew_lease(lease_or_existing, request.get("generation"), request.get("renewed_at"), request.get("new_expires_at")), "expire": lambda: expire_lease(lease_or_existing, request.get("observed_at")), "revoke": lambda: revoke_lease(lease_or_existing, request.get("generation"), request.get("revoked_at")), "reclaim": lambda: reclaim_lease(lease_or_existing, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))}
+        if operation not in operations:
+            return {"ok": False, "reason_codes": ["LEASE_OPERATION_UNSUPPORTED"]}
+        authority = self._validate_lease_authority(request.get("binding") if operation == "issue" else lease_or_existing)
+        return operations[operation]() if authority.get("ok") else authority
 
     def attempt(self, operation: str, attempt_or_lease: Any, **request: Any) -> dict[str, Any]:
-        operations = {
-            "create": lambda: create_attempt(attempt_or_lease, request.get("budget"), request.get("created_at"), request.get("evidence_tuple_sha256"), predecessor_attempt_id=request.get("predecessor_attempt_id"), retry_reason=request.get("retry_reason")),
-            "transition": lambda: transition_attempt(attempt_or_lease, request.get("target"), request.get("observed_at"), reason=request.get("reason"), evidence_refs=request.get("evidence_refs")),
-            "usage": lambda: evaluate_usage(attempt_or_lease, request.get("usage")),
-            "timeout": lambda: enforce_timeout(attempt_or_lease, request.get("observed_at")),
-            "cancel": lambda: cancel_attempt(attempt_or_lease, request.get("cancelled_at"), request.get("reason")),
-            "retry-policy": lambda: {"ok": True, "reason_codes": ["RETRY_POLICY_VALID"], "policy": retry_policy(attempt_or_lease)},
-            "retry": lambda: plan_retry(attempt_or_lease, request.get("lease"), request.get("created_at"), request.get("evidence_tuple_sha256"), request.get("reason")),
-        }
-        return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["ATTEMPT_OPERATION_UNSUPPORTED"]}
+        operations = {"create": lambda: create_attempt(attempt_or_lease, request.get("budget"), request.get("created_at"), request.get("evidence_tuple_sha256"), predecessor_attempt_id=request.get("predecessor_attempt_id"), retry_reason=request.get("retry_reason")), "transition": lambda: transition_attempt(attempt_or_lease, request.get("target"), request.get("observed_at"), reason=request.get("reason"), evidence_refs=request.get("evidence_refs")), "usage": lambda: evaluate_usage(attempt_or_lease, request.get("usage")), "timeout": lambda: enforce_timeout(attempt_or_lease, request.get("observed_at")), "cancel": lambda: cancel_attempt(attempt_or_lease, request.get("cancelled_at"), request.get("reason")), "retry-policy": lambda: {"ok": True, "reason_codes": ["RETRY_POLICY_VALID"], "policy": retry_policy(attempt_or_lease)}, "retry": lambda: plan_retry(attempt_or_lease, request.get("lease"), request.get("created_at"), request.get("evidence_tuple_sha256"), request.get("reason"))}
+        if operation not in operations:
+            return {"ok": False, "reason_codes": ["ATTEMPT_OPERATION_UNSUPPORTED"]}
+        lease = attempt_or_lease if operation == "create" else request.get("lease")
+        authority = self._validate_lease_authority(lease)
+        if not authority.get("ok"):
+            return authority
+        if operation != "create" and (not isinstance(attempt_or_lease, dict) or not isinstance(lease, dict) or any(attempt_or_lease.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation"))):
+            return self._service_failure("ATTEMPT_LEASE_AUTHORITY_MISMATCH")
+        return operations[operation]()
 
     def relation(self, producer_profile: Any, validator_profile: Any) -> dict[str, Any]:
         return assess_relation(producer_profile, validator_profile)
@@ -96,29 +158,11 @@ class OrchestrationService:
         operations = {"merge": lambda: merge_evidence(value), "detect-conflicts": lambda: detect_conflicts(value), "plan-resolution": lambda: plan_resolution(value, oracle)}
         return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["EVIDENCE_OPERATION_UNSUPPORTED"]}
 
-    def plan_state(
-        self,
-        target: str,
-        document: dict[str, Any],
-        state_sha256: str,
-        expiry_seconds: int = 900,
-    ) -> dict[str, Any]:
+    def plan_state(self, target: str, document: dict[str, Any], state_sha256: str, expiry_seconds: int = 900) -> dict[str, Any]:
         return self._transactions.plan(target, document, state_sha256, expiry_seconds)
 
-    def apply_state(
-        self,
-        plan: Any,
-        confirm: bool,
-        state_sha256: str,
-        *,
-        test_fail_stage: str | None = None,
-    ) -> dict[str, Any]:
-        return self._transactions.apply(
-            plan,
-            confirm,
-            state_sha256,
-            test_fail_stage=test_fail_stage,
-        )
+    def apply_state(self, plan: Any, confirm: bool, state_sha256: str, *, test_fail_stage: str | None = None) -> dict[str, Any]:
+        return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage)
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
         return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id)

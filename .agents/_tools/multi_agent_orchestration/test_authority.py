@@ -3,65 +3,35 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
 import json
-from pathlib import Path
 import sys
+from copy import deepcopy
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 TOOLS = ROOT / ".agents" / "_tools"
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from multi_agent_orchestration.authority import evaluate_task_authority, inspect_project_authority
+from multi_agent_orchestration.authority import (
+    evaluate_task_authority,
+    inspect_project_authority,
+)
 from multi_agent_orchestration.contracts import content_hash, validate_record
-
 
 SHA = "a" * 64
 COMMIT = "b" * 40
 
 
 def graph() -> dict:
-    value = {
-        "schema_version": 1,
-        "project_id": "universal-agent-os",
-        "graph_id": "graph-0123456789abcdef01234567",
-        "source_ledger_sha256": SHA,
-        "source_commit": COMMIT,
-        "generation": 1,
-        "created_at": "2026-08-22T03:00:00Z",
-        "nodes": [{"task_id": "task_one", "task_sha256": SHA, "scope_sha256": SHA, "depends_on": []}],
-        "privacy": {
-            "contains_raw_conversation": False,
-            "contains_private_chain_of_thought": False,
-            "contains_credentials": False,
-            "contains_unredacted_private_data": False,
-        },
-        "content_sha256": "",
-    }
+    value = {"schema_version": 1, "project_id": "universal-agent-os", "graph_id": "graph-0123456789abcdef01234567", "source_ledger_sha256": SHA, "source_commit": COMMIT, "generation": 1, "created_at": "2026-08-22T03:00:00Z", "nodes": [{"task_id": "task_one", "task_sha256": SHA, "scope_sha256": SHA, "depends_on": []}], "privacy": {"contains_raw_conversation": False, "contains_private_chain_of_thought": False, "contains_credentials": False, "contains_unredacted_private_data": False}, "content_sha256": ""}
     value["content_sha256"] = content_hash(value)
     return value
 
 
 def inputs() -> tuple[dict, dict, dict]:
-    snapshot = {
-        "available": True,
-        "project_id": "universal-agent-os",
-        "binding_sha256": "c" * 64,
-        "genesis_revision": 2,
-        "genesis_source_sha256": "d" * 64,
-    }
-    task = {
-        "id": "task_one",
-        "title": "Bounded task",
-        "owner": "worker-one",
-        "scope": ["src/example.py"],
-        "base_commit": COMMIT,
-        "status": "active",
-        "claimed_at": "2026-08-22T03:00:00Z",
-        "updated_at": "2026-08-22T03:00:00Z",
-        "evidence": [],
-    }
+    snapshot = {"available": True, "project_id": "universal-agent-os", "binding_sha256": "c" * 64, "genesis_revision": 2, "genesis_source_sha256": "d" * 64}
+    task = {"id": "task_one", "title": "Bounded task", "owner": "worker-one", "scope": ["src/example.py"], "base_commit": COMMIT, "status": "active", "claimed_at": "2026-08-22T03:00:00Z", "updated_at": "2026-08-22T03:00:00Z", "evidence": []}
     ledger = {"schema_version": 2, "project_id": "universal-agent-os", "tasks": [task], "index": {"schema_version": 2, "path": "task-ledger/index.json", "sha256": SHA}}
     registry = {"capabilities": {"standard_feature": {"mode": "STANDARD"}}, "vendor_skills": {}}
     return snapshot, ledger, registry
@@ -72,12 +42,7 @@ def oracle() -> dict:
 
 
 def allowed(snapshot: dict, ledger: dict, registry: dict, **changes) -> dict:
-    args = {
-        "task_id": "task_one",
-        "current_commit": COMMIT,
-        "capability_id": "standard_feature",
-        "acceptance_oracle": oracle(),
-    }
+    args = {"task_id": "task_one", "current_commit": COMMIT, "capability_id": "standard_feature", "acceptance_oracle": oracle()}
     args.update(changes)
     return evaluate_task_authority(snapshot, ledger, registry, **args)
 
@@ -104,6 +69,12 @@ def main() -> int:
     duplicate = deepcopy(ledger)
     duplicate["tasks"].append(deepcopy(duplicate["tasks"][0]))
     cases.append(("C06-duplicate-task-conflict", has(allowed(snapshot, duplicate, registry), "TASK_ID_CONFLICT")))
+    overlap = deepcopy(ledger)
+    overlap["tasks"][0]["scope"] = ["src"]
+    child = deepcopy(overlap["tasks"][0])
+    child.update({"id": "task_two", "scope": ["src/child.py"]})
+    overlap["tasks"].append(child)
+    cases.append(("C06b-cross-task-scope-conflict", has(allowed(snapshot, overlap, registry), "TASK_SCOPE_CONFLICT")))
     missing = deepcopy(ledger)
     missing["tasks"] = []
     cases.append(("C07-task-missing", has(allowed(snapshot, missing, registry), "TASK_NOT_ACTIVE")))
@@ -124,7 +95,7 @@ def main() -> int:
 
     topology = json.loads((TOOLS / "multi_agent_orchestration/topology.json").read_text(encoding="utf-8"))
     index = json.loads((TOOLS / "module-topology-index.json").read_text(encoding="utf-8"))
-    registered = any(item.get("domain") == "multi-agent-orchestration" and item.get("topology") == "_tools/multi_agent_orchestration/topology.json" for item in index["domains"])
+    registered = any(item.get("domain") == "multi-agent-orchestration" and item.get("topology") == "_tools/multi_agent_orchestration/topology.json" and item.get("public_facade") == "_tools/multi_agent_orchestration/service.py" for item in index["domains"])
     entrypoints = [item.get("entrypoint") for item in topology.get("entries", [])]
     required = {f"_tools/multi_agent_orchestration/{name}.py" for name in ("contracts", "authority", "transactions", "service")}
     service_entry = next((item for item in topology.get("entries", []) if item.get("entrypoint") == "_tools/multi_agent_orchestration/service.py"), {})

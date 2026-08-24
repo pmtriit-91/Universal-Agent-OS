@@ -33,7 +33,7 @@
     },
     {
       "domain": "multi-agent-orchestration",
-      "public_facade": "_tools/multi_agent_orchestration/authority.py",
+      "public_facade": "_tools/multi_agent_orchestration/service.py",
       "topology": "_tools/multi_agent_orchestration/topology.json"
     },
     {

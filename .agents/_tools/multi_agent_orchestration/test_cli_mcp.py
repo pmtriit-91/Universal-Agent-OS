@@ -3,10 +3,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -15,6 +15,7 @@ if str(TOOLS) not in sys.path:
 
 import agent_os_cli as cli
 import agent_os_mcp_server as mcp
+from multi_agent_orchestration.graph import derive_graph
 from multi_agent_orchestration.service import OrchestrationService
 
 HEAD = "a" * 40
@@ -34,17 +35,7 @@ def main() -> int:
         storage = agent / "project/orchestration"
         storage.mkdir(parents=True)
         service = OrchestrationService(agent, lambda: HEAD, lambda: NOW)
-        graph = service.build_graph(
-            "universal-agent-os",
-            STATE,
-            HEAD,
-            1,
-            CREATED,
-            [
-                {"task_id": "task_a", "task_sha256": STATE, "scope_sha256": STATE, "depends_on": []},
-                {"task_id": "task_b", "task_sha256": STATE, "scope_sha256": STATE, "depends_on": ["task_a"]},
-            ],
-        )["graph"]
+        graph = derive_graph("universal-agent-os", STATE, HEAD, 1, CREATED, [{"task_id": "task_a", "task_sha256": STATE, "scope_sha256": STATE, "depends_on": []}, {"task_id": "task_b", "task_sha256": STATE, "scope_sha256": STATE, "depends_on": ["task_a"]}])["graph"]
         ready = {"operation": "ready-set", "graph": graph, "completed_task_ids": []}
         direct_ready = service.ready_set(graph, [])
         cli_ready = cli.orchestration_dispatch("read", ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)

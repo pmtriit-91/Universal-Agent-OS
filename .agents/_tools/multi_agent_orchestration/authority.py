@@ -4,19 +4,20 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 from typing import Any
 
 TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from agent_os_genesis import doctor as genesis_doctor  # noqa: E402
-from agent_os_genesis_transactions import GenesisService  # noqa: E402
-from lifecycle.binding_validation import validate_binding  # noqa: E402
-from multi_agent_orchestration.contracts import canonical_bytes  # noqa: E402
+from agent_os_genesis import doctor as genesis_doctor
+from agent_os_genesis_transactions import GenesisService
+from context_memory.task_ledger import scopes_overlap
+from lifecycle.binding_validation import validate_binding
+from multi_agent_orchestration.contracts import canonical_bytes
 
 SHA = re.compile(r"^[0-9a-f]{64}$")
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
@@ -41,14 +42,7 @@ def inspect_project_authority(agent_root: Path) -> dict[str, Any]:
     projection = GenesisService(agent_root).projection_status()
     available = bool(genesis.get("ok") and genesis.get("state") == "confirmed" and projection.get("ok") is True and projection.get("state") == "confirmed")
     reasons = list(dict.fromkeys([*genesis.get("reason_codes", []), *projection.get("reason_codes", [])]))
-    return {
-        "available": available,
-        "project_id": binding.get("project_id"),
-        "binding_sha256": hashlib.sha256(binding_path.read_bytes()).hexdigest(),
-        "genesis_revision": genesis.get("revision"),
-        "genesis_source_sha256": genesis.get("source_sha256"),
-        "reason_codes": [] if available else reasons or ["GENESIS_UNAVAILABLE"],
-    }
+    return {"available": available, "project_id": binding.get("project_id"), "binding_sha256": hashlib.sha256(binding_path.read_bytes()).hexdigest(), "genesis_revision": genesis.get("revision"), "genesis_source_sha256": genesis.get("source_sha256"), "reason_codes": [] if available else reasons or ["GENESIS_UNAVAILABLE"]}
 
 
 def _result(reasons: list[str], bindings: dict[str, Any]) -> dict[str, Any]:
@@ -73,6 +67,9 @@ def evaluate_task_authority(snapshot: Any, ledger: Any, registry: Any, *, task_i
     ids = [item.get("id") for item in tasks]
     if len(ids) != len(set(ids)):
         reasons.append("TASK_ID_CONFLICT")
+    active = [item for item in tasks if item.get("status") == "active"]
+    if any(scopes_overlap(left.get("scope", []), right.get("scope", [])) for position, left in enumerate(active) for right in active[position + 1 :]):
+        reasons.append("TASK_SCOPE_CONFLICT")
     task = next((item for item in tasks if item.get("id") == task_id and item.get("status") == "active"), None)
     if task is None:
         reasons.append("TASK_NOT_ACTIVE")
@@ -91,17 +88,5 @@ def evaluate_task_authority(snapshot: Any, ledger: Any, registry: Any, *, task_i
     if not isinstance(acceptance_oracle, dict) or set(acceptance_oracle) != oracle_fields or any(not isinstance(acceptance_oracle.get(key), str) or not acceptance_oracle[key] for key in ("oracle_id", "kind")) or REFERENCE.fullmatch(str(acceptance_oracle.get("reference", ""))) is None or SHA.fullmatch(str(acceptance_oracle.get("sha256", ""))) is None:
         reasons.append("ACCEPTANCE_ORACLE_INVALID")
         acceptance_oracle = {}
-    bindings = {
-        "project_id": project_id,
-        "binding_sha256": snapshot.get("binding_sha256"),
-        "genesis_revision": snapshot.get("genesis_revision"),
-        "genesis_source_sha256": snapshot.get("genesis_source_sha256"),
-        "task_id": task_id,
-        "task_sha256": _hash(task),
-        "scope_sha256": _hash(scope),
-        "current_commit": current_commit,
-        "capability_id": capability_id,
-        "capability_sha256": _hash(capabilities.get(capability_id, vendor.get(capability_id))),
-        "acceptance_oracle_sha256": _hash(acceptance_oracle),
-    }
+    bindings = {"project_id": project_id, "binding_sha256": snapshot.get("binding_sha256"), "genesis_revision": snapshot.get("genesis_revision"), "genesis_source_sha256": snapshot.get("genesis_source_sha256"), "task_id": task_id, "task_sha256": _hash(task), "scope_sha256": _hash(scope), "current_commit": current_commit, "capability_id": capability_id, "capability_sha256": _hash(capabilities.get(capability_id, vendor.get(capability_id))), "acceptance_oracle_sha256": _hash(acceptance_oracle)}
     return _result(reasons, bindings)

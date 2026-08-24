@@ -4,8 +4,8 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -25,27 +25,36 @@ COMMIT = "c" * 40
 T0, T1, T2 = "2026-08-23T01:00:00Z", "2026-08-23T01:01:00Z", "2026-08-23T01:02:00Z"
 
 
+def authority_inputs() -> tuple[dict, dict, dict, dict]:
+    snapshot = {"available": True, "project_id": "universal-agent-os", "binding_sha256": SHA_A, "genesis_revision": 2, "genesis_source_sha256": SHA_B}
+    task = {"id": "task_one", "title": "Bounded task", "owner": "worker-one", "scope": ["src/example.py"], "base_commit": COMMIT, "status": "active", "claimed_at": T0, "updated_at": T0, "evidence": []}
+    ledger = {"schema_version": 2, "project_id": "universal-agent-os", "tasks": [task], "index": {"schema_version": 2, "path": "task-ledger/index.json", "sha256": SHA_A}}
+    registry = {"capabilities": {"standard_feature": {"mode": "STANDARD"}}, "vendor_skills": {}}
+    oracle = {"oracle_id": "focused", "kind": "tests", "reference": "tests/focused", "sha256": SHA_A}
+    return snapshot, ledger, registry, oracle
+
+
 def main() -> int:
     cases: list[tuple[str, bool]] = []
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
         (agent / "project/orchestration").mkdir(parents=True)
         service = OrchestrationService(agent, lambda: COMMIT, lambda: __import__("datetime").datetime(2026, 8, 23, 1, tzinfo=__import__("datetime").timezone.utc))
-        nodes = [
-            {"task_id": "task_one", "task_sha256": SHA_A, "scope_sha256": SHA_A, "depends_on": []},
-            {"task_id": "task_two", "task_sha256": SHA_B, "scope_sha256": SHA_B, "depends_on": ["task_one"]},
-        ]
+        snapshot, ledger, registry, authority_oracle = authority_inputs()
+        service._canonical_authority_inputs = lambda: (snapshot, ledger, registry)
+        authority = service.evaluate_authority({}, {}, {}, task_id="task_one", current_commit=COMMIT, capability_id="standard_feature", acceptance_oracle=authority_oracle)
+        binding = {**{key: authority["bindings"][key] for key in ("project_id", "task_id", "task_sha256", "scope_sha256")}, "authority_sha256": authority["authority_sha256"]}
+        nodes = [{"task_id": "task_one", "task_sha256": binding["task_sha256"], "scope_sha256": binding["scope_sha256"], "depends_on": []}]
         direct_graph = derive_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, nodes)
-        facade_graph = service.build_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, nodes)
+        facade_graph = service.build_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, nodes, authorities_by_task={"task_one": binding["authority_sha256"]})
         cases.append(("C01-graph-parity", facade_graph == direct_graph))
-        cases.append(("C02-ready-parity", service.ready_set(facade_graph["graph"], ["task_one"]) == derive_ready_set(direct_graph["graph"], ["task_one"])))
+        cases.append(("C02-ready-parity", service.ready_set(facade_graph["graph"], []) == derive_ready_set(direct_graph["graph"], [])))
         need = {"paths": 2, "source_test_lines": 200, "cases": 12, "seconds": 60, "concurrency": 1}
         envelope = {"max_paths": 5, "max_source_test_lines": 420, "max_cases": 18, "max_seconds": 300, "max_concurrency": 2, "allocated_concurrency": 0}
         cases.append(("C03-capacity-parity", service.admit(need, envelope) == admit_capacity(need, envelope)))
         assignment_need = {"required_capabilities": ["python"], "preferred_capabilities": ["tests"], "minimum_capacity": 1, "maximum_cost_units": 2}
         candidates = [{"candidate_id": "worker-one", "capabilities": ["python", "tests"], "available": True, "capacity_remaining": 2, "confidence": "high", "cost_units": 1}]
         cases.append(("C04-assignment-parity", service.assign(assignment_need, candidates) == recommend_assignment(assignment_need, candidates)))
-        binding = {"project_id": "universal-agent-os", "task_id": "task_one", "task_sha256": SHA_A, "scope_sha256": SHA_A, "authority_sha256": SHA_A}
         direct_lease = issue_lease([], binding, "worker-one", T0, "2026-08-23T01:10:00Z")
         facade_lease = service.lease("issue", [], binding=binding, holder_id="worker-one", issued_at=T0, expires_at="2026-08-23T01:10:00Z")
         cases.append(("C05-lease-issue-parity", facade_lease == direct_lease))
@@ -54,7 +63,7 @@ def main() -> int:
         direct_attempt = create_attempt(direct_lease["lease"], budget, T0, SHA_A)
         facade_attempt = service.attempt("create", facade_lease["lease"], budget=budget, created_at=T0, evidence_tuple_sha256=SHA_A)
         cases.append(("C07-attempt-create-parity", facade_attempt == direct_attempt))
-        cases.append(("C08-attempt-transition-parity", service.attempt("transition", facade_attempt["attempt"], target="running", observed_at=T1) == transition_attempt(direct_attempt["attempt"], "running", T1)))
+        cases.append(("C08-attempt-transition-parity", service.attempt("transition", facade_attempt["attempt"], lease=facade_lease["lease"], target="running", observed_at=T1) == transition_attempt(direct_attempt["attempt"], "running", T1)))
         cases.append(("C09-unsupported-fails-closed", service.lease("unknown", {})["reason_codes"] == ["LEASE_OPERATION_UNSUPPORTED"] and service.attempt("unknown", {})["reason_codes"] == ["ATTEMPT_OPERATION_UNSUPPORTED"]))
         oracle = {"oracle_id": "focused", "kind": "tests", "reference": "tests/focused", "sha256": SHA_A}
         evidence = [{"evidence_id": "run-one", "kind": "test", "reference": "artifacts/run.json", "sha256": SHA_B, "git_commit": COMMIT}]
@@ -67,6 +76,12 @@ def main() -> int:
         state_plan = service.plan_state("graph.json", facade_graph["graph"], SHA_A)
         cases.append(("C12-transaction-surface", state_plan.get("ok") and service.apply_state(state_plan["plan"], False, SHA_A)["reason_codes"] == ["WRITE_CONFIRMATION_REQUIRED"]))
         cases.append(("C13-storage-fixed", service.storage_boundary()["state"] == "project/orchestration" and not (agent / "project/orchestration/graph.json").exists()))
+        cases.append(("C13b-unissued-graph-authority-blocked", service.build_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, nodes, authorities_by_task={"task_one": SHA_B}).get("reason_codes") == ["SERVICE_AUTHORITY_REQUIRED"]))
+        forged_binding = dict(binding, authority_sha256=SHA_B)
+        cases.append(("C13c-forged-lease-authority-blocked", service.lease("issue", [], binding=forged_binding, holder_id="worker-two", issued_at=T0, expires_at="2026-08-23T01:10:00Z").get("reason_codes") == ["SERVICE_AUTHORITY_REQUIRED"]))
+        stale_ledger = {**ledger, "tasks": []}
+        service._canonical_authority_inputs = lambda: (snapshot, stale_ledger, registry)
+        cases.append(("C13d-stale-issued-authority-blocked", service.lease("heartbeat", facade_lease["lease"], generation=1, heartbeat_at=T1).get("reason_codes") == ["SERVICE_AUTHORITY_STALE"]))
 
     domain = TOOLS / "multi_agent_orchestration"
     back_edges = [path.name for path in domain.glob("*.py") if path.name != "service.py" and not path.name.startswith("test_") and "multi_agent_orchestration.service" in path.read_text(encoding="utf-8")]

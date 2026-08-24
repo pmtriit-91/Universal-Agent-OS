@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-w6-t1e2b-cardinality-verification-working",
-  "created_at": "2026-08-23T15:32:24Z",
+  "release_id": "aos17-r1-a1r-canonical-authority-working",
+  "created_at": "2026-08-24T09:21:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "234987a076e3295955c131e8188e65597db40b93"
+    "created_from_repository_head": "12f24b39df1bc2b08b6ee2c64b6f31b52729544f"
   },
   "excluded_scopes": [
     "project/**",
@@ -1275,7 +1275,7 @@
     {
       "path": "_tools/module-topology-index.json",
       "type": "file",
-      "sha256": "952b2c564da7b0c8a07ec689ade8799b44892cc7d28a52de255cca6868e3942d"
+      "sha256": "132901fef579f84e40a794052d3953042399c95b25342a5a31ac5b7ec66dbd00"
     },
     {
       "path": "_tools/multi_agent_orchestration/assignment.py",
@@ -1290,7 +1290,7 @@
     {
       "path": "_tools/multi_agent_orchestration/authority.py",
       "type": "file",
-      "sha256": "35bd479653bfbe0068fc2e2b6dc17a5e3eb98ef902e923bb35d2bb6b088abaf6"
+      "sha256": "d16de0f625e51aef9053fd36bc5e58d7874580d5c3a8c14bae1468579c443f98"
     },
     {
       "path": "_tools/multi_agent_orchestration/capacity.py",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "7b217bf2749edcf8c39124b8bca678778b1cb3835c70f8912ed3caa0f4d72727"
+      "sha256": "7f7d2ff3b80b9bd3062357ceaf1ebd93902ebbeeb6db757abd22bebd15b8aa5f"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
@@ -1350,7 +1350,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_authority.py",
       "type": "file",
-      "sha256": "574d0640fca5ae4b0b06de89e33a1694a78b279621fa6ccc34568743a5c1d821"
+      "sha256": "abb7d8a9225d21551a384aa51b27f053810d573db09617327ab27f01974da356"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_capacity.py",
@@ -1360,7 +1360,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_cli_mcp.py",
       "type": "file",
-      "sha256": "5c86a8d3a4c5ac2ab8ea0de8985589e978138269fcca200825e46fc89cffe422"
+      "sha256": "e22680d294e549610bc48d7dbefc800fb7ac802d11483e6b47bdb5c5ab6cf10b"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
@@ -1400,7 +1400,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service.py",
       "type": "file",
-      "sha256": "c58f1aebc59bc175a883dc7db650ddf84bf9b37134ae911d8f95728a9b00f45e"
+      "sha256": "d9429a6359c57da84874374352e18e33a96426e275b955b70314ee31802d59f4"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
@@ -1420,7 +1420,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "8c89cad61a77fa6fcbac26b52339481d1ed949ec45f005a1d219eb683777adf3"
+      "sha256": "970e43df631ec027f79beeafe071fef741a6a6efc7516e63b813eea7fcc45f59"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
