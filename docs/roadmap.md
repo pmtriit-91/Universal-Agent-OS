@@ -443,8 +443,9 @@ Terminal summary và claim limits:
 Trạng thái: **REMEDIATION_REQUIRED — prior Local-Verified Baseline completion là
 historical evidence và bị đình chỉ như current completion authority. Fresh
 composition audit tại `7eb646a` mở bounded graph
-`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; chỉ G0 active,
-successor scope còn provisional đến fresh Capacity/claim. W0–W5 và W6 historical
+`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; G0–B2 đã
+terminal handoff, E1 evidence/recovery-precision đang active, E2/E3 chưa claim.
+W0–W5 và W6 historical
 local evidence đã durable handoff; accepted
 Cumulative Phase Review Gate lịch sử tại `c66b3a5` là
 `PASS_AFTER_REMEDIATION`, nhưng không còn current release authority. W6-P3
@@ -464,6 +465,10 @@ checkpoint đã PASS và durable handoff; T2 Final Review PASS và terminal hand
 hoàn tất. Canonical two-commit verified release và hosted proof defer sang AOS-19
 với owner/acceptance rõ; manifest không mutate trong closeout này. Không hosted
 dispatch trong R1. AOS-18 chưa mở.**
+
+R1 local source composition tại `97fec23` đạt `294/294` trên `18/18` driver; record
+[`aos17-r1-remediation-verification.json`](evolution/aos-17/evidence/aos17-r1-remediation-verification.json)
+chỉ là input cho E2 cumulative review, không tự phục hồi completion/release authority.
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project

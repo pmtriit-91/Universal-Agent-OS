@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "lane_id": "AOS17-R1",
+  "node_id": "E1",
+  "status": "local-remediation-evidence-recorded-awaiting-cumulative-review",
+  "recorded_at": "2026-08-24T10:48:14Z",
+  "verification_source": {
+    "composition_audit_base": "7eb646acd929ce1fb0ce428881ac148d3263dff8",
+    "verified_head": "97fec23095a9a6580dcb0ae76d8dda0c263c7b07",
+    "working_manifest_release_id": "aos17-r1-b2-adapter-completion-parity-working",
+    "working_manifest_sha256": "4de360101cf212d393c00cd66c55f266b7d42edcc7ae21a3341ec66a03d293c8",
+    "working_manifest_entries": 511,
+    "lifecycle": "BOUND",
+    "genesis": "confirmed-revision-2",
+    "context_memory": "FRESH"
+  },
+  "remediation_nodes": [
+    {
+      "node": "G0",
+      "content_commit": "6cdf1d97e2dfc613b84e696ae251a73786ad7ae1",
+      "terminal_handoff": "handoff-69ad598b43ee231633883238"
+    },
+    {
+      "node": "A1",
+      "content_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa",
+      "terminal_handoff": "handoff-0ebb21d90ca74f30483081ce"
+    },
+    {
+      "node": "A2",
+      "content_commits": [
+        "c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c",
+        "676234788f027eb020a264ae3365884e13ea9db5"
+      ],
+      "terminal_handoff": "handoff-668c97ce8d13ade79dd7731b"
+    },
+    {
+      "node": "D",
+      "content_commits": [
+        "f0072251e010af7005ed385a690a8fdc5d880618",
+        "adadec7747e560e69d76a3894d6a14280c82aac8"
+      ],
+      "split_handoff": "handoff-ea368211e73ac633d043f801",
+      "terminal_handoff": "handoff-97476d80c6dd7e106ecf4c86"
+    },
+    {
+      "node": "F",
+      "content_commit": "044fed38886c0496f6e619b578ea6b6a96653f7a",
+      "terminal_handoff": "handoff-ef1d110b998055cb247750d7"
+    },
+    {
+      "node": "B1",
+      "content_commit": "984c706a9c4c9fd62e0229438b479c0fc0ee576e",
+      "terminal_handoff": "handoff-48dd33aae2adc112e9f433a0"
+    },
+    {
+      "node": "B2",
+      "content_commit": "5a8b0419d4d52cea19e8c60a95c817192308db0f",
+      "terminal_handoff": "handoff-bebb4b99b4b4b18c220fe42c"
+    }
+  ],
+  "fresh_local_verification": {
+    "orchestration_drivers_passed": 18,
+    "orchestration_drivers_total": 18,
+    "cases_passed": 294,
+    "cases_total": 294,
+    "adversarial": "20/20",
+    "adapter_parity": "20/20",
+    "completion_eligibility": "11/11",
+    "validation_conflicts": "19/19",
+    "service": "23/23",
+    "automatic_retries": 0,
+    "critical_failures_observed": 0,
+    "evidence_envelope": "local deterministic orchestration drivers and bounded thread-race matrix"
+  },
+  "recovery_evidence_layers": {
+    "orchestration_application_transaction_recovery": {
+      "storage": ".agents/project/orchestration/** and .agents/_runtime/orchestration/**",
+      "portability_recovery": "18/18",
+      "declared_critical_set": "5/5",
+      "recovery_driver": "17/17",
+      "claim_limit": "Covers only the versioned orchestration application transaction/recovery fixtures in the declared local envelope."
+    },
+    "context_memory_git_durability": {
+      "storage": ".agents/project/context/** with Git-durable handoff and ledger receipts",
+      "doctor_state": "FRESH",
+      "receipts": 474,
+      "git_durable_receipts": 449,
+      "evidence_references": 3002,
+      "recoverable_references": 2979,
+      "historical_unrecoverable_references": 23,
+      "claim_limit": "Context Memory durability is not proven by orchestration critical-set 5/5; historical unrecoverable warnings remain disclosed and are not current R1 failures."
+    }
+  },
+  "artifact_sha256": {
+    ".agents/_tools/multi_agent_orchestration/service.py": "81df3f6207ac484a43088a708ee7d5ac05c209b8677f3629908ec423f3976faf",
+    ".agents/_tools/multi_agent_orchestration/validation.py": "984efa80a233eab836bb7996261aa2c526a23ea83161ad04fa372f0eb05b7b5b",
+    ".agents/_tools/multi_agent_orchestration/test_completion.py": "625753f4443cc1fc3c67d68349008dabe0b1388e81c31a9fc9879842be0ec320",
+    ".agents/_tools/agent_os_cli.py": "58c7efdc8e819acff71e78e5e08357dea5dcc09629d89499434344440b5868f4",
+    ".agents/_tools/agent_os_mcp_server.py": "6cd3e1ba910d2fbdfc5d6facd24ba36c3f6b1c44fd4f4572a9e699e8e656a910"
+  },
+  "claim_boundaries": {
+    "hosted_ci": "DEFERRED_BY_OWNER_DIRECTIVE",
+    "hosted_dispatch_performed_in_r1": false,
+    "hosted_or_cross_platform_pass_claimed": false,
+    "canonical_verified_release_claimed": false,
+    "phase_completion_claimed": false,
+    "next_required_gate": "AOS17-R1 E2 cumulative and Final Review"
+  }
+}

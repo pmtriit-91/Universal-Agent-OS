@@ -1,7 +1,38 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r1-e1-evidence-recovery-precision",
+      "title": "Record fresh R1 evidence and recovery precision",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r1-remediation-verification.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "97fec23095a9a6580dcb0ae76d8dda0c263c7b07",
+      "status": "active",
+      "claimed_at": "2026-08-24T10:48:08Z",
+      "updated_at": "2026-08-24T10:48:08Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-bebb4b99b4b4b18c220fe42c.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

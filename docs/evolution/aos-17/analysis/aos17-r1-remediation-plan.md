@@ -1,6 +1,6 @@
 # AOS17-R1 — Kế hoạch remediation hữu hạn
 
-Trạng thái: **ACTIVE — G0; A1 và mọi successor chưa được claim**
+Trạng thái: **ACTIVE — E1; G0–B2 handed off; E2/E3 chưa claim**
 
 Authority mở lane: Team Lead adjudication ngày `2026-08-24`, đã được kiểm lại tại
 HEAD `7eb646acd929ce1fb0ce428881ac148d3263dff8`. Packet là intent; Context Memory
@@ -48,6 +48,11 @@ Scope dưới đây là provisional cho successor; fresh inventory có quyền t
 | E1 | Fresh R1 evidence và recovery precision | new machine evidence, charter, parent plan, roadmap, current status | 0 source/test; ≤240 dòng docs; ≤32 KiB data | Fresh composition/adversarial/local recovery; phân biệt orchestration recovery và Git-durable Context |
 | E2 | Cumulative/Final Review | cumulative review Markdown/JSON, charter, roadmap, current status | 5 path; ≤360 dòng; ≤32 KiB data | Review đúng historical range + R1; zero unowned material finding trước handoff |
 | E3 | R1 terminal handoff | handoff, charter, roadmap, current status, generated Context transaction paths | ≤120 dòng docs; ≤8 KiB generated | Tối đa `REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION`; zero active task |
+
+Current execution tại source `97fec23`: G0, A1, A2, D/DR, F, B1 và B2 đều đã
+content commit, Final Review, terminal handoff và Context refresh. E1 chỉ ghi fresh
+local composition cùng recovery-layer precision; E2 vẫn phải review toàn historical
+range + R1, còn E3 không được claim trước khi E2 có verdict hợp lệ.
 
 Mọi release-owned mutation phải thêm generated
 `.agents/_manifest/base-release-manifest.json` vào exact claim và rebuild working

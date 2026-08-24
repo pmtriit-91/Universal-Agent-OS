@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-b2-adapter-completion-parity-working",
-  "created_at": "2026-08-24T10:40:31Z",
+  "release_id": "aos17-r1-e1-evidence-recovery-precision-working",
+  "created_at": "2026-08-24T10:50:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4835fab6294480d1e23d19f30ed12c9cbd6ce494"
+    "created_from_repository_head": "97fec23095a9a6580dcb0ae76d8dda0c263c7b07"
   },
   "excluded_scopes": [
     "project/**",

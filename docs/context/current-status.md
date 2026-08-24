@@ -8,13 +8,14 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 REMEDIATION_REQUIRED; AOS17-R1 G0 là active task duy nhất.** Fresh
+- **AOS-17 REMEDIATION_REQUIRED; AOS17-R1 E1 là active task duy nhất.** Fresh
   composition audit tại HEAD `7eb646a` đình chỉ prior `COMPLETE — LOCAL-VERIFIED
   BASELINE; FINAL REVIEW PASS` như current completion authority. Historical
   implementation/evidence vẫn hợp lệ trong declared envelope; AOS-18 chưa mở và
   không có hosted dispatch. Finite successor graph là
-  `G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; successor scopes chỉ
-  provisional đến fresh Capacity replay và canonical claim. Kế hoạch authority:
+  `G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; G0–B2 đã có
+  content checkpoint, Final Review, terminal handoff và Context refresh. E1 đang ghi
+  local evidence/recovery precision; E2/E3 chưa claim. Kế hoạch authority:
   [AOS17-R1 remediation](../evolution/aos-17/analysis/aos17-r1-remediation-plan.md).
   W6-P2 gate lịch sử tại `c66b3a5` không còn
   current release authority. Review tại base `c66b3a5`
@@ -50,6 +51,12 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   hành trước verified release. Evidence:
   [cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
   [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
+  Fresh R1 composition tại source `97fec23` đạt `294/294` trên `18/18` local driver;
+  evidence mới tại
+  [R1 remediation verification](../evolution/aos-17/evidence/aos17-r1-remediation-verification.json).
+  Orchestration recovery `5/5` chỉ phủ declared application transaction critical
+  set; Context Memory Git-durable receipts là evidence layer riêng. Chưa có E2
+  cumulative verdict, phase completion, hosted PASS hoặc canonical verified release.
 
 - **Release preflight fail-fast đã có bounded whitespace remediation.** Fresh local
   tuple tại

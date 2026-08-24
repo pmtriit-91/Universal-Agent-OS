@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 G0 active**
+Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 E1 active; G0–B2 handed off**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -35,7 +35,8 @@ bộ evidence lịch sử vẫn hợp lệ trong declared envelope của nó; au
 lịch sử thành chưa từng có implementation. Bounded remediation graph hiện hành là
 `G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`, được route tại
 [`analysis/aos17-r1-remediation-plan.md`](analysis/aos17-r1-remediation-plan.md).
-Chỉ G0 được claim; successor scopes chưa là authority đến fresh Capacity replay.
+G0–B2 đã có content checkpoint, Final Review và terminal handoff riêng; E1 là active
+docs/evidence-only task. E2 cumulative review và E3 terminal handoff chưa được claim.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
@@ -61,6 +62,22 @@ service. Host spawn/cancel/heartbeat adapter không được tạo: current vers
 client/runtime contract chưa witness các primitive này, nên boundary giữ
 `NOT_ACTIVATED` và fail closed. Hosted run #123 không execute test do billing/spending
 limit; vì vậy vẫn chưa có current hosted proof hoặc verified AOS-17 release.
+
+## AOS17-R1 evidence và recovery boundary
+
+Fresh local R1 composition tại source `97fec23` đạt `294/294` trên `18/18`
+orchestration driver; adversarial `20/20`, completion eligibility `11/11`, adapter
+parity `20/20` và exact conflict `19/19`. Evidence máy đọc được nằm tại
+[`evidence/aos17-r1-remediation-verification.json`](evidence/aos17-r1-remediation-verification.json).
+Đây là local remediation evidence, chưa phải cumulative gate, phase completion,
+hosted PASS hoặc canonical verified release.
+
+Recovery có hai evidence layer độc lập. Orchestration application transaction
+recovery đạt portability/recovery `18/18`, declared critical set `5/5` và recovery
+driver `17/17` cho `.agents/project/orchestration/**` cùng runtime journal tương ứng.
+Context Memory dùng Git-durable ledger/handoff tại `.agents/project/context/**`; trạng
+thái `FRESH` và receipt durability của doctor không được suy từ orchestration `5/5`.
+Các warning historical unrecoverable vẫn được disclose trong machine evidence.
 
 ## W5 witnessed host boundary
 
