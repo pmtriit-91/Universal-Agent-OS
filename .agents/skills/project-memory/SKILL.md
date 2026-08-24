@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r1-e1-evidence-recovery-precision` — Record fresh R1 evidence and recovery precision (owner: `Agent OS Codex`, base: `97fec23095a9`)
+- `aos17-r1-e1-evidence-recovery-precision` — Record fresh R1 evidence and recovery precision (owner: `Agent OS Codex`, base: `254f1508f2f6`)
