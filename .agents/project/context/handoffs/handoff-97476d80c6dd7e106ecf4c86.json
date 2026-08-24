@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-97476d80c6dd7e106ecf4c86",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-dr-exact-conflict-fixture",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "adadec7747e560e69d76a3894d6a14280c82aac8",
+  "created_at": "2026-08-24T10:14:58Z",
+  "verified_outcomes": [
+    "C13 now supplies the same two evidence records used to derive its explicit conflict set, preserving the exact-composition contract without production changes.",
+    "Focused adversarial driver passed 20/20; the complete 17-driver local orchestration suite passed 275/275 with zero observed critical failures in its declared local deterministic envelope.",
+    "Capacity Gate remained ADMITTED at 0/20 source-test growth lines and tools-root cardinality remained 40/40.",
+    "Ruff, Pyright, 510-entry manifest verification, Lifecycle BOUND, Genesis confirmed, and Context Memory FRESH all passed.",
+    "Final Review found no remaining explicit-conflicts caller whose payload differs from the canonical scan input."
+  ],
+  "unresolved_risks": [
+    "Hosted CI remains intentionally deferred by owner directive; no hosted platform claim is made from this local evidence."
+  ],
+  "next_action": "Proceed serially to AOS17-R1 node F initial-create and retry boundary remediation under a fresh task claim and Capacity Gate.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-ea368211e73ac633d043f801.json",
+      "sha256": "b84093b12eb53a5d84a24c1d8dfb083b9fbf1b37d72b278a087ed55ffaf80153",
+      "git_commit": "adadec7747e560e69d76a3894d6a14280c82aac8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "970c03b7f426e84121503e19b42dc90a633e8da2a0ac734d20268d07eedd5101",
+      "git_commit": "adadec7747e560e69d76a3894d6a14280c82aac8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_conflicts.py",
+      "sha256": "de81cb549877a882186aa56164f0430518ad5eeaa81f60c7cfc9ee267aecf099",
+      "git_commit": "adadec7747e560e69d76a3894d6a14280c82aac8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "505ec09c789bce2a19f1cb205801f9f79ebd66b6ac6d50e5ee700c8a0c0ba627",
+      "git_commit": "adadec7747e560e69d76a3894d6a14280c82aac8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "54b2f01ce89787ae27980d195e217c342b5d128e1f30a7888dec2dc140e3e71f",
+      "git_commit": "adadec7747e560e69d76a3894d6a14280c82aac8"
+    }
+  ],
+  "content_sha256": "5655b6a9e430ebccebe9f54ae94fca1e17c33669db19f7925a81ef7c52bc6556"
+}
