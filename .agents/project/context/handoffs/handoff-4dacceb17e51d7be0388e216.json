@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4dacceb17e51d7be0388e216",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t2-terminal",
+  "from_owner": "primary-agent",
+  "to_owner": null,
+  "base_commit": "91e664659d5b852125d300dbe19aa3c03333a949",
+  "created_at": "2026-08-24T03:57:33Z",
+  "verified_outcomes": [
+    "AOS-17 is terminally complete under the bounded LOCAL_VERIFIED_BASELINE classification; Final Review is PASS and AOS-18 remains unopened.",
+    "The current cumulative review returned PASS_AFTER_REMEDIATION with zero blocker and zero unowned material finding; its durable gate handoff is handoff-107e956f46d1f873b4269b60.",
+    "Owner-approved local evidence passed 67/67 behavioral and 83/83 portability tests over 11/11 shards on attempt one with zero automatic retry.",
+    "The temporary manifest-only package copied 510/510 entries and produced tree SHA-256 fe927abd676a915fe0f8dad537f12ee4fada2d511f0776082b1032aaa9d02b80; purity, portable checkout, update/data preservation, migrations and consumer fixtures passed. Package handoff is handoff-0952bb4bb3c50d9ec55e044e.",
+    "Terminal content commit 91e664659d5b852125d300dbe19aa3c03333a949 is pushed to origin/main; documentation governance and phase-review contracts each pass 6/6, Lifecycle is BOUND, Core is 510/510 and Genesis is confirmed revision 2.",
+    "Closeout mutated no source, test, workflow or canonical release manifest; dispatched zero hosted runs; published or deployed nothing; and does not claim a verified release or hosted proof."
+  ],
+  "unresolved_risks": [
+    "Local/offline verification cannot establish Ubuntu, macOS or Windows hosted-runtime behavior and remains exposed to correlated local blind spots.",
+    "GitHub Actions run 32681462380 executed zero tests because of the account spending limit. The owner deferred any new AOS-17 hosted dispatch until quota reset; hosted promotion is owned by AOS-19 with fresh owner confirmation, guards and a finite one-attempt acceptance tuple.",
+    "Non-Git operation, field maturity, optional host activation and absolute safety remain outside this handoff claim. Runtime evidence only establishes zero observed critical failure inside the declared local envelope."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, verify all three doctors and governance checks, confirm a clean pushed main branch and stop. Do not open AOS-18, dispatch hosted AOS-17, build a verified manifest or promote this Local-Verified Baseline without a separately booted, gated and claimed transition.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "fd21a64f12a493a4e2432c4f16d7b96e7f53903aa0bfff73d5b78bd20c41c654",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "4397dfa59cd34db1371d30eeda2100e53b9b4da6fa4052614ad851630b6a4a36",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "0dc3bb7c3be950a9f9d5bea75bae59eadb3d0f47c58aaaf084196f30de8128ba",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "fbf7ea349c1113750104dfced2108b245d22ecc98912a7ee7c7dc53536bdf6c5",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    },
+    {
+      "path": "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+      "sha256": "d578eb635512b44208c150771f2844d316042b5bec31d3487096a62b9b2ff2ac",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "8ecb655d581d8d129d9ae257ddf5c99f71e4c48f432e3a3135b5bb1819545ceb",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "554a529184739e6bc75f2ed2884c77088049587be50e01a7650a6b46fe040c96",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "62b672f4590a69ae31b9f6f81bc73b3fd294f37a1e724e5085f02a8412c66075",
+      "git_commit": "91e664659d5b852125d300dbe19aa3c03333a949"
+    }
+  ],
+  "content_sha256": "867f5d04bf5f60fc85e49e9171931866abb6a7e6846726a2f421c6cbc9697850"
+}
