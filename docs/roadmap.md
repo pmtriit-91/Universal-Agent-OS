@@ -454,8 +454,9 @@ Run #123 đã consumed và T1j `STOP_AND_SPLIT`; đây không phải source/test
 không tạo hosted platform PASS. Owner Directive ngày 2026-08-24 defer mọi AOS-17
 hosted dispatch đến đầu tháng 09/2026 và chấp nhận exact local tuple làm basis cho
 classification hẹp `Local-Verified Baseline`. T1m đã handoff; W6-P2-T1k current
-cumulative re-review trả `PASS_AFTER_REMEDIATION`. T1n local package checkpoint →
-T2 terminal là graph còn lại. Canonical two-commit verified release và hosted proof defer sang AOS-19
+cumulative re-review trả `PASS_AFTER_REMEDIATION`. T1n local package/update/data
+checkpoint đã PASS và đang chờ durable handoff; T2 terminal là node còn lại sau
+handoff/refresh. Canonical two-commit verified release và hosted proof defer sang AOS-19
 với owner/acceptance rõ; manifest không mutate trong closeout này. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual

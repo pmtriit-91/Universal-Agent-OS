@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
-  "status": "stop-and-split-hosted-preexecution-billing",
-  "verdict": "STOP_AND_SPLIT",
-  "recorded_at": "2026-08-24T01:58:51Z",
+  "task_id": "aos17-w6-p3-t1n-local-verified-baseline-package",
+  "status": "local-verified-baseline-package-verified-awaiting-handoff",
+  "verdict": "PASS",
+  "recorded_at": "2026-08-24T03:47:08Z",
   "source_freeze": {
     "head": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
     "origin_main": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
@@ -1034,7 +1034,7 @@
     "decision_id": "AOS17-W6-D2",
     "directive_date": "2026-08-24",
     "classification": "LOCAL_VERIFIED_BASELINE",
-    "status": "governance-amendment-verified-awaiting-handoff",
+    "status": "package-verified-awaiting-handoff",
     "technical_basis": {
       "source_freeze": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
       "bounded_behavioral_evals": "67/67",
@@ -1064,31 +1064,87 @@
       "aos17-w6-p2-t1k-current-cumulative-rereview",
       "aos17-w6-p3-t1n-local-verified-baseline-package",
       "aos17-w6-p3-t2-terminal"
-    ]
+    ],
+    "current_cumulative_review_handoff": "handoff-107e956f46d1f873b4269b60"
+  },
+  "local_verified_baseline_package": {
+    "task_id": "aos17-w6-p3-t1n-local-verified-baseline-package",
+    "classification": "LOCAL_VERIFIED_BASELINE",
+    "source_checkpoint": "3008ef7a9f9344715e0b65843d0cfdce9824eb12",
+    "release_owned_source_freeze": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+    "post_freeze_release_owned_changed_paths": 0,
+    "package": {
+      "working_manifest_release_id": "aos17-w6-t1e2b-cardinality-verification-working",
+      "working_manifest_sha256": "69866dbacc24fb43b677c3bfc109391c6f571a1135960bd7cc4ccee9ea1f2e88",
+      "manifest_entries": 510,
+      "copied_entries": 510,
+      "packaged_files_including_manifest_and_root_bridge": 512,
+      "tree_sha256": "fe927abd676a915fe0f8dad537f12ee4fada2d511f0776082b1032aaa9d02b80",
+      "root_bridge": "AGENTS.md",
+      "requested_clients": ["codex"],
+      "application_scopes_included": false,
+      "durability": "hash-bound temporary verification artifact; not a published or canonical release artifact"
+    },
+    "verification": {
+      "package_core": "510/510",
+      "package_purity": "1/1",
+      "portable_paths_and_checkout": "14/14",
+      "update_planner_and_transaction": "6/6",
+      "migration_apply_rollback_and_dirty_rejection": "3/3",
+      "cross_project_bound_fresh_consumers": "3/3",
+      "client_registry": "4 bridges valid",
+      "documentation_governance": "6/6",
+      "phase_review_contract": "6/6",
+      "source_workspace_lifecycle": "BOUND",
+      "source_workspace_genesis": "confirmed revision 2",
+      "source_workspace_context_memory": "FRESH before T1n evidence mutation; expected STALE until content commit, handoff and refresh"
+    },
+    "package_boundary": {
+      "bare_package_lifecycle": "UNBOUND as expected before consumer Project Binding",
+      "bare_package_genesis": "missing as expected because application-owned Genesis is excluded",
+      "bare_package_context_memory": "UNCONFIGURED as expected because application-owned Context Memory is excluded",
+      "interpretation": "These states prove payload purity and are not source-workspace doctor failures."
+    },
+    "claim_flags": {
+      "local_verified_baseline": true,
+      "verified_release": false,
+      "hosted_claim": false,
+      "cross_platform_runtime_claim": false,
+      "canonical_manifest_mutated": false,
+      "published_or_deployed": false,
+      "aos18_opened": false
+    },
+    "capacity": {
+      "non_generated_paths": "3/3",
+      "source_test_growth_lines": "0/0",
+      "hosted_dispatches": "0/0",
+      "automatic_retries": 0,
+      "canonical_manifest_mutated": false
+    }
   },
   "final_review": {
-    "verdict": "STOP_AND_SPLIT",
-    "release_acceptance": "blocked-by-hosted-preexecution-billing",
-    "scope": "historical T1j evidence attempt; not the current T1m closeout review",
-    "blockers": 1,
+    "verdict": "PASS",
+    "release_acceptance": "local-verified-baseline-only",
+    "scope": "T1n local package/update/application-data checkpoint; not canonical release",
+    "blockers": 0,
     "material_findings": 1,
     "owned_material_findings": 1,
     "unowned_material_findings": 0,
     "scope_paths": 3,
     "manifest_mutated": false,
-    "hosted_dispatches": 1,
+    "hosted_dispatches": 0,
     "automatic_retries": 0
   },
   "claim_limits": [
     "The passing local, Linux and macOS tuples plus the passing Windows behavioral result do not override the failed required Windows portability result.",
     "Run 32649916177 is consumed and will not be rerun; its Windows timeout remains release-blocking until a separately claimed diagnosis/remediation graph and fresh replacement tuple pass.",
     "The timeout is observed shard-wide envelope pressure, not proof of a canonical runtime defect or permission to enlarge an acceptance envelope.",
-    "The accepted cumulative review at c66b3a5 is historical but stale because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1m must hand off before W6-P2-T1k establishes current authority.",
+    "The historical review at c66b3a5 was superseded by current T1k PASS_AFTER_REMEDIATION and handoff-107e956f46d1f873b4269b60.",
     "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
-    "T1h1c authorizes no source, timeout, manifest or hosted mutation; only T1j becomes claimable after its durable handoff and Context Memory refresh.",
-    "T1h1c cannot change the restore shard timeout; T1m cannot bypass W6-P2-T1k, and T1k cannot bypass T1n or terminal Final Review.",
+    "T1n authorizes no source, timeout, workflow, canonical manifest or hosted mutation; its package is a hash-bound temporary verification artifact only.",
+    "The bare package intentionally excludes Binding, Genesis, Context Memory, project-local skills and runtime state; UNBOUND/UNCONFIGURED before consumer binding is expected.",
     "T1j local evidence passes, but hosted run 32681462380 executed no steps because GitHub Actions billing/spending availability blocked runner allocation; the run is consumed and cannot establish cross-platform acceptance.",
     "Owner approval permits only a Local-Verified Baseline closeout classification; verified_release and hosted_claim remain false.",
-    "T1k remains blocked until T1m handoff; T1n and terminal remain blocked until their declared predecessors; AOS-18 remains unopened."
+    "T1n package verification passed; terminal T2 remains blocked until T1n durable handoff and Context Memory refresh; AOS-18 remains unopened."
   ]
 }

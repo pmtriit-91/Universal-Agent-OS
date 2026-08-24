@@ -8,8 +8,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; current cumulative re-review đã `PASS_AFTER_REMEDIATION`, T1n
-  Local-Verified Baseline package là next action.** W6-P2 gate lịch sử tại `c66b3a5` không còn
+- **AOS-17 ACTIVE; T1n Local-Verified Baseline package đã PASS và đang chờ durable
+  handoff.** W6-P2 gate lịch sử tại `c66b3a5` không còn
   current release authority. Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
@@ -28,8 +28,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `Local-Verified Baseline`. Đây không phải hosted/cross-platform PASS hoặc canonical
   verified release. T1m governance amendment đã handoff; T1k review phủ
   `c66b3a5..890365f` (`51` commit, `57` path) và chấp nhận material hosted gap dưới
-  owner/target/finite acceptance. T1n local package → T2 terminal là successor hiện
-  hành; T1l verified release defer AOS-19.
+  owner/target/finite acceptance. T1n đã package 510 manifest entry với tree SHA-256
+  `fe927abd…`; package purity `1/1`, portable path/checkout `14/14`, update
+  preservation/recovery `6/6`, migration `3/3` và cross-project consumer `3/3` đều
+  pass. Payload không chứa application scopes; bare package `UNBOUND` trước consumer
+  Binding là expected, trong khi source workspace giữ Lifecycle `BOUND`, Genesis
+  confirmed rev2 và Context Memory `FRESH`. T1n handoff → T2 terminal là successor
+  hiện hành; T1l verified release defer AOS-19.
   Tại T1h1 diagnostic base `1524e05`, khoảng từ
   gate này đã có `35` commit, gồm atomic-lock source remediation và hai hosted
   failure chain; vì vậy phải chạy fresh evidence tuple rồi cumulative re-review hiện
@@ -905,9 +910,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 ## Next action bắt buộc
 
 Hoàn tất Final Review, content checkpoint/push và durable handoff
-`aos17-w6-p2-t1k-current-cumulative-rereview`; refresh Context Memory về `FRESH`,
-rồi claim đúng T1n Local-Verified Baseline package. Chỉ accepted T1n handoff mới mở
-T2 terminal. Không
+`aos17-w6-p3-t1n-local-verified-baseline-package`; refresh Context Memory về `FRESH`,
+rồi claim đúng T2 terminal handoff. Không
 dispatch hosted AOS-17 trước quota reset/fresh owner confirmation, không build
 verified manifest, không claim T1h2, không đổi timeout/source từ current `UNKNOWN`,
 không mở AOS-18.
