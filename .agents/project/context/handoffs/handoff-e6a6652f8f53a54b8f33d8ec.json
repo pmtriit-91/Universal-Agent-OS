@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e6a6652f8f53a54b8f33d8ec",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-a1-canonical-authority",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80",
+  "created_at": "2026-08-24T09:12:05Z",
+  "verified_outcomes": [
+    "Fresh A1 negative reproduction confirmed that two caller-fabricated parent/child overlapping task identities both receive AUTHORITY_VALID, leases and attempts while the canonical Context ledger contains zero tasks.",
+    "Capacity was ADMITTED at zero growth with direct tools root 40/40, but dependency inventory proved test_cli_mcp.py is a required writable fixture because it directly constructs a service graph without canonical authority.",
+    "No source, test, topology or manifest bytes were mutated before this exact-scope correction handoff."
+  ],
+  "unresolved_risks": [
+    "All A1 bypasses remain present until the bounded replacement closes canonical authority issuance and downstream graph/lease/attempt revalidation.",
+    "The replacement must preserve the same A1 concern, acceptance, out-of-scope boundary, line budget and case ceiling; no adapter production change is authorized."
+  ],
+  "next_action": "Refresh Context Memory, then claim one A1 replacement adding only test_cli_mcp.py to the previously admitted exact scope and replay Capacity/root cardinality before mutation.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-69ad598b43ee231633883238.json",
+      "sha256": "eefaa4f4b1ba671f08816fa8a8be47c229e1482a349008acee4389981731fc39",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+      "sha256": "e511e5fc9e2f79447c430dffaf78694232295370a86da1254bac42055d277d08",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/authority.py",
+      "sha256": "35bd479653bfbe0068fc2e2b6dc17a5e3eb98ef902e923bb35d2bb6b088abaf6",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "7b217bf2749edcf8c39124b8bca678778b1cb3835c70f8912ed3caa0f4d72727",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority.py",
+      "sha256": "574d0640fca5ae4b0b06de89e33a1694a78b279621fa6ccc34568743a5c1d821",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "c58f1aebc59bc175a883dc7db650ddf84bf9b37134ae911d8f95728a9b00f45e",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "5c86a8d3a4c5ac2ab8ea0de8985589e978138269fcca200825e46fc89cffe422",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "8c89cad61a77fa6fcbac26b52339481d1ed949ec45f005a1d219eb683777adf3",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "952b2c564da7b0c8a07ec689ade8799b44892cc7d28a52de255cca6868e3942d",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "69866dbacc24fb43b677c3bfc109391c6f571a1135960bd7cc4ccee9ea1f2e88",
+      "git_commit": "9fc2328a3ee237ace7f685bd54c47dc5bc10ae80"
+    }
+  ],
+  "content_sha256": "6cdf2f52ad87796f3c0e47b286ebe87abc800741e94e5370ee4976efbabeafe3"
+}
