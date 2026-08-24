@@ -16,6 +16,7 @@ if str(TOOLS) not in sys.path:
 import agent_os_cli as cli
 import agent_os_mcp_server as mcp
 from multi_agent_orchestration.graph import derive_graph
+from multi_agent_orchestration.leases import issue_lease
 from multi_agent_orchestration.service import OrchestrationService
 
 HEAD = "a" * 40
@@ -61,10 +62,12 @@ def main() -> int:
         applied = mcp.orchestration_call("apply", apply_input, confirm=True, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         cases.append(("C10-mcp-confirmed-apply", applied.get("ok") is True and json.loads((storage / "graph.json").read_text()) == graph))
 
-        second_input = {"operation": "state", "target": "lease.json", "document": {"generation": 1}, "state_sha256": STATE}
+        binding = {"project_id": "universal-agent-os", "task_id": "task_a", "task_sha256": STATE, "scope_sha256": STATE, "authority_sha256": STATE}
+        lease = issue_lease([], binding, "worker-one", CREATED, "2026-08-23T02:10:00Z")["lease"]
+        second_input = {"operation": "state", "target": "lease.json", "document": lease, "state_sha256": STATE}
         second_plan = cli.orchestration_dispatch("plan", second_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)["plan"]
         second_apply = cli.orchestration_dispatch("apply", {"operation": "state", "plan": second_plan, "state_sha256": STATE}, confirm=True, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
-        cases.append(("C11-cli-confirmed-apply", second_apply.get("ok") is True and json.loads((storage / "lease.json").read_text()) == {"generation": 1}))
+        cases.append(("C11-cli-confirmed-apply", second_apply.get("ok") is True and json.loads((storage / "lease.json").read_text()) == lease))
         recovery = {"operation": "recovery", "transaction_id": "f" * 24}
         cases.append(("C12-recovery-plan-parity", cli.orchestration_dispatch("plan", recovery, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW) == mcp.orchestration_call("plan", recovery, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)))
 
@@ -77,6 +80,13 @@ def main() -> int:
     invalid_cli = cli.orchestration_dispatch("read", {"operation": "unknown"})
     invalid_mcp = mcp.orchestration_call("read", {"operation": "unknown"})
     cases.append(("C16-invalid-envelope-parity", invalid_cli == invalid_mcp and has(invalid_cli, "ORCHESTRATION_ADAPTER_INPUT_INVALID")))
+    with TemporaryDirectory() as temporary:
+        agent = Path(temporary) / ".agents"
+        (agent / "project/orchestration").mkdir(parents=True)
+        arbitrary = {"operation": "state", "target": "graph.json", "document": {"arbitrary": True}, "state_sha256": STATE}
+        cli_rejected = cli.orchestration_dispatch("plan", arbitrary, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
+        mcp_rejected = mcp.orchestration_call("plan", arbitrary, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
+        cases.append(("C17-adapters-reject-arbitrary-state", cli_rejected == mcp_rejected and has(cli_rejected, "ORCHESTRATION_RECORD_INVALID")))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))

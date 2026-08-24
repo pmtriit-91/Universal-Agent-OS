@@ -3,12 +3,12 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import sys
+from copy import deepcopy
+from datetime import datetime, timezone
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -17,6 +17,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from multi_agent_orchestration.attempts import create_attempt, transition_attempt
+from multi_agent_orchestration.graph import derive_graph
 from multi_agent_orchestration.leases import issue_lease
 from multi_agent_orchestration.recovery import recover_orphans
 from multi_agent_orchestration.service import OrchestrationService
@@ -24,6 +25,10 @@ from multi_agent_orchestration.service import OrchestrationService
 SHA = "a" * 64
 HEAD = "b" * 40
 T0, T1, T2, T3 = "2026-08-23T11:00:00Z", "2026-08-23T11:01:00Z", "2026-08-23T11:02:00Z", "2026-08-23T11:03:00Z"
+
+
+def graph(generation: int) -> dict:
+    return derive_graph("universal-agent-os", SHA, HEAD, generation, T0, [{"task_id": "task_one", "task_sha256": SHA, "scope_sha256": SHA, "depends_on": []}])["graph"]
 
 
 def has(result: dict, code: str) -> bool:
@@ -50,31 +55,32 @@ def main() -> int:
         storage = agent / "project/orchestration"
         storage.mkdir(parents=True)
         service = OrchestrationService(agent, lambda: HEAD, lambda: datetime(2026, 8, 23, 11, tzinfo=timezone.utc))
-        target = storage / "state.json"
+        target = storage / "graph.json"
         original = b'{\r\n  "generation": 0\r\n}\r\n'
         target.write_bytes(original)
-        replace = service.plan_state("state.json", {"generation": 1}, SHA)["plan"]
+        replace = service.plan_state("graph.json", graph(1), SHA)["plan"]
         os.environ["AGENT_OS_TEST_MODE"] = "1"
         failed_replace = service.apply_state(replace, True, SHA, test_fail_stage="after-replace")
         critical.append(("R04-interrupted-replace-restores-exact-bytes", has(failed_replace, "APPLY_FAILED_ROLLED_BACK") and target.read_bytes() == original))
-        create = service.plan_state("new/state.json", {"generation": 1}, SHA)["plan"]
+        create = service.plan_state("new/graph.json", graph(2), SHA)["plan"]
         failed_create = service.apply_state(create, True, SHA, test_fail_stage="after-replace")
         os.environ.pop("AGENT_OS_TEST_MODE", None)
-        critical.append(("R05-interrupted-create-removes-partial-target", has(failed_create, "APPLY_FAILED_ROLLED_BACK") and not (storage / "new/state.json").exists()))
+        critical.append(("R05-interrupted-create-removes-partial-target", has(failed_create, "APPLY_FAILED_ROLLED_BACK") and not (storage / "new/graph.json").exists()))
 
-        cases.append(("C01-plan-is-read-only", service.plan_state("nested/portable.json", {}, SHA).get("ok") and not (storage / "nested").exists()))
-        cases.append(("C02-confirmation-required", has(service.apply_state(service.plan_state("confirm.json", {}, SHA)["plan"], False, SHA), "WRITE_CONFIRMATION_REQUIRED")))
+        cases.append(("C01-plan-is-read-only", service.plan_state("nested/graph.json", graph(3), SHA).get("ok") and not (storage / "nested").exists()))
+        cases.append(("C02-confirmation-required", has(service.apply_state(service.plan_state("confirm/graph.json", graph(4), SHA)["plan"], False, SHA), "WRITE_CONFIRMATION_REQUIRED")))
         cases.append(("C03-parent-traversal-rejected", has(service.plan_state("../context/hot.json", {}, SHA), "TRANSACTION_PATH_UNSAFE")))
-        cases.append(("C04-backslash-path-rejected", has(service.plan_state("nested\\state.json", {}, SHA), "TRANSACTION_PATH_UNSAFE")))
+        cases.append(("C04-backslash-path-rejected", has(service.plan_state("nested\\graph.json", graph(5), SHA), "TRANSACTION_PATH_UNSAFE")))
         outside = Path(temporary) / "outside"
         outside.mkdir()
         (storage / "linked").symlink_to(outside, target_is_directory=True)
-        cases.append(("C05-symlink-path-rejected", has(service.plan_state("linked/state.json", {}, SHA), "TRANSACTION_PATH_UNSAFE")))
-        portable = service.plan_state("nested/portable.json", {"path": "alpha/beta", "newline": "LF"}, SHA)["plan"]
+        cases.append(("C05-symlink-path-rejected", has(service.plan_state("linked/graph.json", graph(6), SHA), "TRANSACTION_PATH_UNSAFE")))
+        portable_document = graph(7)
+        portable = service.plan_state("nested/graph.json", portable_document, SHA)["plan"]
         applied = service.apply_state(portable, True, SHA)
-        cases.append(("C06-nested-portable-path", applied.get("ok") and json.loads((storage / "nested/portable.json").read_text()) == {"newline": "LF", "path": "alpha/beta"}))
-        tampered = deepcopy(service.plan_state("tampered.json", {}, SHA)["plan"])
-        tampered["input"]["target"] = "other.json"
+        cases.append(("C06-nested-portable-path", applied.get("ok") and json.loads((storage / "nested/graph.json").read_text()) == portable_document))
+        tampered = deepcopy(service.plan_state("tampered/graph.json", graph(8), SHA)["plan"])
+        tampered["input"]["target"] = "other/graph.json"
         cases.append(("C07-tampered-plan-rejected", has(service.apply_state(tampered, True, SHA), "PLAN_INTEGRITY_FAILED")))
 
     active = recover_orphans([lease], [running], T1)

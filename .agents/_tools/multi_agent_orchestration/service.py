@@ -25,6 +25,7 @@ from multi_agent_orchestration.conflicts import (
     merge_evidence,
     plan_resolution,
 )
+from multi_agent_orchestration.contracts import validate_state_document
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
 from multi_agent_orchestration.leases import (
     expire_lease,
@@ -159,9 +160,17 @@ class OrchestrationService:
         return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["EVIDENCE_OPERATION_UNSUPPORTED"]}
 
     def plan_state(self, target: str, document: dict[str, Any], state_sha256: str, expiry_seconds: int = 900) -> dict[str, Any]:
-        return self._transactions.plan(target, document, state_sha256, expiry_seconds)
+        planned = self._transactions.plan(target, document, state_sha256, expiry_seconds)
+        if not planned.get("ok"):
+            return planned
+        reasons = validate_state_document(target, document)
+        return self._service_failure(reasons[0]) if reasons else planned
 
     def apply_state(self, plan: Any, confirm: bool, state_sha256: str, *, test_fail_stage: str | None = None) -> dict[str, Any]:
+        if confirm and isinstance(plan, dict) and isinstance(plan.get("input"), dict):
+            reasons = validate_state_document(plan["input"].get("target"), plan["input"].get("document"))
+            if reasons:
+                return self._service_failure(reasons[0])
         return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage)
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:

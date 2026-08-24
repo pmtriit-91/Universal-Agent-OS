@@ -2,17 +2,19 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 import hashlib
 import json
-from pathlib import Path
 import re
+from datetime import datetime
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 AGENT_ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_ROOT = AGENT_ROOT / "core/contracts"
 FILES = {name: f"orchestration-{name}.schema.json" for name in ("graph", "lease", "attempt", "validation")}
 MAX_BYTES = 131072
+STATE_TARGETS = {f"{kind}.json": kind for kind in FILES}
+STATE_DIRECTORIES = {f"{kind}s": kind for kind in FILES}
 
 
 def canonical_bytes(value: Any) -> bytes:
@@ -91,3 +93,22 @@ def validate_record(kind: str, document: Any, contract_root: Path = CONTRACT_ROO
     if document.get("content_sha256") != content_hash(document):
         reasons.append("ORCHESTRATION_CONTENT_HASH_INVALID")
     return reasons
+
+
+def state_record_kind(target: Any) -> str | None:
+    if not isinstance(target, str) or not target or "\\" in target:
+        return None
+    parts = PurePosixPath(target).parts
+    if not parts:
+        return None
+    direct = STATE_TARGETS.get(parts[-1])
+    if direct is not None:
+        return direct
+    if len(parts) >= 2 and parts[0] in STATE_DIRECTORIES and parts[-1].endswith(".json"):
+        return STATE_DIRECTORIES[parts[0]]
+    return None
+
+
+def validate_state_document(target: Any, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
+    kind = state_record_kind(target)
+    return ["ORCHESTRATION_STATE_TARGET_UNSUPPORTED"] if kind is None else validate_record(kind, document, contract_root)

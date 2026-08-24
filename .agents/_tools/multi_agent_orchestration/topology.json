@@ -6,7 +6,7 @@
     {
       "entrypoint": "_tools/multi_agent_orchestration/contracts.py",
       "owner": "multi-agent-orchestration-contracts",
-      "role": "bounded-graph-lease-attempt-and-validation-record-integrity",
+      "role": "bounded-record-and-canonical-persistence-target-integrity",
       "depends_on": [
         "core/contracts/orchestration-graph.schema.json",
         "core/contracts/orchestration-lease.schema.json",
