@@ -443,19 +443,18 @@ Terminal summary và claim limits:
 Trạng thái: **ACTIVE — W0–W5 và W6 local evidence đã durable handoff; accepted
 Cumulative Phase Review Gate lịch sử tại `c66b3a5` là
 `PASS_AFTER_REMEDIATION`, nhưng không còn current release authority. W6-P3
-whitespace remediation và Linux shared-lock remediation đã pass. Fresh hosted run #122 vẫn
-`STOP_AND_SPLIT`: Linux/macOS pass `67/67 + 83/83`; Windows behavioral pass `67/67`
-nhưng portability chỉ `76/83` vì `restore-diff-output-bound` timeout tại declared
-ceiling `120s`. Verified release và terminal handoff còn pending; run đã consumed,
-không rerun. T1h1 diagnosis trả cause `UNKNOWN`, pressure
-`STRONG_ENVELOPE_PRESSURE` và `NO_MUTATION_JUSTIFIED`; do đó T1h2 không claimable,
-source/timeout chưa được phép đổi. Direct T1i edge đã supersede. T1h1b graph
-correction đã durable handoff tại `handoff-0b009f1f265c27b3c56f26fe`; T1h1c đã
-đồng bộ charter: `c66b3a5` là historical gate, còn current trigger là successful T1j
-handoff → W6-P2-T1k. Finite successor còn lại là T1j fresh local + exactly one
-hosted evidence tuple không manifest mutation → W6-P2-T1k current
-cumulative re-review → T1l stale-guarded two-commit verified release → terminal
-handoff. AOS-18 chưa mở.**
+whitespace và Linux shared-lock remediation đã pass. T1h1 giữ source/timeout
+không đổi với cause `UNKNOWN`, pressure `STRONG_ENVELOPE_PRESSURE` và
+`NO_MUTATION_JUSTIFIED`; T1h2 không claimable. T1h1b/T1h1c đã durable sửa
+successor graph và gate trigger. T1j local fresh tuple tại `4238634` pass
+`67/67 + 83/83`, attempt một, zero retry. Hosted run #123 được dispatch đúng một
+lần nhưng cả ba job fail trước execution với `runner_id=0`, zero steps; GitHub
+annotation xác nhận account payment/spending-limit đang chặn runner allocation.
+Run #123 đã consumed và T1j `STOP_AND_SPLIT`; đây không phải source/test failure và
+không tạo hosted platform PASS. Owner phải khôi phục GitHub Actions billing/spending
+availability, rồi một separately claimed fresh replacement tuple mới được dispatch.
+Chỉ successful replacement handoff mới mở W6-P2-T1k current cumulative re-review →
+T1l stale-guarded two-commit verified release → terminal handoff. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project

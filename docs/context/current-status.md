@@ -21,8 +21,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   finding. Reviewer relation là `correlated`, không claim independent review.
   Host adapter vẫn `NOT_ACTIVATED`; không claim field,
   non-Git, absolute safety hoặc AOS-18 authority. W6-P3 đã vượt content checkpoint,
-  durable review handoff và Context Memory `FRESH`, nhưng hosted Windows portability
-  ở run #122 đang là blocker mới. Tại T1h1 diagnostic base `1524e05`, khoảng từ
+  durable review handoff và Context Memory `FRESH`, nhưng current hosted replacement
+  run #123 bị chặn trước execution bởi GitHub Actions billing/spending availability.
+  Tại T1h1 diagnostic base `1524e05`, khoảng từ
   gate này đã có `35` commit, gồm atomic-lock source remediation và hai hosted
   failure chain; vì vậy phải chạy fresh evidence tuple rồi cumulative re-review hiện
   hành trước verified release. Evidence:
@@ -117,6 +118,23 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `300s`/`180s`, không cấp quyền đổi restore shard `120s`. Evidence:
   [Windows timeout diagnosis](../evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json),
   [remediation plan](../evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md).
+
+- **T1j fresh local PASS nhưng hosted run #123 fail trước runner execution và đã
+  consumed.** Exact source freeze `42386345722ce9f1dcdb86ea3f85e83b17deeac4`
+  bằng origin/main; registry `e0a6fa…`, workflow `306350f…` và working manifest
+  `69866d…` giữ nguyên. Local attempt một đạt behavioral `67/67` trong `216.486s`
+  và portability `83/83` trên `11/11` shard trong `174.583s`, zero retry. Sau Core
+  `510/510`, routing, vendor/skills, whitespace và Git diff đều pass, hosted run
+  `32681462380` (#123) được dispatch đúng một lần. Cả Ubuntu, macOS và Windows kết
+  thúc trong khoảng hai giây với `runner_id=0`, zero steps; một bounded check-run
+  annotation xác nhận job không được start vì recent account payments failed hoặc
+  spending limit cần tăng. Vì không có hosted test nào chạy, đây là platform-account
+  pre-execution blocker, không chứng minh source defect cũng không tạo cross-platform
+  acceptance. Contract bắt buộc `STOP_AND_SPLIT`, không rerun và không sửa manifest.
+  Owner/billing administrator phải khôi phục GitHub Actions runner allocation; sau đó
+  cần separately claimed fresh replacement tuple với current guards và đúng một
+  dispatch mới. T1k, T1l, terminal handoff và AOS-18 vẫn bị chặn. Evidence:
+  [release verification](../evolution/aos-17/evidence/release-verification.json).
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,
   W6 integrated evidence đã trải qua bounded remediation sau local aggregate.

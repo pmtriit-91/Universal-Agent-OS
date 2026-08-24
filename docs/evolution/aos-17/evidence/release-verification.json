@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
-  "status": "t1h1c-verified-awaiting-handoff",
-  "verdict": "PASS",
-  "recorded_at": "2026-08-24T01:40:04Z",
+  "task_id": "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+  "status": "stop-and-split-hosted-preexecution-billing",
+  "verdict": "STOP_AND_SPLIT",
+  "recorded_at": "2026-08-24T01:58:51Z",
   "source_freeze": {
-    "head": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
-    "origin_main": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
+    "head": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+    "origin_main": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
     "previous_verified_manifest_commit": "0637f53c725b05cbd80f98c2b348c54514749dd9",
     "previous_verified_manifest_commit_is_ancestor": true,
     "working_manifest_release_id": "aos17-w6-t1e2b-cardinality-verification-working",
@@ -267,7 +267,7 @@
     },
     {
       "id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
-      "status": "verified-awaiting-handoff",
+      "status": "durable-handoff-complete",
       "dependency": "T1h1b durable handoff and Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/phase-charter.md",
@@ -291,7 +291,7 @@
     },
     {
       "id": "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
-      "status": "blocked-by-t1h1c-handoff",
+      "status": "stop-and-split-hosted-preexecution-billing",
       "dependency": "T1h1c durable handoff and Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/evidence/release-verification.json",
@@ -319,7 +319,7 @@
     },
     {
       "id": "aos17-w6-p2-t1k-current-cumulative-rereview",
-      "status": "blocked-by-t1j-handoff",
+      "status": "blocked-by-successful-t1j-replacement",
       "dependency": "Successful T1j durable handoff and Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
@@ -530,6 +530,35 @@
       "manifest_mutated": false,
       "failure_disposition": "CONSUME_AND_STOP_AND_SPLIT"
     },
+    "t1j_fresh_evidence_result": {
+      "status": "STOP_AND_SPLIT",
+      "source_freeze": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+      "local_behavioral": "67/67",
+      "local_behavioral_duration_seconds": 216.486,
+      "local_behavioral_summary_sha256": "f62686fc8b63e5a7cc4a90ed408ed582f99078ee166a66ba388d1f178aebd9ca",
+      "local_portability": "83/83 on 11/11 shards",
+      "local_portability_duration_seconds": 174.583,
+      "local_portability_summary_sha256": "3e434a740e7e6f957aaa8e115cda4168596d6aa4f96080e360d5efebf29c5847",
+      "hosted_run_id": 32681462380,
+      "hosted_run_number": 123,
+      "hosted_run_attempt": 1,
+      "hosted_conclusion": "failure",
+      "hosted_jobs": {
+        "ubuntu": "pre-execution-failure; runner_id=0; steps=0",
+        "macos": "pre-execution-failure; runner_id=0; steps=0",
+        "windows": "pre-execution-failure; runner_id=0; steps=0"
+      },
+      "reason_code": "GITHUB_ACTIONS_BILLING_OR_SPENDING_LIMIT",
+      "annotation": "The job was not started because recent account payments have failed or the spending limit needs to be increased.",
+      "behavioral_or_portability_executed_hosted": false,
+      "hosted_dispatches": 1,
+      "automatic_retries": 0,
+      "manifest_mutated": false,
+      "replacement_condition": "Owner restores GitHub Actions billing/spending availability, then a separately claimed fresh replacement tuple pins current guards and dispatches once.",
+      "t1k_claimable": false,
+      "t1l_claimable": false,
+      "aos18_opened": false
+    },
     "t1k_current_gate_contract": {
       "review_base": "c66b3a5",
       "review_end": "successful T1j evidence handoff and refresh",
@@ -672,6 +701,94 @@
       "reviewer_relation": "correlated-self-review"
     }
   },
+  "t1j_fresh_cross_platform_evidence": {
+    "task_id": "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+    "status": "stop-and-split",
+    "base_commit": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+    "dependency": {
+      "handoff_id": "handoff-3f59aeeeedea7425b39ea442",
+      "context_memory": "FRESH"
+    },
+    "source_freeze": {
+      "head": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+      "origin_main": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+      "range_base": "0637f53c725b05cbd80f98c2b348c54514749dd9",
+      "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "workflow_sha256": "306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82",
+      "working_manifest_sha256": "69866dbacc24fb43b677c3bfc109391c6f571a1135960bd7cc4ccee9ea1f2e88",
+      "working_manifest_entries": 510
+    },
+    "local": {
+      "attempt": 1,
+      "automatic_retries": 0,
+      "bounded_behavioral_evals": {
+        "passed": 67,
+        "total": 67,
+        "duration_seconds": 216.486,
+        "summary_sha256": "f62686fc8b63e5a7cc4a90ed408ed582f99078ee166a66ba388d1f178aebd9ca"
+      },
+      "offline_portability": {
+        "passed": 83,
+        "total": 83,
+        "shards_passed": 11,
+        "shards_total": 11,
+        "duration_seconds": 174.583,
+        "summary_sha256": "3e434a740e7e6f957aaa8e115cda4168596d6aa4f96080e360d5efebf29c5847"
+      }
+    },
+    "pre_dispatch_gate": {
+      "core": "510/510",
+      "routing": "pass",
+      "vendor_and_skills": "pass",
+      "committed_whitespace": "pass",
+      "git_diff_check": "pass"
+    },
+    "hosted": {
+      "dispatch_count": 1,
+      "automatic_retries": 0,
+      "run_id": 32681462380,
+      "run_number": 123,
+      "run_attempt": 1,
+      "run_url": "https://github.com/pmtriit-91/Universal-Agent-OS/actions/runs/32681462380",
+      "head_sha": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+      "created_at": "2026-08-24T01:57:43Z",
+      "completed_at": "2026-08-24T01:57:49Z",
+      "conclusion": "failure",
+      "failure_class": "pre-execution-platform-account",
+      "reason_code": "GITHUB_ACTIONS_BILLING_OR_SPENDING_LIMIT",
+      "jobs": {
+        "ubuntu": {"job_id": 97298772105, "runner_id": 0, "steps": 0, "conclusion": "failure"},
+        "macos": {"job_id": 97298771974, "runner_id": 0, "steps": 0, "conclusion": "failure"},
+        "windows": {"job_id": 97298772146, "runner_id": 0, "steps": 0, "conclusion": "failure"}
+      },
+      "annotation_source": "Ubuntu check-run 97298772105; one bounded annotation retrieval",
+      "annotation": "The job was not started because recent account payments have failed or the spending limit needs to be increased.",
+      "behavioral_or_portability_executed": false
+    },
+    "capacity": {
+      "documentation_growth_lines": "32/180",
+      "machine_data_growth_bytes": "5546/16384",
+      "source_test_growth_lines": "0/0",
+      "manifest_mutated": false,
+      "hosted_dispatches": "1/1",
+      "automatic_retries": "0/0"
+    },
+    "final_review": {
+      "verdict": "STOP_AND_SPLIT",
+      "blockers": 1,
+      "material_findings": 1,
+      "owned_material_findings": 1,
+      "unowned_material_findings": 0,
+      "reviewer_relation": "correlated-self-review"
+    },
+    "replacement": {
+      "blocker_owner": "repository owner / GitHub account billing administrator",
+      "acceptance": "GitHub Actions can allocate all declared hosted runners; then claim a fresh replacement evidence task with current source/hash guards and exactly one new dispatch.",
+      "t1k_remains_blocked": true,
+      "verified_release_claimed": false,
+      "aos18_opened": false
+    }
+  },
   "replacement_plan": {
     "task_id": "aos17-w6-p3-t1a-release-remediation-plan",
     "status": "superseded-by-hosted-failure-split",
@@ -809,15 +926,15 @@
     ]
   },
   "final_review": {
-    "verdict": "PASS",
-    "release_acceptance": "blocked-by-t1j-t1k-t1l-successor-chain",
-    "blockers": 0,
-    "material_findings": 0,
-    "owned_material_findings": 0,
+    "verdict": "STOP_AND_SPLIT",
+    "release_acceptance": "blocked-by-hosted-preexecution-billing",
+    "blockers": 1,
+    "material_findings": 1,
+    "owned_material_findings": 1,
     "unowned_material_findings": 0,
-    "scope_paths": 4,
+    "scope_paths": 3,
     "manifest_mutated": false,
-    "hosted_dispatches": 0,
+    "hosted_dispatches": 1,
     "automatic_retries": 0
   },
   "claim_limits": [
@@ -827,6 +944,8 @@
     "The accepted cumulative review at c66b3a5 is historical but stale for release sequencing because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1h1c corrected the charter trigger, while W6-P2-T1k must still establish current authority after successful T1j evidence.",
     "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
     "T1h1c authorizes no source, timeout, manifest or hosted mutation; only T1j becomes claimable after its durable handoff and Context Memory refresh.",
-    "T1h1c cannot change the restore shard timeout; T1j evidence cannot bypass W6-P2-T1k, and T1k cannot bypass T1l stale guards or the required two-commit release transaction."
+    "T1h1c cannot change the restore shard timeout; T1j evidence cannot bypass W6-P2-T1k, and T1k cannot bypass T1l stale guards or the required two-commit release transaction.",
+    "T1j local evidence passes, but hosted run 32681462380 executed no steps because GitHub Actions billing/spending availability blocked runner allocation; the run is consumed and cannot establish cross-platform acceptance.",
+    "T1k, T1l, terminal handoff and AOS-18 remain blocked until owner billing remediation and a separately claimed fresh hosted replacement tuple succeed."
   ]
 }
