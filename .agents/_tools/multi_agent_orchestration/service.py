@@ -25,7 +25,7 @@ from multi_agent_orchestration.conflicts import (
     merge_evidence,
     plan_resolution,
 )
-from multi_agent_orchestration.contracts import validate_state_document
+from multi_agent_orchestration.contracts import validate_record, validate_state_document
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
 from multi_agent_orchestration.leases import (
     expire_lease,
@@ -121,8 +121,55 @@ class OrchestrationService:
                 return authority
         return derive_graph(project_id, ledger_sha256, source_commit, generation, created_at, nodes)
 
-    def ready_set(self, graph: Any, completed_task_ids: Any) -> dict[str, Any]:
-        return derive_ready_set(graph, completed_task_ids)
+    def completion_eligibility(self, attempt: Any, validation: Any, lease: Any) -> dict[str, Any]:
+        authority = self._validate_lease_authority(lease)
+        if not authority.get("ok"):
+            return authority
+        if validate_record("attempt", attempt):
+            return self._service_failure("COMPLETION_ATTEMPT_INVALID")
+        if validate_record("validation", validation):
+            return self._service_failure("COMPLETION_VALIDATION_INVALID")
+        if any(attempt.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation")) or any(validation.get(field) != attempt.get(field) for field in ("project_id", "task_id", "attempt_id")):
+            return self._service_failure("COMPLETION_BINDING_MISMATCH")
+        if attempt["status"] != "succeeded":
+            return self._service_failure("COMPLETION_ATTEMPT_NOT_SUCCEEDED")
+        if not attempt["evidence_refs"]:
+            return self._service_failure("COMPLETION_EVIDENCE_REQUIRED")
+        if validation["disposition"] != "pass" or validation["conflicts"]:
+            return self._service_failure("COMPLETION_VALIDATION_NOT_PASS")
+        request = self._issued_authorities[str(lease["authority_sha256"])]
+        if validation["acceptance_oracle"] != request.get("acceptance_oracle"):
+            return self._service_failure("COMPLETION_ORACLE_MISMATCH")
+        attempt_evidence = {(item["reference"], item["sha256"]) for item in attempt["evidence_refs"]}
+        validation_evidence = {(item["reference"], item["sha256"]) for item in validation["evidence"]}
+        if attempt_evidence != validation_evidence:
+            return self._service_failure("COMPLETION_EVIDENCE_MISMATCH")
+        return {"ok": True, "reason_codes": ["COMPLETION_ELIGIBLE"], "task_id": attempt["task_id"], "attempt_id": attempt["attempt_id"], "validation_id": validation["validation_id"], "validator_relation": validation["validator_relation"]}
+
+    def ready_set(self, graph: Any, completion_proofs: Any) -> dict[str, Any]:
+        initial = derive_ready_set(graph, [])
+        if not initial.get("ok"):
+            return initial
+        fields = {"attempt", "validation", "lease"}
+        if not isinstance(completion_proofs, list) or len(completion_proofs) > 256 or any(not isinstance(proof, dict) or set(proof) != fields for proof in completion_proofs):
+            return self._service_failure("COMPLETION_PROOFS_INVALID")
+        completions: list[dict[str, Any]] = []
+        nodes_by_task = {node["task_id"]: node for node in graph["nodes"]}
+        for proof in completion_proofs:
+            completion = self.completion_eligibility(proof["attempt"], proof["validation"], proof["lease"])
+            if not completion.get("ok"):
+                return completion
+            node = nodes_by_task.get(completion["task_id"])
+            if node is None or any(node.get(field) != proof["lease"].get(field) for field in ("task_id", "task_sha256", "scope_sha256")):
+                return self._service_failure("COMPLETION_GRAPH_BINDING_MISMATCH")
+            completions.append(completion)
+        completed_task_ids = [item["task_id"] for item in completions]
+        if len(completed_task_ids) != len(set(completed_task_ids)):
+            return self._service_failure("COMPLETION_PROOFS_DUPLICATE")
+        ready = derive_ready_set(graph, completed_task_ids)
+        if ready.get("ok") and completions:
+            ready.update({"completed_task_ids": sorted(completed_task_ids), "completions": completions})
+        return ready
 
     def admit(self, need: Any, envelope: Any) -> dict[str, Any]:
         return admit_capacity(need, envelope)

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-f-initial-create-retry-boundary-working",
-  "created_at": "2026-08-24T10:22:05Z",
+  "release_id": "aos17-r1-b1-completion-eligibility-working",
+  "created_at": "2026-08-24T10:32:33Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2cf0e07b82f31f28122fba04bb921e1f8cd456e3"
+    "created_from_repository_head": "25bfd4f939cbf9e416703f8fb1aa64b67b6290ca"
   },
   "excluded_scopes": [
     "project/**",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "4e974a65b901c5f50d0b5881b5fc3919b425f3ef0d678bac18f754e9c150f09a"
+      "sha256": "81df3f6207ac484a43088a708ee7d5ac05c209b8677f3629908ec423f3976faf"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
@@ -1361,6 +1361,11 @@
       "path": "_tools/multi_agent_orchestration/test_cli_mcp.py",
       "type": "file",
       "sha256": "b73fb5ed739bedba73045b9eb5be1a41dfe049fb7a981a6b122f0e449a363cf0"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_completion.py",
+      "type": "file",
+      "sha256": "625753f4443cc1fc3c67d68349008dabe0b1388e81c31a9fc9879842be0ec320"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
