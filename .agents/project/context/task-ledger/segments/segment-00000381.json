@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000381",
+  "sequence": 381,
+  "records": [
+    {
+      "id": "aos17-r1-d-exact-conflict-composition",
+      "title": "Require canonical exact conflict composition for validation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/validation.py",
+        ".agents/_tools/multi_agent_orchestration/test_validation_conflicts.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f0072251e010af7005ed385a690a8fdc5d880618",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T10:03:20Z",
+      "updated_at": "2026-08-24T10:06:27Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-668c97ce8d13ade79dd7731b.json",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/validation.py",
+        ".agents/_tools/multi_agent_orchestration/conflicts.py",
+        ".agents/_tools/multi_agent_orchestration/test_validation_conflicts.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000380",
+  "successor": null
+}

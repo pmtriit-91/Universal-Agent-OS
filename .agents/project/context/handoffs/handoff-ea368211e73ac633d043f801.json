@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ea368211e73ac633d043f801",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-d-exact-conflict-composition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "f0072251e010af7005ed385a690a8fdc5d880618",
+  "created_at": "2026-08-24T10:06:27Z",
+  "verified_outcomes": [
+    "Pre-fix reproduction proved two divergent evidence items for the same claim could produce validation disposition pass when caller omitted conflicts.",
+    "Checkpoint f0072251e010af7005ed385a690a8fdc5d880618 derives the canonical conflict set from merged evidence, uses it when caller omits conflicts, and rejects any caller-supplied set that is not exactly canonical.",
+    "Focused conflict and service gates passed 19/19 and 18/18. Capacity was ADMITTED at 16/120 positive source-test lines, root cardinality 40/40, with Ruff, Pyright, manifest validation and Lifecycle BOUND 510/510 passing.",
+    "Final Review returned STOP_AND_SPLIT because the full orchestration regression found one out-of-scope adversarial fixture whose explicit conflict set references two evidence items while its validation payload contains only one."
+  ],
+  "unresolved_risks": [
+    "D is not complete until test_adversarial.py C13 passes the same two evidence items used to derive its explicit canonical conflict set and all 17 orchestration drivers pass.",
+    "The bounded replacement may change only test_adversarial.py and the generated manifest; it must not modify production, add cases or alter the C13 acceptance semantic.",
+    "F and all successors remain blocked until replacement Final Review and terminal handoff."
+  ],
+  "next_action": "Refresh Context Memory, claim one bounded D replacement at fresh HEAD with only test_adversarial.py and the generated manifest writable, align C13 evidence payload with its already-derived conflict set, then replay 20/20 adversarial and all orchestration shards.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-668c97ce8d13ade79dd7731b.json",
+      "sha256": "15ef133487d8f0f63ddc5b5a4f59a998347305b95d977f01a2354ae23c012d33",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+      "sha256": "e511e5fc9e2f79447c430dffaf78694232295370a86da1254bac42055d277d08",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/validation.py",
+      "sha256": "984efa80a233eab836bb7996261aa2c526a23ea83161ad04fa372f0eb05b7b5b",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/conflicts.py",
+      "sha256": "054409da6f44df48e33e01e2ca73180cbc4e00d94ed32a49a273b01cab844954",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_conflicts.py",
+      "sha256": "de81cb549877a882186aa56164f0430518ad5eeaa81f60c7cfc9ee267aecf099",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "505ec09c789bce2a19f1cb205801f9f79ebd66b6ac6d50e5ee700c8a0c0ba627",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "d260bd0e287c92bf0da636cd3a11cc506faa5da9a0b29c674ea8f15e45252238",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "da3983d0916bf6e1db719133d4d50933bc4cca7b4a0afe6e6f744dca98770131",
+      "git_commit": "f0072251e010af7005ed385a690a8fdc5d880618"
+    }
+  ],
+  "content_sha256": "1e69cd2085a7d87fda8bc82e4a8ad9f409091205a767f216559d1e9b47633107"
+}
