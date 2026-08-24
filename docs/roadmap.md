@@ -440,7 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W0–W5 và W6 local evidence đã durable handoff; accepted
+Trạng thái: **COMPLETE — LOCAL-VERIFIED BASELINE; W0–W5 và W6 local evidence đã durable handoff; accepted
 Cumulative Phase Review Gate lịch sử tại `c66b3a5` là
 `PASS_AFTER_REMEDIATION`, nhưng không còn current release authority. W6-P3
 whitespace và Linux shared-lock remediation đã pass. T1h1 giữ source/timeout
@@ -455,8 +455,8 @@ không tạo hosted platform PASS. Owner Directive ngày 2026-08-24 defer mọi 
 hosted dispatch đến đầu tháng 09/2026 và chấp nhận exact local tuple làm basis cho
 classification hẹp `Local-Verified Baseline`. T1m đã handoff; W6-P2-T1k current
 cumulative re-review trả `PASS_AFTER_REMEDIATION`. T1n local package/update/data
-checkpoint đã PASS và đang chờ durable handoff; T2 terminal là node còn lại sau
-handoff/refresh. Canonical two-commit verified release và hosted proof defer sang AOS-19
+checkpoint đã PASS và durable handoff; T2 Final Review PASS và terminal handoff
+hoàn tất. Canonical two-commit verified release và hosted proof defer sang AOS-19
 với owner/acceptance rõ; manifest không mutate trong closeout này. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual

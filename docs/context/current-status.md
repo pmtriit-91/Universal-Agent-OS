@@ -8,8 +8,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; T1n Local-Verified Baseline package đã PASS và đang chờ durable
-  handoff.** W6-P2 gate lịch sử tại `c66b3a5` không còn
+- **AOS-17 COMPLETE — LOCAL-VERIFIED BASELINE; terminal Final Review PASS và
+  handoff hoàn tất.** W6-P2 gate lịch sử tại `c66b3a5` không còn
   current release authority. Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
@@ -34,7 +34,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   pass. Payload không chứa application scopes; bare package `UNBOUND` trước consumer
   Binding là expected, trong khi source workspace giữ Lifecycle `BOUND`, Genesis
   confirmed rev2 và Context Memory `FRESH`. T1n handoff → T2 terminal là successor
-  hiện hành; T1l verified release defer AOS-19.
+  hiện hành; T1n handoff `handoff-0952bb4bb3c50d9ec55e044e`; T1l verified release
+  defer AOS-19. Terminal task không mutate source/test/workflow/manifest, không
+  dispatch hosted và không mở AOS-18.
   Tại T1h1 diagnostic base `1524e05`, khoảng từ
   gate này đã có `35` commit, gồm atomic-lock source remediation và hai hosted
   failure chain; vì vậy phải chạy fresh evidence tuple rồi cumulative re-review hiện
@@ -909,12 +911,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất Final Review, content checkpoint/push và durable handoff
-`aos17-w6-p3-t1n-local-verified-baseline-package`; refresh Context Memory về `FRESH`,
-rồi claim đúng T2 terminal handoff. Không
-dispatch hosted AOS-17 trước quota reset/fresh owner confirmation, không build
-verified manifest, không claim T1h2, không đổi timeout/source từ current `UNKNOWN`,
-không mở AOS-18.
+AOS-17 không còn active work. Không dispatch hosted AOS-17 trước quota reset và
+fresh owner confirmation; không build verified manifest, không claim T1h2, không
+đổi timeout/source từ current `UNKNOWN`, không mở AOS-18. Mọi transition tiếp theo
+phải có boot, gate, audit và task claim riêng; hosted promotion vẫn là deferred
+acceptance của AOS-19.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
