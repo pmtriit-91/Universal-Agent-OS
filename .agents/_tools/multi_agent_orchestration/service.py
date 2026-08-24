@@ -145,6 +145,8 @@ class OrchestrationService:
         authority = self._validate_lease_authority(lease)
         if not authority.get("ok"):
             return authority
+        if operation == "create" and any(request.get(field) is not None for field in ("predecessor_attempt_id", "retry_reason")):
+            return self._service_failure("ATTEMPT_INITIAL_CREATE_ONLY")
         if operation != "create" and (not isinstance(attempt_or_lease, dict) or not isinstance(lease, dict) or any(attempt_or_lease.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation"))):
             return self._service_failure("ATTEMPT_LEASE_AUTHORITY_MISMATCH")
         return operations[operation]()

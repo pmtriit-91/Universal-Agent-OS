@@ -22,7 +22,7 @@ from multi_agent_orchestration.validation import build_validation
 
 SHA_A, SHA_B = "a" * 64, "b" * 64
 COMMIT = "c" * 40
-T0, T1, T2 = "2026-08-23T01:00:00Z", "2026-08-23T01:01:00Z", "2026-08-23T01:02:00Z"
+T0, T1, T2, T3 = "2026-08-23T01:00:00Z", "2026-08-23T01:01:00Z", "2026-08-23T01:02:00Z", "2026-08-23T01:03:00Z"
 
 
 def authority_inputs() -> tuple[dict, dict, dict, dict]:
@@ -61,8 +61,17 @@ def main() -> int:
         cases.append(("C06-lease-transition-parity", service.lease("heartbeat", facade_lease["lease"], generation=1, heartbeat_at=T1) == heartbeat_lease(direct_lease["lease"], 1, T1)))
         budget = {"max_seconds": 300, "max_cases": 20, "max_source_test_lines": 400, "max_paths": 4}
         direct_attempt = create_attempt(direct_lease["lease"], budget, T0, SHA_A)
-        facade_attempt = service.attempt("create", facade_lease["lease"], budget=budget, created_at=T0, evidence_tuple_sha256=SHA_A)
+        facade_attempt = service.attempt("create", facade_lease["lease"], budget=budget, created_at=T0, evidence_tuple_sha256=SHA_A, predecessor_attempt_id=None, retry_reason=None)
         cases.append(("C07-attempt-create-parity", facade_attempt == direct_attempt))
+        successor_id = "attempt-" + "d" * 24
+        cases.append(("C07b-direct-successor-create-blocked", service.attempt("create", facade_lease["lease"], budget=budget, created_at=T1, evidence_tuple_sha256=SHA_B, predecessor_attempt_id=successor_id, retry_reason="bypass canonical retry").get("reason_codes") == ["ATTEMPT_INITIAL_CREATE_ONLY"]))
+        cases.append(("C07c-direct-predecessor-marker-blocked", service.attempt("create", facade_lease["lease"], budget=budget, created_at=T1, evidence_tuple_sha256=SHA_B, predecessor_attempt_id=successor_id).get("reason_codes") == ["ATTEMPT_INITIAL_CREATE_ONLY"]))
+        cases.append(("C07d-direct-retry-marker-blocked", service.attempt("create", facade_lease["lease"], budget=budget, created_at=T1, evidence_tuple_sha256=SHA_B, retry_reason="bypass canonical retry").get("reason_codes") == ["ATTEMPT_INITIAL_CREATE_ONLY"]))
+        running_attempt = service.attempt("transition", facade_attempt["attempt"], lease=facade_lease["lease"], target="running", observed_at=T1)["attempt"]
+        failed_attempt = service.attempt("transition", running_attempt, lease=facade_lease["lease"], target="failed", observed_at=T2, reason="bounded failure")["attempt"]
+        canonical_retry = service.attempt("retry", failed_attempt, lease=facade_lease["lease"], created_at=T3, evidence_tuple_sha256=SHA_B, reason="new bounded evidence tuple")
+        cases.append(("C07e-canonical-retry-creates-bound-successor", canonical_retry.get("ok") and canonical_retry["attempt"]["predecessor_attempt_id"] == failed_attempt["attempt_id"] and canonical_retry["attempt"]["retry_reason"] == "new bounded evidence tuple"))
+        cases.append(("C07f-canonical-retry-rejects-unchanged-tuple", service.attempt("retry", failed_attempt, lease=facade_lease["lease"], created_at=T3, evidence_tuple_sha256=SHA_A, reason="same evidence tuple").get("reason_codes") == ["RETRY_EVIDENCE_TUPLE_UNCHANGED"]))
         cases.append(("C08-attempt-transition-parity", service.attempt("transition", facade_attempt["attempt"], lease=facade_lease["lease"], target="running", observed_at=T1) == transition_attempt(direct_attempt["attempt"], "running", T1)))
         cases.append(("C09-unsupported-fails-closed", service.lease("unknown", {})["reason_codes"] == ["LEASE_OPERATION_UNSUPPORTED"] and service.attempt("unknown", {})["reason_codes"] == ["ATTEMPT_OPERATION_UNSUPPORTED"]))
         oracle = {"oracle_id": "focused", "kind": "tests", "reference": "tests/focused", "sha256": SHA_A}
