@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3f59aeeeedea7425b39ea442",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "911aa0db75281b13e8711279dcb63d61a5e2ec26",
+  "created_at": "2026-08-24T01:44:11Z",
+  "verified_outcomes": [
+    "AOS17-REL-F6 is resolved: the phase charter, roadmap, current status and release evidence classify c66b3a5 as a valid historical PASS_AFTER_REMEDIATION gate that is stale for current release authority.",
+    "The current trigger is successful T1j durable handoff plus Context Memory FRESH, followed by aos17-w6-p2-t1k-current-cumulative-rereview over c66b3a5..T1j; only an accepted T1k gate can open T1l.",
+    "Timeout semantics are synchronized: 120 seconds remains the default declared ceiling; current registry contracts separately version 300-second behavioral-case and 180-second portability-shard ceilings. The restore shard remains 120 seconds.",
+    "AOS-17 purpose, phase scope and exit gate are unchanged. No source/test, manifest, timeout, hosted CI or automatic retry mutation occurred, and AOS-18 remains unopened.",
+    "Capacity is 36/100 documentation lines and 2433/4096 machine-data bytes. JSON and Git diff checks, documentation governance 6/6, phase-review 6/6, Core 510/510, Lifecycle BOUND and Genesis confirmed revision 2 pass. Content commit 911aa0db75281b13e8711279dcb63d61a5e2ec26 is pushed to origin/main."
+  ],
+  "unresolved_risks": [
+    "No fresh current-source cross-platform replacement tuple exists yet; hosted run 32649916177 remains consumed and cannot be rerun or reused.",
+    "The Windows restore timeout cause remains UNKNOWN with NO_MUTATION_JUSTIFIED, so T1h2 and any source or timeout remediation remain unauthorized.",
+    "Current cumulative re-review, stale-guarded verified release and terminal AOS-17 handoff remain separate blocked successors; AOS-18 remains unopened."
+  ],
+  "next_action": "Commit and push this T1h1c handoff, refresh Context Memory to FRESH, then claim only aos17-w6-p3-t1j-fresh-cross-platform-evidence on docs/evolution/aos-17/evidence/release-verification.json, docs/roadmap.md and docs/context/current-status.md. Pin exact HEAD/origin, range base, registry, workflow and working-manifest digests; run one fresh local 67/67 + 83/83 tuple, then exactly one hosted Ubuntu/macOS/Windows tuple with zero automatic retry and zero manifest mutation. Failure consumes the tuple and STOP_AND_SPLIT. Do not claim T1h2, T1k, release, terminal completion or AOS-18 early.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "5296fa60667f3b636c2ac80b513ed719dfef345d5b21daac17eb6f79d5803658",
+      "git_commit": "911aa0db75281b13e8711279dcb63d61a5e2ec26"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "26b740f3ac634629ec4f43aa87a652636a237dc03f8da010e9f75fce942dec36",
+      "git_commit": "911aa0db75281b13e8711279dcb63d61a5e2ec26"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "59b02bd0b88484459a8aeae0e55f0ee160d661fbaf4e8735a94afb5ffbebe4f4",
+      "git_commit": "911aa0db75281b13e8711279dcb63d61a5e2ec26"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6a46c2269c59f272766c5fe0be844e7087fb4e322c49697855c1b8109bb97a84",
+      "git_commit": "911aa0db75281b13e8711279dcb63d61a5e2ec26"
+    }
+  ],
+  "content_sha256": "40b5506a5df4448e85b6249a326dc4e52179b409fb0cc73a3d7c340fe2397e8d"
+}

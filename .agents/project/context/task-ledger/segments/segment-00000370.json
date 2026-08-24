@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000370",
+  "sequence": 370,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+      "title": "Synchronize the AOS-17 current gate trigger in the phase charter",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "911aa0db75281b13e8711279dcb63d61a5e2ec26",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T01:38:41Z",
+      "updated_at": "2026-08-24T01:44:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0b009f1f265c27b3c56f26fe.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000369",
+  "successor": null
+}
