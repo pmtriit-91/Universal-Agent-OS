@@ -315,8 +315,8 @@ def orchestration_call(
     service = _orchestration_service(agent_root, head_reader, now)
     if action == "read" and operation == "authority" and set(envelope) == {"operation"}:
         return service.inspect_authority()
-    if action == "read" and operation == "ready-set" and set(envelope) == {"operation", "graph", "completed_task_ids"}:
-        return service.ready_set(envelope["graph"], envelope["completed_task_ids"])
+    if action == "read" and operation == "ready-set" and set(envelope) == {"operation", "graph", "completion_proofs"}:
+        return service.ready_set(envelope["graph"], envelope["completion_proofs"])
     if action == "plan" and operation == "state" and {"operation", "target", "document", "state_sha256"} <= set(envelope) <= {"operation", "target", "document", "state_sha256", "expiry_seconds"}:
         return service.plan_state(
             envelope["target"],

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-b1-completion-eligibility-working",
-  "created_at": "2026-08-24T10:32:33Z",
+  "release_id": "aos17-r1-b2-adapter-completion-parity-working",
+  "created_at": "2026-08-24T10:40:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "25bfd4f939cbf9e416703f8fb1aa64b67b6290ca"
+    "created_from_repository_head": "4835fab6294480d1e23d19f30ed12c9cbd6ce494"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "5716f70154f10861880a97a03300424f330ad373fb30f05f035711ab04896c24"
+      "sha256": "58c7efdc8e819acff71e78e5e08357dea5dcc09629d89499434344440b5868f4"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "bf97db61d98b932353e28bd90ca649b0c7b044000af62933afd939a1a5b01461"
+      "sha256": "6cd3e1ba910d2fbdfc5d6facd24ba36c3f6b1c44fd4f4572a9e699e8e656a910"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -1360,7 +1360,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_cli_mcp.py",
       "type": "file",
-      "sha256": "b73fb5ed739bedba73045b9eb5be1a41dfe049fb7a981a6b122f0e449a363cf0"
+      "sha256": "c9ce6e9c4c903a5c3d10c221115b52628f52eb302a9406ffbbc808c7741dc3b6"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_completion.py",

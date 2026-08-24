@@ -37,13 +37,19 @@ def main() -> int:
         storage.mkdir(parents=True)
         service = OrchestrationService(agent, lambda: HEAD, lambda: NOW)
         graph = derive_graph("universal-agent-os", STATE, HEAD, 1, CREATED, [{"task_id": "task_a", "task_sha256": STATE, "scope_sha256": STATE, "depends_on": []}, {"task_id": "task_b", "task_sha256": STATE, "scope_sha256": STATE, "depends_on": ["task_a"]}])["graph"]
-        ready = {"operation": "ready-set", "graph": graph, "completed_task_ids": []}
+        ready = {"operation": "ready-set", "graph": graph, "completion_proofs": []}
         direct_ready = service.ready_set(graph, [])
         cli_ready = cli.orchestration_dispatch("read", ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         mcp_ready = mcp.orchestration_call("read", ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         cases.append(("C01-cli-service-read-parity", cli_ready == direct_ready))
         cases.append(("C02-mcp-service-read-parity", mcp_ready == direct_ready))
         cases.append(("C03-adapter-read-parity", cli_ready == mcp_ready and cli_ready.get("ready") == ["task_a"]))
+        legacy_ready = {"operation": "ready-set", "graph": graph, "completed_task_ids": []}
+        cases.append(("C03b-legacy-completed-ids-rejected", has(cli.orchestration_dispatch("read", legacy_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW), "ORCHESTRATION_ADAPTER_INPUT_INVALID") and has(mcp.orchestration_call("read", legacy_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW), "ORCHESTRATION_ADAPTER_INPUT_INVALID")))
+        mixed_ready = {**ready, "completed_task_ids": []}
+        cases.append(("C03c-mixed-completion-envelope-rejected", has(cli.orchestration_dispatch("read", mixed_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW), "ORCHESTRATION_ADAPTER_INPUT_INVALID") and has(mcp.orchestration_call("read", mixed_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW), "ORCHESTRATION_ADAPTER_INPUT_INVALID")))
+        malformed_ready = {**ready, "completion_proofs": ["task_a"]}
+        cases.append(("C03d-malformed-proof-delegates-fail-closed", cli.orchestration_dispatch("read", malformed_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW) == service.ready_set(graph, ["task_a"]) == mcp.orchestration_call("read", malformed_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW) and has(service.ready_set(graph, ["task_a"]), "COMPLETION_PROOFS_INVALID")))
 
         state_input = {"operation": "state", "target": "graph.json", "document": graph, "state_sha256": STATE}
         cli_plan = cli.orchestration_dispatch("plan", state_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
