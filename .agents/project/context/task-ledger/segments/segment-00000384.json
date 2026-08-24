@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000384",
+  "sequence": 384,
+  "records": [
+    {
+      "id": "aos17-r1-b1-completion-eligibility",
+      "title": "Compose canonical completion eligibility",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_completion.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "984c706a9c4c9fd62e0229438b479c0fc0ee576e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T10:29:26Z",
+      "updated_at": "2026-08-24T10:34:18Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-ef1d110b998055cb247750d7.json",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/graph.py",
+        ".agents/_tools/multi_agent_orchestration/attempts.py",
+        ".agents/_tools/multi_agent_orchestration/validation.py",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/multi_agent_orchestration/test_completion.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000383",
+  "successor": null
+}
