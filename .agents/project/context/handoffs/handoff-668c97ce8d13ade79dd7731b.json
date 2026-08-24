@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "handoff-668c97ce8d13ade79dd7731b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-a2r-canonical-persistence-fixture",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "676234788f027eb020a264ae3365884e13ea9db5",
+  "created_at": "2026-08-24T09:57:44Z",
+  "verified_outcomes": [
+    "A2 canonical persistence validation is complete across the original implementation checkpoint c7712a7b2eb8326c2ddd16f6b90eae4e628b9e1c and bounded replacement checkpoint 676234788f027eb020a264ae3365884e13ea9db5.",
+    "The supported service, CLI and MCP reject arbitrary or schema-invalid orchestration state; only canonical graph, lease, attempt and validation records may reach application-owned orchestration storage through supported targets.",
+    "Transaction path-safety, explicit confirmation, stale HEAD/state, plan integrity, backup, atomic replace, rollback and receipts remain enforced; transactions.py was not changed.",
+    "The adversarial fixture now persists canonical lease/attempt records while retaining the same 20 assertions, including single-winner concurrency and tampered-plan rejection.",
+    "All 17 orchestration drivers passed 273/273 in one local replay with zero automatic retry. Recovery passed 18/18 with the versioned critical set 5/5; Ruff, Pyright, manifest validation and Lifecycle BOUND 510/510 passed.",
+    "A2R Capacity was ADMITTED at 4/40 positive source-test lines with direct tools root 40/40. Final Review returned PASS_AFTER_REMEDIATION with no blocker or unowned material finding."
+  ],
+  "unresolved_risks": [
+    "Canonical persisted state is still repository-local application state; A2 does not introduce distributed storage, host adapters or a new aggregate state hash.",
+    "D still owns mandatory exact conflict composition and F still owns the initial-create/retry boundary; neither is claimed complete by A2.",
+    "Hosted AOS-17 proof remains prohibited/deferred under current owner and Team Lead authority."
+  ],
+  "next_action": "Refresh Context Memory to FRESH with zero active task, then replay fresh HEAD and Capacity for node D exact conflict composition. Execute D and F serially; do not dispatch hosted CI.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-c72fec6b6af93d20a610897f.json",
+      "sha256": "e6a3fc6c435471987cb638b2d48d6476e50b0390010360a3b0017bb2d6315f3d",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+      "sha256": "e511e5fc9e2f79447c430dffaf78694232295370a86da1254bac42055d277d08",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "f797936106aec5dab2adf7d4ba7c25b2066589107d97562010fe997c79aa7768",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "35dbaf17a3a28af1990cacdeb049ddecaaa5f8462a813b7c1cf2433e2ccd2068",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+      "sha256": "43f05501dc7a2c2afd75bc6245ba4911f19a20a5ec54204904d271639df38e4a",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "b73fb5ed739bedba73045b9eb5be1a41dfe049fb7a981a6b122f0e449a363cf0",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "469e5c0c99f4cda49fbeee2f4849c00dc9f71128f135e15afce0e2f6c874d235",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "d260bd0e287c92bf0da636cd3a11cc506faa5da9a0b29c674ea8f15e45252238",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "96aed0b0735175bb92deff5dc0a1fd1aa8748e70106ab4667524d156473b9d3e",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "980fcb5d0cbdd7dd58ee327ed08ac4413709956e3cd902f617a8fb5f1812b3ed",
+      "git_commit": "676234788f027eb020a264ae3365884e13ea9db5"
+    }
+  ],
+  "content_sha256": "523840f63ef32aebd1a508cfbf5c0791e512a63364687344981c5f9a2520b5e6"
+}

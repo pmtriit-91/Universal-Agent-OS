@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000380",
+  "sequence": 380,
+  "records": [
+    {
+      "id": "aos17-r1-a2r-canonical-persistence-fixture",
+      "title": "Restore adversarial coverage with canonical persistence fixtures",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "676234788f027eb020a264ae3365884e13ea9db5",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T09:53:54Z",
+      "updated_at": "2026-08-24T09:57:44Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c72fec6b6af93d20a610897f.json",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000379",
+  "successor": null
+}
