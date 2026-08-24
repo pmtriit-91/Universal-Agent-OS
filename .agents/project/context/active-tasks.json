@@ -14,10 +14,10 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "9107349615dd3369ababd25fc9510ad35f12f448",
+      "base_commit": "a57123e1bc9d838f6b2a43fab3556a49bf56a7f1",
       "status": "active",
       "claimed_at": "2026-08-24T11:00:38Z",
-      "updated_at": "2026-08-24T11:00:38Z",
+      "updated_at": "2026-08-24T11:19:16Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-cc24dde9efdc1b7b1da60946.json",
         "docs/evolution/aos-17/evidence/aos17-r1-remediation-verification.json",
@@ -28,7 +28,9 @@
         "docs/evolution/aos-17/evidence/release-verification.json",
         "docs/work-governance-contract.md",
         ".agents/workflows/reviewer.md",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ],
