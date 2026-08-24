@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000387",
+  "sequence": 387,
+  "records": [
+    {
+      "id": "aos17-r1-e2-cumulative-final-review",
+      "title": "Run current cumulative and Final Review for AOS17-R1",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "c1f6801a76347a3e99359ddb5d33be286a6e4073",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T11:00:38Z",
+      "updated_at": "2026-08-24T11:21:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-cc24dde9efdc1b7b1da60946.json",
+        "docs/evolution/aos-17/evidence/aos17-r1-remediation-verification.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/work-governance-contract.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000386",
+  "successor": null
+}
