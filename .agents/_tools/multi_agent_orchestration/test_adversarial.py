@@ -3,12 +3,12 @@
 
 from __future__ import annotations
 
+import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
-import json
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 from threading import Barrier
 
@@ -16,7 +16,11 @@ TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from multi_agent_orchestration.attempts import create_attempt, enforce_timeout, transition_attempt
+from multi_agent_orchestration.attempts import (
+    create_attempt,
+    enforce_timeout,
+    transition_attempt,
+)
 from multi_agent_orchestration.conflicts import detect_conflicts, plan_resolution
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
 from multi_agent_orchestration.leases import heartbeat_lease, issue_lease
@@ -84,7 +88,7 @@ def main() -> int:
         (agent / "project/orchestration").mkdir(parents=True)
         head = [HEAD]
         service = OrchestrationService(agent, lambda: head[0], lambda: datetime(2026, 8, 23, 10, tzinfo=timezone.utc))
-        plan = service.plan_state("leases/task-one.json", {"generation": 1}, SHA_A)["plan"]
+        plan = service.plan_state("leases/task-one.json", lease, SHA_A)["plan"]
         barrier = Barrier(2)
 
         def compete() -> dict:
@@ -98,18 +102,18 @@ def main() -> int:
         loser_codes = {code for result in losers for code in result.get("reason_codes", [])}
         cases.append(("C15-concurrent-apply-single-winner", len(winners) == 1 and len(losers) == 1 and bool(loser_codes & {"TRANSACTION_LOCK_BUSY", "STALE_TARGET"})))
 
-        no_confirm = service.plan_state("attempts/no-confirm.json", {}, SHA_A)["plan"]
+        no_confirm = service.plan_state("attempts/no-confirm.json", attempt, SHA_A)["plan"]
         cases.append(("C16-write-confirmation-required", has(service.apply_state(no_confirm, False, SHA_A), "WRITE_CONFIRMATION_REQUIRED")))
-        stale_head = service.plan_state("attempts/stale-head.json", {}, SHA_A)["plan"]
+        stale_head = service.plan_state("attempts/stale-head.json", running, SHA_A)["plan"]
         head[0] = "e" * 40
         cases.append(("C17-stale-head-rejected", has(service.apply_state(stale_head, True, SHA_A), "STALE_GIT_HEAD")))
         head[0] = HEAD
-        stale_state = service.plan_state("attempts/stale-state.json", {}, SHA_A)["plan"]
+        stale_state = service.plan_state("attempts/stale-state.json", timed_out["attempt"], SHA_A)["plan"]
         cases.append(("C18-stale-state-rejected", has(service.apply_state(stale_state, True, SHA_B), "STALE_ORCHESTRATION_STATE")))
-        tampered_plan = service.plan_state("attempts/tampered.json", {}, SHA_A)["plan"]
-        tampered_plan["input"]["document"] = {"generation": 99}
+        tampered_plan = service.plan_state("attempts/tampered.json", attempt, SHA_A)["plan"]
+        tampered_plan["input"]["target"] = "attempts/other.json"
         cases.append(("C19-plan-integrity-rejected", has(service.apply_state(tampered_plan, True, SHA_A), "PLAN_INTEGRITY_FAILED")))
-        cases.append(("C20-race-keeps-target-valid", json.loads((agent / "project/orchestration/leases/task-one.json").read_text()) == {"generation": 1}))
+        cases.append(("C20-race-keeps-target-valid", json.loads((agent / "project/orchestration/leases/task-one.json").read_text()) == lease))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({

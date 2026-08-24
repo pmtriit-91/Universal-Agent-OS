@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-a2-canonical-persistence-working",
-  "created_at": "2026-08-24T09:43:37Z",
+  "release_id": "aos17-r1-a2r-canonical-persistence-fixture-working",
+  "created_at": "2026-08-24T09:55:39Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1840fbbdee7c7a54fe6d616595e334adfa961ea3"
+    "created_from_repository_head": "c63948019be950b9a27770153a217dbf9c331b69"
   },
   "excluded_scopes": [
     "project/**",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
       "type": "file",
-      "sha256": "e53530b9d25bd7613e92a0c354dfd2fbb48c9eeeb2e7b6604d9f7aa318a4d9fe"
+      "sha256": "d260bd0e287c92bf0da636cd3a11cc506faa5da9a0b29c674ea8f15e45252238"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
