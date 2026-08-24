@@ -1,6 +1,6 @@
 # AOS-17 — Parent index và finite decomposition
 
-Trạng thái: **ACTIVE INDEX — owner-directed Local-Verified Baseline closeout**
+Trạng thái: **ACTIVE INDEX — AOS17-R1 REMEDIATION_REQUIRED; G0 active**
 
 Tài liệu này là parent index, không phải task database. Context Memory task ledger
 giữ active/terminal task authority. Mỗi subplan tối đa tám executable node và ba
@@ -24,6 +24,18 @@ dependency level nội bộ.
   hạn của path ghi trong row và `.agents/_manifest/base-release-manifest.json`; đây
   là generated integrity path bắt buộc, không tăng non-generated path count. Row
   docs-only/application-owned không tự nhận manifest scope.
+
+## R1 — Current remediation lane
+
+Claim `COMPLETE — LOCAL-VERIFIED BASELINE; FINAL REVIEW PASS` là historical và bị
+đình chỉ như current completion authority sau fresh composition audit. Current graph
+là `G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; chi tiết concern,
+provisional exact scope, Capacity, acceptance, verification, Final Review và handoff
+nằm tại [AOS17-R1 remediation plan](aos17-r1-remediation-plan.md).
+
+Chỉ G0 đang active. Mọi successor scope là provisional đến fresh-base Capacity
+replay và canonical claim riêng; không successor nào được tự động activate. Hosted
+dispatch bị cấm và AOS-18 vẫn unopened.
 
 ## W0-P1 — Phase opening
 

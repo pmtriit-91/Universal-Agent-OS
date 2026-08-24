@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **COMPLETE — LOCAL-VERIFIED BASELINE; FINAL REVIEW PASS**
+Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 G0 active**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -28,6 +28,14 @@ Không có product truth mới được tạo trong charter này.
   `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`.
 - Opening boot: lifecycle `BOUND`, Genesis `confirmed`, Context Memory `FRESH`.
 - AOS-18 và mọi dependent phase vẫn unopened.
+
+Fresh composition audit tại HEAD `7eb646a` đình chỉ prior `COMPLETE —
+LOCAL-VERIFIED BASELINE; FINAL REVIEW PASS` như current completion authority. Toàn
+bộ evidence lịch sử vẫn hợp lệ trong declared envelope của nó; audit không viết lại
+lịch sử thành chưa từng có implementation. Bounded remediation graph hiện hành là
+`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`, được route tại
+[`analysis/aos17-r1-remediation-plan.md`](analysis/aos17-r1-remediation-plan.md).
+Chỉ G0 được claim; successor scopes chưa là authority đến fresh Capacity replay.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
@@ -148,7 +156,7 @@ limit; vì vậy vẫn chưa có current hosted proof hoặc verified AOS-17 rel
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | T1k `PASS_AFTER_REMEDIATION`; T1n PASS; T2 Final Review PASS |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | Historical T1k/T1n/T2 evidence preserved; current authority `REMEDIATION_REQUIRED` under R1 |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).

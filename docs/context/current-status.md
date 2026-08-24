@@ -8,8 +8,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 COMPLETE — LOCAL-VERIFIED BASELINE; terminal Final Review PASS và
-  handoff hoàn tất.** W6-P2 gate lịch sử tại `c66b3a5` không còn
+- **AOS-17 REMEDIATION_REQUIRED; AOS17-R1 G0 là active task duy nhất.** Fresh
+  composition audit tại HEAD `7eb646a` đình chỉ prior `COMPLETE — LOCAL-VERIFIED
+  BASELINE; FINAL REVIEW PASS` như current completion authority. Historical
+  implementation/evidence vẫn hợp lệ trong declared envelope; AOS-18 chưa mở và
+  không có hosted dispatch. Finite successor graph là
+  `G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; successor scopes chỉ
+  provisional đến fresh Capacity replay và canonical claim. Kế hoạch authority:
+  [AOS17-R1 remediation](../evolution/aos-17/analysis/aos17-r1-remediation-plan.md).
+  W6-P2 gate lịch sử tại `c66b3a5` không còn
   current release authority. Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
   handoff trước gate, current source cùng local runtime evidence. W0–W5 đã handoff;
@@ -911,11 +918,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-AOS-17 không còn active work. Không dispatch hosted AOS-17 trước quota reset và
-fresh owner confirmation; không build verified manifest, không claim T1h2, không
-đổi timeout/source từ current `UNKNOWN`, không mở AOS-18. Mọi transition tiếp theo
-phải có boot, gate, audit và task claim riêng; hosted promotion vẫn là deferred
-acceptance của AOS-19.
+AOS17-R1 G0 phải content commit, Final Review, durable handoff và Context refresh
+trước A1. Sau đó chỉ successor có dependency satisfied mới được fresh Capacity
+replay và claim; không tự activate cả graph. Không dispatch hosted AOS-17, không
+build verified release, không claim T1h2, không đổi timeout/source từ historical
+`UNKNOWN`, không mở AOS-18. Hosted promotion vẫn là deferred acceptance của AOS-19.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

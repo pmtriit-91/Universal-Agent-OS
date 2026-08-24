@@ -440,7 +440,12 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **COMPLETE — LOCAL-VERIFIED BASELINE; W0–W5 và W6 local evidence đã durable handoff; accepted
+Trạng thái: **REMEDIATION_REQUIRED — prior Local-Verified Baseline completion là
+historical evidence và bị đình chỉ như current completion authority. Fresh
+composition audit tại `7eb646a` mở bounded graph
+`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; chỉ G0 active,
+successor scope còn provisional đến fresh Capacity/claim. W0–W5 và W6 historical
+local evidence đã durable handoff; accepted
 Cumulative Phase Review Gate lịch sử tại `c66b3a5` là
 `PASS_AFTER_REMEDIATION`, nhưng không còn current release authority. W6-P3
 whitespace và Linux shared-lock remediation đã pass. T1h1 giữ source/timeout
@@ -457,7 +462,8 @@ classification hẹp `Local-Verified Baseline`. T1m đã handoff; W6-P2-T1k curr
 cumulative re-review trả `PASS_AFTER_REMEDIATION`. T1n local package/update/data
 checkpoint đã PASS và durable handoff; T2 Final Review PASS và terminal handoff
 hoàn tất. Canonical two-commit verified release và hosted proof defer sang AOS-19
-với owner/acceptance rõ; manifest không mutate trong closeout này. AOS-18 chưa mở.**
+với owner/acceptance rõ; manifest không mutate trong closeout này. Không hosted
+dispatch trong R1. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
 micro-orchestration, đồng thời giữ task authority, owner sovereignty, project
