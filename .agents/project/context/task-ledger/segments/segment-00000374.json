@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000374",
+  "sequence": 374,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1n-local-verified-baseline-package",
+      "title": "Package and verify the AOS-17 Local-Verified Baseline without a canonical release claim",
+      "owner": "primary-agent",
+      "scope": [
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "d5bbf739a9c3cf28605a5692946519ea5325a495",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T03:45:29Z",
+      "updated_at": "2026-08-24T03:49:25Z",
+      "evidence": [
+        "handoff-107e956f46d1f873b4269b60",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000373",
+  "successor": null
+}
