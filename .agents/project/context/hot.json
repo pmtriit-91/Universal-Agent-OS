@@ -10,63 +10,61 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-16 đang ACTIVE tại W2 state/topology reconciliation sau opening PASS_AFTER_REMEDIATION. W1 đã handoff tại handoff-483d4e4eb16eef7f9f07617b; W2 planning, critic và decision/policy đã handoff lần lượt tại handoff-a4215e9e705fb33fa5a74d3d, handoff-233bbfd9f941974d79138a5f và handoff-b2d5ad9eafffc21690781373. Exact-scope split handoff là handoff-7983d42c49665c886bf51519; replacement aos16-w2-p2-t1a-state-sync sở hữu bounded state-sync checkpoint tại content e325833. Runtime task ledger quyết định replacement còn active hay đã handed off; W3 chỉ eligible khi durable handoff của replacement tồn tại. W3-W6, hosted dispatch và AOS-17 vẫn chưa mở; Lifecycle BOUND và Genesis revision 2 confirmed.",
+      "summary": "AOS-17 đã COMPLETE và durable handoff dưới classification hẹp LOCAL_VERIFIED_BASELINE. Current cumulative review đạt PASS_AFTER_REMEDIATION với zero blocker và zero unowned material finding; local acceptance đạt 67/67 behavioral cùng 83/83 portability trên 11/11 shard, attempt một và zero automatic retry. Terminal content commit 91e6646 và handoff handoff-4dacceb17e51d7be0388e216 đã push. Không có verified-release, hosted-platform, publication hoặc deployment claim; canonical manifest không đổi. GitHub Actions hosted proof bị Owner Directive defer do spending limit và là bounded AOS-19 acceptance sau quota reset cùng fresh owner confirmation. AOS-18 cố ý chưa mở; hiện không có active task. Lifecycle BOUND, Core 510/510 và Genesis revision 2 confirmed.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
           "sha256": "62b672f4590a69ae31b9f6f81bc73b3fd294f37a1e724e5085f02a8412c66075",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         },
         {
-          "path": "docs/evolution/aos-16/phase-charter.md",
-          "sha256": "a5c395b1426c8c71991ba2cf606e5647b369557a21248279a388f20f940685a5",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "path": "docs/roadmap.md",
+          "sha256": "554a529184739e6bc75f2ed2884c77088049587be50e01a7650a6b46fe040c96",
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         },
         {
-          "path": "docs/evolution/aos-16/analysis/phase-decomposition-plan.md",
-          "sha256": "ecac2618e25672a2de5f3a2bb7a9011cd4a84d283b07687a3873578bf1f535cc",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "path": "docs/evolution/aos-17/phase-charter.md",
+          "sha256": "8ecb655d581d8d129d9ae257ddf5c99f71e4c48f432e3a3135b5bb1819545ceb",
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         },
         {
-          "path": ".agents/_tools/governed_reasoning/topology.json",
-          "sha256": "9f48fcde891e3750fd0d7b4ddbc327eca1cf959dac30509cf0b3147da818d3ec",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "path": "docs/evolution/aos-17/handoff.md",
+          "sha256": "fd21a64f12a493a4e2432c4f16d7b96e7f53903aa0bfff73d5b78bd20c41c654",
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-483d4e4eb16eef7f9f07617b.json",
-          "sha256": "654992cb738438f9a292f2a2d3ebc3dfd0f0850c6658c524a5f28110ec468800",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+          "sha256": "4397dfa59cd34db1371d30eeda2100e53b9b4da6fa4052614ad851630b6a4a36",
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-a4215e9e705fb33fa5a74d3d.json",
-          "sha256": "2938cdf82ef2066fb604a282754fb5ad5b3db3307a0bb8daa629ee267897af6c",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+          "sha256": "0dc3bb7c3be950a9f9d5bea75bae59eadb3d0f47c58aaaf084196f30de8128ba",
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-233bbfd9f941974d79138a5f.json",
-          "sha256": "44c64913822327c7787445f646a5bb7acf3c68a5a427bea06f099d363acd78c1",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "path": "docs/evolution/aos-17/evidence/release-verification.json",
+          "sha256": "fbf7ea349c1113750104dfced2108b245d22ecc98912a7ee7c7dc53536bdf6c5",
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-b2d5ad9eafffc21690781373.json",
-          "sha256": "8f9a6a88931d3c72e3b6e110393941edef59bcba3018e51ed781bd90baf01edf",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
-        },
-        {
-          "path": ".agents/project/context/handoffs/handoff-7983d42c49665c886bf51519.json",
-          "sha256": "1a077c33ce88781ba29e1c7c86dc03a95a3504f397fa58227a8b7a65b0495934",
-          "git_commit": "412517fb7ac72733b9fe39c3b69c52fced30fed9"
+          "path": ".agents/project/context/handoffs/handoff-4dacceb17e51d7be0388e216.json",
+          "sha256": "fe894d4005c54d25ba8ad7faea762a17f07874114c71eee8c06b1fa86a02a325",
+          "git_commit": "658288a0e63dc95bdc471cadef84b95f337dcffe"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-24T03:59:49Z",
+      "updated_at": "2026-08-24T04:02:18Z",
       "supersedes": [],
       "tags": [
-        "aos-16",
-        "w2-state-sync",
-        "governed-reasoning",
+        "aos-17",
+        "complete",
+        "local-verified-baseline",
+        "terminal-handoff",
+        "aos-18-unopened",
+        "hosted-deferred-aos-19",
         "confirmed-genesis",
         "working-baseline"
       ]
