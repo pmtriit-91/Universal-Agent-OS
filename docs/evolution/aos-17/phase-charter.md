@@ -1,7 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **ACTIVE — W6-P2 Cumulative Phase Review
-`PASS_AFTER_REMEDIATION`; verified release pending**
+Trạng thái: **ACTIVE — W6-P2 gate tại `c66b3a5` là historical
+`PASS_AFTER_REMEDIATION`; fresh evidence và current re-review pending**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -25,7 +25,7 @@ Không có product truth mới được tạo trong charter này.
 - AOS-16 verified release: `aos16-v9.1.0-canonical`, content `340b634`, manifest
   `0637f53`, Core `474/474`.
 - AOS-16 terminal handoff: `handoff-8b968639ccff5aea984d1692`.
-- Current transition Cumulative Phase Review Gate:
+- Opening transition Cumulative Phase Review Gate:
   `PASS_AFTER_REMEDIATION`, handoff `handoff-5327d9cb2db1e2c3e4ee57c9`.
 - Opening boot: lifecycle `BOUND`, Genesis `confirmed`, Context Memory `FRESH`.
 - AOS-18 và mọi dependent phase vẫn unopened.
@@ -147,7 +147,7 @@ evidence hoặc verified AOS-17 release.
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | P1 handed off; P2 `PASS_AFTER_REMEDIATION`; P3 release pending |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, verified release và terminal handoff | W5 handoff | P1 handed off; historical P2 accepted; T1j fresh evidence → current P2 re-review → P3 release pending |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -168,8 +168,10 @@ không được dùng rule này để mở rộng scope.
   path, `20` focused case; vượt trần là `STOP_AND_SPLIT` trước mutation tiếp theo.
 - Data/schema task: tối đa `64 KiB` positive net machine data trừ khi child envelope
   đặt trần thấp hơn.
-- Long command: declared timeout tối đa `120s` mỗi shard, heartbeat `5s`, kill process
-  tree, zero automatic retry; full local aggregate dùng registry envelope hiện hành.
+- Long command mặc định dùng declared ceiling `120s`, heartbeat `5s`, kill process
+  tree và zero automatic retry. Registry hiện hành đã version hóa riêng ceiling
+  `300s` cho behavioral case và `180s` cho portability shard khi case contract khai
+  báo; đây không phải global default và không cấp quyền đổi restore shard `120s`.
 - Hosted CI chỉ dispatch khi claim phụ thuộc platform và sau exact local tuple;
   không rerun mù quáng.
 - Mỗi workstream có Final Review và handoff riêng. Cumulative Phase Review Gate bắt
@@ -189,13 +191,19 @@ không được dùng rule này để mở rộng scope.
 - Current cumulative review, verified release và terminal handoff hoàn tất; AOS-18
   vẫn unopened.
 
-## Current cumulative gate
+## Cumulative gate state và current trigger
 
-W6-P2 review tại base `c66b3a5` trả `PASS_AFTER_REMEDIATION`. Finding vật chất duy
-nhất là state projection lag trong charter, roadmap và current status; ba path được
-đồng bộ trong chính review task. Sau remediation còn `0` blocker, `0` material
-finding mở và `0` unowned material finding. Gate chỉ cho phép claim W6-P3 sau durable
-handoff và Context Memory `FRESH`; nó không tự tạo verified release, terminal
-handoff, hosted/multi-platform claim hoặc AOS-18 authority. Evidence:
+W6-P2 review tại base `c66b3a5` trả `PASS_AFTER_REMEDIATION` với `0` blocker,
+`0` material finding mở và `0` unowned material finding sau remediation. Đây là gate
+lịch sử hợp lệ cho transition khi đó, nhưng không còn current release authority vì
+atomic-lock remediation và các hosted failure/evidence chain phát sinh sau review.
+
+Current trigger là: T1j phải durable handoff một fresh local `67/67 + 83/83` cùng
+đúng một hosted Ubuntu/macOS/Windows tuple thành công, Context Memory trở lại
+`FRESH`, rồi W6-P2-T1k re-review toàn khoảng `c66b3a5..T1j`. Chỉ T1k verdict
+`PASS`/`PASS_AFTER_REMEDIATION` với `0` blocker và `0` unowned material finding mới
+cấp current cumulative authority cho T1l; material deferral phải có owner, target
+phase và finite acceptance gate. Không gate nào tự tạo verified release, terminal
+handoff, field maturity hoặc AOS-18 authority. Evidence lịch sử:
 [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
 [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).

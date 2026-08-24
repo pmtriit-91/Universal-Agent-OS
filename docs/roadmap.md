@@ -449,9 +449,11 @@ nhưng portability chỉ `76/83` vì `restore-diff-output-bound` timeout tại d
 ceiling `120s`. Verified release và terminal handoff còn pending; run đã consumed,
 không rerun. T1h1 diagnosis trả cause `UNKNOWN`, pressure
 `STRONG_ENVELOPE_PRESSURE` và `NO_MUTATION_JUSTIFIED`; do đó T1h2 không claimable,
-source/timeout chưa được phép đổi. Direct T1i edge đã supersede. Finite successor là
-T1h1b graph correction → T1h1c charter current-trigger sync → T1j fresh local +
-exactly one hosted evidence tuple không manifest mutation → W6-P2-T1k current
+source/timeout chưa được phép đổi. Direct T1i edge đã supersede. T1h1b graph
+correction đã durable handoff tại `handoff-0b009f1f265c27b3c56f26fe`; T1h1c đã
+đồng bộ charter: `c66b3a5` là historical gate, còn current trigger là successful T1j
+handoff → W6-P2-T1k. Finite successor còn lại là T1j fresh local + exactly one
+hosted evidence tuple không manifest mutation → W6-P2-T1k current
 cumulative re-review → T1l stale-guarded two-commit verified release → terminal
 handoff. AOS-18 chưa mở.**
 

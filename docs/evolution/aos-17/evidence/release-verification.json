@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "task_id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
-  "status": "t1h1b-verified-awaiting-handoff",
+  "task_id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+  "status": "t1h1c-verified-awaiting-handoff",
   "verdict": "PASS",
-  "recorded_at": "2026-08-23T17:29:47Z",
+  "recorded_at": "2026-08-24T01:40:04Z",
   "source_freeze": {
     "head": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
     "origin_main": "c00eac1a6c239c3e4299676892a70cf75209fb2a",
@@ -254,7 +254,7 @@
     },
     {
       "id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
-      "status": "verified-awaiting-handoff",
+      "status": "durable-handoff-complete",
       "dependency": "T1h1 durable handoff with cause UNKNOWN, mutation disposition NO_MUTATION_JUSTIFIED and Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
@@ -267,7 +267,7 @@
     },
     {
       "id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
-      "status": "blocked-by-t1h1b-handoff",
+      "status": "verified-awaiting-handoff",
       "dependency": "T1h1b durable handoff and Context Memory FRESH",
       "exact_scope": [
         "docs/evolution/aos-17/phase-charter.md",
@@ -447,8 +447,10 @@
   },
   "post_diagnosis_successor_plan": {
     "task_id": "aos17-w6-p3-t1h1b-post-diagnosis-successor-plan",
-    "status": "verified-awaiting-handoff",
+    "status": "durable-handoff-complete",
     "plan_base": "b4c725c7dc0c3ccde4ea66a752016f3fbdd1b828",
+    "content_commit": "17f02d2d257a13a7e76aed6a9da8dd1375ad4e61",
+    "handoff_id": "handoff-0b009f1f265c27b3c56f26fe",
     "dependency": {
       "handoff_id": "handoff-590a7777d406ebd815cc7785",
       "diagnosis_cause": "UNKNOWN",
@@ -592,11 +594,12 @@
       {
         "id": "AOS17-REL-F6",
         "severity": "material-authority-projection",
-        "status": "OWNED_BY_SUCCESSOR",
-        "finding": "Phase charter still calls c66b3a5 current and its generic 120s rule conflicts with versioned registry ceilings.",
+        "status": "RESOLVED_BY_T1H1C",
+        "finding": "Phase charter called c66b3a5 current and its generic 120s rule conflicted with versioned registry ceilings.",
         "owner": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
         "target": "AOS-17 W6-P3 pre-evidence",
-        "acceptance": "All authority projections agree on gate and timeout semantics before T1j."
+        "acceptance": "All authority projections agree on gate and timeout semantics before T1j.",
+        "resolution": "Phase charter, roadmap, current status and release evidence now classify c66b3a5 as historical, bind successful T1j handoff to T1k as the current trigger, and distinguish default 120s from versioned 300s behavioral and 180s portability ceilings without changing the restore shard."
       }
     ],
     "final_review": {
@@ -607,6 +610,66 @@
       "unowned_material_findings": 0,
       "scope_paths": 5,
       "reviewer_relation": "correlated"
+    }
+  },
+  "charter_gate_trigger_sync": {
+    "task_id": "aos17-w6-p3-t1h1c-charter-gate-trigger-sync",
+    "status": "verified-awaiting-handoff",
+    "base_commit": "97680971abc90664f3c4701adf86e7b134efe775",
+    "dependency": {
+      "handoff_id": "handoff-0b009f1f265c27b3c56f26fe",
+      "context_memory": "FRESH"
+    },
+    "exact_scope": [
+      "docs/evolution/aos-17/phase-charter.md",
+      "docs/evolution/aos-17/evidence/release-verification.json",
+      "docs/roadmap.md",
+      "docs/context/current-status.md"
+    ],
+    "resolved_finding": {
+      "id": "AOS17-REL-F6",
+      "historical_gate": "c66b3a5",
+      "historical_gate_release_authority": "STALE",
+      "current_trigger": "successful T1j durable handoff and FRESH then aos17-w6-p2-t1k-current-cumulative-rereview",
+      "default_timeout_seconds": 120,
+      "versioned_behavioral_case_ceiling_seconds": 300,
+      "versioned_portability_shard_ceiling_seconds": 180,
+      "restore_shard_timeout_changed": false
+    },
+    "phase_boundary": {
+      "purpose_changed": false,
+      "phase_scope_changed": false,
+      "exit_gate_changed": false,
+      "aos18_opened": false
+    },
+    "capacity": {
+      "documentation_growth_lines": "36/100",
+      "machine_data_growth_bytes": "2433/4096",
+      "source_test_growth_lines": "0/0",
+      "manifest_mutated": false,
+      "hosted_dispatches": 0,
+      "automatic_retries": 0,
+      "command_timeout_seconds": 120,
+      "heartbeat_seconds": 5,
+      "process_tree_kill": true
+    },
+    "verification": [
+      "JSON parse",
+      "documentation governance 6/6",
+      "phase-review contract 6/6",
+      "Core suite 510/510",
+      "Git diff check",
+      "Lifecycle BOUND",
+      "Genesis confirmed revision 2",
+      "Context Memory FRESH after durable handoff refresh"
+    ],
+    "final_review": {
+      "verdict": "PASS",
+      "blockers": 0,
+      "material_findings": 0,
+      "unowned_material_findings": 0,
+      "scope_paths": 4,
+      "reviewer_relation": "correlated-self-review"
     }
   },
   "replacement_plan": {
@@ -747,12 +810,12 @@
   },
   "final_review": {
     "verdict": "PASS",
-    "release_acceptance": "blocked-by-t1h1c-t1j-t1k-t1l-successor-chain",
+    "release_acceptance": "blocked-by-t1j-t1k-t1l-successor-chain",
     "blockers": 0,
-    "material_findings": 1,
-    "owned_material_findings": 1,
+    "material_findings": 0,
+    "owned_material_findings": 0,
     "unowned_material_findings": 0,
-    "scope_paths": 5,
+    "scope_paths": 4,
     "manifest_mutated": false,
     "hosted_dispatches": 0,
     "automatic_retries": 0
@@ -761,9 +824,9 @@
     "The passing local, Linux and macOS tuples plus the passing Windows behavioral result do not override the failed required Windows portability result.",
     "Run 32649916177 is consumed and will not be rerun; its Windows timeout remains release-blocking until a separately claimed diagnosis/remediation graph and fresh replacement tuple pass.",
     "The timeout is observed shard-wide envelope pressure, not proof of a canonical runtime defect or permission to enlarge an acceptance envelope.",
-    "The accepted cumulative review at c66b3a5 is historical but stale for release sequencing because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1h1c must correct the charter trigger and W6-P2-T1k must establish current authority after successful T1j evidence.",
+    "The accepted cumulative review at c66b3a5 is historical but stale for release sequencing because it predates material atomic-lock remediation and subsequent hosted failure evidence; T1h1c corrected the charter trigger, while W6-P2-T1k must still establish current authority after successful T1j evidence.",
     "No verified-release, terminal-handoff, field-maturity or AOS-18 claim is made.",
-    "T1h1b authorizes no source, timeout, manifest or hosted mutation; only T1h1c becomes claimable after its durable handoff and Context Memory refresh.",
+    "T1h1c authorizes no source, timeout, manifest or hosted mutation; only T1j becomes claimable after its durable handoff and Context Memory refresh.",
     "T1h1c cannot change the restore shard timeout; T1j evidence cannot bypass W6-P2-T1k, and T1k cannot bypass T1l stale guards or the required two-commit release transaction."
   ]
 }

@@ -8,7 +8,7 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate được chấp nhận tại
+- **AOS-17 ACTIVE; W6-P2 Cumulative Phase Review Gate lịch sử được chấp nhận tại
   `c66b3a5`, nhưng không còn current authority cho release; W6-P3 vẫn
   `STOP_AND_SPLIT`.** Review tại base `c66b3a5`
   đã reconcile toàn bộ `68` commit từ opening base `245693a`, `35` durable AOS-17
@@ -108,10 +108,13 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   một hosted evidence tuple không sửa manifest → current cumulative re-review →
   separate two-commit verified release. T1h1 đã content checkpoint tại `8d7b168`,
   durable handoff `handoff-590a7777d406ebd815cc7785`, rồi refresh `b4c725c` đưa
-  Context Memory về `FRESH`. T1h1b hiện sở hữu đúng năm path docs để thay direct T1i
-  edge bằng T1h1c/T1j/T1k/T1l; purpose và exit gate AOS-17 không đổi. Phase charter
-  vẫn gọi `c66b3a5` là current gate, nên T1h1c exact-scope phải đồng bộ trigger trước
-  khi T1j được claim. Evidence:
+  Context Memory về `FRESH`. T1h1b đã thay direct T1i edge bằng
+  T1h1c/T1j/T1k/T1l mà không đổi purpose hoặc exit gate AOS-17, content checkpoint
+  `17f02d2`, durable handoff `handoff-0b009f1f265c27b3c56f26fe`, refresh
+  `9768097`. T1h1c đã đồng bộ phase charter: `c66b3a5` là historical gate; current
+  trigger là successful T1j handoff rồi W6-P2-T1k current re-review. Default long
+  command ceiling vẫn `120s`; versioned behavioral/portability ceilings lần lượt là
+  `300s`/`180s`, không cấp quyền đổi restore shard `120s`. Evidence:
   [Windows timeout diagnosis](../evolution/aos-17/evidence/windows-restore-timeout-diagnosis.json),
   [remediation plan](../evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md).
 
@@ -876,10 +879,8 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 ## Next action bắt buộc
 
 Verify, content commit/push và durable handoff
-`aos17-w6-p3-t1h1b-post-diagnosis-successor-plan`; refresh Context Memory về
-`FRESH`, rồi claim riêng `aos17-w6-p3-t1h1c-charter-gate-trigger-sync` để sửa phase
-charter và đồng bộ projections trên exact four-path scope. Chỉ durable T1h1c handoff
-mới mở `aos17-w6-p3-t1j-fresh-cross-platform-evidence`. T1j phải pin exact
+`aos17-w6-p3-t1h1c-charter-gate-trigger-sync`; refresh Context Memory về `FRESH`,
+rồi mới claim `aos17-w6-p3-t1j-fresh-cross-platform-evidence`. T1j phải pin exact
 source/workflow/registry/working-manifest tuple, chạy fresh local
 `67/67 + 83/83` và đúng một hosted Ubuntu/macOS/Windows tuple, không sửa manifest,
 attempt một và zero retry. Chỉ successful T1j handoff mới mở T1k current cumulative
