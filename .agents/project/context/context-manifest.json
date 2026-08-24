@@ -23,7 +23,7 @@
       "format": "context-store-json",
       "load_policy": "boot",
       "authority": "git-evidence",
-      "content_sha256": "d440caf52751b5aa70ae617ad62674ed48e7786299b202177aff462b6cf03c06",
+      "content_sha256": "d8e8a60073ae22a774a3ea9e8552dafe016f61d613fc2ee8da7b3f28dfd7ed13",
       "canonical_keys": [
         "identity",
         "current-state",
@@ -38,7 +38,7 @@
       "format": "context-store-json",
       "load_policy": "just-in-time",
       "authority": "project-decision",
-      "content_sha256": "63e74f3a291308dafc6c47f2cf7196b984478e7d48f97ed779b2fa5703393455",
+      "content_sha256": "ae6e8522896c530e573f0e1a1893b1c3126b17aba1093a5c66d1763c9bfcb50d",
       "canonical_keys": [
         "decisions",
         "architecture",
@@ -71,6 +71,6 @@
     "cold_max_records": 5000,
     "projection_max_bytes": 16384
   },
-  "refreshed_at": "2026-08-24T10:36:26Z",
-  "refreshed_commit": "f39d20dcc5a925e0dec41d621d6a585a80c7b9cf"
+  "refreshed_at": "2026-08-24T10:37:37Z",
+  "refreshed_commit": "23070446346edea3d5482cafff85215b3b9d27fb"
 }
