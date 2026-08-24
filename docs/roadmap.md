@@ -440,31 +440,18 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — prior Local-Verified Baseline completion là
-historical evidence và bị đình chỉ như current completion authority. Fresh
-composition audit tại `7eb646a` mở bounded graph
-`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`; G0–B2 đã
-terminal handoff, E1 evidence/recovery-precision đang active, E2/E3 chưa claim.
-W0–W5 và W6 historical
-local evidence đã durable handoff; accepted
-Cumulative Phase Review Gate lịch sử tại `c66b3a5` là
-`PASS_AFTER_REMEDIATION`, nhưng không còn current release authority. W6-P3
-whitespace và Linux shared-lock remediation đã pass. T1h1 giữ source/timeout
-không đổi với cause `UNKNOWN`, pressure `STRONG_ENVELOPE_PRESSURE` và
-`NO_MUTATION_JUSTIFIED`; T1h2 không claimable. T1h1b/T1h1c đã durable sửa
-successor graph và gate trigger. T1j local fresh tuple tại `4238634` pass
-`67/67 + 83/83`, attempt một, zero retry. Hosted run #123 được dispatch đúng một
-lần nhưng cả ba job fail trước execution với `runner_id=0`, zero steps; GitHub
-annotation xác nhận account payment/spending-limit đang chặn runner allocation.
-Run #123 đã consumed và T1j `STOP_AND_SPLIT`; đây không phải source/test failure và
-không tạo hosted platform PASS. Owner Directive ngày 2026-08-24 defer mọi AOS-17
-hosted dispatch đến đầu tháng 09/2026 và chấp nhận exact local tuple làm basis cho
-classification hẹp `Local-Verified Baseline`. T1m đã handoff; W6-P2-T1k current
-cumulative re-review trả `PASS_AFTER_REMEDIATION`. T1n local package/update/data
-checkpoint đã PASS và durable handoff; T2 Final Review PASS và terminal handoff
-hoàn tất. Canonical two-commit verified release và hosted proof defer sang AOS-19
-với owner/acceptance rõ; manifest không mutate trong closeout này. Không hosted
-dispatch trong R1. AOS-18 chưa mở.**
+Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 E2 cumulative/Final Review đã trả
+`PASS_AFTER_REMEDIATION`; E3 terminal handoff chưa claim. Prior Local-Verified
+Baseline completion chỉ còn là historical evidence, không phải current completion
+authority. Bounded graph
+`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`: G0–E1 đã
+durable handoff; E2 hiện có zero blocker, zero unowned material finding và chỉ cấp
+authority cho E3 sau E2 handoff + Context refresh. Fresh current evidence đạt local
+behavioral `67/67`, portability `83/83` trên `11/11` shard và orchestration
+`294/294` trên `18/18` driver, zero automatic retry. Hosted proof tiếp tục defer có
+owner/target sang AOS-19; không hosted dispatch trong R1, không canonical verified
+release và AOS-18 chưa mở. Terminal status ceiling là `REMEDIATION IMPLEMENTED —
+AWAITING TEAM LEAD ADJUDICATION`.**
 
 R1 local source composition tại `97fec23` đạt `294/294` trên `18/18` driver; record
 [`aos17-r1-remediation-verification.json`](evolution/aos-17/evidence/aos17-r1-remediation-verification.json)

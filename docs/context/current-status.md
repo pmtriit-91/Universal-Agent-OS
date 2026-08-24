@@ -8,7 +8,19 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 REMEDIATION_REQUIRED; AOS17-R1 E1 là active task duy nhất.** Fresh
+- **AOS-17 REMEDIATION_REQUIRED; AOS17-R1 E2 đã trả
+  `PASS_AFTER_REMEDIATION`, E3 chưa claim.** Current review end `9107349` phủ
+  normative range `c66b3a5..9107349` và R1 range `7eb646a..9107349`; fresh local
+  behavioral `67/67`, portability `83/83` trên `11/11` shard và orchestration
+  `294/294` trên `18/18` driver đều pass, zero automatic retry. Review còn `0`
+  blocker, `0` unowned material finding; hosted gap tiếp tục deferred-owned sang
+  AOS-19. E2 chỉ cho phép E3 sau durable handoff + Context refresh, không tạo hosted
+  PASS, canonical verified release, phase `COMPLETE` hoặc AOS-18 authority. Terminal
+  ceiling là `REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION`.
+  Evidence: [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md)
+  và [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
+
+- **Historical AOS-17 closeout và R1 trace; không phải current state authority.** Fresh
   composition audit tại HEAD `7eb646a` đình chỉ prior `COMPLETE — LOCAL-VERIFIED
   BASELINE; FINAL REVIEW PASS` như current completion authority. Historical
   implementation/evidence vẫn hợp lệ trong declared envelope; AOS-18 chưa mở và
@@ -55,8 +67,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   evidence mới tại
   [R1 remediation verification](../evolution/aos-17/evidence/aos17-r1-remediation-verification.json).
   Orchestration recovery `5/5` chỉ phủ declared application transaction critical
-  set; Context Memory Git-durable receipts là evidence layer riêng. Chưa có E2
-  cumulative verdict, phase completion, hosted PASS hoặc canonical verified release.
+  set; Context Memory Git-durable receipts là evidence layer riêng. Tại E1 chưa có
+  E2 cumulative verdict; current E2 verdict nằm ở bullet authority phía trên và vẫn
+  không tạo phase completion, hosted PASS hoặc canonical verified release.
 
 - **Release preflight fail-fast đã có bounded whitespace remediation.** Fresh local
   tuple tại

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-e1-evidence-recovery-precision-working",
-  "created_at": "2026-08-24T10:50:50Z",
+  "release_id": "aos17-r1-e2-cumulative-final-review-working",
+  "created_at": "2026-08-24T11:18:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "97fec23095a9a6580dcb0ae76d8dda0c263c7b07"
+    "created_from_repository_head": "9107349615dd3369ababd25fc9510ad35f12f448"
   },
   "excluded_scopes": [
     "project/**",

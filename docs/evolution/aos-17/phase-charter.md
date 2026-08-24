@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 E1 active; G0–B2 handed off**
+Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 E2 PASS_AFTER_REMEDIATION; E3 chưa claim**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -35,8 +35,10 @@ bộ evidence lịch sử vẫn hợp lệ trong declared envelope của nó; au
 lịch sử thành chưa từng có implementation. Bounded remediation graph hiện hành là
 `G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`, được route tại
 [`analysis/aos17-r1-remediation-plan.md`](analysis/aos17-r1-remediation-plan.md).
-G0–B2 đã có content checkpoint, Final Review và terminal handoff riêng; E1 là active
-docs/evidence-only task. E2 cumulative review và E3 terminal handoff chưa được claim.
+G0–B2 và E1 đã có content checkpoint, Final Review và terminal handoff riêng. E2
+review trên current HEAD trả `PASS_AFTER_REMEDIATION`, `0` blocker và `0` unowned
+material finding; E3 terminal handoff chưa được claim. Gate không khôi phục release,
+hosted/cross-platform hoặc phase-complete authority.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
