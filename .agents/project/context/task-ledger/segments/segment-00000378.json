@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000378",
+  "sequence": 378,
+  "records": [
+    {
+      "id": "aos17-r1-a1r-canonical-authority",
+      "title": "Implement canonical authority, cross-task overlap, and topology correction",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_authority.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T09:15:43Z",
+      "updated_at": "2026-08-24T09:23:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e6a6652f8f53a54b8f33d8ec.json",
+        ".agents/project/context/handoffs/handoff-69ad598b43ee231633883238.json",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_authority.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_tools/module-topology-index.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000377",
+  "successor": null
+}

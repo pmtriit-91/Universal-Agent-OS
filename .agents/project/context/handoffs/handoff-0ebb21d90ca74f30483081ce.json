@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0ebb21d90ca74f30483081ce",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-a1r-canonical-authority",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa",
+  "created_at": "2026-08-24T09:23:23Z",
+  "verified_outcomes": [
+    "The supported service ignores caller-supplied authority documents, reads canonical Binding/Genesis, Context task ledger and capability registry, and issues an in-memory service authority only for a current canonical task.",
+    "Graph creation, lease issuance/transitions and attempt operations now revalidate service-issued authority against current canonical task identity, task hash, semantic scope hash, project and HEAD; absent, forged or stale authority fails closed.",
+    "Canonical Context Memory parent/child scope-overlap parsing is reused by authority evaluation, so overlapping different active task IDs fail with TASK_SCOPE_CONFLICT without duplicating parsing into leases.",
+    "Root and domain topology now agree that multi_agent_orchestration/service.py is the public facade; routing already pointed to that same service.",
+    "Pre-fix canonical ledger had zero tasks while both fabricated overlapping tasks reached authority, lease and attempt. Post-fix fabricated task authority returns TASK_NOT_ACTIVE and unissued graph/lease requests return SERVICE_AUTHORITY_REQUIRED.",
+    "Focused authority/service/CLI-MCP passed 15/15, 17/17 and 16/16; all 17 orchestration drivers passed 269/269 with one attempt and zero automatic retry. Ruff, Pyright, Lifecycle BOUND 510/510 and root cardinality 40/40 passed.",
+    "Final Capacity replay was ADMITTED at 59/360 positive source-test lines and 60 data bytes. Final Review returned PASS with no blocker or unowned material finding."
+  ],
+  "unresolved_risks": [
+    "A2 still owns canonical persistence validation; A1 does not claim arbitrary persisted JSON is closed.",
+    "Service-issued authority is intentionally process-local and fails closed after service restart; durable authority schema expansion was not introduced.",
+    "Completion, exact conflict and initial-create/retry composition concerns remain owned by later R1 nodes; hosted proof remains deferred."
+  ],
+  "next_action": "Refresh Context Memory to FRESH with zero active task, then replay fresh HEAD and Capacity for A2 canonical persistence validation only. Keep transactions.py read-only unless new evidence proves otherwise.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/authority.py",
+      "sha256": "d16de0f625e51aef9053fd36bc5e58d7874580d5c3a8c14bae1468579c443f98",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "7f7d2ff3b80b9bd3062357ceaf1ebd93902ebbeeb6db757abd22bebd15b8aa5f",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority.py",
+      "sha256": "abb7d8a9225d21551a384aa51b27f053810d573db09617327ab27f01974da356",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "d9429a6359c57da84874374352e18e33a96426e275b955b70314ee31802d59f4",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "e22680d294e549610bc48d7dbefc800fb7ac802d11483e6b47bdb5c5ab6cf10b",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "970e43df631ec027f79beeafe071fef741a6a6efc7516e63b813eea7fcc45f59",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    },
+    {
+      "path": ".agents/_tools/module-topology-index.json",
+      "sha256": "132901fef579f84e40a794052d3953042399c95b25342a5a31ac5b7ec66dbd00",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5dc9e26fd5ed3d61872957b43fa1f64d10825c3e8b09d26a3ed659360078b99f",
+      "git_commit": "b4572e0da8c34f8a7c6396617583638f2d524cfa"
+    }
+  ],
+  "content_sha256": "63184c6b959aacd8ecd5505f89256bb26f8d5942043a503a275e7ceca67f3f20"
+}
