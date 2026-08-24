@@ -132,8 +132,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   pre-execution blocker, không chứng minh source defect cũng không tạo cross-platform
   acceptance. Contract bắt buộc `STOP_AND_SPLIT`, không rerun và không sửa manifest.
   Owner/billing administrator phải khôi phục GitHub Actions runner allocation; sau đó
-  cần separately claimed fresh replacement tuple với current guards và đúng một
-  dispatch mới. T1k, T1l, terminal handoff và AOS-18 vẫn bị chặn. Evidence:
+  successor hữu hạn `aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence`
+  mới được claim trên cùng ba docs sau T1j handoff `FRESH`; task này pin current
+  guards, chạy một fresh local tuple và đúng một hosted dispatch, zero retry/manifest
+  mutation. T1k, T1l, terminal handoff và AOS-18 vẫn bị chặn. Evidence:
   [release verification](../evolution/aos-17/evidence/release-verification.json).
 
 - **Lịch sử triển khai AOS-17 trước current cumulative gate:** W5 đã durable handoff,

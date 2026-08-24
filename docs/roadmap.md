@@ -453,7 +453,9 @@ annotation xác nhận account payment/spending-limit đang chặn runner alloca
 Run #123 đã consumed và T1j `STOP_AND_SPLIT`; đây không phải source/test failure và
 không tạo hosted platform PASS. Owner phải khôi phục GitHub Actions billing/spending
 availability, rồi một separately claimed fresh replacement tuple mới được dispatch.
-Chỉ successful replacement handoff mới mở W6-P2-T1k current cumulative re-review →
+Successor hữu hạn là `aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence`,
+chỉ claimable sau owner xác nhận runner allocation đã được khôi phục và T1j handoff
+`FRESH`. Chỉ successful T1j1 handoff mới mở W6-P2-T1k current cumulative re-review →
 T1l stale-guarded two-commit verified release → terminal handoff. AOS-18 chưa mở.**
 
 Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual

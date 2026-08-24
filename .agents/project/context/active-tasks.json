@@ -11,10 +11,10 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "42386345722ce9f1dcdb86ea3f85e83b17deeac4",
+      "base_commit": "9af82949a65d9c8dfa81f8662c54b45cbbe60938",
       "status": "active",
       "claimed_at": "2026-08-24T01:48:18Z",
-      "updated_at": "2026-08-24T01:48:18Z",
+      "updated_at": "2026-08-24T02:02:23Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-3f59aeeeedea7425b39ea442.json",
         "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
@@ -23,7 +23,9 @@
         ".agents/evals/agent-os-evals.json",
         ".github/workflows/agent-os-ci.yml",
         ".agents/_manifest/base-release-manifest.json",
-        "docs/release-policy.md"
+        "docs/release-policy.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ],

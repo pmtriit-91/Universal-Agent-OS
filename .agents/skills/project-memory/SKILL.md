@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-w6-p3-t1j-fresh-cross-platform-evidence` — Capture one fresh AOS-17 local and hosted cross-platform evidence tuple (owner: `codex-primary`, base: `42386345722c`)
+- `aos17-w6-p3-t1j-fresh-cross-platform-evidence` — Capture one fresh AOS-17 local and hosted cross-platform evidence tuple (owner: `codex-primary`, base: `9af82949a65d`)
