@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-107e956f46d1f873b4269b60",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p2-t1k-current-cumulative-rereview",
+  "from_owner": "primary-agent",
+  "to_owner": null,
+  "base_commit": "36eec9876659d68bd66aec4e05d7e134e9845436",
+  "created_at": "2026-08-24T03:41:53Z",
+  "verified_outcomes": [
+    "Current cumulative review covers c66b3a5..890365f: 51 commits, 57 paths, and 17 new durable handoff receipts.",
+    "T1j evidence is fresh for release-owned bytes: behavioral 67/67 and portability 83/83 on 11/11 shards, attempt one, zero retry.",
+    "Verdict is PASS_AFTER_REMEDIATION with zero blockers and zero unowned material findings.",
+    "Hosted proof remains a material deferred finding owned by project owner, targeted to AOS-19 with earliest date and finite acceptance.",
+    "Documentation governance 6/6, phase-review contract 6/6, Lifecycle BOUND, Core 510/510, Genesis confirmed revision 2; no hosted dispatch or manifest mutation."
+  ],
+  "unresolved_risks": [
+    "No current hosted Ubuntu/macOS/Windows proof exists; run 123 executed zero tests.",
+    "Correlated local review and offline portability may share blind spots; no hosted, cross-platform, field-maturity or absolute-safety claim is authorized."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then claim only aos17-w6-p3-t1n-local-verified-baseline-package. Do not dispatch hosted CI, mutate the canonical manifest, or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "4397dfa59cd34db1371d30eeda2100e53b9b4da6fa4052614ad851630b6a4a36",
+      "git_commit": "36eec9876659d68bd66aec4e05d7e134e9845436"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "0dc3bb7c3be950a9f9d5bea75bae59eadb3d0f47c58aaaf084196f30de8128ba",
+      "git_commit": "36eec9876659d68bd66aec4e05d7e134e9845436"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "73ab44fbf85e096ed7fdaa2fada000b80c4438bf9e68c1e4a4d5593db1c716d4",
+      "git_commit": "36eec9876659d68bd66aec4e05d7e134e9845436"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "6d251c03a0f4262b2e5ddf5603cb74b1f3676e5c03feb5193690b8c41b9ca1ef",
+      "git_commit": "36eec9876659d68bd66aec4e05d7e134e9845436"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "90644f95aa9d70106ca1d53935a7cee087af1908c36b50cc115f51cb86b49786",
+      "git_commit": "36eec9876659d68bd66aec4e05d7e134e9845436"
+    }
+  ],
+  "content_sha256": "651cfd0647811d3928cc20a1d2d3edd8d88d099bcd82527527e6e68fe2567a8a"
+}

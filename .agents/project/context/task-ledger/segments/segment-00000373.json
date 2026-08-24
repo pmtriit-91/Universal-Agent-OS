@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000373",
+  "sequence": 373,
+  "records": [
+    {
+      "id": "aos17-w6-p2-t1k-current-cumulative-rereview",
+      "title": "Run current AOS-17 cumulative phase re-review for Local-Verified Baseline closeout",
+      "owner": "primary-agent",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "36eec9876659d68bd66aec4e05d7e134e9845436",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T03:36:33Z",
+      "updated_at": "2026-08-24T03:41:53Z",
+      "evidence": [
+        "handoff-c139324df07ec71fef32ad8e",
+        "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/work-governance-contract.md",
+        ".agents/workflows/reviewer.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000372",
+  "successor": null
+}
