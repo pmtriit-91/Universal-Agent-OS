@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-w6-p3-t1m-local-baseline-governance-amendment",
-      "title": "Bind owner-directed Local-Verified Baseline closeout and hosted-CI deferral",
-      "owner": "primary-agent",
-      "scope": [
-        "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
-        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
-        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
-        "docs/evolution/aos-17/evidence/release-verification.json",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "a4f950ef977fd4e686675bdba32bf1271eda033d",
-      "status": "active",
-      "claimed_at": "2026-08-24T03:22:31Z",
-      "updated_at": "2026-08-24T03:22:31Z",
-      "evidence": [
-        "owner-directive-2026-08-24",
-        "docs/release-policy.md",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-17/evidence/release-verification.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "be025e4a9a28dd856fdf4fd6da8c9b3d2dae17b92e7f38ded35863a9c6ae0624"
+    "sha256": "241c7488b4a323594134ede1aeaaa4ae00e7362543c05c977da3e274b474ce9c"
   }
 }
