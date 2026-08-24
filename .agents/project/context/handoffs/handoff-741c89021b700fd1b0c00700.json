@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-741c89021b700fd1b0c00700",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+  "from_owner": "codex-primary",
+  "to_owner": null,
+  "base_commit": "f1e99cc851db17077b98a1fe5330396e922943e1",
+  "created_at": "2026-08-24T02:06:17Z",
+  "verified_outcomes": [
+    "Evidence tuple source freeze HEAD=origin/main 42386345722ce9f1dcdb86ea3f85e83b17deeac4 binds range base 0637f53c725b05cbd80f98c2b348c54514749dd9, eval registry e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1, workflow 306350f284d6d583eed4ab9bce686eb815d74ab39fd02d5d67a88128e51abb82 and working manifest 69866dbacc24fb43b677c3bfc109391c6f571a1135960bd7cc4ccee9ea1f2e88 with 510 entries. The durable STOP_AND_SPLIT graph checkpoint is f1e99cc851db17077b98a1fe5330396e922943e1; intervening changes are exact-scope docs and generated Context Memory only.",
+    "Fresh local attempt 1 passes behavioral 67/67 in 216.486 seconds with summary SHA-256 f62686fc8b63e5a7cc4a90ed408ed582f99078ee166a66ba388d1f178aebd9ca and portability 83/83 on 11/11 shards in 174.583 seconds with summary SHA-256 3e434a740e7e6f957aaa8e115cda4168596d6aa4f96080e360d5efebf29c5847; automatic retries remain zero.",
+    "Pre-dispatch Core 510/510, routing, vendor/skills, committed whitespace and Git diff pass. Hosted run 32681462380 (#123), attempt 1, was dispatched exactly once on the pinned source freeze with zero automatic retry.",
+    "Ubuntu, macOS and Windows jobs all failed before execution with runner_id=0 and zero steps. One bounded Ubuntu check-run annotation states that recent account payments failed or the spending limit must be increased; no hosted behavioral or portability test executed.",
+    "T1j therefore ends STOP_AND_SPLIT without source/test, manifest, timeout or retry mutation and without cross-platform acceptance. Documentation governance 6/6, phase-review 6/6, Core 510/510, Lifecycle BOUND and Genesis confirmed revision 2 pass.",
+    "Finite successor aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence is bound with exact three-doc scope, capacity and acceptance; it is blocked until owner confirms GitHub Actions runner allocation is restored. T1k, T1l, terminal completion and AOS-18 remain blocked."
+  ],
+  "unresolved_risks": [
+    "GitHub Actions cannot currently allocate hosted runners because account billing or spending-limit availability is not satisfied; this external owner/billing-administrator condition cannot be remediated from repository source.",
+    "Run 32681462380 is consumed and cannot establish any hosted platform PASS; no rerun is authorized in T1j.",
+    "Current cumulative re-review, stale-guarded verified release and terminal AOS-17 handoff remain separate blocked successors; AOS-18 remains unopened."
+  ],
+  "next_action": "Commit and push this STOP_AND_SPLIT handoff, refresh Context Memory to FRESH, then stop. The repository owner or GitHub billing administrator must restore GitHub Actions payment/spending availability and explicitly confirm that runner allocation is available. Only then claim aos17-w6-p3-t1j1-post-billing-fresh-cross-platform-evidence on docs/evolution/aos-17/evidence/release-verification.json, docs/roadmap.md and docs/context/current-status.md; pin current HEAD/origin and all source/hash guards, run one fresh local 67/67 + 83/83 tuple, then exactly one hosted Ubuntu/macOS/Windows tuple with zero automatic retry and zero manifest mutation. Any failure consumes and splits. Do not claim T1k, T1l, terminal completion or AOS-18 early.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/release-verification.json",
+      "sha256": "6d443589554154241dd43fe2ccfc174a4c5a193070ebe83f8384fb45d8083e40",
+      "git_commit": "f1e99cc851db17077b98a1fe5330396e922943e1"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "ae144ee447d39e468c6b0390f811b22fd28790957442d67d2b2cfb00565c5469",
+      "git_commit": "f1e99cc851db17077b98a1fe5330396e922943e1"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a3e3e4375750af5fc1d63c3c03f3dc1f93efac08d62c9c36694b4486db41b2bf",
+      "git_commit": "f1e99cc851db17077b98a1fe5330396e922943e1"
+    }
+  ],
+  "content_sha256": "fa9a06cf97b750bc0c413dc37b4b3a24fcefc2bea028237685760ee980afaa16"
+}

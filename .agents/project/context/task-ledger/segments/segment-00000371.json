@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000371",
+  "sequence": 371,
+  "records": [
+    {
+      "id": "aos17-w6-p3-t1j-fresh-cross-platform-evidence",
+      "title": "Capture one fresh AOS-17 local and hosted cross-platform evidence tuple",
+      "owner": "codex-primary",
+      "scope": [
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "f1e99cc851db17077b98a1fe5330396e922943e1",
+      "status": "handed-off",
+      "claimed_at": "2026-08-24T01:48:18Z",
+      "updated_at": "2026-08-24T02:06:17Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3f59aeeeedea7425b39ea442.json",
+        "docs/evolution/aos-17/analysis/phase-decomposition-plan.md",
+        "docs/evolution/aos-17/analysis/w6-windows-restore-timeout-remediation.md",
+        "docs/evolution/aos-17/evidence/release-verification.json",
+        ".agents/evals/agent-os-evals.json",
+        ".github/workflows/agent-os-ci.yml",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/release-policy.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000370",
+  "successor": null
+}
