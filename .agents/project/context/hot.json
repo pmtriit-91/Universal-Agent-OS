@@ -10,41 +10,56 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-17 đang REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE / ADMISSION / CONTEXT-PROJECTION GAPS theo Team Lead post-R1 adjudication tại exact start HEAD 9af11ab5. R2 finite graph G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3 xử lý canonical Context currentness, graph provenance/readiness, lease và artifact admission lineage, authority-aware persistence/recovery và projection drift. G0 đang active qua canonical task authority. R1 implementation và local evidence vẫn là historical evidence, không phải current phase acceptance. Hosted proof tiếp tục deferred-owned sang AOS-19; không có verified release, phase completion hoặc AOS-18 authority. Lifecycle BOUND, Genesis revision 2 confirmed và Context Memory phải giữ FRESH.",
+      "summary": "AOS-17 ở trạng thái R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT. Finite graph G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3 đã hoàn tất bounded implementation, fresh local evidence, correlated cumulative review PASS_AFTER_REMEDIATION và terminal handoff preparation; không có material defect mới ngoài R2. R1 vẫn là historical evidence, không phải current acceptance. Đây không phải phase COMPLETE, current LOCAL_VERIFIED_BASELINE, Team Lead acceptance, canonical verified release hoặc AOS-18 authority. Hosted proof tiếp tục deferred-owned sang AOS-19; R2 hosted dispatch count là zero. Lifecycle phải BOUND, Genesis revision 2 confirmed, Context Memory FRESH và active task count zero sau terminal handoff/refresh.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "a72c8f2309be169931c73ee0e5b8b2d858056a9d1e6838f7f6fb18af091fe8cf",
-          "git_commit": "4e1e54aea68a537ab9e23f86c704dad2acc26d8c"
+          "sha256": "5f73f04d8ddc11b079414fdcb46ca4d97625bee44957c9bc86494585c2ade746",
+          "git_commit": "b59775977dbe974b108b5b3897b0ff0762da6969"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "1e88df65034f24a20b312a1a9c1a184a36f532732bfa107a6647b263d32e8fe4",
-          "git_commit": "4e1e54aea68a537ab9e23f86c704dad2acc26d8c"
+          "sha256": "411999033d9ef0658f511357e80cd009f39bcba2610404d7f781aa8fffbd6eda",
+          "git_commit": "b59775977dbe974b108b5b3897b0ff0762da6969"
         },
         {
           "path": "docs/evolution/aos-17/phase-charter.md",
-          "sha256": "47e757786ded030573b72efefb9ab35e726514c24b24ab7e7d1ca4d08f881cec",
-          "git_commit": "4e1e54aea68a537ab9e23f86c704dad2acc26d8c"
+          "sha256": "5602dd734babd3b0b22409699cbaa9ab39651ffac4fe39545ae90d1fe8433cdf",
+          "git_commit": "b59775977dbe974b108b5b3897b0ff0762da6969"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-          "sha256": "ca82a70000419128ea0b7fb805d372e23983a74b4e7ee28b76d49c3d7826f451",
-          "git_commit": "4e1e54aea68a537ab9e23f86c704dad2acc26d8c"
+          "sha256": "5484499e579d34e07c9937a0e5754ebc8f79221e2b196632559ed8c614e79f71",
+          "git_commit": "b59775977dbe974b108b5b3897b0ff0762da6969"
+        },
+        {
+          "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+          "sha256": "f099ed0160843fe4bfacf64ccd9a5b77bca6306c1cf00c06442b3f6e6d24a536",
+          "git_commit": "b59775977dbe974b108b5b3897b0ff0762da6969"
+        },
+        {
+          "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+          "sha256": "f5777fddb466726baa82ab4bab68beb68c506da01c2251ce256c5a05158f5a6f",
+          "git_commit": "b59775977dbe974b108b5b3897b0ff0762da6969"
+        },
+        {
+          "path": "docs/evolution/aos-17/handoff.md",
+          "sha256": "e5f8734627f6a325d76ebd584b222ed371bfd4d23cf8db8f602cae5610d5cb96",
+          "git_commit": "b59775977dbe974b108b5b3897b0ff0762da6969"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-25T07:18:04Z",
+      "updated_at": "2026-08-25T07:32:32Z",
       "supersedes": [],
       "tags": [
         "aos-17",
-        "remediation-required",
         "aos17-r2",
+        "r2-remediation-implemented",
+        "awaiting-team-lead-post-r2-audit",
         "canonical-provenance",
         "canonical-admission",
-        "context-projection-repair",
         "aos-18-unopened",
         "hosted-deferred-aos-19",
         "confirmed-genesis"
