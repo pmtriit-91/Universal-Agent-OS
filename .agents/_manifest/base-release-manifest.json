@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-a1-canonical-currentness-working",
-  "created_at": "2026-08-25T02:56:56Z",
+  "release_id": "aos17-r2-a1r-currentness-test-shard-working",
+  "created_at": "2026-08-25T03:06:16Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "47b60eb66c0673961c476812f3a9b40282b0e5f5"
+    "created_from_repository_head": "93ae25b65316a287061b79a2eb15f9f7cb72b0e1"
   },
   "excluded_scopes": [
     "project/**",
@@ -1368,6 +1368,11 @@
       "sha256": "625753f4443cc1fc3c67d68349008dabe0b1388e81c31a9fc9879842be0ec320"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_context_currentness.py",
+      "type": "file",
+      "sha256": "d92d93f2a5f5dfacbfb0ebfab7c7e33ccb9824ce0293616e274cdfa77d27bfc4"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
       "type": "file",
       "sha256": "7975bd5ce304bf83fdae5fb5376c396d7e2e81a4b21364c954148662550392f8"
@@ -1405,7 +1410,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service.py",
       "type": "file",
-      "sha256": "38845ebb73f64fe2e83f90fc085af36d5ad5bfd731133f67002bfc3c96aba179"
+      "sha256": "22776438a7fee5a89d72b00db4b28696b9a7c0b3b349605a5d7856bbbd1757f3"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",

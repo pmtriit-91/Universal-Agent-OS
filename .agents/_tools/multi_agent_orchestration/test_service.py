@@ -41,20 +41,8 @@ def main() -> int:
         (agent / "project/orchestration").mkdir(parents=True)
         service = OrchestrationService(agent, lambda: COMMIT, lambda: __import__("datetime").datetime(2026, 8, 23, 1, tzinfo=__import__("datetime").timezone.utc))
         snapshot, ledger, registry, authority_oracle = authority_inputs()
-        context = {"authoritative": True, "freshness_state": "FRESH", "git_head": COMMIT, "task_ids": ["task_one"]}
-        service._canonical_authority_inputs = lambda: (snapshot, ledger, registry, context)
+        service._canonical_authority_inputs = lambda: (snapshot, ledger, registry)
         authority = service.evaluate_authority({}, {}, {}, task_id="task_one", current_commit=COMMIT, capability_id="standard_feature", acceptance_oracle=authority_oracle)
-        cases.append(("C00-canonical-current-task-authority", authority.get("ok") is True))
-        cases.append(("C00b-false-current-commit-rejected", service.evaluate_authority({}, {}, {}, task_id="task_one", current_commit="e" * 40, capability_id="standard_feature", acceptance_oracle=authority_oracle).get("reason_codes") == ["SERVICE_CURRENT_COMMIT_MISMATCH"]))
-        checkpoint_context = {**context, "git_head": "f" * 40}
-        service._canonical_authority_inputs = lambda: (snapshot, ledger, registry, checkpoint_context)
-        cases.append(("C00c-valid-claim-checkpoint-currentness", service.evaluate_authority({}, {}, {}, task_id="task_one", current_commit=COMMIT, capability_id="standard_feature", acceptance_oracle=authority_oracle).get("ok") is True))
-        stale_context = {**context, "authoritative": False, "freshness_state": "STALE"}
-        service._canonical_authority_inputs = lambda: (snapshot, ledger, registry, stale_context)
-        cases.append(("C00d-nonfresh-context-rejected", service.evaluate_authority({}, {}, {}, task_id="task_one", current_commit=COMMIT, capability_id="standard_feature", acceptance_oracle=authority_oracle).get("reason_codes") == ["SERVICE_CONTEXT_NOT_FRESH"]))
-        service._canonical_authority_inputs = lambda: (snapshot, ledger, registry, context)
-        synthetic_ledger = {**ledger, "tasks": [{**ledger["tasks"][0], "id": "task_two"}]}
-        cases.append(("C00e-caller-synthetic-ledger-cannot-restore-authority", "TASK_NOT_ACTIVE" in service.evaluate_authority(snapshot, synthetic_ledger, registry, task_id="task_two", current_commit=COMMIT, capability_id="standard_feature", acceptance_oracle=authority_oracle).get("reason_codes", [])))
         binding = {**{key: authority["bindings"][key] for key in ("project_id", "task_id", "task_sha256", "scope_sha256")}, "authority_sha256": authority["authority_sha256"]}
         nodes = [{"task_id": "task_one", "task_sha256": binding["task_sha256"], "scope_sha256": binding["scope_sha256"], "depends_on": []}]
         direct_graph = derive_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, nodes)
