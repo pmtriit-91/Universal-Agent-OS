@@ -1,7 +1,33 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-e3-terminal-handoff",
+      "title": "Align and hand off AOS17-R2 terminal state",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "47febcc50101c055d71fcea0e1c4727b0ab0137f",
+      "status": "active",
+      "claimed_at": "2026-08-25T07:20:04Z",
+      "updated_at": "2026-08-25T07:20:04Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-92206f544293fc1b24132a35.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
