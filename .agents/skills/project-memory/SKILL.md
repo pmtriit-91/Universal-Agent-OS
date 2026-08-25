@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-b1-canonical-lease-admission` — Make canonical lease admission state-owned and race-safe (owner: `Agent OS Codex`, base: `535362d3b600`)
+- `aos17-r2-b1-canonical-lease-admission` — Make canonical lease admission state-owned and race-safe (owner: `Agent OS Codex`, base: `7e2228868076`)
