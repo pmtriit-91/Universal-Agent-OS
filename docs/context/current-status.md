@@ -8,19 +8,20 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 `REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION`.** E2
-  trả `PASS_AFTER_REMEDIATION`; E3 đã đóng gói terminal remediation handoff và chỉ
-  hoàn tất sau canonical Context handoff + refresh. Current review end `9107349` phủ
-  normative range `c66b3a5..9107349` và R1 range `7eb646a..9107349`; fresh local
-  behavioral `67/67`, portability `83/83` trên `11/11` shard và orchestration
-  `294/294` trên `18/18` driver đều pass, zero automatic retry. Review còn `0`
-  blocker, `0` unowned material finding; hosted gap tiếp tục deferred-owned sang
-  AOS-19. Terminal handoff không tạo hosted PASS, canonical verified release, phase
-  `COMPLETE`, final acceptance hoặc AOS-18 authority.
-  Evidence: [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md)
-  và [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
+- **AOS-17 `REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE / ADMISSION /
+  CONTEXT-PROJECTION GAPS`.** Team Lead post-R1 adjudication tại exact HEAD
+  `9af11ab5` xác nhận ba root: orchestration chưa dùng đầy đủ canonical Context
+  currentness; graph/readiness và lease/artifact membership còn caller-influence;
+  boot hot current-phase còn nói `COMPLETE / LOCAL_VERIFIED_BASELINE` trái current
+  charter/status. R2 finite graph là
+  `G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3`; G0 đang active qua canonical
+  task authority. R1 implementation/evidence vẫn historical, không phải current
+  acceptance. Hosted proof tiếp tục deferred-owned sang AOS-19; AOS-18 chưa mở.
+  Kế hoạch: [AOS17-R2 remediation](../evolution/aos-17/analysis/aos17-r2-remediation-plan.md).
 
-- **Historical AOS-17 closeout và R1 trace; không phải current state authority.** Fresh
+- **Historical AOS-17 closeout và R1 trace; không phải current state authority.** R1
+  terminal remediation đã được triển khai và handoff, sau đó bị Team Lead post-R1
+  audit supersede như current acceptance bởi R2. Fresh
   composition audit tại HEAD `7eb646a` đình chỉ prior `COMPLETE — LOCAL-VERIFIED
   BASELINE; FINAL REVIEW PASS` như current completion authority. Historical
   implementation/evidence vẫn hợp lệ trong declared envelope; AOS-18 chưa mở và

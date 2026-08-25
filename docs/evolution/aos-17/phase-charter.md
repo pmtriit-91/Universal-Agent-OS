@@ -1,6 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION**
+Trạng thái: **REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE /
+ADMISSION / CONTEXT-PROJECTION GAPS**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -29,16 +30,15 @@ Không có product truth mới được tạo trong charter này.
 - Opening boot: lifecycle `BOUND`, Genesis `confirmed`, Context Memory `FRESH`.
 - AOS-18 và mọi dependent phase vẫn unopened.
 
-Fresh composition audit tại HEAD `7eb646a` đình chỉ prior `COMPLETE —
-LOCAL-VERIFIED BASELINE; FINAL REVIEW PASS` như current completion authority. Toàn
-bộ evidence lịch sử vẫn hợp lệ trong declared envelope của nó; audit không viết lại
-lịch sử thành chưa từng có implementation. Bounded remediation graph hiện hành là
-`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`, được route tại
-[`analysis/aos17-r1-remediation-plan.md`](analysis/aos17-r1-remediation-plan.md).
-G0–E1 đã có content checkpoint, Final Review và terminal handoff riêng. E2 review
-trả `PASS_AFTER_REMEDIATION`, `0` blocker và `0` unowned material finding; E3 đã
-đóng gói terminal remediation handoff và chờ Team Lead adjudication. Gate/handoff
-không khôi phục release, hosted/cross-platform hoặc phase-complete authority.
+Post-R1 source audit tại exact HEAD `9af11ab5` đình chỉ R1 terminal status như current
+acceptance authority nhưng giữ toàn bộ R1 implementation/evidence trong declared
+historical envelope. R2 xử lý canonical Context currentness, graph provenance,
+lease/artifact admission lineage, authority-aware persistence/recovery và boot
+current-phase drift theo finite graph
+`G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3`, route tại
+[`analysis/aos17-r2-remediation-plan.md`](analysis/aos17-r2-remediation-plan.md).
+R1 handoff vẫn traceable; R2 không tạo hosted/release/phase-complete authority và
+AOS-18 vẫn unopened.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
