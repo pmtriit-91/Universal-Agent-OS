@@ -12,10 +12,10 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "9af11ab5ade5e2a3757df0dba568b2cdac56d252",
+      "base_commit": "19ba7d0ae38aab637c81a4d28c8eb3be30fb43be",
       "status": "active",
       "claimed_at": "2026-08-25T02:43:00Z",
-      "updated_at": "2026-08-25T02:43:00Z",
+      "updated_at": "2026-08-25T02:44:41Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
@@ -23,7 +23,8 @@
         "docs/evolution/aos-17/handoff.md",
         "docs/evolution/aos-17/phase-charter.md",
         "docs/roadmap.md",
-        "docs/context/current-status.md"
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md"
       ]
     }
   ],
