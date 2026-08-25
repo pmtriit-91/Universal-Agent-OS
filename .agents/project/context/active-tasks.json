@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-1-g0-governance-activation",
-      "title": "Activate AOS17-R2.1 durable-admission and atomic-currentness remediation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "dfe6cc6c065bbb3c85f9940af8e38bf20c4d7868",
-      "status": "active",
-      "claimed_at": "2026-08-25T14:28:47Z",
-      "updated_at": "2026-08-25T14:34:25Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
-        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/handoff.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "fa3fd50acab8cefa595916a58bd012bc68e3ce6e39f34069c9ce3f4f9488513f"
+    "sha256": "723e4c6f5198c901053e3e14f79260515cf70f697ec373bb6c801bd63e59e82d"
   }
 }

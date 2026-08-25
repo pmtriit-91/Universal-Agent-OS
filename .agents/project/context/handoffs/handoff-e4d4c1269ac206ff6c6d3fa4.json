@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e4d4c1269ac206ff6c6d3fa4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-g0-governance-activation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9f1da2f3414c1d7087960bdc7bbef50970e76092",
+  "created_at": "2026-08-25T14:39:21Z",
+  "verified_outcomes": [
+    "AOS-17 current authority is REMEDIATION_REQUIRED — POST-R2 DURABLE ADMISSION / ATOMIC CONTEXT-CURRENTNESS.",
+    "B1 and B2 were independently reproduced on the authorized fresh base without source mutation.",
+    "Finite graph G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1 is durably aligned across plan, charter, roadmap, current status and canonical Context current-phase.",
+    "G0 Capacity Gate is ADMITTED at four documentation paths and 208 positive lines, with documentation governance 6/6 and phase review contract 6/6.",
+    "ROOT-C remains closed, AOS-18 remains unopened, R2 remains historical evidence and hosted dispatch count remains zero.",
+    "Lifecycle is BOUND, Core is 516/516, Genesis revision 2 is confirmed, and Context refresh rebinds advisory records without elevating their authority."
+  ],
+  "unresolved_risks": [
+    "B1 durable membership and crash consistency remain unresolved until D1 and D2 pass.",
+    "B2 commit-time Context currentness and progress-vs-cleanup matrix remain unresolved until T1 and T2 pass.",
+    "Semantic portability, fresh aggregate verification and cumulative review remain blocked on implementation successors."
+  ],
+  "next_action": "Claim D1 only after this terminal G0 handoff is committed and Context Memory returns FRESH; perform fresh schema and Capacity inventory before fixing any certificate layout.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+      "sha256": "c35efcc5f5bc4d19dfa172f51a873780194ef9c953fc28f4a0a1d141d6d42d18",
+      "git_commit": "9f1da2f3414c1d7087960bdc7bbef50970e76092"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "5be57c5f0e8c594e1829aad59b33a1e7b48ec7cf9f0c95b2e3b774410790581c",
+      "git_commit": "9f1da2f3414c1d7087960bdc7bbef50970e76092"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "256d1576f38eae21d48e48e0158fe1f199b7b18c93e3d5eae1dc7c6598585167",
+      "git_commit": "9f1da2f3414c1d7087960bdc7bbef50970e76092"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "fb0a6bd319d9932537a42082c455f75aaa93dafda9b0dfed7bcfeab15bdb5e6c",
+      "git_commit": "9f1da2f3414c1d7087960bdc7bbef50970e76092"
+    }
+  ],
+  "content_sha256": "d63d2caea7569615d02161544114c1b309db7ac2498670b551d406af9cbf1038"
+}
