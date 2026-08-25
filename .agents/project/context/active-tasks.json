@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-e2-cumulative-final-review",
+      "title": "Perform AOS17-R2 cumulative and Final Review",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "ce600d4b9f5a2bc39449e49360478506c5329732",
+      "status": "active",
+      "claimed_at": "2026-08-25T07:03:54Z",
+      "updated_at": "2026-08-25T07:03:54Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-fc8b260903ecf15055384d93.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
