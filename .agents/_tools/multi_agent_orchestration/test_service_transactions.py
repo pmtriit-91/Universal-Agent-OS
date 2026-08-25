@@ -42,17 +42,18 @@ def main() -> int:
         cases.append(("C01-application-boundary", boundary == {"state": "project/orchestration", "runtime": "_runtime/orchestration", "state_owner": "application", "runtime_owner": "runtime"}))
         snapshot = sorted(str(path.relative_to(agent)) for path in agent.rglob("*"))
         document = graph()
-        planned = service.plan_state("graph.json", document, STATE)
-        cases.append(("C02-plan-read-only", planned.get("ok") and snapshot == sorted(str(path.relative_to(agent)) for path in agent.rglob("*"))))
+        rejected = service.plan_state("graph.json", document, STATE)
+        cases.append(("C02-plan-read-only", has(rejected, "SERVICE_CONTEXT_NOT_FRESH") and snapshot == sorted(str(path.relative_to(agent)) for path in agent.rglob("*"))))
+        planned = service._transactions.plan("graph.json", document, STATE)
         plan = planned["plan"]
-        cases.append(("C03-confirm-required", has(service.apply_state(plan, False, STATE), "WRITE_CONFIRMATION_REQUIRED") and not (storage / "graph.json").exists()))
-        applied = service.apply_state(plan, True, STATE)
+        cases.append(("C03-confirm-required", has(service._transactions.apply(plan, False, STATE), "WRITE_CONFIRMATION_REQUIRED") and not (storage / "graph.json").exists()))
+        applied = service._transactions.apply(plan, True, STATE)
         cases.append(("C04-service-apply", applied.get("ok") and json.loads((storage / "graph.json").read_text()) == document))
         cases.append(("C05-runtime-receipt", (agent / "_runtime/orchestration/transactions" / applied["receipt"]["transaction_id"] / "receipt.json").is_file()))
         cases.append(("C06-path-confined", has(service.plan_state("../context/hot.json", {}, STATE), "TRANSACTION_PATH_UNSAFE")))
-        stale = service.plan_state("graphs/stale.json", graph(2), STATE)["plan"]
+        stale = service._transactions.plan("graphs/stale.json", graph(2), STATE)["plan"]
         head[0] = "c" * 40
-        cases.append(("C07-head-parity", has(service.apply_state(stale, True, STATE), "STALE_GIT_HEAD")))
+        cases.append(("C07-head-parity", has(service._transactions.apply(stale, True, STATE), "STALE_GIT_HEAD")))
         cases.append(("C07b-arbitrary-plan-rejected", has(service.plan_state("graph.json", {"arbitrary": True}, STATE), "ORCHESTRATION_RECORD_INVALID")))
         cases.append(("C07c-unsupported-target-rejected", has(service.plan_state("state.json", graph(), STATE), "ORCHESTRATION_STATE_TARGET_UNSUPPORTED")))
         raw = service._transactions.plan("graph.json", {"arbitrary": True}, STATE)

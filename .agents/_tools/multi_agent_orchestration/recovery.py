@@ -2,17 +2,26 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
-from datetime import datetime
 import hashlib
 import json
-from pathlib import Path
 import re
+from collections.abc import Callable
+from copy import deepcopy
+from datetime import datetime
+from pathlib import Path
 from typing import Any
 
-from agent_os_transaction_lock import TransactionLockError, acquire_transaction_lock, release_transaction_lock
+from agent_os_transaction_lock import (
+    TransactionLockError,
+    acquire_transaction_lock,
+    release_transaction_lock,
+)
 from multi_agent_orchestration.attempts import transition_attempt
-from multi_agent_orchestration.contracts import canonical_bytes, content_hash, validate_record
+from multi_agent_orchestration.contracts import (
+    canonical_bytes,
+    content_hash,
+    validate_record,
+)
 from multi_agent_orchestration.leases import expire_lease
 from multi_agent_orchestration.transactions import MAX_BYTES, _atomic, _json_bytes
 
@@ -130,7 +139,7 @@ def _valid_plan(plan: Any) -> bool:
         return False
 
 
-def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: bool) -> dict[str, Any]:
+def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: bool, *, semantic_validator: Callable[[str, bytes | None], dict[str, Any]] | None = None) -> dict[str, Any]:
     if not confirm:
         return _fail("WRITE_CONFIRMATION_REQUIRED")
     if not _valid_plan(plan):
@@ -143,6 +152,7 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
         lock = acquire_transaction_lock(runtime / "apply.lock", f"orchestration-recovery:{plan['plan_id']}")
     except TransactionLockError as error:
         return _fail(error.reason_code)
+    completed: tuple[Path, str, str | None, bytes | None] | None = None
     try:
         current = plan_recovery(storage_root, runtime, plan["input"]["transaction_id"])
         if not current.get("ok") or current.get("plan") != plan:
@@ -156,13 +166,21 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
         expected = index["before_sha256"] if isinstance(index, dict) else None
         if target is None or _current(target) is None or _current(target)[1] != expected:
             return _fail("RECOVERY_VERIFY_FAILED")
-        receipt = {"schema_version": 1, "transaction_id": plan["input"]["transaction_id"], "recovery_plan_id": plan["plan_id"], "recovery_plan_sha256": plan["content_sha256"], "status": "restored", "action": action, "target": plan["input"]["target"], "restored_sha256": expected}
-        receipt["content_sha256"] = content_hash(receipt)
+        recovered = _current(target)
+        restored = None if expected is None or recovered is None else recovered[0]
         directory = runtime / "transactions" / plan["input"]["transaction_id"]
-        _atomic(directory / "recovery-receipt.json", _json_bytes(receipt))
-        return {"ok": True, "receipt": receipt}
+        completed = directory, action, expected, restored
     finally:
         release_transaction_lock(lock)
+    if completed is None:
+        return _fail("RECOVERY_VERIFY_FAILED")
+    directory, action, expected, restored = completed
+    semantic = semantic_validator(plan["input"]["target"], restored) if semantic_validator is not None else {"ok": True, "state": "not-evaluated", "reason_codes": ["RECOVERY_BYTE_RESTORATION_ONLY"]}
+    semantic_state = semantic.get("state") if semantic.get("state") in {"not-applicable", "not-evaluated"} else "admitted" if semantic.get("ok") else "rejected"
+    receipt = {"schema_version": 1, "transaction_id": plan["input"]["transaction_id"], "recovery_plan_id": plan["plan_id"], "recovery_plan_sha256": plan["content_sha256"], "status": "restored", "action": action, "target": plan["input"]["target"], "restored_sha256": expected, "semantic_re_admission": semantic_state, "semantic_reason_codes": semantic.get("reason_codes", [])}
+    receipt["content_sha256"] = content_hash(receipt)
+    _atomic(directory / "recovery-receipt.json", _json_bytes(receipt))
+    return {"ok": True, "receipt": receipt}
 
 
 def _time(value: Any) -> datetime | None:

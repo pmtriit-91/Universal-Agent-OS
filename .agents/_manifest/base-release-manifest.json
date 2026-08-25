@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-b2-canonical-admission-lineage-working",
-  "created_at": "2026-08-25T04:09:36Z",
+  "release_id": "aos17-r2-b3-authority-aware-persistence-recovery-working",
+  "created_at": "2026-08-25T04:53:02Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c2d0c60944ee7822fe79f7cb9ab9c7a97f9a26c4"
+    "created_from_repository_head": "0dcd950666c2dd2f2eabb5db236fccfe0f9c4123"
   },
   "excluded_scopes": [
     "project/**",
@@ -1320,7 +1320,7 @@
     {
       "path": "_tools/multi_agent_orchestration/recovery.py",
       "type": "file",
-      "sha256": "46387240610969f6a8e4ab030add6dd626ef4c2b9184a264d53a20fd06958e0a"
+      "sha256": "051f1e86c561b0c2294adc32ea9682aa2f546a15a8369d4bf37ac8747f9dc47f"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "0aeeeba1e561c4223c66e5750e0733e930bc2251032e6abb74a5e3e75e48bdaf"
+      "sha256": "8bc49471f7e26e914c89daf99732b9755c859f060c6778e7112c252751118832"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1340,7 +1340,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
       "type": "file",
-      "sha256": "970c03b7f426e84121503e19b42dc90a633e8da2a0ac734d20268d07eedd5101"
+      "sha256": "b10fa1951b1b96edff1e68114c12f5316b9e940c6b30bd1148f97e5de48a2458"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
@@ -1358,6 +1358,11 @@
       "sha256": "abb7d8a9225d21551a384aa51b27f053810d573db09617327ab27f01974da356"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_authority_persistence.py",
+      "type": "file",
+      "sha256": "a7b8ba7ef443f35b589d3a61acc075fcb9ecf1415da2a2a6ae3e4ae2f53cfd20"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_capacity.py",
       "type": "file",
       "sha256": "11a538b8f08f3b2003141de6b169037cd654c2c92dbfd8e6e93e6bf82eb4e8c0"
@@ -1365,7 +1370,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_cli_mcp.py",
       "type": "file",
-      "sha256": "960873ccd1866bbc9278f3868241e35b9b64b99832285281b6055b492d7bde1c"
+      "sha256": "a1707ebf1d159320d73594d943270aa6b06e9c47008d38870bb7552c865066ae"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_completion.py",
@@ -1400,7 +1405,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_portability_recovery.py",
       "type": "file",
-      "sha256": "469e5c0c99f4cda49fbeee2f4849c00dc9f71128f135e15afce0e2f6c874d235"
+      "sha256": "6d9c24cbd8d81fe1ab8ee4a529228ac0e6d3aca597082c2c9178c21e2013ff8f"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_recovery.py",
@@ -1430,7 +1435,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
       "type": "file",
-      "sha256": "43f05501dc7a2c2afd75bc6245ba4911f19a20a5ec54204904d271639df38e4a"
+      "sha256": "057b1b6ed3ebffb62f0e14c5d637060a77c57af31443b9f3e089248c4c9f4850"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_transactions.py",
@@ -1450,7 +1455,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "d905d8728d849a3d44d5d7950357b391c7a681d8ef3f069303af16c54bf5fa1a"
+      "sha256": "404cd03fee87971635735851d41be229d7b482bfaecb0d7f5e3bc9ebd3cec605"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

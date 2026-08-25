@@ -144,6 +144,9 @@ class OrchestrationTransactions:
             candidates.extend((f"{kind}s/{path.name}", path) for path in sorted(directory.iterdir()) if path.name.endswith(".json"))
         if len(candidates) > 256:
             return [], f"{kind.upper()}_INPUT_INVALID"
+        admissions, admission_error = self._admission_receipts()
+        if admission_error is not None:
+            return [], admission_error
         records: list[tuple[str, dict[str, Any]]] = []
         for relative, path in candidates:
             current = self._current(path)
@@ -155,10 +158,45 @@ class OrchestrationTransactions:
                 return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
             if validate_record(kind, document):
                 return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
+            if (kind, document.get(identifier), relative, current[1]) not in admissions:
+                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
             records.append((relative, document))
         if len({record[identifier] for _, record in records}) != len(records):
             return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
         return records, None
+
+    def _admission_receipts(self) -> tuple[set[tuple[str, str, str, str]], str | None]:
+        transactions = self.runtime / "transactions"
+        if not transactions.exists():
+            return set(), None
+        if transactions.is_symlink() or not transactions.is_dir():
+            return set(), "TRANSACTION_PATH_UNSAFE"
+        directories = sorted(path for path in transactions.iterdir() if path.is_dir() and not path.is_symlink())
+        if len(directories) > 1024:
+            return set(), "ADMISSION_RECEIPT_SET_OVERSIZED"
+        admitted: set[tuple[str, str, str, str]] = set()
+        for directory in directories:
+            receipt_path = directory / "receipt.json"
+            if not receipt_path.exists():
+                continue
+            current = self._current(receipt_path)
+            if current is None or current[0] is None:
+                return set(), "ADMISSION_RECEIPT_INVALID"
+            try:
+                receipt = json.loads(current[0].decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return set(), "ADMISSION_RECEIPT_INVALID"
+            admission = receipt.get("admission") if isinstance(receipt, dict) else None
+            if admission is None:
+                continue
+            try:
+                intact = receipt.get("content_sha256") == content_hash(receipt)
+            except (TypeError, ValueError):
+                intact = False
+            if receipt.get("status") != "applied" or not intact or not isinstance(admission, dict) or set(admission) != {"kind", "record_id"} or admission.get("kind") not in {"graph", "lease", "attempt", "validation"} or not isinstance(admission.get("record_id"), str) or not isinstance(receipt.get("target"), str) or not isinstance(receipt.get("after_sha256"), str):
+                return set(), "ADMISSION_RECEIPT_INVALID"
+            admitted.add((admission["kind"], admission["record_id"], receipt["target"], receipt["after_sha256"]))
+        return admitted, None
 
     def _commit_record(self, operation: str, kind: str, identifier: str, relative: str, document: dict[str, Any]) -> dict[str, Any]:
         target = self._target(relative)
@@ -191,7 +229,7 @@ class OrchestrationTransactions:
             receipt["content_sha256"] = content_hash(receipt)
             _atomic(directory / "receipt.json", _json_bytes(receipt))
             return _failure("APPLY_FAILED_ROLLED_BACK")
-        receipt = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "status": "applied", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "applied_at": self.now().isoformat().replace("+00:00", "Z")}
+        receipt = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "status": "applied", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "admission": {"kind": kind, "record_id": document[identifier]}, "applied_at": self.now().isoformat().replace("+00:00", "Z")}
         receipt["content_sha256"] = content_hash(receipt)
         _atomic(directory / "receipt.json", _json_bytes(receipt))
         return {"ok": True}
@@ -350,6 +388,57 @@ class OrchestrationTransactions:
         finally:
             release_transaction_lock(lock)
 
+    def admitted_state(self, kind: str, target: str, record: Any) -> dict[str, Any]:
+        identifiers = {"lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
+        if kind not in identifiers or not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+            return _failure(f"{kind.upper()}_NOT_ADMITTED")
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", f"orchestration:verify-{kind}-state")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            inventory, error = self._record_inventory(kind, identifiers[kind])
+            if error is not None:
+                return _failure(error)
+            matched = self._member(inventory, identifiers[kind], record)
+            if matched is None or matched[0] != target:
+                return _failure(f"{kind.upper()}_NOT_ADMITTED")
+            attempt = record if kind == "attempt" else None
+            if kind == "validation":
+                attempts, error = self._record_inventory("attempt", "attempt_id")
+                if error is not None:
+                    return _failure(error)
+                attempt_match = next((item for _, item in attempts if item["attempt_id"] == record.get("attempt_id") and item["project_id"] == record.get("project_id") and item["task_id"] == record.get("task_id")), None)
+                if attempt_match is None:
+                    return _failure("VALIDATION_LINEAGE_NOT_ADMITTED")
+                attempt = attempt_match
+            if attempt is not None:
+                leases, error = self._record_inventory("lease", "lease_id")
+                if error is not None:
+                    return _failure(error)
+                bound = next((item for _, item in leases if item["lease_id"] == attempt.get("lease_id") and all(item[field] == attempt.get(field) for field in ("project_id", "task_id", "generation"))), None)
+                if bound is None:
+                    return _failure(f"{kind.upper()}_LINEAGE_NOT_ADMITTED")
+            return {"ok": True, "reason_codes": [f"{kind.upper()}_STATE_ADMITTED"]}
+        finally:
+            release_transaction_lock(lock)
+
+    def admitted_record(self, kind: str, record: Any) -> dict[str, Any]:
+        identifiers = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
+        if kind not in identifiers or not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+            return _failure(f"{kind.upper()}_NOT_ADMITTED")
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", f"orchestration:verify-{kind}-record")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            inventory, error = self._record_inventory(kind, identifiers[kind])
+            if error is not None:
+                return _failure(error)
+            return {"ok": True, "reason_codes": [f"{kind.upper()}_RECORD_ADMITTED"]} if self._member(inventory, identifiers[kind], record) is not None else _failure(f"{kind.upper()}_NOT_ADMITTED")
+        finally:
+            release_transaction_lock(lock)
+
     def plan(
         self,
         target: str,
@@ -444,6 +533,7 @@ class OrchestrationTransactions:
         state_sha256: str,
         *,
         test_fail_stage: str | None = None,
+        admission: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         if not confirm:
             return _failure("WRITE_CONFIRMATION_REQUIRED")
@@ -515,6 +605,8 @@ class OrchestrationTransactions:
             }
             if failure is not None:
                 receipt.update(error=failure, rollback_verified=rollback_verified)
+            elif admission is not None:
+                receipt["admission"] = admission
             receipt["content_sha256"] = content_hash(receipt)
             _atomic(directory / "receipt.json", _json_bytes(receipt))
             if status != "applied":

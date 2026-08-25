@@ -24,6 +24,7 @@ from multi_agent_orchestration.conflicts import (
 from multi_agent_orchestration.contracts import (
     canonical_bytes,
     content_hash,
+    state_record_kind,
     validate_record,
     validate_state_document,
 )
@@ -188,6 +189,9 @@ class OrchestrationService:
                 if not authority.get("ok"):
                     return authority
             return {"ok": True, "reason_codes": ["SERVICE_GRAPH_AUTHORIZED"]}
+        persisted = self._transactions.admitted_record("graph", graph)
+        if persisted.get("ok"):
+            return {"ok": True, "reason_codes": ["SERVICE_GRAPH_AUTHORIZED"]}
         return self._service_failure("SERVICE_GRAPH_NOT_ADMITTED")
 
     def build_graph(self, project_id: str, ledger_sha256: str, source_commit: str, generation: int, created_at: str, nodes: Any, *, authorities_by_task: Any = None) -> dict[str, Any]:
@@ -309,25 +313,51 @@ class OrchestrationService:
         operations = {"merge": lambda: merge_evidence(value), "detect-conflicts": lambda: detect_conflicts(value), "plan-resolution": lambda: plan_resolution(value, oracle)}
         return operations[operation]() if operation in operations else {"ok": False, "reason_codes": ["EVIDENCE_OPERATION_UNSUPPORTED"]}
 
+    def _validate_state_authority(self, target: Any, document: Any) -> dict[str, Any]:
+        reasons = validate_state_document(target, document)
+        if reasons:
+            return self._service_failure(reasons[0])
+        kind = state_record_kind(target)
+        if kind == "graph":
+            return self._authorize_graph(document)
+        return self._transactions.admitted_state(str(kind), str(target), document)
+
     def plan_state(self, target: str, document: dict[str, Any], state_sha256: str, expiry_seconds: int = 900) -> dict[str, Any]:
         planned = self._transactions.plan(target, document, state_sha256, expiry_seconds)
         if not planned.get("ok"):
             return planned
-        reasons = validate_state_document(target, document)
-        return self._service_failure(reasons[0]) if reasons else planned
+        admitted = self._validate_state_authority(target, document)
+        return planned if admitted.get("ok") else admitted
 
     def apply_state(self, plan: Any, confirm: bool, state_sha256: str, *, test_fail_stage: str | None = None) -> dict[str, Any]:
         if confirm and isinstance(plan, dict) and isinstance(plan.get("input"), dict):
-            reasons = validate_state_document(plan["input"].get("target"), plan["input"].get("document"))
-            if reasons:
-                return self._service_failure(reasons[0])
-        return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage)
+            admitted = self._validate_state_authority(plan["input"].get("target"), plan["input"].get("document"))
+            if not admitted.get("ok"):
+                return admitted
+        admission = None
+        if confirm and isinstance(plan, dict) and isinstance(plan.get("input"), dict):
+            document = plan["input"].get("document")
+            kind = state_record_kind(plan["input"].get("target"))
+            identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}.get(str(kind))
+            if isinstance(document, dict) and identifier is not None and isinstance(document.get(identifier), str):
+                admission = {"kind": str(kind), "record_id": document[identifier]}
+        return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
         return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id)
 
     def apply_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
-        return apply_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", plan, confirm)
+        def semantic(target: str, restored: bytes | None) -> dict[str, Any]:
+            kind = state_record_kind(target)
+            if restored is None or kind is None:
+                return {"ok": True, "state": "not-applicable", "reason_codes": ["RECOVERY_SEMANTIC_STATE_ABSENT_OR_UNSUPPORTED"]}
+            try:
+                document = json.loads(restored.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return self._service_failure("RECOVERY_SEMANTIC_DOCUMENT_INVALID")
+            return self._validate_state_authority(target, document)
+
+        return apply_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", plan, confirm, semantic_validator=semantic)
 
     def recover_orphans(self, leases: Any, attempts: Any, observed_at: str) -> dict[str, Any]:
         return recover_orphans(leases, attempts, observed_at)

@@ -58,9 +58,10 @@ def main() -> int:
         state_input = {"operation": "state", "target": "graph.json", "document": graph, "state_sha256": STATE}
         cli_plan = cli.orchestration_dispatch("plan", state_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         mcp_plan = mcp.orchestration_call("plan", state_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
-        cases.append(("C04-plan-service-result-parity", cli_plan == mcp_plan and cli_plan.get("ok") is True))
+        cases.append(("C04-plan-service-result-parity", cli_plan == mcp_plan and has(cli_plan, "SERVICE_CONTEXT_NOT_FRESH")))
         cases.append(("C05-plan-read-only", not (storage / "graph.json").exists() and not (agent / "_runtime/orchestration").exists()))
-        apply_input = {"operation": "state", "plan": cli_plan["plan"], "state_sha256": STATE}
+        raw_plan = service._transactions.plan("graph.json", graph, STATE)["plan"]
+        apply_input = {"operation": "state", "plan": raw_plan, "state_sha256": STATE}
         denied_cli = cli.orchestration_dispatch("apply", apply_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         denied_mcp = mcp.orchestration_call("apply", apply_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         cases.append(("C06-cli-confirmation-required", has(denied_cli, "WRITE_CONFIRMATION_REQUIRED") and not (storage / "graph.json").exists()))
@@ -70,14 +71,13 @@ def main() -> int:
         smuggled = dict(apply_input, confirm=True)
         cases.append(("C09-payload-cannot-grant-authority", has(mcp.orchestration_call("apply", smuggled, confirm=True, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW), "ORCHESTRATION_ADAPTER_INPUT_INVALID")))
         applied = mcp.orchestration_call("apply", apply_input, confirm=True, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
-        cases.append(("C10-mcp-confirmed-apply", applied.get("ok") is True and json.loads((storage / "graph.json").read_text()) == graph))
+        cases.append(("C10-mcp-confirmed-nonadmitted-apply-rejected", has(applied, "SERVICE_CONTEXT_NOT_FRESH") and not (storage / "graph.json").exists()))
 
         binding = {"project_id": "universal-agent-os", "task_id": "task_a", "task_sha256": STATE, "scope_sha256": STATE, "authority_sha256": STATE}
         lease = issue_lease([], binding, "worker-one", CREATED, "2026-08-23T02:10:00Z")["lease"]
         second_input = {"operation": "state", "target": "lease.json", "document": lease, "state_sha256": STATE}
-        second_plan = cli.orchestration_dispatch("plan", second_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)["plan"]
-        second_apply = cli.orchestration_dispatch("apply", {"operation": "state", "plan": second_plan, "state_sha256": STATE}, confirm=True, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
-        cases.append(("C11-cli-confirmed-apply", second_apply.get("ok") is True and json.loads((storage / "lease.json").read_text()) == lease))
+        second_plan = cli.orchestration_dispatch("plan", second_input, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
+        cases.append(("C11-cli-nonadmitted-lease-rejected", has(second_plan, "LEASE_NOT_ADMITTED") and not (storage / "lease.json").exists()))
         recovery = {"operation": "recovery", "transaction_id": "f" * 24}
         cases.append(("C12-recovery-plan-parity", cli.orchestration_dispatch("plan", recovery, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW) == mcp.orchestration_call("plan", recovery, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)))
 
