@@ -1,37 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-b1-canonical-lease-admission",
-      "title": "Make canonical lease admission state-owned and race-safe",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "7e22288680762b28fb83694b72e382f71e758bb7",
-      "status": "active",
-      "claimed_at": "2026-08-25T03:52:28Z",
-      "updated_at": "2026-08-25T03:55:37Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-d548bd05417fafb7da38eec0.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-        "docs/work-governance-contract.md",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/leases.py",
-        ".agents/_tools/agent_os_transaction_lock.py",
-        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2fddd666a04e460bf33c3173abc06cb11efb6f57264d5a04edec9e6228daf115"
+    "sha256": "050263354e8ef98f24c58616c0f8a5dff58a161c2ad69e925d8aa19db4a595de"
   }
 }

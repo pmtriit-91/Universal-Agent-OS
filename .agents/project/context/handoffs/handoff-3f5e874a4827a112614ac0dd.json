@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3f5e874a4827a112614ac0dd",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-b1-canonical-lease-admission",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162",
+  "created_at": "2026-08-25T03:57:37Z",
+  "verified_outcomes": [
+    "B1 canonical lease admission is implemented without a new database, schema or lock framework: the public service ignores caller-provided existing state and derives lease overlap/generation from .agents/project/orchestration lease records while holding the existing kernel-backed orchestration apply.lock.",
+    "Issue, heartbeat, renew, expire, revoke and reclaim now transition canonical application-owned lease records; every successful transition creates the existing recovery-compatible backup index and terminal runtime receipt under .agents/_runtime/orchestration/transactions.",
+    "Duplicate active issuance is rejected, expired and revoked histories advance generation, reclaim validates the expired source and advances from the complete canonical history, and corrupt canonical lease state fails closed.",
+    "The bounded two-service race matrix was replayed three times: exactly one same-task admission won, the loser failed with LEASE_ACTIVE_OVERLAP or TRANSACTION_LOCK_BUSY, and exactly one canonical lease record existed after each race.",
+    "Focused lease admission passed 8/8; final dynamically discovered orchestration suite passed 314/314 across 21 drivers, including transaction 17/17, recovery 17/17, portability/recovery 18/18 and adversarial 20/20.",
+    "Final Review found no B1 blocker: source/test growth is 222/480 lines, direct _tools cardinality remains 40/40, Core integrity is 514/514 and content checkpoint 7e222886 has transaction SHA-256 1bbebaa73ea8d6665bb87f26a9a00ce96d8fa1df74889954636c3d42fe5e5d10.",
+    "No hosted CI was dispatched, no AOS-18 work was opened and the pure issue_lease primitive remains unchanged for deterministic simulation/unit use."
+  ],
+  "unresolved_risks": [
+    "B2 must require canonical admitted membership for lease, attempt and validation lineage; B1 canonicalizes lease state but does not yet make all downstream artifacts membership-aware.",
+    "B3 must enforce the same semantic admission contract at generic plan/apply persistence and recovery boundaries."
+  ],
+  "next_action": "Refresh Context Memory, then claim B2 from a fresh base and implement the minimal persisted membership chain canonical lease to admitted attempt/lifecycle to canonical validation to completion eligibility without signatures or stronger evidence attestation.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-d548bd05417fafb7da38eec0.json",
+      "sha256": "fcd4132fda507f4803233bd0a549d8f0c257e10214e83c0f78aee44bca4ff4b3",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+      "sha256": "7b25f68eda7865a78ce10824069814bded56a6f1fedb623bf7dec549aed8790f",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "1bbebaa73ea8d6665bb87f26a9a00ce96d8fa1df74889954636c3d42fe5e5d10",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "2f580e3312f946b091df88841df3c59859c2d3886e0b8275246b1732c88b92d0",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "02f4f37b1be0f7a574b95c1aac8378e18007ad80cdcd48ba98ef6db7bdd7bc24",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+      "sha256": "2875678d801cf708c083ea2fc1182a3c4aaccc438ee1bf18fc981d8587323746",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "df690b942f443f7c22a0af25bcbc30bbbbecadc4de89e27da81019ef9593bfb9",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": ".agents/_tools/agent_os_transaction_lock.py",
+      "sha256": "9efd4acd6274e7cedec7103ceffddfc44b7e67238e76142d69210a0025d5aa5e",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "0f31e62ed864af47acfa5f2a60da11ade190b162"
+    }
+  ],
+  "content_sha256": "1fda6ccf75da9a5b7141f0ba95a15a28e2f1066cabcd4b366b3d568ad29eeaea"
+}
