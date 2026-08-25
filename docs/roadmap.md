@@ -440,15 +440,16 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE /
-ADMISSION / CONTEXT-PROJECTION GAPS.** R1 implementation và local evidence vẫn là
-historical input nhưng không còn terminal acceptance authority. R2 finite graph
+Trạng thái: **R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT.** R1
+implementation và local evidence vẫn là historical input, không phải terminal
+acceptance authority. R2 finite graph
 `G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3` sửa Context currentness,
 graph provenance/readiness, canonical lease/artifact admission lineage,
 authority-aware persistence/recovery và boot projection drift. Kế hoạch authority:
 [`aos17-r2-remediation-plan.md`](evolution/aos-17/analysis/aos17-r2-remediation-plan.md).
 Hosted proof vẫn deferred-owned sang AOS-19; không hosted dispatch, canonical verified
-release, phase acceptance hoặc AOS-18 authority được tạo bởi R2 activation.
+release, phase acceptance hoặc AOS-18 authority được tạo. Terminal artifact:
+[`handoff.md`](evolution/aos-17/handoff.md).
 
 R1 local source composition tại `97fec23` đạt `294/294` trên `18/18` driver; record
 [`aos17-r1-remediation-verification.json`](evolution/aos-17/evidence/aos17-r1-remediation-verification.json)

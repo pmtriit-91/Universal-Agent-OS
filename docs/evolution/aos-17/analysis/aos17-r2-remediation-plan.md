@@ -1,6 +1,6 @@
 # AOS17-R2 — Kế hoạch remediation canonical provenance và admission
 
-Trạng thái: **E2 PASS_AFTER_REMEDIATION — E3 TERMINAL ALIGNMENT REQUIRED**
+Trạng thái: **R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT**
 
 Authority mở lane: Team Lead Full Goal
 `TL-AOS17-R2-FULL-GOAL-2026-08-25`, được kiểm lại tại exact HEAD
@@ -118,3 +118,6 @@ E3 chỉ được đặt
 `R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT`. Không tự đặt
 `COMPLETE`, current `LOCAL_VERIFIED_BASELINE`, Team Lead `FINAL REVIEW PASS`,
 `VERIFIED RELEASE` hoặc mở AOS-18.
+
+E3 terminal artifact: [`../handoff.md`](../handoff.md). Canonical Context phải phản
+chiếu đúng trần này và active task count `0` sau durable handoff/refresh.

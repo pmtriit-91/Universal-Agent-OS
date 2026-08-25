@@ -8,11 +8,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 `REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE / ADMISSION /
-  CONTEXT-PROJECTION GAPS`.** Team Lead post-R1 adjudication tại exact HEAD
+- **AOS-17 `R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT`.** Team
+  Lead post-R1 adjudication tại exact HEAD
   `9af11ab5` xác nhận ba root: orchestration chưa dùng đầy đủ canonical Context
   currentness; graph/readiness và lease/artifact membership còn caller-influence;
-  boot hot current-phase còn nói `COMPLETE / LOCAL_VERIFIED_BASELINE` trái current
+  boot hot current-phase từng nói `COMPLETE / LOCAL_VERIFIED_BASELINE` trái current
   charter/status. R2 finite graph là
   `G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3`. G0–B3 đã có content checkpoint,
   Final Review và durable handoff; E1 fresh local evidence đạt ma trận 12 R2 blind
@@ -20,14 +20,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   portability `83/83`, attempt một và zero retry. E2 current cumulative review đã
   falsify normative history, R1 và toàn R2; fresh orchestration `328/328` cùng
   package/update `5/5` trả `PASS_AFTER_REMEDIATION`, không có material defect mới
-  ngoài R2. Gate chỉ mở E3 terminal alignment/handoff. Hot Context đã đúng current
-  authority ceiling nhưng progress narration còn “G0 active”; E3 phải supersede qua
-  canonical transaction. R1 implementation/evidence vẫn historical, không phải
+  ngoài R2. E3 final envelope đạt behavioral `67/67`, portability `83/83` trên
+  `11/11` shard và orchestration `328/328`, attempt một, zero retry. Canonical
+  terminal handoff/refresh bind trạng thái này và để active task count `0`.
+  R1 implementation/evidence vẫn historical, không phải
   current acceptance. Hosted proof tiếp tục deferred-owned sang AOS-19; AOS-18 chưa
   mở. Kế hoạch:
   [AOS17-R2 remediation](../evolution/aos-17/analysis/aos17-r2-remediation-plan.md);
   [machine evidence](../evolution/aos-17/evidence/aos17-r2-remediation-verification.json);
-  [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md).
+  [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md);
+  [R2 terminal handoff](../evolution/aos-17/handoff.md). Đây chưa phải Team Lead
+  acceptance, verified release, current Local-Verified Baseline hoặc phase COMPLETE.
 
 - **Historical AOS-17 closeout và R1 trace; không phải current state authority.** R1
   terminal remediation đã được triển khai và handoff, sau đó bị Team Lead post-R1

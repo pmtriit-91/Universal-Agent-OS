@@ -1,7 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE /
-ADMISSION / CONTEXT-PROJECTION GAPS**
+Trạng thái: **R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -98,6 +97,10 @@ Gate chỉ mở E3 terminal alignment. Hot Context đã đúng authority ceiling
 progress narration “G0 active”; E3 phải supersede canonically. Chưa có
 hosted/cross-platform PASS, canonical verified release, phase completion hoặc AOS-18
 authority.
+
+E3 terminal artifact tại [`handoff.md`](handoff.md) đóng bounded R2 graph và giữ
+Team Lead post-R2 audit là authority kế tiếp. Trạng thái này không phải phase
+acceptance, verified release hoặc current Local-Verified Baseline.
 
 ## W5 witnessed host boundary
 
