@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-e1-adversarial-verification` — Record fresh AOS17-R2 adversarial verification (owner: `Agent OS Codex`, base: `5031a8863297`)
+- `aos17-r2-e1-adversarial-verification` — Record fresh AOS17-R2 adversarial verification (owner: `Agent OS Codex`, base: `a20edbd752b3`)
