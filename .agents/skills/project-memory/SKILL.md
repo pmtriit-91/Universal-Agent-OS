@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-a2-canonical-graph-provenance` — Bind canonical graph provenance and readiness (owner: `Agent OS Codex`, base: `c13baeddee89`)
+- `aos17-r2-a2-canonical-graph-provenance` — Bind canonical graph provenance and readiness (owner: `Agent OS Codex`, base: `c0af4adeccc9`)
