@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000398",
+  "sequence": 398,
+  "records": [
+    {
+      "id": "aos17-r2-e3-terminal-handoff",
+      "title": "Align and hand off AOS17-R2 terminal state",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "b60e30c08be8b0d7993add0530a563b8f027effc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T07:20:04Z",
+      "updated_at": "2026-08-25T07:39:31Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-92206f544293fc1b24132a35.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000397",
+  "successor": null
+}
