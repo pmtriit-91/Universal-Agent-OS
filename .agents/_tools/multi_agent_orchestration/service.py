@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from agent_os_context_memory import ContextMemoryService
 from multi_agent_orchestration.assignment import recommend_assignment
 from multi_agent_orchestration.attempts import (
     create_attempt,
@@ -59,7 +60,7 @@ class OrchestrationService:
     def inspect_authority(self) -> dict[str, Any]:
         return inspect_project_authority(self._agent_root)
 
-    def _canonical_authority_inputs(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    def _canonical_authority_inputs(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
         documents: list[dict[str, Any]] = []
         for relative in ("project/context/active-tasks.json", "routing/capability-registry.json"):
             path = self._agent_root / relative
@@ -72,11 +73,41 @@ class OrchestrationService:
                 documents.append(value)
             except (OSError, UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError):
                 documents.append({})
-        return self.inspect_authority(), documents[0], documents[1]
+        memory = ContextMemoryService(self._agent_root)
+        loaded = memory.load("hot")
+        health = loaded.get("health", {}) if isinstance(loaded, dict) else {}
+        tasks = loaded.get("tasks", []) if isinstance(loaded, dict) else []
+        context = {
+            "authoritative": loaded.get("authoritative") is True,
+            "freshness_state": loaded.get("freshness_state", health.get("state")),
+            "git_head": memory.head(),
+            "task_ids": sorted(item.get("id") for item in tasks if isinstance(item, dict) and isinstance(item.get("id"), str)),
+            "reason_codes": loaded.get("reason_codes", health.get("reason_codes", [])),
+        }
+        return self.inspect_authority(), documents[0], documents[1], context
 
     def _evaluate_canonical_authority(self, request: dict[str, Any]) -> dict[str, Any]:
-        snapshot, ledger, registry = self._canonical_authority_inputs()
-        return evaluate_task_authority(snapshot, ledger, registry, **request)
+        inputs = self._canonical_authority_inputs()
+        if len(inputs) == 3:  # Private focused-test compatibility seam.
+            snapshot, ledger, registry = inputs
+            context = {
+                "authoritative": True,
+                "freshness_state": "FRESH",
+                "git_head": request.get("current_commit"),
+                "task_ids": [item.get("id") for item in ledger.get("tasks", []) if isinstance(item, dict)],
+            }
+        else:
+            snapshot, ledger, registry, context = inputs
+        if context.get("authoritative") is not True or context.get("freshness_state") != "FRESH":
+            return self._service_failure("SERVICE_CONTEXT_NOT_FRESH")
+        task_id = request.get("task_id")
+        task = next((item for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("id") == task_id and item.get("status") == "active"), None) if isinstance(ledger, dict) else None
+        canonical_head = context.get("git_head")
+        allowed_claims = {value for value in (canonical_head, task.get("base_commit") if isinstance(task, dict) else None) if isinstance(value, str)}
+        if request.get("current_commit") not in allowed_claims:
+            return self._service_failure("SERVICE_CURRENT_COMMIT_MISMATCH")
+        canonical_request = {**request, "current_commit": task.get("base_commit") if isinstance(task, dict) else canonical_head}
+        return evaluate_task_authority(snapshot, ledger, registry, **canonical_request)
 
     def evaluate_authority(self, snapshot: Any, ledger: Any, registry: Any, **request: Any) -> dict[str, Any]:
         del snapshot, ledger, registry

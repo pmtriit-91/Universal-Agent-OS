@@ -47,6 +47,7 @@
       "owner": "multi-agent-orchestration-service",
       "role": "canonical-host-neutral-authority-validated-application-and-runtime-boundary",
       "depends_on": [
+        "_tools/agent_os_context_memory.py",
         "_tools/multi_agent_orchestration/assignment.py",
         "_tools/multi_agent_orchestration/attempts.py",
         "_tools/multi_agent_orchestration/authority.py",

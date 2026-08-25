@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-e3-terminal-handoff-working",
-  "created_at": "2026-08-25T01:32:07Z",
+  "release_id": "aos17-r2-a1-canonical-currentness-working",
+  "created_at": "2026-08-25T02:56:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "91caf0f817b33fa543c8c09abf9a7cbdc168bc3f"
+    "created_from_repository_head": "47b60eb66c0673961c476812f3a9b40282b0e5f5"
   },
   "excluded_scopes": [
     "project/**",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "81df3f6207ac484a43088a708ee7d5ac05c209b8677f3629908ec423f3976faf"
+      "sha256": "dadaf46a6b775bdb283e803d8ab1aa7d2a58557ecbe1a5b018ba63c9dabf4c2e"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
@@ -1405,7 +1405,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service.py",
       "type": "file",
-      "sha256": "22776438a7fee5a89d72b00db4b28696b9a7c0b3b349605a5d7856bbbd1757f3"
+      "sha256": "38845ebb73f64fe2e83f90fc085af36d5ad5bfd731133f67002bfc3c96aba179"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
@@ -1425,7 +1425,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "96aed0b0735175bb92deff5dc0a1fd1aa8748e70106ab4667524d156473b9d3e"
+      "sha256": "305feca01d1a302d5fe8767d71cc2d2b35900a4302e46034380e52bbbd073428"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
