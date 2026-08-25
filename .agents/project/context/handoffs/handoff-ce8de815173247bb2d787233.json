@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ce8de815173247bb2d787233",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r1-e3-terminal-handoff",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa",
+  "created_at": "2026-08-25T01:41:32Z",
+  "verified_outcomes": [
+    "AOS17-R1 terminal documentation now records exactly REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION; it does not claim hosted PASS, canonical verified release, phase completion, final acceptance or AOS-18 authority.",
+    "E2 cumulative review remains PASS_AFTER_REMEDIATION with zero blocker, zero new out-of-scope material finding and zero unowned material finding; durable predecessor handoff is handoff-43263df9c52c84fd316aec96.",
+    "Fresh E3 local behavioral verification passed 67/67 and offline portability passed 83/83 on 11/11 shards, attempt one and zero automatic retry; summary SHA-256 values are 471b840f21c219dcfa2bbe262398bc80c0406e291ddba78c3738497e535f653d and fd363ca6b87700596b88804185904f655c14a3909f7546ce4278199782c76f4b.",
+    "All 18 orchestration drivers passed 294/294 current cases, including adversarial 20/20 and declared critical recovery 5/5; recovery layers remain separately evidenced.",
+    "E3 Final Review passed for the exact documentation-only handoff scope: capacity was ADMITTED at zero source/test growth and 9 documentation lines against the 120-line ceiling; tooling-topology, documentation-governance, phase-review, diff and Core 511/511 checks passed.",
+    "Lifecycle was BOUND, Genesis revision 2 confirmed with constitutional authority available, and no hosted CI was dispatched or push performed during R1."
+  ],
+  "unresolved_risks": [
+    "Hosted Ubuntu/macOS/Windows proof remains deferred-owned to AOS-19 after the historical pre-execution billing/spending-limit failure; no hosted dispatch is authorized in this handoff.",
+    "Local/offline evidence does not establish real-host, distributed, non-Git, field-maturity or absolute-safety claims.",
+    "Context Memory still discloses 23 historical unrecoverable evidence references that predate R1 and are not current R1 failures.",
+    "Team Lead adjudication remains required before any higher AOS-17 status; AOS-18 remains unopened."
+  ],
+  "next_action": "STOP after durable Context refresh and return CODEX_FULL_GOAL_RETURN for Team Lead adjudication; do not dispatch hosted CI, push, open AOS-18 or promote a verified release from this handoff.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-43263df9c52c84fd316aec96.json",
+      "sha256": "fb708bf6ad4b537f3d80e5a00b9317f2f8805927cb98d7f9b4fa295efa739441",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "41668f2f7c9462660c7dc58679e0780a142738bbffa03d808a3684074f5ac0f0",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "e1bf18e0f60a036fd24f8771b3a5ae8f906293c87dfb0c329d99aa020819ced9",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "19abebc250fd5edd4969acc6b85fe10d11200b40deb736b31ec170aa4d170a9b",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "89976e4d6b6c68eff11aeb5c5774ab118f6ca9c503b4df2dd520990ca8d5009a",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r1-remediation-verification.json",
+      "sha256": "303cde50c48f04bbd9b2982ceb4deb9d9048e6fdc32e45ca391f4343268d7d82",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "7cdfc634440463fe772598f24e6ade53d55c18c70daaa9ae28278d7f5c69b0b3",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "580559aee1dea1ad84c6a84235e1881f88822d87e8cfbb01020f90591a6e788f",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "970c03b7f426e84121503e19b42dc90a633e8da2a0ac734d20268d07eedd5101",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "469e5c0c99f4cda49fbeee2f4849c00dc9f71128f135e15afce0e2f6c874d235",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "90773d67f12c1c340fd2aa40f291a9d0f63090fdc4d25b9efdf75c51b75b680b",
+      "git_commit": "2b8f1f3ef5c4d2ca8ef9b2170b9b06003bfb3efa"
+    }
+  ],
+  "content_sha256": "99d6f86a60ed589f288a047cdf7549621388ed795c0d39f2e1c1d7a40f81ea9a"
+}
