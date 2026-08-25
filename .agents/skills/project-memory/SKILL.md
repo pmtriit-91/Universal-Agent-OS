@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-1-g0-governance-activation` — Activate AOS17-R2.1 durable-admission and atomic-currentness remediation (owner: `Agent OS Codex`, base: `1ead543af881`)
+- `aos17-r2-1-g0-governance-activation` — Activate AOS17-R2.1 durable-admission and atomic-currentness remediation (owner: `Agent OS Codex`, base: `dfe6cc6c065b`)
