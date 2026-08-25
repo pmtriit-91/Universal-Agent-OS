@@ -17,10 +17,10 @@
         ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "2ac1054b9297144fc8ccecb45662755dec766720",
+      "base_commit": "0d82c5a20546bb5aa115ba846aacbc045f979e9a",
       "status": "active",
       "claimed_at": "2026-08-25T04:41:35Z",
-      "updated_at": "2026-08-25T04:41:35Z",
+      "updated_at": "2026-08-25T06:32:57Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-b01df10914eaa243f6e94286.json",
         "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
@@ -30,7 +30,13 @@
         ".agents/_tools/multi_agent_orchestration/recovery.py",
         ".agents/_tools/multi_agent_orchestration/contracts.py",
         ".agents/_tools/agent_os_cli.py",
-        ".agents/_tools/agent_os_mcp_server.py"
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],

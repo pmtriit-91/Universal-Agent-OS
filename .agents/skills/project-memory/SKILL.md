@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-b3-authority-aware-persistence-recovery` — Enforce authority-aware persistence and recovery semantics (owner: `Agent OS Codex`, base: `2ac1054b9297`)
+- `aos17-r2-b3-authority-aware-persistence-recovery` — Enforce authority-aware persistence and recovery semantics (owner: `Agent OS Codex`, base: `0d82c5a20546`)
