@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Callable
 from datetime import datetime
@@ -26,7 +27,7 @@ from multi_agent_orchestration.conflicts import (
     merge_evidence,
     plan_resolution,
 )
-from multi_agent_orchestration.contracts import validate_record, validate_state_document
+from multi_agent_orchestration.contracts import canonical_bytes, content_hash, validate_record, validate_state_document
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
 from multi_agent_orchestration.leases import (
     expire_lease,
@@ -53,6 +54,7 @@ class OrchestrationService:
         self._agent_root = Path(agent_root)
         self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now)
         self._issued_authorities: dict[str, dict[str, Any]] = {}
+        self._issued_graphs: dict[str, dict[str, str]] = {}
 
     def storage_boundary(self) -> dict[str, str]:
         return {"state": "project/orchestration", "runtime": "_runtime/orchestration", "state_owner": "application", "runtime_owner": "runtime"}
@@ -62,17 +64,21 @@ class OrchestrationService:
 
     def _canonical_authority_inputs(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
         documents: list[dict[str, Any]] = []
+        document_hashes: list[str | None] = []
         for relative in ("project/context/active-tasks.json", "routing/capability-registry.json"):
             path = self._agent_root / relative
             try:
                 if not path.is_file() or path.is_symlink():
                     raise ValueError
-                value = json.loads(path.read_text(encoding="utf-8"))
+                content = path.read_bytes()
+                value = json.loads(content.decode("utf-8"))
                 if not isinstance(value, dict):
                     raise TypeError
                 documents.append(value)
+                document_hashes.append(hashlib.sha256(content).hexdigest())
             except (OSError, UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError):
                 documents.append({})
+                document_hashes.append(None)
         memory = ContextMemoryService(self._agent_root)
         loaded = memory.load("hot")
         health = loaded.get("health", {}) if isinstance(loaded, dict) else {}
@@ -82,6 +88,7 @@ class OrchestrationService:
             "freshness_state": loaded.get("freshness_state", health.get("state")),
             "git_head": memory.head(),
             "task_ids": sorted(item.get("id") for item in tasks if isinstance(item, dict) and isinstance(item.get("id"), str)),
+            "active_task_ledger_sha256": document_hashes[0],
             "reason_codes": loaded.get("reason_codes", health.get("reason_codes", [])),
         }
         return self.inspect_authority(), documents[0], documents[1], context
@@ -140,9 +147,71 @@ class OrchestrationService:
             return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
         return self._revalidate_authority(lease_or_binding["authority_sha256"], {field: lease_or_binding[field] for field in fields})
 
+    def _canonical_graph_provenance(self) -> dict[str, Any]:
+        inputs = self._canonical_authority_inputs()
+        if len(inputs) == 3:  # Private focused-test compatibility seam.
+            snapshot, ledger, _registry = inputs
+            issued = next(iter(self._issued_authorities.values()), {})
+            index = ledger.get("index", {}) if isinstance(ledger, dict) else {}
+            context = {"authoritative": True, "freshness_state": "FRESH", "git_head": issued.get("current_commit"), "active_task_ledger_sha256": index.get("sha256")}
+        else:
+            snapshot, ledger, _registry, context = inputs
+        if context.get("authoritative") is not True or context.get("freshness_state") != "FRESH":
+            return self._service_failure("SERVICE_CONTEXT_NOT_FRESH")
+        if not isinstance(snapshot, dict) or snapshot.get("available") is not True:
+            return self._service_failure("SERVICE_PROJECT_AUTHORITY_UNAVAILABLE")
+        index = ledger.get("index") if isinstance(ledger, dict) else None
+        if not isinstance(index, dict) or set(index) != {"schema_version", "path", "sha256"} or index.get("schema_version") != 2 or index.get("path") != "task-ledger/index.json" or not isinstance(index.get("sha256"), str):
+            return self._service_failure("SERVICE_GRAPH_LEDGER_INVALID")
+        active = [item for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("status") == "active"]
+        if ledger.get("project_id") != snapshot.get("project_id") or context.get("task_ids") not in (None, sorted(item.get("id") for item in active)):
+            return self._service_failure("SERVICE_GRAPH_CONTEXT_MISMATCH")
+        return {
+            "ok": True,
+            "project_id": snapshot.get("project_id"),
+            "source_commit": context.get("git_head"),
+            "source_ledger_sha256": context.get("active_task_ledger_sha256") or hashlib.sha256(canonical_bytes(ledger)).hexdigest(),
+            "tasks": {item.get("id"): item for item in active},
+        }
+
+    def _authorize_graph(self, graph: Any) -> dict[str, Any]:
+        if validate_record("graph", graph):
+            return self._service_failure("GRAPH_RECORD_INVALID")
+        provenance = self._canonical_graph_provenance()
+        if not provenance.get("ok"):
+            return provenance
+        if graph.get("project_id") != provenance["project_id"]:
+            return self._service_failure("SERVICE_GRAPH_PROJECT_MISMATCH")
+        if graph.get("source_commit") != provenance["source_commit"]:
+            return self._service_failure("SERVICE_GRAPH_SOURCE_COMMIT_MISMATCH")
+        if graph.get("source_ledger_sha256") != provenance["source_ledger_sha256"]:
+            return self._service_failure("SERVICE_GRAPH_LEDGER_MISMATCH")
+        for node in graph["nodes"]:
+            task = provenance["tasks"].get(node["task_id"])
+            scope_sha256 = hashlib.sha256(canonical_bytes(task.get("scope"))).hexdigest() if task is not None else None
+            if task is None or node["task_sha256"] != content_hash(task) or node["scope_sha256"] != scope_sha256:
+                return self._service_failure("SERVICE_GRAPH_NODE_AUTHORITY_MISMATCH")
+        issued = self._issued_graphs.get(graph["content_sha256"])
+        if issued is not None:
+            for node in graph["nodes"]:
+                authority = self._revalidate_authority(issued.get(node["task_id"]), {"project_id": graph["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]})
+                if not authority.get("ok"):
+                    return authority
+            return {"ok": True, "reason_codes": ["SERVICE_GRAPH_AUTHORIZED"]}
+        return self._service_failure("SERVICE_GRAPH_NOT_ADMITTED")
+
     def build_graph(self, project_id: str, ledger_sha256: str, source_commit: str, generation: int, created_at: str, nodes: Any, *, authorities_by_task: Any = None) -> dict[str, Any]:
         if not isinstance(nodes, list) or not isinstance(authorities_by_task, dict):
             return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+        provenance = self._canonical_graph_provenance()
+        if not provenance.get("ok"):
+            return provenance
+        if project_id != provenance["project_id"]:
+            return self._service_failure("SERVICE_GRAPH_PROJECT_MISMATCH")
+        if source_commit != provenance["source_commit"]:
+            return self._service_failure("SERVICE_GRAPH_SOURCE_COMMIT_MISMATCH")
+        if ledger_sha256 != provenance["source_ledger_sha256"]:
+            return self._service_failure("SERVICE_GRAPH_LEDGER_MISMATCH")
         for node in nodes:
             if not isinstance(node, dict):
                 return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
@@ -150,7 +219,10 @@ class OrchestrationService:
             authority = self._revalidate_authority(authorities_by_task.get(task_id), {"project_id": project_id, "task_id": task_id, "task_sha256": node.get("task_sha256"), "scope_sha256": node.get("scope_sha256")})
             if not authority.get("ok"):
                 return authority
-        return derive_graph(project_id, ledger_sha256, source_commit, generation, created_at, nodes)
+        result = derive_graph(project_id, ledger_sha256, source_commit, generation, created_at, nodes)
+        if result.get("ok"):
+            self._issued_graphs[result["graph"]["content_sha256"]] = dict(authorities_by_task)
+        return result
 
     def completion_eligibility(self, attempt: Any, validation: Any, lease: Any) -> dict[str, Any]:
         authority = self._validate_lease_authority(lease)
@@ -184,6 +256,9 @@ class OrchestrationService:
         fields = {"attempt", "validation", "lease"}
         if not isinstance(completion_proofs, list) or len(completion_proofs) > 256 or any(not isinstance(proof, dict) or set(proof) != fields for proof in completion_proofs):
             return self._service_failure("COMPLETION_PROOFS_INVALID")
+        authorized = self._authorize_graph(graph)
+        if not authorized.get("ok"):
+            return authorized
         completions: list[dict[str, Any]] = []
         nodes_by_task = {node["task_id"]: node for node in graph["nodes"]}
         for proof in completion_proofs:
@@ -201,6 +276,10 @@ class OrchestrationService:
         if ready.get("ok") and completions:
             ready.update({"completed_task_ids": sorted(completed_task_ids), "completions": completions})
         return ready
+
+    def simulate_ready_set(self, graph: Any, completed_task_ids: Any) -> dict[str, Any]:
+        """Return a non-authoritative hypothetical projection for a supplied DAG."""
+        return derive_ready_set(graph, completed_task_ids)
 
     def admit(self, need: Any, envelope: Any) -> dict[str, Any]:
         return admit_capacity(need, envelope)

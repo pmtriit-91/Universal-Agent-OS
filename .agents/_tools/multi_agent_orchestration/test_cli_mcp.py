@@ -43,7 +43,11 @@ def main() -> int:
         mcp_ready = mcp.orchestration_call("read", ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         cases.append(("C01-cli-service-read-parity", cli_ready == direct_ready))
         cases.append(("C02-mcp-service-read-parity", mcp_ready == direct_ready))
-        cases.append(("C03-adapter-read-parity", cli_ready == mcp_ready and cli_ready.get("ready") == ["task_a"]))
+        simulated = {"operation": "simulate-ready-set", "graph": graph, "completed_task_ids": []}
+        direct_simulated = service.simulate_ready_set(graph, [])
+        cli_simulated = cli.orchestration_dispatch("read", simulated, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
+        mcp_simulated = mcp.orchestration_call("read", simulated, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
+        cases.append(("C03-canonical-versus-simulation-read-parity", cli_ready == mcp_ready == direct_ready and has(direct_ready, "SERVICE_CONTEXT_NOT_FRESH") and cli_simulated == mcp_simulated == direct_simulated and cli_simulated.get("ready") == ["task_a"]))
         legacy_ready = {"operation": "ready-set", "graph": graph, "completed_task_ids": []}
         cases.append(("C03b-legacy-completed-ids-rejected", has(cli.orchestration_dispatch("read", legacy_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW), "ORCHESTRATION_ADAPTER_INPUT_INVALID") and has(mcp.orchestration_call("read", legacy_ready, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW), "ORCHESTRATION_ADAPTER_INPUT_INVALID")))
         mixed_ready = {**ready, "completed_task_ids": []}
