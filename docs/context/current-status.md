@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-24
+Cập nhật: 2026-08-25
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,15 +8,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 REMEDIATION_REQUIRED; AOS17-R1 E2 đã trả
-  `PASS_AFTER_REMEDIATION`, E3 chưa claim.** Current review end `9107349` phủ
+- **AOS-17 `REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION`.** E2
+  trả `PASS_AFTER_REMEDIATION`; E3 đã đóng gói terminal remediation handoff và chỉ
+  hoàn tất sau canonical Context handoff + refresh. Current review end `9107349` phủ
   normative range `c66b3a5..9107349` và R1 range `7eb646a..9107349`; fresh local
   behavioral `67/67`, portability `83/83` trên `11/11` shard và orchestration
   `294/294` trên `18/18` driver đều pass, zero automatic retry. Review còn `0`
   blocker, `0` unowned material finding; hosted gap tiếp tục deferred-owned sang
-  AOS-19. E2 chỉ cho phép E3 sau durable handoff + Context refresh, không tạo hosted
-  PASS, canonical verified release, phase `COMPLETE` hoặc AOS-18 authority. Terminal
-  ceiling là `REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION`.
+  AOS-19. Terminal handoff không tạo hosted PASS, canonical verified release, phase
+  `COMPLETE`, final acceptance hoặc AOS-18 authority.
   Evidence: [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md)
   và [machine companion](../evolution/aos-17/evidence/cumulative-phase-review.json).
 
@@ -938,11 +938,11 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-AOS17-R1 G0 phải content commit, Final Review, durable handoff và Context refresh
-trước A1. Sau đó chỉ successor có dependency satisfied mới được fresh Capacity
-replay và claim; không tự activate cả graph. Không dispatch hosted AOS-17, không
-build verified release, không claim T1h2, không đổi timeout/source từ historical
-`UNKNOWN`, không mở AOS-18. Hosted promotion vẫn là deferred acceptance của AOS-19.
+Dừng execution sau durable E3 terminal handoff và Context refresh; trả consolidated
+`CODEX_FULL_GOAL_RETURN` cho Team Lead post-execution audit/adjudication. Không
+dispatch hosted AOS-17, không build verified release, không restore `COMPLETE` hoặc
+`FINAL REVIEW PASS`, không mở AOS-18. Hosted promotion vẫn là deferred acceptance
+của AOS-19.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu

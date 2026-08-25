@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 E2 PASS_AFTER_REMEDIATION; E3 chưa claim**
+Trạng thái: **REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -35,10 +35,10 @@ bộ evidence lịch sử vẫn hợp lệ trong declared envelope của nó; au
 lịch sử thành chưa từng có implementation. Bounded remediation graph hiện hành là
 `G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`, được route tại
 [`analysis/aos17-r1-remediation-plan.md`](analysis/aos17-r1-remediation-plan.md).
-G0–B2 và E1 đã có content checkpoint, Final Review và terminal handoff riêng. E2
-review trên current HEAD trả `PASS_AFTER_REMEDIATION`, `0` blocker và `0` unowned
-material finding; E3 terminal handoff chưa được claim. Gate không khôi phục release,
-hosted/cross-platform hoặc phase-complete authority.
+G0–E1 đã có content checkpoint, Final Review và terminal handoff riêng. E2 review
+trả `PASS_AFTER_REMEDIATION`, `0` blocker và `0` unowned material finding; E3 đã
+đóng gói terminal remediation handoff và chờ Team Lead adjudication. Gate/handoff
+không khôi phục release, hosted/cross-platform hoặc phase-complete authority.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
@@ -175,7 +175,7 @@ Các warning historical unrecoverable vẫn được disclose trong machine evid
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | Historical T1k/T1n/T2 evidence preserved; current authority `REMEDIATION_REQUIRED` under R1 |
+| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | R1 remediation implemented; awaiting Team Lead adjudication; hosted proof deferred-owned |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).

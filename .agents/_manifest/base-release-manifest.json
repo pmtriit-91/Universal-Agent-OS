@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r1-e2-cumulative-final-review-working",
-  "created_at": "2026-08-24T11:18:24Z",
+  "release_id": "aos17-r1-e3-terminal-handoff-working",
+  "created_at": "2026-08-25T01:32:07Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "9107349615dd3369ababd25fc9510ad35f12f448"
+    "created_from_repository_head": "91caf0f817b33fa543c8c09abf9a7cbdc168bc3f"
   },
   "excluded_scopes": [
     "project/**",

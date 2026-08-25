@@ -440,18 +440,18 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — AOS17-R1 E2 cumulative/Final Review đã trả
-`PASS_AFTER_REMEDIATION`; E3 terminal handoff chưa claim. Prior Local-Verified
+Trạng thái: **REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD ADJUDICATION. E2
+cumulative/Final Review trả `PASS_AFTER_REMEDIATION`; E3 đã đóng gói terminal
+remediation handoff. Prior Local-Verified
 Baseline completion chỉ còn là historical evidence, không phải current completion
 authority. Bounded graph
-`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3`: G0–E1 đã
-durable handoff; E2 hiện có zero blocker, zero unowned material finding và chỉ cấp
-authority cho E3 sau E2 handoff + Context refresh. Fresh current evidence đạt local
+`G0 → A1 → A2 → (D, F tuần tự) → B1 → B2 → E1 → E2 → E3` đã chạy tuần tự;
+G0–E2 có durable handoff và E3 chỉ kết thúc sau canonical terminal handoff + Context
+refresh. E2 có zero blocker, zero unowned material finding. Fresh evidence đạt local
 behavioral `67/67`, portability `83/83` trên `11/11` shard và orchestration
 `294/294` trên `18/18` driver, zero automatic retry. Hosted proof tiếp tục defer có
 owner/target sang AOS-19; không hosted dispatch trong R1, không canonical verified
-release và AOS-18 chưa mở. Terminal status ceiling là `REMEDIATION IMPLEMENTED —
-AWAITING TEAM LEAD ADJUDICATION`.**
+release, không phase acceptance và AOS-18 chưa mở.**
 
 R1 local source composition tại `97fec23` đạt `294/294` trên `18/18` driver; record
 [`aos17-r1-remediation-verification.json`](evolution/aos-17/evidence/aos17-r1-remediation-verification.json)

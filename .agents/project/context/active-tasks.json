@@ -1,7 +1,37 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r1-e3-terminal-handoff",
+      "title": "Produce bounded terminal AOS17-R1 remediation handoff",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "91caf0f817b33fa543c8c09abf9a7cbdc168bc3f",
+      "status": "active",
+      "claimed_at": "2026-08-25T01:30:41Z",
+      "updated_at": "2026-08-25T01:30:41Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-43263df9c52c84fd316aec96.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/evidence/aos17-r1-remediation-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r1-remediation-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/work-governance-contract.md",
+        ".agents/workflows/reviewer.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
