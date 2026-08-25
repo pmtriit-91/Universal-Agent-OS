@@ -1,48 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-b3-authority-aware-persistence-recovery",
-      "title": "Enforce authority-aware persistence and recovery semantics",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
-        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
-        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
-        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "0d82c5a20546bb5aa115ba846aacbc045f979e9a",
-      "status": "active",
-      "claimed_at": "2026-08-25T04:41:35Z",
-      "updated_at": "2026-08-25T06:32:57Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-b01df10914eaa243f6e94286.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-        "docs/work-governance-contract.md",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/recovery.py",
-        ".agents/_tools/multi_agent_orchestration/contracts.py",
-        ".agents/_tools/agent_os_cli.py",
-        ".agents/_tools/agent_os_mcp_server.py",
-        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
-        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
-        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
-        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "29a9d0961ed2cdd3dcc75f4cab95866751888744dbf60996f5e431ebfd6b460b"
+    "sha256": "329f89308d2c84e9778e07fa791156b752eeb767169d1d4d1e52bc392342a75c"
   }
 }

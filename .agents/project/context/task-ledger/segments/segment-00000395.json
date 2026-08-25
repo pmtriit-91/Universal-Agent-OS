@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000395",
+  "sequence": 395,
+  "records": [
+    {
+      "id": "aos17-r2-b3-authority-aware-persistence-recovery",
+      "title": "Enforce authority-aware persistence and recovery semantics",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T04:41:35Z",
+      "updated_at": "2026-08-25T06:35:27Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b01df10914eaa243f6e94286.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000394",
+  "successor": null
+}

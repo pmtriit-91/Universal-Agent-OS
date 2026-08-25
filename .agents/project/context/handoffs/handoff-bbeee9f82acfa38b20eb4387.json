@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bbeee9f82acfa38b20eb4387",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-b3-authority-aware-persistence-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550",
+  "created_at": "2026-08-25T06:35:27Z",
+  "verified_outcomes": [
+    "B3 canonical plan_state/apply_state now enforce record-kind authority and exact admitted membership before any generic application-state write; schema validity alone is insufficient.",
+    "Applied graph, lease, attempt and validation state receives deterministic admission metadata bound to kind, record ID, target and after-content SHA-256 in the existing transaction receipt; missing, malformed, tampered or unmatched admission receipt fails closed.",
+    "Validation persistence also requires an admitted attempt and lease lineage, while canonical graph persistence/readiness requires current provenance or exact persisted admitted membership.",
+    "Recovery preserves exact byte restoration and separately records semantic_re_admission as admitted, rejected, not-applicable or not-evaluated; a restored synthetic lease is rejected as canonical truth and a restored admitted lease is re-admitted.",
+    "CLI and MCP remain thin and share the canonical service rejection surface; pure transaction atomicity, path confinement and rollback tests remain separate at the transaction primitive boundary.",
+    "The focused B3 matrix passed 9/9; service transaction 15/15, CLI/MCP 20/20, adversarial 20/20, portability/recovery 18/18 with critical recovery 5/5, recovery 17/17 and the full orchestration suite passed 328/328 across 23 drivers.",
+    "Final Review passed with Ruff clean apart from three pre-existing non-executable shebang diagnostics explicitly ignored, Pyright 0 errors, capacity 325 additions and 63 deletions across eight non-generated paths under the 500-line gate, Core 516/516, Lifecycle BOUND, Genesis confirmed and Context Memory FRESH.",
+    "No hosted CI was dispatched, no AOS-18 work was opened, transaction atomicity was not rewritten and no schema, database, PKI or Git-byte attestation was introduced."
+  ],
+  "unresolved_risks": [
+    "Admission receipts are runtime-owned; loss of those receipts makes persisted canonical state unavailable by failing closed rather than creating a safety bypass. E1/E2 must disclose this continuity/availability boundary and verify it does not weaken the declared safety contract.",
+    "Fresh R2 machine evidence and cumulative review remain required before terminal handoff; local verification cannot be promoted to hosted or Team Lead acceptance."
+  ],
+  "next_action": "Refresh Context Memory, then claim E1 from a fresh base and produce a versioned adversarial matrix covering all twelve R2 blind spots plus R1 regressions without hosted dispatch or hardcoded aggregate counts.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-b01df10914eaa243f6e94286.json",
+      "sha256": "9c75ed3de5bb6d30a7fd5c3aa63774d516a760fa50527f2f1384fbaa18307d29",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+      "sha256": "7b25f68eda7865a78ce10824069814bded56a6f1fedb623bf7dec549aed8790f",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "404cd03fee87971635735851d41be229d7b482bfaecb0d7f5e3bc9ebd3cec605",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "8bc49471f7e26e914c89daf99732b9755c859f060c6778e7112c252751118832",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/recovery.py",
+      "sha256": "051f1e86c561b0c2294adc32ea9682aa2f546a15a8369d4bf37ac8747f9dc47f",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+      "sha256": "a7b8ba7ef443f35b589d3a61acc075fcb9ecf1415da2a2a6ae3e4ae2f53cfd20",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+      "sha256": "057b1b6ed3ebffb62f0e14c5d637060a77c57af31443b9f3e089248c4c9f4850",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "a1707ebf1d159320d73594d943270aa6b06e9c47008d38870bb7552c865066ae",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "b10fa1951b1b96edff1e68114c12f5316b9e940c6b30bd1148f97e5de48a2458",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "6d9c24cbd8d81fe1ab8ee4a529228ac0e6d3aca597082c2c9178c21e2013ff8f",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_recovery.py",
+      "sha256": "2887257e3397cefe42836a578981f394431832b17c9daffa69f3baedd13f9835",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e2926ece3b934766d8129ed9504576bb69d83d9efbf7be8561b887e7870436e2",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "d525b6fa0395fdb242a3eb5fd1cbd083bba59550"
+    }
+  ],
+  "content_sha256": "e9dba9add938c48d9ea203995bd9a6552dacb7f38c64f4c33d5a3b05f769df53"
+}
