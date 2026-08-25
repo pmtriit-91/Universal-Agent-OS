@@ -89,9 +89,15 @@ orchestration `328/328` trên `23/23` driver, behavioral `67/67` và offline por
 `83/83` trên `11/11` shard; attempt một, zero automatic retry. Machine record:
 [`evidence/aos17-r2-remediation-verification.json`](evidence/aos17-r2-remediation-verification.json).
 
-Evidence này chưa phải cumulative review, hosted/cross-platform PASS, canonical
-verified release hoặc phase completion. E2 là gate bắt buộc kế tiếp; AOS-18 vẫn
-unopened.
+E2 cumulative review hiện hành tại
+[`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) trả
+`PASS_AFTER_REMEDIATION` sau fresh orchestration `328/328` và package/update `5/5`;
+machine companion nằm tại
+[`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).
+Gate chỉ mở E3 terminal alignment. Hot Context đã đúng authority ceiling nhưng còn
+progress narration “G0 active”; E3 phải supersede canonically. Chưa có
+hosted/cross-platform PASS, canonical verified release, phase completion hoặc AOS-18
+authority.
 
 ## W5 witnessed host boundary
 

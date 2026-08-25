@@ -1,6 +1,6 @@
 # AOS17-R2 — Kế hoạch remediation canonical provenance và admission
 
-Trạng thái: **E1 VERIFIED — E2 CUMULATIVE REVIEW REQUIRED**
+Trạng thái: **E2 PASS_AFTER_REMEDIATION — E3 TERMINAL ALIGNMENT REQUIRED**
 
 Authority mở lane: Team Lead Full Goal
 `TL-AOS17-R2-FULL-GOAL-2026-08-25`, được kiểm lại tại exact HEAD
@@ -67,6 +67,12 @@ behavioral `67/67` và offline portability `83/83` tại
 [`../evidence/aos17-r2-remediation-verification.json`](../evidence/aos17-r2-remediation-verification.json).
 Kết quả này chỉ mở E2; chưa tạo phase completion, hosted PASS, verified release hoặc
 AOS-18 authority.
+
+E2 current cumulative review tại opening base `702375ae` đã falsify đúng normative
+historical range, R1 và toàn R2; fresh orchestration `328/328` cùng package/update
+`5/5` không phát hiện material defect mới ngoài R2. Verdict
+`PASS_AFTER_REMEDIATION` chỉ mở E3. Hot Context đã đúng authority ceiling nhưng còn
+progress narration “G0 active”; E3 phải supersede qua canonical Context transaction.
 
 | Node | One bounded outcome | Provisional non-generated scope | Capacity envelope | Acceptance checkpoint |
 | --- | --- | --- | --- | --- |

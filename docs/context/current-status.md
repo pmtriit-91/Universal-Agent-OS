@@ -17,12 +17,17 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   `G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3`. G0–B3 đã có content checkpoint,
   Final Review và durable handoff; E1 fresh local evidence đạt ma trận 12 R2 blind
   spot, R1 regressions, orchestration `328/328`, behavioral `67/67` và offline
-  portability `83/83`, attempt một và zero retry. E2 cumulative review là gate bắt
-  buộc kế tiếp; kết quả E1 chưa tạo completion hay release authority. R1
-  implementation/evidence vẫn historical, không phải current acceptance. Hosted
-  proof tiếp tục deferred-owned sang AOS-19; AOS-18 chưa mở. Kế hoạch:
+  portability `83/83`, attempt một và zero retry. E2 current cumulative review đã
+  falsify normative history, R1 và toàn R2; fresh orchestration `328/328` cùng
+  package/update `5/5` trả `PASS_AFTER_REMEDIATION`, không có material defect mới
+  ngoài R2. Gate chỉ mở E3 terminal alignment/handoff. Hot Context đã đúng current
+  authority ceiling nhưng progress narration còn “G0 active”; E3 phải supersede qua
+  canonical transaction. R1 implementation/evidence vẫn historical, không phải
+  current acceptance. Hosted proof tiếp tục deferred-owned sang AOS-19; AOS-18 chưa
+  mở. Kế hoạch:
   [AOS17-R2 remediation](../evolution/aos-17/analysis/aos17-r2-remediation-plan.md);
-  [machine evidence](../evolution/aos-17/evidence/aos17-r2-remediation-verification.json).
+  [machine evidence](../evolution/aos-17/evidence/aos17-r2-remediation-verification.json);
+  [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md).
 
 - **Historical AOS-17 closeout và R1 trace; không phải current state authority.** R1
   terminal remediation đã được triển khai và handoff, sau đó bị Team Lead post-R1
