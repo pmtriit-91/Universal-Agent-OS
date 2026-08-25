@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "id": "handoff-fc8b260903ecf15055384d93",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-e1-adversarial-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b",
+  "created_at": "2026-08-25T06:57:38Z",
+  "verified_outcomes": [
+    "E1 records fresh local machine evidence at source 6f2b1100 for all twelve required R2 negative/adversarial claims and the declared R1 regression set; no received Team Lead root was accepted without independent pre-fix reproduction and post-fix verification.",
+    "The R2 canonical provenance/currentness, ready-set, lease admission, artifact lineage, authority-aware persistence and recovery claims all passed their exact focused drivers; the evidence maps each required claim to concrete case IDs.",
+    "Full local orchestration passed 328/328 across 23 drivers with zero automatic retry; the bounded behavioral aggregate passed 67/67 and offline portability passed 83/83 on 11/11 shards, both on attempt one with zero retry.",
+    "Package/update preservation remained covered by cross-project release recovery, update planner preservation, update transaction recovery, release package purity and release manifest provenance cases.",
+    "Core manifest verification passed 516/516; Lifecycle was BOUND, Genesis confirmed revision 2 and Context Memory FRESH before the E1 content checkpoint.",
+    "Final Review verified JSON syntax, all cited content commits and handoffs, source/test artifact SHA-256 values, compact evidence hashes, a 13.8 KiB machine record under the 48 KiB data gate, and only 24 net Markdown lines under the 240-line docs gate.",
+    "The E1 record explicitly limits zero observed critical failure to the declared local evidence envelope and does not claim hosted/cross-platform PASS, canonical verified release, phase completion or AOS-18 authority.",
+    "No hosted CI was dispatched and no source, test, roadmap phase-opening, schema, PKI, Git-byte attestation or external product surface was added in E1."
+  ],
+  "unresolved_risks": [
+    "Admission receipts remain runtime-owned; their loss fails closed and makes persisted orchestration state unavailable. This is a disclosed continuity/availability boundary, not a demonstrated safety bypass.",
+    "Local deterministic and modeled portability evidence does not establish hosted platform or field maturity; hosted proof remains owner-deferred to AOS-19.",
+    "The same Codex/model/context implemented and recorded E1. E2 must disclose this correlated reviewer relationship, review the normative historical range plus R1/R2, and actively falsify every required cumulative question before permitting E3."
+  ],
+  "next_action": "Refresh Context Memory twice from the durable E1 handoff, then claim E2 from the fresh base and execute the required cumulative/Final Review through reviewer.md. STOP_AND_REPORT if any new material defect outside the bounded R2 graph is found.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-bbeee9f82acfa38b20eb4387.json",
+      "sha256": "796bf88354ed50aa78c3498e7deb70f5f23d543fd474e3dcfdc3a3b0a5d11357",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
+      "sha256": "2cbce3f7e5de85bce6b4693ee3efc14bdccb16752a894d0c2e43d4e19c8c57f1",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+      "sha256": "232bc65380dff1601dd21be479bd74ff75fcefaf303dfdd11b2f593597daf9ec",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "286c4e92732d8adf557f84922ab8a4bc711282826158b0c673b875d184cf6480",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "22317bcb6e3906aa8fdfb76d2f8f43233f237a72690d77100aa07ae566bc825a",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_tools/run-agent-os-evals.py",
+      "sha256": "4387c8ee180b92a9918c542ee0d9d0d421f1ef68e610aa2cae0beb4196792596",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "da5a9b958e46162c10719f666d662f5948b3de2297f570057bb1aec7dfc7ae89",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_context_currentness.py",
+      "sha256": "d92d93f2a5f5dfacbfb0ebfab7c7e33ccb9824ce0293616e274cdfa77d27bfc4",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+      "sha256": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+      "sha256": "2875678d801cf708c083ea2fc1182a3c4aaccc438ee1bf18fc981d8587323746",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py",
+      "sha256": "b61f14b6a2e8552f6835ffd85410d0a3ccdd0243a1e0c00b904aa222fcc779f1",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+      "sha256": "a7b8ba7ef443f35b589d3a61acc075fcb9ecf1415da2a2a6ae3e4ae2f53cfd20",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e2926ece3b934766d8129ed9504576bb69d83d9efbf7be8561b887e7870436e2",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b"
+    }
+  ],
+  "content_sha256": "8b5a8bf971afe616811428c603040ea251217ae300e2d41670dbc5262f106cba"
+}

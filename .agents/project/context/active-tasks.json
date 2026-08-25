@@ -1,43 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-e1-adversarial-verification",
-      "title": "Record fresh AOS17-R2 adversarial verification",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "a20edbd752b314b9d6d2878c728ad2f2674dddeb",
-      "status": "active",
-      "claimed_at": "2026-08-25T06:41:36Z",
-      "updated_at": "2026-08-25T06:54:38Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-bbeee9f82acfa38b20eb4387.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-        "docs/work-governance-contract.md",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
-        ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
-        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
-        ".agents/_tools/multi_agent_orchestration/test_context_currentness.py",
-        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
-        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
-        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "329f89308d2c84e9778e07fa791156b752eeb767169d1d4d1e52bc392342a75c"
+    "sha256": "292ca3f68cc2103f2659a07802f5c7ff0b74b2ed8599a98490ceeee2f17d34b9"
   }
 }

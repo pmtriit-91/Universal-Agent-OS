@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000396",
+  "sequence": 396,
+  "records": [
+    {
+      "id": "aos17-r2-e1-adversarial-verification",
+      "title": "Record fresh AOS17-R2 adversarial verification",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "1d6c4caa1d5dfe77c5636673839eddfa5eafd78b",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T06:41:36Z",
+      "updated_at": "2026-08-25T06:57:38Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-bbeee9f82acfa38b20eb4387.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+        ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+        ".agents/_tools/multi_agent_orchestration/test_context_currentness.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000395",
+  "successor": null
+}
