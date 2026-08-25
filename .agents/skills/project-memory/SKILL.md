@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-e2-cumulative-final-review` — Perform AOS17-R2 cumulative and Final Review (owner: `Agent OS Codex`, base: `ce600d4b9f5a`)
+- `aos17-r2-e2-cumulative-final-review` — Perform AOS17-R2 cumulative and Final Review (owner: `Agent OS Codex`, base: `06eed29e2c85`)

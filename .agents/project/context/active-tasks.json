@@ -13,10 +13,10 @@
         "docs/evolution/aos-17/phase-charter.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "ce600d4b9f5a2bc39449e49360478506c5329732",
+      "base_commit": "06eed29e2c85b852d24302c1345d60283d5e5eda",
       "status": "active",
       "claimed_at": "2026-08-25T07:03:54Z",
-      "updated_at": "2026-08-25T07:03:54Z",
+      "updated_at": "2026-08-25T07:11:54Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-fc8b260903ecf15055384d93.json",
         "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
@@ -25,7 +25,9 @@
         "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
         "docs/work-governance-contract.md",
         ".agents/workflows/reviewer.md",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md"
       ]
     }
   ],
