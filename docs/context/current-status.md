@@ -14,10 +14,15 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
   currentness; graph/readiness và lease/artifact membership còn caller-influence;
   boot hot current-phase còn nói `COMPLETE / LOCAL_VERIFIED_BASELINE` trái current
   charter/status. R2 finite graph là
-  `G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3`; G0 đang active qua canonical
-  task authority. R1 implementation/evidence vẫn historical, không phải current
-  acceptance. Hosted proof tiếp tục deferred-owned sang AOS-19; AOS-18 chưa mở.
-  Kế hoạch: [AOS17-R2 remediation](../evolution/aos-17/analysis/aos17-r2-remediation-plan.md).
+  `G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3`. G0–B3 đã có content checkpoint,
+  Final Review và durable handoff; E1 fresh local evidence đạt ma trận 12 R2 blind
+  spot, R1 regressions, orchestration `328/328`, behavioral `67/67` và offline
+  portability `83/83`, attempt một và zero retry. E2 cumulative review là gate bắt
+  buộc kế tiếp; kết quả E1 chưa tạo completion hay release authority. R1
+  implementation/evidence vẫn historical, không phải current acceptance. Hosted
+  proof tiếp tục deferred-owned sang AOS-19; AOS-18 chưa mở. Kế hoạch:
+  [AOS17-R2 remediation](../evolution/aos-17/analysis/aos17-r2-remediation-plan.md);
+  [machine evidence](../evolution/aos-17/evidence/aos17-r2-remediation-verification.json).
 
 - **Historical AOS-17 closeout và R1 trace; không phải current state authority.** R1
   terminal remediation đã được triển khai và handoff, sau đó bị Team Lead post-R1

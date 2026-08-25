@@ -81,6 +81,18 @@ Context Memory dùng Git-durable ledger/handoff tại `.agents/project/context/*
 thái `FRESH` và receipt durability của doctor không được suy từ orchestration `5/5`.
 Các warning historical unrecoverable vẫn được disclose trong machine evidence.
 
+## AOS17-R2 evidence boundary
+
+G0 đến B3 đã hoàn tất implementation checkpoint và durable handoff. Fresh E1 local
+verification tại source `6f2b110` đạt đủ ma trận 12 R2 blind spot, các R1 regression,
+orchestration `328/328` trên `23/23` driver, behavioral `67/67` và offline portability
+`83/83` trên `11/11` shard; attempt một, zero automatic retry. Machine record:
+[`evidence/aos17-r2-remediation-verification.json`](evidence/aos17-r2-remediation-verification.json).
+
+Evidence này chưa phải cumulative review, hosted/cross-platform PASS, canonical
+verified release hoặc phase completion. E2 là gate bắt buộc kế tiếp; AOS-18 vẫn
+unopened.
+
 ## W5 witnessed host boundary
 
 - Audit tại base `0a9c218` xác minh client registry chỉ sở hữu boot bridge/discovery;

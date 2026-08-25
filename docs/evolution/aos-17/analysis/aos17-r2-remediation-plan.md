@@ -1,6 +1,6 @@
 # AOS17-R2 — Kế hoạch remediation canonical provenance và admission
 
-Trạng thái: **ACTIVE — G0**
+Trạng thái: **E1 VERIFIED — E2 CUMULATIVE REVIEW REQUIRED**
 
 Authority mở lane: Team Lead Full Goal
 `TL-AOS17-R2-FULL-GOAL-2026-08-25`, được kiểm lại tại exact HEAD
@@ -60,6 +60,13 @@ vendor/model integration và publication. Hosted CI không được dispatch.
 Parent này chỉ là coordination index. Mỗi node phải có fresh HEAD, đúng một task
 claim, exact scope, Capacity/root-cardinality replay, negative reproduction, focused
 verification, Final Review, content commit, durable handoff và Context refresh.
+
+G0 đến B3 đã có content checkpoint, Final Review và durable handoff. E1 đã ghi fresh
+local machine evidence cho đủ ma trận R2, R1 regression, orchestration `328/328`,
+behavioral `67/67` và offline portability `83/83` tại
+[`../evidence/aos17-r2-remediation-verification.json`](../evidence/aos17-r2-remediation-verification.json).
+Kết quả này chỉ mở E2; chưa tạo phase completion, hosted PASS, verified release hoặc
+AOS-18 authority.
 
 | Node | One bounded outcome | Provisional non-generated scope | Capacity envelope | Acceptance checkpoint |
 | --- | --- | --- | --- | --- |

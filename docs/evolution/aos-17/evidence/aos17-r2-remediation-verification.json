@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "lane_id": "AOS17-R2",
+  "node_id": "E1",
+  "status": "local-remediation-evidence-recorded-awaiting-cumulative-review",
+  "recorded_at": "2026-08-25T06:50:51Z",
+  "verification_source": {
+    "team_lead_packet": "TL-AOS17-R2-FULL-GOAL-2026-08-25",
+    "r2_start_head": "9af11ab5ade5e2a3757df0dba568b2cdac56d252",
+    "verified_head": "6f2b1100f98b3ee4883af448f38e872a80c48d79",
+    "working_manifest_release_id": "aos17-r2-b3-authority-aware-persistence-recovery-working",
+    "working_manifest_sha256": "e2926ece3b934766d8129ed9504576bb69d83d9efbf7be8561b887e7870436e2",
+    "working_manifest_entries": 516,
+    "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "eval_registry_cases": 68,
+    "lifecycle": "BOUND",
+    "genesis": "confirmed-revision-2",
+    "genesis_source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
+    "context_memory": "FRESH"
+  },
+  "claims_received": {
+    "source": "Team Lead post-R1 adjudication",
+    "accepted_roots": [
+      "ROOT-A canonical provenance/currentness binding",
+      "ROOT-B canonical orchestration admission/membership",
+      "ROOT-C continuity/current-state projection drift"
+    ],
+    "acceptance_boundary": "R1 remains historical implementation/evidence and is not terminal AOS-17 acceptance authority."
+  },
+  "codex_independent_reproduction_before_fix": [
+    "Caller-nominated task currentness could override canonical task currentness.",
+    "Graph source commit and canonical ledger digest were not effective guards.",
+    "Synthetic graph was accepted on the canonical ready-set surface.",
+    "Incomplete caller lease inventory could admit duplicate generation-1 active leases.",
+    "Schema-valid fabricated lease, attempt and validation carrying real authority could reach completion eligibility.",
+    "Schema-valid non-admitted graph and lease could enter generic canonical persistence.",
+    "Byte recovery could restore state without separately reporting current semantic re-admission.",
+    "Boot current-phase projected COMPLETE / LOCAL_VERIFIED_BASELINE above the canonical remediation-required ceiling."
+  ],
+  "remediation_nodes": [
+    {
+      "node": "G0",
+      "content_commits": [
+        "19ba7d0ae38aab637c81a4d28c8eb3be30fb43be",
+        "3ad5107d51e6c5c8aa7f238a57dcf1925654455b"
+      ],
+      "terminal_handoff": "handoff-519c15b923c8e8cc3118bfb4"
+    },
+    {
+      "node": "A1",
+      "content_commits": [
+        "f51284c376989389c93d9623db0d3ec15aadf9f0",
+        "d052229cf25c076f6d33f212c38ff27a485b58ce"
+      ],
+      "capacity_split_handoff": "handoff-dbdbbf75e94c9e96cf344c53",
+      "terminal_handoff": "handoff-fdce608f4f811d0a5ae15e69"
+    },
+    {
+      "node": "A2",
+      "content_commit": "c0af4adeccc9923dde2ab2aa769d8fb20f77d9e9",
+      "terminal_handoff": "handoff-d548bd05417fafb7da38eec0"
+    },
+    {
+      "node": "B1",
+      "content_commit": "7e22288680762b28fb83694b72e382f71e758bb7",
+      "terminal_handoff": "handoff-3f5e874a4827a112614ac0dd"
+    },
+    {
+      "node": "B2",
+      "content_commit": "c5b245b8f08c6db4e6cd809a5782878277641a49",
+      "terminal_handoff": "handoff-b01df10914eaa243f6e94286"
+    },
+    {
+      "node": "B3",
+      "content_commit": "0d82c5a20546bb5aa115ba846aacbc045f979e9a",
+      "terminal_handoff": "handoff-bbeee9f82acfa38b20eb4387"
+    }
+  ],
+  "required_r2_negative_matrix": [
+    {
+      "id": 1,
+      "claim": "caller cannot define false task currentness",
+      "driver": "test_context_currentness.py",
+      "case": "C02-false-current-commit-rejected",
+      "result": "PASS"
+    },
+    {
+      "id": 2,
+      "claim": "valid claim-checkpoint semantics remain accepted",
+      "driver": "test_context_currentness.py",
+      "case": "C03-valid-claim-checkpoint-currentness",
+      "result": "PASS"
+    },
+    {
+      "id": 3,
+      "claim": "graph source commit mismatch fails closed",
+      "driver": "test_graph_provenance.py",
+      "case": "C01-wrong-source-commit-rejected",
+      "result": "PASS"
+    },
+    {
+      "id": 4,
+      "claim": "graph canonical ledger digest mismatch fails closed",
+      "driver": "test_graph_provenance.py",
+      "case": "C02-wrong-ledger-digest-rejected",
+      "result": "PASS"
+    },
+    {
+      "id": 5,
+      "claim": "incomplete caller lease state cannot create duplicate active lease",
+      "driver": "test_lease_admission.py",
+      "cases": [
+        "C02-duplicate-active-lease-rejected",
+        "C07-concurrent-same-task-has-single-winner"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": 6,
+      "claim": "fabricated lease carrying real authority fails canonical lineage",
+      "driver": "test_admission_lineage.py",
+      "case": "C01-fabricated-real-authority-lease-rejected",
+      "result": "PASS"
+    },
+    {
+      "id": 7,
+      "claim": "fabricated attempt and validation cannot become completion truth",
+      "driver": "test_admission_lineage.py",
+      "cases": [
+        "C02-fabricated-attempt-rejected",
+        "C03-reconstructed-pass-validation-not-completion-truth",
+        "C04-exact-conflict-construction-not-bypassable"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": 8,
+      "claim": "schema-valid non-admitted graph persistence fails",
+      "driver": "test_authority_persistence.py",
+      "case": "C01-nonadmitted-graph-persistence-rejected",
+      "result": "PASS"
+    },
+    {
+      "id": 9,
+      "claim": "schema-valid non-admitted lease persistence fails",
+      "driver": "test_authority_persistence.py",
+      "case": "C03-nonadmitted-lease-persistence-rejected",
+      "result": "PASS"
+    },
+    {
+      "id": 10,
+      "claim": "recovery separates byte restoration from semantic re-admission",
+      "driver": "test_authority_persistence.py",
+      "cases": [
+        "C07-recovered-synthetic-state-not-readmitted",
+        "C08-recovered-canonical-state-readmitted",
+        "C09-missing-admission-receipt-fails-closed"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": 11,
+      "claim": "canonical ready-set rejects synthetic graph while explicit simulation remains pure",
+      "driver": "test_graph_provenance.py",
+      "cases": [
+        "C04-synthetic-canonical-readiness-rejected",
+        "C05-explicit-simulation-remains-pure"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": 12,
+      "claim": "boot current-phase does not exceed current remediation-required phase ceiling",
+      "evidence": [
+        ".agents/project/context/hot.json#current-phase",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/phase-charter.md"
+      ],
+      "observed": "active / REMEDIATION_REQUIRED; no current COMPLETE or LOCAL_VERIFIED_BASELINE claim",
+      "result": "PASS"
+    }
+  ],
+  "r1_regression_matrix": [
+    {
+      "claim": "malformed arbitrary persistence remains rejected",
+      "driver": "test_service_transactions.py",
+      "cases": [
+        "C07b-arbitrary-plan-rejected",
+        "C07d-arbitrary-apply-rejected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "claim": "raw completed IDs remain rejected",
+      "driver": "test_completion.py",
+      "case": "C01-raw-completed-ids-rejected",
+      "result": "PASS"
+    },
+    {
+      "claim": "exact conflict omission remains blocked",
+      "driver": "test_validation_conflicts.py",
+      "case": "C12b-omitted-conflict-derived-and-blocked",
+      "result": "PASS"
+    },
+    {
+      "claim": "direct retry-create remains blocked",
+      "driver": "test_service.py",
+      "cases": [
+        "C07b-direct-successor-create-blocked",
+        "C07c-direct-predecessor-marker-blocked",
+        "C07d-direct-retry-marker-blocked"
+      ],
+      "result": "PASS"
+    },
+    {
+      "claim": "cross-task semantic scope overlap remains blocked",
+      "driver": "test_authority.py",
+      "case": "C06b-cross-task-scope-conflict",
+      "result": "PASS"
+    },
+    {
+      "claim": "stale issued authority remains blocked",
+      "driver": "test_service.py",
+      "case": "C13d-stale-issued-authority-blocked",
+      "result": "PASS"
+    },
+    {
+      "claim": "CLI and MCP remain thin canonical service adapters",
+      "driver": "test_cli_mcp.py",
+      "cases_passed": 20,
+      "cases_total": 20,
+      "result": "PASS"
+    }
+  ],
+  "fresh_local_verification": {
+    "full_orchestration": {
+      "drivers_passed": 23,
+      "drivers_total": 23,
+      "cases_passed": 328,
+      "cases_total": 328,
+      "automatic_retries": 0,
+      "critical_failures_observed": 0,
+      "evidence_envelope": "local deterministic orchestration drivers and bounded thread-race matrix"
+    },
+    "focused": {
+      "context_currentness": "5/5",
+      "graph_provenance": "7/7",
+      "lease_admission": "8/8",
+      "admission_lineage": "5/5",
+      "authority_persistence": "9/9",
+      "completion_eligibility": "11/11",
+      "validation_conflicts": "19/19",
+      "service": "23/23",
+      "service_transactions": "15/15",
+      "cli_mcp": "20/20",
+      "adversarial": "20/20",
+      "portability_recovery": "18/18",
+      "declared_critical_recovery_set": "5/5",
+      "recovery": "17/17"
+    },
+    "behavioral_aggregate": {
+      "selection": "67 of 68 registry cases; excludes only continuity-offline-portability",
+      "passed": 67,
+      "total": 67,
+      "duration_seconds": 237.132,
+      "attempt": 1,
+      "automatic_retries": 0,
+      "compact_summary_sha256": "52229de365d0225dbcbad1a78eaecebfaaaf1265cc1a7f56517c241dc33d2d0c"
+    },
+    "offline_portability": {
+      "passed": 83,
+      "total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "duration_seconds": 138.125,
+      "attempt": 1,
+      "automatic_retries": 0,
+      "compact_summary_sha256": "83491a785c67dfe9cadc62a51d76f9ac1da096e887de053e7c15a04b82900779"
+    },
+    "package_update_preservation": {
+      "covered_registry_cases": [
+        "cross-project-release-recovery",
+        "update-planner-preservation",
+        "update-transaction-recovery",
+        "release-package-purity",
+        "release-manifest-provenance"
+      ],
+      "result": "PASS"
+    }
+  },
+  "architecture_decisions_verified": [
+    "Canonical Context currentness reuses Context Memory FRESH and claim-checkpoint semantics; caller fields are claims to verify, not authority.",
+    "Canonical readiness authenticates graph provenance; arbitrary graph evaluation is exposed only as explicit simulation.",
+    "Canonical service derives lease admission from application state under the existing transaction lock.",
+    "Canonical completion and persistence require exact admitted record lineage, not schema validity alone.",
+    "Recovery preserves bytes and separately reports current semantic re-admission without rewriting transaction atomicity."
+  ],
+  "artifact_sha256": {
+    ".agents/_tools/multi_agent_orchestration/service.py": "8bc49471f7e26e914c89daf99732b9755c859f060c6778e7112c252751118832",
+    ".agents/_tools/multi_agent_orchestration/transactions.py": "404cd03fee87971635735851d41be229d7b482bfaecb0d7f5e3bc9ebd3cec605",
+    ".agents/_tools/multi_agent_orchestration/recovery.py": "051f1e86c561b0c2294adc32ea9682aa2f546a15a8369d4bf37ac8747f9dc47f",
+    ".agents/_tools/multi_agent_orchestration/test_context_currentness.py": "d92d93f2a5f5dfacbfb0ebfab7c7e33ccb9824ce0293616e274cdfa77d27bfc4",
+    ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac",
+    ".agents/_tools/multi_agent_orchestration/test_lease_admission.py": "2875678d801cf708c083ea2fc1182a3c4aaccc438ee1bf18fc981d8587323746",
+    ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py": "b61f14b6a2e8552f6835ffd85410d0a3ccdd0243a1e0c00b904aa222fcc779f1",
+    ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py": "a7b8ba7ef443f35b589d3a61acc075fcb9ecf1415da2a2a6ae3e4ae2f53cfd20"
+  },
+  "context_projection": {
+    "current_phase_status": "active",
+    "current_phase_ceiling": "REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE / ADMISSION / CONTEXT-PROJECTION GAPS",
+    "current_complete_claim_present": false,
+    "current_local_verified_baseline_claim_present": false,
+    "doctor_task_count": 1,
+    "doctor_receipts": 484,
+    "doctor_git_durable_receipts": 459,
+    "doctor_evidence_references": 3101,
+    "doctor_recoverable_references": 3078,
+    "historical_unrecoverable_references": 23
+  },
+  "not_reproduced_or_not_claimed": [
+    "No hosted or real multi-OS execution was performed.",
+    "No real-host Git-byte attestation, PKI or cryptographic record signing was required or tested.",
+    "No claim of true real-world validator independence was made.",
+    "No non-Git, host adapter, distributed scheduler, real-agent field or AOS-18 capability was tested.",
+    "Zero observed critical failure is limited to the declared local evidence envelope and is not an absolute safety guarantee."
+  ],
+  "remaining_risks": [
+    "Admission receipts are runtime-owned; receipt loss makes persisted orchestration state unavailable by failing closed. This is an availability/continuity boundary, not a demonstrated safety bypass.",
+    "Local deterministic and modeled portability evidence does not establish hosted platform or field maturity.",
+    "The same Codex/model/context performed implementation and E1 evidence recording; E2 must disclose correlated reviewer relation and actively falsify the result."
+  ],
+  "claim_boundaries": {
+    "hosted_ci": "DEFERRED_BY_OWNER_DIRECTIVE",
+    "hosted_dispatch_performed_in_r2": false,
+    "hosted_or_cross_platform_pass_claimed": false,
+    "canonical_verified_release_claimed": false,
+    "phase_completion_claimed": false,
+    "aos18_opened": false,
+    "next_required_gate": "AOS17-R2 E2 cumulative and Final Review"
+  }
+}
