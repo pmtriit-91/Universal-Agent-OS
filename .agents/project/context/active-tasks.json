@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-g0-activation-context-repair",
-      "title": "Activate AOS17-R2 and repair canonical current-phase projection",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "3ad5107d51e6c5c8aa7f238a57dcf1925654455b",
-      "status": "active",
-      "claimed_at": "2026-08-25T02:43:00Z",
-      "updated_at": "2026-08-25T02:46:53Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/evolution/aos-17/handoff.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "be8381125173f7073c9caa62bc815274610582214f29915263bdf20e037c0397"
+    "sha256": "68f01031d08da1ca490825a4d7d312d0629c1ff92181cf77b87f2038075b95b4"
   }
 }

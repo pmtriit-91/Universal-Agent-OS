@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "handoff-519c15b923c8e8cc3118bfb4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-g0-activation-context-repair",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "8f6955c9fab061601feee675876e8f45f1dd36a9",
+  "created_at": "2026-08-25T02:49:51Z",
+  "verified_outcomes": [
+    "AOS17-R2 is durably activated at REMEDIATION_REQUIRED — POST-EXECUTION CANONICAL PROVENANCE / ADMISSION / CONTEXT-PROJECTION GAPS; R1 remains historical implemented evidence and AOS-18 remains unopened.",
+    "The finite R2 graph G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3 and Team Lead causal adjudication are recorded in docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md.",
+    "Codex independently reproduced all accepted causal manifestations on current source: caller-nominated stale currentness, wrong graph provenance, synthetic canonical ready-set, duplicate generation-one lease admission, fabricated completion lineage, non-admitted persistence and recovery acceptance.",
+    "Canonical Context upsert replaced the stale COMPLETE / LOCAL_VERIFIED_BASELINE hot current-phase claim with the R2 remediation ceiling and regenerated Project Memory without manual projection edits.",
+    "G0 Capacity replay is ADMITTED at zero source/test growth and 108 documentation lines against the 320-line ceiling; documentation governance, phase-review contract and diff checks pass.",
+    "No hosted CI was dispatched, no release/phase acceptance was claimed and no source/test or AOS-18 work was opened."
+  ],
+  "unresolved_risks": [
+    "ROOT-A canonical currentness and graph provenance remain deliberately unresolved until A1 and A2 complete.",
+    "ROOT-B canonical lease/artifact admission, authority-aware persistence and recovery semantic revalidation remain deliberately unresolved until B1 through B3 complete.",
+    "Local isolated reproduction is not hosted, distributed, real-host or field evidence; hosted proof remains deferred-owned to AOS-19.",
+    "Context Memory retains 23 historical unrecoverable evidence-reference warnings that predate R2 and are not current R2 corruption."
+  ],
+  "next_action": "Refresh Context Memory to FRESH, then claim only AOS17-R2 A1 canonical Context currentness/authority on the fresh G0 handoff base; reuse canonical Context validation and claim-checkpoint semantics, and do not reduce currentness to raw task.base_commit == Git HEAD.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+      "sha256": "7b25f68eda7865a78ce10824069814bded56a6f1fedb623bf7dec549aed8790f",
+      "git_commit": "8f6955c9fab061601feee675876e8f45f1dd36a9"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "8f631fb37253edab40c6a3854cffe85c2111b19700fc1e0fc459c7ee8cbc99eb",
+      "git_commit": "8f6955c9fab061601feee675876e8f45f1dd36a9"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "1e88df65034f24a20b312a1a9c1a184a36f532732bfa107a6647b263d32e8fe4",
+      "git_commit": "8f6955c9fab061601feee675876e8f45f1dd36a9"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "a930987e1de56b874051cb343bd02db2a02933d1a56555d97106d09e60eb499e",
+      "git_commit": "8f6955c9fab061601feee675876e8f45f1dd36a9"
+    },
+    {
+      "path": ".agents/project/context/hot.json",
+      "sha256": "044b786f50ec0568a8fa3fd863dd166e0364cb1aec42096aa8c2af45ccf92953",
+      "git_commit": "8f6955c9fab061601feee675876e8f45f1dd36a9"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "8f6955c9fab061601feee675876e8f45f1dd36a9"
+    }
+  ],
+  "content_sha256": "c53be4a11fb89e96ded0ca0ae6d29d69d13ee3e8e8511c0e8f65bc2d30420ce7"
+}
