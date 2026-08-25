@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r1-e3-terminal-handoff` — Produce bounded terminal AOS17-R1 remediation handoff (owner: `Agent OS Codex`, base: `91caf0f817b3`)
+- `aos17-r1-e3-terminal-handoff` — Produce bounded terminal AOS17-R1 remediation handoff (owner: `Agent OS Codex`, base: `70b07233f70d`)

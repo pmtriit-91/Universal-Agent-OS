@@ -13,10 +13,10 @@
         "docs/context/current-status.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "91caf0f817b33fa543c8c09abf9a7cbdc168bc3f",
+      "base_commit": "70b07233f70dd2a5ed47b4b9b17f759cddeaa55b",
       "status": "active",
       "claimed_at": "2026-08-25T01:30:41Z",
-      "updated_at": "2026-08-25T01:30:41Z",
+      "updated_at": "2026-08-25T01:39:19Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-43263df9c52c84fd316aec96.json",
         "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
@@ -28,7 +28,8 @@
         "docs/context/current-status.md",
         "docs/work-governance-contract.md",
         ".agents/workflows/reviewer.md",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/handoff.md"
       ]
     }
   ],
