@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-e3-terminal-handoff` — Align and hand off AOS17-R2 terminal state (owner: `Agent OS Codex`, base: `ac7b59c37f6e`)
+- `aos17-r2-e3-terminal-handoff` — Align and hand off AOS17-R2 terminal state (owner: `Agent OS Codex`, base: `4718427f77cf`)
