@@ -1,6 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT**
+Trạng thái: **REMEDIATION_REQUIRED — POST-R2 DURABLE ADMISSION / ATOMIC
+CONTEXT-CURRENTNESS; R2.1 G0 ACTIVE**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -38,6 +39,15 @@ current-phase drift theo finite graph
 [`analysis/aos17-r2-remediation-plan.md`](analysis/aos17-r2-remediation-plan.md).
 R1 handoff vẫn traceable; R2 không tạo hosted/release/phase-complete authority và
 AOS-18 vẫn unopened.
+
+Team Lead post-R2 adjudication tại exact start HEAD `1ead543a` giữ R2 làm historical
+remediation evidence, giữ ROOT-C `CLOSED`, và mở finite R2.1 graph
+`G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1` để xử lý hai blocker: durable
+service-issued admission membership đang phụ thuộc runtime receipt, và Context task
+authority có thể stale trước canonical progress visibility. Current authority:
+[`analysis/aos17-r2-1-remediation-plan.md`](analysis/aos17-r2-1-remediation-plan.md).
+Không có completion, Local-Verified Baseline acceptance, verified release, hosted proof
+hoặc AOS-18 authority được tạo.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
@@ -196,7 +206,7 @@ acceptance, verified release hoặc current Local-Verified Baseline.
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, cumulative review, Local-Verified Baseline package và terminal handoff | W5 handoff | R1 remediation implemented; awaiting Team Lead adjudication; hosted proof deferred-owned |
+| W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | R2 historical evidence retained; R2.1 G0 active; successors blocked; hosted proof deferred-owned |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).

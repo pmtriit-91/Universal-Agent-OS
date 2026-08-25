@@ -440,15 +440,18 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **R2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2 AUDIT.** R1
-implementation và local evidence vẫn là historical input, không phải terminal
-acceptance authority. R2 finite graph
-`G0 → A1 → A2 → B1 → B2 → B3 → E1 → E2 → E3` sửa Context currentness,
-graph provenance/readiness, canonical lease/artifact admission lineage,
-authority-aware persistence/recovery và boot projection drift. Kế hoạch authority:
-[`aos17-r2-remediation-plan.md`](evolution/aos-17/analysis/aos17-r2-remediation-plan.md).
-Hosted proof vẫn deferred-owned sang AOS-19; không hosted dispatch, canonical verified
-release, phase acceptance hoặc AOS-18 authority được tạo. Terminal artifact:
+Trạng thái: **REMEDIATION_REQUIRED — POST-R2 DURABLE ADMISSION / ATOMIC
+CONTEXT-CURRENTNESS; R2.1 G0 ACTIVE.** R1/R2 implementation và local evidence giữ
+historical value nhưng không phải terminal acceptance authority. Team Lead post-R2
+adjudication giữ ROOT-C closed và mở finite R2.1 graph
+`G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1`: durable service-issued
+membership phải sống qua disposable runtime loss, record + membership phải
+crash-consistent, và progress-bearing mutation phải bind exact current Context task
+authority tại canonical visibility. Kế hoạch authority:
+[`aos17-r2-1-remediation-plan.md`](evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md).
+Hosted proof vẫn deferred-owned sang AOS-19; không hosted dispatch, Local-Verified
+Baseline acceptance, canonical verified release, phase acceptance hoặc AOS-18
+authority được tạo. R2 terminal artifact chỉ còn historical input:
 [`handoff.md`](evolution/aos-17/handoff.md).
 
 R1 local source composition tại `97fec23` đạt `294/294` trên `18/18` driver; record
