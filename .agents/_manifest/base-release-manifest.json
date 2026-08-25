@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-a2-canonical-graph-provenance-working",
-  "created_at": "2026-08-25T03:43:50Z",
+  "release_id": "aos17-r2-b1-canonical-lease-admission-working",
+  "created_at": "2026-08-25T03:55:18Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e9f9a7bd9c3c5fc52eeceaf3725dde76e86d2eba"
+    "created_from_repository_head": "0358862911084bacdf736489614d23a6169c48bb"
   },
   "excluded_scopes": [
     "project/**",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "3e6c4b876c7de0d129bef0b898132008b87d92af202f0eeb6f49a557a95efdd7"
+      "sha256": "2f580e3312f946b091df88841df3c59859c2d3886e0b8275246b1732c88b92d0"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
@@ -1381,6 +1381,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "type": "file",
       "sha256": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_lease_admission.py",
+      "type": "file",
+      "sha256": "2875678d801cf708c083ea2fc1182a3c4aaccc438ee1bf18fc981d8587323746"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_leases.py",
@@ -1440,7 +1445,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "ea00590c6a6fdc615d5ab1f72bb4dba24c32d55b48cc8d171c864121aeb1f01e"
+      "sha256": "1bbebaa73ea8d6665bb87f26a9a00ce96d8fa1df74889954636c3d42fe5e5d10"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

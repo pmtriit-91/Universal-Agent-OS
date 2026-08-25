@@ -29,14 +29,6 @@ from multi_agent_orchestration.conflicts import (
 )
 from multi_agent_orchestration.contracts import canonical_bytes, content_hash, validate_record, validate_state_document
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
-from multi_agent_orchestration.leases import (
-    expire_lease,
-    heartbeat_lease,
-    issue_lease,
-    reclaim_lease,
-    renew_lease,
-    revoke_lease,
-)
 from multi_agent_orchestration.recovery import (
     apply_recovery,
     plan_recovery,
@@ -288,11 +280,10 @@ class OrchestrationService:
         return recommend_assignment(need, candidates)
 
     def lease(self, operation: str, lease_or_existing: Any, **request: Any) -> dict[str, Any]:
-        operations = {"issue": lambda: issue_lease(lease_or_existing, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at")), "heartbeat": lambda: heartbeat_lease(lease_or_existing, request.get("generation"), request.get("heartbeat_at")), "renew": lambda: renew_lease(lease_or_existing, request.get("generation"), request.get("renewed_at"), request.get("new_expires_at")), "expire": lambda: expire_lease(lease_or_existing, request.get("observed_at")), "revoke": lambda: revoke_lease(lease_or_existing, request.get("generation"), request.get("revoked_at")), "reclaim": lambda: reclaim_lease(lease_or_existing, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))}
-        if operation not in operations:
+        if operation not in {"issue", "heartbeat", "renew", "expire", "revoke", "reclaim"}:
             return {"ok": False, "reason_codes": ["LEASE_OPERATION_UNSUPPORTED"]}
         authority = self._validate_lease_authority(request.get("binding") if operation == "issue" else lease_or_existing)
-        return operations[operation]() if authority.get("ok") else authority
+        return self._transactions.mutate_lease(operation, lease_or_existing, request) if authority.get("ok") else authority
 
     def attempt(self, operation: str, attempt_or_lease: Any, **request: Any) -> dict[str, Any]:
         operations = {"create": lambda: create_attempt(attempt_or_lease, request.get("budget"), request.get("created_at"), request.get("evidence_tuple_sha256"), predecessor_attempt_id=request.get("predecessor_attempt_id"), retry_reason=request.get("retry_reason")), "transition": lambda: transition_attempt(attempt_or_lease, request.get("target"), request.get("observed_at"), reason=request.get("reason"), evidence_refs=request.get("evidence_refs")), "usage": lambda: evaluate_usage(attempt_or_lease, request.get("usage")), "timeout": lambda: enforce_timeout(attempt_or_lease, request.get("observed_at")), "cancel": lambda: cancel_attempt(attempt_or_lease, request.get("cancelled_at"), request.get("reason")), "retry-policy": lambda: {"ok": True, "reason_codes": ["RETRY_POLICY_VALID"], "policy": retry_policy(attempt_or_lease)}, "retry": lambda: plan_retry(attempt_or_lease, request.get("lease"), request.get("created_at"), request.get("evidence_tuple_sha256"), request.get("reason"))}

@@ -18,7 +18,15 @@ from agent_os_transaction_lock import (
     acquire_transaction_lock,
     release_transaction_lock,
 )
-from multi_agent_orchestration.contracts import canonical_bytes, content_hash
+from multi_agent_orchestration.contracts import canonical_bytes, content_hash, validate_record
+from multi_agent_orchestration.leases import (
+    expire_lease,
+    heartbeat_lease,
+    issue_lease,
+    reclaim_lease,
+    renew_lease,
+    revoke_lease,
+)
 
 MAX_BYTES = 131072
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -109,6 +117,119 @@ class OrchestrationTransactions:
         except OSError:
             return None
         return raw, _hash(raw)
+
+    def _lease_inventory(self) -> tuple[list[tuple[str, dict[str, Any]]], str | None]:
+        if not self.storage.is_dir() or self.storage.is_symlink():
+            return [], "TRANSACTION_PATH_UNSAFE"
+        candidates: list[tuple[str, Path]] = []
+        legacy = self.storage / "lease.json"
+        if legacy.exists():
+            candidates.append(("lease.json", legacy))
+        directory = self.storage / "leases"
+        if directory.exists():
+            if directory.is_symlink() or not directory.is_dir():
+                return [], "TRANSACTION_PATH_UNSAFE"
+            candidates.extend((f"leases/{path.name}", path) for path in sorted(directory.iterdir()) if path.name.endswith(".json"))
+        if len(candidates) > 256:
+            return [], "LEASE_INPUT_INVALID"
+        records: list[tuple[str, dict[str, Any]]] = []
+        for relative, path in candidates:
+            current = self._current(path)
+            if current is None or current[0] is None:
+                return [], "LEASE_ADMISSION_STATE_INVALID"
+            try:
+                document = json.loads(current[0].decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return [], "LEASE_ADMISSION_STATE_INVALID"
+            if validate_record("lease", document):
+                return [], "LEASE_ADMISSION_STATE_INVALID"
+            records.append((relative, document))
+        if len({record["lease_id"] for _, record in records}) != len(records):
+            return [], "LEASE_ADMISSION_STATE_INVALID"
+        return records, None
+
+    def _commit_lease(self, operation: str, relative: str, document: dict[str, Any]) -> dict[str, Any]:
+        target = self._target(relative)
+        current = self._current(target) if target is not None else None
+        if target is None or current is None:
+            return _failure("TRANSACTION_TARGET_UNSAFE")
+        before, before_sha256 = current
+        after = _json_bytes(document)
+        after_sha256 = _hash(after)
+        transaction_id = secrets.token_hex(12)
+        seed = {"operation": f"canonical-lease-{operation}", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "lease_id": document["lease_id"]}
+        plan_id, plan_sha256 = _hash(canonical_bytes(seed))[:24], _hash(canonical_bytes(seed))
+        directory = self.runtime / "transactions" / transaction_id
+        directory.mkdir(parents=True)
+        index = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "existed": before is not None}
+        index["content_sha256"] = content_hash(index)
+        if before is not None:
+            _atomic(directory / "backup.bin", before)
+        _atomic(directory / "backup-index.json", _json_bytes(index))
+        try:
+            _atomic(target, after)
+            if self._current(target) != (after, after_sha256):
+                raise OSError("post-write verification failed")
+        except OSError:
+            if before is None:
+                target.unlink(missing_ok=True)
+            else:
+                _atomic(target, before)
+            receipt = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "status": "rolled-back", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "applied_at": self.now().isoformat().replace("+00:00", "Z")}
+            receipt["content_sha256"] = content_hash(receipt)
+            _atomic(directory / "receipt.json", _json_bytes(receipt))
+            return _failure("APPLY_FAILED_ROLLED_BACK")
+        receipt = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "status": "applied", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "applied_at": self.now().isoformat().replace("+00:00", "Z")}
+        receipt["content_sha256"] = content_hash(receipt)
+        _atomic(directory / "receipt.json", _json_bytes(receipt))
+        return {"ok": True}
+
+    def mutate_lease(self, operation: str, lease_or_existing: Any, request: dict[str, Any]) -> dict[str, Any]:
+        if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        self.storage.mkdir(parents=True, exist_ok=True)
+        if self.runtime.is_symlink() or self.runtime.exists() and not self.runtime.is_dir() or self.runtime.parent.is_symlink():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        self.runtime.mkdir(parents=True, exist_ok=True)
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", f"orchestration-lease:{operation}")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            inventory, error = self._lease_inventory()
+            if error is not None:
+                return _failure(error)
+            leases = [record for _, record in inventory]
+            if operation == "issue":
+                result = issue_lease(leases, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
+                relative = f"leases/{result['lease']['lease_id']}.json" if result.get("ok") else ""
+            else:
+                lease_id = lease_or_existing.get("lease_id") if isinstance(lease_or_existing, dict) else None
+                matched = next(((relative, record) for relative, record in inventory if record["lease_id"] == lease_id), None)
+                if matched is None:
+                    return _failure("LEASE_NOT_ADMITTED")
+                relative, canonical = matched
+                transitions = {
+                    "heartbeat": lambda: heartbeat_lease(canonical, request.get("generation"), request.get("heartbeat_at")),
+                    "renew": lambda: renew_lease(canonical, request.get("generation"), request.get("renewed_at"), request.get("new_expires_at")),
+                    "expire": lambda: expire_lease(canonical, request.get("observed_at")),
+                    "revoke": lambda: revoke_lease(canonical, request.get("generation"), request.get("revoked_at")),
+                }
+                if operation == "reclaim":
+                    checked = reclaim_lease(canonical, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
+                    if not checked.get("ok"):
+                        return checked
+                    binding = {field: canonical[field] for field in ("project_id", "task_id", "task_sha256", "scope_sha256", "authority_sha256")}
+                    result = issue_lease(leases, binding, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
+                    relative = f"leases/{result['lease']['lease_id']}.json" if result.get("ok") else ""
+                else:
+                    result = transitions[operation]()
+            if not result.get("ok"):
+                return result
+            committed = self._commit_lease(operation, relative, result["lease"])
+            return result if committed.get("ok") else committed
+        finally:
+            release_transaction_lock(lock)
 
     def plan(
         self,
