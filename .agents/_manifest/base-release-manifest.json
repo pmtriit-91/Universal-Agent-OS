@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-b1-canonical-lease-admission-working",
-  "created_at": "2026-08-25T03:55:18Z",
+  "release_id": "aos17-r2-b2-canonical-admission-lineage-working",
+  "created_at": "2026-08-25T04:09:36Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "0358862911084bacdf736489614d23a6169c48bb"
+    "created_from_repository_head": "c2d0c60944ee7822fe79f7cb9ab9c7a97f9a26c4"
   },
   "excluded_scopes": [
     "project/**",
@@ -1330,7 +1330,12 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "2f580e3312f946b091df88841df3c59859c2d3886e0b8275246b1732c88b92d0"
+      "sha256": "0aeeeba1e561c4223c66e5750e0733e930bc2251032e6abb74a5e3e75e48bdaf"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
+      "type": "file",
+      "sha256": "b61f14b6a2e8552f6835ffd85410d0a3ccdd0243a1e0c00b904aa222fcc779f1"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
@@ -1365,7 +1370,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_completion.py",
       "type": "file",
-      "sha256": "f5e343e05b354639ad33f3adc2c4a89bcce963c178a5e0df7c6e3e9c3f8d1ab6"
+      "sha256": "e6e92b73a86f7c83d75dbda5b5019d13f82d904294fd1ac42644628a36ede904"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_context_currentness.py",
@@ -1420,7 +1425,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service.py",
       "type": "file",
-      "sha256": "22776438a7fee5a89d72b00db4b28696b9a7c0b3b349605a5d7856bbbd1757f3"
+      "sha256": "c443e3cb929ba3c698e0483714b92a285f7d799284364957003b130ec54426f3"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
@@ -1445,7 +1450,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "1bbebaa73ea8d6665bb87f26a9a00ce96d8fa1df74889954636c3d42fe5e5d10"
+      "sha256": "d905d8728d849a3d44d5d7950357b391c7a681d8ef3f069303af16c54bf5fa1a"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

@@ -58,29 +58,33 @@ def main() -> int:
         direct_lease = issue_lease([], binding, "worker-one", T0, "2026-08-23T01:10:00Z")
         facade_lease = service.lease("issue", [], binding=binding, holder_id="worker-one", issued_at=T0, expires_at="2026-08-23T01:10:00Z")
         cases.append(("C05-lease-issue-parity", facade_lease == direct_lease))
-        cases.append(("C06-lease-transition-parity", service.lease("heartbeat", facade_lease["lease"], generation=1, heartbeat_at=T1) == heartbeat_lease(direct_lease["lease"], 1, T1)))
+        direct_heartbeat = heartbeat_lease(direct_lease["lease"], 1, T1)
+        facade_heartbeat = service.lease("heartbeat", facade_lease["lease"], generation=1, heartbeat_at=T1)
+        cases.append(("C06-lease-transition-parity", facade_heartbeat == direct_heartbeat))
+        facade_lease, direct_lease = facade_heartbeat, direct_heartbeat
         budget = {"max_seconds": 300, "max_cases": 20, "max_source_test_lines": 400, "max_paths": 4}
         direct_attempt = create_attempt(direct_lease["lease"], budget, T0, SHA_A)
         facade_attempt = service.attempt("create", facade_lease["lease"], budget=budget, created_at=T0, evidence_tuple_sha256=SHA_A, predecessor_attempt_id=None, retry_reason=None)
         cases.append(("C07-attempt-create-parity", facade_attempt == direct_attempt))
+        running_attempt = service.attempt("transition", facade_attempt["attempt"], lease=facade_lease["lease"], target="running", observed_at=T1)["attempt"]
+        cases.append(("C08-attempt-transition-parity", running_attempt == transition_attempt(direct_attempt["attempt"], "running", T1)["attempt"]))
         successor_id = "attempt-" + "d" * 24
         cases.append(("C07b-direct-successor-create-blocked", service.attempt("create", facade_lease["lease"], budget=budget, created_at=T1, evidence_tuple_sha256=SHA_B, predecessor_attempt_id=successor_id, retry_reason="bypass canonical retry").get("reason_codes") == ["ATTEMPT_INITIAL_CREATE_ONLY"]))
         cases.append(("C07c-direct-predecessor-marker-blocked", service.attempt("create", facade_lease["lease"], budget=budget, created_at=T1, evidence_tuple_sha256=SHA_B, predecessor_attempt_id=successor_id).get("reason_codes") == ["ATTEMPT_INITIAL_CREATE_ONLY"]))
         cases.append(("C07d-direct-retry-marker-blocked", service.attempt("create", facade_lease["lease"], budget=budget, created_at=T1, evidence_tuple_sha256=SHA_B, retry_reason="bypass canonical retry").get("reason_codes") == ["ATTEMPT_INITIAL_CREATE_ONLY"]))
-        running_attempt = service.attempt("transition", facade_attempt["attempt"], lease=facade_lease["lease"], target="running", observed_at=T1)["attempt"]
         failed_attempt = service.attempt("transition", running_attempt, lease=facade_lease["lease"], target="failed", observed_at=T2, reason="bounded failure")["attempt"]
         canonical_retry = service.attempt("retry", failed_attempt, lease=facade_lease["lease"], created_at=T3, evidence_tuple_sha256=SHA_B, reason="new bounded evidence tuple")
         cases.append(("C07e-canonical-retry-creates-bound-successor", canonical_retry.get("ok") and canonical_retry["attempt"]["predecessor_attempt_id"] == failed_attempt["attempt_id"] and canonical_retry["attempt"]["retry_reason"] == "new bounded evidence tuple"))
         cases.append(("C07f-canonical-retry-rejects-unchanged-tuple", service.attempt("retry", failed_attempt, lease=facade_lease["lease"], created_at=T3, evidence_tuple_sha256=SHA_A, reason="same evidence tuple").get("reason_codes") == ["RETRY_EVIDENCE_TUPLE_UNCHANGED"]))
-        cases.append(("C08-attempt-transition-parity", service.attempt("transition", facade_attempt["attempt"], lease=facade_lease["lease"], target="running", observed_at=T1) == transition_attempt(direct_attempt["attempt"], "running", T1)))
         cases.append(("C09-unsupported-fails-closed", service.lease("unknown", {})["reason_codes"] == ["LEASE_OPERATION_UNSUPPORTED"] and service.attempt("unknown", {})["reason_codes"] == ["ATTEMPT_OPERATION_UNSUPPORTED"]))
         oracle = {"oracle_id": "focused", "kind": "tests", "reference": "tests/focused", "sha256": SHA_A}
         evidence = [{"evidence_id": "run-one", "kind": "test", "reference": "artifacts/run.json", "sha256": SHA_B, "git_commit": COMMIT}]
         producer = {"context_sha256": SHA_A, "model_id": "model-a", "oracle_id": "oracle-a", "evidence_set_sha256": SHA_A}
         validator = {"context_sha256": SHA_B, "model_id": "model-b", "oracle_id": "oracle-b", "evidence_set_sha256": SHA_B}
-        cases.append(("C10-validation-parity", service.validate(direct_attempt["attempt"], oracle, evidence, producer, validator, "independent", "pass") == build_validation(direct_attempt["attempt"], oracle, evidence, producer, validator, "independent", "pass")))
+        validation_attempt = canonical_retry["attempt"]
+        cases.append(("C10-validation-parity", service.validate(validation_attempt, oracle, evidence, producer, validator, "independent", "pass") == build_validation(validation_attempt, oracle, evidence, producer, validator, "independent", "pass")))
         conflicting = {**evidence[0], "evidence_id": "run-two", "sha256": SHA_A}
-        cases.append(("C10b-conflict-set-must-match-canonical-scan", service.validate(direct_attempt["attempt"], oracle, [*evidence, conflicting], producer, validator, "independent", "pass", conflicts=[]).get("reason_codes") == ["VALIDATION_CONFLICT_SET_MISMATCH"]))
+        cases.append(("C10b-conflict-set-must-match-canonical-scan", service.validate(validation_attempt, oracle, [*evidence, conflicting], producer, validator, "independent", "pass", conflicts=[]).get("reason_codes") == ["VALIDATION_CONFLICT_SET_MISMATCH"]))
         merged = service.evidence("merge", [evidence])
         detected = service.evidence("detect-conflicts", evidence)
         cases.append(("C11-evidence-surface", merged.get("ok") and detected.get("ok") and service.evidence("unknown", {})["reason_codes"] == ["EVIDENCE_OPERATION_UNSUPPORTED"]))

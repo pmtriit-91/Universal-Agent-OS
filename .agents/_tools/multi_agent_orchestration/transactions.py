@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import secrets
 import tempfile
+from collections.abc import Callable
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 from agent_os_transaction_lock import (
@@ -18,7 +18,17 @@ from agent_os_transaction_lock import (
     acquire_transaction_lock,
     release_transaction_lock,
 )
-from multi_agent_orchestration.contracts import canonical_bytes, content_hash, validate_record
+from multi_agent_orchestration.attempts import (
+    create_attempt,
+    enforce_timeout,
+    evaluate_usage,
+    transition_attempt,
+)
+from multi_agent_orchestration.contracts import (
+    canonical_bytes,
+    content_hash,
+    validate_record,
+)
 from multi_agent_orchestration.leases import (
     expire_lease,
     heartbeat_lease,
@@ -27,6 +37,8 @@ from multi_agent_orchestration.leases import (
     renew_lease,
     revoke_lease,
 )
+from multi_agent_orchestration.retry import cancel_attempt, plan_retry, retry_policy
+from multi_agent_orchestration.validation import build_validation
 
 MAX_BYTES = 131072
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -118,37 +130,37 @@ class OrchestrationTransactions:
             return None
         return raw, _hash(raw)
 
-    def _lease_inventory(self) -> tuple[list[tuple[str, dict[str, Any]]], str | None]:
+    def _record_inventory(self, kind: str, identifier: str) -> tuple[list[tuple[str, dict[str, Any]]], str | None]:
         if not self.storage.is_dir() or self.storage.is_symlink():
             return [], "TRANSACTION_PATH_UNSAFE"
         candidates: list[tuple[str, Path]] = []
-        legacy = self.storage / "lease.json"
+        legacy = self.storage / f"{kind}.json"
         if legacy.exists():
-            candidates.append(("lease.json", legacy))
-        directory = self.storage / "leases"
+            candidates.append((f"{kind}.json", legacy))
+        directory = self.storage / f"{kind}s"
         if directory.exists():
             if directory.is_symlink() or not directory.is_dir():
                 return [], "TRANSACTION_PATH_UNSAFE"
-            candidates.extend((f"leases/{path.name}", path) for path in sorted(directory.iterdir()) if path.name.endswith(".json"))
+            candidates.extend((f"{kind}s/{path.name}", path) for path in sorted(directory.iterdir()) if path.name.endswith(".json"))
         if len(candidates) > 256:
-            return [], "LEASE_INPUT_INVALID"
+            return [], f"{kind.upper()}_INPUT_INVALID"
         records: list[tuple[str, dict[str, Any]]] = []
         for relative, path in candidates:
             current = self._current(path)
             if current is None or current[0] is None:
-                return [], "LEASE_ADMISSION_STATE_INVALID"
+                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
             try:
                 document = json.loads(current[0].decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
-                return [], "LEASE_ADMISSION_STATE_INVALID"
-            if validate_record("lease", document):
-                return [], "LEASE_ADMISSION_STATE_INVALID"
+                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
+            if validate_record(kind, document):
+                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
             records.append((relative, document))
-        if len({record["lease_id"] for _, record in records}) != len(records):
-            return [], "LEASE_ADMISSION_STATE_INVALID"
+        if len({record[identifier] for _, record in records}) != len(records):
+            return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
         return records, None
 
-    def _commit_lease(self, operation: str, relative: str, document: dict[str, Any]) -> dict[str, Any]:
+    def _commit_record(self, operation: str, kind: str, identifier: str, relative: str, document: dict[str, Any]) -> dict[str, Any]:
         target = self._target(relative)
         current = self._current(target) if target is not None else None
         if target is None or current is None:
@@ -157,7 +169,7 @@ class OrchestrationTransactions:
         after = _json_bytes(document)
         after_sha256 = _hash(after)
         transaction_id = secrets.token_hex(12)
-        seed = {"operation": f"canonical-lease-{operation}", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "lease_id": document["lease_id"]}
+        seed = {"operation": f"canonical-{kind}-{operation}", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, identifier: document[identifier]}
         plan_id, plan_sha256 = _hash(canonical_bytes(seed))[:24], _hash(canonical_bytes(seed))
         directory = self.runtime / "transactions" / transaction_id
         directory.mkdir(parents=True)
@@ -196,7 +208,7 @@ class OrchestrationTransactions:
         except TransactionLockError as error:
             return _failure(error.reason_code)
         try:
-            inventory, error = self._lease_inventory()
+            inventory, error = self._record_inventory("lease", "lease_id")
             if error is not None:
                 return _failure(error)
             leases = [record for _, record in inventory]
@@ -204,8 +216,7 @@ class OrchestrationTransactions:
                 result = issue_lease(leases, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
                 relative = f"leases/{result['lease']['lease_id']}.json" if result.get("ok") else ""
             else:
-                lease_id = lease_or_existing.get("lease_id") if isinstance(lease_or_existing, dict) else None
-                matched = next(((relative, record) for relative, record in inventory if record["lease_id"] == lease_id), None)
+                matched = self._member(inventory, "lease_id", lease_or_existing)
                 if matched is None:
                     return _failure("LEASE_NOT_ADMITTED")
                 relative, canonical = matched
@@ -226,7 +237,115 @@ class OrchestrationTransactions:
                     result = transitions[operation]()
             if not result.get("ok"):
                 return result
-            committed = self._commit_lease(operation, relative, result["lease"])
+            committed = self._commit_record(operation, "lease", "lease_id", relative, result["lease"])
+            return result if committed.get("ok") else committed
+        finally:
+            release_transaction_lock(lock)
+
+    @staticmethod
+    def _member(inventory: list[tuple[str, dict[str, Any]]], identifier: str, record: Any) -> tuple[str, dict[str, Any]] | None:
+        if not isinstance(record, dict):
+            return None
+        return next(((relative, canonical) for relative, canonical in inventory if canonical.get(identifier) == record.get(identifier) and canonical == record), None)
+
+    def admitted_lineage(self, lease: Any, attempt: Any = None, validation: Any = None) -> dict[str, Any]:
+        if not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+            return _failure("LEASE_NOT_ADMITTED")
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", "orchestration:verify-lineage")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            leases, error = self._record_inventory("lease", "lease_id")
+            if error is not None:
+                return _failure(error)
+            if self._member(leases, "lease_id", lease) is None:
+                return _failure("LEASE_NOT_ADMITTED")
+            for kind, identifier, record in (("attempt", "attempt_id", attempt), ("validation", "validation_id", validation)):
+                if record is None:
+                    continue
+                records, error = self._record_inventory(kind, identifier)
+                if error is not None:
+                    return _failure(error)
+                if self._member(records, identifier, record) is None:
+                    return _failure(f"{kind.upper()}_NOT_ADMITTED")
+            return {"ok": True, "reason_codes": ["CANONICAL_LINEAGE_ADMITTED"]}
+        finally:
+            release_transaction_lock(lock)
+
+    def mutate_attempt(self, operation: str, attempt_or_lease: Any, request: dict[str, Any]) -> dict[str, Any]:
+        if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        self.storage.mkdir(parents=True, exist_ok=True)
+        if self.runtime.is_symlink() or self.runtime.exists() and not self.runtime.is_dir() or self.runtime.parent.is_symlink():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        self.runtime.mkdir(parents=True, exist_ok=True)
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", f"orchestration-attempt:{operation}")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            leases, error = self._record_inventory("lease", "lease_id")
+            if error is not None:
+                return _failure(error)
+            lease = attempt_or_lease if operation == "create" else request.get("lease")
+            if self._member(leases, "lease_id", lease) is None:
+                return _failure("LEASE_NOT_ADMITTED")
+            attempts, error = self._record_inventory("attempt", "attempt_id")
+            if error is not None:
+                return _failure(error)
+            if operation == "create":
+                result = create_attempt(lease, request.get("budget"), request.get("created_at"), request.get("evidence_tuple_sha256"))
+            else:
+                matched = self._member(attempts, "attempt_id", attempt_or_lease)
+                if matched is None:
+                    return _failure("ATTEMPT_NOT_ADMITTED")
+                canonical = matched[1]
+                operations = {
+                    "transition": lambda: transition_attempt(canonical, request.get("target"), request.get("observed_at"), reason=request.get("reason"), evidence_refs=request.get("evidence_refs")),
+                    "usage": lambda: evaluate_usage(canonical, request.get("usage")),
+                    "timeout": lambda: enforce_timeout(canonical, request.get("observed_at")),
+                    "cancel": lambda: cancel_attempt(canonical, request.get("cancelled_at"), request.get("reason")),
+                    "retry-policy": lambda: {"ok": True, "reason_codes": ["RETRY_POLICY_VALID"], "policy": retry_policy(canonical)},
+                    "retry": lambda: plan_retry(canonical, lease, request.get("created_at"), request.get("evidence_tuple_sha256"), request.get("reason")),
+                }
+                result = operations[operation]()
+            if not result.get("ok") or operation in {"usage", "retry-policy"}:
+                return result
+            record = result["attempt"]
+            existing = next((item for item in attempts if item[1]["attempt_id"] == record["attempt_id"]), None)
+            if operation in {"create", "retry"} and existing is not None:
+                return _failure("ATTEMPT_ALREADY_ADMITTED")
+            relative = existing[0] if existing is not None else f"attempts/{record['attempt_id']}.json"
+            committed = self._commit_record(operation, "attempt", "attempt_id", relative, record)
+            return result if committed.get("ok") else committed
+        finally:
+            release_transaction_lock(lock)
+
+    def construct_validation(self, attempt: Any, request: dict[str, Any]) -> dict[str, Any]:
+        if not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+            return _failure("ATTEMPT_NOT_ADMITTED")
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", "orchestration-validation:construct")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            attempts, error = self._record_inventory("attempt", "attempt_id")
+            if error is not None:
+                return _failure(error)
+            if self._member(attempts, "attempt_id", attempt) is None:
+                return _failure("ATTEMPT_NOT_ADMITTED")
+            result = build_validation(attempt, request.get("oracle"), request.get("evidence"), request.get("producer_profile"), request.get("validator_profile"), request.get("claimed_relation"), request.get("disposition"), reason_codes=request.get("reason_codes"), conflicts=request.get("conflicts"))
+            if not result.get("ok"):
+                return result
+            validations, error = self._record_inventory("validation", "validation_id")
+            if error is not None:
+                return _failure(error)
+            record = result["validation"]
+            existing = next((item for item in validations if item[1]["validation_id"] == record["validation_id"]), None)
+            if existing is not None:
+                return result if existing[1] == record else _failure("VALIDATION_ID_CONFLICT")
+            committed = self._commit_record("construct", "validation", "validation_id", f"validations/{record['validation_id']}.json", record)
             return result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)

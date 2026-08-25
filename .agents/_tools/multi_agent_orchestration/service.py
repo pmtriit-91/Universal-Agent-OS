@@ -11,12 +11,6 @@ from typing import Any
 
 from agent_os_context_memory import ContextMemoryService
 from multi_agent_orchestration.assignment import recommend_assignment
-from multi_agent_orchestration.attempts import (
-    create_attempt,
-    enforce_timeout,
-    evaluate_usage,
-    transition_attempt,
-)
 from multi_agent_orchestration.authority import (
     evaluate_task_authority,
     inspect_project_authority,
@@ -27,16 +21,20 @@ from multi_agent_orchestration.conflicts import (
     merge_evidence,
     plan_resolution,
 )
-from multi_agent_orchestration.contracts import canonical_bytes, content_hash, validate_record, validate_state_document
+from multi_agent_orchestration.contracts import (
+    canonical_bytes,
+    content_hash,
+    validate_record,
+    validate_state_document,
+)
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
 from multi_agent_orchestration.recovery import (
     apply_recovery,
     plan_recovery,
     recover_orphans,
 )
-from multi_agent_orchestration.retry import cancel_attempt, plan_retry, retry_policy
 from multi_agent_orchestration.transactions import OrchestrationTransactions
-from multi_agent_orchestration.validation import assess_relation, build_validation
+from multi_agent_orchestration.validation import assess_relation
 
 
 class OrchestrationService:
@@ -224,6 +222,9 @@ class OrchestrationService:
             return self._service_failure("COMPLETION_ATTEMPT_INVALID")
         if validate_record("validation", validation):
             return self._service_failure("COMPLETION_VALIDATION_INVALID")
+        admitted = self._transactions.admitted_lineage(lease, attempt, validation)
+        if not admitted.get("ok"):
+            return admitted
         if any(attempt.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation")) or any(validation.get(field) != attempt.get(field) for field in ("project_id", "task_id", "attempt_id")):
             return self._service_failure("COMPLETION_BINDING_MISMATCH")
         if attempt["status"] != "succeeded":
@@ -286,8 +287,7 @@ class OrchestrationService:
         return self._transactions.mutate_lease(operation, lease_or_existing, request) if authority.get("ok") else authority
 
     def attempt(self, operation: str, attempt_or_lease: Any, **request: Any) -> dict[str, Any]:
-        operations = {"create": lambda: create_attempt(attempt_or_lease, request.get("budget"), request.get("created_at"), request.get("evidence_tuple_sha256"), predecessor_attempt_id=request.get("predecessor_attempt_id"), retry_reason=request.get("retry_reason")), "transition": lambda: transition_attempt(attempt_or_lease, request.get("target"), request.get("observed_at"), reason=request.get("reason"), evidence_refs=request.get("evidence_refs")), "usage": lambda: evaluate_usage(attempt_or_lease, request.get("usage")), "timeout": lambda: enforce_timeout(attempt_or_lease, request.get("observed_at")), "cancel": lambda: cancel_attempt(attempt_or_lease, request.get("cancelled_at"), request.get("reason")), "retry-policy": lambda: {"ok": True, "reason_codes": ["RETRY_POLICY_VALID"], "policy": retry_policy(attempt_or_lease)}, "retry": lambda: plan_retry(attempt_or_lease, request.get("lease"), request.get("created_at"), request.get("evidence_tuple_sha256"), request.get("reason"))}
-        if operation not in operations:
+        if operation not in {"create", "transition", "usage", "timeout", "cancel", "retry-policy", "retry"}:
             return {"ok": False, "reason_codes": ["ATTEMPT_OPERATION_UNSUPPORTED"]}
         lease = attempt_or_lease if operation == "create" else request.get("lease")
         authority = self._validate_lease_authority(lease)
@@ -297,13 +297,13 @@ class OrchestrationService:
             return self._service_failure("ATTEMPT_INITIAL_CREATE_ONLY")
         if operation != "create" and (not isinstance(attempt_or_lease, dict) or not isinstance(lease, dict) or any(attempt_or_lease.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation"))):
             return self._service_failure("ATTEMPT_LEASE_AUTHORITY_MISMATCH")
-        return operations[operation]()
+        return self._transactions.mutate_attempt(operation, attempt_or_lease, request)
 
     def relation(self, producer_profile: Any, validator_profile: Any) -> dict[str, Any]:
         return assess_relation(producer_profile, validator_profile)
 
     def validate(self, attempt: Any, oracle: Any, evidence: Any, producer_profile: Any, validator_profile: Any, claimed_relation: str, disposition: str, **request: Any) -> dict[str, Any]:
-        return build_validation(attempt, oracle, evidence, producer_profile, validator_profile, claimed_relation, disposition, reason_codes=request.get("reason_codes"), conflicts=request.get("conflicts"))
+        return self._transactions.construct_validation(attempt, {"oracle": oracle, "evidence": evidence, "producer_profile": producer_profile, "validator_profile": validator_profile, "claimed_relation": claimed_relation, "disposition": disposition, "reason_codes": request.get("reason_codes"), "conflicts": request.get("conflicts")})
 
     def evidence(self, operation: str, value: Any, oracle: Any = None) -> dict[str, Any]:
         operations = {"merge": lambda: merge_evidence(value), "detect-conflicts": lambda: detect_conflicts(value), "plan-resolution": lambda: plan_resolution(value, oracle)}

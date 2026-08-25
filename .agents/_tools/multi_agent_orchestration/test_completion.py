@@ -11,12 +11,10 @@ TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from multi_agent_orchestration.attempts import create_attempt, transition_attempt
 from multi_agent_orchestration.graph import derive_graph
 from multi_agent_orchestration.service import OrchestrationService
-from multi_agent_orchestration.validation import build_validation
 
-SHA_A, SHA_B, SHA_C = "a" * 64, "b" * 64, "c" * 64
+SHA_A, SHA_B, SHA_C, SHA_D, SHA_E = "a" * 64, "b" * 64, "c" * 64, "e" * 64, "f" * 64
 COMMIT = "d" * 40
 T0, T1, T2 = "2026-08-23T01:00:00Z", "2026-08-23T01:01:00Z", "2026-08-23T01:02:00Z"
 
@@ -42,32 +40,37 @@ def main() -> int:
         binding = {**{key: authority["bindings"][key] for key in ("project_id", "task_id", "task_sha256", "scope_sha256")}, "authority_sha256": authority["authority_sha256"]}
         lease = service.lease("issue", [], binding=binding, holder_id="worker-one", issued_at=T0, expires_at="2026-08-23T01:10:00Z")["lease"]
         budget = {"max_seconds": 300, "max_cases": 20, "max_source_test_lines": 400, "max_paths": 4}
-        initial = create_attempt(lease, budget, T0, SHA_A)["attempt"]
+        initial = service.attempt("create", lease, budget=budget, created_at=T0, evidence_tuple_sha256=SHA_A)["attempt"]
         evidence_refs = [{"reference": "artifacts/run.json", "sha256": SHA_B}]
-        running = transition_attempt(initial, "running", T1, evidence_refs=evidence_refs)["attempt"]
-        succeeded = transition_attempt(running, "succeeded", T2)["attempt"]
-        no_evidence_running = transition_attempt(initial, "running", T1)["attempt"]
-        no_evidence_success = transition_attempt(no_evidence_running, "succeeded", T2)["attempt"]
+        running = service.attempt("transition", initial, lease=lease, target="running", observed_at=T1, evidence_refs=evidence_refs)["attempt"]
+        succeeded = service.attempt("transition", running, lease=lease, target="succeeded", observed_at=T2)["attempt"]
+        no_evidence = service.attempt("create", lease, budget=budget, created_at=T0, evidence_tuple_sha256=SHA_C)["attempt"]
+        no_evidence_running = service.attempt("transition", no_evidence, lease=lease, target="running", observed_at=T1)["attempt"]
+        no_evidence_success = service.attempt("transition", no_evidence_running, lease=lease, target="succeeded", observed_at=T2)["attempt"]
+        nonterminal = service.attempt("create", lease, budget=budget, created_at=T0, evidence_tuple_sha256=SHA_E)["attempt"]
+        nonterminal = service.attempt("transition", nonterminal, lease=lease, target="running", observed_at=T1, evidence_refs=evidence_refs)["attempt"]
         evidence = [{"evidence_id": "run-one", "kind": "test", "reference": "artifacts/run.json", "sha256": SHA_B, "git_commit": COMMIT}]
         other_evidence = [{**evidence[0], "evidence_id": "run-two", "reference": "artifacts/other.json", "sha256": SHA_C}]
         producer = {"context_sha256": SHA_A, "model_id": "model-a", "oracle_id": "oracle-a", "evidence_set_sha256": SHA_A}
         validator = {"context_sha256": SHA_B, "model_id": "model-b", "oracle_id": "oracle-b", "evidence_set_sha256": SHA_B}
-        passed = build_validation(succeeded, oracle, evidence, producer, validator, "independent", "pass")["validation"]
-        failed = build_validation(succeeded, oracle, evidence, producer, validator, "independent", "fail")["validation"]
-        evidence_mismatch = build_validation(succeeded, oracle, other_evidence, producer, validator, "independent", "pass")["validation"]
+        passed = service.validate(succeeded, oracle, evidence, producer, validator, "independent", "pass")["validation"]
+        no_evidence_validation = service.validate(no_evidence_success, oracle, evidence, producer, validator, "independent", "pass")["validation"]
+        nonterminal_validation = service.validate(nonterminal, oracle, evidence, producer, validator, "independent", "pass")["validation"]
+        failed = service.validate(succeeded, oracle, evidence, producer, validator, "independent", "fail")["validation"]
+        evidence_mismatch = service.validate(succeeded, oracle, other_evidence, producer, validator, "independent", "pass")["validation"]
         other_oracle = {**oracle, "oracle_id": "other", "sha256": SHA_C}
-        oracle_mismatch = build_validation(succeeded, other_oracle, evidence, producer, validator, "independent", "pass")["validation"]
-        second_initial = create_attempt(lease, budget, T0, SHA_C)["attempt"]
-        second_running = transition_attempt(second_initial, "running", T1, evidence_refs=evidence_refs)["attempt"]
-        second_success = transition_attempt(second_running, "succeeded", T2)["attempt"]
-        second_validation = build_validation(second_success, oracle, evidence, producer, validator, "independent", "pass")["validation"]
+        oracle_mismatch = service.validate(succeeded, other_oracle, evidence, producer, validator, "independent", "pass")["validation"]
+        second_initial = service.attempt("create", lease, budget=budget, created_at=T0, evidence_tuple_sha256=SHA_D)["attempt"]
+        second_running = service.attempt("transition", second_initial, lease=lease, target="running", observed_at=T1, evidence_refs=evidence_refs)["attempt"]
+        second_success = service.attempt("transition", second_running, lease=lease, target="succeeded", observed_at=T2)["attempt"]
+        second_validation = service.validate(second_success, oracle, evidence, producer, validator, "independent", "pass")["validation"]
         graph_nodes = [{"task_id": "task_one", "task_sha256": binding["task_sha256"], "scope_sha256": binding["scope_sha256"], "depends_on": []}, {"task_id": "task_two", "task_sha256": second_authority["bindings"]["task_sha256"], "scope_sha256": second_authority["bindings"]["scope_sha256"], "depends_on": ["task_one"]}]
         graph = service.build_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, graph_nodes, authorities_by_task={"task_one": authority["authority_sha256"], "task_two": second_authority["authority_sha256"]})["graph"]
         proof = {"attempt": succeeded, "validation": passed, "lease": lease}
 
         cases.append(("C01-raw-completed-ids-rejected", has(service.ready_set(graph, ["task_one"]), "COMPLETION_PROOFS_INVALID")))
-        cases.append(("C02-success-without-evidence-rejected", has(service.completion_eligibility(no_evidence_success, passed, lease), "COMPLETION_EVIDENCE_REQUIRED")))
-        cases.append(("C03-nonterminal-attempt-rejected", has(service.completion_eligibility(running, passed, lease), "COMPLETION_ATTEMPT_NOT_SUCCEEDED")))
+        cases.append(("C02-success-without-evidence-rejected", has(service.completion_eligibility(no_evidence_success, no_evidence_validation, lease), "COMPLETION_EVIDENCE_REQUIRED")))
+        cases.append(("C03-nonterminal-attempt-rejected", has(service.completion_eligibility(nonterminal, nonterminal_validation, lease), "COMPLETION_ATTEMPT_NOT_SUCCEEDED")))
         cases.append(("C04-failed-validation-rejected", has(service.completion_eligibility(succeeded, failed, lease), "COMPLETION_VALIDATION_NOT_PASS")))
         cases.append(("C05-validation-attempt-binding-required", has(service.completion_eligibility(succeeded, second_validation, lease), "COMPLETION_BINDING_MISMATCH")))
         cases.append(("C06-exact-evidence-binding-required", has(service.completion_eligibility(succeeded, evidence_mismatch, lease), "COMPLETION_EVIDENCE_MISMATCH")))
