@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-a1r-currentness-test-shard` — Split A1 canonical currentness tests into a bounded shard (owner: `Agent OS Codex`, base: `7f6095790819`)
+- `aos17-r2-a1r-currentness-test-shard` — Split A1 canonical currentness tests into a bounded shard (owner: `Agent OS Codex`, base: `d052229cf25c`)
