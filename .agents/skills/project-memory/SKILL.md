@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-b2-canonical-admission-lineage` — Bind completion to canonical artifact admission lineage (owner: `Agent OS Codex`, base: `b2f7d0fe0647`)
+- `aos17-r2-b2-canonical-admission-lineage` — Bind completion to canonical artifact admission lineage (owner: `Agent OS Codex`, base: `c5b245b8f08c`)

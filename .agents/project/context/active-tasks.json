@@ -14,10 +14,10 @@
         ".agents/_tools/multi_agent_orchestration/test_service.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "b2f7d0fe06470e568320b1ae858c108f8f189460",
+      "base_commit": "c5b245b8f08c6db4e6cd809a5782878277641a49",
       "status": "active",
       "claimed_at": "2026-08-25T04:04:25Z",
-      "updated_at": "2026-08-25T04:04:25Z",
+      "updated_at": "2026-08-25T04:10:22Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-3f5e874a4827a112614ac0dd.json",
         "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
@@ -26,7 +26,10 @@
         ".agents/_tools/multi_agent_orchestration/transactions.py",
         ".agents/_tools/multi_agent_orchestration/attempts.py",
         ".agents/_tools/multi_agent_orchestration/validation.py",
-        ".agents/_tools/multi_agent_orchestration/test_completion.py"
+        ".agents/_tools/multi_agent_orchestration/test_completion.py",
+        ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
