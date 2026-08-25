@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d548bd05417fafb7da38eec0",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-a2-canonical-graph-provenance",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f",
+  "created_at": "2026-08-25T03:46:30Z",
+  "verified_outcomes": [
+    "A2 canonical graph provenance is implemented: source_commit is verified against canonical Context Git HEAD, source_ledger_sha256 is verified against the exact active-task facade byte digest used for current authority, and every graph node is rebound to the current canonical task/scope hash.",
+    "Canonical ready-set now requires a graph issued by the canonical service in the current authority lifetime; a schema-valid synthetic graph and an issued graph after service restart fail closed as SERVICE_GRAPH_NOT_ADMITTED until later admission/persistence nodes provide durable lineage.",
+    "Pure arbitrary-DAG computation remains available only through the explicit non-authoritative simulate-ready-set service/CLI/MCP operation; CLI and MCP remain thin and parity-tested.",
+    "The claim-checkpoint semantic remains valid: a task authority at its durable claim checkpoint built a graph whose global source provenance was the current Git HEAD, confirmed both in focused fixtures and against the live repository task.",
+    "Focused graph provenance 7/7, completion 11/11 and CLI/MCP 20/20 passed; final dynamically discovered orchestration suite passed 306/306 across 20 drivers, including adversarial and portability/recovery regressions.",
+    "Final Review found no A2 blocker: source/test growth is 160/480 lines, direct _tools cardinality remains 40/40, Core integrity is 513/513 and content checkpoint c0af4ade has service SHA-256 3e6c4b876c7de0d129bef0b898132008b87d92af202f0eeb6f49a557a95efdd7.",
+    "No hosted CI was dispatched, no AOS-18 work was opened and no durable schema, distributed mechanism or evidence-attestation expansion was introduced."
+  ],
+  "unresolved_risks": [
+    "B1 must make public lease admission canonical and race-safe rather than accepting caller-provided existing state.",
+    "B2 and B3 must add durable canonical artifact membership plus authority-aware persistence/recovery; A2 intentionally fails closed across a fresh service instance instead of treating a bare persisted graph file as admission proof."
+  ],
+  "next_action": "Refresh Context Memory, then claim B1 from a fresh base and inventory the existing transaction lock/state surfaces before selecting the smallest race-safe canonical lease admission design.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-fdce608f4f811d0a5ae15e69.json",
+      "sha256": "2e063889799703f4f70b149523bb40324ab2f652e675e99aa5f6163c25c77948",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+      "sha256": "7b25f68eda7865a78ce10824069814bded56a6f1fedb623bf7dec549aed8790f",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "3e6c4b876c7de0d129bef0b898132008b87d92af202f0eeb6f49a557a95efdd7",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph.py",
+      "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "994d99678f65dd34f0811cfec8f7c7d1bbfa90f1718363baab98bca368425b96",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_tools/agent_os_mcp_server.py",
+      "sha256": "f84bb95a155e28606d4cd4f4c15097d1215b7a6bcd6fa0c7be7f31883a1594d2",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+      "sha256": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_completion.py",
+      "sha256": "f5e343e05b354639ad33f3adc2c4a89bcce963c178a5e0df7c6e3e9c3f8d1ab6",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "960873ccd1866bbc9278f3868241e35b9b64b99832285281b6055b492d7bde1c",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2ceb9192307441316a4662998586ab8e7f7e4ff2078b80e39d922d49e8bbff8e",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f"
+    }
+  ],
+  "content_sha256": "7ab1f56aefa5c488d9d53e3faefbd46184b31c797acefedfe8009f9e2408b40f"
+}

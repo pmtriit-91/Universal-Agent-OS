@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000392",
+  "sequence": 392,
+  "records": [
+    {
+      "id": "aos17-r2-a2-canonical-graph-provenance",
+      "title": "Bind canonical graph provenance and readiness",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/test_completion.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ddaeada9feec1fa04197ce8b449ccb5284fd310f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T03:38:51Z",
+      "updated_at": "2026-08-25T03:46:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-fdce608f4f811d0a5ae15e69.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/graph.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+        ".agents/_tools/multi_agent_orchestration/test_completion.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000391",
+  "successor": null
+}
