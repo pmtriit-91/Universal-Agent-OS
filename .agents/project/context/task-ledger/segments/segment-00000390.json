@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000390",
+  "sequence": 390,
+  "records": [
+    {
+      "id": "aos17-r2-a1-canonical-context-currentness",
+      "title": "Bind orchestration authority to canonical Context currentness",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f51284c376989389c93d9623db0d3ec15aadf9f0",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T02:55:44Z",
+      "updated_at": "2026-08-25T02:59:05Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-519c15b923c8e8cc3118bfb4.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000389",
+  "successor": null
+}
