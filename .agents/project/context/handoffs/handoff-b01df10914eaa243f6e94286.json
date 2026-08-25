@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b01df10914eaa243f6e94286",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-b2-canonical-admission-lineage",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9479e007af96f9043340dfac31e3888e057c8b4d",
+  "created_at": "2026-08-25T04:12:42Z",
+  "verified_outcomes": [
+    "B2 canonical admission lineage is implemented with persisted content identity under the existing application-owned orchestration state and existing apply.lock/recovery-compatible transaction receipts; no signature, PKI, new schema, database or ownership domain was added.",
+    "Public attempt creation and every lifecycle transition require an exact admitted canonical lease/attempt; lease transitions also reject reconstructed same-ID content, and canonical validation construction requires an exact admitted attempt.",
+    "Completion eligibility now requires exact canonical lease, attempt and validation membership before execution outcome, evidence, oracle and conflict checks; attempt.succeeded remains the execution outcome rather than becoming a completion assertion.",
+    "The focused 5-case negative matrix rejects a fabricated real-authority lease, fabricated attempt, reconstructed pass validation and reconstructed exact-conflict bypass while a valid canonical admitted chain completes deterministically.",
+    "Completion regression passed 11/11, service parity 23/23 and lease admission 8/8; the dynamically discovered full orchestration suite passed 319/319 across 22 drivers, including transaction 17/17, recovery 17/17, portability/recovery 18/18 and adversarial 20/20.",
+    "Final Review passed with Ruff and Pyright clean, capacity 205/480 source-test lines, direct _tools cardinality 40/40, Core 515/515, Lifecycle BOUND and content checkpoint c5b245b8.",
+    "No hosted CI was dispatched, no AOS-18 work was opened and no Git-object/byte evidence attestation was introduced."
+  ],
+  "unresolved_risks": [
+    "B3 must make generic plan_state/apply_state validate authority and admitted membership by record kind rather than schema shape alone.",
+    "B3 must preserve byte restoration while preventing recovered structurally valid but semantically non-admitted state from becoming canonical truth, and must prove CLI/MCP parity."
+  ],
+  "next_action": "Refresh Context Memory, then claim B3 from a fresh base and bind generic persistence, recovery semantic re-admission and thin CLI/MCP surfaces to the canonical provenance/admission contract without rewriting atomicity.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-3f5e874a4827a112614ac0dd.json",
+      "sha256": "e74783fd255fbc3876be8d10f27d12899af499ac9b75d71a1b2dfcd4619b6ccf",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+      "sha256": "7b25f68eda7865a78ce10824069814bded56a6f1fedb623bf7dec549aed8790f",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "d905d8728d849a3d44d5d7950357b391c7a681d8ef3f069303af16c54bf5fa1a",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "0aeeeba1e561c4223c66e5750e0733e930bc2251032e6abb74a5e3e75e48bdaf",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py",
+      "sha256": "b61f14b6a2e8552f6835ffd85410d0a3ccdd0243a1e0c00b904aa222fcc779f1",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_completion.py",
+      "sha256": "e6e92b73a86f7c83d75dbda5b5019d13f82d904294fd1ac42644628a36ede904",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "c443e3cb929ba3c698e0483714b92a285f7d799284364957003b130ec54426f3",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+      "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_recovery.py",
+      "sha256": "2887257e3397cefe42836a578981f394431832b17c9daffa69f3baedd13f9835",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "469e5c0c99f4cda49fbeee2f4849c00dc9f71128f135e15afce0e2f6c874d235",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "970c03b7f426e84121503e19b42dc90a633e8da2a0ac734d20268d07eedd5101",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0c1aa66b4d26f6f492bf9fd930eb4a3d0809b048268b368859e225499910d931",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "9479e007af96f9043340dfac31e3888e057c8b4d"
+    }
+  ],
+  "content_sha256": "ba34204b11de892abcc491cf31302cb1276952b8230789a3c3ee5422985a45df"
+}

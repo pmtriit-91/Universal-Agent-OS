@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000394",
+  "sequence": 394,
+  "records": [
+    {
+      "id": "aos17-r2-b2-canonical-admission-lineage",
+      "title": "Bind completion to canonical artifact admission lineage",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py",
+        ".agents/_tools/multi_agent_orchestration/test_completion.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9479e007af96f9043340dfac31e3888e057c8b4d",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T04:04:25Z",
+      "updated_at": "2026-08-25T04:12:42Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3f5e874a4827a112614ac0dd.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/attempts.py",
+        ".agents/_tools/multi_agent_orchestration/validation.py",
+        ".agents/_tools/multi_agent_orchestration/test_completion.py",
+        ".agents/_tools/multi_agent_orchestration/test_admission_lineage.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000393",
+  "successor": null
+}
