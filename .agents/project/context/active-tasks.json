@@ -1,39 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-e2-cumulative-final-review",
-      "title": "Perform AOS17-R2 cumulative and Final Review",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "06eed29e2c85b852d24302c1345d60283d5e5eda",
-      "status": "active",
-      "claimed_at": "2026-08-25T07:03:54Z",
-      "updated_at": "2026-08-25T07:11:54Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-fc8b260903ecf15055384d93.json",
-        "docs/evolution/aos-17/evidence/aos17-r2-remediation-verification.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
-        "docs/work-governance-contract.md",
-        ".agents/workflows/reviewer.md",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/context/current-status.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "292ca3f68cc2103f2659a07802f5c7ff0b74b2ed8599a98490ceeee2f17d34b9"
+    "sha256": "dbc066b2b80cfe1f081bdc137f3c1c93e996eafcfc49deb3330382e8c2a11c52"
   }
 }
