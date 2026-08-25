@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000391",
+  "sequence": 391,
+  "records": [
+    {
+      "id": "aos17-r2-a1r-currentness-test-shard",
+      "title": "Split A1 canonical currentness tests into a bounded shard",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/test_context_currentness.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T03:04:52Z",
+      "updated_at": "2026-08-25T03:32:07Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-dbdbbf75e94c9e96cf344c53.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/multi_agent_orchestration/test_context_currentness.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000390",
+  "successor": null
+}

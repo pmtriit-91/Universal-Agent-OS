@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-fdce608f4f811d0a5ae15e69",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-a1r-currentness-test-shard",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94",
+  "created_at": "2026-08-25T03:32:07Z",
+  "verified_outcomes": [
+    "A1 terminal acceptance is satisfied: public orchestration authority now composes the canonical Context Memory FRESH/current-task semantics, treats caller current_commit only as a verified claim, preserves valid claim-checkpoint currentness and ignores caller-supplied ledger/snapshot authority.",
+    "The mechanical Capacity split moved exactly five currentness regressions out of test_service.py without changing production semantics; test_service is 23/23 and the bounded currentness shard is 5/5.",
+    "The final full orchestration domain passed 299/299 across 19 dynamically discovered drivers; adversarial passed 20/20, completion passed 11/11 and portability/recovery passed 18/18 including 5/5 critical recovery cases.",
+    "Final Review found no remaining A1 blocker: source/test growth is 82/180 lines, direct _tools cardinality remains 40/40, Core integrity is 512/512 and the working tree diff was clean before commit.",
+    "Content checkpoint is d052229c; SHA-256 values are test_service 22776438a7fee5a89d72b00db4b28696b9a7c0b3b349605a5d7856bbbd1757f3, test_context_currentness d92d93f2a5f5dfacbfb0ebfab7c7e33ccb9824ce0293616e274cdfa77d27bfc4 and manifest 624fc82fd905c4cc401ea3774c7ed8251ced300c6ea483bdf10cc01d78f15bb7.",
+    "No hosted CI was dispatched, no AOS-18 work was opened and no architecture ownership or durable schema was added."
+  ],
+  "unresolved_risks": [
+    "A2 must bind graph source_commit and source_ledger_sha256 to canonical validated provenance and distinguish canonical readiness from hypothetical pure ready-set computation.",
+    "Later B1-B3 nodes still own lease admission, artifact membership and authority-aware persistence/recovery; A1 does not claim those concerns closed."
+  ],
+  "next_action": "Refresh Context Memory, then claim A2 with a fresh base and implement canonical graph provenance/readiness negatives without changing pure graph simulation semantics unless explicitly surfaced as non-authoritative.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-dbdbbf75e94c9e96cf344c53.json",
+      "sha256": "8bfa13e06665e9c3832b38c41628a0f7b2a950af0ccd979c09f14c52e5ef4017",
+      "git_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-remediation-plan.md",
+      "sha256": "7b25f68eda7865a78ce10824069814bded56a6f1fedb623bf7dec549aed8790f",
+      "git_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "dadaf46a6b775bdb283e803d8ab1aa7d2a58557ecbe1a5b018ba63c9dabf4c2e",
+      "git_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "22776438a7fee5a89d72b00db4b28696b9a7c0b3b349605a5d7856bbbd1757f3",
+      "git_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_context_currentness.py",
+      "sha256": "d92d93f2a5f5dfacbfb0ebfab7c7e33ccb9824ce0293616e274cdfa77d27bfc4",
+      "git_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "624fc82fd905c4cc401ea3774c7ed8251ced300c6ea483bdf10cc01d78f15bb7",
+      "git_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "9846c0af8049c5b76c49c0b2712a5b4d1bf6ec94"
+    }
+  ],
+  "content_sha256": "09efe88096ca738fd0419affe3c5786ebf2b82f31352ceac96fc1d2a42823ca1"
+}
