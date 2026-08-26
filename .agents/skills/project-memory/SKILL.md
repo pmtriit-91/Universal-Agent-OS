@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-1-d2a-durable-admission-commit` — Commit canonical records with durable admission certificates (owner: `Agent OS Codex`, base: `0da26bb91c4b`)
+- `aos17-r2-1-d2a-durable-admission-commit` — Commit canonical records with durable admission certificates (owner: `Agent OS Codex`, base: `6f7e9782b3b5`)
