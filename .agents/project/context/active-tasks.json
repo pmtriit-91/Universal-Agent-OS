@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-d2a-durable-admission-commit",
+      "title": "Commit canonical records with durable admission certificates",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "0da26bb91c4ba7b203a89a1682eaf0e08645eae9",
+      "status": "active",
+      "claimed_at": "2026-08-26T01:55:53Z",
+      "updated_at": "2026-08-26T01:55:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-5d814645a591a9a69270745b.json",
+        ".agents/project/context/handoffs/handoff-77384140f559a1cada3dba9f.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-d2-crash-protocol-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
