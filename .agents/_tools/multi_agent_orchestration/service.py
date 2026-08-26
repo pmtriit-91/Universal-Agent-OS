@@ -401,7 +401,20 @@ class OrchestrationService:
         return assess_relation(producer_profile, validator_profile)
 
     def validate(self, attempt: Any, oracle: Any, evidence: Any, producer_profile: Any, validator_profile: Any, claimed_relation: str, disposition: str, **request: Any) -> dict[str, Any]:
-        return self._transactions.construct_validation(attempt, {"oracle": oracle, "evidence": evidence, "producer_profile": producer_profile, "validator_profile": validator_profile, "claimed_relation": claimed_relation, "disposition": disposition, "reason_codes": request.get("reason_codes"), "conflicts": request.get("conflicts")})
+        validation_request = {"oracle": oracle, "evidence": evidence, "producer_profile": producer_profile, "validator_profile": validator_profile, "claimed_relation": claimed_relation, "disposition": disposition, "reason_codes": request.get("reason_codes"), "conflicts": request.get("conflicts")}
+        if disposition == "pass":
+            lineage = self._transactions.admitted_lease_for_attempt(attempt)
+            if not lineage.get("ok"):
+                return lineage
+            lease = lineage["lease"]
+            fields = ("project_id", "task_id", "task_sha256", "scope_sha256")
+            if any(field not in lease for field in (*fields, "authority_sha256")):
+                return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+            expected = {field: lease[field] for field in fields}
+            return self._commit_with_current_context(lease["authority_sha256"], expected, lambda snapshot_sha256: self._transactions.construct_validation(attempt, validation_request, snapshot_sha256))
+        if disposition in {"fail", "escalate"}:
+            return self._transactions.construct_validation(attempt, validation_request)
+        return self._service_failure("VALIDATION_OPERATION_CLASSIFICATION_REQUIRED")
 
     def evidence(self, operation: str, value: Any, oracle: Any = None) -> dict[str, Any]:
         operations = {"merge": lambda: merge_evidence(value), "detect-conflicts": lambda: detect_conflicts(value), "plan-resolution": lambda: plan_resolution(value, oracle)}

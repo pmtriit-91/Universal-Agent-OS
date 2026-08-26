@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-t2b-attempt-currentness-working",
-  "created_at": "2026-08-26T03:11:51Z",
+  "release_id": "aos17-r2-1-t2c-validation-currentness-working",
+  "created_at": "2026-08-26T03:17:53Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "372387f44353bb07f50cc406ab909eeeefa7f07b"
+    "created_from_repository_head": "456714c8c4838f771ce5310fa80e6d1b19c8e484"
   },
   "excluded_scopes": [
     "project/**",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "aefd14470a120c76f624b50fbf6c276aed0253b7e525a4ef3cbd5698cf8b89cd"
+      "sha256": "b2f29e9c1708375dca2994b5ebb639e1f394e2c0c24ba16562f306adcdefeaa1"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1478,6 +1478,11 @@
       "sha256": "de81cb549877a882186aa56164f0430518ad5eeaa81f60c7cfc9ee267aecf099"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_validation_currentness_matrix.py",
+      "type": "file",
+      "sha256": "1fb70e5d214fd8c67d88373b63bfb090a5e66e8016618e6b65862666ff61a649"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
       "sha256": "305feca01d1a302d5fe8767d71cc2d2b35900a4302e46034380e52bbbd073428"
@@ -1485,7 +1490,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "aa3b2e24322e086cdacb2987a7cfefbc011c8a03f931ad9bfa8f4c50c8905f82"
+      "sha256": "c60a29c330da97cc7a95d03f3c03b1db1092f43cdc37c16a264ed743012b4203"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

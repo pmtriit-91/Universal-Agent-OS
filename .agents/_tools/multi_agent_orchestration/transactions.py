@@ -408,6 +408,28 @@ class OrchestrationTransactions:
         finally:
             release_transaction_lock(lock)
 
+    def admitted_lease_for_attempt(self, attempt: Any) -> dict[str, Any]:
+        if not self.storage.is_dir() or self.storage.is_symlink() or not self._runtime_ready():
+            return _failure("ATTEMPT_NOT_ADMITTED")
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", "orchestration:attempt-lease-lineage")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            attempts, error = self._record_inventory("attempt", "attempt_id")
+            if error is not None:
+                return _failure(error)
+            matched = self._member(attempts, "attempt_id", attempt)
+            if matched is None:
+                return _failure("ATTEMPT_NOT_ADMITTED")
+            leases, error = self._record_inventory("lease", "lease_id")
+            if error is not None:
+                return _failure(error)
+            bound = next((lease for _, lease in leases if lease.get("lease_id") == matched[1].get("lease_id") and all(lease.get(field) == matched[1].get(field) for field in ("project_id", "task_id", "generation"))), None)
+            return {"ok": True, "lease": bound} if bound is not None else _failure("ATTEMPT_LINEAGE_NOT_ADMITTED")
+        finally:
+            release_transaction_lock(lock)
+
     def mutate_attempt(self, operation: str, attempt_or_lease: Any, request: dict[str, Any], context_authority_sha256: str | None) -> dict[str, Any]:
         if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
             return _failure("TRANSACTION_PATH_UNSAFE")
@@ -466,7 +488,7 @@ class OrchestrationTransactions:
         finally:
             release_transaction_lock(lock)
 
-    def construct_validation(self, attempt: Any, request: dict[str, Any]) -> dict[str, Any]:
+    def construct_validation(self, attempt: Any, request: dict[str, Any], context_authority_sha256: str | None = None) -> dict[str, Any]:
         if not self.storage.is_dir() or self.storage.is_symlink() or not self._runtime_ready():
             return _failure("ATTEMPT_NOT_ADMITTED")
         try:
@@ -480,9 +502,12 @@ class OrchestrationTransactions:
             matched = self._member(attempts, "attempt_id", attempt)
             if matched is None:
                 return _failure("ATTEMPT_NOT_ADMITTED")
-            context = self.admission_context("attempt", matched[0], matched[1])
-            if not context.get("ok"):
-                return context
+            commit_authority_sha256 = context_authority_sha256
+            if request.get("disposition") in {"fail", "escalate"}:
+                context = self._admitted_context_locked("attempt", matched[0], matched[1])
+                if not context.get("ok"):
+                    return context
+                commit_authority_sha256 = context["context_authority_sha256"]
             result = build_validation(matched[1], request.get("oracle"), request.get("evidence"), request.get("producer_profile"), request.get("validator_profile"), request.get("claimed_relation"), request.get("disposition"), reason_codes=request.get("reason_codes"), conflicts=request.get("conflicts"))
             if not result.get("ok"):
                 return result
@@ -493,7 +518,9 @@ class OrchestrationTransactions:
             existing = next((item for item in validations if item[1]["validation_id"] == record["validation_id"]), None)
             if existing is not None:
                 return result if existing[1] == record else _failure("VALIDATION_ID_CONFLICT")
-            committed = self._commit_record("construct", "validation", "validation_id", f"validations/{record['validation_id']}.json", record, context["context_authority_sha256"])
+            if not isinstance(commit_authority_sha256, str):
+                return _failure("VALIDATION_CONTEXT_AUTHORITY_REQUIRED")
+            committed = self._commit_record("construct", "validation", "validation_id", f"validations/{record['validation_id']}.json", record, commit_authority_sha256)
             return result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
