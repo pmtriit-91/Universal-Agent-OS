@@ -5,8 +5,8 @@
   "task_id": "aos17-r2-1-v1b-fresh-verification",
   "observed_at": "2026-08-26T04:29:10Z",
   "base_commit": "2b11abf6f9181ebb6b7f8530cc5b6319df1b81d6",
-  "verdict": "STOP_AND_SPLIT",
-  "reason": "All executable assertions passed, but both long aggregate commands returned non-zero after their terminal test output because compact-summary artifacts could not be written. Consumed tuples are not replayed inside V1b.",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "reason": "V1b preserved two consumed non-terminal artifact tuples and split mechanically. V1c then ran two fresh tuples with a complete compact-summary contract; both commands returned zero and produced accepted JSON and Markdown summaries.",
   "source_tuple": {
     "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
     "eval_registry_cases": 68,
@@ -251,9 +251,37 @@
     ],
     "acceptance": "Create the ignored runtime parent before execution; run one fresh behavioral composite with both summary paths and one fresh standalone portability composite with both summary paths; require terminal return code 0, accepted compact summary hashes, current registry counts, attempt 1 and zero automatic retry."
   },
+  "replacement_result": {
+    "task_id": "aos17-r2-1-v1c-composite-artifacts",
+    "observed_at": "2026-08-26T06:39:48Z",
+    "base_commit": "f8ff9f6a876421fb6f47702d57869ee941d13830",
+    "verdict": "PASS",
+    "behavioral": {
+      "passed": 67,
+      "total": 67,
+      "terminal_returncode": 0,
+      "failure_count": 0,
+      "automatic_retries": 0,
+      "summary_json_sha256": "61094a07f3082b1c66ff89104d114b8b3aec08fa7735db2e9b6b90560d3aacfe",
+      "summary_markdown_sha256": "05b30b7953153983a932c51f33dd38ecac3fe288dd951eab38fec00b27841381"
+    },
+    "portability": {
+      "passed": 83,
+      "total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "terminal_returncode": 0,
+      "failure_count": 0,
+      "automatic_retries": 0,
+      "summary_json_sha256": "a1eda12c0277cc55e73341f68c9fc827730d9d9c7dbc70e45229e35307c99591",
+      "summary_markdown_sha256": "2667990e22c854ab131d8b98f4557b0dc11ae9e6ecdb150cbdc346d4b37dfd4b"
+    },
+    "registered_case_union": "68/68",
+    "hosted_dispatches": 0
+  },
   "claim_boundary": {
     "all_25_observations_verified": true,
-    "V1_terminal_pass_claimed": false,
+    "V1_terminal_pass_claimed": true,
     "hosted_claim": false,
     "multi_platform_claim": false,
     "field_maturity_claim": false,
@@ -261,5 +289,15 @@
     "aos17_complete_claim": false,
     "aos18_opened": false,
     "hosted_dispatches": 0
+  },
+  "final_review": {
+    "verdict": "PASS_AFTER_REMEDIATION",
+    "scope_preserved": true,
+    "source_registry_or_manifest_mutation": false,
+    "consumed_failures_disclosed": true,
+    "blind_rerun_performed": false,
+    "replacement_tuple_distinct": true,
+    "blocker_findings": 0,
+    "material_unowned_findings": 0
   }
 }

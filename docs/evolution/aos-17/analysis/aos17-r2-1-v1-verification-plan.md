@@ -126,3 +126,10 @@ paths, zero source/registry/manifest mutation, tối đa hai accepted commands v
 positive evidence/doc lines. V1c phải tạo ignored runtime parent trước execution, truyền
 đủ JSON + Markdown pair, yêu cầu terminal return code `0`, summary hashes, attempt `1`
 và zero automatic retry. Logical graph vẫn là `V1 → R1`; đây không phải R2.2.
+
+V1c đã chạy đúng replacement tuple tại `f8ff9f6a8764`: behavioral terminal PASS
+`67/67`, portability terminal PASS `83/83` qua `11` shards, cả hai failure count `0`,
+attempt `1` trên mỗi case/shard và zero automatic retry. Bốn compact artifact đều được
+parse và hash trước khi persist evidence. V1 verdict là `PASS_AFTER_REMEDIATION` trong
+declared local envelope; không có hosted, multi-platform, field-maturity, verified
+release, AOS-17 completion hay AOS-18 claim.
