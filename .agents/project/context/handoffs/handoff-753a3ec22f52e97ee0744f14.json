@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "handoff-753a3ec22f52e97ee0744f14",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-v1c-composite-artifacts",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "48635c6ed70ecf1d7ff2e0ff837a580ea2612638",
+  "created_at": "2026-08-26T06:42:08Z",
+  "verified_outcomes": [
+    "V1 is accepted as PASS_AFTER_REMEDIATION in the declared local envelope after the V1b artifact failures were preserved and replaced by a distinct V1c tuple.",
+    "The V1c bounded behavioral command returned zero with 67/67, failure count zero and accepted JSON and Markdown summaries; the standalone portability command returned zero with 83/83 across 11 shards, failure count zero and accepted JSON and Markdown summaries.",
+    "Across V1a through V1c, all 25 mandatory R2.1 observations are bound to fresh current-source witnesses, focused verification passed 147/147, full Orchestration passed 473/473, adversarial passed 20/20, portability-recovery passed 18/18, Lifecycle plus packaging passed 97/97 and package purity passed 1/1.",
+    "All accepted cases and shards used attempt one and zero automatic retry. Runtime artifact hashes are bound in durable evidence; no source, registry or manifest semantics changed in V1b/V1c.",
+    "JSON, artifact hash bindings, documentation governance, phase-review contract, Core, Lifecycle, Genesis and Context doctors passed before handoff. Final Review is PASS_AFTER_REMEDIATION for V1."
+  ],
+  "unresolved_risks": [
+    "R1 must independently review all normative AOS-17 history through R2.1, disclose reviewer correlation and answer every required falsification question.",
+    "V1 is local observed evidence only; it does not prove hosted or multi-platform behavior, field maturity, verified release or final AOS-17 acceptance.",
+    "Hosted CI remains owner-deferred; no hosted dispatch is permitted and AOS-18 remains out of scope."
+  ],
+  "next_action": "With zero active task and fresh Context, resolve the canonical reviewer workflow and claim R1 cumulative review. Do not align terminal status until the cumulative gate passes.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+      "sha256": "9b2cb097580a66143047caa36ac5ea0f19ea08a1eb9725d2f3c45d8084b52ac2",
+      "git_commit": "48635c6ed70ecf1d7ff2e0ff837a580ea2612638"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
+      "sha256": "646cf21ecf2608ea0f4aff4b4a0af7b94deea9089303ae29394e762b1b487562",
+      "git_commit": "48635c6ed70ecf1d7ff2e0ff837a580ea2612638"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-f4bca5f22fc41366505ccebc.json",
+      "sha256": "b4dfdd34c3b20a7639ca0ffa3fda58ecec855e5faff01c5a2fceec344bc7416d",
+      "git_commit": "48635c6ed70ecf1d7ff2e0ff837a580ea2612638"
+    }
+  ],
+  "content_sha256": "b90d7359ee46ce2b38b64fadd460a81fd37041ddec0bc8268876d84347208445"
+}

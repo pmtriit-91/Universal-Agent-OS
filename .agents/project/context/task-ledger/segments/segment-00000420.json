@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000420",
+  "sequence": 420,
+  "records": [
+    {
+      "id": "aos17-r2-1-v1c-composite-artifacts",
+      "title": "Close V1 with accepted composite artifacts",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md"
+      ],
+      "base_commit": "48635c6ed70ecf1d7ff2e0ff837a580ea2612638",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T06:32:43Z",
+      "updated_at": "2026-08-26T06:42:08Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-f4bca5f22fc41366505ccebc.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000419",
+  "successor": null
+}
