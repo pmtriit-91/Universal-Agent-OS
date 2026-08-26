@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-1-t1-lease-race-alignment` — Align lease race with Context lock contention (owner: `Agent OS Codex`, base: `365e55342fdd`)
+- `aos17-r2-1-t1-lease-race-alignment` — Align lease race with Context lock contention (owner: `Agent OS Codex`, base: `03dd7eeeb1af`)
