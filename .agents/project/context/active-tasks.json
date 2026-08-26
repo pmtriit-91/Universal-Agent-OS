@@ -1,7 +1,28 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-d2-crash-protocol-decomposition",
+      "title": "Decompose D2 crash-consistent admission commit and recovery",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-d2-crash-protocol-subplan.md"
+      ],
+      "base_commit": "1847edbe36c2e1b0f8870ee2d623e92c917c717a",
+      "status": "active",
+      "claimed_at": "2026-08-26T01:46:46Z",
+      "updated_at": "2026-08-26T01:46:46Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-77384140f559a1cada3dba9f.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/service.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
