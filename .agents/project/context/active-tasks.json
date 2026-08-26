@@ -1,30 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-1-i1a-application-preservation",
-      "title": "Prove application-only orchestration membership preservation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "917866f174ada147aed371485131794269d605fb",
-      "status": "active",
-      "claimed_at": "2026-08-26T03:46:16Z",
-      "updated_at": "2026-08-26T03:46:16Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-257d2a7a1025ab6a700a1fcb.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "cab5a0ea1e5bd8e172653e3577e39003485d725b558a2382437e12eaacaf1c0c"
+    "sha256": "de3b17aa78a70db24e3aaf60709e220c0d5ed55deaac45383fb1984555829fc4"
   }
 }

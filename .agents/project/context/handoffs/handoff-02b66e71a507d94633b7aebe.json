@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "id": "handoff-02b66e71a507d94633b7aebe",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-i1a-application-preservation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "59aacfa7f3138d71d6b4ea7d6f43e553c2dc3441",
+  "created_at": "2026-08-26T03:49:24Z",
+  "verified_outcomes": [
+    "A public-service fixture created and durably admitted canonical graph, lease, attempt and pass-validation state, then copied only project/orchestration application state byte-exact while intentionally omitting the old disposable orchestration runtime.",
+    "A fresh service re-evaluated the current canonical task authority and recognized all four preserved record memberships plus the admitted lease-attempt-validation lineage from the copied durable certificate tree.",
+    "Recreating disposable runtime for locks did not change application bytes, while a schema-valid forged lease without a matching service-issued admission certificate was rejected fail-closed.",
+    "Focused I1a passed 8/8, predecessor authority persistence passed 9/9 and full local Orchestration passed 471/471 across 33 drivers with concurrency one and zero retry.",
+    "Capacity stayed admitted at 119 positive test/doc lines within 260, 8 cases within 10 and three exact paths; Ruff, py_compile, diff and Core verification passed with 527 entries. Final Review is PASS for I1a only."
+  ],
+  "unresolved_risks": [
+    "I1b must exercise canonical lifecycle successful apply, explicit rollback and injected failure auto-rollback while checking both protected bytes and fresh-service membership semantics.",
+    "The current evidence is an isolated local application-only clone, not universal live distributed migration, installer or hosted distribution evidence.",
+    "Hosted CI remains deferred and AOS-18 remains out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, claim exact I1b lifecycle integration scope, seed durable admitted state in the update fixture and verify bytes plus semantic membership after apply and both rollback paths.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py",
+      "sha256": "4b49333d2dd8846529886b34023adbb61d077a0768fe34081fa733e7000640df",
+      "git_commit": "59aacfa7f3138d71d6b4ea7d6f43e553c2dc3441"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+      "sha256": "6988f6ba458d84facd486f7575075eea5a2782ab7ba411e7e205142ef122dfa7",
+      "git_commit": "59aacfa7f3138d71d6b4ea7d6f43e553c2dc3441"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
+      "sha256": "00a5265e7b80fffdfd64f5de9dcd8bdac172f0d79c028a15c688e15e3ac30c36",
+      "git_commit": "59aacfa7f3138d71d6b4ea7d6f43e553c2dc3441"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-257d2a7a1025ab6a700a1fcb.json",
+      "sha256": "e964562374e2eadc5747de9fef6628da6c0417d6cd87a3129b4cc73208007162",
+      "git_commit": "59aacfa7f3138d71d6b4ea7d6f43e553c2dc3441"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d089b74f2b9cae1011544f0516fead98138b7f62bbaad3527c3ea1f63b832d81",
+      "git_commit": "59aacfa7f3138d71d6b4ea7d6f43e553c2dc3441"
+    }
+  ],
+  "content_sha256": "76f3538d2c2c815d46eec67342cd9e79563f3e1309e9aab20c6d8b18f62ff511"
+}
