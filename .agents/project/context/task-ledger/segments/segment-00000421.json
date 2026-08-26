@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000421",
+  "sequence": 421,
+  "records": [
+    {
+      "id": "aos17-r2-1-r1-cumulative-review",
+      "title": "Review cumulative AOS-17 history through R2.1",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
+      ],
+      "base_commit": "17e2e92e1bd67044505517a6dd06ba0a6587d37a",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T06:47:56Z",
+      "updated_at": "2026-08-26T07:01:32Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-753a3ec22f52e97ee0744f14.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+        "docs/work-governance-contract.md",
+        ".agents/workflows/reviewer.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000420",
+  "successor": null
+}
