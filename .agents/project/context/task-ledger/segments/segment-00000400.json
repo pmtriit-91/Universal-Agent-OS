@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000400",
+  "sequence": 400,
+  "records": [
+    {
+      "id": "aos17-r2-1-d1-durable-admission-contract",
+      "title": "Define the durable service-issued orchestration admission contract",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "63a091f1a96c96e5f47f2176be2a09fea0e74558",
+      "status": "handed-off",
+      "claimed_at": "2026-08-25T14:43:19Z",
+      "updated_at": "2026-08-26T01:43:34Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+        ".agents/project/context/handoffs/handoff-e4d4c1269ac206ff6c6d3fa4.json",
+        "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
+        "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000399",
+  "successor": null
+}

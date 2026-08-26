@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-77384140f559a1cada3dba9f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-d1-durable-admission-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "63a091f1a96c96e5f47f2176be2a09fea0e74558",
+  "created_at": "2026-08-26T01:43:34Z",
+  "verified_outcomes": [
+    "D1 defines a closed Draft 2020-12 durable admission certificate contract that binds exact record bytes and content hash to project, binding, confirmed Genesis, record kind, target, transaction and immutable lineage.",
+    "Focused D1 contract passed 16/16 including missing certificate, tamper, replay, broken lineage, cross-record, cross-kind and cross-project rejection; the complete multi-agent-orchestration family passed 344/344 with zero automatic retry.",
+    "Final Review PASS_AFTER_REMEDIATION after adding the missing cross-project record-to-certificate binding; Capacity Gate remained ADMITTED at 352/500 positive source-test lines, 4 exact paths, 16/20 focused cases and direct _tools cardinality 40/40.",
+    "Core manifest is a working baseline with 518/518 entries; Lifecycle is BOUND, Genesis revision 2 is confirmed and Context Memory is FRESH. No hosted dispatch or push occurred."
+  ],
+  "unresolved_risks": [
+    "D1 is contract-only: current transaction membership still depends on runtime receipts until D2 atomically integrates durable certificate commit and recovery.",
+    "The certificate is a service-issued integrity and lineage witness, not cryptographic authentication against a malicious writer with direct filesystem access; that threat model remains an explicit R2.1 non-goal."
+  ],
+  "next_action": "After this handoff is committed and Context Memory is FRESH with zero active task, inventory and claim D2 only: integrate crash-consistent canonical record plus durable admission certificate persistence/recovery under a fresh Capacity Gate. Do not open T1 or later nodes.",
+  "evidence": [
+    {
+      "path": ".agents/core/contracts/orchestration-admission.schema.json",
+      "sha256": "52ccb176df31988134e7b1520cd950e474a26c2f88aabbde46f1310b0f917451",
+      "git_commit": "63a091f1a96c96e5f47f2176be2a09fea0e74558"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "a5b12d77e20149d9b1cf755f84a9503efe3cb73d811a22bbde874b1b5b05b542",
+      "git_commit": "63a091f1a96c96e5f47f2176be2a09fea0e74558"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+      "sha256": "093e4b297aaf0376c8e2f5e01f8d18313bf74790e4e6543cb34ee25ca4946d78",
+      "git_commit": "63a091f1a96c96e5f47f2176be2a09fea0e74558"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "be4dd5f52d9f31d79ac5b0df4d87d9c81050eb0207245433573d7308feda827f",
+      "git_commit": "63a091f1a96c96e5f47f2176be2a09fea0e74558"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+      "sha256": "c35efcc5f5bc4d19dfa172f51a873780194ef9c953fc28f4a0a1d141d6d42d18",
+      "git_commit": "63a091f1a96c96e5f47f2176be2a09fea0e74558"
+    }
+  ],
+  "content_sha256": "97230c3644eaf732aa1d317e59bc1755981199b84875dc930d07cba1e2e5945a"
+}
