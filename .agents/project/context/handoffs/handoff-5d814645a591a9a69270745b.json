@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5d814645a591a9a69270745b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-d2-crash-protocol-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "4f174f0b97e39d3675dc932ffea01d298f56b5e2",
+  "created_at": "2026-08-26T01:52:17Z",
+  "verified_outcomes": [
+    "Capacity Gate returned STOP_AND_SPLIT for D2 without changing its semantic concern: D2a owns durable record-certificate commit and D2b owns interrupted recovery plus legacy/runtime-loss convergence.",
+    "The selected record-first protocol keeps the record fail closed until its immutable certificate is durable, then treats runtime terminal receipts only as diagnostic evidence; the subplan declares every packet-required crash state and ambiguity disposition.",
+    "Fresh inventory found no live or legacy application orchestration records in the source workspace, so no data migration is authorized and R2 runtime-receipt-only fixtures must not be auto-promoted.",
+    "Documentation Capacity Gate passed at 159/220 positive lines across 2 exact paths, direct _tools cardinality 40/40; documentation governance 6/6, phase review contract 6/6 and subplan link 1/1 passed."
+  ],
+  "unresolved_risks": [
+    "D2a and D2b remain unimplemented; record-first ordering and compensating/ambiguous recovery behavior must be proved by focused fault injection before D2 can close.",
+    "T1 currentness is intentionally not part of D2; D2 may bind a revalidated Context authority hash but cannot claim commit-time currentness until the later T1 handoff."
+  ],
+  "next_action": "After committing this handoff and confirming Context Memory FRESH with zero active task, inventory and claim D2a only using the exact four-path scope and <=460 source-test/16-case envelope in the subplan. Keep D2b, T1 and later nodes blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-d2-crash-protocol-subplan.md",
+      "sha256": "ad0f2b594491ab2ee262cde1b0caca04624566fdffd2c9fc581ed64b55d010d5",
+      "git_commit": "4f174f0b97e39d3675dc932ffea01d298f56b5e2"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+      "sha256": "e77632532eb20273142773f8098ec72afd45c235c9a037e13918f20a9fbdc531",
+      "git_commit": "4f174f0b97e39d3675dc932ffea01d298f56b5e2"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-77384140f559a1cada3dba9f.json",
+      "sha256": "0a479d682ec4cf19e1915576d969662d968bd11957ba2f2b94f417ec644d011d",
+      "git_commit": "4f174f0b97e39d3675dc932ffea01d298f56b5e2"
+    }
+  ],
+  "content_sha256": "449527410f6ca011d659cd6564ea65b48d351987d79646990b30d0dd59e15e32"
+}
