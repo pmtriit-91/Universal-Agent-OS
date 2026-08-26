@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-257d2a7a1025ab6a700a1fcb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-i1-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "acfc37831b2a293eb2a902971c0b240fecdf713c",
+  "created_at": "2026-08-26T03:43:52Z",
+  "verified_outcomes": [
+    "Read-only I1 inventory found two independent ownership boundaries, so Capacity Gate returned STOP_AND_SPLIT before implementation: I1a owns application-only clean preservation in multi-agent orchestration and I1b owns lifecycle update/apply/rollback semantic preservation.",
+    "The durable subplan freezes I1a and I1b exact scopes, dependencies, capacity envelopes, acceptance, 120-second watchdogs, zero retry, independent Final Reviews and handoffs without changing the parent D2 plus T2 to I1 to V1 graph.",
+    "Both children are test-only by default: production Lifecycle remains project-agnostic and no installer, distribution, hosted, database, crypto or new ownership domain is introduced.",
+    "Core verification passed with 526 manifest entries and documentation challenge found no duplicate authority or unsupported completion claim. Final Review is PASS for decomposition only."
+  ],
+  "unresolved_risks": [
+    "I1a must prove fresh-service current task re-evaluation and durable membership after copying application-owned orchestration state without old runtime, plus forged state rejection.",
+    "I1b must prove the same semantic membership through successful lifecycle apply, explicit rollback and injected failure auto-rollback in addition to byte digest preservation.",
+    "Semantic continuity claims remain limited to the declared local fixture envelope; hosted CI and AOS-18 remain out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, claim exact I1a scope only, implement the bounded application-only clean preservation driver, run focused and full Orchestration verification, then hand off before I1b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
+      "sha256": "54d38c4ceaaf9ced97f6ffb8422851c1925412b35a375e4fc0564eda42255563",
+      "git_commit": "acfc37831b2a293eb2a902971c0b240fecdf713c"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-6f033e05dd707f10dccb8add.json",
+      "sha256": "00338b601ee3f2bff6a7d28aeb035f4f4af808f7f96f009d56b9dc78c1d59269",
+      "git_commit": "acfc37831b2a293eb2a902971c0b240fecdf713c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+      "sha256": "6988f6ba458d84facd486f7575075eea5a2782ab7ba411e7e205142ef122dfa7",
+      "git_commit": "acfc37831b2a293eb2a902971c0b240fecdf713c"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+      "sha256": "ceef44f3d0ae9aa0895f527cc069a6f9587f68c8a300a21045ac0b7f7a0fb91b",
+      "git_commit": "acfc37831b2a293eb2a902971c0b240fecdf713c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3c8b0589234edd580927c0d31a866ebe4c6d1978e0f99d3059354ade49ad0f81",
+      "git_commit": "acfc37831b2a293eb2a902971c0b240fecdf713c"
+    }
+  ],
+  "content_sha256": "ff4333eb91a43c097a78d82a47dcde7729e7a8c263177f6cbe15053c79c3a20d"
+}

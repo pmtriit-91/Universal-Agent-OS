@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000414",
+  "sequence": 414,
+  "records": [
+    {
+      "id": "aos17-r2-1-i1-decomposition",
+      "title": "Decompose I1 semantic preservation evidence boundaries",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "acfc37831b2a293eb2a902971c0b240fecdf713c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T03:41:43Z",
+      "updated_at": "2026-08-26T03:43:52Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6f033e05dd707f10dccb8add.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000413",
+  "successor": null
+}
