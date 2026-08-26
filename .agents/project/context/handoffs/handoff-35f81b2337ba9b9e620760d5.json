@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-35f81b2337ba9b9e620760d5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-i1b-update-semantic-preservation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4",
+  "created_at": "2026-08-26T03:56:52Z",
+  "verified_outcomes": [
+    "Accepted I1 proves semantic portability in the declared local envelope across two independently reviewed children: application-only clean preservation and canonical lifecycle update/apply/rollback preservation.",
+    "The lifecycle target was seeded through public Orchestration service APIs with durable admitted graph, lease, attempt and pass-validation state; no production update or Orchestration behavior changed.",
+    "Successful apply, explicit rollback and injected failure auto-rollback each preserved the protected application inventory digest. After each boundary, deleting disposable orchestration runtime and constructing a fresh service still re-evaluated current task authority and recognized all durable memberships plus admitted lineage.",
+    "Package purity remained manifest-only and excluded project, project-memory, project-local and runtime scopes; semantic admission continuity is claimed only for the freshly witnessed local lifecycle fixture, not installer or hosted distribution.",
+    "Focused I1b passed 2/2, full Lifecycle plus release packaging passed 97/97 across 14 drivers, package purity passed 1/1 and full local Orchestration passed 471/471 across 33 drivers with zero retry.",
+    "I1b capacity stayed admitted at 87 positive test/doc lines within 260, 2 cases within 6 and three exact paths; Ruff with the pre-existing EXE001 mode exception, py_compile, diff and Core verification passed with 527 entries. Final Review is PASS for complete I1."
+  ],
+  "unresolved_risks": [
+    "V1 must derive fresh counts from current registries and explicitly replay the mandatory 25-case negative/positive matrix plus all relevant R1/R2 regressions.",
+    "This evidence does not prove live distributed migration, unsupported clients/platforms, installer/publication or hosted distribution semantics.",
+    "Hosted CI remains owner-deferred; no hosted dispatch is permitted and AOS-18 remains out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, inventory V1 registry coverage against all 25 mandatory cases, mechanically split verification evidence if Capacity requires it, then run fresh local R2.1 verification with zero retry and no hosted dispatch.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+      "sha256": "755936a5bc29f769a46f91f427971879bb4207a52e36b96041aeaaefe963a82e",
+      "git_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py",
+      "sha256": "4b49333d2dd8846529886b34023adbb61d077a0768fe34081fa733e7000640df",
+      "git_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
+      "sha256": "9134e42225e83f3fe2654ebd28bf810a80bc4fc0c2549db389e0737b8f33fc13",
+      "git_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-02b66e71a507d94633b7aebe.json",
+      "sha256": "29ec0074f577c0b310f2b7f85e20c2cef167f5e05b873ac0135e27b0748f7b6b",
+      "git_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4"
+    },
+    {
+      "path": ".agents/_tools/release_packaging/test_release_package.py",
+      "sha256": "1c95f4d94fb2dcc8fc8067b9df80a1cd16b222f02d2fa2f357f15b7da4f4d003",
+      "git_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a998c8a1040941e5459c33684703112ad1b8f2cef7d6ab979010aecb28f3b4a2",
+      "git_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4"
+    }
+  ],
+  "content_sha256": "e026982ecdc284b1b5697dee7b3bb2199cd9c9a31f51eb1030f59ccdd754501e"
+}

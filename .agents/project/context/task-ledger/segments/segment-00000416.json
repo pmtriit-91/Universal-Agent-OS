@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000416",
+  "sequence": 416,
+  "records": [
+    {
+      "id": "aos17-r2-1-i1b-update-semantic-preservation",
+      "title": "Prove lifecycle update and rollback membership preservation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "85d6a7ab1635a8a85d27eb39784b831bc1c721e4",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T03:51:54Z",
+      "updated_at": "2026-08-26T03:56:52Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-02b66e71a507d94633b7aebe.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-i1-semantic-portability-subplan.md",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000415",
+  "successor": null
+}
