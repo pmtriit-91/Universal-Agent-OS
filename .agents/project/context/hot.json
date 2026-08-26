@@ -10,41 +10,61 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-17 ở trạng thái REMEDIATION_REQUIRED — POST-R2 DURABLE ADMISSION / ATOMIC CONTEXT-CURRENTNESS. Team Lead post-R2.1 authority giữ R2 làm historical remediation evidence và ROOT-C CLOSED; finite graph G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1 đã được activate, với G0 governance checkpoint hiện hành và D1 là successor duy nhất sau durable handoff. Hai blocker là durable canonical admission membership đang phụ thuộc disposable runtime receipt và Context task currentness chưa được giữ tới canonical progress visibility. Đây không phải AOS-17 COMPLETE, accepted LOCAL_VERIFIED_BASELINE, Team Lead acceptance, canonical verified release hoặc AOS-18 authority. Hosted proof tiếp tục deferred-owned sang AOS-19; R2.1 hosted dispatch count là zero.",
+      "summary": "AOS-17 ở trạng thái R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1 AUDIT. Finite graph G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1 đã hoàn tất bounded implementation, local V1 evidence, correlated cumulative review PASS_AFTER_REMEDIATION và terminal alignment. B1 durable admission dùng service-issued durable certificate cùng crash-consistent record/certificate protocol; B2 progress-bearing mutation bind canonical Context snapshot tại visibility dưới lock order Context → orchestration. Đây không phải AOS-17 COMPLETE, accepted LOCAL_VERIFIED_BASELINE, Team Lead acceptance, canonical verified release hoặc AOS-18 authority. Hosted proof tiếp tục deferred-owned sang AOS-19; R2.1 hosted dispatch count là zero. Lifecycle phải BOUND, Genesis revision 2 confirmed, Context Memory FRESH và active task count zero sau terminal handoff/refresh.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "fb0a6bd319d9932537a42082c455f75aaa93dafda9b0dfed7bcfeab15bdb5e6c",
-          "git_commit": "ed93c275932e8ff3b2b6df9e614ac8492231db0a"
+          "sha256": "701ae30df62a22957c58313e7b7d026a7741b41a3d4c49c81d6c73c506223623",
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "256d1576f38eae21d48e48e0158fe1f199b7b18c93e3d5eae1dc7c6598585167",
-          "git_commit": "ed93c275932e8ff3b2b6df9e614ac8492231db0a"
+          "sha256": "4dc290095c771cee9989171f4d727100b942b6dd2ada6bc0c30003ecff82e996",
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
         },
         {
           "path": "docs/evolution/aos-17/phase-charter.md",
-          "sha256": "5be57c5f0e8c594e1829aad59b33a1e7b48ec7cf9f0c95b2e3b774410790581c",
-          "git_commit": "ed93c275932e8ff3b2b6df9e614ac8492231db0a"
+          "sha256": "ef82632c9628ee86fc93b6bf9c851df6d5a3038e3b69994554d09a3e3d13b9bf",
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
           "sha256": "e77632532eb20273142773f8098ec72afd45c235c9a037e13918f20a9fbdc531",
-          "git_commit": "ed93c275932e8ff3b2b6df9e614ac8492231db0a"
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
+        },
+        {
+          "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+          "sha256": "26dd87745c7a6c9f34ee32aeeb5ec96d16a0faadd76c7d371389d04b19fe60cd",
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
+        },
+        {
+          "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+          "sha256": "4d9abf5887de1b802032cc925f5c8d91a27fc244fd42fcb999a954f1a016a916",
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
+        },
+        {
+          "path": "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+          "sha256": "9b2cb097580a66143047caa36ac5ea0f19ea08a1eb9725d2f3c45d8084b52ac2",
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
+        },
+        {
+          "path": "docs/evolution/aos-17/handoff.md",
+          "sha256": "b523dfafccd1fb73dd3eb84f529d8c9f46774b61b2608f3adcbe74d22ce2191e",
+          "git_commit": "4b515a25e4721265c6f686f6c52e3731998c2171"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-08-26T07:04:20Z",
+      "updated_at": "2026-08-26T07:11:21Z",
       "supersedes": [],
       "tags": [
         "aos-17",
         "aos17-r2-1",
-        "remediation-required",
-        "durable-admission",
+        "r2-1-remediation-implemented",
+        "awaiting-team-lead-post-r2-1-audit",
+        "durable-admission-certificate",
         "atomic-context-currentness",
-        "root-c-closed",
         "aos-18-unopened",
         "hosted-deferred-aos-19",
         "confirmed-genesis"
