@@ -90,6 +90,23 @@ Acceptance:
 - package purity vẫn loại application/runtime scopes khỏi release payload;
 - semantic continuity chỉ được claim cho local lifecycle fixture vừa chạy.
 
+### I1b result
+
+I1b PASS trong canonical local lifecycle fixture mà không đổi production update code.
+Target được seed qua public Orchestration service với admitted graph, lease, attempt và
+`pass` validation. Successful apply, explicit rollback và injected failure auto-rollback
+đều giữ protected application inventory digest; sau mỗi boundary, test xóa disposable
+orchestration runtime, tạo fresh service, re-evaluate current task authority và nhận lại
+đủ durable membership cùng admitted lineage.
+
+Focused update transaction PASS `2/2`. Toàn bộ Lifecycle + release-packaging registry
+PASS `97/97` qua `14` driver, gồm manifest-only package purity `1/1`; release payload
+vẫn không chứa application/runtime scopes. Diff test có `70` positive lines; cùng phần
+ghi nhận này dưới envelope `260`, `2/6` aggregate case và đúng ba path. Ruff (giữ
+pre-existing non-executable shebang exception `EXE001`), py_compile, diff check và Core
+verification là gate bắt buộc. Final Review: `PASS` cho I1b và complete I1 concern,
+nhưng chỉ trong declared local evidence envelope; accepted handoff chỉ authorizes V1.
+
 ## Challenge và alternatives
 
 Không chọn chỉ so protected digest: byte equality không chứng minh certificate chain,

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-i1a-application-preservation-working",
-  "created_at": "2026-08-26T03:48:00Z",
+  "release_id": "aos17-r2-1-i1-semantic-preservation-working",
+  "created_at": "2026-08-26T03:55:01Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "43956b8a95429c934ac426e958b2c8a8f4f97ab5"
+    "created_from_repository_head": "2e0ffdb86f0952dcfd3f3ec90d993e3dc5a5c757"
   },
   "excluded_scopes": [
     "project/**",
@@ -1240,7 +1240,7 @@
     {
       "path": "_tools/lifecycle/test_update_transaction_integration.py",
       "type": "file",
-      "sha256": "ceef44f3d0ae9aa0895f527cc069a6f9587f68c8a300a21045ac0b7f7a0fb91b"
+      "sha256": "755936a5bc29f769a46f91f427971879bb4207a52e36b96041aeaaefe963a82e"
     },
     {
       "path": "_tools/lifecycle/topology.json",

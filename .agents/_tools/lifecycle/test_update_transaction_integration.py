@@ -10,11 +10,26 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = ROOT.parent
+TOOLS = ROOT / "_tools"
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+
+from multi_agent_orchestration.service import OrchestrationService
+
+SHA_A, SHA_B = "a" * 64, "b" * 64
+HEAD = "c" * 40
+T0 = "2026-08-26T03:00:00Z"
+BUDGET = {"max_seconds": 300, "max_cases": 6, "max_source_test_lines": 260, "max_paths": 3}
+ORACLE = {"oracle_id": "i1b", "kind": "tests", "reference": "tests/i1b", "sha256": SHA_A}
+EVIDENCE = [{"evidence_id": "i1b-run", "kind": "test", "reference": "artifacts/i1b.json", "sha256": SHA_B, "git_commit": HEAD}]
+PRODUCER = {"context_sha256": SHA_A, "model_id": "model-a", "oracle_id": "oracle-a", "evidence_set_sha256": SHA_A}
+VALIDATOR = {"context_sha256": SHA_B, "model_id": "model-b", "oracle_id": "oracle-b", "evidence_set_sha256": SHA_B}
 
 
 def run(command: list[str], cwd: Path, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
@@ -55,6 +70,51 @@ def copy_agents(destination: Path) -> None:
     )
 
 
+def configured(agent: Path) -> tuple[OrchestrationService, dict, dict]:
+    (agent / "project/orchestration").mkdir(parents=True, exist_ok=True)
+    snapshot = {"available": True, "project_id": "universal-agent-os", "binding_sha256": SHA_A, "genesis_revision": 2, "genesis_source_sha256": SHA_B}
+    task = {"id": "task_one", "title": "Bounded", "owner": "worker-one", "scope": ["src/example.py"], "base_commit": HEAD, "status": "active", "claimed_at": T0, "updated_at": T0, "evidence": []}
+    ledger = {"schema_version": 2, "project_id": "universal-agent-os", "tasks": [task], "index": {"schema_version": 2, "path": "task-ledger/index.json", "sha256": SHA_A}}
+    registry = {"capabilities": {"standard_feature": {"mode": "STANDARD"}}, "vendor_skills": {}}
+    context = {"authoritative": True, "freshness_state": "FRESH", "git_head": HEAD, "task_ids": ["task_one"], "active_task_ledger_sha256": SHA_A, "capability_registry_sha256": SHA_B, "context_manifest_sha256": SHA_A}
+    service = OrchestrationService(agent, lambda: HEAD, lambda: datetime(2026, 8, 26, 3, tzinfo=timezone.utc))
+    service._canonical_authority_inputs = lambda: (snapshot, ledger, registry, context)
+    authority = service.evaluate_authority({}, {}, {}, task_id="task_one", current_commit=HEAD, capability_id="standard_feature", acceptance_oracle=ORACLE)
+    binding = {**{field: authority["bindings"][field] for field in ("project_id", "task_id", "task_sha256", "scope_sha256")}, "authority_sha256": authority["authority_sha256"]}
+    return service, binding, authority
+
+
+def seed_semantic_state(project: Path) -> None:
+    service, binding, authority = configured(project / ".agents")
+    nodes = [{"task_id": "task_one", "task_sha256": binding["task_sha256"], "scope_sha256": binding["scope_sha256"], "depends_on": []}]
+    graph = service.build_graph("universal-agent-os", SHA_A, HEAD, 1, T0, nodes, authorities_by_task={"task_one": authority["authority_sha256"]})["graph"]
+    plan = service.plan_state(f"graphs/{graph['graph_id']}.json", graph, SHA_A)["plan"]
+    if not service.apply_state(plan, True, SHA_A).get("ok"):
+        raise RuntimeError("semantic graph fixture apply failed")
+    lease = service.lease("issue", [], binding=binding, holder_id="worker-one", issued_at=T0, expires_at="2026-08-26T04:00:00Z")["lease"]
+    attempt = service.attempt("create", lease, budget=BUDGET, created_at="2026-08-26T03:00:01Z", evidence_tuple_sha256=SHA_A)["attempt"]
+    result = service.validate(attempt, ORACLE, EVIDENCE, PRODUCER, VALIDATOR, "independent", "pass")
+    if not result.get("ok"):
+        raise RuntimeError("semantic validation fixture apply failed")
+
+
+def semantic_admission(project: Path) -> bool:
+    agent = project / ".agents"
+    shutil.rmtree(agent / "_runtime/orchestration", ignore_errors=True)
+    service, _, authority = configured(agent)
+    storage = agent / "project/orchestration"
+    specs = (("graph", "graphs", "graph_id"), ("lease", "leases", "lease_id"), ("attempt", "attempts", "attempt_id"), ("validation", "validations", "validation_id"))
+    records: dict[str, dict[str, Any]] = {}
+    for kind, directory, _identifier in specs:
+        paths = sorted((storage / directory).glob("*.json"))
+        if len(paths) != 1:
+            return False
+        records[kind] = json.loads(paths[0].read_text(encoding="utf-8"))
+    admitted = all(service._transactions.admitted_record(kind, records[kind]).get("ok") is True for kind, _directory, _identifier in specs)
+    lineage = service._transactions.admitted_lineage(records["lease"], records["attempt"], records["validation"])
+    return authority.get("ok") is True and admitted and lineage.get("ok") is True
+
+
 def init_target(path: Path) -> None:
     path.mkdir(parents=True)
     copy_agents(path / ".agents")
@@ -69,6 +129,7 @@ def init_target(path: Path) -> None:
     preserved = path / ".agents" / "project" / "fixture-state.txt"
     preserved.parent.mkdir(parents=True, exist_ok=True)
     preserved.write_text("application-owned fixture\n", encoding="utf-8")
+    seed_semantic_state(path)
     for command in (
         ["git", "init", "-b", "main"],
         ["git", "config", "user.name", "Agent OS Fixture"],
@@ -123,6 +184,8 @@ def protected_digest(project: Path) -> str:
 
 def apply_and_rollback(target: Path, source: Path) -> bool:
     before = protected_digest(target)
+    if not semantic_admission(target):
+        return False
     code, plan = lifecycle(target, "plan-update", "--source", str(source / ".agents"))
     if code != 0 or not plan.get("ready_to_apply") or not plan.get("plan_id"):
         return False
@@ -135,7 +198,7 @@ def apply_and_rollback(target: Path, source: Path) -> bool:
         plan["plan_id"],
         "--confirm",
     )
-    if code != 0 or not applied.get("ok") or before != protected_digest(target):
+    if code != 0 or not applied.get("ok") or before != protected_digest(target) or not semantic_admission(target):
         return False
     if "transaction fixture release" not in (target / ".agents" / "README.md").read_text(encoding="utf-8"):
         return False
@@ -150,12 +213,15 @@ def apply_and_rollback(target: Path, source: Path) -> bool:
         code == 0
         and rolled_back.get("ok")
         and before == protected_digest(target)
+        and semantic_admission(target)
         and "transaction fixture release" not in (target / ".agents" / "README.md").read_text(encoding="utf-8")
     )
 
 
 def injected_failure_rolls_back(target: Path, source: Path) -> bool:
     before = protected_digest(target)
+    if not semantic_admission(target):
+        return False
     original_readme = (target / ".agents" / "README.md").read_bytes()
     code, plan = lifecycle(target, "plan-update", "--source", str(source / ".agents"))
     if code != 0 or not plan.get("ready_to_apply"):
@@ -178,6 +244,7 @@ def injected_failure_rolls_back(target: Path, source: Path) -> bool:
         and failed.get("reason_codes") == ["UPDATE_APPLY_FAILED", "UPDATE_ROLLED_BACK"]
         and failed.get("rollback_core_ok") is True
         and before == protected_digest(target)
+        and semantic_admission(target)
         and original_readme == (target / ".agents" / "README.md").read_bytes()
         and verify_code == 0
         and verified.get("ok") is True
@@ -194,8 +261,8 @@ def main() -> None:
         init_target(target)
         init_target(failure_target)
         results = [
-            {"id": "apply-and-explicit-rollback", "passed": apply_and_rollback(target, source)},
-            {"id": "failure-auto-rollback", "passed": injected_failure_rolls_back(failure_target, source)},
+            {"id": "apply-and-explicit-rollback-bytes-and-membership", "passed": apply_and_rollback(target, source)},
+            {"id": "failure-auto-rollback-bytes-and-membership", "passed": injected_failure_rolls_back(failure_target, source)},
         ]
     passed = sum(1 for result in results if result["passed"])
     output = {"ok": passed == len(results), "passed": passed, "total": len(results), "results": results}
