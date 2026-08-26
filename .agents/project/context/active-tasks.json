@@ -1,7 +1,26 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-t1-lease-race-alignment",
+      "title": "Align lease race with Context lock contention",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "365e55342fdd87fc55881b1b08f6e252aa58ea6d",
+      "status": "active",
+      "claimed_at": "2026-08-26T02:46:41Z",
+      "updated_at": "2026-08-26T02:46:41Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-2398868a3bbf8ed03da047d1.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
