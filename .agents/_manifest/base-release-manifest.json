@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-d2a-durable-admission-working",
-  "created_at": "2026-08-26T02:07:42Z",
+  "release_id": "aos17-r2-1-d2a2-persistence-expectation-working",
+  "created_at": "2026-08-26T02:13:09Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e501d4982f8f9f1575d41f2d066b9840398ff052"
+    "created_from_repository_head": "b23cf87cd89ca71130a1b63dc6317514b8cda431"
   },
   "excluded_scopes": [
     "project/**",
@@ -1360,7 +1360,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_authority_persistence.py",
       "type": "file",
-      "sha256": "a7b8ba7ef443f35b589d3a61acc075fcb9ecf1415da2a2a6ae3e4ae2f53cfd20"
+      "sha256": "6988f6ba458d84facd486f7575075eea5a2782ab7ba411e7e205142ef122dfa7"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_capacity.py",

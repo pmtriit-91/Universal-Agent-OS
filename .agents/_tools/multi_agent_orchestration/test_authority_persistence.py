@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -103,9 +104,12 @@ def main() -> int:
         interrupt(agent, target, before, "f" * 24)
         recovered = service.apply_recovery(service.plan_recovery("f" * 24)["plan"], True)
         cases.append(("C08-recovered-canonical-state-readmitted", recovered.get("ok") and recovered["receipt"]["semantic_re_admission"] == "admitted" and service.plan_state(target, lease, SHA_A).get("ok")))
-        admission_receipt = next(path for path in (agent / "_runtime/orchestration/transactions").glob("*/receipt.json") if json.loads(path.read_text()).get("admission", {}).get("kind") == "lease")
-        admission_receipt.unlink()
-        cases.append(("C09-missing-admission-receipt-fails-closed", has(service.plan_state(target, lease, SHA_A), "LEASE_ADMISSION_STATE_INVALID")))
+        shutil.rmtree(agent / "_runtime/orchestration")
+        runtime_loss_admitted = service.plan_state(target, lease, SHA_A).get("ok")
+        certificate = next((agent / f"project/orchestration/admissions/lease/{lease['lease_id']}").glob("*.json"))
+        certificate.unlink()
+        certificate_loss_rejected = has(service.plan_state(target, lease, SHA_A), "LEASE_ADMISSION_STATE_INVALID")
+        cases.append(("C09-runtime-loss-preserves-durable-admission", runtime_loss_admitted and certificate_loss_rejected))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))
