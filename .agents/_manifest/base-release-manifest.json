@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-t2e-progress-cleanup-matrix-working",
-  "created_at": "2026-08-26T03:35:42Z",
+  "release_id": "aos17-r2-1-i1-decomposition-working",
+  "created_at": "2026-08-26T03:42:27Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "bef30e94941b0a63630b33fa9b835718db243832"
+    "created_from_repository_head": "acee7bad9169593d73a3d233c3e47473213b6e5e"
   },
   "excluded_scopes": [
     "project/**",
