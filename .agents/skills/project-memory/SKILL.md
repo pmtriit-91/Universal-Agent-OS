@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-1-h1a-handoff-precision` — Correct AOS17-R2.1 terminal checkpoint labels (owner: `Agent OS Codex`, base: `2e0dd5e32e0a`)
+- `aos17-r2-1-h1a-handoff-precision` — Correct AOS17-R2.1 terminal checkpoint labels (owner: `Agent OS Codex`, base: `1015fe3e2dd6`)

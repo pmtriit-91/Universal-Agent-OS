@@ -9,10 +9,10 @@
       "scope": [
         "docs/evolution/aos-17/handoff.md"
       ],
-      "base_commit": "2e0dd5e32e0aec16d74c66ca9b274abcc573a0b2",
+      "base_commit": "1015fe3e2dd6508b46e2fde1e9a651961f57a9b7",
       "status": "active",
       "claimed_at": "2026-08-26T09:10:48Z",
-      "updated_at": "2026-08-26T09:10:48Z",
+      "updated_at": "2026-08-26T09:11:20Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-28a65b734f8a4a05130b8ad5.json",
         "docs/evolution/aos-17/handoff.md",
