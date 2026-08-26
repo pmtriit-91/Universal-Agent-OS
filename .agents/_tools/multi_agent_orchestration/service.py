@@ -43,7 +43,7 @@ class OrchestrationService:
 
     def __init__(self, agent_root: Path, head_reader: Callable[[], str | None], now: Callable[[], datetime]) -> None:
         self._agent_root = Path(agent_root)
-        self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now)
+        self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now, self._project_authority_snapshot)
         self._issued_authorities: dict[str, dict[str, Any]] = {}
         self._issued_graphs: dict[str, dict[str, str]] = {}
 
@@ -52,6 +52,10 @@ class OrchestrationService:
 
     def inspect_authority(self) -> dict[str, Any]:
         return inspect_project_authority(self._agent_root)
+
+    def _project_authority_snapshot(self) -> dict[str, Any]:
+        inputs = self._canonical_authority_inputs()
+        return inputs[0] if inputs and isinstance(inputs[0], dict) else {}
 
     def _canonical_authority_inputs(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
         documents: list[dict[str, Any]] = []
@@ -288,7 +292,7 @@ class OrchestrationService:
         if operation not in {"issue", "heartbeat", "renew", "expire", "revoke", "reclaim"}:
             return {"ok": False, "reason_codes": ["LEASE_OPERATION_UNSUPPORTED"]}
         authority = self._validate_lease_authority(request.get("binding") if operation == "issue" else lease_or_existing)
-        return self._transactions.mutate_lease(operation, lease_or_existing, request) if authority.get("ok") else authority
+        return self._transactions.mutate_lease(operation, lease_or_existing, request, authority["authority_sha256"]) if authority.get("ok") else authority
 
     def attempt(self, operation: str, attempt_or_lease: Any, **request: Any) -> dict[str, Any]:
         if operation not in {"create", "transition", "usage", "timeout", "cancel", "retry-policy", "retry"}:
@@ -301,7 +305,7 @@ class OrchestrationService:
             return self._service_failure("ATTEMPT_INITIAL_CREATE_ONLY")
         if operation != "create" and (not isinstance(attempt_or_lease, dict) or not isinstance(lease, dict) or any(attempt_or_lease.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation"))):
             return self._service_failure("ATTEMPT_LEASE_AUTHORITY_MISMATCH")
-        return self._transactions.mutate_attempt(operation, attempt_or_lease, request)
+        return self._transactions.mutate_attempt(operation, attempt_or_lease, request, authority["authority_sha256"])
 
     def relation(self, producer_profile: Any, validator_profile: Any) -> dict[str, Any]:
         return assess_relation(producer_profile, validator_profile)
@@ -337,10 +341,18 @@ class OrchestrationService:
         admission = None
         if confirm and isinstance(plan, dict) and isinstance(plan.get("input"), dict):
             document = plan["input"].get("document")
-            kind = state_record_kind(plan["input"].get("target"))
+            target = plan["input"].get("target")
+            kind = state_record_kind(target)
             identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}.get(str(kind))
             if isinstance(document, dict) and identifier is not None and isinstance(document.get(identifier), str):
-                admission = {"kind": str(kind), "record_id": document[identifier]}
+                if kind == "graph":
+                    context_authority_sha256 = document.get("source_ledger_sha256")
+                else:
+                    context = self._transactions.admission_context(str(kind), str(target), document)
+                    if not context.get("ok"):
+                        return context
+                    context_authority_sha256 = context["context_authority_sha256"]
+                admission = {"kind": str(kind), "record_id": document[identifier], "context_authority_sha256": context_authority_sha256}
         return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:

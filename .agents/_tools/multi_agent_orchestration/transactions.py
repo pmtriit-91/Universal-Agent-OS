@@ -25,8 +25,13 @@ from multi_agent_orchestration.attempts import (
     transition_attempt,
 )
 from multi_agent_orchestration.contracts import (
+    admission_certificate_path,
+    admitted_certificate,
+    build_admission_certificate,
     canonical_bytes,
     content_hash,
+    document_bytes,
+    validate_admission_certificate,
     validate_record,
 )
 from multi_agent_orchestration.leases import (
@@ -94,11 +99,13 @@ class OrchestrationTransactions:
         runtime_root: Path,
         head_reader: Callable[[], str | None],
         now: Callable[[], datetime] = _now,
+        authority_reader: Callable[[], dict[str, Any]] | None = None,
     ) -> None:
         self.storage = Path(storage_root)
         self.runtime = Path(runtime_root)
         self.head_reader = head_reader
         self.now = now
+        self.authority_reader = authority_reader
 
     def _target(self, relative: Any) -> Path | None:
         if not isinstance(relative, str) or not relative or "\\" in relative:
@@ -130,6 +137,56 @@ class OrchestrationTransactions:
             return None
         return raw, _hash(raw)
 
+    def _authority(self) -> dict[str, Any] | None:
+        authority = self.authority_reader() if self.authority_reader is not None else None
+        fields = ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")
+        return authority if isinstance(authority, dict) and authority.get("available") is True and all(authority.get(field) is not None for field in fields) else None
+
+    def _runtime_ready(self) -> bool:
+        if self.runtime.is_symlink() or self.runtime.exists() and not self.runtime.is_dir() or self.runtime.parent.is_symlink():
+            return False
+        self.runtime.mkdir(parents=True, exist_ok=True)
+        return True
+
+    def _certificates(self, kind: str, record_id: Any) -> tuple[list[dict[str, Any]], str | None]:
+        if not isinstance(record_id, str):
+            return [], "ADMISSION_CERTIFICATE_STATE_INVALID"
+        directory = self._target(f"admissions/{kind}/{record_id}")
+        if directory is None:
+            return [], "TRANSACTION_PATH_UNSAFE"
+        if not directory.exists():
+            return [], None
+        if directory.is_symlink() or not directory.is_dir():
+            return [], "TRANSACTION_PATH_UNSAFE"
+        paths = sorted(directory.iterdir())
+        if len(paths) > 4096 or any(path.is_symlink() or not path.is_file() or path.suffix != ".json" or path.stat().st_size > MAX_BYTES for path in paths):
+            return [], "ADMISSION_CERTIFICATE_STATE_INVALID"
+        certificates: list[dict[str, Any]] = []
+        for path in paths:
+            try:
+                certificate = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                return [], "ADMISSION_CERTIFICATE_STATE_INVALID"
+            expected = admission_certificate_path(certificate)
+            if expected != str(path.relative_to(self.storage)) or validate_admission_certificate(certificate):
+                return [], "ADMISSION_CERTIFICATE_STATE_INVALID"
+            certificates.append(certificate)
+        return certificates, None
+
+    def _admission(self, kind: str, target: str, record: dict[str, Any], authority: dict[str, Any]) -> dict[str, Any]:
+        identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}[kind]
+        certificates, error = self._certificates(kind, record.get(identifier))
+        return _failure(error) if error is not None else admitted_certificate(certificates, target, record, authority)
+
+    def admission_context(self, kind: str, target: str, record: Any) -> dict[str, Any]:
+        authority = self._authority()
+        if authority is None or not isinstance(record, dict):
+            return _failure("ADMISSION_AUTHORITY_UNAVAILABLE")
+        admitted = self._admission(kind, target, record, authority)
+        if not admitted.get("ok"):
+            return admitted
+        return {"ok": True, "context_authority_sha256": admitted["certificate"]["context_authority_sha256"]}
+
     def _record_inventory(self, kind: str, identifier: str) -> tuple[list[tuple[str, dict[str, Any]]], str | None]:
         if not self.storage.is_dir() or self.storage.is_symlink():
             return [], "TRANSACTION_PATH_UNSAFE"
@@ -144,9 +201,11 @@ class OrchestrationTransactions:
             candidates.extend((f"{kind}s/{path.name}", path) for path in sorted(directory.iterdir()) if path.name.endswith(".json"))
         if len(candidates) > 256:
             return [], f"{kind.upper()}_INPUT_INVALID"
-        admissions, admission_error = self._admission_receipts()
-        if admission_error is not None:
-            return [], admission_error
+        if not candidates:
+            return [], None
+        authority = self._authority()
+        if authority is None:
+            return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
         records: list[tuple[str, dict[str, Any]]] = []
         for relative, path in candidates:
             current = self._current(path)
@@ -158,47 +217,54 @@ class OrchestrationTransactions:
                 return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
             if validate_record(kind, document):
                 return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
-            if (kind, document.get(identifier), relative, current[1]) not in admissions:
+            if not self._admission(kind, relative, document, authority).get("ok"):
                 return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
             records.append((relative, document))
         if len({record[identifier] for _, record in records}) != len(records):
             return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
         return records, None
 
-    def _admission_receipts(self) -> tuple[set[tuple[str, str, str, str]], str | None]:
-        transactions = self.runtime / "transactions"
-        if not transactions.exists():
-            return set(), None
-        if transactions.is_symlink() or not transactions.is_dir():
-            return set(), "TRANSACTION_PATH_UNSAFE"
-        directories = sorted(path for path in transactions.iterdir() if path.is_dir() and not path.is_symlink())
-        if len(directories) > 1024:
-            return set(), "ADMISSION_RECEIPT_SET_OVERSIZED"
-        admitted: set[tuple[str, str, str, str]] = set()
-        for directory in directories:
-            receipt_path = directory / "receipt.json"
-            if not receipt_path.exists():
-                continue
-            current = self._current(receipt_path)
-            if current is None or current[0] is None:
-                return set(), "ADMISSION_RECEIPT_INVALID"
+    def _prepare_certificate(self, operation: str, kind: str, relative: str, document: dict[str, Any], before: bytes | None, transaction_id: str, plan_id: str, context_authority_sha256: str) -> dict[str, Any]:
+        authority = self._authority()
+        identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}[kind]
+        if authority is None:
+            return _failure("ADMISSION_AUTHORITY_UNAVAILABLE")
+        certificates, error = self._certificates(kind, document.get(identifier))
+        if error is not None:
+            return _failure(error)
+        previous = None
+        if certificates:
             try:
-                receipt = json.loads(current[0].decode("utf-8"))
+                prior = json.loads(before.decode("utf-8")) if before is not None else None
             except (UnicodeDecodeError, json.JSONDecodeError):
-                return set(), "ADMISSION_RECEIPT_INVALID"
-            admission = receipt.get("admission") if isinstance(receipt, dict) else None
-            if admission is None:
-                continue
+                prior = None
+            admitted = self._admission(kind, relative, prior, authority) if isinstance(prior, dict) else _failure("ADMISSION_CERTIFICATE_STATE_INVALID")
+            if not admitted.get("ok"):
+                return _failure("ADMISSION_CERTIFICATE_STATE_INVALID")
+            previous = admitted["certificate"]["content_sha256"]
+        elif before is not None:
             try:
-                intact = receipt.get("content_sha256") == content_hash(receipt)
-            except (TypeError, ValueError):
-                intact = False
-            if receipt.get("status") != "applied" or not intact or not isinstance(admission, dict) or set(admission) != {"kind", "record_id"} or admission.get("kind") not in {"graph", "lease", "attempt", "validation"} or not isinstance(admission.get("record_id"), str) or not isinstance(receipt.get("target"), str) or not isinstance(receipt.get("after_sha256"), str):
-                return set(), "ADMISSION_RECEIPT_INVALID"
-            admitted.add((admission["kind"], admission["record_id"], receipt["target"], receipt["after_sha256"]))
-        return admitted, None
+                prior = json.loads(before.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                prior = None
+            if isinstance(prior, dict) and prior.get(identifier) == document.get(identifier):
+                return _failure("ADMISSION_CERTIFICATE_STATE_INVALID")
+        built = build_admission_certificate(kind, relative, document, authority, operation=operation, transaction_id=transaction_id, plan_id=plan_id, context_authority_sha256=context_authority_sha256, admission_sequence=len(certificates) + 1, previous_certificate_sha256=previous, admitted_at=self.now().isoformat().replace("+00:00", "Z"))
+        if not built.get("ok"):
+            return built
+        return {**built, "lineage": certificates}
 
-    def _commit_record(self, operation: str, kind: str, identifier: str, relative: str, document: dict[str, Any]) -> dict[str, Any]:
+    def _commit_certificate(self, prepared: dict[str, Any], target: Path, record: dict[str, Any], authority: dict[str, Any]) -> None:
+        certificate = prepared["certificate"]
+        raw = document_bytes(certificate)
+        if target.exists():
+            raise OSError("certificate target already exists")
+        _atomic(target, raw)
+        current = self._current(target)
+        if current != (raw, _hash(raw)) or not admitted_certificate([*prepared["lineage"], certificate], certificate["target"], record, authority).get("ok"):
+            raise OSError("certificate verification failed")
+
+    def _commit_record(self, operation: str, kind: str, identifier: str, relative: str, document: dict[str, Any], context_authority_sha256: str) -> dict[str, Any]:
         target = self._target(relative)
         current = self._current(target) if target is not None else None
         if target is None or current is None:
@@ -209,6 +275,14 @@ class OrchestrationTransactions:
         transaction_id = secrets.token_hex(12)
         seed = {"operation": f"canonical-{kind}-{operation}", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, identifier: document[identifier]}
         plan_id, plan_sha256 = _hash(canonical_bytes(seed))[:24], _hash(canonical_bytes(seed))
+        prepared = self._prepare_certificate(f"canonical-{kind}-{operation}", kind, relative, document, before, transaction_id, plan_id, context_authority_sha256)
+        if not prepared.get("ok"):
+            return prepared
+        certificate = prepared["certificate"]
+        certificate_target = self._target(prepared["path"])
+        authority = self._authority()
+        if certificate_target is None or authority is None:
+            return _failure("TRANSACTION_TARGET_UNSAFE")
         directory = self.runtime / "transactions" / transaction_id
         directory.mkdir(parents=True)
         index = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "existed": before is not None}
@@ -216,11 +290,17 @@ class OrchestrationTransactions:
         if before is not None:
             _atomic(directory / "backup.bin", before)
         _atomic(directory / "backup-index.json", _json_bytes(index))
+        admission_index = {"schema_version": 1, "transaction_id": transaction_id, "target": relative, "record_sha256": after_sha256, "certificate_path": prepared["path"], "certificate_sha256": _hash(document_bytes(certificate))}
+        admission_index["content_sha256"] = content_hash(admission_index)
+        _atomic(directory / "admission-index.json", _json_bytes(admission_index))
         try:
             _atomic(target, after)
             if self._current(target) != (after, after_sha256):
                 raise OSError("post-write verification failed")
+            self._commit_certificate(prepared, certificate_target, document, authority)
         except OSError:
+            if self._current(certificate_target) == (document_bytes(certificate), _hash(document_bytes(certificate))):
+                certificate_target.unlink()
             if before is None:
                 target.unlink(missing_ok=True)
             else:
@@ -229,12 +309,12 @@ class OrchestrationTransactions:
             receipt["content_sha256"] = content_hash(receipt)
             _atomic(directory / "receipt.json", _json_bytes(receipt))
             return _failure("APPLY_FAILED_ROLLED_BACK")
-        receipt = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "status": "applied", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "admission": {"kind": kind, "record_id": document[identifier]}, "applied_at": self.now().isoformat().replace("+00:00", "Z")}
+        receipt = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan_id, "plan_sha256": plan_sha256, "status": "applied", "target": relative, "before_sha256": before_sha256, "after_sha256": after_sha256, "admission": {"kind": kind, "record_id": document[identifier], "certificate_id": certificate["certificate_id"], "certificate_path": prepared["path"], "certificate_sha256": admission_index["certificate_sha256"]}, "applied_at": self.now().isoformat().replace("+00:00", "Z")}
         receipt["content_sha256"] = content_hash(receipt)
         _atomic(directory / "receipt.json", _json_bytes(receipt))
         return {"ok": True}
 
-    def mutate_lease(self, operation: str, lease_or_existing: Any, request: dict[str, Any]) -> dict[str, Any]:
+    def mutate_lease(self, operation: str, lease_or_existing: Any, request: dict[str, Any], context_authority_sha256: str) -> dict[str, Any]:
         if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
             return _failure("TRANSACTION_PATH_UNSAFE")
         self.storage.mkdir(parents=True, exist_ok=True)
@@ -275,7 +355,7 @@ class OrchestrationTransactions:
                     result = transitions[operation]()
             if not result.get("ok"):
                 return result
-            committed = self._commit_record(operation, "lease", "lease_id", relative, result["lease"])
+            committed = self._commit_record(operation, "lease", "lease_id", relative, result["lease"], context_authority_sha256)
             return result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
@@ -287,7 +367,7 @@ class OrchestrationTransactions:
         return next(((relative, canonical) for relative, canonical in inventory if canonical.get(identifier) == record.get(identifier) and canonical == record), None)
 
     def admitted_lineage(self, lease: Any, attempt: Any = None, validation: Any = None) -> dict[str, Any]:
-        if not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+        if not self.storage.is_dir() or self.storage.is_symlink() or not self._runtime_ready():
             return _failure("LEASE_NOT_ADMITTED")
         try:
             lock = acquire_transaction_lock(self.runtime / "apply.lock", "orchestration:verify-lineage")
@@ -311,7 +391,7 @@ class OrchestrationTransactions:
         finally:
             release_transaction_lock(lock)
 
-    def mutate_attempt(self, operation: str, attempt_or_lease: Any, request: dict[str, Any]) -> dict[str, Any]:
+    def mutate_attempt(self, operation: str, attempt_or_lease: Any, request: dict[str, Any], context_authority_sha256: str) -> dict[str, Any]:
         if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
             return _failure("TRANSACTION_PATH_UNSAFE")
         self.storage.mkdir(parents=True, exist_ok=True)
@@ -355,13 +435,13 @@ class OrchestrationTransactions:
             if operation in {"create", "retry"} and existing is not None:
                 return _failure("ATTEMPT_ALREADY_ADMITTED")
             relative = existing[0] if existing is not None else f"attempts/{record['attempt_id']}.json"
-            committed = self._commit_record(operation, "attempt", "attempt_id", relative, record)
+            committed = self._commit_record(operation, "attempt", "attempt_id", relative, record, context_authority_sha256)
             return result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
 
     def construct_validation(self, attempt: Any, request: dict[str, Any]) -> dict[str, Any]:
-        if not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+        if not self.storage.is_dir() or self.storage.is_symlink() or not self._runtime_ready():
             return _failure("ATTEMPT_NOT_ADMITTED")
         try:
             lock = acquire_transaction_lock(self.runtime / "apply.lock", "orchestration-validation:construct")
@@ -371,9 +451,13 @@ class OrchestrationTransactions:
             attempts, error = self._record_inventory("attempt", "attempt_id")
             if error is not None:
                 return _failure(error)
-            if self._member(attempts, "attempt_id", attempt) is None:
+            matched = self._member(attempts, "attempt_id", attempt)
+            if matched is None:
                 return _failure("ATTEMPT_NOT_ADMITTED")
-            result = build_validation(attempt, request.get("oracle"), request.get("evidence"), request.get("producer_profile"), request.get("validator_profile"), request.get("claimed_relation"), request.get("disposition"), reason_codes=request.get("reason_codes"), conflicts=request.get("conflicts"))
+            context = self.admission_context("attempt", matched[0], matched[1])
+            if not context.get("ok"):
+                return context
+            result = build_validation(matched[1], request.get("oracle"), request.get("evidence"), request.get("producer_profile"), request.get("validator_profile"), request.get("claimed_relation"), request.get("disposition"), reason_codes=request.get("reason_codes"), conflicts=request.get("conflicts"))
             if not result.get("ok"):
                 return result
             validations, error = self._record_inventory("validation", "validation_id")
@@ -383,14 +467,14 @@ class OrchestrationTransactions:
             existing = next((item for item in validations if item[1]["validation_id"] == record["validation_id"]), None)
             if existing is not None:
                 return result if existing[1] == record else _failure("VALIDATION_ID_CONFLICT")
-            committed = self._commit_record("construct", "validation", "validation_id", f"validations/{record['validation_id']}.json", record)
+            committed = self._commit_record("construct", "validation", "validation_id", f"validations/{record['validation_id']}.json", record, context["context_authority_sha256"])
             return result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
 
     def admitted_state(self, kind: str, target: str, record: Any) -> dict[str, Any]:
         identifiers = {"lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
-        if kind not in identifiers or not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+        if kind not in identifiers or not self.storage.is_dir() or self.storage.is_symlink() or not self._runtime_ready():
             return _failure(f"{kind.upper()}_NOT_ADMITTED")
         try:
             lock = acquire_transaction_lock(self.runtime / "apply.lock", f"orchestration:verify-{kind}-state")
@@ -425,7 +509,7 @@ class OrchestrationTransactions:
 
     def admitted_record(self, kind: str, record: Any) -> dict[str, Any]:
         identifiers = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
-        if kind not in identifiers or not self.storage.is_dir() or self.storage.is_symlink() or not self.runtime.is_dir() or self.runtime.is_symlink():
+        if kind not in identifiers or not self.storage.is_dir() or self.storage.is_symlink() or not self._runtime_ready():
             return _failure(f"{kind.upper()}_NOT_ADMITTED")
         try:
             lock = acquire_transaction_lock(self.runtime / "apply.lock", f"orchestration:verify-{kind}-record")
@@ -555,9 +639,26 @@ class OrchestrationTransactions:
             if target is None:
                 return _failure(error or "TRANSACTION_GUARD_FAILED")
             transaction_id = secrets.token_hex(12)
+            inputs = validated["input"]
+            prepared = None
+            certificate_target = None
+            authority = None
+            if admission is not None:
+                identifiers = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
+                kind = admission.get("kind")
+                identifier = identifiers.get(str(kind))
+                document = inputs["document"]
+                if set(admission) != {"kind", "record_id", "context_authority_sha256"} or identifier is None or document.get(identifier) != admission.get("record_id"):
+                    return _failure("ADMISSION_INPUT_INVALID")
+                prepared = self._prepare_certificate("replace-orchestration-json", str(kind), inputs["target"], document, before, transaction_id, validated["plan_id"], admission["context_authority_sha256"])
+                if not prepared.get("ok"):
+                    return prepared
+                certificate_target = self._target(prepared["path"])
+                authority = self._authority()
+                if certificate_target is None or authority is None:
+                    return _failure("TRANSACTION_TARGET_UNSAFE")
             directory = self.runtime / "transactions" / transaction_id
             directory.mkdir(parents=True)
-            inputs = validated["input"]
             index = {
                 "schema_version": 1,
                 "transaction_id": transaction_id,
@@ -572,6 +673,11 @@ class OrchestrationTransactions:
             if before is not None:
                 _atomic(directory / "backup.bin", before)
             _atomic(directory / "backup-index.json", _json_bytes(index))
+            if prepared is not None:
+                certificate = prepared["certificate"]
+                admission_index = {"schema_version": 1, "transaction_id": transaction_id, "target": inputs["target"], "record_sha256": inputs["after_sha256"], "certificate_path": prepared["path"], "certificate_sha256": _hash(document_bytes(certificate))}
+                admission_index["content_sha256"] = content_hash(admission_index)
+                _atomic(directory / "admission-index.json", _json_bytes(admission_index))
             status, rollback_verified, failure = "applied", None, None
             try:
                 if test_fail_stage == "after-backup" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
@@ -581,7 +687,15 @@ class OrchestrationTransactions:
                     raise OSError("injected failure after replace")
                 if self._current(target) != (_json_bytes(inputs["document"]), inputs["after_sha256"]):
                     raise OSError("post-write verification failed")
+                if prepared is not None and certificate_target is not None and authority is not None:
+                    self._commit_certificate(prepared, certificate_target, inputs["document"], authority)
+                    if test_fail_stage == "after-certificate" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                        raise OSError("injected failure after certificate")
             except OSError as caught:
+                if prepared is not None and certificate_target is not None:
+                    certificate_raw = document_bytes(prepared["certificate"])
+                    if self._current(certificate_target) == (certificate_raw, _hash(certificate_raw)):
+                        certificate_target.unlink()
                 if before is None:
                     target.unlink(missing_ok=True)
                     rollback_verified = not target.exists()
@@ -605,8 +719,14 @@ class OrchestrationTransactions:
             }
             if failure is not None:
                 receipt.update(error=failure, rollback_verified=rollback_verified)
-            elif admission is not None:
-                receipt["admission"] = admission
+            elif prepared is not None:
+                receipt["admission"] = {
+                    "kind": admission["kind"],
+                    "record_id": admission["record_id"],
+                    "certificate_id": prepared["certificate"]["certificate_id"],
+                    "certificate_path": prepared["path"],
+                    "certificate_sha256": _hash(document_bytes(prepared["certificate"])),
+                }
             receipt["content_sha256"] = content_hash(receipt)
             _atomic(directory / "receipt.json", _json_bytes(receipt))
             if status != "applied":
