@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-1-d1-durable-admission-contract` — Define the durable service-issued orchestration admission contract (owner: `Agent OS Codex`, base: `213ee3928c40`)
+- `aos17-r2-1-d1-durable-admission-contract` — Define the durable service-issued orchestration admission contract (owner: `Agent OS Codex`, base: `a6847689d934`)

@@ -12,17 +12,20 @@
         ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "213ee3928c40e856a57d44fbca58c5d7bdf44156",
+      "base_commit": "a6847689d9349a4eb5f23bc6d979ffdd941d7097",
       "status": "active",
       "claimed_at": "2026-08-25T14:43:19Z",
-      "updated_at": "2026-08-25T14:43:19Z",
+      "updated_at": "2026-08-26T01:41:01Z",
       "evidence": [
         "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
         ".agents/project/context/handoffs/handoff-e4d4c1269ac206ff6c6d3fa4.json",
         "docs/evolution/aos-17/analysis/w1-domain-inventory.md",
         "docs/evolution/aos-17/decisions/w1-authority-storage-decision.md",
         ".agents/_tools/multi_agent_orchestration/contracts.py",
-        ".agents/_tools/multi_agent_orchestration/transactions.py"
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
