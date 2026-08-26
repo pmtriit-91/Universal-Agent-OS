@@ -366,14 +366,15 @@ class OrchestrationService:
         if operation not in {"issue", "heartbeat", "renew", "expire", "revoke", "reclaim"}:
             return {"ok": False, "reason_codes": ["LEASE_OPERATION_UNSUPPORTED"]}
         lease_or_binding = request.get("binding") if operation == "issue" else lease_or_existing
-        if operation == "issue" and isinstance(lease_or_binding, dict):
+        if operation in {"issue", "heartbeat", "renew", "reclaim"} and isinstance(lease_or_binding, dict):
             fields = ("project_id", "task_id", "task_sha256", "scope_sha256")
             if any(field not in lease_or_binding for field in (*fields, "authority_sha256")):
                 return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
             expected = {field: lease_or_binding[field] for field in fields}
             return self._commit_with_current_context(lease_or_binding["authority_sha256"], expected, lambda snapshot_sha256: self._transactions.mutate_lease(operation, lease_or_existing, request, snapshot_sha256))
-        authority = self._validate_lease_authority(lease_or_binding)
-        return self._transactions.mutate_lease(operation, lease_or_existing, request, authority["authority_sha256"]) if authority.get("ok") else authority
+        if operation in {"expire", "revoke"}:
+            return self._transactions.mutate_lease(operation, lease_or_existing, request, None)
+        return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
 
     def attempt(self, operation: str, attempt_or_lease: Any, **request: Any) -> dict[str, Any]:
         if operation not in {"create", "transition", "usage", "timeout", "cancel", "retry-policy", "retry"}:

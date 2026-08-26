@@ -314,7 +314,16 @@ class OrchestrationTransactions:
         _atomic(directory / "receipt.json", _json_bytes(receipt))
         return {"ok": True}
 
-    def mutate_lease(self, operation: str, lease_or_existing: Any, request: dict[str, Any], context_authority_sha256: str) -> dict[str, Any]:
+    def _admitted_context_locked(self, kind: str, target: str, record: dict[str, Any]) -> dict[str, Any]:
+        authority = self._authority()
+        if authority is None:
+            return _failure("ADMISSION_AUTHORITY_UNAVAILABLE")
+        admitted = self._admission(kind, target, record, authority)
+        if not admitted.get("ok"):
+            return admitted
+        return {"ok": True, "context_authority_sha256": admitted["certificate"]["context_authority_sha256"]}
+
+    def mutate_lease(self, operation: str, lease_or_existing: Any, request: dict[str, Any], context_authority_sha256: str | None) -> dict[str, Any]:
         if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
             return _failure("TRANSACTION_PATH_UNSAFE")
         self.storage.mkdir(parents=True, exist_ok=True)
@@ -330,6 +339,7 @@ class OrchestrationTransactions:
             if error is not None:
                 return _failure(error)
             leases = [record for _, record in inventory]
+            commit_authority_sha256 = context_authority_sha256
             if operation == "issue":
                 result = issue_lease(leases, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
                 relative = f"leases/{result['lease']['lease_id']}.json" if result.get("ok") else ""
@@ -338,6 +348,11 @@ class OrchestrationTransactions:
                 if matched is None:
                     return _failure("LEASE_NOT_ADMITTED")
                 relative, canonical = matched
+                if operation in {"expire", "revoke"}:
+                    context = self._admitted_context_locked("lease", relative, canonical)
+                    if not context.get("ok"):
+                        return context
+                    commit_authority_sha256 = context["context_authority_sha256"]
                 transitions = {
                     "heartbeat": lambda: heartbeat_lease(canonical, request.get("generation"), request.get("heartbeat_at")),
                     "renew": lambda: renew_lease(canonical, request.get("generation"), request.get("renewed_at"), request.get("new_expires_at")),
@@ -355,7 +370,9 @@ class OrchestrationTransactions:
                     result = transitions[operation]()
             if not result.get("ok"):
                 return result
-            committed = self._commit_record(operation, "lease", "lease_id", relative, result["lease"], context_authority_sha256)
+            if not isinstance(commit_authority_sha256, str):
+                return _failure("LEASE_CONTEXT_AUTHORITY_REQUIRED")
+            committed = self._commit_record(operation, "lease", "lease_id", relative, result["lease"], commit_authority_sha256)
             return result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
