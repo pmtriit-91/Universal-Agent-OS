@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000417",
+  "sequence": 417,
+  "records": [
+    {
+      "id": "aos17-r2-1-v1-decomposition",
+      "title": "Decompose fresh R2.1 verification and runtime hygiene coverage",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "261c02b94b36050a6b1d4539d093666b91b49bb7",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T04:05:06Z",
+      "updated_at": "2026-08-26T04:07:19Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-35f81b2337ba9b9e620760d5.json",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+        ".agents/evals/agent-os-evals.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000416",
+  "successor": null
+}

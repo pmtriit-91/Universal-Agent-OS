@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-da78c2ac2f28fdf7444b66c5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-v1-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "261c02b94b36050a6b1d4539d093666b91b49bb7",
+  "created_at": "2026-08-26T04:07:19Z",
+  "verified_outcomes": [
+    "V1 inventory derived 68 current behavioral cases, 33 Orchestration drivers and 11 supervised offline portability shards, then mapped 23 of 25 mandatory observations to existing executable witnesses.",
+    "The only direct coverage gap is the accepted dependent runtime-hygiene finding: obsolete/corrupt runtime receipts and bounded whole-tree prune after durable membership moved application-owned. No production defect or root-model contradiction was observed.",
+    "Capacity Gate returned STOP_AND_SPLIT before mutation into V1a with exactly two test-only runtime-hygiene negatives and dependent V1b fresh aggregate/evidence; logical I1 to V1 to R1 remains unchanged.",
+    "The durable plan fixes exact scopes, 18-of-20 focused case ceiling, registry-derived 25-case mapping, per-driver/case/shard watchdogs, zero retry, Final Reviews and handoffs. Core passed with 527 entries. Final Review is PASS for decomposition only."
+  ],
+  "unresolved_risks": [
+    "V1a must prove that more than 1024 obsolete or corrupt runtime receipt directories do not poison durable membership and that whole-tree runtime pruning permits bounded recreation without canonical outage.",
+    "V1b must derive every final count from current output, run all declared local registries once and fail fast without replay if any tuple fails.",
+    "Hosted evidence remains owner-deferred and excluded; V1 cannot claim platform or field maturity."
+  ],
+  "next_action": "With zero active task and fresh boot checks, claim V1a exact three-path test-only scope, add D2B-17 and D2B-18, run focused plus full Orchestration and hand off before V1b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
+      "sha256": "f15f471965e1624c00669b196cee7372183015589f49126413d7b76eacd8c842",
+      "git_commit": "261c02b94b36050a6b1d4539d093666b91b49bb7"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-35f81b2337ba9b9e620760d5.json",
+      "sha256": "9905a9c72f96fc1226449018807a914b45b4809747f52b2b21bff3217fe86014",
+      "git_commit": "261c02b94b36050a6b1d4539d093666b91b49bb7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+      "sha256": "7c09d54ab51429fdc38709246a2c8d3d294154a000b02274e8db6cd8f5a5fb53",
+      "git_commit": "261c02b94b36050a6b1d4539d093666b91b49bb7"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "261c02b94b36050a6b1d4539d093666b91b49bb7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fa08eeb8fc652a82daf6b92794d7dc16aaeb4a504505d0150b3cb75302024885",
+      "git_commit": "261c02b94b36050a6b1d4539d093666b91b49bb7"
+    }
+  ],
+  "content_sha256": "841e7f1f178a4237f0478cc447a981b994c409ef0825f2c4fbf6d5f01e51c0d2"
+}
