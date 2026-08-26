@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-900bce866cf6f3c130c3127d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t2a-lease-currentness",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "3d611b023ea465ebd5862c72fad626a07708c168",
+  "created_at": "2026-08-26T03:06:59Z",
+  "verified_outcomes": [
+    "Lease issue, heartbeat, renew and reclaim now share the T1 Context-before-Orchestration commit wrapper and require the exact current Context snapshot through canonical record and admission-certificate visibility.",
+    "Lease expire and revoke no longer depend on current task authority; inside the Orchestration critical section they inherit the exact context hash from the durable admitted lease lineage and cannot mint new authority.",
+    "Stale heartbeat, renew and reclaim were blocked without record change; exact stale expire/revoke succeeded; forged, tampered and cross-project cleanup candidates were rejected.",
+    "Focused T2a verification passed 14/14, T1 currentness remained 14/14, lease admission remained 8/8 and the full local Orchestration family passed 402/402 across 28 drivers with zero retry.",
+    "Capacity stayed admitted at 176 positive non-generated source/test lines within 360, 14 cases within 16 and four exact paths; Ruff, py_compile, diff checks and Core manifest verification passed with 522 entries.",
+    "Final Review is PASS for T2a only; fixed lock order remains Context-before-Orchestration and no reverse Context acquisition, hosted dispatch, push or later-node mutation occurred."
+  ],
+  "unresolved_risks": [
+    "Attempt, validation, graph, confirmed state apply and recovery surfaces remain outside T2a and retain their pre-T2 semantics until their sequential checkpoints complete.",
+    "Cleanup admission still intentionally fails closed for legacy receipt-only records lacking durable certificates.",
+    "Hosted CI, historical Context warnings and AOS-18 remain out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, replay T2b Capacity and claim only attempt progress-cleanup currentness across service.py, transactions.py, the new focused attempt driver and generated manifest.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "4835a801fff5e8bb8ccc32621bd08fc92f182ca673af22b0921f140a2fcbc0b3",
+      "git_commit": "3d611b023ea465ebd5862c72fad626a07708c168"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "e5affc548d0f311a4ff563ee2e587f5e57a9548cc8761d4a9c1354211241fc30",
+      "git_commit": "3d611b023ea465ebd5862c72fad626a07708c168"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_progress_cleanup_currentness.py",
+      "sha256": "1043ffe58d56ffcdeb04c6e46e8dd4000af94d5068f9a56e2580766b4c98f1d3",
+      "git_commit": "3d611b023ea465ebd5862c72fad626a07708c168"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "00bf8476783ace91085133b2d3de2fc41b1ca957e9a22cc2f4e4b75d6baa0206",
+      "git_commit": "3d611b023ea465ebd5862c72fad626a07708c168"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-19b7d80bee62616f0bab9720.json",
+      "sha256": "1214ff57a3e392a070326092d8705566f83e87bd3c4b437d2bf4ccfea9372219",
+      "git_commit": "3d611b023ea465ebd5862c72fad626a07708c168"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6491c5e6050e51ac94e2cf4754d67e19ac4943a7f98264bbf582ddd6f1c2c3bd",
+      "git_commit": "3d611b023ea465ebd5862c72fad626a07708c168"
+    }
+  ],
+  "content_sha256": "aaae67c419aeb36121d8832c27809d37eb6403b3d87f81a5cf94ea532e07adcc"
+}

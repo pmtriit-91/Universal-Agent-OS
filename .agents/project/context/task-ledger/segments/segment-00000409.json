@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000409",
+  "sequence": 409,
+  "records": [
+    {
+      "id": "aos17-r2-1-t2a-lease-currentness",
+      "title": "Implement lease progress-cleanup currentness matrix",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_lease_progress_cleanup_currentness.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3d611b023ea465ebd5862c72fad626a07708c168",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T03:03:20Z",
+      "updated_at": "2026-08-26T03:06:59Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-19b7d80bee62616f0bab9720.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_lease_progress_cleanup_currentness.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000408",
+  "successor": null
+}
