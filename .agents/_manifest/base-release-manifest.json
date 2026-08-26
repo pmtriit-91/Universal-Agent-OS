@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-t1-context-currentness-working",
-  "created_at": "2026-08-26T02:47:05Z",
+  "release_id": "aos17-r2-1-t2-operation-matrix-split-working",
+  "created_at": "2026-08-26T02:58:00Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "03dd7eeeb1af64d7f1e67f20a214844e9fd72a6e"
+    "created_from_repository_head": "c2d9e8be30f5405fba9d922624582437d25e06fa"
   },
   "excluded_scopes": [
     "project/**",

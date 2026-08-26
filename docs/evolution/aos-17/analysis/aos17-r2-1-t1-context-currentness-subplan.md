@@ -127,6 +127,73 @@ lease expire/revoke, attempt cancel/timeout/failed, validation fail/escalate kh�
 readiness, orphan cleanup, rollback/delete. Ambiguous operation fail closed; stale
 artifact được cleanup không được dùng làm successor/completion authority.
 
+### T2 Capacity replay — `STOP_AND_SPLIT`
+
+Inventory tại HEAD sau accepted T1 cho thấy preliminary envelope không còn hợp lệ:
+matrix có bốn behavior boundary độc lập và tối thiểu 31 executable case. Production
+surface còn cần `transactions.py` để cleanup lấy đúng context hash từ admitted lineage
+ngay trong Orchestration critical section; gom tất cả vào một driver sẽ vượt `20` case
+và không thể Final Review coherent. Đây là mechanical Capacity split trong đúng concern
+T2, không đổi graph cha và không tạo R2.2.
+
+Operation classification được freeze như sau:
+
+| Surface | Strong currentness tại canonical visibility | Stale-safe với exact admitted lineage | Không mutate |
+|---|---|---|---|
+| Graph | confirmed canonical apply/re-admission; restore có thể làm graph active trở lại | rollback/delete/noop/finalize không tạo visibility mới | build/simulate/ready-set |
+| Lease | issue, heartbeat, renew, reclaim; apply/restore record `active` | expire, revoke; apply/restore `expired` hoặc `revoked` | inspect |
+| Attempt | create, retry; transition/apply/restore `pending`, `running`, `blocked` hoặc `succeeded` | cancel, timeout, transition/apply/restore `failed` hoặc `cancelled` | usage và retry-policy |
+| Validation | construct/apply/restore `pass` | construct/apply/restore `fail` hoặc `escalate` | relation/evidence planning |
+| Recovery | restore bất kỳ progress-capable record nào | delete, noop, terminal/authority-reducing restore; orphan recovery chỉ tạo pure cleanup proposal | plan recovery |
+
+`blocked` được xếp strong vì vẫn giữ khả năng resume; `succeeded` được xếp strong vì
+có thể làm completion/ready-set tiến lên. Mọi status/disposition/action ngoài bảng phải
+fail closed. Cleanup không dùng current task làm gate, nhưng phải exact-match canonical
+record, durable admission certificate, project binding và admitted predecessor lineage.
+
+Fixed composition tiếp tục là `Context → Orchestration`; progress operation giữ Context
+lock từ exact snapshot revalidation qua atomic record/certificate commit. Cleanup chỉ
+vào Orchestration lock và dùng context hash của durable admitted record, không phát hành
+authority mới. Không có đường nào acquire Context sau khi đã giữ Orchestration lock.
+
+T2 được tách tuần tự thành năm checkpoint hữu hạn:
+
+1. **T2a — lease protocol.** Scope: `service.py`, `transactions.py`, new
+   `test_lease_progress_cleanup_currentness.py`, generated manifest. Budget positive
+   source/test `≤360/500`, `≤16/20` case, four paths, `120s`, concurrency `1`, zero
+   retry. Acceptance: heartbeat/renew/reclaim race Context đều fail closed; expire/revoke
+   vẫn hoạt động trên exact admitted stale lease; forged/cross-project/tampered cleanup
+   bị từ chối; lock release/order deterministic. Final Review và handoff riêng.
+2. **T2b — attempt protocol.** Depends T2a. Scope: `service.py`, `transactions.py`, new
+   `test_attempt_progress_cleanup_currentness.py`, generated manifest. Budget `≤420/500`,
+   `≤20/20` case, four paths, `120s`, concurrency `1`, zero retry. Acceptance: create,
+   retry, `running`, `blocked`, `succeeded` require current snapshot; failed/cancel/timeout
+   remain stale-safe only on exact admitted lease+attempt lineage; usage/retry-policy are
+   read-only and cannot mint state. Final Review và handoff riêng.
+3. **T2c — validation protocol.** Depends T2b. Scope: `service.py`, `transactions.py`,
+   new `test_validation_currentness_matrix.py`, generated manifest. Budget `≤340/500`,
+   `≤16/20` case, four paths, `120s`, concurrency `1`, zero retry. Acceptance: canonical
+   `pass` loses every tested Context race; `fail/escalate` remain stale-safe only on exact
+   admitted attempt lineage and never satisfy completion. Final Review và handoff riêng.
+4. **T2d — graph/state/recovery protocol.** Depends T2c. Scope: `service.py`,
+   `transactions.py`, `recovery.py` only if inventory proves a pre-write hook is needed,
+   new `test_state_recovery_currentness_matrix.py`, generated manifest. Budget `≤480/500`,
+   `≤20/20` case, five paths, `120s`, concurrency `1`, zero retry. Acceptance: graph and
+   progress-capable confirmed apply/restore revalidate under Context lock through commit;
+   cleanup/delete/rollback remain exact-lineage safe; unknown semantic state fails closed;
+   no generic cross-domain transaction or reverse lock. Final Review và handoff riêng.
+5. **T2e — matrix integration.** Depends T2d. No production behavior change. Scope:
+   this subplan, focused registry/driver only if required, generated manifest. Budget
+   `≤180/500` source/test/doc, `≤12/20` aggregate case, three paths, per-command `120s`,
+   concurrency `1`, zero retry. Acceptance: every public surface appears exactly once in
+   the matrix, all four focused shards and complete Orchestration registry pass, then one
+   accepted T2 handoff authorizes I1 only.
+
+Mỗi child task phải replay boot/Capacity từ predecessor handoff và chỉ claim exact scope
+của chính nó. Nếu một child chạm trần, chỉ được split tiếp trong cùng row; nếu cần generic
+distributed transaction, ownership domain mới hoặc weakening safety gate thì
+`STOP_AND_REPORT` thay vì implement.
+
 ## Boundary và Final Review của decomposition
 
 Không tạo generic transaction framework, crypto/PKI, malicious direct-filesystem
