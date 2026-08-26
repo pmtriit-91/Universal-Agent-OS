@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-1-t1-context-commit-currentness` — Bind Context snapshot currentness through canonical admission (owner: `Agent OS Codex`, base: `7d1c34c8cb29`)
+- `aos17-r2-1-t1-context-commit-currentness` — Bind Context snapshot currentness through canonical admission (owner: `Agent OS Codex`, base: `65874b242286`)
