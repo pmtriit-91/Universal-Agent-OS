@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-d2b-admission-recovery",
+      "title": "Converge interrupted durable admission recovery",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "55fba7ed46dbbbced9b765157d3b317890efec83",
+      "status": "active",
+      "claimed_at": "2026-08-26T02:17:12Z",
+      "updated_at": "2026-08-26T02:17:12Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-30572c373b286f2be80456f1.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-d2-crash-protocol-subplan.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
