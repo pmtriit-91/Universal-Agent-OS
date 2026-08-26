@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_os_context_memory import ContextMemoryService
+from agent_os_transaction_lock import TransactionLockError
 from multi_agent_orchestration.assignment import recommend_assignment
 from multi_agent_orchestration.authority import (
     evaluate_task_authority,
@@ -37,6 +38,8 @@ from multi_agent_orchestration.recovery import (
 from multi_agent_orchestration.transactions import OrchestrationTransactions
 from multi_agent_orchestration.validation import assess_relation
 
+CONTEXT_LOCK_ORDER = "context-before-orchestration-v1"
+
 
 class OrchestrationService:
     """Confine application state and runtime journals to their declared roots."""
@@ -45,6 +48,7 @@ class OrchestrationService:
         self._agent_root = Path(agent_root)
         self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now, self._project_authority_snapshot)
         self._issued_authorities: dict[str, dict[str, Any]] = {}
+        self._issued_context_snapshots: dict[str, dict[str, Any]] = {}
         self._issued_graphs: dict[str, dict[str, str]] = {}
 
     def storage_boundary(self) -> dict[str, str]:
@@ -60,7 +64,7 @@ class OrchestrationService:
     def _canonical_authority_inputs(self) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
         documents: list[dict[str, Any]] = []
         document_hashes: list[str | None] = []
-        for relative in ("project/context/active-tasks.json", "routing/capability-registry.json"):
+        for relative in ("project/context/active-tasks.json", "routing/capability-registry.json", "project/context/context-manifest.json"):
             path = self._agent_root / relative
             try:
                 if not path.is_file() or path.is_symlink():
@@ -84,55 +88,125 @@ class OrchestrationService:
             "git_head": memory.head(),
             "task_ids": sorted(item.get("id") for item in tasks if isinstance(item, dict) and isinstance(item.get("id"), str)),
             "active_task_ledger_sha256": document_hashes[0],
+            "capability_registry_sha256": document_hashes[1],
+            "context_manifest_sha256": document_hashes[2],
             "reason_codes": loaded.get("reason_codes", health.get("reason_codes", [])),
         }
         return self.inspect_authority(), documents[0], documents[1], context
 
-    def _evaluate_canonical_authority(self, request: dict[str, Any]) -> dict[str, Any]:
-        inputs = self._canonical_authority_inputs()
+    @staticmethod
+    def _normalized_authority_inputs(inputs: tuple[Any, ...], request: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
         if len(inputs) == 3:  # Private focused-test compatibility seam.
             snapshot, ledger, registry = inputs
+            index = ledger.get("index", {}) if isinstance(ledger, dict) else {}
             context = {
                 "authoritative": True,
                 "freshness_state": "FRESH",
                 "git_head": request.get("current_commit"),
                 "task_ids": [item.get("id") for item in ledger.get("tasks", []) if isinstance(item, dict)],
+                "active_task_ledger_sha256": content_hash(ledger),
+                "capability_registry_sha256": content_hash(registry),
+                "context_manifest_sha256": index.get("sha256"),
             }
         else:
             snapshot, ledger, registry, context = inputs
+        return snapshot, ledger, registry, context
+
+    def _evaluate_canonical_authority(self, request: dict[str, Any], inputs: tuple[Any, ...] | None = None) -> tuple[dict[str, Any], dict[str, Any] | None]:
+        normalized = self._normalized_authority_inputs(inputs or self._canonical_authority_inputs(), request)
+        snapshot, ledger, registry, context = normalized
         if context.get("authoritative") is not True or context.get("freshness_state") != "FRESH":
-            return self._service_failure("SERVICE_CONTEXT_NOT_FRESH")
+            return self._service_failure("SERVICE_CONTEXT_NOT_FRESH"), None
         task_id = request.get("task_id")
         task = next((item for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("id") == task_id and item.get("status") == "active"), None) if isinstance(ledger, dict) else None
         canonical_head = context.get("git_head")
         allowed_claims = {value for value in (canonical_head, task.get("base_commit") if isinstance(task, dict) else None) if isinstance(value, str)}
         if request.get("current_commit") not in allowed_claims:
-            return self._service_failure("SERVICE_CURRENT_COMMIT_MISMATCH")
+            return self._service_failure("SERVICE_CURRENT_COMMIT_MISMATCH"), None
         canonical_request = {**request, "current_commit": task.get("base_commit") if isinstance(task, dict) else canonical_head}
-        return evaluate_task_authority(snapshot, ledger, registry, **canonical_request)
+        result = evaluate_task_authority(snapshot, ledger, registry, **canonical_request)
+        if not result.get("ok"):
+            return result, None
+        bindings = result["bindings"]
+        token = {
+            "schema_version": 1,
+            "lock_order": CONTEXT_LOCK_ORDER,
+            "project_id": bindings.get("project_id"),
+            "binding_sha256": bindings.get("binding_sha256"),
+            "genesis_revision": bindings.get("genesis_revision"),
+            "genesis_source_sha256": bindings.get("genesis_source_sha256"),
+            "freshness_state": context.get("freshness_state"),
+            "context_git_head": canonical_head,
+            "active_task_ledger_sha256": context.get("active_task_ledger_sha256") or content_hash(ledger),
+            "task_ledger_index_sha256": ledger.get("index", {}).get("sha256") if isinstance(ledger, dict) else None,
+            "context_manifest_sha256": context.get("context_manifest_sha256"),
+            "capability_registry_sha256": context.get("capability_registry_sha256") or content_hash(registry),
+            "task_id": bindings.get("task_id"),
+            "task_sha256": bindings.get("task_sha256"),
+            "scope_sha256": bindings.get("scope_sha256"),
+            "capability_sha256": bindings.get("capability_sha256"),
+            "acceptance_oracle_sha256": bindings.get("acceptance_oracle_sha256"),
+            "task_authority_sha256": result.get("authority_sha256"),
+        }
+        token["content_sha256"] = content_hash(token)
+        return {**result, "authority_sha256": token["content_sha256"], "context_snapshot_sha256": token["content_sha256"], "lock_order": CONTEXT_LOCK_ORDER}, token
 
     def evaluate_authority(self, snapshot: Any, ledger: Any, registry: Any, **request: Any) -> dict[str, Any]:
         del snapshot, ledger, registry
-        result = self._evaluate_canonical_authority(request)
-        if result.get("ok") is True:
-            self._issued_authorities[result["authority_sha256"]] = dict(request)
-        return result
+        memory = ContextMemoryService(self._agent_root)
+        try:
+            lock = memory.acquire_lock()
+        except TransactionLockError as error:
+            return self._context_lock_failure(error)
+        try:
+            result, token = self._evaluate_canonical_authority(request)
+            if result.get("ok") is True and token is not None:
+                authority_sha256 = result["authority_sha256"]
+                self._issued_authorities[authority_sha256] = dict(request)
+                self._issued_context_snapshots[authority_sha256] = token
+            return result
+        finally:
+            memory.release_lock(lock)
 
     @staticmethod
     def _service_failure(code: str) -> dict[str, Any]:
         return {"ok": False, "reason_codes": [code]}
 
+    @classmethod
+    def _context_lock_failure(cls, error: TransactionLockError) -> dict[str, Any]:
+        code = "SERVICE_CONTEXT_LOCK_BUSY" if error.reason_code == "TRANSACTION_LOCK_BUSY" else "SERVICE_CONTEXT_LOCK_UNAVAILABLE"
+        return cls._service_failure(code)
+
     def _revalidate_authority(self, authority_sha256: Any, expected: dict[str, Any]) -> dict[str, Any]:
         request = self._issued_authorities.get(str(authority_sha256))
         if request is None:
             return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
-        result = self._evaluate_canonical_authority(request)
+        result, token = self._evaluate_canonical_authority(request)
         if not result.get("ok") or result.get("authority_sha256") != authority_sha256:
+            return self._service_failure("SERVICE_AUTHORITY_STALE")
+        if token != self._issued_context_snapshots.get(str(authority_sha256)):
             return self._service_failure("SERVICE_AUTHORITY_STALE")
         bindings = result.get("bindings", {})
         if any(bindings.get(field) != value for field, value in expected.items()):
             return self._service_failure("SERVICE_AUTHORITY_MISMATCH")
         return result
+
+    def _commit_with_current_context(self, authority_sha256: Any, expected: dict[str, Any], commit: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+        memory = ContextMemoryService(self._agent_root)
+        try:
+            lock = memory.acquire_lock()
+        except TransactionLockError as error:
+            return self._context_lock_failure(error)
+        try:
+            authority = self._revalidate_authority(authority_sha256, expected)
+            if not authority.get("ok"):
+                return authority
+            token = self._issued_context_snapshots[str(authority_sha256)]
+            if self._transactions.head_reader() != token.get("context_git_head"):
+                return self._service_failure("SERVICE_AUTHORITY_STALE")
+            return commit(str(authority["context_snapshot_sha256"]))
+        finally:
+            memory.release_lock(lock)
 
     def _validate_lease_authority(self, lease_or_binding: Any) -> dict[str, Any]:
         if not isinstance(lease_or_binding, dict):
@@ -291,7 +365,14 @@ class OrchestrationService:
     def lease(self, operation: str, lease_or_existing: Any, **request: Any) -> dict[str, Any]:
         if operation not in {"issue", "heartbeat", "renew", "expire", "revoke", "reclaim"}:
             return {"ok": False, "reason_codes": ["LEASE_OPERATION_UNSUPPORTED"]}
-        authority = self._validate_lease_authority(request.get("binding") if operation == "issue" else lease_or_existing)
+        lease_or_binding = request.get("binding") if operation == "issue" else lease_or_existing
+        if operation == "issue" and isinstance(lease_or_binding, dict):
+            fields = ("project_id", "task_id", "task_sha256", "scope_sha256")
+            if any(field not in lease_or_binding for field in (*fields, "authority_sha256")):
+                return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+            expected = {field: lease_or_binding[field] for field in fields}
+            return self._commit_with_current_context(lease_or_binding["authority_sha256"], expected, lambda snapshot_sha256: self._transactions.mutate_lease(operation, lease_or_existing, request, snapshot_sha256))
+        authority = self._validate_lease_authority(lease_or_binding)
         return self._transactions.mutate_lease(operation, lease_or_existing, request, authority["authority_sha256"]) if authority.get("ok") else authority
 
     def attempt(self, operation: str, attempt_or_lease: Any, **request: Any) -> dict[str, Any]:
