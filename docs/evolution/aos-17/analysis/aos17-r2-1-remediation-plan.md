@@ -110,6 +110,12 @@ Do one-active-task invariant, execution theo thứ tự:
 | R1 | Cumulative review toàn normative AOS17 history | V1 handoff | Current reviewer verdict; mọi material finding có owner hoặc stop | Blocked |
 | H1 | Terminal handoff và status alignment | R1 accepted handoff | Clean tree, task count 0, doctors đạt, zero hosted dispatch | Blocked |
 
+Capacity inventory sau D1 xác nhận D2 phải `STOP_AND_SPLIT` theo hai checkpoint cơ
+học `D2a → D2b`; semantic concern, dependency ra T1 và exit gate của D2 không đổi.
+Exact scope, crash matrix và capacity envelope nằm tại
+[`aos17-r2-1-d2-crash-protocol-subplan.md`](aos17-r2-1-d2-crash-protocol-subplan.md).
+D2 chỉ hoàn tất sau accepted handoff của cả D2a và D2b.
+
 Mỗi node phải làm fresh inventory, claim đúng một task, khai exact writable scope,
 Capacity Gate, smallest implementation, focused và broader checks, Final Review,
 content commit, durable handoff, Context refresh và clean successor. Mechanical
