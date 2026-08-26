@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "handoff-be16c2bd6631461ce09c733b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-v1a-runtime-hygiene",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "787217be6a939187b80cfd004b37c7b3f59a7bfb",
+  "created_at": "2026-08-26T04:14:38Z",
+  "verified_outcomes": [
+    "V1a adds two direct test-only witnesses through the public Orchestration service and makes no production behavior change.",
+    "An admitted durable lease remains recognized with 1025 obsolete transaction directories containing corrupt runtime receipts; canonical membership does not inventory disposable runtime.",
+    "After the complete orchestration runtime tree is pruned, an authorized heartbeat recreates the lock and transaction tree without permanent outage and the resulting durable lease remains admitted.",
+    "The focused durable-admission recovery shard passed 18/18 and the full local Orchestration registry passed 473/473 across 33 drivers, concurrency 1, attempt 1 and zero automatic retry.",
+    "Ruff, py_compile, diff and Core verification passed; the working manifest contains 527/527 current entries and the V1a capacity stayed at 28 positive test/doc lines within 140 across the three exact paths. Final Review is PASS."
+  ],
+  "unresolved_risks": [
+    "V1b must run the fresh mandatory/focused and aggregate local registries and bind all 25 observations to one durable evidence authority.",
+    "Whole-tree prune is proven only as disposable runtime hygiene; no retention SLA, hosted behavior or field maturity is claimed.",
+    "Hosted CI remains owner-deferred; no hosted dispatch is permitted and AOS-18 remains out of scope."
+  ],
+  "next_action": "Claim bounded V1b, derive fresh current counts, execute the declared local verification matrix once with zero automatic retry, persist exact evidence and hand off V1 for cumulative review.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+      "sha256": "82403c2e389cc06da9645496b44bd1f8019c5e63929b34f41b5dc6458c68567f",
+      "git_commit": "787217be6a939187b80cfd004b37c7b3f59a7bfb"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
+      "sha256": "c27bdd1a24d8b9004ab9cb6b066a47553ca374cfa8d5bb8cdc272652d74a685c",
+      "git_commit": "787217be6a939187b80cfd004b37c7b3f59a7bfb"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "066a512893b30d4f1a6374b05a9715a7b29cfb154ec555faff33a0fef34bc2a8",
+      "git_commit": "787217be6a939187b80cfd004b37c7b3f59a7bfb"
+    }
+  ],
+  "content_sha256": "5ad8ed5ef954a11e1522e9d1e4dbe99e0efebea42c6dabea47572d64398d4c2c"
+}

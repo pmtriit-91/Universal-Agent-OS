@@ -1,30 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-1-v1a-runtime-hygiene",
-      "title": "Close runtime hygiene verification coverage",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "1906c3362f06d4ece4babd7691148667680867a8",
-      "status": "active",
-      "claimed_at": "2026-08-26T04:09:40Z",
-      "updated_at": "2026-08-26T04:09:40Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-da78c2ac2f28fdf7444b66c5.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
-        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "6c3641f69bffde1d5af9d96d67ef5e4d7b41d6ed4794b8aa65a5a55684ee5f04"
+    "sha256": "d248e4c479aae832452d97324abf6d0988e1fe82a34a9dcdc5e4d53377d28db8"
   }
 }
