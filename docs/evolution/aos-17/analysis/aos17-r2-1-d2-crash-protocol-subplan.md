@@ -105,6 +105,41 @@ py_compile, Core, Lifecycle và full orchestration family trước Final Review.
 Checkpoint: content commit, canonical Context continuation, Final Review và durable
 handoff riêng. D2b chưa được claim trước accepted D2a handoff.
 
+### D2a Capacity recheck — stale R2 expectation
+
+Sau khi focused D2a đạt `12/12`, broader verification xác nhận toàn bộ các shard đã
+chọn đều xanh ngoại trừ đúng case
+`test_authority_persistence.py::C09-missing-admission-receipt-fails-closed`. Case này
+không chứng minh regression: nó mã hóa R2 runtime receipt làm membership truth và vì
+vậy mâu thuẫn trực tiếp với acceptance D2a “runtime receipt loss không làm record mất
+admission”. Giữ case cũ sẽ buộc implementation vi phạm durable authority đã được D1
+chấp nhận.
+
+Capacity Gate do đó trả `STOP_AND_SPLIT` lần hai, cơ học và không đổi semantics:
+
+```text
+D2a1 durable commit implementation
+→ D2a2 stale persistence expectation alignment
+→ D2b recovery/legacy convergence
+```
+
+D2a1 giữ nguyên exact scope và envelope bốn path ở trên. Verification D2a1 phải công
+khai C09 là expected stale assertion, không được claim full family green và chưa được
+claim toàn D2a accepted.
+
+D2a2 có exact writable scope:
+
+1. `.agents/_tools/multi_agent_orchestration/test_authority_persistence.py`
+2. `.agents/_manifest/base-release-manifest.json` — regenerated sau purity audit
+
+Outcome duy nhất: thay expectation receipt-loss bằng evidence durable-certificate
+membership; không sửa production source. Capacity envelope: `paths=2`, positive test
+growth `≤60/80`, focused cases giữ `9≤20`, direct `_tools` cardinality `40→40`, command
+ceiling `120s`, concurrency `1`, zero automatic retry. Acceptance yêu cầu test xóa
+runtime receipt/tree nhưng exact valid record/certificate pair vẫn được admitted; xóa
+hoặc tamper durable certificate vẫn fail closed. D2a Final Review và handoff chỉ diễn
+ra sau D2a2 khi authority persistence cùng full orchestration family đều xanh.
+
 ## D2b — Interrupted recovery và legacy/runtime-loss convergence
 
 Outcome: mọi declared interrupted state có deterministic recovery decision; runtime
