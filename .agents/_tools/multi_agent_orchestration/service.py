@@ -356,7 +356,22 @@ class OrchestrationService:
         return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
-        return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id)
+        return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id, admission_validator=self._recovery_admission)
+
+    def _recovery_admission(self, target: str, record: bytes) -> dict[str, Any]:
+        kind = state_record_kind(target)
+        try:
+            document = json.loads(record.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return self._service_failure("RECOVERY_ADMISSION_DOCUMENT_INVALID")
+        if kind is None or not isinstance(document, dict):
+            return self._service_failure("RECOVERY_ADMISSION_DOCUMENT_INVALID")
+        identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}[str(kind)]
+        record_id = document.get(identifier)
+        result = self._transactions.admission_context(str(kind), target, document)
+        safe_id = isinstance(record_id, str) and record_id.startswith(f"{kind}-") and "/" not in record_id and "\\" not in record_id
+        directory = self._agent_root / "project/orchestration/admissions" / str(kind) / str(record_id) if safe_id else None
+        return {**result, "certificate_state_present": directory is not None and (directory.exists() or directory.is_symlink())}
 
     def apply_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
         def semantic(target: str, restored: bytes | None) -> dict[str, Any]:
@@ -369,7 +384,7 @@ class OrchestrationService:
                 return self._service_failure("RECOVERY_SEMANTIC_DOCUMENT_INVALID")
             return self._validate_state_authority(target, document)
 
-        return apply_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", plan, confirm, semantic_validator=semantic)
+        return apply_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", plan, confirm, semantic_validator=semantic, admission_validator=self._recovery_admission)
 
     def recover_orphans(self, leases: Any, attempts: Any, observed_at: str) -> dict[str, Any]:
         return recover_orphans(leases, attempts, observed_at)

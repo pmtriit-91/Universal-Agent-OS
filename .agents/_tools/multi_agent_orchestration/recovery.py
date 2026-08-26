@@ -20,6 +20,7 @@ from multi_agent_orchestration.attempts import transition_attempt
 from multi_agent_orchestration.contracts import (
     canonical_bytes,
     content_hash,
+    state_record_kind,
     validate_record,
 )
 from multi_agent_orchestration.leases import expire_lease
@@ -27,6 +28,8 @@ from multi_agent_orchestration.transactions import MAX_BYTES, _atomic, _json_byt
 
 TXID = re.compile(r"^[0-9a-f]{24}$")
 INDEX_FIELDS = {"schema_version", "transaction_id", "plan_id", "plan_sha256", "target", "before_sha256", "after_sha256", "existed", "content_sha256"}
+ADMISSION_INDEX_FIELDS = {"schema_version", "transaction_id", "target", "record_sha256", "certificate_path", "certificate_sha256", "content_sha256"}
+ADMISSION_PATH = re.compile(r"^admissions/(graph|lease|attempt|validation)/[^/]+/admission-[0-9a-f]{24}\.json$")
 
 
 def _fail(code: str) -> dict[str, Any]:
@@ -108,22 +111,92 @@ def _index(storage: Path, runtime: Path, transaction_id: str) -> tuple[Path, dic
     return target, index, backup
 
 
-def plan_recovery(storage_root: Path, runtime_root: Path, transaction_id: str) -> dict[str, Any]:
+def _admission_journal(storage: Path, directory: Path, index: dict[str, Any]) -> tuple[dict[str, Any] | None, tuple[bytes | None, str | None] | None, str | None]:
+    path = directory / "admission-index.json"
+    if not path.exists() and not path.is_symlink():
+        return None, None, None
+    admission = _load(path)
+    if not isinstance(admission, dict) or set(admission) != ADMISSION_INDEX_FIELDS:
+        return None, None, "RECOVERY_ADMISSION_INDEX_INVALID"
+    try:
+        intact = admission.get("schema_version") == 1 and admission.get("transaction_id") == index.get("transaction_id") and admission.get("target") == index.get("target") and admission.get("record_sha256") == index.get("after_sha256") and admission.get("content_sha256") == content_hash(admission)
+    except (TypeError, ValueError):
+        intact = False
+    certificate_path = admission.get("certificate_path")
+    certificate_sha256 = admission.get("certificate_sha256")
+    if not intact or ADMISSION_PATH.fullmatch(str(certificate_path)) is None or re.fullmatch(r"[0-9a-f]{64}", str(certificate_sha256)) is None:
+        return None, None, "RECOVERY_ADMISSION_INDEX_INVALID"
+    certificate_target = _target(storage, certificate_path)
+    certificate = _current(certificate_target) if certificate_target is not None else None
+    if certificate_target is None or certificate is None:
+        return None, None, "RECOVERY_PATH_UNSAFE"
+    return admission, certificate, None
+
+
+def _journal_binding(index: dict[str, Any], admission: dict[str, Any], current: tuple[bytes | None, str | None], backup: bytes | None) -> bool:
+    kind = state_record_kind(index.get("target"))
+    parts = Path(admission["certificate_path"]).parts
+    identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}.get(str(kind))
+    candidate = current[0] if current[1] == index.get("after_sha256") else backup
+    if kind is None or identifier is None or len(parts) != 4 or parts[1] != kind:
+        return False
+    if candidate is None:
+        return candidate is None and index.get("before_sha256") is None and current[1] == index.get("before_sha256")
+    try:
+        document = json.loads(candidate.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    return not validate_record(str(kind), document) and document.get(identifier) == parts[2]
+
+
+def plan_recovery(storage_root: Path, runtime_root: Path, transaction_id: str, *, admission_validator: Callable[[str, bytes], dict[str, Any]] | None = None) -> dict[str, Any]:
     storage, runtime = Path(storage_root), Path(runtime_root)
     target, index, backup = _index(storage, runtime, transaction_id)
     if target is None:
         return _fail(str(index))
+    directory = runtime / "transactions" / transaction_id
+    admission, certificate, admission_error = _admission_journal(storage, directory, index)
+    if admission_error is not None:
+        return _fail(admission_error)
     current = _current(target)
     if current is None:
         return _fail("RECOVERY_PATH_UNSAFE")
+    if admission is not None and not _journal_binding(index, admission, current, backup):
+        return _fail("RECOVERY_ADMISSION_INDEX_INVALID")
     before, after = index["before_sha256"], index["after_sha256"]
-    if current[1] == after:
+    certificate_sha256 = certificate[1] if certificate is not None else None
+    if admission is not None and certificate_sha256 not in {None, admission["certificate_sha256"]}:
+        return _fail("RECOVERY_STATE_CONFLICT")
+    if admission is not None and certificate_sha256 is None and before is not None:
+        if admission_validator is None or backup is None:
+            return _fail("RECOVERY_ADMISSION_AUTHORITY_UNAVAILABLE")
+        prior = admission_validator(index["target"], backup)
+        if not prior.get("ok"):
+            return _fail("RECOVERY_STATE_CONFLICT")
+    if current[1] == after and admission is not None and certificate_sha256 == admission["certificate_sha256"]:
+        if admission_validator is None or current[0] is None:
+            return _fail("RECOVERY_ADMISSION_AUTHORITY_UNAVAILABLE")
+        admitted = admission_validator(index["target"], current[0])
+        if not admitted.get("ok"):
+            return _fail("RECOVERY_STATE_CONFLICT")
+        action = "finalize"
+    elif current[1] == after and admission is None and admission_validator is not None and current[0] is not None:
+        admitted = admission_validator(index["target"], current[0])
+        if admitted.get("ok"):
+            action = "finalize"
+        elif admitted.get("certificate_state_present") is True:
+            return _fail("RECOVERY_STATE_CONFLICT")
+        else:
+            action = "restore" if before is not None else "delete"
+    elif current[1] == after:
         action = "restore" if before is not None else "delete"
     elif current[1] == before:
+        if admission is not None and certificate_sha256 is not None:
+            return _fail("RECOVERY_STATE_CONFLICT")
         action = "noop"
     else:
         return _fail("RECOVERY_STATE_CONFLICT")
-    inputs = {"operation": "recover-interrupted-orchestration-transaction", "transaction_id": transaction_id, "target": index["target"], "index_sha256": _hash((runtime / "transactions" / transaction_id / "backup-index.json").read_bytes()), "current_sha256": current[1], "before_sha256": before, "after_sha256": after, "backup_sha256": None if backup is None else _hash(backup), "action": action}
+    inputs = {"operation": "recover-interrupted-orchestration-transaction", "transaction_id": transaction_id, "target": index["target"], "index_sha256": _hash((directory / "backup-index.json").read_bytes()), "admission_index_sha256": None if admission is None else _hash((directory / "admission-index.json").read_bytes()), "certificate_path": None if admission is None else admission["certificate_path"], "certificate_sha256": None if admission is None else admission["certificate_sha256"], "current_sha256": current[1], "before_sha256": before, "after_sha256": after, "backup_sha256": None if backup is None else _hash(backup), "action": action}
     plan_id = _hash(canonical_bytes(inputs))[:24]
     plan = {"schema_version": 1, "plan_id": plan_id, "status": "pending-approval", "input": inputs}
     plan["content_sha256"] = content_hash(plan)
@@ -139,12 +212,12 @@ def _valid_plan(plan: Any) -> bool:
         return False
 
 
-def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: bool, *, semantic_validator: Callable[[str, bytes | None], dict[str, Any]] | None = None) -> dict[str, Any]:
+def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: bool, *, semantic_validator: Callable[[str, bytes | None], dict[str, Any]] | None = None, admission_validator: Callable[[str, bytes], dict[str, Any]] | None = None) -> dict[str, Any]:
     if not confirm:
         return _fail("WRITE_CONFIRMATION_REQUIRED")
     if not _valid_plan(plan):
         return _fail("RECOVERY_PLAN_INVALID")
-    current = plan_recovery(storage_root, runtime_root, plan["input"].get("transaction_id", ""))
+    current = plan_recovery(storage_root, runtime_root, plan["input"].get("transaction_id", ""), admission_validator=admission_validator)
     if not current.get("ok") or current.get("plan") != plan:
         return _fail("RECOVERY_PLAN_STALE")
     runtime = Path(runtime_root)
@@ -154,7 +227,7 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
         return _fail(error.reason_code)
     completed: tuple[Path, str, str | None, bytes | None] | None = None
     try:
-        current = plan_recovery(storage_root, runtime, plan["input"]["transaction_id"])
+        current = plan_recovery(storage_root, runtime, plan["input"]["transaction_id"], admission_validator=admission_validator)
         if not current.get("ok") or current.get("plan") != plan:
             return _fail("RECOVERY_PLAN_STALE")
         target, index, backup = _index(Path(storage_root), runtime, plan["input"]["transaction_id"])
@@ -163,7 +236,7 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
             _atomic(target, backup)
         elif action == "delete" and target is not None:
             target.unlink(missing_ok=True)
-        expected = index["before_sha256"] if isinstance(index, dict) else None
+        expected = index["after_sha256"] if action == "finalize" and isinstance(index, dict) else index["before_sha256"] if isinstance(index, dict) else None
         if target is None or _current(target) is None or _current(target)[1] != expected:
             return _fail("RECOVERY_VERIFY_FAILED")
         recovered = _current(target)
@@ -177,7 +250,10 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
     directory, action, expected, restored = completed
     semantic = semantic_validator(plan["input"]["target"], restored) if semantic_validator is not None else {"ok": True, "state": "not-evaluated", "reason_codes": ["RECOVERY_BYTE_RESTORATION_ONLY"]}
     semantic_state = semantic.get("state") if semantic.get("state") in {"not-applicable", "not-evaluated"} else "admitted" if semantic.get("ok") else "rejected"
-    receipt = {"schema_version": 1, "transaction_id": plan["input"]["transaction_id"], "recovery_plan_id": plan["plan_id"], "recovery_plan_sha256": plan["content_sha256"], "status": "restored", "action": action, "target": plan["input"]["target"], "restored_sha256": expected, "semantic_re_admission": semantic_state, "semantic_reason_codes": semantic.get("reason_codes", [])}
+    outcome = "durable-pair-preserved" if action == "finalize" else "prior-state-preserved" if action == "noop" else "prior-state-restored"
+    receipt = {"schema_version": 1, "transaction_id": plan["input"]["transaction_id"], "recovery_plan_id": plan["plan_id"], "recovery_plan_sha256": plan["content_sha256"], "status": "finalized" if action == "finalize" else "restored", "action": action, "target": plan["input"]["target"], "restored_sha256": expected, "membership_outcome": outcome, "semantic_re_admission": semantic_state, "semantic_reason_codes": semantic.get("reason_codes", [])}
+    if action == "finalize" and plan["input"]["certificate_path"] is not None:
+        receipt["admission"] = {"certificate_path": plan["input"]["certificate_path"], "certificate_sha256": plan["input"]["certificate_sha256"], "admission_index_sha256": plan["input"]["admission_index_sha256"]}
     receipt["content_sha256"] = content_hash(receipt)
     _atomic(directory / "recovery-receipt.json", _json_bytes(receipt))
     return {"ok": True, "receipt": receipt}
