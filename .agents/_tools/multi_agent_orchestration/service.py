@@ -380,14 +380,22 @@ class OrchestrationService:
         if operation not in {"create", "transition", "usage", "timeout", "cancel", "retry-policy", "retry"}:
             return {"ok": False, "reason_codes": ["ATTEMPT_OPERATION_UNSUPPORTED"]}
         lease = attempt_or_lease if operation == "create" else request.get("lease")
-        authority = self._validate_lease_authority(lease)
-        if not authority.get("ok"):
-            return authority
         if operation == "create" and any(request.get(field) is not None for field in ("predecessor_attempt_id", "retry_reason")):
             return self._service_failure("ATTEMPT_INITIAL_CREATE_ONLY")
         if operation != "create" and (not isinstance(attempt_or_lease, dict) or not isinstance(lease, dict) or any(attempt_or_lease.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation"))):
             return self._service_failure("ATTEMPT_LEASE_AUTHORITY_MISMATCH")
-        return self._transactions.mutate_attempt(operation, attempt_or_lease, request, authority["authority_sha256"])
+        target = request.get("target") if operation == "transition" else None
+        progress = operation in {"create", "retry"} or operation == "transition" and target in {"running", "blocked", "succeeded"}
+        cleanup = operation in {"timeout", "cancel"} or operation == "transition" and target in {"failed", "cancelled"}
+        if progress:
+            fields = ("project_id", "task_id", "task_sha256", "scope_sha256")
+            if not isinstance(lease, dict) or any(field not in lease for field in (*fields, "authority_sha256")):
+                return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+            expected = {field: lease[field] for field in fields}
+            return self._commit_with_current_context(lease["authority_sha256"], expected, lambda snapshot_sha256: self._transactions.mutate_attempt(operation, attempt_or_lease, request, snapshot_sha256))
+        if cleanup or operation in {"usage", "retry-policy"}:
+            return self._transactions.mutate_attempt(operation, attempt_or_lease, request, None)
+        return self._service_failure("ATTEMPT_OPERATION_CLASSIFICATION_REQUIRED")
 
     def relation(self, producer_profile: Any, validator_profile: Any) -> dict[str, Any]:
         return assess_relation(producer_profile, validator_profile)

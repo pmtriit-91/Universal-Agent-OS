@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-t2a-lease-currentness-working",
-  "created_at": "2026-08-26T03:05:27Z",
+  "release_id": "aos17-r2-1-t2b-attempt-currentness-working",
+  "created_at": "2026-08-26T03:11:51Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5be6ce2253d12fd3f9825d0677d0ba6f4c092c64"
+    "created_from_repository_head": "372387f44353bb07f50cc406ab909eeeefa7f07b"
   },
   "excluded_scopes": [
     "project/**",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "4835a801fff5e8bb8ccc32621bd08fc92f182ca673af22b0921f140a2fcbc0b3"
+      "sha256": "aefd14470a120c76f624b50fbf6c276aed0253b7e525a4ef3cbd5698cf8b89cd"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1346,6 +1346,11 @@
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
       "type": "file",
       "sha256": "74324f79b00c7255e5bf87c96375e7cc198f69ffd7d128f633911845ff2037db"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_attempt_progress_cleanup_currentness.py",
+      "type": "file",
+      "sha256": "76ac8015c3187f14775a79488d03f465beb3ced04471f714db1ec9c730bca87f"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_attempts.py",
@@ -1480,7 +1485,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "e5affc548d0f311a4ff563ee2e587f5e57a9548cc8761d4a9c1354211241fc30"
+      "sha256": "aa3b2e24322e086cdacb2987a7cfefbc011c8a03f931ad9bfa8f4c50c8905f82"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

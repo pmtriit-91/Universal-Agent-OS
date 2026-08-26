@@ -408,7 +408,7 @@ class OrchestrationTransactions:
         finally:
             release_transaction_lock(lock)
 
-    def mutate_attempt(self, operation: str, attempt_or_lease: Any, request: dict[str, Any], context_authority_sha256: str) -> dict[str, Any]:
+    def mutate_attempt(self, operation: str, attempt_or_lease: Any, request: dict[str, Any], context_authority_sha256: str | None) -> dict[str, Any]:
         if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
             return _failure("TRANSACTION_PATH_UNSAFE")
         self.storage.mkdir(parents=True, exist_ok=True)
@@ -429,13 +429,20 @@ class OrchestrationTransactions:
             attempts, error = self._record_inventory("attempt", "attempt_id")
             if error is not None:
                 return _failure(error)
+            commit_authority_sha256 = context_authority_sha256
             if operation == "create":
                 result = create_attempt(lease, request.get("budget"), request.get("created_at"), request.get("evidence_tuple_sha256"))
             else:
                 matched = self._member(attempts, "attempt_id", attempt_or_lease)
                 if matched is None:
                     return _failure("ATTEMPT_NOT_ADMITTED")
-                canonical = matched[1]
+                relative, canonical = matched
+                cleanup = operation in {"timeout", "cancel"} or operation == "transition" and request.get("target") in {"failed", "cancelled"}
+                if cleanup:
+                    context = self._admitted_context_locked("attempt", relative, canonical)
+                    if not context.get("ok"):
+                        return context
+                    commit_authority_sha256 = context["context_authority_sha256"]
                 operations = {
                     "transition": lambda: transition_attempt(canonical, request.get("target"), request.get("observed_at"), reason=request.get("reason"), evidence_refs=request.get("evidence_refs")),
                     "usage": lambda: evaluate_usage(canonical, request.get("usage")),
@@ -452,7 +459,9 @@ class OrchestrationTransactions:
             if operation in {"create", "retry"} and existing is not None:
                 return _failure("ATTEMPT_ALREADY_ADMITTED")
             relative = existing[0] if existing is not None else f"attempts/{record['attempt_id']}.json"
-            committed = self._commit_record(operation, "attempt", "attempt_id", relative, record, context_authority_sha256)
+            if not isinstance(commit_authority_sha256, str):
+                return _failure("ATTEMPT_CONTEXT_AUTHORITY_REQUIRED")
+            committed = self._commit_record(operation, "attempt", "attempt_id", relative, record, commit_authority_sha256)
             return result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
