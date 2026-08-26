@@ -203,6 +203,28 @@ def plan_recovery(storage_root: Path, runtime_root: Path, transaction_id: str, *
     return {"ok": True, "plan": plan}
 
 
+def recovery_candidate(storage_root: Path, runtime_root: Path, plan: Any, *, admission_validator: Callable[[str, bytes], dict[str, Any]] | None = None) -> dict[str, Any]:
+    if not _valid_plan(plan):
+        return _fail("RECOVERY_PLAN_INVALID")
+    current = plan_recovery(storage_root, runtime_root, plan["input"].get("transaction_id", ""), admission_validator=admission_validator)
+    if not current.get("ok") or current.get("plan") != plan:
+        return _fail("RECOVERY_PLAN_STALE")
+    action = plan["input"]["action"]
+    if action != "restore":
+        return {"ok": True, "action": action, "target": plan["input"]["target"], "document": None}
+    target, _index_document, backup = _index(Path(storage_root), Path(runtime_root), plan["input"]["transaction_id"])
+    if target is None or backup is None:
+        return _fail("RECOVERY_BACKUP_INVALID")
+    try:
+        document = json.loads(backup.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return _fail("RECOVERY_SEMANTIC_DOCUMENT_INVALID")
+    if not isinstance(document, dict) or state_record_kind(plan["input"]["target"]) is None:
+        return _fail("RECOVERY_SEMANTIC_DOCUMENT_INVALID")
+    admitted = admission_validator(plan["input"]["target"], backup) if admission_validator is not None else {"ok": False}
+    return {"ok": True, "action": action, "target": plan["input"]["target"], "document": document, "document_admitted": admitted.get("ok") is True}
+
+
 def _valid_plan(plan: Any) -> bool:
     if not isinstance(plan, dict) or set(plan) != {"schema_version", "plan_id", "status", "input", "content_sha256"} or plan.get("schema_version") != 1 or plan.get("status") != "pending-approval":
         return False

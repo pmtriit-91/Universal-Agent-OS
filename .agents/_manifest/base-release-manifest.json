@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-t2c-validation-currentness-working",
-  "created_at": "2026-08-26T03:17:53Z",
+  "release_id": "aos17-r2-1-t2d-state-recovery-currentness-working",
+  "created_at": "2026-08-26T03:27:20Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "456714c8c4838f771ce5310fa80e6d1b19c8e484"
+    "created_from_repository_head": "209ec091de2a6b3cda36cd637f2b5177de0a9805"
   },
   "excluded_scopes": [
     "project/**",
@@ -1320,7 +1320,7 @@
     {
       "path": "_tools/multi_agent_orchestration/recovery.py",
       "type": "file",
-      "sha256": "51c5a8d0ad742c7deb017109ec741835159398de2f77fc55be653c807ccf6392"
+      "sha256": "0e2d1ba1de12d0c7ee5724e3bea5b90c50c7c407826f6ca30d3dfd6788352a7b"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1330,7 +1330,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "b2f29e9c1708375dca2994b5ebb639e1f394e2c0c24ba16562f306adcdefeaa1"
+      "sha256": "123b26e84d1235168d9c8d225ef3a57f0c45b626f17efd31cefebdec3c24a37b"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1468,6 +1468,11 @@
       "sha256": "057b1b6ed3ebffb62f0e14c5d637060a77c57af31443b9f3e089248c4c9f4850"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+      "type": "file",
+      "sha256": "67f161e54313f4653522f2b211f6a98309fe1a75f158bc08353a3b3294df1c9c"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_transactions.py",
       "type": "file",
       "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74"
@@ -1490,7 +1495,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "c60a29c330da97cc7a95d03f3c03b1db1092f43cdc37c16a264ed743012b4203"
+      "sha256": "2982bca92b8f01bcb472b0ffd3e6d418387b7ea01f258ac07f9c41c4670a5d4d"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

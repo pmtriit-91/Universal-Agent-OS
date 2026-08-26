@@ -430,6 +430,39 @@ class OrchestrationTransactions:
         finally:
             release_transaction_lock(lock)
 
+    def admitted_lease_for_record(self, kind: str, record: Any, *, require_record: bool = True) -> dict[str, Any]:
+        if kind not in {"attempt", "validation"} or not isinstance(record, dict) or not self.storage.is_dir() or self.storage.is_symlink() or not self._runtime_ready():
+            return _failure(f"{kind.upper()}_NOT_ADMITTED")
+        try:
+            lock = acquire_transaction_lock(self.runtime / "apply.lock", f"orchestration:{kind}-lease-binding")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            source = record
+            if require_record:
+                identifier = f"{kind}_id"
+                records, error = self._record_inventory(kind, identifier)
+                if error is not None:
+                    return _failure(error)
+                matched = self._member(records, identifier, record)
+                if matched is None:
+                    return _failure(f"{kind.upper()}_NOT_ADMITTED")
+                source = matched[1]
+            if kind == "validation":
+                attempts, error = self._record_inventory("attempt", "attempt_id")
+                if error is not None:
+                    return _failure(error)
+                source = next((attempt for _, attempt in attempts if attempt.get("attempt_id") == source.get("attempt_id") and all(attempt.get(field) == source.get(field) for field in ("project_id", "task_id"))), None)
+                if source is None:
+                    return _failure("VALIDATION_LINEAGE_NOT_ADMITTED")
+            leases, error = self._record_inventory("lease", "lease_id")
+            if error is not None:
+                return _failure(error)
+            bound = next((lease for _, lease in leases if lease.get("lease_id") == source.get("lease_id") and all(lease.get(field) == source.get(field) for field in ("project_id", "task_id", "generation"))), None)
+            return {"ok": True, "lease": bound} if bound is not None else _failure(f"{kind.upper()}_LINEAGE_NOT_ADMITTED")
+        finally:
+            release_transaction_lock(lock)
+
     def mutate_attempt(self, operation: str, attempt_or_lease: Any, request: dict[str, Any], context_authority_sha256: str | None) -> dict[str, Any]:
         if self.storage.is_symlink() or self.storage.parent.is_symlink() or self.storage.parent.exists() and not self.storage.parent.is_dir():
             return _failure("TRANSACTION_PATH_UNSAFE")

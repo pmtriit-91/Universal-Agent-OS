@@ -34,6 +34,7 @@ from multi_agent_orchestration.recovery import (
     apply_recovery,
     plan_recovery,
     recover_orphans,
+    recovery_candidate,
 )
 from multi_agent_orchestration.transactions import OrchestrationTransactions
 from multi_agent_orchestration.validation import assess_relation
@@ -205,6 +206,33 @@ class OrchestrationService:
             if self._transactions.head_reader() != token.get("context_git_head"):
                 return self._service_failure("SERVICE_AUTHORITY_STALE")
             return commit(str(authority["context_snapshot_sha256"]))
+        finally:
+            memory.release_lock(lock)
+
+    def _commit_with_current_authorities(self, authorities: list[tuple[str | None, dict[str, Any]]], commit: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+        memory = ContextMemoryService(self._agent_root)
+        try:
+            lock = memory.acquire_lock()
+        except TransactionLockError as error:
+            return self._context_lock_failure(error)
+        try:
+            snapshots: list[str] = []
+            for supplied, expected in authorities:
+                candidates = [str(supplied)] if supplied is not None else [sha for sha, token in self._issued_context_snapshots.items() if all(token.get(field) == value for field, value in expected.items())]
+                candidates = list(dict.fromkeys(candidates))
+                if len(candidates) != 1:
+                    return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+                current = self._revalidate_authority(candidates[0], expected)
+                if not current.get("ok"):
+                    return current
+                token = self._issued_context_snapshots[candidates[0]]
+                if self._transactions.head_reader() != token.get("context_git_head"):
+                    return self._service_failure("SERVICE_AUTHORITY_STALE")
+                snapshots.append(str(current["context_snapshot_sha256"]))
+            if not snapshots:
+                return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+            authority_sha256 = snapshots[0] if len(snapshots) == 1 else content_hash({"schema_version": 1, "lock_order": CONTEXT_LOCK_ORDER, "context_snapshots": sorted(snapshots)})
+            return commit(authority_sha256)
         finally:
             memory.release_lock(lock)
 
@@ -429,6 +457,49 @@ class OrchestrationService:
             return self._authorize_graph(document)
         return self._transactions.admitted_state(str(kind), str(target), document)
 
+    @staticmethod
+    def _state_currentness(kind: Any, document: Any) -> str:
+        if not isinstance(document, dict):
+            return "unknown"
+        if kind == "graph":
+            return "progress"
+        value = document.get("status") if kind in {"lease", "attempt"} else document.get("disposition") if kind == "validation" else None
+        progress = {"lease": {"active"}, "attempt": {"pending", "running", "blocked", "succeeded"}, "validation": {"pass"}}
+        cleanup = {"lease": {"expired", "revoked"}, "attempt": {"failed", "cancelled"}, "validation": {"fail", "escalate"}}
+        return "progress" if value in progress.get(str(kind), set()) else "cleanup" if value in cleanup.get(str(kind), set()) else "unknown"
+
+    def _state_authorities(self, kind: str, document: dict[str, Any], *, recovery: bool = False) -> dict[str, Any]:
+        fields = ("project_id", "task_id", "task_sha256", "scope_sha256")
+        if kind == "graph":
+            issued = self._issued_graphs.get(document.get("content_sha256"), {})
+            pairs = [(issued.get(node["task_id"]), {"project_id": document["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]}) for node in document.get("nodes", [])]
+            return {"ok": bool(pairs), "authorities": pairs}
+        if kind == "lease":
+            lease = document
+        else:
+            lineage = self._transactions.admitted_lease_for_record(kind, document, require_record=not recovery)
+            if not lineage.get("ok"):
+                return lineage
+            lease = lineage["lease"]
+        if any(field not in lease for field in (*fields, "authority_sha256")):
+            return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
+        return {"ok": True, "authorities": [(lease["authority_sha256"], {field: lease[field] for field in fields})]}
+
+    def _apply_state_transaction(self, plan: Any, state_sha256: str, test_fail_stage: str | None, context_authority_sha256: str | None) -> dict[str, Any]:
+        document = plan["input"]["document"]
+        target = plan["input"]["target"]
+        kind = state_record_kind(target)
+        identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}.get(str(kind))
+        if not isinstance(document, dict) or identifier is None or not isinstance(document.get(identifier), str):
+            return self._service_failure("ORCHESTRATION_RECORD_INVALID")
+        if context_authority_sha256 is None:
+            context = self._transactions.admission_context(str(kind), str(target), document)
+            if not context.get("ok"):
+                return context
+            context_authority_sha256 = context["context_authority_sha256"]
+        admission = {"kind": str(kind), "record_id": document[identifier], "context_authority_sha256": context_authority_sha256}
+        return self._transactions.apply(plan, True, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
+
     def plan_state(self, target: str, document: dict[str, Any], state_sha256: str, expiry_seconds: int = 900) -> dict[str, Any]:
         planned = self._transactions.plan(target, document, state_sha256, expiry_seconds)
         if not planned.get("ok"):
@@ -437,26 +508,22 @@ class OrchestrationService:
         return planned if admitted.get("ok") else admitted
 
     def apply_state(self, plan: Any, confirm: bool, state_sha256: str, *, test_fail_stage: str | None = None) -> dict[str, Any]:
-        if confirm and isinstance(plan, dict) and isinstance(plan.get("input"), dict):
-            admitted = self._validate_state_authority(plan["input"].get("target"), plan["input"].get("document"))
-            if not admitted.get("ok"):
-                return admitted
-        admission = None
-        if confirm and isinstance(plan, dict) and isinstance(plan.get("input"), dict):
-            document = plan["input"].get("document")
-            target = plan["input"].get("target")
-            kind = state_record_kind(target)
-            identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}.get(str(kind))
-            if isinstance(document, dict) and identifier is not None and isinstance(document.get(identifier), str):
-                if kind == "graph":
-                    context_authority_sha256 = document.get("source_ledger_sha256")
-                else:
-                    context = self._transactions.admission_context(str(kind), str(target), document)
-                    if not context.get("ok"):
-                        return context
-                    context_authority_sha256 = context["context_authority_sha256"]
-                admission = {"kind": str(kind), "record_id": document[identifier], "context_authority_sha256": context_authority_sha256}
-        return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
+        if not confirm or not isinstance(plan, dict) or not isinstance(plan.get("input"), dict):
+            return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage)
+        document, target = plan["input"].get("document"), plan["input"].get("target")
+        admitted = self._validate_state_authority(target, document)
+        if not admitted.get("ok"):
+            return admitted
+        kind = str(state_record_kind(target))
+        currentness = self._state_currentness(kind, document)
+        if currentness == "progress":
+            resolved = self._state_authorities(kind, document)
+            if not resolved.get("ok"):
+                return resolved
+            return self._commit_with_current_authorities(resolved["authorities"], lambda snapshot_sha256: self._apply_state_transaction(plan, state_sha256, test_fail_stage, document.get("source_ledger_sha256") if kind == "graph" else snapshot_sha256))
+        if currentness == "cleanup":
+            return self._apply_state_transaction(plan, state_sha256, test_fail_stage, None)
+        return self._service_failure("STATE_OPERATION_CLASSIFICATION_REQUIRED")
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
         return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id, admission_validator=self._recovery_admission)
@@ -487,7 +554,24 @@ class OrchestrationService:
                 return self._service_failure("RECOVERY_SEMANTIC_DOCUMENT_INVALID")
             return self._validate_state_authority(target, document)
 
-        return apply_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", plan, confirm, semantic_validator=semantic, admission_validator=self._recovery_admission)
+        storage = self._agent_root / "project/orchestration"
+        runtime = self._agent_root / "_runtime/orchestration"
+        if not confirm:
+            return apply_recovery(storage, runtime, plan, confirm, semantic_validator=semantic, admission_validator=self._recovery_admission)
+        candidate = recovery_candidate(storage, runtime, plan, admission_validator=self._recovery_admission)
+        if not candidate.get("ok"):
+            return candidate
+        document = candidate.get("document")
+        kind = str(state_record_kind(candidate.get("target")))
+        currentness = self._state_currentness(kind, document) if document is not None and candidate.get("document_admitted") is True else "cleanup"
+        if currentness == "progress":
+            resolved = self._state_authorities(kind, document, recovery=True)
+            if not resolved.get("ok"):
+                return resolved
+            return self._commit_with_current_authorities(resolved["authorities"], lambda _snapshot_sha256: apply_recovery(storage, runtime, plan, True, semantic_validator=semantic, admission_validator=self._recovery_admission))
+        if currentness == "cleanup":
+            return apply_recovery(storage, runtime, plan, True, semantic_validator=semantic, admission_validator=self._recovery_admission)
+        return self._service_failure("RECOVERY_OPERATION_CLASSIFICATION_REQUIRED")
 
     def recover_orphans(self, leases: Any, attempts: Any, observed_at: str) -> dict[str, Any]:
         return recover_orphans(leases, attempts, observed_at)
