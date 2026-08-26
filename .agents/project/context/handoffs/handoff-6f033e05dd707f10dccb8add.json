@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6f033e05dd707f10dccb8add",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t2e-matrix-integration",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c",
+  "created_at": "2026-08-26T03:37:14Z",
+  "verified_outcomes": [
+    "Accepted T2 progress-versus-cleanup matrix is exhaustive for the declared graph, lease, attempt, validation, confirmed-state and recovery surfaces: each supported operation, transition, status, disposition or recovery action appears in exactly one disjoint classification.",
+    "The registry-derived T2e driver reads the current service and recovery AST, rejects missing or duplicate classifications and requires all four focused behavioral shards plus itself to remain in the Core release manifest; T2e changes no production behavior.",
+    "Focused T2a through T2d replay passed 64/64, the integration registry passed 11/11 and the complete local Orchestration family passed 463/463 across 32 drivers with concurrency one and zero retry.",
+    "Capacity stayed admitted at 144 positive non-generated test/doc lines within 180, 11 cases within 12 and three exact paths; Ruff, py_compile, diff checks and Core verification passed with 526 entries. Final Review is PASS for the complete T2 concern.",
+    "This accepted T2 handoff authorizes I1 application-state preservation inventory only; it does not claim package/update semantics, phase release, hosted platform evidence or AOS-17 completion."
+  ],
+  "unresolved_risks": [
+    "I1 must prove that a fresh service recognizing preserved application-owned orchestration state uses durable admission membership and re-evaluates the current canonical task authority, while forged or non-admitted records remain rejected.",
+    "Update/apply/rollback byte preservation does not yet prove semantic continuity; I1 must inventory existing portability and update drivers before selecting bounded child scopes.",
+    "Hosted CI remains explicitly deferred, historical Context warnings are pre-existing and AOS-18 remains out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, perform read-only I1 inventory and Capacity replay across clean application-only preservation and update/apply/rollback semantics; split mechanically before mutation if one bounded task cannot own both evidence boundaries.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_progress_cleanup_matrix.py",
+      "sha256": "9fdb4534ca799b05efd116420b09fc00e080d8ca32fceb028bbfee419a14db9b",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_progress_cleanup_currentness.py",
+      "sha256": "1043ffe58d56ffcdeb04c6e46e8dd4000af94d5068f9a56e2580766b4c98f1d3",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_progress_cleanup_currentness.py",
+      "sha256": "76ac8015c3187f14775a79488d03f465beb3ced04471f714db1ec9c730bca87f",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_currentness_matrix.py",
+      "sha256": "1fb70e5d214fd8c67d88373b63bfb090a5e66e8016618e6b65862666ff61a649",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+      "sha256": "67f161e54313f4653522f2b211f6a98309fe1a75f158bc08353a3b3294df1c9c",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "d64382e060afe5f7559bedf2a91f5166b7005cdf7362313439695f76e4baaed8",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-d8ecb8a2515d30babe8e315a.json",
+      "sha256": "fcb042457ae5a684bd52f22f9f65299176327fcb774982c64806f428faf43fbc",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d082cf7c7b7994864146edaccbb2110886cf85eb5fc8e964751e06606e0d89d4",
+      "git_commit": "b7478c4ff78e432db57e3608a0ed0121b7c0eb5c"
+    }
+  ],
+  "content_sha256": "2c681bfe4172ebea90fb49700dd73077beddf2a2543df4465199b289f30f2b86"
+}
