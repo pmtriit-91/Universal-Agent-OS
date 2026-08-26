@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000419",
+  "sequence": 419,
+  "records": [
+    {
+      "id": "aos17-r2-1-v1b-fresh-verification",
+      "title": "Run fresh AOS17-R2.1 verification and persist evidence",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md"
+      ],
+      "base_commit": "51f93413cd6afa9ae7031d7bbd7e44462f878c89",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T04:19:21Z",
+      "updated_at": "2026-08-26T06:29:04Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-be16c2bd6631461ce09c733b.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000418",
+  "successor": null
+}

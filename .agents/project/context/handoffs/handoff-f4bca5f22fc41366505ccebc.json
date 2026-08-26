@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f4bca5f22fc41366505ccebc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-v1b-fresh-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "51f93413cd6afa9ae7031d7bbd7e44462f878c89",
+  "created_at": "2026-08-26T06:29:04Z",
+  "verified_outcomes": [
+    "V1b independently mapped all 25 mandatory R2.1 observations to current executable witnesses and every mapped focused shard passed 147/147 across 11 drivers.",
+    "Fresh full Orchestration passed 473/473 across 33 drivers; its adversarial driver passed 20/20 and portability-recovery passed 18/18, each at attempt one and zero automatic retry.",
+    "Lifecycle plus release packaging passed 97/97 across 14 independently supervised per-driver tuples and package purity passed 1/1.",
+    "Behavioral assertions passed 67/67 and standalone portability assertions passed 83/83 across 11 shards, but each command returned non-zero after terminal test output because its compact-summary artifact contract was not satisfied.",
+    "V1b therefore records STOP_AND_SPLIT rather than PASS. JSON, diff, documentation governance 6/6, phase-review contract 6/6 and Core 527/527 passed; no production, registry or manifest behavior changed."
+  ],
+  "unresolved_risks": [
+    "V1c must create the ignored runtime parent before execution and obtain terminal return code zero plus accepted JSON and Markdown summary hashes for one fresh behavioral and one fresh standalone portability tuple.",
+    "V1 is not accepted from assertion stdout alone; consumed V1b tuples must not be replayed or overclaimed.",
+    "Hosted CI remains owner-deferred; no hosted dispatch, multi-platform claim, verified release claim, AOS-17 completion or AOS-18 opening is permitted."
+  ],
+  "next_action": "Claim the bounded V1c replacement, run exactly two fresh local composite commands with complete compact-summary contracts, persist accepted hashes and close V1 only if both terminal commands return zero.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+      "sha256": "ba9a934b951857da08d961d8902d28c2120efe20db7865afc53379719a4cd6ca",
+      "git_commit": "51f93413cd6afa9ae7031d7bbd7e44462f878c89"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md",
+      "sha256": "bb35f775f46d3aff6a1d6acf46bc5c55f7d1ea7089cd8f633832f0b4d4f6888b",
+      "git_commit": "51f93413cd6afa9ae7031d7bbd7e44462f878c89"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-be16c2bd6631461ce09c733b.json",
+      "sha256": "44db3f1a7feff8bf3259a8d7bded2a6be94efcbce9117647ac855fca3612ecd3",
+      "git_commit": "51f93413cd6afa9ae7031d7bbd7e44462f878c89"
+    }
+  ],
+  "content_sha256": "d4d2feb7494b9ac18a77137d91a8f9f70e6f1302c295f00d290d7c6442727950"
+}
