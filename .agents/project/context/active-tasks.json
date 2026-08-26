@@ -1,7 +1,25 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-t2-operation-matrix-split",
+      "title": "Split AOS17-R2.1 progress-cleanup authority matrix",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b726e994ec7e87c77d9a36aa95c756494c55ea8d",
+      "status": "active",
+      "claimed_at": "2026-08-26T02:56:13Z",
+      "updated_at": "2026-08-26T02:56:13Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-39a58ee7b03029b3f40961b8.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
