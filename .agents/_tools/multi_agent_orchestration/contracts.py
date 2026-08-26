@@ -12,6 +12,8 @@ from typing import Any
 AGENT_ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_ROOT = AGENT_ROOT / "core/contracts"
 FILES = {name: f"orchestration-{name}.schema.json" for name in ("graph", "lease", "attempt", "validation")}
+ADMISSION_FILE = "orchestration-admission.schema.json"
+IDENTIFIERS = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
 MAX_BYTES = 131072
 STATE_TARGETS = {f"{kind}.json": kind for kind in FILES}
 STATE_DIRECTORIES = {f"{kind}s": kind for kind in FILES}
@@ -19,6 +21,10 @@ STATE_DIRECTORIES = {f"{kind}s": kind for kind in FILES}
 
 def canonical_bytes(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+def document_bytes(value: Any) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
 def content_hash(value: dict[str, Any]) -> str:
@@ -112,3 +118,134 @@ def state_record_kind(target: Any) -> str | None:
 def validate_state_document(target: Any, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
     kind = state_record_kind(target)
     return ["ORCHESTRATION_STATE_TARGET_UNSUPPORTED"] if kind is None else validate_record(kind, document, contract_root)
+
+
+def admission_certificate_path(certificate: Any) -> str | None:
+    if not isinstance(certificate, dict):
+        return None
+    kind, record_id, certificate_id = (certificate.get(key) for key in ("record_kind", "record_id", "certificate_id"))
+    if kind not in IDENTIFIERS or not all(isinstance(value, str) and value for value in (record_id, certificate_id)):
+        return None
+    return f"admissions/{kind}/{record_id}/{certificate_id}.json"
+
+
+def _certificate_id(certificate: dict[str, Any]) -> str:
+    seed = {key: value for key, value in certificate.items() if key not in {"certificate_id", "content_sha256"}}
+    return f"admission-{hashlib.sha256(canonical_bytes(seed)).hexdigest()[:24]}"
+
+
+def validate_admission_certificate(
+    certificate: Any,
+    *,
+    target: str | None = None,
+    record: Any = None,
+    authority: Any = None,
+    contract_root: Path = CONTRACT_ROOT,
+) -> list[str]:
+    if not isinstance(certificate, dict) or len(canonical_bytes(certificate)) > MAX_BYTES:
+        return ["ADMISSION_CERTIFICATE_INVALID"]
+    try:
+        path = contract_root / ADMISSION_FILE
+        if not path.is_file() or path.is_symlink() or path.stat().st_size > MAX_BYTES:
+            raise ValueError
+        schema = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return ["ADMISSION_CONTRACT_UNAVAILABLE"]
+    reasons: list[str] = []
+    if not _valid(schema, schema, certificate):
+        reasons.append("ADMISSION_CERTIFICATE_INVALID")
+    if certificate.get("content_sha256") != content_hash(certificate) or certificate.get("certificate_id") != _certificate_id(certificate):
+        reasons.append("ADMISSION_CERTIFICATE_INTEGRITY_INVALID")
+    kind = certificate.get("record_kind")
+    identifier = IDENTIFIERS.get(str(kind))
+    if identifier is not None and not str(certificate.get("record_id", "")).startswith(f"{kind}-"):
+        reasons.append("ADMISSION_RECORD_ID_MISMATCH")
+    if target is not None and (certificate.get("target") != target or state_record_kind(target) != kind):
+        reasons.append("ADMISSION_TARGET_MISMATCH")
+    if record is not None:
+        if identifier is None or validate_record(str(kind), record, contract_root):
+            reasons.append("ADMISSION_RECORD_INVALID")
+        elif (
+            record.get("project_id") != certificate.get("project_id")
+            or record.get(identifier) != certificate.get("record_id")
+            or record.get("content_sha256") != certificate.get("record_content_sha256")
+            or hashlib.sha256(document_bytes(record)).hexdigest() != certificate.get("record_sha256")
+            or record.get("generation") != certificate.get("record_generation")
+        ):
+            reasons.append("ADMISSION_RECORD_MISMATCH")
+    if authority is not None:
+        fields = ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")
+        if not isinstance(authority, dict) or any(certificate.get(field) != authority.get(field) for field in fields):
+            reasons.append("ADMISSION_AUTHORITY_MISMATCH")
+    return list(dict.fromkeys(reasons))
+
+
+def build_admission_certificate(
+    kind: str,
+    target: str,
+    record: Any,
+    authority: Any,
+    *,
+    operation: str,
+    transaction_id: str,
+    plan_id: str,
+    context_authority_sha256: str,
+    admission_sequence: int,
+    previous_certificate_sha256: str | None,
+    admitted_at: str,
+) -> dict[str, Any]:
+    identifier = IDENTIFIERS.get(kind)
+    if identifier is None or not isinstance(record, dict) or not isinstance(authority, dict):
+        return {"ok": False, "reason_codes": ["ADMISSION_INPUT_INVALID"]}
+    certificate = {
+        "schema_version": 1,
+        "project_id": authority.get("project_id"),
+        "binding_sha256": authority.get("binding_sha256"),
+        "genesis_revision": authority.get("genesis_revision"),
+        "genesis_source_sha256": authority.get("genesis_source_sha256"),
+        "record_kind": kind,
+        "record_id": record.get(identifier),
+        "target": target,
+        "record_sha256": hashlib.sha256(document_bytes(record)).hexdigest(),
+        "record_content_sha256": record.get("content_sha256"),
+        "operation": operation,
+        "transaction_id": transaction_id,
+        "plan_id": plan_id,
+        "context_authority_sha256": context_authority_sha256,
+        "admission_sequence": admission_sequence,
+        "previous_certificate_sha256": previous_certificate_sha256,
+        "record_generation": record.get("generation"),
+        "admitted_at": admitted_at,
+        "privacy": {
+            "contains_raw_conversation": False,
+            "contains_private_chain_of_thought": False,
+            "contains_credentials": False,
+            "contains_unredacted_private_data": False,
+        },
+    }
+    certificate["certificate_id"] = _certificate_id(certificate)
+    certificate["content_sha256"] = content_hash(certificate)
+    reasons = validate_admission_certificate(certificate, target=target, record=record, authority=authority)
+    if reasons:
+        return {"ok": False, "reason_codes": reasons}
+    return {"ok": True, "certificate": certificate, "path": admission_certificate_path(certificate)}
+
+
+def admitted_certificate(certificates: Any, target: str, record: Any, authority: Any) -> dict[str, Any]:
+    if not isinstance(certificates, list) or not 1 <= len(certificates) <= 4096:
+        return {"ok": False, "reason_codes": ["ADMISSION_CERTIFICATE_SET_INVALID"]}
+    ordered = sorted(certificates, key=lambda item: item.get("admission_sequence", -1) if isinstance(item, dict) else -1)
+    lineage_fields = ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256", "record_kind", "record_id", "target")
+    lineage = {field: ordered[0].get(field) for field in lineage_fields} if isinstance(ordered[0], dict) else {}
+    for index, certificate in enumerate(ordered):
+        reasons = validate_admission_certificate(certificate, authority=authority)
+        expected_sequence = index + 1
+        expected_previous = None if index == 0 else ordered[index - 1].get("content_sha256")
+        same_lineage = isinstance(certificate, dict) and all(certificate.get(field) == lineage.get(field) for field in lineage_fields)
+        if reasons or not same_lineage or certificate.get("admission_sequence") != expected_sequence or certificate.get("previous_certificate_sha256") != expected_previous:
+            return {"ok": False, "reason_codes": ["ADMISSION_CERTIFICATE_CHAIN_INVALID"]}
+    latest = ordered[-1]
+    reasons = validate_admission_certificate(latest, target=target, record=record, authority=authority)
+    if reasons:
+        return {"ok": False, "reason_codes": reasons}
+    return {"ok": True, "reason_codes": ["DURABLE_ADMISSION_VALID"], "certificate": latest}

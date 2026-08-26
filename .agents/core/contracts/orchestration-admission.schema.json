@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/contracts/orchestration-admission.schema.json",
+  "title": "Durable Orchestration Admission Certificate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "certificate_id",
+    "project_id",
+    "binding_sha256",
+    "genesis_revision",
+    "genesis_source_sha256",
+    "record_kind",
+    "record_id",
+    "target",
+    "record_sha256",
+    "record_content_sha256",
+    "operation",
+    "transaction_id",
+    "plan_id",
+    "context_authority_sha256",
+    "admission_sequence",
+    "previous_certificate_sha256",
+    "record_generation",
+    "admitted_at",
+    "privacy",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "certificate_id": {"type": "string", "pattern": "^admission-[0-9a-f]{24}$"},
+    "project_id": {"$ref": "#/$defs/project_id"},
+    "binding_sha256": {"$ref": "#/$defs/sha256"},
+    "genesis_revision": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "genesis_source_sha256": {"$ref": "#/$defs/sha256"},
+    "record_kind": {"type": "string", "enum": ["graph", "lease", "attempt", "validation"]},
+    "record_id": {"type": "string", "pattern": "^(graph|lease|attempt|validation)-[0-9a-f]{24}$"},
+    "target": {"$ref": "#/$defs/reference"},
+    "record_sha256": {"$ref": "#/$defs/sha256"},
+    "record_content_sha256": {"$ref": "#/$defs/sha256"},
+    "operation": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$"},
+    "transaction_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "plan_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "context_authority_sha256": {"$ref": "#/$defs/sha256"},
+    "admission_sequence": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "previous_certificate_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "record_generation": {"type": ["integer", "null"], "minimum": 1, "maximum": 2147483647},
+    "admitted_at": {"type": "string", "format": "date-time"},
+    "privacy": {"$ref": "#/$defs/privacy"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"admission_sequence": {"const": 1}}},
+      "then": {"properties": {"previous_certificate_sha256": {"type": "null"}}},
+      "else": {"properties": {"previous_certificate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+    }
+  ],
+  "$defs": {
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._@:+/-]{1,512}$"},
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contains_raw_conversation", "contains_private_chain_of_thought", "contains_credentials", "contains_unredacted_private_data"],
+      "properties": {
+        "contains_raw_conversation": {"const": false},
+        "contains_private_chain_of_thought": {"const": false},
+        "contains_credentials": {"const": false},
+        "contains_unredacted_private_data": {"const": false}
+      }
+    }
+  }
+}

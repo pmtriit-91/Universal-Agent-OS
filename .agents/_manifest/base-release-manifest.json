@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-b3-authority-aware-persistence-recovery-working",
-  "created_at": "2026-08-25T04:53:02Z",
+  "release_id": "aos17-r2-1-d1-durable-admission-contract-working",
+  "created_at": "2026-08-26T01:39:33Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "0dcd950666c2dd2f2eabb5db236fccfe0f9c4123"
+    "created_from_repository_head": "d9b0e09c612bcf914900631282f21b2520eb8712"
   },
   "excluded_scopes": [
     "project/**",
@@ -1305,7 +1305,7 @@
     {
       "path": "_tools/multi_agent_orchestration/contracts.py",
       "type": "file",
-      "sha256": "35dbaf17a3a28af1990cacdeb049ddecaaa5f8462a813b7c1cf2433e2ccd2068"
+      "sha256": "a5b12d77e20149d9b1cf755f84a9503efe3cb73d811a22bbde874b1b5b05b542"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph.py",
@@ -1381,6 +1381,11 @@
       "path": "_tools/multi_agent_orchestration/test_context_currentness.py",
       "type": "file",
       "sha256": "d92d93f2a5f5dfacbfb0ebfab7c7e33ccb9824ce0293616e274cdfa77d27bfc4"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+      "type": "file",
+      "sha256": "093e4b297aaf0376c8e2f5e01f8d18313bf74790e4e6543cb34ee25ca4946d78"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
@@ -1901,6 +1906,11 @@
       "path": "core/contracts/notebooklm-research-trace.schema.json",
       "type": "file",
       "sha256": "499e0e7eebf6e45ab3b2fd9ad8b7da9ed86a0eada35ca68d92a760cbc9968edb"
+    },
+    {
+      "path": "core/contracts/orchestration-admission.schema.json",
+      "type": "file",
+      "sha256": "52ccb176df31988134e7b1520cd950e474a26c2f88aabbde46f1310b0f917451"
     },
     {
       "path": "core/contracts/orchestration-attempt.schema.json",
