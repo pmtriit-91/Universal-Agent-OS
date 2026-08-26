@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c6c804656854fa1882a88c55",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t2c-validation-currentness",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "3f938d9a42feb5b780ffbad24a24ec64402ddd49",
+  "created_at": "2026-08-26T03:19:19Z",
+  "verified_outcomes": [
+    "Canonical validation pass now resolves exact admitted attempt-to-lease lineage, then holds the current Context snapshot through validation record and admission-certificate commit.",
+    "A Context change before validation or immediately after lineage lookup blocks pass before canonical visibility; the pass certificate binds the exact current snapshot.",
+    "Validation fail and escalate remain stale-safe only for an exact admitted attempt and inherit its durable context hash; forged, tampered and cross-project attempts are rejected.",
+    "Negative dispositions and conflicted pass cannot satisfy completion or advance readiness; unknown dispositions fail closed before mutation.",
+    "Focused T2c verification passed 15/15, validation/conflict/completion checks passed 30/30 and the full local Orchestration family passed 436/436 across 30 drivers with zero retry.",
+    "Capacity stayed admitted at 228 positive non-generated source/test lines within 340, 15 cases within 16 and four exact paths; Ruff, py_compile, diff checks and Core manifest verification passed with 524 entries. Final Review is PASS for T2c only."
+  ],
+  "unresolved_risks": [
+    "Graph/state/recovery currentness remains for T2d; full operation integration remains for T2e.",
+    "Validation pass intentionally proves current task authority and exact admitted attempt lineage; lease liveness remains enforced later by completion eligibility rather than being silently redefined here.",
+    "Hosted CI, historical Context warnings and AOS-18 remain out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, replay T2d Capacity and claim graph, confirmed state apply and recovery progress-versus-cleanup currentness only within its declared five-path envelope.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "b2f29e9c1708375dca2994b5ebb639e1f394e2c0c24ba16562f306adcdefeaa1",
+      "git_commit": "3f938d9a42feb5b780ffbad24a24ec64402ddd49"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "c60a29c330da97cc7a95d03f3c03b1db1092f43cdc37c16a264ed743012b4203",
+      "git_commit": "3f938d9a42feb5b780ffbad24a24ec64402ddd49"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_currentness_matrix.py",
+      "sha256": "1fb70e5d214fd8c67d88373b63bfb090a5e66e8016618e6b65862666ff61a649",
+      "git_commit": "3f938d9a42feb5b780ffbad24a24ec64402ddd49"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-7805f9fd4f6bac48acb8ce61.json",
+      "sha256": "cb4c8bdc54f56cdd8a328b1022e6a95d4bf202a9a2a17112f6fb99168f3c14a7",
+      "git_commit": "3f938d9a42feb5b780ffbad24a24ec64402ddd49"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "00bf8476783ace91085133b2d3de2fc41b1ca957e9a22cc2f4e4b75d6baa0206",
+      "git_commit": "3f938d9a42feb5b780ffbad24a24ec64402ddd49"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e2ff1101fdee96d3a62ba8e6e49400666061b023db8ab1bc91a1e805be19df06",
+      "git_commit": "3f938d9a42feb5b780ffbad24a24ec64402ddd49"
+    }
+  ],
+  "content_sha256": "44cce4232b75e39b2451c18c0acafd3178843a6ab3f6a7f1cbd346f15d4a4241"
+}
