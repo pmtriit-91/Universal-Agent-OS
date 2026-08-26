@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-i1-semantic-preservation-working",
-  "created_at": "2026-08-26T03:55:01Z",
+  "release_id": "aos17-r2-1-v1-decomposition-working",
+  "created_at": "2026-08-26T04:05:58Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2e0ffdb86f0952dcfd3f3ec90d993e3dc5a5c757"
+    "created_from_repository_head": "80a41e96c6c98de1a845223b96cba8c321c2463e"
   },
   "excluded_scopes": [
     "project/**",
