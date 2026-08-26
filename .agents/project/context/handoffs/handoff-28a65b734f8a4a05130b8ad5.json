@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "id": "handoff-28a65b734f8a4a05130b8ad5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-h1-terminal-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02",
+  "created_at": "2026-08-26T09:05:37Z",
+  "verified_outcomes": [
+    "H1 aligned roadmap, current status, phase charter, human handoff and canonical Context current-phase to R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1 AUDIT.",
+    "The alignment preserves the exact ceiling: AOS-17 is not COMPLETE, no accepted LOCAL_VERIFIED_BASELINE or Team Lead acceptance exists, no canonical verified release was created and AOS-18 remains unopened.",
+    "R1 current cumulative review remains PASS_AFTER_REMEDIATION with correlated-self-review disclosed; H1 introduces no source, test, workflow, manifest, product-truth or ownership change.",
+    "Documentation governance passed 6/6, phase-review contract passed 6/6 and Capacity contract passed 10/10; H1 stayed within four documentation paths and 140 positive lines.",
+    "V1 remains bound to focused 147/147, full orchestration 473/473, adversarial 20/20, behavioral 67/67, portability 83/83, lifecycle/package 97/97 and package purity 1/1 evidence, with zero hosted dispatch.",
+    "Lifecycle is BOUND, Core is 527/527 and Genesis revision 2 is confirmed; terminal Context handoff and refresh must leave active task count zero and Context FRESH."
+  ],
+  "unresolved_risks": [
+    "Team Lead has not independently audited or accepted the exact final R2.1 HEAD; correlated self-review is not independent acceptance.",
+    "Hosted three-OS proof remains owner-deferred to AOS-19; local/offline evidence does not establish hosted, real-host field, distributed, non-Git or absolute-safety claims.",
+    "Twenty-three historical AOS-13/AOS-14 Context evidence references remain unrecoverable warnings but do not contradict current AOS-17 evidence."
+  ],
+  "next_action": "Return CODEX_AOS17_R2_1_FULL_GOAL_RETURN with the exact clean final HEAD for Team Lead post-R2.1 audit. Do not push, dispatch hosted CI, self-accept AOS-17, claim a verified release or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "701ae30df62a22957c58313e7b7d026a7741b41a3d4c49c81d6c73c506223623",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "ef82632c9628ee86fc93b6bf9c851df6d5a3038e3b69994554d09a3e3d13b9bf",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "4dc290095c771cee9989171f4d727100b942b6dd2ada6bc0c30003ecff82e996",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "b523dfafccd1fb73dd3eb84f529d8c9f46774b61b2608f3adcbe74d22ce2191e",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "26dd87745c7a6c9f34ee32aeeb5ec96d16a0faadd76c7d371389d04b19fe60cd",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "4d9abf5887de1b802032cc925f5c8d91a27fc244fd42fcb999a954f1a016a916",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+      "sha256": "9b2cb097580a66143047caa36ac5ea0f19ea08a1eb9725d2f3c45d8084b52ac2",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-eff72322670234eb0f1aea8e.json",
+      "sha256": "8e9de33d48480b12bf8168f50b1978ab7a24ae7df39602f57a8523a994a1b12d",
+      "git_commit": "63be8e0b93d12b38e342177deb1fee167ce27a02"
+    }
+  ],
+  "content_sha256": "957f2100cb994479a2de2fa035a9e2925b387a80b9593a9863d59831ff5cbc34"
+}
