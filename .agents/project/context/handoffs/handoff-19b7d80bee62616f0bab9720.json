@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-19b7d80bee62616f0bab9720",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t2-operation-matrix-split",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "574362ea96d32c91043703e0317220daf9757386",
+  "created_at": "2026-08-26T02:59:38Z",
+  "verified_outcomes": [
+    "T2 fresh inventory classified every public Orchestration surface as progress-bearing, stale-safe cleanup or non-mutating; ambiguous status, disposition or recovery action is required to fail closed.",
+    "Capacity replay found four independent behavior boundaries and at least 31 executable cases, so the preliminary single-task envelope correctly STOP_AND_SPLIT before any T2 production mutation.",
+    "The authorized T2 concern is mechanically divided into sequential T2a lease, T2b attempt, T2c validation, T2d graph/state/recovery and T2e integration checkpoints, each with exact writable scope, dependency, finite capacity, acceptance, verification, Final Review and handoff boundary.",
+    "The design preserves fixed Context-before-Orchestration ordering: progress holds Context through canonical record/certificate visibility, while cleanup uses exact durable admitted lineage under Orchestration lock without minting current authority.",
+    "Documentation governance passed 6/6, phase-review governance passed 6/6, Capacity contract passed 10/10, Core manifest verification passed with 521 entries and the split stayed within 67 positive documentation lines plus generated manifest changes.",
+    "Final Review is PASS for decomposition only; no T2 behavior was claimed implemented, no hosted dispatch or push occurred and no later node was activated."
+  ],
+  "unresolved_risks": [
+    "T2a through T2e remain unimplemented and must be claimed one at a time from fresh HEAD after predecessor handoff.",
+    "Recovery progress classification may require a bounded pre-write semantic hook; if it requires generic cross-domain transaction infrastructure, work must STOP_AND_REPORT.",
+    "Historical Context evidence warnings, hosted CI and AOS-18 remain outside this concern."
+  ],
+  "next_action": "Refresh to FRESH with zero active task, replay T2a Capacity/root cardinality and claim only lease currentness plus exact-lineage cleanup across service.py, transactions.py, its new focused driver and generated manifest.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "00bf8476783ace91085133b2d3de2fc41b1ca957e9a22cc2f4e4b75d6baa0206",
+      "git_commit": "574362ea96d32c91043703e0317220daf9757386"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-39a58ee7b03029b3f40961b8.json",
+      "sha256": "fe0af9b5713e1a4cd7947aebbde6c9613450d0f93e3d7e0ea6e705323af78721",
+      "git_commit": "574362ea96d32c91043703e0317220daf9757386"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f2c96865471aa15417a289dee92f25e499f1bcaea976ae0fc48588db405b9c31",
+      "git_commit": "574362ea96d32c91043703e0317220daf9757386"
+    }
+  ],
+  "content_sha256": "fbffd697a1479f5b6843287c682e159ad20b1ba5a81c1baee295ea8491d11a7b"
+}
