@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-t2c-validation-currentness",
+      "title": "Implement validation progress-cleanup currentness matrix",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_validation_currentness_matrix.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1f0d490c95c8a51b5bbf8dc3d3a0472bd6c96b90",
+      "status": "active",
+      "claimed_at": "2026-08-26T03:15:51Z",
+      "updated_at": "2026-08-26T03:15:51Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-7805f9fd4f6bac48acb8ce61.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
