@@ -440,21 +440,23 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — POST-R2 DURABLE ADMISSION / ATOMIC
-CONTEXT-CURRENTNESS; R2.1 G0 ACTIVE.** R1/R2 implementation và local evidence giữ
-historical value nhưng không phải terminal acceptance authority. Team Lead post-R2
-adjudication giữ ROOT-C closed và mở finite R2.1 graph
-`G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1`: durable service-issued
-membership phải sống qua disposable runtime loss, record + membership phải
-crash-consistent, và progress-bearing mutation phải bind exact current Context task
-authority tại canonical visibility. Kế hoạch authority:
+Trạng thái: **R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1
+AUDIT.** Team Lead post-R2 adjudication giữ ROOT-C closed; finite R2.1 graph
+`G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1` đã hoàn tất bounded
+implementation, local evidence, cumulative gate `PASS_AFTER_REMEDIATION` và terminal
+alignment. Durable service-issued membership sống qua disposable runtime loss;
+record + certificate dùng crash-consistent protocol; progress-bearing mutation bind
+exact canonical Context snapshot tại visibility. Kế hoạch authority:
 [`aos17-r2-1-remediation-plan.md`](evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md).
-Hosted proof vẫn deferred-owned sang AOS-19; không hosted dispatch, Local-Verified
-Baseline acceptance, canonical verified release, phase acceptance hoặc AOS-18
-authority được tạo. R2 terminal artifact chỉ còn historical input:
+Hosted proof vẫn deferred-owned sang AOS-19; hosted dispatch count R2.1 là `0`.
+Không có Local-Verified Baseline acceptance, canonical verified release, phase
+acceptance hoặc AOS-18 authority. Terminal artifact hiện hành:
 [`handoff.md`](evolution/aos-17/handoff.md).
 
-R1 local source composition tại `97fec23` đạt `294/294` trên `18/18` driver; record
+R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
+`83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả
+`PASS_AFTER_REMEDIATION` với reviewer relation `correlated-self-review`. R1 local
+source composition cũ tại `97fec23` đạt `294/294` trên `18/18` driver; record
 [`aos17-r1-remediation-verification.json`](evolution/aos-17/evidence/aos17-r1-remediation-verification.json)
 chỉ là input cho E2 cumulative review, không tự phục hồi completion/release authority.
 

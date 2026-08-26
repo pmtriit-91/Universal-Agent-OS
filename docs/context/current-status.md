@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-25
+Cập nhật: 2026-08-26
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,20 +8,26 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 `REMEDIATION_REQUIRED — POST-R2 DURABLE ADMISSION / ATOMIC
-  CONTEXT-CURRENTNESS`; R2.1 G0 ACTIVE.** Team Lead final post-deliberation authority
-  tại exact start HEAD `1ead543a` giữ R2 làm historical remediation evidence và
-  ROOT-C `CLOSED`, nhưng chấp nhận hai blocker hiện hành. B1: canonical application
-  record đang cần runtime transaction receipt để được admitted, nên disposable
-  runtime loss xóa semantic membership và current commit có crash window giữa record
-  visibility với receipt durability. B2: Context task authority có thể continue hoặc
-  handoff sau pre-lock revalidation nhưng trước canonical progress visibility. Fresh
-  independent reproduction đã xác nhận cả hai race/loss model. Finite graph là
-  `G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1`; chỉ G0 được claim, mọi
-  successor còn blocked. Authority:
-  [AOS17-R2.1 remediation](../evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md).
-  Không có hosted dispatch, completion, accepted Local-Verified Baseline, verified
-  release hoặc AOS-18 authority.
+- **AOS-17 `R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1
+  AUDIT`.** Team Lead final post-deliberation authority tại exact start HEAD
+  `1ead543a` giữ R2 làm historical remediation evidence và ROOT-C `CLOSED`. Finite
+  graph `G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1` đã hoàn tất bounded
+  implementation, local verification và cumulative review; mechanical Capacity
+  split không đổi concern hoặc ownership. B1 durable admission membership nay dùng
+  service-issued durable certificate cùng crash-consistent record/certificate
+  protocol; B2 progress-bearing mutation nay bind canonical Context snapshot tại
+  visibility dưới lock order `Context → orchestration`. V1 đạt focused `147/147`,
+  full orchestration `473/473`, adversarial `20/20`, behavioral `67/67`, portability
+  `83/83` trên `11/11` shard, lifecycle/package `97/97` và package purity `1/1`,
+  attempt một, zero automatic retry. R1 fresh falsification đạt `137/137` và trả
+  `PASS_AFTER_REMEDIATION` với reviewer relation `correlated-self-review`; H1 chỉ
+  align terminal status/handoff theo ceiling này. Authority:
+  [R2.1 plan](../evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md),
+  [V1 evidence](../evolution/aos-17/evidence/aos17-r2-1-verification.json),
+  [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
+  [terminal handoff](../evolution/aos-17/handoff.md). Hosted dispatch count giữ
+  `0`; đây không phải AOS-17 COMPLETE, accepted Local-Verified Baseline, Team Lead
+  acceptance, canonical verified release hoặc AOS-18 authority.
 
 - **Historical AOS-17 R2 state; không phải current acceptance authority.** Team
   Lead post-R1 adjudication tại exact HEAD

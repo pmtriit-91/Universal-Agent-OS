@@ -1,7 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — POST-R2 DURABLE ADMISSION / ATOMIC
-CONTEXT-CURRENTNESS; R2.1 G0 ACTIVE**
+Trạng thái: **R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1 AUDIT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -43,11 +42,14 @@ AOS-18 vẫn unopened.
 Team Lead post-R2 adjudication tại exact start HEAD `1ead543a` giữ R2 làm historical
 remediation evidence, giữ ROOT-C `CLOSED`, và mở finite R2.1 graph
 `G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1` để xử lý hai blocker: durable
-service-issued admission membership đang phụ thuộc runtime receipt, và Context task
-authority có thể stale trước canonical progress visibility. Current authority:
+service-issued admission membership từng phụ thuộc runtime receipt, và Context task
+authority có thể stale trước canonical progress visibility. Graph này đã hoàn tất
+bounded implementation, local verification, cumulative review và terminal alignment;
+current authority:
 [`analysis/aos17-r2-1-remediation-plan.md`](analysis/aos17-r2-1-remediation-plan.md).
-Không có completion, Local-Verified Baseline acceptance, verified release, hosted proof
-hoặc AOS-18 authority được tạo.
+Trạng thái tối đa do Codex đặt là ceiling ở đầu charter; không có phase completion,
+Local-Verified Baseline acceptance, Team Lead acceptance, verified release, hosted
+proof hoặc AOS-18 authority được tạo.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
@@ -98,19 +100,38 @@ orchestration `328/328` trên `23/23` driver, behavioral `67/67` và offline por
 `83/83` trên `11/11` shard; attempt một, zero automatic retry. Machine record:
 [`evidence/aos17-r2-remediation-verification.json`](evidence/aos17-r2-remediation-verification.json).
 
-E2 cumulative review hiện hành tại
+R2 E2 cumulative review tại checkpoint lịch sử đó ở
 [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) trả
 `PASS_AFTER_REMEDIATION` sau fresh orchestration `328/328` và package/update `5/5`;
 machine companion nằm tại
 [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).
-Gate chỉ mở E3 terminal alignment. Hot Context đã đúng authority ceiling nhưng còn
-progress narration “G0 active”; E3 phải supersede canonically. Chưa có
+Gate khi đó chỉ mở E3 terminal alignment; R2.1 R1 phía dưới đã supersede nó như
+current review authority. Chưa có
 hosted/cross-platform PASS, canonical verified release, phase completion hoặc AOS-18
 authority.
 
 E3 terminal artifact tại [`handoff.md`](handoff.md) đóng bounded R2 graph và giữ
 Team Lead post-R2 audit là authority kế tiếp. Trạng thái này không phải phase
 acceptance, verified release hoặc current Local-Verified Baseline.
+
+## AOS17-R2.1 evidence boundary
+
+G0 đến I1 đã triển khai durable admission certificate, crash-consistent
+record/certificate protocol, legacy fail-closed compatibility, canonical Context
+snapshot và atomic progress admission dưới lock order `Context → orchestration`.
+V1 machine record tại
+[`evidence/aos17-r2-1-verification.json`](evidence/aos17-r2-1-verification.json)
+bind focused `147/147`, full orchestration `473/473`, adversarial `20/20`, behavioral
+`67/67`, offline portability `83/83` trên `11/11` shard, lifecycle/package `97/97`
+và package purity `1/1`; attempt một, zero automatic retry.
+
+R1 review hiện hành tại
+[`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
+[`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json)
+falsify normative AOS-17 history qua R2.1, chạy fresh `137/137` trên mười driver và
+trả `PASS_AFTER_REMEDIATION`. Reviewer relation là `correlated-self-review`, không
+được quảng bá thành independent. Gate chỉ authorize H1 terminal alignment và Team
+Lead audit kế tiếp; hosted dispatch count giữ `0`.
 
 ## W5 witnessed host boundary
 
@@ -206,7 +227,7 @@ acceptance, verified release hoặc current Local-Verified Baseline.
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | R2 historical evidence retained; R2.1 G0 active; successors blocked; hosted proof deferred-owned |
+| W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | R2.1 remediation implemented; awaiting Team Lead post-R2.1 audit; hosted proof deferred-owned |
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -273,3 +294,11 @@ hoặc AOS-18 authority. Decision:
 Current gate evidence:
 [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
 [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).
+
+R2.1 R1 current cumulative review phủ normative checkpoint `c66b3a5` qua R2.1,
+đóng finding B1/B2 trong declared local/versioned envelope và trả
+`PASS_AFTER_REMEDIATION` sau fresh `137/137`, attempt một, zero automatic retry,
+zero timeout. Dependent closeout còn lại chỉ là H1 alignment; H1 không được nâng
+status vượt `R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1 AUDIT`.
+Team Lead phải audit exact final HEAD trước mọi acceptance; hosted proof vẫn do owner
+defer sang AOS-19 và AOS-18 vẫn unopened.
