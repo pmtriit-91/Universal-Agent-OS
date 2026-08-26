@@ -49,6 +49,21 @@ Acceptance:
 - forged schema-valid record thiếu certificate bị reject;
 - source/destination runtime không phải membership truth.
 
+### I1a result
+
+I1a PASS trong isolated local fixture. Public service tạo và commit canonical admitted
+graph, lease, attempt và `pass` validation; copy chỉ application-owned orchestration
+tree giữ exact digest, không mang runtime cũ. Fresh service re-evaluate cùng current task
+authority rồi nhận đủ bốn record và admitted lineage từ durable certificate tree;
+schema-valid forged lease thiếu certificate bị reject. Runtime được tạo lại chỉ cho lock
+và không đổi application digest.
+
+Focused proof PASS `8/8`, predecessor authority-persistence PASS `9/9`, full local
+Orchestration registry PASS `471/471` qua `33` driver, concurrency `1`, zero retry.
+Driver có `104` dòng, tổng positive test/doc của checkpoint dưới `260`, `8/10` cases và
+đúng ba path. Ruff, py_compile, diff check và Core verification PASS với `527` entries.
+Final Review: `PASS` cho I1a; kết quả chỉ authorizes I1b.
+
 ## I1b — Lifecycle update/apply/rollback semantic preservation
 
 Depends I1a accepted handoff. Outcome: canonical lifecycle update fixture tiếp tục giữ

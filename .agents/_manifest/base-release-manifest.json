@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-i1-decomposition-working",
-  "created_at": "2026-08-26T03:42:27Z",
+  "release_id": "aos17-r2-1-i1a-application-preservation-working",
+  "created_at": "2026-08-26T03:48:00Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "acee7bad9169593d73a3d233c3e47473213b6e5e"
+    "created_from_repository_head": "43956b8a95429c934ac426e958b2c8a8f4f97ab5"
   },
   "excluded_scopes": [
     "project/**",
@@ -1341,6 +1341,11 @@
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
       "type": "file",
       "sha256": "b10fa1951b1b96edff1e68114c12f5316b9e940c6b30bd1148f97e5de48a2458"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_application_state_preservation.py",
+      "type": "file",
+      "sha256": "4b49333d2dd8846529886b34023adbb61d077a0768fe34081fa733e7000640df"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
