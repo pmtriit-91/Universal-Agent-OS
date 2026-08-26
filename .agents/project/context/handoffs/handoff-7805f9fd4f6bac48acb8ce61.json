@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7805f9fd4f6bac48acb8ce61",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t2b-attempt-currentness",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "ba8ceed2946c64ebf6926e5433ab1ff9fa121d39",
+  "created_at": "2026-08-26T03:13:20Z",
+  "verified_outcomes": [
+    "Attempt create, retry and transitions into running, blocked or succeeded now require the exact current Context snapshot held through canonical attempt and admission-certificate commit.",
+    "Attempt failed/cancelled transitions, cancel and timeout remain available on stale task state only after exact admitted lease plus attempt matching; their new certificates inherit the admitted attempt context hash.",
+    "Usage and retry-policy remain read-only and stale-safe on exact admitted lineage; unknown transition classifications fail closed and cannot create state.",
+    "Stale create/running/blocked/succeeded/retry were blocked; exact stale cleanup succeeded; forged, tampered and cross-project cleanup inputs were rejected; progress held the Context lock through commit.",
+    "Focused T2b verification passed 19/19, related attempt/retry/completion checks passed 41/41 and the full local Orchestration family passed 421/421 across 29 drivers with zero retry.",
+    "Capacity stayed admitted at 216 positive non-generated source/test lines within 420, 19 cases within 20 and four exact paths; Ruff, py_compile, diff checks and Core manifest verification passed with 523 entries. Final Review is PASS for T2b only."
+  ],
+  "unresolved_risks": [
+    "Validation pass still does not yet compose current task authority; T2c owns that accepted subcase.",
+    "Graph/state/recovery currentness remains for T2d; integration remains for T2e.",
+    "Hosted CI, historical Context warnings and AOS-18 remain out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, replay T2c Capacity and claim only validation pass versus fail/escalate currentness across service.py, transactions.py, its new focused driver and generated manifest.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "aefd14470a120c76f624b50fbf6c276aed0253b7e525a4ef3cbd5698cf8b89cd",
+      "git_commit": "ba8ceed2946c64ebf6926e5433ab1ff9fa121d39"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "aa3b2e24322e086cdacb2987a7cfefbc011c8a03f931ad9bfa8f4c50c8905f82",
+      "git_commit": "ba8ceed2946c64ebf6926e5433ab1ff9fa121d39"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_progress_cleanup_currentness.py",
+      "sha256": "76ac8015c3187f14775a79488d03f465beb3ced04471f714db1ec9c730bca87f",
+      "git_commit": "ba8ceed2946c64ebf6926e5433ab1ff9fa121d39"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-900bce866cf6f3c130c3127d.json",
+      "sha256": "9fa8d7de9f94b0f88763335e4527a1e2ac954d780262bff512b93b7fed2e4f43",
+      "git_commit": "ba8ceed2946c64ebf6926e5433ab1ff9fa121d39"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "00bf8476783ace91085133b2d3de2fc41b1ca957e9a22cc2f4e4b75d6baa0206",
+      "git_commit": "ba8ceed2946c64ebf6926e5433ab1ff9fa121d39"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "86b964275483941cf55c5c8afc2240e617a4875b98f062479da26d9bfc5713d4",
+      "git_commit": "ba8ceed2946c64ebf6926e5433ab1ff9fa121d39"
+    }
+  ],
+  "content_sha256": "4d0713ece210037fc2019b50b825b57d8fbb249b767e9b56d729615c261c0e03"
+}

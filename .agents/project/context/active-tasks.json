@@ -1,30 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-1-t2b-attempt-currentness",
-      "title": "Implement attempt progress-cleanup currentness matrix",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_attempt_progress_cleanup_currentness.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "03a224116fdfa9730904e5fce4491e8e8ff753af",
-      "status": "active",
-      "claimed_at": "2026-08-26T03:09:57Z",
-      "updated_at": "2026-08-26T03:09:57Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-900bce866cf6f3c130c3127d.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8a41ac5bfcbdbd424a465f625522b6950483c279bcbc3ca9f4d798f4c976d03f"
+    "sha256": "5d94ce6a15c5fc745c9c4cf9cffc39ef062dd3d386233cd5c3d698a9c24a642f"
   }
 }
