@@ -1,0 +1,123 @@
+# AOS17-R2.1 T1/T2 — Subplan Context-current orchestration
+
+Trạng thái: **AUTHORIZED MECHANICAL DECOMPOSITION — IMPLEMENTATION NOT STARTED**
+
+Parent authority:
+`TL-AOS17-R2.1-FULL-GOAL-POST-DELIBERATION-2026-08-25`, SHA-256
+`22b7f36f932444cfefb02a5ffb8b6fe9d560287dca5c029196fc40cb9b60439b`.
+
+Dependency: D2 handoff `handoff-4e0903462173c2021019c034`, file SHA-256
+`26df62b5dc30f225b5c7613a2f01396db0754b28f8b5cec5f40773624bb0fa64`.
+
+## Inventory và quyết định kiến trúc
+
+Context Memory đã có kernel-backed lock cố định tại
+`.agents/_runtime/context-memory/apply.lock`; mọi canonical Context apply giữ lock này
+qua toàn bộ byte mutation, post-write doctor, receipt và plan-status update.
+Orchestration giữ lock riêng tại `.agents/_runtime/orchestration/apply.lock` qua record
+và durable admission-certificate commit. Public service hiện revalidate Context trước
+khi gọi transaction, để lại B2 window giữa revalidation và canonical visibility.
+
+Không cần database, distributed transaction hay ownership domain mới. Composition cục
+bộ được chọn:
+
+```text
+acquire Context lock
+→ capture and validate one immutable Context authority snapshot
+→ verify exact issued task authority against that snapshot
+→ acquire Orchestration lock through the existing transaction API
+→ commit exact record + durable admission certificate carrying snapshot identity
+→ release Orchestration lock
+→ release Context lock
+```
+
+Lock-order contract là `context-before-orchestration-v1`. Reverse acquisition bị cấm;
+orchestration transaction code không được gọi Context apply khi giữ Orchestration
+lock. Durable certificate tiếp tục chỉ chứng minh membership của exact bytes; Context
+snapshot hash chứng minh authority tại linearization boundary, không chứng minh task
+vẫn current cho một mutation tương lai.
+
+Snapshot tối thiểu bind project/binding/Genesis identity, Context `FRESH`, Context Git
+HEAD, active task-ledger bytes/index identity, task/task-scope identity, capability và
+acceptance-oracle identity, issued authority hash và lock-order version. Snapshot phải
+được capture lại dưới Context lock; so sánh token ngoài lock hoặc rollback sau khi stale
+state đã visible đều không đạt acceptance.
+
+## T1 — Snapshot và commit-time currentness primitive
+
+Outcome: một service-issued task authority chỉ có thể làm canonical progress visible
+khi exact Context snapshot vẫn current và Context apply bị loại trừ đến sau durable
+admission visibility.
+
+Exact writable scope:
+
+1. `.agents/_tools/multi_agent_orchestration/service.py`
+2. `.agents/_tools/multi_agent_orchestration/test_context_commit_currentness.py`
+3. `.agents/_manifest/base-release-manifest.json` — generated sau purity audit
+
+Capacity envelope: `paths=3`, positive non-generated source/test growth `≤440/500`,
+focused cases `≤16/20`, direct `_tools` cardinality `40→40`, command ceiling `120s`,
+concurrency `1`, zero automatic retry. Test race dùng bounded thread events/join timeout
+`≤5s`; không sleep-poll và không để process con sống sau failure.
+
+Acceptance:
+
+- Context stale, task handoff/continue, ledger/index drift và HEAD drift giữa issuance
+  với commit đều block trước record/certificate visibility;
+- valid exact snapshot giữ Context lock cho đến khi transaction đã trả terminal result;
+- concurrent Context apply thấy deterministic busy thay vì chen vào B2 window;
+- Orchestration busy trả bounded failure và luôn nhả Context lock;
+- certificate của witness progress mutation mang exact immutable snapshot hash;
+- fixed lock-order constant/version được test; không có reverse acquisition hoặc
+  Context apply dưới Orchestration lock;
+- D1/D2 forged-state, runtime-loss và crash guarantees không yếu đi.
+
+T1 chỉ wire một lease-issue witness đủ chứng minh primitive end-to-end. T2 mới sở hữu
+việc phân loại và áp dụng primitive cho toàn bộ public mutation surface; T1 không claim
+matrix coverage.
+
+Verification tối thiểu: focused T1, existing Context currentness, service, lease
+admission, D2 commit/recovery, transaction-lock tests, Ruff, py_compile, Core,
+Lifecycle và full orchestration family trước Final Review.
+
+Checkpoint: content commit, Context continuation, Final Review và durable handoff
+riêng. T2 chưa được claim trước accepted T1 handoff.
+
+## T2 — Progress-vs-cleanup operation matrix
+
+Outcome: mọi public mutation được phân loại fail-closed; stale authority không thể tạo,
+gia hạn, tái kích hoạt hoặc hoàn tất canonical progress, trong khi exact admitted stale
+lineage vẫn có thể giảm authority hoặc cleanup an toàn.
+
+Exact writable scope dự kiến, phải recheck từ T1 HEAD:
+
+1. `.agents/_tools/multi_agent_orchestration/service.py`
+2. `.agents/_tools/multi_agent_orchestration/test_progress_cleanup_currentness.py`
+3. `.agents/_manifest/base-release-manifest.json` — generated sau purity audit
+
+Capacity envelope dự kiến: `paths=3`, positive non-generated source/test growth
+`≤460/500`, focused cases `≤20/20`, direct `_tools` cardinality `40→40`, command
+ceiling `120s`, concurrency `1`, zero automatic retry. Nếu inventory sau T1 cần hơn 20
+case hoặc 500 dòng, T2 phải `STOP_AND_SPLIT` thành lease/attempt và
+graph/validation/state/recovery scopes trước production mutation.
+
+Progress-bearing candidates bắt buộc re-evaluate: canonical graph apply, lease
+issue/heartbeat/renew/reclaim, attempt create/retry, transition vào `running` hoặc
+`succeeded`, validation `pass`, confirmed state apply/re-admission giữ progress-capable
+state và recovery có thể reactivate progress.
+
+Cleanup candidates bắt buộc chứng minh exact admitted lineage và authority reduction:
+lease expire/revoke, attempt cancel/timeout/failed, validation fail/escalate không mở
+readiness, orphan cleanup, rollback/delete. Ambiguous operation fail closed; stale
+artifact được cleanup không được dùng làm successor/completion authority.
+
+## Boundary và Final Review của decomposition
+
+Không tạo generic transaction framework, crypto/PKI, malicious direct-filesystem
+defense, external service, hosted dispatch, retry tự động, AOS-18 work, release claim
+hoặc phase-completion claim. D2 certificate schema không được biến thành perpetual
+task authority.
+
+Decomposition PASS khi exact T1 scope có một outcome/review boundary, T2 giữ riêng
+operation semantics, lock composition dùng hai primitive hiện hữu, từng command có
+watchdog hữu hạn và graph parent vẫn giữ `D2 → T1 → T2 → I1`.

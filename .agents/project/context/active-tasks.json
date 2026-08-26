@@ -1,7 +1,24 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-t1-currentness-decomposition",
+      "title": "Decompose Context snapshot and operation currentness scopes",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md"
+      ],
+      "base_commit": "07100ee958f394b298683f7615bd930f73123f5c",
+      "status": "active",
+      "claimed_at": "2026-08-26T02:32:13Z",
+      "updated_at": "2026-08-26T02:32:13Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-4e0903462173c2021019c034.json",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
