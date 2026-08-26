@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-1-h1a-handoff-precision",
-      "title": "Correct AOS17-R2.1 terminal checkpoint labels",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/handoff.md"
-      ],
-      "base_commit": "1015fe3e2dd6508b46e2fde1e9a651961f57a9b7",
-      "status": "active",
-      "claimed_at": "2026-08-26T09:10:48Z",
-      "updated_at": "2026-08-26T09:11:20Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-28a65b734f8a4a05130b8ad5.json",
-        "docs/evolution/aos-17/handoff.md",
-        "docs/work-governance-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e646121bd747667b169cdbc398062d3a854578296673079d5aacd4bdf55a4c24"
+    "sha256": "6442d1a6928b88323c5a48533ca06b38ef293a5a6509395e6582f58700f62edd"
   }
 }

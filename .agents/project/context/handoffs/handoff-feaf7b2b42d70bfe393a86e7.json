@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "id": "handoff-feaf7b2b42d70bfe393a86e7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-h1a-handoff-precision",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "1eeb5d993b24812a892c7e82f2d0ed053a9e8247",
+  "created_at": "2026-08-26T09:16:19Z",
+  "verified_outcomes": [
+    "H1a corrected the terminal handoff table to distinguish terminal checkpoint commits from content commits and made all node rows consistent.",
+    "The precision split changed one documentation path by six replacement lines and did not change implementation, evidence counts, status ceiling, product truth, ownership, source, tests, workflow or manifest.",
+    "Documentation governance and phase-review contract each passed 6/6 after the correction."
+  ],
+  "unresolved_risks": [
+    "Team Lead independent audit remains required; hosted proof remains owner-deferred to AOS-19 and AOS-18 remains unopened."
+  ],
+  "next_action": "Refresh canonical Context to the final H1a commit, verify all terminal gates and return CODEX_AOS17_R2_1_FULL_GOAL_RETURN without push or hosted dispatch.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "8c9c4fd1e2a32a978c02ec7f8b7448bdd127ebc6c8d7e4d9743a3d7c8fd90792",
+      "git_commit": "1eeb5d993b24812a892c7e82f2d0ed053a9e8247"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-28a65b734f8a4a05130b8ad5.json",
+      "sha256": "59ff073bddcea40f78bf811a653a81d03f9a3b611df0617550a4eb099994a924",
+      "git_commit": "1eeb5d993b24812a892c7e82f2d0ed053a9e8247"
+    }
+  ],
+  "content_sha256": "d1e9bdd03777c08c234525cb29e8af4cafba4765ecb448f3589800ad8bb18211"
+}
