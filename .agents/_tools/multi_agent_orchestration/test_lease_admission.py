@@ -79,7 +79,7 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=2) as executor:
             results = list(executor.map(lambda pair: issue(pair[0], pair[1]), pairs))
         accepted = [result for result in results if result.get("ok")]
-        blocked = [result for result in results if any(has(result, code) for code in ("LEASE_ACTIVE_OVERLAP", "TRANSACTION_LOCK_BUSY"))]
+        blocked = [result for result in results if any(has(result, code) for code in ("LEASE_ACTIVE_OVERLAP", "SERVICE_CONTEXT_LOCK_BUSY", "TRANSACTION_LOCK_BUSY"))]
         persisted = list((agent / "project/orchestration/leases").glob("*.json"))
         cases.append(("C07-concurrent-same-task-has-single-winner", len(accepted) == 1 and len(blocked) == 1 and len(persisted) == 1))
 

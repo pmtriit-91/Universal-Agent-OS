@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos17-r2-1-t1-context-currentness-working",
-  "created_at": "2026-08-26T02:41:44Z",
+  "created_at": "2026-08-26T02:47:05Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7d1c34c8cb29fe62c41a50011c3caf11bda7b712"
+    "created_from_repository_head": "03dd7eeeb1af64d7f1e67f20a214844e9fd72a6e"
   },
   "excluded_scopes": [
     "project/**",
@@ -1415,7 +1415,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_lease_admission.py",
       "type": "file",
-      "sha256": "2875678d801cf708c083ea2fc1182a3c4aaccc438ee1bf18fc981d8587323746"
+      "sha256": "e0efd1166b1412d35448230283f3b8058bd4afeba72df914e776a7b631a0f5bb"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_leases.py",

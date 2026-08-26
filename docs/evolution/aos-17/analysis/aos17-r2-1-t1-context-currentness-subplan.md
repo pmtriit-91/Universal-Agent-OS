@@ -83,6 +83,22 @@ Lifecycle và full orchestration family trước Final Review.
 Checkpoint: content commit, Context continuation, Final Review và durable handoff
 riêng. T2 chưa được claim trước accepted T1 handoff.
 
+### T1 Capacity recheck — lease-race expected-code alignment
+
+Sau khi primitive đạt focused `14/14`, 26 driver không liên quan đạt `380/380` nhưng
+`test_lease_admission.py::C07` đạt `7/8`: test cũ chỉ nhận loser tại Orchestration
+lock hoặc overlap check, trong khi fixed order mới có thể loại loser sớm hơn tại
+Context lock bằng `SERVICE_CONTEXT_LOCK_BUSY`. Đây là bounded contention đúng contract,
+không phải behavior regression; vẫn chỉ có một winner và một persisted lease.
+
+Capacity Gate vì vậy tách checkpoint test-only, không đổi semantics hay production
+source. Exact scope là `test_lease_admission.py`, subplan này và generated manifest;
+positive source/test/doc growth `≤40/80`, `paths=3`, driver giữ `8≤20` case, command
+ceiling `120s`, concurrency `1`, zero automatic retry. Acceptance yêu cầu C07 nhận
+đúng ba bounded loser class `SERVICE_CONTEXT_LOCK_BUSY`, `TRANSACTION_LOCK_BUSY` hoặc
+`LEASE_ACTIVE_OVERLAP`, đồng thời vẫn chứng minh chính xác một winner, một loser và một
+canonical lease. T1 chỉ được accepted handoff sau khi full family xanh.
+
 ## T2 — Progress-vs-cleanup operation matrix
 
 Outcome: mọi public mutation được phân loại fail-closed; stale authority không thể tạo,
