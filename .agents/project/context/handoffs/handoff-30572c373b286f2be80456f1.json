@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "handoff-30572c373b286f2be80456f1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-d2a2-persistence-expectation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0",
+  "created_at": "2026-08-26T02:14:51Z",
+  "verified_outcomes": [
+    "D2a durable commit protocol admits exact canonical record and immutable certificate pairs for graph, lease, attempt and validation",
+    "Runtime transaction-tree loss no longer erases membership; certificate loss, tamper, record mismatch and project mismatch fail closed",
+    "All 25 orchestration drivers pass 358/358; D2a focused passes 14/14 and authority persistence passes 9/9",
+    "Manifest and Core pass with 519 entries; Lifecycle is BOUND with confirmed constitutional authority",
+    "Capacity remains bounded: D2a1 345/460 positive lines and 14/16 cases; D2a2 7/60 positive lines and 2/2 paths"
+  ],
+  "unresolved_risks": [
+    "D2b must still converge interrupted record/certificate windows and legacy receipt-only state deterministically",
+    "T1 still owns Context currentness at the commit linearization point; durable certificates are not task-currentness proof"
+  ],
+  "next_action": "Claim D2b interrupted recovery and legacy convergence from the accepted D2a handoff; do not claim T1 until D2b Final Review and handoff pass.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-7c480ac65bc8df7b4ecfe408.json",
+      "sha256": "2bf30c6c0356782141320f91a304e329446df86392eef05289f55e590b53d458",
+      "git_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-d2-crash-protocol-subplan.md",
+      "sha256": "3e0bb1e501c710e550726d2155a1a92d79e37f0da90518021ddbd89d0fe176b0",
+      "git_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "00e06a6937647d9309ce4c1c3bb0ffe215e32e7835a67cdb9009b292b99b203d",
+      "git_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "27097e97a1589d08213973e3bf76532144a58ff1f63a64a58dac15b00c827d17",
+      "git_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+      "sha256": "f6b40c8236cd11812f76d93ed1195b982fe8c1fe717649ae261bd64abe4e0533",
+      "git_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+      "sha256": "6988f6ba458d84facd486f7575075eea5a2782ab7ba411e7e205142ef122dfa7",
+      "git_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2a8bce889d8c0b61ba3fe5363997a966e24fe63e7cd2219101556ffa340289b1",
+      "git_commit": "d6cec9aab323d6e5c54829526f6833bbf18ddcf0"
+    }
+  ],
+  "content_sha256": "698c4ae9775bcfff545d510d892e75f532de44277acee1a96bda6638b71aa699"
+}

@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-1-d2a2-persistence-expectation",
-      "title": "Align durable admission persistence expectation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "af2da19d1e21ec924570ac2a43c035c3b5b2def6",
-      "status": "active",
-      "claimed_at": "2026-08-26T02:12:39Z",
-      "updated_at": "2026-08-26T02:12:39Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-7c480ac65bc8df7b4ecfe408.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-d2-crash-protocol-subplan.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "97c4a91ac415a6d50531079cfb53558eaab527b985c2dab7e2b6d5fe48796175"
+    "sha256": "41bcc71fb0d62e76d5183bb71ba082e0537e17192b5fd36c2da8f9dd62623612"
   }
 }
