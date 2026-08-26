@@ -1,7 +1,25 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-1-v1b-fresh-verification",
+      "title": "Run fresh AOS17-R2.1 verification and persist evidence",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md"
+      ],
+      "base_commit": "c57fad7bb4bb05aeec71f5baee7346b68e97661d",
+      "status": "active",
+      "claimed_at": "2026-08-26T04:19:21Z",
+      "updated_at": "2026-08-26T04:19:21Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-be16c2bd6631461ce09c733b.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
