@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "handoff-39a58ee7b03029b3f40961b8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t1-lease-race-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9fc4b83dda9c14192bbadba00c73bd3c490ba289",
+  "created_at": "2026-08-26T02:52:55Z",
+  "verified_outcomes": [
+    "T1 establishes the fixed Context-before-Orchestration lock order and an immutable Context authority snapshot binding project, binding, confirmed Genesis, FRESH Context Git HEAD, active task ledger and index, Context manifest, capability registry, exact task scope and underlying task authority.",
+    "Lease issue now revalidates that exact snapshot while the Context lock remains held through canonical Orchestration commit; the independently reproduced B2 window no longer permits a lease after task removal or any tested Context, scope, registry, handoff, ledger or Git drift.",
+    "The durable application-owned admission certificate binds context_authority_sha256 to the exact admitted snapshot; lock-busy and stale outcomes fail closed and both locks are released on all tested paths.",
+    "Focused currentness verification passed 14/14, lease admission passed 8/8, D2 commit and recovery checks passed 30/30, and the complete local Orchestration family passed 388/388 across 27 drivers with zero automatic retry.",
+    "Capacity remained admitted: primary T1 growth was 247 positive source/test lines within 440, 14 cases within 16 and three paths; the separate race-alignment checkpoint added 17 positive source/test/doc lines within 40 and preserved exactly one winner, one loser and one canonical lease.",
+    "Core manifest verification passed with 521 entries, Lifecycle remained BOUND, Genesis remained confirmed and Context Memory returned FRESH; hosted dispatch and push remained zero. Final Review is PASS for the bounded T1 lease witness."
+  ],
+  "unresolved_risks": [
+    "T1 intentionally proves the primitive only on lease issue; heartbeat, renew, reclaim, attempts, validations, graph/state apply and recovery still require the T2 progress-versus-cleanup matrix before R2.1 can claim atomic Context currentness across every canonical progress path.",
+    "Cleanup operations must remain possible under stale current task authority only when exact admitted lineage and project identity are proven; T2 must fail closed on every ambiguous operation.",
+    "Generic distributed transaction infrastructure, hosted CI, AOS-18 and unrelated historical Context evidence warnings remain outside this checkpoint."
+  ],
+  "next_action": "With zero active task and fresh boot checks, inventory every public Orchestration mutation against the T2 progress-versus-cleanup rule. Replay Capacity Gate and mechanically split T2 before implementation if the matrix exceeds 20 cases or 500 positive source/test lines; do not activate I1 or any later node.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "ad8d980dd3aaddcaaee5fd7749cc9e1653cf1b451e6d416fd6fdf0c840e1ec85",
+      "git_commit": "9fc4b83dda9c14192bbadba00c73bd3c490ba289"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "249fa1f874b4ccdf409677516dbd6fc96b34996069dd7cf9fa99eafd78479143",
+      "git_commit": "9fc4b83dda9c14192bbadba00c73bd3c490ba289"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_context_commit_currentness.py",
+      "sha256": "ea4306d5c9da9f4715bba43ad722634093dbbf4a075d7a5d3a4126b4eb37d4e6",
+      "git_commit": "9fc4b83dda9c14192bbadba00c73bd3c490ba289"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+      "sha256": "e0efd1166b1412d35448230283f3b8058bd4afeba72df914e776a7b631a0f5bb",
+      "git_commit": "9fc4b83dda9c14192bbadba00c73bd3c490ba289"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-2398868a3bbf8ed03da047d1.json",
+      "sha256": "89eda8d40396243c4b6063c8106689bfa2523aed13fff98ab803a42277187263",
+      "git_commit": "9fc4b83dda9c14192bbadba00c73bd3c490ba289"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9636adc1f81ea915b4157bd211d0f719572491d2d5775ad09d80c5935e4f5dab",
+      "git_commit": "9fc4b83dda9c14192bbadba00c73bd3c490ba289"
+    }
+  ],
+  "content_sha256": "1dac8065452eac680c84e84f16e67bd68bd3e853c207bdd134be1cfb5aa1c1eb"
+}
