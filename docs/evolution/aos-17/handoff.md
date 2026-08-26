@@ -24,17 +24,17 @@ hosted proof tiếp tục deferred-owned sang AOS-19.
 
 ## Node results
 
-| Node | Content checkpoint | Durable handoff |
+| Node | Terminal checkpoint commit | Durable handoff |
 | --- | --- | --- |
 | G0 | `213ee392` | `handoff-e4d4c1269ac206ff6c6d3fa4` |
 | D1 | `1847edbe` | `handoff-77384140f559a1cada3dba9f` |
 | D2 | `07100ee9` | `handoff-4e0903462173c2021019c034` |
 | T1 | `b726e994` | `handoff-39a58ee7b03029b3f40961b8` |
-| T2 | `b7478c4f`; mechanical children T2a–T2e | terminal child `handoff-6f033e05dd707f10dccb8add` |
-| I1 | `85d6a7ab`; mechanical children I1a–I1b | terminal child `handoff-35f81b2337ba9b9e620760d5` |
-| V1 | `48635c6e`; mechanical children V1a–V1c | `handoff-753a3ec22f52e97ee0744f14` |
-| R1 | `2aa7a118` | `handoff-eff72322670234eb0f1aea8e` |
-| H1 | terminal artifact này; machine handoff tạo sau content checkpoint | xem canonical Context handoff ledger và final return packet |
+| T2 | `1b674efc`; mechanical children T2a–T2e | terminal child `handoff-6f033e05dd707f10dccb8add` |
+| I1 | `90d5b40e`; mechanical children I1a–I1b | terminal child `handoff-35f81b2337ba9b9e620760d5` |
+| V1 | `db441b9b`; mechanical children V1a–V1c | `handoff-753a3ec22f52e97ee0744f14` |
+| R1 | `ed93c275` | `handoff-eff72322670234eb0f1aea8e` |
+| H1 | `b7b0fa7e`; precision split H1a chỉ sửa nhãn/checkpoint | `handoff-28a65b734f8a4a05130b8ad5`; H1a xem canonical Context ledger và final return packet |
 
 Capacity splits chỉ chia checkpoint cơ học trong cùng accepted concern, không tạo
 product truth, ownership domain hoặc semantic scope mới.
