@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000406",
+  "sequence": 406,
+  "records": [
+    {
+      "id": "aos17-r2-1-t1-context-commit-currentness",
+      "title": "Bind Context snapshot currentness through canonical admission",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_context_commit_currentness.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4c951b054b42593b8ec62292b1bcfde3de2ef95a",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T02:36:50Z",
+      "updated_at": "2026-08-26T02:44:34Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1b5399f799e1209ef0595daf.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_context_commit_currentness.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000405",
+  "successor": null
+}

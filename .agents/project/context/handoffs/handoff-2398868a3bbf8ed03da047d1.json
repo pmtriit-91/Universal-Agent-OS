@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2398868a3bbf8ed03da047d1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t1-context-commit-currentness",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4c951b054b42593b8ec62292b1bcfde3de2ef95a",
+  "created_at": "2026-08-26T02:44:34Z",
+  "verified_outcomes": [
+    "T1 immutable Context snapshot and context-before-orchestration-v1 lock composition pass focused 14/14",
+    "A valid lease admission holds Context exclusion through durable record and certificate visibility and persists the exact snapshot hash",
+    "Task handoff, ledger/index, scope, registry, Context HEAD and linearization HEAD drift block before canonical lease visibility",
+    "D2 commit and recovery regression pass 30/30; the 26 unaffected orchestration drivers pass 380/380",
+    "Capacity remains bounded at 247 positive source/test lines, 3 paths and 14 focused cases; Core and Lifecycle remain valid"
+  ],
+  "unresolved_risks": [
+    "Lease-admission C07 is a stale expected-code assertion: one concurrent loser may now fail at the earlier Context lock with SERVICE_CONTEXT_LOCK_BUSY; the driver currently reports 7/8",
+    "T1 is not fully accepted until a bounded test-only alignment proves exactly one winner, one recognized bounded loser and one persisted lease, then the full family passes",
+    "T2 operation-matrix coverage remains unclaimed"
+  ],
+  "next_action": "Claim the mechanical T1 lease-race expectation alignment for test_lease_admission.py, the currentness subplan and generated manifest; run full orchestration verification and issue the accepted T1 handoff before T2.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "249fa1f874b4ccdf409677516dbd6fc96b34996069dd7cf9fa99eafd78479143",
+      "git_commit": "4c951b054b42593b8ec62292b1bcfde3de2ef95a"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_context_commit_currentness.py",
+      "sha256": "ea4306d5c9da9f4715bba43ad722634093dbbf4a075d7a5d3a4126b4eb37d4e6",
+      "git_commit": "4c951b054b42593b8ec62292b1bcfde3de2ef95a"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a196aa6d3d02ef16a695698568f24328d9d2639a4ea89d4981ef35839604bea3",
+      "git_commit": "4c951b054b42593b8ec62292b1bcfde3de2ef95a"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "8a47389d15208687a446d95425761a263906b790e9d55d0085048ae9f4d6150f",
+      "git_commit": "4c951b054b42593b8ec62292b1bcfde3de2ef95a"
+    }
+  ],
+  "content_sha256": "81909dcfd347960546f3acd5ae4c186c62c27e66733468666f3ee450c28a717e"
+}
