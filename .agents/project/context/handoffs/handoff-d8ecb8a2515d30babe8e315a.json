@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d8ecb8a2515d30babe8e315a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t2d-state-recovery-currentness",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "95b84a92817ba59da7feddff5d581529c88872a3",
+  "created_at": "2026-08-26T03:29:48Z",
+  "verified_outcomes": [
+    "Confirmed state apply now classifies graph, lease, attempt and validation records fail-closed: progress-capable state requires one or all exact current Context authorities through atomic apply, while terminal or authority-reducing state uses durable admitted context without current-task authority.",
+    "Graph apply revalidates every node authority under one Context lock and preserves the D2 graph certificate compatibility binding; active lease, pending/running/blocked/succeeded attempt and pass validation apply cannot race Context drift.",
+    "Recovery planning now exposes an exact guarded restore candidate. Only an admitted progress-capable backup requires current authority held through recovery write; delete/noop/finalize, terminal cleanup restore and non-admitted synthetic restore remain stale-safe and cannot become admitted progress.",
+    "No generic cross-domain transaction, new ownership domain or reverse lock was introduced; composition remains local Context-before-Orchestration and progress state/recovery tests witness Context held through the canonical write.",
+    "Focused T2d verification passed 16/16, durable commit/recovery/authority regressions passed and the full local Orchestration family passed 452/452 across 31 drivers with zero retry.",
+    "Capacity stayed admitted at 417 positive non-generated source/test lines within 480, 16 cases within 20 and five exact paths; Ruff, py_compile, diff checks and Core manifest verification passed with 525 entries. Final Review is PASS for T2d only."
+  ],
+  "unresolved_risks": [
+    "T2e must inventory the final public surface once, run all focused shards plus aggregate registry and issue the accepted T2 handoff before I1.",
+    "Fresh-service progress re-admission intentionally requires callers to re-evaluate the matching current task authority; I1 must prove this within the declared application-only preservation envelope.",
+    "Hosted CI, historical Context warnings and AOS-18 remain out of scope."
+  ],
+  "next_action": "With zero active task and fresh boot checks, claim T2e integration only, verify every public mutation is classified exactly once, run all focused and complete Orchestration checks, then hand off accepted T2 to I1.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "123b26e84d1235168d9c8d225ef3a57f0c45b626f17efd31cefebdec3c24a37b",
+      "git_commit": "95b84a92817ba59da7feddff5d581529c88872a3"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "2982bca92b8f01bcb472b0ffd3e6d418387b7ea01f258ac07f9c41c4670a5d4d",
+      "git_commit": "95b84a92817ba59da7feddff5d581529c88872a3"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/recovery.py",
+      "sha256": "0e2d1ba1de12d0c7ee5724e3bea5b90c50c7c407826f6ca30d3dfd6788352a7b",
+      "git_commit": "95b84a92817ba59da7feddff5d581529c88872a3"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+      "sha256": "67f161e54313f4653522f2b211f6a98309fe1a75f158bc08353a3b3294df1c9c",
+      "git_commit": "95b84a92817ba59da7feddff5d581529c88872a3"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-c6c804656854fa1882a88c55.json",
+      "sha256": "dcbdc6f3f636e222dfe6aef7ab3a7ccb765736951a5c94f830b7fb358abab3fa",
+      "git_commit": "95b84a92817ba59da7feddff5d581529c88872a3"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "00bf8476783ace91085133b2d3de2fc41b1ca957e9a22cc2f4e4b75d6baa0206",
+      "git_commit": "95b84a92817ba59da7feddff5d581529c88872a3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3c4205a5ab23c78a9063ebfddd95c252055c8c6dfdeb70ebbdb22de0a7ac70a3",
+      "git_commit": "95b84a92817ba59da7feddff5d581529c88872a3"
+    }
+  ],
+  "content_sha256": "34db7927f7d1edf070f91dda1b30bf2d9a96ddbc9e7beb893da8c5501a909a58"
+}

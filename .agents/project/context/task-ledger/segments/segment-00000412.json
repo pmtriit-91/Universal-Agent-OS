@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000412",
+  "sequence": 412,
+  "records": [
+    {
+      "id": "aos17-r2-1-t2d-state-recovery-currentness",
+      "title": "Implement graph state and recovery currentness matrix",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "95b84a92817ba59da7feddff5d581529c88872a3",
+      "status": "handed-off",
+      "claimed_at": "2026-08-26T03:23:12Z",
+      "updated_at": "2026-08-26T03:29:48Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c6c804656854fa1882a88c55.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000411",
+  "successor": null
+}
