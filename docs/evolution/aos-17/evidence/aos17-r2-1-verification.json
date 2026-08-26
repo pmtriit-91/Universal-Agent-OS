@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.1-FULL-GOAL-POST-DELIBERATION-2026-08-25",
+  "task_id": "aos17-r2-1-v1b-fresh-verification",
+  "observed_at": "2026-08-26T04:29:10Z",
+  "base_commit": "2b11abf6f9181ebb6b7f8530cc5b6319df1b81d6",
+  "verdict": "STOP_AND_SPLIT",
+  "reason": "All executable assertions passed, but both long aggregate commands returned non-zero after their terminal test output because compact-summary artifacts could not be written. Consumed tuples are not replayed inside V1b.",
+  "source_tuple": {
+    "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "eval_registry_cases": 68,
+    "working_manifest_sha256": "066a512893b30d4f1a6374b05a9715a7b29cfb154ec555faff33a0fef34bc2a8",
+    "working_manifest_release_id": "aos17-r2-1-v1a-runtime-hygiene-working",
+    "working_manifest_entries": 527,
+    "packet_sha256": "22b7f36f932444cfefb02a5ffb8b6fe9d560287dca5c029196fc40cb9b60439b"
+  },
+  "fresh_results": {
+    "mandatory_focused": {
+      "passed": 147,
+      "total": 147,
+      "drivers": 11,
+      "attempts_per_driver": 1,
+      "automatic_retries": 0
+    },
+    "full_orchestration": {
+      "passed": 473,
+      "total": 473,
+      "drivers": 33,
+      "attempts_per_driver": 1,
+      "automatic_retries": 0
+    },
+    "adversarial": {
+      "passed": 20,
+      "total": 20,
+      "driver": ".agents/_tools/multi_agent_orchestration/test_adversarial.py"
+    },
+    "portability_recovery": {
+      "passed": 18,
+      "total": 18,
+      "driver": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py"
+    },
+    "lifecycle_and_release_packaging": {
+      "passed": 97,
+      "total": 97,
+      "drivers": 14,
+      "automatic_retries": 0,
+      "execution_note": "An initial aggregate wrapper was externally cut before terminal output. It was superseded, not blindly replayed, by 14 independently supervised per-driver tuples; each accepted tuple used attempt 1."
+    },
+    "package_purity": {
+      "passed": 1,
+      "total": 1,
+      "case_id": "manifest-only-release-package"
+    }
+  },
+  "consumed_composite_attempts": [
+    {
+      "id": "behavioral-with-incomplete-summary-contract",
+      "command": "python3 .agents/_tools/run-agent-os-evals.py --exclude-case-id continuity-offline-portability --summary-json .agents/_runtime/aos17-r2-1/v1-behavioral.json --summary-profile diagnostic --summary-step-name aos17-r2-1-v1-behavioral",
+      "assertions_passed": 67,
+      "assertions_total": 67,
+      "spec_count": 68,
+      "selection_mode": "exclude",
+      "excluded_case_ids": [
+        "continuity-offline-portability"
+      ],
+      "terminal_returncode": 2,
+      "summary_written": false,
+      "artifact_error": "COMPACT_SUMMARY_OUTPUT_PAIR_REQUIRED",
+      "attempt": 1,
+      "automatic_retries": 0
+    },
+    {
+      "id": "portability-with-missing-runtime-parent",
+      "command": "python3 .agents/_tools/test-continuity-portability.py --summary-json .agents/_runtime/aos17-r2-1/v1-portability.json --summary-markdown .agents/_runtime/aos17-r2-1/v1-portability.md --summary-profile diagnostic --summary-step-name aos17-r2-1-v1-portability",
+      "assertions_passed": 83,
+      "assertions_total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "selection_complete": true,
+      "aggregate_parity": true,
+      "case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "case_registry_sha256": "c55ed233053776e5d4e62f8a58943c63bf3ceda1bfcd8de8f888b88b163b27f8",
+      "terminal_returncode": 2,
+      "summary_written": false,
+      "artifact_error": "FileNotFoundError: summary parent directory absent",
+      "attempts_per_shard": 1,
+      "automatic_retries": 0,
+      "failed": [],
+      "harness_errors": []
+    }
+  ],
+  "mandatory_matrix": [
+    {
+      "id": 1,
+      "status": "VERIFIED",
+      "observation": "graph survives runtime deletion",
+      "witness": "test_application_state_preservation.py"
+    },
+    {
+      "id": 2,
+      "status": "VERIFIED",
+      "observation": "lease survives runtime deletion",
+      "witness": "test_application_state_preservation.py"
+    },
+    {
+      "id": 3,
+      "status": "VERIFIED",
+      "observation": "attempt survives runtime deletion",
+      "witness": "test_application_state_preservation.py"
+    },
+    {
+      "id": 4,
+      "status": "VERIFIED",
+      "observation": "validation survives runtime deletion",
+      "witness": "test_application_state_preservation.py"
+    },
+    {
+      "id": 5,
+      "status": "VERIFIED",
+      "observation": "fresh service and current authority recognize admitted chain",
+      "witness": "test_application_state_preservation.py:I1a-current-task-authority-re-evaluated"
+    },
+    {
+      "id": 6,
+      "status": "VERIFIED",
+      "observation": "forged non-admitted record rejected",
+      "witness": "test_application_state_preservation.py:I1a-forged-nonadmitted-state-rejected"
+    },
+    {
+      "id": 7,
+      "status": "VERIFIED",
+      "observation": "cross-project certificate rejected",
+      "witness": "test_durable_admission_commit.py:D2A-11..14; test_durable_admission_recovery.py:D2B-11"
+    },
+    {
+      "id": 8,
+      "status": "VERIFIED",
+      "observation": "tampered record or certificate rejected",
+      "witness": "test_durable_admission_commit.py; test_durable_admission_recovery.py:D2B-08"
+    },
+    {
+      "id": 9,
+      "status": "VERIFIED",
+      "observation": "legacy receipt-only record remains fail closed",
+      "witness": "test_durable_admission_recovery.py:D2B-14"
+    },
+    {
+      "id": 10,
+      "status": "VERIFIED",
+      "observation": "membership fact before target converges",
+      "witness": "test_durable_admission_commit.py:D2A-08..10"
+    },
+    {
+      "id": 11,
+      "status": "VERIFIED",
+      "observation": "target before terminal diagnostic receipt converges",
+      "witness": "test_durable_admission_recovery.py:D2B-01..07,12"
+    },
+    {
+      "id": 12,
+      "status": "VERIFIED",
+      "observation": "rollback crash fails closed and converges",
+      "witness": "test_durable_admission_recovery.py:D2B-16"
+    },
+    {
+      "id": 13,
+      "status": "VERIFIED",
+      "observation": "create and replace states converge deterministically",
+      "witness": "test_durable_admission_commit.py; test_durable_admission_recovery.py"
+    },
+    {
+      "id": 14,
+      "status": "VERIFIED",
+      "observation": "Context continue race cannot admit stale lease issue",
+      "witness": "test_context_commit_currentness.py:T1-03..10"
+    },
+    {
+      "id": 15,
+      "status": "VERIFIED",
+      "observation": "Context handoff race cannot admit stale lease issue",
+      "witness": "test_context_commit_currentness.py:T1-03..10"
+    },
+    {
+      "id": 16,
+      "status": "VERIFIED",
+      "observation": "attempt progress is current at commit",
+      "witness": "test_attempt_progress_cleanup_currentness.py"
+    },
+    {
+      "id": 17,
+      "status": "VERIFIED",
+      "observation": "validation pass is current at commit",
+      "witness": "test_validation_currentness_matrix.py"
+    },
+    {
+      "id": 18,
+      "status": "VERIFIED",
+      "observation": "confirmed progress-bearing state apply is current at commit",
+      "witness": "test_state_recovery_currentness_matrix.py"
+    },
+    {
+      "id": 19,
+      "status": "VERIFIED",
+      "observation": "explicitly safe cleanup remains possible on stale state",
+      "witness": "progress/cleanup currentness shards and test_progress_cleanup_matrix.py"
+    },
+    {
+      "id": 20,
+      "status": "VERIFIED",
+      "observation": "fixed Context-to-Orchestration lock order has no supported reverse path",
+      "witness": "test_context_commit_currentness.py:T1-02,10,12,13 and progress lock witnesses"
+    },
+    {
+      "id": 21,
+      "status": "VERIFIED",
+      "observation": "empty runtime does not erase membership",
+      "witness": "test_durable_admission_recovery.py:D2B-15"
+    },
+    {
+      "id": 22,
+      "status": "VERIFIED",
+      "observation": "1025 corrupt obsolete runtime receipts do not poison membership",
+      "witness": "test_durable_admission_recovery.py:D2B-17"
+    },
+    {
+      "id": 23,
+      "status": "VERIFIED",
+      "observation": "whole runtime prune recreates without permanent outage",
+      "witness": "test_durable_admission_recovery.py:D2B-18"
+    },
+    {
+      "id": 24,
+      "status": "VERIFIED",
+      "observation": "application-only preservation keeps semantic membership",
+      "witness": "test_application_state_preservation.py:8/8"
+    },
+    {
+      "id": 25,
+      "status": "VERIFIED",
+      "observation": "update and rollback preserve semantic membership",
+      "witness": "lifecycle/test_update_transaction_integration.py:2/2"
+    }
+  ],
+  "replacement": {
+    "task_id": "aos17-r2-1-v1c-composite-artifacts",
+    "dependency": "durable V1b STOP_AND_SPLIT handoff",
+    "exact_scope": [
+      "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
+      "docs/evolution/aos-17/analysis/aos17-r2-1-v1-verification-plan.md"
+    ],
+    "acceptance": "Create the ignored runtime parent before execution; run one fresh behavioral composite with both summary paths and one fresh standalone portability composite with both summary paths; require terminal return code 0, accepted compact summary hashes, current registry counts, attempt 1 and zero automatic retry."
+  },
+  "claim_boundary": {
+    "all_25_observations_verified": true,
+    "V1_terminal_pass_claimed": false,
+    "hosted_claim": false,
+    "multi_platform_claim": false,
+    "field_maturity_claim": false,
+    "verified_release_claim": false,
+    "aos17_complete_claim": false,
+    "aos18_opened": false,
+    "hosted_dispatches": 0
+  }
+}

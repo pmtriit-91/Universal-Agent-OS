@@ -109,3 +109,20 @@ application-owned admission pair. Case sau prune toàn `_runtime/orchestration`,
 hiện một authorized heartbeat để tái tạo lock/transaction tree, và kiểm tra record mới
 vẫn admitted. Không có production behavior, retention SLA hay runtime membership
 authority mới được thêm.
+
+## V1b execution và mechanical split
+
+Fresh focused matrix PASS `147/147`, full Orchestration PASS `473/473` qua `33`
+drivers, adversarial PASS `20/20`, portability-recovery PASS `18/18`, và Lifecycle +
+release packaging PASS `97/97` qua `14` independently supervised driver tuples. Package
+purity PASS `1/1`.
+
+Hai long composite đều hoàn tất assertions (`67/67` behavioral và `83/83` trên `11`
+portability shards) nhưng compact-summary sink trả non-zero sau terminal output. Behavioral
+invocation thiếu Markdown pair; portability invocation có đủ pair nhưng runtime parent
+directory chưa tồn tại. Không replay hai consumed tuples trong V1b. Capacity Gate ghi
+`STOP_AND_SPLIT` cơ học sang `aos17-r2-1-v1c-composite-artifacts`, cùng hai writable
+paths, zero source/registry/manifest mutation, tối đa hai accepted commands và `40`
+positive evidence/doc lines. V1c phải tạo ignored runtime parent trước execution, truyền
+đủ JSON + Markdown pair, yêu cầu terminal return code `0`, summary hashes, attempt `1`
+và zero automatic retry. Logical graph vẫn là `V1 → R1`; đây không phải R2.2.
