@@ -194,6 +194,22 @@ của chính nó. Nếu một child chạm trần, chỉ được split tiếp t
 distributed transaction, ownership domain mới hoặc weakening safety gate thì
 `STOP_AND_REPORT` thay vì implement.
 
+### T2e integration result
+
+T2e giữ nguyên production behavior và thêm một registry-derived driver cho matrix đã
+freeze. Driver đối chiếu trực tiếp AST của facade/recovery với các partition disjoint và
+exhaustive cho lease operations, attempt operations/transitions, validation dispositions,
+confirmed-state statuses, graph surfaces và recovery actions. Bốn behavioral shard cũng
+được yêu cầu hiện diện trong release manifest, nên một surface mới hoặc classification
+trùng/thiếu sẽ fail closed thay vì âm thầm thoát khỏi matrix.
+
+Focused replay PASS `64/64` trên bốn shard T2a–T2d. Integration registry PASS `11/11`;
+toàn bộ local Orchestration family PASS `463/463` qua `32` driver, concurrency `1`, zero
+retry. T2e dùng `129` dòng test cộng phần ghi nhận hữu hạn này, dưới envelope `180`; đúng
+ba writable path và `11/12` aggregate case. Ruff, py_compile, diff check và Core manifest
+verification là acceptance bắt buộc trước accepted T2 handoff. Final Review: `PASS` cho
+T2; handoff kế tiếp chỉ authorizes I1 application-state preservation inventory.
+
 ## Boundary và Final Review của decomposition
 
 Không tạo generic transaction framework, crypto/PKI, malicious direct-filesystem
