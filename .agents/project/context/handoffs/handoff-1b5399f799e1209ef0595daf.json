@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1b5399f799e1209ef0595daf",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-t1-currentness-decomposition",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3dbb00b35a85aeddb5d5b508e778f689440c799f",
+  "created_at": "2026-08-26T02:34:35Z",
+  "verified_outcomes": [
+    "T1 can compose the existing Context and Orchestration kernel locks locally without a generic or distributed transaction framework",
+    "The fixed lock order is context-before-orchestration-v1 and the immutable snapshot binds Context freshness, Git, ledger, task scope, project authority and issued authority identity",
+    "T1 and T2 have separate bounded implementation scopes, acceptance gates, verification budgets, Final Review and handoff checkpoints",
+    "The parent dependency remains D2 to T1 to T2 to I1 and all explicit security, release and hosted non-goals remain unchanged"
+  ],
+  "unresolved_risks": [
+    "T1 must prove the B2 race is closed through one real durable progress admission, not only by token comparison",
+    "T2 must inventory every public mutation from the T1 HEAD and split mechanically if the matrix exceeds 20 cases or 500 positive lines"
+  ],
+  "next_action": "Claim bounded T1 snapshot and commit-time currentness implementation from this decomposition handoff; do not claim T2 until T1 Final Review and durable handoff pass.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-t1-context-currentness-subplan.md",
+      "sha256": "8a47389d15208687a446d95425761a263906b790e9d55d0085048ae9f4d6150f",
+      "git_commit": "3dbb00b35a85aeddb5d5b508e778f689440c799f"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-4e0903462173c2021019c034.json",
+      "sha256": "26df62b5dc30f225b5c7613a2f01396db0754b28f8b5cec5f40773624bb0fa64",
+      "git_commit": "3dbb00b35a85aeddb5d5b508e778f689440c799f"
+    }
+  ],
+  "content_sha256": "1e3d4e61ba2a9c796f11af79d414ff1e117222ce47d1d2fc9288dd4acad48829"
+}
