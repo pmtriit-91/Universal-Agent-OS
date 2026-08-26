@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7c480ac65bc8df7b4ecfe408",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-1-d2a-durable-admission-commit",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "ce9ec1891119154327d49252898b0f8d04fb1558",
+  "created_at": "2026-08-26T02:10:02Z",
+  "verified_outcomes": [
+    "D2a1 durable record and immutable certificate commit protocol passes focused 14/14",
+    "Record/certificate mismatch, tamper, wrong-project, runtime-loss and synchronous rollback cases fail closed or recover exact bytes as declared",
+    "Manifest and Core verification pass with 519 entries; Lifecycle remains BOUND with confirmed Genesis"
+  ],
+  "unresolved_risks": [
+    "R2 C09 runtime-receipt membership assertion is intentionally stale and must be aligned in bounded D2a2",
+    "Interrupted recovery and legacy convergence remain owned by unclaimed D2b"
+  ],
+  "next_action": "Claim D2a2 to align the stale authority-persistence expectation, regenerate the manifest, run full orchestration verification, then issue the accepted D2a handoff before D2b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-1-d2-crash-protocol-subplan.md",
+      "sha256": "3e0bb1e501c710e550726d2155a1a92d79e37f0da90518021ddbd89d0fe176b0",
+      "git_commit": "ce9ec1891119154327d49252898b0f8d04fb1558"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "00e06a6937647d9309ce4c1c3bb0ffe215e32e7835a67cdb9009b292b99b203d",
+      "git_commit": "ce9ec1891119154327d49252898b0f8d04fb1558"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "27097e97a1589d08213973e3bf76532144a58ff1f63a64a58dac15b00c827d17",
+      "git_commit": "ce9ec1891119154327d49252898b0f8d04fb1558"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+      "sha256": "f6b40c8236cd11812f76d93ed1195b982fe8c1fe717649ae261bd64abe4e0533",
+      "git_commit": "ce9ec1891119154327d49252898b0f8d04fb1558"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6ac0d9eaa516ffa1bfb11748149d3aa541e0498ee48ade8d540af329b1aef82f",
+      "git_commit": "ce9ec1891119154327d49252898b0f8d04fb1558"
+    }
+  ],
+  "content_sha256": "47650fce34805dd21afd1214076a1d1d6428d7ef1aed4640a38f8588dd6854f6"
+}
