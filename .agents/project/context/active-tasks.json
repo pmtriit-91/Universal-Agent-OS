@@ -10,15 +10,17 @@
         "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
         "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
       ],
-      "base_commit": "f5fc89508a6ccc746f8bc90ab8078ed9b937d3d9",
+      "base_commit": "2aa7a118643b4e2f06ed3703641aa52047bcb501",
       "status": "active",
       "claimed_at": "2026-08-26T06:47:56Z",
-      "updated_at": "2026-08-26T06:47:56Z",
+      "updated_at": "2026-08-26T06:58:55Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-753a3ec22f52e97ee0744f14.json",
         "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
         "docs/work-governance-contract.md",
-        ".agents/workflows/reviewer.md"
+        ".agents/workflows/reviewer.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
       ]
     }
   ],
