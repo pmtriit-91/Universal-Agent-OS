@@ -234,6 +234,25 @@ def main() -> int:
         write_json(prior_path, prior)
         cases.append(("D2B-16-invalid-prior-lineage-blocks-rollback", has(service.plan_recovery(directory.name), "RECOVERY_STATE_CONFLICT")))
 
+    with TemporaryDirectory() as temporary:
+        agent = Path(temporary) / ".agents"
+        service, binding, _ = configured(agent)
+        lease = issue(service, binding)
+        runtime = agent / "_runtime/orchestration"
+        obsolete = runtime / "transactions"
+        for sequence in range(1025):
+            directory = obsolete / f"obsolete-{sequence:04d}"
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / "receipt.json").write_text("{corrupt", encoding="utf-8")
+        admitted = service.plan_state(f"leases/{lease['lease_id']}.json", lease, SHA_A)
+        cases.append(("D2B-17-obsolete-corrupt-runtime-does-not-poison-membership", admitted.get("ok") is True))
+
+        shutil.rmtree(runtime)
+        heartbeat = service.lease("heartbeat", lease, generation=1, heartbeat_at=T1)
+        current = heartbeat.get("lease", {})
+        current_state = service.plan_state(f"leases/{lease['lease_id']}.json", current, SHA_A)
+        cases.append(("D2B-18-runtime-ceiling-prune-recreates-without-outage", heartbeat.get("ok") is True and runtime.is_dir() and current_state.get("ok") is True))
+
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))
     return 0 if not failed else 1

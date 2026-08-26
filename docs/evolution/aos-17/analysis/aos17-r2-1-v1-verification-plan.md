@@ -100,3 +100,12 @@ state, phải `STOP_AND_REPORT` thay vì sửa acceptance.
 
 V1 PASS chỉ là local observed evidence trong declared envelope. Nó không xác nhận
 hosted platform, field maturity, verified release, AOS-17 completion hoặc AOS-18.
+
+## V1a implementation note
+
+Hai witness `D2B-17..18` chỉ sử dụng public orchestration service. Case đầu tạo `1025`
+obsolete transaction directory với corrupt receipt rồi đọc membership từ durable
+application-owned admission pair. Case sau prune toàn `_runtime/orchestration`, thực
+hiện một authorized heartbeat để tái tạo lock/transaction tree, và kiểm tra record mới
+vẫn admitted. Không có production behavior, retention SLA hay runtime membership
+authority mới được thêm.
