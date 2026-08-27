@@ -21,6 +21,8 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from multi_agent_orchestration.service import OrchestrationService
+from multi_agent_orchestration.contracts import ADMISSION_PHYSICAL_LIMIT, ADMISSION_PROGRESS_LIMIT
+from multi_agent_orchestration.test_certificate_capacity_compatibility import append_legacy
 
 SHA_A, SHA_B = "a" * 64, "b" * 64
 HEAD = "c" * 40
@@ -68,6 +70,16 @@ def copy_agents(destination: Path) -> None:
         symlinks=True,
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "_runtime"),
     )
+    manifest_path = destination / "_manifest/base-release-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    relative = "_tools/lifecycle/test_update_transaction_integration.py"
+    for entry in manifest["entries"]:
+        if entry["path"] == relative:
+            entry["sha256"] = hashlib.sha256((destination / relative).read_bytes()).hexdigest()
+            break
+    else:
+        raise RuntimeError("update transaction integration test is missing from the release manifest")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def configured(agent: Path) -> tuple[OrchestrationService, dict, dict]:
@@ -96,6 +108,11 @@ def seed_semantic_state(project: Path) -> None:
     result = service.validate(attempt, ORACLE, EVIDENCE, PRODUCER, VALIDATOR, "independent", "pass")
     if not result.get("ok"):
         raise RuntimeError("semantic validation fixture apply failed")
+    target = f"leases/{lease['lease_id']}.json"
+    append_legacy(project / ".agents", "lease", lease, target, ADMISSION_PROGRESS_LIMIT)
+    terminal = service.lease("expire", lease, observed_at="2026-08-26T04:00:00Z")
+    if not terminal.get("ok") or terminal["lease"]["status"] != "expired":
+        raise RuntimeError("terminal reserve fixture apply failed")
 
 
 def semantic_admission(project: Path) -> bool:
@@ -112,7 +129,8 @@ def semantic_admission(project: Path) -> bool:
         records[kind] = json.loads(paths[0].read_text(encoding="utf-8"))
     admitted = all(service._transactions.admitted_record(kind, records[kind]).get("ok") is True for kind, _directory, _identifier in specs)
     lineage = service._transactions.admitted_lineage(records["lease"], records["attempt"], records["validation"])
-    return authority.get("ok") is True and admitted and lineage.get("ok") is True
+    certificates = list((storage / f"admissions/lease/{records['lease']['lease_id']}").glob("*.json"))
+    return authority.get("ok") is True and admitted and lineage.get("ok") is True and records["lease"]["status"] == "expired" and len(certificates) == ADMISSION_PHYSICAL_LIMIT
 
 
 def init_target(path: Path) -> None:
