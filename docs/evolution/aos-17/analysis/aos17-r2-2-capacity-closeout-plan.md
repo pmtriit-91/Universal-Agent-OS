@@ -95,6 +95,11 @@ B3 và B4a/B4b/B4c là các behavior boundary riêng; không được gộp ch�
 history receipt. Một small retention module và một receipt schema trong orchestration
 ownership được phép; generic storage owner là STOP condition.
 
+Contract B0 đã freeze tại
+[`aos17-r2-2-live-history-contract.md`](aos17-r2-2-live-history-contract.md). Contract
+chọn application-owned immutable bundle, exact LIVE lookup, explicit retirement,
+lease-generation head và legacy 257 repair; nó chưa phải implementation evidence.
+
 ### Subplan verification/closeout (3 node)
 
 | Node | Outcome | Dependency | Acceptance chính |
