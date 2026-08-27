@@ -94,6 +94,7 @@ def main() -> int:
     cases.append(("C11-application-state-excluded-from-release", not any(path.startswith("project/orchestration") for path in paths)))
     cases.append(("C12-template-seed-release-owned", "project-template/orchestration/.gitkeep" in paths))
     cases.append(("C13-runtime-journal-excluded", not any(path.startswith("_runtime/orchestration") for path in paths)))
+    cases.append(("C14-certificate-capacity-proof-release-owned", "_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py" in paths))
 
     cases = [*critical, *cases]
     failed = [name for name, passed in cases if not passed]

@@ -14,9 +14,10 @@ TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from multi_agent_orchestration.contracts import document_bytes
+from multi_agent_orchestration.contracts import ADMISSION_PHYSICAL_LIMIT, ADMISSION_PROGRESS_LIMIT, document_bytes
 from multi_agent_orchestration.leases import issue_lease
 from multi_agent_orchestration.service import OrchestrationService
+from multi_agent_orchestration.test_certificate_capacity_compatibility import append_legacy
 
 SHA_A, SHA_B = "a" * 64, "b" * 64
 HEAD = "c" * 40
@@ -74,7 +75,12 @@ def main() -> int:
         source, destination = base / "source/.agents", base / "destination/.agents"
         service, binding, authority = configured(source)
         graph, lease, attempt, validation = canonical_chain(service, binding, authority)
+        lease_target = f"leases/{lease['lease_id']}.json"
+        append_legacy(source, "lease", lease, lease_target, ADMISSION_PROGRESS_LIMIT)
+        lease = service.lease("expire", lease, observed_at="2026-08-26T04:00:00Z")["lease"]
+        lease_certificates = list((source / f"project/orchestration/admissions/lease/{lease['lease_id']}").glob("*.json"))
         source_state = source / "project/orchestration"
+        cases.append(("I1a-source-terminal-reserve-4097", len(lease_certificates) == ADMISSION_PHYSICAL_LIMIT and lease["status"] == "expired"))
         cases.append(("I1a-source-chain-canonical", service._transactions.admitted_lineage(lease, attempt, validation).get("ok") is True))
         before = tree_digest(source_state)
         shutil.copytree(source_state, destination / "project/orchestration")
@@ -86,6 +92,8 @@ def main() -> int:
         cases.append(("I1a-current-task-authority-re-evaluated", fresh_authority.get("ok") is True and fresh_binding == binding))
         records = (("graph", graph), ("lease", lease), ("attempt", attempt), ("validation", validation))
         cases.append(("I1a-all-record-memberships-recognized", all(fresh._transactions.admitted_record(kind, record).get("ok") is True for kind, record in records)))
+        copied_certificates = list((destination / f"project/orchestration/admissions/lease/{lease['lease_id']}").glob("*.json"))
+        cases.append(("I1a-terminal-reserve-4097-byte-preserved", len(copied_certificates) == ADMISSION_PHYSICAL_LIMIT))
         cases.append(("I1a-admitted-lineage-recognized", fresh._transactions.admitted_lineage(lease, attempt, validation).get("ok") is True))
         cases.append(("I1a-runtime-recreation-does-not-change-application", tree_digest(destination / "project/orchestration") == copied))
 

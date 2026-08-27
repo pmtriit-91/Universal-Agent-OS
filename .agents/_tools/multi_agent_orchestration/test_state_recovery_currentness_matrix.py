@@ -196,11 +196,11 @@ def main() -> int:
         agent = Path(temporary) / ".agents"
         service, ledger, _, context = fixture(agent)
         expired = service.lease("expire", lease(service), observed_at="2026-08-26T04:00:00Z")["lease"]
-        apply_same(service, f"leases/{expired['lease_id']}.json", expired)
         directory = interrupt_latest(agent, expired["lease_id"], remove_certificate=True)
         planned = service.plan_recovery(directory.name)["plan"]
         stale(ledger, context)
-        cases.append(("T2d-cleanup-restore-stale-allowed", service.apply_recovery(planned, True).get("ok") is True))
+        result = service.apply_recovery(planned, True)
+        cases.append(("T2d-terminal-rollback-restores-progress-and-stale-blocks", has(result, "SERVICE_AUTHORITY_STALE")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"

@@ -96,15 +96,16 @@ def main() -> int:
 
         before = (agent / "project/orchestration" / lease_target).read_bytes()
         before_count = len(certificates(agent, "lease", lease["lease_id"]))
+        transaction_count = len(list(transactions.glob("*/receipt.json")))
         update_plan = service.plan_state(lease_target, updated, SHA_A)["plan"]
         os.environ["AGENT_OS_TEST_MODE"] = "1"
         failed_record = service.apply_state(update_plan, True, SHA_A, test_fail_stage="after-replace")
-        record_unchanged = (agent / "project/orchestration" / lease_target).read_bytes() == before and len(certificates(agent, "lease", lease["lease_id"])) == before_count
         failed_certificate = service.apply_state(update_plan, True, SHA_A, test_fail_stage="after-certificate")
         os.environ.pop("AGENT_OS_TEST_MODE", None)
-        certificate_unchanged = (agent / "project/orchestration" / lease_target).read_bytes() == before and len(certificates(agent, "lease", lease["lease_id"])) == before_count
-        cases.append(("D2A-08-record-window-rolls-back", has(failed_record, "APPLY_FAILED_ROLLED_BACK") and record_unchanged))
-        cases.append(("D2A-09-certificate-window-rolls-back", has(failed_certificate, "APPLY_FAILED_ROLLED_BACK") and certificate_unchanged))
+        exact_noop = {"ok": True, "reason_codes": ["ORCHESTRATION_STATE_UNCHANGED"]}
+        no_membership_write = (agent / "project/orchestration" / lease_target).read_bytes() == before and len(certificates(agent, "lease", lease["lease_id"])) == before_count and len(list(transactions.glob("*/receipt.json"))) == transaction_count
+        cases.append(("D2A-08-same-byte-skips-record-failure-window", failed_record == exact_noop and no_membership_write))
+        cases.append(("D2A-09-same-byte-skips-certificate-failure-window", failed_certificate == exact_noop and no_membership_write))
 
         create_graph = service.build_graph("universal-agent-os", SHA_A, HEAD, 2, T1, nodes, authorities_by_task={"task_one": authority["authority_sha256"]})["graph"]
         create_plan = service.plan_state("graphs/failure.json", create_graph, SHA_A)["plan"]
