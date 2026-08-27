@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-1-v1a-runtime-hygiene-working",
-  "created_at": "2026-08-26T04:12:28Z",
+  "release_id": "aos17-r2-2-a1-certificate-capacity",
+  "created_at": "2026-08-27T03:37:35Z",
   "hash_algorithm": "sha256",
   "provenance": {
-    "status": "working-baseline",
-    "source_locator": null,
-    "source_commit": null,
-    "created_from_repository_head": "ba64d1a63cab4de15e8a6cde77a1039a20acf478"
+    "status": "verified-release",
+    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
+    "source_commit": "b7dcc6a15828e595c482f5d1bc47b463eebc8166",
+    "created_from_repository_head": "b7dcc6a15828e595c482f5d1bc47b463eebc8166"
   },
   "excluded_scopes": [
     "project/**",
@@ -1305,7 +1305,7 @@
     {
       "path": "_tools/multi_agent_orchestration/contracts.py",
       "type": "file",
-      "sha256": "a5b12d77e20149d9b1cf755f84a9503efe3cb73d811a22bbde874b1b5b05b542"
+      "sha256": "03a85eadf640652dd964eb0ef18173c67b4f8e26b42a3e6ffea2ca6949750155"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph.py",
@@ -1405,7 +1405,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_durable_admission_contract.py",
       "type": "file",
-      "sha256": "093e4b297aaf0376c8e2f5e01f8d18313bf74790e4e6543cb34ee25ca4946d78"
+      "sha256": "e9850cc53ebf7bb980afa253f03b78120bf384568e60304cd7569ffc9010e954"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
@@ -1955,7 +1955,7 @@
     {
       "path": "core/contracts/orchestration-admission.schema.json",
       "type": "file",
-      "sha256": "52ccb176df31988134e7b1520cd950e474a26c2f88aabbde46f1310b0f917451"
+      "sha256": "4e85e4e54c4f432e333028464ab1288919a34b59808bf6f87a0e3f5117a0e8e3"
     },
     {
       "path": "core/contracts/orchestration-attempt.schema.json",
