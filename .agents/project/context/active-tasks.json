@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-b1-retention-contract-schema",
+      "title": "Implement retention constants schemas and validators",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/core/contracts/orchestration-lease-generation-head.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_retention_contract.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b68e7e7bfab1fe2bd6bbc8eb397b66af45bc8d2f",
+      "status": "active",
+      "claimed_at": "2026-08-27T07:57:49Z",
+      "updated_at": "2026-08-27T07:57:49Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        ".agents/core/contracts/orchestration-lease.schema.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
