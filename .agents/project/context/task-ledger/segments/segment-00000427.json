@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000427",
+  "sequence": 427,
+  "records": [
+    {
+      "id": "aos17-r2-2-a2-certificate-capacity-enforcement",
+      "title": "Enforce certificate progress capacity terminal reserve and guarded no-op",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "32c18d6b092d16fbfbbf16cd142d91582972dfc3",
+      "status": "handed-off",
+      "claimed_at": "2026-08-27T03:44:57Z",
+      "updated_at": "2026-08-27T03:52:18Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+        "docs/release-policy.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000426",
+  "successor": null
+}

@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-a2-certificate-capacity-enforcement",
-      "title": "Enforce certificate progress capacity terminal reserve and guarded no-op",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "d4285df603dcf69ab69748ecd30b1d6bacdb7408",
-      "status": "active",
-      "claimed_at": "2026-08-27T03:44:57Z",
-      "updated_at": "2026-08-27T03:44:57Z",
-      "evidence": [
-        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
-        "docs/release-policy.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "3064b9226a0297757eb7dbde4cc8bed129c77b20c9cf3301b060703cd36744e9"
+    "sha256": "89c4cc6a229977de866b4cb21e7df974d8cae5b819b99a84da57104d9449c2d5"
   }
 }

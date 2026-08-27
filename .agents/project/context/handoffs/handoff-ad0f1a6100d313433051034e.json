@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ad0f1a6100d313433051034e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-a2-certificate-capacity-enforcement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "32c18d6b092d16fbfbbf16cd142d91582972dfc3",
+  "created_at": "2026-08-27T03:52:18Z",
+  "verified_outcomes": [
+    "A2 enforces the contracts-owned 4096 progress limit and 4097 physical limit under the orchestration lock after current lineage admission and before any journal, target or certificate write.",
+    "The operation classifier is private and derives progress, terminalization or unknown from canonical kind, before record, operation and after record; attempt succeeded is terminalization for capacity without changing its independent Context-currentness classification.",
+    "Exact same-byte apply returns only ORCHESTRATION_STATE_UNCHANGED after confirmation, plan, HEAD/state, stale-target, authority and admission guards; it creates no target, certificate, transaction directory or receipt write.",
+    "A2 Final Review PASS: focused capacity suite passed 15/15; mutation of the progress boundary was caught by 3 cases; applicable admission, transaction, service and Context-currentness suites passed; Core verified 528/528; capacity replay admitted 201/500 source-test lines and direct tools root cardinality remained 40. Hosted dispatch count remained zero."
+  ],
+  "unresolved_risks": [
+    "A3 must prove exact legacy 4095/4096 compatibility, terminal reserve rollback/reuse, recovery never appending 4098, runtime/update preservation and same-byte behavior across all four kinds.",
+    "Two pre-R2.2 aggregate expectations deliberately forced same-byte membership transactions: D2A-08/D2A-09 and T2d-cleanup-restore-stale-allowed. They now fail for the frozen no-op reason and require bounded compatibility-oracle realignment in A3; the other 32 orchestration test files passed."
+  ],
+  "next_action": "After committing this handoff and refreshing Context Memory to FRESH with zero active tasks, claim A3 recovery/compatibility proof. Include only the bounded legacy test expectation realignment needed by the no-op contract; do not weaken recovery currentness or create a test-only production transaction.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "2ba957b4179b15b475372b9e43bdf820c67fd8dc7a6e0e7136e93f95e1ad694a",
+      "git_commit": "32c18d6b092d16fbfbbf16cd142d91582972dfc3"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+      "sha256": "17d3e8506c1e62a4b843cdb3566af3a78246402f3462305a6b8d8d72d5bf09f4",
+      "git_commit": "32c18d6b092d16fbfbbf16cd142d91582972dfc3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "bcc44878a1993e17823dde18449fd3888076d0d0002fefc9695d1ecefa37371f",
+      "git_commit": "32c18d6b092d16fbfbbf16cd142d91582972dfc3"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+      "sha256": "c47848687b32a7ca843daed02d640dfc4c4addf868186b50aa4edb400e21ece3",
+      "git_commit": "32c18d6b092d16fbfbbf16cd142d91582972dfc3"
+    }
+  ],
+  "content_sha256": "a4cf75003d4f2dbc138dec4183dfc2b61a1ea0a5632d780a6d27e3e74f6607a2"
+}
