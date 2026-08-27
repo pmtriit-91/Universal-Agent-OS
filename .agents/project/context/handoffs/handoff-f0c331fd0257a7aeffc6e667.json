@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f0c331fd0257a7aeffc6e667",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b0-live-history-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "58e6d5e0befbd5026ee21242554c67cd3e0529ae",
+  "created_at": "2026-08-27T07:53:29Z",
+  "verified_outcomes": [
+    "B0 froze LIVE/HISTORY contract v1 with per-kind live limit 256, application-owned immutable history bundles, exact lookup and explicit confirmed retirement.",
+    "Per-kind semantics separately cover graph supersession, terminal lease generation, attempt retry/completion provenance and validation completion/resolution without making history current execution authority.",
+    "The contract removes canonical live admissions during retirement, binds a durable tombstone/receipt, defines crash convergence and prevents archived state from re-authorizing itself.",
+    "Legacy exact 256 remains unchanged; valid R2.1 legacy 257 is recoverable through exact safe operations plus explicit retirement; conflict and greater-than-257 states fail closed.",
+    "B0 Final Review PASS: adversarial challenge found no NEW_ROOT; documentation governance passed 6/6, phase review contract passed 6/6, Capacity Gate admitted 351/700 lines and git diff check passed."
+  ],
+  "unresolved_risks": [
+    "B1 must prove schemas and validators can represent immutable bundles and lease generation heads without creating a generic storage owner.",
+    "A single retirement may copy up to 4097 certificate files; B3 must measure bounded feasibility and STOP_AND_REPORT if canonical atomic publish cannot preserve safety in the declared envelope."
+  ],
+  "next_action": "After FRESH refresh, claim B1 contract/schema primitives only. Use TDD: focused validator/schema parity must fail before adding production contracts; do not implement retirement writes in B1.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "58e6d5e0befbd5026ee21242554c67cd3e0529ae"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
+      "sha256": "d4ca813e6d076a3cd9e1a1aad60a092e622b2d140b0971d7e88ae1e7cb10e6b1",
+      "git_commit": "58e6d5e0befbd5026ee21242554c67cd3e0529ae"
+    },
+    {
+      "path": ".agents/_tools/documentation_governance/test_documentation_governance.py",
+      "sha256": "879adbea6ab95270338f0e27adef380b2457740ba18a32bdaa0714097c0d3f98",
+      "git_commit": "58e6d5e0befbd5026ee21242554c67cd3e0529ae"
+    },
+    {
+      "path": ".agents/_tools/phase_review/test_phase_review_contract.py",
+      "sha256": "24157d49513be3d0982c66a1dcf976f262951be16818f825c03253d783f17fae",
+      "git_commit": "58e6d5e0befbd5026ee21242554c67cd3e0529ae"
+    }
+  ],
+  "content_sha256": "0c8e9a09c34bbbd2727d5dc26de1f111c428c0fad5fe27e39188d765dd7ef6e0"
+}

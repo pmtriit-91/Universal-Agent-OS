@@ -1,32 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-b0-live-history-contract",
-      "title": "Freeze per-kind live and immutable history retention contract",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md"
-      ],
-      "base_commit": "7d2daf6f045b75979a13a4a5615b2040113f670d",
-      "status": "active",
-      "claimed_at": "2026-08-27T07:26:19Z",
-      "updated_at": "2026-08-27T07:26:19Z",
-      "evidence": [
-        "/Users/phamminhtri/Desktop/documents/audit_gpt/Team_Lead_Final_Full_Goal_AOS17-R2.2.md",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/recovery.py",
-        ".agents/core/contracts/orchestration-lease.schema.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "744587d982eedb164dee8001b6e7214879400f7ffc5c598bd121a63124edd5b8"
+    "sha256": "3de26d4f14542bd2b1223c7105f6b8d08199161adaabe3ceb8dad18356bbb7d3"
   }
 }
