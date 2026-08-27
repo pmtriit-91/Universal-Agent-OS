@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-56aa638d0a0e4b3dbe1d354d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-a3c-certificate-update-preservation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "59fd49c39090fdea19dcf352b51eedc0a09c68c4",
+  "created_at": "2026-08-27T07:21:57Z",
+  "verified_outcomes": [
+    "A3c seeds an exact terminal lease lineage of 4097 certificates in the canonical lifecycle update fixture and requires that membership before and after apply, explicit rollback and injected-failure rollback.",
+    "The lifecycle update transaction preserves the complete application-owned orchestration tree byte-for-byte while updating only release-owned files; runtime recreation does not erase membership.",
+    "A3c Final Review PASS: focused canonical update integration passed 2/2, a 4096-vs-4097 boundary mutation failed both cases, all lifecycle test files passed after canonical manifest rebuild, Capacity Gate admitted 18/200 lines and direct tools root cardinality remained 40.",
+    "Root A is now implemented and locally verified across A0 contract, A1 constants/schema, A2 enforcement/no-op and A3 recovery/release compatibility; hosted dispatch count remains zero."
+  ],
+  "unresolved_risks": [
+    "Root A still requires the later V1 full fresh verification and R1 cumulative independent review; this handoff does not accept AOS17 or claim hosted proof.",
+    "Physical lineage size remains intentionally bounded at 4097 without checkpoint/rotation; future semantics requiring more than one terminal successor would require a new authority decision."
+  ],
+  "next_action": "After handoff and Context refresh to FRESH with zero active tasks, begin Root B at B0 by freezing the per-kind LIVE versus HISTORY retention contract before any inventory or retirement source mutation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+      "sha256": "eb8975e545d58e1941c3bd8031bcdc6d9c20bac0f7d0eb7b6b8527228deeef06",
+      "git_commit": "59fd49c39090fdea19dcf352b51eedc0a09c68c4"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c482e61ff3213df7910a56e283d31c92ecf7fbd4f3c134ffcb4cfd22da5afd77",
+      "git_commit": "59fd49c39090fdea19dcf352b51eedc0a09c68c4"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+      "sha256": "c47848687b32a7ca843daed02d640dfc4c4addf868186b50aa4edb400e21ece3",
+      "git_commit": "59fd49c39090fdea19dcf352b51eedc0a09c68c4"
+    }
+  ],
+  "content_sha256": "d33f7ff342cdb62258def0112c86e3aba2bd7edd99bbb876a61eaa99b19975b0"
+}
