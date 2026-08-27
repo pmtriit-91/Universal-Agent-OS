@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-a3b-certificate-release-compatibility",
-  "created_at": "2026-08-27T07:07:25Z",
+  "release_id": "aos17-r2-2-a3c-certificate-update-preservation",
+  "created_at": "2026-08-27T07:19:38Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "e9abf9c1a9bf4be9930433b3be04375c1240dbb5",
-    "created_from_repository_head": "e9abf9c1a9bf4be9930433b3be04375c1240dbb5"
+    "source_commit": "e1355a02c40e96c4541416cc8573d00e0b5e92d7",
+    "created_from_repository_head": "e1355a02c40e96c4541416cc8573d00e0b5e92d7"
   },
   "excluded_scopes": [
     "project/**",
@@ -1240,7 +1240,7 @@
     {
       "path": "_tools/lifecycle/test_update_transaction_integration.py",
       "type": "file",
-      "sha256": "755936a5bc29f769a46f91f427971879bb4207a52e36b96041aeaaefe963a82e"
+      "sha256": "eb8975e545d58e1941c3bd8031bcdc6d9c20bac0f7d0eb7b6b8527228deeef06"
     },
     {
       "path": "_tools/lifecycle/topology.json",
