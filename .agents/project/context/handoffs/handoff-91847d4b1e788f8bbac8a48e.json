@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-91847d4b1e788f8bbac8a48e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-g0-governance-activation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "af8e9a420bb2d7b992a1497d96b7d11f65aa407c",
+  "created_at": "2026-08-27T02:36:15Z",
+  "verified_outcomes": [
+    "G0 activated AOS-17 as REMEDIATION_REQUIRED — R2.2 BOUNDED-OPERABILITY CLOSEOUT without opening AOS-18 or claiming phase acceptance, release, hosted proof or Local-Verified Baseline.",
+    "Codex independently reproduced Root A at lineage 4096 and Root B at live inventory 256 on exact start HEAD; no NEW_ROOT appeared at activation.",
+    "The parent plan is only a coordination index and decomposes Root A, Root B and verification/closeout into bounded subplans with one canonical task, Final Review and handoff per node.",
+    "G0 Final Review PASS_AFTER_REMEDIATION: exact four-path capacity replay remained ADMITTED at 208/420 documentation lines; documentation-governance and phase-review contract each passed 6/6."
+  ],
+  "unresolved_risks": [
+    "A0 must freeze the exact operation-class and reason-code contract before certificate-capacity source mutation.",
+    "B0 must prove per-kind retirement eligibility and semantic query requirements before any live-history implementation; generic storage or lost provenance is a STOP condition."
+  ],
+  "next_action": "After committing this handoff and refreshing Context Memory to FRESH with zero active tasks, inventory and claim A0 only: freeze the versioned certificate-capacity contract on a fresh base. Do not claim A1 or Root B yet.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
+      "sha256": "6d9a7ef41c833ea539094ae38b031c04a255d9792c667652fc0127330c12d418",
+      "git_commit": "af8e9a420bb2d7b992a1497d96b7d11f65aa407c"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "f3a3a3f5f6fddbc3eca665a1789dda62b455cfc3d6ee70974b686a1771357f1e",
+      "git_commit": "af8e9a420bb2d7b992a1497d96b7d11f65aa407c"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "2eb90c816361ba2ae0d763247afff1a37287b55e5f66dfb13130aeb188041069",
+      "git_commit": "af8e9a420bb2d7b992a1497d96b7d11f65aa407c"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "da72f20fd983721227cd3441e49fad91cf8b1ba15026abc287203368be586420",
+      "git_commit": "af8e9a420bb2d7b992a1497d96b7d11f65aa407c"
+    }
+  ],
+  "content_sha256": "1c83a19a9d39dbbe30b5a98c2faa66a73c1f71709879b889c60423278a109c8d"
+}

@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-g0-governance-activation",
-      "title": "Activate governed AOS17-R2.2 bounded-operability closeout",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/context/current-status.md"
-      ],
-      "base_commit": "681ceb53b43a3247c324ae3ea786d1c3194b0c90",
-      "status": "active",
-      "claimed_at": "2026-08-27T02:30:03Z",
-      "updated_at": "2026-08-27T02:30:03Z",
-      "evidence": [
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md",
-        "docs/evolution/aos-17/evidence/aos17-r2-1-verification.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        ".agents/_tools/multi_agent_orchestration/contracts.py",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/service.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "6442d1a6928b88323c5a48533ca06b38ef293a5a6509395e6582f58700f62edd"
+    "sha256": "f7a6c1362959c12f55e54ac3a35e7a7d35c1b272c700a25c3340cb5edb193699"
   }
 }
