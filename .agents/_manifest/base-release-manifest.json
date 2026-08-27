@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-a3c-certificate-update-preservation",
-  "created_at": "2026-08-27T07:19:38Z",
+  "release_id": "aos17-r2-2-b1-retention-contract",
+  "created_at": "2026-08-27T08:02:04Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "e1355a02c40e96c4541416cc8573d00e0b5e92d7",
-    "created_from_repository_head": "e1355a02c40e96c4541416cc8573d00e0b5e92d7"
+    "source_commit": "bd30aa75c9261a5b0e347e2775b57e668202f00a",
+    "created_from_repository_head": "bd30aa75c9261a5b0e347e2775b57e668202f00a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1305,7 +1305,7 @@
     {
       "path": "_tools/multi_agent_orchestration/contracts.py",
       "type": "file",
-      "sha256": "03a85eadf640652dd964eb0ef18173c67b4f8e26b42a3e6ffea2ca6949750155"
+      "sha256": "8963190664aa96df83dc398e59dd6f57bc5067dde251ceb12a5b8b514dca1152"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph.py",
@@ -1461,6 +1461,11 @@
       "path": "_tools/multi_agent_orchestration/test_recovery.py",
       "type": "file",
       "sha256": "2887257e3397cefe42836a578981f394431832b17c9daffa69f3baedd13f9835"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_retention_contract.py",
+      "type": "file",
+      "sha256": "84cbb48e6bbdebf928c2e86f04ac9070e853d0f0fce3f141eafbcf3695acb823"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_retry.py",
@@ -1978,9 +1983,19 @@
       "sha256": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1"
     },
     {
+      "path": "core/contracts/orchestration-lease-generation-head.schema.json",
+      "type": "file",
+      "sha256": "421b0bfc5df977dcaf62a4d51b796e968d63e8700ed37a335fec49b7f0cfb42a"
+    },
+    {
       "path": "core/contracts/orchestration-lease.schema.json",
       "type": "file",
       "sha256": "659667acfc10b16b1f0039a1ec4aa043e01d93e87fee6c814f47da81bf9e126a"
+    },
+    {
+      "path": "core/contracts/orchestration-retirement.schema.json",
+      "type": "file",
+      "sha256": "ea8c6e927e3044f8d0e5f2bc205c03520c79b61a2372e445518f006f2cfc8c5c"
     },
     {
       "path": "core/contracts/orchestration-validation.schema.json",
