@@ -25,6 +25,8 @@ from multi_agent_orchestration.attempts import (
     transition_attempt,
 )
 from multi_agent_orchestration.contracts import (
+    ADMISSION_PHYSICAL_LIMIT,
+    ADMISSION_PROGRESS_LIMIT,
     admission_certificate_path,
     admitted_certificate,
     build_admission_certificate,
@@ -49,6 +51,8 @@ MAX_BYTES = 131072
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 GIT_HEAD = re.compile(r"^[0-9a-f]{40,64}$")
 PLAN_ID_LENGTH = 24
+_NONTERMINAL_ATTEMPTS = {"pending", "running", "blocked"}
+_TERMINAL_ATTEMPTS = {"succeeded", "failed", "cancelled"}
 
 
 def _now() -> datetime:
@@ -159,7 +163,7 @@ class OrchestrationTransactions:
         if directory.is_symlink() or not directory.is_dir():
             return [], "TRANSACTION_PATH_UNSAFE"
         paths = sorted(directory.iterdir())
-        if len(paths) > 4096 or any(path.is_symlink() or not path.is_file() or path.suffix != ".json" or path.stat().st_size > MAX_BYTES for path in paths):
+        if len(paths) > ADMISSION_PHYSICAL_LIMIT or any(path.is_symlink() or not path.is_file() or path.suffix != ".json" or path.stat().st_size > MAX_BYTES for path in paths):
             return [], "ADMISSION_CERTIFICATE_STATE_INVALID"
         certificates: list[dict[str, Any]] = []
         for path in paths:
@@ -224,15 +228,48 @@ class OrchestrationTransactions:
             return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
         return records, None
 
+    @staticmethod
+    def _operation_class(operation: str, kind: str, prior: dict[str, Any] | None, document: dict[str, Any]) -> str | None:
+        if prior is None:
+            first = {
+                "graph": {"replace-orchestration-json"},
+                "lease": {"canonical-lease-issue", "canonical-lease-reclaim"},
+                "attempt": {"canonical-attempt-create", "canonical-attempt-retry"},
+                "validation": {"canonical-validation-construct"},
+            }
+            return "progress" if operation in first.get(kind, set()) else None
+        if kind == "graph":
+            return "progress" if operation == "replace-orchestration-json" else None
+        before_status, after_status = prior.get("status"), document.get("status")
+        if kind == "lease" and before_status == "active":
+            progress = {"canonical-lease-heartbeat", "canonical-lease-renew"}
+            terminal = {"canonical-lease-expire": "expired", "canonical-lease-revoke": "revoked"}
+            if operation in progress and after_status == "active":
+                return "progress"
+            if terminal.get(operation) == after_status:
+                return "terminalization"
+        if kind == "attempt" and before_status in _NONTERMINAL_ATTEMPTS:
+            if operation == "canonical-attempt-transition" and after_status in _NONTERMINAL_ATTEMPTS:
+                return "progress"
+            terminal = operation == "canonical-attempt-transition" and after_status in _TERMINAL_ATTEMPTS
+            terminal = terminal or operation == "canonical-attempt-timeout" and after_status == "failed"
+            terminal = terminal or operation == "canonical-attempt-cancel" and after_status == "cancelled"
+            if terminal:
+                return "terminalization"
+        return None
+
     def _prepare_certificate(self, operation: str, kind: str, relative: str, document: dict[str, Any], before: bytes | None, transaction_id: str, plan_id: str, context_authority_sha256: str) -> dict[str, Any]:
         authority = self._authority()
         identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}[kind]
         if authority is None:
             return _failure("ADMISSION_AUTHORITY_UNAVAILABLE")
+        if SHA256.fullmatch(str(context_authority_sha256)) is None:
+            return _failure("ADMISSION_INPUT_INVALID")
         certificates, error = self._certificates(kind, document.get(identifier))
         if error is not None:
             return _failure(error)
         previous = None
+        prior = None
         if certificates:
             try:
                 prior = json.loads(before.decode("utf-8")) if before is not None else None
@@ -249,6 +286,16 @@ class OrchestrationTransactions:
                 prior = None
             if isinstance(prior, dict) and prior.get(identifier) == document.get(identifier):
                 return _failure("ADMISSION_CERTIFICATE_STATE_INVALID")
+        if before is not None and before == document_bytes(document):
+            return {"ok": True, "reason_codes": ["ORCHESTRATION_STATE_UNCHANGED"], "disposition": "unchanged"}
+        operation_class = self._operation_class(operation, kind, prior, document)
+        if operation_class is None:
+            return _failure("ADMISSION_OPERATION_CLASS_REQUIRED")
+        count = len(certificates)
+        if operation_class == "progress" and count >= ADMISSION_PROGRESS_LIMIT:
+            return _failure("ADMISSION_PROGRESS_CAPACITY_EXHAUSTED")
+        if operation_class == "terminalization" and count >= ADMISSION_PHYSICAL_LIMIT:
+            return _failure("ADMISSION_TERMINAL_RESERVE_EXHAUSTED")
         built = build_admission_certificate(kind, relative, document, authority, operation=operation, transaction_id=transaction_id, plan_id=plan_id, context_authority_sha256=context_authority_sha256, admission_sequence=len(certificates) + 1, previous_certificate_sha256=previous, admitted_at=self.now().isoformat().replace("+00:00", "Z"))
         if not built.get("ok"):
             return built
@@ -278,6 +325,8 @@ class OrchestrationTransactions:
         prepared = self._prepare_certificate(f"canonical-{kind}-{operation}", kind, relative, document, before, transaction_id, plan_id, context_authority_sha256)
         if not prepared.get("ok"):
             return prepared
+        if prepared.get("disposition") == "unchanged":
+            return {"ok": True, "reason_codes": ["ORCHESTRATION_STATE_UNCHANGED"]}
         certificate = prepared["certificate"]
         certificate_target = self._target(prepared["path"])
         authority = self._authority()
@@ -373,7 +422,7 @@ class OrchestrationTransactions:
             if not isinstance(commit_authority_sha256, str):
                 return _failure("LEASE_CONTEXT_AUTHORITY_REQUIRED")
             committed = self._commit_record(operation, "lease", "lease_id", relative, result["lease"], commit_authority_sha256)
-            return result if committed.get("ok") else committed
+            return committed if committed.get("reason_codes") == ["ORCHESTRATION_STATE_UNCHANGED"] else result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
 
@@ -517,7 +566,7 @@ class OrchestrationTransactions:
             if not isinstance(commit_authority_sha256, str):
                 return _failure("ATTEMPT_CONTEXT_AUTHORITY_REQUIRED")
             committed = self._commit_record(operation, "attempt", "attempt_id", relative, record, commit_authority_sha256)
-            return result if committed.get("ok") else committed
+            return committed if committed.get("reason_codes") == ["ORCHESTRATION_STATE_UNCHANGED"] else result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
 
@@ -550,11 +599,11 @@ class OrchestrationTransactions:
             record = result["validation"]
             existing = next((item for item in validations if item[1]["validation_id"] == record["validation_id"]), None)
             if existing is not None:
-                return result if existing[1] == record else _failure("VALIDATION_ID_CONFLICT")
+                return {"ok": True, "reason_codes": ["ORCHESTRATION_STATE_UNCHANGED"]} if existing[1] == record else _failure("VALIDATION_ID_CONFLICT")
             if not isinstance(commit_authority_sha256, str):
                 return _failure("VALIDATION_CONTEXT_AUTHORITY_REQUIRED")
             committed = self._commit_record("construct", "validation", "validation_id", f"validations/{record['validation_id']}.json", record, commit_authority_sha256)
-            return result if committed.get("ok") else committed
+            return committed if committed.get("reason_codes") == ["ORCHESTRATION_STATE_UNCHANGED"] else result if committed.get("ok") else committed
         finally:
             release_transaction_lock(lock)
 
@@ -739,6 +788,8 @@ class OrchestrationTransactions:
                 prepared = self._prepare_certificate("replace-orchestration-json", str(kind), inputs["target"], document, before, transaction_id, validated["plan_id"], admission["context_authority_sha256"])
                 if not prepared.get("ok"):
                     return prepared
+                if prepared.get("disposition") == "unchanged":
+                    return {"ok": True, "reason_codes": ["ORCHESTRATION_STATE_UNCHANGED"]}
                 certificate_target = self._target(prepared["path"])
                 authority = self._authority()
                 if certificate_target is None or authority is None:
