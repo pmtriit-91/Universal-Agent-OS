@@ -1,32 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-a3a-certificate-recovery-compatibility",
-      "title": "Prove certificate reserve recovery and legacy compatibility",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "18ef0a46733212808d60bf5c4cb36b38d94e271d",
-      "status": "active",
-      "claimed_at": "2026-08-27T03:56:53Z",
-      "updated_at": "2026-08-27T03:56:53Z",
-      "evidence": [
-        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
-        ".agents/_tools/multi_agent_orchestration/recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "89c4cc6a229977de866b4cb21e7df974d8cae5b819b99a84da57104d9449c2d5"
+    "sha256": "38977006f048797ebcc359a77a5b38a5b52c8f27e8d547df775bad9076561a79"
   }
 }

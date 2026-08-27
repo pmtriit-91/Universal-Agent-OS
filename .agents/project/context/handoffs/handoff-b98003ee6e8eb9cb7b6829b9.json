@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b98003ee6e8eb9cb7b6829b9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-a3a-certificate-recovery-compatibility",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "4716ce7592e8f0f81fd670a73bad6eb4bac261fe",
+  "created_at": "2026-08-27T06:59:37Z",
+  "verified_outcomes": [
+    "A3a proved legacy certificate lineage at the exact 4096 boundary remains admitted, ordinary progress rejects without writes, and legal terminalization consumes only certificate 4097.",
+    "An injected certificate-commit failure rolled the terminal transaction back to exact record and lineage 4096; a fresh terminalization reused slot 4097 successfully.",
+    "Interrupted terminal transaction recovery finalized the durable record/certificate pair without appending 4098, and deletion of the complete runtime tree preserved the 4097 membership.",
+    "Pending and blocked attempts used the terminal reserve, explicit retry created a fresh record, running succeeded with fresh Context authority, and exact same-byte state apply returned zero-write no-op for graph, lease, attempt and validation.",
+    "A3a Final Review PASS: compatibility 17/17 and durable recovery 18/18; mutation from recovery finalize to restore failed the two expected cases; Core verified 529/529; Capacity Gate admitted 167/500 lines and direct tools root cardinality remained 40."
+  ],
+  "unresolved_risks": [
+    "A3b must prove package/update preservation for the 4097 lineage and align two pre-R2.2 same-byte transaction expectations with the frozen no-op contract.",
+    "The repository has no test_release_boundary.py at the planned location; release ownership is already split across orchestration application-state/portability tests and lifecycle update integration, so A3b must remain a mechanical owner-aligned split."
+  ],
+  "next_action": "After handoff and FRESH refresh, claim A3b only for owner-aligned compatibility and release/update proof. Do not change recovery production code unless a fresh failing oracle proves a real recovery defect.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+      "sha256": "4b4e28a7ae27ffd518444f7e93e6878c1f2384fba8ca22e870e8450a4fba8160",
+      "git_commit": "4716ce7592e8f0f81fd670a73bad6eb4bac261fe"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+      "sha256": "82403c2e389cc06da9645496b44bd1f8019c5e63929b34f41b5dc6458c68567f",
+      "git_commit": "4716ce7592e8f0f81fd670a73bad6eb4bac261fe"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ced73a1267d6ad404f077754ce7174a61a670dc7bc91c2565d37782b552b24ef",
+      "git_commit": "4716ce7592e8f0f81fd670a73bad6eb4bac261fe"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+      "sha256": "c47848687b32a7ca843daed02d640dfc4c4addf868186b50aa4edb400e21ece3",
+      "git_commit": "4716ce7592e8f0f81fd670a73bad6eb4bac261fe"
+    }
+  ],
+  "content_sha256": "604b094d32783c20fa7c27c5db34ee7f41159bd6da5224466b2e4f3222bae5ec"
+}

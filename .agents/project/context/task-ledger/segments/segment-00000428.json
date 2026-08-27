@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000428",
+  "sequence": 428,
+  "records": [
+    {
+      "id": "aos17-r2-2-a3a-certificate-recovery-compatibility",
+      "title": "Prove certificate reserve recovery and legacy compatibility",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4716ce7592e8f0f81fd670a73bad6eb4bac261fe",
+      "status": "handed-off",
+      "claimed_at": "2026-08-27T03:56:53Z",
+      "updated_at": "2026-08-27T06:59:37Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000427",
+  "successor": null
+}
