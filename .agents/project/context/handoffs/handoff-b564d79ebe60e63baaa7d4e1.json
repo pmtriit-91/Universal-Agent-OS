@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b564d79ebe60e63baaa7d4e1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-a0-certificate-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "64990d98c29a83419040ffba6e16e23b61d7d866",
+  "created_at": "2026-08-27T03:01:29Z",
+  "verified_outcomes": [
+    "A0 froze certificate-capacity-contract-v1 with progress limit 4096, physical limit 4097, one terminalization reserve and certificate 4098 invalid.",
+    "The operation matrix is internally classified and separates certificate capacity from Context currentness; attempt succeeded is terminalization only for certificate capacity.",
+    "Same-byte canonical reapply preserves all authority, plan, HEAD/state, admission and stale-target guards while creating no record rewrite, certificate or transaction receipt.",
+    "A0 Final Review PASS_AFTER_REMEDIATION: source review corrected pending-attempt semantics; capacity replay admitted 200/360 documentation lines, documentation governance passed 6/6 and phase-review contract passed 6/6."
+  ],
+  "unresolved_risks": [
+    "A1 must prove runtime/schema parity at 4097 and rejection at 4098 without exposing operation class as caller input.",
+    "A2 and A3 must still prove under-lock preflight, reserve rollback/reuse, recovery and all-four-kind no-op behavior; A0 prose is not implementation evidence."
+  ],
+  "next_action": "After committing this handoff and refreshing Context Memory to FRESH with zero active tasks, claim A1 only on a fresh base for constants, schema and verifier parity.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+      "sha256": "c47848687b32a7ca843daed02d640dfc4c4addf868186b50aa4edb400e21ece3",
+      "git_commit": "64990d98c29a83419040ffba6e16e23b61d7d866"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
+      "sha256": "c9f53a5e1f90cdb78f5c4750e4c79e99936fdc6aba6a906c2baae1af2a409961",
+      "git_commit": "64990d98c29a83419040ffba6e16e23b61d7d866"
+    }
+  ],
+  "content_sha256": "e8439b1acc440e6a8a89c8b1cdcc659c50f68f441454783f27d4ca3549383631"
+}

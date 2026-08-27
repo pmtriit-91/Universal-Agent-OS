@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000425",
+  "sequence": 425,
+  "records": [
+    {
+      "id": "aos17-r2-2-a0-certificate-contract",
+      "title": "Freeze the AOS17-R2.2 certificate-capacity contract",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md"
+      ],
+      "base_commit": "64990d98c29a83419040ffba6e16e23b61d7d866",
+      "status": "handed-off",
+      "claimed_at": "2026-08-27T02:55:24Z",
+      "updated_at": "2026-08-27T03:01:29Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000424",
+  "successor": null
+}
