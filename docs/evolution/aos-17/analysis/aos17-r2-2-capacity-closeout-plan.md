@@ -70,6 +70,10 @@ verification, Final Review, content commit, durable handoff và Context refresh.
 | A2 | Under-lock enforcement và same-byte no-op | A1 | Progress không dùng reserve; terminalization dùng tối đa một slot; reject trước journal/write |
 | A3 | Recovery, legacy 4096, update và four-kind proof | A2 | Rollback tái dùng reserve; recovery không sinh 4098; legacy terminalize được |
 
+A0 đã freeze `certificate-capacity-contract-v1` tại
+`aos17-r2-2-certificate-capacity-contract.md`; contract này là implementation input
+cho A1–A3, chưa phải completion evidence.
+
 A1/A2/A3 phải split cơ học nếu source/test growth vượt 500 dòng, hơn 12
 non-generated path, hơn 20 case/driver hoặc trộn contract, transaction và recovery
 thành checkpoint không review độc lập. Từng split không được đổi capacity semantic.
