@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-a3c-certificate-update-preservation",
+      "title": "Prove lifecycle update preserves terminal certificate reserve",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ae24220c4ebd08b7d8c721ba09f852a08b9f8b98",
+      "status": "active",
+      "claimed_at": "2026-08-27T07:15:18Z",
+      "updated_at": "2026-08-27T07:15:18Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        ".agents/_tools/lifecycle/update_transaction.py",
+        "docs/release-policy.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
