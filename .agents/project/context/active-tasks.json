@@ -10,17 +10,18 @@
         "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
         "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md"
       ],
-      "base_commit": "a34bf5ffee530886e239ef06a054f1c5a018b959",
+      "base_commit": "cfb18bd44d9886e5c6f114cfffe5fe51a8260660",
       "status": "active",
       "claimed_at": "2026-08-27T02:55:24Z",
-      "updated_at": "2026-08-27T02:55:24Z",
+      "updated_at": "2026-08-27T02:58:53Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
         ".agents/_tools/multi_agent_orchestration/contracts.py",
         ".agents/_tools/multi_agent_orchestration/transactions.py",
         ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/core/contracts/orchestration-admission.schema.json"
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md"
       ]
     }
   ],

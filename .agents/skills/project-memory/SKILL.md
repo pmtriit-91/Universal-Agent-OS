@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-2-a0-certificate-contract` — Freeze the AOS17-R2.2 certificate-capacity contract (owner: `Agent OS Codex`, base: `a34bf5ffee53`)
+- `aos17-r2-2-a0-certificate-contract` — Freeze the AOS17-R2.2 certificate-capacity contract (owner: `Agent OS Codex`, base: `cfb18bd44d98`)
