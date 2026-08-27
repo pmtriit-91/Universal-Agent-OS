@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/contracts/orchestration-lease-generation-head.schema.json",
+  "title": "Retired Lease Generation Head",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "project_id", "binding_sha256", "genesis_revision",
+    "genesis_source_sha256", "task_id", "maximum_generation", "retirement_id",
+    "retirement_sha256", "previous_head_sha256", "updated_at", "privacy", "content_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"$ref": "#/$defs/project_id"},
+    "binding_sha256": {"$ref": "#/$defs/sha256"},
+    "genesis_revision": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "genesis_source_sha256": {"$ref": "#/$defs/sha256"},
+    "task_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "maximum_generation": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "retirement_id": {"type": "string", "pattern": "^retirement-[0-9a-f]{24}$"},
+    "retirement_sha256": {"$ref": "#/$defs/sha256"},
+    "previous_head_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "privacy": {"$ref": "#/$defs/privacy"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "privacy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contains_raw_conversation", "contains_private_chain_of_thought", "contains_credentials", "contains_unredacted_private_data"],
+      "properties": {
+        "contains_raw_conversation": {"const": false},
+        "contains_private_chain_of_thought": {"const": false},
+        "contains_credentials": {"const": false},
+        "contains_unredacted_private_data": {"const": false}
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-agent-os.local/contracts/orchestration-retirement.schema.json",
+  "title": "Orchestration Live Record Retirement Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "retirement_id", "project_id", "binding_sha256",
+    "genesis_revision", "genesis_source_sha256", "live_limit", "record_kind",
+    "record_id", "original_target", "record_sha256", "record_content_sha256",
+    "admission_count", "latest_certificate_id", "latest_certificate_path",
+    "latest_certificate_sha256", "lineage_sha256", "eligibility", "closure_proof",
+    "transaction_id", "plan_id", "retired_at", "privacy", "content_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "retirement_id": {"type": "string", "pattern": "^retirement-[0-9a-f]{24}$"},
+    "project_id": {"$ref": "#/$defs/project_id"},
+    "binding_sha256": {"$ref": "#/$defs/sha256"},
+    "genesis_revision": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "genesis_source_sha256": {"$ref": "#/$defs/sha256"},
+    "live_limit": {"const": 256},
+    "record_kind": {"type": "string", "enum": ["graph", "lease", "attempt", "validation"]},
+    "record_id": {"type": "string", "pattern": "^(graph|lease|attempt|validation)-[0-9a-f]{24}$"},
+    "original_target": {"$ref": "#/$defs/reference"},
+    "record_sha256": {"$ref": "#/$defs/sha256"},
+    "record_content_sha256": {"$ref": "#/$defs/sha256"},
+    "admission_count": {"type": "integer", "minimum": 1, "maximum": 4097},
+    "latest_certificate_id": {"type": "string", "pattern": "^admission-[0-9a-f]{24}$"},
+    "latest_certificate_path": {"$ref": "#/$defs/reference"},
+    "latest_certificate_sha256": {"$ref": "#/$defs/sha256"},
+    "lineage_sha256": {"$ref": "#/$defs/sha256"},
+    "eligibility": {"type": "string", "enum": ["graph-superseded", "lease-terminal", "attempt-closed", "validation-closed"]},
+    "closure_proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "reference", "sha256"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["terminal-admission", "admitted-successor", "context-handoff", "completion", "superseding-resolution"]},
+        "reference": {"$ref": "#/$defs/reference"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "transaction_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "plan_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "retired_at": {"type": "string", "format": "date-time"},
+    "privacy": {"$ref": "#/$defs/privacy"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._@:+/-]{1,512}$"},
+    "privacy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contains_raw_conversation", "contains_private_chain_of_thought", "contains_credentials", "contains_unredacted_private_data"],
+      "properties": {
+        "contains_raw_conversation": {"const": false},
+        "contains_private_chain_of_thought": {"const": false},
+        "contains_credentials": {"const": false},
+        "contains_unredacted_private_data": {"const": false}
+      }
+    }
+  }
+}

@@ -13,10 +13,13 @@ AGENT_ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_ROOT = AGENT_ROOT / "core/contracts"
 FILES = {name: f"orchestration-{name}.schema.json" for name in ("graph", "lease", "attempt", "validation")}
 ADMISSION_FILE = "orchestration-admission.schema.json"
+RETIREMENT_FILE = "orchestration-retirement.schema.json"
+LEASE_GENERATION_HEAD_FILE = "orchestration-lease-generation-head.schema.json"
 IDENTIFIERS = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
 MAX_BYTES = 131072
 ADMISSION_PROGRESS_LIMIT = 4096
 ADMISSION_PHYSICAL_LIMIT = 4097
+LIVE_RECORD_LIMIT = 256
 STATE_TARGETS = {f"{kind}.json": kind for kind in FILES}
 STATE_DIRECTORIES = {f"{kind}s": kind for kind in FILES}
 
@@ -251,3 +254,120 @@ def admitted_certificate(certificates: Any, target: str, record: Any, authority:
     if reasons:
         return {"ok": False, "reason_codes": reasons}
     return {"ok": True, "reason_codes": ["DURABLE_ADMISSION_VALID"], "certificate": latest}
+
+
+def _load_contract(filename: str, contract_root: Path) -> dict[str, Any] | None:
+    try:
+        path = contract_root / filename
+        if not path.is_file() or path.is_symlink() or path.stat().st_size > MAX_BYTES:
+            raise ValueError
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return None
+
+
+def _retirement_id(receipt: dict[str, Any]) -> str:
+    seed = {key: value for key, value in receipt.items() if key not in {"retirement_id", "content_sha256"}}
+    return f"retirement-{hashlib.sha256(canonical_bytes(seed)).hexdigest()[:24]}"
+
+
+def validate_retirement_receipt(
+    receipt: Any,
+    *,
+    record: Any = None,
+    certificates: Any = None,
+    authority: Any = None,
+    contract_root: Path = CONTRACT_ROOT,
+) -> list[str]:
+    if not isinstance(receipt, dict) or len(canonical_bytes(receipt)) > MAX_BYTES:
+        return ["RETIREMENT_RECEIPT_INVALID"]
+    schema = _load_contract(RETIREMENT_FILE, contract_root)
+    if schema is None:
+        return ["RETIREMENT_CONTRACT_UNAVAILABLE"]
+    reasons: list[str] = []
+    if not _valid(schema, schema, receipt):
+        reasons.append("RETIREMENT_RECEIPT_INVALID")
+    if receipt.get("content_sha256") != content_hash(receipt) or receipt.get("retirement_id") != _retirement_id(receipt):
+        reasons.append("RETIREMENT_RECEIPT_INTEGRITY_INVALID")
+    if authority is not None:
+        fields = ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")
+        if not isinstance(authority, dict) or any(receipt.get(field) != authority.get(field) for field in fields):
+            reasons.append("RETIREMENT_AUTHORITY_MISMATCH")
+    kind = str(receipt.get("record_kind", ""))
+    identifier = IDENTIFIERS.get(kind)
+    target = receipt.get("original_target")
+    if record is not None:
+        if identifier is None or validate_record(kind, record, contract_root):
+            reasons.append("RETIREMENT_RECORD_MISMATCH")
+        elif (
+            record.get("project_id") != receipt.get("project_id")
+            or record.get(identifier) != receipt.get("record_id")
+            or state_record_kind(target) != kind
+            or record.get("content_sha256") != receipt.get("record_content_sha256")
+            or hashlib.sha256(document_bytes(record)).hexdigest() != receipt.get("record_sha256")
+        ):
+            reasons.append("RETIREMENT_RECORD_MISMATCH")
+        eligible = (
+            kind == "graph" and receipt.get("eligibility") == "graph-superseded"
+            or kind == "lease" and receipt.get("eligibility") == "lease-terminal" and record.get("status") in {"expired", "revoked"}
+            or kind == "attempt" and receipt.get("eligibility") == "attempt-closed" and record.get("status") in {"failed", "cancelled", "succeeded"}
+            or kind == "validation" and receipt.get("eligibility") == "validation-closed"
+        )
+        if not eligible:
+            reasons.append("RETIREMENT_RECORD_INELIGIBLE")
+    if certificates is not None:
+        admitted = admitted_certificate(certificates, str(target), record, authority)
+        ordered = sorted(certificates, key=lambda item: item.get("admission_sequence", -1) if isinstance(item, dict) else -1) if isinstance(certificates, list) else []
+        if not admitted.get("ok") or not ordered:
+            reasons.append("RETIREMENT_ADMISSION_INVALID")
+        else:
+            latest = ordered[-1]
+            lineage = hashlib.sha256(canonical_bytes([item.get("content_sha256") for item in ordered])).hexdigest()
+            if (
+                receipt.get("admission_count") != len(ordered)
+                or receipt.get("latest_certificate_id") != latest.get("certificate_id")
+                or receipt.get("latest_certificate_path") != admission_certificate_path(latest)
+                or receipt.get("latest_certificate_sha256") != hashlib.sha256(document_bytes(latest)).hexdigest()
+                or receipt.get("lineage_sha256") != lineage
+            ):
+                reasons.append("RETIREMENT_ADMISSION_INVALID")
+    return list(dict.fromkeys(reasons))
+
+
+def validate_lease_generation_head(
+    head: Any,
+    *,
+    retirement: Any = None,
+    record: Any = None,
+    authority: Any = None,
+    contract_root: Path = CONTRACT_ROOT,
+) -> list[str]:
+    if not isinstance(head, dict) or len(canonical_bytes(head)) > MAX_BYTES:
+        return ["LEASE_GENERATION_HEAD_INVALID"]
+    schema = _load_contract(LEASE_GENERATION_HEAD_FILE, contract_root)
+    if schema is None:
+        return ["LEASE_GENERATION_HEAD_CONTRACT_UNAVAILABLE"]
+    reasons: list[str] = []
+    if not _valid(schema, schema, head):
+        reasons.append("LEASE_GENERATION_HEAD_INVALID")
+    if head.get("content_sha256") != content_hash(head):
+        reasons.append("LEASE_GENERATION_HEAD_INTEGRITY_INVALID")
+    if authority is not None:
+        fields = ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")
+        if not isinstance(authority, dict) or any(head.get(field) != authority.get(field) for field in fields):
+            reasons.append("LEASE_GENERATION_HEAD_AUTHORITY_MISMATCH")
+    if retirement is not None:
+        retirement_schema = _load_contract(RETIREMENT_FILE, contract_root)
+        valid_retirement = (
+            isinstance(retirement, dict)
+            and retirement_schema is not None
+            and _valid(retirement_schema, retirement_schema, retirement)
+            and retirement.get("content_sha256") == content_hash(retirement)
+            and retirement.get("retirement_id") == _retirement_id(retirement)
+        )
+        if not valid_retirement or retirement.get("record_kind") != "lease" or head.get("retirement_id") != retirement.get("retirement_id") or head.get("retirement_sha256") != hashlib.sha256(document_bytes(retirement)).hexdigest():
+            reasons.append("LEASE_GENERATION_HEAD_MISMATCH")
+    if record is not None:
+        if validate_record("lease", record, contract_root) or record.get("status") not in {"expired", "revoked"} or head.get("task_id") != record.get("task_id") or head.get("maximum_generation") != record.get("generation"):
+            reasons.append("LEASE_GENERATION_HEAD_MISMATCH")
+    return list(dict.fromkeys(reasons))
