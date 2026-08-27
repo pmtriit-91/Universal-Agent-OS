@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4c3d2c49f2827b909c8a7226",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-a3b-certificate-release-compatibility",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "554feb8ee7b1b4577176bfd510f88a1dc43b084f",
+  "created_at": "2026-08-27T07:09:27Z",
+  "verified_outcomes": [
+    "A3b aligned two pre-R2.2 same-byte transaction expectations with the frozen deterministic no-op and preserved their authority/currentness checks.",
+    "Application-owned orchestration state with an exact 4097 terminal lease lineage copied byte-for-byte without the runtime tree and remained fully admitted after fresh runtime reconstruction.",
+    "The release manifest excludes application-owned project/orchestration and runtime journals while publishing the certificate-capacity proof.",
+    "A3b Final Review PASS: node suites passed 14/14, 16/16, 10/10 and 19/19; all 34 orchestration test files passed; an admissions-drop mutation failed four preservation oracles; Core verified 529/529; Capacity Gate admitted 10/500 lines and root cardinality stayed 40."
+  ],
+  "unresolved_risks": [
+    "Canonical lifecycle update transaction still needs an owner-local 4097 preservation oracle; copy/manifest evidence alone is insufficient to claim update parity.",
+    "Hosted verification remains owner-deferred and dispatch count remains zero."
+  ],
+  "next_action": "After FRESH refresh, claim A3c at the lifecycle update-integration test owner only, add exact 4097 application-state preservation proof, run lifecycle aggregate checks, then close Root A.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+      "sha256": "5fe6668caffdd2cbc90a46eecebe98c52cf2d5d95c8410dd2fc31d4a7584c1e8",
+      "git_commit": "554feb8ee7b1b4577176bfd510f88a1dc43b084f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+      "sha256": "fa2e0e95c352069fb1b39e516f64980f6998eff4cd3858895bea37f7fa301931",
+      "git_commit": "554feb8ee7b1b4577176bfd510f88a1dc43b084f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py",
+      "sha256": "fe258096cd8dace55da0253c76879a10393c2064da2b86f7a7f2976603100a33",
+      "git_commit": "554feb8ee7b1b4577176bfd510f88a1dc43b084f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "39aa4f62f6a0acbc2da0e7afafc19df58ac64898771dcf05ad9b238290ab0511",
+      "git_commit": "554feb8ee7b1b4577176bfd510f88a1dc43b084f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f0f63d9421d4ae71af17d2eca4083f60e69c40235399569f23ea63bccb32ccdf",
+      "git_commit": "554feb8ee7b1b4577176bfd510f88a1dc43b084f"
+    }
+  ],
+  "content_sha256": "539a875851b29bd8fcddbf1cf2198d499073577485262bec8a50471df1caabeb"
+}

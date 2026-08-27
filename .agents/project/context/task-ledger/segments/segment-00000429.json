@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000429",
+  "sequence": 429,
+  "records": [
+    {
+      "id": "aos17-r2-2-a3b-certificate-release-compatibility",
+      "title": "Align no-op compatibility and prove certificate release preservation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+        ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "554feb8ee7b1b4577176bfd510f88a1dc43b084f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-27T07:04:37Z",
+      "updated_at": "2026-08-27T07:09:27Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+        ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000428",
+  "successor": null
+}
