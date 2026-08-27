@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bf26152ecf0722c0508cf19b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-a1-certificate-contract-runtime",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "f0d11f746b916545248ab105c46f4c4f50f5cf65",
+  "created_at": "2026-08-27T03:39:29Z",
+  "verified_outcomes": [
+    "A1 added canonical admission progress limit 4096 and physical limit 4097 in the contracts owner; admitted_certificate accepts exact lineages 1 through 4097 and rejects larger sets.",
+    "The admission schema maximum is 4097 and a parity oracle binds it to the contracts constant; build_admission_certificate rejects sequence 4098.",
+    "Operation class remains absent from schema and build API; an explicit caller operation_class argument is rejected by the Python boundary.",
+    "A1 Final Review PASS: red-green and mutation checks witnessed the 4097 boundary fail before implementation and under a temporary 4096 regression; focused contract passed 23/23, schema contract 18/18, Core verified 527/527 and capacity replay admitted 50/500 source-test lines with direct tools root cardinality unchanged at 40."
+  ],
+  "unresolved_risks": [
+    "A2 must enforce progress versus terminalization under the orchestration lock before journal or record writes; A1 constants alone do not protect the reserve.",
+    "A2 must preserve every authority, HEAD/state, admission and stale-target guard on deterministic same-byte no-op."
+  ],
+  "next_action": "After committing this handoff and refreshing Context Memory to FRESH with zero active tasks, inventory and claim A2 transaction enforcement/no-op only. Split A2 mechanically if its 500-line or 20-case envelope is crossed.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "03a85eadf640652dd964eb0ef18173c67b4f8e26b42a3e6ffea2ca6949750155",
+      "git_commit": "f0d11f746b916545248ab105c46f4c4f50f5cf65"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-admission.schema.json",
+      "sha256": "4e85e4e54c4f432e333028464ab1288919a34b59808bf6f87a0e3f5117a0e8e3",
+      "git_commit": "f0d11f746b916545248ab105c46f4c4f50f5cf65"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+      "sha256": "e9850cc53ebf7bb980afa253f03b78120bf384568e60304cd7569ffc9010e954",
+      "git_commit": "f0d11f746b916545248ab105c46f4c4f50f5cf65"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "df1f361981affcfcaa39e03be423a3d2812dbdee7eeec8d28751e2097451694c",
+      "git_commit": "f0d11f746b916545248ab105c46f4c4f50f5cf65"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+      "sha256": "c47848687b32a7ca843daed02d640dfc4c4addf868186b50aa4edb400e21ece3",
+      "git_commit": "f0d11f746b916545248ab105c46f4c4f50f5cf65"
+    }
+  ],
+  "content_sha256": "8a401ecb98a0f89d441fbaa34cf7b7b1c3783adad5f4003f2b5ea778eb9de1e1"
+}

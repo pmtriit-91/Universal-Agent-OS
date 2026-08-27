@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000426",
+  "sequence": 426,
+  "records": [
+    {
+      "id": "aos17-r2-2-a1-certificate-contract-runtime",
+      "title": "Implement certificate constants schema and verifier parity",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f0d11f746b916545248ab105c46f4c4f50f5cf65",
+      "status": "handed-off",
+      "claimed_at": "2026-08-27T03:05:22Z",
+      "updated_at": "2026-08-27T03:39:29Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/core/contracts/orchestration-admission.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_contract.py",
+        "docs/release-policy.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000425",
+  "successor": null
+}
