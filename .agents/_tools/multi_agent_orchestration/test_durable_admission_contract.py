@@ -13,6 +13,8 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from multi_agent_orchestration.contracts import (
+    ADMISSION_PHYSICAL_LIMIT,
+    ADMISSION_PROGRESS_LIMIT,
     admission_certificate_path,
     admitted_certificate,
     build_admission_certificate,
@@ -65,7 +67,7 @@ def issue(record: dict, sequence: int, previous: str | None = None) -> dict:
         context_authority_sha256="e" * 64,
         admission_sequence=sequence,
         previous_certificate_sha256=previous,
-        admitted_at=f"2026-08-25T12:00:0{sequence}Z",
+        admitted_at="2026-08-25T12:00:00Z",
     )
     if not result.get("ok"):
         raise AssertionError(result)
@@ -103,6 +105,45 @@ def evaluate() -> list[tuple[str, bool]]:
     cross_kind_id["content_sha256"] = content_hash(cross_kind_id)
 
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+    lineage: list[dict] = []
+    previous = None
+    latest_record = first_record
+    for sequence in range(1, 4098):
+        latest_record = graph(sequence)
+        certificate = issue(latest_record, sequence, previous)
+        lineage.append(certificate)
+        previous = certificate["content_sha256"]
+    caller_class_rejected = False
+    try:
+        build_admission_certificate(
+            "graph",
+            TARGET,
+            first_record,
+            AUTHORITY,
+            operation="canonical-graph-admit",
+            operation_class="progress",
+            transaction_id="1" * 24,
+            plan_id="2" * 24,
+            context_authority_sha256="e" * 64,
+            admission_sequence=1,
+            previous_certificate_sha256=None,
+            admitted_at="2026-08-25T12:00:00Z",
+        )
+    except TypeError:
+        caller_class_rejected = True
+    beyond_physical = build_admission_certificate(
+        "graph",
+        TARGET,
+        graph(4098),
+        AUTHORITY,
+        operation="canonical-graph-admit",
+        transaction_id=f"{4098:024x}",
+        plan_id=f"{4108:024x}",
+        context_authority_sha256="e" * 64,
+        admission_sequence=4098,
+        previous_certificate_sha256=lineage[-1]["content_sha256"],
+        admitted_at="2026-08-25T12:00:00Z",
+    )
     cases = [
         ("D1-01-schema-closed-draft-2020-12", schema.get("$schema", "").endswith("2020-12/schema") and schema.get("additionalProperties") is False),
         ("D1-02-valid-service-certificate", not validate_admission_certificate(first, target=TARGET, record=first_record, authority=AUTHORITY)),
@@ -120,6 +161,13 @@ def evaluate() -> list[tuple[str, bool]]:
         ("D1-14-cross-record-chain-rejected", admitted_certificate([first, cross_record], TARGET, second_record, AUTHORITY).get("reason_codes") == ["ADMISSION_CERTIFICATE_CHAIN_INVALID"]),
         ("D1-15-cross-kind-record-id-rejected", "ADMISSION_RECORD_ID_MISMATCH" in validate_admission_certificate(cross_kind_id)),
         ("D1-16-cross-project-record-rejected", "ADMISSION_RECORD_MISMATCH" in validate_admission_certificate(first, record=copied_record)),
+        ("D1-17-capacity-constants-preserve-one-reserve", ADMISSION_PROGRESS_LIMIT == 4096 and ADMISSION_PHYSICAL_LIMIT == 4097),
+        ("D1-18-schema-physical-limit-parity", schema["properties"]["admission_sequence"]["maximum"] == ADMISSION_PHYSICAL_LIMIT),
+        ("D1-19-legacy-4096-lineage-admitted", admitted_certificate(lineage[:4096], TARGET, graph(4096), AUTHORITY).get("ok") is True),
+        ("D1-20-physical-4097-lineage-admitted", admitted_certificate(lineage, TARGET, latest_record, AUTHORITY).get("ok") is True),
+        ("D1-21-certificate-4098-rejected", not admitted_certificate([*lineage, first], TARGET, latest_record, AUTHORITY).get("ok")),
+        ("D1-22-operation-class-not-caller-input", caller_class_rejected and "operation_class" not in schema["properties"]),
+        ("D1-23-builder-rejects-sequence-4098", beyond_physical.get("reason_codes") == ["ADMISSION_CERTIFICATE_INVALID"]),
     ]
     return cases
 

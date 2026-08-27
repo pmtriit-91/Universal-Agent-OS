@@ -43,7 +43,7 @@
     "transaction_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
     "plan_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
     "context_authority_sha256": {"$ref": "#/$defs/sha256"},
-    "admission_sequence": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "admission_sequence": {"type": "integer", "minimum": 1, "maximum": 4097},
     "previous_certificate_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
     "record_generation": {"type": ["integer", "null"], "minimum": 1, "maximum": 2147483647},
     "admitted_at": {"type": "string", "format": "date-time"},

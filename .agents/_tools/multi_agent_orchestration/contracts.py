@@ -15,6 +15,8 @@ FILES = {name: f"orchestration-{name}.schema.json" for name in ("graph", "lease"
 ADMISSION_FILE = "orchestration-admission.schema.json"
 IDENTIFIERS = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
 MAX_BYTES = 131072
+ADMISSION_PROGRESS_LIMIT = 4096
+ADMISSION_PHYSICAL_LIMIT = 4097
 STATE_TARGETS = {f"{kind}.json": kind for kind in FILES}
 STATE_DIRECTORIES = {f"{kind}s": kind for kind in FILES}
 
@@ -232,7 +234,7 @@ def build_admission_certificate(
 
 
 def admitted_certificate(certificates: Any, target: str, record: Any, authority: Any) -> dict[str, Any]:
-    if not isinstance(certificates, list) or not 1 <= len(certificates) <= 4096:
+    if not isinstance(certificates, list) or not 1 <= len(certificates) <= ADMISSION_PHYSICAL_LIMIT:
         return {"ok": False, "reason_codes": ["ADMISSION_CERTIFICATE_SET_INVALID"]}
     ordered = sorted(certificates, key=lambda item: item.get("admission_sequence", -1) if isinstance(item, dict) else -1)
     lineage_fields = ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256", "record_kind", "record_id", "target")
