@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-a1-certificate-capacity",
-  "created_at": "2026-08-27T03:37:35Z",
+  "release_id": "aos17-r2-2-a2-certificate-capacity-enforcement",
+  "created_at": "2026-08-27T03:50:40Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "b7dcc6a15828e595c482f5d1bc47b463eebc8166",
-    "created_from_repository_head": "b7dcc6a15828e595c482f5d1bc47b463eebc8166"
+    "source_commit": "fa19a11e13fe6982a77f7c2e090f726cfb1fcc6a",
+    "created_from_repository_head": "fa19a11e13fe6982a77f7c2e090f726cfb1fcc6a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1378,6 +1378,11 @@
       "sha256": "11a538b8f08f3b2003141de6b169037cd654c2c92dbfd8e6e93e6bf82eb4e8c0"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+      "type": "file",
+      "sha256": "17d3e8506c1e62a4b843cdb3566af3a78246402f3462305a6b8d8d72d5bf09f4"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_cli_mcp.py",
       "type": "file",
       "sha256": "a1707ebf1d159320d73594d943270aa6b06e9c47008d38870bb7552c865066ae"
@@ -1505,7 +1510,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "2982bca92b8f01bcb472b0ffd3e6d418387b7ea01f258ac07f9c41c4670a5d4d"
+      "sha256": "2ba957b4179b15b475372b9e43bdf820c67fd8dc7a6e0e7136e93f95e1ad694a"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",
