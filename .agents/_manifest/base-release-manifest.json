@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-a2-certificate-capacity-enforcement",
-  "created_at": "2026-08-27T03:50:40Z",
+  "release_id": "aos17-r2-2-a3a-certificate-recovery-compatibility",
+  "created_at": "2026-08-27T04:00:23Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "fa19a11e13fe6982a77f7c2e090f726cfb1fcc6a",
-    "created_from_repository_head": "fa19a11e13fe6982a77f7c2e090f726cfb1fcc6a"
+    "source_commit": "c15948745a24342e6fce91750e8eea72dfdbf537",
+    "created_from_repository_head": "c15948745a24342e6fce91750e8eea72dfdbf537"
   },
   "excluded_scopes": [
     "project/**",
@@ -1376,6 +1376,11 @@
       "path": "_tools/multi_agent_orchestration/test_capacity.py",
       "type": "file",
       "sha256": "11a538b8f08f3b2003141de6b169037cd654c2c92dbfd8e6e93e6bf82eb4e8c0"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+      "type": "file",
+      "sha256": "4b4e28a7ae27ffd518444f7e93e6878c1f2384fba8ca22e870e8450a4fba8160"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
