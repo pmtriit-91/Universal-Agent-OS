@@ -440,8 +440,13 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1
-AUDIT.** Team Lead post-R2 adjudication giữ ROOT-C closed; finite R2.1 graph
+Trạng thái: **REMEDIATION_REQUIRED — R2.2 BOUNDED-OPERABILITY CLOSEOUT.** Team Lead
+final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1 đã đóng
+và mở hai independent root: per-record certificate lineage 4096 chặn terminalization,
+cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm canonical read fail.
+Codex đã reproduce cả hai; finite authority nằm tại
+[`aos17-r2-2-capacity-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md).
+R2.1 finite graph
 `G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1` đã hoàn tất bounded
 implementation, local evidence, cumulative gate `PASS_AFTER_REMEDIATION` và terminal
 alignment. Durable service-issued membership sống qua disposable runtime loss;
@@ -452,6 +457,11 @@ Hosted proof vẫn deferred-owned sang AOS-19; hosted dispatch count R2.1 là `0
 Không có Local-Verified Baseline acceptance, canonical verified release, phase
 acceptance hoặc AOS-18 authority. Terminal artifact hiện hành:
 [`handoff.md`](evolution/aos-17/handoff.md).
+
+R2.2 thực thi tuần tự Root A certificate reserve, Root B bounded live/history,
+fresh V1, cumulative R1 và H1. Maximum Codex-set status là
+`R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.2 AUDIT`; không hosted
+dispatch và không mở AOS-18.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả

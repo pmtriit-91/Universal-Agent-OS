@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1 AUDIT**
+Trạng thái: **REMEDIATION_REQUIRED — R2.2 BOUNDED-OPERABILITY CLOSEOUT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -50,6 +50,15 @@ current authority:
 Trạng thái tối đa do Codex đặt là ceiling ở đầu charter; không có phase completion,
 Local-Verified Baseline acceptance, Team Lead acceptance, verified release, hosted
 proof hoặc AOS-18 authority được tạo.
+
+Team Lead final R2.2 authority tại exact start HEAD `681ceb53` đã supersede R2.1
+post-audit wait state và mở bounded closeout cho hai root độc lập: per-record
+certificate lineage chặn terminalization tại 4096, và per-kind live inventory có thể
+tự ghi record thứ 257 rồi làm global read fail. Codex đã reproduce cả hai trên source
+hiện hành; plan authority và finite decomposition:
+[`analysis/aos17-r2-2-capacity-closeout-plan.md`](analysis/aos17-r2-2-capacity-closeout-plan.md).
+Không có phase completion, Local-Verified Baseline acceptance, verified release,
+hosted proof hoặc AOS-18 authority được tạo.
 
 Kết luận: **PROCEED_WITH_REVISED_SCOPE**. W0 đã handoff tại
 `handoff-69dbf34f0b7c2f5512d9195b`; W1 inventory được claim trên base `6b1fa53`.
@@ -229,6 +238,11 @@ Lead audit kế tiếp; hosted dispatch count giữ `0`.
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
 | W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | R2.1 remediation implemented; awaiting Team Lead post-R2.1 audit; hosted proof deferred-owned |
 
+R2.2 là finite remediation graph bên trong W6:
+`G0 → A0 → A1 → A2 → A3 → B0 → B1 → B2 → B3 → B4a → B4b → B4c → B5 → V1 → R1 → H1`.
+Parent plan chỉ là coordination index; Root A, Root B và verification/closeout là ba
+subplan tối đa tám node, mỗi node có canonical task/Final Review/handoff riêng.
+
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
 Inventory handoff là `handoff-984033bef4a97b8baccf00d3`. Schema task đầu tiên đã
@@ -295,10 +309,15 @@ Current gate evidence:
 [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
 [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).
 
-R2.1 R1 current cumulative review phủ normative checkpoint `c66b3a5` qua R2.1,
+R2.1 R1 historical cumulative review phủ normative checkpoint `c66b3a5` qua R2.1,
 đóng finding B1/B2 trong declared local/versioned envelope và trả
 `PASS_AFTER_REMEDIATION` sau fresh `137/137`, attempt một, zero automatic retry,
-zero timeout. Dependent closeout còn lại chỉ là H1 alignment; H1 không được nâng
+zero timeout. Tại checkpoint R2.1, dependent closeout còn lại chỉ là H1 alignment;
+H1 không được nâng
 status vượt `R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1 AUDIT`.
 Team Lead phải audit exact final HEAD trước mọi acceptance; hosted proof vẫn do owner
 defer sang AOS-19 và AOS-18 vẫn unopened.
+
+R2.2 supersede R2.1 R1 như current transition trigger. Cumulative gate kế tiếp là
+R2.2 R1 sau fresh V1; trước gate đó không được mở H1 terminal handoff, claim phase
+acceptance hoặc mở AOS-18.

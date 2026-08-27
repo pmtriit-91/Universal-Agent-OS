@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-26
+Cập nhật: 2026-08-27
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,8 +8,20 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 `R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1
-  AUDIT`.** Team Lead final post-deliberation authority tại exact start HEAD
+- **AOS-17 `REMEDIATION_REQUIRED — R2.2 BOUNDED-OPERABILITY CLOSEOUT`.** Team Lead
+  final authority tại exact start HEAD `681ceb53` supersede R2.1 post-audit wait
+  state. Start gate đạt Lifecycle `BOUND`, Core `527/527`, Genesis revision `2`
+  confirmed, Context Memory `FRESH`, clean `main`, zero active task và AOS-18
+  unopened. Codex independently reproduce Root A: lineage 4096 admitted nhưng legal
+  terminal revoke cần successor 4097 và rollback; Root B: inventory 256 hợp lệ,
+  supported issue ghi record 257 rồi next canonical read trả `LEASE_INPUT_INVALID`.
+  G0 đã activate finite graph và canonical task; chưa có implementation, V1, R1,
+  H1 hoặc acceptance claim. Authority:
+  [R2.2 plan](../evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md).
+  Hosted dispatch count giữ `0`; AOS-18 chưa mở.
+
+- **Historical AOS-17 R2.1 state; không phải current acceptance authority.** Team
+  Lead final post-deliberation authority tại exact start HEAD
   `1ead543a` giữ R2 làm historical remediation evidence và ROOT-C `CLOSED`. Finite
   graph `G0 → D1 → D2 → T1 → T2 → I1 → V1 → R1 → H1` đã hoàn tất bounded
   implementation, local verification và cumulative review; mechanical Capacity
