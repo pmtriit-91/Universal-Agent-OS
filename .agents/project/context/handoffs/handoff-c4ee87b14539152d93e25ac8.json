@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c4ee87b14539152d93e25ac8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b1-retention-contract-schema",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "2c584bff21eb303ea253f3141560676c881af057",
+  "created_at": "2026-08-27T08:04:03Z",
+  "verified_outcomes": [
+    "B1 defined canonical live limit 256, immutable retirement receipt schema, lease-generation head schema and bounded validators inside existing orchestration ownership; no retirement write path was added.",
+    "Retirement validation binds confirmed project authority, exact record bytes/content hash, original canonical target and the complete ordered admission lineage up to the physical limit 4097.",
+    "Lease generation heads bind an eligible expired/revoked lease and exact retirement receipt; active and unsupported released lease states fail retirement eligibility.",
+    "Focused retention tests passed 13/13, durable admission regression passed 23/23, and a terminal-eligibility mutation was caught by the focused oracle.",
+    "B1 Final Review PASS: Capacity Gate replay was ADMITTED at 365/600 source-test lines, 13/20 cases, four non-generated paths and unchanged direct tools root cardinality 40; Core verified 532/532."
+  ],
+  "unresolved_risks": [
+    "B2 must prove exact two-target lookup and bounded 257-record maintenance inventory without using retirement receipts as current execution authority.",
+    "Per-kind durable closure proof semantics remain intentionally deferred to B4a/B4b/B4c; B1 validators only establish the immutable integrity/authority shell."
+  ],
+  "next_action": "After FRESH refresh, claim B2 exact admitted-record lookup and distinct-create capacity preflight only. Start with a focused failing behavioral test and split B2a/B2b if the 700-line or 24-case envelope is crossed.",
+  "evidence": [
+    {
+      "path": ".agents/core/contracts/orchestration-retirement.schema.json",
+      "sha256": "ea8c6e927e3044f8d0e5f2bc205c03520c79b61a2372e445518f006f2cfc8c5c",
+      "git_commit": "2c584bff21eb303ea253f3141560676c881af057"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-lease-generation-head.schema.json",
+      "sha256": "421b0bfc5df977dcaf62a4d51b796e968d63e8700ed37a335fec49b7f0cfb42a",
+      "git_commit": "2c584bff21eb303ea253f3141560676c881af057"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "8963190664aa96df83dc398e59dd6f57bc5067dde251ceb12a5b8b514dca1152",
+      "git_commit": "2c584bff21eb303ea253f3141560676c881af057"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retention_contract.py",
+      "sha256": "84cbb48e6bbdebf928c2e86f04ac9070e853d0f0fce3f141eafbcf3695acb823",
+      "git_commit": "2c584bff21eb303ea253f3141560676c881af057"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "8d9e99c9e74a9f308987336fffd55922e4351d0575231b74a8200d4deca5d641",
+      "git_commit": "2c584bff21eb303ea253f3141560676c881af057"
+    }
+  ],
+  "content_sha256": "5c02a69f5f5eb507babbfab4dce574cde2cc12b3d59d184d1fd88c18350674d1"
+}
