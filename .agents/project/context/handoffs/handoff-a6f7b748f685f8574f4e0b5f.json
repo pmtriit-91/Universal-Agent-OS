@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a6f7b748f685f8574f4e0b5f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4ca2a-graph-supersession-apply",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "5eed09ac2139eac0aea0f1e29a01dc9229bfb2fe",
+  "created_at": "2026-08-28T03:51:36Z",
+  "verified_outcomes": [
+    "Independent apply-path review accepted strict generation, immutable prior-history publication, durable successor admission, old-admission removal ordering, same-byte no-op behavior and byte-exact canonical preservation after an after-history interruption.",
+    "Focused apply oracle passed 6/6; the aggregate supersession oracle passed 8/8; 14 related graph, admission, transaction, service and recovery drivers passed 190 assertions.",
+    "Two isolated policy mutations were killed, ruff and pyright passed, Capacity Gate measured 136/500 source/test lines, and Lifecycle remained BOUND with 544 manifest entries."
+  ],
+  "unresolved_risks": [
+    "B4c-a2b must still independently review recovery index integrity, discard/restore/finalize actions, stale guards and localized corruption behavior before composite graph supersession is complete.",
+    "B4c-b must still prove and, if required, repair the legacy inventory 256/257 compatibility boundary."
+  ],
+  "next_action": "After FRESH refresh, claim B4c-a2b graph supersession recovery review with an independent focused oracle and a <=500-line capacity envelope.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "5eed09ac2139eac0aea0f1e29a01dc9229bfb2fe"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+      "sha256": "5f09eb7ad5f9d09ed9223d22c94da5b209a972f6c4ec974e40bab590eafcf93e",
+      "git_commit": "5eed09ac2139eac0aea0f1e29a01dc9229bfb2fe"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "d0204d4262e8767c1e1713102c9f7c63959dc96288a2ca308492457fbd722f30",
+      "git_commit": "5eed09ac2139eac0aea0f1e29a01dc9229bfb2fe"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
+      "sha256": "619de49c860c57def4aec4652a6a0f76e9f1efbb59bd2e75a7ac85d5f12f3b44",
+      "git_commit": "5eed09ac2139eac0aea0f1e29a01dc9229bfb2fe"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+      "sha256": "08d5a518d4b95950faeeb067a3126ef35b6080a2b4cd4d1163aaeb24ecd520df",
+      "git_commit": "5eed09ac2139eac0aea0f1e29a01dc9229bfb2fe"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a56fdec99faf29efaf626251a78bea38947ff35ccf9f792342b9b1465f66d3ba",
+      "git_commit": "5eed09ac2139eac0aea0f1e29a01dc9229bfb2fe"
+    }
+  ],
+  "content_sha256": "dd5695a9ab732e104660a95ef72b1009a8d66160fd691afa63c62387f89194ba"
+}
