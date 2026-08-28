@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0fb316b48144b4040e9ce6b2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4cb1-legacy-inventory-repair",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c",
+  "created_at": "2026-08-28T04:29:15Z",
+  "verified_outcomes": [
+    "Exact production-bound 256/257 oracle passed 8/8: byte-unchanged 256 load, exact operations at 256 and 257, prewrite distinct-create blocking, recoverable legacy-257 classification, explicit history-preserving retirement to 256, and exact tamper conflict failure.",
+    "Lease issue and reclaim now run transaction capacity preflight at the correct boundary; reclaim still validates eligibility before capacity, while commit-time preflight remains defense-in-depth.",
+    "Two isolated mutations were killed at the exact conflict-code and legacy-257 preflight assertions; focused related regressions passed 50/50 and all 48 orchestration drivers passed.",
+    "Capacity Gate admitted 6/500 successor growth lines and 226/500 across the split lineage; ruff, pyright and diff checks passed, and Lifecycle remained BOUND with 546 manifest entries."
+  ],
+  "unresolved_risks": [
+    "B5 must still reconcile recover_orphans limits, released-state schema boundary, adapter parity, recovery and package/update preservation across the complete R2.2 graph.",
+    "Fresh V1 full repository verification and cumulative adversarial review remain required before R2.2 release evidence and terminal handoff."
+  ],
+  "next_action": "After a FRESH Context Memory refresh, claim bounded B5 adapter/recovery/update/portability integration and verify the full compatibility matrix without hosted dispatch.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "91ee4efccd60ed0cbd914c19866e4dab4d236c4d1eaac05babd08dbe2ba3a1e9",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "ae8357dfc30a59a47163db9c5b9839013a6aafba7d58b439fbfd2983023bea0e",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_legacy_inventory_compatibility.py",
+      "sha256": "7f0290e84db84fdbf09b53f83ab424b907bc18f32e8467c011377f80503207a1",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+      "sha256": "1f9173b8b919f51beaf86cd8b06b8e6a4b4bc968090c1346261dbb8e5f911fa3",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+      "sha256": "40bc1c34f17e4583bd49a8b565fa752cae5cacd2a3f72910058633bd0dfedf1f",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+      "sha256": "e99c430d740b3ecba44558b78fbee47045015edcd15d43bccd438c9f1937044c",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "dda3db00b35dc304652aaa4684571b7be2894f125607e5d7e46e3f77ebcbb325",
+      "git_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c"
+    }
+  ],
+  "content_sha256": "06ce7459a72493c5c117eb17bb230cd1e058a59f8125485e5d716d657d47135b"
+}

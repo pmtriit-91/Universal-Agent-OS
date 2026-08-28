@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000448",
+  "sequence": 448,
+  "records": [
+    {
+      "id": "aos17-r2-2-b4cb1-legacy-inventory-repair",
+      "title": "Complete legacy live inventory 256/257 repair semantics",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        ".agents/_tools/multi_agent_orchestration/test_legacy_inventory_compatibility.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9daa5da299219a4fee5f272bf1b654d740910b5c",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T04:19:14Z",
+      "updated_at": "2026-08-28T04:29:15Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-26199cba4b4dc8ae089ba749.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        ".agents/_tools/multi_agent_orchestration/test_legacy_inventory_compatibility.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000447",
+  "successor": null
+}
