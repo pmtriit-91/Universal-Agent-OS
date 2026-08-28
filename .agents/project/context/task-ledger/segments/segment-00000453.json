@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000453",
+  "sequence": 453,
+  "records": [
+    {
+      "id": "aos17-r2-2-r1-cumulative-review",
+      "title": "Run the fresh cumulative adversarial review gate through AOS-17 R2.2",
+      "owner": "Agent OS Codex reviewer",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
+      ],
+      "base_commit": "c78dda2294658f6cce21456d1e4694308294ca0f",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T07:36:23Z",
+      "updated_at": "2026-08-28T07:50:50Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-68ada1186b50d9cd45f16ec6.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
+        ".agents/workflows/reviewer.md",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000452",
+  "successor": null
+}

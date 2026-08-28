@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-r1-cumulative-review",
-      "title": "Run the fresh cumulative adversarial review gate through AOS-17 R2.2",
-      "owner": "Agent OS Codex reviewer",
-      "scope": [
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
-      ],
-      "base_commit": "0ec2ce258298d90e3b7bf13651d60b2c5c870001",
-      "status": "active",
-      "claimed_at": "2026-08-28T07:36:23Z",
-      "updated_at": "2026-08-28T07:47:37Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-68ada1186b50d9cd45f16ec6.json",
-        "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
-        ".agents/workflows/reviewer.md",
-        "docs/work-governance-contract.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a2651ec9301fb69f60b4d5b4d8419b8defd65a244d7f55acdf01a73c281f5f86"
+    "sha256": "bafb07f94c40621f5a52725e5c0b9442ba60edd7226415b5d13e440709a25f04"
   }
 }
