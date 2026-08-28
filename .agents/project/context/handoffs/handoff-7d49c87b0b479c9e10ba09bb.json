@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7d49c87b0b479c9e10ba09bb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4ca2b-graph-supersession-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "5efd306004f4b9ea0bd3c1cd32397d8febe904e8",
+  "created_at": "2026-08-28T04:04:06Z",
+  "verified_outcomes": [
+    "Independent recovery review found and repaired a fresh root: a re-hashed recovery index could change plan identity without matching the published retirement bundle, allowing an unrelated discard-history disposition.",
+    "Recovery now binds exact transaction, plan, old record, closure proof, successor certificate, bounded paths, archived lineage and postconditions; all four interruption stages converge deterministically and stale or locally corrupt state fails closed.",
+    "Focused recovery oracle passed 7/7, aggregate supersession passed 8/8, related regressions passed 197 assertions, all 47 orchestration drivers passed, two isolated mutations were killed, ruff/pyright passed, Capacity Gate measured 310/500 lines, and Lifecycle remained BOUND with 545 entries."
+  ],
+  "unresolved_risks": [
+    "B4c-b must still prove and, if required, repair exact-256 and valid legacy-257 inventory compatibility, including the exact LEGACY_INVENTORY_CONFLICT fail-closed code for tampered/conflicting state.",
+    "B5 integration and full V1 verification remain required before R2.2 release evidence can be assembled."
+  ],
+  "next_action": "After FRESH refresh, claim B4c-b legacy 256/257 compatibility and repair with focused production-bound oracles and a <=500-line capacity envelope.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "5efd306004f4b9ea0bd3c1cd32397d8febe904e8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+      "sha256": "29ca7377a88362e0c54f3858691ee4657e939c2e037a633639a51944cd8e9379",
+      "git_commit": "5efd306004f4b9ea0bd3c1cd32397d8febe904e8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "d0204d4262e8767c1e1713102c9f7c63959dc96288a2ca308492457fbd722f30",
+      "git_commit": "5efd306004f4b9ea0bd3c1cd32397d8febe904e8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_recovery.py",
+      "sha256": "2bc5c98d13221959d3ba6748aedc21c34f1e33011c69cc8d502c08b8f44fc924",
+      "git_commit": "5efd306004f4b9ea0bd3c1cd32397d8febe904e8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+      "sha256": "08d5a518d4b95950faeeb067a3126ef35b6080a2b4cd4d1163aaeb24ecd520df",
+      "git_commit": "5efd306004f4b9ea0bd3c1cd32397d8febe904e8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b83933ec4e76af284398cdede28abe9a93e83993d7793098f4ba4fa876ec6f4d",
+      "git_commit": "5efd306004f4b9ea0bd3c1cd32397d8febe904e8"
+    }
+  ],
+  "content_sha256": "07a62504dc95f082f22eee9d49a7d3ff9ff591e5e8dc398abb648d2772d0e0eb"
+}
