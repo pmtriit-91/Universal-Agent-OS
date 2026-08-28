@@ -36,6 +36,7 @@ from multi_agent_orchestration.recovery import (
     recover_orphans,
     recovery_candidate,
 )
+from multi_agent_orchestration.retirement import RetirementTransactions
 from multi_agent_orchestration.transactions import OrchestrationTransactions
 from multi_agent_orchestration.validation import assess_relation
 
@@ -48,6 +49,7 @@ class OrchestrationService:
     def __init__(self, agent_root: Path, head_reader: Callable[[], str | None], now: Callable[[], datetime]) -> None:
         self._agent_root = Path(agent_root)
         self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now, self._project_authority_snapshot)
+        self._retirement = RetirementTransactions(self._transactions)
         self._issued_authorities: dict[str, dict[str, Any]] = {}
         self._issued_context_snapshots: dict[str, dict[str, Any]] = {}
         self._issued_graphs: dict[str, dict[str, str]] = {}
@@ -527,6 +529,12 @@ class OrchestrationService:
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
         return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id, admission_validator=self._recovery_admission)
+
+    def plan_retirement(self, kind: str, record_id: str, expiry_seconds: int = 900) -> dict[str, Any]:
+        return self._retirement.plan(kind, record_id, expiry_seconds)
+
+    def apply_retirement(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
+        return self._retirement.apply(plan, confirm, test_fail_stage=test_fail_stage)
 
     def _recovery_admission(self, target: str, record: bytes) -> dict[str, Any]:
         kind = state_record_kind(target)
