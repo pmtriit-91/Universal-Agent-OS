@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-b4bb-validation-completion-history",
+      "title": "Preserve validation closure and prevent archived completion authority",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_validation_completion_history.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3e1867a6642e279782d53aed4d35c8b0745ae945",
+      "status": "active",
+      "claimed_at": "2026-08-28T03:01:06Z",
+      "updated_at": "2026-08-28T03:01:06Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/project/context/handoffs/handoff-d33532113f37116f23a5bf6d.json",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/_tools/context_memory/handoff_validation.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/service.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
