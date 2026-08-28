@@ -18,6 +18,7 @@ from agent_os_transaction_lock import (
 )
 from multi_agent_orchestration.attempts import transition_attempt
 from multi_agent_orchestration.contracts import (
+    LIVE_RECORD_LIMIT,
     canonical_bytes,
     content_hash,
     state_record_kind,
@@ -291,7 +292,7 @@ def _time(value: Any) -> datetime | None:
 
 def recover_orphans(leases: Any, attempts: Any, observed_at: str) -> dict[str, Any]:
     observed = _time(observed_at)
-    if not isinstance(leases, list) or not isinstance(attempts, list) or len(leases) > 256 or len(attempts) > 512 or observed is None or any(validate_record("lease", item) for item in leases) or any(validate_record("attempt", item) for item in attempts):
+    if not isinstance(leases, list) or not isinstance(attempts, list) or len(leases) > LIVE_RECORD_LIMIT + 1 or len(attempts) > LIVE_RECORD_LIMIT + 1 or observed is None or any(validate_record("lease", item) for item in leases) or any(validate_record("attempt", item) for item in attempts):
         return _fail("RECOVERY_RECORD_INVALID")
     if len({item["lease_id"] for item in leases}) != len(leases) or len({item["attempt_id"] for item in attempts}) != len(attempts):
         return _fail("RECOVERY_RECORD_INVALID")

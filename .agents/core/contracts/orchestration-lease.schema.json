@@ -18,7 +18,7 @@
     "expires_at": {"type": "string", "format": "date-time"},
     "heartbeat_at": {"type": ["string", "null"], "format": "date-time"},
     "renewal_count": {"type": "integer", "minimum": 0, "maximum": 64},
-    "status": {"type": "string", "enum": ["active", "released", "revoked", "expired"]},
+    "status": {"type": "string", "enum": ["active", "revoked", "expired"]},
     "authority_sha256": {"$ref": "#/$defs/sha256"},
     "privacy": {"$ref": "#/$defs/privacy"},
     "content_sha256": {"$ref": "#/$defs/sha256"}
