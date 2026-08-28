@@ -100,14 +100,34 @@ class RetirementTransactions:
         identifier = KINDS.get(kind)
         if identifier is None or not isinstance(record_id, str) or SAFE_ID.fullmatch(record_id) is None or not record_id.startswith(f"{kind}-"):
             return _failure("RETIREMENT_TARGET_INVALID")
-        if kind not in {"lease", "attempt", "validation"}:
+        if kind not in {"graph", "lease", "attempt", "validation"}:
             return _failure("RETIREMENT_KIND_NOT_YET_SUPPORTED")
         exact, error = self.transactions._exact_record(kind, identifier, record_id)
         if exact is None:
             return _failure(error or "RETIREMENT_TARGET_NOT_FOUND")
         target, record = exact
         successor: tuple[str, dict[str, Any]] | None = None
-        if kind == "lease":
+        if kind == "graph":
+            if target != f"graphs/{record_id}.json":
+                return _failure("RETIREMENT_RECORD_INELIGIBLE")
+            graphs, graph_error = self.transactions._record_inventory("graph", "graph_id")
+            if graph_error is not None:
+                return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
+            same_project = [(relative, item) for relative, item in graphs if item.get("project_id") == record.get("project_id")]
+            generations: dict[int, list[tuple[str, dict[str, Any]]]] = {}
+            for item in same_project:
+                generations.setdefault(item[1]["generation"], []).append(item)
+            if any(len(items) != 1 for items in generations.values()):
+                return _failure("RETIREMENT_GRAPH_AUTHORITY_AMBIGUOUS")
+            canonical = [item for item in same_project if item[0] == "graph.json"]
+            maximum = max(generations) if generations else record["generation"]
+            if canonical and canonical[0][1]["generation"] != maximum:
+                return _failure("RETIREMENT_GRAPH_AUTHORITY_AMBIGUOUS")
+            successor = canonical[0] if canonical else generations[maximum][0]
+            if successor[1]["generation"] <= record["generation"]:
+                return _failure("RETIREMENT_RECORD_INELIGIBLE")
+            eligibility = "graph-superseded"
+        elif kind == "lease":
             if record.get("status") not in {"expired", "revoked"}:
                 return _failure("RETIREMENT_RECORD_INELIGIBLE")
             dependent = self.transactions.lease_dependents(record)
@@ -167,7 +187,9 @@ class RetirementTransactions:
         certificates = sorted(certificates, key=lambda item: item["admission_sequence"])
         latest = certificates[-1]
         latest_path = admission_certificate_path(latest)
-        if kind == "validation" or kind == "attempt" and record.get("status") == "succeeded":
+        if kind == "graph":
+            closure = {"kind": "admitted-successor", "reference": successor[0], "sha256": _hash(document_bytes(successor[1]))}
+        elif kind == "validation" or kind == "attempt" and record.get("status") == "succeeded":
             closure = closure_proof
         else:
             closure = {"kind": "terminal-admission", "reference": latest_path, "sha256": _hash(document_bytes(latest))} if successor is None else {"kind": "admitted-successor", "reference": successor[0], "sha256": _hash(document_bytes(successor[1]))}
