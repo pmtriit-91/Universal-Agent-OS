@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-68ada1186b50d9cd45f16ec6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-v1-fresh-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "087ddd621cc426011c8bf79d80567c978f51edcc",
+  "created_at": "2026-08-28T07:32:23Z",
+  "verified_outcomes": [
+    "Fresh full orchestration discovery passed 678/678 assertions across 50/50 drivers, including adversarial 20/20 and orchestration portability/recovery 19/19.",
+    "Fresh behavioral registry tuple passed 67/67 and standalone portability passed 83/83 across 11/11 shards; every accepted tuple used attempt one with zero automatic retry.",
+    "Canonical package/update/fresh-service preservation passed 13/13 and the mandatory R2.2 matrix binds 56/56 Root A, Root B and compatibility oracles to exact witnesses.",
+    "Lifecycle is BOUND, Core has 548 verified entries, Genesis revision 2 is confirmed with constitutional authority, Context Memory was FRESH, and hosted dispatch count is zero."
+  ],
+  "unresolved_risks": [
+    "V1 is local declared-envelope evidence only; it does not establish hosted platform proof or absolute safety outside the observed sample.",
+    "Fresh R2.2 cumulative adversarial review remains required and may still return REMEDIATION_REQUIRED or NEW_ROOT.",
+    "Team Lead post-R2.2 audit remains the acceptance authority; Codex cannot self-accept AOS-17."
+  ],
+  "next_action": "Refresh Context Memory, claim R1, resolve the reviewer workflow and adversarially falsify the complete normative AOS-17 history through R2.2 against V1 source/runtime evidence.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
+      "sha256": "10542b00971cc61d67e5e93322eb64c17d29bd04c5f2bbeb26120dcd4038b6e9",
+      "git_commit": "087ddd621cc426011c8bf79d80567c978f51edcc"
+    }
+  ],
+  "content_sha256": "62651a76a0c35b3bca1c5dea4984a7ea98576efd279954860a07f70b850af9f1"
+}

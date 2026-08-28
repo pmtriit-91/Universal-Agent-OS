@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000452",
+  "sequence": 452,
+  "records": [
+    {
+      "id": "aos17-r2-2-v1-fresh-verification",
+      "title": "Run and record the fresh local AOS-17 R2.2 verification envelope",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json"
+      ],
+      "base_commit": "087ddd621cc426011c8bf79d80567c978f51edcc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T07:13:20Z",
+      "updated_at": "2026-08-28T07:32:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-68869fa359ac6ea464149dd5.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-certificate-capacity-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000451",
+  "successor": null
+}
