@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b5a-recovery-schema-alignment",
-  "created_at": "2026-08-28T06:38:49Z",
+  "release_id": "aos17-r2-2-b5b1-adapter-retirement-parity",
+  "created_at": "2026-08-28T06:50:08Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "d8e82d30ab8c25518f1493eaf4e6ec5ac16f5a69"
+    "created_from_repository_head": "54dcd7eea4c71e961d01b1b4b8513462f3369671"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "994d99678f65dd34f0811cfec8f7c7d1bbfa90f1718363baab98bca368425b96"
+      "sha256": "650fd3799eac01e531cd8826e0db8a298ed8d1b2ded0426f627d9ba6bb7b7c2a"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "f84bb95a155e28606d4cd4f4c15097d1215b7a6bcd6fa0c7be7f31883a1594d2"
+      "sha256": "f1cda6c0943ad23d52b5221467f2d36c3da9d8dcbcc65fd21defb71cd9f02c26"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -1386,6 +1386,11 @@
       "path": "_tools/multi_agent_orchestration/test_authority_persistence.py",
       "type": "file",
       "sha256": "6988f6ba458d84facd486f7575075eea5a2782ab7ba411e7e205142ef122dfa7"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_b5_adapter_retirement_parity.py",
+      "type": "file",
+      "sha256": "6edf52dbfcf3d6edb9c7829e91d0a28ec2d58c1bb4e290a733039870acd27a1b"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_b5_recovery_schema_alignment.py",

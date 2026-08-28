@@ -119,10 +119,18 @@ def orchestration_dispatch(
         )
     if action == "plan" and operation == "recovery" and set(envelope) == {"operation", "transaction_id"}:
         return service.plan_recovery(envelope["transaction_id"])
+    if action == "plan" and operation == "retirement" and {"operation", "kind", "record_id"} <= set(envelope) <= {"operation", "kind", "record_id", "expiry_seconds", "closure_proof"}:
+        return service.plan_retirement(envelope["kind"], envelope["record_id"], envelope.get("expiry_seconds", 900), envelope.get("closure_proof"))
+    if action == "plan" and operation == "retirement-recovery" and set(envelope) == {"operation", "transaction_id"}:
+        return service.plan_retirement_recovery(envelope["transaction_id"])
     if action == "apply" and operation == "state" and set(envelope) == {"operation", "plan", "state_sha256"}:
         return service.apply_state(envelope["plan"], confirm, envelope["state_sha256"])
     if action == "apply" and operation == "recovery" and set(envelope) == {"operation", "plan"}:
         return service.apply_recovery(envelope["plan"], confirm)
+    if action == "apply" and operation == "retirement" and set(envelope) == {"operation", "plan"}:
+        return service.apply_retirement(envelope["plan"], confirm)
+    if action == "apply" and operation == "retirement-recovery" and set(envelope) == {"operation", "plan"}:
+        return service.apply_retirement_recovery(envelope["plan"], confirm)
     return {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"]}
 
 

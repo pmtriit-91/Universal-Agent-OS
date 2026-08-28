@@ -328,10 +328,18 @@ def orchestration_call(
         )
     if action == "plan" and operation == "recovery" and set(envelope) == {"operation", "transaction_id"}:
         return service.plan_recovery(envelope["transaction_id"])
+    if action == "plan" and operation == "retirement" and {"operation", "kind", "record_id"} <= set(envelope) <= {"operation", "kind", "record_id", "expiry_seconds", "closure_proof"}:
+        return service.plan_retirement(envelope["kind"], envelope["record_id"], envelope.get("expiry_seconds", 900), envelope.get("closure_proof"))
+    if action == "plan" and operation == "retirement-recovery" and set(envelope) == {"operation", "transaction_id"}:
+        return service.plan_retirement_recovery(envelope["transaction_id"])
     if action == "apply" and operation == "state" and set(envelope) == {"operation", "plan", "state_sha256"}:
         return service.apply_state(envelope["plan"], confirm, envelope["state_sha256"])
     if action == "apply" and operation == "recovery" and set(envelope) == {"operation", "plan"}:
         return service.apply_recovery(envelope["plan"], confirm)
+    if action == "apply" and operation == "retirement" and set(envelope) == {"operation", "plan"}:
+        return service.apply_retirement(envelope["plan"], confirm)
+    if action == "apply" and operation == "retirement-recovery" and set(envelope) == {"operation", "plan"}:
+        return service.apply_retirement_recovery(envelope["plan"], confirm)
     return {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"]}
 
 
@@ -439,8 +447,8 @@ _AUTHORITY = _closed_schema(
 _CHALLENGE_AUTHORITY = _closed_schema(["expected_authority_sha256"], {"expected_authority_sha256": _HASH})
 ORCHESTRATION_TOOLS = [
     {"name": "agent_os/orchestration_read", "description": "Read canonical orchestration authority or a deterministic ready set without writing.", "inputSchema": _closed_schema(["payload"], {"payload": _OBJECT})},
-    {"name": "agent_os/orchestration_plan", "description": "Plan a guarded orchestration state write or interrupted-transaction recovery without applying it.", "inputSchema": _closed_schema(["payload"], {"payload": _OBJECT})},
-    {"name": "agent_os/orchestration_apply", "description": "Apply one reviewed orchestration state or recovery plan with explicit confirmation.", "inputSchema": _closed_schema(["payload", "confirm"], {"payload": _OBJECT, "confirm": {"const": True}})},
+    {"name": "agent_os/orchestration_plan", "description": "Plan a guarded orchestration state write, retirement or interrupted-transaction recovery without applying it.", "inputSchema": _closed_schema(["payload"], {"payload": _OBJECT})},
+    {"name": "agent_os/orchestration_apply", "description": "Apply one reviewed orchestration state, retirement or recovery plan with explicit confirmation.", "inputSchema": _closed_schema(["payload", "confirm"], {"payload": _OBJECT, "confirm": {"const": True}})},
 ]
 REASONING_TOOLS = [
     {"name": "agent_os/reasoning_validate", "description": "Validate one governed-reasoning artifact without writing.", "inputSchema": _closed_schema(["kind", "artifact"], {"kind": {"type": "string", "enum": ["request", "plan", "challenge", "decision", "policy"]}, "artifact": _OBJECT})},
