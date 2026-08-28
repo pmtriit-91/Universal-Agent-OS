@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-2-b4ba-attempt-history-retry` — Preserve terminal attempt history and exact archived retry lineage (owner: `Agent OS Codex`, base: `bfee8ed23f62`)
+- `aos17-r2-2-b4ba-attempt-history-retry` — Preserve terminal attempt history and exact archived retry lineage (owner: `Agent OS Codex`, base: `7eb8a69da420`)

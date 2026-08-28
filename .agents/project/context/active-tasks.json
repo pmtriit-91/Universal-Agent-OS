@@ -13,17 +13,19 @@
         ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "bfee8ed23f62d1047bf47577c3fe3abdc3f94047",
+      "base_commit": "7eb8a69da4202f36ccdf08827eb35a97c47bf555",
       "status": "active",
       "claimed_at": "2026-08-28T02:41:24Z",
-      "updated_at": "2026-08-28T02:41:24Z",
+      "updated_at": "2026-08-28T02:46:36Z",
       "evidence": [
         "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
         ".agents/core/contracts/orchestration-retirement.schema.json",
         ".agents/_tools/multi_agent_orchestration/retirement.py",
         ".agents/_tools/multi_agent_orchestration/transactions.py",
         ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/project/context/handoffs/handoff-2e17c7b4641d9f7383010b58.json"
+        ".agents/project/context/handoffs/handoff-2e17c7b4641d9f7383010b58.json",
+        ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
