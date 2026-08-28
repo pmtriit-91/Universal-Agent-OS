@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000434",
+  "sequence": 434,
+  "records": [
+    {
+      "id": "aos17-r2-2-b3a-retirement-plan-apply",
+      "title": "Implement bounded retirement planning and history-first apply",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "59b15ff4ec79df770b97c974165edfa992597b36",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T01:27:14Z",
+      "updated_at": "2026-08-28T01:39:24Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/project/context/handoffs/handoff-472e0fd1f6dae730df3dd9c4.json",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000433",
+  "successor": null
+}

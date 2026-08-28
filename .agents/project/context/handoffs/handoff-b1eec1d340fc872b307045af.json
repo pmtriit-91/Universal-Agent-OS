@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b1eec1d340fc872b307045af",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b3a-retirement-plan-apply",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "59b15ff4ec79df770b97c974165edfa992597b36",
+  "created_at": "2026-08-28T01:39:24Z",
+  "verified_outcomes": [
+    "B3a adds read-only, expiring and integrity-bound explicit retirement plans for exact admitted terminal leases; active leases and unsupported per-kind semantics fail closed without writes.",
+    "Confirmed apply revalidates the exact live record, authority and complete admission-file hashes under lock, stages a byte-preserving application-owned history bundle, validates its receipt, atomically publishes history, verifies it, then removes exact live and admission membership without appending a certificate.",
+    "The immutable retirement receipt binds original target, record hashes, admission count/latest certificate/lineage, terminal-admission closure, authority, plan and transaction; runtime deletion leaves history authority intact and unrelated corrupt history is localized.",
+    "Focused B3a tests passed 17/17 and all 38 orchestration drivers passed with per-driver timeout; durable admission contract/commit/recovery checks passed 23/23, 14/14 and 18/18.",
+    "B3a Final Review PASS: eligibility-widening and live-before-publish mutations were caught; Capacity Gate ADMITTED at 350/500 source-test growth lines, 17/20 cases, three non-generated paths and unchanged direct tools-root cardinality 40; Core verified 535/535."
+  ],
+  "unresolved_risks": [
+    "B3b must converge crash-after-history-publish states and finalize history-complete/live-absent states from the durable retirement index without trusting runtime as authority.",
+    "Lease generation heads, dependent closure, attempt/validation completion proof and graph supersession remain intentionally fail-closed for B4a/B4b/B4c."
+  ],
+  "next_action": "After FRESH refresh, claim B3b retirement recovery only. Preserve the B3a byte order: verified immutable history publication precedes exact live/admission removal; recovery must never append admission membership or erase history.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "4ce1828cffbb79f14863e77e3616a1fb321ce771b02ac50744a4877bb91d89d0",
+      "git_commit": "59b15ff4ec79df770b97c974165edfa992597b36"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "4d197d55f8b972a87f55df98c59a0a63ba9ef80af2aaa9c7a2f909cc6d4acfd6",
+      "git_commit": "59b15ff4ec79df770b97c974165edfa992597b36"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+      "sha256": "8c89fd9f62fca31f3e097ea1b5c9646b974dd03aed0836618dfbaeeb6356a731",
+      "git_commit": "59b15ff4ec79df770b97c974165edfa992597b36"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "108992d394d1f0648c01a372c96801797db31f49edee736a31de96a230833a07",
+      "git_commit": "59b15ff4ec79df770b97c974165edfa992597b36"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "59b15ff4ec79df770b97c974165edfa992597b36"
+    }
+  ],
+  "content_sha256": "7ae8c36e5edbb56b6a65c8bf1eba9e4bd6fb83f455d9f78982a8630f4892fd23"
+}
