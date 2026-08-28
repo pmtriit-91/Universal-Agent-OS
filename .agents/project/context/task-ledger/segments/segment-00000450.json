@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000450",
+  "sequence": 450,
+  "records": [
+    {
+      "id": "aos17-r2-2-b5b1-adapter-retirement-parity",
+      "title": "Expose retirement plan apply and recovery through thin CLI and MCP adapters",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_b5_adapter_retirement_parity.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "11fe5d699c2f9ec7de27d89be4239517621bbe20",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T06:46:23Z",
+      "updated_at": "2026-08-28T06:51:56Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c27a0a54ed6d75a5f186ee6a.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_b5_adapter_retirement_parity.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000449",
+  "successor": null
+}

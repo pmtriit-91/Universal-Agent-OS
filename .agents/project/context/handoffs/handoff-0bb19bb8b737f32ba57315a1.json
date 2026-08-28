@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0bb19bb8b737f32ba57315a1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b5b1-adapter-retirement-parity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "11fe5d699c2f9ec7de27d89be4239517621bbe20",
+  "created_at": "2026-08-28T06:51:56Z",
+  "verified_outcomes": [
+    "Thin CLI and MCP adapters now expose canonical retirement and retirement-recovery plan/apply operations without implementing domain semantics.",
+    "Direct, CLI and MCP plan, confirmation-required, confirmed apply, recovery and resulting state parity passed 12/12 from identical canonical pre-state.",
+    "Existing CLI/MCP and retirement transaction/recovery regression passed 50/50; total focused verification passed 62/62.",
+    "Two isolated route mutations and stale MCP descriptions were detected; diff lint and Pyright passed, manifest binds 548 entries and lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "B5b2 still must prove fresh-service and package/update/rollback preserve live state, history, admission lineage, retirement receipts and generation heads.",
+    "Hosted CI remains owner-deferred; this adapter evidence is local only."
+  ],
+  "next_action": "After FRESH refresh, claim a separate <=500-line B5b2 preservation oracle around canonical update/apply/rollback and fresh OrchestrationService rehydration; change lifecycle source only if the new test exposes a real preservation gap.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "650fd3799eac01e531cd8826e0db8a298ed8d1b2ded0426f627d9ba6bb7b7c2a",
+      "git_commit": "11fe5d699c2f9ec7de27d89be4239517621bbe20"
+    },
+    {
+      "path": ".agents/_tools/agent_os_mcp_server.py",
+      "sha256": "f1cda6c0943ad23d52b5221467f2d36c3da9d8dcbcc65fd21defb71cd9f02c26",
+      "git_commit": "11fe5d699c2f9ec7de27d89be4239517621bbe20"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_b5_adapter_retirement_parity.py",
+      "sha256": "6edf52dbfcf3d6edb9c7829e91d0a28ec2d58c1bb4e290a733039870acd27a1b",
+      "git_commit": "11fe5d699c2f9ec7de27d89be4239517621bbe20"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "74dc431d9ecb8cb6e829e8e69a840551687b880f5a9e4d5f6b254ef8483aad84",
+      "git_commit": "11fe5d699c2f9ec7de27d89be4239517621bbe20"
+    }
+  ],
+  "content_sha256": "54b9f21e9295c14972db28df3ce844f112695bc2ab4106fda0dca0c0bbac0218"
+}
