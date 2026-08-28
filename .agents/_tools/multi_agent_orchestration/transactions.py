@@ -37,8 +37,8 @@ from multi_agent_orchestration.contracts import (
     document_bytes,
     validate_admission_certificate,
     validate_lease_generation_head,
-    validate_retirement_receipt,
     validate_record,
+    validate_retirement_receipt,
 )
 from multi_agent_orchestration.leases import (
     expire_lease,
@@ -212,25 +212,27 @@ class OrchestrationTransactions:
             return [], "LEGACY_INVENTORY_CONFLICT"
         if not candidates:
             return [], None
+        legacy_overflow = len(candidates) == self.live_record_limit + 1
+        invalid = "LEGACY_INVENTORY_CONFLICT" if legacy_overflow else f"{kind.upper()}_ADMISSION_STATE_INVALID"
         authority = self._authority()
         if authority is None:
-            return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
+            return [], invalid
         records: list[tuple[str, dict[str, Any]]] = []
         for relative, path in candidates:
             current = self._current(path)
             if current is None or current[0] is None:
-                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
+                return [], invalid
             try:
                 document = json.loads(current[0].decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
-                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
+                return [], invalid
             if validate_record(kind, document):
-                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
+                return [], invalid
             if not self._admission(kind, relative, document, authority).get("ok"):
-                return [], f"{kind.upper()}_ADMISSION_STATE_INVALID"
+                return [], invalid
             records.append((relative, document))
         if len({record[identifier] for _, record in records}) != len(records):
-            return [], "LIVE_INVENTORY_CONFLICT"
+            return [], "LEGACY_INVENTORY_CONFLICT" if legacy_overflow else "LIVE_INVENTORY_CONFLICT"
         return records, None
 
     def _exact_record(
