@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "handoff-30eb9cc3ef57dfe2cef01714",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4ca1-stale-graph-retirement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "b98fb4ea1dda043417f46f6244f0a4ceb0da9fb5",
+  "created_at": "2026-08-28T03:28:30Z",
+  "verified_outcomes": [
+    "Explicit graph retirement now accepts only plural graph snapshots with one verified admitted successor at a strictly higher generation.",
+    "The only-current graph, canonical graph target, equal-generation conflict and canonical-not-maximum ambiguity fail closed; history cannot reauthorize the retired graph.",
+    "Focused graph retirement passed 7/7, related retention/transaction/recovery suites passed 43/43, all 44 orchestration drivers passed, two isolated policy mutations were killed, ruff and pyright passed, Capacity Gate measured 121/500 source/test lines, and Lifecycle remained BOUND with 541 manifest entries."
+  ],
+  "unresolved_risks": [
+    "Changed canonical graph.json replacement still needs a composite supersession transaction that preserves the prior graph before publishing the successor and supports deterministic recovery.",
+    "Legacy 256/257 compatibility and explicit retirement escape remain for the later B4c-b child."
+  ],
+  "next_action": "After FRESH refresh, claim B4c-a2 composite canonical graph supersession with exact transaction/recovery scope, focused crash-window oracles, <=500 source/test lines, Final Review and independent handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "45691851785fb267748b199acd505b7764ed89bdfe84619d8bcf1d60a725bc88",
+      "git_commit": "b98fb4ea1dda043417f46f6244f0a4ceb0da9fb5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+      "sha256": "55783c2c65e88e56090fe8cff7e9d39edf6eb3ff966f173923287a88d699b33c",
+      "git_commit": "b98fb4ea1dda043417f46f6244f0a4ceb0da9fb5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ecba528c3db4087e50cf03a0e6c059472dea24158c168bac90c41f31d91fc677",
+      "git_commit": "b98fb4ea1dda043417f46f6244f0a4ceb0da9fb5"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "b98fb4ea1dda043417f46f6244f0a4ceb0da9fb5"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-93befc97e5b9984712075f34.json",
+      "sha256": "ef4c1c69bc84e8878d1aee31b2ca03f6dac82012fbf42ee73689ccd94ac247ea",
+      "git_commit": "b98fb4ea1dda043417f46f6244f0a4ceb0da9fb5"
+    }
+  ],
+  "content_sha256": "6b234a17ce0563cfa81a3191330531ee3ad79c200db64906e7793080262bb2cd"
+}

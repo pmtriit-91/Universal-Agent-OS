@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000443",
+  "sequence": 443,
+  "records": [
+    {
+      "id": "aos17-r2-2-b4ca1-stale-graph-retirement",
+      "title": "Retire only unambiguously superseded plural graph snapshots",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b98fb4ea1dda043417f46f6244f0a4ceb0da9fb5",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T03:22:16Z",
+      "updated_at": "2026-08-28T03:28:30Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-93befc97e5b9984712075f34.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000442",
+  "successor": null
+}
