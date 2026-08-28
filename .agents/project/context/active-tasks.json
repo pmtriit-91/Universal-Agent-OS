@@ -1,30 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-b4ba-regression-contract",
-      "title": "Align retirement regression oracle with exact attempt support",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "19cddaa51cf21cd142d738b4cfb33cfcb1df2884",
-      "status": "active",
-      "claimed_at": "2026-08-28T02:52:55Z",
-      "updated_at": "2026-08-28T02:52:55Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-a3345f7ff29c89a45a814c63.json",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
-        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "638849fbeff2ee36b9464c35462c6bbc54e89b8f2eeebd5a0cdcfdfcccfb80fb"
+    "sha256": "3155f6903de8d730332d63f67419a5f002c9c77c970246f6717605c2f28ac5a4"
   }
 }

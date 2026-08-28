@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d33532113f37116f23a5bf6d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4ba-regression-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "57eab60010bf2699c259d94ade8f77af4296e917",
+  "created_at": "2026-08-28T02:56:11Z",
+  "verified_outcomes": [
+    "The stale pre-B4b regression assertion now verifies that a missing exact attempt fails closed with ATTEMPT_NOT_ADMITTED instead of claiming the entire attempt kind is unsupported.",
+    "Focused retirement transaction verification passed 17/17 and all 42 orchestration test drivers passed once with zero automatic retry.",
+    "Four isolated B4b-a semantic mutations were killed: missing successor proof, weakened succeeded proof guard, archived transition access and stale-lease-only retry authority.",
+    "Regression-contract Capacity Gate remained ADMITTED at zero net source-test growth; generated manifest contains 539 entries and direct tools-root cardinality remains 40."
+  ],
+  "unresolved_risks": [
+    "B4b-b still must implement durable validation retirement, completion/handoff proof, sequential validation-before-attempt closure and archived completion non-reauthorization.",
+    "Hosted CI remains owner-deferred; all evidence in this checkpoint is local and must not be represented as hosted proof."
+  ],
+  "next_action": "After FRESH refresh, claim B4b-b validation/completion retirement as a separate <=500-line behavior task with focused cases, isolated mutation oracle, full orchestration regression, Final Review and independent handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+      "sha256": "40bc1c34f17e4583bd49a8b565fa752cae5cacd2a3f72910058633bd0dfedf1f",
+      "git_commit": "57eab60010bf2699c259d94ade8f77af4296e917"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "5948df5fcd000a612386ef2dd5443842d30ba216fb1b230569a3f2bf897c9ca4",
+      "git_commit": "57eab60010bf2699c259d94ade8f77af4296e917"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-a3345f7ff29c89a45a814c63.json",
+      "sha256": "9e4c2e25b217e4c6b90f572a3fe5dedb6b816f95e43dde35f72b3eac70014b1d",
+      "git_commit": "57eab60010bf2699c259d94ade8f77af4296e917"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+      "sha256": "55d1729f45e8c3eec8226fca72e780cbac9fd14ac0f9a477e1282636d16dc393",
+      "git_commit": "57eab60010bf2699c259d94ade8f77af4296e917"
+    }
+  ],
+  "content_sha256": "e7e430ba9078dcc60f3204efe81fcb5a43766ec64a83da67231d67e49831fefb"
+}
