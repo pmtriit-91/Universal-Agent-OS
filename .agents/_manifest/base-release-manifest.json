@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b3c-exact-history-verification",
-  "created_at": "2026-08-28T01:55:05Z",
+  "release_id": "aos17-r2-2-b4a-lease-generation-history",
+  "created_at": "2026-08-28T02:18:30Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "c0a6d7a14b739033b8631e362dcb6bf3c2d34221",
-    "created_from_repository_head": "c0a6d7a14b739033b8631e362dcb6bf3c2d34221"
+    "source_commit": "68f80089bd6d5ed4ab87ff12b1d63ce1faa8d97a",
+    "created_from_repository_head": "68f80089bd6d5ed4ab87ff12b1d63ce1faa8d97a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1315,7 +1315,7 @@
     {
       "path": "_tools/multi_agent_orchestration/leases.py",
       "type": "file",
-      "sha256": "02f4f37b1be0f7a574b95c1aac8378e18007ad80cdcd48ba98ef6db7bdd7bc24"
+      "sha256": "f485ed26ec57da83507194cd66cac168e02b513bfb21305b90f95e77197e7ec5"
     },
     {
       "path": "_tools/multi_agent_orchestration/recovery.py",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "f8ec6b9f121f9c19c71219a419287a8d401699480b94e512eaa89b4e588562b2"
+      "sha256": "fa8a8f47830fab83629d84ffecd8f5d6b007c78a8a4434568291f6805210a16e"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1448,6 +1448,11 @@
       "sha256": "e0efd1166b1412d35448230283f3b8058bd4afeba72df914e776a7b631a0f5bb"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_lease_history_generation.py",
+      "type": "file",
+      "sha256": "c88759ebf580aa1914874d382053d634db6eeab499c2b43bdc3bb19c75b6878d"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_lease_progress_cleanup_currentness.py",
       "type": "file",
       "sha256": "1043ffe58d56ffcdeb04c6e46e8dd4000af94d5068f9a56e2580766b4c98f1d3"
@@ -1545,7 +1550,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "f300b9817ef3dbc23e471cb670ad375d7b26cbdb8c54069e0e8cf2948b52139c"
+      "sha256": "2e428760192683084b466d9eed1aa8fb17874ab8c7083c5cfe6d4fb67e50e458"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",
