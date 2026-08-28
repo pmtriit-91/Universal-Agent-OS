@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a3345f7ff29c89a45a814c63",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4ba-attempt-history-retry",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9c476d96e3bcc83098f19975572f119d7df56e8b",
+  "created_at": "2026-08-28T02:49:14Z",
+  "verified_outcomes": [
+    "Failed/cancelled attempt retirement now requires an admitted live successor, rejects non-terminal and succeeded attempts, and blocks while a live validation depends on the attempt.",
+    "Exact verified archived failed/cancelled attempts can seed explicit retries, while current active lease and current Context remain the only execution authority; archived state cannot authorize transition or completion.",
+    "Attempt retirement plan/apply/recovery now preserves full admission lineage without lease-generation state and remains crash-convergent before and after history publication.",
+    "Focused B4b-a verification passed 14/14, B4a lease regression passed 15/15, and Capacity Gate remained ADMITTED at 188/500 source-test lines with direct tools-root cardinality unchanged at 40."
+  ],
+  "unresolved_risks": [
+    "The pre-B4b regression oracle B3A-17 still asserts that all attempt retirement kinds are unsupported; it is stale now that exact attempt support exists and causes one expected full-suite failure.",
+    "The stale oracle path was not in this task's exact writable scope, so governance requires a separate bounded regression-contract task before full Final Review."
+  ],
+  "next_action": "After FRESH refresh, claim a regression-contract-only task for test_retirement_transaction.py and the generated manifest; replace B3A-17 with a fail-closed missing exact attempt assertion, run focused and all orchestration drivers, then hand off before B4b-b.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "0bca62202bae08218231fe2921fdcd733b9e7bd186ceff79ec936944d66be9c8",
+      "git_commit": "9c476d96e3bcc83098f19975572f119d7df56e8b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "13b4f835e57adcd367262c08e09820e4353c5de0106b9fe5f6a531d34e4ad76b",
+      "git_commit": "9c476d96e3bcc83098f19975572f119d7df56e8b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "ec05cde2e2741461d93a94a3c6a04a3ce25f183524d7287a28a5d132f0106528",
+      "git_commit": "9c476d96e3bcc83098f19975572f119d7df56e8b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+      "sha256": "55d1729f45e8c3eec8226fca72e780cbac9fd14ac0f9a477e1282636d16dc393",
+      "git_commit": "9c476d96e3bcc83098f19975572f119d7df56e8b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3917526f9cfea2f3cb7d39d6555f138da34e6208dac30287166ea6f7a8d333fa",
+      "git_commit": "9c476d96e3bcc83098f19975572f119d7df56e8b"
+    }
+  ],
+  "content_sha256": "c979f28c8aef7c4e27e4e31c7b75d9bd4cd5fa5e7d35a73ce69e797cea0c6617"
+}
