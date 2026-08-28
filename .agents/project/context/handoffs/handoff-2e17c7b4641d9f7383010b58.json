@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2e17c7b4641d9f7383010b58",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4b-attempt-validation-history",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c3aed97bf31716560893e5c13c1789a963efd308",
+  "created_at": "2026-08-28T02:35:57Z",
+  "verified_outcomes": [
+    "Pre-mutation source audit confirmed B4b contains two independently reviewable behavior domains: archived attempt retry lineage and validation/completion retirement authority.",
+    "The repository Capacity Gate requires STOP_AND_SPLIT before production mutation when one claim crosses behavior domains or is expected to exceed 500 non-generated source/test lines.",
+    "The frozen B0 live/history contract explicitly permits B4b to split by attempt and validation/completion ownership; no production source, test or manifest byte was changed under this aggregate claim."
+  ],
+  "unresolved_risks": [
+    "B4b-a must implement failed/cancelled attempt retirement, exact archived predecessor retry and succeeded-attempt dependency guards within a 500-line source/test envelope.",
+    "B4b-b must implement validation retirement and current completion non-reauthorization within a separate 500-line source/test envelope."
+  ],
+  "next_action": "After FRESH refresh, claim B4b-a attempt history/retry semantics with exact scope, focused cases, mutation oracle, Final Review and independent handoff; then claim B4b-b validation/completion semantics.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "c3aed97bf31716560893e5c13c1789a963efd308"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "c3aed97bf31716560893e5c13c1789a963efd308"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "fa8a8f47830fab83629d84ffecd8f5d6b007c78a8a4434568291f6805210a16e",
+      "git_commit": "c3aed97bf31716560893e5c13c1789a963efd308"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "2e428760192683084b466d9eed1aa8fb17874ab8c7083c5cfe6d4fb67e50e458",
+      "git_commit": "c3aed97bf31716560893e5c13c1789a963efd308"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "4f7614333f46f86ca52e98ee9b795162159a86612c198db23f5e3e3883c6fb37",
+      "git_commit": "c3aed97bf31716560893e5c13c1789a963efd308"
+    }
+  ],
+  "content_sha256": "c7eab63f2ddc89dc4f0e98ef82f67c52628e61db925376a3b10621c1ed3cdbb1"
+}
