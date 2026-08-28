@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-b4ca1-stale-graph-retirement",
+      "title": "Retire only unambiguously superseded plural graph snapshots",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "90cad0cef6cd73b05b69d577e40fdb9d1e979aed",
+      "status": "active",
+      "claimed_at": "2026-08-28T03:22:16Z",
+      "updated_at": "2026-08-28T03:22:16Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-93befc97e5b9984712075f34.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
