@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-93befc97e5b9984712075f34",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4c-graph-legacy-repair",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "e899c80af9e4f3f644ddd8540e831c4c70c86436",
+  "created_at": "2026-08-28T03:17:18Z",
+  "verified_outcomes": [
+    "Pre-mutation source audit confirmed B4c contains two independently reviewable behavior domains: graph supersession/retirement and legacy 256/257 compatibility/repair.",
+    "The repository Capacity Gate requires STOP_AND_SPLIT before production mutation when one claim crosses behavior domains; the frozen contract's combined 800-line envelope also exceeds the repository 500-line task ceiling.",
+    "B2 already provides exact valid-257 classification and safe exact-operation behavior, while B3/B4 retirement primitives can be independently challenged for valid-257 escape; graph replacement requires separate composite supersession semantics. No production source, test or manifest byte was changed under this aggregate claim."
+  ],
+  "unresolved_risks": [
+    "B4c-a must implement graph supersession and stale plural graph retirement while rejecting only-current, equal-generation and ambiguous authority cases.",
+    "B4c-b must prove exact-256/no-migration compatibility, valid legacy-257 retirement escape, and conflicting/tampered 257 fail-closed behavior without widening support beyond 257."
+  ],
+  "next_action": "After FRESH refresh, claim B4c-a graph supersession/retirement with a <=500-line source/test envelope and independent handoff; then claim B4c-b legacy 256/257 repair verification with its own bounded scope, Final Review and handoff.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "e899c80af9e4f3f644ddd8540e831c4c70c86436"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "e899c80af9e4f3f644ddd8540e831c4c70c86436"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "9dd16822c83879cec2ca07fef1f52d4ce79ba3dfa481afbaf0da5fb03bf39abd",
+      "git_commit": "e899c80af9e4f3f644ddd8540e831c4c70c86436"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "13b4f835e57adcd367262c08e09820e4353c5de0106b9fe5f6a531d34e4ad76b",
+      "git_commit": "e899c80af9e4f3f644ddd8540e831c4c70c86436"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "de1fecc238a140f4c880f79c3d6c6e9de0e1c3c70170f2a5e2c7b24b5fbb965c",
+      "git_commit": "e899c80af9e4f3f644ddd8540e831c4c70c86436"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+      "sha256": "1f9173b8b919f51beaf86cd8b06b8e6a4b4bc968090c1346261dbb8e5f911fa3",
+      "git_commit": "e899c80af9e4f3f644ddd8540e831c4c70c86436"
+    }
+  ],
+  "content_sha256": "3615ec16273205940b56cf7e88334586d6ee773db540ac3ef115cc5f13d25a03"
+}
