@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6e54a5538d469ed17e13c632",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4a-lease-generation-history",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "26936ad270825c9d13f99eaba2ec738185d3371e",
+  "created_at": "2026-08-28T02:20:57Z",
+  "verified_outcomes": [
+    "B4a prevents retirement of active leases and any terminal lease that still has a live attempt for the same project, task, lease and generation.",
+    "Terminal lease retirement publishes a verified per-task maximum-generation head plus an immutable retirement anchor; issue and archived-expired reclaim derive the next generation from exact live state and that verified head.",
+    "Missing, corrupt or incomplete generation evidence fails closed locally, and a pending generation update blocks new issue until deterministic retirement recovery converges.",
+    "Out-of-order retirement preserves the maximum-generation head while publishing durable history for the older lease, so later issue remains monotonic without requiring every terminal lease to stay live.",
+    "B4a focused verification passed 15/15; all 41 orchestration drivers passed; four isolated mutations were killed by the dependency, generation-floor, pending-prefix and non-regression oracles.",
+    "B4a Final Review PASS: Capacity Gate ADMITTED at 337/500 source-test growth lines, unchanged direct tools-root cardinality 40, Core verified 538/538 and Lifecycle remained BOUND."
+  ],
+  "unresolved_risks": [
+    "B4b must define attempt, validation and completion retirement semantics without allowing archived audit evidence to self-authorize current completion.",
+    "B4c must preserve current graph authority and repair legacy 256/257 inventory semantics without global-enumeration authority drift."
+  ],
+  "next_action": "After FRESH refresh, claim B4b attempt/validation/completion history semantics. Preserve explicit retry lineage and current completion authority; retire only after durable successor, completion, resolution or handoff proof.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "f485ed26ec57da83507194cd66cac168e02b513bfb21305b90f95e77197e7ec5",
+      "git_commit": "26936ad270825c9d13f99eaba2ec738185d3371e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "2e428760192683084b466d9eed1aa8fb17874ab8c7083c5cfe6d4fb67e50e458",
+      "git_commit": "26936ad270825c9d13f99eaba2ec738185d3371e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "fa8a8f47830fab83629d84ffecd8f5d6b007c78a8a4434568291f6805210a16e",
+      "git_commit": "26936ad270825c9d13f99eaba2ec738185d3371e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_history_generation.py",
+      "sha256": "c88759ebf580aa1914874d382053d634db6eeab499c2b43bdc3bb19c75b6878d",
+      "git_commit": "26936ad270825c9d13f99eaba2ec738185d3371e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f7bcab3e7196bc0fb6d8aae7050b69db88f9966901a9bcf9c0460b5c88bb7c3c",
+      "git_commit": "26936ad270825c9d13f99eaba2ec738185d3371e"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "26936ad270825c9d13f99eaba2ec738185d3371e"
+    }
+  ],
+  "content_sha256": "6a9f4838b0c15975e4619f0115fdfd4fefd8dfee4c63d77391d946217bee4292"
+}
