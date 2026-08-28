@@ -26,6 +26,8 @@ KINDS = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "val
 PLAN_FIELDS = {"schema_version", "plan_id", "status", "input", "content_sha256"}
 INPUT_FIELDS = {"operation", "record_kind", "record_id", "original_target", "record_sha256", "record_content_sha256", "admission_files", "eligibility", "closure_proof", "authority", "expires_at"}
 SAFE_ID = re.compile(r"^(graph|lease|attempt|validation)-[0-9a-f]{24}$")
+TXID = re.compile(r"^[0-9a-f]{24}$")
+INDEX_FIELDS = {"schema_version", "transaction_id", "plan_id", "plan_sha256", "original_target", "record_sha256", "admission_files", "history_target", "retirement_sha256", "content_sha256"}
 
 
 def _failure(code: str) -> dict[str, Any]:
@@ -202,6 +204,8 @@ class RetirementTransactions:
             if _hash((history / "record.json").read_bytes()) != plan["input"]["record_sha256"] or _hash((history / "retirement.json").read_bytes()) != index["retirement_sha256"]:
                 raise OSError("history verification failed")
             live.unlink()
+            if test_fail_stage == "after-live-removal" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                raise OSError("injected failure after live removal")
             shutil.rmtree(admission_directory)
             runtime_receipt = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan["plan_id"], "status": "applied", "history_target": history_relative, "retirement_id": receipt["retirement_id"], "retirement_sha256": index["retirement_sha256"]}
             runtime_receipt["content_sha256"] = content_hash(runtime_receipt)
@@ -213,3 +217,150 @@ class RetirementTransactions:
             return _failure("RETIREMENT_APPLY_INTERRUPTED")
         finally:
             release_transaction_lock(lock)
+
+    def _recovery_state(self, transaction_id: str) -> dict[str, Any]:
+        if TXID.fullmatch(transaction_id) is None or self.transactions.runtime.is_symlink():
+            return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
+        directory = self.transactions.runtime / "transactions" / transaction_id
+        if directory.is_symlink() or not directory.is_dir():
+            return _failure("RETIREMENT_RECOVERY_NOT_FOUND")
+        if (directory / "retirement-transaction-receipt.json").exists() or (directory / "retirement-recovery-receipt.json").exists():
+            return _failure("RETIREMENT_RECOVERY_ALREADY_TERMINAL")
+        current = self.transactions._current(directory / "retirement-index.json")
+        if current is None or current[0] is None:
+            return _failure("RETIREMENT_RECOVERY_INDEX_INVALID")
+        try:
+            index = json.loads(current[0].decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return _failure("RETIREMENT_RECOVERY_INDEX_INVALID")
+        if not self._valid_recovery_index(index, transaction_id):
+            return _failure("RETIREMENT_RECOVERY_INDEX_INVALID")
+        history = self.transactions._target(index.get("history_target"))
+        live = self.transactions._target(index.get("original_target"))
+        kind = Path(str(index.get("history_target"))).parts[1] if len(Path(str(index.get("history_target"))).parts) == 3 else None
+        record_id = Path(str(index.get("history_target"))).parts[2] if kind is not None else None
+        admissions = self.transactions._target(f"admissions/{kind}/{record_id}") if kind in KINDS and isinstance(record_id, str) else None
+        if history is None or live is None or admissions is None:
+            return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
+        live_state = self.transactions._current(live)
+        if live_state is None or live_state[1] not in {None, index.get("record_sha256")}:
+            return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
+        remaining: list[dict[str, str]] = []
+        if admissions.exists():
+            if admissions.is_symlink() or not admissions.is_dir():
+                return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
+            expected = {Path(item["path"]).name: item["sha256"] for item in index.get("admission_files", []) if isinstance(item, dict) and set(item) == {"path", "sha256"}}
+            paths = sorted(admissions.iterdir())
+            if len(expected) != len(index.get("admission_files", [])) or any(path.is_symlink() or not path.is_file() or path.name not in expected or _hash(path.read_bytes()) != expected[path.name] for path in paths):
+                return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
+            remaining = [{"path": str(path.relative_to(self.transactions.storage)), "sha256": expected[path.name]} for path in paths]
+        if not history.exists():
+            if live_state[1] != index.get("record_sha256") or len(remaining) != len(index.get("admission_files", [])):
+                return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
+            return {"ok": True, "action": "discard-staging", "directory": directory, "index": index, "index_sha256": current[1], "live_sha256": live_state[1], "remaining_admissions": remaining, "history_sha256": None}
+        if history.is_symlink() or not history.is_dir():
+            return _failure("RETIREMENT_HISTORY_INVALID")
+        record_state = self.transactions._current(history / "record.json")
+        receipt_state = self.transactions._current(history / "retirement.json")
+        archive = history / "admissions"
+        if record_state is None or record_state[0] is None or record_state[1] != index.get("record_sha256") or receipt_state is None or receipt_state[0] is None or receipt_state[1] != index.get("retirement_sha256") or archive.is_symlink() or not archive.is_dir():
+            return _failure("RETIREMENT_HISTORY_INVALID")
+        try:
+            record = json.loads(record_state[0].decode("utf-8"))
+            receipt = json.loads(receipt_state[0].decode("utf-8"))
+            certificates = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(archive.iterdir()) if path.is_file() and not path.is_symlink()]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return _failure("RETIREMENT_HISTORY_INVALID")
+        authority = self.transactions._authority()
+        if authority is None or validate_retirement_receipt(receipt, record=record, certificates=certificates, authority=authority):
+            return _failure("RETIREMENT_HISTORY_INVALID")
+        expected_names = {Path(item["path"]).name for item in index["admission_files"]}
+        if {path.name for path in archive.iterdir()} != expected_names:
+            return _failure("RETIREMENT_HISTORY_INVALID")
+        return {"ok": True, "action": "finish-removal", "directory": directory, "index": index, "index_sha256": current[1], "live_sha256": live_state[1], "remaining_admissions": remaining, "history_sha256": receipt_state[1]}
+
+    @staticmethod
+    def _valid_recovery_index(index: Any, transaction_id: str) -> bool:
+        if not isinstance(index, dict) or set(index) != INDEX_FIELDS or index.get("schema_version") != 1 or index.get("transaction_id") != transaction_id:
+            return False
+        parts = Path(str(index.get("history_target"))).parts
+        kind = parts[1] if len(parts) == 3 and parts[0] == "history" else None
+        record_id = parts[2] if kind in KINDS else None
+        files = index.get("admission_files")
+        valid_files = (
+            isinstance(files, list)
+            and 1 <= len(files) <= 4097
+            and all(isinstance(item, dict) and set(item) == {"path", "sha256"} and re.fullmatch(r"[0-9a-f]{64}", str(item["sha256"])) and Path(str(item["path"])).parts[:3] == ("admissions", kind, record_id) and len(Path(str(item["path"])).parts) == 4 for item in files)
+            and len({item["path"] for item in files}) == len(files)
+        )
+        try:
+            return bool(
+                record_id
+                and SAFE_ID.fullmatch(record_id)
+                and index.get("original_target") in {f"{kind}.json", f"{kind}s/{record_id}.json"}
+                and re.fullmatch(r"[0-9a-f]{24}", str(index.get("plan_id")))
+                and all(re.fullmatch(r"[0-9a-f]{64}", str(index.get(field))) for field in ("plan_sha256", "record_sha256", "retirement_sha256", "content_sha256"))
+                and valid_files
+                and index["content_sha256"] == content_hash(index)
+            )
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
+        state = self._recovery_state(transaction_id)
+        if not state.get("ok"):
+            return state
+        inputs = {"operation": "recover-orchestration-retirement", "transaction_id": transaction_id, "action": state["action"], "index_sha256": state["index_sha256"], "live_sha256": state["live_sha256"], "remaining_admissions": state["remaining_admissions"], "history_sha256": state["history_sha256"]}
+        plan_id = _hash(canonical_bytes(inputs))[:24]
+        plan = {"schema_version": 1, "plan_id": plan_id, "status": "pending-approval", "input": inputs}
+        plan["content_sha256"] = content_hash(plan)
+        return {"ok": True, "plan": plan}
+
+    def apply_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
+        if not confirm:
+            return _failure("WRITE_CONFIRMATION_REQUIRED")
+        if not self._valid_recovery_plan(plan):
+            return _failure("RETIREMENT_RECOVERY_PLAN_INVALID")
+        current = self.plan_recovery(plan["input"]["transaction_id"])
+        if not current.get("ok") or current.get("plan") != plan:
+            return _failure("RETIREMENT_RECOVERY_PLAN_STALE")
+        try:
+            lock = acquire_transaction_lock(self.transactions.runtime / "apply.lock", f"orchestration-retirement-recovery:{plan['plan_id']}")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            current = self.plan_recovery(plan["input"]["transaction_id"])
+            if not current.get("ok") or current.get("plan") != plan:
+                return _failure("RETIREMENT_RECOVERY_PLAN_STALE")
+            state = self._recovery_state(plan["input"]["transaction_id"])
+            directory, index = state["directory"], state["index"]
+            if state["action"] == "discard-staging":
+                shutil.rmtree(directory / "history", ignore_errors=True)
+            else:
+                live = self.transactions._target(index["original_target"])
+                parts = Path(index["history_target"]).parts
+                admissions = self.transactions._target(f"admissions/{parts[1]}/{parts[2]}")
+                if live is None or admissions is None:
+                    return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
+                if live.exists():
+                    live.unlink()
+                if admissions.exists():
+                    shutil.rmtree(admissions)
+            receipt = {"schema_version": 1, "transaction_id": plan["input"]["transaction_id"], "recovery_plan_id": plan["plan_id"], "recovery_plan_sha256": plan["content_sha256"], "status": "restored" if state["action"] == "discard-staging" else "finalized", "action": state["action"], "history_target": index["history_target"], "history_sha256": state["history_sha256"]}
+            receipt["content_sha256"] = content_hash(receipt)
+            _atomic(directory / "retirement-recovery-receipt.json", _json_bytes(receipt))
+            return {"ok": True, "receipt": receipt}
+        finally:
+            release_transaction_lock(lock)
+
+    @staticmethod
+    def _valid_recovery_plan(plan: Any) -> bool:
+        if not isinstance(plan, dict) or set(plan) != PLAN_FIELDS or plan.get("schema_version") != 1 or plan.get("status") != "pending-approval" or not isinstance(plan.get("input"), dict):
+            return False
+        inputs = plan["input"]
+        if set(inputs) != {"operation", "transaction_id", "action", "index_sha256", "live_sha256", "remaining_admissions", "history_sha256"} or inputs.get("operation") != "recover-orchestration-retirement" or inputs.get("action") not in {"discard-staging", "finish-removal"}:
+            return False
+        try:
+            return plan["content_sha256"] == content_hash(plan) and plan["plan_id"] == _hash(canonical_bytes(inputs))[:24]
+        except (KeyError, TypeError, ValueError):
+            return False
