@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b3a-retirement-plan-apply",
-  "created_at": "2026-08-28T01:37:39Z",
+  "release_id": "aos17-r2-2-b3b-retirement-recovery",
+  "created_at": "2026-08-28T01:47:39Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "e7fa098927da184d0b24ef65b20437a51d7b29a7",
-    "created_from_repository_head": "e7fa098927da184d0b24ef65b20437a51d7b29a7"
+    "source_commit": "5528d559333f1f86ca65324d4cc590d2373725f2",
+    "created_from_repository_head": "5528d559333f1f86ca65324d4cc590d2373725f2"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "4ce1828cffbb79f14863e77e3616a1fb321ce771b02ac50744a4877bb91d89d0"
+      "sha256": "f8ec6b9f121f9c19c71219a419287a8d401699480b94e512eaa89b4e588562b2"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "4d197d55f8b972a87f55df98c59a0a63ba9ef80af2aaa9c7a2f909cc6d4acfd6"
+      "sha256": "4f7614333f46f86ca52e98ee9b795162159a86612c198db23f5e3e3883c6fb37"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1476,6 +1476,11 @@
       "path": "_tools/multi_agent_orchestration/test_retention_contract.py",
       "type": "file",
       "sha256": "84cbb48e6bbdebf928c2e86f04ac9070e853d0f0fce3f141eafbcf3695acb823"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_retirement_recovery.py",
+      "type": "file",
+      "sha256": "e99c430d740b3ecba44558b78fbee47045015edcd15d43bccd438c9f1937044c"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_retirement_transaction.py",
