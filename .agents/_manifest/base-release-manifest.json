@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b4ba-attempt-history-retry",
-  "created_at": "2026-08-28T02:46:17Z",
+  "release_id": "aos17-r2-2-b4ba-regression-contract",
+  "created_at": "2026-08-28T02:53:15Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c322e54ad30982fa919ead65328460f5db307e2a"
+    "created_from_repository_head": "beb2dbca3716b45205f48adfdb906825a404b086"
   },
   "excluded_scopes": [
     "project/**",
@@ -1500,7 +1500,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_retirement_transaction.py",
       "type": "file",
-      "sha256": "8c89fd9f62fca31f3e097ea1b5c9646b974dd03aed0836618dfbaeeb6356a731"
+      "sha256": "40bc1c34f17e4583bd49a8b565fa752cae5cacd2a3f72910058633bd0dfedf1f"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_retry.py",

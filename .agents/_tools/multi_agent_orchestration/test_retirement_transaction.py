@@ -95,7 +95,7 @@ def main() -> int:
         forged["content_sha256"] = content_hash(forged)
         before = state(agent)
         cases.append(("B3A-16-only-canonical-operation-admitted", has(service.apply_retirement(forged, True), "RETIREMENT_PLAN_INVALID") and state(agent) == before))
-        cases.append(("B3A-17-unsupported-kind-fails-closed", has(service.plan_retirement("attempt", "attempt-" + "f" * 24), "RETIREMENT_KIND_NOT_YET_SUPPORTED") and state(agent) == before))
+        cases.append(("B3A-17-missing-exact-attempt-fails-closed", has(service.plan_retirement("attempt", "attempt-" + "f" * 24), "ATTEMPT_NOT_ADMITTED") and state(agent) == before))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
