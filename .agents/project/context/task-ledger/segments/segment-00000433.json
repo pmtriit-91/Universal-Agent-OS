@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000433",
+  "sequence": 433,
+  "records": [
+    {
+      "id": "aos17-r2-2-b2-live-lookup-preflight",
+      "title": "Implement exact live lookup and distinct-create preflight",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "edec18c1171ea9b3bf8e81837147979e92d7d34e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-27T08:08:36Z",
+      "updated_at": "2026-08-28T01:22:30Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/project/context/handoffs/handoff-c4ee87b14539152d93e25ac8.json",
+        ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000432",
+  "successor": null
+}
