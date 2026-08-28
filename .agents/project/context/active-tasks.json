@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-b4b-attempt-validation-history",
+      "title": "Preserve attempt retry and validation completion authority across retirement",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_attempt_validation_history.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "28e84e37a4402987af4825df5dba12a96deb1270",
+      "status": "active",
+      "claimed_at": "2026-08-28T02:27:34Z",
+      "updated_at": "2026-08-28T02:27:34Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/project/context/handoffs/handoff-6e54a5538d469ed17e13c632.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
