@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-2-b4c-graph-legacy-repair` — Preserve graph supersession and bounded legacy inventory recovery (owner: `Agent OS Codex`, base: `eb107bc0b1cf`)
+- `aos17-r2-2-b4c-graph-legacy-repair` — Preserve graph supersession and bounded legacy inventory recovery (owner: `Agent OS Codex`, base: `d87d996de3b6`)

@@ -13,10 +13,10 @@
         ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "eb107bc0b1cfe5d9462f159b4594e7204922942d",
+      "base_commit": "d87d996de3b66a0545d0e66a26b31175e1274283",
       "status": "active",
       "claimed_at": "2026-08-28T03:13:57Z",
-      "updated_at": "2026-08-28T03:13:57Z",
+      "updated_at": "2026-08-28T03:14:27Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
