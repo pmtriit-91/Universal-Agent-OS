@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-141149a2c7d7e165b1a06be9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b3b-retirement-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "a9b99706b364a01b78c1ef775f33d2a7fcb7554e",
+  "created_at": "2026-08-28T01:49:13Z",
+  "verified_outcomes": [
+    "B3b adds integrity-bound read-only retirement recovery planning and confirmed apply for before-publish, after-publish and live-removed/admissions-present crash states.",
+    "Before history publication recovery preserves exact live/admission membership and discards only runtime staging; after verified publication recovery removes only exact matching live/admission membership and never rewrites or deletes history.",
+    "Recovery revalidates the durable index, exact remaining membership, full archived record/certificate lineage and semantic retirement receipt under lock; corrupt indexes, history, semantic forgeries and stale/conflicting live bytes fail closed.",
+    "Focused B3b tests passed 13/13, all 39 orchestration drivers passed with 120-second per-driver watchdog, and B3a/B2/durable recovery regression checks remained green.",
+    "B3b Final Review PASS: removing semantic retirement validation was caught by a recomputed-hash forgery oracle; Capacity Gate ADMITTED at 276/500 source-test growth lines, 13/20 cases, three non-generated paths and unchanged direct tools-root cardinality 40; Core verified 536/536."
+  ],
+  "unresolved_risks": [
+    "Ordinary exact lookup still validates only the retirement receipt shell rather than the complete archived record/certificate bundle; a bounded B3c verifier is required before B4a.",
+    "Per-kind lease generation/dependent guards, attempt-validation completion and graph supersession remain assigned to B4a/B4b/B4c."
+  ],
+  "next_action": "After FRESH refresh, claim bounded B3c full-history exact verification. Ensure a schema-valid fabricated tombstone cannot suppress live authority and corrupt history remains localized to its exact record.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "f8ec6b9f121f9c19c71219a419287a8d401699480b94e512eaa89b4e588562b2",
+      "git_commit": "a9b99706b364a01b78c1ef775f33d2a7fcb7554e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "4f7614333f46f86ca52e98ee9b795162159a86612c198db23f5e3e3883c6fb37",
+      "git_commit": "a9b99706b364a01b78c1ef775f33d2a7fcb7554e"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+      "sha256": "e99c430d740b3ecba44558b78fbee47045015edcd15d43bccd438c9f1937044c",
+      "git_commit": "a9b99706b364a01b78c1ef775f33d2a7fcb7554e"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "22d7b1efbde9eb5f0fcebb9ed57028919d0d2b27c7546ccaa6bb699953918427",
+      "git_commit": "a9b99706b364a01b78c1ef775f33d2a7fcb7554e"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "a9b99706b364a01b78c1ef775f33d2a7fcb7554e"
+    }
+  ],
+  "content_sha256": "83ff5af69eb1d0711c5d8a2f48678432e31375d42f89ea764fff045cf4fcfee4"
+}

@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-b3b-retirement-recovery",
-      "title": "Implement deterministic retirement crash recovery",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "a2f06d9f0fd740c484eef69c71256c2deeaa6df1",
-      "status": "active",
-      "claimed_at": "2026-08-28T01:43:28Z",
-      "updated_at": "2026-08-28T01:43:28Z",
-      "evidence": [
-        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/project/context/handoffs/handoff-b1eec1d340fc872b307045af.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "22c3b2dfaa31ea6ec4d9276fbe7d83404441319616be32740a915ab1fafbe309"
+    "sha256": "6ab628be5f008fb668b194ce65009e36cf5fcbd8ec347efd8ad6d6f03d0840da"
   }
 }

@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000435",
+  "sequence": 435,
+  "records": [
+    {
+      "id": "aos17-r2-2-b3b-retirement-recovery",
+      "title": "Implement deterministic retirement crash recovery",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "a9b99706b364a01b78c1ef775f33d2a7fcb7554e",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T01:43:28Z",
+      "updated_at": "2026-08-28T01:49:13Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/project/context/handoffs/handoff-b1eec1d340fc872b307045af.json",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000434",
+  "successor": null
+}
