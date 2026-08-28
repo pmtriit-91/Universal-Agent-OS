@@ -30,6 +30,7 @@ from multi_agent_orchestration.contracts import (
     validate_state_document,
 )
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
+from multi_agent_orchestration.graph_supersession import GraphSupersessionTransactions
 from multi_agent_orchestration.recovery import (
     apply_recovery,
     plan_recovery,
@@ -50,6 +51,7 @@ class OrchestrationService:
         self._agent_root = Path(agent_root)
         self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now, self._project_authority_snapshot)
         self._retirement = RetirementTransactions(self._transactions)
+        self._graph_supersession = GraphSupersessionTransactions(self._transactions, self._retirement)
         self._issued_authorities: dict[str, dict[str, Any]] = {}
         self._issued_context_snapshots: dict[str, dict[str, Any]] = {}
         self._issued_graphs: dict[str, dict[str, str]] = {}
@@ -501,6 +503,8 @@ class OrchestrationService:
                 return context
             context_authority_sha256 = context["context_authority_sha256"]
         admission = {"kind": str(kind), "record_id": document[identifier], "context_authority_sha256": context_authority_sha256}
+        if kind == "graph" and self._graph_supersession.required(plan):
+            return self._graph_supersession.apply(plan, state_sha256, context_authority_sha256, test_fail_stage=test_fail_stage)
         return self._transactions.apply(plan, True, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
 
     def plan_state(self, target: str, document: dict[str, Any], state_sha256: str, expiry_seconds: int = 900) -> dict[str, Any]:
@@ -529,6 +533,9 @@ class OrchestrationService:
         return self._service_failure("STATE_OPERATION_CLASSIFICATION_REQUIRED")
 
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
+        graph = self._graph_supersession.plan_recovery(transaction_id)
+        if "GRAPH_SUPERSESSION_RECOVERY_NOT_FOUND" not in graph.get("reason_codes", []):
+            return graph
         return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id, admission_validator=self._recovery_admission)
 
     def plan_retirement(self, kind: str, record_id: str, expiry_seconds: int = 900, closure_proof: Any = None) -> dict[str, Any]:
@@ -559,6 +566,8 @@ class OrchestrationService:
         return {**result, "certificate_state_present": directory is not None and (directory.exists() or directory.is_symlink())}
 
     def apply_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
+        if isinstance(plan, dict) and plan.get("input", {}).get("operation") == "recover-graph-supersession":
+            return self._graph_supersession.apply_recovery(plan, confirm)
         def semantic(target: str, restored: bytes | None) -> dict[str, Any]:
             kind = state_record_kind(target)
             if restored is None or kind is None:

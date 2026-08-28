@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b4ca1-stale-graph-retirement",
-  "created_at": "2026-08-28T03:26:36Z",
+  "release_id": "aos17-r2-2-b4ca2-capacity-checkpoint",
+  "created_at": "2026-08-28T03:39:43Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "93cf2320d4bcfec9c2eda08d813237c56f9257cf"
+    "created_from_repository_head": "17f509648f6e9a308ad011350d1f97cc602f52da"
   },
   "excluded_scopes": [
     "project/**",
@@ -1313,6 +1313,11 @@
       "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be"
     },
     {
+      "path": "_tools/multi_agent_orchestration/graph_supersession.py",
+      "type": "file",
+      "sha256": "5f09eb7ad5f9d09ed9223d22c94da5b209a972f6c4ec974e40bab590eafcf93e"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/leases.py",
       "type": "file",
       "sha256": "f485ed26ec57da83507194cd66cac168e02b513bfb21305b90f95e77197e7ec5"
@@ -1335,7 +1340,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "de1fecc238a140f4c880f79c3d6c6e9de0e1c3c70170f2a5e2c7b24b5fbb965c"
+      "sha256": "d0204d4262e8767c1e1713102c9f7c63959dc96288a2ca308492457fbd722f30"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1446,6 +1451,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "type": "file",
       "sha256": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+      "type": "file",
+      "sha256": "08d5a518d4b95950faeeb067a3126ef35b6080a2b4cd4d1163aaeb24ecd520df"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_history_bundle.py",
