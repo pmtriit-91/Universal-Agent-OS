@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-2-r1-cumulative-review` — Run the fresh cumulative adversarial review gate through AOS-17 R2.2 (owner: `Agent OS Codex reviewer`, base: `68ee1a2f75fb`)
+- `aos17-r2-2-r1-cumulative-review` — Run the fresh cumulative adversarial review gate through AOS-17 R2.2 (owner: `Agent OS Codex reviewer`, base: `0ec2ce258298`)
