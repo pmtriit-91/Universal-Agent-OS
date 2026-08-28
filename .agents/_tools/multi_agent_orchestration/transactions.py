@@ -550,6 +550,9 @@ class OrchestrationTransactions:
                 inventory, error = self._record_inventory("lease", "lease_id")
                 if error is not None:
                     return _failure(error)
+                capacity = self._capacity_preflight("lease", inventory)
+                if not capacity.get("ok"):
+                    return capacity
                 leases = [record for _, record in inventory]
                 floor, head_error = self._lease_generation_floor(request.get("binding", {}).get("task_id") if isinstance(request.get("binding"), dict) else None)
                 if head_error is not None:
@@ -582,10 +585,13 @@ class OrchestrationTransactions:
                     inventory, error = self._record_inventory("lease", "lease_id")
                     if error is not None:
                         return _failure(error)
-                    leases = [record for _, record in inventory]
                     checked = reclaim_lease(canonical, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
                     if not checked.get("ok"):
                         return checked
+                    capacity = self._capacity_preflight("lease", inventory)
+                    if not capacity.get("ok"):
+                        return capacity
+                    leases = [record for _, record in inventory]
                     binding = {field: canonical[field] for field in ("project_id", "task_id", "task_sha256", "scope_sha256", "authority_sha256")}
                     floor, head_error = self._lease_generation_floor(canonical.get("task_id"))
                     if head_error is not None:

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b4cb-legacy-inventory-split-checkpoint",
-  "created_at": "2026-08-28T04:13:47Z",
+  "release_id": "aos17-r2-2-b4cb1-legacy-inventory-repair",
+  "created_at": "2026-08-28T04:25:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7084ce506d603536cf8b8a704840f8ec4bad4d3c"
+    "created_from_repository_head": "76ee7512effe200316ec535a0d5b25812ef5c8fc"
   },
   "excluded_scopes": [
     "project/**",
@@ -1320,7 +1320,7 @@
     {
       "path": "_tools/multi_agent_orchestration/leases.py",
       "type": "file",
-      "sha256": "f485ed26ec57da83507194cd66cac168e02b513bfb21305b90f95e77197e7ec5"
+      "sha256": "ae8357dfc30a59a47163db9c5b9839013a6aafba7d58b439fbfd2983023bea0e"
     },
     {
       "path": "_tools/multi_agent_orchestration/recovery.py",
@@ -1495,7 +1495,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_legacy_inventory_compatibility.py",
       "type": "file",
-      "sha256": "481808a165750d980dab93a196359e6f7fc4d4e50a7bbef72c12049a9b8c8eb4"
+      "sha256": "7f0290e84db84fdbf09b53f83ab424b907bc18f32e8467c011377f80503207a1"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_live_inventory.py",
@@ -1590,7 +1590,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "d87bc818805537bd0a2bb6da665fc20918de9ca60dc0ce18ef1f3083bd758ee1"
+      "sha256": "91ee4efccd60ed0cbd914c19866e4dab4d236c4d1eaac05babd08dbe2ba3a1e9"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

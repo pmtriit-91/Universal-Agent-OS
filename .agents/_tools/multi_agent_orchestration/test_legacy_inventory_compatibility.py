@@ -112,7 +112,6 @@ def revoke(service: OrchestrationService, lease: dict) -> dict:
 
 def main() -> int:
     cases: list[tuple[str, bool]] = []
-    observed: dict[str, object] = {}
     cases.append(("B4CB-01-production-limit-is-exactly-256", LIVE_RECORD_LIMIT == 256))
 
     with TemporaryDirectory() as temporary:
@@ -166,7 +165,6 @@ def main() -> int:
         overflow = revoke(service, progressed["lease"])["lease"]
         before_overflow_block = state(agent)
         blocked = issue(service, binding, 258)
-        observed["legacy_257_blocked"] = blocked
         cases.append(
             (
                 "B4CB-06-valid-legacy-257-is-recoverable-and-prewrite-blocked",
@@ -210,7 +208,7 @@ def main() -> int:
         )
 
     failed = [name for name, passed in cases if not passed]
-    print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed, "observed": observed}, indent=2))
+    print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))
     return 0 if not failed else 1
 
 
