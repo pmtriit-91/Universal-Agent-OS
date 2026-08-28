@@ -1,43 +1,48 @@
 # AOS-17 — Current Cumulative Phase Review
 
-Ngày review: 2026-08-26
-Review task: `aos17-r2-1-r1-cumulative-review`
-Packet: `TL-AOS17-R2.1-FULL-GOAL-POST-DELIBERATION-2026-08-25`
+Ngày review: 2026-08-28
+
+Review task: `aos17-r2-2-r1-cumulative-review`
+
+Packet: `TL-AOS17-R2.2-FULL-GOAL-FINAL-2026-08-27`
+
 Normative historical checkpoint: `c66b3a5a772e44b3f0ffbc9fe6ea4385d109f9a0`
-R2.1 start: `1ead543af881cbd321659eba092fa88505847bd1`
-V1 content checkpoint: `48635c6ed70ecf1d7ff2e0ff837a580ea2612638`
-R1 task head: `662ced4e99d2e01c7b7e191037a6ddaf9544dd3b`
+
+R2.2 start: `681ceb53b43a3247c324ae3ea786d1c3194b0c90`
+
+V1 content checkpoint: `087ddd621cc426011c8bf79d80567c978f51edcc`
+
+R1 task head: `9fa8e29b617fc1a9f5358616a9aadc6a654e3dda`
 Verdict: **PASS_AFTER_REMEDIATION**
 
 ## Kết luận
 
-R1 đã review toàn bộ normative AOS-17 history từ cumulative checkpoint `c66b3a5`
-qua R1 task head và toàn bộ R2.1 từ exact start `1ead543a`. G0, D1, D2, T1, T2,
-I1 và V1 đều có bounded task claim, content checkpoint, Final Review, durable
-handoff và Context refresh. R1 không phát hiện material defect mới ngoài authorized
-scope.
+R1 đã review toàn bộ normative AOS-17 history từ checkpoint `c66b3a5` qua
+R1 task head và toàn bộ R2.2 từ exact start `681ceb53`. G0, Root A, Root B và V1
+đều có bounded task claim, content checkpoint, Final Review, durable handoff và
+Context refresh. Không phát hiện root độc lập material/blocker mới ngoài R2.2.
 
-Fresh R1 falsification đạt `137/137` trên `10/10` driver, mỗi driver attempt một,
-zero automatic retry và không timeout. V1 trước đó đã đạt mandatory focused
-`147/147`, full orchestration `473/473` trên `33/33` driver, adversarial `20/20`,
-behavioral `67/67`, portability `83/83` trên `11/11` shard, lifecycle/package
-`97/97` và package purity `1/1`. Không có release-owned source/test/manifest diff
-sau V1 content checkpoint; R1 dùng source hiện hành thay vì tự suy từ task status.
+Fresh R1 falsification đạt `348/348` trên `26/26` driver, mỗi driver attempt một,
+zero automatic retry và zero timeout. V1 trước đó đạt mandatory matrix `56/56`,
+full orchestration `678/678` trên `50/50` driver, adversarial `20/20`, behavioral
+`67/67`, portability `83/83` trên `11/11` shard, orchestration portability/recovery
+`19/19` và package/update/fresh-service tuple `13/13`. Runtime chỉ chứng minh
+**zero observed critical failure trong declared local evidence envelope**; không
+chứng minh absolute safety ngoài sample.
 
-Mười câu hỏi bắt buộc đều bị falsify bằng current source, counterexample fixture,
-Git và local runtime evidence. Durable admission certificate giữ membership ở
-application-owned tier; disposable runtime loss không xóa membership. Context lock
-được giữ qua canonical progress visibility theo fixed order
-`context-before-orchestration-v1`; cleanup authority-reducing vẫn được phép khi stale
-và exact admitted lineage còn hợp lệ. Package/update claim chỉ mở rộng tới semantic
-membership trong declared local application-preservation envelope.
+Root A hiện giữ `progress_limit = 4096`, `physical_limit = 4097`, một reserve chỉ
+cho terminalization, và fail closed ở `#4098`. Same-byte no-op vẫn kiểm tra authority,
+admission và stale guards. Root B giữ `live_limit_per_kind = 256`, exact admitted
+lookup cho existing record, preflight trước distinct create, explicit immutable
+terminal-history retirement và bounded legacy-257 repair. History không tự trở thành
+current execution authority.
 
 Verdict `PASS_AFTER_REMEDIATION` chỉ cấp authority cho H1 terminal alignment và
 handoff. Gate này **không** tạo Team Lead acceptance, AOS-17 `COMPLETE`, accepted
 `LOCAL_VERIFIED_BASELINE`, verified release, hosted/multi-platform claim hoặc AOS-18
 authority. Trần H1 là:
 
-`R2.1 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.1 AUDIT`
+`R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.2 AUDIT`
 
 ## Authority và reviewer relation
 
@@ -45,121 +50,159 @@ Normative authority là `docs/work-governance-contract.md`; enforcement projecti
 `.agents/workflows/reviewer.md`. Constitutional authority là confirmed Genesis
 revision `2`, source SHA-256
 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
-Packet Team Lead sở hữu graph, exception boundary và terminal ceiling; source, Git,
-test và runtime mới chứng minh technical claim.
+Team Lead packet sở hữu graph, exception boundary và terminal ceiling; source, Git,
+test và runtime hiện hành mới chứng minh technical claim.
 
 Reviewer relation là **correlated self-review**: cùng Codex/model/workspace đã thực
-thi R2.1. Red, Blue và Team Lead claims là received challenge/adjudication input,
-không được đổi nhãn thành independent runtime reproduction. Codex đã tái hiện B1/B2
-trước implementation và tự chạy fresh counterexample matrix sau implementation.
-Team Lead post-R2.1 audit vẫn là review độc lập kế tiếp theo authority.
+thi R2.2. Team Lead, Red và Blue findings là received challenge/adjudication input,
+không được đổi nhãn thành independent runtime reproduction. Codex đã source-confirm
+và tái hiện độc lập cả certificate-4096 và inventory-256 trước implementation, rồi
+chạy fresh counterexample matrix sau implementation. Team Lead post-R2.2 audit vẫn
+là independent adjudication kế tiếp.
 
 ## Review span và provenance
 
 | Thành phần | Giá trị đã verify |
 | --- | --- |
-| Full normative range | `c66b3a5…662ced4`, `252` commit, `200` path, `16039` insertions, `415` deletions |
-| R2.1 range | `1ead543…662ced4`, `77` commit, `78` path, `5993` insertions, `198` deletions |
-| R2.1 release-owned source/test | `19` path, `2696` insertions, `110` deletions |
-| V1 source tuple | manifest `527/527`, SHA-256 `066a512893b30d4f1a6374b05a9715a7b29cfb154ec555faff33a0fef34bc2a8` |
+| Full normative range | `c66b3a5…9fa8e29`, `396` commit, `291` path, `24472` insertions, `418` deletions |
+| R2.2 range | `681ceb5…9fa8e29`, `129` commit, `108` path, `8396` insertions, `191` deletions |
+| Working manifest | `548/548`, release ID `aos17-r2-2-b5b2-package-update-history-preservation`, SHA-256 `2fa18cf51e5de9cb89fdb45975866203b44658b3e88ac67ed91bb7b5a016fb7d` |
 | Eval registry | `68` case, SHA-256 `e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1` |
-| V1 durable evidence | SHA-256 `9b2cb097580a66143047caa36ac5ea0f19ea08a1eb9725d2f3c45d8084b52ac2` |
-| V1 terminal handoff | `handoff-753a3ec22f52e97ee0744f14`; receipt SHA-256 `334efaebcba795cc563b40629be2fb34ed1f373d664a0aea32eb034e958f9856` |
+| V1 durable evidence | SHA-256 `10542b00971cc61d67e5e93322eb64c17d29bd04c5f2bbeb26120dcd4038b6e9` |
+| V1 terminal handoff | `handoff-68ada1186b50d9cd45f16ec6`, SHA-256 `fb1816209b4e8da0fe8a5c5195f6ca59662e63a172be9d2122486f5dfd63dafe` |
+| R1 runtime falsification | SHA-256 `343eaf6f74674c2f13691eef2b68b8e42e1c84d1bdd8513ac21341093d82cc5e` |
 | Git connectivity | `git fsck --connectivity-only --no-dangling` pass |
 | Hosted dispatch | `0`; owner-deferred |
 
-Historical R1/R2 cumulative reports và implementation evidence được giữ nguyên trong
-Git. Current R2.1 gate supersede R2 terminal authority nhưng không rewrite lịch sử
-hoặc nâng historical local evidence thành current acceptance.
+Historical cumulative reports và implementation evidence được giữ nguyên trong Git.
+Current R2.2 gate supersede R2.1 terminal authority nhưng không rewrite lịch sử hoặc
+nâng historical/local evidence thành current acceptance.
 
-### R2.1 logical node chain
+### R2.2 logical node chain
 
-| Node | Content checkpoint chính | Terminal handoff |
+| Node | Bounded content checkpoint(s) | Terminal handoff |
 | --- | --- | --- |
-| G0 | `dfe6cc6c`, `9f1da2f3` | `handoff-e4d4c1269ac206ff6c6d3fa4` |
-| D1 | `a6847689` | `handoff-77384140f559a1cada3dba9f` |
-| D2 | `ce9ec189`, `de393655` | `handoff-4e0903462173c2021019c034` |
-| T1 | `4c951b05`, `9fc4b83d` | `handoff-39a58ee7b03029b3f40961b8` |
-| T2 | `3d611b02`, `ba8ceed2`, `3f938d9a`, `95b84a92`, `b7478c4f` | `handoff-6f033e05dd707f10dccb8add` |
-| I1 | `59aacfa7`, `85d6a7ab` | `handoff-35f81b2337ba9b9e620760d5` |
-| V1 | `787217be`, `48635c6e` | `handoff-753a3ec22f52e97ee0744f14` |
+| G0 | `af8e9a42` | `handoff-91847d4b1e788f8bbac8a48e` |
+| A0 | `cfb18bd4`, `64990d98` | `handoff-b564d79ebe60e63baaa7d4e1` |
+| A1 | `b7dcc6a1`, `f0d11f74` | `handoff-bf26152ecf0722c0508cf19b` |
+| A2 | `fa19a11e`, `32c18d6b` | `handoff-ad0f1a6100d313433051034e` |
+| A3a | `c1594874`, `4716ce75` | `handoff-b98003ee6e8eb9cb7b6829b9` |
+| A3b | `e9abf9c1`, `554feb8e` | `handoff-4c3d2c49f2827b909c8a7226` |
+| A3c | `e1355a02`, `59fd49c3` | `handoff-56aa638d0a0e4b3dbe1d354d` |
+| B0 | `58e6d5e0` | `handoff-f0c331fd0257a7aeffc6e667` |
+| B1 | `bd30aa75`, `2c584bff` | `handoff-c4ee87b14539152d93e25ac8` |
+| B2 | `69917c2c`, `edec18c1` | `handoff-472e0fd1f6dae730df3dd9c4` |
+| B3a | `e7fa0989`, `59b15ff4` | `handoff-b1eec1d340fc872b307045af` |
+| B3b | `5528d559`, `a9b99706` | `handoff-141149a2c7d7e165b1a06be9` |
+| B3c | `c0a6d7a1`, `7b1d960b` | `handoff-be1dd9d1527a83b847c64bac` |
+| B4a | `68f80089`, `26936ad2` | `handoff-6e54a5538d469ed17e13c632` |
+| B4b-a | `9c476d96` | `handoff-a3345f7ff29c89a45a814c63` |
+| B4b-b | `02e4b397` | `handoff-cf660f0cbc737d757f28ccee` |
+| B4c-a1 | `b98fb4ea` | `handoff-30eb9cc3ef57dfe2cef01714` |
+| B4c-a2a | `5eed09ac` | `handoff-a6f7b748f685f8574f4e0b5f` |
+| B4c-a2b | `5efd3060` | `handoff-7d49c87b0b479c9e10ba09bb` |
+| B4c-b1 | `9daa5da2` | `handoff-0fb316b48144b4040e9ce6b2` |
+| B5a | `ad44f67d` | `handoff-c27a0a54ed6d75a5f186ee6a` |
+| B5b1 | `11fe5d69` | `handoff-0bb19bb8b737f32ba57315a1` |
+| B5b2 | `c1091f89` | `handoff-68869fa359ac6ea464149dd5` |
+| V1 | `087ddd62` | `handoff-68ada1186b50d9cd45f16ec6` |
 
-Mechanical Capacity Gate splits của D2, T1, T2, I1 và V1 được giữ trong task ledger
-và handoff receipts. Không node implementation nào được waive capacity threshold.
+Các split A3a/A3b/A3c, B3a/B3b/B3c, B4b-a/B4b-b, B4c-a1/a2a/a2b/b1 và
+B5a/B5b1/B5b2 là mechanical Capacity Gate splits trong cùng accepted concern. Không
+split nào đổi root, ownership domain hoặc packet semantics.
 
 ## Fresh R1 falsification
 
-| Driver | Result | Claim được challenge |
-| --- | --- | --- |
-| `test_durable_admission_commit.py` | `14/14` | certificate binding, forged/cross-project/tamper rejection, commit crash states |
-| `test_durable_admission_recovery.py` | `18/18` | runtime loss, recovery convergence, legacy fail-closed, corrupt runtime ceiling |
-| `test_application_state_preservation.py` | `8/8` | application-only semantic membership và forged-state rejection |
-| `test_context_commit_currentness.py` | `14/14` | continue/handoff race, Context-first lock order và bounded liveness |
-| `test_attempt_progress_cleanup_currentness.py` | `19/19` | attempt progress blocked khi stale; cleanup vẫn monotonic |
-| `test_validation_currentness_matrix.py` | `15/15` | canonical validation `pass` race bị chặn |
-| `test_state_recovery_currentness_matrix.py` | `16/16` | progress-bearing apply/recovery race bị chặn |
-| `test_progress_cleanup_matrix.py` | `11/11` | operation classification đầy đủ và không có reverse lock path được support |
-| `test_adversarial.py` | `20/20` | R1/R2 forged lineage, conflict, completion và retry protections |
-| `test_update_transaction_integration.py` | `2/2` | apply, explicit rollback và auto-rollback giữ bytes + membership |
+| Nhóm | Driver | Result | Claim bị challenge |
+| --- | --- | --- | --- |
+| Root A | certificate capacity transactions | `15/15` | progress reserve, operation class, same-byte no-op guards |
+| Root A | certificate capacity compatibility | `17/17` | #4096/#4097/#4098, terminalization, rollback và update compatibility |
+| Root A | durable admission recovery | `18/18` | crash/runtime loss không append #4098 hoặc mất membership |
+| Root B | live inventory | `20/20` | supported write không tạo unreadable #257; existing work ở 256 |
+| Root B | retirement transaction/recovery | `30/30` | active rejection, immutable publish-before-remove, crash convergence |
+| Root B | lease/attempt/validation/graph history | `49/49` | generation/retry/completion/provenance không bị mất |
+| Root B | legacy inventory | `8/8` | legacy 256/257 bounded repair và conflict fail-closed |
+| Preservation | application + update | `12/12` | runtime loss/update không xóa live/history/admission/receipt |
+| Regression | admission + Context currentness | `89/89` | original B1, TOCTOU/progress-cleanup policy vẫn đóng |
+| Regression | graph/conflict/retry/completion/recovery | `75/75` | ROOT-C, readiness/simulation, conflict và recovery |
+| Integration | direct/CLI/MCP + recovery/schema | `15/15` | reason/payload/retirement parity và `recover_orphans` alignment |
 
-Tổng `137/137`; hard timeout `120s` mỗi driver, heartbeat `15s`, attempt `1`,
-automatic retry `0`, timeout `0`.
+Tổng `348/348`; hard timeout `300s` mỗi driver, heartbeat `10s`, process-tree kill
+on timeout, attempt `1`, automatic retry `0`, timeout `0`.
 
-## Mandatory review questions
+## Required adversarial questions
 
-| Câu hỏi | Kết luận và evidence |
+| Câu hỏi | Kết luận và current evidence |
 | --- | --- |
-| Runtime loss có xóa valid membership? | **Không trong declared local envelope.** Application-owned immutable certificates được đọc lại sau khi xóa toàn bộ `_runtime/orchestration/**`; recovery `18/18`, preservation `8/8`. |
-| Schema-valid state có tự authorize? | **Không.** Exact admitted content/certificate, project/binding/Genesis/target/record identity đều phải khớp; fabricated và certificate-less records fail closed. |
-| Record và durable membership có diverge sau crash? | **Không silently canonical.** Commit/recovery matrix `14/14 + 18/18` cho create/replace, target/certificate/diagnostic/rollback states; ambiguity fail closed và có bounded recovery disposition. |
-| Context continue/handoff có race progress admission? | **Không trong tested composition.** Context lock được giữ từ canonical revalidation qua orchestration commit visibility; fresh `14/14`. |
-| Validation pass có race Context currentness? | **Không.** `pass` là progress-bearing và đi qua same commit-time authority guard; `15/15`. |
-| Cleanup có còn chạy an toàn trên stale state? | **Có.** Expire/revoke/cancel/timeout/fail/escalate và safe cleanup apply không tạo/duy trì progress; matrix `19/19 + 15/15 + 16/16 + 11/11`. |
-| Có reverse lock/deadlock path được support? | **Không quan sát.** Public progress paths dùng versioned `Context → Orchestration`; tests kiểm busy/order/liveness. Không claim distributed deadlock proof ngoài code path đã inventory. |
-| Runtime journal growth/corruption có thành permanent canonical outage? | **Không trong tested ceiling.** `1025` corrupt obsolete receipts không poison membership; whole-runtime prune được recreate và progress hiện hành tiếp tục. |
-| Package/update claim có khớp semantic evidence? | **Có với claim limit.** Update apply/rollback `2/2`; V1 lifecycle/package `97/97`, purity `1/1`. Không claim live distributed migration, installer hay hosted portability. |
-| R1/R2 protection có regress? | **Không quan sát.** V1 full orchestration `473/473`, R1 fresh adversarial `20/20`, source tuple không đổi sau V1. |
+| Ordinary progress có consume terminal reserve? | **Không.** Progress ở lineage 4096 reject trước write; chỉ terminalization nội bộ có thể dùng #4097. |
+| #4097 terminalization có deadlock? | **Không quan sát trong declared envelope.** Lease và attempt terminal paths pass; rollback khôi phục #4096 và reserve tái sử dụng được. |
+| Recovery có append #4098? | **Không.** Verifier/transaction/recovery reject #4098; crash fixtures pass. |
+| No-op có bypass authority/admission? | **Không.** Exact same bytes chỉ no-op sau authority, currentness, admission và stale-target guards. |
+| Supported write còn self-poison live inventory? | **Không.** Distinct create preflight dưới lock; #257 mới reject trước write với maintenance disposition. |
+| Live 256 có chặn terminalization/completion? | **Không.** Existing exact-record operations không phụ thuộc global enumeration; terminalization/completion fixtures pass. |
+| Retirement có ẩn active state? | **Không.** Active/progress-capable records fail eligibility; only verified terminal/superseded state retire. |
+| Retirement có phá generation/retry/completion provenance? | **Không.** Verified immutable history feeds bounded generation/retry/completion semantics; corrupt/local archive fails locally. |
+| Archived record có re-authorize current state? | **Không.** History supports explicit bounded lineage lookup only; current execution vẫn cần live/current authority. |
+| Legacy 257 có bị kẹt vĩnh viễn? | **Không trong tested repair envelope.** Individually safe existing operations continue; explicit retirement reduces về ≤256; conflicts fail closed. |
+| Archive corruption có poison unrelated live state? | **Không quan sát.** Exact/local verification isolates corrupt history from unrelated live lookup. |
+| Update/runtime loss có xóa history hoặc membership? | **Không trong package/update/fresh-service tuple.** Application-owned live/history/admissions/retirement receipt được preserve và rehydrate. |
+| Closed R2.1 roots có regress? | **Không quan sát.** Durable membership, Context currentness, ROOT-C, graph readiness/simulation, conflicts/retry/completion/recovery đều pass fresh matrix và V1 aggregate. |
 
 ## Findings và claim limits
 
-### AOS17-R2.1-CPR-F1 — Material roots, remediated
+### AOS17-R2.2-CPR-F1 — Hai material roots, remediated
 
-B1 durable membership và B2 temporal currentness đã được Codex independently
-reproduce trước fix. Current local source đóng hai counterexample bằng durable
-certificate, crash recovery, commit-time Context composition và progress/cleanup
-classification. Fresh tests ở trên pass.
+Certificate-4096 và inventory-256 được Codex independently reproduce trước fix.
+Current local source đóng hai counterexample bằng terminal reserve riêng, preflight
+trước write, exact lookup, explicit retirement/history và bounded legacy repair.
 
-### AOS17-R2.1-CPR-F2 — Dependent H1 closeout
+### AOS17-R2.2-CPR-F2 — Dependent H1 closeout
 
-Roadmap, charter, current-status, handoff summary và canonical Context projection vẫn
-đang mô tả R2.1 graph/G0 active hoặc historical R2 terminal ceiling. H1 phải đồng bộ
-chính xác trần hậu R2.1 qua normal Context transaction. Finding này block self-
-acceptance/release, nhưng không block bounded H1.
+Roadmap, charter, current-status, handoff summary và canonical current-phase projection
+chưa cùng mô tả exact post-R2.2 ceiling. H1 phải đồng bộ qua normal Context transaction.
+Finding này block self-acceptance/release nhưng không block bounded H1.
 
-### AOS17-R2.1-CPR-F3 — Material, deferred-owned
+### AOS17-R2.2-CPR-F3 — Material, deferred-owned
 
 Hosted Ubuntu/macOS/Windows proof vẫn thiếu theo Owner Directive và thuộc AOS-19.
-R2.1 hosted dispatch count là `0`. Điều này tiếp tục block hosted, multi-platform và
+R2.2 hosted dispatch count là `0`. Điều này block hosted, multi-platform và
 verified-release claims; không block local remediation handoff.
 
-### AOS17-R2.1-CPR-F4 — Informational claim limits
+### AOS17-R2.2-CPR-F4 — Informational claim limits
 
 Evidence không chứng minh malicious direct-filesystem writer, distributed consensus,
-non-Git operation, real-host field maturity hay absolute safety. Context doctor vẫn
-có `23` historical unrecoverable references từ AOS-13/AOS-14; chúng không stale hoặc
-contradict current AOS-17 evidence, nhưng phải tiếp tục được disclose.
+non-Git operation, real-host field maturity hoặc absolute safety. Context doctor có
+`23` historical unrecoverable references từ AOS-13/AOS-14; chúng không contradict
+current R2.2 evidence nhưng tiếp tục phải disclose.
+
+## Challenge taxonomy
+
+1. **Received reviewer claims:** hai roots, severity, graph và terminal ceiling từ
+   Team Lead/Red/Blue packet chain; đây là challenge/adjudication input.
+2. **Codex independently reproduced facts:** #4096 ordinary successor/terminalization
+   liveness failure và supported distinct #257 self-poison trên pre-fix exact source;
+   current fixes được falsify lại bằng source/Git/runtime ở trên.
+3. **Codex design choices:** one-slot terminal reserve; internal operation classifier;
+   exact admitted lookup; per-kind live bound; explicit immutable terminal-history
+   retirement; graph supersession transaction; bounded legacy repair; application-owned
+   history preserved by package/update.
+4. **Unknown/unreproduced:** real hostile filesystem actor, distributed execution,
+   non-Git consumer, real-host multi-OS behavior và long-running field failure
+   distribution.
+5. **Deferred/out-of-scope:** hosted CI under owner quota directive, AOS-19 scale/field
+   proof, generic DB/ledger, PKI/consensus, installer/UI/NotebookLM/publication và AOS-18.
 
 ## Architecture challenge và Final Review
 
 | Trục | Disposition |
 | --- | --- |
 | Mission drift | Không quan sát; remediation giữ continuity → portability → governed autonomy, không mở product surface mới. |
-| Circular success | Không; verdict dựa counterexample, current tests, hashes và Git range, không dựa task status/report tự thân. |
-| Measurability | Case IDs/count/hash/range/envelope hữu hạn; không biến maturity thresholds thành constitutional truth. |
-| Scope | Không PKI, distributed consensus, remote scheduler, host adapter, installer/UI/NotebookLM/publication hoặc AOS-18. |
-| Enforceability | Membership và temporal currentness có canonical service guard, failure/recovery path và regression fixture. |
-| Product truth | Không suy business deadline, user positioning, hosted support hoặc field maturity ngoài Genesis/owner authority. |
-| Operations/cost | Zero hosted dispatch; zero automatic retry; runtime retention có bounded prune/recreate witness. |
+| Circular success | Không; verdict dựa counterexample, current tests, hashes và Git range, không dựa task/report tự thân. |
+| Measurability | Limit, case ID/count/hash/range và envelope hữu hạn; maturity thresholds không trở thành constitutional truth. |
+| Scope | Không generic DB/ledger, PKI, distributed consensus, remote scheduler, installer/UI/NotebookLM/publication hoặc AOS-18. |
+| Enforceability | Capacity, exact lookup, retirement/recovery và history query có canonical guard, reason code và regression fixture. |
+| Product truth | Không suy business urgency, supported platform, hosted readiness hoặc field maturity ngoài Genesis/owner authority. |
+| Operations/cost | Zero hosted dispatch; zero automatic retry; bounded live inventory và explicit non-destructive retirement. |
 | Black swan | Correlated-review blind spot, malicious filesystem writer và real-host unknown được disclose, không overclaim. |
 
 Final Review verdict: **PASS_AFTER_REMEDIATION**. R1 sửa đúng hai existing cumulative
