@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.2-FULL-GOAL-FINAL-2026-08-27",
+  "task_id": "aos17-r2-2-v1-fresh-verification",
+  "observed_at": "2026-08-28T07:25:36Z",
+  "verdict": "PASS_LOCAL_DECLARED_ENVELOPE",
+  "claim_boundary": {
+    "statement": "Zero observed critical failure in the declared local V1 envelope.",
+    "does_not_mean": [
+      "AOS-17 accepted or complete",
+      "Team Lead post-R2.2 audit passed",
+      "verified release",
+      "hosted or real-host platform proof",
+      "absolute guarantee outside the observed sample"
+    ],
+    "hosted_dispatch_count": 0
+  },
+  "source_tuple": {
+    "full_goal_start_head": "681ceb53b43a3247c324ae3ea786d1c3194b0c90",
+    "verification_head": "a9dbfc84eb9ca38ad0909e4522ca569a26d152b8",
+    "branch": "main",
+    "packet_sha256": "c8f078e2dd1842d957eecfee57f18e9ce1163aa95d5551b8ff2d4a7e816e603e",
+    "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "eval_registry_cases": 68,
+    "working_manifest_sha256": "2fa18cf51e5de9cb89fdb45975866203b44658b3e88ac67ed91bb7b5a016fb7d",
+    "working_manifest_release_id": "aos17-r2-2-b5b2-package-update-history-preservation",
+    "working_manifest_entries": 548
+  },
+  "fresh_results": {
+    "full_orchestration": {
+      "passed": 678,
+      "total": 678,
+      "drivers_passed": 50,
+      "drivers_total": 50,
+      "discovery": ".agents/_tools/multi_agent_orchestration/test_*.py",
+      "attempts_per_driver": 1,
+      "automatic_retries": 0,
+      "runtime_artifact_sha256": "5827e5cd1aeb717b048f31e53c4c8fd27fa37ae80bf33bde41e80becffc1d7c8"
+    },
+    "adversarial": {
+      "passed": 20,
+      "total": 20,
+      "driver": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "stdout_sha256": "50fe1768e194d3e38fb6b7641f08f4770f738cfa6c92ff2bfdb7dca2c1886bf2",
+      "attempt": 1,
+      "automatic_retries": 0
+    },
+    "orchestration_portability_recovery": {
+      "passed": 19,
+      "total": 19,
+      "driver": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "stdout_sha256": "3f8ae1561da3362325e6303d29a7d3dffbab2851d91de0022d35c74fd97f6dbd",
+      "attempt": 1,
+      "automatic_retries": 0
+    },
+    "behavioral": {
+      "passed": 67,
+      "total": 67,
+      "registry_cases": 68,
+      "selection": "all except continuity-offline-portability, verified by the standalone portability tuple",
+      "source_returncode": 0,
+      "attempt": 1,
+      "automatic_retries": 0,
+      "summary_json_sha256": "af6131f2dca6def80758833a431281310af9228234ee2cac92298540171c9978",
+      "summary_markdown_sha256": "96afe8f34deac68612afaf770be64e1902e3d9a01582a1f4342248ae205fd029"
+    },
+    "standalone_portability": {
+      "passed": 83,
+      "total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "selection_complete": true,
+      "aggregate_parity": true,
+      "case_set_sha256": "a1348e12a9e7777c20bcc857a6f4ec7eea69d9675e822976a9391d0948e837be",
+      "case_registry_sha256": "c55ed233053776e5d4e62f8a58943c63bf3ceda1bfcd8de8f888b88b163b27f8",
+      "attempts_per_shard": 1,
+      "automatic_retries": 0,
+      "summary_json_sha256": "a4495e546a44fc98e7ce2e19f02bb7fb2a575ae135ebf83e43a6ed96c8b8e461",
+      "summary_markdown_sha256": "1e5d4b3cfece6fcfaf51af84cafd4c07cb9d20c94bea9e343f99e8c190e3f9e5"
+    },
+    "package_update_preservation": {
+      "passed": 13,
+      "total": 13,
+      "drivers": 3,
+      "automatic_retries": 0,
+      "runtime_artifact_sha256": "102b0c3dcef239fc9ad02ab636827df11c17f9fc35d3a756c8f7b8d9266b722f",
+      "breakdown": {
+        "release_package_purity": "1/1",
+        "package_apply_explicit_and_auto_rollback": "2/2",
+        "fresh_service_application_state_preservation": "10/10"
+      }
+    }
+  },
+  "mandatory_matrix": {
+    "root_A": [
+      {"id": 1, "status": "VERIFIED", "oracle": "constants 4096/4097", "witness": "test_durable_admission_contract.py; A2-01"},
+      {"id": 2, "status": "VERIFIED", "oracle": "schema parity", "witness": "test_schema_contracts.py; A2-01"},
+      {"id": 3, "status": "VERIFIED", "oracle": "#4096 accepted", "witness": "test_certificate_capacity_compatibility.py:A3A-01..02 fixture precondition"},
+      {"id": 4, "status": "VERIFIED", "oracle": "#4097 accepted", "witness": "A3A-04..05"},
+      {"id": 5, "status": "VERIFIED", "oracle": "#4098 rejected", "witness": "A3A-06; A2-07..08"},
+      {"id": 6, "status": "VERIFIED", "oracle": "progress 4095 to 4096 succeeds", "witness": "test_durable_admission_contract.py"},
+      {"id": 7, "status": "VERIFIED", "oracle": "progress at 4096 rejects before write", "witness": "A3A-01..02"},
+      {"id": 8, "status": "VERIFIED", "oracle": "lease terminalization #4097", "witness": "A3A-04..05"},
+      {"id": 9, "status": "VERIFIED", "oracle": "running attempt succeeds #4097 with fresh authority", "witness": "A3A-11"},
+      {"id": 10, "status": "VERIFIED", "oracle": "pending or blocked attempt cancel or fail #4097", "witness": "A3A-08; A3A-10"},
+      {"id": 11, "status": "VERIFIED", "oracle": "ordinary progress cannot consume reserve", "witness": "A2-03..06"},
+      {"id": 12, "status": "VERIFIED", "oracle": "failed #4097 rollback restores #4096", "witness": "A3A-03"},
+      {"id": 13, "status": "VERIFIED", "oracle": "reserve reusable", "witness": "A3A-04"},
+      {"id": 14, "status": "VERIFIED", "oracle": "crash recovery never appends #4098", "witness": "A3A-06"},
+      {"id": 15, "status": "VERIFIED", "oracle": "same-byte no-op all kinds", "witness": "A2-10..13; A3A-12..17"},
+      {"id": 16, "status": "VERIFIED", "oracle": "runtime-loss and update parity for #4097", "witness": "A3A-07; package_update_preservation 13/13"}
+    ],
+    "root_B_contract_preflight": [
+      {"id": 1, "status": "VERIFIED", "oracle": "live 255 to distinct #256 succeeds", "witness": "test_live_inventory.py:B2-02 reduced-limit algorithm; B4CB production constant"},
+      {"id": 2, "status": "VERIFIED", "oracle": "distinct #257 rejects before write", "witness": "B2-03..05; B4CB-04"},
+      {"id": 3, "status": "VERIFIED", "oracle": "existing progress at 256 works", "witness": "B2-06; B4CB-03"},
+      {"id": 4, "status": "VERIFIED", "oracle": "existing terminalization at 256 works", "witness": "B2-10; test_attempt_history_retry.py"},
+      {"id": 5, "status": "VERIFIED", "oracle": "reason and payload exact", "witness": "B2-05; test_legacy_inventory_compatibility.py"},
+      {"id": 6, "status": "VERIFIED", "oracle": "cross-kind capacity isolation", "witness": "B2-13..19"},
+      {"id": 7, "status": "VERIFIED", "oracle": "exact record lookup avoids global enumeration", "witness": "B2-06..08"},
+      {"id": 8, "status": "VERIFIED", "oracle": "fabricated exact record rejected", "witness": "B2-08"},
+      {"id": 9, "status": "VERIFIED", "oracle": "unrelated corrupt record cannot authorize state", "witness": "B2-07; B2-20"},
+      {"id": 10, "status": "VERIFIED", "oracle": "retirement candidates bounded and deterministic", "witness": "test_live_inventory.py; test_retirement_transaction.py"},
+      {"id": 11, "status": "VERIFIED", "oracle": "physical storage failure preserves live state", "witness": "B2-04; B3A-12..15"},
+      {"id": 12, "status": "VERIFIED", "oracle": "public constant equals 256", "witness": "B2-01; B4CB-01"}
+    ],
+    "root_B_retirement": [
+      {"id": 1, "status": "VERIFIED", "oracle": "terminal lease retire frees slot", "witness": "B3A-10"},
+      {"id": 2, "status": "VERIFIED", "oracle": "active lease retire rejects", "witness": "B3A-01..02"},
+      {"id": 3, "status": "VERIFIED", "oracle": "archived generation produces correct next generation", "witness": "B4A-03..08"},
+      {"id": 4, "status": "VERIFIED", "oracle": "active overlap preserved", "witness": "B4A-06"},
+      {"id": 5, "status": "VERIFIED", "oracle": "failed or cancelled predecessor retire plus explicit retry", "witness": "B4BA-02..06"},
+      {"id": 6, "status": "VERIFIED", "oracle": "retry lineage preserved", "witness": "B4BA-06..12"},
+      {"id": 7, "status": "VERIFIED", "oracle": "succeeded attempt cannot retire before completion handoff", "witness": "B4BA-08; B4BB-06"},
+      {"id": 8, "status": "VERIFIED", "oracle": "validation cannot retire before completion resolution", "witness": "B4BB-02..03"},
+      {"id": 9, "status": "VERIFIED", "oracle": "attempt and validation retire after durable handoff", "witness": "B4BB-04..08"},
+      {"id": 10, "status": "VERIFIED", "oracle": "stale graph retires", "witness": "B4CA1-02..03"},
+      {"id": 11, "status": "VERIFIED", "oracle": "only-current graph cannot auto-retire", "witness": "B4CA1-01; B4CA1-05"},
+      {"id": 12, "status": "VERIFIED", "oracle": "retirement receipt binds target certificate and hash", "witness": "B3A-07..09"},
+      {"id": 13, "status": "VERIFIED", "oracle": "crash before publish leaves live", "witness": "B3A-14; B3B-01..03"},
+      {"id": 14, "status": "VERIFIED", "oracle": "crash after publish converges", "witness": "B3A-15; B3B-05..09"},
+      {"id": 15, "status": "VERIFIED", "oracle": "runtime deletion preserves history", "witness": "B3A-11; B3B-07"},
+      {"id": 16, "status": "VERIFIED", "oracle": "corrupt archive fails locally", "witness": "B3A-13; B3B-10..13"}
+    ],
+    "compatibility_integration": [
+      {"id": 1, "status": "VERIFIED", "oracle": "legacy 256 loads unchanged", "witness": "B4CB-02"},
+      {"id": 2, "status": "VERIFIED", "oracle": "legacy 256 blocks new #257 with maintenance action", "witness": "B4CB-04"},
+      {"id": 3, "status": "VERIFIED", "oracle": "valid legacy 257 classified recoverable", "witness": "B4CB-06"},
+      {"id": 4, "status": "VERIFIED", "oracle": "safe existing operations work in legacy 257", "witness": "B4CB-05"},
+      {"id": 5, "status": "VERIFIED", "oracle": "legacy 257 retirement returns to at most 256", "witness": "B4CB-07"},
+      {"id": 6, "status": "VERIFIED", "oracle": "conflicting legacy 257 fails closed", "witness": "B4CB-08"},
+      {"id": 7, "status": "VERIFIED", "oracle": "recover_orphans aligned", "witness": "test_b5_recovery_schema_alignment.py:3/3"},
+      {"id": 8, "status": "VERIFIED", "oracle": "fresh service current graph works", "witness": "test_application_state_preservation.py; test_update_transaction_integration.py"},
+      {"id": 9, "status": "VERIFIED", "oracle": "completion works across live state", "witness": "test_completion.py; test_validation_completion_history.py"},
+      {"id": 10, "status": "VERIFIED", "oracle": "archived records cannot self-authorize", "witness": "B4BA-05; B4BB-05,08; B4CA1-04"},
+      {"id": 11, "status": "VERIFIED", "oracle": "update package preserves live history admissions", "witness": "package_update_preservation 13/13"},
+      {"id": 12, "status": "VERIFIED", "oracle": "CLI MCP direct reason and payload parity", "witness": "test_b5_adapter_retirement_parity.py:12/12"}
+    ]
+  },
+  "doctors": {
+    "lifecycle": {"ok": true, "state": "BOUND", "agent_os_version": "9.1.0"},
+    "core": {"ok": true, "manifest_entries": 548},
+    "genesis": {"ok": true, "state": "confirmed", "revision": 2, "source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9", "constitutional_authority_available": true},
+    "context_memory": {"ok": true, "state": "FRESH", "task_count": 1, "raw_conversation_stored": false}
+  },
+  "final_review": {
+    "unexpected_failures": [],
+    "automatic_retries": 0,
+    "new_root": false,
+    "hosted_dispatch_count": 0,
+    "next_gate": "Fresh R2.2 cumulative adversarial review"
+  }
+}
