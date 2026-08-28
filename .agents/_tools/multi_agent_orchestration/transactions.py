@@ -36,6 +36,7 @@ from multi_agent_orchestration.contracts import (
     content_hash,
     document_bytes,
     validate_admission_certificate,
+    validate_lease_generation_head,
     validate_retirement_receipt,
     validate_record,
 )
@@ -334,6 +335,51 @@ class OrchestrationTransactions:
             "next_action": "Close dependent work, then plan an explicit terminal-history retirement.",
         }
 
+    def _lease_generation_floor(self, task_id: Any) -> tuple[int | None, str | None]:
+        if not isinstance(task_id, str):
+            return None, "LEASE_GENERATION_HEAD_INVALID"
+        evidence = self._target(f"history/indexes/lease-generation-evidence/{task_id}")
+        pending = self._target(f"history/indexes/lease-generation-evidence/{task_id}/pending.json")
+        head_path = self._target(f"history/indexes/lease-generation/{task_id}.json")
+        if evidence is None or pending is None or head_path is None:
+            return None, "TRANSACTION_PATH_UNSAFE"
+        pending_state = self._current(pending)
+        head_state = self._current(head_path)
+        if pending_state is None or head_state is None:
+            return None, "TRANSACTION_PATH_UNSAFE"
+        if pending_state[0] is not None:
+            return None, "LEASE_GENERATION_UPDATE_PENDING"
+        if head_state[0] is None:
+            return (None, "LEASE_GENERATION_HEAD_MISSING") if evidence.exists() else (0, None)
+        try:
+            head = json.loads(head_state[0].decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None, "LEASE_GENERATION_HEAD_INVALID"
+        retirement_id = head.get("retirement_id") if isinstance(head, dict) else None
+        anchor_path = self._target(f"history/indexes/lease-generation-evidence/{task_id}/{retirement_id}.json")
+        anchor_state = self._current(anchor_path) if anchor_path is not None else None
+        if anchor_state is None or anchor_state[0] is None:
+            return None, "LEASE_GENERATION_HEAD_INVALID"
+        try:
+            anchor = json.loads(anchor_state[0].decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None, "LEASE_GENERATION_HEAD_INVALID"
+        fields = {"schema_version", "project_id", "task_id", "record_id", "retirement_id", "retirement_sha256", "head_sha256", "content_sha256"}
+        if not isinstance(anchor, dict) or set(anchor) != fields or anchor.get("schema_version") != 1 or anchor.get("content_sha256") != content_hash(anchor) or anchor.get("project_id") != head.get("project_id") or anchor.get("task_id") != task_id or anchor.get("retirement_id") != retirement_id or anchor.get("retirement_sha256") != head.get("retirement_sha256") or anchor.get("head_sha256") != head_state[1]:
+            return None, "LEASE_GENERATION_HEAD_INVALID"
+        history, error = self._history_bundle("lease", anchor.get("record_id"))
+        authority = self._authority()
+        if error is not None or history is None or authority is None or validate_lease_generation_head(head, retirement=history["retirement"], record=history["record"], authority=authority):
+            return None, "LEASE_GENERATION_HEAD_INVALID"
+        return head["maximum_generation"], None
+
+    def lease_dependents(self, lease: dict[str, Any]) -> dict[str, Any]:
+        inventory, error = self._record_inventory("attempt", "attempt_id")
+        if error is not None:
+            return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
+        matching = sorted(record["attempt_id"] for _, record in inventory if all(record.get(field) == lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation")))
+        return _failure("RETIREMENT_DEPENDENCY_LIVE") if matching else {"ok": True, "reason_codes": ["RETIREMENT_DEPENDENCIES_CLEAR"]}
+
     @staticmethod
     def _operation_class(operation: str, kind: str, prior: dict[str, Any] | None, document: dict[str, Any]) -> str | None:
         if prior is None:
@@ -503,11 +549,19 @@ class OrchestrationTransactions:
                 if error is not None:
                     return _failure(error)
                 leases = [record for _, record in inventory]
-                result = issue_lease(leases, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
+                floor, head_error = self._lease_generation_floor(request.get("binding", {}).get("task_id") if isinstance(request.get("binding"), dict) else None)
+                if head_error is not None:
+                    return _failure(head_error)
+                result = issue_lease(leases, request.get("binding"), request.get("holder_id"), request.get("issued_at"), request.get("expires_at"), floor or 0)
                 relative = f"leases/{result['lease']['lease_id']}.json" if result.get("ok") else ""
             else:
                 record_id = lease_or_existing.get("lease_id") if isinstance(lease_or_existing, dict) else None
                 matched, error = self._exact_record("lease", "lease_id", record_id, expected=lease_or_existing)
+                if operation == "reclaim" and error == "ORCHESTRATION_RECORD_RETIRED":
+                    history, history_error = self._history_bundle("lease", record_id)
+                    if history_error is not None or history is None or history["record"] != lease_or_existing:
+                        return _failure(history_error or "LEASE_NOT_ADMITTED")
+                    matched, error = (history["retirement"]["original_target"], history["record"]), None
                 if error is not None:
                     return _failure(error)
                 relative, canonical = matched
@@ -531,7 +585,10 @@ class OrchestrationTransactions:
                     if not checked.get("ok"):
                         return checked
                     binding = {field: canonical[field] for field in ("project_id", "task_id", "task_sha256", "scope_sha256", "authority_sha256")}
-                    result = issue_lease(leases, binding, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
+                    floor, head_error = self._lease_generation_floor(canonical.get("task_id"))
+                    if head_error is not None:
+                        return _failure(head_error)
+                    result = issue_lease(leases, binding, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"), floor or 0)
                     relative = f"leases/{result['lease']['lease_id']}.json" if result.get("ok") else ""
                 else:
                     result = transitions[operation]()

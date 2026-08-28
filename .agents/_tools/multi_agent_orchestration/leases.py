@@ -41,16 +41,16 @@ def _binding_valid(binding: Any) -> bool:
     return isinstance(binding, dict) and set(binding) == BINDING_FIELDS and PROJECT.fullmatch(str(binding["project_id"])) and TASK.fullmatch(str(binding["task_id"])) and all(SHA.fullmatch(str(binding[field])) for field in ("task_sha256", "scope_sha256", "authority_sha256"))
 
 
-def issue_lease(existing: Any, binding: Any, holder_id: str, issued_at: str, expires_at: str) -> dict[str, Any]:
+def issue_lease(existing: Any, binding: Any, holder_id: str, issued_at: str, expires_at: str, generation_floor: int = 0) -> dict[str, Any]:
     start, end = _time(issued_at), _time(expires_at)
-    if not isinstance(existing, list) or len(existing) > 256 or not _binding_valid(binding) or HOLDER.fullmatch(str(holder_id)) is None or start is None or end is None or start >= end:
+    if not isinstance(existing, list) or len(existing) > 256 or type(generation_floor) is not int or not 0 <= generation_floor < 2147483647 or not _binding_valid(binding) or HOLDER.fullmatch(str(holder_id)) is None or start is None or end is None or start >= end:
         return _result(["LEASE_INPUT_INVALID"])
     if any(validate_record("lease", item) for item in existing):
         return _result(["LEASE_RECORD_INVALID"])
     matching = [item for item in existing if item["project_id"] == binding["project_id"] and item["task_id"] == binding["task_id"]]
     if any(item["status"] == "active" for item in matching):
         return _result(["LEASE_ACTIVE_OVERLAP"])
-    generation = max((item["generation"] for item in matching), default=0) + 1
+    generation = max([generation_floor, *(item["generation"] for item in matching)]) + 1
     seed = {**binding, "holder_id": holder_id, "generation": generation, "issued_at": issued_at, "expires_at": expires_at}
     lease = {
         "schema_version": 1,
