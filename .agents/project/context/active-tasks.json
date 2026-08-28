@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-b4cb-legacy-inventory-compatibility",
+      "title": "Verify and repair legacy live inventory 256/257 compatibility",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_legacy_inventory_compatibility.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3dacf82adbfe65c34149d0bba054e30c60588f0f",
+      "status": "active",
+      "claimed_at": "2026-08-28T04:08:50Z",
+      "updated_at": "2026-08-28T04:08:50Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-7d49c87b0b479c9e10ba09bb.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
