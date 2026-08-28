@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b4ba-regression-contract",
-  "created_at": "2026-08-28T02:53:15Z",
+  "release_id": "aos17-r2-2-b4bb-validation-completion-history",
+  "created_at": "2026-08-28T03:05:53Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "beb2dbca3716b45205f48adfdb906825a404b086"
+    "created_from_repository_head": "00e0aff1ec96c73de6327a67c4568815ba1e892c"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "0bca62202bae08218231fe2921fdcd733b9e7bd186ceff79ec936944d66be9c8"
+      "sha256": "9dd16822c83879cec2ca07fef1f52d4ce79ba3dfa481afbaf0da5fb03bf39abd"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "ec05cde2e2741461d93a94a3c6a04a3ce25f183524d7287a28a5d132f0106528"
+      "sha256": "de1fecc238a140f4c880f79c3d6c6e9de0e1c3c70170f2a5e2c7b24b5fbb965c"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1536,6 +1536,11 @@
       "path": "_tools/multi_agent_orchestration/test_transactions.py",
       "type": "file",
       "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_validation_completion_history.py",
+      "type": "file",
+      "sha256": "4a7ebbdbb4eca03f5e1c8616baef4ad6d6d7c43d57558c1c71db2bfbea8f1b86"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_validation_conflicts.py",

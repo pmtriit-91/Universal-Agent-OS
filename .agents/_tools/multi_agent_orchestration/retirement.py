@@ -11,7 +11,11 @@ from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
-from agent_os_transaction_lock import TransactionLockError, acquire_transaction_lock, release_transaction_lock
+from agent_os_transaction_lock import (
+    TransactionLockError,
+    acquire_transaction_lock,
+    release_transaction_lock,
+)
 from multi_agent_orchestration.contracts import (
     LIVE_RECORD_LIMIT,
     admission_certificate_path,
@@ -21,7 +25,13 @@ from multi_agent_orchestration.contracts import (
     validate_lease_generation_head,
     validate_retirement_receipt,
 )
-from multi_agent_orchestration.transactions import OrchestrationTransactions, _atomic, _hash, _json_bytes, _timestamp
+from multi_agent_orchestration.transactions import (
+    OrchestrationTransactions,
+    _atomic,
+    _hash,
+    _json_bytes,
+    _timestamp,
+)
 
 KINDS = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
 PLAN_FIELDS = {"schema_version", "plan_id", "status", "input", "content_sha256"}
@@ -41,11 +51,56 @@ class RetirementTransactions:
     def __init__(self, transactions: OrchestrationTransactions) -> None:
         self.transactions = transactions
 
-    def _snapshot(self, kind: str, record_id: str) -> dict[str, Any]:
+    def _handoff_closure(self, record: dict[str, Any], proof: Any) -> dict[str, Any]:
+        if not isinstance(proof, dict) or set(proof) != {"kind", "reference", "sha256"} or proof.get("kind") != "context-handoff":
+            return _failure("RETIREMENT_PROOF_REQUIRED")
+        reference = proof.get("reference")
+        parts = Path(str(reference)).parts
+        if len(parts) != 4 or parts[:3] != ("project", "context", "handoffs") or not parts[3].startswith("handoff-") or not parts[3].endswith(".json"):
+            return _failure("RETIREMENT_PROOF_INVALID")
+        agent_root = self.transactions.storage.parent.parent
+        path = agent_root.joinpath(*parts)
+        if path.is_symlink() or not path.is_file() or _hash(path.read_bytes()) != proof.get("sha256"):
+            return _failure("RETIREMENT_PROOF_INVALID")
+        try:
+            from agent_os_context_memory import ContextMemoryService
+
+            memory = ContextMemoryService(agent_root)
+            validation = memory.validate_handoffs()
+            head = memory.head()
+            durable = memory.validate_git_evidence_ref({"path": f".agents/{reference}", "sha256": proof["sha256"], "git_commit": head}, require_current=True) if head is not None else [{}]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+            return _failure("RETIREMENT_PROOF_INVALID")
+        receipt_id = Path(str(reference)).stem
+        receipts = validation.get("valid_receipts", []) if isinstance(validation, dict) and not validation.get("errors") else []
+        matched = [item for item in receipts if item.get("id") == receipt_id and item.get("project_id") == record.get("project_id") and item.get("task_id") == record.get("task_id")]
+        return {"ok": True, "closure_proof": proof} if len(matched) == 1 and not durable else _failure("RETIREMENT_PROOF_INVALID")
+
+    def _validation_history_closure(self, record: dict[str, Any], proof: Any) -> dict[str, Any]:
+        if not isinstance(proof, dict) or set(proof) != {"kind", "reference", "sha256"} or proof.get("kind") != "completion":
+            return _failure("RETIREMENT_PROOF_REQUIRED")
+        parts = Path(str(proof.get("reference"))).parts
+        if len(parts) != 4 or parts[:2] != ("history", "validation") or parts[3] != "retirement.json":
+            return _failure("RETIREMENT_PROOF_INVALID")
+        history, error = self.transactions._history_bundle("validation", parts[2])
+        if error is not None or history is None:
+            return _failure("RETIREMENT_PROOF_INVALID")
+        validation, retirement = history["record"], history["retirement"]
+        valid = (
+            validation.get("attempt_id") == record.get("attempt_id")
+            and validation.get("project_id") == record.get("project_id")
+            and validation.get("task_id") == record.get("task_id")
+            and validation.get("disposition") == "pass"
+            and retirement.get("closure_proof", {}).get("kind") == "context-handoff"
+            and _hash(document_bytes(retirement)) == proof.get("sha256")
+        )
+        return {"ok": True, "closure_proof": proof} if valid else _failure("RETIREMENT_PROOF_INVALID")
+
+    def _snapshot(self, kind: str, record_id: str, closure_proof: Any = None) -> dict[str, Any]:
         identifier = KINDS.get(kind)
         if identifier is None or not isinstance(record_id, str) or SAFE_ID.fullmatch(record_id) is None or not record_id.startswith(f"{kind}-"):
             return _failure("RETIREMENT_TARGET_INVALID")
-        if kind not in {"lease", "attempt"}:
+        if kind not in {"lease", "attempt", "validation"}:
             return _failure("RETIREMENT_KIND_NOT_YET_SUPPORTED")
         exact, error = self.transactions._exact_record(kind, identifier, record_id)
         if exact is None:
@@ -59,29 +114,37 @@ class RetirementTransactions:
             if not dependent.get("ok"):
                 return dependent
             eligibility = "lease-terminal"
-        else:
+        elif kind == "attempt":
             if record.get("status") in {"pending", "running", "blocked"}:
                 return _failure("RETIREMENT_RECORD_INELIGIBLE")
-            if record.get("status") == "succeeded":
-                return _failure("RETIREMENT_PROOF_REQUIRED")
-            if record.get("status") not in {"failed", "cancelled"}:
+            if record.get("status") not in {"failed", "cancelled", "succeeded"}:
                 return _failure("RETIREMENT_RECORD_INELIGIBLE")
             validations, validation_error = self.transactions._record_inventory("validation", "validation_id")
             if validation_error is not None:
                 return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
             if any(item.get("attempt_id") == record_id for _, item in validations):
                 return _failure("RETIREMENT_DEPENDENCY_LIVE")
-            attempts, attempt_error = self.transactions._record_inventory("attempt", "attempt_id")
-            if attempt_error is not None:
-                return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
-            successors = sorted(
-                ((relative, item) for relative, item in attempts if item.get("predecessor_attempt_id") == record_id and all(item.get(field) == record.get(field) for field in ("project_id", "task_id"))),
-                key=lambda item: item[1]["attempt_id"],
-            )
-            if not successors:
-                return _failure("RETIREMENT_PROOF_REQUIRED")
-            successor = successors[0]
+            if record.get("status") == "succeeded":
+                completion = self._validation_history_closure(record, closure_proof)
+                if not completion.get("ok"):
+                    return completion
+            else:
+                attempts, attempt_error = self.transactions._record_inventory("attempt", "attempt_id")
+                if attempt_error is not None:
+                    return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
+                successors = sorted(
+                    ((relative, item) for relative, item in attempts if item.get("predecessor_attempt_id") == record_id and all(item.get(field) == record.get(field) for field in ("project_id", "task_id"))),
+                    key=lambda item: item[1]["attempt_id"],
+                )
+                if not successors:
+                    return _failure("RETIREMENT_PROOF_REQUIRED")
+                successor = successors[0]
             eligibility = "attempt-closed"
+        else:
+            handoff = self._handoff_closure(record, closure_proof)
+            if not handoff.get("ok"):
+                return handoff
+            eligibility = "validation-closed"
         authority = self.transactions._authority()
         certificates, error = self.transactions._certificates(kind, record_id)
         admitted = self.transactions._admission(kind, target, record, authority) if authority is not None else _failure("ADMISSION_AUTHORITY_UNAVAILABLE")
@@ -104,11 +167,10 @@ class RetirementTransactions:
         certificates = sorted(certificates, key=lambda item: item["admission_sequence"])
         latest = certificates[-1]
         latest_path = admission_certificate_path(latest)
-        closure = (
-            {"kind": "terminal-admission", "reference": latest_path, "sha256": _hash(document_bytes(latest))}
-            if successor is None
-            else {"kind": "admitted-successor", "reference": successor[0], "sha256": _hash(document_bytes(successor[1]))}
-        )
+        if kind == "validation" or kind == "attempt" and record.get("status") == "succeeded":
+            closure = closure_proof
+        else:
+            closure = {"kind": "terminal-admission", "reference": latest_path, "sha256": _hash(document_bytes(latest))} if successor is None else {"kind": "admitted-successor", "reference": successor[0], "sha256": _hash(document_bytes(successor[1]))}
         return {
             "ok": True,
             "record": record,
@@ -127,10 +189,10 @@ class RetirementTransactions:
             },
         }
 
-    def plan(self, kind: str, record_id: str, expiry_seconds: int = 900) -> dict[str, Any]:
+    def plan(self, kind: str, record_id: str, expiry_seconds: int = 900, closure_proof: Any = None) -> dict[str, Any]:
         if type(expiry_seconds) is not int or not 1 <= expiry_seconds <= 3600:
             return _failure("RETIREMENT_EXPIRY_INVALID")
-        snapshot = self._snapshot(kind, record_id)
+        snapshot = self._snapshot(kind, record_id, closure_proof)
         if not snapshot.get("ok"):
             return snapshot
         expires = (self.transactions.now() + timedelta(seconds=expiry_seconds)).isoformat().replace("+00:00", "Z")
@@ -250,7 +312,7 @@ class RetirementTransactions:
         expires = _timestamp(plan["input"].get("expires_at"))
         if expires is None or self.transactions.now() > expires:
             return _failure("RETIREMENT_PLAN_EXPIRED")
-        snapshot = self._snapshot(plan["input"].get("record_kind"), plan["input"].get("record_id"))
+        snapshot = self._snapshot(plan["input"].get("record_kind"), plan["input"].get("record_id"), plan["input"].get("closure_proof"))
         expected = {key: value for key, value in plan["input"].items() if key not in {"operation", "expires_at", "authority"}}
         if not snapshot.get("ok") or snapshot.get("guards") != expected or snapshot.get("authority") != plan["input"].get("authority"):
             return _failure("RETIREMENT_PLAN_STALE")
@@ -261,7 +323,7 @@ class RetirementTransactions:
         except TransactionLockError as error:
             return _failure(error.reason_code)
         try:
-            snapshot = self._snapshot(plan["input"]["record_kind"], plan["input"]["record_id"])
+            snapshot = self._snapshot(plan["input"]["record_kind"], plan["input"]["record_id"], plan["input"].get("closure_proof"))
             if not snapshot.get("ok") or snapshot.get("guards") != expected or snapshot.get("authority") != plan["input"]["authority"]:
                 return _failure("RETIREMENT_PLAN_STALE")
             transaction_id = secrets.token_hex(12)

@@ -531,8 +531,8 @@ class OrchestrationService:
     def plan_recovery(self, transaction_id: str) -> dict[str, Any]:
         return plan_recovery(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", transaction_id, admission_validator=self._recovery_admission)
 
-    def plan_retirement(self, kind: str, record_id: str, expiry_seconds: int = 900) -> dict[str, Any]:
-        return self._retirement.plan(kind, record_id, expiry_seconds)
+    def plan_retirement(self, kind: str, record_id: str, expiry_seconds: int = 900, closure_proof: Any = None) -> dict[str, Any]:
+        return self._retirement.plan(kind, record_id, expiry_seconds, closure_proof)
 
     def apply_retirement(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
         return self._retirement.apply(plan, confirm, test_fail_stage=test_fail_stage)
