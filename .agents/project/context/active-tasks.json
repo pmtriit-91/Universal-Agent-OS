@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-h1-terminal-alignment",
+      "title": "Align AOS-17 R2.2 terminal status and handoff",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/handoff.md"
+      ],
+      "base_commit": "62b64d936123de6a12f7ae8481587a23cba412c5",
+      "status": "active",
+      "claimed_at": "2026-08-28T07:55:59Z",
+      "updated_at": "2026-08-28T07:55:59Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-677b68a0bc7eebfb0162c47b.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
+        "docs/work-governance-contract.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
