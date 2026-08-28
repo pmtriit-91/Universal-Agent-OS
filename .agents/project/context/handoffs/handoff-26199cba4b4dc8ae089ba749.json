@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "handoff-26199cba4b4dc8ae089ba749",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4cb-legacy-inventory-compatibility",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "e2f575e5cbaee5922e41147a209c6dbaf121b22b",
+  "created_at": "2026-08-28T04:15:30Z",
+  "verified_outcomes": [
+    "Capacity Gate admitted the bounded checkpoint at 220/500 source-test growth lines; ruff and pyright passed.",
+    "Transaction inventory now maps any invalid admission, invalid record, duplicate ID or unavailable authority at exactly limit+1 to the exact fail-closed LEGACY_INVENTORY_CONFLICT result while preserving existing <=256 diagnostics.",
+    "The exact production-bound oracle passed 7/8 and independently exposed a necessary out-of-scope dependency: leases.issue_lease hard-codes len(existing) > 256 and returns LEASE_INPUT_INVALID before valid legacy 257 can reach the recoverable transaction preflight."
+  ],
+  "unresolved_risks": [
+    "The checkpoint oracle intentionally remains red at B4CB-06 until a successor claim includes leases.py and aligns the pure lease input boundary with valid legacy-257 recovery semantics.",
+    "The final successor must rerun exact 256/257 compatibility, mutation checks, all orchestration drivers, Lifecycle and Capacity Gate before handoff."
+  ],
+  "next_action": "STOP_AND_SPLIT: claim a bounded successor over transactions.py, leases.py, the focused compatibility oracle and generated manifest; remove the hard-coded pure-function rejection without allowing a distinct 258th live record, then complete B4c-b.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "e2f575e5cbaee5922e41147a209c6dbaf121b22b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "d87bc818805537bd0a2bb6da665fc20918de9ca60dc0ce18ef1f3083bd758ee1",
+      "git_commit": "e2f575e5cbaee5922e41147a209c6dbaf121b22b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/leases.py",
+      "sha256": "f485ed26ec57da83507194cd66cac168e02b513bfb21305b90f95e77197e7ec5",
+      "git_commit": "e2f575e5cbaee5922e41147a209c6dbaf121b22b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_legacy_inventory_compatibility.py",
+      "sha256": "481808a165750d980dab93a196359e6f7fc4d4e50a7bbef72c12049a9b8c8eb4",
+      "git_commit": "e2f575e5cbaee5922e41147a209c6dbaf121b22b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2abf043a87a15cd33217980e069e9ba932caf7de215cea95250ce48ca122b5be",
+      "git_commit": "e2f575e5cbaee5922e41147a209c6dbaf121b22b"
+    }
+  ],
+  "content_sha256": "58ba48888578f65cb11067b7c99569590c4de8df314040082b3fa560f5f46a3a"
+}
