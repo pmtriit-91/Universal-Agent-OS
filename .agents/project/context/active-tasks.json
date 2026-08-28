@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-b4ca2b-graph-supersession-recovery",
+      "title": "Verify composite canonical graph supersession recovery path",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "25c0de29d1bd8c8f2f020ec61cee8b3058887c5c",
+      "status": "active",
+      "claimed_at": "2026-08-28T03:55:22Z",
+      "updated_at": "2026-08-28T03:55:22Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a6f7b748f685f8574f4e0b5f.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+        ".agents/_tools/multi_agent_orchestration/service.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
