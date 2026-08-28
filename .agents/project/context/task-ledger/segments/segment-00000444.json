@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000444",
+  "sequence": 444,
+  "records": [
+    {
+      "id": "aos17-r2-2-b4ca2-canonical-graph-supersession",
+      "title": "Composite-history changed canonical graph replacement",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T03:34:46Z",
+      "updated_at": "2026-08-28T03:41:28Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-30eb9cc3ef57dfe2cef01714.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000443",
+  "successor": null
+}

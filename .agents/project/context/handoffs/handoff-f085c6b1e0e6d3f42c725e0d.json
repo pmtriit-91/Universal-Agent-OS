@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f085c6b1e0e6d3f42c725e0d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b4ca2-canonical-graph-supersession",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193",
+  "created_at": "2026-08-28T03:41:28Z",
+  "verified_outcomes": [
+    "STOP_AND_SPLIT was triggered after mutation because the formatted aggregate checkpoint measured 808 positive source/test lines, exceeding the repository 500-line ceiling.",
+    "Current bytes were preserved at commit 25577a79 without claiming implementation completion: graph_supersession.py SHA-256 5f09eb7ad5f9d09ed9223d22c94da5b209a972f6c4ec974e40bab590eafcf93e; service.py d0204d4262e8767c1e1713102c9f7c63959dc96288a2ca308492457fbd722f30; focused test 08d5a518d4b95950faeeb067a3126ef35b6080a2b4cd4d1163aaeb24ecd520df.",
+    "The checkpoint is mechanically executable (8/8 focused plus related recovery regressions passed) and Lifecycle is BOUND with 543 entries, but these passes are inventory evidence only until child Final Reviews independently accept their concerns."
+  ],
+  "unresolved_risks": [
+    "B4c-a2a must independently review and verify composite history publication, strictly monotonic canonical replacement, durable successor admission and synchronous interruption state creation.",
+    "B4c-a2b must independently review and verify recovery index integrity, discard/restore/finalize actions, stale guards and localized corruption behavior."
+  ],
+  "next_action": "After FRESH refresh, claim B4c-a2a transaction concern against checkpoint 25577a79 with <=500 changed lines and independent handoff; then claim B4c-a2b recovery concern against the accepted child checkpoint.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+      "sha256": "5f09eb7ad5f9d09ed9223d22c94da5b209a972f6c4ec974e40bab590eafcf93e",
+      "git_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "d0204d4262e8767c1e1713102c9f7c63959dc96288a2ca308492457fbd722f30",
+      "git_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+      "sha256": "08d5a518d4b95950faeeb067a3126ef35b6080a2b4cd4d1163aaeb24ecd520df",
+      "git_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "593f1408ac62fe9f93ef01555a9dc06f952a58944781778237068a1336f10b8a",
+      "git_commit": "25577a79ee731a30a49ff64f3fc28a9f910c5193"
+    }
+  ],
+  "content_sha256": "1d6aa5daa542842f8e7e3e806fe169cd18d94414678acd92911a59cb9694277b"
+}
