@@ -20,9 +20,15 @@ TOOLS = ROOT / "_tools"
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
+from multi_agent_orchestration.contracts import (
+    ADMISSION_PHYSICAL_LIMIT,
+    ADMISSION_PROGRESS_LIMIT,
+    validate_retirement_receipt,
+)
 from multi_agent_orchestration.service import OrchestrationService
-from multi_agent_orchestration.contracts import ADMISSION_PHYSICAL_LIMIT, ADMISSION_PROGRESS_LIMIT
-from multi_agent_orchestration.test_certificate_capacity_compatibility import append_legacy
+from multi_agent_orchestration.test_certificate_capacity_compatibility import (
+    append_legacy,
+)
 
 SHA_A, SHA_B = "a" * 64, "b" * 64
 HEAD = "c" * 40
@@ -113,6 +119,18 @@ def seed_semantic_state(project: Path) -> None:
     terminal = service.lease("expire", lease, observed_at="2026-08-26T04:00:00Z")
     if not terminal.get("ok") or terminal["lease"]["status"] != "expired":
         raise RuntimeError("terminal reserve fixture apply failed")
+    archived = service.lease(
+        "issue",
+        [],
+        binding=binding,
+        holder_id="archive-worker",
+        issued_at="2026-08-26T04:00:01Z",
+        expires_at="2026-08-26T05:00:00Z",
+    )["lease"]
+    archived = service.lease("expire", archived, observed_at="2026-08-26T05:00:00Z")["lease"]
+    retired = service.plan_retirement("lease", archived["lease_id"])
+    if not retired.get("ok") or not service.apply_retirement(retired["plan"], True).get("ok"):
+        raise RuntimeError("retirement history fixture apply failed")
 
 
 def semantic_admission(project: Path) -> bool:
@@ -130,7 +148,34 @@ def semantic_admission(project: Path) -> bool:
     admitted = all(service._transactions.admitted_record(kind, records[kind]).get("ok") is True for kind, _directory, _identifier in specs)
     lineage = service._transactions.admitted_lineage(records["lease"], records["attempt"], records["validation"])
     certificates = list((storage / f"admissions/lease/{records['lease']['lease_id']}").glob("*.json"))
-    return authority.get("ok") is True and admitted and lineage.get("ok") is True and records["lease"]["status"] == "expired" and len(certificates) == ADMISSION_PHYSICAL_LIMIT
+    history = list((storage / "history/lease").glob("lease-*"))
+    if len(history) != 1:
+        return False
+    archived_record = json.loads((history[0] / "record.json").read_text(encoding="utf-8"))
+    retirement = json.loads((history[0] / "retirement.json").read_text(encoding="utf-8"))
+    archived_admissions = [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted((history[0] / "admissions").glob("*.json"))
+    ]
+    retirement_valid = not validate_retirement_receipt(
+        retirement,
+        record=archived_record,
+        certificates=archived_admissions,
+        authority=service._project_authority_snapshot(),
+    )
+    archived_id = archived_record["lease_id"]
+    archived_absent = not (storage / f"leases/{archived_id}.json").exists() and not (
+        storage / f"admissions/lease/{archived_id}"
+    ).exists()
+    return bool(
+        authority.get("ok") is True
+        and admitted
+        and lineage.get("ok") is True
+        and records["lease"]["status"] == "expired"
+        and len(certificates) == ADMISSION_PHYSICAL_LIMIT
+        and retirement_valid
+        and archived_absent
+    )
 
 
 def init_target(path: Path) -> None:
@@ -161,7 +206,22 @@ def init_target(path: Path) -> None:
 
 
 def create_candidate(path: Path) -> None:
-    copy_agents(path / ".agents")
+    packaged = run(
+        [
+            sys.executable,
+            ".agents/_tools/package-release.py",
+            "--destination",
+            str(path),
+            "--confirm",
+        ],
+        PROJECT_ROOT,
+    )
+    try:
+        package_result = json.loads(packaged.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(packaged.stderr or packaged.stdout) from exc
+    if packaged.returncode != 0 or package_result.get("ok") is not True:
+        raise RuntimeError(packaged.stderr or packaged.stdout)
     readme = path / ".agents" / "README.md"
     readme.write_text(readme.read_text(encoding="utf-8") + "\ntransaction fixture release\n", encoding="utf-8")
     manifest_path = path / ".agents" / "_manifest" / "base-release-manifest.json"
@@ -279,8 +339,14 @@ def main() -> None:
         init_target(target)
         init_target(failure_target)
         results = [
-            {"id": "apply-and-explicit-rollback-bytes-and-membership", "passed": apply_and_rollback(target, source)},
-            {"id": "failure-auto-rollback-bytes-and-membership", "passed": injected_failure_rolls_back(failure_target, source)},
+            {
+                "id": "package-apply-explicit-rollback-preserves-live-history-admissions-retirement",
+                "passed": apply_and_rollback(target, source),
+            },
+            {
+                "id": "package-apply-failure-auto-rollback-preserves-live-history-admissions-retirement",
+                "passed": injected_failure_rolls_back(failure_target, source),
+            },
         ]
     passed = sum(1 for result in results if result["passed"])
     output = {"ok": passed == len(results), "passed": passed, "total": len(results), "results": results}

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b5b1-adapter-retirement-parity",
-  "created_at": "2026-08-28T06:50:08Z",
+  "release_id": "aos17-r2-2-b5b2-package-update-history-preservation",
+  "created_at": "2026-08-28T07:05:45Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "54dcd7eea4c71e961d01b1b4b8513462f3369671"
+    "created_from_repository_head": "8b95752fd29f060681467a3bc21c513e7da4424d"
   },
   "excluded_scopes": [
     "project/**",
@@ -1240,7 +1240,7 @@
     {
       "path": "_tools/lifecycle/test_update_transaction_integration.py",
       "type": "file",
-      "sha256": "eb8975e545d58e1941c3bd8031bcdc6d9c20bac0f7d0eb7b6b8527228deeef06"
+      "sha256": "1e4768b9f9227004cab9dd5c79a18e4d83d0036f3511e2aaee34ae73c3e0deaa"
     },
     {
       "path": "_tools/lifecycle/topology.json",
