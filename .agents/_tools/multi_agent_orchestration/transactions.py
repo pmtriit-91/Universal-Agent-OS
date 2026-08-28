@@ -702,6 +702,13 @@ class OrchestrationTransactions:
             else:
                 record_id = attempt_or_lease.get("attempt_id") if isinstance(attempt_or_lease, dict) else None
                 matched, error = self._exact_record("attempt", "attempt_id", record_id, expected=attempt_or_lease)
+                if operation == "retry" and error == "ORCHESTRATION_RECORD_RETIRED":
+                    history, history_error = self._history_bundle("attempt", record_id)
+                    if history_error is not None:
+                        return _failure(history_error)
+                    if history is None or history.get("record") != attempt_or_lease:
+                        return _failure("RETRY_PREDECESSOR_INVALID")
+                    matched, error = (f"history/attempt/{record_id}/record.json", history["record"]), None
                 if error is not None:
                     return _failure(error)
                 relative, canonical = matched

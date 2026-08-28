@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b4a-lease-generation-history",
-  "created_at": "2026-08-28T02:18:30Z",
+  "release_id": "aos17-r2-2-b4ba-attempt-history-retry",
+  "created_at": "2026-08-28T02:46:17Z",
   "hash_algorithm": "sha256",
   "provenance": {
-    "status": "verified-release",
-    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "68f80089bd6d5ed4ab87ff12b1d63ce1faa8d97a",
-    "created_from_repository_head": "68f80089bd6d5ed4ab87ff12b1d63ce1faa8d97a"
+    "status": "working-baseline",
+    "source_locator": null,
+    "source_commit": null,
+    "created_from_repository_head": "c322e54ad30982fa919ead65328460f5db307e2a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "fa8a8f47830fab83629d84ffecd8f5d6b007c78a8a4434568291f6805210a16e"
+      "sha256": "0bca62202bae08218231fe2921fdcd733b9e7bd186ceff79ec936944d66be9c8"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "4f7614333f46f86ca52e98ee9b795162159a86612c198db23f5e3e3883c6fb37"
+      "sha256": "ec05cde2e2741461d93a94a3c6a04a3ce25f183524d7287a28a5d132f0106528"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1356,6 +1356,11 @@
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
       "type": "file",
       "sha256": "74324f79b00c7255e5bf87c96375e7cc198f69ffd7d128f633911845ff2037db"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+      "type": "file",
+      "sha256": "55d1729f45e8c3eec8226fca72e780cbac9fd14ac0f9a477e1282636d16dc393"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_attempt_progress_cleanup_currentness.py",
@@ -1550,7 +1555,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "2e428760192683084b466d9eed1aa8fb17874ab8c7083c5cfe6d4fb67e50e458"
+      "sha256": "13b4f835e57adcd367262c08e09820e4353c5de0106b9fe5f6a531d34e4ad76b"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

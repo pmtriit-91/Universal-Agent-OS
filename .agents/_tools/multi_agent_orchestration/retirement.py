@@ -45,17 +45,43 @@ class RetirementTransactions:
         identifier = KINDS.get(kind)
         if identifier is None or not isinstance(record_id, str) or SAFE_ID.fullmatch(record_id) is None or not record_id.startswith(f"{kind}-"):
             return _failure("RETIREMENT_TARGET_INVALID")
-        if kind != "lease":
+        if kind not in {"lease", "attempt"}:
             return _failure("RETIREMENT_KIND_NOT_YET_SUPPORTED")
         exact, error = self.transactions._exact_record(kind, identifier, record_id)
         if exact is None:
             return _failure(error or "RETIREMENT_TARGET_NOT_FOUND")
         target, record = exact
-        if record.get("status") not in {"expired", "revoked"}:
-            return _failure("RETIREMENT_RECORD_INELIGIBLE")
-        dependent = self.transactions.lease_dependents(record)
-        if not dependent.get("ok"):
-            return dependent
+        successor: tuple[str, dict[str, Any]] | None = None
+        if kind == "lease":
+            if record.get("status") not in {"expired", "revoked"}:
+                return _failure("RETIREMENT_RECORD_INELIGIBLE")
+            dependent = self.transactions.lease_dependents(record)
+            if not dependent.get("ok"):
+                return dependent
+            eligibility = "lease-terminal"
+        else:
+            if record.get("status") in {"pending", "running", "blocked"}:
+                return _failure("RETIREMENT_RECORD_INELIGIBLE")
+            if record.get("status") == "succeeded":
+                return _failure("RETIREMENT_PROOF_REQUIRED")
+            if record.get("status") not in {"failed", "cancelled"}:
+                return _failure("RETIREMENT_RECORD_INELIGIBLE")
+            validations, validation_error = self.transactions._record_inventory("validation", "validation_id")
+            if validation_error is not None:
+                return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
+            if any(item.get("attempt_id") == record_id for _, item in validations):
+                return _failure("RETIREMENT_DEPENDENCY_LIVE")
+            attempts, attempt_error = self.transactions._record_inventory("attempt", "attempt_id")
+            if attempt_error is not None:
+                return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
+            successors = sorted(
+                ((relative, item) for relative, item in attempts if item.get("predecessor_attempt_id") == record_id and all(item.get(field) == record.get(field) for field in ("project_id", "task_id"))),
+                key=lambda item: item[1]["attempt_id"],
+            )
+            if not successors:
+                return _failure("RETIREMENT_PROOF_REQUIRED")
+            successor = successors[0]
+            eligibility = "attempt-closed"
         authority = self.transactions._authority()
         certificates, error = self.transactions._certificates(kind, record_id)
         admitted = self.transactions._admission(kind, target, record, authority) if authority is not None else _failure("ADMISSION_AUTHORITY_UNAVAILABLE")
@@ -78,7 +104,11 @@ class RetirementTransactions:
         certificates = sorted(certificates, key=lambda item: item["admission_sequence"])
         latest = certificates[-1]
         latest_path = admission_certificate_path(latest)
-        closure = {"kind": "terminal-admission", "reference": latest_path, "sha256": _hash(document_bytes(latest))}
+        closure = (
+            {"kind": "terminal-admission", "reference": latest_path, "sha256": _hash(document_bytes(latest))}
+            if successor is None
+            else {"kind": "admitted-successor", "reference": successor[0], "sha256": _hash(document_bytes(successor[1]))}
+        )
         return {
             "ok": True,
             "record": record,
@@ -92,7 +122,7 @@ class RetirementTransactions:
                 "record_sha256": current[1],
                 "record_content_sha256": record["content_sha256"],
                 "admission_files": files,
-                "eligibility": "lease-terminal",
+                "eligibility": eligibility,
                 "closure_proof": closure,
             },
         }
@@ -246,13 +276,13 @@ class RetirementTransactions:
             receipt = self._receipt(plan, snapshot, transaction_id)
             if validate_retirement_receipt(receipt, record=snapshot["record"], certificates=snapshot["certificates"], authority=snapshot["authority"]):
                 return _failure("RETIREMENT_RECEIPT_INVALID")
-            generation = self._lease_generation_documents(snapshot, receipt)
-            if not generation.get("ok"):
+            generation = self._lease_generation_documents(snapshot, receipt) if plan["input"]["record_kind"] == "lease" else None
+            if generation is not None and not generation.get("ok"):
                 return generation
-            pending_path = self.transactions._target(generation["pending_target"])
-            anchor_path = self.transactions._target(generation["anchor_target"])
-            head_path = self.transactions._target(generation["head_target"])
-            if pending_path is None or anchor_path is None or head_path is None or self.transactions._current(pending_path) != (None, None) or self.transactions._current(anchor_path) != (None, None):
+            pending_path = self.transactions._target(generation["pending_target"]) if generation is not None else None
+            anchor_path = self.transactions._target(generation["anchor_target"]) if generation is not None else None
+            head_path = self.transactions._target(generation["head_target"]) if generation is not None else None
+            if generation is not None and (pending_path is None or anchor_path is None or head_path is None or self.transactions._current(pending_path) != (None, None) or self.transactions._current(anchor_path) != (None, None)):
                 return _failure("LEASE_GENERATION_UPDATE_CONFLICT")
             _atomic(staging / "record.json", snapshot["record_bytes"])
             for certificate in snapshot["certificates"]:
@@ -261,20 +291,23 @@ class RetirementTransactions:
             index = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan["plan_id"], "plan_sha256": plan["content_sha256"], "original_target": plan["input"]["original_target"], "record_sha256": plan["input"]["record_sha256"], "admission_files": plan["input"]["admission_files"], "history_target": history_relative, "retirement_sha256": _hash(_json_bytes(receipt)), "lease_generation": generation}
             index["content_sha256"] = content_hash(index)
             _atomic(directory / "retirement-index.json", _json_bytes(index))
-            pending = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan["plan_id"], "record_id": plan["input"]["record_id"], "head_after_sha256": generation["head_after_sha256"]}
-            pending["content_sha256"] = content_hash(pending)
-            _atomic(pending_path, _json_bytes(pending))
+            pending = None
+            if generation is not None:
+                pending = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": plan["plan_id"], "record_id": plan["input"]["record_id"], "head_after_sha256": generation["head_after_sha256"]}
+                pending["content_sha256"] = content_hash(pending)
+                _atomic(pending_path, _json_bytes(pending))
             if test_fail_stage == "before-publish" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
                 raise OSError("injected failure before history publish")
             history.parent.mkdir(parents=True, exist_ok=True)
             os.replace(staging, history)
             if test_fail_stage == "after-publish" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
                 raise OSError("injected failure after history publish")
-            _atomic(anchor_path, document_bytes(generation["anchor"]))
-            if test_fail_stage == "after-head-anchor" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
-                raise OSError("injected failure after generation anchor")
-            _atomic(head_path, document_bytes(generation["head"]))
-            pending_path.unlink()
+            if generation is not None:
+                _atomic(anchor_path, document_bytes(generation["anchor"]))
+                if test_fail_stage == "after-head-anchor" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                    raise OSError("injected failure after generation anchor")
+                _atomic(head_path, document_bytes(generation["head"]))
+                pending_path.unlink()
             if _hash((history / "record.json").read_bytes()) != plan["input"]["record_sha256"] or _hash((history / "retirement.json").read_bytes()) != index["retirement_sha256"]:
                 raise OSError("history verification failed")
             live.unlink()
@@ -288,7 +321,7 @@ class RetirementTransactions:
         except OSError:
             if 'history' in locals() and not history.exists() and 'staging' in locals():
                 shutil.rmtree(staging, ignore_errors=True)
-                if 'generation' in locals() and generation.get("ok") and 'pending_path' in locals() and 'pending' in locals():
+                if 'generation' in locals() and isinstance(generation, dict) and generation.get("ok") and 'pending_path' in locals() and isinstance(pending, dict):
                     try:
                         evidence_path = self.transactions._target(generation["evidence_directory"])
                         pending_state = self.transactions._current(pending_path)
@@ -330,22 +363,24 @@ class RetirementTransactions:
         if history is None or live is None or admissions is None:
             return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
         generation = index["lease_generation"]
-        pending = self.transactions._target(generation["pending_target"])
-        anchor = self.transactions._target(generation["anchor_target"])
-        head = self.transactions._target(generation["head_target"])
-        if pending is None or anchor is None or head is None:
-            return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
-        pending_state, anchor_state, head_state = self.transactions._current(pending), self.transactions._current(anchor), self.transactions._current(head)
-        if pending_state is None or anchor_state is None or head_state is None or anchor_state[1] not in {None, generation["anchor_sha256"]} or head_state[1] not in {generation["head_before_sha256"], generation["head_after_sha256"]}:
-            return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
-        if pending_state[0] is not None:
-            try:
-                pending_document = json.loads(pending_state[0].decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError):
+        pending_state = anchor_state = head_state = None
+        if generation is not None:
+            pending = self.transactions._target(generation["pending_target"])
+            anchor = self.transactions._target(generation["anchor_target"])
+            head = self.transactions._target(generation["head_target"])
+            if pending is None or anchor is None or head is None:
+                return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
+            pending_state, anchor_state, head_state = self.transactions._current(pending), self.transactions._current(anchor), self.transactions._current(head)
+            if pending_state is None or anchor_state is None or head_state is None or anchor_state[1] not in {None, generation["anchor_sha256"]} or head_state[1] not in {generation["head_before_sha256"], generation["head_after_sha256"]}:
                 return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
-            expected_pending = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": index["plan_id"], "record_id": record_id, "head_after_sha256": generation["head_after_sha256"]}
-            if not isinstance(pending_document, dict) or pending_document.get("content_sha256") != content_hash(pending_document) or {key: value for key, value in pending_document.items() if key != "content_sha256"} != expected_pending:
-                return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
+            if pending_state[0] is not None:
+                try:
+                    pending_document = json.loads(pending_state[0].decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
+                expected_pending = {"schema_version": 1, "transaction_id": transaction_id, "plan_id": index["plan_id"], "record_id": record_id, "head_after_sha256": generation["head_after_sha256"]}
+                if not isinstance(pending_document, dict) or pending_document.get("content_sha256") != content_hash(pending_document) or {key: value for key, value in pending_document.items() if key != "content_sha256"} != expected_pending:
+                    return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
         live_state = self.transactions._current(live)
         if live_state is None or live_state[1] not in {None, index.get("record_sha256")}:
             return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
@@ -361,7 +396,7 @@ class RetirementTransactions:
         if not history.exists():
             if live_state[1] != index.get("record_sha256") or len(remaining) != len(index.get("admission_files", [])):
                 return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
-            if anchor_state[1] is not None or head_state[1] != generation["head_before_sha256"]:
+            if generation is not None and (anchor_state[1] is not None or head_state[1] != generation["head_before_sha256"]):
                 return _failure("RETIREMENT_RECOVERY_STATE_CONFLICT")
             return {"ok": True, "action": "discard-staging", "directory": directory, "index": index, "index_sha256": current[1], "live_sha256": live_state[1], "remaining_admissions": remaining, "history_sha256": None}
         if history.is_symlink() or not history.is_dir():
@@ -404,7 +439,7 @@ class RetirementTransactions:
         try:
             head_document = generation.get("head") if isinstance(generation, dict) else None
             anchor_document = generation.get("anchor") if isinstance(generation, dict) else None
-            valid_generation = (
+            valid_generation = kind != "lease" and generation is None or (
                 isinstance(generation, dict)
                 and set(generation) == generation_fields
                 and generation.get("ok") is True
@@ -466,16 +501,17 @@ class RetirementTransactions:
             if state["action"] == "discard-staging":
                 shutil.rmtree(directory / "history", ignore_errors=True)
                 generation = index["lease_generation"]
-                pending = self.transactions._target(generation["pending_target"])
-                evidence = self.transactions._target(generation["evidence_directory"])
-                if pending is None or evidence is None:
-                    return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
-                pending.unlink(missing_ok=True)
-                if not generation["evidence_directory_existed"] and evidence.exists():
-                    try:
-                        evidence.rmdir()
-                    except OSError:
-                        return _failure("RETIREMENT_RECOVERY_VERIFY_FAILED")
+                if generation is not None:
+                    pending = self.transactions._target(generation["pending_target"])
+                    evidence = self.transactions._target(generation["evidence_directory"])
+                    if pending is None or evidence is None:
+                        return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
+                    pending.unlink(missing_ok=True)
+                    if not generation["evidence_directory_existed"] and evidence.exists():
+                        try:
+                            evidence.rmdir()
+                        except OSError:
+                            return _failure("RETIREMENT_RECOVERY_VERIFY_FAILED")
             else:
                 live = self.transactions._target(index["original_target"])
                 parts = Path(index["history_target"]).parts
@@ -483,14 +519,15 @@ class RetirementTransactions:
                 if live is None or admissions is None:
                     return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
                 generation = index["lease_generation"]
-                anchor = self.transactions._target(generation["anchor_target"])
-                head = self.transactions._target(generation["head_target"])
-                pending = self.transactions._target(generation["pending_target"])
-                if anchor is None or head is None or pending is None:
-                    return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
-                _atomic(anchor, document_bytes(generation["anchor"]))
-                _atomic(head, document_bytes(generation["head"]))
-                pending.unlink(missing_ok=True)
+                if generation is not None:
+                    anchor = self.transactions._target(generation["anchor_target"])
+                    head = self.transactions._target(generation["head_target"])
+                    pending = self.transactions._target(generation["pending_target"])
+                    if anchor is None or head is None or pending is None:
+                        return _failure("RETIREMENT_RECOVERY_PATH_UNSAFE")
+                    _atomic(anchor, document_bytes(generation["anchor"]))
+                    _atomic(head, document_bytes(generation["head"]))
+                    pending.unlink(missing_ok=True)
                 if live.exists():
                     live.unlink()
                 if admissions.exists():

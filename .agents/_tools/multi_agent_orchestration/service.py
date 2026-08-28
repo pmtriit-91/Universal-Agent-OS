@@ -412,7 +412,8 @@ class OrchestrationService:
         lease = attempt_or_lease if operation == "create" else request.get("lease")
         if operation == "create" and any(request.get(field) is not None for field in ("predecessor_attempt_id", "retry_reason")):
             return self._service_failure("ATTEMPT_INITIAL_CREATE_ONLY")
-        if operation != "create" and (not isinstance(attempt_or_lease, dict) or not isinstance(lease, dict) or any(attempt_or_lease.get(field) != lease.get(field) for field in ("project_id", "task_id", "lease_id", "generation"))):
+        lineage_fields = ("project_id", "task_id") if operation == "retry" else ("project_id", "task_id", "lease_id", "generation")
+        if operation != "create" and (not isinstance(attempt_or_lease, dict) or not isinstance(lease, dict) or any(attempt_or_lease.get(field) != lease.get(field) for field in lineage_fields)):
             return self._service_failure("ATTEMPT_LEASE_AUTHORITY_MISMATCH")
         target = request.get("target") if operation == "transition" else None
         progress = operation in {"create", "retry"} or operation == "transition" and target in {"running", "blocked", "succeeded"}
