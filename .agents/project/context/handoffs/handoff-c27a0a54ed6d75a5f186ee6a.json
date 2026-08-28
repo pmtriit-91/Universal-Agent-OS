@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c27a0a54ed6d75a5f186ee6a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b5a-recovery-schema-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "ad44f67d7152b8e1747db6a13454b0a5b62934b7",
+  "created_at": "2026-08-28T06:41:35Z",
+  "verified_outcomes": [
+    "Orphan recovery now accepts the one-record legacy bridge envelope of 257 unique leases and attempts while rejecting distinct input at 258.",
+    "The lease schema no longer recognizes released as a supported state; public states remain active, revoked and expired.",
+    "Focused and related recovery, portability, schema, retention and certificate-capacity verification passed 85/85; both capacity and released-state mutations were killed.",
+    "Ruff and Pyright passed, the generated working manifest binds 547 entries and lifecycle doctor reports BOUND."
+  ],
+  "unresolved_risks": [
+    "B5b still must prove direct, CLI and MCP parity for bounded retirement operations and confirmation gates.",
+    "B5b still must prove fresh-service and package/update/rollback preservation for retired history, generation heads and legacy bridge state.",
+    "Hosted CI remains owner-deferred; this checkpoint is local evidence only."
+  ],
+  "next_action": "After terminal handoff and FRESH refresh, claim a bounded B5b adapter-parity shard first; use TDD and stop/split update preservation into a separate claim if the 500-line Capacity Gate requires it.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/recovery.py",
+      "sha256": "f1e298f535e30b63620c1cba6cd042e0586e8acfae6796e295e8d56c1d37dbc2",
+      "git_commit": "ad44f67d7152b8e1747db6a13454b0a5b62934b7"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-lease.schema.json",
+      "sha256": "ed069cedd005f6f04093efadebccf8cfe99075eef217281cda18898dc45e120f",
+      "git_commit": "ad44f67d7152b8e1747db6a13454b0a5b62934b7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_b5_recovery_schema_alignment.py",
+      "sha256": "0e9c6d45a2bfffe4d25996e6e24393521ca9b01f852420b2e94450e5bf9bd294",
+      "git_commit": "ad44f67d7152b8e1747db6a13454b0a5b62934b7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "0152bdc775b71b446583a0f64a39593f2094dccb6ab5cfd58fa298c14bbee798",
+      "git_commit": "ad44f67d7152b8e1747db6a13454b0a5b62934b7"
+    }
+  ],
+  "content_sha256": "da70b9cb3f0efc7d8a492ad6de0a205384ff06ac758df866bb30216921180032"
+}

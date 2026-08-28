@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000449",
+  "sequence": 449,
+  "records": [
+    {
+      "id": "aos17-r2-2-b5a-recovery-schema-alignment",
+      "title": "Align orphan recovery and lease schema with R2.2 live bounds",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/core/contracts/orchestration-lease.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_b5_recovery_schema_alignment.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ad44f67d7152b8e1747db6a13454b0a5b62934b7",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T06:35:55Z",
+      "updated_at": "2026-08-28T06:41:35Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0fb316b48144b4040e9ce6b2.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/core/contracts/orchestration-lease.schema.json",
+        ".agents/_tools/multi_agent_orchestration/test_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_retention_contract.py",
+        ".agents/_tools/multi_agent_orchestration/test_b5_recovery_schema_alignment.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000448",
+  "successor": null
+}
