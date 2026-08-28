@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-2-b4a-lease-generation-history",
+      "title": "Preserve lease generation and dependency safety across retirement",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/leases.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_lease_history_generation.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "2e4ea86204b2f7dbe557074c41b5c17e129ef325",
+      "status": "active",
+      "claimed_at": "2026-08-28T02:06:50Z",
+      "updated_at": "2026-08-28T02:06:50Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/core/contracts/orchestration-lease-generation-head.schema.json",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/project/context/handoffs/handoff-be1dd9d1527a83b847c64bac.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
