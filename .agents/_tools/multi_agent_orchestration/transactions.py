@@ -27,6 +27,7 @@ from multi_agent_orchestration.attempts import (
 from multi_agent_orchestration.contracts import (
     ADMISSION_PHYSICAL_LIMIT,
     ADMISSION_PROGRESS_LIMIT,
+    IDENTIFIERS,
     LIVE_RECORD_LIMIT,
     admission_certificate_path,
     admitted_certificate,
@@ -262,21 +263,10 @@ class OrchestrationTransactions:
                 candidates.append((relative, document))
         if len(candidates) > 1:
             return None, "LIVE_INVENTORY_CONFLICT"
-        retirement_path = self._target(f"history/{kind}/{record_id}/retirement.json")
-        retirement = self._current(retirement_path) if retirement_path is not None else None
-        if retirement is None:
-            return None, "TRANSACTION_PATH_UNSAFE"
-        if retirement[0] is not None:
-            authority = self._authority()
-            if authority is None:
-                return None, f"{kind.upper()}_ADMISSION_STATE_INVALID"
-            try:
-                receipt = json.loads(retirement[0].decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                return None, "HISTORY_BUNDLE_INVALID"
-            reasons = validate_retirement_receipt(receipt, authority=authority)
-            if reasons or receipt.get("record_kind") != kind or receipt.get("record_id") != record_id:
-                return None, "HISTORY_BUNDLE_INVALID"
+        history, history_error = self._history_bundle(kind, record_id)
+        if history_error is not None:
+            return None, history_error
+        if history is not None:
             return None, "ORCHESTRATION_RECORD_RETIRED"
         if not candidates:
             return None, f"{kind.upper()}_NOT_ADMITTED" if required else None
@@ -287,6 +277,35 @@ class OrchestrationTransactions:
         if expected is not None and matched[1] != expected:
             return None, f"{kind.upper()}_NOT_ADMITTED"
         return matched, None
+
+    def _history_bundle(self, kind: str, record_id: str) -> tuple[dict[str, Any] | None, str | None]:
+        directory = self._target(f"history/{kind}/{record_id}")
+        if directory is None:
+            return None, "TRANSACTION_PATH_UNSAFE"
+        if not directory.exists():
+            return None, None
+        if directory.is_symlink() or not directory.is_dir() or {path.name for path in directory.iterdir()} != {"record.json", "admissions", "retirement.json"}:
+            return None, "HISTORY_BUNDLE_INVALID"
+        record_state = self._current(directory / "record.json")
+        receipt_state = self._current(directory / "retirement.json")
+        archive = directory / "admissions"
+        if record_state is None or record_state[0] is None or receipt_state is None or receipt_state[0] is None or archive.is_symlink() or not archive.is_dir():
+            return None, "HISTORY_BUNDLE_INVALID"
+        paths = sorted(archive.iterdir())
+        if not 1 <= len(paths) <= ADMISSION_PHYSICAL_LIMIT or any(path.is_symlink() or not path.is_file() or path.suffix != ".json" or path.stat().st_size > MAX_BYTES for path in paths):
+            return None, "HISTORY_BUNDLE_INVALID"
+        try:
+            record = json.loads(record_state[0].decode("utf-8"))
+            receipt = json.loads(receipt_state[0].decode("utf-8"))
+            certificates = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return None, "HISTORY_BUNDLE_INVALID"
+        identifier = IDENTIFIERS.get(kind)
+        authority = self._authority()
+        names_valid = all(isinstance(certificate, dict) and path.name == f"{certificate.get('certificate_id')}.json" for path, certificate in zip(paths, certificates))
+        if identifier is None or authority is None or not names_valid or validate_record(kind, record) or record.get(identifier) != record_id or validate_retirement_receipt(receipt, record=record, certificates=certificates, authority=authority) or receipt.get("record_kind") != kind or receipt.get("record_id") != record_id:
+            return None, "HISTORY_BUNDLE_INVALID"
+        return {"record": record, "certificates": certificates, "retirement": receipt}, None
 
     def _capacity_preflight(self, kind: str, inventory: list[tuple[str, dict[str, Any]]]) -> dict[str, Any]:
         count = len(inventory)
