@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b4ca2-capacity-checkpoint",
-  "created_at": "2026-08-28T03:39:43Z",
+  "release_id": "aos17-r2-2-b4ca2a-graph-supersession-apply",
+  "created_at": "2026-08-28T03:49:23Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "17f509648f6e9a308ad011350d1f97cc602f52da"
+    "created_from_repository_head": "265f0c3431fc9b4f1796826746ef7492d486ee74"
   },
   "excluded_scopes": [
     "project/**",
@@ -1451,6 +1451,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "type": "file",
       "sha256": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
+      "type": "file",
+      "sha256": "619de49c860c57def4aec4652a6a0f76e9f1efbb59bd2e75a7ac85d5f12f3b44"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
