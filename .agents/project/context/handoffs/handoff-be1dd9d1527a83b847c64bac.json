@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-be1dd9d1527a83b847c64bac",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b3c-exact-history-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "7b1d960bdd43e1fda5dbade34de8c7f3d2f16d0d",
+  "created_at": "2026-08-28T01:56:36Z",
+  "verified_outcomes": [
+    "B3c closes the fabricated-tombstone gap by requiring an exact immutable history directory with only record.json, admissions and retirement.json before ordinary lookup recognizes retirement authority.",
+    "Exact lookup now validates archived record kind/ID/content, bounded certificate filenames and complete admission lineage, semantic receipt/closure and current project authority; shell-only, missing, corrupt, extra-member and symlink bundles fail closed locally.",
+    "A complete B3 history bundle deterministically returns ORCHESTRATION_RECORD_RETIRED, while corrupt history for another record does not poison an unrelated live operation.",
+    "B3c pre-fix proof failed 5/7 focused cases and post-fix passed 7/7; all 40 orchestration drivers then passed with per-driver timeout.",
+    "B3c Final Review PASS: the shell-only fixture directly falsifies self-authorizing retirement; Capacity Gate ADMITTED at 114/300 source-test growth lines, 7/20 cases, two non-generated paths and unchanged direct tools-root cardinality 40; Core verified 537/537."
+  ],
+  "unresolved_risks": [
+    "B4a must add terminal lease dependent guards and a verified per-task generation head so retiring a lease cannot lose monotonic generation or permit active overlap.",
+    "Attempt/validation completion history and graph supersession remain assigned to B4b/B4c."
+  ],
+  "next_action": "After FRESH refresh, claim B4a lease history/generation semantics. Treat history as audit only; issue/reclaim must derive next generation from exact live leases plus the verified per-task head and fail closed on missing/corrupt head when history exists.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "f300b9817ef3dbc23e471cb670ad375d7b26cbdb8c54069e0e8cf2948b52139c",
+      "git_commit": "7b1d960bdd43e1fda5dbade34de8c7f3d2f16d0d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_history_bundle.py",
+      "sha256": "51833622f74ac90ca9967dc3e28bb5e98f950dbe5d57ea609828b869a6f7ab7b",
+      "git_commit": "7b1d960bdd43e1fda5dbade34de8c7f3d2f16d0d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "4344223b2e0099fdf48df35528d12a261519208c90a338b11874b0df1b306a44",
+      "git_commit": "7b1d960bdd43e1fda5dbade34de8c7f3d2f16d0d"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "af5641dd5f7defb98c53cf7bf9fb9b4257f4c7c6a9599dffb821349290ef5d82",
+      "git_commit": "7b1d960bdd43e1fda5dbade34de8c7f3d2f16d0d"
+    }
+  ],
+  "content_sha256": "00d0cc96084c3b5e6b1f1232d030fbf4a050e680af05630d43a084cc67dc3a1f"
+}

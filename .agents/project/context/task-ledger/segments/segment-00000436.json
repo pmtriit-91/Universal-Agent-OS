@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000436",
+  "sequence": 436,
+  "records": [
+    {
+      "id": "aos17-r2-2-b3c-exact-history-verification",
+      "title": "Require full immutable history bundle for exact retirement lookup",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_history_bundle.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "7b1d960bdd43e1fda5dbade34de8c7f3d2f16d0d",
+      "status": "handed-off",
+      "claimed_at": "2026-08-28T01:52:56Z",
+      "updated_at": "2026-08-28T01:56:36Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/project/context/handoffs/handoff-141149a2c7d7e165b1a06be9.json",
+        ".agents/_tools/multi_agent_orchestration/test_history_bundle.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000435",
+  "successor": null
+}
