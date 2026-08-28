@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b1-retention-contract",
-  "created_at": "2026-08-27T08:02:04Z",
+  "release_id": "aos17-r2-2-b2-live-lookup-preflight",
+  "created_at": "2026-08-28T01:20:21Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "verified-release",
     "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "bd30aa75c9261a5b0e347e2775b57e668202f00a",
-    "created_from_repository_head": "bd30aa75c9261a5b0e347e2775b57e668202f00a"
+    "source_commit": "69917c2c71dc35dbfe6901a6274d75f8d213c624",
+    "created_from_repository_head": "69917c2c71dc35dbfe6901a6274d75f8d213c624"
   },
   "excluded_scopes": [
     "project/**",
@@ -1448,6 +1448,11 @@
       "sha256": "44a20ad2eaeccf9a805242b6d92cf3c7e0e20ae9117e27d928fad83e0286679c"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_live_inventory.py",
+      "type": "file",
+      "sha256": "1f9173b8b919f51beaf86cd8b06b8e6a4b4bc968090c1346261dbb8e5f911fa3"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_portability_recovery.py",
       "type": "file",
       "sha256": "39aa4f62f6a0acbc2da0e7afafc19df58ac64898771dcf05ad9b238290ab0511"
@@ -1520,7 +1525,7 @@
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "2ba957b4179b15b475372b9e43bdf820c67fd8dc7a6e0e7136e93f95e1ad694a"
+      "sha256": "5fb7e85af43307c497357067ba1831f96d010ae86e26b9fa1e442ecd8da83052"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",
