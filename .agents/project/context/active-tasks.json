@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-b5b2-package-update-history-preservation",
-      "title": "Prove package update rollback and fresh-service preservation of orchestration history",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "a9ec4400a6382dbb2296b6c7a7ec434db29dca07",
-      "status": "active",
-      "claimed_at": "2026-08-28T07:00:32Z",
-      "updated_at": "2026-08-28T07:00:32Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-0bb19bb8b737f32ba57315a1.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
-        ".agents/_tools/lifecycle/update_transaction.py",
-        ".agents/_tools/package-release.py",
-        ".agents/_tools/release_packaging/test_release_package.py",
-        ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py",
-        ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "bff14833ad09b901369bd23f5e98247f1fd992ad0534ac320ca9437fcc8f0c68"
+    "sha256": "256bfdd2d17a46c1e89285fd77c271292be41672ef2b7f8c67c13ef7582e194b"
   }
 }

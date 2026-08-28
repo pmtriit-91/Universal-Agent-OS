@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "id": "handoff-68869fa359ac6ea464149dd5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-b5b2-package-update-history-preservation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c1091f89ece976ccc7580902250172164e215a59",
+  "created_at": "2026-08-28T07:08:48Z",
+  "verified_outcomes": [
+    "Canonical package-release output now drives the update transaction integration fixture instead of an ad hoc copied release tree.",
+    "Fresh OrchestrationService rehydration validates live graph/lease/attempt/validation admission lineage plus archived lease record, admission certificates and retirement receipt after runtime loss.",
+    "Package apply, explicit rollback and injected-failure auto-rollback preserved live state, history, admissions and retirement authority 2/2; package purity and application-state preservation passed 11/11.",
+    "A loss-of-history mutation was detected 0/2; Ruff, Pyright, Core verification and Lifecycle doctor passed with 548 manifest entries and BOUND state."
+  ],
+  "unresolved_risks": [
+    "Full V1 aggregate verification and fresh cumulative adversarial review remain required before R2.2 handoff.",
+    "Hosted CI remains owner-deferred; preservation evidence is local and does not claim hosted platform proof."
+  ],
+  "next_action": "After FRESH refresh, run V1 from the final registry, produce bounded verification evidence, then execute the fresh cumulative reviewer gate before final R2.2 handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+      "sha256": "1e4768b9f9227004cab9dd5c79a18e4d83d0036f3511e2aaee34ae73c3e0deaa",
+      "git_commit": "c1091f89ece976ccc7580902250172164e215a59"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2fa18cf51e5de9cb89fdb45975866203b44658b3e88ac67ed91bb7b5a016fb7d",
+      "git_commit": "c1091f89ece976ccc7580902250172164e215a59"
+    }
+  ],
+  "content_sha256": "59f94e72e6a921f39bcc6b281fd7a3417ba6ee7d1a60dbaedfaaa95831c4d0a9"
+}
