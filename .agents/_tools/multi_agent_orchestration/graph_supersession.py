@@ -16,6 +16,7 @@ from agent_os_transaction_lock import (
     release_transaction_lock,
 )
 from multi_agent_orchestration.contracts import (
+    MAX_BYTES,
     admission_certificate_path,
     canonical_bytes,
     content_hash,
@@ -32,6 +33,7 @@ from multi_agent_orchestration.transactions import (
 )
 
 TXID = re.compile(r"^[0-9a-f]{24}$")
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
 def _failure(code: str) -> dict[str, Any]:
@@ -296,12 +298,85 @@ class GraphSupersessionTransactions:
         finally:
             release_transaction_lock(lock)
 
+    def _recovery_bundle_valid(
+        self,
+        directory: Path,
+        index: dict[str, Any],
+        transaction_id: str,
+    ) -> bool:
+        if (
+            directory.is_symlink()
+            or not directory.is_dir()
+            or {path.name for path in directory.iterdir()}
+            != {"record.json", "admissions", "retirement.json"}
+        ):
+            return False
+        archive = directory / "admissions"
+        if archive.is_symlink() or not archive.is_dir():
+            return False
+        paths = sorted(archive.iterdir())
+        if not paths or any(
+            path.is_symlink()
+            or not path.is_file()
+            or path.suffix != ".json"
+            or path.stat().st_size > MAX_BYTES
+            for path in paths
+        ):
+            return False
+        try:
+            record_bytes = (directory / "record.json").read_bytes()
+            retirement_bytes = (directory / "retirement.json").read_bytes()
+            record = json.loads(record_bytes.decode("utf-8"))
+            retirement = json.loads(retirement_bytes.decode("utf-8"))
+            certificates = [
+                json.loads(path.read_text(encoding="utf-8")) for path in paths
+            ]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return False
+        authority = self.transactions._authority()
+        closure = {
+            "kind": "admitted-successor",
+            "reference": index["new_certificate_path"],
+            "sha256": index["new_certificate_sha256"],
+        }
+        return (
+            isinstance(record, dict)
+            and isinstance(retirement, dict)
+            and authority is not None
+            and _hash(record_bytes) == index["old_sha256"]
+            and _hash(retirement_bytes) == index["retirement_sha256"]
+            and retirement.get("transaction_id") == transaction_id
+            and retirement.get("plan_id") == index["plan_id"]
+            and retirement.get("record_id") == index["old_record_id"]
+            and retirement.get("record_sha256") == index["old_sha256"]
+            and retirement.get("original_target") == "graph.json"
+            and retirement.get("closure_proof") == closure
+            and all(
+                isinstance(certificate, dict)
+                and path.name == f"{certificate.get('certificate_id')}.json"
+                for path, certificate in zip(paths, certificates)
+            )
+            and not validate_retirement_receipt(
+                retirement,
+                record=record,
+                certificates=certificates,
+                authority=authority,
+            )
+        )
+
     def _recovery(self, transaction_id: str) -> dict[str, Any]:
         if TXID.fullmatch(transaction_id) is None:
             return _failure("GRAPH_SUPERSESSION_RECOVERY_NOT_FOUND")
         directory = self.transactions.runtime / "transactions" / transaction_id
         index_path = directory / "graph-supersession-index.json"
-        if not index_path.is_file() or index_path.is_symlink():
+        if (
+            self.transactions.runtime.is_symlink()
+            or directory.is_symlink()
+            or not directory.is_dir()
+            or not index_path.is_file()
+            or index_path.is_symlink()
+            or index_path.stat().st_size > MAX_BYTES
+        ):
             return _failure("GRAPH_SUPERSESSION_RECOVERY_NOT_FOUND")
         if (directory / "graph-supersession-receipt.json").exists() or (
             directory / "graph-supersession-recovery-receipt.json"
@@ -328,23 +403,59 @@ class GraphSupersessionTransactions:
             "retirement_sha256",
             "content_sha256",
         }
-        certificate_prefix = (
-            f"admissions/graph/{index.get('new_record_id')}/"
-            if isinstance(index, dict)
-            else ""
+        if not isinstance(index, dict):
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_INDEX_INVALID")
+        old_id, new_id = index.get("old_record_id"), index.get("new_record_id")
+        certificate_prefix = f"admissions/graph/{new_id}/"
+        old_files = index.get("old_admission_files")
+        old_files_valid = (
+            isinstance(old_files, list)
+            and bool(old_files)
+            and len(old_files)
+            == len({item.get("path") for item in old_files if isinstance(item, dict)})
+            and all(
+                isinstance(item, dict)
+                and set(item) == {"path", "sha256"}
+                and isinstance(item["path"], str)
+                and re.fullmatch(
+                    rf"admissions/graph/{re.escape(str(old_id))}/admission-[0-9a-f]{{24}}\.json",
+                    item["path"],
+                )
+                is not None
+                and isinstance(item["sha256"], str)
+                and SHA256.fullmatch(item["sha256"]) is not None
+                for item in old_files
+            )
         )
         if (
-            not isinstance(index, dict)
-            or set(index) != fields
+            set(index) != fields
             or index.get("schema_version") != 1
             or index.get("content_sha256") != content_hash(index)
             or index.get("transaction_id") != transaction_id
             or index.get("target") != "graph.json"
-            or index.get("history_target")
-            != f"history/graph/{index.get('old_record_id')}"
-            or not str(index.get("new_certificate_path", "")).startswith(
-                certificate_prefix
+            or not isinstance(old_id, str)
+            or not isinstance(new_id, str)
+            or old_id == new_id
+            or re.fullmatch(r"graph-[0-9a-f]{24}", old_id) is None
+            or re.fullmatch(r"graph-[0-9a-f]{24}", new_id) is None
+            or TXID.fullmatch(str(index.get("plan_id", ""))) is None
+            or any(
+                SHA256.fullmatch(str(index.get(field, ""))) is None
+                for field in (
+                    "plan_sha256",
+                    "old_sha256",
+                    "new_sha256",
+                    "new_certificate_sha256",
+                    "retirement_sha256",
+                )
             )
+            or index.get("history_target") != f"history/graph/{old_id}"
+            or re.fullmatch(
+                rf"{re.escape(certificate_prefix)}admission-[0-9a-f]{{24}}\.json",
+                str(index.get("new_certificate_path", "")),
+            )
+            is None
+            or not old_files_valid
         ):
             return _failure("GRAPH_SUPERSESSION_RECOVERY_INDEX_INVALID")
         target = self.transactions._target("graph.json")
@@ -375,11 +486,13 @@ class GraphSupersessionTransactions:
             )
         except (UnicodeDecodeError, json.JSONDecodeError):
             current_document = None
-        old_files = index.get("old_admission_files")
         old_admissions_valid = (
-            isinstance(old_files, list)
-            and old_admissions.is_dir()
+            old_admissions.is_dir()
             and not old_admissions.is_symlink()
+            and all(
+                path.is_file() and not path.is_symlink()
+                for path in old_admissions.iterdir()
+            )
             and {
                 str(path.relative_to(self.transactions.storage)): _hash(
                     path.read_bytes()
@@ -393,25 +506,29 @@ class GraphSupersessionTransactions:
                 if isinstance(item, dict)
             }
         )
-        if history.exists():
-            bundle, bundle_error = self.transactions._history_bundle(
-                "graph", str(index["old_record_id"])
-            )
-            history_valid = (
-                bundle_error is None
-                and bundle is not None
-                and _hash(document_bytes(bundle["retirement"]))
-                == index["retirement_sha256"]
-            )
-            if not history_valid:
-                return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
-        successor_admitted = (
-            isinstance(current_document, dict)
-            and current_document.get("graph_id") == index["new_record_id"]
-            and authority is not None
-            and self.transactions._admission(
+        bundle = history if history.exists() else directory / "graph-history"
+        if not self._recovery_bundle_valid(bundle, index, transaction_id):
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        admission = (
+            self.transactions._admission(
                 "graph", "graph.json", current_document, authority
-            ).get("ok")
+            )
+            if isinstance(current_document, dict) and authority is not None
+            else _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        )
+        admitted_certificate = admission.get("certificate", {})
+        successor_admitted = (
+            current_document.get("graph_id") == index["new_record_id"]
+            if isinstance(current_document, dict)
+            else False
+        ) and (
+            admission.get("ok") is True
+            and admitted_certificate.get("transaction_id") == transaction_id
+            and admitted_certificate.get("plan_id") == index["plan_id"]
+            and admission_certificate_path(admitted_certificate)
+            == index["new_certificate_path"]
+            and _hash(document_bytes(admitted_certificate))
+            == index["new_certificate_sha256"]
         )
         if (
             not history.exists()
@@ -492,6 +609,15 @@ class GraphSupersessionTransactions:
             old_admissions = self.transactions._target(
                 f"admissions/graph/{index['old_record_id']}"
             )
+            target = self.transactions._target("graph.json")
+            new_certificate = self.transactions._target(index["new_certificate_path"])
+            if (
+                history is None
+                or old_admissions is None
+                or target is None
+                or new_certificate is None
+            ):
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_PLAN_STALE")
             directory = self.transactions.runtime / "transactions" / str(transaction_id)
             if action == "discard-staging":
                 shutil.rmtree(directory / "graph-history", ignore_errors=True)
@@ -499,12 +625,46 @@ class GraphSupersessionTransactions:
                 shutil.rmtree(history)
             elif action == "restore-old":
                 _atomic(
-                    self.transactions._target("graph.json"),
+                    target,
                     (history / "record.json").read_bytes(),
                 )
                 shutil.rmtree(history)
             elif action == "finish-removal" and old_admissions.exists():
                 shutil.rmtree(old_admissions)
+            target_state = self.transactions._current(target)
+            if action == "finish-removal":
+                postcondition = (
+                    target_state is not None
+                    and target_state[1] == index["new_sha256"]
+                    and history.is_dir()
+                    and not history.is_symlink()
+                    and not old_admissions.exists()
+                    and self.transactions._current(new_certificate)[1]
+                    == index["new_certificate_sha256"]
+                )
+            else:
+                try:
+                    restored = (
+                        json.loads(target_state[0].decode("utf-8"))
+                        if target_state is not None and target_state[0] is not None
+                        else None
+                    )
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    restored = None
+                authority = self.transactions._authority()
+                postcondition = (
+                    target_state is not None
+                    and target_state[1] == index["old_sha256"]
+                    and not history.exists()
+                    and isinstance(restored, dict)
+                    and authority is not None
+                    and self.transactions._admission(
+                        "graph", "graph.json", restored, authority
+                    ).get("ok")
+                    is True
+                )
+            if not postcondition:
+                raise OSError("graph supersession recovery postcondition failed")
             receipt = {
                 "schema_version": 1,
                 "transaction_id": transaction_id,
