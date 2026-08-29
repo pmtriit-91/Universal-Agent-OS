@@ -12,16 +12,20 @@
         "docs/roadmap.md",
         "docs/evolution/aos-17/handoff.md"
       ],
-      "base_commit": "62b64d936123de6a12f7ae8481587a23cba412c5",
+      "base_commit": "2d50fc557f2f0c7d9e39a234bbff8598748a2104",
       "status": "active",
       "claimed_at": "2026-08-28T07:55:59Z",
-      "updated_at": "2026-08-28T07:55:59Z",
+      "updated_at": "2026-08-29T04:19:35Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-677b68a0bc7eebfb0162c47b.json",
         "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
         "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
         "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
-        "docs/work-governance-contract.md"
+        "docs/work-governance-contract.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/handoff.md"
       ]
     }
   ],
