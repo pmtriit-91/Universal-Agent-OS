@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-27
+Cập nhật: 2026-08-29
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,17 +8,26 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 `REMEDIATION_REQUIRED — R2.2 BOUNDED-OPERABILITY CLOSEOUT`.** Team Lead
-  final authority tại exact start HEAD `681ceb53` supersede R2.1 post-audit wait
-  state. Start gate đạt Lifecycle `BOUND`, Core `527/527`, Genesis revision `2`
-  confirmed, Context Memory `FRESH`, clean `main`, zero active task và AOS-18
-  unopened. Codex independently reproduce Root A: lineage 4096 admitted nhưng legal
-  terminal revoke cần successor 4097 và rollback; Root B: inventory 256 hợp lệ,
-  supported issue ghi record 257 rồi next canonical read trả `LEASE_INPUT_INVALID`.
-  G0 đã activate finite graph và canonical task; chưa có implementation, V1, R1,
-  H1 hoặc acceptance claim. Authority:
-  [R2.2 plan](../evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md).
-  Hosted dispatch count giữ `0`; AOS-18 chưa mở.
+- **AOS-17 `R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.2 AUDIT`.**
+  Team Lead final authority tại exact start HEAD `681ceb53` supersede R2.1 post-audit
+  wait state. Codex independently reproduced và remediated Root A certificate-4096
+  bằng `progress_limit=4096`, `physical_limit=4097`, terminalization reserve và
+  guarded same-byte no-op; Root B inventory-256 bằng exact admitted lookup, under-lock
+  distinct-create preflight, explicit immutable terminal-history retirement và bounded
+  legacy-257 repair. G0, A0–A3, B0–B5 và V1 đều có bounded content checkpoint,
+  Final Review, durable handoff và Context refresh. V1 đạt mandatory matrix `56/56`,
+  full orchestration `678/678` trên `50/50` driver, adversarial `20/20`, behavioral
+  `67/67`, portability `83/83` trên `11/11` shard, orchestration
+  portability/recovery `19/19` và package/update/fresh-service `13/13`, attempt một,
+  zero automatic retry. R1 fresh falsification đạt `348/348` trên `26/26` driver,
+  zero timeout và trả `PASS_AFTER_REMEDIATION` với reviewer relation
+  `correlated-self-review`; không có NEW_ROOT. Authority:
+  [R2.2 plan](../evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md),
+  [V1 evidence](../evolution/aos-17/evidence/aos17-r2-2-verification.json),
+  [current cumulative review](../evolution/aos-17/analysis/cumulative-phase-review.md),
+  [terminal handoff](../evolution/aos-17/handoff.md). Hosted dispatch count giữ `0`;
+  đây không phải AOS-17 COMPLETE, accepted Local-Verified Baseline, Team Lead
+  acceptance, canonical verified release hoặc AOS-18 authority.
 
 - **Historical AOS-17 R2.1 state; không phải current acceptance authority.** Team
   Lead final post-deliberation authority tại exact start HEAD
@@ -985,9 +994,10 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Dừng execution sau durable E3 terminal handoff và Context refresh; trả consolidated
-`CODEX_FULL_GOAL_RETURN` cho Team Lead post-execution audit/adjudication. Không
-dispatch hosted AOS-17, không build verified release, không restore `COMPLETE` hoặc
+Hoàn tất durable H1 machine handoff và canonical Context refresh, chạy final
+Lifecycle/Core/Genesis/Context doctors rồi trả
+`CODEX_AOS17_R2_2_FULL_GOAL_RETURN` để Team Lead audit exact final HEAD. Không push,
+không dispatch hosted AOS-17, không build verified release, không set `COMPLETE` hoặc
 `FINAL REVIEW PASS`, không mở AOS-18. Hosted promotion vẫn là deferred acceptance
 của AOS-19.
 
