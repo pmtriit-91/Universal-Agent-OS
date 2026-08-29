@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a1d5740acb13e8d244888b96",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-2-h1-terminal-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f",
+  "created_at": "2026-08-29T04:24:37Z",
+  "verified_outcomes": [
+    "Roadmap, current status, phase charter, terminal handoff summary and canonical current-phase record align to R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.2 AUDIT.",
+    "The aligned authorities preserve the exact claim ceiling: AOS-17 is not COMPLETE, no Local-Verified Baseline is accepted, no verified release or Team Lead acceptance is claimed, and AOS-18 remains unopened.",
+    "R2.2 V1 and R1 evidence remain linked with mandatory matrix 56/56, full orchestration 678/678, behavioral 67/67, portability 83/83, package/update/fresh-service 13/13 and fresh cumulative falsification 348/348.",
+    "Canonical current-phase evidence now binds Root A certificate reserve and Root B bounded live/history semantics; hosted dispatch count remains zero and hosted proof remains owner-deferred to AOS-19."
+  ],
+  "unresolved_risks": [
+    "Team Lead must independently inspect the exact final HEAD before any AOS-17 acceptance decision.",
+    "Hosted multi-OS proof remains absent under the owner quota directive and blocks hosted, multi-platform and verified-release claims.",
+    "Local evidence does not establish malicious-filesystem-writer defense, distributed consensus, non-Git operation, real-host field maturity or absolute safety; 23 historical Context evidence references remain unrecoverable."
+  ],
+  "next_action": "Refresh Context Memory, run final Lifecycle/Core/Genesis/Context doctors and clean-tree audit, then return CODEX_AOS17_R2_2_FULL_GOAL_RETURN for Team Lead post-R2.2 adjudication without push or AOS-18 activation.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "6473c5844ccc8a5a62c11e5b13245607f31bb68f702800338e78b4375e208357",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "13b8538d122fc80ca57eca185a54487a3e0f76b48fe6f4f0ee147213ae16d68f",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "a12543c2a03601775e93eb56b9c0d34573f3c1cd61c74eb54a568f5758651458",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "aae7cec5af6d64b18a2635c907e1bbe262e7bf2ebf576345215614d2fe6b234f",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    },
+    {
+      "path": ".agents/project/context/hot.json",
+      "sha256": "2113167509d033e5232f430a8f9fa6afe4c48c24d0b3639d9ec479f24699999f",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "b153cb4fa72a3364839fa1b2bf13b20a9e011c41c676ec41dcec8c764da0cfa9",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "2d89f635683c934ebb8e224fcadf9bddee51b2b9ab7ce1cadd7ed4f09f58cd17",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
+      "sha256": "10542b00971cc61d67e5e93322eb64c17d29bd04c5f2bbeb26120dcd4038b6e9",
+      "git_commit": "61decdf28a698d17b7eb6e4a418b5b4dfd71832f"
+    }
+  ],
+  "content_sha256": "b4509c9febe08849f4f33629018212b60a37f6b9e22c75ecec49dd772966aa04"
+}

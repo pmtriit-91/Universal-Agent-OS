@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-2-h1-terminal-alignment",
-      "title": "Align AOS-17 R2.2 terminal status and handoff",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/handoff.md"
-      ],
-      "base_commit": "11eeff4d5af8ccef4a96dd42bd31c2db4a9a377c",
-      "status": "active",
-      "claimed_at": "2026-08-28T07:55:59Z",
-      "updated_at": "2026-08-29T04:21:19Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-677b68a0bc7eebfb0162c47b.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
-        "docs/work-governance-contract.md",
-        "docs/context/current-status.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/handoff.md",
-        ".agents/project/context/hot.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "bafb07f94c40621f5a52725e5c0b9442ba60edd7226415b5d13e440709a25f04"
+    "sha256": "123f31864da1e5d5f081b2a0e26a0b5a466e8c5bc504c293f399135034781285"
   }
 }
