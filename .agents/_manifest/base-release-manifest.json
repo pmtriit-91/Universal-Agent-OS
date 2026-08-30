@@ -2,13 +2,13 @@
   "schema_version": 1,
   "agent_os_version": "9.1.0",
   "release_id": "aos17-r2-3-dr2-ordinary-retirement-rehydration",
-  "created_at": "2026-08-30T05:41:30Z",
+  "created_at": "2026-08-30T05:42:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "89685090c385a046c2ff94b0c12ae0bf5a000446"
+    "created_from_repository_head": "f9ebac05faf00bfd8eeafbee4dea4beeb3042d5b"
   },
   "excluded_scopes": [
     "project/**",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "110747d380ec02fc567059742af82ed6b8399dd3e1c82e259f3f05577bee4554"
+      "sha256": "822fa0364f88e35fe2f1a42474132d88d3453b6b311617067576ab106939a124"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1460,7 +1460,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
       "type": "file",
-      "sha256": "f7ace0140edc2484597dfa1d5f342ba72124e7086085332695db056e426ced2c"
+      "sha256": "53777b37fb4d7f4307edbb46f3ac312b6c619ff65bfa3e87f7abd52a5a12ede3"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
