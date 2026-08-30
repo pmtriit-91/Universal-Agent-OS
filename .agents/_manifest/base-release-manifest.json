@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-gl3-canonical-bootstrap-r1",
-  "created_at": "2026-08-30T16:19:10Z",
+  "release_id": "aos17-r2-3-gl4-exact-decreasing-repair-r1",
+  "created_at": "2026-08-30T17:24:48Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7c4c0555ea32b6117aa4d8107b757a560e9ebc82"
+    "created_from_repository_head": "ae3067acf3f9a42e09e53c2899feb3a322c28913"
   },
   "excluded_scopes": [
     "project/**",
@@ -1320,7 +1320,7 @@
     {
       "path": "_tools/multi_agent_orchestration/graph_repair.py",
       "type": "file",
-      "sha256": "faa84a4718c4e713d58f194513eb2595fd07df32bf83d95340b8c09e3c0e4850"
+      "sha256": "fb8430ce65b63b614d1de07f865d44bba223bfa530e787c963cdcf48f2b3d6e7"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
@@ -1350,7 +1350,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "845d1b701f006d76a7c601f1f499d9e512ee60db21ba103176d40cbde6f9dda2"
+      "sha256": "aeeb4f956c38faa5d099d07250190afcacdf14006508c18baf5796d1fdaf0905"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1503,6 +1503,11 @@
       "sha256": "32ed964a202689c6aa44663e43650e42b01c882e97068c9c5cfcfea71d863f65"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+      "type": "file",
+      "sha256": "813e54b8c41241c38197e19e8c7fa9eb4753677f2d76e8e4814abe11ec952962"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "type": "file",
       "sha256": "e31f226ca5535b3e876409d7ddb1ea3643c6bf63efd0dbf9551bfea8dc78ca64"
@@ -1640,7 +1645,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "8fcbc01582572d98c5a232552a08ca41f78c142982694417cfc3bd20633a1b12"
+      "sha256": "3397388ea37ba8182aa655a178d1196efb37b37bee7e913f5dd8fc20228feed6"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
