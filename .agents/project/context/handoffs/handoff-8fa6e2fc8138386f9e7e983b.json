@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8fa6e2fc8138386f9e7e983b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl1-final-graph-current-membership",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678",
+  "created_at": "2026-08-30T07:13:10Z",
+  "verified_outcomes": [
+    "GL1 separates graph candidate flow from current use: build/plan may use current issued authority, while ready_set requires exact durable LIVE admission after current provenance and node-authority validation.",
+    "Verified same-ID HISTORY maps to GRAPH_RECORD_RETIRED before any stale _issued_graphs cache can authorize; unpersisted/synthetic current use maps to GRAPH_CURRENT_MEMBERSHIP_REQUIRED while integrity failures retain their specific reason.",
+    "Fresh service instances authorize exact durable current graphs, completion readiness now persists its graph first, and simulate_ready_set remains the explicit pure hypothetical DAG surface.",
+    "Focused and dependent acceptance passes 124/124, topology routing 15/15, manifest verification and verify-core pass with 554/554 release entries; no hosted dispatch occurred.",
+    "Capacity is ADMITTED at 22/500 source-test growth lines, 90/2048 topology bytes, <=12 cases in the currentness driver and direct _tools root cardinality 40. Final Review returned PASS with no Critical or Important finding.",
+    "Content commit is 8b4d15ca and verified manifest commit is 73f60dbe with release id aos17-r2-3-gl1-durable-current-graphs-r1."
+  ],
+  "unresolved_risks": [
+    "GL2 must still enforce LIVE=256 across every graph distinct-create path and remove generation from retirement/currentness ordering without weakening canonical supersession preservation."
+  ],
+  "next_action": "After FRESH Context refresh, inventory and claim GL2 capacity plus non-authoritative-generation behavior with its own exact scope/capacity; split mechanically if source evidence crosses the node envelope.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-1ad6adefb68402fb668cd907.json",
+      "sha256": "267ce4361ae9364d0fa057d7ec05c15840ea114e8f8f3d448aa7addfab5f18bd",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "9f1449d07485690caa564477373da31c4e34b8170726a7e9d6281088fb75d52a",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+      "sha256": "e31f226ca5535b3e876409d7ddb1ea3643c6bf63efd0dbf9551bfea8dc78ca64",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "8b65672d328996bbbc63f79c056bc48f412ffa0aa158f027a9d5796b57f90e13",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_completion.py",
+      "sha256": "8a75f30d4d92bfb14bd4388ae68a38ed40734f0446eb7557c585073d1d0af481",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "90a63b1c2c92ca84991138f12db5eff4344e08d0841ef9f84d12f9f6b7aab2b1",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "b3f7d184a8d9773a1c835f6b327c7ef8cb9ebe5450a75025337355c0087be90f",
+      "git_commit": "73f60dbefa62633297afe4af0b0eb6979e96d678"
+    }
+  ],
+  "content_sha256": "5b3fb9cbf79db3dfd75b921d6d6a5d22ae93a3752bec69a4f564c5ddb75c3108"
+}
