@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-ac1-attempt-handoff-contract",
-  "created_at": "2026-08-30T06:34:51Z",
+  "release_id": "aos17-r2-3-ac2-attempt-handoff-retirement",
+  "created_at": "2026-08-30T06:44:29Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "daed9380d498bedf4aec971eab59945d4db48f4d"
+    "created_from_repository_head": "f21de33b79f57d0ab3cc6740c9d8ec504053b001"
   },
   "excluded_scopes": [
     "project/**",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "e4252c18f925d34c06486a18f810d554cdc3bf7fcbef7b5e13d1a54d34a73457"
+      "sha256": "2a2e81cf970ba91a834300eefda463678ff531fc7e73fa76dd725780eb0efd01"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1366,6 +1366,11 @@
       "path": "_tools/multi_agent_orchestration/test_assignment.py",
       "type": "file",
       "sha256": "74324f79b00c7255e5bf87c96375e7cc198f69ffd7d128f633911845ff2037db"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+      "type": "file",
+      "sha256": "aa9466bba9361efc3dfcc0a88266957b40b9c1fb113b025978a9cdde75a135c4"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_attempt_history_retry.py",
@@ -1620,7 +1625,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "bb80308a155827131bab3df2f66be46504f83a8f4094592e2dd2fc2ef9d78a07"
+      "sha256": "9dd4cee3628b9f39c397f2cc0b72636b48cd12e0ad35d1656392bacc8dafe9c0"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
