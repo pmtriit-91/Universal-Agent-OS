@@ -1,7 +1,40 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-3-s0-governance-freeze",
+      "title": "Freeze AOS17-R2.3 Root-B successor closeout governance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "a0167adfef5fd27e317d2810170d591d45cdc181",
+      "status": "active",
+      "claimed_at": "2026-08-30T03:59:58Z",
+      "updated_at": "2026-08-30T03:59:58Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-capacity-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-2-verification.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
