@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-3-dr1-durable-history-discovery` — Implement exact durable history discovery (owner: `Agent OS Codex`, base: `ec789f7503e2`)
+- `aos17-r2-3-dr1-durable-history-discovery` — Implement exact durable history discovery (owner: `Agent OS Codex`, base: `ebe16116cd95`)
