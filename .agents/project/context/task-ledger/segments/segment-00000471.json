@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000471",
+  "sequence": 471,
+  "records": [
+    {
+      "id": "aos17-r2-3-gl3-canonical-legacy-bootstrap",
+      "title": "Implement bounded canonical graph bootstrap for legacy overcapacity",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T12:14:11Z",
+      "updated_at": "2026-08-30T16:22:02Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-4cd6aae53fdc3a07aceb00f8.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+        ".agents/core/contracts/orchestration-graph.schema.json",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000470",
+  "successor": null
+}

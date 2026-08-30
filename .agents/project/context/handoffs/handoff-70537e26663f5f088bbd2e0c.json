@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "handoff-70537e26663f5f088bbd2e0c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl3-canonical-legacy-bootstrap",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac",
+  "created_at": "2026-08-30T16:22:02Z",
+  "verified_outcomes": [
+    "GL3 adds an explicit bounded canonical bootstrap only for plural-only graph inventories above the normal live-record limit; the caller selects the exact legacy graph to archive and no winner is inferred from generation, timestamp or ID.",
+    "The candidate canonical graph is derived and revalidated from current Context, Git, ledger and task authority, then admitted durably as graph.json while one exact admitted legacy record and its certificate bytes are preserved in HISTORY.",
+    "The composite operation is live-count non-increasing, lock-time guarded and resumable after an injected history-publication interruption; stale, tampered, cross-project, orphan-certificate, existing-canonical and candidate-conflict states fail closed.",
+    "Fresh focused verification passed 12/12; adjacent graph, service, adversarial and portability drivers passed 99/99 before the final cross-project addition, and the final focused replay passed with Ruff, py_compile and diff checks.",
+    "Capacity is ADMITTED at 497/500 source-test growth lines and independent Final Review returned PASS with no remaining Critical, Important or Minor finding.",
+    "Content commit is 7c4c0555 and manifest commit is a2b5484a with release id aos17-r2-3-gl3-canonical-bootstrap-r1; Core verifies 557/557 and lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "GL4 must provide an exact bounded archival step that strictly decreases live graph count, reaches the normal <=256 envelope for arbitrary finite valid historical/current overgrowth, and leaves tampered, cross-project or HISTORY-conflict evidence untouched."
+  ],
+  "next_action": "After Context Memory is FRESH, claim GL4 exact decreasing graph repair with a separate finite capacity envelope; do not merge GL4 into the completed bootstrap transaction.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-4cd6aae53fdc3a07aceb00f8.json",
+      "sha256": "71ba9b1d5e27440ece936cb7e7e0cd3f7c4199e8cc255a68255512d23b967ec1",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+      "sha256": "e16b3f08aa515fff3ab0b2037a76728782658791b85a127ee8dffa63bfca7ae0",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "faa84a4718c4e713d58f194513eb2595fd07df32bf83d95340b8c09e3c0e4850",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "845d1b701f006d76a7c601f1f499d9e512ee60db21ba103176d40cbde6f9dda2",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+      "sha256": "32ed964a202689c6aa44663e43650e42b01c882e97068c9c5cfcfea71d863f65",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "8fcbc01582572d98c5a232552a08ca41f78c142982694417cfc3bd20633a1b12",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-graph.schema.json",
+      "sha256": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-retirement.schema.json",
+      "sha256": "ea8c6e927e3044f8d0e5f2bc205c03520c79b61a2372e445518f006f2cfc8c5c",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6aa290cf8b28fac8c462e02fe64176ee7ef20abd2e0f91078e17722f5410c816",
+      "git_commit": "a2b5484a45e4ea8b9a1600de674f0695eeb021ac"
+    }
+  ],
+  "content_sha256": "f67b3529e859cd8c2d327ebc13e70c4e54c814da1d9a564e44e2a6f8498a66e4"
+}
