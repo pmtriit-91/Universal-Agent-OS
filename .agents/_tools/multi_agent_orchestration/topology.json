@@ -33,6 +33,15 @@
       "focused_shard": "_tools/multi_agent_orchestration/test_authority.py"
     },
     {
+      "entrypoint": "_tools/multi_agent_orchestration/durable_history.py",
+      "owner": "multi-agent-orchestration-durable-history",
+      "role": "exact-bounded-read-only-history-receipt-admission-and-authority-discovery",
+      "depends_on": [
+        "_tools/multi_agent_orchestration/contracts.py"
+      ],
+      "focused_shard": "_tools/multi_agent_orchestration/test_durable_history_discovery.py"
+    },
+    {
       "entrypoint": "_tools/multi_agent_orchestration/transactions.py",
       "owner": "multi-agent-orchestration-transactions",
       "role": "guarded-application-state-plan-apply-backup-rollback-and-receipt",
