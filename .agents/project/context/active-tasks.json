@@ -12,10 +12,10 @@
         ".agents/_tools/multi_agent_orchestration/topology.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "ad50fa5e29a82a32043acf4d94135203554e2ceb",
+      "base_commit": "ca9f215a466cb9c5adaf79c026abee94611c7b52",
       "status": "active",
       "claimed_at": "2026-08-30T07:21:55Z",
-      "updated_at": "2026-08-30T07:21:55Z",
+      "updated_at": "2026-08-30T11:00:25Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-8fa6e2fc8138386f9e7e983b.json",
         "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
@@ -24,7 +24,9 @@
         ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
         ".agents/_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
         ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_capacity.py"
       ]
     }
   ],

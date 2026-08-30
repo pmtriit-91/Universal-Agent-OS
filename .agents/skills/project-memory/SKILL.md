@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-3-gl2a-graph-capacity-preflight` — Enforce public graph distinct-create capacity before transaction writes (owner: `Agent OS Codex`, base: `ad50fa5e29a8`)
+- `aos17-r2-3-gl2a-graph-capacity-preflight` — Enforce public graph distinct-create capacity before transaction writes (owner: `Agent OS Codex`, base: `ca9f215a466c`)
