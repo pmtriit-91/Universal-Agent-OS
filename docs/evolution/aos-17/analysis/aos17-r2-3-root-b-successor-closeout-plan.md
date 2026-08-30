@@ -1,6 +1,6 @@
 # AOS17-R2.3 — Kế hoạch Root-B successor closeout
 
-Trạng thái: **AUTHORIZED — S0 GOVERNANCE FREEZE ACTIVE**
+Trạng thái: **AUTHORIZED — AC1 CONTRACT FREEZE ACTIVE**
 
 Authority packet: `TL-AOS17-R2.3-FULL-GOAL-FINAL-2026-08-29`.
 

@@ -1,6 +1,6 @@
 # AOS17-R2.3 — Subplan attempt closure AC1–AC2
 
-Trạng thái: **AUTHORIZED — BLOCKED BY DR4 HANDOFF**
+Trạng thái: **AUTHORIZED — AC1 CONTRACT FREEZE ACTIVE**
 
 Parent:
 [R2.3 Root-B successor closeout](aos17-r2-3-root-b-successor-closeout-plan.md).
@@ -24,6 +24,9 @@ lease, execution hoặc archived attempt.
 | --- | --- | --- | --- |
 | AC1 | Versioned handoff temporal contract | New attempt-handoff contract artifact và parent/subplan status | Exact fields, precedence, reason floor và negative oracle frozen; zero source behavior mutation |
 | AC2 | Successor-or-handoff dispatch | `retirement.py`, focused attempt-handoff test, topology, generated manifest | Correct proof retires; wrong project/task/hash/stale/uncommitted/pre-terminal rejects; live validation blocks; live=256 frees slot |
+
+AC1 versioned contract authority:
+[attempt handoff closure contract v1](aos17-r2-3-attempt-handoff-contract.md).
 
 No-live-dependent-validation guard chạy trước closure alternative. Successor proof và
 handoff proof đều phải stale-guard lại trong apply transaction. Retry vẫn explicit và
