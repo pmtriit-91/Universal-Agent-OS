@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-dr2-ordinary-retirement-rehydration",
-  "created_at": "2026-08-30T05:42:24Z",
+  "release_id": "aos17-r2-3-dr2b-supported-recovery-facade",
+  "created_at": "2026-08-30T05:50:06Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f9ebac05faf00bfd8eeafbee4dea4beeb3042d5b"
+    "created_from_repository_head": "ee396f4820fdcc0c682acec4e0a9e807879baba4"
   },
   "excluded_scopes": [
     "project/**",
@@ -1345,7 +1345,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "d0204d4262e8767c1e1713102c9f7c63959dc96288a2ca308492457fbd722f30"
+      "sha256": "747b7c4008e3e1ea1f8390378330ce29d9f69bc546e3d3a0a9b80d6c96cf1458"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1460,7 +1460,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
       "type": "file",
-      "sha256": "53777b37fb4d7f4307edbb46f3ac312b6c619ff65bfa3e87f7abd52a5a12ede3"
+      "sha256": "6da3aa1242f426e54ea82f6a0d760bfd1566e753dac10130d2fa8437d97379a7"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
@@ -1610,7 +1610,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "33cc34ac297470887af93b3ba38f76483380d652076d15154533c3e6a31fc876"
+      "sha256": "431f464ec029365833a8ed2653f45d9f43d68f792805e81e786e79ad1984908c"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
