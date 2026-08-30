@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000459",
+  "sequence": 459,
+  "records": [
+    {
+      "id": "aos17-r2-3-dr3-lease-generation-convergence",
+      "title": "Implement durable lease pending anchor head convergence",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "382c7c16bde85c5558cb1561606212c93b175be4",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T05:54:34Z",
+      "updated_at": "2026-08-30T06:09:18Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-f87daed19b097015138a7a8f.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/durable_history.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_history_bundle.py",
+        ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+        "docs/release-policy.md",
+        ".agents/_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000458",
+  "successor": null
+}
