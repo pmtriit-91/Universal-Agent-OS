@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ad635de39a5d622947f75696",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-dr4b-supported-graph-recovery-facade",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "82fd995a4c6de391ff177e986d5ba357427b1003",
+  "created_at": "2026-08-30T06:28:58Z",
+  "verified_outcomes": [
+    "DR4 and mechanical DR4B are complete: exact graph supersession convergence after total runtime loss is available through the canonical OrchestrationService public plan/apply facade without changing the frozen authority model.",
+    "The focused recovery shard no longer calls the private graph supersession component; topology binds the service boundary to the graph supersession owner and durable/runtime recovery shards.",
+    "Focused DR4 passes 13/13, service 23/23 and routing 15/15; verify-core passes with 553/553 entries, all on first execution with zero automatic retry.",
+    "DR4B Capacity Gate is ADMITTED at 6/100 source-test growth lines and 75/4096 data bytes with unchanged tooling root cardinality. Source commit is 440d68fa and manifest commit is 82fd995a.",
+    "Independent Final Review returned CLEAR with no Critical or Important finding and confirmed the prior supported-caller gap resolved."
+  ],
+  "unresolved_risks": [
+    "Attempt closure still implements only the admitted-successor branch; the frozen exact durable Context handoff alternative and temporal rule remain AC1/AC2 work."
+  ],
+  "next_action": "After FRESH Context refresh, claim AC1 only: freeze the successor OR exact valid handoff temporal contract and add a focused failing/scaffold oracle before AC2 production implementation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "21a76d7ca57df67090a9b31bedc90f74e5e64eb0dc98caf8f8856bc9b2dd61ee",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+      "sha256": "8be84bcfc14280eb9c9d213f89616d27649c59788c790c2c33fb6d6da92305a9",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_graph_supersession_recovery.py",
+      "sha256": "b9789edaa9ec56e5cef651b20de54890ea4427782691a79176c656afe74e22a3",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "c443e3cb929ba3c698e0483714b92a285f7d799284364957003b130ec54426f3",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_routing.py",
+      "sha256": "b2347080ca58d2a2ca77ebb474f070398b8f75c4d3b3b1ff79986478d6a73ca9",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "bb80308a155827131bab3df2f66be46504f83a8f4094592e2dd2fc2ef9d78a07",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "437bc6fc86460c2b47f16739faa5e1096a7d268026e05124a6b5b0a49d141cff",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-8286c8dc2c6da96d457ebd9e.json",
+      "sha256": "8462dbdcda8bf6025b5acc8e8f82684e655700cd909cbf47aa40605d02679fb8",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+      "sha256": "f4e2a6743b6852662f451540637fc52a18825411721f63c9639f8f966e16b41b",
+      "git_commit": "82fd995a4c6de391ff177e986d5ba357427b1003"
+    }
+  ],
+  "content_sha256": "676c5eed0df2ae2dc2f0a5eb5a468967bda7fddf401d018f70a8626b1898d89d"
+}
