@@ -550,6 +550,12 @@ class OrchestrationService:
     def apply_retirement_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
         return self._retirement.apply_recovery(plan, confirm)
 
+    def plan_durable_retirement_recovery(self, kind: str, record_id: str) -> dict[str, Any]:
+        return self._retirement.plan_durable_recovery(kind, record_id)
+
+    def apply_durable_retirement_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
+        return self._retirement.apply_durable_recovery(plan, confirm)
+
     def _recovery_admission(self, target: str, record: bytes) -> dict[str, Any]:
         kind = state_record_kind(target)
         try:

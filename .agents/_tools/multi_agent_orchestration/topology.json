@@ -77,6 +77,7 @@
         "_tools/multi_agent_orchestration/graph.py",
         "_tools/multi_agent_orchestration/leases.py",
         "_tools/multi_agent_orchestration/recovery.py",
+        "_tools/multi_agent_orchestration/retirement.py",
         "_tools/multi_agent_orchestration/retry.py",
         "_tools/multi_agent_orchestration/transactions.py",
         "_tools/multi_agent_orchestration/validation.py",

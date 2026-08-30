@@ -46,16 +46,16 @@ def main() -> int:
         agent = Path(temporary) / ".agents"
         service, record, interrupted = interrupted_attempt(agent)
         record_id = record["attempt_id"]
-        planned = service._retirement.plan_durable_recovery("attempt", record_id)
+        planned = service.plan_durable_retirement_recovery("attempt", record_id)
         plan = planned.get("plan", {})
         cases.append(("DR2-01-runtime-loss-plans-exact-removal", has(interrupted, "RETIREMENT_APPLY_INTERRUPTED") and plan.get("input", {}).get("action") == "finish-removal"))
         before = state(agent)
-        cases.append(("DR2-02-confirmation-required", has(service._retirement.apply_durable_recovery(plan, False), "WRITE_CONFIRMATION_REQUIRED") and state(agent) == before))
-        applied = service._retirement.apply_durable_recovery(plan, True)
+        cases.append(("DR2-02-confirmation-required", has(service.apply_durable_retirement_recovery(plan, False), "WRITE_CONFIRMATION_REQUIRED") and state(agent) == before))
+        applied = service.apply_durable_retirement_recovery(plan, True)
         history = agent / f"project/orchestration/history/attempt/{record_id}"
         cases.append(("DR2-03-exact-state-converges", applied.get("ok") is True and history.is_dir() and not live(agent, "attempt", record_id).exists() and not admissions(agent, "attempt", record_id).exists()))
         terminal_before = state(agent)
-        terminal = service._retirement.plan_durable_recovery("attempt", record_id)
+        terminal = service.plan_durable_retirement_recovery("attempt", record_id)
         cases.append(("DR2-04-finalized-history-is-terminal", terminal.get("terminal", {}).get("status") == "finalized" and state(agent) == terminal_before))
         cases.append(("DR2-05-archive-never-restored-current", not live(agent, "attempt", record_id).exists()))
 
@@ -64,8 +64,8 @@ def main() -> int:
         service, record, _ = interrupted_attempt(agent)
         record_id = record["attempt_id"]
         live(agent, "attempt", record_id).unlink()
-        planned = service._retirement.plan_durable_recovery("attempt", record_id)
-        applied = service._retirement.apply_durable_recovery(planned["plan"], True)
+        planned = service.plan_durable_retirement_recovery("attempt", record_id)
+        applied = service.apply_durable_retirement_recovery(planned["plan"], True)
         cases.append(("DR2-06-live-absent-residual-admissions-converge", applied.get("ok") is True and not admissions(agent, "attempt", record_id).exists()))
 
     with TemporaryDirectory() as temporary:
@@ -75,10 +75,10 @@ def main() -> int:
         remaining = sorted(admissions(agent, "attempt", record_id).iterdir())
         for path in remaining[1:]:
             path.unlink()
-        planned = service._retirement.plan_durable_recovery("attempt", record_id)
+        planned = service.plan_durable_retirement_recovery("attempt", record_id)
         residual = planned.get("plan", {}).get("input", {}).get("remaining_admissions", [])
         portable = len(residual) == 1 and "\\" not in residual[0].get("path", "") and residual[0].get("path", "").startswith("admissions/attempt/")
-        cases.append(("DR2-07-exact-subset-admissions-supported", portable and service._retirement.apply_durable_recovery(planned["plan"], True).get("ok") is True))
+        cases.append(("DR2-07-exact-subset-admissions-supported", portable and service.apply_durable_retirement_recovery(planned["plan"], True).get("ok") is True))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -86,7 +86,7 @@ def main() -> int:
         record_id = record["attempt_id"]
         live(agent, "attempt", record_id).write_text("{}\n", encoding="utf-8")
         before = state(agent)
-        cases.append(("DR2-08-changed-live-conflicts-zero-write", has(service._retirement.plan_durable_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT") and state(agent) == before))
+        cases.append(("DR2-08-changed-live-conflicts-zero-write", has(service.plan_durable_retirement_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT") and state(agent) == before))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -94,22 +94,22 @@ def main() -> int:
         record_id = record["attempt_id"]
         next(admissions(agent, "attempt", record_id).iterdir()).write_text("{}\n", encoding="utf-8")
         before = state(agent)
-        cases.append(("DR2-09-tampered-admission-conflicts", has(service._retirement.plan_durable_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT") and state(agent) == before))
+        cases.append(("DR2-09-tampered-admission-conflicts", has(service.plan_durable_retirement_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT") and state(agent) == before))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
         service, record, _ = interrupted_attempt(agent)
         record_id = record["attempt_id"]
         (admissions(agent, "attempt", record_id) / "unknown.json").write_text("{}\n", encoding="utf-8")
-        cases.append(("DR2-10-unknown-admission-conflicts", has(service._retirement.plan_durable_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT")))
+        cases.append(("DR2-10-unknown-admission-conflicts", has(service.plan_durable_retirement_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
         service, record, _ = interrupted_attempt(agent)
         record_id = record["attempt_id"]
-        plan = service._retirement.plan_durable_recovery("attempt", record_id)["plan"]
+        plan = service.plan_durable_retirement_recovery("attempt", record_id)["plan"]
         live(agent, "attempt", record_id).write_text("{}\n", encoding="utf-8")
-        cases.append(("DR2-11-stale-plan-blocked", has(service._retirement.apply_durable_recovery(plan, True), "DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")))
+        cases.append(("DR2-11-stale-plan-blocked", has(service.apply_durable_retirement_recovery(plan, True), "DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -119,7 +119,7 @@ def main() -> int:
         shadow = directory.parent / "shadow"
         directory.rename(shadow)
         directory.symlink_to(shadow, target_is_directory=True)
-        cases.append(("DR2-12-symlink-admissions-conflict", has(service._retirement.plan_durable_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT")))
+        cases.append(("DR2-12-symlink-admissions-conflict", has(service.plan_durable_retirement_recovery("attempt", record_id), "DURABLE_RETIREMENT_STATE_CONFLICT")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -130,16 +130,16 @@ def main() -> int:
         interrupted = service.apply_retirement(plan, True, test_fail_stage="after-publish")
         shutil.rmtree(agent / "_runtime/orchestration")
         fresh, _ = fixture(agent)
-        planned = fresh._retirement.plan_durable_recovery("validation", validation["validation_id"])
-        cases.append(("DR2-13-validation-runtime-loss-converges", has(interrupted, "RETIREMENT_APPLY_INTERRUPTED") and fresh._retirement.apply_durable_recovery(planned["plan"], True).get("ok") is True))
+        planned = fresh.plan_durable_retirement_recovery("validation", validation["validation_id"])
+        cases.append(("DR2-13-validation-runtime-loss-converges", has(interrupted, "RETIREMENT_APPLY_INTERRUPTED") and fresh.apply_durable_retirement_recovery(planned["plan"], True).get("ok") is True))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
         service, record, _ = interrupted_attempt(agent)
         shutil.rmtree(agent / f"project/orchestration/history/attempt/{record['attempt_id']}")
-        cases.append(("DR2-14-missing-history-remains-local", has(service._retirement.plan_durable_recovery("attempt", record["attempt_id"]), "DURABLE_HISTORY_NOT_FOUND")))
-        cases.append(("DR2-15-lease-deferred-to-DR3", has(service._retirement.plan_durable_recovery("lease", "lease-" + "f" * 24), "DURABLE_RETIREMENT_KIND_DEFERRED")))
-        cases.append(("DR2-16-graph-deferred-to-DR4", has(service._retirement.plan_durable_recovery("graph", "graph-" + "f" * 24), "DURABLE_RETIREMENT_KIND_DEFERRED")))
+        cases.append(("DR2-14-missing-history-remains-local", has(service.plan_durable_retirement_recovery("attempt", record["attempt_id"]), "DURABLE_HISTORY_NOT_FOUND")))
+        cases.append(("DR2-15-lease-deferred-to-DR3", has(service.plan_durable_retirement_recovery("lease", "lease-" + "f" * 24), "DURABLE_RETIREMENT_KIND_DEFERRED")))
+        cases.append(("DR2-16-graph-deferred-to-DR4", has(service.plan_durable_retirement_recovery("graph", "graph-" + "f" * 24), "DURABLE_RETIREMENT_KIND_DEFERRED")))
 
     os.environ.pop("AGENT_OS_TEST_MODE", None)
     failed = [name for name, passed in cases if not passed]
