@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-dr2b-supported-recovery-facade",
-  "created_at": "2026-08-30T05:50:06Z",
+  "release_id": "aos17-r2-3-dr3-lease-generation-recovery",
+  "created_at": "2026-08-30T06:05:24Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ee396f4820fdcc0c682acec4e0a9e807879baba4"
+    "created_from_repository_head": "20fd9764f9d717156e60e003dd1db0e1e186351a"
   },
   "excluded_scopes": [
     "project/**",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "822fa0364f88e35fe2f1a42474132d88d3453b6b311617067576ab106939a124"
+      "sha256": "e4252c18f925d34c06486a18f810d554cdc3bf7fcbef7b5e13d1a54d34a73457"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1456,6 +1456,11 @@
       "path": "_tools/multi_agent_orchestration/test_durable_history_discovery.py",
       "type": "file",
       "sha256": "df1b07ef14b6d6c7e584f76e65517589c19a832c21d1b29729806c4e93e88a2c"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py",
+      "type": "file",
+      "sha256": "d75dd195ca588bb29e04f2770a08e72a8de046ae8f3067e53a6095da2cf28246"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
@@ -1610,7 +1615,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "431f464ec029365833a8ed2653f45d9f43d68f792805e81e786e79ad1984908c"
+      "sha256": "0d371d4b4c9a4a01108337b381941ff34eaed27366b9eb1e132371a97eb63701"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
