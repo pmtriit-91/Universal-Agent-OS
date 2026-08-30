@@ -70,6 +70,17 @@
       "runtime_recovery_shard": "_tools/multi_agent_orchestration/test_graph_supersession_recovery.py"
     },
     {
+      "entrypoint": "_tools/multi_agent_orchestration/graph_repair.py",
+      "owner": "multi-agent-orchestration-graph-repair",
+      "role": "bounded-explicit-canonical-bootstrap-and-legacy-graph-repair",
+      "depends_on": [
+        "_tools/agent_os_transaction_lock.py",
+        "_tools/multi_agent_orchestration/contracts.py",
+        "_tools/multi_agent_orchestration/transactions.py"
+      ],
+      "focused_shard": "_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py"
+    },
+    {
       "entrypoint": "_tools/multi_agent_orchestration/transactions.py",
       "owner": "multi-agent-orchestration-transactions",
       "role": "guarded-application-state-plan-apply-backup-rollback-and-receipt",
@@ -92,6 +103,7 @@
         "_tools/multi_agent_orchestration/capacity.py",
         "_tools/multi_agent_orchestration/conflicts.py",
         "_tools/multi_agent_orchestration/graph.py",
+        "_tools/multi_agent_orchestration/graph_repair.py",
         "_tools/multi_agent_orchestration/graph_supersession.py",
         "_tools/multi_agent_orchestration/leases.py",
         "_tools/multi_agent_orchestration/recovery.py",

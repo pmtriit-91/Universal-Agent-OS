@@ -1,0 +1,268 @@
+"""Bounded explicit compatibility repair for legacy graph state."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+from datetime import timedelta
+from itertools import islice
+from pathlib import Path
+from typing import Any
+
+from agent_os_transaction_lock import (
+    TransactionLockError,
+    acquire_transaction_lock,
+    release_transaction_lock,
+)
+from multi_agent_orchestration.contracts import (
+    LIVE_RECORD_LIMIT,
+    admission_certificate_path,
+    admitted_certificate,
+    canonical_bytes,
+    content_hash,
+    document_bytes,
+    validate_record,
+    validate_retirement_receipt,
+)
+from multi_agent_orchestration.transactions import (
+    OrchestrationTransactions,
+    _atomic,
+    _hash,
+    _json_bytes,
+    _timestamp,
+)
+
+PLAN_FIELDS = {"schema_version", "plan_id", "status", "input", "content_sha256"}
+INPUT_FIELDS = {"operation", "candidate", "candidate_sha256", "retired_graph_id", "original_target", "record_sha256", "record_content_sha256", "admission_files", "authority", "retired_at", "expires_at"}
+
+
+def _failure(code: str) -> dict[str, Any]:
+    return {"ok": False, "reason_codes": [code]}
+
+
+class GraphRepairTransactions:
+    """Publish one current candidate while archiving one caller-selected legacy graph."""
+
+    def __init__(self, transactions: OrchestrationTransactions) -> None:
+        self.transactions = transactions
+
+    def _over_capacity_without_canonical(self) -> bool:
+        canonical = self.transactions._target("graph.json")
+        directory = self.transactions._target("graphs")
+        if canonical is None or directory is None or canonical.exists() or directory.is_symlink() or not directory.is_dir():
+            return False
+        count = 0
+        for path in islice(directory.iterdir(), LIVE_RECORD_LIMIT + 1):
+            if path.is_symlink() or not path.is_file() or not path.name.endswith(".json"):
+                return False
+            count += 1
+        return count > LIVE_RECORD_LIMIT
+
+    def _snapshot(self, candidate: Any, record_id: Any) -> dict[str, Any]:
+        if validate_record("graph", candidate) or not isinstance(record_id, str) or not record_id.startswith("graph-"):
+            return _failure("GRAPH_BOOTSTRAP_INPUT_INVALID")
+        if not self._over_capacity_without_canonical():
+            return _failure("GRAPH_LEGACY_BOOTSTRAP_NOT_REQUIRED")
+        existing, existing_error = self.transactions._exact_record("graph", "graph_id", candidate["graph_id"], required=False)
+        candidate_history = self.transactions._target(f"history/graph/{candidate['graph_id']}")
+        candidate_certificates, candidate_certificate_error = self.transactions._certificates("graph", candidate["graph_id"])
+        if existing is not None or existing_error is not None or candidate_history is None or candidate_history.exists() or candidate_certificates or candidate_certificate_error is not None:
+            return _failure("GRAPH_BOOTSTRAP_CANDIDATE_CONFLICT")
+        exact, error = self.transactions._exact_record("graph", "graph_id", record_id)
+        if exact is None:
+            return _failure(error or "GRAPH_BOOTSTRAP_TARGET_INVALID")
+        target, record = exact
+        authority = self.transactions._authority()
+        history = self.transactions._target(f"history/graph/{record_id}")
+        if target != f"graphs/{record_id}.json" or record["project_id"] != candidate["project_id"] or record_id == candidate["graph_id"] or authority is None or history is None or history.exists() or history.is_symlink():
+            return _failure("GRAPH_BOOTSTRAP_STATE_CONFLICT")
+        certificates, certificate_error = self.transactions._certificates("graph", record_id)
+        admitted = admitted_certificate(certificates, target, record, authority) if certificate_error is None else _failure(certificate_error)
+        current = self.transactions._current(self.transactions.storage / target)
+        if not admitted.get("ok") or current is None or current[0] is None:
+            return _failure("GRAPH_BOOTSTRAP_ADMISSION_INVALID")
+        files = [{"path": admission_certificate_path(item), "sha256": _hash(document_bytes(item))} for item in certificates]
+        return {
+            "ok": True,
+            "record": record,
+            "record_bytes": current[0],
+            "certificates": certificates,
+            "guards": {
+                "candidate": candidate,
+                "candidate_sha256": _hash(document_bytes(candidate)),
+                "retired_graph_id": record_id,
+                "original_target": target,
+                "record_sha256": current[1],
+                "record_content_sha256": record["content_sha256"],
+                "admission_files": files,
+                "authority": {field: authority[field] for field in ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")},
+            },
+        }
+
+    def plan(self, candidate: Any, record_id: Any, expiry_seconds: int = 900) -> dict[str, Any]:
+        if type(expiry_seconds) is not int or not 1 <= expiry_seconds <= 3600:
+            return _failure("GRAPH_BOOTSTRAP_EXPIRY_INVALID")
+        snapshot = self._snapshot(candidate, record_id)
+        if not snapshot.get("ok"):
+            return snapshot
+        retired_at = self.transactions.now().isoformat().replace("+00:00", "Z")
+        expires_at = (self.transactions.now() + timedelta(seconds=expiry_seconds)).isoformat().replace("+00:00", "Z")
+        inputs = {"operation": "bootstrap-canonical-graph", **snapshot["guards"], "retired_at": retired_at, "expires_at": expires_at}
+        plan_id = _hash(canonical_bytes(inputs))[:24]
+        plan = {"schema_version": 1, "plan_id": plan_id, "status": "pending-approval", "input": inputs}
+        plan["content_sha256"] = content_hash(plan)
+        return {"ok": True, "plan": plan}
+
+    @staticmethod
+    def valid_plan(plan: Any) -> bool:
+        try:
+            inputs = plan["input"]
+            return bool(isinstance(plan, dict) and set(plan) == PLAN_FIELDS and plan["schema_version"] == 1 and plan["status"] == "pending-approval" and isinstance(inputs, dict) and set(inputs) == INPUT_FIELDS and inputs["operation"] == "bootstrap-canonical-graph" and plan["content_sha256"] == content_hash(plan) and plan["plan_id"] == _hash(canonical_bytes(inputs))[:24])
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    @classmethod
+    def candidate(cls, plan: Any) -> dict[str, Any] | None:
+        return plan["input"]["candidate"] if cls.valid_plan(plan) else None
+
+    def _receipt(self, plan: dict[str, Any], record: dict[str, Any], certificates: list[dict[str, Any]]) -> dict[str, Any]:
+        inputs, latest = plan["input"], certificates[-1]
+        receipt = {
+            "schema_version": 1,
+            **inputs["authority"],
+            "live_limit": LIVE_RECORD_LIMIT,
+            "record_kind": "graph",
+            "record_id": inputs["retired_graph_id"],
+            "original_target": inputs["original_target"],
+            "record_sha256": inputs["record_sha256"],
+            "record_content_sha256": inputs["record_content_sha256"],
+            "admission_count": len(certificates),
+            "latest_certificate_id": latest["certificate_id"],
+            "latest_certificate_path": admission_certificate_path(latest),
+            "latest_certificate_sha256": _hash(document_bytes(latest)),
+            "lineage_sha256": _hash(canonical_bytes([item["content_sha256"] for item in certificates])),
+            "eligibility": "graph-superseded",
+            "closure_proof": {"kind": "admitted-successor", "reference": "graph.json", "sha256": inputs["candidate_sha256"]},
+            "transaction_id": plan["plan_id"],
+            "plan_id": plan["plan_id"],
+            "retired_at": inputs["retired_at"],
+            "privacy": {"contains_raw_conversation": False, "contains_private_chain_of_thought": False, "contains_credentials": False, "contains_unredacted_private_data": False},
+        }
+        seed = {key: value for key, value in receipt.items() if key not in {"retirement_id", "content_sha256"}}
+        receipt["retirement_id"] = f"retirement-{_hash(canonical_bytes(seed))[:24]}"
+        receipt["content_sha256"] = content_hash(receipt)
+        if validate_retirement_receipt(receipt, record=record, certificates=certificates, authority=inputs["authority"]):
+            raise ValueError("invalid retirement receipt")
+        return receipt
+
+    def _history(self, plan: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+        inputs = plan["input"]
+        directory = self.transactions._target(f"history/graph/{inputs['retired_graph_id']}")
+        if directory is None or directory.is_symlink() or not directory.is_dir():
+            return None, "GRAPH_BOOTSTRAP_HISTORY_INVALID"
+        try:
+            record_raw = (directory / "record.json").read_bytes()
+            receipt_raw = (directory / "retirement.json").read_bytes()
+            record = json.loads(record_raw)
+            receipt = json.loads(receipt_raw)
+            archive = directory / "admissions"
+            certificates = [json.loads(path.read_bytes()) for path in sorted(archive.iterdir()) if path.is_file() and not path.is_symlink()]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return None, "GRAPH_BOOTSTRAP_HISTORY_INVALID"
+        names = {path.name for path in archive.iterdir()} if archive.is_dir() and not archive.is_symlink() else set()
+        expected = {Path(item["path"]).name for item in inputs["admission_files"]}
+        valid = (
+            _hash(record_raw) == inputs["record_sha256"]
+            and _hash(receipt_raw) == _hash(document_bytes(self._receipt(plan, record, certificates)))
+            and names == expected
+            and not validate_retirement_receipt(receipt, record=record, certificates=certificates, authority=inputs["authority"])
+            and receipt["closure_proof"]["sha256"] == inputs["candidate_sha256"]
+        )
+        return ({"record": record, "certificates": certificates, "receipt": receipt}, None) if valid else (None, "GRAPH_BOOTSTRAP_HISTORY_INVALID")
+
+    def apply(self, plan: Any, confirm: bool, context_authority_sha256: str | None, *, test_fail_stage: str | None = None) -> dict[str, Any]:
+        if not confirm:
+            return _failure("WRITE_CONFIRMATION_REQUIRED")
+        if not self.valid_plan(plan) or not isinstance(context_authority_sha256, str):
+            return _failure("GRAPH_BOOTSTRAP_PLAN_INVALID")
+        inputs = plan["input"]
+        history_path = self.transactions._target(f"history/graph/{inputs['retired_graph_id']}")
+        history_exists = history_path is not None and history_path.is_dir() and not history_path.is_symlink()
+        expires = _timestamp(inputs["expires_at"])
+        if not history_exists and (expires is None or self.transactions.now() > expires):
+            return _failure("GRAPH_BOOTSTRAP_PLAN_EXPIRED")
+        if not self.transactions._runtime_ready():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        try:
+            lock = acquire_transaction_lock(self.transactions.runtime / "apply.lock", f"graph-bootstrap:{plan['plan_id']}")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            authority = self.transactions._authority()
+            if authority is None or any(inputs["authority"].get(field) != authority.get(field) for field in inputs["authority"]):
+                return _failure("GRAPH_BOOTSTRAP_AUTHORITY_STALE")
+            directory = self.transactions.runtime / "transactions" / plan["plan_id"]
+            history_path = self.transactions._target(f"history/graph/{inputs['retired_graph_id']}")
+            history_exists = history_path is not None and history_path.is_dir() and not history_path.is_symlink()
+            if not history_exists:
+                snapshot = self._snapshot(inputs["candidate"], inputs["retired_graph_id"])
+                expected = {key: value for key, value in inputs.items() if key not in {"operation", "retired_at", "expires_at"}}
+                if not snapshot.get("ok") or snapshot.get("guards") != expected:
+                    return _failure("GRAPH_BOOTSTRAP_PLAN_STALE")
+                receipt = self._receipt(plan, snapshot["record"], snapshot["certificates"])
+                staging = directory / "history"
+                _atomic(staging / "record.json", snapshot["record_bytes"])
+                for certificate in snapshot["certificates"]:
+                    _atomic(staging / "admissions" / Path(admission_certificate_path(certificate)).name, document_bytes(certificate))
+                _atomic(staging / "retirement.json", document_bytes(receipt))
+                index = {"schema_version": 1, "plan_id": plan["plan_id"], "plan_sha256": plan["content_sha256"], "history_target": f"history/graph/{inputs['retired_graph_id']}", "candidate_sha256": inputs["candidate_sha256"]}
+                index["content_sha256"] = content_hash(index)
+                _atomic(directory / "graph-bootstrap-index.json", _json_bytes(index))
+                history_path.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(staging, history_path)
+                if test_fail_stage == "after-history-publish" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                    raise OSError("injected graph bootstrap interruption")
+            history, history_error = self._history(plan)
+            if history is None:
+                return _failure(history_error or "GRAPH_BOOTSTRAP_HISTORY_INVALID")
+            live = self.transactions._target(inputs["original_target"])
+            admissions = self.transactions._target(f"admissions/graph/{inputs['retired_graph_id']}")
+            if live is None or admissions is None:
+                return _failure("TRANSACTION_PATH_UNSAFE")
+            live_state = self.transactions._current(live)
+            if live_state is None or live_state[1] not in {None, inputs["record_sha256"]}:
+                return _failure("GRAPH_BOOTSTRAP_STATE_CONFLICT")
+            canonical = self.transactions._target("graph.json")
+            current = self.transactions._current(canonical) if canonical is not None else None
+            candidate_bytes = document_bytes(inputs["candidate"])
+            if current is None or current[1] not in {None, inputs["candidate_sha256"]}:
+                return _failure("GRAPH_BOOTSTRAP_STATE_CONFLICT")
+            admitted = self.transactions._admission("graph", "graph.json", inputs["candidate"], authority)
+            prepared = None
+            if not admitted.get("ok"):
+                prepared = self.transactions._prepare_certificate("replace-orchestration-json", "graph", "graph.json", inputs["candidate"], None, plan["plan_id"], plan["plan_id"], context_authority_sha256)
+                if not prepared.get("ok"):
+                    return prepared
+            if live.exists():
+                live.unlink()
+            if admissions.exists():
+                shutil.rmtree(admissions)
+            if prepared is not None:
+                _atomic(canonical, candidate_bytes)
+                if test_fail_stage == "after-canonical-publish" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                    raise OSError("injected graph bootstrap interruption")
+                certificate_target = self.transactions._target(prepared["path"])
+                if certificate_target is None:
+                    return _failure("TRANSACTION_PATH_UNSAFE")
+                self.transactions._commit_certificate(prepared, certificate_target, inputs["candidate"], authority)
+            if not self.transactions._admission("graph", "graph.json", inputs["candidate"], authority).get("ok"):
+                return _failure("GRAPH_BOOTSTRAP_VERIFY_FAILED")
+            runtime_receipt = {"schema_version": 1, "transaction_id": plan["plan_id"], "plan_id": plan["plan_id"], "status": "applied", "history_target": f"history/graph/{inputs['retired_graph_id']}", "candidate_sha256": inputs["candidate_sha256"]}
+            runtime_receipt["content_sha256"] = content_hash(runtime_receipt)
+            _atomic(directory / "graph-bootstrap-transaction-receipt.json", _json_bytes(runtime_receipt))
+            return {"ok": True, "reason_codes": ["GRAPH_LEGACY_BOOTSTRAP_APPLIED"], "receipt": runtime_receipt, "retirement": history["receipt"]}
+        except (OSError, ValueError):
+            return _failure("GRAPH_BOOTSTRAP_APPLY_INTERRUPTED")
+        finally:
+            release_transaction_lock(lock)

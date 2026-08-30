@@ -30,6 +30,7 @@ from multi_agent_orchestration.contracts import (
     validate_state_document,
 )
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
+from multi_agent_orchestration.graph_repair import GraphRepairTransactions
 from multi_agent_orchestration.graph_supersession import GraphSupersessionTransactions
 from multi_agent_orchestration.recovery import (
     apply_recovery,
@@ -52,6 +53,7 @@ class OrchestrationService:
         self._transactions = OrchestrationTransactions(self._agent_root / "project/orchestration", self._agent_root / "_runtime/orchestration", head_reader, now, self._project_authority_snapshot)
         self._retirement = RetirementTransactions(self._transactions)
         self._graph_supersession = GraphSupersessionTransactions(self._transactions, self._retirement)
+        self._graph_repair = GraphRepairTransactions(self._transactions)
         self._issued_authorities: dict[str, dict[str, Any]] = {}
         self._issued_context_snapshots: dict[str, dict[str, Any]] = {}
         self._issued_graphs: dict[str, dict[str, str]] = {}
@@ -334,6 +336,37 @@ class OrchestrationService:
         if result.get("ok"):
             self._issued_graphs[result["graph"]["content_sha256"]] = dict(authorities_by_task)
         return result
+
+    def _authorize_graph_candidate(self, graph: Any) -> dict[str, Any]:
+        if validate_record("graph", graph):
+            return self._service_failure("GRAPH_RECORD_INVALID")
+        provenance = self._canonical_graph_provenance()
+        if not provenance.get("ok") or graph.get("project_id") != provenance.get("project_id") or graph.get("source_commit") != provenance.get("source_commit") or graph.get("source_ledger_sha256") != provenance.get("source_ledger_sha256"):
+            return self._service_failure("SERVICE_GRAPH_PROVENANCE_MISMATCH")
+        issued = self._issued_graphs.get(graph["content_sha256"])
+        if issued is None:
+            return self._service_failure("SERVICE_GRAPH_CANDIDATE_AUTHORITY_REQUIRED")
+        for node in graph["nodes"]:
+            task = provenance["tasks"].get(node["task_id"])
+            expected = {"project_id": graph["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]}
+            if task is None or not self._revalidate_authority(issued.get(node["task_id"]), expected).get("ok"):
+                return self._service_failure("SERVICE_GRAPH_CANDIDATE_AUTHORITY_REQUIRED")
+        return {"ok": True, "reason_codes": ["SERVICE_GRAPH_CANDIDATE_AUTHORIZED"]}
+
+    def plan_graph_bootstrap(self, candidate: Any, retired_graph_id: Any) -> dict[str, Any]:
+        authorized = self._authorize_graph_candidate(candidate)
+        return self._graph_repair.plan(candidate, retired_graph_id) if authorized.get("ok") else authorized
+
+    def apply_graph_bootstrap(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
+        if not confirm:
+            return self._graph_repair.apply(plan, False, None)
+        candidate = self._graph_repair.candidate(plan)
+        authorized = self._authorize_graph_candidate(candidate)
+        if not authorized.get("ok"):
+            return authorized
+        issued = self._issued_graphs[candidate["content_sha256"]]
+        authorities = [(issued.get(node["task_id"]), {"project_id": candidate["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]}) for node in candidate["nodes"]]
+        return self._commit_with_current_authorities(authorities, lambda authority: self._graph_repair.apply(plan, True, authority, test_fail_stage=test_fail_stage))
 
     def completion_eligibility(self, attempt: Any, validation: Any, lease: Any) -> dict[str, Any]:
         authority = self._validate_lease_authority(lease)
