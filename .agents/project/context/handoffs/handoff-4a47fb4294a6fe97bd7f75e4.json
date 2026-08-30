@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4a47fb4294a6fe97bd7f75e4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-ac2-successor-or-handoff-retirement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7",
+  "created_at": "2026-08-30T06:50:51Z",
+  "verified_outcomes": [
+    "AC2 implements the frozen exact admitted-successor OR canonical durable Context-handoff closure for failed/cancelled attempt retirement, preserving dependency-first precedence and rejecting duplicate admitted successors.",
+    "Canonical handoff closure requires a current committed v2 receipt with exact bytes, matching project/task authority, valid Git durability and created_at at or after a valid attempt ended_at; missing temporal authority fails closed.",
+    "Plan and apply revalidate record, dependency inventory, exact handoff proof, Git state and timestamps under the existing orchestration lock; changed proof fails RETIREMENT_PLAN_STALE without adding retry, lease, execution or currentness authority.",
+    "Focused AC2 acceptance passes 18/18; adjacent and regression suites pass 141/141; FAST preflight and verify-core pass 554/554. Capacity is ADMITTED at 270/450 source-test lines, 99/2048 topology bytes and 18/20 driver cases.",
+    "Independent Final Review returned CLEAR after remediation of the null-ended_at temporal bypass and malformed-proof error classification; content commits are f21de33b and 8d22f597, with manifest commits 6712764a and f01d3de3."
+  ],
+  "unresolved_risks": [
+    "Graph lifecycle currentness remains unresolved: GL1 must separate pre-persistence candidate authority from current durable LIVE graph authorization and deny retired/HISTORY graph reuse."
+  ],
+  "next_action": "After FRESH Context refresh, claim GL1 and implement the frozen candidate-versus-current graph authority split with exact durable LIVE membership and HISTORY denial.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-handoff-contract.md",
+      "sha256": "fee18f0bb468c231cb66a0004d79c67047671a797b61241cc8c6a82df20eb116",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md",
+      "sha256": "04e11a21c9b8717e959f72c5cb06c71f997a79af72276f6795cc95f4e6b190bd",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "d9ec35d4dba17e14c19d6827d56b0b2a0abff30de12519916224faa5376f81ae",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+      "sha256": "93d80ec02318feb1ed68b60bffd42b0d15f64530ac4f6f7bc979bc974242d584",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+      "sha256": "55d1729f45e8c3eec8226fca72e780cbac9fd14ac0f9a477e1282636d16dc393",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_completion_history.py",
+      "sha256": "4a7ebbdbb4eca03f5e1c8616baef4ad6d6d7c43d57558c1c71db2bfbea8f1b86",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "9dd4cee3628b9f39c397f2cc0b72636b48cd12e0ad35d1656392bacc8dafe9c0",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "bf0b42c148a793e54b3118dc740c0d63e9b80725ccacf8ef41a41ef218cd17e8",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-135eb75d29d16a293b4936e5.json",
+      "sha256": "ee54199ffd1a6e615d1d5c58f1d4bc0415c29d1adbf78a8e82272c72a335cff4",
+      "git_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7"
+    }
+  ],
+  "content_sha256": "cac34ab40552b31740a45f029ea6e8037f4086e0af7871839252f1dea9a97b82"
+}

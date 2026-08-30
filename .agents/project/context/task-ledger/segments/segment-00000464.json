@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000464",
+  "sequence": 464,
+  "records": [
+    {
+      "id": "aos17-r2-3-ac2-successor-or-handoff-retirement",
+      "title": "Implement exact successor-or-handoff attempt retirement",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f01d3de365738436a98ae3c15d972c4aba7b7af7",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T06:40:03Z",
+      "updated_at": "2026-08-30T06:50:51Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-135eb75d29d16a293b4936e5.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-handoff-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+        ".agents/_tools/multi_agent_orchestration/test_validation_completion_history.py",
+        ".agents/_tools/context_memory/handoff_validation.py",
+        ".agents/core/contracts/handoff-receipt.schema.json",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        "docs/release-policy.md",
+        ".agents/_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000463",
+  "successor": null
+}
