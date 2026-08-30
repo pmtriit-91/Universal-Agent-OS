@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-cc0db6215acf6959e3320c1e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-s0-governance-freeze",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "1d663d217f71e8757833e0d1a5135513ce463a89",
+  "created_at": "2026-08-30T04:13:41Z",
+  "verified_outcomes": [
+    "S0 froze the finite AOS17-R2.3 Root-B successor closeout graph at exact start HEAD a0167adf and preserved the status ceiling REMEDIATION_REQUIRED without opening AOS-18.",
+    "The R2.2 generation-as-authority, equal-generation global ambiguity and fixed-257 repair statements are narrowly superseded; generation remains a non-authoritative label.",
+    "Independent start-gate reproduction confirmed durable runtime-index dependency, missing attempt handoff dispatch, public graph capacity bypass, stale issued-cache authorization and historical R2.1 258-graph compatibility while Root A stayed 32/32.",
+    "Four finite subplans own DR1-DR4, AC1-AC2, GL1-GL5 and V1-R1-H1; each future node requires its own exact claim, Capacity Gate, Final Review, commit and handoff.",
+    "S0 Final Review found no remaining Critical or Important finding; documentation governance and phase review suites passed 6/6 each, links resolve, diff check passed and final Capacity replay was ADMITTED at 365/1400 documentation growth lines."
+  ],
+  "unresolved_risks": [
+    "DR1 must prove exact bounded HISTORY discovery can validate receipt, target, admissions and authority without a runtime index or generic scan.",
+    "Graph repair must remain finite and strictly decreasing for arbitrary valid historical overgrowth; any need for a new storage/authority domain is a STOP condition."
+  ],
+  "next_action": "After committing this handoff and refreshing Context Memory to FRESH with zero active tasks, claim DR1 only with an exact path scope and caller-supplied Capacity envelope; start from a focused failing discovery oracle before production mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+      "sha256": "c02d29df66a24fee0cea32fe31d699cc45973a5852aaa161c95ca0e3408c428f",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+      "sha256": "f4e2a6743b6852662f451540637fc52a18825411721f63c9639f8f966e16b41b",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md",
+      "sha256": "e7a07b9d97237dea9f9bd735871e1d800e5bed21172736f5072a1f109a7ae48c",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+      "sha256": "0a19ccb627d62fddee63b48cab2567c5cacbfc8c72e39101098a3865d07116ea",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md",
+      "sha256": "ca64511ab83da1893f80739131f76a1fb2926f4726304a2dc7300bc244b02e8f",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "748bf57bb8576702318b0940608c3c37d8391a023faf2bfe3a106c74d0599284",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "85c4575d505e5f8d9d7111c66ae91db668299b18899db07316af08a3fb9d41c7",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "718c81016d8d277bdf6c23bd554ac816f266f0e000e7259d108b6789068883fb",
+      "git_commit": "1d663d217f71e8757833e0d1a5135513ce463a89"
+    }
+  ],
+  "content_sha256": "99ba61848ba2eb1dc79e30c34d5dca51de13956bd4c3956d2566113efa4faa63"
+}
