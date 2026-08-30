@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-3-gl4-exact-decreasing-graph-repair",
+      "title": "Implement exact strictly-decreasing graph overgrowth repair",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "de9166fc534e0ad6be8acccbb1c054b1eca99792",
+      "status": "active",
+      "claimed_at": "2026-08-30T17:03:36Z",
+      "updated_at": "2026-08-30T17:03:36Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-70537e26663f5f088bbd2e0c.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
