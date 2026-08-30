@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-dr2-ordinary-retirement-rehydration",
-      "title": "Implement durable ordinary retirement rehydration",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "6fa2816aa39fc994181b0108876683b5aec44916",
-      "status": "active",
-      "claimed_at": "2026-08-30T05:37:29Z",
-      "updated_at": "2026-08-30T05:37:29Z",
-      "evidence": [
-        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/durable_history.py",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
-        ".agents/_tools/multi_agent_orchestration/test_validation_completion_history.py",
-        "docs/release-policy.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "53862c368373d2ecc318f998b39cff174f5b0d122cdbd45d29a85a56af7fc863"
+    "sha256": "3acf4abe4fcd12e29ed43462dbdc8813668c53602a17382bd7773ba9b67ac692"
   }
 }

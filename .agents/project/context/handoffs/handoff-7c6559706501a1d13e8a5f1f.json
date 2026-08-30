@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7c6559706501a1d13e8a5f1f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-dr2-ordinary-retirement-rehydration",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09",
+  "created_at": "2026-08-30T05:45:26Z",
+  "verified_outcomes": [
+    "DR2 internal retirement component now plans and applies exact non-lease cleanup from current-authority HISTORY after complete runtime loss; lease and graph remain explicitly deferred to DR3/DR4.",
+    "Valid HISTORY plus exact LIVE and exact/subset admissions converges under the shared apply lock; changed LIVE, tampered/unknown admissions and symlink state fail closed with zero planned mutation; fully finalized HISTORY is terminal and never restores archived state as current.",
+    "Focused TDD RED was the missing durable recovery method; GREEN passes 16/16. Adjacent durable discovery, runtime-index recovery, history, attempt, validation, graph, service, routing, live-inventory and portability regressions pass 162/162; combined focused plus adjacent is 178/178, attempt one with zero automatic retry.",
+    "Capacity Gate is ADMITTED at 334/500 source-test growth and root cardinality remains ADMITTED. Generated release manifest aos17-r2-3-dr2-ordinary-retirement-rehydration verifies 551/551 and Lifecycle is BOUND.",
+    "Independent Final Review found no Critical internal recovery issue and confirmed bounded discovery, under-lock revalidation, fail-closed conflict behavior and correct DR3/DR4 deferral."
+  ],
+  "unresolved_risks": [
+    "Independent Final Review identified one Important integration gap: supported fresh callers cannot yet invoke durable recovery through the canonical OrchestrationService facade because the active exact task scope excluded service.py.",
+    "DR2 is therefore mechanically split, not complete: successor DR2B must expose only the existing record-centric plan/apply operation through OrchestrationService, change the focused test to use the public facade, rerun capacity/regressions and obtain a clear Final Review before DR3."
+  ],
+  "next_action": "After FRESH Context refresh, claim DR2B with exact service.py, existing focused durable-recovery test, topology and generated-manifest scope; add the smallest public facade delegation and close the reviewer finding without creating CLI/MCP or another product surface.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "822fa0364f88e35fe2f1a42474132d88d3453b6b311617067576ab106939a124",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
+      "sha256": "53777b37fb4d7f4307edbb46f3ac312b6c619ff65bfa3e87f7abd52a5a12ede3",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "33cc34ac297470887af93b3ba38f76483380d652076d15154533c3e6a31fc876",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a73baa181056956d6a0266e3c99c381449d6b29cc210b0e63bfe7c900cd8e855",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+      "sha256": "e99c430d740b3ecba44558b78fbee47045015edcd15d43bccd438c9f1937044c",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_history_discovery.py",
+      "sha256": "df1b07ef14b6d6c7e584f76e65517589c19a832c21d1b29729806c4e93e88a2c",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+      "sha256": "55d1729f45e8c3eec8226fca72e780cbac9fd14ac0f9a477e1282636d16dc393",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_completion_history.py",
+      "sha256": "4a7ebbdbb4eca03f5e1c8616baef4ad6d6d7c43d57558c1c71db2bfbea8f1b86",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_routing.py",
+      "sha256": "b2347080ca58d2a2ca77ebb474f070398b8f75c4d3b3b1ff79986478d6a73ca9",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+      "sha256": "f4e2a6743b6852662f451540637fc52a18825411721f63c9639f8f966e16b41b",
+      "git_commit": "b0bc7f8cfe04302c5e45ac8448fe8e856ca3ff09"
+    }
+  ],
+  "content_sha256": "de86d24992bc63fd7c5c55918e3000a25ed8cdb243719bbd2af68bea534720bd"
+}
