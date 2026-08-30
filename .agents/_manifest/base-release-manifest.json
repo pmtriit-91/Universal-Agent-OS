@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-ac2-attempt-handoff-retirement-r1",
-  "created_at": "2026-08-30T06:47:38Z",
+  "release_id": "aos17-r2-3-gl1-durable-current-graphs-r1",
+  "created_at": "2026-08-30T07:11:29Z",
   "hash_algorithm": "sha256",
   "provenance": {
-    "status": "working-baseline",
-    "source_locator": null,
-    "source_commit": null,
-    "created_from_repository_head": "8d22f59757791a919c6953a7772a4e05a8fbd44f"
+    "status": "verified-release",
+    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
+    "source_commit": "8b4d15ca71b8a3f698a5964333ece3628a3c3fa5",
+    "created_from_repository_head": "8b4d15ca71b8a3f698a5964333ece3628a3c3fa5"
   },
   "excluded_scopes": [
     "project/**",
@@ -1345,7 +1345,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "21a76d7ca57df67090a9b31bedc90f74e5e64eb0dc98caf8f8856bc9b2dd61ee"
+      "sha256": "9f1449d07485690caa564477373da31c4e34b8170726a7e9d6281088fb75d52a"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1430,7 +1430,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_completion.py",
       "type": "file",
-      "sha256": "e6e92b73a86f7c83d75dbda5b5019d13f82d904294fd1ac42644628a36ede904"
+      "sha256": "8a75f30d4d92bfb14bd4388ae68a38ed40734f0446eb7557c585073d1d0af481"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_context_commit_currentness.py",
@@ -1490,7 +1490,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "type": "file",
-      "sha256": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac"
+      "sha256": "e31f226ca5535b3e876409d7ddb1ea3643c6bf63efd0dbf9551bfea8dc78ca64"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
@@ -1590,7 +1590,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service.py",
       "type": "file",
-      "sha256": "c443e3cb929ba3c698e0483714b92a285f7d799284364957003b130ec54426f3"
+      "sha256": "8b65672d328996bbbc63f79c056bc48f412ffa0aa158f027a9d5796b57f90e13"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
@@ -1625,7 +1625,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "9dd4cee3628b9f39c397f2cc0b72636b48cd12e0ad35d1656392bacc8dafe9c0"
+      "sha256": "90a63b1c2c92ca84991138f12db5eff4344e08d0841ef9f84d12f9f6b7aab2b1"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
