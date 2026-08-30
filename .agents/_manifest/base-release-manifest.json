@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-gl1-durable-current-graphs-r1",
-  "created_at": "2026-08-30T07:11:29Z",
+  "release_id": "aos17-r2-3-gl2a-public-graph-capacity-r1",
+  "created_at": "2026-08-30T11:10:27Z",
   "hash_algorithm": "sha256",
   "provenance": {
-    "status": "verified-release",
-    "source_locator": "https://github.com/pmtriit-91/Universal-Agent-OS.git",
-    "source_commit": "8b4d15ca71b8a3f698a5964333ece3628a3c3fa5",
-    "created_from_repository_head": "8b4d15ca71b8a3f698a5964333ece3628a3c3fa5"
+    "status": "working-baseline",
+    "source_locator": null,
+    "source_commit": null,
+    "created_from_repository_head": "ae83a02edb55f47a6499582340c6d8ba7c60d311"
   },
   "excluded_scopes": [
     "project/**",
@@ -1295,7 +1295,7 @@
     {
       "path": "_tools/multi_agent_orchestration/capacity.py",
       "type": "file",
-      "sha256": "c6c7a8a93e6369a163bb15cce37a565600a8477c7ea57e42a7fdc8c632ef0b96"
+      "sha256": "b943ed750478537b1c84517c8d931a2452d503d88d4a225711d87d5b2ecf8d06"
     },
     {
       "path": "_tools/multi_agent_orchestration/conflicts.py",
@@ -1483,6 +1483,11 @@
       "sha256": "7975bd5ce304bf83fdae5fb5376c396d7e2e81a4b21364c954148662550392f8"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_graph_capacity.py",
+      "type": "file",
+      "sha256": "65b514b5a08640f4effe123c89434509670112be8bbc5ca9566267ecf360b5f0"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_graph_history_retirement.py",
       "type": "file",
       "sha256": "55783c2c65e88e56090fe8cff7e9d39edf6eb3ff966f173923287a88d699b33c"
@@ -1625,12 +1630,12 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "90a63b1c2c92ca84991138f12db5eff4344e08d0841ef9f84d12f9f6b7aab2b1"
+      "sha256": "19e0a2a3485e2312d72cb5c71ae2a02e5d04de9a8fab527efd35e9eeb928fdb2"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "91ee4efccd60ed0cbd914c19866e4dab4d236c4d1eaac05babd08dbe2ba3a1e9"
+      "sha256": "a80011ce8502769c9bff2475c507a576545d5f34638ee324acf756a2e0c29b93"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",
