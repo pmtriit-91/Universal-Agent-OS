@@ -12,10 +12,10 @@
         ".agents/_tools/multi_agent_orchestration/topology.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "ebe16116cd950618409bbacc52f115802bce13ef",
+      "base_commit": "147d0d592eb26956799a69ac582cf74b084a6e6d",
       "status": "active",
       "claimed_at": "2026-08-30T04:45:34Z",
-      "updated_at": "2026-08-30T04:50:30Z",
+      "updated_at": "2026-08-30T04:52:20Z",
       "evidence": [
         "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
         "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
