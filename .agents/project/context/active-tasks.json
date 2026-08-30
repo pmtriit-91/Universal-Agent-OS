@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-3-dr1-durable-history-discovery",
+      "title": "Implement exact durable history discovery",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/durable_history.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_history_discovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "ec789f7503e2119cadbd9f998f51c80285b969b6",
+      "status": "active",
+      "claimed_at": "2026-08-30T04:45:34Z",
+      "updated_at": "2026-08-30T04:45:34Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_history_bundle.py",
+        "docs/release-policy.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
