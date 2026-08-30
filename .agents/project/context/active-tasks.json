@@ -1,38 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-gl2a-graph-capacity-preflight",
-      "title": "Enforce public graph distinct-create capacity before transaction writes",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "ca9f215a466cb9c5adaf79c026abee94611c7b52",
-      "status": "active",
-      "claimed_at": "2026-08-30T07:21:55Z",
-      "updated_at": "2026-08-30T11:00:25Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-8fa6e2fc8138386f9e7e983b.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/work-governance-contract.md",
-        ".agents/_tools/agent_os_capacity.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9cad482e06f5a9e619c0062bb04bfbd4c90ee8f084efe42336f690f3bd676ef5"
+    "sha256": "a0f4685cd1965c38a194d45206620b74dd99291e5b729e6a1607e037e391876d"
   }
 }

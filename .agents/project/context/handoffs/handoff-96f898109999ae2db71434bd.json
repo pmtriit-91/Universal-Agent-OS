@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-96f898109999ae2db71434bd",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl2a-graph-capacity-preflight",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "766ddc6d317de0cf041ecd9d5ec73c0e452cc81d",
+  "created_at": "2026-08-30T11:03:26Z",
+  "verified_outcomes": [
+    "Verification-before-action reproduced the frozen causal model: at 256 admitted public graphs, ordinary plural #257 currently writes target, admission and runtime transaction state; the resulting overage then blocks later canonical replacement.",
+    "A focused eight-case RED driver proved the missing preflight is the single cause of four observed failures; a temporary under-lock preflight made the focused and adjacent 59/59 checks pass.",
+    "Capacity Gate then correctly classified the proposed transactions.py growth as STOP_AND_SPLIT because the base module is already 1049 lines and any growth to an oversized source/test file is forbidden.",
+    "All temporary GL2A production, test and topology bytes were fully reverted; no behavior mutation or manifest rebuild was retained."
+  ],
+  "unresolved_risks": [
+    "Public graph distinct-create capacity remains unfixed until a mechanically split helper owns the preflight without growing the already-oversized transactions.py module."
+  ],
+  "next_action": "After FRESH refresh, claim a mechanical GL2A successor that extracts a bounded graph admission/capacity helper, keeps transactions.py net non-growing, restores the eight-case public boundary driver, and replays Final Review plus manifest verification.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-8fa6e2fc8138386f9e7e983b.json",
+      "sha256": "6b43b25e4abe5c50bec3cd379246d017465fe5e8e00cc93a99a7b5a1db1ff34d",
+      "git_commit": "766ddc6d317de0cf041ecd9d5ec73c0e452cc81d"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "766ddc6d317de0cf041ecd9d5ec73c0e452cc81d"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "07e19374f2828f17010886705690a94063dbdad5905d7d912fbaad02b5f167cd",
+      "git_commit": "766ddc6d317de0cf041ecd9d5ec73c0e452cc81d"
+    },
+    {
+      "path": ".agents/_tools/agent_os_capacity.py",
+      "sha256": "8a4262c6f9468a5cfe118bb030ad5875870eb4ae1d9b6672e91e4307ecca3fb7",
+      "git_commit": "766ddc6d317de0cf041ecd9d5ec73c0e452cc81d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "91ee4efccd60ed0cbd914c19866e4dab4d236c4d1eaac05babd08dbe2ba3a1e9",
+      "git_commit": "766ddc6d317de0cf041ecd9d5ec73c0e452cc81d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+      "sha256": "1f9173b8b919f51beaf86cd8b06b8e6a4b4bc968090c1346261dbb8e5f911fa3",
+      "git_commit": "766ddc6d317de0cf041ecd9d5ec73c0e452cc81d"
+    }
+  ],
+  "content_sha256": "d55352977946bae821f31a830aa2bf330d4ae1e0733a05df0099959b1a0ae20b"
+}
