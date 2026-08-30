@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4cd6aae53fdc3a07aceb00f8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl2b-generation-neutral-graphs",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088",
+  "created_at": "2026-08-30T12:09:11Z",
+  "verified_outcomes": [
+    "GL2B removes graph.generation from supersession and retirement authority while preserving the field as a schema-compatible projection/revision label.",
+    "Explicit canonical replacement accepts equal, lower and schema-maximum generation values; generation 2147483647 cannot create a migration dead-end.",
+    "Plural-only graph inventory cannot elect a successor by generation, timestamp or ID; retirement requires one exact admitted canonical graph.json for the same project and refuses to retire that canonical graph itself.",
+    "Fresh focused, dependent, adversarial and portability verification passed 217/217, including 31/31 unchanged lease-generation recovery/history checks; ruff, py_compile and git diff validation passed.",
+    "Capacity is ADMITTED at 52/120 source-test growth lines; both production modules shrink, direct _tools root cardinality remains 40, and Final Review returned PASS with no Critical, Important or Minor finding.",
+    "Content commit is a87f6a13 and verified manifest commit is a83395e9 with release id aos17-r2-3-gl2b-generation-neutral-graphs-r1; Core verifies 555/555 and lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "Historical/current graph inventories above the ordinary validation limit still require GL3/GL4 compatibility analysis and a bounded strictly-decreasing repair route; no legacy winner may be inferred from generation, timestamp or ID."
+  ],
+  "next_action": "After FRESH Context refresh, inventory whether GL3 canonical bootstrap is required by valid over-capacity source state; mark NOT_REQUIRED_BY_SOURCE only with exact evidence, otherwise implement the smallest count-non-increasing fail-closed bootstrap before GL4.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-267d7d6f27b9148942857541.json",
+      "sha256": "201b14211b79f9cd7727a72b58af29608b02b69134375bbae60dcd0537516149",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+      "sha256": "633511ef6bb2903b4022c093304956d4de1a9394aa235050e45ea14631e7f7d3",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "78987ba94280653c5c24e4dee94971734e63a876348a2edbe66d35d03ce04758",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+      "sha256": "2b9451596391a53c6bf73b4e3c0a30f82b6fe153b7e5387645ef12938d57b347",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
+      "sha256": "5b955b353c15ac0934b18dc7e02b1e7e91f7b1106a6243094294e049b07fe549",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+      "sha256": "748857958f18719349bdca9642f0fc86c6001dea5e7def353d516579d2bd5fce",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-graph.schema.json",
+      "sha256": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2bb08fc47e677bc7e0b0bfc6ff54e73dab67d911fdaa0a11e1755b1dea0a1030",
+      "git_commit": "a83395e996083b073d1aebc1b09e0c0fef1a7088"
+    }
+  ],
+  "content_sha256": "3294c3bd89411114ac0861dc13f8e7efa2b219c967d3cab1f8d1812c182a4cba"
+}

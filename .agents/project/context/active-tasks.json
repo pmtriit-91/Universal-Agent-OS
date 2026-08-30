@@ -1,39 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-gl2b-generation-neutral-graphs",
-      "title": "Remove graph generation from supersession and retirement authority",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "6df1366dc31b3f5ed75a332ec59d88ed6ed7436c",
-      "status": "active",
-      "claimed_at": "2026-08-30T11:15:12Z",
-      "updated_at": "2026-08-30T11:15:12Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-267d7d6f27b9148942857541.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
-        ".agents/core/contracts/orchestration-graph.schema.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "d819bf78f334cb7bed7d214e6732772a63d9a284e3dcb414b5c1250db6ddcaf3"
+    "sha256": "151da891f5ebb8fba9d813757452902539da9ffcb1737498abb30858d2ec384e"
   }
 }
