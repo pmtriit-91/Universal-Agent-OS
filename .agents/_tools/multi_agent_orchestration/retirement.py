@@ -8,6 +8,7 @@ import re
 import secrets
 import shutil
 from datetime import timedelta
+from itertools import islice
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,7 @@ from agent_os_transaction_lock import (
     release_transaction_lock,
 )
 from multi_agent_orchestration.contracts import (
+    ADMISSION_PHYSICAL_LIMIT,
     LIVE_RECORD_LIMIT,
     admission_certificate_path,
     canonical_bytes,
@@ -25,6 +27,7 @@ from multi_agent_orchestration.contracts import (
     validate_lease_generation_head,
     validate_retirement_receipt,
 )
+from multi_agent_orchestration.durable_history import discover_durable_history
 from multi_agent_orchestration.transactions import (
     OrchestrationTransactions,
     _atomic,
@@ -634,3 +637,171 @@ class RetirementTransactions:
             return plan["content_sha256"] == content_hash(plan) and plan["plan_id"] == _hash(canonical_bytes(inputs))[:24]
         except (KeyError, TypeError, ValueError):
             return False
+
+    def _durable_recovery_state(self, kind: Any, record_id: Any) -> dict[str, Any]:
+        if kind in {"lease", "graph"}:
+            return _failure("DURABLE_RETIREMENT_KIND_DEFERRED")
+        if kind not in {"attempt", "validation"}:
+            return _failure("DURABLE_RETIREMENT_TARGET_INVALID")
+        authority = self.transactions._authority()
+        if authority is None:
+            return _failure("DURABLE_RETIREMENT_AUTHORITY_UNAVAILABLE")
+        history = discover_durable_history(self.transactions.storage, kind, record_id, authority)
+        if not history.get("ok"):
+            return history
+        live = self.transactions._target(history["original_target"])
+        admissions = self.transactions._target(f"admissions/{kind}/{record_id}")
+        if live is None or admissions is None:
+            return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+        live_state = self.transactions._current(live)
+        if live_state is None or live_state[1] not in {None, history["record_sha256"]}:
+            return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+
+        admissions_present = admissions.exists()
+        remaining: list[dict[str, str]] = []
+        if admissions_present:
+            if admissions.is_symlink() or not admissions.is_dir():
+                return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+            try:
+                paths = list(islice(admissions.iterdir(), ADMISSION_PHYSICAL_LIMIT + 1))
+            except OSError:
+                return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+            if len(paths) > ADMISSION_PHYSICAL_LIMIT:
+                return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+            expected = {Path(item["path"]).name: item for item in history["admission_files"]}
+            for path in sorted(paths):
+                try:
+                    if path.is_symlink() or not path.is_file() or path.name not in expected:
+                        return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+                    digest = _hash(path.read_bytes())
+                except OSError:
+                    return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+                if digest != expected[path.name]["sha256"]:
+                    return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
+                remaining.append({"path": str(path.relative_to(self.transactions.storage)), "sha256": digest})
+
+        if live_state[1] is None and not admissions_present:
+            return {
+                "ok": True,
+                "terminal": {
+                    "status": "finalized",
+                    "record_kind": kind,
+                    "record_id": record_id,
+                    "history_target": history["history_target"],
+                    "bundle_guard_sha256": history["bundle_guard_sha256"],
+                },
+            }
+        guards = {
+            "operation": "recover-durable-orchestration-retirement",
+            "record_kind": kind,
+            "record_id": record_id,
+            "action": "finish-removal",
+            "original_target": history["original_target"],
+            "record_sha256": history["record_sha256"],
+            "live_sha256": live_state[1],
+            "admissions_present": admissions_present,
+            "remaining_admissions": remaining,
+            "history_retirement_sha256": history["retirement_sha256"],
+            "bundle_guard_sha256": history["bundle_guard_sha256"],
+            "authority": history["authority"],
+        }
+        return {"ok": True, "guards": guards, "history": history}
+
+    def plan_durable_recovery(self, kind: Any, record_id: Any) -> dict[str, Any]:
+        """Plan exact ordinary cleanup using HISTORY after all runtime was lost."""
+        state = self._durable_recovery_state(kind, record_id)
+        if not state.get("ok") or "terminal" in state:
+            return state
+        plan_id = _hash(canonical_bytes(state["guards"]))[:24]
+        plan = {
+            "schema_version": 1,
+            "plan_id": plan_id,
+            "status": "pending-approval",
+            "input": state["guards"],
+        }
+        plan["content_sha256"] = content_hash(plan)
+        return {"ok": True, "plan": plan}
+
+    @staticmethod
+    def _valid_durable_recovery_plan(plan: Any) -> bool:
+        if not isinstance(plan, dict) or set(plan) != PLAN_FIELDS or plan.get("schema_version") != 1 or plan.get("status") != "pending-approval":
+            return False
+        inputs = plan.get("input")
+        fields = {
+            "operation",
+            "record_kind",
+            "record_id",
+            "action",
+            "original_target",
+            "record_sha256",
+            "live_sha256",
+            "admissions_present",
+            "remaining_admissions",
+            "history_retirement_sha256",
+            "bundle_guard_sha256",
+            "authority",
+        }
+        if not isinstance(inputs, dict) or set(inputs) != fields or inputs.get("operation") != "recover-durable-orchestration-retirement" or inputs.get("action") != "finish-removal":
+            return False
+        if inputs.get("record_kind") not in {"attempt", "validation"} or type(inputs.get("admissions_present")) is not bool:
+            return False
+        if inputs.get("live_sha256") not in {None, inputs.get("record_sha256")}:
+            return False
+        if set(inputs.get("authority", {})) != {"project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256"}:
+            return False
+        remaining = inputs.get("remaining_admissions")
+        if not isinstance(remaining, list) or len(remaining) > ADMISSION_PHYSICAL_LIMIT or any(not isinstance(item, dict) or set(item) != {"path", "sha256"} for item in remaining):
+            return False
+        try:
+            return plan["content_sha256"] == content_hash(plan) and plan["plan_id"] == _hash(canonical_bytes(inputs))[:24]
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    def apply_durable_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
+        if not confirm:
+            return _failure("WRITE_CONFIRMATION_REQUIRED")
+        if not self._valid_durable_recovery_plan(plan):
+            return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_INVALID")
+        inputs = plan["input"]
+        current = self.plan_durable_recovery(inputs["record_kind"], inputs["record_id"])
+        if current.get("plan") != plan:
+            return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
+        if not self.transactions._runtime_ready():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        try:
+            lock = acquire_transaction_lock(self.transactions.runtime / "apply.lock", f"orchestration-durable-retirement-recovery:{plan['plan_id']}")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            current = self.plan_durable_recovery(inputs["record_kind"], inputs["record_id"])
+            if current.get("plan") != plan:
+                return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
+            live = self.transactions._target(inputs["original_target"])
+            admissions = self.transactions._target(f"admissions/{inputs['record_kind']}/{inputs['record_id']}")
+            if live is None or admissions is None:
+                return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
+            if live.exists():
+                live.unlink()
+            if admissions.exists():
+                shutil.rmtree(admissions)
+            terminal = self._durable_recovery_state(inputs["record_kind"], inputs["record_id"])
+            if terminal.get("terminal", {}).get("status") != "finalized":
+                return _failure("DURABLE_RETIREMENT_RECOVERY_VERIFY_FAILED")
+            receipt = {
+                "schema_version": 1,
+                "transaction_id": secrets.token_hex(12),
+                "recovery_plan_id": plan["plan_id"],
+                "recovery_plan_sha256": plan["content_sha256"],
+                "status": "finalized",
+                "record_kind": inputs["record_kind"],
+                "record_id": inputs["record_id"],
+                "history_retirement_sha256": inputs["history_retirement_sha256"],
+                "bundle_guard_sha256": inputs["bundle_guard_sha256"],
+            }
+            receipt["content_sha256"] = content_hash(receipt)
+            _atomic(self.transactions.runtime / "durable-retirement-recovery" / plan["plan_id"] / "receipt.json", _json_bytes(receipt))
+            return {"ok": True, "receipt": receipt, "terminal": terminal["terminal"]}
+        except OSError:
+            return _failure("DURABLE_RETIREMENT_RECOVERY_INTERRUPTED")
+        finally:
+            release_transaction_lock(lock)

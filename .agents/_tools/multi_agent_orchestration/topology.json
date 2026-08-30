@@ -42,6 +42,18 @@
       "focused_shard": "_tools/multi_agent_orchestration/test_durable_history_discovery.py"
     },
     {
+      "entrypoint": "_tools/multi_agent_orchestration/retirement.py",
+      "owner": "multi-agent-orchestration-retirement",
+      "role": "history-first-retirement-and-exact-durable-ordinary-recovery",
+      "depends_on": [
+        "_tools/agent_os_transaction_lock.py",
+        "_tools/multi_agent_orchestration/contracts.py",
+        "_tools/multi_agent_orchestration/durable_history.py",
+        "_tools/multi_agent_orchestration/transactions.py"
+      ],
+      "focused_shard": "_tools/multi_agent_orchestration/test_durable_retirement_recovery.py"
+    },
+    {
       "entrypoint": "_tools/multi_agent_orchestration/transactions.py",
       "owner": "multi-agent-orchestration-transactions",
       "role": "guarded-application-state-plan-apply-backup-rollback-and-receipt",
