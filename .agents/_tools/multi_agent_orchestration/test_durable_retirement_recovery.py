@@ -138,8 +138,7 @@ def main() -> int:
         service, record, _ = interrupted_attempt(agent)
         shutil.rmtree(agent / f"project/orchestration/history/attempt/{record['attempt_id']}")
         cases.append(("DR2-14-missing-history-remains-local", has(service.plan_durable_retirement_recovery("attempt", record["attempt_id"]), "DURABLE_HISTORY_NOT_FOUND")))
-        cases.append(("DR2-15-lease-deferred-to-DR3", has(service.plan_durable_retirement_recovery("lease", "lease-" + "f" * 24), "DURABLE_RETIREMENT_KIND_DEFERRED")))
-        cases.append(("DR2-16-graph-deferred-to-DR4", has(service.plan_durable_retirement_recovery("graph", "graph-" + "f" * 24), "DURABLE_RETIREMENT_KIND_DEFERRED")))
+        cases.append(("DR2-15-graph-deferred-to-DR4", has(service.plan_durable_retirement_recovery("graph", "graph-" + "f" * 24), "DURABLE_RETIREMENT_KIND_DEFERRED")))
 
     os.environ.pop("AGENT_OS_TEST_MODE", None)
     failed = [name for name, passed in cases if not passed]
