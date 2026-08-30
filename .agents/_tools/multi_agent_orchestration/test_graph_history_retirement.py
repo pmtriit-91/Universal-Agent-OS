@@ -73,7 +73,7 @@ def main() -> int:
         first, second = graph(service, authorities, binding, 1), graph(service, authorities, binding, 2)
         admit(service, f"graphs/{first['graph_id']}.json", first)
         admit(service, f"graphs/{second['graph_id']}.json", second)
-        cases.append(("B4CA1-06-unique-newer-plural-authorizes", service.plan_retirement("graph", first["graph_id"]).get("ok") is True))
+        cases.append(("B4CA1-06-plural-label-cannot-select-successor", has(service.plan_retirement("graph", first["graph_id"]), "RETIREMENT_RECORD_INELIGIBLE")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -87,8 +87,10 @@ def main() -> int:
         admit(service, f"graphs/{first['graph_id']}.json", first)
         admit(service, f"graphs/{left['graph_id']}.json", left)
         service._issued_graphs[right["content_sha256"]] = service._issued_graphs[left["content_sha256"]]
-        admit(service, f"graphs/{right['graph_id']}.json", right)
-        cases.append(("B4CA1-07-equal-generation-conflict-fails", has(service.plan_retirement("graph", first["graph_id"]), "RETIREMENT_GRAPH_AUTHORITY_AMBIGUOUS")))
+        admit(service, "graph.json", right)
+        planned = service.plan_retirement("graph", first["graph_id"])
+        proof = planned.get("plan", {}).get("input", {}).get("closure_proof", {})
+        cases.append(("B4CA1-07-equal-generation-canonical-proof-authorizes", planned.get("ok") is True and proof.get("reference") == "graph.json"))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))

@@ -77,7 +77,6 @@ class GraphSupersessionTransactions:
             or validate_record("graph", new)
             or old["project_id"] != new["project_id"]
             or old["graph_id"] == new["graph_id"]
-            or new["generation"] <= old["generation"]
         ):
             return _failure("GRAPH_SUPERSESSION_INVALID")
         exact, error = self.transactions._exact_record(

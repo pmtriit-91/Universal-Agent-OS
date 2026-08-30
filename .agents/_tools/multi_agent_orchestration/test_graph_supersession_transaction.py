@@ -244,15 +244,18 @@ def main() -> int:
         service.apply_state(
             service.plan_state("graph.json", first, SHA_A)["plan"], True, SHA_A
         )
-        before = (agent / "project/orchestration/graph.json").read_bytes()
-        rejected = service.apply_state(
+        applied = service.apply_state(
             service.plan_state("graph.json", equal, SHA_A)["plan"], True, SHA_A
         )
         cases.append(
             (
-                "B4CA2-08-nonmonotonic-rejects-prewrite",
-                has(rejected, "GRAPH_SUPERSESSION_INVALID")
-                and (agent / "project/orchestration/graph.json").read_bytes() == before,
+                "B4CA2-08-equal-label-explicit-transaction-succeeds",
+                applied.get("ok") is True
+                and service._transactions.admitted_record("graph", equal).get("ok")
+                is True
+                and (
+                    agent / f"project/orchestration/history/graph/{first['graph_id']}"
+                ).is_dir(),
             )
         )
 

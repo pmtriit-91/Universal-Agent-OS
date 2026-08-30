@@ -136,19 +136,15 @@ class RetirementTransactions:
             graphs, graph_error = self.transactions._record_inventory("graph", "graph_id")
             if graph_error is not None:
                 return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
-            same_project = [(relative, item) for relative, item in graphs if item.get("project_id") == record.get("project_id")]
-            generations: dict[int, list[tuple[str, dict[str, Any]]]] = {}
-            for item in same_project:
-                generations.setdefault(item[1]["generation"], []).append(item)
-            if any(len(items) != 1 for items in generations.values()):
-                return _failure("RETIREMENT_GRAPH_AUTHORITY_AMBIGUOUS")
-            canonical = [item for item in same_project if item[0] == "graph.json"]
-            maximum = max(generations) if generations else record["generation"]
-            if canonical and canonical[0][1]["generation"] != maximum:
-                return _failure("RETIREMENT_GRAPH_AUTHORITY_AMBIGUOUS")
-            successor = canonical[0] if canonical else generations[maximum][0]
-            if successor[1]["generation"] <= record["generation"]:
+            canonical = [
+                item
+                for item in graphs
+                if item[0] == "graph.json"
+                and item[1].get("project_id") == record.get("project_id")
+            ]
+            if len(canonical) != 1 or canonical[0][1].get("graph_id") == record_id:
                 return _failure("RETIREMENT_RECORD_INELIGIBLE")
+            successor = canonical[0]
             eligibility = "graph-superseded"
         elif kind == "lease":
             if record.get("status") not in {"expired", "revoked"}:
