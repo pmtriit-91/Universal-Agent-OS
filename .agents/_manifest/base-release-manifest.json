@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-dr3-lease-generation-recovery",
-  "created_at": "2026-08-30T06:05:24Z",
+  "release_id": "aos17-r2-3-dr3b-regression-alignment",
+  "created_at": "2026-08-30T06:13:05Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "20fd9764f9d717156e60e003dd1db0e1e186351a"
+    "created_from_repository_head": "4642ae2d98452c2de99e7a30999e5c14a4ece4d8"
   },
   "excluded_scopes": [
     "project/**",
@@ -1465,7 +1465,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
       "type": "file",
-      "sha256": "6da3aa1242f426e54ea82f6a0d760bfd1566e753dac10130d2fa8437d97379a7"
+      "sha256": "01f46124d4797601609dab922817c40bc44f762abcdae728655d1542d0df984d"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
