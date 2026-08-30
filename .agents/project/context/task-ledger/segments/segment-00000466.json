@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000466",
+  "sequence": 466,
+  "records": [
+    {
+      "id": "aos17-r2-3-gl1r-graph-candidate-current-authority",
+      "title": "Implement graph candidate and durable current authority split",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T07:02:21Z",
+      "updated_at": "2026-08-30T07:05:11Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-a9c8b3944109735b6ca0b918.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+        ".agents/core/contracts/orchestration-graph.schema.json",
+        "docs/release-policy.md",
+        ".agents/_tools/multi_agent_orchestration/test_completion.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000465",
+  "successor": null
+}

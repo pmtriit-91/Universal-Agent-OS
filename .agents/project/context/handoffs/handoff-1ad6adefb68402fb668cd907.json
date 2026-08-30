@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1ad6adefb68402fb668cd907",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl1r-graph-candidate-current-authority",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc",
+  "created_at": "2026-08-30T07:05:11Z",
+  "verified_outcomes": [
+    "GL1R again stopped before retained production mutation when the full dependent scan found test_completion.py C09 as one final stale unpersisted-current oracle outside the five-path claim; all temporary source/test changes were fully reverted.",
+    "The intended implementation reached focused GREEN at graph provenance 12/12 and service 23/23 before the dependent completion scan exposed the scope omission; completion was the sole failing checked dependent at 10/11.",
+    "Read-only inventory then confirmed cli_mcp 20/20, authority persistence 9/9, graph history retirement 7/7, application state preservation 10/10, context commit currentness 14/14 and durable admission recovery 18/18 under the intended behavior.",
+    "Final successor scope is six paths total and one behavior concern: service, three exact graph-current dependent test drivers, topology and generated manifest; it remains under 500 source/test growth lines and 20 cases per driver.",
+    "Clean baseline replay after reversion passes graph provenance 7/7, service 23/23 and completion 11/11; no source behavior, topology or manifest mutation is retained in this checkpoint."
+  ],
+  "unresolved_risks": [
+    "Candidate/current graph authority remains unfixed until the final six-path GL1 implementation successor replays RED, persists current graphs in completion/service oracles, and passes the dependent suite."
+  ],
+  "next_action": "After FRESH Context refresh, claim final GL1 implementation with exact six-path scope including test_completion.py; rerun the frozen RED before applying the already validated minimal service split.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-a9c8b3944109735b6ca0b918.json",
+      "sha256": "2468d08f1b2719a1e4c300c7887852a7c1680d8d33ce89d29e2f3cdd0ddc1106",
+      "git_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "21a76d7ca57df67090a9b31bedc90f74e5e64eb0dc98caf8f8856bc9b2dd61ee",
+      "git_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_provenance.py",
+      "sha256": "ab0b728b8b14cd10f30bb21c8e71aaf0b65ad75ef12aec52e50d1f7db028b3ac",
+      "git_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "c443e3cb929ba3c698e0483714b92a285f7d799284364957003b130ec54426f3",
+      "git_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_completion.py",
+      "sha256": "e6e92b73a86f7c83d75dbda5b5019d13f82d904294fd1ac42644628a36ede904",
+      "git_commit": "de85a669690d6870cf9861d34e87ea36e2294dfc"
+    }
+  ],
+  "content_sha256": "8a09a94d961fe11d404483bdaaed5bb89819dc417d99be1b16603665d59e712f"
+}
