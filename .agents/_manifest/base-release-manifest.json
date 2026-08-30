@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-dr1-durable-history-discovery",
-  "created_at": "2026-08-30T04:51:52Z",
+  "release_id": "aos17-r2-3-dr2-ordinary-retirement-rehydration",
+  "created_at": "2026-08-30T05:41:30Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "75a248504a3f1d6c2aed0e860131d919a2d6edc8"
+    "created_from_repository_head": "89685090c385a046c2ff94b0c12ae0bf5a000446"
   },
   "excluded_scopes": [
     "project/**",
@@ -1335,7 +1335,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "45691851785fb267748b199acd505b7764ed89bdfe84619d8bcf1d60a725bc88"
+      "sha256": "110747d380ec02fc567059742af82ed6b8399dd3e1c82e259f3f05577bee4554"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1456,6 +1456,11 @@
       "path": "_tools/multi_agent_orchestration/test_durable_history_discovery.py",
       "type": "file",
       "sha256": "df1b07ef14b6d6c7e584f76e65517589c19a832c21d1b29729806c4e93e88a2c"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
+      "type": "file",
+      "sha256": "f7ace0140edc2484597dfa1d5f342ba72124e7086085332695db056e426ced2c"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
@@ -1605,7 +1610,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "370e0363868fc162088e240f0fd2f9f0e8795c07d24573934e5dac02f5a706f2"
+      "sha256": "33cc34ac297470887af93b3ba38f76483380d652076d15154533c3e6a31fc876"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
