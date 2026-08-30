@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import shutil
+from itertools import islice
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,7 @@ from agent_os_transaction_lock import (
     release_transaction_lock,
 )
 from multi_agent_orchestration.contracts import (
+    ADMISSION_PHYSICAL_LIMIT,
     MAX_BYTES,
     admission_certificate_path,
     canonical_bytes,
@@ -24,6 +26,7 @@ from multi_agent_orchestration.contracts import (
     validate_record,
     validate_retirement_receipt,
 )
+from multi_agent_orchestration.durable_history import discover_durable_history
 from multi_agent_orchestration.retirement import RetirementTransactions
 from multi_agent_orchestration.transactions import (
     OrchestrationTransactions,
@@ -675,6 +678,188 @@ class GraphSupersessionTransactions:
             receipt["content_sha256"] = content_hash(receipt)
             _atomic(
                 directory / "graph-supersession-recovery-receipt.json",
+                _json_bytes(receipt),
+            )
+            return {"ok": True, "receipt": receipt}
+        except OSError:
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_INTERRUPTED")
+        finally:
+            release_transaction_lock(lock)
+
+    def _durable_recovery(self, record_id: Any) -> dict[str, Any]:
+        authority = self.transactions._authority()
+        if authority is None:
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        history = discover_durable_history(
+            self.transactions.storage, "graph", record_id, authority
+        )
+        if not history.get("ok"):
+            return history
+        retirement, old = history["retirement"], history["record"]
+        closure = retirement.get("closure_proof")
+        parts = Path(str(closure.get("reference") if isinstance(closure, dict) else "")).parts
+        if (
+            history["original_target"] != "graph.json"
+            or retirement.get("eligibility") != "graph-superseded"
+            or not isinstance(closure, dict)
+            or closure.get("kind") != "admitted-successor"
+            or len(parts) != 4
+            or parts[:2] != ("admissions", "graph")
+            or re.fullmatch(r"graph-[0-9a-f]{24}", parts[2]) is None
+            or re.fullmatch(r"admission-[0-9a-f]{24}\.json", parts[3]) is None
+            or SHA256.fullmatch(str(closure.get("sha256"))) is None
+        ):
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        new_id = parts[2]
+        target = self.transactions._target("graph.json")
+        old_admissions = self.transactions._target(f"admissions/graph/{record_id}")
+        new_certificate = self.transactions._target(str(closure["reference"]))
+        if target is None or old_admissions is None or new_certificate is None:
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        target_state = self.transactions._current(target)
+        certificate_state = self.transactions._current(new_certificate)
+        if target_state is None or target_state[0] is None or certificate_state is None:
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        try:
+            current = json.loads(target_state[0].decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        expected = {item["path"]: item["sha256"] for item in history["admission_files"]}
+        remaining: list[dict[str, str]] = []
+        old_admissions_present = old_admissions.exists()
+        if old_admissions_present:
+            if old_admissions.is_symlink() or not old_admissions.is_dir():
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+            try:
+                paths = list(islice(old_admissions.iterdir(), ADMISSION_PHYSICAL_LIMIT + 1))
+            except OSError:
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+            if len(paths) > ADMISSION_PHYSICAL_LIMIT:
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+            for path in paths:
+                relative = str(path.relative_to(self.transactions.storage))
+                if (
+                    path.is_symlink()
+                    or not path.is_file()
+                    or relative not in expected
+                    or _hash(path.read_bytes()) != expected[relative]
+                ):
+                    return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+                remaining.append({"path": relative, "sha256": expected[relative]})
+        remaining.sort(key=lambda item: item["path"])
+        if target_state[1] == history["record_sha256"]:
+            if (
+                certificate_state[1] is not None
+                or len(remaining) != len(expected)
+                or not self.transactions._admission("graph", "graph.json", old, authority).get("ok")
+            ):
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+            action = "discard-history"
+        elif isinstance(current, dict) and current.get("graph_id") == new_id:
+            if certificate_state[1] is None:
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+            admitted = self.transactions._admission("graph", "graph.json", current, authority)
+            if (
+                certificate_state[1] != closure["sha256"]
+                or not admitted.get("ok")
+                or admission_certificate_path(admitted.get("certificate")) != closure["reference"]
+            ):
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+            if not old_admissions_present:
+                return {
+                    "ok": True,
+                    "terminal": {
+                        "status": "finalized",
+                        "record_kind": "graph",
+                        "record_id": record_id,
+                        "history_retirement_sha256": history["retirement_sha256"],
+                    },
+                }
+            action = "finish-removal"
+        else:
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_STATE_CONFLICT")
+        guards = {
+            "operation": "recover-durable-graph-supersession",
+            "record_id": record_id,
+            "successor_id": new_id,
+            "action": action,
+            "history_retirement_sha256": history["retirement_sha256"],
+            "bundle_guard_sha256": history["bundle_guard_sha256"],
+            "current_sha256": target_state[1],
+            "successor_certificate_sha256": certificate_state[1],
+            "remaining_old_admissions": remaining,
+            "authority": history["authority"],
+        }
+        return {"ok": True, "guards": guards}
+
+    def plan_durable_recovery(self, record_id: Any) -> dict[str, Any]:
+        state = self._durable_recovery(record_id)
+        if not state.get("ok") or "terminal" in state:
+            return state
+        plan_id = _hash(canonical_bytes(state["guards"]))[:24]
+        plan = {
+            "schema_version": 1,
+            "plan_id": plan_id,
+            "status": "pending-approval",
+            "input": state["guards"],
+        }
+        plan["content_sha256"] = content_hash(plan)
+        return {"ok": True, "plan": plan}
+
+    def apply_durable_recovery(self, plan: Any, confirm: bool) -> dict[str, Any]:
+        if not confirm:
+            return _failure("WRITE_CONFIRMATION_REQUIRED")
+        record_id = plan.get("input", {}).get("record_id") if isinstance(plan, dict) else None
+        current = self.plan_durable_recovery(record_id)
+        if current.get("plan") != plan:
+            return _failure("GRAPH_SUPERSESSION_RECOVERY_PLAN_STALE")
+        if not self.transactions._runtime_ready():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        try:
+            lock = acquire_transaction_lock(
+                self.transactions.runtime / "apply.lock",
+                f"durable-graph-supersession-recovery:{plan['plan_id']}",
+            )
+        except TransactionLockError as caught:
+            return _failure(caught.reason_code)
+        try:
+            current = self.plan_durable_recovery(record_id)
+            if current.get("plan") != plan:
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_PLAN_STALE")
+            action = plan["input"]["action"]
+            history = self.transactions._target(f"history/graph/{record_id}")
+            old_admissions = self.transactions._target(f"admissions/graph/{record_id}")
+            if history is None or old_admissions is None:
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_PLAN_STALE")
+            if action == "discard-history":
+                shutil.rmtree(history)
+                authority = self.transactions._authority()
+                exact, error = self.transactions._exact_record("graph", "graph_id", record_id)
+                verified = (
+                    error is None
+                    and exact is not None
+                    and exact[0] == "graph.json"
+                    and authority is not None
+                    and self.transactions._admission("graph", "graph.json", exact[1], authority).get("ok")
+                )
+            else:
+                shutil.rmtree(old_admissions)
+                terminal = self._durable_recovery(record_id)
+                verified = terminal.get("terminal", {}).get("status") == "finalized"
+            if not verified:
+                return _failure("GRAPH_SUPERSESSION_RECOVERY_VERIFY_FAILED")
+            receipt = {
+                "schema_version": 1,
+                "transaction_id": secrets.token_hex(12),
+                "recovery_plan_id": plan["plan_id"],
+                "recovery_plan_sha256": plan["content_sha256"],
+                "record_id": record_id,
+                "status": "restored" if action == "discard-history" else "finalized",
+                "action": action,
+            }
+            receipt["content_sha256"] = content_hash(receipt)
+            _atomic(
+                self.transactions.runtime / "durable-graph-supersession-recovery" / plan["plan_id"] / "receipt.json",
                 _json_bytes(receipt),
             )
             return {"ok": True, "receipt": receipt}
