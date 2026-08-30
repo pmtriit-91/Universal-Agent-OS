@@ -638,17 +638,246 @@ class RetirementTransactions:
         except (KeyError, TypeError, ValueError):
             return False
 
+    def _lease_head(self, task_id: str, state: tuple[bytes | None, str | None], authority: dict[str, Any]) -> dict[str, Any] | None:
+        raw, digest = state
+        if raw is None or digest is None:
+            return None
+        try:
+            head = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        if not isinstance(head, dict):
+            return None
+        retirement_id = head.get("retirement_id")
+        anchor_path = self.transactions._target(f"history/indexes/lease-generation-evidence/{task_id}/{retirement_id}.json")
+        anchor_state = self.transactions._current(anchor_path) if anchor_path is not None else None
+        if anchor_state is None or anchor_state[0] is None:
+            return None
+        try:
+            anchor = json.loads(anchor_state[0].decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        if not isinstance(anchor, dict):
+            return None
+        history = discover_durable_history(self.transactions.storage, "lease", anchor.get("record_id"), authority)
+        anchor_fields = {"schema_version", "project_id", "task_id", "record_id", "retirement_id", "retirement_sha256", "head_sha256", "content_sha256"}
+        if (
+            not history.get("ok")
+            or set(anchor) != anchor_fields
+            or anchor.get("schema_version") != 1
+            or anchor.get("content_sha256") != content_hash(anchor)
+            or anchor.get("project_id") != authority["project_id"]
+            or anchor.get("task_id") != task_id
+            or anchor.get("retirement_id") != retirement_id
+            or anchor.get("retirement_sha256") != head.get("retirement_sha256")
+            or anchor.get("head_sha256") != digest
+            or validate_lease_generation_head(head, retirement=history["retirement"], record=history["record"], authority=authority)
+        ):
+            return None
+        return head
+
+    @staticmethod
+    def _lease_pending(raw: bytes | None, record_id: str) -> dict[str, Any] | None:
+        if raw is None:
+            return None
+        try:
+            pending = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        fields = {"schema_version", "transaction_id", "plan_id", "record_id", "head_after_sha256", "content_sha256"}
+        if (
+            not isinstance(pending, dict)
+            or set(pending) != fields
+            or pending.get("schema_version") != 1
+            or TXID.fullmatch(str(pending.get("transaction_id"))) is None
+            or TXID.fullmatch(str(pending.get("plan_id"))) is None
+            or pending.get("record_id") != record_id
+            or re.fullmatch(r"[0-9a-f]{64}", str(pending.get("head_after_sha256"))) is None
+            or pending.get("content_sha256") != content_hash(pending)
+        ):
+            return None
+        return pending
+
+    def _durable_lease_history_state(self, history: dict[str, Any]) -> dict[str, Any]:
+        record, receipt, authority = history["record"], history["retirement"], history["authority"]
+        task_id, record_id = record["task_id"], record["lease_id"]
+        pending_target = f"history/indexes/lease-generation-evidence/{task_id}/pending.json"
+        anchor_target = f"history/indexes/lease-generation-evidence/{task_id}/{receipt['retirement_id']}.json"
+        head_target = f"history/indexes/lease-generation/{task_id}.json"
+        pending_path, anchor_path, head_path = (self.transactions._target(value) for value in (pending_target, anchor_target, head_target))
+        if pending_path is None or anchor_path is None or head_path is None:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        pending_state, anchor_state, head_state = (self.transactions._current(value) for value in (pending_path, anchor_path, head_path))
+        if pending_state is None or anchor_state is None or head_state is None:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        pending = self._lease_pending(pending_state[0], record_id) if pending_state[0] is not None else None
+        if pending_state[0] is not None and pending is None:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+
+        prior_head = self._lease_head(task_id, head_state, authority) if head_state[0] is not None else None
+        if head_state[0] is not None and prior_head is None:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        prior_generation = prior_head["maximum_generation"] if prior_head is not None else 0
+        if prior_head is None and record["generation"] != 1:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        if prior_generation >= record["generation"]:
+            head = prior_head
+        else:
+            head = {
+                "schema_version": 1,
+                **authority,
+                "task_id": task_id,
+                "maximum_generation": record["generation"],
+                "retirement_id": receipt["retirement_id"],
+                "retirement_sha256": history["retirement_sha256"],
+                "previous_head_sha256": head_state[1],
+                "updated_at": receipt["retired_at"],
+                "privacy": {"contains_raw_conversation": False, "contains_private_chain_of_thought": False, "contains_credentials": False, "contains_unredacted_private_data": False},
+            }
+            head["content_sha256"] = content_hash(head)
+            if validate_lease_generation_head(head, retirement=receipt, record=record, authority=authority):
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        head_after_sha256 = _hash(document_bytes(head))
+        anchor = {
+            "schema_version": 1,
+            "project_id": authority["project_id"],
+            "task_id": task_id,
+            "record_id": record_id,
+            "retirement_id": receipt["retirement_id"],
+            "retirement_sha256": head["retirement_sha256"],
+            "head_sha256": head_after_sha256,
+        }
+        anchor["content_sha256"] = content_hash(anchor)
+        anchor_sha256 = _hash(document_bytes(anchor))
+        if anchor_state[0] is not None and anchor_state != (document_bytes(anchor), anchor_sha256):
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        if pending is not None and pending["head_after_sha256"] != head_after_sha256:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        if head_state[1] != head_after_sha256 and pending is None:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        if head_state[1] == head_after_sha256 and anchor_state[1] != anchor_sha256:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        return {
+            "ok": True,
+            "phase": "finish-history",
+            "task_id": task_id,
+            "pending_target": pending_target,
+            "pending_before_sha256": pending_state[1],
+            "anchor_target": anchor_target,
+            "anchor_before_sha256": anchor_state[1],
+            "anchor": anchor,
+            "anchor_after_sha256": anchor_sha256,
+            "head_target": head_target,
+            "head_before_sha256": head_state[1],
+            "head": head,
+            "head_after_sha256": head_after_sha256,
+        }
+
+    def _durable_lease_without_history(self, record_id: Any, authority: dict[str, Any]) -> dict[str, Any]:
+        exact, error = self.transactions._exact_record("lease", "lease_id", record_id)
+        if exact is None:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT" if error is not None else "DURABLE_HISTORY_NOT_FOUND")
+        original_target, record = exact
+        if record.get("status") not in {"expired", "revoked"} or not self.transactions.lease_dependents(record).get("ok"):
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        certificates, certificate_error = self.transactions._certificates("lease", record_id)
+        admitted = self.transactions._admission("lease", original_target, record, authority)
+        if certificate_error is not None or not certificates or not admitted.get("ok"):
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        task_id = record["task_id"]
+        pending_target = f"history/indexes/lease-generation-evidence/{task_id}/pending.json"
+        head_target = f"history/indexes/lease-generation/{task_id}.json"
+        pending_path, head_path = self.transactions._target(pending_target), self.transactions._target(head_target)
+        if pending_path is None or head_path is None:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        pending_state, head_state = self.transactions._current(pending_path), self.transactions._current(head_path)
+        if pending_state is None or pending_state[0] is None or head_state is None:
+            return _failure("DURABLE_HISTORY_NOT_FOUND")
+        pending = self._lease_pending(pending_state[0], record_id)
+        prior_head = self._lease_head(task_id, head_state, authority) if head_state[0] is not None else None
+        if pending is None or head_state[0] is not None and prior_head is None or prior_head is None and record["generation"] != 1:
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        if prior_head is None:
+            try:
+                evidence_entries = list(islice(pending_path.parent.iterdir(), 2))
+            except OSError:
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+            if evidence_entries != [pending_path]:
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        prior_generation = prior_head["maximum_generation"] if prior_head is not None else 0
+        inventory, inventory_error = self.transactions._record_inventory("lease", "lease_id")
+        if inventory_error is not None or prior_generation >= record["generation"] or any(item.get("task_id") == task_id and item.get("generation", 0) > record["generation"] for _, item in inventory):
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        live = self.transactions._target(original_target)
+        if live is None or self.transactions._current(live) != (document_bytes(record), _hash(document_bytes(record))):
+            return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+        remaining = []
+        for certificate in sorted(certificates, key=lambda item: item["admission_sequence"]):
+            relative = admission_certificate_path(certificate)
+            if relative is None:
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+            target = self.transactions._target(relative)
+            current = self.transactions._current(target) if target is not None else None
+            if current is None or current[0] is None:
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+            remaining.append({"path": relative, "sha256": current[1]})
+        return {
+            "ok": True,
+            "record": record,
+            "original_target": original_target,
+            "record_sha256": _hash(document_bytes(record)),
+            "remaining_admissions": remaining,
+            "generation": {
+                "ok": True,
+                "phase": "discard-pending",
+                "task_id": task_id,
+                "pending_target": pending_target,
+                "pending_before_sha256": pending_state[1],
+                "anchor_target": None,
+                "anchor_before_sha256": None,
+                "anchor": None,
+                "anchor_after_sha256": None,
+                "head_target": head_target,
+                "head_before_sha256": head_state[1],
+                "head": None,
+                "head_after_sha256": pending["head_after_sha256"],
+            },
+        }
+
     def _durable_recovery_state(self, kind: Any, record_id: Any) -> dict[str, Any]:
-        if kind in {"lease", "graph"}:
+        if kind == "graph":
             return _failure("DURABLE_RETIREMENT_KIND_DEFERRED")
-        if kind not in {"attempt", "validation"}:
+        if kind not in {"lease", "attempt", "validation"}:
             return _failure("DURABLE_RETIREMENT_TARGET_INVALID")
         authority = self.transactions._authority()
         if authority is None:
             return _failure("DURABLE_RETIREMENT_AUTHORITY_UNAVAILABLE")
         history = discover_durable_history(self.transactions.storage, kind, record_id, authority)
         if not history.get("ok"):
+            if kind == "lease" and "DURABLE_HISTORY_NOT_FOUND" in history.get("reason_codes", []):
+                pending = self._durable_lease_without_history(record_id, authority)
+                if not pending.get("ok"):
+                    return pending
+                guards = {
+                    "operation": "recover-durable-orchestration-retirement",
+                    "record_kind": kind,
+                    "record_id": record_id,
+                    "action": "discard-lease-pending",
+                    "original_target": pending["original_target"],
+                    "record_sha256": pending["record_sha256"],
+                    "live_sha256": pending["record_sha256"],
+                    "admissions_present": True,
+                    "remaining_admissions": pending["remaining_admissions"],
+                    "history_retirement_sha256": None,
+                    "bundle_guard_sha256": None,
+                    "authority": {field: authority[field] for field in ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")},
+                    "lease_generation": pending["generation"],
+                }
+                return {"ok": True, "guards": guards}
             return history
+        generation = self._durable_lease_history_state(history) if kind == "lease" else None
+        if generation is not None and not generation.get("ok"):
+            return generation
         live = self.transactions._target(history["original_target"])
         admissions = self.transactions._target(f"admissions/{kind}/{record_id}")
         if live is None or admissions is None:
@@ -680,7 +909,8 @@ class RetirementTransactions:
                     return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
                 remaining.append({"path": path.relative_to(self.transactions.storage).as_posix(), "sha256": digest})
 
-        if live_state[1] is None and not admissions_present:
+        generation_terminal = generation is None or generation["head_before_sha256"] == generation["head_after_sha256"] and generation["anchor_before_sha256"] == generation["anchor_after_sha256"] and generation["pending_before_sha256"] is None
+        if live_state[1] is None and not admissions_present and generation_terminal:
             return {
                 "ok": True,
                 "terminal": {
@@ -695,7 +925,7 @@ class RetirementTransactions:
             "operation": "recover-durable-orchestration-retirement",
             "record_kind": kind,
             "record_id": record_id,
-            "action": "finish-removal",
+            "action": "finish-lease-retirement" if kind == "lease" else "finish-removal",
             "original_target": history["original_target"],
             "record_sha256": history["record_sha256"],
             "live_sha256": live_state[1],
@@ -704,6 +934,7 @@ class RetirementTransactions:
             "history_retirement_sha256": history["retirement_sha256"],
             "bundle_guard_sha256": history["bundle_guard_sha256"],
             "authority": history["authority"],
+            "lease_generation": generation,
         }
         return {"ok": True, "guards": guards, "history": history}
 
@@ -740,14 +971,54 @@ class RetirementTransactions:
             "history_retirement_sha256",
             "bundle_guard_sha256",
             "authority",
+            "lease_generation",
         }
-        if not isinstance(inputs, dict) or set(inputs) != fields or inputs.get("operation") != "recover-durable-orchestration-retirement" or inputs.get("action") != "finish-removal":
+        if not isinstance(inputs, dict) or set(inputs) != fields or inputs.get("operation") != "recover-durable-orchestration-retirement":
             return False
-        if inputs.get("record_kind") not in {"attempt", "validation"} or type(inputs.get("admissions_present")) is not bool:
+        kind, action = inputs.get("record_kind"), inputs.get("action")
+        if (kind, action) not in {
+            ("attempt", "finish-removal"),
+            ("validation", "finish-removal"),
+            ("lease", "finish-lease-retirement"),
+            ("lease", "discard-lease-pending"),
+        } or type(inputs.get("admissions_present")) is not bool:
             return False
         if inputs.get("live_sha256") not in {None, inputs.get("record_sha256")}:
             return False
         if set(inputs.get("authority", {})) != {"project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256"}:
+            return False
+        generation = inputs.get("lease_generation")
+        if kind == "lease":
+            generation_fields = {
+                "ok",
+                "phase",
+                "task_id",
+                "pending_target",
+                "pending_before_sha256",
+                "anchor_target",
+                "anchor_before_sha256",
+                "anchor",
+                "anchor_after_sha256",
+                "head_target",
+                "head_before_sha256",
+                "head",
+                "head_after_sha256",
+            }
+            if not isinstance(generation, dict) or set(generation) != generation_fields:
+                return False
+            if action == "finish-lease-retirement" and generation.get("phase") != "finish-history":
+                return False
+            if action == "discard-lease-pending" and (
+                generation.get("phase") != "discard-pending"
+                or any(generation.get(field) is not None for field in ("anchor_target", "anchor_before_sha256", "anchor", "anchor_after_sha256", "head"))
+            ):
+                return False
+        elif generation is not None:
+            return False
+        if action == "discard-lease-pending":
+            if inputs.get("history_retirement_sha256") is not None or inputs.get("bundle_guard_sha256") is not None:
+                return False
+        elif not all(isinstance(inputs.get(field), str) and re.fullmatch(r"[0-9a-f]{64}", inputs[field]) for field in ("history_retirement_sha256", "bundle_guard_sha256")):
             return False
         remaining = inputs.get("remaining_admissions")
         if not isinstance(remaining, list) or len(remaining) > ADMISSION_PHYSICAL_LIMIT or any(not isinstance(item, dict) or set(item) != {"path", "sha256"} for item in remaining):
@@ -776,23 +1047,57 @@ class RetirementTransactions:
             current = self.plan_durable_recovery(inputs["record_kind"], inputs["record_id"])
             if current.get("plan") != plan:
                 return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
-            live = self.transactions._target(inputs["original_target"])
-            admissions = self.transactions._target(f"admissions/{inputs['record_kind']}/{inputs['record_id']}")
-            if live is None or admissions is None:
-                return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
-            if live.exists():
-                live.unlink()
-            if admissions.exists():
-                shutil.rmtree(admissions)
-            terminal = self._durable_recovery_state(inputs["record_kind"], inputs["record_id"])
-            if terminal.get("terminal", {}).get("status") != "finalized":
-                return _failure("DURABLE_RETIREMENT_RECOVERY_VERIFY_FAILED")
+            generation = inputs["lease_generation"]
+            if inputs["action"] == "discard-lease-pending":
+                pending = self.transactions._target(generation["pending_target"])
+                pending_state = self.transactions._current(pending) if pending is not None else None
+                if pending_state is None or pending_state[1] != generation["pending_before_sha256"]:
+                    return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
+                pending.unlink()
+                try:
+                    evidence_entries = list(islice(pending.parent.iterdir(), 1))
+                except OSError:
+                    return _failure("DURABLE_RETIREMENT_RECOVERY_INTERRUPTED")
+                if not evidence_entries:
+                    try:
+                        pending.parent.rmdir()
+                    except OSError:
+                        return _failure("DURABLE_RETIREMENT_RECOVERY_INTERRUPTED")
+                terminal = self._durable_recovery_state(inputs["record_kind"], inputs["record_id"])
+                if terminal.get("reason_codes") != ["DURABLE_HISTORY_NOT_FOUND"]:
+                    return _failure("DURABLE_RETIREMENT_RECOVERY_VERIFY_FAILED")
+                status = "restored"
+            else:
+                if inputs["action"] == "finish-lease-retirement":
+                    anchor = self.transactions._target(generation["anchor_target"])
+                    head = self.transactions._target(generation["head_target"])
+                    pending = self.transactions._target(generation["pending_target"])
+                    if anchor is None or head is None or pending is None:
+                        return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
+                    if generation["anchor_before_sha256"] is None:
+                        _atomic(anchor, document_bytes(generation["anchor"]))
+                    if generation["head_before_sha256"] != generation["head_after_sha256"]:
+                        _atomic(head, document_bytes(generation["head"]))
+                    if pending.exists():
+                        pending.unlink()
+                live = self.transactions._target(inputs["original_target"])
+                admissions = self.transactions._target(f"admissions/{inputs['record_kind']}/{inputs['record_id']}")
+                if live is None or admissions is None:
+                    return _failure("DURABLE_RETIREMENT_RECOVERY_PLAN_STALE")
+                if live.exists():
+                    live.unlink()
+                if admissions.exists():
+                    shutil.rmtree(admissions)
+                terminal = self._durable_recovery_state(inputs["record_kind"], inputs["record_id"])
+                if terminal.get("terminal", {}).get("status") != "finalized":
+                    return _failure("DURABLE_RETIREMENT_RECOVERY_VERIFY_FAILED")
+                status = "finalized"
             receipt = {
                 "schema_version": 1,
                 "transaction_id": secrets.token_hex(12),
                 "recovery_plan_id": plan["plan_id"],
                 "recovery_plan_sha256": plan["content_sha256"],
-                "status": "finalized",
+                "status": status,
                 "record_kind": inputs["record_kind"],
                 "record_id": inputs["record_id"],
                 "history_retirement_sha256": inputs["history_retirement_sha256"],
@@ -800,7 +1105,7 @@ class RetirementTransactions:
             }
             receipt["content_sha256"] = content_hash(receipt)
             _atomic(self.transactions.runtime / "durable-retirement-recovery" / plan["plan_id"] / "receipt.json", _json_bytes(receipt))
-            return {"ok": True, "receipt": receipt, "terminal": terminal["terminal"]}
+            return {"ok": True, "receipt": receipt, "terminal": terminal.get("terminal", {"status": status})}
         except OSError:
             return _failure("DURABLE_RETIREMENT_RECOVERY_INTERRUPTED")
         finally:
