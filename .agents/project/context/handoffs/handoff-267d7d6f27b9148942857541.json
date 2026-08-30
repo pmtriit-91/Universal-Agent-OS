@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-267d7d6f27b9148942857541",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl2a2-split-graph-capacity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347",
+  "created_at": "2026-08-30T11:12:14Z",
+  "verified_outcomes": [
+    "GL2A public graph persistence now enforces LIVE_RECORD_LIMIT=256 under orchestration apply lock after guard/admission validation and before target, admission certificate or runtime transaction-directory mutation.",
+    "Public 255-to-256 succeeds; normal plural #257 returns actionable LIVE_CAPACITY_EXHAUSTED with zero target, certificate, runtime file or transaction-directory residue; exact no-op and canonical replacement remain count-neutral.",
+    "Canonical replacement still uses composite supersession and preserves immutable prior HISTORY plus new admitted current membership.",
+    "The generic live-record capacity classifier moved to existing capacity.py ownership; transactions.py decreased from 1049 to 1030 lines and existing lease, attempt and validation semantics remain green.",
+    "Focused, adjacent, authority, adversarial and portability evidence passed 129/129; independent Final Review PASS found no Critical or Important issue.",
+    "Capacity Gate is ADMITTED at 131/250 source-test growth lines, 89/2048 topology bytes, 8/20 driver cases and direct _tools root cardinality 40; content commit ae83a02e and manifest commit 843dd1c1 verify Core 555/555 with release id aos17-r2-3-gl2a-public-graph-capacity-r1."
+  ],
+  "unresolved_risks": [
+    "GL2B must still remove numeric generation from canonical supersession and graph retirement authority while preserving exact canonical successor proof and max-value compatibility."
+  ],
+  "next_action": "After FRESH Context refresh, claim GL2B with exact graph_supersession.py, retirement.py and stale generation-oracle scope; prove equal/max generation does not select or deadlock authority, then Final Review and handoff before GL3.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-96f898109999ae2db71434bd.json",
+      "sha256": "36e0be12f935b68a3de4f6d0f7d244dec0cc942257c072aa4131ac6ca0cd6c71",
+      "git_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/capacity.py",
+      "sha256": "b943ed750478537b1c84517c8d931a2452d503d88d4a225711d87d5b2ecf8d06",
+      "git_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "a80011ce8502769c9bff2475c507a576545d5f34638ee324acf756a2e0c29b93",
+      "git_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
+      "sha256": "65b514b5a08640f4effe123c89434509670112be8bbc5ca9566267ecf360b5f0",
+      "git_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "19e0a2a3485e2312d72cb5c71ae2a02e5d04de9a8fab527efd35e9eeb928fdb2",
+      "git_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6208d6febdba5c5e67b9259ae258c9e1a13d08b5b94c1efbb000e32b988df8bf",
+      "git_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347"
+    }
+  ],
+  "content_sha256": "f309fb20e38f367895dc140f46a89a6387d43c363686d45d3f0b02a9d75594b3"
+}

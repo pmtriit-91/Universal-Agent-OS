@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000469",
+  "sequence": 469,
+  "records": [
+    {
+      "id": "aos17-r2-3-gl2a2-split-graph-capacity",
+      "title": "Extract live capacity disposition and guard public graph creation",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/capacity.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "843dd1c1fa8b8907b9af6b19622e8b5b36887347",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T11:07:00Z",
+      "updated_at": "2026-08-30T11:12:14Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-96f898109999ae2db71434bd.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+        "docs/work-governance-contract.md",
+        ".agents/_tools/agent_os_capacity.py",
+        ".agents/_tools/multi_agent_orchestration/capacity.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_live_inventory.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000468",
+  "successor": null
+}
