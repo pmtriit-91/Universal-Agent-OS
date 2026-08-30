@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-2-b5b2-package-update-history-preservation",
-  "created_at": "2026-08-28T07:05:45Z",
+  "release_id": "aos17-r2-3-dr1-durable-history-discovery",
+  "created_at": "2026-08-30T04:51:52Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "8b95752fd29f060681467a3bc21c513e7da4424d"
+    "created_from_repository_head": "75a248504a3f1d6c2aed0e860131d919a2d6edc8"
   },
   "excluded_scopes": [
     "project/**",
@@ -1308,6 +1308,11 @@
       "sha256": "8963190664aa96df83dc398e59dd6f57bc5067dde251ceb12a5b8b514dca1152"
     },
     {
+      "path": "_tools/multi_agent_orchestration/durable_history.py",
+      "type": "file",
+      "sha256": "1d6d4976ad16745f5c2e26b89e4d5fb071665f3716661aaacd7bcbf6013a2349"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/graph.py",
       "type": "file",
       "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be"
@@ -1446,6 +1451,11 @@
       "path": "_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
       "type": "file",
       "sha256": "82403c2e389cc06da9645496b44bd1f8019c5e63929b34f41b5dc6458c68567f"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_durable_history_discovery.py",
+      "type": "file",
+      "sha256": "df1b07ef14b6d6c7e584f76e65517589c19a832c21d1b29729806c4e93e88a2c"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph.py",
@@ -1595,7 +1605,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "305feca01d1a302d5fe8767d71cc2d2b35900a4302e46034380e52bbbd073428"
+      "sha256": "370e0363868fc162088e240f0fd2f9f0e8795c07d24573934e5dac02f5a706f2"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
