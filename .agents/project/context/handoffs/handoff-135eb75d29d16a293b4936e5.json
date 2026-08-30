@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "id": "handoff-135eb75d29d16a293b4936e5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-ac1-attempt-handoff-temporal-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde",
+  "created_at": "2026-08-30T06:37:15Z",
+  "verified_outcomes": [
+    "AC1 freezes attempt-handoff-closure/v1: failed/cancelled attempt retirement requires an exact admitted successor OR an exact canonical durable Context handoff with created_at at or after attempt.ended_at.",
+    "The contract binds existing Context handoff v2 receipt fields, exact current committed bytes, same project/task, Git-durable evidence, dependency-first precedence, apply-time stale revalidation and explicit temporal failure without creating a new authority domain.",
+    "Handoff closure is explicitly non-authorizing for retry, lease, execution, readiness, currentness and archived attempt use; AC2 negative and live=256 capacity oracles are finite and bounded to at most 20 cases.",
+    "Capacity is ADMITTED at 169/250 documentation lines with zero source/test growth. FAST preflight and verify-core 553/553 pass; content commit is daed9380 and manifest commit is 717df46a.",
+    "Independent Final Review returned CLEAR with no Critical or Important finding and confirmed no mission/safety drift, completion inflation or AOS-18 opening."
+  ],
+  "unresolved_risks": [
+    "Production retirement still executes only the successor branch; AC2 must implement exact handoff dispatch, temporal validation and apply-time revalidation under the existing orchestration lock."
+  ],
+  "next_action": "After FRESH Context refresh, claim AC2 with retirement.py, one focused attempt-handoff driver, topology and generated manifest; start with the frozen failing handoff/temporal oracle and preserve successor behavior.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-handoff-contract.md",
+      "sha256": "fee18f0bb468c231cb66a0004d79c67047671a797b61241cc8c6a82df20eb116",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md",
+      "sha256": "04e11a21c9b8717e959f72c5cb06c71f997a79af72276f6795cc95f4e6b190bd",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+      "sha256": "e16b3f08aa515fff3ab0b2037a76728782658791b85a127ee8dffa63bfca7ae0",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "e4252c18f925d34c06486a18f810d554cdc3bf7fcbef7b5e13d1a54d34a73457",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": ".agents/_tools/context_memory/handoff_validation.py",
+      "sha256": "043c41d8dfd447bdf3546d27148848f4cacb615186e96a7b275b2cb40632b464",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": ".agents/core/contracts/handoff-receipt.schema.json",
+      "sha256": "ef64e92cb686eba4d0ae2a88315946a783a5a66108a4ffe61bddb725078cfe59",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-retirement.schema.json",
+      "sha256": "ea8c6e927e3044f8d0e5f2bc205c03520c79b61a2372e445518f006f2cfc8c5c",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c9269889ac8ee34fe4ce7f655056082befdc4681c693e56750f1e56f3ceb9e46",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-ad635de39a5d622947f75696.json",
+      "sha256": "b6ee0879384dec3fd68e811915084c2e50f6c8b70b81a820a40a136cbc6b7e7a",
+      "git_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde"
+    }
+  ],
+  "content_sha256": "3ca6ce5c0e39133689f5cce58e8a8ba80798188a9fb2d5796f7b5af2fff48977"
+}

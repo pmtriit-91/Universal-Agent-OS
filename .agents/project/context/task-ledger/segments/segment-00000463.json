@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000463",
+  "sequence": 463,
+  "records": [
+    {
+      "id": "aos17-r2-3-ac1-attempt-handoff-temporal-contract",
+      "title": "Freeze versioned attempt handoff temporal closure contract",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-handoff-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "717df46a282b2713236cee564d8a2f7b8ff1adde",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T06:33:11Z",
+      "updated_at": "2026-08-30T06:37:15Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-ad635de39a5d622947f75696.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/context_memory/handoff_validation.py",
+        ".agents/core/contracts/handoff-receipt.schema.json",
+        ".agents/core/contracts/orchestration-retirement.schema.json",
+        "docs/work-governance-contract.md",
+        "docs/release-policy.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-attempt-handoff-contract.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000462",
+  "successor": null
+}
