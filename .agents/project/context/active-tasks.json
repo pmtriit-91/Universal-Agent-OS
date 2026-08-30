@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-dr2b-supported-recovery-facade",
-      "title": "Expose durable retirement recovery through canonical service",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "3519de97b212f3a2d72435826d5ea309aef1e0fd",
-      "status": "active",
-      "claimed_at": "2026-08-30T05:48:23Z",
-      "updated_at": "2026-08-30T05:48:23Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-7c6559706501a1d13e8a5f1f.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_service.py",
-        ".agents/_tools/multi_agent_orchestration/test_routing.py",
-        "docs/release-policy.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "3acf4abe4fcd12e29ed43462dbdc8813668c53602a17382bd7773ba9b67ac692"
+    "sha256": "74d74de29be21f4de4d2ca095c6e9beb407961bc0030b6b71fcecb3060a9f1fd"
   }
 }

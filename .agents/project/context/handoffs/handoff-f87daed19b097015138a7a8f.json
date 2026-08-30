@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f87daed19b097015138a7a8f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-dr2b-supported-recovery-facade",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "f4cedbce5a786932f9b502786d38d682b7f35698",
+  "created_at": "2026-08-30T05:52:00Z",
+  "verified_outcomes": [
+    "DR2 is complete through the canonical OrchestrationService facade: a fresh service can plan and apply exact non-lease durable retirement recovery after complete runtime deletion.",
+    "The public facade adds only delegation to the reviewed bounded retirement component; no CLI, MCP, storage domain or product surface was invented.",
+    "Focused public-facade recovery passes 16/16, service 23/23 and routing/topology 15/15 after the final commits, all attempt one with zero automatic retry.",
+    "Capacity Gate is ADMITTED at 7/100 source-test growth with unchanged root cardinality. Generated release manifest aos17-r2-3-dr2b-supported-recovery-facade verifies 551/551.",
+    "Independent re-review returned CLEAR with no remaining Critical or Important finding; the earlier supported-caller finding is closed."
+  ],
+  "unresolved_risks": [
+    "Lease pending/anchor/head recovery remains intentionally deferred to DR3; DR2 public planning returns DURABLE_RETIREMENT_KIND_DEFERRED for lease.",
+    "Graph supersession durable recovery remains intentionally deferred to DR4; DR2 public planning returns DURABLE_RETIREMENT_KIND_DEFERRED for graph."
+  ],
+  "next_action": "After FRESH Context refresh, claim DR3 only with retirement.py, a focused lease durable-convergence test, topology and generated-manifest scope; cover pending/anchor/head crash windows, runtime deletion, conflict and next-generation monotonicity.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "747b7c4008e3e1ea1f8390378330ce29d9f69bc546e3d3a0a9b80d6c96cf1458",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "822fa0364f88e35fe2f1a42474132d88d3453b6b311617067576ab106939a124",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
+      "sha256": "6da3aa1242f426e54ea82f6a0d760bfd1566e753dac10130d2fa8437d97379a7",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "c443e3cb929ba3c698e0483714b92a285f7d799284364957003b130ec54426f3",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_routing.py",
+      "sha256": "b2347080ca58d2a2ca77ebb474f070398b8f75c4d3b3b1ff79986478d6a73ca9",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "431f464ec029365833a8ed2653f45d9f43d68f792805e81e786e79ad1984908c",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fe05bcadd9025de1593183f55f6719465ae25792bd478a17b0c3b77bd3973c76",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-7c6559706501a1d13e8a5f1f.json",
+      "sha256": "8edf01d5f20a66472f3c22ca2c3856636fc7214a0cce9e4bb7f35eb24b1cddd3",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+      "sha256": "f4e2a6743b6852662f451540637fc52a18825411721f63c9639f8f966e16b41b",
+      "git_commit": "f4cedbce5a786932f9b502786d38d682b7f35698"
+    }
+  ],
+  "content_sha256": "008045e0bbde0f3e31c113bc59a0976db6c9a37c661074a2754b89ad4f5db85a"
+}
