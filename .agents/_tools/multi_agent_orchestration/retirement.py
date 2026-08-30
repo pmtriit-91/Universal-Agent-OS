@@ -77,7 +77,23 @@ class RetirementTransactions:
         receipt_id = Path(str(reference)).stem
         receipts = validation.get("valid_receipts", []) if isinstance(validation, dict) and not validation.get("errors") else []
         matched = [item for item in receipts if item.get("id") == receipt_id and item.get("project_id") == record.get("project_id") and item.get("task_id") == record.get("task_id")]
-        return {"ok": True, "closure_proof": proof} if len(matched) == 1 and not durable else _failure("RETIREMENT_PROOF_INVALID")
+        timestamp_invalid = any(
+            item.get("code") == "HANDOFF_TIMESTAMP_INVALID" and item.get("id") == receipt_id
+            for item in validation.get("errors", [])
+            if isinstance(item, dict)
+        )
+        if record.get("ended_at") is not None and timestamp_invalid:
+            return _failure("RETIREMENT_PROOF_TEMPORAL_INVALID")
+        if len(matched) != 1 or durable:
+            return _failure("RETIREMENT_PROOF_INVALID")
+        receipt = matched[0]
+        if record.get("ended_at") is not None:
+            if receipt.get("schema_version") != 2:
+                return _failure("RETIREMENT_PROOF_INVALID")
+            ended_at, created_at = _timestamp(record.get("ended_at")), _timestamp(receipt.get("created_at"))
+            if ended_at is None or created_at is None or created_at < ended_at:
+                return _failure("RETIREMENT_PROOF_TEMPORAL_INVALID")
+        return {"ok": True, "closure_proof": proof}
 
     def _validation_history_closure(self, record: dict[str, Any], proof: Any) -> dict[str, Any]:
         if not isinstance(proof, dict) or set(proof) != {"kind", "reference", "sha256"} or proof.get("kind") != "completion":
@@ -110,6 +126,7 @@ class RetirementTransactions:
             return _failure(error or "RETIREMENT_TARGET_NOT_FOUND")
         target, record = exact
         successor: tuple[str, dict[str, Any]] | None = None
+        selected_closure: dict[str, Any] | None = None
         if kind == "graph":
             if target != f"graphs/{record_id}.json":
                 return _failure("RETIREMENT_RECORD_INELIGIBLE")
@@ -159,9 +176,15 @@ class RetirementTransactions:
                     ((relative, item) for relative, item in attempts if item.get("predecessor_attempt_id") == record_id and all(item.get(field) == record.get(field) for field in ("project_id", "task_id"))),
                     key=lambda item: item[1]["attempt_id"],
                 )
-                if not successors:
-                    return _failure("RETIREMENT_PROOF_REQUIRED")
-                successor = successors[0]
+                if len(successors) > 1:
+                    return _failure("RETIREMENT_DEPENDENCY_STATE_INVALID")
+                if successors:
+                    successor = successors[0]
+                else:
+                    handoff = self._handoff_closure(record, closure_proof)
+                    if not handoff.get("ok"):
+                        return handoff
+                    selected_closure = handoff["closure_proof"]
             eligibility = "attempt-closed"
         else:
             handoff = self._handoff_closure(record, closure_proof)
@@ -194,6 +217,8 @@ class RetirementTransactions:
             closure = {"kind": "admitted-successor", "reference": successor[0], "sha256": _hash(document_bytes(successor[1]))}
         elif kind == "validation" or kind == "attempt" and record.get("status") == "succeeded":
             closure = closure_proof
+        elif kind == "attempt" and selected_closure is not None:
+            closure = selected_closure
         else:
             closure = {"kind": "terminal-admission", "reference": latest_path, "sha256": _hash(document_bytes(latest))} if successor is None else {"kind": "admitted-successor", "reference": successor[0], "sha256": _hash(document_bytes(successor[1]))}
         return {

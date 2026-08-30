@@ -52,6 +52,7 @@
         "_tools/multi_agent_orchestration/transactions.py"
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
+      "attempt_handoff_shard": "_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
       "lease_recovery_shard": "_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py"
     },
     {
