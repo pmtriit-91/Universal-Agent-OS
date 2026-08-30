@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5ccd4a7557db6b06fe467f08",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-dr3b-recovery-regression-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "37bf08581ade1db63b24d5d091263fd963d788fc",
+  "created_at": "2026-08-30T06:14:51Z",
+  "verified_outcomes": [
+    "DR3 and its mechanical DR3B closure are complete: exact lease pending/anchor/head recovery works through the public service after total runtime loss without generation reuse or double advancement.",
+    "Ordinary durable recovery remains 15/15 and graph remains explicitly deferred to DR4; the obsolete lease-deferred assertion was removed because the routed lease shard now owns 16/16 lease convergence cases.",
+    "Topology preserves the ordinary focused shard and registers the dedicated lease_recovery_shard.",
+    "Capacity is ADMITTED at 489/500 for DR3 and 0/10 growth for DR3B; source commits are 20fd9764 and 4642ae2d, manifests are 0cfacba0 and 37bf0858.",
+    "Independent Final Review returned CLEAR with no Critical or Important finding after the mechanical split."
+  ],
+  "unresolved_risks": [
+    "Graph supersession durable convergence remains intentionally unimplemented and is the exact next DR4 dependency."
+  ],
+  "next_action": "After FRESH Context refresh, claim DR4 with graph_supersession.py, a focused durable graph supersession recovery shard, topology and generated manifest; cover every meaningful crash window after durable history publication and total runtime deletion.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "e4252c18f925d34c06486a18f810d554cdc3bf7fcbef7b5e13d1a54d34a73457",
+      "git_commit": "37bf08581ade1db63b24d5d091263fd963d788fc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
+      "sha256": "01f46124d4797601609dab922817c40bc44f762abcdae728655d1542d0df984d",
+      "git_commit": "37bf08581ade1db63b24d5d091263fd963d788fc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py",
+      "sha256": "d75dd195ca588bb29e04f2770a08e72a8de046ae8f3067e53a6095da2cf28246",
+      "git_commit": "37bf08581ade1db63b24d5d091263fd963d788fc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "0d371d4b4c9a4a01108337b381941ff34eaed27366b9eb1e132371a97eb63701",
+      "git_commit": "37bf08581ade1db63b24d5d091263fd963d788fc"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "56251436af87985e0474f45e5a17a00482c9bb1297c8a6e7571bed49019b64a0",
+      "git_commit": "37bf08581ade1db63b24d5d091263fd963d788fc"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-1a982ee289f18c5c81e19ac4.json",
+      "sha256": "eacfb7e10f93552f21ae906f55327faef3cea43c8dd44376eff02a5ac8f820a9",
+      "git_commit": "37bf08581ade1db63b24d5d091263fd963d788fc"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+      "sha256": "f4e2a6743b6852662f451540637fc52a18825411721f63c9639f8f966e16b41b",
+      "git_commit": "37bf08581ade1db63b24d5d091263fd963d788fc"
+    }
+  ],
+  "content_sha256": "58dd514fcf3ae290db4d920a4db523594ce4b45b57e1af7c86e5e5c4adf73a34"
+}

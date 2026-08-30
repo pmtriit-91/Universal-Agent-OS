@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000460",
+  "sequence": 460,
+  "records": [
+    {
+      "id": "aos17-r2-3-dr3b-recovery-regression-alignment",
+      "title": "Align ordinary recovery regression with DR3 lease support",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "37bf08581ade1db63b24d5d091263fd963d788fc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T06:12:03Z",
+      "updated_at": "2026-08-30T06:14:51Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1a982ee289f18c5c81e19ac4.json",
+        ".agents/_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_retirement_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+        "docs/release-policy.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000459",
+  "successor": null
+}
