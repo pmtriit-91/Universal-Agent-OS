@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-3-dr3-lease-generation-convergence` — Implement durable lease pending anchor head convergence (owner: `Agent OS Codex`, base: `ece63bc02826`)
+- `aos17-r2-3-dr3-lease-generation-convergence` — Implement durable lease pending anchor head convergence (owner: `Agent OS Codex`, base: `0cfacba09bf0`)
