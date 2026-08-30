@@ -81,7 +81,7 @@
     {
       "entrypoint": "_tools/multi_agent_orchestration/service.py",
       "owner": "multi-agent-orchestration-service",
-      "role": "canonical-host-neutral-authority-validated-application-and-runtime-boundary",
+      "role": "canonical-host-neutral-authority-validated-application-and-runtime-recovery-boundary",
       "depends_on": [
         "_tools/agent_os_context_memory.py",
         "_tools/multi_agent_orchestration/assignment.py",
@@ -90,6 +90,7 @@
         "_tools/multi_agent_orchestration/capacity.py",
         "_tools/multi_agent_orchestration/conflicts.py",
         "_tools/multi_agent_orchestration/graph.py",
+        "_tools/multi_agent_orchestration/graph_supersession.py",
         "_tools/multi_agent_orchestration/leases.py",
         "_tools/multi_agent_orchestration/recovery.py",
         "_tools/multi_agent_orchestration/retirement.py",
