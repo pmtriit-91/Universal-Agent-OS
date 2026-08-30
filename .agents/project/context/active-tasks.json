@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-dr4-graph-supersession-convergence",
-      "title": "Implement durable graph supersession recovery",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
-        ".agents/_tools/multi_agent_orchestration/test_durable_graph_supersession_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "9a4f44a03f87ef1046d754d50a3740a4390ae4cd",
-      "status": "active",
-      "claimed_at": "2026-08-30T06:17:39Z",
-      "updated_at": "2026-08-30T06:17:39Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5ccd4a7557db6b06fe467f08.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_supersession.py",
-        ".agents/_tools/multi_agent_orchestration/durable_history.py",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        "docs/release-policy.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "09c15e46d9063b565f898257639a0c825cd90b96af9363238a0960fbfcaf295c"
+    "sha256": "a10eb43bb9d49665a971428bc3e72f09f9906a38c21a81c62f1b91bc38a29134"
   }
 }
