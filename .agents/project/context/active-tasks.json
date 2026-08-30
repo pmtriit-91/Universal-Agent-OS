@@ -1,7 +1,32 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-3-dr4b-supported-graph-recovery-facade",
+      "title": "Expose durable graph supersession recovery through canonical service",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_graph_supersession_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "10315b41022e18ff27455a083eb4e9785beefe49",
+      "status": "active",
+      "claimed_at": "2026-08-30T06:25:34Z",
+      "updated_at": "2026-08-30T06:25:34Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-8286c8dc2c6da96d457ebd9e.json",
+        ".agents/_tools/multi_agent_orchestration/graph_supersession.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_graph_supersession_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_service.py",
+        ".agents/_tools/multi_agent_orchestration/test_routing.py",
+        "docs/release-policy.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
