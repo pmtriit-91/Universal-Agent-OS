@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-dr3b-regression-alignment",
-  "created_at": "2026-08-30T06:13:05Z",
+  "release_id": "aos17-r2-3-dr4-graph-supersession-recovery",
+  "created_at": "2026-08-30T06:20:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4642ae2d98452c2de99e7a30999e5c14a4ece4d8"
+    "created_from_repository_head": "63ee46ba657a97fe3ec36540b362656eb985dbd5"
   },
   "excluded_scopes": [
     "project/**",
@@ -1320,7 +1320,7 @@
     {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
       "type": "file",
-      "sha256": "29ca7377a88362e0c54f3858691ee4657e939c2e037a633639a51944cd8e9379"
+      "sha256": "8be84bcfc14280eb9c9d213f89616d27649c59788c790c2c33fb6d6da92305a9"
     },
     {
       "path": "_tools/multi_agent_orchestration/leases.py",
@@ -1451,6 +1451,11 @@
       "path": "_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
       "type": "file",
       "sha256": "82403c2e389cc06da9645496b44bd1f8019c5e63929b34f41b5dc6458c68567f"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_durable_graph_supersession_recovery.py",
+      "type": "file",
+      "sha256": "29356dd90492b00ceb9a60cd257fed5e0ef2d7352e12ff06927b0a314a8524dd"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_durable_history_discovery.py",
@@ -1615,7 +1620,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "0d371d4b4c9a4a01108337b381941ff34eaed27366b9eb1e132371a97eb63701"
+      "sha256": "d2c2beb4b3b0fc8a4ee6caa97a915b0607302395e5a96b215962ee64655186ac"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
