@@ -368,6 +368,22 @@ class OrchestrationService:
         authorities = [(issued.get(node["task_id"]), {"project_id": candidate["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]}) for node in candidate["nodes"]]
         return self._commit_with_current_authorities(authorities, lambda authority: self._graph_repair.apply(plan, True, authority, test_fail_stage=test_fail_stage))
 
+    def plan_graph_repair(self, record_id: Any) -> dict[str, Any]:
+        return self._graph_repair.plan_repair(record_id)
+
+    def apply_graph_repair(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
+        if not confirm:
+            return self._graph_repair.apply_repair(plan, False)
+        if not self._graph_repair.valid_repair_plan(plan):
+            return self._graph_repair.apply_repair(plan, True)
+        canonical = self._graph_repair._canonical()
+        authorized = self._authorize_graph(canonical.get("record"), require_current=True)
+        if not authorized.get("ok"):
+            return authorized
+        graph = canonical["record"]
+        authorities = [(None, {"project_id": graph["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]}) for node in graph["nodes"]]
+        return self._commit_with_current_authorities(authorities, lambda _authority: self._graph_repair.apply_repair(plan, True, test_fail_stage=test_fail_stage))
+
     def completion_eligibility(self, attempt: Any, validation: Any, lease: Any) -> dict[str, Any]:
         authority = self._validate_lease_authority(lease)
         if not authority.get("ok"):

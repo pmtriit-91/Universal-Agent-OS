@@ -35,6 +35,7 @@ from multi_agent_orchestration.transactions import (
 
 PLAN_FIELDS = {"schema_version", "plan_id", "status", "input", "content_sha256"}
 INPUT_FIELDS = {"operation", "candidate", "candidate_sha256", "retired_graph_id", "original_target", "record_sha256", "record_content_sha256", "admission_files", "authority", "retired_at", "expires_at"}
+REPAIR_INPUT_FIELDS = {"operation", "record_id", "original_target", "record_sha256", "record_content_sha256", "admission_files", "canonical_sha256", "authority", "retired_at", "expires_at"}
 
 
 def _failure(code: str) -> dict[str, Any]:
@@ -264,5 +265,196 @@ class GraphRepairTransactions:
             return {"ok": True, "reason_codes": ["GRAPH_LEGACY_BOOTSTRAP_APPLIED"], "receipt": runtime_receipt, "retirement": history["receipt"]}
         except (OSError, ValueError):
             return _failure("GRAPH_BOOTSTRAP_APPLY_INTERRUPTED")
+        finally:
+            release_transaction_lock(lock)
+
+    def _canonical(self) -> dict[str, Any]:
+        path = self.transactions._target("graph.json")
+        current = self.transactions._current(path) if path is not None else None
+        if current is None or current[0] is None:
+            return _failure("GRAPH_REPAIR_BOOTSTRAP_REQUIRED")
+        try:
+            record = json.loads(current[0])
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return _failure("GRAPH_REPAIR_CANONICAL_INVALID")
+        exact, error = self.transactions._exact_record("graph", "graph_id", record.get("graph_id"), expected=record)
+        if validate_record("graph", record) or exact is None or exact[0] != "graph.json":
+            return _failure(error or "GRAPH_REPAIR_CANONICAL_INVALID")
+        return {"ok": True, "record": record, "sha256": current[1]}
+
+    def _repair_required(self) -> dict[str, Any]:
+        canonical = self._canonical()
+        if not canonical.get("ok"):
+            missing = canonical.get("reason_codes") == ["GRAPH_REPAIR_BOOTSTRAP_REQUIRED"]
+            if not missing:
+                return canonical
+            return canonical if self._over_capacity_without_canonical() else _failure("GRAPH_LEGACY_REPAIR_COMPLETE")
+        directory = self.transactions._target("graphs")
+        if directory is None or directory.is_symlink() or not directory.is_dir():
+            return _failure("GRAPH_LEGACY_REPAIR_COMPLETE") if directory is not None and not directory.exists() else _failure("GRAPH_REPAIR_STATE_CONFLICT")
+        count = 0
+        for path in islice(directory.iterdir(), LIVE_RECORD_LIMIT):
+            if path.is_symlink() or not path.is_file() or path.suffix != ".json":
+                return _failure("GRAPH_REPAIR_STATE_CONFLICT")
+            count += 1
+        return {**canonical, "plural_count_floor": count} if count == LIVE_RECORD_LIMIT else _failure("GRAPH_LEGACY_REPAIR_COMPLETE")
+
+    def _repair_snapshot(self, record_id: Any) -> dict[str, Any]:
+        required = self._repair_required()
+        if not required.get("ok"):
+            return required
+        exact, error = self.transactions._exact_record("graph", "graph_id", record_id)
+        if exact is None:
+            return _failure(error or "GRAPH_REPAIR_TARGET_INVALID")
+        target, record = exact
+        authority = self.transactions._authority()
+        history = self.transactions._target(f"history/graph/{record_id}")
+        if target != f"graphs/{record_id}.json" or record.get("project_id") != required["record"].get("project_id") or authority is None or history is None or history.exists() or history.is_symlink():
+            return _failure("GRAPH_REPAIR_STATE_CONFLICT")
+        certificates, certificate_error = self.transactions._certificates("graph", record_id)
+        admitted = admitted_certificate(certificates, target, record, authority) if certificate_error is None else _failure(certificate_error)
+        current = self.transactions._current(self.transactions.storage / target)
+        if not admitted.get("ok") or current is None or current[0] is None:
+            return _failure("GRAPH_REPAIR_ADMISSION_INVALID")
+        files, certificate_bytes = [], []
+        for certificate in certificates:
+            relative = admission_certificate_path(certificate)
+            raw = self.transactions._current(self.transactions._target(relative))
+            if raw is None or raw[0] is None:
+                return _failure("GRAPH_REPAIR_ADMISSION_INVALID")
+            files.append({"path": relative, "sha256": raw[1]})
+            certificate_bytes.append(raw[0])
+        return {"ok": True, "record": record, "record_bytes": current[0], "certificates": certificates, "certificate_bytes": certificate_bytes,
+                "guards": {"record_id": record_id, "original_target": target, "record_sha256": current[1],
+                           "record_content_sha256": record["content_sha256"], "admission_files": files,
+                           "canonical_sha256": required["sha256"],
+                           "authority": {field: authority[field] for field in ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")}}}
+
+    def plan_repair(self, record_id: Any, expiry_seconds: int = 900) -> dict[str, Any]:
+        if type(expiry_seconds) is not int or not 1 <= expiry_seconds <= 3600:
+            return _failure("GRAPH_REPAIR_EXPIRY_INVALID")
+        snapshot = self._repair_snapshot(record_id)
+        if not snapshot.get("ok"):
+            return snapshot
+        retired_at = self.transactions.now().isoformat().replace("+00:00", "Z")
+        expires_at = (self.transactions.now() + timedelta(seconds=expiry_seconds)).isoformat().replace("+00:00", "Z")
+        inputs = {"operation": "archive-legacy-graph", **snapshot["guards"], "retired_at": retired_at, "expires_at": expires_at}
+        plan_id = _hash(canonical_bytes(inputs))[:24]
+        plan = {"schema_version": 1, "plan_id": plan_id, "status": "pending-approval", "input": inputs}
+        plan["content_sha256"] = content_hash(plan)
+        return {"ok": True, "plan": plan}
+
+    @staticmethod
+    def valid_repair_plan(plan: Any) -> bool:
+        try:
+            inputs = plan["input"]
+            return bool(isinstance(plan, dict) and set(plan) == PLAN_FIELDS and plan["schema_version"] == 1 and plan["status"] == "pending-approval" and isinstance(inputs, dict) and set(inputs) == REPAIR_INPUT_FIELDS and inputs["operation"] == "archive-legacy-graph" and plan["content_sha256"] == content_hash(plan) and plan["plan_id"] == _hash(canonical_bytes(inputs))[:24])
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    def _repair_receipt(self, plan: dict[str, Any], record: dict[str, Any], certificates: list[dict[str, Any]]) -> dict[str, Any]:
+        inputs, latest = plan["input"], certificates[-1]
+        receipt = {"schema_version": 1, **inputs["authority"], "live_limit": LIVE_RECORD_LIMIT, "record_kind": "graph",
+                   "record_id": inputs["record_id"], "original_target": inputs["original_target"], "record_sha256": inputs["record_sha256"],
+                   "record_content_sha256": inputs["record_content_sha256"], "admission_count": len(certificates),
+                   "latest_certificate_id": latest["certificate_id"], "latest_certificate_path": admission_certificate_path(latest),
+                   "latest_certificate_sha256": _hash(document_bytes(latest)),
+                   "lineage_sha256": _hash(canonical_bytes([item["content_sha256"] for item in certificates])),
+                   "eligibility": "graph-superseded", "closure_proof": {"kind": "admitted-successor", "reference": "graph.json", "sha256": inputs["canonical_sha256"]},
+                   "transaction_id": plan["plan_id"], "plan_id": plan["plan_id"], "retired_at": inputs["retired_at"],
+                   "privacy": {"contains_raw_conversation": False, "contains_private_chain_of_thought": False, "contains_credentials": False, "contains_unredacted_private_data": False}}
+        seed = {key: value for key, value in receipt.items() if key not in {"retirement_id", "content_sha256"}}
+        receipt["retirement_id"] = f"retirement-{_hash(canonical_bytes(seed))[:24]}"
+        receipt["content_sha256"] = content_hash(receipt)
+        if validate_retirement_receipt(receipt, record=record, certificates=certificates, authority=inputs["authority"]):
+            raise ValueError("invalid repair retirement receipt")
+        return receipt
+
+    def _repair_history(self, plan: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+        inputs = plan["input"]
+        directory = self.transactions._target(f"history/graph/{inputs['record_id']}")
+        if directory is None or directory.is_symlink() or not directory.is_dir():
+            return None, "GRAPH_REPAIR_HISTORY_INVALID"
+        archive = directory / "admissions"
+        try:
+            record_raw, receipt_raw = (directory / "record.json").read_bytes(), (directory / "retirement.json").read_bytes()
+            record, receipt = json.loads(record_raw), json.loads(receipt_raw)
+            paths = sorted(archive.iterdir())
+            certificate_raw = [path.read_bytes() for path in paths if path.is_file() and not path.is_symlink()]
+            certificates = [json.loads(raw) for raw in certificate_raw]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return None, "GRAPH_REPAIR_HISTORY_INVALID"
+        names = {path.name for path in archive.iterdir()} if archive.is_dir() and not archive.is_symlink() else set()
+        expected = {Path(item["path"]).name for item in inputs["admission_files"]}
+        actual_files = [{"path": f"admissions/graph/{inputs['record_id']}/{path.name}", "sha256": _hash(raw)} for path, raw in zip(paths, certificate_raw)]
+        valid = (_hash(record_raw) == inputs["record_sha256"] and names == expected and actual_files == inputs["admission_files"] and certificates
+                 and _hash(receipt_raw) == _hash(document_bytes(self._repair_receipt(plan, record, certificates)))
+                 and not validate_retirement_receipt(receipt, record=record, certificates=certificates, authority=inputs["authority"]))
+        return ({"record": record, "certificates": certificates, "receipt": receipt}, None) if valid else (None, "GRAPH_REPAIR_HISTORY_INVALID")
+
+    def apply_repair(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
+        if not confirm:
+            return _failure("WRITE_CONFIRMATION_REQUIRED")
+        if not self.valid_repair_plan(plan):
+            return _failure("GRAPH_REPAIR_PLAN_INVALID")
+        inputs = plan["input"]
+        history_path = self.transactions._target(f"history/graph/{inputs['record_id']}")
+        history_exists = history_path is not None and history_path.is_dir() and not history_path.is_symlink()
+        expires = _timestamp(inputs["expires_at"])
+        if not history_exists and (expires is None or self.transactions.now() > expires):
+            return _failure("GRAPH_REPAIR_PLAN_EXPIRED")
+        if not self.transactions._runtime_ready():
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        try:
+            lock = acquire_transaction_lock(self.transactions.runtime / "apply.lock", f"graph-repair:{plan['plan_id']}")
+        except TransactionLockError as error:
+            return _failure(error.reason_code)
+        try:
+            authority = self.transactions._authority()
+            canonical = self._canonical()
+            if authority is None or any(inputs["authority"].get(field) != authority.get(field) for field in inputs["authority"]) or not canonical.get("ok") or canonical.get("sha256") != inputs["canonical_sha256"]:
+                return _failure("GRAPH_REPAIR_AUTHORITY_STALE")
+            directory = self.transactions.runtime / "transactions" / plan["plan_id"]
+            history_path = self.transactions._target(f"history/graph/{inputs['record_id']}")
+            history_exists = history_path is not None and history_path.is_dir() and not history_path.is_symlink()
+            if not history_exists:
+                snapshot = self._repair_snapshot(inputs["record_id"])
+                expected = {key: value for key, value in inputs.items() if key not in {"operation", "retired_at", "expires_at"}}
+                if not snapshot.get("ok") or snapshot.get("guards") != expected:
+                    return _failure("GRAPH_REPAIR_PLAN_STALE")
+                receipt = self._repair_receipt(plan, snapshot["record"], snapshot["certificates"])
+                staging = directory / "history"
+                _atomic(staging / "record.json", snapshot["record_bytes"])
+                for certificate, raw in zip(snapshot["certificates"], snapshot["certificate_bytes"]):
+                    _atomic(staging / "admissions" / Path(admission_certificate_path(certificate)).name, raw)
+                _atomic(staging / "retirement.json", document_bytes(receipt))
+                index = {"schema_version": 1, "plan_id": plan["plan_id"], "plan_sha256": plan["content_sha256"], "history_target": f"history/graph/{inputs['record_id']}", "record_sha256": inputs["record_sha256"], "canonical_sha256": inputs["canonical_sha256"]}
+                index["content_sha256"] = content_hash(index)
+                _atomic(directory / "graph-repair-index.json", _json_bytes(index))
+                history_path.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(staging, history_path)
+                if test_fail_stage == "after-history-publish" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                    raise OSError("injected graph repair interruption")
+            history, history_error = self._repair_history(plan)
+            if history is None:
+                return _failure(history_error or "GRAPH_REPAIR_HISTORY_INVALID")
+            live = self.transactions._target(inputs["original_target"])
+            admissions = self.transactions._target(f"admissions/graph/{inputs['record_id']}")
+            state = self.transactions._current(live) if live is not None else None
+            if live is None or admissions is None or state is None or state[1] not in {None, inputs["record_sha256"]}:
+                return _failure("GRAPH_REPAIR_STATE_CONFLICT")
+            live.unlink(missing_ok=True)
+            if test_fail_stage == "after-live-removal" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                raise OSError("injected graph repair interruption")
+            if admissions.exists():
+                shutil.rmtree(admissions)
+            if live.exists() or admissions.exists():
+                return _failure("GRAPH_REPAIR_VERIFY_FAILED")
+            runtime_receipt = {"schema_version": 1, "transaction_id": plan["plan_id"], "plan_id": plan["plan_id"], "status": "applied", "history_target": f"history/graph/{inputs['record_id']}", "live_count_delta": -1}
+            runtime_receipt["content_sha256"] = content_hash(runtime_receipt)
+            _atomic(directory / "graph-repair-transaction-receipt.json", _json_bytes(runtime_receipt))
+            return {"ok": True, "reason_codes": ["GRAPH_LEGACY_REPAIR_APPLIED"], "receipt": runtime_receipt, "retirement": history["receipt"]}
+        except (OSError, ValueError):
+            return _failure("GRAPH_REPAIR_APPLY_INTERRUPTED")
         finally:
             release_transaction_lock(lock)

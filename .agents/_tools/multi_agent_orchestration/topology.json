@@ -78,7 +78,8 @@
         "_tools/multi_agent_orchestration/contracts.py",
         "_tools/multi_agent_orchestration/transactions.py"
       ],
-      "focused_shard": "_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py"
+      "focused_shard": "_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+      "repair_shard": "_tools/multi_agent_orchestration/test_graph_legacy_repair.py"
     },
     {
       "entrypoint": "_tools/multi_agent_orchestration/transactions.py",
