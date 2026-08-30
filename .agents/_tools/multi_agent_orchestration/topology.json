@@ -100,7 +100,8 @@
         "_tools/multi_agent_orchestration/validation.py",
         "project-template/orchestration/.gitkeep"
       ],
-      "focused_shard": "_tools/multi_agent_orchestration/test_service.py"
+      "focused_shard": "_tools/multi_agent_orchestration/test_service.py",
+      "graph_current_shard": "_tools/multi_agent_orchestration/test_graph_provenance.py"
     }
   ]
 }

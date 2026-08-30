@@ -15,7 +15,7 @@ if str(TOOLS) not in sys.path:
 from multi_agent_orchestration.assignment import recommend_assignment
 from multi_agent_orchestration.attempts import create_attempt, transition_attempt
 from multi_agent_orchestration.capacity import admit_capacity
-from multi_agent_orchestration.graph import derive_graph, derive_ready_set
+from multi_agent_orchestration.graph import derive_graph
 from multi_agent_orchestration.leases import heartbeat_lease, issue_lease
 from multi_agent_orchestration.service import OrchestrationService
 from multi_agent_orchestration.validation import build_validation
@@ -48,7 +48,7 @@ def main() -> int:
         direct_graph = derive_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, nodes)
         facade_graph = service.build_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, nodes, authorities_by_task={"task_one": binding["authority_sha256"]})
         cases.append(("C01-graph-parity", facade_graph == direct_graph))
-        cases.append(("C02-ready-parity", service.ready_set(facade_graph["graph"], []) == derive_ready_set(direct_graph["graph"], [])))
+        cases.append(("C02-unpersisted-current-membership-required", service.ready_set(facade_graph["graph"], []).get("reason_codes") == ["GRAPH_CURRENT_MEMBERSHIP_REQUIRED"]))
         need = {"paths": 2, "source_test_lines": 200, "cases": 12, "seconds": 60, "concurrency": 1}
         envelope = {"max_paths": 5, "max_source_test_lines": 420, "max_cases": 18, "max_seconds": 300, "max_concurrency": 2, "allocated_concurrency": 0}
         cases.append(("C03-capacity-parity", service.admit(need, envelope) == admit_capacity(need, envelope)))

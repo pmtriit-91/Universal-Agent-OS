@@ -66,6 +66,8 @@ def main() -> int:
         second_validation = service.validate(second_success, oracle, evidence, producer, validator, "independent", "pass")["validation"]
         graph_nodes = [{"task_id": "task_one", "task_sha256": binding["task_sha256"], "scope_sha256": binding["scope_sha256"], "depends_on": []}, {"task_id": "task_two", "task_sha256": second_authority["bindings"]["task_sha256"], "scope_sha256": second_authority["bindings"]["scope_sha256"], "depends_on": ["task_one"]}]
         graph = service.build_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, graph_nodes, authorities_by_task={"task_one": authority["authority_sha256"], "task_two": second_authority["authority_sha256"]})["graph"]
+        graph_plan = service.plan_state("graph.json", graph, SHA_A)
+        graph_admission = service.apply_state(graph_plan["plan"], True, SHA_A)
         proof = {"attempt": succeeded, "validation": passed, "lease": lease}
 
         cases.append(("C01-raw-completed-ids-rejected", has(service.ready_set(graph, ["task_one"]), "COMPLETION_PROOFS_INVALID")))
@@ -78,7 +80,7 @@ def main() -> int:
         eligible = service.completion_eligibility(succeeded, passed, lease)
         cases.append(("C08-composed-proof-eligible", eligible.get("ok") and eligible.get("task_id") == "task_one" and eligible.get("validator_relation") == "independent"))
         ready = service.ready_set(graph, [proof])
-        cases.append(("C09-composed-proof-advances-readiness", ready.get("ok") and ready.get("ready") == ["task_two"] and ready.get("completed_task_ids") == ["task_one"]))
+        cases.append(("C09-admitted-graph-proof-advances-readiness", graph_admission.get("ok") and ready.get("ok") and ready.get("ready") == ["task_two"] and ready.get("completed_task_ids") == ["task_one"]))
         mismatched_graph = derive_graph("universal-agent-os", SHA_A, COMMIT, 1, T0, [{**graph_nodes[0], "task_sha256": SHA_C}, graph_nodes[1]])["graph"]
         cases.append(("C10-graph-authority-binding-required", has(service.ready_set(mismatched_graph, [proof]), "SERVICE_GRAPH_NODE_AUTHORITY_MISMATCH")))
         service._canonical_authority_inputs = lambda: (snapshot, {**ledger, "tasks": []}, registry)

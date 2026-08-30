@@ -275,7 +275,7 @@ class OrchestrationService:
             "tasks": {item.get("id"): item for item in active},
         }
 
-    def _authorize_graph(self, graph: Any) -> dict[str, Any]:
+    def _authorize_graph(self, graph: Any, *, require_current: bool = False) -> dict[str, Any]:
         if validate_record("graph", graph):
             return self._service_failure("GRAPH_RECORD_INVALID")
         provenance = self._canonical_graph_provenance()
@@ -292,16 +292,23 @@ class OrchestrationService:
             scope_sha256 = hashlib.sha256(canonical_bytes(task.get("scope"))).hexdigest() if task is not None else None
             if task is None or node["task_sha256"] != content_hash(task) or node["scope_sha256"] != scope_sha256:
                 return self._service_failure("SERVICE_GRAPH_NODE_AUTHORITY_MISMATCH")
+        persisted = self._transactions.admitted_record("graph", graph)
+        if persisted.get("ok"):
+            return {"ok": True, "reason_codes": ["SERVICE_GRAPH_AUTHORIZED"]}
+        persisted_reasons = persisted.get("reason_codes", [])
+        if "ORCHESTRATION_RECORD_RETIRED" in persisted_reasons:
+            return self._service_failure("GRAPH_RECORD_RETIRED")
+        if persisted_reasons != ["GRAPH_NOT_ADMITTED"]:
+            return persisted
+        if require_current:
+            return self._service_failure("GRAPH_CURRENT_MEMBERSHIP_REQUIRED")
         issued = self._issued_graphs.get(graph["content_sha256"])
         if issued is not None:
             for node in graph["nodes"]:
                 authority = self._revalidate_authority(issued.get(node["task_id"]), {"project_id": graph["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]})
                 if not authority.get("ok"):
                     return authority
-            return {"ok": True, "reason_codes": ["SERVICE_GRAPH_AUTHORIZED"]}
-        persisted = self._transactions.admitted_record("graph", graph)
-        if persisted.get("ok"):
-            return {"ok": True, "reason_codes": ["SERVICE_GRAPH_AUTHORIZED"]}
+            return {"ok": True, "reason_codes": ["SERVICE_GRAPH_CANDIDATE_AUTHORIZED"]}
         return self._service_failure("SERVICE_GRAPH_NOT_ADMITTED")
 
     def build_graph(self, project_id: str, ledger_sha256: str, source_commit: str, generation: int, created_at: str, nodes: Any, *, authorities_by_task: Any = None) -> dict[str, Any]:
@@ -363,7 +370,7 @@ class OrchestrationService:
         fields = {"attempt", "validation", "lease"}
         if not isinstance(completion_proofs, list) or len(completion_proofs) > 256 or any(not isinstance(proof, dict) or set(proof) != fields for proof in completion_proofs):
             return self._service_failure("COMPLETION_PROOFS_INVALID")
-        authorized = self._authorize_graph(graph)
+        authorized = self._authorize_graph(graph, require_current=True)
         if not authorized.get("ok"):
             return authorized
         completions: list[dict[str, Any]] = []
