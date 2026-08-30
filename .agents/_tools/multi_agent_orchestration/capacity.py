@@ -54,3 +54,36 @@ def admit_capacity(need: Any, envelope: Any) -> dict[str, Any]:
     ]
     reasons.extend(code for exceeded, code in comparisons if exceeded)
     return _result(reasons, need, envelope)
+
+
+def live_record_capacity(
+    kind: str, inventory: list[tuple[str, dict[str, Any]]], live_limit: int
+) -> dict[str, Any]:
+    """Classify one exact validated LIVE inventory before a distinct create."""
+    count = len(inventory)
+    if count < live_limit:
+        return {"ok": True, "reason_codes": ["LIVE_CAPACITY_AVAILABLE"]}
+    terminal = {
+        "lease": {"expired", "revoked"},
+        "attempt": {"failed", "cancelled", "succeeded"},
+    }
+    candidate_ids = sorted(
+        record[f"{kind}_id"]
+        for _, record in inventory
+        if kind == "validation"
+        or kind in terminal
+        and record.get("status") in terminal[kind]
+    )[:32]
+    reasons = ["LIVE_CAPACITY_EXHAUSTED"]
+    if count == live_limit + 1:
+        reasons.insert(0, "LEGACY_OVER_CAPACITY_RECOVERABLE")
+    return {
+        "ok": False,
+        "reason_codes": reasons,
+        "kind": kind,
+        "live_count": count,
+        "live_limit": live_limit,
+        "candidate_ids": candidate_ids,
+        "maintenance_action": "retire-terminal-history",
+        "next_action": "Close dependent work, then plan an explicit terminal-history retirement.",
+    }

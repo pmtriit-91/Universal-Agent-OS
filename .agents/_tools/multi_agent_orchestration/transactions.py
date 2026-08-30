@@ -24,6 +24,7 @@ from multi_agent_orchestration.attempts import (
     evaluate_usage,
     transition_attempt,
 )
+from multi_agent_orchestration.capacity import live_record_capacity
 from multi_agent_orchestration.contracts import (
     ADMISSION_PHYSICAL_LIMIT,
     ADMISSION_PROGRESS_LIMIT,
@@ -310,33 +311,6 @@ class OrchestrationTransactions:
             return None, "HISTORY_BUNDLE_INVALID"
         return {"record": record, "certificates": certificates, "retirement": receipt}, None
 
-    def _capacity_preflight(self, kind: str, inventory: list[tuple[str, dict[str, Any]]]) -> dict[str, Any]:
-        count = len(inventory)
-        if count < self.live_record_limit:
-            return {"ok": True, "reason_codes": ["LIVE_CAPACITY_AVAILABLE"]}
-        terminal = {
-            "lease": {"expired", "revoked"},
-            "attempt": {"failed", "cancelled", "succeeded"},
-        }
-        candidate_ids = sorted(
-            record[f"{kind}_id"]
-            for _, record in inventory
-            if kind == "validation" or kind in terminal and record.get("status") in terminal[kind]
-        )[:32]
-        reasons = ["LIVE_CAPACITY_EXHAUSTED"]
-        if count == self.live_record_limit + 1:
-            reasons.insert(0, "LEGACY_OVER_CAPACITY_RECOVERABLE")
-        return {
-            "ok": False,
-            "reason_codes": reasons,
-            "kind": kind,
-            "live_count": count,
-            "live_limit": self.live_record_limit,
-            "candidate_ids": candidate_ids,
-            "maintenance_action": "retire-terminal-history",
-            "next_action": "Close dependent work, then plan an explicit terminal-history retirement.",
-        }
-
     def _lease_generation_floor(self, task_id: Any) -> tuple[int | None, str | None]:
         if not isinstance(task_id, str):
             return None, "LEASE_GENERATION_HEAD_INVALID"
@@ -477,7 +451,7 @@ class OrchestrationTransactions:
             inventory, error = self._record_inventory(kind, identifier)
             if error is not None:
                 return _failure(error)
-            capacity = self._capacity_preflight(kind, inventory)
+            capacity = live_record_capacity(kind, inventory, self.live_record_limit)
             if not capacity.get("ok"):
                 return capacity
         transaction_id = secrets.token_hex(12)
@@ -550,7 +524,7 @@ class OrchestrationTransactions:
                 inventory, error = self._record_inventory("lease", "lease_id")
                 if error is not None:
                     return _failure(error)
-                capacity = self._capacity_preflight("lease", inventory)
+                capacity = live_record_capacity("lease", inventory, self.live_record_limit)
                 if not capacity.get("ok"):
                     return capacity
                 leases = [record for _, record in inventory]
@@ -588,7 +562,7 @@ class OrchestrationTransactions:
                     checked = reclaim_lease(canonical, request.get("holder_id"), request.get("issued_at"), request.get("expires_at"))
                     if not checked.get("ok"):
                         return checked
-                    capacity = self._capacity_preflight("lease", inventory)
+                    capacity = live_record_capacity("lease", inventory, self.live_record_limit)
                     if not capacity.get("ok"):
                         return capacity
                     leases = [record for _, record in inventory]
@@ -970,6 +944,13 @@ class OrchestrationTransactions:
                 authority = self._authority()
                 if certificate_target is None or authority is None:
                     return _failure("TRANSACTION_TARGET_UNSAFE")
+                if kind == "graph" and before is None:
+                    inventory, inventory_error = self._record_inventory("graph", "graph_id")
+                    if inventory_error is not None:
+                        return _failure(inventory_error)
+                    capacity = live_record_capacity("graph", inventory, self.live_record_limit)
+                    if not capacity.get("ok"):
+                        return capacity
             directory = self.runtime / "transactions" / transaction_id
             directory.mkdir(parents=True)
             index = {

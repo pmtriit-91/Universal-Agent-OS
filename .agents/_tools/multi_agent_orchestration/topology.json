@@ -77,7 +77,8 @@
         "_tools/agent_os_transaction_lock.py",
         "_tools/multi_agent_orchestration/contracts.py"
       ],
-      "focused_shard": "_tools/multi_agent_orchestration/test_transactions.py"
+      "focused_shard": "_tools/multi_agent_orchestration/test_transactions.py",
+      "graph_capacity_shard": "_tools/multi_agent_orchestration/test_graph_capacity.py"
     },
     {
       "entrypoint": "_tools/multi_agent_orchestration/service.py",
