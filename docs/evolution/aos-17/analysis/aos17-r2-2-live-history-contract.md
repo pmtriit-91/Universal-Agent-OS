@@ -9,6 +9,16 @@ Parent: `aos17-r2-2-capacity-closeout-plan.md`
 Tài liệu này đóng băng contract kỹ thuật cho Root B trước mọi mutation source. Nó
 không phải implementation evidence, không tự chấp nhận AOS-17 và không mở AOS-18.
 
+> **Supersession notice (AOS17-R2.3):** contract này vẫn là historical R2.2
+> authority, nhưng các rule dùng numeric graph `generation` để chọn
+> current/successor, coi equal-generation là global ambiguity, giới hạn graph repair
+> ở đúng legacy `257`, hoặc từ chối repair graph `>257` đã bị supersede bởi
+> [R2.3 Root-B successor closeout](aos17-r2-3-root-b-successor-closeout-plan.md).
+> R2.3 giữ field `generation` như non-authoritative label, tách candidate/current
+> membership và bắt buộc bounded strictly-decreasing repair cho valid historical
+> R2.1/current pre-R2.3 overgrowth. Các clause R2.2 khác tiếp tục là historical
+> contract/evidence và không bị rewrite.
+
 ## Mục tiêu và ranh giới
 
 Root B dùng đúng một họ thiết kế:

@@ -1,14 +1,28 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-08-29
+Cập nhật: 2026-08-30
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
-W6 plan sở hữu parent registry; Context Memory sở hữu active task và handoff.
+R2.3 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 `R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.2 AUDIT`.**
+- **AOS-17 `REMEDIATION_REQUIRED — R2.3 ROOT-B SUCCESSOR CLOSEOUT`.** Team Lead
+  final R2.3 authority pin exact start HEAD `a0167adf` và giữ scope trong Root B.
+  Fresh start gate đạt Lifecycle `BOUND`, Genesis revision `2` confirmed, Context
+  Memory `FRESH`, zero active task trước claim và AOS-18 unopened. Current
+  source/runtime reproduce bốn manifestation: durable HISTORY không recover được sau
+  runtime deletion; failed attempt không dispatch handoff alternative; public plural
+  graph vượt LIVE limit; stale issued cache reauthorize retired graph. Historical
+  R2.1 public fixture tại `681ceb53` persist `258` graph; Root A focused
+  `32/32` không regression và không có `NEW_ROOT`. Finite authority:
+  [R2.3 plan](../evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md).
+  Không có phase completion, Team Lead acceptance, hosted proof, verified release,
+  accepted Local-Verified Baseline hoặc AOS-18 authority.
+
+- **Historical AOS-17 `R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD
+  POST-R2.2 AUDIT`; không phải current acceptance authority.**
   Team Lead final authority tại exact start HEAD `681ceb53` supersede R2.1 post-audit
   wait state. Codex independently reproduced và remediated Root A certificate-4096
   bằng `progress_limit=4096`, `physical_limit=4097`, terminalization reserve và
@@ -994,12 +1008,9 @@ W6 plan sở hữu parent registry; Context Memory sở hữu active task và ha
 
 ## Next action bắt buộc
 
-Hoàn tất durable H1 machine handoff và canonical Context refresh, chạy final
-Lifecycle/Core/Genesis/Context doctors rồi trả
-`CODEX_AOS17_R2_2_FULL_GOAL_RETURN` để Team Lead audit exact final HEAD. Không push,
-không dispatch hosted AOS-17, không build verified release, không set `COMPLETE` hoặc
-`FINAL REVIEW PASS`, không mở AOS-18. Hosted promotion vẫn là deferred acceptance
-của AOS-19.
+Hoàn tất S0 Final Review/handoff/Context refresh, sau đó claim duy nhất DR1 trên fresh
+base để implement exact durable history discovery. Không claim DR2 song song, không
+push/dispatch hosted, không set `COMPLETE` hoặc mở AOS-18.
 
 P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
 target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
@@ -1011,16 +1022,17 @@ heartbeat `5s`, kill toàn process tree và zero retry.
 ## Authority và điều hướng
 
 - [Roadmap](../roadmap.md): phase order, purpose, dependency và exit gate.
-- [AOS-16 phase charter](../evolution/aos-16/phase-charter.md): active boundary,
+- [AOS-17 phase charter](../evolution/aos-17/phase-charter.md): active boundary,
   workstream, dependency, risk và non-goal.
-- [AOS-16 finite decomposition](../evolution/aos-16/analysis/phase-decomposition-plan.md):
-  active node graph, exact scope và acceptance.
-- [W6 parent registry/current boot card](../evolution/aos-15/analysis/w6-opening-and-decomposition-plan.md):
-  node graph, handed-off/current/blocked state và acceptance.
-- [W6 BR plan](../evolution/aos-15/analysis/w6-bloat-containment-plan.md): bloat
-  remediation lane, capacity, decomposition và resume contract.
-- [Cumulative review](../evolution/aos-15/analysis/cumulative-roadmap-code-review.md):
-  review authority của phase.
+- [R2.3 finite plan](../evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md):
+  current node graph, frozen result contract, capacity và STOP conditions.
+- [R2.3 durable convergence subplan](../evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md),
+  [attempt closure subplan](../evolution/aos-17/analysis/aos17-r2-3-attempt-closure-subplan.md),
+  [graph lifecycle/repair subplan](../evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md)
+  và [verification/closeout subplan](../evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md):
+  child ownership, dependency và acceptance.
+- [R2.2 historical contract](../evolution/aos-17/analysis/aos17-r2-2-live-history-contract.md):
+  historical authority với explicit R2.3 supersession notice.
 - [Durable Work Governance Contract](../work-governance-contract.md): authority cho
   plan, challenge, decision, task, verification, review và handoff.
 - `.agents/project/context/active-tasks.json`, task-ledger và handoff receipt:

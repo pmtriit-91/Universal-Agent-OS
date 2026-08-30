@@ -440,7 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.2 AUDIT.**
+Trạng thái: **REMEDIATION_REQUIRED — R2.3 ROOT-B SUCCESSOR CLOSEOUT.**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -458,13 +458,23 @@ Không có Local-Verified Baseline acceptance, canonical verified release, phase
 acceptance hoặc AOS-18 authority. Terminal artifact hiện hành:
 [`handoff.md`](evolution/aos-17/handoff.md).
 
-R2.2 đã thực thi Root A certificate reserve, Root B bounded live/history, fresh V1,
+Historical R2.2 đã thực thi Root A certificate reserve, Root B bounded live/history, fresh V1,
 cumulative R1 `PASS_AFTER_REMEDIATION` và H1 alignment. V1 đạt mandatory matrix
 `56/56`, full orchestration `678/678` trên `50/50` driver, behavioral `67/67`,
 portability `83/83` trên `11/11` shard và package/update/fresh-service `13/13`.
 R1 fresh falsification đạt `348/348` trên `26/26` driver, attempt một, zero automatic
 retry và zero timeout; reviewer relation là `correlated-self-review`, không phải
 independent acceptance. Hosted dispatch count R2.2 là `0`; không mở AOS-18.
+
+Team Lead R2.3 authority tại exact start HEAD `a0167adf` mở đúng một bounded
+Root-B successor closeout, không đổi purpose/dependency/exit gate AOS-17. Ba sub-root
+là durable convergence sau runtime loss, failed/cancelled attempt closure bằng
+successor-or-handoff và graph candidate/current/capacity/legacy repair. Numeric graph
+`generation` không còn là currentness/winner authority; historical R2.1 `>257` và
+current pre-R2.3 graph overgrowth phải có finite strictly-decreasing repair. Finite
+authority:
+[`aos17-r2-3-root-b-successor-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md).
+Current status không mạnh hơn `REMEDIATION_REQUIRED`; AOS-18 vẫn unopened.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả

@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.2 AUDIT**
+Trạng thái: **REMEDIATION_REQUIRED — R2.3 ROOT-B SUCCESSOR CLOSEOUT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -61,10 +61,22 @@ Fresh V1 và cumulative R1 đều pass trong declared local envelope; H1 chỉ a
 authority đến exact ceiling ở đầu charter. Không có phase completion, Local-Verified
 Baseline acceptance, verified release, hosted proof hoặc AOS-18 authority được tạo.
 
-Kết luận hiện hành: **R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD
+Kết luận historical R2.2: **R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD
 POST-R2.2 AUDIT**. Historical W0–W6/R1/R2/R2.1 evidence vẫn traceable; R2.2 finite
 graph đã hoàn tất bounded implementation, V1, cumulative R1 và H1 alignment mà không
 tự tạo phase acceptance hoặc successor-phase authority.
+
+Team Lead final R2.3 authority tại exact start HEAD `a0167adf` supersede R2.2
+post-audit wait state cho đúng Root-B successor closeout. Current source/runtime đã
+reproduce durable-recovery runtime-index dependency, missing attempt-handoff branch,
+graph plural capacity bypass và stale issued-cache authorization; exact historical
+R2.1 fixture persist `258` graph. Root A focused `32/32` vẫn đóng và không có
+`NEW_ROOT`. Finite graph
+`S0 → DR1 → DR2 → DR3 → DR4 → AC1 → AC2 → GL1 → GL2 → GL3 → GL4 → GL5 → V1 → R1 → H1`
+được route tại
+[`analysis/aos17-r2-3-root-b-successor-closeout-plan.md`](analysis/aos17-r2-3-root-b-successor-closeout-plan.md).
+R2.3 không mở AOS-18, không claim phase completion/release/hosted proof hoặc accepted
+Local-Verified Baseline.
 
 ## Current capability baseline
 
