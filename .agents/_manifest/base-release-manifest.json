@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-gl2b-generation-neutral-graphs-r1",
-  "created_at": "2026-08-30T12:06:49Z",
+  "release_id": "aos17-r2-3-gl3-canonical-bootstrap-r1",
+  "created_at": "2026-08-30T16:19:10Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a87f6a130abd0a23eb4b7356b1564dabcee2ce94"
+    "created_from_repository_head": "7c4c0555ea32b6117aa4d8107b757a560e9ebc82"
   },
   "excluded_scopes": [
     "project/**",
@@ -1318,6 +1318,11 @@
       "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be"
     },
     {
+      "path": "_tools/multi_agent_orchestration/graph_repair.py",
+      "type": "file",
+      "sha256": "faa84a4718c4e713d58f194513eb2595fd07df32bf83d95340b8c09e3c0e4850"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
       "type": "file",
       "sha256": "633511ef6bb2903b4022c093304956d4de1a9394aa235050e45ea14631e7f7d3"
@@ -1345,7 +1350,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "9f1449d07485690caa564477373da31c4e34b8170726a7e9d6281088fb75d52a"
+      "sha256": "845d1b701f006d76a7c601f1f499d9e512ee60db21ba103176d40cbde6f9dda2"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1493,6 +1498,11 @@
       "sha256": "2b9451596391a53c6bf73b4e3c0a30f82b6fe153b7e5387645ef12938d57b347"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+      "type": "file",
+      "sha256": "32ed964a202689c6aa44663e43650e42b01c882e97068c9c5cfcfea71d863f65"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "type": "file",
       "sha256": "e31f226ca5535b3e876409d7ddb1ea3643c6bf63efd0dbf9551bfea8dc78ca64"
@@ -1630,7 +1640,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "19e0a2a3485e2312d72cb5c71ae2a02e5d04de9a8fab527efd35e9eeb928fdb2"
+      "sha256": "8fcbc01582572d98c5a232552a08ca41f78c142982694417cfc3bd20633a1b12"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
