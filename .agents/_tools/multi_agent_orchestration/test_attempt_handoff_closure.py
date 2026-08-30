@@ -17,7 +17,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from agent_os_context_memory import receipt_hash
-from multi_agent_orchestration.contracts import LIVE_RECORD_LIMIT
+from multi_agent_orchestration.contracts import LIVE_RECORD_LIMIT, admission_certificate_path, build_admission_certificate, content_hash, document_bytes
 from multi_agent_orchestration.test_attempt_history_retry import failed_attempt, retry
 from multi_agent_orchestration.test_live_inventory import BUDGET, EVIDENCE, ORACLE, PRODUCER, SHA_A, VALIDATOR, fixture, has, issue, state
 
@@ -92,6 +92,25 @@ def cancelled_attempt(service, binding):
     return lease, attempt
 
 
+def remove_terminal_timestamp(agent: Path, attempt: dict) -> dict:
+    changed = {**attempt, "ended_at": None}
+    changed["content_sha256"] = content_hash(changed)
+    directory = agent / f"project/orchestration/admissions/attempt/{attempt['attempt_id']}"
+    certificates = [json.loads(path.read_text(encoding="utf-8")) for path in directory.glob("*.json")]
+    latest = max(certificates, key=lambda item: item["admission_sequence"])
+    authority = {field: latest[field] for field in ("project_id", "binding_sha256", "genesis_revision", "genesis_source_sha256")}
+    rebuilt = build_admission_certificate(
+        "attempt", latest["target"], changed, authority,
+        operation=latest["operation"], transaction_id=latest["transaction_id"], plan_id=latest["plan_id"],
+        context_authority_sha256=latest["context_authority_sha256"], admission_sequence=latest["admission_sequence"],
+        previous_certificate_sha256=latest["previous_certificate_sha256"], admitted_at=latest["admitted_at"],
+    )["certificate"]
+    (agent / f"project/orchestration/{latest['target']}").write_bytes(document_bytes(changed))
+    (directory / f"{latest['certificate_id']}.json").unlink()
+    (agent / f"project/orchestration/{admission_certificate_path(rebuilt)}").write_bytes(document_bytes(rebuilt))
+    return changed
+
+
 def main() -> int:
     os.environ["AGENT_OS_TEST_MODE"] = "1"
     cases: list[tuple[str, bool]] = [("AC2-01-production-live-limit-parity", LIVE_RECORD_LIMIT == 256)]
@@ -149,9 +168,25 @@ def main() -> int:
         agent = Path(temporary) / ".agents"
         service, binding = fixture(agent)
         _lease, attempt = failed_attempt(service, binding)
+        attempt = remove_terminal_timestamp(agent, attempt)
+        proof = handoff_proof(agent)
+        before = state(agent)
+        cases.append(("AC2-12-missing-attempt-end-rejects", has(service.plan_retirement("attempt", attempt["attempt_id"], closure_proof=proof), "RETIREMENT_PROOF_TEMPORAL_INVALID") and state(agent) == before))
+
+    with TemporaryDirectory() as temporary:
+        agent = Path(temporary) / ".agents"
+        service, binding = fixture(agent)
+        _lease, attempt = failed_attempt(service, binding)
+        before = state(agent)
+        cases.append(("AC2-13-malformed-envelope-is-invalid", has(service.plan_retirement("attempt", attempt["attempt_id"], closure_proof={}), "RETIREMENT_PROOF_INVALID") and state(agent) == before))
+
+    with TemporaryDirectory() as temporary:
+        agent = Path(temporary) / ".agents"
+        service, binding = fixture(agent)
+        _lease, attempt = failed_attempt(service, binding)
         proof = handoff_proof(agent)
         validation = service.validate(attempt, ORACLE, EVIDENCE, PRODUCER, VALIDATOR, "independent", "fail")
-        cases.append(("AC2-12-live-validation-precedes-handoff", validation.get("ok") is True and has(service.plan_retirement("attempt", attempt["attempt_id"], closure_proof=proof), "RETIREMENT_DEPENDENCY_LIVE")))
+        cases.append(("AC2-14-live-validation-precedes-handoff", validation.get("ok") is True and has(service.plan_retirement("attempt", attempt["attempt_id"], closure_proof=proof), "RETIREMENT_DEPENDENCY_LIVE")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -159,7 +194,7 @@ def main() -> int:
         lease, attempt = failed_attempt(service, binding)
         successor = retry(service, attempt, lease)["attempt"]
         plan = service.plan_retirement("attempt", attempt["attempt_id"])["plan"]
-        cases.append(("AC2-13-admitted-successor-remains-valid", plan["input"]["closure_proof"]["kind"] == "admitted-successor" and plan["input"]["closure_proof"]["reference"].endswith(f"/{successor['attempt_id']}.json")))
+        cases.append(("AC2-15-admitted-successor-remains-valid", plan["input"]["closure_proof"]["kind"] == "admitted-successor" and plan["input"]["closure_proof"]["reference"].endswith(f"/{successor['attempt_id']}.json")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -167,7 +202,7 @@ def main() -> int:
         lease, attempt = failed_attempt(service, binding)
         retry(service, attempt, lease)
         second = retry(service, attempt, lease, 5, "e" * 64)
-        cases.append(("AC2-14-conflicting-successors-reject", second.get("ok") is True and has(service.plan_retirement("attempt", attempt["attempt_id"]), "RETIREMENT_DEPENDENCY_STATE_INVALID")))
+        cases.append(("AC2-16-conflicting-successors-reject", second.get("ok") is True and has(service.plan_retirement("attempt", attempt["attempt_id"]), "RETIREMENT_DEPENDENCY_STATE_INVALID")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -180,7 +215,7 @@ def main() -> int:
             result = service.apply_retirement(planned["plan"], True)
         else:
             result = planned
-        cases.append(("AC2-15-apply-revalidates-proof", has(result, "RETIREMENT_PLAN_STALE")))
+        cases.append(("AC2-17-apply-revalidates-proof", has(result, "RETIREMENT_PLAN_STALE")))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
@@ -195,7 +230,7 @@ def main() -> int:
         planned = service.plan_retirement("attempt", attempt["attempt_id"], closure_proof=proof)
         retired = service.apply_retirement(planned["plan"], True) if planned.get("ok") else planned
         freed = service.attempt("create", lease, budget=BUDGET, created_at="2026-08-27T05:05:01Z", evidence_tuple_sha256="e" * 64)
-        cases.append(("AC2-16-live-256-handoff-frees-slot", has(blocked, "LIVE_CAPACITY_EXHAUSTED") and retired.get("ok") is True and freed.get("ok") is True))
+        cases.append(("AC2-18-live-256-handoff-frees-slot", has(blocked, "LIVE_CAPACITY_EXHAUSTED") and retired.get("ok") is True and freed.get("ok") is True))
 
     os.environ.pop("AGENT_OS_TEST_MODE", None)
     failed = [name for name, passed in cases if not passed]

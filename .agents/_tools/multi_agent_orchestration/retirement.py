@@ -55,8 +55,10 @@ class RetirementTransactions:
         self.transactions = transactions
 
     def _handoff_closure(self, record: dict[str, Any], proof: Any) -> dict[str, Any]:
-        if not isinstance(proof, dict) or set(proof) != {"kind", "reference", "sha256"} or proof.get("kind") != "context-handoff":
+        if proof is None:
             return _failure("RETIREMENT_PROOF_REQUIRED")
+        if not isinstance(proof, dict) or set(proof) != {"kind", "reference", "sha256"} or proof.get("kind") != "context-handoff":
+            return _failure("RETIREMENT_PROOF_INVALID")
         reference = proof.get("reference")
         parts = Path(str(reference)).parts
         if len(parts) != 4 or parts[:3] != ("project", "context", "handoffs") or not parts[3].startswith("handoff-") or not parts[3].endswith(".json"):
@@ -82,12 +84,13 @@ class RetirementTransactions:
             for item in validation.get("errors", [])
             if isinstance(item, dict)
         )
-        if record.get("ended_at") is not None and timestamp_invalid:
+        attempt_terminal = record.get("status") in {"failed", "cancelled"}
+        if attempt_terminal and timestamp_invalid:
             return _failure("RETIREMENT_PROOF_TEMPORAL_INVALID")
         if len(matched) != 1 or durable:
             return _failure("RETIREMENT_PROOF_INVALID")
         receipt = matched[0]
-        if record.get("ended_at") is not None:
+        if attempt_terminal:
             if receipt.get("schema_version") != 2:
                 return _failure("RETIREMENT_PROOF_INVALID")
             ended_at, created_at = _timestamp(record.get("ended_at")), _timestamp(receipt.get("created_at"))
