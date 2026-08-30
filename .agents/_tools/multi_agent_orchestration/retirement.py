@@ -678,7 +678,7 @@ class RetirementTransactions:
                     return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
                 if digest != expected[path.name]["sha256"]:
                     return _failure("DURABLE_RETIREMENT_STATE_CONFLICT")
-                remaining.append({"path": str(path.relative_to(self.transactions.storage)), "sha256": digest})
+                remaining.append({"path": path.relative_to(self.transactions.storage).as_posix(), "sha256": digest})
 
         if live_state[1] is None and not admissions_present:
             return {

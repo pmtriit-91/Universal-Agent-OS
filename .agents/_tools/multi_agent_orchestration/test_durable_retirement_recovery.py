@@ -76,7 +76,9 @@ def main() -> int:
         for path in remaining[1:]:
             path.unlink()
         planned = service._retirement.plan_durable_recovery("attempt", record_id)
-        cases.append(("DR2-07-exact-subset-admissions-supported", len(planned.get("plan", {}).get("input", {}).get("remaining_admissions", [])) == 1 and service._retirement.apply_durable_recovery(planned["plan"], True).get("ok") is True))
+        residual = planned.get("plan", {}).get("input", {}).get("remaining_admissions", [])
+        portable = len(residual) == 1 and "\\" not in residual[0].get("path", "") and residual[0].get("path", "").startswith("admissions/attempt/")
+        cases.append(("DR2-07-exact-subset-admissions-supported", portable and service._retirement.apply_durable_recovery(planned["plan"], True).get("ok") is True))
 
     with TemporaryDirectory() as temporary:
         agent = Path(temporary) / ".agents"
