@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "id": "handoff-777b388b956406498303a02c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-dr1-durable-history-discovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6",
+  "created_at": "2026-08-30T05:32:52Z",
+  "verified_outcomes": [
+    "DR1 added one exact record_kind + record_id durable HISTORY discovery primitive; it validates canonical record bytes, retirement receipt, admission lineage, original target and current constitutional authority without a runtime index.",
+    "Discovery is read-only and bounded: exact bundle enumeration stops at four entries, exact admission enumeration stops at physical limit + 1, and no sibling record ID or global HISTORY scan occurs.",
+    "Focused TDD RED was missing module; GREEN passes 16/16 including lease, graph, attempt and validation bundles plus missing, symlink, extra-member, target, authority, admission and record-tamper negatives.",
+    "Adjacent history, retirement, graph, attempt and validation regressions pass 54/54; routing passes 15/15 and root-cardinality passes 3/3, all attempt one with zero automatic retry.",
+    "Final Review has no remaining Critical or Important finding; Capacity Gate admitted 359/500 source-test growth at the source checkpoint and root cardinality remained ADMITTED.",
+    "Generated release manifest aos17-r2-3-dr1-durable-history-discovery verifies 550/550 and Lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "DR2 must use the primitive to derive safe convergence from HISTORY plus exact LIVE/residual admission state; DR1 deliberately performs no mutation and does not reconstruct a runtime transaction index.",
+    "Lease pending/head convergence and graph supersession recovery remain separately owned by DR3 and DR4."
+  ],
+  "next_action": "After FRESH Context refresh, claim DR2 only with exact retirement.py, focused durable-recovery test, topology and generated-manifest scope; write runtime-deletion recovery oracles before integrating durable discovery.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/durable_history.py",
+      "sha256": "1d6d4976ad16745f5c2e26b89e4d5fb071665f3716661aaacd7bcbf6013a2349",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_history_discovery.py",
+      "sha256": "df1b07ef14b6d6c7e584f76e65517589c19a832c21d1b29729806c4e93e88a2c",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "370e0363868fc162088e240f0fd2f9f0e8795c07d24573934e5dac02f5a706f2",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "e6352051b49e64c935aeb79fccb9fd793072fb9f5e20d9843d10b23c1fde1a92",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_history_bundle.py",
+      "sha256": "51833622f74ac90ca9967dc3e28bb5e98f950dbe5d57ea609828b869a6f7ab7b",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_recovery.py",
+      "sha256": "e99c430d740b3ecba44558b78fbee47045015edcd15d43bccd438c9f1937044c",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_history_retirement.py",
+      "sha256": "55783c2c65e88e56090fe8cff7e9d39edf6eb3ff966f173923287a88d699b33c",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_history_retry.py",
+      "sha256": "55d1729f45e8c3eec8226fca72e780cbac9fd14ac0f9a477e1282636d16dc393",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_validation_completion_history.py",
+      "sha256": "4a7ebbdbb4eca03f5e1c8616baef4ad6d6d7c43d57558c1c71db2bfbea8f1b86",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+      "sha256": "f4e2a6743b6852662f451540637fc52a18825411721f63c9639f8f966e16b41b",
+      "git_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6"
+    }
+  ],
+  "content_sha256": "ebdccb55dc22f3775b5915d706ba827de29580b8ef71b8b44c23249761abb386"
+}

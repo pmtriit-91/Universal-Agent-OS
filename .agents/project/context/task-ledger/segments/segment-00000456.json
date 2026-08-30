@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000456",
+  "sequence": 456,
+  "records": [
+    {
+      "id": "aos17-r2-3-dr1-durable-history-discovery",
+      "title": "Implement exact durable history discovery",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/durable_history.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_history_discovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "1de25026582bc55f6c01615e8b146d6ba89745a6",
+      "status": "handed-off",
+      "claimed_at": "2026-08-30T04:45:34Z",
+      "updated_at": "2026-08-30T05:32:52Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-durable-convergence-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_history_bundle.py",
+        "docs/release-policy.md",
+        ".agents/_tools/multi_agent_orchestration/durable_history.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_history_discovery.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000455",
+  "successor": null
+}
