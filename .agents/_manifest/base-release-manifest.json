@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-gl4-exact-decreasing-repair-r1",
-  "created_at": "2026-08-30T17:24:48Z",
+  "release_id": "aos17-r2-3-gl5-adapter-compatibility-parity-r1",
+  "created_at": "2026-08-31T01:44:03Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ae3067acf3f9a42e09e53c2899feb3a322c28913"
+    "created_from_repository_head": "261c280d6c03075705dc0c1e1dfc219acacb9fd0"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "650fd3799eac01e531cd8826e0db8a298ed8d1b2ded0426f627d9ba6bb7b7c2a"
+      "sha256": "ec79d419097defc62caada377808f8eabf9212967f0d23829717ff3c76cd82e7"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "f1cda6c0943ad23d52b5221467f2d36c3da9d8dcbcc65fd21defb71cd9f02c26"
+      "sha256": "2c46acca09099c870fe00f609540d188e15b87eeac1fa025a6e528464e7d20e9"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -1350,7 +1350,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "aeeb4f956c38faa5d099d07250190afcacdf14006508c18baf5796d1fdaf0905"
+      "sha256": "b53b16e5b1e53d5790fb97d029a084d77c81a3681e55e2b2a76d3b981a04c199"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1513,6 +1513,11 @@
       "sha256": "e31f226ca5535b3e876409d7ddb1ea3643c6bf63efd0dbf9551bfea8dc78ca64"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
+      "type": "file",
+      "sha256": "11b9ed255ca41b55b3b2217c37b0173c62f62235428cb58743157d0d32227815"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_graph_supersession_apply.py",
       "type": "file",
       "sha256": "5b955b353c15ac0934b18dc7e02b1e7e91f7b1106a6243094294e049b07fe549"
@@ -1645,7 +1650,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "3397388ea37ba8182aa655a178d1196efb37b37bee7e913f5dd8fc20228feed6"
+      "sha256": "a5a0ea400467df960a0fb5c89d6185adbc2ae2ed02a02684403d001b8f084f24"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
