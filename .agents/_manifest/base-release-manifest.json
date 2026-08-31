@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-4-g1a2-bootstrap-integration-r1",
-  "created_at": "2026-08-31T10:13:16Z",
+  "release_id": "aos17-r2-4-g1b-repair-terminal-recovery-r1",
+  "created_at": "2026-08-31T10:24:11Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "93c5b11951e5b926d9e159f0027590b3d8bc7ffc"
+    "created_from_repository_head": "9557c360c1f438f212cb08b4e584904dd7db0c8b"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/graph_repair.py",
       "type": "file",
-      "sha256": "c9d5f7c1fa2568f05c675599097ac027491acd6cc469f15d78da720383af906b"
+      "sha256": "6c0effaeffc5d7865be9ff962c726a8fe8bdd461a49642f927949155c17d7491"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
@@ -1355,7 +1355,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "1990c0b44df5b41bf763ff2342d8465a253e949f63f1cbc94fff74a165d90591"
+      "sha256": "897aaa35905e10212b993bba5d001f273e707fd7af9bea2c819b1ba101952da9"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1531,6 +1531,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
       "type": "file",
       "sha256": "11b9ed255ca41b55b3b2217c37b0173c62f62235428cb58743157d0d32227815"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
+      "type": "file",
+      "sha256": "b600d1ce78066f84d3232b8b3386d3db3011e358b258bfb692d192242c402ea0"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_supersession_apply.py",

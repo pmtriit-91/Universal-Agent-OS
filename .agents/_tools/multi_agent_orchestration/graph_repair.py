@@ -515,6 +515,17 @@ class GraphRepairTransactions:
                  and not validate_retirement_receipt(receipt, record=record, certificates=certificates, authority=inputs["authority"]))
         return ({"record": record, "certificates": certificates, "receipt": receipt}, None) if valid else (None, "GRAPH_REPAIR_HISTORY_INVALID")
 
+    def repair_terminal_state(self, plan: Any) -> dict[str, Any]:
+        if not self.valid_repair_plan(plan):
+            return _failure("GRAPH_REPAIR_PLAN_INVALID")
+        path = self.transactions._target(f"history/graph/{plan['input']['record_id']}")
+        if path is None:
+            return _failure("TRANSACTION_PATH_UNSAFE")
+        if not path.exists() and not path.is_symlink():
+            return {"ok": True, "committed": False}
+        history, error = self._repair_history(plan)
+        return {"ok": True, "committed": True, "history": history} if history is not None else _failure(error or "GRAPH_REPAIR_HISTORY_INVALID")
+
     def apply_repair(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
         if not confirm:
             return _failure("WRITE_CONFIRMATION_REQUIRED")
@@ -534,13 +545,15 @@ class GraphRepairTransactions:
             return _failure(error.reason_code)
         try:
             authority = self.transactions._authority()
-            canonical = self._canonical()
-            if authority is None or any(inputs["authority"].get(field) != authority.get(field) for field in inputs["authority"]) or not canonical.get("ok") or canonical.get("sha256") != inputs["canonical_sha256"]:
+            if authority is None or any(inputs["authority"].get(field) != authority.get(field) for field in inputs["authority"]):
                 return _failure("GRAPH_REPAIR_AUTHORITY_STALE")
             directory = self.transactions.runtime / "transactions" / plan["plan_id"]
             history_path = self.transactions._target(f"history/graph/{inputs['record_id']}")
             history_exists = history_path is not None and history_path.is_dir() and not history_path.is_symlink()
             if not history_exists:
+                canonical = self._canonical()
+                if not canonical.get("ok") or canonical.get("sha256") != inputs["canonical_sha256"]:
+                    return _failure("GRAPH_REPAIR_AUTHORITY_STALE")
                 snapshot = self._repair_snapshot(inputs["record_id"])
                 expected = {key: value for key, value in inputs.items() if key not in {"operation", "retired_at", "expires_at"}}
                 if not snapshot.get("ok") or snapshot.get("guards") != expected:
@@ -566,6 +579,16 @@ class GraphRepairTransactions:
             state = self.transactions._current(live) if live is not None else None
             if live is None or admissions is None or state is None or state[1] not in {None, inputs["record_sha256"]}:
                 return _failure("GRAPH_REPAIR_STATE_CONFLICT")
+            if admissions.exists():
+                if admissions.is_symlink() or not admissions.is_dir():
+                    return _failure("GRAPH_REPAIR_STATE_CONFLICT")
+                paths = sorted(admissions.iterdir())
+                try:
+                    actual = [{"path": f"admissions/graph/{inputs['record_id']}/{path.name}", "sha256": _hash(path.read_bytes())} for path in paths if path.is_file() and not path.is_symlink()]
+                except OSError:
+                    return _failure("GRAPH_REPAIR_STATE_CONFLICT")
+                if len(actual) != len(paths) or actual != inputs["admission_files"]:
+                    return _failure("GRAPH_REPAIR_STATE_CONFLICT")
             live.unlink(missing_ok=True)
             if test_fail_stage == "after-live-removal" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
                 raise OSError("injected graph repair interruption")

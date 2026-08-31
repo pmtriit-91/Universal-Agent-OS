@@ -399,6 +399,11 @@ class OrchestrationService:
         guard = self._graph_repair.mutation_guard()
         if not guard.get("ok"):
             return guard
+        terminal = self._graph_repair.repair_terminal_state(plan)
+        if not terminal.get("ok"):
+            return terminal
+        if terminal.get("committed"):
+            return self._graph_repair.apply_repair(plan, True, test_fail_stage=test_fail_stage)
         if not self._graph_repair.valid_repair_plan(plan):
             return self._graph_repair.apply_repair(plan, True)
         canonical = self._graph_repair._canonical()
