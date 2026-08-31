@@ -4,9 +4,24 @@ Cập nhật: 2026-08-31
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
-R2.3 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
+R2.4 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
 
 ## Trạng thái hiện tại đã verify
+
+- **AOS17-R2.4 Root-B convergence & identity closeout đã AUTHORIZED và S0 đang
+  ACTIVE; ceiling hiện hành vẫn là `AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING
+  TEAM LEAD POST-R2.3 AUDIT`.** Team Lead final R2.4 packet pin exact start HEAD
+  `d4d652a0`, giữ AOS-18 unopened, hosted dispatch `0` và chỉ mở surviving F01/F03/
+  F04/F05/F06. Start gate đạt Lifecycle `BOUND`, Genesis revision `2` confirmed,
+  Context Memory `FRESH`, zero active task trước claim và clean `main`. Exact source
+  cùng isolated runtime evidence xác nhận bootstrap premature terminal HISTORY,
+  repair post-commit drift dependency, older-lease generation conflict, plural
+  identity alias, exact-256 no-canonical dead-end và replay false decrement; F02 vẫn
+  dropped, Root A đóng và không có `NEW_ROOT`. Finite authority:
+  [R2.4 plan](../evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md).
+  S0 chỉ freeze governance; chưa có R2.4 implementation, V1, cumulative verdict,
+  phase acceptance, verified release, accepted Local-Verified Baseline hay AOS-18
+  authority.
 
 - **`AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT`.** Team Lead
   final R2.3 authority pin exact start HEAD `a0167adf` và giữ scope trong Root B.

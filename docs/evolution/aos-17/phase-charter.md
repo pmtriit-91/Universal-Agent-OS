@@ -1,6 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT**
+Trạng thái: **AOS17-R2.4 REMEDIATION AUTHORIZED — S0 ACTIVE; implementation ceiling
+vẫn là AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -86,6 +87,15 @@ archived-current bypass và claim inflation; fresh result `419/419` trên `34/34
 driver, attempt một, zero automatic retry/timeout, verdict `PASS_AFTER_REMEDIATION`,
 không có `NEW_ROOT`. H1 đã align các authority hiện hành đến đúng status ceiling;
 Team Lead post-R2.3 audit vẫn là acceptance authority kế tiếp.
+
+Team Lead final R2.4 authority tại exact start HEAD `d4d652a0` mở đúng surviving
+Root-B closeout và không đổi phase purpose/dependency/exit gate. Exact source/runtime
+challenge giữ F01 bootstrap/repair commit split, F03 monotonic older-lease cleanup,
+F04 plural identity, F05 exact-bound count-neutral bootstrap và F06 durable replay
+truth; F02 vẫn dropped, Root A đóng, `NEW_ROOT=false`. Finite graph
+`S0 → I1 → G1A → G1B → B1 → L1 → R1 → V1 → C1 → H1` được route tại
+[`analysis/aos17-r2-4-root-b-closeout-plan.md`](analysis/aos17-r2-4-root-b-closeout-plan.md).
+S0 chỉ freeze governance; chưa có R2.4 implementation, V1 hay cumulative verdict.
 
 ## Current capability baseline
 
@@ -323,6 +333,13 @@ Mechanical split `GL2A/GL2B` giữ nguyên một semantic node; mọi logical no
 content checkpoint, Final Review và durable handoff, còn H1 kết thúc bằng terminal
 Context transaction/refresh.
 
+R2.4 là bounded Root-B convergence/identity graph bên trong W6:
+`S0 → I1 → G1A → G1B → B1 → L1 → R1 → V1 → C1 → H1`. Parent plan chỉ là
+coordination index; graph maintenance, lease convergence và verification/closeout là
+ba subplan tối đa tám node. S0 đang active; mỗi successor phải có canonical task,
+Capacity admission, Final Review, content checkpoint, durable handoff và Context
+refresh riêng.
+
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
 Inventory handoff là `handoff-984033bef4a97b8baccf00d3`. Schema task đầu tiên đã
@@ -413,3 +430,10 @@ closeout. Fresh V1 đã pass và current R2.3 R1 trả `PASS_AFTER_REMEDIATION` 
 `AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT`.
 Team Lead phải audit exact final HEAD trước mọi acceptance; hosted proof vẫn
 owner-deferred sang AOS-19 và AOS-18 vẫn unopened.
+
+R2.4 Team Lead adjudication supersede post-R2.3 wait state chỉ như remediation
+execution authority; nó không accept R2.3/AOS-17. Current S0 freeze phải handoff trước
+I1. Fresh C1 sau exact V1 content checkpoint là trigger bắt buộc trước H1; H1 không
+được nâng status vượt `AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD
+POST-R2.4 AUDIT`. Team Lead post-R2.4 audit giữ acceptance authority; hosted proof
+vẫn owner-deferred và AOS-18 unopened.
