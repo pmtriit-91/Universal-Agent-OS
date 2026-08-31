@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-l1-monotonic-lease-cleanup` — Converge older committed lease retirement without generation rollback (owner: `Agent OS Codex`, base: `e8772ae3b565`)
+- `aos17-r2-4-l1-monotonic-lease-cleanup` — Converge older committed lease retirement without generation rollback (owner: `Agent OS Codex`, base: `31eacb586416`)
