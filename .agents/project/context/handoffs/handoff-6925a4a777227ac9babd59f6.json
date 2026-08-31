@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6925a4a777227ac9babd59f6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-i1a-identity-fixtures",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "fdfae498af09b5c5dcd27c0d07e970b2c101b926",
+  "created_at": "2026-08-31T09:49:18Z",
+  "verified_outcomes": [
+    "I1A changed only three legacy test fixture targets so each plural filename equals its graph document graph_id; tested stale-HEAD, nonadmitted-authority and injected-failure semantics are otherwise unchanged.",
+    "Affected regressions passed: service transactions 15/15, authority persistence 9/9 and durable admission commit 14/14; focused plural identity remained 7/7.",
+    "Core integrity passed 561/561 and I1A Capacity replay was ADMITTED at 1/20 source/test growth line across three non-generated paths plus one generated manifest.",
+    "Final Review found no production behavior change, authority expansion, NEW_ROOT or unresolved I1 regression."
+  ],
+  "unresolved_risks": [
+    "Bootstrap durable precommit behavior remains intentionally unimplemented until G1A."
+  ],
+  "next_action": "Refresh Context, then claim G1A bootstrap durable-precommit implementation against the post-I1A Git base and replay its exact Capacity envelope before TDD RED.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+      "sha256": "a197c475d41a04bb6844600351e2810c74a2600ddbb73d082288343f6ec46fdf",
+      "git_commit": "fdfae498af09b5c5dcd27c0d07e970b2c101b926"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+      "sha256": "7296653360b0d1a917f802f9ce2b5bd8fd3a6b7da5a62c6aff9a6d02f6774cb4",
+      "git_commit": "fdfae498af09b5c5dcd27c0d07e970b2c101b926"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+      "sha256": "81cdb7a6d1fb5416b4e6ce3bd3a770740d20fa147f3d9f4893b731377553cb37",
+      "git_commit": "fdfae498af09b5c5dcd27c0d07e970b2c101b926"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+      "sha256": "5030ede06f3cbf8fd4b824b54bbde7ab31a8907cfede633aa178ed704a2ca4cb",
+      "git_commit": "fdfae498af09b5c5dcd27c0d07e970b2c101b926"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "efbdc3f5152ad33ec1d1e8490cb29556c738c75a1669631385654cfa57dda5f9",
+      "git_commit": "fdfae498af09b5c5dcd27c0d07e970b2c101b926"
+    }
+  ],
+  "content_sha256": "111aceea1ed43e41b3bf8efa40c2efc0ec9121e0b301b866e29166d7e2b0cfd7"
+}
