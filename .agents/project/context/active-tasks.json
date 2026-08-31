@@ -12,15 +12,19 @@
         ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "ae29ff093086a0ac09f3e31680c51432385470ad",
+      "base_commit": "573696911bfa201a45f867fd2e9f79ab23c6e534",
       "status": "active",
       "claimed_at": "2026-08-31T09:45:13Z",
-      "updated_at": "2026-08-31T09:45:13Z",
+      "updated_at": "2026-08-31T09:46:33Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-6fcd625cb8314047d0fc74f7.json",
         ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
         ".agents/_tools/multi_agent_orchestration/transactions.py",
-        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md"
+        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_authority_persistence.py",
+        ".agents/_tools/multi_agent_orchestration/test_durable_admission_commit.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],

@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-i1a-identity-fixtures` — Align legacy graph fixtures with the plural identity invariant (owner: `Agent OS Codex`, base: `ae29ff093086`)
+- `aos17-r2-4-i1a-identity-fixtures` — Align legacy graph fixtures with the plural identity invariant (owner: `Agent OS Codex`, base: `573696911bfa`)
