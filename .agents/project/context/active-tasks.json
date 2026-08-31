@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-4-l1-monotonic-lease-cleanup",
-      "title": "Converge older committed lease retirement without generation rollback",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_older_lease_retirement_cleanup.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "31eacb5864167ef6b7253cbc8ae77cae3482c795",
-      "status": "active",
-      "claimed_at": "2026-08-31T10:46:27Z",
-      "updated_at": "2026-08-31T10:52:11Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-9fa254d40bea65dec70c366a.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-4-lease-convergence-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/test_older_lease_retirement_cleanup.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8f732400fe18743949a3801e2176c47cd021f10c8bd8c79ae4f75a8602c09693"
+    "sha256": "66c617f174eb22c3793a626a63d62a83be88b01efaf73aa2f360b70b95c07949"
   }
 }

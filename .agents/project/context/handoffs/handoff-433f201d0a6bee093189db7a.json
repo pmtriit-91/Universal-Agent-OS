@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-433f201d0a6bee093189db7a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-l1-monotonic-lease-cleanup",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "87bc7f878fd8422087562d86d591bfbddd9e38a7",
+  "created_at": "2026-08-31T10:55:02Z",
+  "verified_outcomes": [
+    "L1 recognizes a strictly newer valid lease-generation head as monotonic committed state, validates the exact older HISTORY and anchor, and performs only older LIVE/admission cleanup.",
+    "O4 full chain passes 8/8: gen1 retirement interruption after head1, runtime loss, gen2 issue and terminal retirement to head2, then gen1 recovery preserves head2 bytes and next generation 3.",
+    "Tampered old anchor, cross-project anchor and incompatible pending evidence fail closed without mutation.",
+    "Lease durable recovery 16/16, retirement transaction 17/17, R2.3 cross-version 4/4, adapter parity 12/12 and Core 567/567 pass.",
+    "Capacity replay is ADMITTED at 142/420 source/test growth lines over two non-generated paths plus one generated manifest; Final Review found no rollback, reuse, unbounded scan, NEW_ROOT or authority expansion."
+  ],
+  "unresolved_risks": [
+    "Graph repair replay live_count_delta truth remains owned by R1."
+  ],
+  "next_action": "Refresh Context, then claim R1 durable graph-repair replay truth and prove terminal HISTORY cases with and without residual LIVE/admissions and runtime receipts.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "86eb471b5a9b4cd2467cfc6226072c1f45bd6843c290662edda7616b72f9e26f",
+      "git_commit": "87bc7f878fd8422087562d86d591bfbddd9e38a7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_older_lease_retirement_cleanup.py",
+      "sha256": "e5585fb1f64b2c2c376a9ce038a2383886a983b880e9f98f80a1ae0921317c76",
+      "git_commit": "87bc7f878fd8422087562d86d591bfbddd9e38a7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "78fbb335cba5864a9a39290f450ed2ca3a8bfa387891a51519327d13fb64ff39",
+      "git_commit": "87bc7f878fd8422087562d86d591bfbddd9e38a7"
+    }
+  ],
+  "content_sha256": "01d622577478ec312a5e4b8850248b4f69684ff2008b0ddd01aa4604b679c229"
+}
