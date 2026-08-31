@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-4-g1a2-bootstrap-integration",
-      "title": "Integrate durable graph bootstrap precommit recovery and ambiguity guards",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_precommit.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "c84e1e1ca2c46f5ce26b2f73efe8eca683e0f826",
-      "status": "active",
-      "claimed_at": "2026-08-31T10:04:56Z",
-      "updated_at": "2026-08-31T10:13:59Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-17282d784f9cf95ceea5403a.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/graph_precommit.py",
-        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
-        ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_precommit.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8b4820064c3d82188bc3dc649e88a6c6e874728581d596c7c269bb22faddb67c"
+    "sha256": "eb7070cb262b00b2b68494f41e51bccc52f282601343498bcd7bfd8a18069d09"
   }
 }

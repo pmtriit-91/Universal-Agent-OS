@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "handoff-10fc494cb394942032404e8e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-g1a2-bootstrap-integration",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "ffe460ed2ec3b2bd6dd192a32a89b6d7b737e9e1",
+  "created_at": "2026-08-31T10:16:42Z",
+  "verified_outcomes": [
+    "G1A now follows NO_PRECOMMIT to DURABLE_PRECOMMIT to closure progress to durably admitted canonical closure to TERMINAL_HISTORY to atomic PRECOMMIT_CLEARED; terminal history is never published before admitted closure.",
+    "O1 passed across five crash stages, complete runtime deletion, expired plan, fresh same authority and changed Context/Git authority: pre-terminal changed authority aborts and restores exact old record/admissions, while post-admission recovery finishes without re-election.",
+    "Unresolved valid precommit blocks public graph plan/apply and graph repair mutation with GRAPH_MAINTENANCE_RECOVERY_REQUIRED while ordinary currentness ignores the precommit.",
+    "O2 returns GRAPH_MAINTENANCE_LEGACY_HISTORY_AMBIGUOUS without application-state mutation for an R2.3 terminal-format history lacking provable precommit lineage.",
+    "Focused G1A2 passed 4/4; graph repair 14/14, precommit storage 7/7, service transactions 15/15 and legacy bootstrap 12/12 passed; Core integrity passed 564/564.",
+    "G1A2 Capacity replay was ADMITTED at 308/500 source/test growth lines over three non-generated paths plus one generated manifest; Final Review found no NEW_ROOT or authority-domain expansion."
+  ],
+  "unresolved_risks": [
+    "Repair-mode terminal HISTORY cleanup still rechecks current canonical authority and is owned exclusively by G1B.",
+    "Exact-bound 256 bootstrap eligibility remains >256 until B1 composes the now-available precommit protocol."
+  ],
+  "next_action": "Refresh Context, then claim G1B repair terminal-history recovery; prove terminal commit after exact admitted canonical closure and drift-tolerant old-residue cleanup without adding a symmetric precommit.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_precommit.py",
+      "sha256": "168742d58f83ec5ea2c5f39d7913261ce9fc21f96eb462b753b39d7b1e793ca3",
+      "git_commit": "ffe460ed2ec3b2bd6dd192a32a89b6d7b737e9e1"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "c9d5f7c1fa2568f05c675599097ac027491acd6cc469f15d78da720383af906b",
+      "git_commit": "ffe460ed2ec3b2bd6dd192a32a89b6d7b737e9e1"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "1990c0b44df5b41bf763ff2342d8465a253e949f63f1cbc94fff74a165d90591",
+      "git_commit": "ffe460ed2ec3b2bd6dd192a32a89b6d7b737e9e1"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_precommit.py",
+      "sha256": "007d634a9d47420dffbbbb7667d7ec017ba8706e1821a33f8c97118e2f2a21d8",
+      "git_commit": "ffe460ed2ec3b2bd6dd192a32a89b6d7b737e9e1"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_precommit_storage.py",
+      "sha256": "8265055052d7cc5eedf8bead78fd7c14d978e3f792019e634a21694be7b62d1b",
+      "git_commit": "ffe460ed2ec3b2bd6dd192a32a89b6d7b737e9e1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "dc72df6cbf1773ccae5269ce40d62bd51a580ad2feea96489c4a337a833bedbe",
+      "git_commit": "ffe460ed2ec3b2bd6dd192a32a89b6d7b737e9e1"
+    }
+  ],
+  "content_sha256": "0c3a6384256d90d24c633b29d16ca1899b84c693f996b224b3d2655c3552d151"
+}
