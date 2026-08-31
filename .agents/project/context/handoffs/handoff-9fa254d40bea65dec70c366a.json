@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9fa254d40bea65dec70c366a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-b1-exact-bound-bootstrap",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "2787785ac82f47398c77dc14c0d8939ae69619c1",
+  "created_at": "2026-08-31T10:39:34Z",
+  "verified_outcomes": [
+    "B1 makes no-canonical maintenance bootstrap eligible at plural count >= LIVE_RECORD_LIMIT while leaving ordinary canonical creation legal below the limit.",
+    "O7 production-limit trace passed exactly: 255 to ordinary canonical create to 256, and 256 to durable precommit to 255 to admitted canonical to 256 to terminal history; no observed durable state reached 257.",
+    "Historical 257/258 compatibility remains bounded: legacy bootstrap 12/12 and repair 14/14 pass and successful repair strictly decreases to the normal limit.",
+    "Focused B1 passed 5/5, graph capacity 8/8 and Core integrity 566/566 passed.",
+    "B1 Capacity replay was ADMITTED at 134/260 source/test growth lines over two non-generated paths plus one generated manifest; Final Review found no new surface, transient over-capacity state, NEW_ROOT or authority expansion."
+  ],
+  "unresolved_risks": [
+    "Lease older-generation cleanup monotonicity remains owned by L1.",
+    "Graph repair replay delta truth remains owned by R1."
+  ],
+  "next_action": "Refresh Context, then claim L1 monotonic older lease-retirement cleanup and prove the full gen1 to head1 to gen2 to head2 to gen1-recovery chain.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "9a7ae8d1d69b1e4a2e32243eff41a948903c3250a44a84a38c527dcf1f010ae9",
+      "git_commit": "2787785ac82f47398c77dc14c0d8939ae69619c1"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+      "sha256": "d77330fb5388810a5275e3d07312c2e5915bd865bfddb1e848df55989210a414",
+      "git_commit": "2787785ac82f47398c77dc14c0d8939ae69619c1"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+      "sha256": "32ed964a202689c6aa44663e43650e42b01c882e97068c9c5cfcfea71d863f65",
+      "git_commit": "2787785ac82f47398c77dc14c0d8939ae69619c1"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+      "sha256": "813e54b8c41241c38197e19e8c7fa9eb4753677f2d76e8e4814abe11ec952962",
+      "git_commit": "2787785ac82f47398c77dc14c0d8939ae69619c1"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "94e770dbd5de48a241291e74e585b33283820dfa3b574e49465c90a4bd288cf2",
+      "git_commit": "2787785ac82f47398c77dc14c0d8939ae69619c1"
+    }
+  ],
+  "content_sha256": "8933df6e78dca44e10425642f1101f8105544ccc9e5600a6102bd5415b3fb5f6"
+}

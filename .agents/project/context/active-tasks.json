@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-4-b1-exact-bound-bootstrap",
-      "title": "Enable count-neutral canonical graph bootstrap at the exact live limit",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "173a83525488321d29b7c83e7f1fcecd4c2fd824",
-      "status": "active",
-      "claimed_at": "2026-08-31T10:32:14Z",
-      "updated_at": "2026-08-31T10:36:52Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-85a71e766fae8636ec3e7456.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/graph_precommit.py",
-        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "d931f20d369fd0e28cf1ee53dfdf851ea52e46864eba033623fab3b5f0cc26e3"
+    "sha256": "8f732400fe18743949a3801e2176c47cd021f10c8bd8c79ae4f75a8602c09693"
   }
 }
