@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-r1-graph-repair-replay` — Make graph repair replay report durable-state truth (owner: `Agent OS Codex`, base: `247d224e6a22`)
+- `aos17-r2-4-r1-graph-repair-replay` — Make graph repair replay report durable-state truth (owner: `Agent OS Codex`, base: `bda36f8c8f1e`)

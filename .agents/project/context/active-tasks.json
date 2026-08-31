@@ -11,15 +11,18 @@
         ".agents/_tools/multi_agent_orchestration/test_graph_repair_replay.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "247d224e6a2221edf5042c1b6fb4c8c3936a3b8b",
+      "base_commit": "bda36f8c8f1e59a916e6b57fdcbe6c0109d55fc2",
       "status": "active",
       "claimed_at": "2026-08-31T15:54:52Z",
-      "updated_at": "2026-08-31T15:54:52Z",
+      "updated_at": "2026-08-31T15:58:19Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-433f201d0a6bee093189db7a.json",
         "docs/evolution/aos-17/analysis/aos17-r2-4-verification-closeout-subplan.md",
         ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py"
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_replay.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
