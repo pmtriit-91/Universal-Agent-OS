@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-85a71e766fae8636ec3e7456",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-g1b-repair-terminal-recovery",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "fc0fa67e7df5810295091e6b5ac3eda89fa669cc",
+  "created_at": "2026-08-31T10:27:32Z",
+  "verified_outcomes": [
+    "G1B preserves the pre-commit requirement that the exact canonical successor is admitted/current under lock before terminal repair HISTORY publication.",
+    "After exact terminal HISTORY exists, service and transaction recovery no longer re-elect or revalidate the current canonical hash; they validate durable history plus exact/absent old LIVE and admission residue, then remove only that residue.",
+    "O3 passed after crash, complete runtime loss, canonical replacement and Context/Git drift: old residue was removed, the newer canonical and terminal history remained byte-identical, and cross-project old residue failed closed.",
+    "Focused G1B passed 5/5; legacy repair 14/14, bootstrap 12/12 and G1A crash matrix 4/4 passed; Core integrity passed 565/565.",
+    "G1B Capacity replay was ADMITTED at 160/300 source/test growth lines across three non-generated paths plus one generated manifest; Final Review found no precommit symmetry, canonical rewrite, NEW_ROOT or authority expansion."
+  ],
+  "unresolved_risks": [
+    "Exact-bound 256 bootstrap remains owned by B1.",
+    "Runtime repair receipt still reports -1 on terminal replay and remains owned by R1."
+  ],
+  "next_action": "Refresh Context, then claim B1 exact-bound count-neutral bootstrap eligibility and trace verification using the G1A precommit protocol.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "6c0effaeffc5d7865be9ff962c726a8fe8bdd461a49642f927949155c17d7491",
+      "git_commit": "fc0fa67e7df5810295091e6b5ac3eda89fa669cc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "897aaa35905e10212b993bba5d001f273e707fd7af9bea2c819b1ba101952da9",
+      "git_commit": "fc0fa67e7df5810295091e6b5ac3eda89fa669cc"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
+      "sha256": "b600d1ce78066f84d3232b8b3386d3db3011e358b258bfb692d192242c402ea0",
+      "git_commit": "fc0fa67e7df5810295091e6b5ac3eda89fa669cc"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1082740dcd7dc3e12e7df1ac3d05e68045b6448390804560c9209a571eeb4426",
+      "git_commit": "fc0fa67e7df5810295091e6b5ac3eda89fa669cc"
+    }
+  ],
+  "content_sha256": "0a1ba1de4528f74d22fb7dd26feb176abbbeeae944dff99c1b2afc07cb08fec9"
+}
