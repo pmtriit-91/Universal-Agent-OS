@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-g1b-repair-terminal-recovery` — Make committed graph repair cleanup irreversible across canonical drift (owner: `Agent OS Codex`, base: `b1759514bad3`)
+- `aos17-r2-4-g1b-repair-terminal-recovery` — Make committed graph repair cleanup irreversible across canonical drift (owner: `Agent OS Codex`, base: `6db876414b40`)

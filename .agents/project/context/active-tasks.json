@@ -12,16 +12,18 @@
         ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "b1759514bad3fce5512cc849baadd218f02b0193",
+      "base_commit": "6db876414b40a1188c4873767b920f2f9ada557e",
       "status": "active",
       "claimed_at": "2026-08-31T10:21:17Z",
-      "updated_at": "2026-08-31T10:21:17Z",
+      "updated_at": "2026-08-31T10:24:41Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-10fc494cb394942032404e8e.json",
         "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
         ".agents/_tools/multi_agent_orchestration/graph_repair.py",
         ".agents/_tools/multi_agent_orchestration/service.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py"
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
