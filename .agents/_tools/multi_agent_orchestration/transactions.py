@@ -76,6 +76,20 @@ def _json_bytes(value: Any) -> bytes:
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
+def _plural_identity_error(target: Any, document: Any) -> str | None:
+    if not isinstance(target, str) or not isinstance(document, dict):
+        return None
+    parts = target.split("/")
+    if len(parts) != 2 or not parts[1].endswith(".json"):
+        return None
+    kinds = {f"{kind}s": (kind, identifier) for kind, identifier in IDENTIFIERS.items()}
+    matched = kinds.get(parts[0])
+    if matched is None:
+        return None
+    _kind, identifier = matched
+    return None if parts[1][:-5] == document.get(identifier) else "ORCHESTRATION_TARGET_IDENTITY_MISMATCH"
+
+
 def _atomic(path: Path, value: bytes) -> None:
     temporary: Path | None = None
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -227,6 +241,9 @@ class OrchestrationTransactions:
                 document = json.loads(current[0].decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
                 return [], invalid
+            identity_error = _plural_identity_error(relative, document)
+            if identity_error is not None:
+                return [], identity_error
             if validate_record(kind, document):
                 return [], invalid
             if not self._admission(kind, relative, document, authority).get("ok"):
@@ -261,6 +278,9 @@ class OrchestrationTransactions:
                 document = json.loads(current[0].decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
                 return None, f"{kind.upper()}_ADMISSION_STATE_INVALID"
+            identity_error = _plural_identity_error(relative, document)
+            if identity_error is not None:
+                return None, identity_error
             if validate_record(kind, document):
                 return None, f"{kind.upper()}_ADMISSION_STATE_INVALID"
             if document.get(identifier) == record_id:
@@ -820,6 +840,9 @@ class OrchestrationTransactions:
             return _failure("TRANSACTION_PATH_UNSAFE")
         if not isinstance(document, dict):
             return _failure("TRANSACTION_DOCUMENT_INVALID")
+        identity_error = _plural_identity_error(target, document)
+        if identity_error is not None:
+            return _failure(identity_error)
         try:
             after = _json_bytes(document)
         except (TypeError, ValueError):
@@ -866,6 +889,9 @@ class OrchestrationTransactions:
             return None, "PLAN_INTEGRITY_FAILED"
         path = self._target(inputs["target"])
         expires = _timestamp(inputs.get("expires_at"))
+        identity_error = _plural_identity_error(inputs.get("target"), inputs.get("document"))
+        if identity_error is not None:
+            return None, identity_error
         if (
             path is None
             or not isinstance(inputs.get("document"), dict)
