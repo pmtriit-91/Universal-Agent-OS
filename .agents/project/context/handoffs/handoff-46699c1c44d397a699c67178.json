@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-46699c1c44d397a699c67178",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-r1-graph-repair-replay",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "4f3be2fa3ec4110422563043907b78906d975ad2",
+  "created_at": "2026-08-31T16:01:06Z",
+  "verified_outcomes": [
+    "R1 derives graph-repair progress from durable terminal HISTORY plus current LIVE/admission state, not disposable runtime receipts.",
+    "The invocation that removes LIVE reports live_count_delta -1; recovery after LIVE was already removed but admissions remain reports delta 0 and completes exact cleanup.",
+    "Fully terminal replay returns GRAPH_REPAIR_ALREADY_APPLIED with disposition unchanged and delta 0, including after complete runtime deletion, with zero additional durable file mutation.",
+    "Focused replay 7/7, legacy repair 14/14, terminal drift 5/5, R2.3 cross-version 4/4, adapter parity 13/13, bootstrap 12/12 and Core 568/568 pass.",
+    "Capacity replay is ADMITTED at 80/300 source/test growth lines over two non-generated paths plus one generated manifest; Final Review found no NEW_ROOT, authority expansion or runtime-receipt dependency."
+  ],
+  "unresolved_risks": [
+    "Integrated O1-O12 verification remains owned by V1; phase acceptance remains outside this goal authority."
+  ],
+  "next_action": "Refresh Context, then claim V1 fresh integrated O1-O12 verification and persist machine-readable evidence on the exact content checkpoint.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "6bf77ee5175de0028c85b0518cc6be00f2b2e48b5749729a4f8485d5622f252d",
+      "git_commit": "4f3be2fa3ec4110422563043907b78906d975ad2"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_repair_replay.py",
+      "sha256": "3452a02ddf837d72e121e8d7513bf3e8050c4f42e174d88b495a02a713d27001",
+      "git_commit": "4f3be2fa3ec4110422563043907b78906d975ad2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "69d05b5615a146f2a1687c33629fd0f5642ad610e377d4f4a69d649043c693d4",
+      "git_commit": "4f3be2fa3ec4110422563043907b78906d975ad2"
+    }
+  ],
+  "content_sha256": "aeeb25b8ddea320bceeb156bc31816b93df8bda409e023465e7b40591a552a69"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000490",
+  "sequence": 490,
+  "records": [
+    {
+      "id": "aos17-r2-4-r1-graph-repair-replay",
+      "title": "Make graph repair replay report durable-state truth",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_replay.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4f3be2fa3ec4110422563043907b78906d975ad2",
+      "status": "handed-off",
+      "claimed_at": "2026-08-31T15:54:52Z",
+      "updated_at": "2026-08-31T16:01:06Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-433f201d0a6bee093189db7a.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-verification-closeout-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_replay.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000489",
+  "successor": null
+}
