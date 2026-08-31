@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-4-g1b-repair-terminal-recovery",
+      "title": "Make committed graph repair cleanup irreversible across canonical drift",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b1759514bad3fce5512cc849baadd218f02b0193",
+      "status": "active",
+      "claimed_at": "2026-08-31T10:21:17Z",
+      "updated_at": "2026-08-31T10:21:17Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-10fc494cb394942032404e8e.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
