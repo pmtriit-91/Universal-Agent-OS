@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000482",
+  "sequence": 482,
+  "records": [
+    {
+      "id": "aos17-r2-4-s0-governance-freeze",
+      "title": "Freeze AOS17-R2.4 Root-B convergence and identity closeout governance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-lease-convergence-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab",
+      "status": "handed-off",
+      "claimed_at": "2026-08-31T09:13:43Z",
+      "updated_at": "2026-08-31T09:20:31Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-lease-convergence-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-verification-closeout-subplan.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000481",
+  "successor": null
+}

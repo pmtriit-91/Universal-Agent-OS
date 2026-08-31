@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-06489347e679787a8389e868",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-s0-governance-freeze",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab",
+  "created_at": "2026-08-31T09:20:31Z",
+  "verified_outcomes": [
+    "S0 verified exact start HEAD d4d652a0ed0d4fe61baf277eefbf4fdd7088a54b, clean main, Lifecycle BOUND, Genesis revision 2 confirmed, Context FRESH with zero active task before claim, AOS-18 unopened and no newer Team Lead packet.",
+    "Exact source and isolated runtime evidence preserve F01A/F01B/F03/F04/F05/F06 causal findings; F02 remains dropped, Root A remains closed and NEW_ROOT is false.",
+    "The R2.4 parent index and three bounded subplans freeze S0 through H1, exact node outcomes, dependencies, capacity ceilings, mandatory oracles, STOP conditions and the maximum post-R2.4 audit-wait status.",
+    "S0 Capacity Gate was ADMITTED at 333/900 documentation growth lines, zero source/test growth and seven exact non-generated paths; documentation governance and phase-review projections passed 6/6 each.",
+    "S0 Final Review passed with no blocker or material finding; current authority explicitly says S0 active and does not claim R2.4 implementation, AOS-17 completion, release, accepted Local-Verified Baseline or AOS-18 authority."
+  ],
+  "unresolved_risks": [
+    "Bootstrap precommit design remains unimplemented and must prove bounded runtime-loss recovery without becoming currentness authority or permanent limbo.",
+    "Codex causal review is correlated with the preceding deliberation; C1 must disclose correlation and Team Lead retains final post-R2.4 adjudication.",
+    "Hosted proof remains owner-deferred; R2.4 hosted dispatch count must remain zero."
+  ],
+  "next_action": "Claim I1 plural-identity task at the fresh post-S0 base, replay its exact Capacity envelope, write TDD RED for public graph alias and persisted plural parity, implement only I1, run focused and regression verification, Final Review, handoff and Context refresh before G1A.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md",
+      "sha256": "069fa3373ded8345252c2ed3f8943f4fc06ff10139ee6cf7ea51806d9bcc0ba4",
+      "git_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+      "sha256": "863aa8368e57fd4b7a953cbd2982e172822083e11914aefbf4bda21827379a34",
+      "git_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-4-lease-convergence-subplan.md",
+      "sha256": "bfc2dc4e094535275a197dcc106f9a888fa2b3e6acbefc5b333a1a61fd1d93c3",
+      "git_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-4-verification-closeout-subplan.md",
+      "sha256": "a32510681cce8310bfa2f6a3228dd92eabb5a84de1a1e3b70af625e0958ce9f9",
+      "git_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "2cff5c51b2d38948176c6a40c2be46fc9b27e7f8f550f4cd55c1d1ea3cab9abd",
+      "git_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "f9878282382e5b02403053f613fffda739e26e20d13dd21a86853d8a5ff4660b",
+      "git_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "bb2a367e3fc6d2a5c16d2b6521aff2eb7c2d5e65d22ef2e5012c245ae417067f",
+      "git_commit": "a45ac593510ecaa1618b47a42abd7a0b999b36ab"
+    }
+  ],
+  "content_sha256": "32a02731ed58fb6a63189e58c30ff2a57066c7e609479d1a4f861f651b04f22e"
+}
