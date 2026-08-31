@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-i1-plural-identity` — Enforce plural target and document identity for orchestration records (owner: `Agent OS Codex`, base: `5ee3c83c4faa`)
+- `aos17-r2-4-i1-plural-identity` — Enforce plural target and document identity for orchestration records (owner: `Agent OS Codex`, base: `b09ab3c9e600`)
