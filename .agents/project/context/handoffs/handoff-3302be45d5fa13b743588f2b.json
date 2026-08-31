@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3302be45d5fa13b743588f2b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl4-exact-decreasing-graph-repair",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431",
+  "created_at": "2026-08-30T17:27:47Z",
+  "verified_outcomes": [
+    "GL4 adds a caller-selected, exact graph repair transaction that archives one admitted plural graph and its exact admission bytes into HISTORY without issuing a new admission certificate.",
+    "Every successful logical repair transaction strictly decreases the live graph count by one and exposes live_count_delta -1; completion is returned only after the canonical graph plus plural inventory is within the normal 256-record limit.",
+    "Canonical, project, authority, admission, plan, record, certificate, history and lock-time guards fail closed; interrupted history publication is resumable and a tampered existing canonical graph can never be reported as repair complete.",
+    "Fresh GL4 focused verification passed 14/14; adjacent bootstrap, capacity, history, provenance, service, adversarial, portability and legacy-inventory drivers passed 109/109, for 123/123 total observed cases.",
+    "Adversarial evidence observed zero critical failures in its declared local deterministic bounded thread-race envelope, and the declared portability critical recovery set passed 5/5.",
+    "Capacity is ADMITTED at 317/500 source-test growth lines and independent Final Review returned PASS with no remaining Critical, Important or Minor finding.",
+    "Content commit is ae3067ac and manifest commit is 2d0adc4d with release id aos17-r2-3-gl4-exact-decreasing-repair-r1; Core verifies 558/558 and lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "GL5 must prove the complete bootstrap-plus-repeated-repair path for arbitrary finite valid overgrowth, validate exact historical preservation and capacity convergence, and remain within its own finite integration-only capacity envelope.",
+    "Hosted GitHub Actions remains deferred by the owner directive until the free spending limit resets; no hosted platform claim is authorized from local evidence."
+  ],
+  "next_action": "After Context Memory is FRESH, claim GL5 finite graph-lifecycle integration proof with a separate capacity envelope; do not expand GL5 into new graph semantics or hosted verification.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-70537e26663f5f088bbd2e0c.json",
+      "sha256": "c142aceee7c44ee1671cddc045bb1f36492c2457bcd09d30dc908fa13c5d0f66",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+      "sha256": "e16b3f08aa515fff3ab0b2037a76728782658791b85a127ee8dffa63bfca7ae0",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "fb8430ce65b63b614d1de07f865d44bba223bfa530e787c963cdcf48f2b3d6e7",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "aeeb4f956c38faa5d099d07250190afcacdf14006508c18baf5796d1fdaf0905",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+      "sha256": "813e54b8c41241c38197e19e8c7fa9eb4753677f2d76e8e4814abe11ec952962",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+      "sha256": "32ed964a202689c6aa44663e43650e42b01c882e97068c9c5cfcfea71d863f65",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "3397388ea37ba8182aa655a178d1196efb37b37bee7e913f5dd8fc20228feed6",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-graph.schema.json",
+      "sha256": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/core/contracts/orchestration-retirement.schema.json",
+      "sha256": "ea8c6e927e3044f8d0e5f2bc205c03520c79b61a2372e445518f006f2cfc8c5c",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "8f71a25ca526dcc0a87a1f34b366212885268c9b0a3cb2c52c4e3f6cae019e38",
+      "git_commit": "2d0adc4dc8e856da61293977ac1b5a4e07fc5431"
+    }
+  ],
+  "content_sha256": "29e9e33f63bb9d6fda9d692400f589ac1c09ea0839ba82e18a13eb0803db4b8e"
+}
