@@ -1,7 +1,25 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-4-v1b-integrated-verification",
+      "title": "AOS-17 R2.4 V1B fresh integrated O1-O12 verification",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "91ea484885ffd4d6d2375c4fae8794d58c02ce32",
+      "status": "active",
+      "claimed_at": "2026-08-31T16:51:21Z",
+      "updated_at": "2026-08-31T16:51:21Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c56db6479bca924c3275e592.json",
+        "/Users/phamminhtri/Desktop/documents/audit_gpt/Team_Lead_Final_Full_Goal_AOS17-R2.4.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
