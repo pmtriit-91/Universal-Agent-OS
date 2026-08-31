@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-h1a-current-phase-projection-repair",
-      "title": "Repair AOS-17 R2.3 current-phase Context projection",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/project/context/hot.json",
-        ".agents/skills/project-memory/SKILL.md"
-      ],
-      "base_commit": "ec9c547f50dc63797e44db46062b95b6903bc39a",
-      "status": "active",
-      "claimed_at": "2026-08-31T04:11:35Z",
-      "updated_at": "2026-08-31T04:13:32Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5972835d07c436c0c2e5a2da.json",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/handoff.md",
-        ".agents/project/context/hot.json",
-        ".agents/skills/project-memory/SKILL.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "3649828a33542ecde7fd7cd6533b7ffa7661ab66bea1edc7d14decda4fb3f92c"
+    "sha256": "da1db22f1d01255d4d8e2dcc63ef80bdb2876ddbd9d5033b05574d823b37c307"
   }
 }

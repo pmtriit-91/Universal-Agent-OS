@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e2c216f019045e64c76872cf",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-h1a-current-phase-projection-repair",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c209eabfa333057ea4b32484c88c94c5064fed48",
+  "created_at": "2026-08-31T04:17:02Z",
+  "verified_outcomes": [
+    "H1a repaired the bounded semantic drift left by a reference-only refresh: canonical Hot Context and generated Project Memory now both state AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT.",
+    "The repair used canonical upsert-record planning/apply and did not manually edit generated state, alter product truth, open AOS-18 or claim Team Lead acceptance, Local-Verified Baseline acceptance or verified release.",
+    "Current-phase now binds the four current H1 authorities, V1 evidence, cumulative Markdown/JSON and durable H1 handoff; stale R2.2 summary, tags and evidence references are absent from the current-phase projection.",
+    "Capacity Gate was ADMITTED with zero source/test or documentation growth, 421/8192 data bytes and generated Context transaction/projection paths separately classified.",
+    "H1a correlated-self Final Review passed with no blocker, material finding or NEW_ROOT; Context was FRESH with one active repair task, Lifecycle BOUND, Core 560/560 and Genesis revision 2 confirmed before terminal handoff."
+  ],
+  "unresolved_risks": [
+    "Team Lead has not independently audited or accepted the exact final R2.3 HEAD; correlated review and correlated self-review are not independent acceptance.",
+    "Hosted Ubuntu/macOS/Windows proof remains owner-deferred to AOS-19 and R2.3 hosted dispatch count remains zero.",
+    "Twenty-three historical AOS-13/AOS-14 Context evidence references remain unrecoverable warnings but do not contradict current R2.3 evidence."
+  ],
+  "next_action": "Commit this terminal Context handoff, refresh Context Memory to the handoff commit, verify active task count zero, Lifecycle BOUND, Genesis confirmed, Context FRESH, Core 560/560 and clean Git, then return CODEX_AOS17_R2_3_FULL_GOAL_RETURN without push, hosted dispatch, phase acceptance or AOS-18 opening.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/hot.json",
+      "sha256": "0dce9f8499783305dedd7ad7e0d6f8ed55bd4759667356cbf9a8154a94ebd690",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-5972835d07c436c0c2e5a2da.json",
+      "sha256": "3a2ef7296d06d2f18491dc06f42e887f10331b53b018a79100712a8f19f63104",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "fe51dcf809b0d9e85e3d6c7132c9dbb7115ab069dc881f22819d0f921f6f814e",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "6958b48546fed927aff7d176dab1617f3531c0e8fbc305b873172c6c7a2e34ec",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "db3014f74bac1e09bd0ab319746d6487537003c8e8ca71684423a4ec82dea068",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "529d98135a4366baa9b8a92d11c0428c2751161cb76aeba7fa2f7d3f840d9f7e",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+      "sha256": "84424c3b2fb168a814d81e380f5268cb186d0dfb3008a7102e1adeced22bce51",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "3926ce6d0d504f3eb30aa33a019cbda81d1889e57fa25d70d1a82f48c565dff9",
+      "git_commit": "c209eabfa333057ea4b32484c88c94c5064fed48"
+    }
+  ],
+  "content_sha256": "2d353d9334b852d781703506d5ad9fccdadb657b37a8747d36f29378913ac3d6"
+}
