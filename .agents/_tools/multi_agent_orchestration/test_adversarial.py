@@ -88,7 +88,8 @@ def main() -> int:
         (agent / "project/orchestration").mkdir(parents=True)
         head = [HEAD]
         service = OrchestrationService(agent, lambda: head[0], lambda: datetime(2026, 8, 23, 10, tzinfo=timezone.utc))
-        plan = service._transactions.plan("leases/task-one.json", lease, SHA_A)["plan"]
+        lease_target = f"leases/{lease['lease_id']}.json"
+        plan = service._transactions.plan(lease_target, lease, SHA_A)["plan"]
         barrier = Barrier(2)
 
         def compete() -> dict:
@@ -102,18 +103,19 @@ def main() -> int:
         loser_codes = {code for result in losers for code in result.get("reason_codes", [])}
         cases.append(("C15-concurrent-apply-single-winner", len(winners) == 1 and len(losers) == 1 and bool(loser_codes & {"TRANSACTION_LOCK_BUSY", "STALE_TARGET"})))
 
-        no_confirm = service._transactions.plan("attempts/no-confirm.json", attempt, SHA_A)["plan"]
+        attempt_target = f"attempts/{attempt['attempt_id']}.json"
+        no_confirm = service._transactions.plan(attempt_target, attempt, SHA_A)["plan"]
         cases.append(("C16-write-confirmation-required", has(service._transactions.apply(no_confirm, False, SHA_A), "WRITE_CONFIRMATION_REQUIRED")))
-        stale_head = service._transactions.plan("attempts/stale-head.json", running, SHA_A)["plan"]
+        stale_head = service._transactions.plan(attempt_target, running, SHA_A)["plan"]
         head[0] = "e" * 40
         cases.append(("C17-stale-head-rejected", has(service._transactions.apply(stale_head, True, SHA_A), "STALE_GIT_HEAD")))
         head[0] = HEAD
-        stale_state = service._transactions.plan("attempts/stale-state.json", timed_out["attempt"], SHA_A)["plan"]
+        stale_state = service._transactions.plan(attempt_target, timed_out["attempt"], SHA_A)["plan"]
         cases.append(("C18-stale-state-rejected", has(service._transactions.apply(stale_state, True, SHA_B), "STALE_ORCHESTRATION_STATE")))
-        tampered_plan = service._transactions.plan("attempts/tampered.json", attempt, SHA_A)["plan"]
+        tampered_plan = service._transactions.plan(attempt_target, attempt, SHA_A)["plan"]
         tampered_plan["input"]["target"] = "attempts/other.json"
         cases.append(("C19-plan-integrity-rejected", has(service._transactions.apply(tampered_plan, True, SHA_A), "PLAN_INTEGRITY_FAILED")))
-        cases.append(("C20-race-keeps-target-valid", json.loads((agent / "project/orchestration/leases/task-one.json").read_text()) == lease))
+        cases.append(("C20-race-keeps-target-valid", json.loads((agent / f"project/orchestration/{lease_target}").read_text()) == lease))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({

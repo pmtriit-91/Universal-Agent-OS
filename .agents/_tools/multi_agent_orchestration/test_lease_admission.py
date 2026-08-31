@@ -88,7 +88,8 @@ def main() -> int:
         service, binding = configured(agent)
         leases = agent / "project/orchestration/leases"
         leases.mkdir(parents=True)
-        (leases / "corrupt.json").write_text('{"not":"a lease"}\n', encoding="utf-8")
+        corrupt_lease_id = "lease-" + "f" * 24
+        (leases / f"{corrupt_lease_id}.json").write_text(json.dumps({"lease_id": corrupt_lease_id}) + "\n", encoding="utf-8")
         result = issue(service, binding)
         cases.append(("C08-corrupt-canonical-state-fails-closed", has(result, "LEASE_ADMISSION_STATE_INVALID") and len(list(leases.glob("*.json"))) == 1))
 

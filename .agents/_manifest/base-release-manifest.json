@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-4-r1-graph-repair-replay-r1",
-  "created_at": "2026-08-31T15:57:44Z",
+  "release_id": "aos17-r2-4-i1b-fixture-alignment-r1",
+  "created_at": "2026-08-31T16:36:12Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "06cf103717aa28172ade0369f5e2455e5591435c"
+    "created_from_repository_head": "795438813e945c4ac2e2e74029d97d5f216efd2c"
   },
   "excluded_scopes": [
     "project/**",
@@ -1365,7 +1365,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_adversarial.py",
       "type": "file",
-      "sha256": "b10fa1951b1b96edff1e68114c12f5316b9e940c6b30bd1148f97e5de48a2458"
+      "sha256": "e9b4ea671221dba6d562baede08568e7e7c9c1a2c449089f759aa1d7354a6f65"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_application_state_preservation.py",
@@ -1570,7 +1570,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_lease_admission.py",
       "type": "file",
-      "sha256": "e0efd1166b1412d35448230283f3b8058bd4afeba72df914e776a7b631a0f5bb"
+      "sha256": "a9bd9198d725396954cfba94bcc9bffaeaa82f1e2bde5b0d29e06188c92a09e7"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_lease_history_generation.py",
@@ -1675,7 +1675,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_transactions.py",
       "type": "file",
-      "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74"
+      "sha256": "705d34012a8befb0c3643a78fe3ebe1a63e260595f0a7397b905c4fbfb4c0bc0"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_validation_completion_history.py",

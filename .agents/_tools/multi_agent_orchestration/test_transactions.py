@@ -40,11 +40,11 @@ def main() -> int:
         head = [HEAD]
         state = [STATE]
         service = OrchestrationTransactions(store, runtime, lambda: head[0], lambda: NOW)
-        target = store / "graphs/current.json"
+        target = store / "records/current.json"
         target.parent.mkdir()
         target.write_text('{"generation":0}\n', encoding="utf-8")
         before_snapshot = sorted(str(path.relative_to(root)) for path in root.rglob("*"))
-        planned = service.plan("graphs/current.json", {"generation": 1}, state[0])
+        planned = service.plan("records/current.json", {"generation": 1}, state[0])
         after_snapshot = sorted(str(path.relative_to(root)) for path in root.rglob("*"))
         plan = planned["plan"]
         cases.append(("C01-plan-read-only", planned.get("ok") and before_snapshot == after_snapshot))
@@ -77,22 +77,22 @@ def main() -> int:
         cases.append(("C11-terminal-receipt", read(directory / "receipt.json") == receipt and receipt.get("status") == "applied" and len(receipt.get("content_sha256", "")) == 64))
         cases.append(("C12-replay-stale", has(service.apply(plan, True, state[0]), "STALE_TARGET")))
 
-        missing = service.plan("graphs/new.json", {"generation": 1}, state[0])["plan"]
+        missing = service.plan("records/new.json", {"generation": 1}, state[0])["plan"]
         created = service.apply(missing, True, state[0])
-        cases.append(("C13-create-target", created.get("ok") and read(store / "graphs/new.json")["generation"] == 1))
+        cases.append(("C13-create-target", created.get("ok") and read(store / "records/new.json")["generation"] == 1))
         cases.append(("C14-traversal-rejected", has(service.plan("../escape.json", {}, state[0]), "TRANSACTION_PATH_UNSAFE")))
-        cases.append(("C15-non-json-rejected", has(service.plan("graphs/bad.json", {"bad": float("nan")}, state[0]), "TRANSACTION_DOCUMENT_INVALID")))
+        cases.append(("C15-non-json-rejected", has(service.plan("records/bad.json", {"bad": float("nan")}, state[0]), "TRANSACTION_DOCUMENT_INVALID")))
         symlink = store / "linked"
         symlink.symlink_to(root / "outside", target_is_directory=True)
         cases.append(("C16-symlink-rejected", has(service.plan("linked/out.json", {}, state[0]), "TRANSACTION_PATH_UNSAFE")))
 
-        busy_plan = service.plan("graphs/busy.json", {}, state[0])["plan"]
+        busy_plan = service.plan("records/busy.json", {}, state[0])["plan"]
         lock = acquire_transaction_lock(runtime / "apply.lock", "test-holder")
         try:
             busy = service.apply(busy_plan, True, state[0])
         finally:
             release_transaction_lock(lock)
-        cases.append(("C17-shared-lock", has(busy, "TRANSACTION_LOCK_BUSY") and not (store / "graphs/busy.json").exists()))
+        cases.append(("C17-shared-lock", has(busy, "TRANSACTION_LOCK_BUSY") and not (store / "records/busy.json").exists()))
 
     failed_cases = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed_cases, "passed": len(cases) - len(failed_cases), "total": len(cases), "failed": failed_cases}, indent=2))
