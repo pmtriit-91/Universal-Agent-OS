@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000475",
+  "sequence": 475,
+  "records": [
+    {
+      "id": "aos17-r2-3-v1-fresh-verification",
+      "title": "Run and record the fresh local AOS-17 R2.3 verification envelope",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "94915900dc29f12caad712a8417548ef6942eddc",
+      "status": "handed-off",
+      "claimed_at": "2026-08-31T02:03:36Z",
+      "updated_at": "2026-08-31T02:30:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-fda77b75170e144f3945661a.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/release_packaging/test_release_package.py",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000474",
+  "successor": null
+}

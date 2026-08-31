@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-v1-fresh-verification",
-      "title": "Run and record the fresh local AOS-17 R2.3 verification envelope",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "6f4109ad1b98ad8987e3c30e8adab811e04db450",
-      "status": "active",
-      "claimed_at": "2026-08-31T02:03:36Z",
-      "updated_at": "2026-08-31T02:04:05Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-fda77b75170e144f3945661a.json",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/test-continuity-portability.py",
-        ".agents/_tools/release_packaging/test_release_package.py",
-        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "11f386f42df7ed173095b3e3403657552ebc5c070de72525340de0f2b02fca2d"
+    "sha256": "72f4ca73520714b958cd64f275d6befc21019b75d911a2092973e7a39c248497"
   }
 }
