@@ -376,20 +376,29 @@ class OrchestrationService:
     def apply_graph_bootstrap(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
         if not confirm:
             return self._graph_repair.apply(plan, False, None)
+        recovery = self._graph_repair.recovery_state(plan)
+        if not recovery.get("ok"):
+            return recovery
+        if recovery.get("pending"):
+            plan = recovery["plan"]
         candidate = self._graph_repair.candidate(plan)
         authorized = self._authorize_graph_candidate(candidate)
         if not authorized.get("ok"):
-            return authorized
+            return self._graph_repair.apply(plan, True, None, test_fail_stage=test_fail_stage) if recovery.get("pending") else authorized
         issued = self._issued_graphs[candidate["content_sha256"]]
         authorities = [(issued.get(node["task_id"]), {"project_id": candidate["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]}) for node in candidate["nodes"]]
         return self._commit_with_current_authorities(authorities, lambda authority: self._graph_repair.apply(plan, True, authority, test_fail_stage=test_fail_stage))
 
     def plan_graph_repair(self, record_id: Any) -> dict[str, Any]:
-        return self._graph_repair.plan_repair(record_id)
+        guard = self._graph_repair.mutation_guard()
+        return self._graph_repair.plan_repair(record_id) if guard.get("ok") else guard
 
     def apply_graph_repair(self, plan: Any, confirm: bool, *, test_fail_stage: str | None = None) -> dict[str, Any]:
         if not confirm:
             return self._graph_repair.apply_repair(plan, False)
+        guard = self._graph_repair.mutation_guard()
+        if not guard.get("ok"):
+            return guard
         if not self._graph_repair.valid_repair_plan(plan):
             return self._graph_repair.apply_repair(plan, True)
         canonical = self._graph_repair._canonical()
@@ -583,6 +592,10 @@ class OrchestrationService:
         return self._transactions.apply(plan, True, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
 
     def plan_state(self, target: str, document: dict[str, Any], state_sha256: str, expiry_seconds: int = 900) -> dict[str, Any]:
+        if state_record_kind(target) == "graph":
+            guard = self._graph_repair.mutation_guard()
+            if not guard.get("ok"):
+                return guard
         planned = self._transactions.plan(target, document, state_sha256, expiry_seconds)
         if not planned.get("ok"):
             return planned
@@ -593,6 +606,10 @@ class OrchestrationService:
         if not confirm or not isinstance(plan, dict) or not isinstance(plan.get("input"), dict):
             return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage)
         document, target = plan["input"].get("document"), plan["input"].get("target")
+        if state_record_kind(target) == "graph":
+            guard = self._graph_repair.mutation_guard()
+            if not guard.get("ok"):
+                return guard
         admitted = self._validate_state_authority(target, document)
         if not admitted.get("ok"):
             return admitted
