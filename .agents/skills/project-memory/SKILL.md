@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-i1b-verification-fixture-alignment` — AOS-17 R2.4 I1B align verification fixtures with plural identity invariant (owner: `codex`, base: `d807275faedd`)
+- `aos17-r2-4-i1b-verification-fixture-alignment` — AOS-17 R2.4 I1B align verification fixtures with plural identity invariant (owner: `codex`, base: `b333b9f06f4d`)

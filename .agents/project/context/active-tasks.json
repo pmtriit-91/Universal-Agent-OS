@@ -12,13 +12,17 @@
         ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "d807275faedd2d31a0a203d7761df559387e61f0",
+      "base_commit": "b333b9f06f4d93bab1e53d20be2dbb3fb35105cc",
       "status": "active",
       "claimed_at": "2026-08-31T16:34:58Z",
-      "updated_at": "2026-08-31T16:34:58Z",
+      "updated_at": "2026-08-31T16:36:51Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-5d8255e378d506dd4095e0fb.json",
-        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py"
+        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+        ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
