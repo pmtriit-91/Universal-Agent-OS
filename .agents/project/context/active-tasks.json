@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-3-v1x-cross-version-root-integration",
+      "title": "Add direct historical graph and certificate reserve integration witnesses",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_r2_3_cross_version_closeout.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b4088abafb6900027e3387f2f53ad37641069364",
+      "status": "active",
+      "claimed_at": "2026-08-31T02:34:51Z",
+      "updated_at": "2026-08-31T02:34:51Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-ae88dd9a8da8c6aefbc2b06d.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
