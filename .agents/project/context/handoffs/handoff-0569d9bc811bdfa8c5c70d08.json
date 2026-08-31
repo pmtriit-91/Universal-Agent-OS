@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0569d9bc811bdfa8c5c70d08",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-h1-terminal-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "ae66cd4642ca25a791a1fae3e06c6305fda3197b",
+  "created_at": "2026-08-31T03:59:18Z",
+  "verified_outcomes": [
+    "STOP_AND_SPLIT before manifest mutation: the H1 claim listed four human-readable authorities but omitted the generated base-release manifest required by the phase charter for release-owned documentation mutation.",
+    "No manifest, source or test byte was changed under the incomplete claim; the current four-document worktree bytes were preserved with zero diff-check errors.",
+    "Preserved SHA-256 values are phase-charter 6958b48546fed927aff7d176dab1617f3531c0e8fbc305b873172c6c7a2e34ec, current-status fe51dcf809b0d9e85e3d6c7132c9dbb7115ab069dc881f22819d0f921f6f814e, roadmap db3014f74bac1e09bd0ab319746d6487537003c8e8ca71684423a4ec82dea068 and handoff 2bcd77155ffa969d34a324a7eaf0d38ab8558baea74a963ad06f0110bfe15bb6.",
+    "The preserved documentation delta is 187 insertions and 112 deletions across four non-generated paths, within the H1 documentation envelope; the replacement adds only the generated manifest to exact scope."
+  ],
+  "unresolved_risks": [
+    "The preserved H1 documentation has not yet passed Final Review, manifest rebuild, Core verification or content commit and therefore does not yet establish terminal alignment.",
+    "A replacement H1 task must claim the same four docs plus .agents/_manifest/base-release-manifest.json before continuing."
+  ],
+  "next_action": "Claim one replacement H1 terminal-alignment task at the current Git HEAD with the four preserved docs and generated base-release manifest in exact scope; replay the capacity envelope, review the full diff, rebuild/verify Core, commit, then create the terminal Context handoff and refresh.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+      "sha256": "0a19ccb627d62fddee63b48cab2567c5cacbfc8c72e39101098a3865d07116ea",
+      "git_commit": "ae66cd4642ca25a791a1fae3e06c6305fda3197b"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+      "sha256": "84424c3b2fb168a814d81e380f5268cb186d0dfb3008a7102e1adeced22bce51",
+      "git_commit": "ae66cd4642ca25a791a1fae3e06c6305fda3197b"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "b803aa0efb5073a3fe68f190331046ea4e8cc864dccbe118bc455031b63665c8",
+      "git_commit": "ae66cd4642ca25a791a1fae3e06c6305fda3197b"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "3926ce6d0d504f3eb30aa33a019cbda81d1889e57fa25d70d1a82f48c565dff9",
+      "git_commit": "ae66cd4642ca25a791a1fae3e06c6305fda3197b"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-13ceac56d7a28e5aa8f530b5.json",
+      "sha256": "ca4ed4dec7fd6efd173d5f21cd40c6db2f1d17cbbea2bcfcf80d6a9e5814d5bc",
+      "git_commit": "ae66cd4642ca25a791a1fae3e06c6305fda3197b"
+    }
+  ],
+  "content_sha256": "99b9b73a33d1e917744e356d1195999381ec75da891dd7c2453e86d250a429f6"
+}

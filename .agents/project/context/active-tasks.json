@@ -1,33 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-h1-terminal-alignment",
-      "title": "Align AOS-17 R2.3 terminal authorities after cumulative review",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/handoff.md"
-      ],
-      "base_commit": "a4aca2580f292cbee9c57f8f8eddf9004236097c",
-      "status": "active",
-      "claimed_at": "2026-08-31T03:55:01Z",
-      "updated_at": "2026-08-31T03:55:01Z",
-      "evidence": [
-        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
-        ".agents/project/context/handoffs/handoff-13ceac56d7a28e5aa8f530b5.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "050751f94c08cc5b58a1108c692f154167d8fac9d41b46ea759266e063f94eab"
+    "sha256": "7f7a1c728bcadc922938f088b704e67e8c7b7dc58a6912653bd6d83a7c2068db"
   }
 }
