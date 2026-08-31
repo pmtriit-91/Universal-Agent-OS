@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-4-i1-plural-identity",
-      "title": "Enforce plural target and document identity for orchestration records",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "b09ab3c9e60048081f9ea530c7a7ba36733f12d7",
-      "status": "active",
-      "claimed_at": "2026-08-31T09:28:18Z",
-      "updated_at": "2026-08-31T09:37:32Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-06489347e679787a8389e868.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
-        ".agents/_tools/multi_agent_orchestration/test_legacy_inventory_compatibility.py",
-        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "ccedc0bba13f3522bdfd3e8ac49c619486710ff4421e38ebd0b436db919d3e5d"
+    "sha256": "9396f6f60eedb70f4652292c421ab5bd50cb8066111ddbf713b07ff56045d6dd"
   }
 }

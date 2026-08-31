@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6fcd625cb8314047d0fc74f7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-i1-plural-identity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "d430ea07ec96a244f9fc5488c870f2fc53172e67",
+  "created_at": "2026-08-31T09:40:45Z",
+  "verified_outcomes": [
+    "I1 enforces one generic plural filename/document identity invariant for graph, lease, attempt and validation while exempting canonical singular targets.",
+    "The focused I1 driver passed 7/7: public mismatched plan and forged apply reject with ORCHESTRATION_TARGET_IDENTITY_MISMATCH before target, certificate or transaction-directory residue; persisted inventory/exact membership fails closed for all four kinds; graph.json supersession remains legal.",
+    "Graph supersession and graph capacity regressions passed 8/8 each; legacy 256/257 compatibility passed 8/8; Core integrity passed 561/561.",
+    "I1 Capacity replay remained ADMITTED at 213/220 source/test growth lines, two non-generated paths, one generated manifest path and unchanged tooling root cardinality.",
+    "Final Review found no causal contradiction, authority expansion, NEW_ROOT, public producer expansion or canonical singular regression."
+  ],
+  "unresolved_risks": [
+    "Three pre-I1 test fixtures use intentionally mismatched plural graph filenames for unrelated stale/admission/failure checks; the new invariant correctly rejects them earlier. A bounded I1A mechanical test-alignment split must bind each fixture target to its document graph_id and rerun the affected regressions before G1A."
+  ],
+  "next_action": "Claim the bounded I1A regression-fixture alignment task for test_service_transactions.py, test_authority_persistence.py, test_durable_admission_commit.py and the generated manifest; change only fixture target identity, run the three drivers plus I1 and Core verification, then hand off and refresh before G1A.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "cca3ce34d4ee4fa17742e9c9467ebb3d00bd4cc4cf91e75b44c6414209393dfe",
+      "git_commit": "d430ea07ec96a244f9fc5488c870f2fc53172e67"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+      "sha256": "5030ede06f3cbf8fd4b824b54bbde7ab31a8907cfede633aa178ed704a2ca4cb",
+      "git_commit": "d430ea07ec96a244f9fc5488c870f2fc53172e67"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fa82312978bacddae6d39561af520da8e1678e249fb70c591e2304c0eebdc7fb",
+      "git_commit": "d430ea07ec96a244f9fc5488c870f2fc53172e67"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+      "sha256": "863aa8368e57fd4b7a953cbd2982e172822083e11914aefbf4bda21827379a34",
+      "git_commit": "d430ea07ec96a244f9fc5488c870f2fc53172e67"
+    }
+  ],
+  "content_sha256": "13b5f85809435d78381cde6e27e0b4cb8f306c02a49407c3a64722b56ea59521"
+}
