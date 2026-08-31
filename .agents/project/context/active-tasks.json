@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-4-v1-integrated-verification",
-      "title": "Run and record fresh AOS-17 R2.4 O1-O12 verification",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "fc8c96a808f87c5974c160e3e6b90baa5d2e9038",
-      "status": "active",
-      "claimed_at": "2026-08-31T16:06:01Z",
-      "updated_at": "2026-08-31T16:06:01Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-46699c1c44d397a699c67178.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-4-verification-closeout-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_precommit.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
-        ".agents/_tools/multi_agent_orchestration/test_older_lease_retirement_cleanup.py",
-        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_repair_replay.py",
-        ".agents/evals/agent-os-evals.json",
-        ".agents/_tools/test-continuity-portability.py"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "c17b7346217cfe78118b546b3828c0b7dd82724bec8a9990cb7ddbd4d120fa4f"
+    "sha256": "5c3dc416522adc34b61c3bdd6fbe0944f5d1c4803b910a3394d6c461a595bfaf"
   }
 }

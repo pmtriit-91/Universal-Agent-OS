@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5d8255e378d506dd4095e0fb",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-v1-integrated-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "fe43f4c4eddbfacb746b42b739f969a98e002c00",
+  "created_at": "2026-08-31T16:23:23Z",
+  "verified_outcomes": [
+    "V1 first fresh full orchestration attempt ran every 67 discovered driver exactly once with per-driver 120s watchdog, 10s heartbeat, process-group kill policy, zero automatic retry and timeout count 0.",
+    "The aggregate observed 64/67 drivers and 819/820 reported cases passing; no V1 evidence artifact or production source was written.",
+    "Three failures were classified as same-root F04 stale fixtures: test_adversarial.py and test_transactions.py use plural domain paths with non-identity payloads, while test_lease_admission.py expects the pre-I1 corrupt-state reason before the new identity invariant.",
+    "No causal-model contradiction, independent material root, authority expansion or packet STOP condition was observed; Capacity requires a mechanical split before V1 can continue."
+  ],
+  "unresolved_risks": [
+    "V1 remains incomplete until exact three-fixture alignment passes focused and full orchestration replay.",
+    "Behavioral, portability and package/update tuples have not yet run for R2.4."
+  ],
+  "next_action": "Refresh Context, claim mechanical I1B over the exact three stale fixture files plus generated manifest, align paths/reason precedence without production mutation, verify and hand off, then re-claim V1 with a new task ID.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "b10fa1951b1b96edff1e68114c12f5316b9e940c6b30bd1148f97e5de48a2458",
+      "git_commit": "fe43f4c4eddbfacb746b42b739f969a98e002c00"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+      "sha256": "f1baf1e0c519614c59e23bd67ec3b6485dfd21cccc681290e92da429a495cf74",
+      "git_commit": "fe43f4c4eddbfacb746b42b739f969a98e002c00"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+      "sha256": "e0efd1166b1412d35448230283f3b8058bd4afeba72df914e776a7b631a0f5bb",
+      "git_commit": "fe43f4c4eddbfacb746b42b739f969a98e002c00"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+      "sha256": "5030ede06f3cbf8fd4b824b54bbde7ab31a8907cfede633aa178ed704a2ca4cb",
+      "git_commit": "fe43f4c4eddbfacb746b42b739f969a98e002c00"
+    }
+  ],
+  "content_sha256": "0d92e18cfe8e4d49f7dc6140262e72aff24ea89d7616b874ee3a916905044c63"
+}
