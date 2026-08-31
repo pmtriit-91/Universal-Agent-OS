@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-4-i1-plural-identity-r1",
-  "created_at": "2026-08-31T09:35:40Z",
+  "release_id": "aos17-r2-4-i1a-identity-fixtures-r1",
+  "created_at": "2026-08-31T09:46:09Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "01bd6e0bfd6e0d6e94d53e60bac5d705466ea7cf"
+    "created_from_repository_head": "91531dc28b58154286a5c2b1437368f52816d2ea"
   },
   "excluded_scopes": [
     "project/**",
@@ -1400,7 +1400,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_authority_persistence.py",
       "type": "file",
-      "sha256": "6988f6ba458d84facd486f7575075eea5a2782ab7ba411e7e205142ef122dfa7"
+      "sha256": "7296653360b0d1a917f802f9ce2b5bd8fd3a6b7da5a62c6aff9a6d02f6774cb4"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_b5_adapter_retirement_parity.py",
@@ -1450,7 +1450,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_durable_admission_commit.py",
       "type": "file",
-      "sha256": "5fe6668caffdd2cbc90a46eecebe98c52cf2d5d95c8410dd2fc31d4a7584c1e8"
+      "sha256": "81cdb7a6d1fb5416b4e6ce3bd3a770740d20fa147f3d9f4893b731377553cb37"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_durable_admission_contract.py",
@@ -1630,7 +1630,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
       "type": "file",
-      "sha256": "057b1b6ed3ebffb62f0e14c5d637060a77c57af31443b9f3e089248c4c9f4850"
+      "sha256": "a197c475d41a04bb6844600351e2810c74a2600ddbb73d082288343f6ec46fdf"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",

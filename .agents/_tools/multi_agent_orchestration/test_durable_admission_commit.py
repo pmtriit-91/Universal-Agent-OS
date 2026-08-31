@@ -108,7 +108,7 @@ def main() -> int:
         cases.append(("D2A-09-same-byte-skips-certificate-failure-window", failed_certificate == exact_noop and no_membership_write))
 
         create_graph = service.build_graph("universal-agent-os", SHA_A, HEAD, 2, T1, nodes, authorities_by_task={"task_one": authority["authority_sha256"]})["graph"]
-        create_plan = service.plan_state("graphs/failure.json", create_graph, SHA_A)["plan"]
+        create_plan = service.plan_state(f"graphs/{create_graph['graph_id']}.json", create_graph, SHA_A)["plan"]
         os.environ["AGENT_OS_TEST_MODE"] = "1"
         failed_create = service.apply_state(create_plan, True, SHA_A, test_fail_stage="after-replace")
         os.environ.pop("AGENT_OS_TEST_MODE", None)

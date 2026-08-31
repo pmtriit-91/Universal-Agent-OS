@@ -51,7 +51,8 @@ def main() -> int:
         cases.append(("C04-service-apply", applied.get("ok") and json.loads((storage / "graph.json").read_text()) == document))
         cases.append(("C05-runtime-receipt", (agent / "_runtime/orchestration/transactions" / applied["receipt"]["transaction_id"] / "receipt.json").is_file()))
         cases.append(("C06-path-confined", has(service.plan_state("../context/hot.json", {}, STATE), "TRANSACTION_PATH_UNSAFE")))
-        stale = service._transactions.plan("graphs/stale.json", graph(2), STATE)["plan"]
+        stale_graph = graph(2)
+        stale = service._transactions.plan(f"graphs/{stale_graph['graph_id']}.json", stale_graph, STATE)["plan"]
         head[0] = "c" * 40
         cases.append(("C07-head-parity", has(service._transactions.apply(stale, True, STATE), "STALE_GIT_HEAD")))
         cases.append(("C07b-arbitrary-plan-rejected", has(service.plan_state("graph.json", {"arbitrary": True}, STATE), "ORCHESTRATION_RECORD_INVALID")))

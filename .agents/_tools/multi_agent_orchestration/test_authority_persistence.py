@@ -65,7 +65,7 @@ def main() -> int:
         nodes = [{"task_id": "task_one", "task_sha256": binding["task_sha256"], "scope_sha256": binding["scope_sha256"], "depends_on": []}]
         canonical_graph = service.build_graph("universal-agent-os", SHA_A, HEAD, 1, T0, nodes, authorities_by_task={"task_one": authority["authority_sha256"]})["graph"]
         synthetic_graph = derive_graph("universal-agent-os", SHA_A, HEAD, 2, T0, nodes)["graph"]
-        cases.append(("C01-nonadmitted-graph-persistence-rejected", has(service.plan_state("graphs/synthetic.json", synthetic_graph, SHA_A), "SERVICE_GRAPH_NOT_ADMITTED")))
+        cases.append(("C01-nonadmitted-graph-persistence-rejected", has(service.plan_state(f"graphs/{synthetic_graph['graph_id']}.json", synthetic_graph, SHA_A), "SERVICE_GRAPH_NOT_ADMITTED")))
         graph_plan = service.plan_state("graph.json", canonical_graph, SHA_A)
         graph_apply = service.apply_state(graph_plan["plan"], True, SHA_A)
         successor, _, _ = configured(agent)
