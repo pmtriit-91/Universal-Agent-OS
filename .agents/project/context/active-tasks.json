@@ -10,10 +10,10 @@
         "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "5995c3327e24734b5b393e204cdd5c00e6a7f774",
+      "base_commit": "6f4109ad1b98ad8987e3c30e8adab811e04db450",
       "status": "active",
       "claimed_at": "2026-08-31T02:03:36Z",
-      "updated_at": "2026-08-31T02:03:36Z",
+      "updated_at": "2026-08-31T02:04:05Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-fda77b75170e144f3945661a.json",
         "docs/evolution/aos-17/phase-charter.md",

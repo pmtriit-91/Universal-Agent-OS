@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-3-v1-fresh-verification` — Run and record the fresh local AOS-17 R2.3 verification envelope (owner: `Agent OS Codex`, base: `5995c3327e24`)
+- `aos17-r2-3-v1-fresh-verification` — Run and record the fresh local AOS-17 R2.3 verification envelope (owner: `Agent OS Codex`, base: `6f4109ad1b98`)
