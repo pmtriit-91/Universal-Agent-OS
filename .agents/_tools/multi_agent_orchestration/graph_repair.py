@@ -77,7 +77,7 @@ class GraphRepairTransactions:
             if path.is_symlink() or not path.is_file() or not path.name.endswith(".json"):
                 return False
             count += 1
-        return count > LIVE_RECORD_LIMIT
+        return count >= LIVE_RECORD_LIMIT
 
     def _snapshot(self, candidate: Any, record_id: Any) -> dict[str, Any]:
         if validate_record("graph", candidate) or not isinstance(record_id, str) or not record_id.startswith("graph-"):

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-4-g1b-repair-terminal-recovery-r1",
-  "created_at": "2026-08-31T10:24:11Z",
+  "release_id": "aos17-r2-4-b1-exact-bound-bootstrap-r1",
+  "created_at": "2026-08-31T10:36:21Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "9557c360c1f438f212cb08b4e584904dd7db0c8b"
+    "created_from_repository_head": "c27ff26ae3feb5db7f36a584e1355f7710a5b3e4"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/graph_repair.py",
       "type": "file",
-      "sha256": "6c0effaeffc5d7865be9ff962c726a8fe8bdd461a49642f927949155c17d7491"
+      "sha256": "9a7ae8d1d69b1e4a2e32243eff41a948903c3250a44a84a38c527dcf1f010ae9"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
@@ -1501,6 +1501,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph_capacity.py",
       "type": "file",
       "sha256": "65b514b5a08640f4effe123c89434509670112be8bbc5ca9566267ecf360b5f0"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+      "type": "file",
+      "sha256": "d77330fb5388810a5275e3d07312c2e5915bd865bfddb1e848df55989210a414"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_history_retirement.py",
