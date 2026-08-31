@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-17282d784f9cf95ceea5403a",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-g1a1-precommit-storage",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "b32769d114b689245d745bb298d5463740dc839f",
+  "created_at": "2026-08-31T10:01:04Z",
+  "verified_outcomes": [
+    "G1A1 added one fixed application-owned graph bootstrap precommit bundle containing the exact plan, old record bytes, candidate and bounded admission bytes; it is outside ordinary LIVE/history membership.",
+    "The precommit validates all plan, document, byte-hash, certificate-path and cardinality guards; it survives complete runtime deletion, rejects a competing plan, fails closed on tamper and clears by atomic rename out of the authoritative fixed path.",
+    "Focused storage verification passed 7/7, plural identity remained 7/7 and Core integrity passed 563/563.",
+    "G1A1 Capacity replay was ADMITTED at 432/450 source/test lines, two non-generated paths, one generated manifest and unchanged tooling root cardinality.",
+    "Final Review found no currentness/retirement authority leak, unbounded scan, NEW_ROOT or scope expansion beyond the existing orchestration storage domain."
+  ],
+  "unresolved_risks": [
+    "The storage primitive is not yet wired into bootstrap mutation/recovery; G1A2 must enforce precommit-first ordering, changed-authority abort/finish, legacy ambiguity and competing graph-mutation blocking before G1A is complete."
+  ],
+  "next_action": "Refresh Context and claim G1A2 for graph_repair.py, service.py, one focused crash-matrix driver and the generated manifest; integrate the durable primitive and prove O1/O2 before G1B.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_precommit.py",
+      "sha256": "168742d58f83ec5ea2c5f39d7913261ce9fc21f96eb462b753b39d7b1e793ca3",
+      "git_commit": "b32769d114b689245d745bb298d5463740dc839f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_precommit_storage.py",
+      "sha256": "8265055052d7cc5eedf8bead78fd7c14d978e3f792019e634a21694be7b62d1b",
+      "git_commit": "b32769d114b689245d745bb298d5463740dc839f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "cfb635b11d626baf1efa4d5cf4f7f849875834155ef737ecb136490a73813223",
+      "git_commit": "b32769d114b689245d745bb298d5463740dc839f"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+      "sha256": "863aa8368e57fd4b7a953cbd2982e172822083e11914aefbf4bda21827379a34",
+      "git_commit": "b32769d114b689245d745bb298d5463740dc839f"
+    }
+  ],
+  "content_sha256": "8ba41046b8cf3e32f23d907d27aada3de08e07650e5b953317aa63b204746b4b"
+}
