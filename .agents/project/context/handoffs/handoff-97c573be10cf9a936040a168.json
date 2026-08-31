@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "id": "handoff-97c573be10cf9a936040a168",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-v1e-versioned-verification-evidence",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7",
+  "created_at": "2026-08-31T03:05:55Z",
+  "verified_outcomes": [
+    "V1 final-registry orchestration aggregate passed 814/814 across 60/60 discovered drivers, each attempt one with zero automatic retry.",
+    "The required A-K oracle matrix is directly bound: focused R2.3 drivers passed 154/154 and Root A certificate capacity passed 32/32, including exact historical R2.1 258-to-256 and actual certificate-4097 cross-root recovery witnesses.",
+    "Behavioral verification passed 67/67 and standalone portability passed 83/83 across 11/11 shards at checkpoint 94915900; the only later source delta added test/topology/manifest evidence and no production behavior mutation.",
+    "Release package purity passed 1/1, explicit and automatic update rollback passed 2/2, and application-owned state preservation passed 10/10.",
+    "The prior consumed 59-driver tuple's non-reproduced adapter parity 10/12 discrepancy remains explicitly disclosed for R1; the clean final aggregate observed the driver at 12/12 and no automatic retry was used.",
+    "V1E Capacity Gate is ADMITTED at 204/500 documentation lines with zero source-test growth; independent Final Review returned PASS with no Critical, Important or Minor finding.",
+    "Evidence commit is a21ffd3ed4d05a7c0cba6bef203574dd10f3e05b with SHA-256 84424c3b2fb168a814d81e380f5268cb186d0dfb3008a7102e1adeced22bce51; manifest commit is dbe21142 with release id aos17-r2-3-v1-verification-r1 and Core 560/560."
+  ],
+  "unresolved_risks": [
+    "R1 must freshly falsify RB-S1, RB-S2, RB-S3, Root A, all closed roots, migration termination, archived graph current-authority bypass and claim inflation before H1.",
+    "The consumed adapter parity discrepancy is a dependent R1 finding even though detailed diagnostics and the clean final aggregate did not reproduce it.",
+    "Reviewers share substantial model, repository-context and oracle correlation; role count is not independence and Team Lead post-R2.3 audit remains the next adjudication boundary.",
+    "Hosted GitHub Actions remains owner-deferred; hosted dispatch count is zero and local evidence does not establish hosted or three-OS behavior."
+  ],
+  "next_action": "After Context Memory is FRESH, claim R1 cumulative adversarial review only; REMEDIATION_REQUIRED or NEW_ROOT blocks H1 and must STOP_AND_REPORT.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-39976166b1875332e1f169b7.json",
+      "sha256": "52d1ac65f3946c69518bdb2597a9e2d427fdb114ff03d9360e01042050c80c28",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-ae88dd9a8da8c6aefbc2b06d.json",
+      "sha256": "b25edbc4ce28b42ba86246836e87fefd874b8516fe8f725405f41cf2e767781d",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+      "sha256": "0a19ccb627d62fddee63b48cab2567c5cacbfc8c72e39101098a3865d07116ea",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+      "sha256": "e16b3f08aa515fff3ab0b2037a76728782658791b85a127ee8dffa63bfca7ae0",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+      "sha256": "84424c3b2fb168a814d81e380f5268cb186d0dfb3008a7102e1adeced22bce51",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_3_cross_version_closeout.py",
+      "sha256": "6cdbd0486f1cfd9ece48b0ffd2d29d16ad5a849e23fe2c3edc468b6c63985084",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "53fc528d26b78da768c22f369ffc01561d37aecdd4a359502c0df703db23c4f1",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "67de16a44e9ba2afc55eea864f9cb2664d7612136d6d28494be00c5275bfe3e4",
+      "git_commit": "f8ccd747e28f6b32283aa7cd708bc4d9c87b55a7"
+    }
+  ],
+  "content_sha256": "b95c46e78dd71ad3ef635bd3fc0ac64b885cf1f8e11121f1b8cb178b8d6fd8b2"
+}
