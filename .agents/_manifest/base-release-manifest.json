@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-4-i1a-identity-fixtures-r1",
-  "created_at": "2026-08-31T09:46:09Z",
+  "release_id": "aos17-r2-4-g1a1-precommit-storage-r1",
+  "created_at": "2026-08-31T09:58:05Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "91531dc28b58154286a5c2b1437368f52816d2ea"
+    "created_from_repository_head": "c6bf1d6e179ea09b874f9021f26f9d1573135a46"
   },
   "excluded_scopes": [
     "project/**",
@@ -1318,6 +1318,11 @@
       "sha256": "17979d9c9d465fd9c339fabab29e3f0037d76242a1af4a439bc0b0f4917d42be"
     },
     {
+      "path": "_tools/multi_agent_orchestration/graph_precommit.py",
+      "type": "file",
+      "sha256": "168742d58f83ec5ea2c5f39d7913261ce9fc21f96eb462b753b39d7b1e793ca3"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/graph_repair.py",
       "type": "file",
       "sha256": "fb8430ce65b63b614d1de07f865d44bba223bfa530e787c963cdcf48f2b3d6e7"
@@ -1506,6 +1511,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
       "type": "file",
       "sha256": "813e54b8c41241c38197e19e8c7fa9eb4753677f2d76e8e4814abe11ec952962"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph_precommit_storage.py",
+      "type": "file",
+      "sha256": "8265055052d7cc5eedf8bead78fd7c14d978e3f792019e634a21694be7b62d1b"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_provenance.py",
