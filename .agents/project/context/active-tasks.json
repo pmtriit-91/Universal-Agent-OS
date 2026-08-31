@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-3-h1-terminal-alignment-manifest-bound",
-      "title": "Complete manifest-bound AOS-17 R2.3 terminal alignment",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/handoff.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "6be5256d4f7e9f275e636094e44ea4e2fb57c8bb",
-      "status": "active",
-      "claimed_at": "2026-08-31T04:01:51Z",
-      "updated_at": "2026-08-31T04:01:51Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-0569d9bc811bdfa8c5c70d08.json",
-        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        ".agents/project/context/handoffs/handoff-13ceac56d7a28e5aa8f530b5.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "7f7a1c728bcadc922938f088b704e67e8c7b7dc58a6912653bd6d83a7c2068db"
+    "sha256": "3649828a33542ecde7fd7cd6533b7ffa7661ab66bea1edc7d14decda4fb3f92c"
   }
 }

@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000480",
+  "sequence": 480,
+  "records": [
+    {
+      "id": "aos17-r2-3-h1-terminal-alignment-manifest-bound",
+      "title": "Complete manifest-bound AOS-17 R2.3 terminal alignment",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/handoff.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "13fbdbc54704dd1efba4911c03ca9d9a4480e0ae",
+      "status": "handed-off",
+      "claimed_at": "2026-08-31T04:01:51Z",
+      "updated_at": "2026-08-31T04:06:46Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-0569d9bc811bdfa8c5c70d08.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        ".agents/project/context/handoffs/handoff-13ceac56d7a28e5aa8f530b5.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/handoff.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000479",
+  "successor": null
+}
