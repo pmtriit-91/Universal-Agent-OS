@@ -115,7 +115,8 @@
         "project-template/orchestration/.gitkeep"
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_service.py",
-      "graph_current_shard": "_tools/multi_agent_orchestration/test_graph_provenance.py"
+      "graph_current_shard": "_tools/multi_agent_orchestration/test_graph_provenance.py",
+      "graph_repair_adapter_shard": "_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py"
     }
   ]
 }

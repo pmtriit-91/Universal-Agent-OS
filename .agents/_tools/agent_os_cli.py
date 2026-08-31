@@ -123,6 +123,8 @@ def orchestration_dispatch(
         return service.plan_retirement(envelope["kind"], envelope["record_id"], envelope.get("expiry_seconds", 900), envelope.get("closure_proof"))
     if action == "plan" and operation == "retirement-recovery" and set(envelope) == {"operation", "transaction_id"}:
         return service.plan_retirement_recovery(envelope["transaction_id"])
+    if action == "plan" and operation == "graph-repair" and set(envelope) == {"operation", "record_id"}:
+        return service.plan_graph_repair(envelope["record_id"])
     if action == "apply" and operation == "state" and set(envelope) == {"operation", "plan", "state_sha256"}:
         return service.apply_state(envelope["plan"], confirm, envelope["state_sha256"])
     if action == "apply" and operation == "recovery" and set(envelope) == {"operation", "plan"}:
@@ -131,6 +133,8 @@ def orchestration_dispatch(
         return service.apply_retirement(envelope["plan"], confirm)
     if action == "apply" and operation == "retirement-recovery" and set(envelope) == {"operation", "plan"}:
         return service.apply_retirement_recovery(envelope["plan"], confirm)
+    if action == "apply" and operation == "graph-repair" and set(envelope) == {"operation", "plan"}:
+        return service.apply_graph_repair(envelope["plan"], confirm)
     return {"ok": False, "reason_codes": ["ORCHESTRATION_ADAPTER_INPUT_INVALID"]}
 
 

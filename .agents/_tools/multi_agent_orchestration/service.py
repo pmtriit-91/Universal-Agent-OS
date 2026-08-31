@@ -242,6 +242,22 @@ class OrchestrationService:
         finally:
             memory.release_lock(lock)
 
+    def _commit_with_current_graph(self, graph: Any, commit: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+        memory = ContextMemoryService(self._agent_root)
+        try:
+            lock = memory.acquire_lock()
+        except TransactionLockError as error:
+            return self._context_lock_failure(error)
+        try:
+            current = self._authorize_graph(graph, require_current=True)
+            if not current.get("ok"):
+                return current
+            if self._transactions.head_reader() != graph.get("source_commit"):
+                return self._service_failure("SERVICE_AUTHORITY_STALE")
+            return commit()
+        finally:
+            memory.release_lock(lock)
+
     def _validate_lease_authority(self, lease_or_binding: Any) -> dict[str, Any]:
         if not isinstance(lease_or_binding, dict):
             return self._service_failure("SERVICE_AUTHORITY_REQUIRED")
@@ -380,9 +396,12 @@ class OrchestrationService:
         authorized = self._authorize_graph(canonical.get("record"), require_current=True)
         if not authorized.get("ok"):
             return authorized
-        graph = canonical["record"]
-        authorities = [(None, {"project_id": graph["project_id"], "task_id": node["task_id"], "task_sha256": node["task_sha256"], "scope_sha256": node["scope_sha256"]}) for node in graph["nodes"]]
-        return self._commit_with_current_authorities(authorities, lambda _authority: self._graph_repair.apply_repair(plan, True, test_fail_stage=test_fail_stage))
+        return self._commit_with_current_graph(
+            canonical["record"],
+            lambda: self._graph_repair.apply_repair(
+                plan, True, test_fail_stage=test_fail_stage
+            ),
+        )
 
     def completion_eligibility(self, attempt: Any, validation: Any, lease: Any) -> dict[str, Any]:
         authority = self._validate_lease_authority(lease)
