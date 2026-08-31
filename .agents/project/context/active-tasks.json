@@ -13,16 +13,18 @@
         "docs/context/current-status.md",
         "docs/roadmap.md"
       ],
-      "base_commit": "e33b2eb48d5b6ea3cb151b0540f6cda90d62eb32",
+      "base_commit": "94887b6f63932ce1e545281afbbaee04b5adf39c",
       "status": "active",
       "claimed_at": "2026-08-31T03:11:39Z",
-      "updated_at": "2026-08-31T03:11:39Z",
+      "updated_at": "2026-08-31T03:40:53Z",
       "evidence": [
         "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
         "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
         "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
         ".agents/project/context/handoffs/handoff-97c573be10cf9a936040a168.json",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json"
       ]
     }
   ],
