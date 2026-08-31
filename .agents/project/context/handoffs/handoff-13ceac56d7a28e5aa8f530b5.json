@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "handoff-13ceac56d7a28e5aa8f530b5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-r1-cumulative-adversarial-review",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "0d94beb3671d0661d7783b5f1f4f63c755b01ece",
+  "created_at": "2026-08-31T03:44:59Z",
+  "verified_outcomes": [
+    "Fresh R1 falsification passed 419/419 assertions across 34/34 drivers, attempt one, zero automatic retry and zero timeout, with exact R2.3 provenance SHA-256 9ee0d52c511006cbe8b1a6a37a0a5c338a60743a25b62151391d41a1f0e6cffd.",
+    "RB-S1, RB-S2, RB-S3, Root A, closed-root regressions, migration termination, archived graph current-authority bypass and claim inflation were challenged; no NEW_ROOT was observed.",
+    "The earlier adapter parity discrepancy did not reproduce: fresh R1 observed 12/12 while retaining the historical disclosure; no source mutation or automatic retry was used to erase it.",
+    "Correlated Final Review returned PASS with zero Critical, Important or Minor finding; reviewer/model/repository/oracle correlation is disclosed and role count is not claimed as independence.",
+    "Current cumulative gate is PASS_AFTER_REMEDIATION and authorizes only H1 terminal alignment to the exact post-R2.3 audit-pending ceiling.",
+    "Hosted dispatch count remains zero; no AOS-17 completion, Team Lead acceptance, Local-Verified Baseline acceptance, verified release or AOS-18 authority was created."
+  ],
+  "unresolved_risks": [
+    "H1 must align phase charter, roadmap, current status, terminal handoff, evidence registry and canonical Context projections before final return.",
+    "Hosted Ubuntu/macOS/Windows proof remains owner-deferred to AOS-19 and blocks hosted, multi-platform and verified-release claims.",
+    "Team Lead post-R2.3 audit remains the external acceptance authority; correlated local review cannot replace that adjudication.",
+    "Malicious direct-filesystem writers, distributed execution, non-Git operation, unbounded history growth and real-host field behavior remain outside the declared evidence envelope."
+  ],
+  "next_action": "Refresh Context Memory, claim bounded H1 terminal alignment, set only AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT, run terminal doctors/verification, and do not push or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "b803aa0efb5073a3fe68f190331046ea4e8cc864dccbe118bc455031b63665c8",
+      "git_commit": "0d94beb3671d0661d7783b5f1f4f63c755b01ece"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "3926ce6d0d504f3eb30aa33a019cbda81d1889e57fa25d70d1a82f48c565dff9",
+      "git_commit": "0d94beb3671d0661d7783b5f1f4f63c755b01ece"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+      "sha256": "84424c3b2fb168a814d81e380f5268cb186d0dfb3008a7102e1adeced22bce51",
+      "git_commit": "0d94beb3671d0661d7783b5f1f4f63c755b01ece"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-97c573be10cf9a936040a168.json",
+      "sha256": "1c0a32badc26a5e6c8c9885649ce0dc98650a9c72f707e82f652055b8987dfb9",
+      "git_commit": "0d94beb3671d0661d7783b5f1f4f63c755b01ece"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+      "sha256": "e16b3f08aa515fff3ab0b2037a76728782658791b85a127ee8dffa63bfca7ae0",
+      "git_commit": "0d94beb3671d0661d7783b5f1f4f63c755b01ece"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+      "sha256": "0a19ccb627d62fddee63b48cab2567c5cacbfc8c72e39101098a3865d07116ea",
+      "git_commit": "0d94beb3671d0661d7783b5f1f4f63c755b01ece"
+    }
+  ],
+  "content_sha256": "e56ab81fbdb004e992eb934c6e646c13d1a8f980054d601d8fa9327ed928517b"
+}
