@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-3-r1-cumulative-adversarial-review",
+      "title": "Falsify the complete AOS-17 R2.3 remediation envelope",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md"
+      ],
+      "base_commit": "e33b2eb48d5b6ea3cb151b0540f6cda90d62eb32",
+      "status": "active",
+      "claimed_at": "2026-08-31T03:11:39Z",
+      "updated_at": "2026-08-31T03:11:39Z",
+      "evidence": [
+        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+        ".agents/project/context/handoffs/handoff-97c573be10cf9a936040a168.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
