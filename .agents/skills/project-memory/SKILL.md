@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-b1-exact-bound-bootstrap` — Enable count-neutral canonical graph bootstrap at the exact live limit (owner: `Agent OS Codex`, base: `18af51983f1f`)
+- `aos17-r2-4-b1-exact-bound-bootstrap` — Enable count-neutral canonical graph bootstrap at the exact live limit (owner: `Agent OS Codex`, base: `173a83525488`)

@@ -11,17 +11,19 @@
         ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "18af51983f1f5ab7d6f5aad9a57e9313dd898778",
+      "base_commit": "173a83525488321d29b7c83e7f1fcecd4c2fd824",
       "status": "active",
       "claimed_at": "2026-08-31T10:32:14Z",
-      "updated_at": "2026-08-31T10:32:14Z",
+      "updated_at": "2026-08-31T10:36:52Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-85a71e766fae8636ec3e7456.json",
         "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
         ".agents/_tools/multi_agent_orchestration/graph_precommit.py",
         ".agents/_tools/multi_agent_orchestration/graph_repair.py",
         ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py"
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
