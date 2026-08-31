@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c56db6479bca924c3275e592",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-4-i1b-verification-fixture-alignment",
+  "from_owner": "codex",
+  "to_owner": "",
+  "base_commit": "e85b335d6a2536289fa61431114f4fc16e775401",
+  "created_at": "2026-08-31T16:40:13Z",
+  "verified_outcomes": [
+    "I1B aligned the three V1 verification fixtures with the plural identity invariant without production source mutation: exact lease and attempt IDs are used, generic transaction tests use a non-identity-bound namespace, and the corrupt lease remains identity-consistent but schema-invalid.",
+    "Focused adversarial, generic transaction, lease-admission and plural-identity drivers pass 52/52; expanded transaction and identity regression passes 107/107, including Root-A certificate-capacity 15/15.",
+    "Core verification passes 568/568; Capacity is ADMITTED at four paths, net three test lines, no new driver or case, and Final Review found no causal contradiction, NEW_ROOT or authority expansion."
+  ],
+  "unresolved_risks": [
+    "Fresh integrated O1-O12, behavioral, portability and package/update evidence remains owned by successor V1B; no phase acceptance claim is made here."
+  ],
+  "next_action": "Refresh Context, claim V1B on the new content checkpoint, run every required verification tuple exactly once with watchdogs and zero automatic retry, then persist machine-readable R2.4 evidence.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
+      "sha256": "e9b4ea671221dba6d562baede08568e7e7c9c1a2c449089f759aa1d7354a6f65",
+      "git_commit": "e85b335d6a2536289fa61431114f4fc16e775401"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+      "sha256": "705d34012a8befb0c3643a78fe3ebe1a63e260595f0a7397b905c4fbfb4c0bc0",
+      "git_commit": "e85b335d6a2536289fa61431114f4fc16e775401"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
+      "sha256": "a9bd9198d725396954cfba94bcc9bffaeaa82f1e2bde5b0d29e06188c92a09e7",
+      "git_commit": "e85b335d6a2536289fa61431114f4fc16e775401"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+      "sha256": "5030ede06f3cbf8fd4b824b54bbde7ab31a8907cfede633aa178ed704a2ca4cb",
+      "git_commit": "e85b335d6a2536289fa61431114f4fc16e775401"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ae302c43c7bd027505286abd441f9e94e112771f0f5f386723e7489cb483c161",
+      "git_commit": "e85b335d6a2536289fa61431114f4fc16e775401"
+    }
+  ],
+  "content_sha256": "9595b46d7b04962273ccb142f633a8cdf1aca72db89e844789e67b43dd1bcd9b"
+}

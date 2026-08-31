@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-4-i1b-verification-fixture-alignment",
-      "title": "AOS-17 R2.4 I1B align verification fixtures with plural identity invariant",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
-        ".agents/_tools/multi_agent_orchestration/test_transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "b333b9f06f4d93bab1e53d20be2dbb3fb35105cc",
-      "status": "active",
-      "claimed_at": "2026-08-31T16:34:58Z",
-      "updated_at": "2026-08-31T16:36:51Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-5d8255e378d506dd4095e0fb.json",
-        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
-        ".agents/_tools/multi_agent_orchestration/test_adversarial.py",
-        ".agents/_tools/multi_agent_orchestration/test_transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_lease_admission.py",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "5c3dc416522adc34b61c3bdd6fbe0944f5d1c4803b910a3394d6c461a595bfaf"
+    "sha256": "5ee186a572215500c34c2b8381fe550ee2b6f3c297a22653eb683bfc27ecf17d"
   }
 }
