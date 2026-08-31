@@ -419,6 +419,8 @@ class RetirementTransactions:
                     raise OSError("injected failure after generation anchor")
                 _atomic(head_path, document_bytes(generation["head"]))
                 pending_path.unlink()
+                if test_fail_stage == "after-generation-head" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
+                    raise OSError("injected failure after generation head")
             if _hash((history / "record.json").read_bytes()) != plan["input"]["record_sha256"] or _hash((history / "retirement.json").read_bytes()) != index["retirement_sha256"]:
                 raise OSError("history verification failed")
             live.unlink()
@@ -742,6 +744,43 @@ class RetirementTransactions:
         if head_state[0] is not None and prior_head is None:
             return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
         prior_generation = prior_head["maximum_generation"] if prior_head is not None else 0
+        if prior_head is not None and prior_generation > record["generation"]:
+            if pending is not None or anchor_state[0] is None:
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+            try:
+                anchor = json.loads(anchor_state[0].decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+            anchor_fields = {"schema_version", "project_id", "task_id", "record_id", "retirement_id", "retirement_sha256", "head_sha256", "content_sha256"}
+            if (
+                not isinstance(anchor, dict)
+                or set(anchor) != anchor_fields
+                or anchor.get("schema_version") != 1
+                or anchor.get("content_sha256") != content_hash(anchor)
+                or document_bytes(anchor) != anchor_state[0]
+                or anchor.get("project_id") != authority["project_id"]
+                or anchor.get("task_id") != task_id
+                or anchor.get("record_id") != record_id
+                or anchor.get("retirement_id") != receipt["retirement_id"]
+                or anchor.get("retirement_sha256") != history["retirement_sha256"]
+                or re.fullmatch(r"[0-9a-f]{64}", str(anchor.get("head_sha256"))) is None
+            ):
+                return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
+            return {
+                "ok": True,
+                "phase": "finish-older-history",
+                "task_id": task_id,
+                "pending_target": pending_target,
+                "pending_before_sha256": None,
+                "anchor_target": anchor_target,
+                "anchor_before_sha256": anchor_state[1],
+                "anchor": anchor,
+                "anchor_after_sha256": anchor_state[1],
+                "head_target": head_target,
+                "head_before_sha256": head_state[1],
+                "head": prior_head,
+                "head_after_sha256": head_state[1],
+            }
         if prior_head is None and record["generation"] != 1:
             return _failure("DURABLE_LEASE_GENERATION_CONFLICT")
         if prior_generation >= record["generation"]:
@@ -1030,7 +1069,7 @@ class RetirementTransactions:
             }
             if not isinstance(generation, dict) or set(generation) != generation_fields:
                 return False
-            if action == "finish-lease-retirement" and generation.get("phase") != "finish-history":
+            if action == "finish-lease-retirement" and generation.get("phase") not in {"finish-history", "finish-older-history"}:
                 return False
             if action == "discard-lease-pending" and (
                 generation.get("phase") != "discard-pending"
@@ -1129,7 +1168,10 @@ class RetirementTransactions:
             }
             receipt["content_sha256"] = content_hash(receipt)
             _atomic(self.transactions.runtime / "durable-retirement-recovery" / plan["plan_id"] / "receipt.json", _json_bytes(receipt))
-            return {"ok": True, "receipt": receipt, "terminal": terminal.get("terminal", {"status": status})}
+            result = {"ok": True, "receipt": receipt, "terminal": terminal.get("terminal", {"status": status})}
+            if generation is not None and generation.get("phase") == "finish-older-history":
+                result["reason_codes"] = ["DURABLE_LEASE_OLDER_RETIREMENT_FINALIZED"]
+            return result
         except OSError:
             return _failure("DURABLE_RETIREMENT_RECOVERY_INTERRUPTED")
         finally:

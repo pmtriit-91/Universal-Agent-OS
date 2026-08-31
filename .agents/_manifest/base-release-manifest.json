@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-4-b1-exact-bound-bootstrap-r1",
-  "created_at": "2026-08-31T10:36:21Z",
+  "release_id": "aos17-r2-4-l1-monotonic-lease-cleanup-r1",
+  "created_at": "2026-08-31T10:50:25Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c27ff26ae3feb5db7f36a584e1355f7710a5b3e4"
+    "created_from_repository_head": "a653a801666f00e337cf115f263f736e21c78313"
   },
   "excluded_scopes": [
     "project/**",
@@ -1345,7 +1345,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "78987ba94280653c5c24e4dee94971734e63a876348a2edbe66d35d03ce04758"
+      "sha256": "86eb471b5a9b4cd2467cfc6226072c1f45bd6843c290662edda7616b72f9e26f"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1591,6 +1591,11 @@
       "path": "_tools/multi_agent_orchestration/test_live_inventory.py",
       "type": "file",
       "sha256": "1f9173b8b919f51beaf86cd8b06b8e6a4b4bc968090c1346261dbb8e5f911fa3"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_older_lease_retirement_cleanup.py",
+      "type": "file",
+      "sha256": "e5585fb1f64b2c2c376a9ce038a2383886a983b880e9f98f80a1ae0921317c76"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_plural_identity.py",
