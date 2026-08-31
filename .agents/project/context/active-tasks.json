@@ -11,16 +11,19 @@
         ".agents/_tools/multi_agent_orchestration/test_graph_precommit_storage.py",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "514977c47a5f2e18b4a22d4bd29b877706279d2b",
+      "base_commit": "398b11f2c20a965a9be2e61425fb9b66a099c824",
       "status": "active",
       "claimed_at": "2026-08-31T09:55:41Z",
-      "updated_at": "2026-08-31T09:55:41Z",
+      "updated_at": "2026-08-31T09:58:37Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-6925a4a777227ac9babd59f6.json",
         "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
         ".agents/_tools/multi_agent_orchestration/graph_repair.py",
         ".agents/_tools/multi_agent_orchestration/transactions.py",
-        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py"
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+        ".agents/_tools/multi_agent_orchestration/graph_precommit.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_precommit_storage.py",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],

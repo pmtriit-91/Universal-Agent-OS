@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-g1a1-precommit-storage` — Build the bounded durable graph bootstrap precommit storage contract (owner: `Agent OS Codex`, base: `514977c47a5f`)
+- `aos17-r2-4-g1a1-precommit-storage` — Build the bounded durable graph bootstrap precommit storage contract (owner: `Agent OS Codex`, base: `398b11f2c20a`)
