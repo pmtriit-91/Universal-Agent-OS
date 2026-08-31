@@ -15,10 +15,10 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "d4d652a0ed0d4fe61baf277eefbf4fdd7088a54b",
+      "base_commit": "a4f54b9ceaefdc704c973d49769255e492b8775b",
       "status": "active",
       "claimed_at": "2026-08-31T09:13:43Z",
-      "updated_at": "2026-08-31T09:13:43Z",
+      "updated_at": "2026-08-31T09:16:53Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
@@ -28,7 +28,13 @@
         ".agents/_tools/multi_agent_orchestration/graph_repair.py",
         ".agents/_tools/multi_agent_orchestration/transactions.py",
         ".agents/_tools/multi_agent_orchestration/retirement.py",
-        ".agents/_tools/multi_agent_orchestration/service.py"
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-graph-maintenance-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-lease-convergence-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-verification-closeout-subplan.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ],

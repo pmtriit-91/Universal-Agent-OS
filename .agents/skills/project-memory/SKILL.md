@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-s0-governance-freeze` — Freeze AOS17-R2.4 Root-B convergence and identity closeout governance (owner: `Agent OS Codex`, base: `d4d652a0ed0d`)
+- `aos17-r2-4-s0-governance-freeze` — Freeze AOS17-R2.4 Root-B convergence and identity closeout governance (owner: `Agent OS Codex`, base: `a4f54b9ceaef`)
