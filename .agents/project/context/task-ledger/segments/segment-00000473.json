@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000473",
+  "sequence": 473,
+  "records": [
+    {
+      "id": "aos17-r2-3-gl5-adapter-compatibility-parity",
+      "title": "Verify graph repair adapter compatibility and portability parity",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e0092f4d9bd57deb973c38f29540cee764f46344",
+      "status": "handed-off",
+      "claimed_at": "2026-08-31T01:31:38Z",
+      "updated_at": "2026-08-31T01:34:47Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3302be45d5fa13b743588f2b.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_b5_adapter_retirement_parity.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        ".agents/_tools/release_packaging/test_release_package.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000472",
+  "successor": null
+}

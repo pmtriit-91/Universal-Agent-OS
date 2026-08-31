@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "id": "handoff-03dcb993943a8b370bb556d2",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-gl5-adapter-compatibility-parity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "e0092f4d9bd57deb973c38f29540cee764f46344",
+  "created_at": "2026-08-31T01:34:47Z",
+  "verified_outcomes": [
+    "Read-only adapter inventory confirmed CLI and MCP each construct a fresh OrchestrationService per dispatch and currently expose only generic orchestration read, state, recovery and retirement envelopes.",
+    "Graph bootstrap candidate authority is intentionally in-memory and must not be reconstructed or weakened merely for adapter symmetry; no new bootstrap public surface is justified.",
+    "Graph repair planning can use durable canonical state, but confirmed repair on a fresh service requires current task authority to be issued inside the same service before _commit_with_current_authorities; therefore service.py is a required GL5 implementation dependency.",
+    "No production source was mutated under this underscoped claim, and its capacity measurement remained ADMITTED at 0/500."
+  ],
+  "unresolved_risks": [
+    "The successor GL5 claim must include service.py and prove fresh service, CLI and MCP repair parity without weakening current membership or issued-authority semantics.",
+    "Bootstrap remains direct-service-only unless repository evidence establishes an already exposed equivalent safe operation; do not invent a public surface for symmetry."
+  ],
+  "next_action": "After Context Memory is FRESH, open a corrected finite GL5 claim including service.py, the two existing adapters, one focused parity driver, topology and generated manifest.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-3302be45d5fa13b743588f2b.json",
+      "sha256": "3318d7fdcdfb67dcd89fdb7f48a444bdffe70f304e0622f794dd1d12bb2bf5c0",
+      "git_commit": "e0092f4d9bd57deb973c38f29540cee764f46344"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-graph-lifecycle-repair-subplan.md",
+      "sha256": "c8fde63f0579e3b602512742da38afc4a7966fd4bb7fe9d1deee44f94698a2f9",
+      "git_commit": "e0092f4d9bd57deb973c38f29540cee764f46344"
+    },
+    {
+      "path": ".agents/_tools/agent_os_cli.py",
+      "sha256": "650fd3799eac01e531cd8826e0db8a298ed8d1b2ded0426f627d9ba6bb7b7c2a",
+      "git_commit": "e0092f4d9bd57deb973c38f29540cee764f46344"
+    },
+    {
+      "path": ".agents/_tools/agent_os_mcp_server.py",
+      "sha256": "f1cda6c0943ad23d52b5221467f2d36c3da9d8dcbcc65fd21defb71cd9f02c26",
+      "git_commit": "e0092f4d9bd57deb973c38f29540cee764f46344"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "aeeb4f956c38faa5d099d07250190afcacdf14006508c18baf5796d1fdaf0905",
+      "git_commit": "e0092f4d9bd57deb973c38f29540cee764f46344"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_b5_adapter_retirement_parity.py",
+      "sha256": "6edf52dbfcf3d6edb9c7829e91d0a28ec2d58c1bb4e290a733039870acd27a1b",
+      "git_commit": "e0092f4d9bd57deb973c38f29540cee764f46344"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+      "sha256": "813e54b8c41241c38197e19e8c7fa9eb4753677f2d76e8e4814abe11ec952962",
+      "git_commit": "e0092f4d9bd57deb973c38f29540cee764f46344"
+    }
+  ],
+  "content_sha256": "407a734e2e7cb574305177e3668b7cff8c6f025be015ca17c45e799c2ea88f49"
+}
