@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.3-FULL-GOAL-FINAL-2026-08-29",
+  "task_id": "aos17-r2-3-v1e-versioned-verification-evidence",
+  "observed_at": "2026-08-31T03:00:15Z",
+  "verdict": "PASS_LOCAL_DECLARED_ENVELOPE",
+  "claim_boundary": {
+    "statement": "Zero observed critical failure in the declared local R2.3 verification envelope.",
+    "does_not_mean": [
+      "AOS-17 complete or accepted",
+      "Team Lead post-R2.3 audit passed",
+      "Local-Verified Baseline accepted",
+      "verified release",
+      "hosted or three-OS proof",
+      "absolute guarantee outside the observed sample"
+    ],
+    "hosted_dispatch_count": 0,
+    "automatic_retry_count": 0
+  },
+  "source_tuple": {
+    "full_goal_start_head": "a0167adfef5fd27e317d2810170d591d45cdc181",
+    "historical_r2_1_head": "681ceb53b43a3247c324ae3ea786d1c3194b0c90",
+    "verification_head": "2240623c6dd6a567d8ad31184b4bade37e7951e2",
+    "branch": "main",
+    "packet_sha256": "44dcea432ddbb6e3ff8fd26fe8dd5928f76df28ae3dadd0e0b5fe2ccce4bdd95",
+    "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "eval_registry_cases": 68,
+    "input_manifest_sha256": "a01b5b64eac0b100b8d53a743e7133314fe6edb9fbf828b5bd98a6444fd33aab",
+    "input_manifest_release_id": "aos17-r2-3-v1x-cross-version-closeout-r1",
+    "input_manifest_entries": 560,
+    "v1x_content_commit": "633f5689693f4086c903b8bad5968132b30cda6f",
+    "v1x_manifest_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+  },
+  "fresh_results": {
+    "full_orchestration": {
+      "passed": 814,
+      "total": 814,
+      "drivers_passed": 60,
+      "drivers_total": 60,
+      "discovery": ".agents/_tools/multi_agent_orchestration/test_*.py",
+      "attempts_per_driver": 1,
+      "automatic_retries": 0,
+      "execution": "clean final-registry aggregate on verification_head"
+    },
+    "focused_r2_3": {
+      "passed": 154,
+      "total": 154,
+      "automatic_retries": 0,
+      "breakdown": {
+        "durable_retirement_recovery": "15/15",
+        "durable_lease_retirement_recovery": "16/16",
+        "durable_graph_supersession_recovery": "13/13",
+        "graph_supersession_runtime_recovery": "7/7",
+        "attempt_handoff_closure": "18/18",
+        "graph_provenance": "12/12",
+        "graph_capacity": "8/8",
+        "graph_supersession_apply": "8/8",
+        "graph_history_retirement": "7/7",
+        "cross_version_closeout": "4/4",
+        "graph_repair_adapter_parity": "13/13",
+        "graph_legacy_repair": "14/14",
+        "orchestration_portability_recovery": "19/19"
+      }
+    },
+    "root_A": {
+      "passed": 32,
+      "total": 32,
+      "certificate_capacity_transactions": "15/15",
+      "certificate_capacity_compatibility": "17/17",
+      "automatic_retries": 0
+    },
+    "behavioral": {
+      "passed": 67,
+      "total": 67,
+      "registry_cases": 68,
+      "selection": "all except continuity-offline-portability, covered by standalone portability",
+      "checkpoint_head": "94915900dc29f12caad712a8417548ef6942eddc",
+      "post_checkpoint_delta": "test, topology and manifest evidence only; no production behavior mutation",
+      "automatic_retries": 0,
+      "summary_json_sha256": "79a6c8a10d46e1996ca29eeb729dc73ee5bff2b0885cce96a3c665d19b0dc510",
+      "summary_markdown_sha256": "57b80fed186c1a3411f1e0a10a8f882afe5afdf2c5b4636a28c0c1a0d036b76e"
+    },
+    "standalone_portability": {
+      "passed": 83,
+      "total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "selection_complete": true,
+      "aggregate_parity": true,
+      "checkpoint_head": "94915900dc29f12caad712a8417548ef6942eddc",
+      "automatic_retries": 0,
+      "summary_json_sha256": "e747a61bb222b72eda44d72fea4884946e949c1c64c4410c476ec3699dbeee8b",
+      "summary_markdown_sha256": "4ca48ec6b8a6c49e37412d55373596a4adf3ec02bb0710b1f241e2da7ef3a95c"
+    },
+    "package_update_preservation": {
+      "passed": 13,
+      "total": 13,
+      "automatic_retries": 0,
+      "breakdown": {
+        "release_package_purity": "1/1",
+        "package_apply_explicit_and_auto_rollback": "2/2",
+        "application_owned_state_preservation": "10/10"
+      }
+    }
+  },
+  "prior_consumed_tuple_disclosure": {
+    "status": "PASS_AFTER_REMEDIATION_SUPERSEDED_BY_CLEAN_FINAL_AGGREGATE",
+    "checkpoint_head": "94915900dc29f12caad712a8417548ef6942eddc",
+    "registry_at_checkpoint": "59 drivers / 810 cases",
+    "observation": "The consumed fail-fast tuple reported test_b5_adapter_retirement_parity.py as 10/12, failing B5B1-07 and B5B1-09.",
+    "diagnosis": "Immediate detailed direct/CLI/MCP comparison observed identical plans and receipts with ok=true and no source mutation; both assertions passed in the final clean 60-driver aggregate.",
+    "policy": "No automatic retry was used; the discrepancy remains a dependent finding for cumulative review."
+  },
+  "mandatory_oracle_matrix": {
+    "A": {
+      "status": "VERIFIED",
+      "claim": "Eligible ordinary retirement converges after HISTORY publication and complete runtime loss; changed LIVE, residue and finalized-history states are guarded.",
+      "witness": "test_durable_retirement_recovery.py 15/15"
+    },
+    "B": {
+      "status": "VERIFIED",
+      "claim": "Lease pending, anchor and head crash windows converge after runtime deletion without generation reuse; next generation progresses.",
+      "witness": "test_durable_lease_retirement_recovery.py 16/16"
+    },
+    "C": {
+      "status": "VERIFIED",
+      "claim": "Graph supersession crash windows converge or conflict deterministically after runtime loss.",
+      "witness": "test_durable_graph_supersession_recovery.py 13/13; test_graph_supersession_recovery.py 7/7"
+    },
+    "D": {
+      "status": "VERIFIED",
+      "claim": "Attempt closure accepts only exact admitted successor or current committed canonical handoff with matching project/task/hash and valid terminal time; live dependency and capacity behavior remain guarded.",
+      "witness": "test_attempt_handoff_closure.py 18/18"
+    },
+    "E": {
+      "status": "VERIFIED",
+      "claim": "A retired graph cannot regain current-use authority through the same-service issued cache.",
+      "witness": "test_graph_provenance.py 12/12, including stale issued-cache rejection"
+    },
+    "F": {
+      "status": "VERIFIED",
+      "claim": "Production LIVE graph capacity is 256; 255 to 256 succeeds, public distinct 257 fails before residue, existing and retirement operations remain usable.",
+      "witness": "test_graph_capacity.py 8/8"
+    },
+    "G": {
+      "status": "VERIFIED",
+      "claim": "Generation is a non-authoritative label; equal, lower and schema-maximum generations do not elect currentness or a winner, while exact canonical proof controls mutation.",
+      "witness": "test_graph_supersession_apply.py 8/8; test_graph_history_retirement.py 7/7"
+    },
+    "H": {
+      "status": "VERIFIED",
+      "claim": "Exact archived R2.1 producer persists 258 individually admitted graphs; current explicit bootstrap and repair decrease 258 to 257 to 256, with negative guards.",
+      "witness": "test_r2_3_cross_version_closeout.py H01/H02 within 4/4; historical schema SHA-256 26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1"
+    },
+    "I": {
+      "status": "VERIFIED",
+      "claim": "Current pre-R2.3 public overgrowth is reproduced by the frozen start-gate fixture and the same bounded repair strictly decreases current-format inventory.",
+      "witness": "S0 handoff handoff-cc0db6215acf6959e3320c1e; test_graph_legacy_repair.py 14/14; adapter parity 13/13"
+    },
+    "J": {
+      "status": "VERIFIED",
+      "claim": "Actual certificate 4097 terminal retirement survives runtime loss; durable recovery creates no 4098 and generation 2 progresses.",
+      "witness": "test_r2_3_cross_version_closeout.py J01/J02 within 4/4; Root A 32/32"
+    },
+    "K": {
+      "status": "VERIFIED",
+      "claim": "Application-owned HISTORY and repair authority survive package/update/explicit or automatic rollback, while omitted runtime is recreatable.",
+      "witness": "package, update and application-state preservation 13/13"
+    }
+  },
+  "frozen_semantic_results": {
+    "RB_S1": "Exact bounded application-owned HISTORY is sufficient for supported ordinary, lease and graph convergence after runtime loss; runtime indexes are accelerators, not authority.",
+    "RB_S2": "Failed or cancelled attempt retirement requires an exact admitted successor or exact current Git-durable canonical handoff at or after ended_at; neither path grants retry or execution authority.",
+    "RB_S3": "Candidate issuance is separate from durable current membership; every distinct-create path enforces LIVE=256; generation is non-authoritative; legacy overgrowth repair is explicit, bounded and strictly decreasing."
+  },
+  "artifact_hashes": {
+    "service_py": "b53b16e5b1e53d5790fb97d029a084d77c81a3681e55e2b2a76d3b981a04c199",
+    "retirement_py": "78987ba94280653c5c24e4dee94971734e63a876348a2edbe66d35d03ce04758",
+    "graph_supersession_py": "633511ef6bb2903b4022c093304956d4de1a9394aa235050e45ea14631e7f7d3",
+    "graph_repair_py": "fb8430ce65b63b614d1de07f865d44bba223bfa530e787c963cdcf48f2b3d6e7",
+    "transactions_py": "a80011ce8502769c9bff2475c507a576545d5f34638ee324acf756a2e0c29b93",
+    "cli_py": "ec79d419097defc62caada377808f8eabf9212967f0d23829717ff3c76cd82e7",
+    "mcp_py": "2c46acca09099c870fe00f609540d188e15b87eeac1fa025a6e528464e7d20e9",
+    "graph_schema": "26699b97006cb82121625bc0f8b5004afa1100ce87127df5ba980c10650231b1",
+    "preliminary_v1_handoff": "b25edbc4ce28b42ba86246836e87fefd874b8516fe8f725405f41cf2e767781d",
+    "v1x_handoff": "52d1ac65f3946c69518bdb2597a9e2d427fdb114ff03d9360e01042050c80c28"
+  },
+  "doctors": {
+    "lifecycle": {"ok": true, "state": "BOUND", "agent_os_version": "9.1.0"},
+    "core": {"ok": true, "manifest_entries": 560},
+    "genesis": {"ok": true, "state": "confirmed", "revision": 2, "source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9", "constitutional_authority_available": true},
+    "context_memory": {"ok": true, "state": "FRESH", "task_count": 1, "raw_conversation_stored": false}
+  },
+  "review_boundary": {
+    "new_root": false,
+    "dependent_findings": [
+      "The earlier consumed 59-driver tuple's non-reproduced adapter parity discrepancy must be challenged in R1; it is not erased by the clean final aggregate.",
+      "All local reviewers share substantial model, repository-context and oracle correlation; role count is not evidence of independence."
+    ],
+    "next_gate": "Fresh R2.3 cumulative adversarial review R1",
+    "status_ceiling": "AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT"
+  }
+}
