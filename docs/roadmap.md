@@ -440,7 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **REMEDIATION_REQUIRED — R2.3 ROOT-B SUCCESSOR CLOSEOUT.**
+Trạng thái: **R2.3 CUMULATIVE REVIEW PASS — H1 TERMINAL ALIGNMENT AUTHORIZED.**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -474,7 +474,11 @@ successor-or-handoff và graph candidate/current/capacity/legacy repair. Numeric
 current pre-R2.3 graph overgrowth phải có finite strictly-decreasing repair. Finite
 authority:
 [`aos17-r2-3-root-b-successor-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md).
-Current status không mạnh hơn `REMEDIATION_REQUIRED`; AOS-18 vẫn unopened.
+S0–GL5 và V1 đã bounded handoff. V1 đạt local orchestration `814/814` trên
+`60/60` driver; current cumulative R1 đạt fresh `419/419` trên `34/34` driver,
+zero retry/timeout, `PASS_AFTER_REMEDIATION` và không có `NEW_ROOT`. Gate chỉ
+authorize H1 terminal alignment tới exact ceiling do packet đặt; AOS-18 vẫn
+unopened và Team Lead post-R2.3 audit vẫn là acceptance authority kế tiếp.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả
