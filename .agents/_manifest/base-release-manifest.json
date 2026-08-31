@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-3-v1-verification-r1",
-  "created_at": "2026-08-31T03:02:32Z",
+  "release_id": "aos17-r2-3-h1-terminal-alignment-r1",
+  "created_at": "2026-08-31T04:04:54Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a21ffd3ed4d05a7c0cba6bef203574dd10f3e05b"
+    "created_from_repository_head": "c483f396833d836b55b4c9a8a07d9a6c940ca95a"
   },
   "excluded_scopes": [
     "project/**",

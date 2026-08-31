@@ -8,7 +8,7 @@ R2.3 parent plan sở hữu node registry; Context Memory sở hữu active task
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS-17 `R2.3 CUMULATIVE REVIEW PASS — H1 TERMINAL ALIGNMENT AUTHORIZED`.** Team Lead
+- **`AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT`.** Team Lead
   final R2.3 authority pin exact start HEAD `a0167adf` và giữ scope trong Root B.
   Fresh start gate đạt Lifecycle `BOUND`, Genesis revision `2` confirmed, Context
   Memory `FRESH`, zero active task trước claim và AOS-18 unopened. Current
@@ -23,11 +23,11 @@ R2.3 parent plan sở hữu node registry; Context Memory sở hữu active task
   portability `83/83` trên `11/11` shard và package/update/application-state
   `13/13`. Current cumulative R1 fresh falsification đạt `419/419` trên `34/34`
   driver, attempt một, automatic retry/timeout `0`, verdict
-  `PASS_AFTER_REMEDIATION`, không có `NEW_ROOT`. R1 authorize đúng H1 terminal
-  alignment; reviewer relation vẫn correlated và Team Lead post-R2.3 audit là
-  acceptance authority kế tiếp. Không có phase completion, Team Lead acceptance,
-  hosted proof, verified release, accepted Local-Verified Baseline hoặc AOS-18
-  authority.
+  `PASS_AFTER_REMEDIATION`, không có `NEW_ROOT`. H1 đã align current status,
+  roadmap, phase charter, evidence registry, terminal handoff và Context projection;
+  reviewer relation vẫn correlated và Team Lead post-R2.3 audit là acceptance
+  authority kế tiếp. Không có phase completion, Team Lead acceptance, hosted proof,
+  verified release, accepted Local-Verified Baseline hoặc AOS-18 authority.
 
 - **Historical AOS-17 `R2.2 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD
   POST-R2.2 AUDIT`; không phải current acceptance authority.**
