@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-3-v1e-versioned-verification-evidence` — Bind the complete local R2.3 verification matrix (owner: `Agent OS Codex`, base: `365b7c431397`)
+- `aos17-r2-3-v1e-versioned-verification-evidence` — Bind the complete local R2.3 verification matrix (owner: `Agent OS Codex`, base: `dbe211424542`)

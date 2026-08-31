@@ -10,10 +10,10 @@
         "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "365b7c431397fe2178f9a844d556941523f50f69",
+      "base_commit": "dbe2114245429c9cfb80ee52caee16514131e3a4",
       "status": "active",
       "claimed_at": "2026-08-31T02:48:59Z",
-      "updated_at": "2026-08-31T02:48:59Z",
+      "updated_at": "2026-08-31T03:02:51Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-39976166b1875332e1f169b7.json",
         ".agents/project/context/handoffs/handoff-ae88dd9a8da8c6aefbc2b06d.json",
@@ -21,7 +21,9 @@
         "docs/evolution/aos-17/analysis/aos17-r2-3-root-b-successor-closeout-plan.md",
         ".agents/_tools/multi_agent_orchestration/topology.json",
         ".agents/evals/agent-os-evals.json",
-        ".agents/_manifest/base-release-manifest.json"
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
+        ".agents/_tools/multi_agent_orchestration/test_r2_3_cross_version_closeout.py"
       ]
     }
   ],
