@@ -10,16 +10,18 @@
         ".agents/project/context/hot.json",
         ".agents/skills/project-memory/SKILL.md"
       ],
-      "base_commit": "72eb5ba17ec636a472947a44addb69912473d9c9",
+      "base_commit": "ec9c547f50dc63797e44db46062b95b6903bc39a",
       "status": "active",
       "claimed_at": "2026-08-31T04:11:35Z",
-      "updated_at": "2026-08-31T04:11:35Z",
+      "updated_at": "2026-08-31T04:13:32Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-5972835d07c436c0c2e5a2da.json",
         "docs/evolution/aos-17/phase-charter.md",
         "docs/context/current-status.md",
         "docs/roadmap.md",
-        "docs/evolution/aos-17/handoff.md"
+        "docs/evolution/aos-17/handoff.md",
+        ".agents/project/context/hot.json",
+        ".agents/skills/project-memory/SKILL.md"
       ]
     }
   ],
