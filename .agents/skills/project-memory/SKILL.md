@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-g1a2-bootstrap-integration` — Integrate durable graph bootstrap precommit recovery and ambiguity guards (owner: `Agent OS Codex`, base: `c0d6dd5745a2`)
+- `aos17-r2-4-g1a2-bootstrap-integration` — Integrate durable graph bootstrap precommit recovery and ambiguity guards (owner: `Agent OS Codex`, base: `c84e1e1ca2c4`)
