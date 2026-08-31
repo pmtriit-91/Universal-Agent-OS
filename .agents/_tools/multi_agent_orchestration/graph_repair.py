@@ -579,7 +579,9 @@ class GraphRepairTransactions:
             state = self.transactions._current(live) if live is not None else None
             if live is None or admissions is None or state is None or state[1] not in {None, inputs["record_sha256"]}:
                 return _failure("GRAPH_REPAIR_STATE_CONFLICT")
-            if admissions.exists():
+            live_present = state[1] is not None
+            admissions_present = admissions.exists()
+            if admissions_present:
                 if admissions.is_symlink() or not admissions.is_dir():
                     return _failure("GRAPH_REPAIR_STATE_CONFLICT")
                 paths = sorted(admissions.iterdir())
@@ -589,6 +591,14 @@ class GraphRepairTransactions:
                     return _failure("GRAPH_REPAIR_STATE_CONFLICT")
                 if len(actual) != len(paths) or actual != inputs["admission_files"]:
                     return _failure("GRAPH_REPAIR_STATE_CONFLICT")
+            if not live_present and not admissions_present:
+                return {
+                    "ok": True,
+                    "reason_codes": ["GRAPH_REPAIR_ALREADY_APPLIED"],
+                    "disposition": "unchanged",
+                    "live_count_delta": 0,
+                    "retirement": history["receipt"],
+                }
             live.unlink(missing_ok=True)
             if test_fail_stage == "after-live-removal" and os.environ.get("AGENT_OS_TEST_MODE") == "1":
                 raise OSError("injected graph repair interruption")
@@ -596,7 +606,7 @@ class GraphRepairTransactions:
                 shutil.rmtree(admissions)
             if live.exists() or admissions.exists():
                 return _failure("GRAPH_REPAIR_VERIFY_FAILED")
-            runtime_receipt = {"schema_version": 1, "transaction_id": plan["plan_id"], "plan_id": plan["plan_id"], "status": "applied", "history_target": f"history/graph/{inputs['record_id']}", "live_count_delta": -1}
+            runtime_receipt = {"schema_version": 1, "transaction_id": plan["plan_id"], "plan_id": plan["plan_id"], "status": "applied", "history_target": f"history/graph/{inputs['record_id']}", "live_count_delta": -1 if live_present else 0}
             runtime_receipt["content_sha256"] = content_hash(runtime_receipt)
             _atomic(directory / "graph-repair-transaction-receipt.json", _json_bytes(runtime_receipt))
             return {"ok": True, "reason_codes": ["GRAPH_LEGACY_REPAIR_APPLIED"], "receipt": runtime_receipt, "retirement": history["receipt"]}

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-4-l1-monotonic-lease-cleanup-r1",
-  "created_at": "2026-08-31T10:50:25Z",
+  "release_id": "aos17-r2-4-r1-graph-repair-replay-r1",
+  "created_at": "2026-08-31T15:57:44Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a653a801666f00e337cf115f263f736e21c78313"
+    "created_from_repository_head": "06cf103717aa28172ade0369f5e2455e5591435c"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/graph_repair.py",
       "type": "file",
-      "sha256": "9a7ae8d1d69b1e4a2e32243eff41a948903c3250a44a84a38c527dcf1f010ae9"
+      "sha256": "6bf77ee5175de0028c85b0518cc6be00f2b2e48b5749729a4f8485d5622f252d"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
@@ -1536,6 +1536,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
       "type": "file",
       "sha256": "11b9ed255ca41b55b3b2217c37b0173c62f62235428cb58743157d0d32227815"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph_repair_replay.py",
+      "type": "file",
+      "sha256": "3452a02ddf837d72e121e8d7513bf3e8050c4f42e174d88b495a02a713d27001"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_repair_terminal_recovery.py",
