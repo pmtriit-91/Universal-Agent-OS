@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "handoff-39976166b1875332e1f169b7",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-3-v1x-cross-version-root-integration",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7",
+  "created_at": "2026-08-31T02:44:13Z",
+  "verified_outcomes": [
+    "V1X adds a direct source-backed synthetic cross-version witness: the exact historical R2.1 HEAD 681ceb53 producer persists 258 graphs through its public plan/apply path, and current repair strictly decreases the valid over-capacity state from 258 to 257 to 256.",
+    "V1X adds an actual 4097-certificate cross-root witness: after interrupted HISTORY publication and complete orchestration runtime loss, current durable lease recovery preserves exactly 4097 archived admissions, creates no 4098th certificate and permits generation 2 progress.",
+    "The focused cross-version driver passed 4/4; adjacent legacy graph repair, certificate compatibility, durable lease retirement recovery and graph repair adapter parity passed 60/60.",
+    "Capacity replay is ADMITTED at 251/500 source-test growth lines, two non-generated paths and unchanged direct tools root cardinality 40.",
+    "Independent Final Review returned PASS with no Critical, Important or Minor finding; the witness is explicitly synthetic and source-backed, not a captured user-runtime or hosted-platform claim.",
+    "Content commit is 633f5689693f4086c903b8bad5968132b30cda6f and manifest commit is fb406030 with release id aos17-r2-3-v1x-cross-version-closeout-r1; Core verifies 560/560 and lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "V1E must bind the complete A-K and Root A evidence matrix without inflating the segmented local aggregate into a clean single-attempt or hosted claim.",
+    "The initial orchestration aggregate consumed tuple observed two B5 adapter-retirement failures that did not reproduce under immediate detailed diagnostics; evidence must retain this as a dependent finding for R1 rather than erase it.",
+    "Hosted GitHub Actions remains owner-deferred until the free spending limit resets; hosted run count is zero and no hosted-platform acceptance claim is authorized."
+  ],
+  "next_action": "After Context Memory is FRESH, claim V1E as an evidence-only successor scoped to the versioned R2.3 verification JSON and generated release manifest; then run independent Final Review before R1.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-ae88dd9a8da8c6aefbc2b06d.json",
+      "sha256": "b25edbc4ce28b42ba86246836e87fefd874b8516fe8f725405f41cf2e767781d",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-3-verification-closeout-subplan.md",
+      "sha256": "0a19ccb627d62fddee63b48cab2567c5cacbfc8c72e39101098a3865d07116ea",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_3_cross_version_closeout.py",
+      "sha256": "6cdbd0486f1cfd9ece48b0ffd2d29d16ad5a849e23fe2c3edc468b6c63985084",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+      "sha256": "813e54b8c41241c38197e19e8c7fa9eb4753677f2d76e8e4814abe11ec952962",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+      "sha256": "4b4e28a7ae27ffd518444f7e93e6878c1f2384fba8ca22e870e8450a4fba8160",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_lease_retirement_recovery.py",
+      "sha256": "d75dd195ca588bb29e04f2770a08e72a8de046ae8f3067e53a6095da2cf28246",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
+      "sha256": "11b9ed255ca41b55b3b2217c37b0173c62f62235428cb58743157d0d32227815",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "53fc528d26b78da768c22f369ffc01561d37aecdd4a359502c0df703db23c4f1",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "a01b5b64eac0b100b8d53a743e7133314fe6edb9fbf828b5bd98a6444fd33aab",
+      "git_commit": "fb406030582e15188c9f52168bdf850e5ac8adc7"
+    }
+  ],
+  "content_sha256": "3830f5b558781511b3e43717e5cbe7688df5ba84f79cdc9433b28276c77f50ec"
+}
