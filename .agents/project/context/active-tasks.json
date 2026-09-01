@@ -12,10 +12,10 @@
         ".agents/_tools/multi_agent_orchestration/topology.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "fcec35c1d4d618ff9d7fd40b3dcc16b437e8d627",
+      "base_commit": "69ef84b9d0f069ed6922b4cfa56eb6a6df9d5a4e",
       "status": "active",
       "claimed_at": "2026-09-01T08:51:23Z",
-      "updated_at": "2026-09-01T08:51:23Z",
+      "updated_at": "2026-09-01T08:53:40Z",
       "evidence": [
         "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
         "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",

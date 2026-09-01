@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-5-c1-target-contract` — Implement exact orchestration state mutation-target contract (owner: `Agent OS Codex`, base: `fcec35c1d4d6`)
+- `aos17-r2-5-c1-target-contract` — Implement exact orchestration state mutation-target contract (owner: `Agent OS Codex`, base: `69ef84b9d0f0`)
