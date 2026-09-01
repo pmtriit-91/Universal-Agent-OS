@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000495",
+  "sequence": 495,
+  "records": [
+    {
+      "id": "aos17-r2-4-h1-terminal-alignment",
+      "title": "Align AOS-17 R2.4 terminal status and handoff",
+      "owner": "codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/handoff.md"
+      ],
+      "base_commit": "d152b405d1afdd8681d0e52fae42b8de4deed92b",
+      "status": "handed-off",
+      "claimed_at": "2026-09-01T02:05:43Z",
+      "updated_at": "2026-09-01T02:11:20Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-18f870c585af211879f20a90.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
+        "docs/work-governance-contract.md",
+        "/Users/phamminhtri/Desktop/documents/audit_gpt/Team_Lead_Final_Full_Goal_AOS17-R2.4.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/handoff.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000494",
+  "successor": null
+}
