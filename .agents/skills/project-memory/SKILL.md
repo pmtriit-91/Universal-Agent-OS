@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-h1-terminal-alignment` — Align AOS-17 R2.4 terminal status and handoff (owner: `codex`, base: `8bb8a6fd8ebb`)
+- `aos17-r2-4-h1-terminal-alignment` — Align AOS-17 R2.4 terminal status and handoff (owner: `codex`, base: `0e5c7f591b92`)
