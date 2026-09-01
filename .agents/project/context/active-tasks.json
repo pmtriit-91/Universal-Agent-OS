@@ -14,10 +14,10 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "c7d34ed3de9262d32c568bded70e968dba29ee9e",
+      "base_commit": "9fce5fc41dfc0c8871ac4ab9333b6a6dbbe0c882",
       "status": "active",
       "claimed_at": "2026-09-01T05:17:46Z",
-      "updated_at": "2026-09-01T05:17:46Z",
+      "updated_at": "2026-09-01T08:44:12Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md",
@@ -28,7 +28,12 @@
         ".agents/_tools/multi_agent_orchestration/transactions.py",
         ".agents/_tools/multi_agent_orchestration/service.py",
         ".agents/_tools/multi_agent_orchestration/recovery.py",
-        ".agents/_tools/multi_agent_orchestration/graph_repair.py"
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-verification-closeout-subplan.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ],
