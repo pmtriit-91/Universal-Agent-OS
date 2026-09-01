@@ -91,6 +91,7 @@
         "_tools/multi_agent_orchestration/contracts.py"
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_transactions.py",
+      "mutation_target_shard": "_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
       "graph_capacity_shard": "_tools/multi_agent_orchestration/test_graph_capacity.py"
     },
     {

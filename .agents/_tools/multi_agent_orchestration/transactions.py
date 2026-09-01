@@ -34,12 +34,14 @@ from multi_agent_orchestration.contracts import (
     admitted_certificate,
     build_admission_certificate,
     canonical_bytes,
+    classify_state_mutation_target,
     content_hash,
     document_bytes,
     validate_admission_certificate,
     validate_lease_generation_head,
     validate_record,
     validate_retirement_receipt,
+    validate_state_mutation_target,
 )
 from multi_agent_orchestration.leases import (
     expire_lease,
@@ -88,6 +90,34 @@ def _plural_identity_error(target: Any, document: Any) -> str | None:
         return None
     _kind, identifier = matched
     return None if parts[1][:-5] == document.get(identifier) else "ORCHESTRATION_TARGET_IDENTITY_MISMATCH"
+
+
+def _state_mutation_target_error(
+    target: Any,
+    document: Any,
+    *,
+    kind: str | None = None,
+) -> str | None:
+    """Apply the shared strict grammar only when the target is state-owned/shaped."""
+    identity_error = _plural_identity_error(target, document)
+    if identity_error is not None:
+        return identity_error
+    classified = classify_state_mutation_target(target, kind=kind)
+    if classified.get("classification") == "generic-non-state" and kind is None:
+        return None
+    resolved_kind = kind if kind in IDENTIFIERS else classified.get("kind")
+    identifier = IDENTIFIERS.get(str(resolved_kind))
+    record_id = document.get(identifier) if isinstance(document, dict) and identifier else None
+    reasons = (
+        validate_state_mutation_target(
+            target,
+            kind=str(resolved_kind),
+            record_id=record_id,
+        )
+        if identifier is not None
+        else ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
+    )
+    return reasons[0] if reasons else None
 
 
 def _atomic(path: Path, value: bytes) -> None:
@@ -407,8 +437,13 @@ class OrchestrationTransactions:
         return None
 
     def _prepare_certificate(self, operation: str, kind: str, relative: str, document: dict[str, Any], before: bytes | None, transaction_id: str, plan_id: str, context_authority_sha256: str) -> dict[str, Any]:
+        identifier = IDENTIFIERS.get(kind)
+        if identifier is None:
+            return _failure("ADMISSION_INPUT_INVALID")
+        target_error = _state_mutation_target_error(relative, document, kind=kind)
+        if target_error is not None:
+            return _failure(target_error)
         authority = self._authority()
-        identifier = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}[kind]
         if authority is None:
             return _failure("ADMISSION_AUTHORITY_UNAVAILABLE")
         if SHA256.fullmatch(str(context_authority_sha256)) is None:
@@ -460,6 +495,9 @@ class OrchestrationTransactions:
             raise OSError("certificate verification failed")
 
     def _commit_record(self, operation: str, kind: str, identifier: str, relative: str, document: dict[str, Any], context_authority_sha256: str) -> dict[str, Any]:
+        target_error = _state_mutation_target_error(relative, document, kind=kind)
+        if target_error is not None:
+            return _failure(target_error)
         target = self._target(relative)
         current = self._current(target) if target is not None else None
         if target is None or current is None:
@@ -840,9 +878,9 @@ class OrchestrationTransactions:
             return _failure("TRANSACTION_PATH_UNSAFE")
         if not isinstance(document, dict):
             return _failure("TRANSACTION_DOCUMENT_INVALID")
-        identity_error = _plural_identity_error(target, document)
-        if identity_error is not None:
-            return _failure(identity_error)
+        target_error = _state_mutation_target_error(target, document)
+        if target_error is not None:
+            return _failure(target_error)
         try:
             after = _json_bytes(document)
         except (TypeError, ValueError):
@@ -889,9 +927,9 @@ class OrchestrationTransactions:
             return None, "PLAN_INTEGRITY_FAILED"
         path = self._target(inputs["target"])
         expires = _timestamp(inputs.get("expires_at"))
-        identity_error = _plural_identity_error(inputs.get("target"), inputs.get("document"))
-        if identity_error is not None:
-            return None, identity_error
+        target_error = _state_mutation_target_error(inputs.get("target"), inputs.get("document"))
+        if target_error is not None:
+            return None, target_error
         if (
             path is None
             or not isinstance(inputs.get("document"), dict)
@@ -935,6 +973,28 @@ class OrchestrationTransactions:
         validated, error = self._validate(plan)
         if validated is None:
             return _failure(error or "PLAN_INTEGRITY_FAILED")
+        if admission is not None:
+            identifiers = {
+                "graph": "graph_id",
+                "lease": "lease_id",
+                "attempt": "attempt_id",
+                "validation": "validation_id",
+            }
+            kind = admission.get("kind") if isinstance(admission, dict) else None
+            identifier = identifiers.get(str(kind))
+            document = validated["input"]["document"]
+            if (
+                not isinstance(admission, dict)
+                or set(admission) != {"kind", "record_id", "context_authority_sha256"}
+                or identifier is None
+                or document.get(identifier) != admission.get("record_id")
+            ):
+                return _failure("ADMISSION_INPUT_INVALID")
+            target_error = _state_mutation_target_error(
+                validated["input"]["target"], document, kind=str(kind)
+            )
+            if target_error is not None:
+                return _failure(target_error)
         target, before, error = self._guards(validated, state_sha256)
         if target is None:
             return _failure(error or "TRANSACTION_GUARD_FAILED")
@@ -959,8 +1019,6 @@ class OrchestrationTransactions:
                 kind = admission.get("kind")
                 identifier = identifiers.get(str(kind))
                 document = inputs["document"]
-                if set(admission) != {"kind", "record_id", "context_authority_sha256"} or identifier is None or document.get(identifier) != admission.get("record_id"):
-                    return _failure("ADMISSION_INPUT_INVALID")
                 prepared = self._prepare_certificate("replace-orchestration-json", str(kind), inputs["target"], document, before, transaction_id, validated["plan_id"], admission["context_authority_sha256"])
                 if not prepared.get("ok"):
                     return prepared
