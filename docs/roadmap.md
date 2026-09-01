@@ -440,8 +440,8 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS17-R2.4 REMEDIATION AUTHORIZED — S0 ACTIVE; implementation ceiling
-vẫn là AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT.**
+Trạng thái: **AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4
+AUDIT.**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -490,9 +490,15 @@ durable non-authoritative precommit, repair terminal commit recovery, monotonic 
 lease cleanup, plural identity, exact-256 count-neutral bootstrap và durable replay
 truth; F02 handoff contract không đổi. Authority:
 [`aos17-r2-4-root-b-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md).
-S0 đang active; chưa có R2.4 implementation/V1/cumulative verdict. AOS-18 vẫn
-unopened, hosted dispatch bắt buộc `0` và maximum eventual Codex status không vượt
-`AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4 AUDIT`.
+S0–R1 cùng mechanical splits I1A/G1A1/G1A2/I1B đã bounded handoff. V1B đạt fresh
+full orchestration `857/857` trên `67/67` driver, focused R2.4 `176/176`, Root A
+`32/32` cùng cross-version `4/4`, behavioral `67/67`, portability `83/83` trên
+`11/11` shard và package/update/application-state `13/13`; hosted dispatch,
+automatic retry và timeout đều `0`. C1 fresh correlated review đạt `438/438` trên
+`36/36` driver, verdict `PASS_AFTER_REMEDIATION`, `NEW_ROOT=false` và chỉ authorize
+H1 terminal alignment. AOS-18 vẫn unopened; Team Lead post-R2.4 audit là acceptance
+authority kế tiếp. Đây không phải AOS-17 COMPLETE, accepted Local-Verified Baseline,
+verified release hoặc hosted/three-OS proof.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả

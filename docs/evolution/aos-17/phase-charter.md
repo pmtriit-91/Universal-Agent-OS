@@ -1,7 +1,7 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS17-R2.4 REMEDIATION AUTHORIZED — S0 ACTIVE; implementation ceiling
-vẫn là AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT**
+Trạng thái: **AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4
+AUDIT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -95,7 +95,14 @@ F04 plural identity, F05 exact-bound count-neutral bootstrap và F06 durable rep
 truth; F02 vẫn dropped, Root A đóng, `NEW_ROOT=false`. Finite graph
 `S0 → I1 → G1A → G1B → B1 → L1 → R1 → V1 → C1 → H1` được route tại
 [`analysis/aos17-r2-4-root-b-closeout-plan.md`](analysis/aos17-r2-4-root-b-closeout-plan.md).
-S0 chỉ freeze governance; chưa có R2.4 implementation, V1 hay cumulative verdict.
+S0–R1 cùng các mechanical Capacity splits đã hoàn tất bounded implementation và
+durable handoff. V1B đạt full orchestration `857/857` trên `67/67` driver, focused
+R2.4 `176/176`, Root A `32/32` cùng cross-version `4/4`, behavioral `67/67`,
+portability `83/83` trên `11/11` shard và package/update/application-state `13/13`.
+C1 fresh correlated falsification đạt `438/438` trên `36/36` driver, verdict
+`PASS_AFTER_REMEDIATION`, Final Review `PASS`, `NEW_ROOT=false` và chỉ authorize H1
+terminal alignment. Không có authority domain mới, AOS-17 acceptance hoặc AOS-18
+authority.
 
 ## Current capability baseline
 
@@ -192,36 +199,37 @@ adversarial `20/20`, orchestration portability/recovery `19/19`, behavioral `67/
 offline portability `83/83` trên `11/11` shard và package/update/fresh-service
 `13/13`; attempt một, zero automatic retry.
 
-R2.2 R1 current cumulative review tại
+R2.4 C1 current cumulative review tại
 [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
 [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json)
-falsify full normative AOS-17 history, chạy fresh `348/348` trên `26/26` driver,
-zero timeout và trả `PASS_AFTER_REMEDIATION`. Reviewer relation là
-`correlated-self-review`; không có NEW_ROOT. Gate chỉ authorize bounded H1 alignment
+falsify frozen R2.4 roots, F02 nonissue, Root A và closed-root floor, chạy fresh
+`438/438` trên `36/36` driver, zero retry/timeout và trả
+`PASS_AFTER_REMEDIATION`. Reviewer relation là `correlated-review`; không có
+`NEW_ROOT` hoặc authority-domain expansion. Gate chỉ authorize bounded H1 alignment
 và Team Lead audit kế tiếp. Runtime chỉ claim zero observed critical failure trong
 declared local evidence envelope; hosted dispatch count giữ `0`.
 
-## AOS17-R2.3 evidence registry
+## AOS17-R2.4 evidence registry
 
-- [V1 machine evidence](evidence/aos17-r2-3-verification.json) bind source tuple,
-  mandatory oracle A–K, full orchestration `814/814` trên `60/60` driver, focused
-  R2.3 `154/154`, Root A `32/32`, behavioral `67/67`, portability `83/83` trên
+- [V1B machine evidence](evidence/aos17-r2-4-verification.json) bind source tuple,
+  mandatory oracle O1–O12, full orchestration `857/857` trên `67/67` driver, focused
+  R2.4 `176/176`, Root A `32/32` cùng cross-version `4/4`, behavioral `67/67`, portability `83/83` trên
   `11/11` shard và package/update/application-state `13/13`. Evidence SHA-256:
-  `84424c3b2fb168a814d81e380f5268cb186d0dfb3008a7102e1adeced22bce51`.
+  `cf6ccca1ecbb2052cc42ae35709579c69069095a7d3cda046c8b8abef4eadcfb`.
 - [Cumulative review](analysis/cumulative-phase-review.md) và
-  [machine companion](evidence/cumulative-phase-review.json) bind fresh R1
-  falsification `419/419` trên `34/34` driver, attempt một, zero automatic retry,
+  [machine companion](evidence/cumulative-phase-review.json) bind fresh C1
+  falsification `438/438` trên `36/36` driver, attempt một, zero automatic retry,
   zero timeout, verdict `PASS_AFTER_REMEDIATION`, Final Review `PASS`, reviewer
   relation `correlated-review` và `NEW_ROOT=false`.
 - [Terminal handoff](handoff.md) là human-facing H1 summary. Durable task handoff
   receipt được tạo bởi canonical Context transaction sau content checkpoint; task
   ledger và Context Memory giữ machine authority, không phải bảng Markdown này.
 - Runtime falsification SHA-256
-  `9ee0d52c511006cbe8b1a6a37a0a5c338a60743a25b62151391d41a1f0e6cffd` là
+  `62915581a16a82dc7ed632b8690c3cf1dd83628cf5db7407f34b9f7915972dc9` là
   execution evidence được hash-bind trong cumulative companion; `_runtime/**` không
   phải release hoặc durable project authority.
 
-R2.3 chỉ claim **zero observed critical failure trong declared local evidence
+R2.4 chỉ claim **zero observed critical failure trong declared local evidence
 envelope**. Hosted dispatch count là `0`; không có hosted/three-OS proof, verified
 release, accepted Local-Verified Baseline, Team Lead acceptance, phase completion
 hoặc AOS-18 authority.
@@ -320,7 +328,7 @@ hoặc AOS-18 authority.
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | R2.3 remediation implemented; awaiting Team Lead post-R2.3 audit; hosted proof deferred-owned |
+| W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | R2.4 remediation implemented; awaiting Team Lead post-R2.4 audit; hosted proof deferred-owned |
 
 R2.2 là finite remediation graph bên trong W6:
 `G0 → A0 → A1 → A2 → A3 → B0 → B1 → B2 → B3 → B4a → B4b → B4c → B5 → V1 → R1 → H1`.
@@ -336,9 +344,9 @@ Context transaction/refresh.
 R2.4 là bounded Root-B convergence/identity graph bên trong W6:
 `S0 → I1 → G1A → G1B → B1 → L1 → R1 → V1 → C1 → H1`. Parent plan chỉ là
 coordination index; graph maintenance, lease convergence và verification/closeout là
-ba subplan tối đa tám node. S0 đang active; mỗi successor phải có canonical task,
+ba subplan tối đa tám node. S0–C1 cùng mechanical splits đã có canonical task,
 Capacity admission, Final Review, content checkpoint, durable handoff và Context
-refresh riêng.
+refresh riêng; H1 chỉ align terminal authority surfaces.
 
 Exact task/subtask scope và Capacity Gate nằm tại
 [`analysis/phase-decomposition-plan.md`](analysis/phase-decomposition-plan.md).
@@ -432,8 +440,9 @@ Team Lead phải audit exact final HEAD trước mọi acceptance; hosted proof 
 owner-deferred sang AOS-19 và AOS-18 vẫn unopened.
 
 R2.4 Team Lead adjudication supersede post-R2.3 wait state chỉ như remediation
-execution authority; nó không accept R2.3/AOS-17. Current S0 freeze phải handoff trước
-I1. Fresh C1 sau exact V1 content checkpoint là trigger bắt buộc trước H1; H1 không
-được nâng status vượt `AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD
-POST-R2.4 AUDIT`. Team Lead post-R2.4 audit giữ acceptance authority; hosted proof
-vẫn owner-deferred và AOS-18 unopened.
+execution authority; nó không accept R2.3/AOS-17. Fresh V1B pass và C1 sau exact V1B
+checkpoint trả `PASS_AFTER_REMEDIATION` sau fresh `438/438` trên `36/36` driver;
+reviewer relation là `correlated-review`, Final Review `PASS` và `NEW_ROOT=false`.
+H1 align authority đến ceiling `AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM
+LEAD POST-R2.4 AUDIT`. Team Lead post-R2.4 audit giữ acceptance authority; hosted
+proof vẫn owner-deferred và AOS-18 unopened.
