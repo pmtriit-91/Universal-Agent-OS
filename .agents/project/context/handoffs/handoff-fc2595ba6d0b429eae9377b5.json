@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-fc2595ba6d0b429eae9377b5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-t1-transaction-boundary-enforcement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c50f18828032a59b677d2f32232fd385016bfae8",
+  "created_at": "2026-09-01T10:55:26Z",
+  "verified_outcomes": [
+    "T1 implements shared strict mutation-target enforcement at generic plan, plan _validate/apply revalidation, explicit admission, _prepare_certificate and _commit_record before transaction directory, target or certificate mutation.",
+    "Focused TDD recorded RED at 3/15 before production changes and GREEN at 15/15 after the fix; graph, lease, attempt and validation nested/shadow negatives reject with ORCHESTRATION_STATE_TARGET_NONCANONICAL and exact zero-write snapshots.",
+    "A manually constructed otherwise-valid noncanonical plan, explicit state admission on a generic-looking target, internal certificate preparation and internal record commit all reject zero-write; canonical direct-plural admission and generic nested payload remain legal.",
+    "Adjacent transactions, plural identity, canonical target contract, certificate-capacity transaction and compatibility shards pass 72/72; plural stem mismatch retains ORCHESTRATION_TARGET_IDENTITY_MISMATCH.",
+    "Capacity Gate is ADMITTED at 322/420 source-test lines, 104/128 data bytes and 40/40 root cardinality. Working manifest aos17-r2-5-t1-transaction-boundary-r1 accounts for 570/570 Core entries and Lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "STOP_AND_SPLIT: the pre-R2.5 portability driver uses generic transaction fixtures named new/graph.json, nested/graph.json, confirm/graph.json and similar. Those basenames are now intentionally state-shaped noncanonical, so the driver aborts before its assertions.",
+    "A mechanical T1A successor must change only those generic fixture basenames to payload.json, preserve the same documents and recovery assertions, rebuild the generated manifest, replay T1 plus portability regressions and obtain Final Review before S1.",
+    "This is an expected test-fixture alignment within the frozen grammar, not NEW_ROOT, product-semantic expansion, recursive storage work or destructive legacy handling. T1 is not handed off as full R2.5 completion."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, claim mechanical T1A on test_portability_recovery.py plus generated manifest only. Replace generic fixture basenames graph.json with payload.json without changing recovery semantics, replay Capacity, T1 focused/adjacent and portability tests, Final Review and hand off before S1.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "7d13c26495d9a69aba3d495ce230c23d3e00e4be265e91f5355f4fe51c8dfbbf",
+      "git_commit": "c50f18828032a59b677d2f32232fd385016bfae8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+      "sha256": "bb086536a45dc96c7fb366a1df01be44dfff6f4e41686635c9c874ce47ffabe9",
+      "git_commit": "c50f18828032a59b677d2f32232fd385016bfae8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+      "sha256": "705d34012a8befb0c3643a78fe3ebe1a63e260595f0a7397b905c4fbfb4c0bc0",
+      "git_commit": "c50f18828032a59b677d2f32232fd385016bfae8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "39aa4f62f6a0acbc2da0e7afafc19df58ac64898771dcf05ad9b238290ab0511",
+      "git_commit": "c50f18828032a59b677d2f32232fd385016bfae8"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "6b00cceeebda98e9f66824b4506abdb5c85e2894538feda9535b8b4410a388e3",
+      "git_commit": "c50f18828032a59b677d2f32232fd385016bfae8"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "cae4b6359265f9176dd39c91ab53a29505e2939438da6429b5d1c1fc23d0acd6",
+      "git_commit": "c50f18828032a59b677d2f32232fd385016bfae8"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+      "sha256": "73a714c1e4ef749aeeeaf7da1437a936f9c4444f8867eca61cf4ff14b171e8b8",
+      "git_commit": "c50f18828032a59b677d2f32232fd385016bfae8"
+    }
+  ],
+  "content_sha256": "70f2e463441d15184c8bf92ea1a0cc6c0212d7b98024e906ccb5a544941efd9d"
+}

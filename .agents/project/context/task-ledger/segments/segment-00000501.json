@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000501",
+  "sequence": 501,
+  "records": [
+    {
+      "id": "aos17-r2-5-t1-transaction-boundary-enforcement",
+      "title": "Enforce canonical state targets at transaction boundaries",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "c50f18828032a59b677d2f32232fd385016bfae8",
+      "status": "handed-off",
+      "claimed_at": "2026-09-01T10:48:52Z",
+      "updated_at": "2026-09-01T10:55:26Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1c29e4df8783e8138e508366.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000500",
+  "successor": null
+}
