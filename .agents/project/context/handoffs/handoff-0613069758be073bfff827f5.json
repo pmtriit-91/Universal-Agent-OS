@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0613069758be073bfff827f5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-c1-target-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "1cb2dffe76bd82f20c432d07695bb9f064d3bd05",
+  "created_at": "2026-09-01T08:58:57Z",
+  "verified_outcomes": [
+    "TDD RED observed missing shared target helper before implementation.",
+    "Checkpoint bytes implement the shared classifier/validator while preserving tolerant state_record_kind semantics.",
+    "Focused target grammar 16/16, schema contracts 18/18 and plural identity 7/7 passed at checkpoint.",
+    "Checkpoint SHA-256 values: contracts 96fcd29db47163cbfc86c830e0fd764e575e544ffaae82a31c061761a70fe1be; focused test 5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522; topology b6c73bebb56ad4af7a8c17b1c310f317c3f9a1bb1a808c11635ee85c94337e80."
+  ],
+  "unresolved_risks": [
+    "STOP_AND_SPLIT: declared data_growth_bytes was 0 while topology registration grew by 102 bytes; C1 is not complete and the threshold is not waived.",
+    "Generated release manifest remains stale until bounded mechanical successor C1A replays Capacity and completes Final Review."
+  ],
+  "next_action": "Claim bounded C1A capacity reconciliation on the checkpoint base, replay a correct caller-supplied envelope, rebuild the generated manifest and run full C1 Final Review without semantic expansion.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+      "sha256": "e4395428776a138c3e0b072a6a0712ac7ce6bd0218c4e97c45a3185cbafea328",
+      "git_commit": "1cb2dffe76bd82f20c432d07695bb9f064d3bd05"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+      "sha256": "73a714c1e4ef749aeeeaf7da1437a936f9c4444f8867eca61cf4ff14b171e8b8",
+      "git_commit": "1cb2dffe76bd82f20c432d07695bb9f064d3bd05"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "96fcd29db47163cbfc86c830e0fd764e575e544ffaae82a31c061761a70fe1be",
+      "git_commit": "1cb2dffe76bd82f20c432d07695bb9f064d3bd05"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522",
+      "git_commit": "1cb2dffe76bd82f20c432d07695bb9f064d3bd05"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "b6c73bebb56ad4af7a8c17b1c310f317c3f9a1bb1a808c11635ee85c94337e80",
+      "git_commit": "1cb2dffe76bd82f20c432d07695bb9f064d3bd05"
+    }
+  ],
+  "content_sha256": "a5119f56d2f5217e99672da5599c89526957b3e5809d430b20b5a82ff3b2b4ae"
+}
