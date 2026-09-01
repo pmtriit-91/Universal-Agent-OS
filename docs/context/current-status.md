@@ -12,8 +12,9 @@ R2.4 parent plan sở hữu node registry; Context Memory sở hữu active task
   Team Lead final R2.4 packet pin exact start HEAD `d4d652a0`, giữ AOS-18 unopened,
   hosted dispatch `0` và chỉ mở surviving F01/F03/F04/F05/F06; F02 vẫn closed và
   Root A giữ nguyên. Finite graph S0 → I1 → G1A → G1B → B1 → L1 → R1 → V1 → C1
-  đã có bounded content checkpoint, Final Review và durable handoff; H1 đang thực
-  hiện terminal alignment. V1B đạt full orchestration `857/857` trên `67/67`
+  → H1 đã có bounded content checkpoint, Final Review và durable handoff; mechanical
+  H1A sửa đúng semantic drift còn lại của canonical `current-phase` Context record.
+  V1B đạt full orchestration `857/857` trên `67/67`
   driver, focused R2.4 `176/176`, Root A `32/32` cùng cross-version `4/4`,
   behavioral `67/67`, portability `83/83` trên `11/11` shard và
   package/update/application-state `13/13`, automatic retry/timeout/hosted dispatch
