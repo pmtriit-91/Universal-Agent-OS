@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1c29e4df8783e8138e508366",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-c1a-capacity-reconciliation",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "0089e837bd1defab7de525fb5c71445b4612834b",
+  "created_at": "2026-09-01T10:44:45Z",
+  "verified_outcomes": [
+    "C1's shared canonical mutation-target classifier and validator remain unchanged from checkpoint 1cb2dffe and pass the 16/16 focused target-contract shard, 18/18 schema-contract shard and 7/7 plural-identity shard.",
+    "The mechanical C1A Capacity Gate is ADMITTED on final HEAD-relative content with zero source-test growth, zero data growth, generated manifest excluded from elastic growth and root cardinality 40/40.",
+    "Generated working manifest aos17-r2-5-c1-target-contract-r1 accounts for all 569 Core entries; verify-core and lifecycle doctor are BOUND with no missing, extra, changed, unsafe or unclassified paths.",
+    "C1 Final Review confirms tolerant historical interpretation remains separate from strict mutation admission, canonical singular and direct-plural targets are accepted, noncanonical state targets fail closed, and generic non-state nested targets remain unclassified as state.",
+    "C1A performed no network or hosted operation, no push, no AOS-18 opening and no semantic expansion beyond capacity reconciliation plus generated manifest repair."
+  ],
+  "unresolved_risks": [
+    "The shared validator is not yet wired into transaction plan/apply, internal certificate preparation/commit, service recovery or bootstrap detection; those are bounded successors T1, S1 and B1.",
+    "The duplicate unused claim plan dc9a45f3b85dbdfaad79065a remains an ignored runtime-only pending plan until expiry and must never be applied.",
+    "C1A proves target grammar and Core integrity only; it does not claim the R2.5 remediation, cumulative review or AOS-17 completion."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, claim only T1 transaction-boundary enforcement. Start with RED fixtures for noncanonical state targets at plan/apply and internal certificate boundaries, preserve legal generic non-state nested transactions, require zero-write rejection for manually constructed plans, replay bounded Capacity and hand off before S1.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-0613069758be073bfff827f5.json",
+      "sha256": "7fbf3a67b32651d91679d958096bbe9acc6f2c6682873f7fc04d9607f92cf3ce",
+      "git_commit": "0089e837bd1defab7de525fb5c71445b4612834b"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+      "sha256": "e4395428776a138c3e0b072a6a0712ac7ce6bd0218c4e97c45a3185cbafea328",
+      "git_commit": "0089e837bd1defab7de525fb5c71445b4612834b"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+      "sha256": "73a714c1e4ef749aeeeaf7da1437a936f9c4444f8867eca61cf4ff14b171e8b8",
+      "git_commit": "0089e837bd1defab7de525fb5c71445b4612834b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "96fcd29db47163cbfc86c830e0fd764e575e544ffaae82a31c061761a70fe1be",
+      "git_commit": "0089e837bd1defab7de525fb5c71445b4612834b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522",
+      "git_commit": "0089e837bd1defab7de525fb5c71445b4612834b"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "b6c73bebb56ad4af7a8c17b1c310f317c3f9a1bb1a808c11635ee85c94337e80",
+      "git_commit": "0089e837bd1defab7de525fb5c71445b4612834b"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7168acff8b8c32a3d037ef1d89757f82c880c2191bc193aaed97d220d3764971",
+      "git_commit": "0089e837bd1defab7de525fb5c71445b4612834b"
+    }
+  ],
+  "content_sha256": "9ab689152e787b7aa0b89cc1ee854fe04a859a262621a7e706c35f163b7afb55"
+}

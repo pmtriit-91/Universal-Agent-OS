@@ -1,35 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-5-c1a-capacity-reconciliation",
-      "title": "Reconcile C1 capacity and generated release manifest",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/contracts.py",
-        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "90223507b37cf2bd4be0775f91dde5bd3db1fae4",
-      "status": "active",
-      "claimed_at": "2026-09-01T09:28:23Z",
-      "updated_at": "2026-09-01T10:40:55Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-0613069758be073bfff827f5.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
-        ".agents/_tools/multi_agent_orchestration/contracts.py",
-        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
-        ".agents/_tools/multi_agent_orchestration/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "44a3a41d98d700f26ce50e9335ad4014fb8b1b641483d0b64448cc7ac05c783f"
+    "sha256": "32dcf6296e300bb673c950a2a81984bdd956251c9a3f5100892d6dc53753ce79"
   }
 }
