@@ -13,7 +13,8 @@
         "core/contracts/orchestration-attempt.schema.json",
         "core/contracts/orchestration-validation.schema.json"
       ],
-      "focused_shard": "_tools/multi_agent_orchestration/test_schema_contracts.py"
+      "focused_shard": "_tools/multi_agent_orchestration/test_schema_contracts.py",
+      "mutation_target_shard": "_tools/multi_agent_orchestration/test_canonical_mutation_targets.py"
     },
     {
       "entrypoint": "_tools/multi_agent_orchestration/authority.py",

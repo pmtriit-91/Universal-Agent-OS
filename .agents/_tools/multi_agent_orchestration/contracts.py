@@ -120,6 +120,99 @@ def state_record_kind(target: Any) -> str | None:
     return None
 
 
+def classify_state_mutation_target(
+    target: Any,
+    *,
+    kind: str | None = None,
+    record_id: str | None = None,
+) -> dict[str, Any]:
+    """Classify one target without tightening tolerant historical interpretation."""
+    fallback = {
+        "classification": "generic-non-state",
+        "kind": None,
+        "record_id": None,
+    }
+    if not isinstance(target, str) or not target or "\\" in target:
+        return (
+            {
+                "classification": "noncanonical-state",
+                "kind": kind,
+                "record_id": record_id,
+            }
+            if kind in IDENTIFIERS
+            else fallback
+        )
+    parsed = PurePosixPath(target)
+    parts = parsed.parts
+    normalized = parsed.as_posix() == target and not any(
+        part in {"", ".", ".."} for part in parts
+    )
+    inferred = state_record_kind(target)
+    root_kind = STATE_DIRECTORIES.get(parts[0]) if parts else None
+    tail_kind = STATE_TARGETS.get(parts[-1]) if parts else None
+    state_shaped = kind in IDENTIFIERS or root_kind is not None or tail_kind is not None
+    resolved_kind = kind if kind in IDENTIFIERS else root_kind or tail_kind or inferred
+    resolved_id = record_id
+
+    if (
+        normalized
+        and len(parts) == 1
+        and tail_kind is not None
+        and (kind is None or kind == tail_kind)
+    ):
+        return {
+            "classification": "canonical-singular",
+            "kind": tail_kind,
+            "record_id": resolved_id,
+        }
+
+    direct_plural = (
+        normalized
+        and len(parts) == 2
+        and root_kind is not None
+        and parts[1].endswith(".json")
+    )
+    if direct_plural:
+        target_id = parts[1][:-5]
+        if record_id is None:
+            resolved_id = target_id
+        if (
+            (kind is None or kind == root_kind)
+            and isinstance(resolved_id, str)
+            and resolved_id == target_id
+        ):
+            return {
+                "classification": "canonical-direct-plural",
+                "kind": root_kind,
+                "record_id": resolved_id,
+            }
+
+    if state_shaped:
+        return {
+            "classification": "noncanonical-state",
+            "kind": resolved_kind,
+            "record_id": resolved_id,
+        }
+    return fallback
+
+
+def validate_state_mutation_target(
+    target: Any,
+    *,
+    kind: str,
+    record_id: str,
+) -> list[str]:
+    parsed = classify_state_mutation_target(
+        target, kind=kind, record_id=record_id
+    )
+    return (
+        []
+        if parsed["classification"]
+        in {"canonical-singular", "canonical-direct-plural"}
+        else ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
+    )
+
+
 def validate_state_document(target: Any, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
     kind = state_record_kind(target)
     return ["ORCHESTRATION_STATE_TARGET_UNSUPPORTED"] if kind is None else validate_record(kind, document, contract_root)
