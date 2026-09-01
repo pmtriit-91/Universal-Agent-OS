@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-v1b-integrated-verification` — AOS-17 R2.4 V1B fresh integrated O1-O12 verification (owner: `codex`, base: `91ea484885ff`)
+- `aos17-r2-4-v1b-integrated-verification` — AOS-17 R2.4 V1B fresh integrated O1-O12 verification (owner: `codex`, base: `9be52be23801`)
