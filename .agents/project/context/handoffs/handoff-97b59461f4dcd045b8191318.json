@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "id": "handoff-97b59461f4dcd045b8191318",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-s0-governance-freeze",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "692e0429bc5573497836c9ca2781073da2974a08",
+  "created_at": "2026-09-01T08:48:06Z",
+  "verified_outcomes": [
+    "Start gate verified at exact HEAD c7d34ed3 with BOUND, confirmed Genesis revision 2, FRESH Context Memory and zero active tasks before claim.",
+    "No actual .agents/project/orchestration state exists; no migration, recursive discovery or destructive handling is required.",
+    "F04 to dependent F05 causal model, exact grammar, certificate consequence, STOP boundary and finite two-subplan execution graph are durably frozen.",
+    "S0 Capacity replay admitted 283 documentation growth lines; documentation governance 6/6 and Capacity projection 10/10 passed; Final Review PASS."
+  ],
+  "unresolved_risks": [
+    "F04 remains OPEN_CONFIRMED and F05 remains REOPENED_DEPENDENT until C1 through B1 implementation and V1/V2 verification pass.",
+    "Reviewer correlation and absence of hosted proof remain disclosed; Team Lead retains acceptance authority."
+  ],
+  "next_action": "Claim C1 exact mutation-target contract at the fresh Git base and run TDD RED before production source mutation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+      "sha256": "e4395428776a138c3e0b072a6a0712ac7ce6bd0218c4e97c45a3185cbafea328",
+      "git_commit": "692e0429bc5573497836c9ca2781073da2974a08"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+      "sha256": "73a714c1e4ef749aeeeaf7da1437a936f9c4444f8867eca61cf4ff14b171e8b8",
+      "git_commit": "692e0429bc5573497836c9ca2781073da2974a08"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-verification-closeout-subplan.md",
+      "sha256": "d93ce81b1ec9bc7172cbdbc9ae7f11425b3f95fec173b0f4f834f48111511572",
+      "git_commit": "692e0429bc5573497836c9ca2781073da2974a08"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "23930176f5ab1618e1c35cdad5459a9e1b4ea6a77df3be19d97b35996e467ff5",
+      "git_commit": "692e0429bc5573497836c9ca2781073da2974a08"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "7b7dbd0972367ef2ff8f43949ba5567d1131571458fc15d2eaa5f4d2b4449931",
+      "git_commit": "692e0429bc5573497836c9ca2781073da2974a08"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "cf6a5d29a2c8fa57de2e16230a738fc790d7792b8c756edee371d7d9fe758283",
+      "git_commit": "692e0429bc5573497836c9ca2781073da2974a08"
+    }
+  ],
+  "content_sha256": "60c9a8d4fd2fec49a84b957cdc88417c0264bd8ee71f15d42357d8d407bcfc9d"
+}
