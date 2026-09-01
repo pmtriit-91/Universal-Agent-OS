@@ -4,9 +4,21 @@ Cập nhật: 2026-09-01
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
-R2.4 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
+R2.5 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
 
 ## Trạng thái hiện tại đã verify
+
+- **`AOS-17 R2.5 REMEDIATION ACTIVE — S0 GOVERNANCE FROZEN`.** Team Lead final R2.5
+  packet pin exact start HEAD `c7d34ed3`, giữ F04 `OPEN_CONFIRMED` và F05
+  `REOPENED_DEPENDENT` ở mức HIGH blocker. Start gate đạt `BOUND` / Genesis revision
+  `2` confirmed / Context `FRESH`, zero active task trước claim; không có actual
+  `.agents/project/orchestration` state cần migration. Finite graph
+  `S0 → C1 → T1 → S1 → B1 → V1 → V2 → C2 → H1` chỉ đóng canonical mutation-target
+  grammar, same-ID certificate consequence và exact-256 unexpected-child conflict.
+  Parent là index và được tách thành hai subplan theo Capacity; chỉ một task active.
+  Authority: [R2.5 plan](../evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md).
+  Chưa có R2.5 implementation, cumulative acceptance, AOS-17 completion, hosted
+  dispatch, verified release hoặc AOS-18 authority.
 
 - **`AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4 AUDIT`.**
   Team Lead final R2.4 packet pin exact start HEAD `d4d652a0`, giữ AOS-18 unopened,

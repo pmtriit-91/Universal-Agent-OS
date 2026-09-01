@@ -1,7 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4
-AUDIT**
+Trạng thái: **AOS-17 R2.5 REMEDIATION ACTIVE — S0 GOVERNANCE FROZEN**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -103,6 +102,16 @@ C1 fresh correlated falsification đạt `438/438` trên `36/36` driver, verdict
 `PASS_AFTER_REMEDIATION`, Final Review `PASS`, `NEW_ROOT=false` và chỉ authorize H1
 terminal alignment. Không có authority domain mới, AOS-17 acceptance hoặc AOS-18
 authority.
+
+Team Lead final R2.5 authority tại exact start HEAD `c7d34ed3` supersede post-R2.4
+wait state chỉ như remediation execution authority. F04 vẫn open và làm F05 reopen
+dependently qua nested direct child + exact-256 detector composition; same-ID
+certificate lineage conflict là dependent consequence, không phải new root. Finite
+graph `S0 → C1 → T1 → S1 → B1 → V1 → V2 → C2 → H1` được route tại
+[`analysis/aos17-r2-5-canonical-target-closeout-plan.md`](analysis/aos17-r2-5-canonical-target-closeout-plan.md).
+S0 đã verify no current application orchestration state, freeze exact grammar,
+Capacity split và STOP boundary. Chưa có R2.5 implementation, cumulative verdict,
+phase acceptance hoặc AOS-18 authority.
 
 ## Current capability baseline
 
@@ -446,3 +455,9 @@ reviewer relation là `correlated-review`, Final Review `PASS` và `NEW_ROOT=fal
 H1 align authority đến ceiling `AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM
 LEAD POST-R2.4 AUDIT`. Team Lead post-R2.4 audit giữ acceptance authority; hosted
 proof vẫn owner-deferred và AOS-18 unopened.
+
+R2.5 Team Lead adjudication supersede post-R2.4 wait state chỉ như remediation
+execution authority; nó không accept R2.4/AOS-17. Current trigger là S0 governance
+handoff rồi C1 exact mutation-target contract. Maximum future H1 status là
+`AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT`;
+hosted dispatch giữ zero và AOS-18 unopened.

@@ -440,8 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4
-AUDIT.**
+Trạng thái: **AOS-17 R2.5 REMEDIATION ACTIVE — S0 GOVERNANCE FROZEN.**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -499,6 +498,18 @@ automatic retry và timeout đều `0`. C1 fresh correlated review đạt `438/4
 H1 terminal alignment. AOS-18 vẫn unopened; Team Lead post-R2.4 audit là acceptance
 authority kế tiếp. Đây không phải AOS-17 COMPLETE, accepted Local-Verified Baseline,
 verified release hoặc hosted/three-OS proof.
+
+Team Lead R2.5 authority tại exact start HEAD `c7d34ed3` giữ nguyên purpose,
+dependency và exit gate AOS-17, nhưng xác nhận F04 `OPEN_CONFIRMED`, F05
+`REOPENED_DEPENDENT` cùng same-ID certificate consequence ở mức HIGH blocker. Finite
+graph `S0 → C1 → T1 → S1 → B1 → V1 → V2 → C2 → H1` tách tolerant classification
+khỏi exact mutation admission, chặn noncanonical state-shaped target tại transaction
+plan/apply, align service/recovery/certificate boundary và trả explicit conflict cho
+unexpected child tại exact-256. Authority:
+[`aos17-r2-5-canonical-target-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md).
+S0 đã freeze governance; chưa có R2.5 implementation hoặc cumulative acceptance.
+Không global-tighten classifier, recursive storage work, automatic legacy handling,
+hosted dispatch, AOS-17 completion hoặc AOS-18 authority.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả
