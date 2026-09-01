@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000494",
+  "sequence": 494,
+  "records": [
+    {
+      "id": "aos17-r2-4-c1-cumulative-adversarial-review",
+      "title": "AOS-17 R2.4 C1 cumulative adversarial review gate",
+      "owner": "codex-reviewer",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "70b431db666ff00be73143692303d69ac87e1061",
+      "status": "handed-off",
+      "claimed_at": "2026-09-01T01:42:11Z",
+      "updated_at": "2026-09-01T01:55:33Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-ed2b866a8dd746b66ce68102.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
+        "docs/work-governance-contract.md",
+        "/Users/phamminhtri/Desktop/documents/audit_gpt/Team_Lead_Final_Full_Goal_AOS17-R2.4.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000493",
+  "successor": null
+}
