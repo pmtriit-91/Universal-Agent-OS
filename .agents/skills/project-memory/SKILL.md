@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-5-c1a-capacity-reconciliation` — Reconcile C1 capacity and generated release manifest (owner: `Agent OS Codex`, base: `947ed7d19d6a`)
+- `aos17-r2-5-c1a-capacity-reconciliation` — Reconcile C1 capacity and generated release manifest (owner: `Agent OS Codex`, base: `ac5dc12345c3`)
