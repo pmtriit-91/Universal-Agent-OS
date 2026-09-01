@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000497",
+  "sequence": 497,
+  "records": [
+    {
+      "id": "aos17-r2-4-h1b-parent-plan-status-repair",
+      "title": "Repair AOS-17 R2.4 parent plan terminal status",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md"
+      ],
+      "base_commit": "6a81334b4a26afd152aca58b38d3d43c6e2b540b",
+      "status": "handed-off",
+      "claimed_at": "2026-09-01T02:38:32Z",
+      "updated_at": "2026-09-01T02:40:51Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-2d75a688148e5e5c957d73a2.json",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
+        "/Users/phamminhtri/Desktop/documents/audit_gpt/Team_Lead_Final_Full_Goal_AOS17-R2.4.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000496",
+  "successor": null
+}
