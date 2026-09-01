@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000496",
+  "sequence": 496,
+  "records": [
+    {
+      "id": "aos17-r2-4-h1a-current-phase-projection-repair",
+      "title": "Repair AOS-17 R2.4 current-phase Context projection",
+      "owner": "codex",
+      "scope": [
+        "docs/context/current-status.md",
+        ".agents/project/context/hot.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "b40bea3c8f99c7348d72b89fc305ef5c53189953",
+      "status": "handed-off",
+      "claimed_at": "2026-09-01T02:17:29Z",
+      "updated_at": "2026-09-01T02:30:47Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-617ee440c070dbef9e0b1dd1.json",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000495",
+  "successor": null
+}
