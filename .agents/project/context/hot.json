@@ -10,62 +10,70 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-17 ở trạng thái AOS-17 R2.3 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.3 AUDIT. Bounded Root-B successor graph S0 → DR1 → DR2 → DR3 → DR4 → AC1 → AC2 → GL1 → GL2 → GL3 → GL4 → GL5 → V1 → R1 → H1 đã hoàn tất implementation, fresh local evidence, cumulative review PASS_AFTER_REMEDIATION và terminal alignment; H1a chỉ sửa semantic drift của canonical Context projection. V1 đạt mandatory A–K, full orchestration 814/814 trên 60/60 driver, focused R2.3 154/154, Root A 32/32, behavioral 67/67, portability 83/83 trên 11/11 shard và package/update/application-state 13/13. R1 fresh falsification đạt 419/419 trên 34/34 driver, attempt một, zero automatic retry/timeout, Final Review PASS, correlated-review disclosed và NEW_ROOT=false. Root A giữ certificate 4096/4097 terminalization reserve; Root B giữ durable convergence, exact attempt successor-or-handoff closure và graph candidate/current/capacity/repair contracts. Đây không phải AOS-17 COMPLETE, Team Lead acceptance, accepted Local-Verified Baseline, verified release hoặc AOS-18 authority. Hosted proof tiếp tục owner-deferred sang AOS-19; R2.3 hosted dispatch count là zero. Lifecycle phải BOUND, Genesis revision 2 confirmed, Context Memory FRESH và active task count zero sau terminal handoff/refresh.",
+      "summary": "AOS-17 ở trạng thái AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4 AUDIT. Bounded Root-B graph S0 → I1 → G1A → G1B → B1 → L1 → R1 → V1 → C1 → H1 đã hoàn tất implementation, fresh local evidence, cumulative review PASS_AFTER_REMEDIATION và terminal alignment; mechanical H1A chỉ sửa semantic drift của canonical Context projection. V1B đạt mandatory O1–O12, full orchestration 857/857 trên 67/67 driver, focused R2.4 176/176, Root A 32/32 cùng cross-version 4/4, behavioral 67/67, portability 83/83 trên 11/11 shard và package/update/application-state 13/13. C1 fresh falsification đạt 438/438 trên 36/36 driver, attempt một, zero automatic retry/timeout, Final Review PASS, correlated-review disclosed, NEW_ROOT=false và không có authority-domain expansion. F01A dùng durable non-authoritative bootstrap precommit; F01B giữ terminal repair HISTORY làm commit point sau admitted closure; F03 cleanup giữ newer lease head; F04 plural identity fail closed; F05 exact LIVE=256 bootstrap count-neutral; F06 replay dựa durable terminal truth. F02 không đổi và Root A không cần certificate 4098. Đây không phải AOS-17 COMPLETE, Team Lead acceptance, accepted Local-Verified Baseline, verified release, hosted/three-OS proof hoặc AOS-18 authority. Hosted proof tiếp tục owner-deferred sang AOS-19; R2.4 hosted dispatch count là zero. Lifecycle phải BOUND, Genesis revision 2 confirmed, Context Memory FRESH và active task count zero sau terminal handoff/refresh.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "bf583eb067832608e0f38af1fef452b6bf9da3f1cd2b625a94b8ed47a879de7d",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "sha256": "59fc80910d949a63a01d51cb04b90f38ef05a4799af18b535cdc37089d8745ed",
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "431e66c0c9a41fbf7e9b4b623b915a978892140c44744085e2221c72fc1d39f2",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         },
         {
           "path": "docs/evolution/aos-17/phase-charter.md",
           "sha256": "8c8b50c471750aec3a74166da57a0503db6addae57945e783dbe6de992d22384",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         },
         {
           "path": "docs/evolution/aos-17/handoff.md",
           "sha256": "3cb098cf1fab3f80d25773f76bd917df20b0d1575c13fbcf5c05f906368e4642",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         },
         {
-          "path": "docs/evolution/aos-17/evidence/aos17-r2-3-verification.json",
-          "sha256": "84424c3b2fb168a814d81e380f5268cb186d0dfb3008a7102e1adeced22bce51",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "path": "docs/evolution/aos-17/analysis/aos17-r2-4-root-b-closeout-plan.md",
+          "sha256": "069fa3373ded8345252c2ed3f8943f4fc06ff10139ee6cf7ea51806d9bcc0ba4",
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
+        },
+        {
+          "path": "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
+          "sha256": "cf6ccca1ecbb2052cc42ae35709579c69069095a7d3cda046c8b8abef4eadcfb",
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         },
         {
           "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
           "sha256": "36616b82e51119528d378c017d7d3529dab8bd36e18dbfefe4312647aff7fd40",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         },
         {
           "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
           "sha256": "bef7292505ecd1c13e36c7ce8f7458a186acc4a767f743d0178470217f522662",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         },
         {
-          "path": ".agents/project/context/handoffs/handoff-5972835d07c436c0c2e5a2da.json",
-          "sha256": "3a2ef7296d06d2f18491dc06f42e887f10331b53b018a79100712a8f19f63104",
-          "git_commit": "4b7f67b19a2e4acf8e5df2b83abdcca518a4a312"
+          "path": ".agents/project/context/handoffs/handoff-617ee440c070dbef9e0b1dd1.json",
+          "sha256": "99a10a10e057e2b01ccb29eee246dce3739b5600efd43c872f8c161e38792fac",
+          "git_commit": "0e8eb63b3110ced84a1ae28013edecf0f2bc0237"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-01T02:13:56Z",
+      "updated_at": "2026-09-01T02:21:02Z",
       "supersedes": [],
       "tags": [
         "aos-17",
-        "aos17-r2-3",
-        "r2-3-remediation-implemented",
-        "awaiting-team-lead-post-r2-3-audit",
-        "durable-convergence",
-        "attempt-handoff-closure",
-        "graph-lifecycle-repair",
+        "aos17-r2-4",
+        "r2-4-remediation-implemented",
+        "awaiting-team-lead-post-r2-4-audit",
+        "bootstrap-precommit",
+        "repair-terminal-commit",
+        "monotonic-lease-cleanup",
+        "plural-identity",
+        "exact-256-count-neutral",
+        "durable-replay-truth",
         "aos-18-unopened",
         "hosted-deferred-aos-19",
         "confirmed-genesis"
