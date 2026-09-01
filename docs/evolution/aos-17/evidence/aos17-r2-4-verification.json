@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.4-FULL-GOAL-FINAL-2026-08-31",
+  "task_id": "aos17-r2-4-v1b-integrated-verification",
+  "observed_at": "2026-08-31T17:07:44Z",
+  "verdict": "PASS_LOCAL_DECLARED_ENVELOPE",
+  "claim_boundary": {
+    "statement": "Zero observed critical failure in the declared local R2.4 verification envelope.",
+    "does_not_mean": [
+      "AOS-17 complete or accepted",
+      "Team Lead post-R2.4 audit passed",
+      "Local-Verified Baseline accepted",
+      "verified release",
+      "hosted or three-OS proof",
+      "absolute guarantee outside the observed sample"
+    ],
+    "hosted_dispatch_count": 0,
+    "automatic_retry_count": 0,
+    "timeout_count": 0
+  },
+  "source_tuple": {
+    "full_goal_start_head": "d4d652a0ed0d4fe61baf277eefbf4fdd7088a54b",
+    "verification_head": "14fc4403f270fcf8f395a6f7ae842ad73579c93d",
+    "branch": "main",
+    "packet_sha256": "68ef9892a3b4e39a9ac8e9365c2337dacc9ffcce3c81c5e571062214a76ea946",
+    "eval_registry_sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+    "eval_registry_cases": 68,
+    "input_manifest_sha256": "ae302c43c7bd027505286abd441f9e94e112771f0f5f386723e7489cb483c161",
+    "input_manifest_release_id": "aos17-r2-4-i1b-fixture-alignment-r1",
+    "input_manifest_entries": 568,
+    "content_checkpoints": {
+      "plural_identity": "b09ab3c9",
+      "bootstrap_precommit_storage": "398b11f2",
+      "bootstrap_precommit_protocol": "c84e1e1c",
+      "repair_terminal_cleanup": "6db87641",
+      "exact_bound_bootstrap": "173a8352",
+      "older_lease_cleanup": "31eacb58",
+      "repair_replay": "bda36f8c",
+      "verification_fixture_alignment": "b333b9f0"
+    }
+  },
+  "execution_discipline": {
+    "execution_mode": "local governed verification",
+    "full_orchestration_discovery": ".agents/_tools/multi_agent_orchestration/test_*.py",
+    "full_orchestration_per_driver_timeout_seconds": 120,
+    "full_orchestration_heartbeat_seconds": 10,
+    "outer_behavioral_timeout_seconds": 1800,
+    "outer_portability_timeout_seconds": 1800,
+    "package_driver_timeout_seconds": 300,
+    "process_group_kill_on_timeout": true,
+    "attempts_per_declared_tuple": 1,
+    "automatic_retries": 0,
+    "hosted_dispatch_count": 0
+  },
+  "fresh_results": {
+    "full_orchestration": {
+      "passed": 857,
+      "total": 857,
+      "drivers_passed": 67,
+      "drivers_total": 67,
+      "attempts_per_driver": 1,
+      "automatic_retries": 0,
+      "timeout_count": 0,
+      "summary_sha256": "5b7f17bfa3d3ded2eec4eecdd02d07e41fe9c1f9d8b75762d72eec256700eb29"
+    },
+    "focused_r2_4": {
+      "passed": 176,
+      "total": 176,
+      "counting_rule": "sum of unique focused drivers listed below; a driver shared by multiple oracles is counted once",
+      "automatic_retries": 0,
+      "breakdown": {
+        "graph_bootstrap_precommit": "4/4",
+        "graph_precommit_storage": "7/7",
+        "graph_legacy_bootstrap": "12/12",
+        "graph_repair_terminal_recovery": "5/5",
+        "older_lease_retirement_cleanup": "8/8",
+        "plural_identity": "7/7",
+        "graph_exact_bound_bootstrap": "5/5",
+        "graph_capacity": "8/8",
+        "graph_legacy_repair": "14/14",
+        "graph_repair_replay": "7/7",
+        "certificate_capacity_transactions": "15/15",
+        "certificate_capacity_compatibility": "17/17",
+        "r2_3_cross_version_closeout": "4/4",
+        "graph_repair_adapter_parity": "13/13",
+        "b5_adapter_retirement_parity": "12/12",
+        "direct_cli_mcp": "20/20",
+        "attempt_handoff_closure_unchanged": "18/18"
+      }
+    },
+    "root_A": {
+      "passed": 32,
+      "total": 32,
+      "certificate_capacity_transactions": "15/15",
+      "certificate_capacity_compatibility": "17/17",
+      "cross_version_surviving_recovery": "4/4",
+      "certificate_4098_created_or_required": false,
+      "automatic_retries": 0
+    },
+    "behavioral": {
+      "source_result_passed": 67,
+      "source_result_total": 67,
+      "registry_cases": 68,
+      "selection": "all except continuity-offline-portability, covered by standalone portability",
+      "automatic_retries": 0,
+      "timeout_count": 0,
+      "terminal_log_sha256": "efd2d1236a90f68dd8bae7a6e1e1f00130cf4ec260e92853f91b1abfa78be5f4",
+      "summary_json_sha256": "7a74a423866f96945b1854156b10d3fadc4da8e740fd1888426d00a34411477a",
+      "summary_markdown_sha256": "8749859177e383256f1bd6539f486cf4753ee5cd9e87127157c26d3e299e5ac5",
+      "summary_recovery_disclosure": {
+        "initial_wrapper_exit_code": 2,
+        "cause": "The invocation requested summary JSON without the required summary Markdown pair, so emit_summary returned COMPACT_SUMMARY_OUTPUT_PAIR_REQUIRED after the source eval had completed 67/67.",
+        "test_rerun_performed": false,
+        "recovery": "The canonical compact-summary engine post-processed the completed terminal source result into the JSON and Markdown pair with source_returncode 0.",
+        "classification": "operator invocation configuration error, not a test or production failure"
+      }
+    },
+    "standalone_portability": {
+      "passed": 83,
+      "total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "selection_complete": true,
+      "aggregate_parity": true,
+      "automatic_retries": 0,
+      "timeout_count": 0,
+      "terminal_log_sha256": "57a0726a6c8069fec53733ed181dd67849fddcf5a9061e4112d8714d9aaa1902",
+      "summary_json_sha256": "ce71baf4a7aa66eab2eb8a2b8b3a41581fd8ca36864db8c4d80ca08ab4ec180d",
+      "summary_markdown_sha256": "5acc8e55cbca932c1761e74b872cffbe90598fe9c571c812ece2424614204046"
+    },
+    "package_update_preservation": {
+      "passed": 13,
+      "total": 13,
+      "automatic_retries": 0,
+      "timeout_count": 0,
+      "breakdown": {
+        "release_package_purity": "1/1",
+        "package_apply_explicit_and_auto_rollback": "2/2",
+        "application_owned_state_preservation": "10/10"
+      },
+      "summary_sha256": "aaaf8d44f35ac0f94ef734da70283d7dd936fe02d0e00de687307434eebe502c"
+    },
+    "core": {
+      "passed": 568,
+      "total": 568,
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "unclassified": 0
+    }
+  },
+  "mandatory_oracle_matrix": {
+    "O1": {
+      "status": "VERIFIED",
+      "claim": "The application-owned bootstrap precommit is durable but non-authoritative across all declared crash windows, complete runtime deletion, fresh service, same-authority recovery and changed-authority safe abort; terminal HISTORY is not published before durable closure.",
+      "witness": "test_graph_bootstrap_precommit.py 4/4; test_graph_precommit_storage.py 7/7"
+    },
+    "O2": {
+      "status": "VERIFIED",
+      "claim": "An exact R2.3 premature terminal-format HISTORY without provable closure receives an explicit legacy-ambiguous disposition, with no destructive guess and no authority election.",
+      "witness": "test_graph_legacy_bootstrap.py 12/12"
+    },
+    "O3": {
+      "status": "VERIFIED",
+      "claim": "A terminal repair HISTORY remains the durable commit point after runtime loss and later canonical drift; old residual LIVE and admissions are removed while the later canonical graph remains unchanged.",
+      "witness": "test_graph_repair_terminal_recovery.py 5/5"
+    },
+    "O4": {
+      "status": "VERIFIED",
+      "claim": "Recovery of an older partially retired lease removes only old residual LIVE and admissions after a newer terminal lease owns head2; it neither rolls back head2 nor reuses a generation.",
+      "witness": "test_older_lease_retirement_cleanup.py 8/8"
+    },
+    "O5": {
+      "status": "VERIFIED",
+      "claim": "A graph target filename/document graph_id mismatch is rejected at public plan and apply boundaries with zero target, certificate or runtime residue.",
+      "witness": "test_plural_identity.py 7/7, graph public plan/apply cases"
+    },
+    "O6": {
+      "status": "VERIFIED",
+      "claim": "Persisted plural graph, lease, attempt and validation filename/document identity mismatches fail inventory and exact-membership closed.",
+      "witness": "test_plural_identity.py 7/7"
+    },
+    "O7": {
+      "status": "VERIFIED",
+      "claim": "At exact LIVE=256, canonical bootstrap is count-neutral and never durably creates LIVE=257; 255, 256 and bounded historical 257/258 paths remain explicit and recoverable.",
+      "witness": "test_graph_exact_bound_bootstrap.py 5/5; test_graph_capacity.py 8/8; test_graph_legacy_repair.py 14/14; test_r2_3_cross_version_closeout.py 4/4"
+    },
+    "O8": {
+      "status": "VERIFIED",
+      "claim": "The invocation that removes LIVE reports delta -1; terminal replay reports unchanged with delta 0, creates no additional durable mutation and remains identical after runtime deletion.",
+      "witness": "test_graph_repair_replay.py 7/7"
+    },
+    "O9": {
+      "status": "VERIFIED",
+      "claim": "Recovery after LIVE was already removed but before remaining repair cleanup completes exact residual cleanup and reports no second LIVE decrement.",
+      "witness": "test_graph_repair_replay.py 7/7; test_graph_repair_terminal_recovery.py 5/5"
+    },
+    "O10": {
+      "status": "VERIFIED",
+      "claim": "Certificate 4097 terminal lineage and its surviving recovery path remain valid; no certificate 4098 is created or required.",
+      "witness": "Root A certificate capacity 32/32; test_r2_3_cross_version_closeout.py 4/4"
+    },
+    "O11": {
+      "status": "VERIFIED",
+      "claim": "The current closed-root local regression floor is green within the declared sample.",
+      "witness": "full orchestration 857/857 on 67/67 drivers; behavioral 67/67; portability 83/83 on 11/11 shards; package/update/application-state 13/13; Core 568/568"
+    },
+    "O12": {
+      "status": "VERIFIED",
+      "claim": "Existing direct, CLI and MCP surfaces preserve parity for the remediation operations they already expose; no new generic adapter authority was introduced.",
+      "witness": "test_graph_repair_adapter_parity.py 13/13; test_b5_adapter_retirement_parity.py 12/12; test_cli_mcp.py 20/20"
+    }
+  },
+  "closed_finding_regressions": {
+    "F02": {
+      "status": "UNCHANGED",
+      "claim": "The frozen task-level successor-or-handoff closure contract remains sufficient; R2.4 did not introduce attempt-level handoff schema authority.",
+      "witness": "test_attempt_handoff_closure.py 18/18; no R2.4 diff touches the attempt handoff closure implementation"
+    }
+  },
+  "prior_consumed_tuple_disclosure": {
+    "status": "STOP_AND_SPLIT_RESOLVED",
+    "task_id": "aos17-r2-4-v1-integrated-verification",
+    "checkpoint_head": "fe43f4c4eddbfacb746b42b739f969a98e002c00",
+    "observation": "The first full-orchestration tuple passed 64/67 drivers and 819/820 reported cases with three failures in test_adversarial.py, test_transactions.py and test_lease_admission.py.",
+    "diagnosis": "All three were same-root stale verification fixtures after plural identity enforcement, not production regressions or an independent material root.",
+    "remediation": "I1B aligned the three fixtures at b333b9f0 without production source mutation; focused regression passed 107/107 and the new full aggregate passed 857/857.",
+    "policy": "No automatic retry was used. The failed tuple and its durable handoff remain disclosed; V1B is a new content tuple after bounded remediation."
+  },
+  "artifact_hashes": {
+    "transactions_py": "cca3ce34d4ee4fa17742e9c9467ebb3d00bd4cc4cf91e75b44c6414209393dfe",
+    "service_py": "897aaa35905e10212b993bba5d001f273e707fd7af9bea2c819b1ba101952da9",
+    "graph_repair_py": "6bf77ee5175de0028c85b0518cc6be00f2b2e48b5749729a4f8485d5622f252d",
+    "retirement_py": "86eb471b5a9b4cd2467cfc6226072c1f45bd6843c290662edda7616b72f9e26f",
+    "cli_py": "ec79d419097defc62caada377808f8eabf9212967f0d23829717ff3c76cd82e7",
+    "mcp_py": "2c46acca09099c870fe00f609540d188e15b87eeac1fa025a6e528464e7d20e9",
+    "v1_split_handoff": "b5e0f8e332b9e0812a0c20edb5550776d3c238188c23167ac6faef167f85bcab",
+    "i1b_handoff": "45d759b6c3241e8183c2866c364d4dc108ee14603ad6c78adf978b1a969b9ab7"
+  },
+  "review_boundary": {
+    "new_root": false,
+    "authority_domain_changed": false,
+    "stop_condition_triggered": false,
+    "correlated_self_review": true,
+    "next_gate": "Fresh R2.4 cumulative adversarial review C1 from the exact V1B content checkpoint",
+    "status_ceiling": "AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4 AUDIT"
+  }
+}
