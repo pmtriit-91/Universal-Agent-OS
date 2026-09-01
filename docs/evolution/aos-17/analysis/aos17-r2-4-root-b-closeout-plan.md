@@ -1,6 +1,6 @@
 # AOS17-R2.4 — Kế hoạch Root-B convergence và identity closeout
 
-Trạng thái: **AUTHORIZED — S0 ACTIVE**
+Trạng thái: **AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4 AUDIT**
 
 Authority packet: `TL-AOS17-R2.4-FULL-GOAL-FINAL-2026-08-31`.
 
