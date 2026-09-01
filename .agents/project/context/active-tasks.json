@@ -12,10 +12,10 @@
         ".agents/_tools/multi_agent_orchestration/topology.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "ac5dc12345c3698e018ece45d58d6c11c25fea01",
+      "base_commit": "90223507b37cf2bd4be0775f91dde5bd3db1fae4",
       "status": "active",
       "claimed_at": "2026-09-01T09:28:23Z",
-      "updated_at": "2026-09-01T09:29:25Z",
+      "updated_at": "2026-09-01T10:40:55Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-0613069758be073bfff827f5.json",
         "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
