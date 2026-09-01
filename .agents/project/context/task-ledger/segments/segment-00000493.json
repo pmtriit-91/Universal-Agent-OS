@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000493",
+  "sequence": 493,
+  "records": [
+    {
+      "id": "aos17-r2-4-v1b-integrated-verification",
+      "title": "AOS-17 R2.4 V1B fresh integrated O1-O12 verification",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "df5bc0556a0a752eeada61a277a29ffd11d85789",
+      "status": "handed-off",
+      "claimed_at": "2026-08-31T16:51:21Z",
+      "updated_at": "2026-09-01T01:37:55Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-c56db6479bca924c3275e592.json",
+        "/Users/phamminhtri/Desktop/documents/audit_gpt/Team_Lead_Final_Full_Goal_AOS17-R2.4.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-4-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000492",
+  "successor": null
+}
