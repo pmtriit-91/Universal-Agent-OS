@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-4-h1a-current-phase-projection-repair` — Repair AOS-17 R2.4 current-phase Context projection (owner: `codex`, base: `060c91ca12fc`)
+- `aos17-r2-4-h1a-current-phase-projection-repair` — Repair AOS-17 R2.4 current-phase Context projection (owner: `codex`, base: `3305eaed28ad`)
