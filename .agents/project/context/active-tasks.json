@@ -11,10 +11,10 @@
         "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "b1dae11bebcab804d606e31ccc573d5b3ee3b25c",
+      "base_commit": "34b82e0c11ef9a052ec4026e3ecc47639b4b764c",
       "status": "active",
       "claimed_at": "2026-09-03T02:52:00Z",
-      "updated_at": "2026-09-03T02:52:00Z",
+      "updated_at": "2026-09-03T03:04:18Z",
       "evidence": [
         ".agents/project/context/handoffs/handoff-f34544404dfdf430b2ce5f1d.json",
         "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
@@ -22,7 +22,10 @@
         "docs/evolution/aos-17/evidence/aos17-r2-5-focused-verification.json",
         "docs/evolution/aos-17/evidence/aos17-r2-5-verification.json",
         ".agents/workflows/reviewer.md",
-        "docs/work-governance-contract.md"
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        ".agents/_manifest/base-release-manifest.json"
       ]
     }
   ],
