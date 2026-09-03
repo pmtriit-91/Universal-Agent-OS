@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-6-s1-recovery-detector-alignment",
+      "title": "Align recovery detector and retirement identifier authority",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4f3af6b26e38a0bd03b3c997890a201428082f07",
+      "status": "active",
+      "claimed_at": "2026-09-03T09:26:02Z",
+      "updated_at": "2026-09-03T09:26:02Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-d00648f750a9d70354e0e3e3.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/retirement.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+        ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
