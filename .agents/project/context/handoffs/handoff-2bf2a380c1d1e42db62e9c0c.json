@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2bf2a380c1d1e42db62e9c0c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-s1-state-boundary-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d",
+  "created_at": "2026-09-03T01:37:23Z",
+  "verified_outcomes": [
+    "S1 enforces the shared strict grammar through validate_state_document, admission-certificate self-binding/build validation, retirement original-target validation, public service plan/apply pre-guards and generic recovery plan/candidate/apply guards.",
+    "Public graph plan/apply rejects noncanonical targets before the graph repair guard; graph, lease, attempt and validation authority validation and certificate construction reject deterministically with ORCHESTRATION_STATE_TARGET_NONCANONICAL.",
+    "A pre-fix recovery journal targeting noncanonical state now returns RECOVERY_NONCANONICAL_STATE_CONFLICT at plan and apply, preserves current/backup bytes exactly, creates no recovery receipt or certificate and performs no currentness election or automatic cleanup/migration.",
+    "TDD recorded RED at 1/16 and GREEN at 16/16. Final Review found and repaired one in-scope reason-precedence regression, preserving ORCHESTRATION_TARGET_IDENTITY_MISMATCH for canonical direct-plural stem mismatch; the fresh final regression envelope passes 166/166.",
+    "Capacity Gate is ADMITTED at 327/480 source-test lines, 113/128 data bytes and 40/40 root cardinality. Manifest aos17-r2-5-s1-state-boundary-r1 verifies all 571 Core entries and Lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "B1 still owns exact-256 detector semantics for unexpected direct children; S1 intentionally performs no recursive inventory or legacy-byte handling.",
+    "Pre-existing target-mismatched certificates are invalidated fail closed but are not filtered, relocated, deleted or migrated; any future owner-approved repair remains outside R2.5.",
+    "S1 is a working-baseline checkpoint, not cumulative review, release acceptance or AOS-17 completion."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, claim B1 only on graph_repair.py, one focused detector driver, topology and generated manifest. Use a structured direct-child outcome to distinguish singular present, below capacity, exact/over capacity without singular and noncanonical direct-child conflict; preserve bytes, avoid recursive scan and hand off before V1.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "3a43a42478fe96121afb4dd0108bf9cf2dbbe6523da7686395ea1ea83eeb5f4a",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "461ac965e46c118851596ec1282a0099006c7d7ddbb0c962318523d42ffbe49a",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/recovery.py",
+      "sha256": "de6ac08b0c5841f31a39dd4d02411b596cf375d3bba4fef15bcf3ddb99b0ddf1",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "sha256": "129f86c8dfbe6d5dd2783163e3e147bc92fb7da9cbbfb9cab18cca67c33201c5",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_schema_contracts.py",
+      "sha256": "9eb1cb3709f75d937a065283058dd9a56be8039072310ba3b97c7275eb32eb12",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service.py",
+      "sha256": "8b65672d328996bbbc63f79c056bc48f412ffa0aa158f027a9d5796b57f90e13",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_recovery.py",
+      "sha256": "2887257e3397cefe42836a578981f394431832b17c9daffa69f3baedd13f9835",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_durable_admission_recovery.py",
+      "sha256": "82403c2e389cc06da9645496b44bd1f8019c5e63929b34f41b5dc6458c68567f",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
+      "sha256": "fa2e0e95c352069fb1b39e516f64980f6998eff4cd3858895bea37f7fa301931",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+      "sha256": "5030ede06f3cbf8fd4b824b54bbde7ab31a8907cfede633aa178ed704a2ca4cb",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "3fe3a594e70c3d33fecb8c3b6fc7b7f209c11ffdd81a9e51f493df740e5ea806",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+      "sha256": "73a714c1e4ef749aeeeaf7da1437a936f9c4444f8867eca61cf4ff14b171e8b8",
+      "git_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d"
+    }
+  ],
+  "content_sha256": "d377f21d9d8c68e299289c3437d4fded2809ba4aef42d1e5d67b018e1dfb4799"
+}

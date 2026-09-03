@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000503",
+  "sequence": 503,
+  "records": [
+    {
+      "id": "aos17-r2-5-s1-state-boundary-alignment",
+      "title": "Align service recovery and certificate state-target boundaries",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "44f07f71118dec11c6f0c729ea3c4d7a0009e64d",
+      "status": "handed-off",
+      "claimed_at": "2026-09-03T01:26:31Z",
+      "updated_at": "2026-09-03T01:37:23Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-88caa4871879b0342a4dd6e6.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000502",
+  "successor": null
+}
