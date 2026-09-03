@@ -214,8 +214,23 @@ def validate_state_mutation_target(
 
 
 def validate_state_document(target: Any, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
-    kind = state_record_kind(target)
-    return ["ORCHESTRATION_STATE_TARGET_UNSUPPORTED"] if kind is None else validate_record(kind, document, contract_root)
+    classified = classify_state_mutation_target(target)
+    kind = classified.get("kind")
+    if classified.get("classification") == "generic-non-state" or kind is None:
+        return ["ORCHESTRATION_STATE_TARGET_UNSUPPORTED"]
+    if classified.get("classification") == "noncanonical-state":
+        return ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
+    identifier = IDENTIFIERS.get(str(kind))
+    record_id = document.get(identifier) if isinstance(document, dict) and identifier else None
+    if (
+        classified.get("classification") == "canonical-direct-plural"
+        and record_id != classified.get("record_id")
+    ):
+        return ["ORCHESTRATION_TARGET_IDENTITY_MISMATCH"]
+    target_reasons = validate_state_mutation_target(
+        target, kind=str(kind), record_id=record_id
+    )
+    return target_reasons or validate_record(str(kind), document, contract_root)
 
 
 def admission_certificate_path(certificate: Any) -> str | None:
@@ -258,6 +273,14 @@ def validate_admission_certificate(
     identifier = IDENTIFIERS.get(str(kind))
     if identifier is not None and not str(certificate.get("record_id", "")).startswith(f"{kind}-"):
         reasons.append("ADMISSION_RECORD_ID_MISMATCH")
+    if identifier is not None:
+        reasons.extend(
+            validate_state_mutation_target(
+                certificate.get("target"),
+                kind=str(kind),
+                record_id=certificate.get("record_id"),
+            )
+        )
     if target is not None and (certificate.get("target") != target or state_record_kind(target) != kind):
         reasons.append("ADMISSION_TARGET_MISMATCH")
     if record is not None:
@@ -389,6 +412,12 @@ def validate_retirement_receipt(
     kind = str(receipt.get("record_kind", ""))
     identifier = IDENTIFIERS.get(kind)
     target = receipt.get("original_target")
+    if identifier is not None:
+        reasons.extend(
+            validate_state_mutation_target(
+                target, kind=kind, record_id=receipt.get("record_id")
+            )
+        )
     if record is not None:
         if identifier is None or validate_record(kind, record, contract_root):
             reasons.append("RETIREMENT_RECORD_MISMATCH")

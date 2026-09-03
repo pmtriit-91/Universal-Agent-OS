@@ -20,6 +20,7 @@ from multi_agent_orchestration.attempts import transition_attempt
 from multi_agent_orchestration.contracts import (
     LIVE_RECORD_LIMIT,
     canonical_bytes,
+    classify_state_mutation_target,
     content_hash,
     state_record_kind,
     validate_record,
@@ -39,6 +40,13 @@ def _fail(code: str) -> dict[str, Any]:
 
 def _hash(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
+
+
+def _noncanonical_state_target(target: Any) -> bool:
+    return (
+        classify_state_mutation_target(target).get("classification")
+        == "noncanonical-state"
+    )
 
 
 def _load(path: Path) -> Any:
@@ -155,6 +163,8 @@ def plan_recovery(storage_root: Path, runtime_root: Path, transaction_id: str, *
     target, index, backup = _index(storage, runtime, transaction_id)
     if target is None:
         return _fail(str(index))
+    if _noncanonical_state_target(index.get("target")):
+        return _fail("RECOVERY_NONCANONICAL_STATE_CONFLICT")
     directory = runtime / "transactions" / transaction_id
     admission, certificate, admission_error = _admission_journal(storage, directory, index)
     if admission_error is not None:
@@ -207,6 +217,8 @@ def plan_recovery(storage_root: Path, runtime_root: Path, transaction_id: str, *
 def recovery_candidate(storage_root: Path, runtime_root: Path, plan: Any, *, admission_validator: Callable[[str, bytes], dict[str, Any]] | None = None) -> dict[str, Any]:
     if not _valid_plan(plan):
         return _fail("RECOVERY_PLAN_INVALID")
+    if _noncanonical_state_target(plan["input"].get("target")):
+        return _fail("RECOVERY_NONCANONICAL_STATE_CONFLICT")
     current = plan_recovery(storage_root, runtime_root, plan["input"].get("transaction_id", ""), admission_validator=admission_validator)
     if not current.get("ok") or current.get("plan") != plan:
         return _fail("RECOVERY_PLAN_STALE")
@@ -240,6 +252,8 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
         return _fail("WRITE_CONFIRMATION_REQUIRED")
     if not _valid_plan(plan):
         return _fail("RECOVERY_PLAN_INVALID")
+    if _noncanonical_state_target(plan["input"].get("target")):
+        return _fail("RECOVERY_NONCANONICAL_STATE_CONFLICT")
     current = plan_recovery(storage_root, runtime_root, plan["input"].get("transaction_id", ""), admission_validator=admission_validator)
     if not current.get("ok") or current.get("plan") != plan:
         return _fail("RECOVERY_PLAN_STALE")

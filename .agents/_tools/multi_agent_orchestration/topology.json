@@ -117,6 +117,7 @@
         "project-template/orchestration/.gitkeep"
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_service.py",
+      "state_target_boundary_shard": "_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
       "graph_current_shard": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "graph_repair_adapter_shard": "_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
       "r2_3_closeout_shard": "_tools/multi_agent_orchestration/test_r2_3_cross_version_closeout.py"
