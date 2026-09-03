@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f34544404dfdf430b2ce5f1d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-v2-integrated-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f",
+  "created_at": "2026-09-03T02:27:33Z",
+  "verified_outcomes": [
+    "V2 passes the fresh full orchestration aggregate at 936/936 reported cases on 72/72 discovered drivers, with timeout 0, attempt one per driver and automatic retry 0.",
+    "The closed-root regression floor remains green: F01A bootstrap precommit 11/11, F01B terminal history recovery 5/5, F03 older lease cleanup 8/8, F06 replay 7/7, frozen F02 task handoff 18/18, and Root A certificate capacity 32/32 plus cross-version recovery 4/4 with no certificate 4098 created or required.",
+    "Behavioral registry selection passes 67/67, standalone portability passes 83/83 on all 11 shards with aggregate parity, and release-package/update/application-owned-state preservation passes 13/13. Documentation map and phase-review contract pass 12/12.",
+    "Lifecycle is BOUND, Core is exact at 573/573 under manifest aos17-r2-5-v2-integrated-verification-r1, Genesis is confirmed revision 2 with constitutional authority available, and Context Memory is FRESH with the V2 task active.",
+    "Machine evidence records exact start/verification heads, content checkpoints, artifact and terminal-summary hashes, strict grammar, exact enforcement call sites, recovery compatibility, F04/F04-C1/F05 dispositions, absent current application orchestration state, NEW_ROOT false, hosted dispatch 0 and automatic retry 0."
+  ],
+  "unresolved_risks": [
+    "C2 must still perform a fresh correlated adversarial review and attempt to falsify every packet-listed validation, lineage, detector, classifier, recovery, generic-transaction, closed-root and NEW_ROOT concern.",
+    "The current evidence is local modeled verification only; it does not establish hosted or three-OS proof, independent Team Lead acceptance, accepted Local-Verified Baseline or absolute safety outside the declared sample.",
+    "Pre-existing unknown noncanonical state remains fail closed and preservation-only; no migration, deletion, blessing, recursive discovery or certificate redesign was authorized or performed."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, resolve .agents/workflows/reviewer.md and claim C2. Review exact diff from c7d34ed3 through the committed V2 checkpoint, replay bounded falsification where needed, persist PASS/PASS_AFTER_REMEDIATION/REMEDIATION_REQUIRED, and do not enter H1 unless the cumulative gate passes.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-5-focused-verification.json",
+      "sha256": "241bea1db8b8dbac635f307277e573de477d0eb85f2f52872c483fa882d665d9",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-5-verification.json",
+      "sha256": "2b6c070da610f09994b83c8990f91849ea6640b0cf9ffa679eddcaa1afaa53a1",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+      "sha256": "b23988222ec296d3bad99349d4c60d8726a677f7edcb41abd9fa919987d934c8",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "sha256": "f847af0fc5b7e0a286c95dae600b9ff0d228b343a0f845aa8dfce90ea472929f",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+      "sha256": "bb086536a45dc96c7fb366a1df01be44dfff6f4e41686635c9c874ce47ffabe9",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "sha256": "129f86c8dfbe6d5dd2783163e3e147bc92fb7da9cbbfb9cab18cca67c33201c5",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+      "sha256": "d77330fb5388810a5275e3d07312c2e5915bd865bfddb1e848df55989210a414",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+      "sha256": "93d80ec02318feb1ed68b60bffd42b0d15f64530ac4f6f7bc979bc974242d584",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+      "sha256": "17d3e8506c1e62a4b843cdb3566af3a78246402f3462305a6b8d8d72d5bf09f4",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+      "sha256": "4b4e28a7ae27ffd518444f7e93e6878c1f2384fba8ca22e870e8450a4fba8160",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "da5a9b958e46162c10719f666d662f5948b3de2297f570057bb1aec7dfc7ae89",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "dca664ea3182ea82edafd6bdaa567a2e560257aeed223f867c77c1529a7799c1",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-verification-closeout-subplan.md",
+      "sha256": "d93ce81b1ec9bc7172cbdbc9ae7f11425b3f95fec173b0f4f834f48111511572",
+      "git_commit": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f"
+    }
+  ],
+  "content_sha256": "c5d08a54dc16f93669f878f6640e9e058199e0454ddc0f8699efbfb6e71e7924"
+}
