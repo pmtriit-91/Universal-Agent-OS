@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-6-t1a-transaction-enforcement",
+      "title": "Align identifier reason precedence and pre-runtime transaction enforcement",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "088933e3d11a891c665be5041358b204b88cab7f",
+      "status": "active",
+      "claimed_at": "2026-09-03T08:54:04Z",
+      "updated_at": "2026-09-03T08:54:04Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-9828b99e1e800609a2eeb99d.json",
+        ".agents/project/context/handoffs/handoff-0ea67396685037cd3c5d0cd6.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+        ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
