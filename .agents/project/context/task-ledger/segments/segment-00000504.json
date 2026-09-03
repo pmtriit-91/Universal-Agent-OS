@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000504",
+  "sequence": 504,
+  "records": [
+    {
+      "id": "aos17-r2-5-b1-bootstrap-detector",
+      "title": "Harden exact-capacity graph bootstrap detector",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee",
+      "status": "handed-off",
+      "claimed_at": "2026-09-03T01:41:30Z",
+      "updated_at": "2026-09-03T01:50:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-2bf2a380c1d1e42db62e9c0c.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000503",
+  "successor": null
+}

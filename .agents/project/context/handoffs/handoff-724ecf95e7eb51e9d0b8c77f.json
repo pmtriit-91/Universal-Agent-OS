@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "id": "handoff-724ecf95e7eb51e9d0b8c77f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-b1-bootstrap-detector",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee",
+  "created_at": "2026-09-03T01:50:53Z",
+  "verified_outcomes": [
+    "B1 replaces the ambiguous boolean decision with explicit states for canonical singular present, below direct canonical capacity, exact/over direct canonical capacity without singular, and GRAPH_NONCANONICAL_STATE_CONFLICT.",
+    "The detector examines direct children only, rejects directories, symlinks, non-files and noncanonical graph filenames, preserves all bytes and performs no recursive traversal or cleanup. A canonical singular does not hide an unexpected direct-child conflict.",
+    "Clean 255 remains below capacity, clean 256 is bootstrap-eligible, historical 257 remains on the repair/bootstrap route, and nested directory plus exact 256 produces the explicit conflict without graph.json or runtime residue.",
+    "TDD recorded RED at 7/16 and GREEN at 16/16. The final focused and adjacent regression envelope passes 92/92, including legacy bootstrap, exact-bound trace, durable precommit, legacy repair, adapter parity, R2.3 closeout, S1 boundary alignment and graph capacity.",
+    "Capacity Gate is ADMITTED at 174/360 source-test lines, 93/128 data bytes and 40/40 root cardinality. Manifest aos17-r2-5-b1-bootstrap-detector-r1 verifies all 572 Core entries and Lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "V1 still must execute the full O1-O16 integrated counterexample matrix across transaction, service, certificate, recovery and detector composition.",
+    "The compatibility normalizer exists only for established crash-recovery test seams that monkeypatch the former boolean detector; production execution always consumes the structured result.",
+    "B1 performs no automatic migration, deletion or blessing of unknown legacy bytes and is not cumulative review, release acceptance or AOS-17 completion."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, claim V1 under the frozen R2.5 verification subplan, build the integrated O1-O16 local oracle, and stop/split mechanically if its finite capacity envelope cannot admit the evidence driver and generated manifest.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "24b405f432c7b44e5d511ef3292ea7bcf72c609f12c08aab7a6285d1cbc78353",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "sha256": "f847af0fc5b7e0a286c95dae600b9ff0d228b343a0f845aa8dfce90ea472929f",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+      "sha256": "32ed964a202689c6aa44663e43650e42b01c882e97068c9c5cfcfea71d863f65",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+      "sha256": "d77330fb5388810a5275e3d07312c2e5915bd865bfddb1e848df55989210a414",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_precommit.py",
+      "sha256": "007d634a9d47420dffbbbb7667d7ec017ba8706e1821a33f8c97118e2f2a21d8",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_legacy_repair.py",
+      "sha256": "813e54b8c41241c38197e19e8c7fa9eb4753677f2d76e8e4814abe11ec952962",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
+      "sha256": "11b9ed255ca41b55b3b2217c37b0173c62f62235428cb58743157d0d32227815",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_3_cross_version_closeout.py",
+      "sha256": "6cdbd0486f1cfd9ece48b0ffd2d29d16ad5a849e23fe2c3edc468b6c63985084",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "sha256": "129f86c8dfbe6d5dd2783163e3e147bc92fb7da9cbbfb9cab18cca67c33201c5",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_capacity.py",
+      "sha256": "65b514b5a08640f4effe123c89434509670112be8bbc5ca9566267ecf360b5f0",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2bbde5f13975b9dcc7c72bff102574468e4aad0d64b1d33fe0c6ef596528cd46",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+      "sha256": "73a714c1e4ef749aeeeaf7da1437a936f9c4444f8867eca61cf4ff14b171e8b8",
+      "git_commit": "4495a3a62241da1541dd3e8fb64bc9b4c62575ee"
+    }
+  ],
+  "content_sha256": "ae3ecb3fc8039b0ddbbf83b1de622ec08197abb830824e34a27f424ac329d515"
+}
