@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000505",
+  "sequence": 505,
+  "records": [
+    {
+      "id": "aos17-r2-5-v1-focused-verification",
+      "title": "Verify AOS-17 R2.5 focused O1-O16 invariant matrix",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-5-focused-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "6463e39d955755eaa002a72117f9504c6c336b33",
+      "status": "handed-off",
+      "claimed_at": "2026-09-03T01:54:34Z",
+      "updated_at": "2026-09-03T02:01:18Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-724ecf95e7eb51e9d0b8c77f.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-verification-closeout-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+        ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+        ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+        "docs/evolution/aos-17/evidence/aos17-r2-5-focused-verification.json",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000504",
+  "successor": null
+}

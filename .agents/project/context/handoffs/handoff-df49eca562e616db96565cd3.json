@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "id": "handoff-df49eca562e616db96565cd3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-v1-focused-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "6463e39d955755eaa002a72117f9504c6c336b33",
+  "created_at": "2026-09-03T02:01:18Z",
+  "verified_outcomes": [
+    "V1 integrated O1-O16 passes 16/16 over 95/95 underlying focused driver cases on isolated repository-owned temporary state.",
+    "The matrix covers four noncanonical target forms, repeated distinct candidates, manually constructed plan revalidation, same-ID canonical recovery without lineage conflict, fresh-service currentness, nested-child plus exact256 conflict, clean exact256 count-neutral bootstrap, shadow control, four-kind parity, canonical singular/direct-plural compatibility, generic nested compatibility and historical recovery preservation.",
+    "The first development tuple exposed only an O8 oracle-measurement error: expected fresh-service lock infrastructure was counted as application state. The corrected driver changed content, retained the 95/95 production floor and passed 16/16; no same-content retry or automatic retry occurred.",
+    "Machine evidence is bound to full-goal start c7d34ed3, V1 base 8159630e, implementation checkpoints C1/T1/T1A/S1/B1, exact artifact hashes, per-driver stdout hashes, timeout 120s, heartbeat 10s, hosted dispatch 0 and automatic retry 0.",
+    "Capacity Gate is ADMITTED at 238/500 source-test lines, 8594/32768 data bytes and 40/40 root cardinality. Manifest aos17-r2-5-v1-focused-verification-r1 verifies all 573 Core entries and Lifecycle is BOUND."
+  ],
+  "unresolved_risks": [
+    "V2 still must execute the full orchestration aggregate, closed-root regressions, behavioral and standalone portability floors, package/update/application-state preservation, docs/governance and final doctor checks on the committed content checkpoint.",
+    "V1 proves only the declared local focused sample; it does not provide hosted or independent Team Lead evidence and does not establish absolute safety outside the sample.",
+    "No automatic migration, deletion, recursive discovery or certificate storage redesign was performed; pre-existing unknown noncanonical state remains fail-closed policy only."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, claim V2 and run each governed local aggregate exactly once per committed content tuple with hard timeout, heartbeat, process-tree kill, automatic retry 0 and hosted dispatch 0. Persist the complete aggregate evidence before C2.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+      "sha256": "b23988222ec296d3bad99349d4c60d8726a677f7edcb41abd9fa919987d934c8",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-5-focused-verification.json",
+      "sha256": "241bea1db8b8dbac635f307277e573de477d0eb85f2f52872c483fa882d665d9",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+      "sha256": "bb086536a45dc96c7fb366a1df01be44dfff6f4e41686635c9c874ce47ffabe9",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "sha256": "129f86c8dfbe6d5dd2783163e3e147bc92fb7da9cbbfb9cab18cca67c33201c5",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "sha256": "f847af0fc5b7e0a286c95dae600b9ff0d228b343a0f845aa8dfce90ea472929f",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+      "sha256": "d77330fb5388810a5275e3d07312c2e5915bd865bfddb1e848df55989210a414",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+      "sha256": "748857958f18719349bdca9642f0fc86c6001dea5e7def353d516579d2bd5fce",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "7da76fede3149db3bc7da670a92d40672dc26541aef0c68814d77f043958d6dd",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "d40e65faaf7348ba1d3de4feec43ffa6022e03d24b2d4a873d54723410fc52c8",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-verification-closeout-subplan.md",
+      "sha256": "d93ce81b1ec9bc7172cbdbc9ae7f11425b3f95fec173b0f4f834f48111511572",
+      "git_commit": "6463e39d955755eaa002a72117f9504c6c336b33"
+    }
+  ],
+  "content_sha256": "50cce288333ea957bbd45b6a291bea79d360188b63d8e35ad7d11572ae0de126"
+}
