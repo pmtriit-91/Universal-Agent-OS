@@ -88,17 +88,48 @@ def _valid(root: dict[str, Any], node: dict[str, Any], value: Any) -> bool:
     return True
 
 
-def validate_record(kind: str, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
-    if kind not in FILES or not isinstance(document, dict):
-        return ["ORCHESTRATION_RECORD_INVALID"]
-    if len(canonical_bytes(document)) > MAX_BYTES:
-        return ["ORCHESTRATION_RECORD_OVERSIZED"]
+def _record_schema(kind: str, contract_root: Path) -> dict[str, Any] | None:
+    if kind not in FILES:
+        return None
     path = contract_root / FILES[kind]
     try:
         if not path.is_file() or path.is_symlink() or path.stat().st_size > MAX_BYTES:
             raise ValueError
         schema = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return None
+    return schema if isinstance(schema, dict) else None
+
+
+def validate_record_identifier(
+    kind: str,
+    record_id: Any,
+    contract_root: Path = CONTRACT_ROOT,
+) -> list[str]:
+    """Validate one kind-specific identifier against its canonical record schema."""
+    if kind not in IDENTIFIERS:
+        return ["ORCHESTRATION_RECORD_IDENTIFIER_INVALID"]
+    schema = _record_schema(kind, contract_root)
+    if schema is None:
+        return ["ORCHESTRATION_CONTRACT_UNAVAILABLE"]
+    identifier = IDENTIFIERS[kind]
+    node = schema.get("properties", {}).get(identifier)
+    if not isinstance(node, dict):
+        return ["ORCHESTRATION_CONTRACT_UNAVAILABLE"]
+    return (
+        []
+        if _valid(schema, node, record_id)
+        else ["ORCHESTRATION_RECORD_IDENTIFIER_INVALID"]
+    )
+
+
+def validate_record(kind: str, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
+    if kind not in FILES or not isinstance(document, dict):
+        return ["ORCHESTRATION_RECORD_INVALID"]
+    if len(canonical_bytes(document)) > MAX_BYTES:
+        return ["ORCHESTRATION_RECORD_OVERSIZED"]
+    schema = _record_schema(kind, contract_root)
+    if schema is None:
         return ["ORCHESTRATION_CONTRACT_UNAVAILABLE"]
     reasons = [] if _valid(schema, schema, document) else ["ORCHESTRATION_RECORD_INVALID"]
     if document.get("content_sha256") != content_hash(document):
@@ -125,6 +156,7 @@ def classify_state_mutation_target(
     *,
     kind: str | None = None,
     record_id: str | None = None,
+    contract_root: Path = CONTRACT_ROOT,
 ) -> dict[str, Any]:
     """Classify one target without tightening tolerant historical interpretation."""
     fallback = {
@@ -159,6 +191,10 @@ def classify_state_mutation_target(
         and len(parts) == 1
         and tail_kind is not None
         and (kind is None or kind == tail_kind)
+        and (
+            resolved_id is None
+            or not validate_record_identifier(tail_kind, resolved_id, contract_root)
+        )
     ):
         return {
             "classification": "canonical-singular",
@@ -180,6 +216,7 @@ def classify_state_mutation_target(
             (kind is None or kind == root_kind)
             and isinstance(resolved_id, str)
             and resolved_id == target_id
+            and not validate_record_identifier(root_kind, resolved_id, contract_root)
         ):
             return {
                 "classification": "canonical-direct-plural",
@@ -201,9 +238,13 @@ def validate_state_mutation_target(
     *,
     kind: str,
     record_id: str,
+    contract_root: Path = CONTRACT_ROOT,
 ) -> list[str]:
     parsed = classify_state_mutation_target(
-        target, kind=kind, record_id=record_id
+        target,
+        kind=kind,
+        record_id=record_id,
+        contract_root=contract_root,
     )
     return (
         []
@@ -214,7 +255,7 @@ def validate_state_mutation_target(
 
 
 def validate_state_document(target: Any, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
-    classified = classify_state_mutation_target(target)
+    classified = classify_state_mutation_target(target, contract_root=contract_root)
     kind = classified.get("kind")
     if classified.get("classification") == "generic-non-state" or kind is None:
         return ["ORCHESTRATION_STATE_TARGET_UNSUPPORTED"]
@@ -228,7 +269,10 @@ def validate_state_document(target: Any, document: Any, contract_root: Path = CO
     ):
         return ["ORCHESTRATION_TARGET_IDENTITY_MISMATCH"]
     target_reasons = validate_state_mutation_target(
-        target, kind=str(kind), record_id=record_id
+        target,
+        kind=str(kind),
+        record_id=record_id,
+        contract_root=contract_root,
     )
     return target_reasons or validate_record(str(kind), document, contract_root)
 
@@ -279,6 +323,7 @@ def validate_admission_certificate(
                 certificate.get("target"),
                 kind=str(kind),
                 record_id=certificate.get("record_id"),
+                contract_root=contract_root,
             )
         )
     if target is not None and (certificate.get("target") != target or state_record_kind(target) != kind):

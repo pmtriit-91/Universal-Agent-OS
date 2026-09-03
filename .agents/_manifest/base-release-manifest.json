@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-5-c2-cumulative-review-r1",
-  "created_at": "2026-09-03T03:03:09Z",
+  "release_id": "aos17-r2-6-c1-identifier-contract-r1",
+  "created_at": "2026-09-03T08:16:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "af1352d954316bbf14460723ac111c0422635ca3"
+    "created_from_repository_head": "e670386a50ad9c832ca08f49ea38d6b1c92bf403"
   },
   "excluded_scopes": [
     "project/**",
@@ -1305,7 +1305,7 @@
     {
       "path": "_tools/multi_agent_orchestration/contracts.py",
       "type": "file",
-      "sha256": "3a43a42478fe96121afb4dd0108bf9cf2dbbe6523da7686395ea1ea83eeb5f4a"
+      "sha256": "1cdfb4a809648fdc5dd4265fa341230b0c40d44c11bf0831e9daa6caef728237"
     },
     {
       "path": "_tools/multi_agent_orchestration/durable_history.py",
@@ -1420,7 +1420,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
       "type": "file",
-      "sha256": "5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522"
+      "sha256": "0049eff2d68734e31ef4256b8ad347ad427c001022b79ac0d67cfdcf980c8f19"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_capacity.py",
