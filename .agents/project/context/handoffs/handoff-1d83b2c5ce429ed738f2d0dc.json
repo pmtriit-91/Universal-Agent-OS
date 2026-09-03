@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1d83b2c5ce429ed738f2d0dc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-t1a-transaction-enforcement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "ce0ed2f3eae4e590470e1e241cea19ab8dbeae45",
+  "created_at": "2026-09-03T08:57:48Z",
+  "verified_outcomes": [
+    "TDD on the expanded contracts/transactions scope confirmed 18/19 new transaction properties and isolated the remaining failure to public/direct reason parity.",
+    "Exact call-site tracing proved service.plan_state and service.apply_state each perform a target-only noncanonical precheck before validate_state_document or the generic transaction boundary, so contracts/transactions alone cannot restore existing reason precedence.",
+    "The attempted source/test changes were byte-exact reverted before this handoff; no production or test mutation remains under the still-underscoped T1a claim.",
+    "Capacity remains within the 420-line and path ceilings, but service.py must be added to exact writable scope for one coherent shared-preflight repair."
+  ],
+  "unresolved_risks": [
+    "Public and direct state mutation surfaces still disagree for malformed plural filename plus nonmatching document identity at the current checkpoint.",
+    "The successor must avoid weakening target-only strict rejection, preserve graph repair guard order, and demonstrate zero runtime residue on public and direct paths.",
+    "No Team Lead acceptance, hosted evidence or AOS-18 authority is implied by this mechanical split."
+  ],
+  "next_action": "Claim final bounded T1b mechanical successor with contracts.py, transactions.py, service.py, one <=20-case test driver, topology and generated manifest; centralize document-aware preflight and rerun all affected public/direct tests.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-9828b99e1e800609a2eeb99d.json",
+      "sha256": "8ae08e2e02b4ea9df6d7bd1412e7d72f2b1641544a14dd0caf75210483f09399",
+      "git_commit": "ce0ed2f3eae4e590470e1e241cea19ab8dbeae45"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+      "sha256": "aac3482b378cc9bc088591a1fadc9b402c96b5d09329113dcd6c54dc1466f0d1",
+      "git_commit": "ce0ed2f3eae4e590470e1e241cea19ab8dbeae45"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "1cdfb4a809648fdc5dd4265fa341230b0c40d44c11bf0831e9daa6caef728237",
+      "git_commit": "ce0ed2f3eae4e590470e1e241cea19ab8dbeae45"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "7d13c26495d9a69aba3d495ce230c23d3e00e4be265e91f5355f4fe51c8dfbbf",
+      "git_commit": "ce0ed2f3eae4e590470e1e241cea19ab8dbeae45"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "461ac965e46c118851596ec1282a0099006c7d7ddbb0c962318523d42ffbe49a",
+      "git_commit": "ce0ed2f3eae4e590470e1e241cea19ab8dbeae45"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+      "sha256": "5030ede06f3cbf8fd4b824b54bbde7ab31a8907cfede633aa178ed704a2ca4cb",
+      "git_commit": "ce0ed2f3eae4e590470e1e241cea19ab8dbeae45"
+    }
+  ],
+  "content_sha256": "f7c65c42b51e9ae2f68589e3bcbfdf2286d1f8e6a622daf47838711b25720d50"
+}
