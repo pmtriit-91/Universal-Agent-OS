@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-6-v1-focused-verification",
+      "title": "Verify AOS-17 R2.6 focused O1-O16 invariants",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_r2_6_focused_verification.py",
+        ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+        "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b872104c89854d6114e768cd9a78e0b8e897394f",
+      "status": "active",
+      "claimed_at": "2026-09-03T09:46:58Z",
+      "updated_at": "2026-09-03T09:46:58Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-7f3918609231fb46319114b1.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
+        ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+        ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
