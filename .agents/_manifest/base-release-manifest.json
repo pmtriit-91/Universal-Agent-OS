@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-6-t1b-transaction-enforcement-r2",
-  "created_at": "2026-09-03T09:17:23Z",
+  "release_id": "aos17-r2-6-s1-recovery-detector-alignment-r1",
+  "created_at": "2026-09-03T09:37:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "9b4587c301c9822c3c6c567626dbfc604b3f9ced"
+    "created_from_repository_head": "10af9fa73d44ade9ea8aea9e57ef1ce7bed2ae4b"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/graph_repair.py",
       "type": "file",
-      "sha256": "24b405f432c7b44e5d511ef3292ea7bcf72c609f12c08aab7a6285d1cbc78353"
+      "sha256": "3318d98bf54d443307409c3081384c6911e371fc6028110c8b7a36a007144858"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
@@ -1345,7 +1345,7 @@
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
       "type": "file",
-      "sha256": "86eb471b5a9b4cd2467cfc6226072c1f45bd6843c290662edda7616b72f9e26f"
+      "sha256": "13aed36e7f304b50eef5c756592836139a2bad415c8e6e71df6905a554ebc687"
     },
     {
       "path": "_tools/multi_agent_orchestration/retry.py",
@@ -1500,7 +1500,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
       "type": "file",
-      "sha256": "f847af0fc5b7e0a286c95dae600b9ff0d228b343a0f845aa8dfce90ea472929f"
+      "sha256": "f5d76847b01e3a8dfd9328d239ab67d95c33393c0814b4ff5888db9799df1d1c"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_bootstrap_precommit.py",
@@ -1665,7 +1665,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_retirement_transaction.py",
       "type": "file",
-      "sha256": "40bc1c34f17e4583bd49a8b565fa752cae5cacd2a3f72910058633bd0dfedf1f"
+      "sha256": "0fa2353992fb93aaf19dfb5bb37287de4c6190d2c217d7ac9a38a36ce5a4e333"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_retry.py",
@@ -1700,7 +1700,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
       "type": "file",
-      "sha256": "129f86c8dfbe6d5dd2783163e3e147bc92fb7da9cbbfb9cab18cca67c33201c5"
+      "sha256": "65930b89c8bc13a3978a9c5ba078f30a7bf3d83571a8ec3552ab4cbd77aca6ec"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_transactions.py",

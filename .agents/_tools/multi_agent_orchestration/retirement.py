@@ -25,6 +25,7 @@ from multi_agent_orchestration.contracts import (
     content_hash,
     document_bytes,
     validate_lease_generation_head,
+    validate_record_identifier,
     validate_retirement_receipt,
 )
 from multi_agent_orchestration.durable_history import discover_durable_history
@@ -39,7 +40,6 @@ from multi_agent_orchestration.transactions import (
 KINDS = {"graph": "graph_id", "lease": "lease_id", "attempt": "attempt_id", "validation": "validation_id"}
 PLAN_FIELDS = {"schema_version", "plan_id", "status", "input", "content_sha256"}
 INPUT_FIELDS = {"operation", "record_kind", "record_id", "original_target", "record_sha256", "record_content_sha256", "admission_files", "eligibility", "closure_proof", "authority", "expires_at"}
-SAFE_ID = re.compile(r"^(graph|lease|attempt|validation)-[0-9a-f]{24}$")
 TXID = re.compile(r"^[0-9a-f]{24}$")
 INDEX_FIELDS = {"schema_version", "transaction_id", "plan_id", "plan_sha256", "original_target", "record_sha256", "admission_files", "history_target", "retirement_sha256", "lease_generation", "content_sha256"}
 
@@ -120,7 +120,7 @@ class RetirementTransactions:
 
     def _snapshot(self, kind: str, record_id: str, closure_proof: Any = None) -> dict[str, Any]:
         identifier = KINDS.get(kind)
-        if identifier is None or not isinstance(record_id, str) or SAFE_ID.fullmatch(record_id) is None or not record_id.startswith(f"{kind}-"):
+        if identifier is None or not isinstance(record_id, str) or validate_record_identifier(kind, record_id):
             return _failure("RETIREMENT_TARGET_INVALID")
         if kind not in {"graph", "lease", "attempt", "validation"}:
             return _failure("RETIREMENT_KIND_NOT_YET_SUPPORTED")
@@ -572,7 +572,7 @@ class RetirementTransactions:
             )
             return bool(
                 record_id
-                and SAFE_ID.fullmatch(record_id)
+                and not validate_record_identifier(str(kind), record_id)
                 and index.get("original_target") in {f"{kind}.json", f"{kind}s/{record_id}.json"}
                 and re.fullmatch(r"[0-9a-f]{24}", str(index.get("plan_id")))
                 and all(re.fullmatch(r"[0-9a-f]{64}", str(index.get(field))) for field in ("plan_sha256", "record_sha256", "retirement_sha256", "content_sha256"))

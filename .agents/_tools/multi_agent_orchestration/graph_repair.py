@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import shutil
 from datetime import timedelta
 from itertools import islice
@@ -24,10 +23,10 @@ from multi_agent_orchestration.contracts import (
     content_hash,
     document_bytes,
     validate_record,
+    validate_record_identifier,
     validate_retirement_receipt,
 )
 from multi_agent_orchestration.graph_precommit import (
-    INPUT_FIELDS,
     PLAN_FIELDS,
     GraphBootstrapPrecommit,
     valid_bootstrap_plan,
@@ -95,7 +94,8 @@ class GraphRepairTransactions:
                 if (
                     path.is_symlink()
                     or not path.is_file()
-                    or re.fullmatch(r"graph-[0-9a-f]{24}\.json", path.name) is None
+                    or path.suffix != ".json"
+                    or validate_record_identifier("graph", path.stem)
                 ):
                     return _failure("GRAPH_NONCANONICAL_STATE_CONFLICT")
                 count += 1

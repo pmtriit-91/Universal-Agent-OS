@@ -260,6 +260,73 @@ def main() -> int:
         )
     )
 
+    direct_malformed = "graphs/bad.json"
+    with TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        storage, runtime, manual_plan = recovery_fixture(
+            root, "7" * 24, direct_malformed, None, after, "delete"
+        )
+        before_state = snapshot(root)
+        planned = plan_recovery(storage, runtime, "7" * 24)
+        applied = apply_recovery(storage, runtime, manual_plan, True)
+        cases.append(
+            (
+                "S1-17-direct-malformed-recovery-plan-and-apply-preserve-bytes",
+                has(planned, RECOVERY_REASON)
+                and has(applied, RECOVERY_REASON)
+                and snapshot(root) == before_state
+                and not (runtime / "transactions" / ("7" * 24) / "recovery-receipt.json").exists(),
+            )
+        )
+
+    with TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        before = b'{"generation":0}\n'
+        storage, runtime, manual_plan = recovery_fixture(
+            root, "8" * 24, direct_malformed, before, after, "restore"
+        )
+        before_state = snapshot(root)
+        applied = apply_recovery(storage, runtime, manual_plan, True)
+        cases.append(
+            (
+                "S1-18-direct-malformed-restore-preserves-current-and-backup",
+                has(applied, RECOVERY_REASON) and snapshot(root) == before_state,
+            )
+        )
+
+    malformed_certificate = dict(canonical)
+    malformed_certificate["target"] = direct_malformed
+    malformed_certificate["record_id"] = "bad"
+    malformed_certificate["certificate_id"] = _certificate_id(malformed_certificate)
+    malformed_certificate["content_sha256"] = content_hash(malformed_certificate)
+    malformed_retirement = {
+        "record_kind": "graph",
+        "record_id": "bad",
+        "original_target": direct_malformed,
+    }
+    cases.append(
+        (
+            "S1-19-matching-malformed-certificate-and-retirement-reject",
+            TARGET_REASON in validate_admission_certificate(malformed_certificate)
+            and TARGET_REASON in validate_retirement_receipt(malformed_retirement),
+        )
+    )
+
+    with TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        canonical_target = f"graphs/{graph_id}.json"
+        storage, runtime, _manual_plan = recovery_fixture(
+            root, "9" * 24, canonical_target, None, after, "delete"
+        )
+        before_state = snapshot(root)
+        planned = plan_recovery(storage, runtime, "9" * 24)
+        cases.append(
+            (
+                "S1-20-canonical-direct-recovery-remains-legal-and-read-only",
+                planned.get("ok") is True and snapshot(root) == before_state,
+            )
+        )
+
     failed = [name for name, passed in cases if not passed]
     print(
         json.dumps(

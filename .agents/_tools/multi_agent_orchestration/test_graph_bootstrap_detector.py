@@ -15,6 +15,7 @@ for entry in (TOOLS, HERE):
     if str(entry) not in sys.path:
         sys.path.insert(0, str(entry))
 
+from multi_agent_orchestration import graph_repair as graph_repair_module
 from multi_agent_orchestration.contracts import LIVE_RECORD_LIMIT
 from test_graph_legacy_bootstrap import T1, fixture, graph, has
 
@@ -104,6 +105,65 @@ def main() -> int:
         cases.append(("B1D-14-repeated-conflict-is-stable", repeated == planned and signature(agent) == plan_before))
         cases.append(("B1D-15-conflict-creates-no-canonical", not (agent / "project/orchestration/graph.json").exists()))
         cases.append(("B1D-16-conflict-creates-no-runtime", not (agent / "_runtime/orchestration").exists()))
+
+    with TemporaryDirectory() as temporary:
+        agent = Path(temporary) / ".agents"
+        service, _authorities, _binding = fixture(agent)
+        graphs = agent / "project/orchestration/graphs"
+        seed_names(graphs, 1)
+        validator = getattr(graph_repair_module, "validate_record_identifier", None)
+        if validator is not None:
+            graph_repair_module.validate_record_identifier = lambda _kind, _record_id: [
+                "ORCHESTRATION_RECORD_IDENTIFIER_INVALID"
+            ]
+        try:
+            result = detector(service)
+            cases.append(
+                (
+                    "B1D-17-shared-identifier-authority-controls-detector",
+                    validator is not None
+                    and has(result, "GRAPH_NONCANONICAL_STATE_CONFLICT"),
+                )
+            )
+        finally:
+            if validator is not None:
+                graph_repair_module.validate_record_identifier = validator
+
+    malformed = (
+        "bad",
+        "lease-" + "1" * 24,
+        "graph-" + "1" * 23,
+        "graph-" + "1" * 25,
+        "graph-" + "g" * 24,
+        "graph-" + "A" * 24,
+    )
+    malformed_results = []
+    for record_id in malformed:
+        with TemporaryDirectory() as temporary:
+            agent = Path(temporary) / ".agents"
+            service, _authorities, _binding = fixture(agent)
+            graphs = agent / "project/orchestration/graphs"
+            graphs.mkdir(parents=True)
+            (graphs / f"{record_id}.json").write_text("{}\n", encoding="utf-8")
+            malformed_results.append(has(detector(service), "GRAPH_NONCANONICAL_STATE_CONFLICT"))
+    cases.append(("B1D-18-malformed-direct-id-equivalence-classes-conflict", all(malformed_results)))
+
+    with TemporaryDirectory() as temporary:
+        agent = Path(temporary) / ".agents"
+        service, _authorities, _binding = fixture(agent)
+        graphs = agent / "project/orchestration/graphs"
+        seed_names(graphs, LIVE_RECORD_LIMIT)
+        (graphs / "bad.json").write_text("opaque\n", encoding="utf-8")
+        before = signature(agent)
+        result = detector(service)
+        cases.append(
+            (
+                "B1D-19-exact-256-plus-malformed-is-explicit-read-only-conflict",
+                has(result, "GRAPH_NONCANONICAL_STATE_CONFLICT")
+                and not has(result, "GRAPH_LEGACY_BOOTSTRAP_NOT_REQUIRED")
+                and signature(agent) == before,
+            )
+        )
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))

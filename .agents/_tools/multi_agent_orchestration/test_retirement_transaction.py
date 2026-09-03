@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import os
 import shutil
 import sys
@@ -15,9 +15,21 @@ TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
+from multi_agent_orchestration import retirement as retirement_module
 from multi_agent_orchestration import transactions as transaction_module
-from multi_agent_orchestration.contracts import LIVE_RECORD_LIMIT, canonical_bytes, content_hash, validate_retirement_receipt
-from multi_agent_orchestration.test_live_inventory import fixture, has, issue, state, terminal
+from multi_agent_orchestration.contracts import (
+    LIVE_RECORD_LIMIT,
+    canonical_bytes,
+    content_hash,
+    validate_retirement_receipt,
+)
+from multi_agent_orchestration.test_live_inventory import (
+    fixture,
+    has,
+    issue,
+    state,
+    terminal,
+)
 
 
 def admissions(agent: Path, lease_id: str) -> list[dict]:
@@ -115,6 +127,34 @@ def main() -> int:
         plan = service.plan_retirement("lease", closed["lease_id"])
         after_publish = service.apply_retirement(plan["plan"], True, test_fail_stage="after-publish")
         cases.append(("B3A-15-failure-after-publish-is-convergeable", has(after_publish, "RETIREMENT_APPLY_INTERRUPTED") and live.is_file() and history.is_dir()))
+
+    with TemporaryDirectory() as temporary:
+        agent = Path(temporary) / ".agents"
+        service, _binding = fixture(agent)
+        validator = getattr(retirement_module, "validate_record_identifier", None)
+        if validator is not None:
+            retirement_module.validate_record_identifier = lambda _kind, _record_id: [
+                "ORCHESTRATION_RECORD_IDENTIFIER_INVALID"
+            ]
+        try:
+            shared_authority_results = [
+                has(
+                    service._retirement._snapshot(
+                        kind, f"{kind}-" + "a" * 24
+                    ),
+                    "RETIREMENT_TARGET_INVALID",
+                )
+                for kind in ("graph", "lease", "attempt", "validation")
+            ]
+            cases.append(
+                (
+                    "B3A-18-shared-identifier-authority-controls-four-kinds",
+                    validator is not None and all(shared_authority_results),
+                )
+            )
+        finally:
+            if validator is not None:
+                retirement_module.validate_record_identifier = validator
 
     transaction_module.LIVE_RECORD_LIMIT = LIVE_RECORD_LIMIT
     os.environ.pop("AGENT_OS_TEST_MODE", None)
