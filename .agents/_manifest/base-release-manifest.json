@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-6-c1-identifier-contract-r1",
-  "created_at": "2026-09-03T08:16:50Z",
+  "release_id": "aos17-r2-6-t1b-transaction-enforcement-r2",
+  "created_at": "2026-09-03T09:17:23Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "e670386a50ad9c832ca08f49ea38d6b1c92bf403"
+    "created_from_repository_head": "9b4587c301c9822c3c6c567626dbfc604b3f9ced"
   },
   "excluded_scopes": [
     "project/**",
@@ -1305,7 +1305,7 @@
     {
       "path": "_tools/multi_agent_orchestration/contracts.py",
       "type": "file",
-      "sha256": "1cdfb4a809648fdc5dd4265fa341230b0c40d44c11bf0831e9daa6caef728237"
+      "sha256": "514919614c687882b781cc72a0c7a6743ba61d20084062f98c7e0c6a30df9944"
     },
     {
       "path": "_tools/multi_agent_orchestration/durable_history.py",
@@ -1355,7 +1355,7 @@
     {
       "path": "_tools/multi_agent_orchestration/service.py",
       "type": "file",
-      "sha256": "461ac965e46c118851596ec1282a0099006c7d7ddbb0c962318523d42ffbe49a"
+      "sha256": "a8fe9c64f42becbe4c9f769e61ddc550f0f001a251f2c3fe4958eb2a49e27e36"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_admission_lineage.py",
@@ -1578,6 +1578,11 @@
       "sha256": "51833622f74ac90ca9967dc3e28bb5e98f950dbe5d57ea609828b869a6f7ab7b"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
+      "type": "file",
+      "sha256": "3f143b1683997af297f117b4414a3936069cd259e4ca4dae62037359e2d52c71"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_lease_admission.py",
       "type": "file",
       "sha256": "a9bd9198d725396954cfba94bcc9bffaeaa82f1e2bde5b0d29e06188c92a09e7"
@@ -1720,12 +1725,12 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "1e9ebbc47840066fb46f361450e647cddc6f4cda973e3d71cc5ba795ad7b1d6d"
+      "sha256": "643c0c2defa534548c13d09fe1d0f87808a2d171ea5fe21867ce724a4bb935b5"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
       "type": "file",
-      "sha256": "7d13c26495d9a69aba3d495ce230c23d3e00e4be265e91f5355f4fe51c8dfbbf"
+      "sha256": "2a0ef30c606ddc1f6f111000352dd5e85d3a80201953d3a0eee30081cc7691ca"
     },
     {
       "path": "_tools/multi_agent_orchestration/validation.py",

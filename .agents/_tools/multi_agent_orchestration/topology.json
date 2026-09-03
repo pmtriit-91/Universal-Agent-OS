@@ -93,6 +93,7 @@
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_transactions.py",
       "mutation_target_shard": "_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+      "identifier_preflight_shard": "_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
       "graph_capacity_shard": "_tools/multi_agent_orchestration/test_graph_capacity.py"
     },
     {

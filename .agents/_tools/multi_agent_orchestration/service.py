@@ -24,11 +24,11 @@ from multi_agent_orchestration.conflicts import (
 )
 from multi_agent_orchestration.contracts import (
     canonical_bytes,
-    classify_state_mutation_target,
     content_hash,
     state_record_kind,
     validate_record,
     validate_state_document,
+    validate_state_mutation_preflight,
 )
 from multi_agent_orchestration.graph import derive_graph, derive_ready_set
 from multi_agent_orchestration.graph_repair import GraphRepairTransactions
@@ -598,8 +598,9 @@ class OrchestrationService:
         return self._transactions.apply(plan, True, state_sha256, test_fail_stage=test_fail_stage, admission=admission)
 
     def plan_state(self, target: str, document: dict[str, Any], state_sha256: str, expiry_seconds: int = 900) -> dict[str, Any]:
-        if classify_state_mutation_target(target).get("classification") == "noncanonical-state":
-            return self._service_failure("ORCHESTRATION_STATE_TARGET_NONCANONICAL")
+        target_reasons = validate_state_mutation_preflight(target, document)
+        if target_reasons:
+            return self._service_failure(target_reasons[0])
         if state_record_kind(target) == "graph":
             guard = self._graph_repair.mutation_guard()
             if not guard.get("ok"):
@@ -614,8 +615,9 @@ class OrchestrationService:
         if not confirm or not isinstance(plan, dict) or not isinstance(plan.get("input"), dict):
             return self._transactions.apply(plan, confirm, state_sha256, test_fail_stage=test_fail_stage)
         document, target = plan["input"].get("document"), plan["input"].get("target")
-        if classify_state_mutation_target(target).get("classification") == "noncanonical-state":
-            return self._service_failure("ORCHESTRATION_STATE_TARGET_NONCANONICAL")
+        target_reasons = validate_state_mutation_preflight(target, document)
+        if target_reasons:
+            return self._service_failure(target_reasons[0])
         if state_record_kind(target) == "graph":
             guard = self._graph_repair.mutation_guard()
             if not guard.get("ok"):

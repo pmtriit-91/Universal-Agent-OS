@@ -34,14 +34,14 @@ from multi_agent_orchestration.contracts import (
     admitted_certificate,
     build_admission_certificate,
     canonical_bytes,
-    classify_state_mutation_target,
     content_hash,
     document_bytes,
+    state_target_identity_error,
     validate_admission_certificate,
     validate_lease_generation_head,
     validate_record,
     validate_retirement_receipt,
-    validate_state_mutation_target,
+    validate_state_mutation_preflight,
 )
 from multi_agent_orchestration.leases import (
     expire_lease,
@@ -78,20 +78,6 @@ def _json_bytes(value: Any) -> bytes:
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
-def _plural_identity_error(target: Any, document: Any) -> str | None:
-    if not isinstance(target, str) or not isinstance(document, dict):
-        return None
-    parts = target.split("/")
-    if len(parts) != 2 or not parts[1].endswith(".json"):
-        return None
-    kinds = {f"{kind}s": (kind, identifier) for kind, identifier in IDENTIFIERS.items()}
-    matched = kinds.get(parts[0])
-    if matched is None:
-        return None
-    _kind, identifier = matched
-    return None if parts[1][:-5] == document.get(identifier) else "ORCHESTRATION_TARGET_IDENTITY_MISMATCH"
-
-
 def _state_mutation_target_error(
     target: Any,
     document: Any,
@@ -99,24 +85,7 @@ def _state_mutation_target_error(
     kind: str | None = None,
 ) -> str | None:
     """Apply the shared strict grammar only when the target is state-owned/shaped."""
-    identity_error = _plural_identity_error(target, document)
-    if identity_error is not None:
-        return identity_error
-    classified = classify_state_mutation_target(target, kind=kind)
-    if classified.get("classification") == "generic-non-state" and kind is None:
-        return None
-    resolved_kind = kind if kind in IDENTIFIERS else classified.get("kind")
-    identifier = IDENTIFIERS.get(str(resolved_kind))
-    record_id = document.get(identifier) if isinstance(document, dict) and identifier else None
-    reasons = (
-        validate_state_mutation_target(
-            target,
-            kind=str(resolved_kind),
-            record_id=record_id,
-        )
-        if identifier is not None
-        else ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
-    )
+    reasons = validate_state_mutation_preflight(target, document, kind=kind)
     return reasons[0] if reasons else None
 
 
@@ -271,7 +240,7 @@ class OrchestrationTransactions:
                 document = json.loads(current[0].decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
                 return [], invalid
-            identity_error = _plural_identity_error(relative, document)
+            identity_error = state_target_identity_error(relative, document)
             if identity_error is not None:
                 return [], identity_error
             if validate_record(kind, document):
@@ -308,7 +277,7 @@ class OrchestrationTransactions:
                 document = json.loads(current[0].decode("utf-8"))
             except (UnicodeDecodeError, json.JSONDecodeError):
                 return None, f"{kind.upper()}_ADMISSION_STATE_INVALID"
-            identity_error = _plural_identity_error(relative, document)
+            identity_error = state_target_identity_error(relative, document)
             if identity_error is not None:
                 return None, identity_error
             if validate_record(kind, document):

@@ -151,12 +151,27 @@ def state_record_kind(target: Any) -> str | None:
     return None
 
 
+def state_target_identity_error(target: Any, document: Any) -> str | None:
+    """Return the stable direct-plural target/document mismatch reason."""
+    if not isinstance(target, str) or not isinstance(document, dict):
+        return None
+    parts = target.split("/")
+    if len(parts) != 2 or not parts[1].endswith(".json"):
+        return None
+    kind = STATE_DIRECTORIES.get(parts[0])
+    identifier = IDENTIFIERS.get(str(kind))
+    if identifier is None or parts[1][:-5] == document.get(identifier):
+        return None
+    return "ORCHESTRATION_TARGET_IDENTITY_MISMATCH"
+
+
 def classify_state_mutation_target(
     target: Any,
     *,
     kind: str | None = None,
     record_id: str | None = None,
     contract_root: Path = CONTRACT_ROOT,
+    validate_identifier: bool = True,
 ) -> dict[str, Any]:
     """Classify one target without tightening tolerant historical interpretation."""
     fallback = {
@@ -193,6 +208,7 @@ def classify_state_mutation_target(
         and (kind is None or kind == tail_kind)
         and (
             resolved_id is None
+            or not validate_identifier
             or not validate_record_identifier(tail_kind, resolved_id, contract_root)
         )
     ):
@@ -216,7 +232,10 @@ def classify_state_mutation_target(
             (kind is None or kind == root_kind)
             and isinstance(resolved_id, str)
             and resolved_id == target_id
-            and not validate_record_identifier(root_kind, resolved_id, contract_root)
+            and (
+                not validate_identifier
+                or not validate_record_identifier(root_kind, resolved_id, contract_root)
+            )
         ):
             return {
                 "classification": "canonical-direct-plural",
@@ -254,27 +273,61 @@ def validate_state_mutation_target(
     )
 
 
+def validate_state_mutation_preflight(
+    target: Any,
+    document: Any,
+    *,
+    kind: str | None = None,
+    contract_root: Path = CONTRACT_ROOT,
+) -> list[str]:
+    """Validate state ownership, identity precedence and canonical target binding."""
+    identity_error = state_target_identity_error(target, document)
+    if identity_error is not None:
+        return [identity_error]
+    classified = classify_state_mutation_target(
+        target,
+        kind=kind,
+        contract_root=contract_root,
+        validate_identifier=False,
+    )
+    if classified.get("classification") == "generic-non-state" and kind is None:
+        return []
+    resolved_kind = kind if kind in IDENTIFIERS else classified.get("kind")
+    identifier = IDENTIFIERS.get(str(resolved_kind))
+    record_id = (
+        document.get(identifier)
+        if isinstance(document, dict) and identifier is not None
+        else None
+    )
+    if (
+        identifier is None
+        or classified.get("classification")
+        not in {"canonical-singular", "canonical-direct-plural"}
+    ):
+        return ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
+    if record_id is None:
+        return []
+    identifier_reasons = validate_record_identifier(
+        str(resolved_kind), record_id, contract_root
+    )
+    if identifier_reasons == ["ORCHESTRATION_CONTRACT_UNAVAILABLE"]:
+        return identifier_reasons
+    return [] if not identifier_reasons else ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
+
+
 def validate_state_document(target: Any, document: Any, contract_root: Path = CONTRACT_ROOT) -> list[str]:
+    target_reasons = validate_state_mutation_preflight(
+        target,
+        document,
+        contract_root=contract_root,
+    )
+    if target_reasons:
+        return target_reasons
     classified = classify_state_mutation_target(target, contract_root=contract_root)
     kind = classified.get("kind")
     if classified.get("classification") == "generic-non-state" or kind is None:
         return ["ORCHESTRATION_STATE_TARGET_UNSUPPORTED"]
-    if classified.get("classification") == "noncanonical-state":
-        return ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
-    identifier = IDENTIFIERS.get(str(kind))
-    record_id = document.get(identifier) if isinstance(document, dict) and identifier else None
-    if (
-        classified.get("classification") == "canonical-direct-plural"
-        and record_id != classified.get("record_id")
-    ):
-        return ["ORCHESTRATION_TARGET_IDENTITY_MISMATCH"]
-    target_reasons = validate_state_mutation_target(
-        target,
-        kind=str(kind),
-        record_id=record_id,
-        contract_root=contract_root,
-    )
-    return target_reasons or validate_record(str(kind), document, contract_root)
+    return validate_record(str(kind), document, contract_root)
 
 
 def admission_certificate_path(certificate: Any) -> str | None:
