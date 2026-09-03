@@ -1,7 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5
-AUDIT**
+Trạng thái: **AOS-17 R2.6 AUTHORIZED — S0 GOVERNANCE CHECKPOINT READY**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -119,6 +118,20 @@ package/update/application-state `13/13`. C2 fresh correlated falsification đ�
 `NEW_ROOT=false` và chỉ authorize H1. F04/F05 được remediate trong declared
 envelope; same-ID certificate consequence bị ngăn cho mutation mới. Không có phase
 acceptance, verified release, hosted proof hoặc AOS-18 authority.
+
+Team Lead final R2.6 authority tại exact start HEAD `44d069a5` supersede R2.5
+post-audit wait state như remediation execution authority và không accept R2.5.
+F04 được reopen `REOPENED_CONFIRMED` ở mức HIGH vì shared strict direct-plural target
+contract chưa validate bound record ID theo canonical kind schema; F05 giữ
+`REMEDIATED_PENDING_FINAL`, các root còn lại đóng subject to regression và
+`NEW_ROOT=false`. Finite graph đúng tám node
+`S0 → C1 → T1 → S1 → V1 → V2 → C2 → H1` được route tại
+[`analysis/aos17-r2-6-canonical-identifier-closeout-plan.md`](analysis/aos17-r2-6-canonical-identifier-closeout-plan.md).
+R2.6 chỉ thêm schema-derived kind-aware ID truth vào strict mutation admission trước
+runtime residue/durable write; tolerant historical classifier, generic non-state JSON,
+recovery preservation, certificate/retirement architecture, F05 và Root A semantics
+giữ nguyên. S0 đã qua Capacity/Final Review và chờ durable handoff; AOS-18 unopened,
+chưa có production source mutation.
 
 ## Current capability baseline
 

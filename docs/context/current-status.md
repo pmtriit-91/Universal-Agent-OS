@@ -4,9 +4,21 @@ Cập nhật: 2026-09-03
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
-R2.5 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
+R2.6 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
 
 ## Trạng thái hiện tại đã verify
+
+- **`AOS-17 R2.6 AUTHORIZED — S0 GOVERNANCE CHECKPOINT READY`.** Team Lead
+  adjudication tại exact start HEAD `44d069a5` không accept R2.5, reopen F04 như HIGH
+  acceptance blocker và giữ F05 ở `REMEDIATED_PENDING_FINAL`; F01A/F01B/F03/F06/F02
+  cùng Root A đóng subject to regression, `NEW_ROOT=false`, AOS-18 unopened. Residual
+  defect là strict direct-plural classifier chưa validate bound ID theo canonical
+  kind schema, cho phép matching malformed stem/document đi quá pre-runtime boundary.
+  Finite graph đúng tám node `S0 → C1 → T1 → S1 → V1 → V2 → C2 → H1` được freeze tại
+  [R2.6 plan](../evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md).
+  Active canonical task là `aos17-r2-6-s0-governance-freeze`; chưa có production
+  source mutation, hosted dispatch hoặc push. Maximum status vẫn là chờ Team Lead
+  post-R2.6 audit, không phải phase acceptance/completion, LVB, release hay AOS-18.
 
 - **`AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT`.**
   Team Lead packet pin exact start HEAD `c7d34ed3`; finite graph

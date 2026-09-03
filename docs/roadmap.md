@@ -440,7 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT.**
+Trạng thái: **AOS-17 R2.6 AUTHORIZED — S0 GOVERNANCE CHECKPOINT READY.**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -516,6 +516,20 @@ shard và package/update/application-state `13/13`. C2 fresh correlated falsific
 same-ID certificate consequence bị ngăn cho mutation mới. Tolerant classifier giữ
 nguyên, recovery fail closed và preserve bytes; không recursive storage work,
 automatic legacy handling, hosted dispatch, AOS-17 completion hoặc AOS-18 authority.
+
+Team Lead R2.6 authority tại exact start HEAD `44d069a5` không accept R2.5, reopen
+F04 như HIGH acceptance blocker và giữ F05 `REMEDIATED_PENDING_FINAL`; các root còn
+lại đóng subject to regression. Residual defect là matching malformed record ID có
+thể vượt strict path-only admission. R2.6 thêm schema-derived kind-aware identifier
+validation vào shared strict mutation contract trước runtime residue hoặc durable
+mutation, đồng thời giữ tolerant historical classifier, generic JSON compatibility,
+recovery preservation, F05 và Root A semantics. Finite graph đúng tám node
+`S0 → C1 → T1 → S1 → V1 → V2 → C2 → H1` nằm tại
+[`aos17-r2-6-canonical-identifier-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md).
+S0 đã qua Capacity và Final Review, đang chờ durable handoff; chưa có production
+mutation. `TL-GOV-01` là separate bounded
+governance prerequisite trước AOS-18, không thuộc source remediation này. Không có
+AOS-17 acceptance/completion, accepted LVB, verified release hoặc AOS-18 authority.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả
