@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.6-FULL-GOAL-FINAL-2026-09-03",
+  "task_id": "aos17-r2-6-v1-focused-verification",
+  "observed_at": "2026-09-03T13:45:16Z",
+  "verdict": "PASS_LOCAL_DECLARED_ENVELOPE",
+  "claim_boundary": {
+    "statement": "Zero observed critical failure in the declared local R2.6 focused O1-O16 envelope.",
+    "does_not_mean": [
+      "AOS-17 complete or accepted",
+      "Team Lead post-R2.6 audit passed",
+      "Local-Verified Baseline accepted",
+      "verified release",
+      "hosted or three-OS proof",
+      "absolute guarantee outside the observed sample"
+    ],
+    "reviewer_relation": "correlated-codex-self-verification",
+    "independent_reviewer_runtime_proof": false,
+    "hosted_dispatch_count": 0,
+    "automatic_retry_count": 0,
+    "timeout_count": 0
+  },
+  "source_tuple": {
+    "full_goal_start_head": "44d069a5ea8a1cd343596020475dab39d4d07b23",
+    "verification_base_head": "2a41d8b1f43ce94d12d9e3941736b8175b6715bf",
+    "branch": "main",
+    "packet_sha256": "dfce1ae04d9462cca219abe7b1fdbac6294afb05f4d2c4f65073381eaf546613",
+    "input_manifest_release_id": "aos17-r2-6-s1-recovery-detector-alignment-r1",
+    "input_manifest_entries": 574,
+    "input_manifest_sha256": "6a9c19a4698bb8811cc6fab5bd59dad8a1a9c540099e8fadb95a7e9259943109",
+    "content_checkpoints": {
+      "c1_identifier_contract": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5",
+      "t1_transaction_enforcement": "33348d30827d50644c61ad9505f29adaf39b0688",
+      "s1_consumer_alignment": "4fddd67ded05f5460b666aec16c26a969659c4e2",
+      "s1_handoff": "handoff-7f3918609231fb46319114b1"
+    }
+  },
+  "execution_discipline": {
+    "execution_mode": "local governed focused verification",
+    "integration_driver": ".agents/_tools/multi_agent_orchestration/test_r2_6_focused_verification.py",
+    "per_driver_timeout_seconds": 120,
+    "heartbeat_seconds": 10,
+    "process_group_kill_on_timeout": true,
+    "attempts_per_content_tuple": 1,
+    "automatic_retries": 0,
+    "hosted_dispatch_count": 0
+  },
+  "focused_results": {
+    "oracles": {
+      "passed": 16,
+      "total": 16
+    },
+    "underlying_driver_cases": {
+      "passed": 226,
+      "total": 226,
+      "drivers_passed": 18,
+      "drivers_total": 18,
+      "counting_rule": "sum of eighteen unique focused drivers; the integrated O1-O16 layer and same-ID composition are reported separately"
+    },
+    "drivers": {
+      "identifier_contract": {"result": "16/16", "stdout_sha256": "fa79d4e00f90713caeb656ca87543d9515059de80d220154056a60a94ec4a6a6"},
+      "transaction_enforcement": {"result": "20/20", "stdout_sha256": "82b994659926f03227e142c779091bfc5f11f2742aafa1298a6537aa73105e27"},
+      "legacy_target_regression": {"result": "15/15", "stdout_sha256": "88b2bdbb45c092c4fc3642dfe046da7a9478100524c8b4c642c23e9500177e8e"},
+      "state_boundary": {"result": "20/20", "stdout_sha256": "82b994659926f03227e142c779091bfc5f11f2742aafa1298a6537aa73105e27"},
+      "bootstrap_detector": {"result": "19/19", "stdout_sha256": "03cdacdf6708e93445af2e8fbb24c9c55ede61cf6a9c40e98aa21626f004873f"},
+      "exact_bound_bootstrap": {"result": "5/5", "stdout_sha256": "2032d683e40a710220e3d3a8369e4bdf49cebda94df5ea18cf0b72baa04d0226"},
+      "singular_supersession": {"result": "8/8", "stdout_sha256": "d04b4ebed04350dc347b515dbfee3929c81a607b9632a7e5dd965497a8d0ec1f"},
+      "portability_recovery": {"result": "19/19", "stdout_sha256": "3f8ae1561da3362325e6303d29a7d3dffbab2851d91de0022d35c74fd97f6dbd"},
+      "retirement_alignment": {"result": "18/18", "stdout_sha256": "7dfcef9f2624171202fd151c19b5a3c6015c21c6de69ec0ae909b917bbd000d5"},
+      "admission_lineage": {"result": "5/5", "stdout_sha256": "dd6cc2eb82afc7ff45acd064dc3bc89bd150e3bb80abd82bccb1b631ea6ae66f"},
+      "certificate_transactions": {"result": "15/15", "stdout_sha256": "88b2bdbb45c092c4fc3642dfe046da7a9478100524c8b4c642c23e9500177e8e"},
+      "certificate_compatibility": {"result": "17/17", "stdout_sha256": "72b5f127134d5b2d84a902b2798fe9976ca199187208e66e9f22950bed3719a8"},
+      "f01a_precommit": {"result": "4/4", "stdout_sha256": "d53a58cbaa36bea2342a512897f6cbfd8ac47fc88ae29bf1aafaa7bd7d436ec5"},
+      "f01a_storage": {"result": "7/7", "stdout_sha256": "cfa3680bbcbed5185abb526dd78a278bcda8984f89490ec13b1922f5b8b412eb"},
+      "f01b_terminal_recovery": {"result": "5/5", "stdout_sha256": "dd6cc2eb82afc7ff45acd064dc3bc89bd150e3bb80abd82bccb1b631ea6ae66f"},
+      "f03_older_lease_cleanup": {"result": "8/8", "stdout_sha256": "d04b4ebed04350dc347b515dbfee3929c81a607b9632a7e5dd965497a8d0ec1f"},
+      "f06_truthful_replay": {"result": "7/7", "stdout_sha256": "cfa3680bbcbed5185abb526dd78a278bcda8984f89490ec13b1922f5b8b412eb"},
+      "f02_handoff_contract": {"result": "18/18", "stdout_sha256": "7dfcef9f2624171202fd151c19b5a3c6015c21c6de69ec0ae909b917bbd000d5"}
+    },
+    "current_r2_5_regression": {
+      "oracles": "16/16",
+      "underlying_driver_cases": "102/102",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timeout_count": 0
+    }
+  },
+  "mandatory_oracle_matrix": {
+    "O1": {"status": "VERIFIED", "claim": "Shared schema-derived contract rejects malformed direct-plural IDs for graph, lease, attempt and validation.", "witness": "test_canonical_mutation_targets.py 16/16"},
+    "O2": {"status": "VERIFIED", "claim": "Matching malformed filename stem and malformed document ID is rejected.", "witness": "identifier contract plus transaction enforcement"},
+    "O3": {"status": "VERIFIED", "claim": "Normal transaction plan rejects malformed state ID before runtime creation.", "witness": "test_identifier_transaction_enforcement.py T1B-01 through T1B-12"},
+    "O4": {"status": "VERIFIED", "claim": "Manually constructed hash-consistent malformed plan is rejected by _validate and apply.", "witness": "test_identifier_transaction_enforcement.py four-kind validate/apply matrix"},
+    "O5": {"status": "VERIFIED", "claim": "Apply with explicit admission rejects malformed ID with zero fresh-runtime residue.", "witness": "test_identifier_transaction_enforcement.py four-kind apply matrix"},
+    "O6": {"status": "VERIFIED", "claim": "Apply without admission rejects malformed state-shaped ID with no runtime, target or receipt.", "witness": "test_identifier_transaction_enforcement.py four-kind apply matrix"},
+    "O7": {"status": "VERIFIED", "claim": "Canonical direct-plural targets remain legal for all four kinds.", "witness": "test_identifier_transaction_enforcement.py T1B-17"},
+    "O8": {"status": "VERIFIED", "claim": "Canonical singular mutation with valid identity remains legal.", "witness": "test_identifier_transaction_enforcement.py T1B-17 and test_graph_supersession_transaction.py 8/8"},
+    "O9": {"status": "VERIFIED", "claim": "Canonical-shaped filename/document disagreement retains ORCHESTRATION_TARGET_IDENTITY_MISMATCH.", "witness": "test_canonical_mutation_targets.py C1-14 and test_identifier_transaction_enforcement.py T1B-14/T1B-18"},
+    "O10": {"status": "VERIFIED", "claim": "Generic nested non-state JSON remains legal and gains no admission lineage or state authority.", "witness": "test_identifier_transaction_enforcement.py T1B-16 and legacy target regression"},
+    "O11": {"status": "VERIFIED", "claim": "Historical malformed recovery fails closed, preserves current and backup bytes and creates no recovery receipt/currentness.", "witness": "test_state_target_boundary_alignment.py 20/20 and test_portability_recovery.py 19/19"},
+    "O12": {"status": "VERIFIED", "claim": "Graph detector treats malformed direct child as explicit conflict and remains direct-only.", "witness": "test_graph_bootstrap_detector.py 19/19"},
+    "O13": {"status": "VERIFIED", "claim": "Clean exact-256 bootstrap remains count-neutral.", "witness": "test_graph_exact_bound_bootstrap.py 5/5"},
+    "O14": {"status": "VERIFIED", "claim": "Rejected noncanonical same-ID attempt creates no lineage and later canonical apply creates one canonical-only certificate.", "witness": "integrated same-ID composition plus test_admission_lineage.py 5/5"},
+    "O15": {"status": "VERIFIED", "claim": "Malformed or unexpected child at exact 256 yields GRAPH_NONCANONICAL_STATE_CONFLICT rather than bootstrap-not-required plus capacity-exhausted.", "witness": "bootstrap detector B1D-19 plus exact-bound 5/5"},
+    "O16": {"status": "VERIFIED", "claim": "Root A and F01A/F01B/F03/F06/F02 closed-root floor remains intact.", "witness": "Root A 32/32; F01A 11/11; F01B 5/5; F03 8/8; F06 7/7; F02 18/18"}
+  },
+  "calibration_disclosure": {
+    "status": "ORACLE_MAPPING_CORRECTED_ON_NEW_CONTENT_TUPLE",
+    "initial_result": "15/16 over 219/219 observed passing driver cases",
+    "failed_oracle": "O16",
+    "cause": "The initial integration map expected the four-case graph bootstrap precommit driver alone to report the eleven-case F01A aggregate; the missing seven cases belong to the separate graph precommit storage driver.",
+    "correction": "Expected precommit count corrected to 4/4 and graph precommit storage 7/7 added, restoring the documented F01A aggregate 11/11.",
+    "same_content_retry_performed": false,
+    "automatic_retry_count": 0
+  },
+  "finding_dispositions": {
+    "F04": "REMEDIATED_IN_DECLARED_ENVELOPE",
+    "F04_certificate_lineage_consequence": "DEPENDENT_CONSEQUENCE_PREVENTED_FOR_NEW_MUTATIONS",
+    "F05": "REMEDIATED_PENDING_FINAL_REGRESSION",
+    "F01A_F01B_F03_F06_F02": "CLOSED_SUBJECT_TO_V2_AND_C2",
+    "Root_A": "CLOSED_SUBJECT_TO_V2_AND_C2",
+    "NEW_ROOT": false
+  },
+  "artifact_hashes": {
+    "contracts_py": "514919614c687882b781cc72a0c7a6743ba61d20084062f98c7e0c6a30df9944",
+    "transactions_py": "2a0ef30c606ddc1f6f111000352dd5e85d3a80201953d3a0eee30081cc7691ca",
+    "service_py": "a8fe9c64f42becbe4c9f769e61ddc550f0f001a251f2c3fe4958eb2a49e27e36",
+    "recovery_py": "de6ac08b0c5841f31a39dd4d02411b596cf375d3bba4fef15bcf3ddb99b0ddf1",
+    "graph_repair_py": "3318d98bf54d443307409c3081384c6911e371fc6028110c8b7a36a007144858",
+    "retirement_py": "13aed36e7f304b50eef5c756592836139a2bad415c8e6e71df6905a554ebc687",
+    "focused_driver_py": "58e40dc216d67da8342d9a47bbfd6d034cb4f6fb35b934629004aca76d3c0426",
+    "r2_5_driver_py": "b38fc7c09c5b1e881aacee4ee6391231c9be87661458b95674e17a8c6adb6e6c"
+  },
+  "review_boundary": {
+    "new_root": false,
+    "authority_domain_changed": false,
+    "recursive_storage_work_required": false,
+    "destructive_legacy_handling_required": false,
+    "stop_condition_triggered": false,
+    "correlated_self_verification": true,
+    "next_gate": "V2 integrated local verification on the committed V1 content checkpoint",
+    "status_ceiling": "AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT"
+  }
+}

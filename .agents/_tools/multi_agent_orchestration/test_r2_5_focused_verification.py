@@ -26,8 +26,8 @@ TARGET_REASON = "ORCHESTRATION_STATE_TARGET_NONCANONICAL"
 DRIVERS = {
     "target_contract": ("test_canonical_mutation_targets.py", 16),
     "transaction_boundary": ("test_mutation_target_transactions.py", 15),
-    "state_boundary": ("test_state_target_boundary_alignment.py", 16),
-    "bootstrap_detector": ("test_graph_bootstrap_detector.py", 16),
+    "state_boundary": ("test_state_target_boundary_alignment.py", 20),
+    "bootstrap_detector": ("test_graph_bootstrap_detector.py", 19),
     "exact_bound_bootstrap": ("test_graph_exact_bound_bootstrap.py", 5),
     "singular_supersession": ("test_graph_supersession_transaction.py", 8),
     "portability_recovery": ("test_portability_recovery.py", 19),

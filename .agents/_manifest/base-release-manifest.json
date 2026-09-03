@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-6-s1-recovery-detector-alignment-r1",
-  "created_at": "2026-09-03T09:37:31Z",
+  "release_id": "aos17-r2-6-v1-focused-verification-r1",
+  "created_at": "2026-09-03T13:46:19Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "10af9fa73d44ade9ea8aea9e57ef1ce7bed2ae4b"
+    "created_from_repository_head": "2a41d8b1f43ce94d12d9e3941736b8175b6715bf"
   },
   "excluded_scopes": [
     "project/**",
@@ -1645,7 +1645,12 @@
     {
       "path": "_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
       "type": "file",
-      "sha256": "b23988222ec296d3bad99349d4c60d8726a677f7edcb41abd9fa919987d934c8"
+      "sha256": "b38fc7c09c5b1e881aacee4ee6391231c9be87661458b95674e17a8c6adb6e6c"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_r2_6_focused_verification.py",
+      "type": "file",
+      "sha256": "58e40dc216d67da8342d9a47bbfd6d034cb4f6fb35b934629004aca76d3c0426"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_recovery.py",
