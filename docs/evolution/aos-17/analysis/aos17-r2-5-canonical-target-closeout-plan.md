@@ -1,6 +1,6 @@
 # AOS17-R2.5 — Kế hoạch đóng canonical mutation-target grammar
 
-Trạng thái: **ACTIVE — S0 GOVERNANCE FROZEN**
+Trạng thái: **AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT**
 
 Authority packet: `TL-AOS17-R2.5-FULL-GOAL-FINAL-2026-09-01`.
 

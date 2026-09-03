@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-09-01
+Cập nhật: 2026-09-03
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,17 +8,28 @@ R2.5 parent plan sở hữu node registry; Context Memory sở hữu active task
 
 ## Trạng thái hiện tại đã verify
 
-- **`AOS-17 R2.5 REMEDIATION ACTIVE — S0 GOVERNANCE FROZEN`.** Team Lead final R2.5
-  packet pin exact start HEAD `c7d34ed3`, giữ F04 `OPEN_CONFIRMED` và F05
-  `REOPENED_DEPENDENT` ở mức HIGH blocker. Start gate đạt `BOUND` / Genesis revision
-  `2` confirmed / Context `FRESH`, zero active task trước claim; không có actual
-  `.agents/project/orchestration` state cần migration. Finite graph
-  `S0 → C1 → T1 → S1 → B1 → V1 → V2 → C2 → H1` chỉ đóng canonical mutation-target
-  grammar, same-ID certificate consequence và exact-256 unexpected-child conflict.
-  Parent là index và được tách thành hai subplan theo Capacity; chỉ một task active.
-  Authority: [R2.5 plan](../evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md).
-  Chưa có R2.5 implementation, cumulative acceptance, AOS-17 completion, hosted
-  dispatch, verified release hoặc AOS-18 authority.
+- **`AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT`.**
+  Team Lead packet pin exact start HEAD `c7d34ed3`; finite graph
+  `S0 → C1 → T1 → S1 → B1 → V1 → V2 → C2 → H1` đã hoàn tất bounded
+  implementation, verification và correlated cumulative review. Shared strict
+  mutation-target grammar chặn nested/shadow state-shaped target tại contract,
+  transaction plan/apply, internal commit, service, certificate và recovery
+  boundary mà không global-tighten tolerant classifier. F04 là
+  `REMEDIATED_IN_DECLARED_ENVELOPE`; same-ID certificate consequence bị ngăn cho
+  mutation mới; F05 là `DEPENDENT_REMEDIATED_IN_DECLARED_ENVELOPE` với explicit
+  `GRAPH_NONCANONICAL_STATE_CONFLICT` tại unexpected direct child + exact 256.
+  Fresh V2 đạt O1–O16 `16/16` trên `95/95` underlying case, full orchestration
+  `936/936` trên `72/72` driver, behavioral `67/67`, portability `83/83` trên
+  `11/11` shard và package/update/application-state `13/13`. C2 falsification đạt
+  `113/113` trên `7/7` driver, verdict `PASS_AFTER_REMEDIATION`, Final Review
+  `PASS`, `NEW_ROOT=false`; reviewer relation là `correlated-self-review`.
+  Authority/evidence: [R2.5 plan](../evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md),
+  [V2 evidence](../evolution/aos-17/evidence/aos17-r2-5-verification.json),
+  [cumulative gate](../evolution/aos-17/analysis/cumulative-phase-review.md) và
+  [terminal handoff](../evolution/aos-17/handoff.md). Hosted dispatch/automatic retry
+  đều `0`; Team Lead post-R2.5 audit vẫn giữ acceptance authority. Đây không phải
+  AOS-17 COMPLETE, accepted Local-Verified Baseline, verified release, hosted proof
+  hoặc AOS-18 authority.
 
 - **`AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4 AUDIT`.**
   Team Lead final R2.4 packet pin exact start HEAD `d4d652a0`, giữ AOS-18 unopened,
