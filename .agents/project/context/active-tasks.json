@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-5-v2-integrated-verification",
+      "title": "Run AOS-17 R2.5 integrated local regression and preservation floors",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-5-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "aa69417b217e85888cbb36c26401f65a53b7eb48",
+      "status": "active",
+      "claimed_at": "2026-09-03T02:07:50Z",
+      "updated_at": "2026-09-03T02:07:50Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-df49eca562e616db96565cd3.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-5-focused-verification.json",
+        ".agents/evals/registry.json",
+        ".agents/_tools/run-agent-os-evals.py",
+        ".agents/_tools/test-continuity-portability.py",
+        ".agents/_tools/multi_agent_orchestration"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
