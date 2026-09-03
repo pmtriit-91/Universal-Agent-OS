@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9828b99e1e800609a2eeb99d",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-t1-transaction-enforcement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c619c24dca10a42ac6299f8df6eb3da30ccb46ae",
+  "created_at": "2026-09-03T08:51:29Z",
+  "verified_outcomes": [
+    "T1 inventory confirmed normal plan and apply call _validate before runtime-root or lock creation, while _prepare_certificate and _commit_record retain strict defense-in-depth through _state_mutation_target_error.",
+    "TDD exposed a pre-existing post-C1 enforcement divergence: direct OrchestrationTransactions preserves ORCHESTRATION_TARGET_IDENTITY_MISMATCH for graphs/alias.json, but public service.plan_state returns ORCHESTRATION_STATE_TARGET_NONCANONICAL; test_plural_identity now fails 2/7 at the current base.",
+    "No production source, test, topology or manifest mutation was retained under this underscoped claim; the repository source tree remains byte-identical to the T1 claim checkpoint.",
+    "Capacity remained ADMITTED, but the exact writable scope omitted contracts.py, which owns the public validation surface needed to resolve the divergence without duplicating reason precedence."
+  ],
+  "unresolved_risks": [
+    "The C1 public/direct reason-code divergence must be repaired before a T1 checkpoint or handoff can claim regression success.",
+    "The replacement task must preserve matching malformed stem/document rejection as noncanonical, preserve the existing mismatch contract, and prove zero runtime residue across all four kinds.",
+    "Team Lead acceptance, hosted verification and AOS-18 remain outside this mechanical split."
+  ],
+  "next_action": "Claim one mechanically split T1 successor with contracts.py, transactions.py, the bounded new transaction witness, topology and generated manifest in exact scope; centralize identity precedence and rerun both public and direct regression contracts.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-0ea67396685037cd3c5d0cd6.json",
+      "sha256": "896febbbf9d4aefef4426ba05f4bf9a32d765ea5258c788bdddd415ef9b377ff",
+      "git_commit": "c619c24dca10a42ac6299f8df6eb3da30ccb46ae"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+      "sha256": "aac3482b378cc9bc088591a1fadc9b402c96b5d09329113dcd6c54dc1466f0d1",
+      "git_commit": "c619c24dca10a42ac6299f8df6eb3da30ccb46ae"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "1cdfb4a809648fdc5dd4265fa341230b0c40d44c11bf0831e9daa6caef728237",
+      "git_commit": "c619c24dca10a42ac6299f8df6eb3da30ccb46ae"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "7d13c26495d9a69aba3d495ce230c23d3e00e4be265e91f5355f4fe51c8dfbbf",
+      "git_commit": "c619c24dca10a42ac6299f8df6eb3da30ccb46ae"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_plural_identity.py",
+      "sha256": "5030ede06f3cbf8fd4b824b54bbde7ab31a8907cfede633aa178ed704a2ca4cb",
+      "git_commit": "c619c24dca10a42ac6299f8df6eb3da30ccb46ae"
+    }
+  ],
+  "content_sha256": "cc15b3dcdacd07cde49e0a26ee39e8b14b93e1ec8d6a8d654cebad7e87bdcc1c"
+}
