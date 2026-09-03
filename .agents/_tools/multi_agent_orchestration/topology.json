@@ -80,6 +80,7 @@
         "_tools/multi_agent_orchestration/transactions.py"
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_graph_legacy_bootstrap.py",
+      "detector_shard": "_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
       "repair_shard": "_tools/multi_agent_orchestration/test_graph_legacy_repair.py"
     },
     {

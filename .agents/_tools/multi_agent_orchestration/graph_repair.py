@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 from datetime import timedelta
 from itertools import islice
@@ -67,22 +68,73 @@ class GraphRepairTransactions:
         state = self.recovery_state()
         return _failure("GRAPH_MAINTENANCE_RECOVERY_REQUIRED") if state.get("pending") else state
 
-    def _over_capacity_without_canonical(self) -> bool:
+    def _over_capacity_without_canonical(self) -> dict[str, Any]:
+        """Classify the bounded direct graph inventory without traversing children."""
         canonical = self.transactions._target("graph.json")
         directory = self.transactions._target("graphs")
-        if canonical is None or directory is None or canonical.exists() or directory.is_symlink() or not directory.is_dir():
-            return False
+        if canonical is None or directory is None:
+            return _failure("GRAPH_NONCANONICAL_STATE_CONFLICT")
+        if canonical.is_symlink() or canonical.exists() and not canonical.is_file():
+            return _failure("GRAPH_NONCANONICAL_STATE_CONFLICT")
+        singular_present = canonical.is_file()
+        if directory.is_symlink() or directory.exists() and not directory.is_dir():
+            return _failure("GRAPH_NONCANONICAL_STATE_CONFLICT")
+        if not directory.exists():
+            return {
+                "ok": True,
+                "state": (
+                    "canonical-singular-present"
+                    if singular_present
+                    else "below-direct-canonical-capacity"
+                ),
+                "direct_count": None if singular_present else 0,
+            }
         count = 0
-        for path in islice(directory.iterdir(), LIVE_RECORD_LIMIT + 1):
-            if path.is_symlink() or not path.is_file() or not path.name.endswith(".json"):
-                return False
-            count += 1
-        return count >= LIVE_RECORD_LIMIT
+        try:
+            for path in directory.iterdir():
+                if (
+                    path.is_symlink()
+                    or not path.is_file()
+                    or re.fullmatch(r"graph-[0-9a-f]{24}\.json", path.name) is None
+                ):
+                    return _failure("GRAPH_NONCANONICAL_STATE_CONFLICT")
+                count += 1
+        except OSError:
+            return _failure("GRAPH_NONCANONICAL_STATE_CONFLICT")
+        return {
+            "ok": True,
+            "state": (
+                "canonical-singular-present"
+                if singular_present
+                else "at-or-over-direct-capacity-without-singular"
+                if count >= LIVE_RECORD_LIMIT
+                else "below-direct-canonical-capacity"
+            ),
+            "direct_count": None if singular_present else count,
+        }
+
+    def _bootstrap_requirement(self) -> dict[str, Any]:
+        """Normalize the historical boolean test seam to the explicit detector result."""
+        result = self._over_capacity_without_canonical()
+        if type(result) is bool:
+            return {
+                "ok": True,
+                "state": (
+                    "at-or-over-direct-capacity-without-singular"
+                    if result
+                    else "below-direct-canonical-capacity"
+                ),
+                "direct_count": None,
+            }
+        return result
 
     def _snapshot(self, candidate: Any, record_id: Any) -> dict[str, Any]:
         if validate_record("graph", candidate) or not isinstance(record_id, str) or not record_id.startswith("graph-"):
             return _failure("GRAPH_BOOTSTRAP_INPUT_INVALID")
-        if not self._over_capacity_without_canonical():
+        requirement = self._bootstrap_requirement()
+        if not requirement.get("ok"):
+            return requirement
+        if requirement.get("state") != "at-or-over-direct-capacity-without-singular":
             return _failure("GRAPH_LEGACY_BOOTSTRAP_NOT_REQUIRED")
         recovery = self.recovery_state()
         if not recovery.get("ok") or recovery.get("pending"):
@@ -411,7 +463,15 @@ class GraphRepairTransactions:
             missing = canonical.get("reason_codes") == ["GRAPH_REPAIR_BOOTSTRAP_REQUIRED"]
             if not missing:
                 return canonical
-            return canonical if self._over_capacity_without_canonical() else _failure("GRAPH_LEGACY_REPAIR_COMPLETE")
+            requirement = self._bootstrap_requirement()
+            if not requirement.get("ok"):
+                return requirement
+            return (
+                canonical
+                if requirement.get("state")
+                == "at-or-over-direct-capacity-without-singular"
+                else _failure("GRAPH_LEGACY_REPAIR_COMPLETE")
+            )
         directory = self.transactions._target("graphs")
         if directory is None or directory.is_symlink() or not directory.is_dir():
             return _failure("GRAPH_LEGACY_REPAIR_COMPLETE") if directory is not None and not directory.exists() else _failure("GRAPH_REPAIR_STATE_CONFLICT")

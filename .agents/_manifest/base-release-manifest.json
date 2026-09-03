@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-5-s1-state-boundary-r1",
-  "created_at": "2026-09-03T01:31:42Z",
+  "release_id": "aos17-r2-5-b1-bootstrap-detector-r1",
+  "created_at": "2026-09-03T01:48:00Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5b9c5159dea428465a2d7d93db48c8c26b0ec31c"
+    "created_from_repository_head": "7a63d9d54546f9b0181d548a83b0c7a9d3677f3c"
   },
   "excluded_scopes": [
     "project/**",
@@ -1325,7 +1325,7 @@
     {
       "path": "_tools/multi_agent_orchestration/graph_repair.py",
       "type": "file",
-      "sha256": "6bf77ee5175de0028c85b0518cc6be00f2b2e48b5749729a4f8485d5622f252d"
+      "sha256": "24b405f432c7b44e5d511ef3292ea7bcf72c609f12c08aab7a6285d1cbc78353"
     },
     {
       "path": "_tools/multi_agent_orchestration/graph_supersession.py",
@@ -1496,6 +1496,11 @@
       "path": "_tools/multi_agent_orchestration/test_graph.py",
       "type": "file",
       "sha256": "7975bd5ce304bf83fdae5fb5376c396d7e2e81a4b21364c954148662550392f8"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "type": "file",
+      "sha256": "f847af0fc5b7e0a286c95dae600b9ff0d228b343a0f845aa8dfce90ea472929f"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_graph_bootstrap_precommit.py",
@@ -1710,7 +1715,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "dcdfa9478081bf9d1f1840173ba1f3c23264e260e40c672fe9d44ebd65f67695"
+      "sha256": "eab67b3c8762bebbfdccba0c0ff26007e9fc38485d58074a829ab204fa4db5a6"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",
