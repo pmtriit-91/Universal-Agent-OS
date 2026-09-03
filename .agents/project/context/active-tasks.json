@@ -1,7 +1,36 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-6-t1b-transaction-enforcement",
+      "title": "Centralize public and direct identifier transaction preflight",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
+        ".agents/_tools/multi_agent_orchestration/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "86b69d686cfbb7acc1c2a2b7d83e1f5ef5e69d9d",
+      "status": "active",
+      "claimed_at": "2026-09-03T09:00:18Z",
+      "updated_at": "2026-09-03T09:00:18Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1d83b2c5ce429ed738f2d0dc.json",
+        ".agents/project/context/handoffs/handoff-9828b99e1e800609a2eeb99d.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/service.py",
+        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+        ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_plural_identity.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
