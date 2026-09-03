@@ -62,25 +62,25 @@ def main() -> int:
         os.environ["AGENT_OS_TEST_MODE"] = "1"
         failed_replace = service._transactions.apply(replace, True, SHA, test_fail_stage="after-replace")
         critical.append(("R04-interrupted-replace-restores-exact-bytes", has(failed_replace, "APPLY_FAILED_ROLLED_BACK") and target.read_bytes() == original))
-        create = service._transactions.plan("new/graph.json", graph(2), SHA)["plan"]
+        create = service._transactions.plan("new/payload.json", graph(2), SHA)["plan"]
         failed_create = service._transactions.apply(create, True, SHA, test_fail_stage="after-replace")
         os.environ.pop("AGENT_OS_TEST_MODE", None)
-        critical.append(("R05-interrupted-create-removes-partial-target", has(failed_create, "APPLY_FAILED_ROLLED_BACK") and not (storage / "new/graph.json").exists()))
+        critical.append(("R05-interrupted-create-removes-partial-target", has(failed_create, "APPLY_FAILED_ROLLED_BACK") and not (storage / "new/payload.json").exists()))
 
-        cases.append(("C01-plan-is-read-only", service._transactions.plan("nested/graph.json", graph(3), SHA).get("ok") and not (storage / "nested").exists()))
-        cases.append(("C02-confirmation-required", has(service._transactions.apply(service._transactions.plan("confirm/graph.json", graph(4), SHA)["plan"], False, SHA), "WRITE_CONFIRMATION_REQUIRED")))
+        cases.append(("C01-plan-is-read-only", service._transactions.plan("nested/payload.json", graph(3), SHA).get("ok") and not (storage / "nested").exists()))
+        cases.append(("C02-confirmation-required", has(service._transactions.apply(service._transactions.plan("confirm/payload.json", graph(4), SHA)["plan"], False, SHA), "WRITE_CONFIRMATION_REQUIRED")))
         cases.append(("C03-parent-traversal-rejected", has(service._transactions.plan("../context/hot.json", {}, SHA), "TRANSACTION_PATH_UNSAFE")))
-        cases.append(("C04-backslash-path-rejected", has(service._transactions.plan("nested\\graph.json", graph(5), SHA), "TRANSACTION_PATH_UNSAFE")))
+        cases.append(("C04-backslash-path-rejected", has(service._transactions.plan("nested\\payload.json", graph(5), SHA), "TRANSACTION_PATH_UNSAFE")))
         outside = Path(temporary) / "outside"
         outside.mkdir()
         (storage / "linked").symlink_to(outside, target_is_directory=True)
-        cases.append(("C05-symlink-path-rejected", has(service._transactions.plan("linked/graph.json", graph(6), SHA), "TRANSACTION_PATH_UNSAFE")))
+        cases.append(("C05-symlink-path-rejected", has(service._transactions.plan("linked/payload.json", graph(6), SHA), "TRANSACTION_PATH_UNSAFE")))
         portable_document = graph(7)
-        portable = service._transactions.plan("nested/graph.json", portable_document, SHA)["plan"]
+        portable = service._transactions.plan("nested/payload.json", portable_document, SHA)["plan"]
         applied = service._transactions.apply(portable, True, SHA)
-        cases.append(("C06-nested-portable-path", applied.get("ok") and json.loads((storage / "nested/graph.json").read_text()) == portable_document))
-        tampered = deepcopy(service._transactions.plan("tampered/graph.json", graph(8), SHA)["plan"])
-        tampered["input"]["target"] = "other/graph.json"
+        cases.append(("C06-nested-portable-path", applied.get("ok") and json.loads((storage / "nested/payload.json").read_text()) == portable_document))
+        tampered = deepcopy(service._transactions.plan("tampered/payload.json", graph(8), SHA)["plan"])
+        tampered["input"]["target"] = "other/payload.json"
         cases.append(("C07-tampered-plan-rejected", has(service._transactions.apply(tampered, True, SHA), "PLAN_INTEGRITY_FAILED")))
 
     active = recover_orphans([lease], [running], T1)
