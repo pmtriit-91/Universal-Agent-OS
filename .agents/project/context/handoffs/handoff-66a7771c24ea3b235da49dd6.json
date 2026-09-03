@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "id": "handoff-66a7771c24ea3b235da49dd6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-c2-cumulative-adversarial-review",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d",
+  "created_at": "2026-09-03T03:07:32Z",
+  "verified_outcomes": [
+    "C2 cumulative gate verdict is PASS_AFTER_REMEDIATION on exact R2.5 start c7d34ed3 and committed V2 checkpoint, with correlated self-review explicitly disclosed and NEW_ROOT false.",
+    "Fresh C2 falsification passes 113/113 assertions on 7/7 focused drivers with attempt one, automatic retry zero and timeout zero; service-only, plan-only, apply-time, certificate-lineage, exact-256, classifier, recovery, generic-transaction and closed-root regressions were not reproduced.",
+    "F04 is REMEDIATED_IN_DECLARED_ENVELOPE, the certificate-lineage conflict is prevented for new mutations while pre-existing mismatch stays fail closed, and dependent F05 is REMEDIATED_IN_DECLARED_ENVELOPE.",
+    "V2 evidence remains 16/16 O1-O16 over 95/95 focused cases, full orchestration 936/936 on 72/72 drivers, behavioral 67/67, portability 83/83 on 11/11 shards and package/update/application-owned-state 13/13.",
+    "Final Review authorizes only bounded H1 alignment to AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT; it does not establish completion, Team Lead acceptance, accepted Local-Verified Baseline, verified release, hosted proof or AOS-18 authority."
+  ],
+  "unresolved_risks": [
+    "Hosted Ubuntu/macOS/Windows evidence remains owner-deferred to AOS-19; hosted dispatch count for R2.5 is zero.",
+    "The direct-child detector cost is linear in finite direct directory cardinality; no arbitrary unbounded historical-growth claim is made, and fixed recovery performs no recursive discovery.",
+    "Context doctor remains FRESH while disclosing 23 historical unrecoverable evidence references from older phases; current R2.5 evidence remains recoverable.",
+    "The V1 O8 development oracle correction occurred on a new content tuple after an initial 15/16 calibration result; no same-content or automatic retry occurred."
+  ],
+  "next_action": "Refresh Context to zero active task, claim H1 with exact bounded documentation/Context scope, align current authorities and terminal handoff only to the frozen R2.5 ceiling, then run final Lifecycle, Genesis, Core and Context verification without opening AOS-18 or pushing.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "48eede1c3b915bfdf9ff627434b242a964e10d74e2f60c29dd768e5a1e9e9c21",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "e235f428435e634fe40dfc65a77257d7f3fabc6056347a65b8966a6edc12bbea",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-5-focused-verification.json",
+      "sha256": "241bea1db8b8dbac635f307277e573de477d0eb85f2f52872c483fa882d665d9",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-5-verification.json",
+      "sha256": "2b6c070da610f09994b83c8990f91849ea6640b0cf9ffa679eddcaa1afaa53a1",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+      "sha256": "bb086536a45dc96c7fb366a1df01be44dfff6f4e41686635c9c874ce47ffabe9",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "sha256": "129f86c8dfbe6d5dd2783163e3e147bc92fb7da9cbbfb9cab18cca67c33201c5",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "sha256": "f847af0fc5b7e0a286c95dae600b9ff0d228b343a0f845aa8dfce90ea472929f",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+      "sha256": "93d80ec02318feb1ed68b60bffd42b0d15f64530ac4f6f7bc979bc974242d584",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+      "sha256": "17d3e8506c1e62a4b843cdb3566af3a78246402f3462305a6b8d8d72d5bf09f4",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+      "sha256": "4b4e28a7ae27ffd518444f7e93e6878c1f2384fba8ca22e870e8450a4fba8160",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "f4eb7f13362b92a2e88ff584cbb2de251bde106565589e4f790c3050c5090da4",
+      "git_commit": "e5fcbe06c2b452c1e64fdc163b4698fca9797f8d"
+    }
+  ],
+  "content_sha256": "b27de1c30c19d2f1ef49a153db1710b2673ee2938863c06bd07ea6029598a0a7"
+}
