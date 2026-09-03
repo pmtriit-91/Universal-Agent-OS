@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d00648f750a9d70354e0e3e3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-t1b-transaction-enforcement",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "33348d30827d50644c61ad9505f29adaf39b0688",
+  "created_at": "2026-09-03T09:21:46Z",
+  "verified_outcomes": [
+    "Shared document-aware preflight now enforces schema-derived canonical identifiers before transaction or service runtime effects for graph, lease, attempt and validation.",
+    "Normal plan, _validate, hash-consistent direct apply with and without admission, public plan/apply, certificate preparation and record commit reject malformed matching identifiers with zero fresh-runtime residue.",
+    "Reason precedence remains stable: target/document disagreement returns ORCHESTRATION_TARGET_IDENTITY_MISMATCH, malformed matching identifiers return ORCHESTRATION_STATE_TARGET_NONCANONICAL, and missing schema authority returns ORCHESTRATION_CONTRACT_UNAVAILABLE.",
+    "Generic nested JSON remains legal and state_record_kind remains tolerant and unchanged.",
+    "T1 and T1a used governed STOP_AND_SPLIT handoffs before this final T1b successor; neither split created a new semantic node or root.",
+    "Fresh verification passed T1b 20/20, affected regression drivers 196/196, R2.5 O1-O16 16/16 over 95/95 underlying cases, ruff, pyright, Capacity 248/420 and Lifecycle BOUND 574/574.",
+    "Independent read-only code review found no remaining Critical or Important issue after the contract-unavailable remediation."
+  ],
+  "unresolved_risks": [
+    "Recovery, graph detector, certificate and retirement composition remain S1 scope and are not claimed by T1b.",
+    "Verification is local; hosted proof was neither dispatched nor claimed.",
+    "The independent reviewer inspected and replayed bounded checks, while the main runtime verification remains correlated self-verification."
+  ],
+  "next_action": "Claim bounded S1 to align recovery and graph repair with the shared identifier authority while preserving historical bytes, direct-only detector semantics, F05 and Root A.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "514919614c687882b781cc72a0c7a6743ba61d20084062f98c7e0c6a30df9944",
+      "git_commit": "33348d30827d50644c61ad9505f29adaf39b0688"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "2a0ef30c606ddc1f6f111000352dd5e85d3a80201953d3a0eee30081cc7691ca",
+      "git_commit": "33348d30827d50644c61ad9505f29adaf39b0688"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/service.py",
+      "sha256": "a8fe9c64f42becbe4c9f769e61ddc550f0f001a251f2c3fe4958eb2a49e27e36",
+      "git_commit": "33348d30827d50644c61ad9505f29adaf39b0688"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
+      "sha256": "3f143b1683997af297f117b4414a3936069cd259e4ca4dae62037359e2d52c71",
+      "git_commit": "33348d30827d50644c61ad9505f29adaf39b0688"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/topology.json",
+      "sha256": "643c0c2defa534548c13d09fe1d0f87808a2d171ea5fe21867ce724a4bb935b5",
+      "git_commit": "33348d30827d50644c61ad9505f29adaf39b0688"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "83e0356b0a8a91c5695b0f11a0c79b59379929a8aa499b0ff3b86f37ca55c151",
+      "git_commit": "33348d30827d50644c61ad9505f29adaf39b0688"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+      "sha256": "aac3482b378cc9bc088591a1fadc9b402c96b5d09329113dcd6c54dc1466f0d1",
+      "git_commit": "33348d30827d50644c61ad9505f29adaf39b0688"
+    }
+  ],
+  "content_sha256": "019d5a87dc68ffa6e737d4f16ea6dc191f51acd5ba0ebc60b8709d4581dcf44c"
+}
