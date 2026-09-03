@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000502",
+  "sequence": 502,
+  "records": [
+    {
+      "id": "aos17-r2-5-t1a-portability-fixture-alignment",
+      "title": "Align generic portability fixtures with strict state-target grammar",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd",
+      "status": "handed-off",
+      "claimed_at": "2026-09-01T10:58:51Z",
+      "updated_at": "2026-09-03T01:21:53Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-fc2595ba6d0b429eae9377b5.json",
+        ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+        ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000501",
+  "successor": null
+}

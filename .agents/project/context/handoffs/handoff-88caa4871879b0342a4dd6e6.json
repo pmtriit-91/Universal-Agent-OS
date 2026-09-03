@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "id": "handoff-88caa4871879b0342a4dd6e6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-5-t1a-portability-fixture-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd",
+  "created_at": "2026-09-03T01:21:53Z",
+  "verified_outcomes": [
+    "T1A mechanically renames only generic portability transaction fixture basenames from graph.json to payload.json; the canonical root graph.json recovery fixture and all tested documents, guards, rollback behavior and case count remain unchanged.",
+    "The portability/recovery driver passes 19/19 including 5/5 critical recovery cases; T1 strict transaction enforcement passes 15/15, generic transaction regression 17/17 and canonical target contract 16/16 for a 67/67 Final Review envelope.",
+    "Capacity Gate is ADMITTED with zero source-test line growth, zero documentation/data growth and root cardinality 40/40. Working manifest aos17-r2-5-t1a-portability-fixture-r1 verifies all 570 Core entries and Lifecycle is BOUND.",
+    "The earlier T1 STOP_AND_SPLIT compatibility finding is resolved without weakening state-shaped target rejection or banning generic non-state nested JSON transactions.",
+    "T1 plus T1A now provide a coherent transaction-boundary checkpoint; no network, hosted dispatch, automatic retry, push or AOS-18 opening occurred."
+  ],
+  "unresolved_risks": [
+    "S1 must still add deterministic service-level early rejection, certificate binding validation and fixed-version recovery conflict behavior using the shared helper.",
+    "B1 must still distinguish exact-capacity unexpected direct children from bootstrap-not-required without recursive scan or automatic cleanup.",
+    "T1A is a local working-baseline checkpoint, not cumulative review, release acceptance or AOS-17 completion."
+  ],
+  "next_action": "After Context Memory is FRESH with zero active task, inventory and claim S1 only. Enforce the shared strict grammar at the public service, certificate validation/build and recovery semantic boundaries; preserve pre-fix bytes and return an explicit bounded conflict without certificate creation, finalization or currentness election. STOP_AND_SPLIT before production mutation if the six-path/480-line/20-case envelope is insufficient.",
+  "evidence": [
+    {
+      "path": ".agents/project/context/handoffs/handoff-fc2595ba6d0b429eae9377b5.json",
+      "sha256": "729f36e0a266b350ced37d14abf81be3349c3282c765afdfddfacddf2d45880f",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "7da76fede3149db3bc7da670a92d40672dc26541aef0c68814d77f043958d6dd",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_mutation_target_transactions.py",
+      "sha256": "bb086536a45dc96c7fb366a1df01be44dfff6f4e41686635c9c874ce47ffabe9",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_transactions.py",
+      "sha256": "705d34012a8befb0c3643a78fe3ebe1a63e260595f0a7397b905c4fbfb4c0bc0",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "5ca075a7bdd65b1ebfe1249b49fda9b85bea8523bef08a7380f0da3814878522",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/transactions.py",
+      "sha256": "7d13c26495d9a69aba3d495ce230c23d3e00e4be265e91f5355f4fe51c8dfbbf",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "604f2caeda8ad9b81f444edc2b7ccae4011749bfc05831882271bb86d7337842",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-5-mutation-boundary-subplan.md",
+      "sha256": "73a714c1e4ef749aeeeaf7da1437a936f9c4444f8867eca61cf4ff14b171e8b8",
+      "git_commit": "22bfc49498ccbe108c2ad4838ed2d8acde37c3cd"
+    }
+  ],
+  "content_sha256": "0f0af16d0a752a35b51d71a5bd2be2b3462b28ee5a3a99964592656e5ca403c9"
+}
