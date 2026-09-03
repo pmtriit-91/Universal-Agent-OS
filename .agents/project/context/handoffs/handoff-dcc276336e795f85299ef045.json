@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "id": "handoff-dcc276336e795f85299ef045",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-v1-focused-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "2a5acdcf1c276667e00fb88a9e2e9158ec67be01",
+  "created_at": "2026-09-03T13:50:42Z",
+  "verified_outcomes": [
+    "AOS-17 R2.6 focused verification passed all O1-O16 over 226/226 underlying cases across 18/18 unique local drivers, with zero timeout, zero automatic retry and zero hosted dispatch.",
+    "The current R2.5 regression driver passed 16/16 oracles over 102/102 underlying cases after its expected counts were aligned with the expanded state-boundary and bootstrap-detector suites.",
+    "Root A remained closed at 32/32, including 4096 progress, 4097 terminal reserve and no certificate 4098; F01A 11/11, F01B 5/5, F03 8/8, F06 7/7 and F02 18/18 remained closed in the declared local envelope.",
+    "The initial integration map produced 15/16 despite 219/219 passing driver cases because it treated the four-case precommit driver as the full eleven-case F01A aggregate; the changed content tuple added the seven-case storage driver and passed 16/16 without same-content retry.",
+    "Same-ID lineage composition verified that a rejected noncanonical attempt leaves no admission lineage and a later canonical apply creates one canonical-only certificate.",
+    "Capacity remained ADMITTED at 211/500 source-test lines and 10741/65536 data bytes with root cardinality 40/40; lifecycle remained BOUND at 575/575.",
+    "No independent reviewer runtime proof is claimed because the bounded reviewer attempt was unavailable due reviewer quota; correlated self-verification found no Critical or Important issue."
+  ],
+  "unresolved_risks": [
+    "V1 is focused local evidence only; V2 aggregate regression and C2 cumulative review remain required before R2.6 handoff.",
+    "Hosted and three-OS proof were neither dispatched nor claimed.",
+    "TL-GOV-01 remains a separately governed future prerequisite before AOS-18 and was not implemented by R2.6."
+  ],
+  "next_action": "Claim and execute bounded V2 integrated local regression on the committed V1 checkpoint, then perform C2 cumulative phase review before H1 final handoff.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_6_focused_verification.py",
+      "sha256": "58e40dc216d67da8342d9a47bbfd6d034cb4f6fb35b934629004aca76d3c0426",
+      "git_commit": "2a5acdcf1c276667e00fb88a9e2e9158ec67be01"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+      "sha256": "b38fc7c09c5b1e881aacee4ee6391231c9be87661458b95674e17a8c6adb6e6c",
+      "git_commit": "2a5acdcf1c276667e00fb88a9e2e9158ec67be01"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
+      "sha256": "b68d2908a092235faccd0dac553c95a896accaa6c3a842b1e57cfbc948e85d38",
+      "git_commit": "2a5acdcf1c276667e00fb88a9e2e9158ec67be01"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "fc82f29188a9aee6ae01c74a8fa911944e4379bdd8044a3d253e9891e18849ee",
+      "git_commit": "2a5acdcf1c276667e00fb88a9e2e9158ec67be01"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+      "sha256": "aac3482b378cc9bc088591a1fadc9b402c96b5d09329113dcd6c54dc1466f0d1",
+      "git_commit": "2a5acdcf1c276667e00fb88a9e2e9158ec67be01"
+    }
+  ],
+  "content_sha256": "6042236d513b7e2ae4f3a3722b6b2ee37a7ab13903f63cc4623aad3b9c47d015"
+}
