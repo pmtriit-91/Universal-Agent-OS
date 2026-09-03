@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000509",
+  "sequence": 509,
+  "records": [
+    {
+      "id": "aos17-r2-6-s0-governance-freeze",
+      "title": "Freeze AOS17-R2.6 canonical identifier closeout governance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "302aa79dbc00842c328382311a3d0645a35241bb",
+      "status": "handed-off",
+      "claimed_at": "2026-09-03T07:43:18Z",
+      "updated_at": "2026-09-03T07:52:19Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-5-canonical-target-closeout-plan.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-5-verification.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/transactions.py",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000508",
+  "successor": null
+}

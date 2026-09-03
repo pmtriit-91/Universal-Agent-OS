@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4f1de2d75fc08683441fcf3b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-s0-governance-freeze",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "302aa79dbc00842c328382311a3d0645a35241bb",
+  "created_at": "2026-09-03T07:52:19Z",
+  "verified_outcomes": [
+    "Team Lead R2.6 authority is frozen at exact start HEAD 44d069a5ea8a1cd343596020475dab39d4d07b23 with packet SHA-256 dfce1ae04d9462cca219abe7b1fdbac6294afb05f4d2c4f65073381eaf546613; R2.5 is not accepted, F04 is reopened HIGH, F05 is remediated pending final, closed roots remain subject to regression, NEW_ROOT is false and AOS-18 is unopened.",
+    "The parent plan records exactly eight executable nodes S0 to C1 to T1 to S1 to V1 to V2 to C2 to H1, with separate implementation and verification/closeout subplans and one canonical active task at a time.",
+    "The frozen design derives kind-aware canonical record identifier validation from existing orchestration schemas, keeps state_record_kind tolerant, preserves generic nested JSON and recovery bytes, and rejects malformed state identifiers before runtime residue or durable mutation.",
+    "Capacity was ADMITTED on claim checkpoint d6466319 at 315/1200 documentation growth lines, 0/0 source-test growth, zero data growth and exactly six declared documentation paths.",
+    "Documentation governance and phase-review contracts each passed 6/6; git diff check passed; lifecycle remained BOUND with Core 573/573 and confirmed Genesis revision 2.",
+    "S0 content checkpoint is 302aa79d and contains no production source, test, hosted dispatch, push, phase acceptance, release claim or AOS-18 activation."
+  ],
+  "unresolved_risks": [
+    "The confirmed malformed identifier admission defect remains present until C1, T1 and S1 complete with focused evidence.",
+    "C1 must prove schema-derived identifier validation is technically suitable without hard-coded competing regexes; otherwise STOP_AND_REPORT.",
+    "Every successor remains blocked until predecessor handoff, fresh Context checks, exact task claim and Capacity admission; mechanical split is required if any node exceeds its envelope.",
+    "Hosted proof remains absent and Team Lead post-R2.6 audit retains acceptance authority. TL-GOV-01 remains a separate prerequisite before AOS-18 and is not implemented by R2.6."
+  ],
+  "next_action": "Refresh Context Memory to FRESH with zero active task, then claim only C1 shared schema-derived canonical record-identifier contract on exact source/test/topology/generated-manifest scope. Run Capacity and root-cardinality before production mutation; keep T1 and later nodes blocked.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
+      "sha256": "3fc7727ba0dac35dab9e84235c3d8b41efa0dc4f890840561a5ab8af347e0e7e",
+      "git_commit": "302aa79dbc00842c328382311a3d0645a35241bb"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+      "sha256": "aac3482b378cc9bc088591a1fadc9b402c96b5d09329113dcd6c54dc1466f0d1",
+      "git_commit": "302aa79dbc00842c328382311a3d0645a35241bb"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
+      "sha256": "288d39a186a1fad62a5ea4c4fa4df59e9875942e60df5da1f5487930ebd2e7cf",
+      "git_commit": "302aa79dbc00842c328382311a3d0645a35241bb"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "da4def62b5ef8f66b7fe21a93f0acb1e4a4e7674eb4c908f98d0fa8b0ce131ff",
+      "git_commit": "302aa79dbc00842c328382311a3d0645a35241bb"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "db5a6501f4a40c0b1845ce24e6270bd8ab820cc2f45566dd3b5492a6cac0ed6a",
+      "git_commit": "302aa79dbc00842c328382311a3d0645a35241bb"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c686721eda0f34ccc43d2d61166d7220420ea8f4831cce4978c72eb0cb3bb510",
+      "git_commit": "302aa79dbc00842c328382311a3d0645a35241bb"
+    }
+  ],
+  "content_sha256": "a2c9f25ff23bb1bc32bff47cbc2cc9f41b2cacae0af5d3dd1550696ca8b326a5"
+}
