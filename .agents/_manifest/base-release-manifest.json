@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-5-b1-bootstrap-detector-r1",
-  "created_at": "2026-09-03T01:48:00Z",
+  "release_id": "aos17-r2-5-v1-focused-verification-r1",
+  "created_at": "2026-09-03T01:59:16Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7a63d9d54546f9b0181d548a83b0c7a9d3677f3c"
+    "created_from_repository_head": "8159630e928cbc0628d11278794d541b893c6fae"
   },
   "excluded_scopes": [
     "project/**",
@@ -1638,6 +1638,11 @@
       "sha256": "6cdbd0486f1cfd9ece48b0ffd2d29d16ad5a849e23fe2c3edc468b6c63985084"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+      "type": "file",
+      "sha256": "b23988222ec296d3bad99349d4c60d8726a677f7edcb41abd9fa919987d934c8"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_recovery.py",
       "type": "file",
       "sha256": "2887257e3397cefe42836a578981f394431832b17c9daffa69f3baedd13f9835"
@@ -1715,7 +1720,7 @@
     {
       "path": "_tools/multi_agent_orchestration/topology.json",
       "type": "file",
-      "sha256": "eab67b3c8762bebbfdccba0c0ff26007e9fc38485d58074a829ab204fa4db5a6"
+      "sha256": "1e9ebbc47840066fb46f361450e647cddc6f4cda973e3d71cc5ba795ad7b1d6d"
     },
     {
       "path": "_tools/multi_agent_orchestration/transactions.py",

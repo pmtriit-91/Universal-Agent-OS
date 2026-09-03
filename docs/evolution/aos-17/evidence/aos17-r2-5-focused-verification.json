@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.5-FULL-GOAL-FINAL-2026-09-01",
+  "task_id": "aos17-r2-5-v1-focused-verification",
+  "observed_at": "2026-09-03T01:58:26Z",
+  "verdict": "PASS_LOCAL_DECLARED_ENVELOPE",
+  "claim_boundary": {
+    "statement": "Zero observed critical failure in the declared local R2.5 focused O1-O16 envelope.",
+    "does_not_mean": [
+      "AOS-17 complete or accepted",
+      "Team Lead post-R2.5 audit passed",
+      "Local-Verified Baseline accepted",
+      "verified release",
+      "hosted or three-OS proof",
+      "absolute guarantee outside the observed sample"
+    ],
+    "hosted_dispatch_count": 0,
+    "automatic_retry_count": 0,
+    "timeout_count": 0
+  },
+  "source_tuple": {
+    "full_goal_start_head": "c7d34ed3de9262d32c568bded70e968dba29ee9e",
+    "verification_base_head": "8159630e928cbc0628d11278794d541b893c6fae",
+    "branch": "main",
+    "packet_sha256": "95a9d39394d1f070d1db49d2e6a1ac80cfec1e910ecacdd5b28e4daad822f1f2",
+    "content_checkpoints": {
+      "c1_contract": "1cb2dffe",
+      "c1_manifest": "90223507",
+      "t1_transaction_boundary": "c50f1882",
+      "t1a_portability_fixture": "22bfc494",
+      "s1_state_boundary": "44f07f71",
+      "b1_bootstrap_detector": "4495a3a6"
+    }
+  },
+  "execution_discipline": {
+    "execution_mode": "local governed focused verification",
+    "integration_driver": ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+    "per_driver_timeout_seconds": 120,
+    "heartbeat_seconds": 10,
+    "process_group_kill_on_timeout": true,
+    "attempts_per_content_tuple": 1,
+    "automatic_retries": 0,
+    "hosted_dispatch_count": 0
+  },
+  "focused_results": {
+    "oracles": {
+      "passed": 16,
+      "total": 16
+    },
+    "underlying_driver_cases": {
+      "passed": 95,
+      "total": 95,
+      "counting_rule": "sum of seven unique focused drivers; the integrated O1-O16 layer is reported separately"
+    },
+    "drivers": {
+      "target_contract": {
+        "result": "16/16",
+        "stdout_sha256": "fa79d4e00f90713caeb656ca87543d9515059de80d220154056a60a94ec4a6a6"
+      },
+      "transaction_boundary": {
+        "result": "15/15",
+        "stdout_sha256": "88b2bdbb45c092c4fc3642dfe046da7a9478100524c8b4c642c23e9500177e8e"
+      },
+      "state_boundary": {
+        "result": "16/16",
+        "stdout_sha256": "fa79d4e00f90713caeb656ca87543d9515059de80d220154056a60a94ec4a6a6"
+      },
+      "bootstrap_detector": {
+        "result": "16/16",
+        "stdout_sha256": "fa79d4e00f90713caeb656ca87543d9515059de80d220154056a60a94ec4a6a6"
+      },
+      "exact_bound_bootstrap": {
+        "result": "5/5",
+        "stdout_sha256": "2032d683e40a710220e3d3a8369e4bdf49cebda94df5ea18cf0b72baa04d0226"
+      },
+      "singular_supersession": {
+        "result": "8/8",
+        "stdout_sha256": "d04b4ebed04350dc347b515dbfee3929c81a607b9632a7e5dd965497a8d0ec1f"
+      },
+      "portability_recovery": {
+        "result": "19/19",
+        "stdout_sha256": "3f8ae1561da3362325e6303d29a7d3dffbab2851d91de0022d35c74fd97f6dbd"
+      }
+    }
+  },
+  "mandatory_oracle_matrix": {
+    "O1": {
+      "status": "VERIFIED",
+      "claim": "graphs/nested/<exact-id>.json is rejected with zero durable write.",
+      "witness": "integrated composition plus transaction boundary"
+    },
+    "O2": {
+      "status": "VERIFIED",
+      "claim": "graphs/a/b/<exact-id>.json is rejected with zero durable write.",
+      "witness": "integrated composition plus target contract"
+    },
+    "O3": {
+      "status": "VERIFIED",
+      "claim": "shadow/graph.json is rejected with zero durable write.",
+      "witness": "integrated composition plus transaction boundary"
+    },
+    "O4": {
+      "status": "VERIFIED",
+      "claim": "graphs/nested/graph.json is rejected with zero durable write.",
+      "witness": "integrated composition plus target contract"
+    },
+    "O5": {
+      "status": "VERIFIED",
+      "claim": "Repeated distinct noncanonical graph candidates create no target, certificate or transaction residue and do not change canonical inventory.",
+      "witness": "integrated repeated-candidate composition"
+    },
+    "O6": {
+      "status": "VERIFIED",
+      "claim": "A manually constructed otherwise-valid noncanonical plan is rejected before runtime, target or certificate mutation.",
+      "witness": "test_mutation_target_transactions.py T1-09 through T1-11"
+    },
+    "O7": {
+      "status": "VERIFIED",
+      "claim": "The same-ID canonical direct target remains admissible after rejected noncanonical attempts and has one canonical-only certificate lineage.",
+      "witness": "integrated canonical-after-rejection composition"
+    },
+    "O8": {
+      "status": "VERIFIED",
+      "claim": "A fresh service does not elect rejected noncanonical attempts as current and observes no durable state, certificate or transaction artifact from them.",
+      "witness": "integrated fresh-service composition"
+    },
+    "O9": {
+      "status": "VERIFIED",
+      "claim": "Nested direct child plus exact 256 returns GRAPH_NONCANONICAL_STATE_CONFLICT, preserves bytes and creates no graph.json or runtime transaction.",
+      "witness": "test_graph_bootstrap_detector.py 16/16"
+    },
+    "O10": {
+      "status": "VERIFIED",
+      "claim": "Clean exact-256 bootstrap remains count-neutral and recovers through the declared interruption trace.",
+      "witness": "test_graph_exact_bound_bootstrap.py 5/5"
+    },
+    "O11": {
+      "status": "VERIFIED",
+      "claim": "A rejected shadow target causes no currentness or capacity regression for a later canonical graph.",
+      "witness": "integrated shadow-control composition"
+    },
+    "O12": {
+      "status": "VERIFIED",
+      "claim": "Graph, lease, attempt and validation negative grammar remains in parity.",
+      "witness": "test_canonical_mutation_targets.py 16/16; test_mutation_target_transactions.py 15/15"
+    },
+    "O13": {
+      "status": "VERIFIED",
+      "claim": "Canonical singular graph supersession remains legal and durable.",
+      "witness": "test_graph_supersession_transaction.py 8/8"
+    },
+    "O14": {
+      "status": "VERIFIED",
+      "claim": "Canonical direct plural exact targets remain legal.",
+      "witness": "test_mutation_target_transactions.py T1-13"
+    },
+    "O15": {
+      "status": "VERIFIED",
+      "claim": "Generic non-state nested transaction target remains legal.",
+      "witness": "test_mutation_target_transactions.py T1-12"
+    },
+    "O16": {
+      "status": "VERIFIED",
+      "claim": "Historical recovery referencing a noncanonical state target fails closed, preserves current and backup bytes, and creates no new certificate, receipt or currentness.",
+      "witness": "test_state_target_boundary_alignment.py S1-13 through S1-15; test_portability_recovery.py 19/19"
+    }
+  },
+  "calibration_tuple_disclosure": {
+    "status": "ORACLE_CALIBRATED_ON_NEW_CONTENT_TUPLE",
+    "initial_result": "15/16",
+    "production_driver_result": "95/95",
+    "failed_oracle": "O8",
+    "cause": "The first development oracle compared expected fresh-service lock and empty runtime infrastructure directories as if they were application artifacts.",
+    "correction": "The oracle now measures durable non-lock files and transaction residue while separately verifying GRAPH_CURRENT_MEMBERSHIP_REQUIRED.",
+    "same_content_retry_performed": false,
+    "automatic_retry_count": 0
+  },
+  "artifact_hashes": {
+    "contracts_py": "3a43a42478fe96121afb4dd0108bf9cf2dbbe6523da7686395ea1ea83eeb5f4a",
+    "transactions_py": "7d13c26495d9a69aba3d495ce230c23d3e00e4be265e91f5355f4fe51c8dfbbf",
+    "service_py": "461ac965e46c118851596ec1282a0099006c7d7ddbb0c962318523d42ffbe49a",
+    "recovery_py": "de6ac08b0c5841f31a39dd4d02411b596cf375d3bba4fef15bcf3ddb99b0ddf1",
+    "graph_repair_py": "24b405f432c7b44e5d511ef3292ea7bcf72c609f12c08aab7a6285d1cbc78353",
+    "focused_driver_py": "b23988222ec296d3bad99349d4c60d8726a677f7edcb41abd9fa919987d934c8",
+    "topology_json": "1e9ebbc47840066fb46f361450e647cddc6f4cda973e3d71cc5ba795ad7b1d6d"
+  },
+  "review_boundary": {
+    "new_root": false,
+    "authority_domain_changed": false,
+    "recursive_storage_work_required": false,
+    "destructive_legacy_handling_required": false,
+    "stop_condition_triggered": false,
+    "next_gate": "V2 integrated local verification on the committed V1 content checkpoint",
+    "status_ceiling": "AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT"
+  }
+}

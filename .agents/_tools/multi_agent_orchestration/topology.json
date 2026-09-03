@@ -119,6 +119,7 @@
       ],
       "focused_shard": "_tools/multi_agent_orchestration/test_service.py",
       "state_target_boundary_shard": "_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "r2_5_focused_shard": "_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
       "graph_current_shard": "_tools/multi_agent_orchestration/test_graph_provenance.py",
       "graph_repair_adapter_shard": "_tools/multi_agent_orchestration/test_graph_repair_adapter_parity.py",
       "r2_3_closeout_shard": "_tools/multi_agent_orchestration/test_r2_3_cross_version_closeout.py"
