@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000510",
+  "sequence": 510,
+  "records": [
+    {
+      "id": "aos17-r2-6-c1-identifier-contract",
+      "title": "Add shared schema-derived canonical record identifier contract",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5",
+      "status": "handed-off",
+      "claimed_at": "2026-09-03T08:14:09Z",
+      "updated_at": "2026-09-03T08:22:42Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-4f1de2d75fc08683441fcf3b.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+        ".agents/core/contracts/orchestration-graph.schema.json",
+        ".agents/core/contracts/orchestration-lease.schema.json",
+        ".agents/core/contracts/orchestration-attempt.schema.json",
+        ".agents/core/contracts/orchestration-validation.schema.json",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000509",
+  "successor": null
+}

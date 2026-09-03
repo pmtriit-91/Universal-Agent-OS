@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0ea67396685037cd3c5d0cd6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-c1-identifier-contract",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5",
+  "created_at": "2026-09-03T08:22:42Z",
+  "verified_outcomes": [
+    "Added a shared schema-derived validate_record_identifier contract for graph, lease, attempt and validation identifiers without duplicating identifier regexes; validate_record now shares the same canonical schema loader.",
+    "Strict singular and direct-plural mutation-target validation now rejects malformed bound or inferred record identifiers as ORCHESTRATION_STATE_TARGET_NONCANONICAL while preserving ORCHESTRATION_TARGET_IDENTITY_MISMATCH for canonical identity mismatch; generic nested JSON remains legal and state_record_kind remains tolerant.",
+    "The focused canonical mutation-target contract passes 16/16 and the adjacent schema, state-boundary, durable-admission, retirement and mutation contracts pass 18/18, 16/16, 23/23, 17/17 and 15/15 respectively.",
+    "The observed R2.5 focused replay passes 16/16 with 95/95 underlying assertions, zero automatic retry and zero hosted dispatch; Ruff with the repository's pre-existing EXE001/SIM102/SIM114 exclusions and Pyright both pass.",
+    "C1 final Capacity is ADMITTED at 80/360 source-test lines with root cardinality 40/40; lifecycle doctor is BOUND with 573/573 Core entries and confirmed Genesis revision 2.",
+    "C1 content checkpoint is commit 01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5; no push, hosted dispatch or AOS-18 opening occurred."
+  ],
+  "unresolved_risks": [
+    "T1 must prove pre-runtime rejection and zero residue for normal planning plus manually constructed hash-consistent apply paths with and without admission, including preservation of pre-existing runtime bytes.",
+    "S1 must still integrate the shared identifier authority into recovery and direct graph inventory detection without document reads or recursion, and prove fail-closed byte preservation/currentness behavior.",
+    "Team Lead post-R2.6 audit and hosted multi-OS proof remain outside this node; the local verification is correlated and does not create phase acceptance."
+  ],
+  "next_action": "Refresh canonical Context, inventory exact T1 call sites and claim only the bounded T1 transaction pre-runtime enforcement node; preserve zero network, zero hosted dispatch, zero push and unopened AOS-18.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "1cdfb4a809648fdc5dd4265fa341230b0c40d44c11bf0831e9daa6caef728237",
+      "git_commit": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "0049eff2d68734e31ef4256b8ad347ad427c001022b79ac0d67cfdcf980c8f19",
+      "git_commit": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "2ef8c95fb83a79c9670af43075cbd35357b38920d8b814f8ce726d3af5a7a796",
+      "git_commit": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
+      "sha256": "3fc7727ba0dac35dab9e84235c3d8b41efa0dc4f890840561a5ab8af347e0e7e",
+      "git_commit": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+      "sha256": "aac3482b378cc9bc088591a1fadc9b402c96b5d09329113dcd6c54dc1466f0d1",
+      "git_commit": "01e6807d798abe2d48bcd7d81d2188d8ae6a2ea5"
+    }
+  ],
+  "content_sha256": "995d1c69f86d93e989d0a3095ba98af0065ad14147c8a829df423170a76cd648"
+}
