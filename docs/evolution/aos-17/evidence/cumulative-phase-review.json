@@ -1,20 +1,22 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "lane_id": "AOS17-R2.4",
-  "node_id": "C1",
-  "task_id": "aos17-r2-4-c1-cumulative-adversarial-review",
-  "status": "current-r2-4-gate-passed-awaiting-terminal-handoff",
+  "lane_id": "AOS17-R2.5",
+  "node_id": "C2",
+  "task_id": "aos17-r2-5-c2-cumulative-adversarial-review",
+  "status": "current-r2-5-gate-passed-awaiting-terminal-handoff",
   "verdict": "PASS_AFTER_REMEDIATION",
-  "reviewer_relation": "correlated-review",
-  "exact_start_head": "d4d652a0ed0d4fe61baf277eefbf4fdd7088a54b",
-  "v1b_evidence_checkpoint": "9be52be2380178ec346516837d79e8edb0895312",
-  "c1_falsification_head": "fe600b7c84f33b55a4f0f12ba7eed3b3f470f56b",
+  "reviewer_relation": "correlated-self-review",
+  "exact_start_head": "c7d34ed3de9262d32c568bded70e968dba29ee9e",
+  "v2_content_checkpoint": "15cbe04f758c618e38fe9b3b7ae40b8f4853380f",
+  "v2_terminal_handoff_checkpoint": "b1dae11bebcab804d606e31ccc573d5b3ee3b25c",
+  "c2_falsification_head": "af1352d954316bbf14460723ac111c0422635ca3",
   "authority": {
     "genesis_revision": 2,
     "genesis_source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
-    "team_lead_packet": "TL-AOS17-R2.4-FULL-GOAL-FINAL-2026-08-31",
-    "team_lead_packet_sha256": "68ef9892a3b4e39a9ac8e9365c2337dacc9ffcce3c81c5e571062214a76ea946",
+    "constitutional_authority_available": true,
+    "team_lead_packet": "TL-AOS17-R2.5-FULL-GOAL-FINAL-2026-09-01",
+    "team_lead_packet_sha256": "95a9d39394d1f070d1db49d2e6a1ac80cfec1e910ecacdd5b28e4daad822f1f2",
     "team_lead_role": "frozen-causal-graph-exception-boundary-and-terminal-ceiling-not-runtime-evidence",
     "work_governance_contract": "docs/work-governance-contract.md",
     "reviewer_workflow": ".agents/workflows/reviewer.md",
@@ -24,133 +26,236 @@
     "primary_implemented_and_self_reviewed": true,
     "reviewer_shares_repository_platform_oracles_and_substantial_context": true,
     "role_count_claimed_as_independence": false,
-    "next_external_adjudicator": "Team Lead post-R2.4 audit"
+    "next_external_adjudicator": "Team Lead post-R2.5 audit"
   },
   "review_span": {
-    "commits": 59,
-    "changed_paths": 57,
-    "insertions": 3366,
-    "deletions": 161
+    "commits": 33,
+    "changed_paths": 45,
+    "insertions": 3211,
+    "deletions": 104
   },
-  "fresh_c1_falsification": {
+  "fresh_c2_falsification": {
     "ok": true,
-    "drivers_passed": 36,
-    "drivers_total": 36,
-    "assertions_passed": 438,
-    "assertions_total": 438,
+    "drivers_passed": 7,
+    "drivers_total": 7,
+    "assertions_passed": 113,
+    "assertions_total": 113,
     "attempts_per_driver": 1,
     "automatic_retries": 0,
     "timeouts": 0,
-    "timeout_seconds_per_driver": 300,
-    "heartbeat_seconds": 10,
-    "process_tree_kill_on_timeout": true,
-    "runtime_sha256": "62915581a16a82dc7ed632b8690c3cf1dd83628cf5db7407f34b9f7915972dc9",
-    "groups": {
-      "admission_currentness_authority": "PASS",
-      "f01a_bootstrap_precommit": "PASS",
-      "f01b_repair_terminal_cleanup": "PASS",
-      "f03_older_lease_cleanup": "PASS",
-      "f04_plural_identity": "PASS",
-      "f05_exact_boundary": "PASS",
-      "f06_replay_truth": "PASS",
-      "root_a": "32/32",
-      "root_a_cross_version": "4/4",
-      "f02_attempt_handoff": "18/18"
+    "runtime_sha256": "deab1ef84a75887de0176edac2a2547aa74f26c3727e34ee78ddcc07789b91ac",
+    "drivers": {
+      "target_contract": "16/16",
+      "transaction_boundary": "15/15",
+      "state_boundary": "16/16",
+      "bootstrap_detector": "16/16",
+      "f02_task_handoff": "18/18",
+      "certificate_capacity_transactions": "15/15",
+      "certificate_capacity_compatibility": "17/17"
+    },
+    "falsification_results": {
+      "service_only_validation_gap": "NOT_REPRODUCED",
+      "plan_only_validation_gap": "NOT_REPRODUCED",
+      "apply_time_validation_gap": "NOT_REPRODUCED",
+      "certificate_lineage_recreation": "NOT_REPRODUCED_FOR_NEW_MUTATIONS",
+      "exact256_unexpected_child_misclassification": "NOT_REPRODUCED",
+      "global_classifier_accidental_tightening": "NOT_REPRODUCED",
+      "recovery_auto_finalization": "NOT_REPRODUCED",
+      "generic_nested_transaction_regression": "NOT_REPRODUCED",
+      "f02_or_root_a_regression": "NOT_REPRODUCED",
+      "independent_new_root": "NOT_FOUND"
     }
   },
-  "v1b_evidence": {
-    "full_orchestration": "857/857 on 67/67 drivers",
-    "focused_r2_4": "176/176 unique drivers",
-    "root_a": "32/32",
-    "root_a_cross_version": "4/4",
-    "behavioral": "67/67",
-    "portability": "83/83 on 11/11 shards",
-    "package_update_application_state": "13/13",
-    "automatic_retries": 0,
-    "hosted_dispatches": 0,
-    "evidence_sha256": "cf6ccca1ecbb2052cc42ae35709579c69069095a7d3cda046c8b8abef4eadcfb",
-    "runtime_orchestration_sha256": "5b7f17bfa3d3ded2eec4eecdd02d07e41fe9c1f9d8b75762d72eec256700eb29"
+  "strict_target_contract": {
+    "canonical_targets": [
+      "graph.json",
+      "graphs/<graph-id>.json",
+      "lease.json",
+      "leases/<lease-id>.json",
+      "attempt.json",
+      "attempts/<attempt-id>.json",
+      "validation.json",
+      "validations/<validation-id>.json"
+    ],
+    "plural_rule": "exactly two path components and filename stem equals document record ID",
+    "generic_nested_non_state_compatibility": "preserved",
+    "tolerant_state_record_kind": "preserved unchanged for historical interpretation",
+    "recursive_descendant_traversal": false
   },
-  "frozen_semantic_results": {
-    "F01A": "Bootstrap uses bounded application-owned non-terminal precommit; terminal HISTORY is published only after canonical admission and five crash windows converge after runtime deletion.",
-    "F01B": "Repair terminal HISTORY is the retirement commit after exact admitted closure; later canonical or authority drift cannot roll it back and cleanup remains reconstructible.",
-    "F02": "Rejected as a nonissue under the frozen task-level handoff contract; exact function AST source is unchanged at start/current and tests pass 18/18.",
-    "F03": "Older terminal lease cleanup preserves the byte-exact newer generation head and cannot reuse or roll back generation.",
-    "F04": "Public graph plan/apply and persisted plural inventories enforce filename/document identity parity without adding public producers.",
-    "F05": "Exact LIVE=256 bootstrap is count-neutral and never persists graph 257.",
-    "F06": "Repair replay derives truth from application-owned terminal state; LIVE removal reports delta -1 once and later cleanup/replay reports delta 0 without durable mutation.",
-    "root_a": "progress_limit=4096; physical_limit=4097; 4097 terminal reserve; 4098 invalid"
+  "enforcement_call_sites": {
+    "shared_contract": [
+      "contracts.py:123 classify_state_mutation_target",
+      "contracts.py:199 validate_state_mutation_target",
+      "contracts.py:217 validate_state_document",
+      "contracts.py:278 validate_admission_certificate",
+      "contracts.py:417 validate_retirement_receipt"
+    ],
+    "transactions": [
+      "transactions.py:95 _state_mutation_target_error",
+      "transactions.py:443 _prepare_certificate",
+      "transactions.py:498 _commit_record",
+      "transactions.py:881 plan",
+      "transactions.py:930 _validate",
+      "transactions.py:993 apply pre-runtime admission"
+    ],
+    "service": [
+      "service.py:601 plan_state pre-guard",
+      "service.py:617 apply_state pre-guard"
+    ],
+    "recovery": [
+      "recovery.py:167 plan_recovery",
+      "recovery.py:221 recovery_candidate",
+      "recovery.py:256 apply_recovery"
+    ],
+    "bootstrap_detector": [
+      "graph_repair.py:71 direct-child structured detector",
+      "graph_repair.py:116 compatibility normalizer",
+      "graph_repair.py:134 bootstrap snapshot",
+      "graph_repair.py:466 repair-required path"
+    ]
   },
-  "f02_immutability": {
-    "symbol": "_handoff_closure",
-    "start_ast_source_sha256": "861a033245ef0e9282178b7ce8e94c03dbf2f192e2c30f0955479f44982f2172",
-    "current_ast_source_sha256": "861a033245ef0e9282178b7ce8e94c03dbf2f192e2c30f0955479f44982f2172",
-    "bytes": 2811,
-    "test_result": "18/18"
+  "finding_dispositions": {
+    "F04": {
+      "status": "REMEDIATED_IN_DECLARED_ENVELOPE",
+      "claim": "New noncanonical state-target mutation rejects before durable application target, certificate or transaction residue."
+    },
+    "F04_C1": {
+      "status": "DEPENDENT_CONSEQUENCE_PREVENTED_FOR_NEW_MUTATIONS",
+      "claim": "Same-ID canonical apply remains admissible after rejected noncanonical attempts; existing mismatched certificate state remains fail closed without filtering or migration."
+    },
+    "F05": {
+      "status": "DEPENDENT_REMEDIATED_IN_DECLARED_ENVELOPE",
+      "claim": "Nested child plus exact 256 direct canonical graphs yields GRAPH_NONCANONICAL_STATE_CONFLICT; clean exact 256 remains count-neutral."
+    },
+    "F01A": "CLOSED_REGRESSION_11_OF_11",
+    "F01B": "CLOSED_REGRESSION_5_OF_5",
+    "F03": "CLOSED_REGRESSION_8_OF_8",
+    "F06": "CLOSED_REGRESSION_7_OF_7",
+    "F02": "CLOSED_REGRESSION_18_OF_18",
+    "root_A": "CLOSED_32_OF_32_PLUS_CROSS_VERSION_4_OF_4_NO_CERTIFICATE_4098"
   },
-  "r2_4_nodes": [
-    {"node": "S0", "content_commit": "a4f54b9c", "terminal_handoff": "handoff-06489347e679787a8389e868"},
-    {"node": "I1", "content_commit": "b09ab3c9", "terminal_handoff": "handoff-6fcd625cb8314047d0fc74f7"},
-    {"node": "I1A", "content_commit": "57369691", "terminal_handoff": "handoff-6925a4a777227ac9babd59f6"},
-    {"node": "G1A1", "content_commit": "398b11f2", "terminal_handoff": "handoff-17282d784f9cf95ceea5403a"},
-    {"node": "G1A2", "content_commit": "c84e1e1c", "terminal_handoff": "handoff-10fc494cb394942032404e8e"},
-    {"node": "G1B", "content_commit": "6db87641", "terminal_handoff": "handoff-85a71e766fae8636ec3e7456"},
-    {"node": "B1", "content_commit": "173a8352", "terminal_handoff": "handoff-9fa254d40bea65dec70c366a"},
-    {"node": "L1", "content_commit": "31eacb58", "terminal_handoff": "handoff-433f201d0a6bee093189db7a"},
-    {"node": "R1", "content_commit": "bda36f8c", "terminal_handoff": "handoff-46699c1c44d397a699c67178"},
-    {"node": "V1", "content_commit": null, "terminal_handoff": "handoff-5d8255e378d506dd4095e0fb", "disposition": "STOP_AND_SPLIT_TO_I1B"},
-    {"node": "I1B", "content_commit": "b333b9f0", "terminal_handoff": "handoff-c56db6479bca924c3275e592"},
-    {"node": "V1B", "content_commit": "9be52be2", "terminal_handoff": "handoff-ed2b866a8dd746b66ce68102"}
-  ],
-  "verification_split": {
-    "initial_v1_result": "three stale plural-identity fixtures, no production failure",
-    "action": "STOP_AND_SPLIT",
-    "successor": "I1B test-only fixture alignment",
-    "focused_after_fix": "52/52",
-    "expanded_transaction_identity": "107/107",
-    "core_after_fix": "568/568",
+  "compatibility_and_preservation": {
+    "historical_noncanonical_recovery": "RECOVERY_NONCANONICAL_STATE_CONFLICT; current and backup bytes preserved; no new receipt, certificate or currentness",
+    "unexpected_direct_child": "GRAPH_NONCANONICAL_STATE_CONFLICT; bytes preserved; no descendant traversal, cleanup, graph.json or runtime transaction",
+    "pre_existing_project_state": "absent: .agents/project/orchestration does not exist",
+    "automatic_legacy_migration": false,
+    "automatic_delete_or_bless": false,
+    "certificate_path_or_schema_redesign": false,
+    "new_authority_domain": false,
     "new_root": false
   },
-  "behavioral_summary_anomaly": {
-    "source_evaluation_result": "67/67",
-    "initial_wrapper_result": "exit 2 after source success because only one compact-summary output path was supplied",
-    "reason_code": "COMPACT_SUMMARY_OUTPUT_PAIR_REQUIRED",
-    "test_rerun": false,
-    "resolution": "canonical compact-summary engine postprocessed the same successful terminal log into the required JSON and Markdown pair",
-    "classification": "operator-configuration-informational-not-production-test-or-harness-root"
+  "exact256_detector": {
+    "canonical_singular_present": "canonical-singular-present unless a direct-child conflict is observed",
+    "clean_255": "below-direct-canonical-capacity",
+    "clean_256": "at-or-over-direct-capacity-without-singular",
+    "historical_257_plus": "at-or-over-direct-capacity-without-singular",
+    "unexpected_direct_child": "GRAPH_NONCANONICAL_STATE_CONFLICT",
+    "nested_directory_plus_256": "GRAPH_NONCANONICAL_STATE_CONFLICT",
+    "recursive_descendant_traversal": false,
+    "direct_enumeration_cost": "linear in finite direct directory cardinality",
+    "unbounded_historical_growth_claimed": false
   },
+  "mandatory_oracle_matrix": {
+    "O1": "VERIFIED nested plural zero-write reject",
+    "O2": "VERIFIED deep plural zero-write reject",
+    "O3": "VERIFIED shadow singular zero-write reject",
+    "O4": "VERIFIED singular-under-plural zero-write reject",
+    "O5": "VERIFIED repeated distinct attempts leave no durable artifact",
+    "O6": "VERIFIED manually constructed plan rejects before mutation",
+    "O7": "VERIFIED same-ID canonical target remains admissible",
+    "O8": "VERIFIED fresh service sees no durable noncanonical artifact/currentness",
+    "O9": "VERIFIED nested child plus exact 256 explicit conflict and preservation",
+    "O10": "VERIFIED clean exact-256 count-neutral bootstrap",
+    "O11": "VERIFIED shadow control has no currentness/capacity regression",
+    "O12": "VERIFIED graph/lease/attempt/validation negative parity",
+    "O13": "VERIFIED canonical singular supersession",
+    "O14": "VERIFIED canonical direct plural targets",
+    "O15": "VERIFIED generic non-state nested transaction",
+    "O16": "VERIFIED historical noncanonical recovery fail-closed preservation"
+  },
+  "v2_evidence": {
+    "focused_r2_5": "16/16 oracles over 95/95 underlying cases",
+    "full_orchestration": "936/936 on 72/72 drivers",
+    "behavioral": "67/67",
+    "portability": "83/83 on 11/11 shards with aggregate parity",
+    "package_update_application_state": "13/13",
+    "documentation_governance": "12/12",
+    "automatic_retries": 0,
+    "timeouts": 0,
+    "hosted_dispatches": 0,
+    "evidence_sha256": "2b6c070da610f09994b83c8990f91849ea6640b0cf9ffa679eddcaa1afaa53a1",
+    "full_orchestration_summary_sha256": "5eae63d796cea5155410bd8207a5d3ab0801d50c5245f716306b0ef82a4501ea"
+  },
+  "calibration_disclosure": {
+    "initial_development_result": "15/16",
+    "production_driver_result_at_that_time": "95/95",
+    "failed_oracle": "O8",
+    "cause": "Expected lock and empty runtime infrastructure directories were initially counted as application artifacts.",
+    "correction": "Measure durable non-lock files and transaction residue, and separately verify GRAPH_CURRENT_MEMBERSHIP_REQUIRED.",
+    "new_content_tuple_result": "16/16",
+    "same_content_retry_performed": false,
+    "automatic_retry_count": 0
+  },
+  "r2_5_nodes": [
+    {"node": "S0", "content_commit": "9fce5fc4", "terminal_handoff": "handoff-97b59461f4dcd045b8191318"},
+    {"node": "C1", "content_commit": "1cb2dffe", "terminal_handoff": "handoff-0613069758be073bfff827f5"},
+    {"node": "C1A", "content_commit": "90223507", "terminal_handoff": "handoff-1c29e4df8783e8138e508366", "disposition": "CAPACITY_MANIFEST_RECONCILIATION"},
+    {"node": "T1", "content_commit": "c50f1882", "terminal_handoff": "handoff-fc2595ba6d0b429eae9377b5", "disposition": "STOP_AND_SPLIT_TO_T1A"},
+    {"node": "T1A", "content_commit": "22bfc494", "terminal_handoff": "handoff-88caa4871879b0342a4dd6e6"},
+    {"node": "S1", "content_commit": "44f07f71", "terminal_handoff": "handoff-2bf2a380c1d1e42db62e9c0c"},
+    {"node": "B1", "content_commit": "4495a3a6", "terminal_handoff": "handoff-724ecf95e7eb51e9d0b8c77f"},
+    {"node": "V1", "content_commit": "6463e39d", "terminal_handoff": "handoff-df49eca562e616db96565cd3"},
+    {"node": "V2", "content_commit": "15cbe04f", "terminal_handoff": "handoff-f34544404dfdf430b2ce5f1d"}
+  ],
   "findings": [
     {
-      "id": "AOS17-R2.4-CPR-F1",
+      "id": "AOS17-R2.5-CPR-F1",
       "severity": "resolved-material",
       "status": "remediated",
-      "summary": "Frozen F01A/F01B/F03/F04/F05/F06 model is supported by fresh source and runtime evidence; no new root or authority domain is required."
+      "summary": "F04, dependent certificate-lineage conflict and dependent F05 are closed in the declared local envelope."
     },
     {
-      "id": "AOS17-R2.4-CPR-F2",
+      "id": "AOS17-R2.5-CPR-F2",
       "severity": "dependent",
       "status": "open-for-H1",
-      "summary": "Roadmap, charter, current status, evidence registry, handoff and Context projections require bounded terminal alignment."
+      "summary": "Roadmap, charter, current status, R2.5 plan, evidence, handoff and Context projections require bounded terminal alignment."
     },
     {
-      "id": "AOS17-R2.4-CPR-F3",
+      "id": "AOS17-R2.5-CPR-F3",
       "severity": "material-deferred-owned",
       "status": "AOS-19-owner-directive",
-      "summary": "Hosted Ubuntu/macOS/Windows proof remains absent; R2.4 hosted dispatch count is zero."
+      "summary": "Hosted Ubuntu/macOS/Windows proof remains absent; R2.5 hosted dispatch count is zero."
     },
     {
-      "id": "AOS17-R2.4-CPR-F4",
+      "id": "AOS17-R2.5-CPR-F4",
       "severity": "informational",
-      "status": "claim-limit",
-      "summary": "No malicious-filesystem, distributed, non-Git, unbounded-history, real-host field or absolute-safety claim."
+      "status": "direct-inventory-cost-claim-limit",
+      "summary": "Detector fully enumerates direct entries without descendant traversal; cost is linear in finite direct cardinality and arbitrary unbounded history is not claimed."
     },
     {
-      "id": "AOS17-R2.4-CPR-F5",
+      "id": "AOS17-R2.5-CPR-F5",
       "severity": "informational",
-      "status": "operator-anomaly-disclosed",
-      "summary": "Behavioral wrapper output-pair configuration failed only after the 67/67 source evaluation; the same log produced a canonical summary pair without test rerun."
+      "status": "oracle-calibration-disclosed",
+      "summary": "O8 development oracle was corrected on a new content tuple; no same-content or automatic retry occurred."
+    },
+    {
+      "id": "AOS17-R2.5-CPR-F6",
+      "severity": "informational",
+      "status": "historical-context-warning",
+      "summary": "Context remains FRESH while disclosing 23 unrecoverable evidence references from historical phases."
     }
   ],
+  "architecture_challenge": {
+    "mission_drift": "not observed",
+    "circular_success": "not used; current source, diff, runtime and hashes are the evidence",
+    "measurability": "exact grammar, reason codes, byte-preservation snapshots, counts and hashes",
+    "scope_expansion": false,
+    "recovery_auto_finalization": false,
+    "generic_compatibility_regression": false,
+    "arbitrary_unbounded_history_claimed": false,
+    "correlated_review_disclosed": true,
+    "new_root": false
+  },
   "gate": {
     "new_root": false,
     "new_authority_domain": false,
@@ -159,10 +264,10 @@
     "dependent_h1_finding_count": 1,
     "h1_authorized": true,
     "aos18_opened": false,
-    "status_ceiling": "AOS-17 R2.4 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.4 AUDIT",
+    "status_ceiling": "AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT",
     "does_not_mean": [
       "AOS-17 complete or accepted",
-      "Team Lead post-R2.4 audit passed",
+      "Team Lead post-R2.5 audit passed",
       "accepted Local-Verified Baseline",
       "verified release",
       "hosted or three-OS proof",
@@ -170,18 +275,18 @@
     ]
   },
   "final_review": {
-    "verdict": "PASS",
+    "verdict": "PASS_AFTER_REMEDIATION",
     "new_root": false,
     "critical_findings": 0,
-    "important_findings": 0,
+    "important_unowned_findings": 0,
     "minor_findings": 0,
-    "relation": "correlated-reviewer-check-sharing-repository-platform-oracles-and-substantial-context",
+    "relation": "correlated-self-review-sharing-repository-platform-oracles-and-substantial-context",
     "independence_claimed": false
   },
   "artifact_hashes": {
-    "working_manifest_sha256": "d8c7dd70da100ffff4bf117cfbfc90c30e28964bb10289088d78f85b39021e20",
-    "v1b_evidence_sha256": "cf6ccca1ecbb2052cc42ae35709579c69069095a7d3cda046c8b8abef4eadcfb",
-    "v1b_handoff_sha256": "4bd675ee56deb5d58a5caf6b69edde40d2fd0ea2f228c40c82643bdd1ba239cf",
-    "c1_runtime_falsification_sha256": "62915581a16a82dc7ed632b8690c3cf1dd83628cf5db7407f34b9f7915972dc9"
+    "v1_focused_evidence_sha256": "241bea1db8b8dbac635f307277e573de477d0eb85f2f52872c483fa882d665d9",
+    "v2_integrated_evidence_sha256": "2b6c070da610f09994b83c8990f91849ea6640b0cf9ffa679eddcaa1afaa53a1",
+    "v2_handoff_sha256": "aa9c9c706cd15297f39742ccc1e289577b97c8a6c2b17a95353051721775d56d",
+    "c2_runtime_falsification_sha256": "deab1ef84a75887de0176edac2a2547aa74f26c3727e34ee78ddcc07789b91ac"
   }
 }
