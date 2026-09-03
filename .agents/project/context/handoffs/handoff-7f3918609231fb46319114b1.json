@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7f3918609231fb46319114b1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-s1-recovery-detector-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2",
+  "created_at": "2026-09-03T09:42:26Z",
+  "verified_outcomes": [
+    "S1 content checkpoint 4fddd67ded05f5460b666aec16c26a969659c4e2 removes competing graph detector and retirement record-ID regex ownership: both now consume the shared schema-derived validate_record_identifier contract.",
+    "Graph bootstrap detection remains direct-child only, performs no document reads or recursion, reports malformed direct children as GRAPH_NONCANONICAL_STATE_CONFLICT and preserves clean 255/256/257+ behavior; exact-bound bootstrap passed 5/5 with traces 255 to 256 and 256 to 255 to 256.",
+    "Recovery already consumed classify_state_mutation_target; focused direct malformed plan/apply/restore tests confirmed RECOVERY_NONCANONICAL_STATE_CONFLICT, byte preservation and no recovery receipt, while canonical direct recovery remained legal.",
+    "Certificate and retirement target binding continue to reject matching malformed IDs with ORCHESTRATION_STATE_TARGET_NONCANONICAL; retirement snapshot and recovery-index validation now consume the shared identifier authority for graph, lease, attempt and validation.",
+    "TDD RED isolated only the two competing authority seams, then GREEN reached 57/57 changed focused cases. The broader S1 affected set passed 160/160 cases including recovery, portability, lineage, exact-bound and singular supersession.",
+    "Capacity Gate was ADMITTED at 167/480 source-test growth lines with six declared paths and root cardinality 40/40. Ruff and Pyright passed; Lifecycle remained BOUND at Core 574/574, Genesis remained confirmed revision 2 and Context remained FRESH.",
+    "Final Review found no Critical or Important defect. Verification is correlated Codex self-verification; no independent reviewer runtime proof, hosted dispatch, automatic retry, push, AOS-17 acceptance or AOS-18 authority is claimed."
+  ],
+  "unresolved_risks": [
+    "V1 must create and execute the bounded R2.6 O1-O16 focused oracle on the committed S1 checkpoint and disclose underlying case counts and evidence hashes.",
+    "V2 must rerun the integrated orchestration, certificate-capacity Root A, closed-root, behavioral, portability and package/update/application-state floors without changing semantics.",
+    "C2 must perform fresh cumulative adversarial falsification and may still return REMEDIATION_REQUIRED or NEW_ROOT if current evidence contradicts the frozen causal model.",
+    "Hosted proof remains absent and Team Lead post-R2.6 audit retains acceptance authority; TL-GOV-01 remains a separate bounded prerequisite before AOS-18."
+  ],
+  "next_action": "Refresh Context Memory to FRESH with zero active task, then claim only V1 focused O1-O16 verification from S1 checkpoint 4fddd67ded05f5460b666aec16c26a969659c4e2. Freeze its exact driver/evidence/manifest scope and Capacity envelope before mutation.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/graph_repair.py",
+      "sha256": "3318d98bf54d443307409c3081384c6911e371fc6028110c8b7a36a007144858",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/retirement.py",
+      "sha256": "13aed36e7f304b50eef5c756592836139a2bad415c8e6e71df6905a554ebc687",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "sha256": "f5d76847b01e3a8dfd9328d239ab67d95c33393c0814b4ff5888db9799df1d1c",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "sha256": "65930b89c8bc13a3978a9c5ba078f30a7bf3d83571a8ec3552ab4cbd77aca6ec",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+      "sha256": "0fa2353992fb93aaf19dfb5bb37287de4c6190d2c217d7ac9a38a36ce5a4e333",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "6a9c19a4698bb8811cc6fab5bd59dad8a1a9c540099e8fadb95a7e9259943109",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-implementation-subplan.md",
+      "sha256": "aac3482b378cc9bc088591a1fadc9b402c96b5d09329113dcd6c54dc1466f0d1",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
+      "sha256": "288d39a186a1fad62a5ea4c4fa4df59e9875942e60df5da1f5487930ebd2e7cf",
+      "git_commit": "4fddd67ded05f5460b666aec16c26a969659c4e2"
+    }
+  ],
+  "content_sha256": "22518bcdf33aade84a8974e33b81aaecee71efb37b6156b62faea09513b3dcc2"
+}
