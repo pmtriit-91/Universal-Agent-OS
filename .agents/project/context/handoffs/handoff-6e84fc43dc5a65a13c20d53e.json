@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6e84fc43dc5a65a13c20d53e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-final-p1-package-rebind",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "bc140467b666228b953284ce6e04b15f833109fd",
+  "created_at": "2026-09-04T08:37:10Z",
+  "verified_outcomes": [
+    "Fresh current-source package, update rollback and application-owned state preservation passed 13/13 across three direct drivers.",
+    "Each driver ran exactly once with hard timeout 120 seconds, heartbeat at most 10 seconds, process-group kill on timeout, zero timeout, zero automatic retry and zero hosted dispatch.",
+    "Release-owned delta from R2.7 V2 checkpoint b9f83461 to P1 execution was zero across tools, manifest, routing and workflows; manifest remained aos17-r2-7-v1p-adapter-parity-r1 with 578/578 entries and SHA-256 9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805.",
+    "P1 Final Review passed with one 4251-byte machine evidence path, zero source/test mutation, zero blocker/material finding and NEW_ROOT false."
+  ],
+  "unresolved_risks": [
+    "G1 current cumulative phase-exit review remains required before terminal candidate alignment.",
+    "The result is local and correlated; it does not establish hosted, independent, field-maturity, canonical-release or absolute-safety claims.",
+    "VERIFY-HARNESS-01 remains non-blocking LOW and unchanged."
+  ],
+  "next_action": "After durable P1 handoff and Context Memory FRESH, claim G1 and perform the bounded current cumulative phase-exit review; do not mutate production/test/workflow/manifest or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
+      "sha256": "9397df0f2092b3818334a7b9fa45e2b7b067785d822fe5a19825f3721a46736e",
+      "git_commit": "bc140467b666228b953284ce6e04b15f833109fd"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+      "sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
+      "git_commit": "bc140467b666228b953284ce6e04b15f833109fd"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+      "sha256": "d1ca8840941967d3a42703839b41f8549b4d59da95ec5b118f3a9d5f9f053bf2",
+      "git_commit": "bc140467b666228b953284ce6e04b15f833109fd"
+    }
+  ],
+  "content_sha256": "26ad3fbb6c0c8bc5e8a006e1dd0578c92fc6edea06c02243b48cbc5bd9f23c93"
+}
