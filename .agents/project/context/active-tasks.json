@@ -1,7 +1,34 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-final-acceptance-alignment",
+      "title": "Canonicalize the Team Lead final acceptance of the AOS-17 Local-Verified Baseline",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/decisions/team-lead-final-acceptance.md"
+      ],
+      "base_commit": "69117848c23574654c82fbc1df628cdac140aec3",
+      "status": "active",
+      "claimed_at": "2026-09-04T09:41:15Z",
+      "updated_at": "2026-09-04T09:41:15Z",
+      "evidence": [
+        "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
+        "docs/evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
