@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1af1e035580816d38f27d4ff",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-v2-integrated-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "22ab1536fb822966ab33e480cc85303091f74a11",
+  "created_at": "2026-09-04T04:31:03Z",
+  "verified_outcomes": [
+    "V2 attempt one stopped at the first failing driver with 16 of 17 executed drivers green, 234 of 235 cases observed passing, timeout zero, retry zero and hosted dispatch zero.",
+    "The sole failure was test_cli_mcp.py C17 expecting legacy ORCHESTRATION_RECORD_INVALID while both CLI and MCP now consistently return frozen R2.7 ORCHESTRATION_STATE_TARGET_NONCANONICAL for graph.json with no bound ID.",
+    "Read-only search found exactly one remaining stale arbitrary graph.json expectation in the orchestration test corpus; no production defect, NEW_ROOT or authority-domain change was observed.",
+    "V2 exact scope contains only its final evidence JSON, so governance requires a mechanical successor split before touching the stale test."
+  ],
+  "unresolved_risks": [
+    "The remaining 60 orchestration drivers and all behavioral/portability gates are not yet V2-verified on the final content tuple.",
+    "The preliminary package/update/application-state command was invoked through an unsupported --help probe; package printed 1/1, but the chain terminal status was unavailable and is not accepted as authoritative evidence."
+  ],
+  "next_action": "Claim a bounded mechanical adapter-parity successor for test_cli_mcp.py and the generated manifest, prove its focused case, hand it off, then claim a fresh V2 execution on the changed content tuple.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "a1707ebf1d159320d73594d943270aa6b06e9c47008d38870bb7552c865066ae",
+      "git_commit": "22ab1536fb822966ab33e480cc85303091f74a11"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/contracts.py",
+      "sha256": "7653cee07c0a211f8aa4d5fd8aae89278c6fb7be64cdcc9a284c971f10b6901f",
+      "git_commit": "22ab1536fb822966ab33e480cc85303091f74a11"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+      "sha256": "a5631f4a36028f71914acf438e78b7ae63f4c3648678acdb26d0dcd6561f0c9c",
+      "git_commit": "22ab1536fb822966ab33e480cc85303091f74a11"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
+      "sha256": "30c21bc6eac8e8ef811a6eb90e2a779efd5292801e3218f2c3337980d9896f76",
+      "git_commit": "22ab1536fb822966ab33e480cc85303091f74a11"
+    }
+  ],
+  "content_sha256": "e6d44b4672d188e688b96321f11f74cefdb1a740bc534db7a541c01c023368d9"
+}

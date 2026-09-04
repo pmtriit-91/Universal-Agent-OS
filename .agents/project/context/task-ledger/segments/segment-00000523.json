@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000523",
+  "sequence": 523,
+  "records": [
+    {
+      "id": "aos17-r2-7-v2-integrated-verification",
+      "title": "Execute the integrated local R2.7 regression floor",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json"
+      ],
+      "base_commit": "22ab1536fb822966ab33e480cc85303091f74a11",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T04:04:31Z",
+      "updated_at": "2026-09-04T04:31:03Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3cbf8ebbcadb147f5fafa8e6.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_focused_verification.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000522",
+  "successor": null
+}
