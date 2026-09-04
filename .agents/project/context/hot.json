@@ -10,55 +10,51 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-17 đã được Team Lead chấp nhận ở trạng thái ACCEPTED — LOCAL-VERIFIED BASELINE theo quyết định TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04, bind exact accepted HEAD 69117848c23574654c82fbc1df628cdac140aec3. W6 Local-Verified Baseline phase exit đã được accepted và handed off; package checkpoint 13/13 và cumulative phase-exit review PASS_AFTER_REMEDIATION được giữ nguyên, không suy thành hosted/canonical verified release. Current flags: local_verified_candidate=true, accepted_local_verified_baseline=true, team_lead_acceptance=true, phase_complete=true, verified_release=false, release_published_or_deployed=false, aos18_opened=false. Hosted verification/release được defer có owner sang AOS-19 theo AOS17-W6-D2; AOS-18 chưa mở và mọi successor work cần authority riêng. VERIFY-HARNESS-01 LOW cùng 23 historical Context warnings vẫn là informational follow-up.",
+      "summary": "AOS-17 vẫn ở trạng thái ACCEPTED — LOCAL-VERIFIED BASELINE theo TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04; verified_release=false, release_published_or_deployed=false và aos18_opened=false. TL-GOV-01 đã canonicalize quy tắc Phase Outcome Essence: roadmap giữ intended purpose; phase charter chiếu PHASE ESSENCE, HUMAN OUTCOME và AGENT OUTCOME vào phase hiện hành; terminal handoff ghi actual achieved trong declared evidence envelope; semantic projection không tự tạo authority. Material drift về purpose, user/agent capability, scope, authority/safety hoặc achieved outcome phải được review và đồng bộ trước checkpoint, advance, activation hoặc handoff. AOS-18 vẫn unopened và cần Team Lead authority riêng. CONTINUITY-OBS-01 được defer sang STARTUP-OPT-01; hosted/canonical verified release vẫn thuộc AOS-19; VERIFY-HARNESS-01 và 23 historical Context warnings vẫn là informational follow-up.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
           "sha256": "c36a0645900e84971fd74dd521b364b2ac865ffc558795c25d9ec31064837e8a",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
+        },
+        {
+          "path": "docs/work-governance-contract.md",
+          "sha256": "082a4f89f36b4b3db69f86ac154a63d30b053f8cf748c12cb2e6088497dd0c22",
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "10fb5d40f537a45e78a45279eb49da01d96223a85ddf53f6528f12b2046d1499",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "sha256": "cde782e0fcd4192610101ce6d6581c88a4edfcbc4a5502b8cf36207a9af5cab9",
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": "docs/evolution/aos-17/phase-charter.md",
-          "sha256": "df6f5a1ae079229ad10caf4c52eeaeeb5d8060895cdd1bdbb694128878c3fc75",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "sha256": "3a45635afa89e1a74ff1dabf710dafc068d75d9062bd3a6f12dba59ea9f4f9d7",
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": "docs/evolution/aos-17/handoff.md",
-          "sha256": "41ec0f94b2d2af6846a8047d26ccb8d79aa5db63d507098fd4541424e4da5aef",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "sha256": "177bb06363bbc0c96d18832ceb5de5cec25050d6760a63fabe7a38cd2dac3057",
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": "docs/evolution/aos-17/decisions/team-lead-final-acceptance.md",
           "sha256": "ac3f0cba36ffdce06242a3355304f5def1b32e50a9d48924cd0ba472e0c02294",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
-        },
-        {
-          "path": "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
-          "sha256": "9397df0f2092b3818334a7b9fa45e2b7b067785d822fe5a19825f3721a46736e",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
-        },
-        {
-          "path": "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json",
-          "sha256": "5319913e72153de0a788fb82858f7c5cd9cf9f27beb435f2dd4a5d7f4d41e87d",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T09:51:17Z",
+      "updated_at": "2026-09-04T10:12:05Z",
       "supersedes": [],
       "tags": [
         "aos-17",
         "local-verified-baseline",
         "team-lead-accepted",
         "phase-complete",
-        "pass-after-remediation",
+        "phase-outcome-essence",
+        "tl-gov-01-canonicalized",
         "hosted-deferred-aos-19",
         "verified-release-false",
         "aos-18-unopened",
@@ -79,36 +75,36 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": "docs/evolution/aos-13-1/phase-charter.md",
           "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/direct-research.md",
           "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/studio.md",
           "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         },
         {
           "path": ".agents/vendor/vendor-lock.json",
           "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         }
       ],
       "created_at": "2026-07-21T06:43:13Z",
-      "updated_at": "2026-09-04T09:51:17Z",
+      "updated_at": "2026-09-04T10:12:19Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -134,11 +130,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T09:51:17Z",
+      "updated_at": "2026-09-04T10:12:19Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -159,11 +155,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
+          "git_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T09:51:18Z",
+      "updated_at": "2026-09-04T10:12:20Z",
       "supersedes": [],
       "tags": [
         "ownership",

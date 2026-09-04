@@ -12,10 +12,10 @@
         "docs/evolution/aos-17/handoff.md",
         "docs/roadmap.md"
       ],
-      "base_commit": "0f8c81cfd1e3990fb9d6669891c93db89214b616",
+      "base_commit": "c7e1d4e0cad3f9a194e5920ef7c9ffa7973ae70d",
       "status": "active",
       "claimed_at": "2026-09-04T10:05:02Z",
-      "updated_at": "2026-09-04T10:05:02Z",
+      "updated_at": "2026-09-04T10:07:00Z",
       "evidence": [
         "docs/work-governance-contract.md",
         "docs/roadmap.md",
