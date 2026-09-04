@@ -1,43 +1,41 @@
 {
   "schema_version": 1,
   "phase_id": "AOS-17",
-  "lane_id": "AOS17-R2.6",
-  "node_id": "C2",
-  "task_id": "aos17-r2-6-c2-cumulative-adversarial-review",
-  "observed_at": "2026-09-04T01:31:46Z",
-  "status": "current-r2-6-gate-passed-awaiting-terminal-handoff",
+  "lane_id": "AOS17-R2.7",
+  "node_id": "C1",
+  "task_id": "aos17-r2-7-c1-cumulative-adversarial-review",
+  "observed_at": "2026-09-04T05:16:32Z",
+  "status": "current-r2-7-gate-passed-awaiting-terminal-handoff",
   "verdict": "PASS_AFTER_REMEDIATION",
   "reviewer_relation": "correlated-codex-self-review",
   "source_tuple": {
-    "original_full_goal_start_head": "44d069a5ea8a1cd343596020475dab39d4d07b23",
-    "resume_anchor": "41ef08696db1fb77532d0cf877f1041c742d2ef6",
-    "v2_content_checkpoint": "9fa3426d8c2832e9722e83b6869a2ab70f0a6024",
-    "v2_evidence_clarification_checkpoint": "c0536443d039cca21b4f4c6a5e215da8cf666c85",
-    "v2_terminal_handoff_checkpoint": "31680f30f13666905b7c3b2650e427ed55fae688",
-    "c2_claim_head": "5088cf798f5364c1623b67dac0708ed922632799",
+    "full_goal_start_head": "792da167a9672fb7a10ab9f63cc10758b7a7b1a0",
+    "v1_content_checkpoint": "d235f79d43c25c6a2722a3f448bd15be843ab7b4",
+    "v1p_adapter_parity_checkpoint": "f44007df42792710b5cef518182ee1eca6f70891",
+    "v2_evidence_checkpoint": "b9f83461fd7470131c1840fc936ceb3cc4fd4fa3",
+    "v2_terminal_handoff_checkpoint": "c9b728e9b5bf24e2b828b33bf146159ca130ee94",
+    "c1_claim_head": "f71775dd0a8aa19104a4a448a16096f37b87f210",
     "branch": "main",
-    "merge_base": "44d069a5ea8a1cd343596020475dab39d4d07b23",
-    "origin_main_observed": "41ef08696db1fb77532d0cf877f1041c742d2ef6",
-    "codex_ahead_of_origin": 4,
+    "merge_base": "792da167a9672fb7a10ab9f63cc10758b7a7b1a0",
+    "origin_main_observed": "792da167a9672fb7a10ab9f63cc10758b7a7b1a0",
+    "codex_ahead_of_origin": 27,
     "remote_divergence": false
   },
   "authority": {
     "genesis_revision": 2,
     "genesis_source_sha256": "51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9",
     "constitutional_authority_available": true,
-    "full_goal_packet": "TL-AOS17-R2.6-FULL-GOAL-FINAL-2026-09-03",
-    "full_goal_packet_sha256": "dfce1ae04d9462cca219abe7b1fdbac6294afb05f4d2c4f65073381eaf546613",
-    "continuation_packet": "TL-AOS17-R2.6-CONTINUE-AFTER-OWNER-PUSH-2026-09-03",
-    "continuation_packet_sha256": "0ef3e5b42413eff9969908f391ce8e025e333c9b65b20ec9e34d18326e8055ef",
+    "full_goal_packet": "TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04",
+    "full_goal_packet_sha256": "8cde74bed7c0e56a92dfb76526f616f394a31e86b6ffb640240dc75634bb11ec",
     "work_governance_contract": "docs/work-governance-contract.md",
     "reviewer_workflow": ".agents/workflows/reviewer.md",
     "team_lead_role": "frozen-causal-graph-exception-boundary-and-status-ceiling-not-runtime-evidence"
   },
   "review_span": {
-    "commits_from_original_start_through_c2_claim": 24,
-    "changed_paths": 44,
-    "insertions": 2553,
-    "deletions": 204,
+    "commits_from_start_through_c1_claim": 27,
+    "changed_paths": 36,
+    "insertions": 2072,
+    "deletions": 107,
     "git_diff_check": "PASS",
     "git_fsck_connectivity_only_no_dangling": "PASS"
   },
@@ -46,20 +44,26 @@
     "reviewer_shares_repository_platform_oracles_and_substantial_context": true,
     "role_count_claimed_as_independence": false,
     "independent_reviewer_runtime_proof": false,
-    "next_external_adjudicator": "Team Lead post-R2.6 audit"
+    "next_external_adjudicator": "Team Lead post-R2.7 audit"
   },
-  "fresh_c2_falsification": {
+  "fresh_c1_falsification": {
     "ok": true,
-    "drivers_passed": 11,
-    "drivers_total": 11,
-    "assertions_passed": 175,
-    "assertions_total": 175,
+    "head": "f71775dd0a8aa19104a4a448a16096f37b87f210",
+    "drivers_passed": 15,
+    "drivers_total": 15,
+    "assertions_passed": 235,
+    "assertions_total": 235,
     "attempts_per_driver": 1,
     "automatic_retries": 0,
     "timeouts": 0,
-    "runtime_sha256": "c27cc4a2861f14858bba9afd5b35904ca471a316bb087e2616a1370c2ec7884c",
+    "hosted_dispatches": 0,
+    "runtime_sha256": "99239bb4b3d27be84eb29cb9615043b43cccc95ed89bbca625cf98bea062a223",
     "drivers": {
-      "canonical_target_contract": "16/16",
+      "r2_7_singular_identity": "16/16",
+      "r2_7_recovery_identity": "9/9",
+      "service_transactions": "15/15",
+      "cli_mcp_adapter_parity": "20/20",
+      "canonical_mutation_targets": "16/16",
       "identifier_transaction_enforcement": "20/20",
       "state_target_boundary_alignment": "20/20",
       "graph_bootstrap_detector": "19/19",
@@ -72,174 +76,131 @@
       "graph_supersession_transaction": "8/8"
     },
     "falsification_results": {
-      "schema_derived_identifier_authority_gap": "NOT_REPRODUCED",
+      "missing_null_wrong_kind_or_invalid_singular_gap": "NOT_REPRODUCED",
       "four_kind_parity_gap": "NOT_REPRODUCED",
-      "plan_or_validate_gap": "NOT_REPRODUCED",
+      "raw_plan_or_validate_gap": "NOT_REPRODUCED",
       "apply_with_or_without_admission_gap": "NOT_REPRODUCED",
+      "service_or_adapter_parity_gap": "NOT_REPRODUCED",
       "runtime_residue_after_rejection": "NOT_REPRODUCED",
+      "direct_plural_reason_precedence_regression": "NOT_REPRODUCED",
       "tolerant_classifier_regression": "NOT_REPRODUCED",
       "generic_json_regression": "NOT_REPRODUCED",
-      "recovery_auto_finalization": "NOT_REPRODUCED",
-      "certificate_or_retirement_misalignment": "NOT_REPRODUCED",
+      "recovery_candidate_identity_gap": "NOT_REPRODUCED",
+      "recovery_byte_or_authority_mutation": "NOT_REPRODUCED",
       "f05_old_composition": "NOT_REPRODUCED",
       "closed_root_regression": "NOT_REPRODUCED",
       "independent_new_root": "NOT_FOUND"
     }
   },
-  "identifier_authority_and_enforcement": {
-    "authority_design": "Canonical orchestration-<kind>.schema.json pattern -> validate_record_identifier -> strict mutation preflight -> transaction, service, recovery, certificate, retirement and direct graph detector consumers.",
-    "canonical_targets": [
-      "graph.json",
-      "graphs/<graph-id>.json",
-      "lease.json",
-      "leases/<lease-id>.json",
-      "attempt.json",
-      "attempts/<attempt-id>.json",
-      "validation.json",
-      "validations/<validation-id>.json"
-    ],
-    "plural_rule": "exactly two path components and filename stem equals a schema-valid document record ID",
-    "four_kind_disposition": "graph, lease, attempt and validation independently covered",
-    "malformed_identifier_reason": "ORCHESTRATION_STATE_TARGET_NONCANONICAL",
-    "identity_mismatch_reason": "ORCHESTRATION_TARGET_IDENTITY_MISMATCH",
-    "shared_contract": [
-      "contracts.py:104 validate_record_identifier",
-      "contracts.py:168 classify_state_mutation_target",
-      "contracts.py:255 validate_state_mutation_target",
-      "contracts.py:276 validate_state_mutation_preflight",
-      "contracts.py:318 validate_state_document",
-      "contracts.py:347 validate_admission_certificate",
-      "contracts.py:488 validate_retirement_receipt"
-    ],
-    "transactions": [
-      "transactions.py:81 _state_mutation_target_error",
-      "transactions.py:408 _prepare_certificate",
-      "transactions.py:466 _commit_record",
-      "transactions.py:838 plan",
-      "transactions.py:883 _validate",
-      "transactions.py:931 apply"
-    ],
+  "implementation_and_enforcement": {
+    "shared_preflight": "contracts.py:276 validate_state_mutation_preflight; missing singular record_id fails at line 308",
+    "transaction": "transactions.py:88 _state_mutation_target_error",
     "service": [
-      "service.py:600 plan_state",
-      "service.py:614 apply_state"
+      "service.py:601 plan_state",
+      "service.py:618 apply_state"
     ],
     "recovery": [
-      "recovery.py:161 plan_recovery",
-      "recovery.py:217 recovery_candidate",
-      "recovery.py:250 apply_recovery"
+      "recovery.py:54 _singular_identity_conflict",
+      "recovery.py:67 shared preflight call",
+      "recovery.py:229 action-relevant candidates",
+      "recovery.py:246 recovery_candidate conflict propagation",
+      "recovery.py:283 and 295 apply conflict propagation"
     ],
-    "consumer_alignment": [
-      "graph_repair.py:70 direct-child detector",
-      "graph_repair.py:98 direct-child identifier check",
-      "graph_repair.py:116 bootstrap requirement",
-      "graph_repair.py:460 repair-required path",
-      "retirement.py:123 snapshot identifier check",
-      "retirement.py:575 recovery-index identifier check"
-    ]
+    "tolerant_classifier": "unchanged path-only historical interpretation",
+    "singular_reason": "ORCHESTRATION_STATE_TARGET_NONCANONICAL",
+    "plural_mismatch_reason": "ORCHESTRATION_TARGET_IDENTITY_MISMATCH",
+    "recovery_reason": "RECOVERY_NONCANONICAL_STATE_CONFLICT",
+    "generic_nested_json": "legal and authority-neutral"
   },
   "finding_dispositions": {
-    "F04": {
-      "status": "REMEDIATED_IN_DECLARED_ENVELOPE",
-      "claim": "New malformed canonical-ID state mutation rejects before runtime residue, durable target or admission certificate."
-    },
-    "F04_certificate_lineage_consequence": {
-      "status": "DEPENDENT_CONSEQUENCE_PREVENTED_FOR_NEW_MUTATIONS",
-      "claim": "Rejected noncanonical attempts create no target-bound certificate; same-ID canonical apply retains canonical-only lineage. Existing mismatched certificate state remains fail closed without filtering or migration."
-    },
-    "F05": {
-      "status": "REMEDIATED_IN_DECLARED_ENVELOPE",
-      "claim": "Unexpected direct child plus exact 256 canonical graphs returns GRAPH_NONCANONICAL_STATE_CONFLICT; clean exact 256 stays count-neutral."
-    },
-    "F01A": "CLOSED_REGRESSION_11_OF_11",
-    "F01B": "CLOSED_REGRESSION_5_OF_5",
-    "F03": "CLOSED_REGRESSION_8_OF_8",
-    "F06": "CLOSED_REGRESSION_7_OF_7",
-    "F02": "CLOSED_REGRESSION_18_OF_18",
-    "Root_A": "CLOSED_32_OF_32_PLUS_CROSS_VERSION_4_OF_4_NO_CERTIFICATE_4098"
-  },
-  "compatibility_and_preservation": {
-    "generic_nested_non_state_json": "legal, content-neutral and gains no orchestration authority",
-    "tolerant_state_record_kind": "preserved unchanged for historical interpretation",
-    "historical_noncanonical_recovery": "RECOVERY_NONCANONICAL_STATE_CONFLICT; current and backup bytes preserved; no new receipt, certificate or currentness",
-    "graph_detector": "shared identifier authority; direct-only traversal; no descendant read; clean 255/256/257+ semantics preserved",
-    "pre_existing_project_orchestration_state": "absent",
-    "recursive_inventory": false,
-    "automatic_legacy_migration": false,
-    "automatic_delete_or_bless": false,
-    "certificate_path_or_schema_redesign": false,
-    "capacity_semantic_change": false,
-    "root_a_change": false,
-    "f02_change": false,
-    "new_authority_domain": false,
-    "new_root": false
+    "F04": "REMEDIATED_IN_DECLARED_ENVELOPE",
+    "F04_recovery_adjacency": "REMEDIATED_IN_DECLARED_ENVELOPE",
+    "F05": "PRESERVED_NOT_REOPENED",
+    "F01A_F01B_F03_F06_F02": "CLOSED_REGRESSION_FLOOR_PRESERVED",
+    "Root_A": "CLOSED_32_OF_32_PHYSICAL_TERMINAL_RESERVE_4097_NO_CERTIFICATE_4098",
+    "NEW_ROOT": false
   },
   "v1_v2_regression_floor": {
-    "focused_r2_6": "O1-O16 16/16; 226/226 underlying cases; 18/18 drivers",
-    "focused_r2_5": "16/16; 102/102 underlying cases",
-    "full_orchestration": "980/980 on 74/74 drivers",
+    "focused_r2_7": "V1 O1-O18 18/18; 128/128 underlying; current-head component composition 18/18",
+    "focused_r2_6": "16/16; 226/226 underlying floor",
+    "focused_r2_5": "16/16; 102/102 underlying floor",
+    "effective_direct_orchestration": "1005/1005 on 76/76 effective direct drivers",
     "behavioral": "67/67",
     "portability": "83/83 on 11/11 shards",
     "package_update_application_state": "13/13",
     "documentation_phase_contract": "12/12",
-    "root_a": "32/32 plus cross-version 4/4; no certificate 4098",
-    "exact_256_recovery_retirement": "5/5 + 19/19 + 20/20 + 19/19 + 18/18",
+    "root_a": "32/32; physical terminal reserve 4097; no certificate 4098",
+    "f05": "19/19 detector plus 5/5 exact-bound",
     "automatic_retries": 0,
-    "timeouts": 0,
-    "hosted_dispatches": 0
+    "hosted_dispatches": 0,
+    "evidence_sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a"
   },
   "execution_disclosures": {
-    "v2_preliminary_chain": "Package emitted 1/1 before observation handle loss; following update terminal status was unavailable. A separately supervised direct update run passed 2/2 and is the only authoritative update result.",
+    "outer_meta_driver": {
+      "status": "EXCLUDED_AFTER_OUTER_TIMEOUT",
+      "count": 1,
+      "detail": "The aggregate R2.7 meta-driver exceeded 120 seconds, was process-group killed, contributes zero direct-suite cases and was not rerun. Its current-head components were executed directly; the committed V1 aggregate passed before V1P test-expectation and manifest-only changes."
+    },
+    "preliminary_chain": "A --help call entered a parser-less chain; package printed 1/1 but parent terminal status was unavailable. It is not authoritative evidence.",
     "failure_triggered_retry": false,
     "result_selection_after_failure": false,
-    "historical_context_warnings": "Context remained FRESH with 23 unrecoverable references from older phases; no claim that those references were repaired."
+    "historical_context_warnings": "23 unrecoverable historical references remain outside R2.7."
   },
   "architecture_challenge": {
     "mission_drift": "not observed",
-    "circular_success": "not used; current source, original-start diff, fresh runtime and hashes are the evidence",
-    "measurability": "exact grammar, reason codes, zero-write snapshots, counts and hashes",
+    "circular_success": "not used; current source, exact-start diff, fresh runtime and hashes are evidence",
+    "measurability": "exact target grammar, reason codes, byte snapshots, counts and hashes",
     "scope_expansion": false,
-    "recovery_auto_finalization": false,
-    "generic_compatibility_regression": false,
-    "arbitrary_unbounded_history_claimed": false,
-    "correlated_review_disclosed": true,
+    "unenforceable_invariant": false,
+    "product_truth_inferred": false,
+    "global_classifier_strictification": false,
+    "arbitrary_json_classification": false,
+    "recursive_storage_discovery": false,
+    "automatic_legacy_cleanup_migration_or_blessing": false,
+    "certificate_path_or_schema_redesign": false,
+    "retirement_redesign": false,
+    "capacity_semantic_change": false,
+    "root_a_change": false,
+    "f02_redesign": false,
+    "new_authority_domain": false,
     "new_root": false
   },
   "findings": [
     {
-      "id": "AOS17-R2.6-CPR-F1",
+      "id": "AOS17-R2.7-CPR-F1",
       "severity": "resolved-material",
       "status": "remediated",
-      "summary": "F04, its dependent certificate-lineage consequence and F05 are closed in the declared local envelope."
+      "summary": "F04 singular identity and dependent recovery adjacency are closed in the declared local envelope."
     },
     {
-      "id": "AOS17-R2.6-CPR-F2",
+      "id": "AOS17-R2.7-CPR-F2",
+      "severity": "closed-root",
+      "status": "preserved",
+      "summary": "F05, F01A, F01B, F03, F06, F02 and Root A remain closed in the observed regression floor."
+    },
+    {
+      "id": "AOS17-R2.7-CPR-F3",
       "severity": "dependent",
       "status": "open-for-H1",
-      "summary": "Roadmap, phase charter, current status, terminal handoff and Context projections require bounded terminal alignment."
+      "summary": "Roadmap, phase charter, current status, parent plan, terminal handoff and Context projections require bounded terminal alignment."
     },
     {
-      "id": "AOS17-R2.6-CPR-F3",
+      "id": "AOS17-R2.7-CPR-F4",
       "severity": "material-deferred-owned",
-      "status": "owner-deferred-hosted-proof",
-      "summary": "Hosted Ubuntu/macOS/Windows proof remains absent; R2.6 hosted dispatch count is zero."
+      "status": "hosted-proof-absent",
+      "summary": "Hosted Ubuntu, macOS and Windows proof remains absent; R2.7 hosted dispatch count is zero."
     },
     {
-      "id": "AOS17-R2.6-CPR-F4",
+      "id": "AOS17-R2.7-CPR-F5",
       "severity": "informational",
-      "status": "direct-inventory-cost-claim-limit",
-      "summary": "Detector cost is linear in finite direct directory cardinality; arbitrary unbounded historical growth is not claimed."
+      "status": "execution-limitations-disclosed",
+      "summary": "The outer meta-driver timeout and preliminary chain ambiguity are excluded and disclosed without retry or result selection."
     },
     {
-      "id": "AOS17-R2.6-CPR-F5",
-      "severity": "informational",
-      "status": "v2-observation-ambiguity-disclosed",
-      "summary": "The unavailable preliminary chained update status is not used as evidence; separately supervised 2/2 is authoritative."
-    },
-    {
-      "id": "AOS17-R2.6-CPR-F6",
+      "id": "AOS17-R2.7-CPR-F6",
       "severity": "informational",
       "status": "historical-context-warning",
-      "summary": "Context remains FRESH while disclosing 23 unrecoverable evidence references from historical phases."
+      "summary": "Context has 23 unrecoverable evidence references from historical phases; no repair is claimed."
     }
   ],
   "gate": {
@@ -250,30 +211,15 @@
     "dependent_h1_finding_count": 1,
     "h1_authorized": true,
     "aos18_opened": false,
-    "status_ceiling": "AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT",
+    "status_ceiling": "AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT",
     "does_not_mean": [
       "AOS-17 accepted or complete",
-      "Team Lead post-R2.6 audit passed",
+      "Team Lead post-R2.7 audit passed",
       "accepted Local-Verified Baseline",
       "verified release",
       "hosted or three-OS proof",
       "independent verification",
-      "absolute guarantee outside the declared local evidence envelope"
+      "AOS-18 opened"
     ]
-  },
-  "final_review": {
-    "verdict": "PASS_AFTER_REMEDIATION",
-    "new_root": false,
-    "critical_findings": 0,
-    "important_unowned_findings": 0,
-    "relation": "correlated-self-review-sharing-repository-platform-oracles-and-substantial-context",
-    "independence_claimed": false
-  },
-  "artifact_hashes": {
-    "v1_focused_evidence_sha256": "b68d2908a092235faccd0dac553c95a896accaa6c3a842b1e57cfbc948e85d38",
-    "v2_integrated_evidence_sha256": "8978118512a5be925e50ab5ee46d27324f5e43a5fa465d32a3ebcce35e924be8",
-    "v2_handoff_sha256": "d1223eef4c763656e3344e26e80c518212d2ad9987e8e5cbe5ba94183a493f51",
-    "v2_input_core_manifest_sha256": "c173d9dde46e52a836e8167a0a9aaee743296a5eeae7d2eda23289c60e64f930",
-    "c2_runtime_falsification_sha256": "c27cc4a2861f14858bba9afd5b35904ca471a316bb087e2616a1370c2ec7884c"
   }
 }

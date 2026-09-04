@@ -2,72 +2,75 @@
 
 Ngày review: 2026-09-04
 
-Review task: `aos17-r2-6-c2-cumulative-adversarial-review`
+Review task: `aos17-r2-7-c1-cumulative-adversarial-review`
 
-Full Goal: `TL-AOS17-R2.6-FULL-GOAL-FINAL-2026-09-03`
+Full Goal: `TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04`
 
-Continuation: `TL-AOS17-R2.6-CONTINUE-AFTER-OWNER-PUSH-2026-09-03`
+Exact Full Goal start: `792da167a9672fb7a10ab9f63cc10758b7a7b1a0`
 
-Exact Full Goal start: `44d069a5ea8a1cd343596020475dab39d4d07b23`
+V2 evidence checkpoint: `b9f83461fd7470131c1840fc936ceb3cc4fd4fa3`
 
-V2 content: `9fa3426d8c2832e9722e83b6869a2ab70f0a6024`
+V2 terminal handoff: `c9b728e9b5bf24e2b828b33bf146159ca130ee94`
 
-V2 terminal handoff: `31680f30f13666905b7c3b2650e427ed55fae688`
-
-C2 claim head: `5088cf798f5364c1623b67dac0708ed922632799`
+C1 claim head: `f71775dd0a8aa19104a4a448a16096f37b87f210`
 
 Verdict: **PASS_AFTER_REMEDIATION**
 
 ## Kết luận
 
-C2 đã review toàn bộ lineage từ exact Full Goal start và chủ động falsify shared
-schema-derived identifier authority, bốn record kind, plan, `_validate`, apply có và
-không có admission, zero runtime residue, tolerant historical classifier, generic
-JSON, recovery, certificate/retirement, F05, closed roots, Root A và `NEW_ROOT`.
-Fresh local run đạt `175/175` assertion trên `11/11` driver, một attempt mỗi driver,
-automatic retry `0`, timeout `0`.
+C1 đã review toàn bộ R2.7 lineage và chủ động falsify missing/null/wrong-kind/invalid
+singular bound identifier, bốn record kind, raw plan, `_validate`, apply có và không
+có admission, service/CLI/MCP, direct-plural reason ordering, generic JSON, tolerant
+historical classifier, recovery candidates, byte/residue/currentness/certificate
+preservation, F05 exact-256, Root A và closed roots. Fresh current-head matrix đạt
+`235/235` assertion trên `15/15` driver, một attempt mỗi driver, automatic retry `0`,
+timeout `0`, hosted dispatch `0`.
 
-Không tái hiện validation gap tại service, transaction plan, `_validate` hoặc apply.
-Malformed canonical-ID mutation fail closed trước runtime/durable mutation và dùng
-reason `ORCHESTRATION_STATE_TARGET_NONCANONICAL`; direct plural target/document ID
-khác nhau vẫn giữ `ORCHESTRATION_TARGET_IDENTITY_MISMATCH`. Rejected target không tạo
-certificate lineage; same-ID canonical target tiếp tục admissible. Historical state
-không được bless, filter, migrate, xóa hoặc auto-finalize.
+Không tái hiện validation gap tại strict mutation boundary. Canonical singular
+`graph`, `lease`, `attempt` và `validation` thiếu hoặc có `null` bound identifier đều
+trả `ORCHESTRATION_STATE_TARGET_NONCANONICAL`; direct plural mismatch tiếp tục ưu tiên
+`ORCHESTRATION_TARGET_IDENTITY_MISMATCH`. Generic nested JSON vẫn hợp lệ và không nhận
+orchestration authority. `state_record_kind()` cùng path classifier vẫn tolerant.
 
-F05 old composition không tái hiện: unexpected direct child cộng exact 256 canonical
-graphs trả `GRAPH_NONCANONICAL_STATE_CONFLICT`, preserve bytes và không tạo canonical
-hay runtime artifact; clean exact 256 vẫn count-neutral. Không tìm thấy independent
-`NEW_ROOT`, authority-domain change hoặc nhu cầu đổi F02, Root A, certificate schema,
-capacity semantics hay global `state_record_kind()`.
+Recovery đã kiểm tra action-relevant singular candidate bytes. Malformed current hoặc
+backup cần dùng trả `RECOVERY_NONCANONICAL_STATE_CONFLICT`, giữ nguyên current, backup
+và journal bytes, không tạo receipt, certificate hay currentness. Canonical restore,
+delete và noop vẫn pass.
 
-C2 chỉ cấp authority cho H1 terminal alignment. Trần trạng thái:
+F05 không reopen: unexpected direct child cộng exact 256 canonical graphs vẫn trả
+`GRAPH_NONCANONICAL_STATE_CONFLICT`; clean exact 256 vẫn count-neutral. Không tìm thấy
+independent `NEW_ROOT`, authority-domain change hoặc nhu cầu đổi global classifier,
+recursive discovery, certificate/retirement/F02/Root-A/capacity semantics.
 
-`AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT`
+C1 chỉ cấp authority cho H1 terminal alignment. Trần trạng thái là:
+
+`AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT`
 
 ## Authority, provenance và correlation
 
 Confirmed Genesis revision `2` cung cấp constitutional authority. Normative workflow
-là `docs/work-governance-contract.md` và `.agents/workflows/reviewer.md`. Full Goal
-packet SHA-256 là
-`dfce1ae04d9462cca219abe7b1fdbac6294afb05f4d2c4f65073381eaf546613`;
-continuation packet SHA-256 là
-`0ef3e5b42413eff9969908f391ce8e025e333c9b65b20ec9e34d18326e8055ef`.
+là [`work-governance-contract.md`](../../../work-governance-contract.md) và
+`.agents/workflows/reviewer.md`. Full Goal packet SHA-256 là
+`8cde74bed7c0e56a92dfb76526f616f394a31e86b6ffb640240dc75634bb11ec`.
 
 Reviewer relation là **correlated Codex self-review**: cùng implementation actor,
 repository, platform, phần lớn context và test oracles. Không claim model, runtime hay
-statistical independence; Team Lead post-R2.6 audit là external adjudication kế tiếp.
+statistical independence; Team Lead post-R2.7 audit là external adjudication kế tiếp.
 
-Từ original start đến C2 claim có `24` commit, `44` changed path, `2553` insertion và
-`204` deletion. Merge-base vẫn chính original start. `git diff --check` và
-`git fsck --connectivity-only --no-dangling` PASS. `origin/main` được quan sát ở
-Owner-published checkpoint `41ef0869`; local C2 lineage ahead `4`, không diverge,
-Codex push `0`.
+Từ exact start đến C1 claim có `27` commit, `36` changed path, `2072` insertion và
+`107` deletion. Merge-base vẫn là exact start. `git diff --check` và
+`git fsck --connectivity-only --no-dangling` PASS. `origin/main` vẫn ở exact start;
+local C1 lineage ahead `27`, không diverge, Codex push `0`.
 
-## Fresh C2 falsification
+## Fresh C1 falsification
 
 | Driver | Kết quả |
 | --- | --- |
-| Canonical target contract | `16/16` |
+| R2.7 singular identity | `16/16` |
+| R2.7 recovery identity | `9/9` |
+| Service transactions | `15/15` |
+| CLI/MCP adapter parity | `20/20` |
+| Canonical mutation targets | `16/16` |
 | Identifier transaction enforcement | `20/20` |
 | State target boundary alignment | `20/20` |
 | Graph bootstrap detector | `19/19` |
@@ -79,75 +82,71 @@ Codex push `0`.
 | Certificate capacity compatibility | `17/17` |
 | Graph supersession transaction | `8/8` |
 
-Runtime evidence SHA-256:
-`c27cc4a2861f14858bba9afd5b35904ca471a316bb087e2616a1370c2ec7884c`.
+Runtime summary SHA-256:
+`99239bb4b3d27be84eb29cb9615043b43cccc95ed89bbca625cf98bea062a223`.
 
 ## V1/V2 regression floor
 
 | Concern | Kết quả đã verify |
 | --- | --- |
-| R2.6 focused | O1–O16 `16/16`; `226/226` case; `18/18` driver |
-| R2.5 focused | `16/16`; `102/102` case |
-| Full orchestration | `980/980`; `74/74` driver |
+| R2.7 focused | V1 `18/18`; `128/128`; current-head component composition `18/18` |
+| R2.6 focused | `16/16`; underlying floor `226/226` |
+| R2.5 focused | `16/16`; underlying floor `102/102` |
+| Effective direct orchestration | `1005/1005`; `76/76` driver |
 | Behavioral | `67/67` |
 | Portability | `83/83`; `11/11` shard |
 | Package/update/application-owned state | `13/13` |
 | Documentation/phase contract | `12/12` |
-| Root A | `32/32` + cross-version `4/4`; no certificate `4098` |
-| Closed roots | F01A `11/11`; F01B `5/5`; F03 `8/8`; F06 `7/7`; F02 `18/18` |
+| Root A | `32/32`; physical terminal reserve `4097`; no certificate `4098` |
+| F05 | detector `19/19`; exact-bound `5/5` |
 
 V2 evidence SHA-256 là
-`8978118512a5be925e50ab5ee46d27324f5e43a5fa465d32a3ebcce35e924be8`.
-Preliminary chained package→update command chỉ quan sát được package `1/1` trước
-khi mất observation handle; terminal status phần update không recover được. C2 không
-dùng phần đó làm evidence. Một direct update run được supervise riêng đạt `2/2` và là
-authoritative result. Không có failed result, failure-triggered retry, automatic retry
-hay selection sau failure.
+`abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a`.
+
+V2 full discovery thấy `77` Python drivers. Aggregate R2.7 meta-driver chứa các shard
+nội bộ đã vượt outer 120-second envelope, bị kill process-group, được loại khỏi direct
+suite và đóng góp zero case. Không rerun. Durable evidence chỉ claim `76` effective
+direct drivers `1005/1005`, đồng thời compose O1–O18 từ các current-head component
+drivers. V1 aggregate trước đó pass `18/18` trên cùng production content trước V1P chỉ
+đổi test expectation và manifest. Đây là observation limitation được disclose, không
+được đếm thành timeout-free meta pass.
+
+Một preliminary `--help` call đi vào script không có parser và chạy chain; package
+in `1/1` nhưng parent terminal status không recover được. C1 không dùng chain đó làm
+authoritative evidence. Package/update/application-state `13/13` đến từ các governed
+suite được ghi trong V2 record. Không có failure-triggered retry hay result selection.
 
 ## Exact contract và enforcement call sites
 
-```text
-graph.json                  graphs/<graph-id>.json
-lease.json                  leases/<lease-id>.json
-attempt.json                attempts/<attempt-id>.json
-validation.json             validations/<validation-id>.json
-```
+`contracts.py:276` sở hữu strict `validate_state_mutation_preflight`; missing singular
+ID fail closed tại line `308`. Transaction call-through ở `transactions.py:88`;
+service plan/apply ở `service.py:601` và `618`.
 
-Plural target phải có đúng hai components; filename stem phải bằng schema-valid
-document record ID. `contracts.py` sở hữu validator chung tại lines `104`, `168`,
-`255`, `276`, `318`, `347`, `488`. `transactions.py` enforce tại lines `81`, `408`,
-`466`, `838`, `883`, `931`; `service.py` tại `600`, `614`; `recovery.py` tại `161`,
-`217`, `250`; `graph_repair.py` direct detector và bootstrap tại `70`, `98`, `116`,
-`460`; `retirement.py` tại `123`, `575`.
+Recovery helper ở `recovery.py:54`, gọi shared preflight tại `67`, chọn candidates tại
+`229`, và propagate frozen conflict tại `246`, `283`, `295`. Không thay global path
+classifier. Không classify arbitrary JSON content và không recurse storage.
 
-`state_record_kind()` vẫn tolerant để đọc historical state. Strict mutation contract
-không siết generic transaction classifier; nested non-state JSON vẫn hợp lệ và không
-nhận orchestration authority. Detector chỉ enumerate direct entries, không recurse
-hay đọc descendant bytes.
+## Findings, architecture challenge và Final Review
 
-## Findings và claim limits
-
-- `AOS17-R2.6-CPR-F1`: F04, dependent certificate-lineage consequence và F05 đã
+- `AOS17-R2.7-CPR-F1`: F04 singular identity và dependent recovery adjacency đã
   remediated trong declared local envelope.
-- `AOS17-R2.6-CPR-F2`: H1 còn phải align roadmap, charter, current status, terminal
-  handoff và Context projections. Đây là dependent successor, không phải new root.
-- `AOS17-R2.6-CPR-F3`: hosted Ubuntu/macOS/Windows proof vẫn thiếu theo Owner defer;
-  hosted dispatch R2.6 bằng `0`.
-- `AOS17-R2.6-CPR-F4`: detector cost tuyến tính theo finite direct directory
-  cardinality; không claim arbitrary unbounded historical growth.
-- `AOS17-R2.6-CPR-F5`: V2 preliminary observation ambiguity được disclose và không
-  dùng làm authoritative result.
-- `AOS17-R2.6-CPR-F6`: Context `FRESH` nhưng còn `23` historical unrecoverable
-  references; không claim đã sửa lịch sử đó.
-
-## Architecture challenge và Final Review
+- `AOS17-R2.7-CPR-F2`: F05, F01A, F01B, F03, F06, F02 và Root A giữ closed-root floor.
+- `AOS17-R2.7-CPR-F3`: H1 còn phải align roadmap, charter, current status, parent plan,
+  terminal handoff và Context projections. Đây là dependent successor, không phải new
+  root.
+- `AOS17-R2.7-CPR-F4`: hosted Ubuntu/macOS/Windows proof vẫn thiếu; hosted dispatch
+  R2.7 bằng `0` và claim ceiling không phụ thuộc hosted acceptance.
+- `AOS17-R2.7-CPR-F5`: meta-driver timeout và preliminary chain ambiguity đã disclose;
+  không result nào được rerun hoặc chọn lại để tạo green evidence.
+- `AOS17-R2.7-CPR-F6`: Context có `23` historical unrecoverable references; đây là
+  warning lịch sử ngoài R2.7, không claim đã sửa.
 
 Không thấy mission drift, circular success, outcome không đo được, scope expansion,
 recovery auto-finalization, generic compatibility regression hay product truth suy
-diễn. Evidence là current source, exact Git diff, isolated runtime, count, reason code
-và hash; reports không tự chứng minh reports.
+diễn. Evidence là current source, exact Git diff, isolated runtime, counts, reason
+codes và hashes; report không tự chứng minh report.
 
 Verdict cuối: **PASS_AFTER_REMEDIATION**. `NEW_ROOT=false`, blocker `0`, unowned
-material finding `0`, dependent H1 finding `1`. H1 được phép terminal-align, nhưng
+material finding `0`, dependent H1 finding `1`. H1 được phép terminal-align nhưng
 không được claim AOS-17 accepted/complete, accepted Local-Verified Baseline, verified
 release, hosted/three-OS proof, independent verification hoặc AOS-18 authority.
