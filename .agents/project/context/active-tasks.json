@@ -1,32 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-7-i1-singular-identity-preflight",
-      "title": "Enforce canonical singular bound identifiers before mutation",
-      "owner": "Agent OS Codex",
-      "scope": [
-        ".agents/_tools/multi_agent_orchestration/contracts.py",
-        ".agents/_tools/multi_agent_orchestration/test_r2_7_singular_identity.py",
-        ".agents/_tools/tooling_topology/topology.json",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "d52a27b2b081efaf72b78b26b90a07f835ca31a7",
-      "status": "active",
-      "claimed_at": "2026-09-04T03:20:17Z",
-      "updated_at": "2026-09-04T03:20:17Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-43231c994aec617a62450788.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-7-implementation-subplan.md",
-        "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "21876bef94e759d03ff237d1b85e4e3124a03da9fbc9ca6d63379a26be2a9fa0"
+    "sha256": "cdda5c7b036b43dbc8976f755d35c139f78ca068a164e2d3beb751324e6c315a"
   }
 }
