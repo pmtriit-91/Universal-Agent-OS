@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-w6-final-h1p-context-parity",
+      "title": "Repair AOS-17 W6 terminal current-phase Context parity",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/project/context/hot.json",
+        ".agents/skills/project-memory/SKILL.md"
+      ],
+      "base_commit": "f441b77deca68a5c59f3a5c4d974924ac77bf291",
+      "status": "active",
+      "claimed_at": "2026-09-04T08:59:27Z",
+      "updated_at": "2026-09-04T08:59:27Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6bee003dbb9a790611b799f8.json",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
