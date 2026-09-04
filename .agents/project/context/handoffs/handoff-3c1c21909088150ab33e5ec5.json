@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3c1c21909088150ab33e5ec5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-c2-cumulative-adversarial-review",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9",
+  "created_at": "2026-09-04T01:42:42Z",
+  "verified_outcomes": [
+    "C2 cumulative gate verdict is PASS_AFTER_REMEDIATION over exact Full Goal start 44d069a5 and committed V2 content 9fa3426d, with correlated Codex self-review disclosed and NEW_ROOT false.",
+    "Fresh C2 falsification passes 175/175 assertions on 11/11 drivers with one attempt per driver, automatic retry zero and timeout zero; schema identifier authority, four-kind parity, plan, _validate, both apply modes, zero-runtime-residue, tolerant classifier, generic JSON, recovery, certificate/retirement, F05, closed roots and Root A were challenged.",
+    "F04 is REMEDIATED_IN_DECLARED_ENVELOPE, its certificate-lineage dependent consequence is prevented for new mutations while historical mismatch stays fail closed, and F05 is REMEDIATED_IN_DECLARED_ENVELOPE.",
+    "V2 evidence remains O1-O16 16/16 over 226/226 cases on 18/18 drivers, full orchestration 980/980 on 74/74 drivers, behavioral 67/67, portability 83/83 on 11/11 shards, and package/update/application-state 13/13.",
+    "Final Review authorizes only bounded H1 alignment to AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT; it does not establish acceptance, completion, accepted Local-Verified Baseline, verified release, hosted proof, independent verification or AOS-18 authority."
+  ],
+  "unresolved_risks": [
+    "Hosted Ubuntu/macOS/Windows proof remains Owner-deferred; hosted dispatch count for R2.6 is zero.",
+    "The direct-child detector cost is linear in finite direct directory cardinality; no arbitrary unbounded historical-growth claim is made and no recursive discovery is introduced.",
+    "Context doctor remains FRESH only after canonical Context transactions while disclosing 23 historical unrecoverable evidence references from older phases; current R2.6 evidence remains recoverable.",
+    "V2 preliminary chained update terminal status was unavailable and is not evidence; the separately supervised direct update result 2/2 is authoritative, with no observed failed result or automatic retry.",
+    "TL-GOV-01 and STARTUP-OPT-01 remain outside this technical remediation authority."
+  ],
+  "next_action": "Refresh Context to zero active task, claim H1 with exact bounded documentation and generated-manifest scope, align roadmap, charter, current status and terminal handoff only to the frozen R2.6 ceiling, then perform canonical Context terminal alignment and final doctors without opening AOS-18 or pushing.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "0887f5156233292c5e1876f1f6f1ed4be85d30890d080da13d9e05c951dfdab0",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "3579bc21744393455e6ee140445031dfe511be6339e5b173cfef243a2ca4748f",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
+      "sha256": "b68d2908a092235faccd0dac553c95a896accaa6c3a842b1e57cfbc948e85d38",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-6-verification.json",
+      "sha256": "8978118512a5be925e50ab5ee46d27324f5e43a5fa465d32a3ebcce35e924be8",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_canonical_mutation_targets.py",
+      "sha256": "0049eff2d68734e31ef4256b8ad347ad427c001022b79ac0d67cfdcf980c8f19",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
+      "sha256": "3f143b1683997af297f117b4414a3936069cd259e4ca4dae62037359e2d52c71",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_state_target_boundary_alignment.py",
+      "sha256": "65930b89c8bc13a3978a9c5ba078f30a7bf3d83571a8ec3552ab4cbd77aca6ec",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "sha256": "f5d76847b01e3a8dfd9328d239ab67d95c33393c0814b4ff5888db9799df1d1c",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+      "sha256": "d77330fb5388810a5275e3d07312c2e5915bd865bfddb1e848df55989210a414",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_portability_recovery.py",
+      "sha256": "7da76fede3149db3bc7da670a92d40672dc26541aef0c68814d77f043958d6dd",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_retirement_transaction.py",
+      "sha256": "0fa2353992fb93aaf19dfb5bb37287de4c6190d2c217d7ac9a38a36ce5a4e333",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+      "sha256": "93d80ec02318feb1ed68b60bffd42b0d15f64530ac4f6f7bc979bc974242d584",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+      "sha256": "17d3e8506c1e62a4b843cdb3566af3a78246402f3462305a6b8d8d72d5bf09f4",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+      "sha256": "4b4e28a7ae27ffd518444f7e93e6878c1f2384fba8ca22e870e8450a4fba8160",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_supersession_transaction.py",
+      "sha256": "748857958f18719349bdca9642f0fc86c6001dea5e7def353d516579d2bd5fce",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9fe3357cd772896510497e78905876174392b3e182179f4ba901e4a157d5357e",
+      "git_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9"
+    }
+  ],
+  "content_sha256": "c2be41208ffa0b668c0bb3b50f7ed577d2fed8427032e7cba005f9048f48abf8"
+}

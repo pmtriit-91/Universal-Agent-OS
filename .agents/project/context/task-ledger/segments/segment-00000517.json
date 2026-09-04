@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000517",
+  "sequence": 517,
+  "records": [
+    {
+      "id": "aos17-r2-6-c2-cumulative-adversarial-review",
+      "title": "Perform AOS-17 R2.6 fresh cumulative adversarial correlated self-review",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9742eac92c98084d1a0e2249852ee418d69d51f9",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T01:26:25Z",
+      "updated_at": "2026-09-04T01:42:42Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3645f0a88deafab445afa3e1.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-6-verification.json",
+        ".agents/workflows/reviewer.md",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000516",
+  "successor": null
+}
