@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b2e956383c9291d603d0e59f",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-v1p-adapter-parity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "f44007df42792710b5cef518182ee1eca6f70891",
+  "created_at": "2026-09-04T04:35:45Z",
+  "verified_outcomes": [
+    "Mechanical successor changed exactly one CLI/MCP assertion from the superseded full-record reason to the frozen strict singular preflight reason.",
+    "CLI and MCP adapter parity passed 20 of 20 with no production source change.",
+    "Read-only corpus search found no further graph.json arbitrary-document expectation requiring legacy ORCHESTRATION_RECORD_INVALID.",
+    "Capacity ADMITTED with zero line growth across two paths; root-cardinality remained 40 of 40; manifest has 578 entries."
+  ],
+  "unresolved_risks": [
+    "The integrated V2 envelope must restart once on this new content tuple and still stops at its first failure.",
+    "No V2 pass, cumulative review or Team Lead acceptance has yet been established."
+  ],
+  "next_action": "Claim V2 successor verification at this checkpoint and execute the full required local envelope once with zero automatic retries.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+      "sha256": "871f43a55df622695399c89cd4d8f51b64098266e5618812cf6cbb328dc70ba5",
+      "git_commit": "f44007df42792710b5cef518182ee1eca6f70891"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805",
+      "git_commit": "f44007df42792710b5cef518182ee1eca6f70891"
+    },
+    {
+      "path": ".agents/project/context/handoffs/handoff-1af1e035580816d38f27d4ff.json",
+      "sha256": "06bf4d7468931070d15c7c37f177d4650626f6c5e7938ac500520e3da83327b4",
+      "git_commit": "f44007df42792710b5cef518182ee1eca6f70891"
+    }
+  ],
+  "content_sha256": "d34af91279ee434363b97d7affed1f7fc34c7453040b47cdf9717aa925c236af"
+}
