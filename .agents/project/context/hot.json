@@ -17,41 +17,41 @@
         {
           "path": "docs/context/current-status.md",
           "sha256": "c36a0645900e84971fd74dd521b364b2ac865ffc558795c25d9ec31064837e8a",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "10fb5d40f537a45e78a45279eb49da01d96223a85ddf53f6528f12b2046d1499",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": "docs/evolution/aos-17/phase-charter.md",
           "sha256": "df6f5a1ae079229ad10caf4c52eeaeeb5d8060895cdd1bdbb694128878c3fc75",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": "docs/evolution/aos-17/handoff.md",
           "sha256": "41ec0f94b2d2af6846a8047d26ccb8d79aa5db63d507098fd4541424e4da5aef",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": "docs/evolution/aos-17/decisions/team-lead-final-acceptance.md",
           "sha256": "ac3f0cba36ffdce06242a3355304f5def1b32e50a9d48924cd0ba472e0c02294",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
           "sha256": "9397df0f2092b3818334a7b9fa45e2b7b067785d822fe5a19825f3721a46736e",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json",
           "sha256": "5319913e72153de0a788fb82858f7c5cd9cf9f27beb435f2dd4a5d7f4d41e87d",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T09:47:49Z",
+      "updated_at": "2026-09-04T09:51:17Z",
       "supersedes": [],
       "tags": [
         "aos-17",
@@ -79,36 +79,36 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": "docs/evolution/aos-13-1/phase-charter.md",
           "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/direct-research.md",
           "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/studio.md",
           "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         },
         {
           "path": ".agents/vendor/vendor-lock.json",
           "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         }
       ],
       "created_at": "2026-07-21T06:43:13Z",
-      "updated_at": "2026-09-04T09:48:02Z",
+      "updated_at": "2026-09-04T09:51:17Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -134,11 +134,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T09:48:02Z",
+      "updated_at": "2026-09-04T09:51:17Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -159,11 +159,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "b8e6347a40fe6d3fdb25a2c47155509ad6114a55"
+          "git_commit": "405320ff603567c24e23c23c27062f5401090017"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T09:48:02Z",
+      "updated_at": "2026-09-04T09:51:18Z",
       "supersedes": [],
       "tags": [
         "ownership",
