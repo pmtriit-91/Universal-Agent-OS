@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "id": "handoff-43231c994aec617a62450788",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-s0-governance-freeze",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "7b799f292bdd79018c36b242006a800a68f20035",
+  "created_at": "2026-09-04T03:17:08Z",
+  "verified_outcomes": [
+    "Exact start gate matched 792da167 with Lifecycle BOUND, Genesis confirmed, Context FRESH, zero active task and AOS-18 unopened before claim.",
+    "Fresh isolated runtime reproduced four-kind singular absent/null fail-open mutation and dependent recovery delete/restore behavior without creating admission authority.",
+    "Finite graph S0 to I1 to R1 to V1 to V2 to C1 to H1, reason precedence, O1-O18, ceilings and STOP conditions are frozen.",
+    "S0 Capacity ADMITTED at 318 of 1200 documentation growth lines across exactly six paths; documentation governance and phase-review contract passed 6 of 6 each."
+  ],
+  "unresolved_risks": [
+    "I1 must prove raw and public boundary parity with zero fresh-runtime residue.",
+    "R1 must inspect only action-relevant candidate bytes without tightening tolerant path classification or broad full-record recovery semantics.",
+    "R2.7 remains unimplemented and unaccepted until successor nodes and Team Lead audit complete."
+  ],
+  "next_action": "Claim I1 on the S0 terminal checkpoint and implement the strict singular bound-identifier preflight through TDD within the frozen four-path Capacity envelope.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
+      "sha256": "30c21bc6eac8e8ef811a6eb90e2a779efd5292801e3218f2c3337980d9896f76",
+      "git_commit": "7b799f292bdd79018c36b242006a800a68f20035"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-7-implementation-subplan.md",
+      "sha256": "17950bf56ac220c5836df42bf66c949ee791f132f22313b4696e04dacbe3ec08",
+      "git_commit": "7b799f292bdd79018c36b242006a800a68f20035"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md",
+      "sha256": "29e10ba5065bba6e6e9cec0eb49e2716b7cc1e288c9624745b5522ac3702a3a3",
+      "git_commit": "7b799f292bdd79018c36b242006a800a68f20035"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "c9913f5f9850db415050393b55507316dac77fd0501bb322218f5dea618c6ffd",
+      "git_commit": "7b799f292bdd79018c36b242006a800a68f20035"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "8bf54d9d7fdb84a4ee3656766f10e3b37d23e3373a3ff7c51c97c8ffae9a6022",
+      "git_commit": "7b799f292bdd79018c36b242006a800a68f20035"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5438877e4deeecef3a790ad21fc5932577b659457f72d3daffd0da6f42446dab",
+      "git_commit": "7b799f292bdd79018c36b242006a800a68f20035"
+    }
+  ],
+  "content_sha256": "5591dd2c1ba0718ad46fe65a8beb3059cf0a150382fe4b6a97574f29e74f4685"
+}
