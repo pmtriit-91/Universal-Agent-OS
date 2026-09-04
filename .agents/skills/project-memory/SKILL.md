@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-final-h1f-phase-charter-w6-status-alignment` — Align the AOS-17 phase-charter W6 workstream status with the final Local-Verified Baseline candidate (owner: `Agent OS Codex`, base: `66ab02370cc9`)
+- `aos17-final-h1f-phase-charter-w6-status-alignment` — Align the AOS-17 phase-charter W6 workstream status with the final Local-Verified Baseline candidate (owner: `Agent OS Codex`, base: `f77529eba19c`)

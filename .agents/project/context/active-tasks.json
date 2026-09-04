@@ -9,10 +9,10 @@
       "scope": [
         "docs/evolution/aos-17/phase-charter.md"
       ],
-      "base_commit": "66ab02370cc99b186cbc0d2d81a21963052ff289",
+      "base_commit": "f77529eba19ce9b5fed52c8bc63388bda416d157",
       "status": "active",
       "claimed_at": "2026-09-04T09:17:10Z",
-      "updated_at": "2026-09-04T09:17:10Z",
+      "updated_at": "2026-09-04T09:18:32Z",
       "evidence": [
         "docs/evolution/aos-17/phase-charter.md",
         "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
