@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04",
+  "packet_sha256": "0785ed5a9ef881230edb8622a202145901bf476fd3b357f764189f5f040735c6",
+  "task_id": "aos17-w6-final-p1-package-rebind",
+  "observed_at": "2026-09-04T08:34:51Z",
+  "verdict": "PASS_LOCAL_PACKAGE_REBIND",
+  "source_tuple": {
+    "closeout_start_head": "a5b590bae380cebba5708550ca806190908cda26",
+    "execution_head": "54a7b09dba09bdaf4d8bc2c42b4999663861e648",
+    "execution_tree": "d462761b747e437573c9cbedc4baba7be072b6c5",
+    "branch": "main",
+    "origin_at_closeout_start": "a5b590bae380cebba5708550ca806190908cda26",
+    "r2_7_v2_checkpoint": "b9f83461fd7470131c1840fc936ceb3cc4fd4fa3",
+    "r2_7_v2_evidence_sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
+    "release_owned_delta_after_v2": {
+      "paths_changed": 0,
+      "checked_scopes": [
+        ".agents/_tools",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/routing",
+        ".agents/workflows"
+      ]
+    },
+    "manifest": {
+      "release_id": "aos17-r2-7-v1p-adapter-parity-r1",
+      "entries": 578,
+      "current_entries": 578,
+      "sha256": "9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805"
+    }
+  },
+  "execution_contract": {
+    "drivers": 3,
+    "attempts_per_driver": 1,
+    "hard_timeout_seconds_per_driver": 120,
+    "heartbeat_seconds": 10,
+    "process_group_kill_on_timeout": true,
+    "automatic_retries": 0,
+    "hosted_dispatches": 0
+  },
+  "results": [
+    {
+      "id": "release-package-purity",
+      "command": [
+        "python3",
+        ".agents/_tools/release_packaging/test_release_package.py"
+      ],
+      "driver_sha256": "1c95f4d94fb2dcc8fc8067b9df80a1cd16b222f02d2fa2f357f15b7da4f4d003",
+      "passed": 1,
+      "total": 1,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 1.515,
+      "stdout_sha256": "ad3f041027ad9aa949ef7663b5fd3ff1af34019487daf6d05e435cbaba3ae07c"
+    },
+    {
+      "id": "package-apply-update-rollback",
+      "command": [
+        "python3",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py"
+      ],
+      "driver_sha256": "1e4768b9f9227004cab9dd5c79a18e4d83d0036f3511e2aaee34ae73c3e0deaa",
+      "passed": 2,
+      "total": 2,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 47.432,
+      "stdout_sha256": "ebe0b2de04581ab2c8f93377f120ec2034cc145e576acaedab604df44f5a1b6d"
+    },
+    {
+      "id": "application-owned-state-preservation",
+      "command": [
+        "python3",
+        ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py"
+      ],
+      "driver_sha256": "fe258096cd8dace55da0253c76879a10393c2064da2b86f7a7f2976603100a33",
+      "passed": 10,
+      "total": 10,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.607,
+      "stdout_sha256": "faa6b8aa1c765db52268c28bbb419220d61ff70bc3b1438b85284a4f5a3a9f04"
+    }
+  ],
+  "aggregate": {
+    "passed": 13,
+    "total": 13,
+    "drivers_passed": 3,
+    "drivers_total": 3,
+    "timeout_count": 0,
+    "automatic_retry_count": 0,
+    "hosted_dispatch_count": 0,
+    "zero_observed_critical_failure_in_declared_package_envelope": true
+  },
+  "claim_flags": {
+    "local_verified_candidate": true,
+    "accepted_local_verified_baseline": false,
+    "team_lead_acceptance": false,
+    "phase_complete": false,
+    "verified_release": false,
+    "aos18_opened": false,
+    "release_published_or_deployed": false
+  },
+  "claim_limits": [
+    "This is a fresh local package/update/application-state checkpoint, not a canonical release artifact.",
+    "Zero observed critical failure applies only to the declared 13-case local package envelope.",
+    "The result does not establish hosted Ubuntu, macOS or Windows execution, independent verification, field maturity or absolute safety outside the sample.",
+    "The run did not mutate production source, tests, workflows, release policy or the canonical release manifest."
+  ],
+  "final_review": {
+    "verdict": "PASS",
+    "scope_paths": 1,
+    "artifact_bytes_ceiling": 32768,
+    "source_test_growth_lines": 0,
+    "blockers": 0,
+    "material_findings": 0,
+    "new_root": false
+  }
+}
