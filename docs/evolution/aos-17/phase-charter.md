@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE AUDIT**
+Trạng thái: **AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -19,16 +19,15 @@ Constitution source là confirmed Genesis revision `2`, SHA-256
 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
 Không có product truth mới được tạo trong charter này.
 
-Team Lead packet `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04` đã accept bounded R2.7
-technical remediation trên exact start `a5b590ba` và mở graph phase-exit
-`S0 → P1 → G1 → H1`; cả bốn node đã đạt content checkpoint, Final Review và durable
-predecessor handoff, còn canonical H1 Context handoff theo sau content checkpoint.
-Authority chi tiết:
-[`analysis/aos17-w6-final-lvb-closeout-plan.md`](analysis/aos17-w6-final-lvb-closeout-plan.md).
-Current G1 gate là `PASS_AFTER_REMEDIATION`; P1 current-source package tuple `13/13`.
-Đây là closeout candidate, chưa phải accepted Local-Verified Baseline, phase
-completion, verified release, hosted proof, Team Lead final phase acceptance hoặc
-AOS-18 authority.
+Team Lead decision `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` đã accept AOS-17
+dưới classification Local-Verified Baseline tại exact canonical HEAD
+`69117848c23574654c82fbc1df628cdac140aec3` và accept W6 final phase-exit. Graph
+`S0 → P1 → G1 → H1` đã hoàn tất content checkpoint, Final Review và durable handoff;
+G1 là `PASS_AFTER_REMEDIATION`, P1 current-source package tuple `13/13`. Decision
+không chạy lại evidence tuple, không tạo canonical verified release hoặc hosted proof
+và không mở AOS-18. Authority:
+[`decisions/team-lead-final-acceptance.md`](decisions/team-lead-final-acceptance.md)
+và [`analysis/aos17-w6-final-lvb-closeout-plan.md`](analysis/aos17-w6-final-lvb-closeout-plan.md).
 
 ## Dependency và opening gate
 
@@ -441,7 +440,7 @@ phase completion hoặc AOS-18 authority.
 | W3 | Lease, heartbeat, attempt, cancellation và explicit retry state machine | W2 handoff | Handed off — `handoff-cedd9e53936bff14e90c1c41` |
 | W4 | Durable transaction/recovery, evidence merge, validation và conflict resolution plan | W3 handoff | Handed off — `handoff-2b5f1769575299dca1678685` |
 | W5 | Canonical service, thin adapters, routing và witnessed host boundary | W4 handoff | Handed off — `handoff-e9de048750d4a71af8cfd409`; host adapter `NOT_ACTIVATED` |
-| W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | R2.7 technical remediation accepted by Team Lead; final Local-Verified Baseline closeout graph complete; package `13/13`; phase-exit `PASS_AFTER_REMEDIATION`; Team Lead final phase acceptance pending; hosted verified release deferred-owned to AOS-19; AOS-18 unopened |
+| W6 | Adversarial/concurrency/portability proof, remediation review, package checkpoint và terminal handoff | W5 handoff | Local-Verified Baseline phase exit accepted and handed off by Team Lead; package `13/13`; phase-exit `PASS_AFTER_REMEDIATION`; hosted verified release deferred-owned to AOS-19; AOS-18 unopened |
 
 R2.2 là finite remediation graph bên trong W6:
 `G0 → A0 → A1 → A2 → A3 → B0 → B1 → B2 → B3 → B4a → B4b → B4c → B5 → V1 → R1 → H1`.
@@ -518,6 +517,13 @@ không được dùng rule này để mở rộng scope.
   target AOS-19 và finite acceptance; AOS-18 vẫn unopened.
 
 ## Cumulative gate state và current trigger
+
+Team Lead final decision tại exact HEAD
+`69117848c23574654c82fbc1df628cdac140aec3` đã accept current Local-Verified
+Baseline phase exit và supersede trạng thái chờ final phase audit. Decision này không
+chạy lại evidence tuple, không claim canonical verified release/hosted proof và không
+mở AOS-18. Authority:
+[`decisions/team-lead-final-acceptance.md`](decisions/team-lead-final-acceptance.md).
 
 W6-P2 review tại base `c66b3a5` trả `PASS_AFTER_REMEDIATION` với `0` blocker,
 `0` material finding mở và `0` unowned material finding sau remediation. Đây là gate

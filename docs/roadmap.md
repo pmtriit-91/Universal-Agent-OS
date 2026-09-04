@@ -440,13 +440,16 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE AUDIT**
-Team Lead đã accept R2.7 technical remediation; bounded phase-exit graph
-`S0 → P1 → G1 → H1` tại exact start `a5b590ba` đã hoàn tất current local package/
-update/application-state rebind `13/13`, cumulative phase-exit
-`PASS_AFTER_REMEDIATION` và terminal candidate alignment theo decision
-`AOS17-W6-D2`. Candidate này không phải accepted baseline, verified release, hosted
-proof, phase completion hoặc AOS-18 authority. Plan:
+Trạng thái: **AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE**
+Team Lead decision `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact
+accepted HEAD `69117848c23574654c82fbc1df628cdac140aec3`, accept W6 final phase-exit và
+close confirmed các finding/root được liệt kê trong decision. Bounded graph
+`S0 → P1 → G1 → H1` đã hoàn tất package/update/application-state `13/13`, cumulative
+phase-exit `PASS_AFTER_REMEDIATION` và terminal handoff. Canonical verified release
+vẫn `false`; hosted proof deferred-owned sang AOS-19 theo `AOS17-W6-D2`; AOS-18 vẫn
+unopened. Authority:
+[`team-lead-final-acceptance.md`](evolution/aos-17/decisions/team-lead-final-acceptance.md).
+Plan:
 [`aos17-w6-final-lvb-closeout-plan.md`](evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md).
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn

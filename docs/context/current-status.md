@@ -9,19 +9,20 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
-- **`AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE
-  AUDIT`.** Team Lead packet `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04`, SHA-256
-  `0785ed5a…`, đã accept R2.7 technical remediation và bind exact start/local/origin
-  `a5b590ba`. Graph `S0 → P1 → G1 → H1` đã hoàn tất: P1 fresh current-source package/
-  update/application-state `13/13`; G1 `PASS_AFTER_REMEDIATION`, blocker `0`, unowned
-  material `0`, `NEW_ROOT=false`; H1 align đúng năm documentation authority surfaces.
-  Candidate flags: `local_verified_candidate=true`; `accepted_local_verified_baseline`,
-  `team_lead_acceptance`, `phase_complete`, `verified_release`, `aos18_opened` và
-  `release_published_or_deployed` đều `false`. Hosted/canonical release thuộc defer
-  AOS-19 theo `AOS17-W6-D2`; Codex push và hosted dispatch bằng `0`. Authority:
+- **`AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
+  `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact accepted HEAD
+  `69117848c23574654c82fbc1df628cdac140aec3` và accept W6 final phase-exit. Graph
+  `S0 → P1 → G1 → H1` đã hoàn tất: P1 current-source package/update/application-state
+  `13/13`; G1 `PASS_AFTER_REMEDIATION`, blocker `0`, unowned material `0`,
+  `NEW_ROOT=false`; final acceptance không chạy lại evidence tuple. Current flags:
+  `local_verified_candidate=true`, `accepted_local_verified_baseline=true`,
+  `team_lead_acceptance=true`, `phase_complete=true`; `verified_release=false`,
+  `release_published_or_deployed=false`, `aos18_opened=false`. Hosted/canonical
+  verified release vẫn deferred-owned sang AOS-19 theo `AOS17-W6-D2`. Authority:
+  [Team Lead final acceptance](../evolution/aos-17/decisions/team-lead-final-acceptance.md),
   [W6 final closeout](../evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md),
-  [package checkpoint](../evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json),
-  [phase-exit review](../evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md).
+  [package checkpoint](../evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json)
+  và [phase-exit review](../evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md).
 
 - **Historical R2.7 checkpoint:** `AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING
   TEAM LEAD POST-R2.7 AUDIT`.
@@ -1123,16 +1124,16 @@ handoff.
 
 ## Next action bắt buộc
 
-Hoàn tất S0 Final Review/handoff/Context refresh, sau đó claim duy nhất DR1 trên fresh
-base để implement exact durable history discovery. Không claim DR2 song song, không
-push/dispatch hosted, không set `COMPLETE` hoặc mở AOS-18.
+AOS-17 đã được Team Lead accept dưới classification Local-Verified Baseline nhưng
+không tự mở AOS-18. Mọi successor work phải qua governance window và task claim riêng.
+Queue hiện hành:
 
-P2a3a2a sở hữu ordered-path validation contract; P2a3a2b sở hữu provider-chain
-target/plan producer; P2a3a3 sở hữu initializer generation `2`; P2a3b1a sở hữu
-receipt field contract, P2a3b1b sở hữu validator, các child sau sở hữu producer và
-acceptance. Core receipt schema đã được route sang P2a3b1c trước P2a3b2 emission.
-Mọi command dùng watchdog `120s`,
-heartbeat `5s`, kill toàn process tree và zero retry.
+- `TL-GOV-01` — Phase Outcome Essence & Semantic Synchronization;
+- `STARTUP-OPT-01` — Startup / Task-Entry Lifetime & Mutation-Currentness
+  Optimization;
+- `VERIFY-HARNESS-01` — LOW, nonblocking;
+- hosted/canonical verified release — project owner, target AOS-19, authority
+  `AOS17-W6-D2`.
 
 ## Authority và điều hướng
 

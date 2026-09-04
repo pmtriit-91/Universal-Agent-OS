@@ -1,17 +1,21 @@
-# Handoff AOS17-W6 — Local-Verified Baseline closeout candidate
+# Handoff AOS17-W6 — Accepted Local-Verified Baseline
 
 Ngày: 2026-09-04
 
-Trạng thái: **AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE AUDIT**
+Trạng thái: **AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE**
 
-Đây là terminal phase-handoff candidate, không phải accepted Local-Verified
-Baseline, phase completion, canonical verified release, publication/deployment hoặc
-AOS-18 opening. Team Lead giữ final phase audit và acceptance authority.
+Team Lead đã accept terminal Local-Verified Baseline và W6 final phase-exit tại exact
+canonical HEAD `69117848c23574654c82fbc1df628cdac140aec3`. Acceptance này không phải
+canonical verified release, hosted proof, publication/deployment hoặc AOS-18 opening.
 
 ## Authority và provenance
 
 - Packet: `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04`, SHA-256
   `0785ed5a9ef881230edb8622a202145901bf476fd3b357f764189f5f040735c6`.
+- Team Lead final acceptance:
+  [`decisions/team-lead-final-acceptance.md`](decisions/team-lead-final-acceptance.md),
+  decision ID `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04`, accepted exact HEAD
+  `69117848c23574654c82fbc1df628cdac140aec3`.
 - Exact closeout start và verified `origin/main` at entry:
   `a5b590bae380cebba5708550ca806190908cda26`.
 - Owner decision `AOS17-W6-D2`: close bằng Local-Verified Baseline; defer hosted/
@@ -32,7 +36,7 @@ S0 → P1 → G1 → H1
 | S0 | Exact state/evidence/graph lock, Final Review PASS | `7ab081af` | `handoff-f5828ade4e99273044e78e38` |
 | P1 | Fresh package/update/application-state `13/13`, Final Review PASS | `bc140467` | `handoff-6e84fc43dc5a65a13c20d53e` |
 | G1 | Cumulative phase-exit `PASS_AFTER_REMEDIATION` | `1f8a0b74` | `handoff-adef8fa1ba102a11628aefa4` |
-| H1 | Five terminal documentation authorities aligned | commit containing this artifact | canonical Context handoff follows content checkpoint |
+| H1 | Five terminal documentation authorities aligned | `69117848` | `handoff-4782cb0ad8a7862d1d9f5807` |
 
 Plan authority:
 [`analysis/aos17-w6-final-lvb-closeout-plan.md`](analysis/aos17-w6-final-lvb-closeout-plan.md).
@@ -68,6 +72,10 @@ material finding `1`, unowned material finding `0`, `NEW_ROOT=false`. The sole
 material gap is hosted/canonical verified-release evidence, owned by `project owner`,
 target AOS-19, with finite acceptance in `AOS17-W6-D2`.
 
+Team Lead đã accept W6 final phase-exit và AOS-17 Local-Verified Baseline trên exact
+canonical HEAD nêu trên; hosted/canonical verified-release gap vẫn là owned defer,
+không bị decision này đánh dấu resolved.
+
 Review:
 [`analysis/aos17-w6-final-phase-exit-review.md`](analysis/aos17-w6-final-phase-exit-review.md),
 SHA-256 `862a282fec15fb7157abc982ea19034ca57273bc894dc5c0446af78fd75a4011`.
@@ -79,17 +87,16 @@ SHA-256 `5319913e72153de0a788fb82858f7c5cd9cf9f27beb435f2dd4a5d7f4d41e87d`.
 
 ```text
 local_verified_candidate=true
-accepted_local_verified_baseline=false
-team_lead_acceptance=false
-phase_complete=false
+accepted_local_verified_baseline=true
+team_lead_acceptance=true
+phase_complete=true
 verified_release=false
 aos18_opened=false
 release_published_or_deployed=false
 ```
 
-`team_lead_acceptance=false` ở đây chỉ final phase/Local-Verified Baseline acceptance;
-nó không phủ nhận Team Lead đã accept bounded R2.7 technical remediation làm
-dependency cho W6.
+Ba flag acceptance/completion `true` chỉ xác nhận Local-Verified Baseline phase exit;
+chúng không thay `verified_release`, hosted proof hoặc AOS-18 authority.
 
 ## Limitations và successor ownership
 
@@ -106,12 +113,12 @@ dependency cho W6.
 
 ## Final Review và next action
 
-H1 Final Review: `PASS`. Exact scope là năm documentation paths; zero production,
-test, workflow, release-policy hoặc manifest mutation; zero hosted dispatch, push,
-publication/deployment và AOS-18 opening. Canonical Context handoff/refresh cùng final
-Lifecycle, Genesis, Context Memory, Git-clean và origin-relationship checks phải
-hoàn tất sau content checkpoint.
+Pre-acceptance H1 Final Review: `PASS`. Team Lead final decision đã adjudicate exact
+HEAD `69117848c23574654c82fbc1df628cdac140aec3`; canonicalization hiện tại chỉ đồng bộ
+authority surfaces và không chạy lại technical evidence tuple.
 
-Next action: Team Lead audit exact final local HEAD và adjudicate candidate. Không mở
-AOS-18, build verified manifest, dispatch hosted CI hoặc promote/publish/deploy nếu
-chưa có authority riêng.
+Next action: giữ AOS-18 unopened. `TL-GOV-01`, `STARTUP-OPT-01` và
+`VERIFY-HARNESS-01` chỉ được xử lý qua governance/task riêng; hosted/canonical
+verified release tiếp tục thuộc project owner, target AOS-19, authority
+`AOS17-W6-D2`. Không build verified manifest, dispatch hosted CI hoặc
+promote/publish/deploy nếu chưa có authority riêng.
