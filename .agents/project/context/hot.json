@@ -16,62 +16,62 @@
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "392ceb38013b341441a16ec6082e3fb60832648f715fe61c85e3a00e043721de",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "sha256": "5b94fcb7259cba4e4bac82385a776c64d3d25ab3f47cd89a25ed575fa70b1add",
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "fa72aeb0a8c4c986f4f0c100fa85ab63d4fd59647cde00afa6c2da6024b0e529",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "sha256": "112c6e2e68c43f4b6c00e3bdfd7bd0e135614c7420eda3c192fcb136118242fb",
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/phase-charter.md",
-          "sha256": "9711aa2c7164530580a23cc784b5c1ed2bb6e6ba686d50ec430ec234a182f4b9",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "sha256": "aa2707fba4504ba8def97f5c1d23d9cf6aaca9573ac30007bab072f87eddd4f1",
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
           "sha256": "5ea8f08267cb69014ce7ceff84bd16d9e2a9e8517656f04b575dd77ea040f209",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-7-implementation-subplan.md",
           "sha256": "17950bf56ac220c5836df42bf66c949ee791f132f22313b4696e04dacbe3ec08",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md",
           "sha256": "29e10ba5065bba6e6e9cec0eb49e2716b7cc1e288c9624745b5522ac3702a3a3",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
           "sha256": "a5631f4a36028f71914acf438e78b7ae63f4c3648678acdb26d0dcd6561f0c9c",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
           "sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
           "sha256": "383e631821aa59f82b947c3becc0e17017bbf4d5474a35fb6e00f0051a027705",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
           "sha256": "74be7078b38937927a69dd9a270962efe611bc8e89bfe21b667f708c54ea4cff",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-17/handoff.md",
-          "sha256": "c35ca68a850e746e2fa80cdc6c5ae610cc3fc386d08902eb0d60078b0a744c23",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "sha256": "ced673a46e93ab4e8019a1076049f3e70ca04fa3d4c85aba915b16bcd1d5a238",
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T08:31:25Z",
+      "updated_at": "2026-09-04T08:56:52Z",
       "supersedes": [],
       "tags": [
         "aos-17",
@@ -102,36 +102,36 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": "docs/evolution/aos-13-1/phase-charter.md",
           "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/direct-research.md",
           "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/studio.md",
           "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         },
         {
           "path": ".agents/vendor/vendor-lock.json",
           "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         }
       ],
       "created_at": "2026-07-21T06:43:13Z",
-      "updated_at": "2026-09-04T08:31:25Z",
+      "updated_at": "2026-09-04T08:56:52Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -157,11 +157,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T08:31:25Z",
+      "updated_at": "2026-09-04T08:56:52Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -182,11 +182,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "96e95dd474d92e522e6b2e2c566f4438970345a1"
+          "git_commit": "b72cbf950d5103663ebe78254ad2002bd7fc3be9"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T08:31:25Z",
+      "updated_at": "2026-09-04T08:56:52Z",
       "supersedes": [],
       "tags": [
         "ownership",
