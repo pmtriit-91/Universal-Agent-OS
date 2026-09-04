@@ -306,7 +306,7 @@ def validate_state_mutation_preflight(
     ):
         return ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
     if record_id is None:
-        return []
+        return ["ORCHESTRATION_STATE_TARGET_NONCANONICAL"]
     identifier_reasons = validate_record_identifier(
         str(resolved_kind), record_id, contract_root
     )
