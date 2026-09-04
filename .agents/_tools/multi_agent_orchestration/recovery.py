@@ -24,6 +24,7 @@ from multi_agent_orchestration.contracts import (
     content_hash,
     state_record_kind,
     validate_record,
+    validate_state_mutation_preflight,
 )
 from multi_agent_orchestration.leases import expire_lease
 from multi_agent_orchestration.transactions import MAX_BYTES, _atomic, _json_bytes
@@ -32,6 +33,7 @@ TXID = re.compile(r"^[0-9a-f]{24}$")
 INDEX_FIELDS = {"schema_version", "transaction_id", "plan_id", "plan_sha256", "target", "before_sha256", "after_sha256", "existed", "content_sha256"}
 ADMISSION_INDEX_FIELDS = {"schema_version", "transaction_id", "target", "record_sha256", "certificate_path", "certificate_sha256", "content_sha256"}
 ADMISSION_PATH = re.compile(r"^admissions/(graph|lease|attempt|validation)/[^/]+/admission-[0-9a-f]{24}\.json$")
+CONFLICT_REASON = "RECOVERY_NONCANONICAL_STATE_CONFLICT"
 
 
 def _fail(code: str) -> dict[str, Any]:
@@ -46,6 +48,23 @@ def _noncanonical_state_target(target: Any) -> bool:
     return (
         classify_state_mutation_target(target).get("classification")
         == "noncanonical-state"
+    )
+
+
+def _singular_identity_conflict(target: Any, candidate: bytes | None) -> bool:
+    """Reject malformed identity only for canonical singular candidate bytes."""
+    if (
+        candidate is None
+        or classify_state_mutation_target(target).get("classification")
+        != "canonical-singular"
+    ):
+        return False
+    try:
+        document = json.loads(candidate.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return True
+    return not isinstance(document, dict) or bool(
+        validate_state_mutation_preflight(target, document)
     )
 
 
@@ -207,6 +226,9 @@ def plan_recovery(storage_root: Path, runtime_root: Path, transaction_id: str, *
         action = "noop"
     else:
         return _fail("RECOVERY_STATE_CONFLICT")
+    candidates = [current[0], backup] if action == "restore" else [current[0]]
+    if any(_singular_identity_conflict(index["target"], item) for item in candidates):
+        return _fail("RECOVERY_NONCANONICAL_STATE_CONFLICT")
     inputs = {"operation": "recover-interrupted-orchestration-transaction", "transaction_id": transaction_id, "target": index["target"], "index_sha256": _hash((directory / "backup-index.json").read_bytes()), "admission_index_sha256": None if admission is None else _hash((directory / "admission-index.json").read_bytes()), "certificate_path": None if admission is None else admission["certificate_path"], "certificate_sha256": None if admission is None else admission["certificate_sha256"], "current_sha256": current[1], "before_sha256": before, "after_sha256": after, "backup_sha256": None if backup is None else _hash(backup), "action": action}
     plan_id = _hash(canonical_bytes(inputs))[:24]
     plan = {"schema_version": 1, "plan_id": plan_id, "status": "pending-approval", "input": inputs}
@@ -220,7 +242,9 @@ def recovery_candidate(storage_root: Path, runtime_root: Path, plan: Any, *, adm
     if _noncanonical_state_target(plan["input"].get("target")):
         return _fail("RECOVERY_NONCANONICAL_STATE_CONFLICT")
     current = plan_recovery(storage_root, runtime_root, plan["input"].get("transaction_id", ""), admission_validator=admission_validator)
-    if not current.get("ok") or current.get("plan") != plan:
+    if not current.get("ok"):
+        return current if CONFLICT_REASON in current.get("reason_codes", []) else _fail("RECOVERY_PLAN_STALE")
+    if current.get("plan") != plan:
         return _fail("RECOVERY_PLAN_STALE")
     action = plan["input"]["action"]
     if action != "restore":
@@ -255,7 +279,9 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
     if _noncanonical_state_target(plan["input"].get("target")):
         return _fail("RECOVERY_NONCANONICAL_STATE_CONFLICT")
     current = plan_recovery(storage_root, runtime_root, plan["input"].get("transaction_id", ""), admission_validator=admission_validator)
-    if not current.get("ok") or current.get("plan") != plan:
+    if not current.get("ok"):
+        return current if CONFLICT_REASON in current.get("reason_codes", []) else _fail("RECOVERY_PLAN_STALE")
+    if current.get("plan") != plan:
         return _fail("RECOVERY_PLAN_STALE")
     runtime = Path(runtime_root)
     try:
@@ -265,7 +291,9 @@ def apply_recovery(storage_root: Path, runtime_root: Path, plan: Any, confirm: b
     completed: tuple[Path, str, str | None, bytes | None] | None = None
     try:
         current = plan_recovery(storage_root, runtime, plan["input"]["transaction_id"], admission_validator=admission_validator)
-        if not current.get("ok") or current.get("plan") != plan:
+        if not current.get("ok"):
+            return current if CONFLICT_REASON in current.get("reason_codes", []) else _fail("RECOVERY_PLAN_STALE")
+        if current.get("plan") != plan:
             return _fail("RECOVERY_PLAN_STALE")
         target, index, backup = _index(Path(storage_root), runtime, plan["input"]["transaction_id"])
         action = plan["input"]["action"]

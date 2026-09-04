@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-7-i1-singular-identity-r1",
-  "created_at": "2026-09-04T03:22:30Z",
+  "release_id": "aos17-r2-7-r1-recovery-identity-r1",
+  "created_at": "2026-09-04T03:38:25Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b5cde0b6301c1ed6b4527ebf6aee35012bdb7004"
+    "created_from_repository_head": "7a78f892fbc15cfa17c2c4e291434a57965eeb1d"
   },
   "excluded_scopes": [
     "project/**",
@@ -1340,7 +1340,7 @@
     {
       "path": "_tools/multi_agent_orchestration/recovery.py",
       "type": "file",
-      "sha256": "de6ac08b0c5841f31a39dd4d02411b596cf375d3bba4fef15bcf3ddb99b0ddf1"
+      "sha256": "f6f00dbf8a8eba8182209a1ef26f34288a153dfd78702c0a1bf0a38a8bdecfe5"
     },
     {
       "path": "_tools/multi_agent_orchestration/retirement.py",
@@ -1651,6 +1651,11 @@
       "path": "_tools/multi_agent_orchestration/test_r2_6_focused_verification.py",
       "type": "file",
       "sha256": "58e40dc216d67da8342d9a47bbfd6d034cb4f6fb35b934629004aca76d3c0426"
+    },
+    {
+      "path": "_tools/multi_agent_orchestration/test_r2_7_recovery_identity.py",
+      "type": "file",
+      "sha256": "b5a72f07d8199463761ebe654fd007bfee40d035baa36204e172bfb097d9877d"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_r2_7_singular_identity.py",
