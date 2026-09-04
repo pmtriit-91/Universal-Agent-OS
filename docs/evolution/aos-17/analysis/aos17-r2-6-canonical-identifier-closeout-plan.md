@@ -1,6 +1,6 @@
 # AOS17-R2.6 — Kế hoạch đóng canonical record-identifier admission
 
-Trạng thái: **AUTHORIZED — S0 GOVERNANCE CHECKPOINT READY**
+Trạng thái: **AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT**
 
 Authority packet: `TL-AOS17-R2.6-FULL-GOAL-FINAL-2026-09-03`.
 
@@ -162,3 +162,25 @@ reason-code change không thể giữ trong bounded scope.
 
 Maximum H1 status:
 `AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT`.
+
+## Execution closeout
+
+S0–C2 cùng các bounded mechanical T1 splits đã hoàn tất canonical claim, Capacity
+admission, implementation/verification tương ứng, Final Review, content checkpoint,
+durable handoff và Context refresh. H1 align năm documentation authority surfaces
+cùng canonical Context projection đến đúng frozen ceiling.
+
+- V1: O1–O16 `16/16`, `226/226` case trên `18/18` driver; current R2.5 focused
+  regression `16/16`, `102/102`.
+- V2: full orchestration `980/980` trên `74/74` driver; behavioral `67/67`;
+  portability `83/83` trên `11/11` shard; package/update/application-state `13/13`.
+- C2: fresh falsification `175/175` trên `11/11` driver, one attempt, zero automatic
+  retry/timeout, verdict `PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`, reviewer relation
+  `correlated-codex-self-review`.
+- F04 và dependent certificate-lineage consequence được remediate/prevent cho new
+  mutations trong declared envelope; F05 được remediate trong declared envelope;
+  closed roots cùng Root A không regression.
+
+H1 không tạo acceptance authority. Team Lead post-R2.6 audit vẫn là next gate;
+hosted dispatch và Codex push giữ `0`, Owner publication được ghi riêng, AOS-18 vẫn
+unopened. `TL-GOV-01` và `STARTUP-OPT-01` tiếp tục là future/out-of-scope concerns.

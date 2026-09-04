@@ -440,7 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.6 AUTHORIZED — S0 GOVERNANCE CHECKPOINT READY.**
+Trạng thái: **AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT.**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -526,10 +526,18 @@ mutation, đồng thời giữ tolerant historical classifier, generic JSON comp
 recovery preservation, F05 và Root A semantics. Finite graph đúng tám node
 `S0 → C1 → T1 → S1 → V1 → V2 → C2 → H1` nằm tại
 [`aos17-r2-6-canonical-identifier-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md).
-S0 đã qua Capacity và Final Review, đang chờ durable handoff; chưa có production
-mutation. `TL-GOV-01` là separate bounded
-governance prerequisite trước AOS-18, không thuộc source remediation này. Không có
-AOS-17 acceptance/completion, accepted LVB, verified release hoặc AOS-18 authority.
+S0–C2 cùng mechanical T1 splits đã có bounded checkpoint, Final Review và durable
+handoff. V1 đạt O1–O16 `16/16`, `226/226` underlying case trên `18/18` driver. V2
+đạt full orchestration `980/980` trên `74/74` driver, behavioral `67/67`, portability
+`83/83` trên `11/11` shard và package/update/application-state `13/13`. C2 fresh
+correlated falsification đạt `175/175` trên `11/11` driver, verdict
+`PASS_AFTER_REMEDIATION`, `NEW_ROOT=false` và chỉ authorize H1 terminal alignment.
+F04 cùng dependent certificate-lineage consequence và F05 được remediate trong
+declared local envelope; closed roots và Root A giữ regression floor. Hosted
+dispatch, automatic retry và Codex push đều `0`; Owner publication được ghi riêng.
+`TL-GOV-01` và `STARTUP-OPT-01` là separate future concerns ngoài R2.6 authority.
+Team Lead post-R2.6 audit giữ acceptance authority; không có AOS-17 accepted/
+complete, accepted LVB, verified release, hosted proof hoặc AOS-18 authority.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả

@@ -1,124 +1,154 @@
-# Handoff AOS17-R2.5 — Canonical mutation-target closeout
+# Handoff AOS17-R2.6 — Canonical record-identifier admission closeout
 
-Ngày: 2026-09-03
+Ngày: 2026-09-04
 
-Trạng thái: **AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT**
+Trạng thái: **AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT**
 
-Đây là terminal implementation handoff của bounded lane AOS17-R2.5, không phải phase
-acceptance hoặc release promotion. Team Lead giữ quyền post-R2.5 audit trên exact
-final HEAD trong `CODEX_AOS17_R2_5_FULL_GOAL_RETURN`. AOS-18 chưa mở; hosted proof
-tiếp tục deferred-owned sang AOS-19.
+Đây là terminal implementation handoff của bounded lane AOS17-R2.6, không phải
+phase acceptance hoặc release promotion. Team Lead giữ quyền post-R2.6 audit trên
+exact final HEAD trong `CODEX_AOS17_R2_6_FULL_GOAL_RETURN`. AOS-18 chưa mở; hosted
+proof tiếp tục deferred-owned sang AOS-19.
 
-## Authority và review gate
+## Authority, provenance và review gate
 
-- Full Goal packet: `TL-AOS17-R2.5-FULL-GOAL-FINAL-2026-09-01`; exact start HEAD
-  `c7d34ed3de9262d32c568bded70e968dba29ee9e`; packet SHA-256
-  `95a9d39394d1f070d1db49d2e6a1ac80cfec1e910ecacdd5b28e4daad822f1f2`.
+- Full Goal packet: `TL-AOS17-R2.6-FULL-GOAL-FINAL-2026-09-03`; original exact
+  start HEAD `44d069a5ea8a1cd343596020475dab39d4d07b23`; packet SHA-256
+  `dfce1ae04d9462cca219abe7b1fdbac6294afb05f4d2c4f65073381eaf546613`.
+- Continuation packet:
+  `TL-AOS17-R2.6-CONTINUE-AFTER-OWNER-PUSH-2026-09-03`; resume anchor
+  `41ef08696db1fb77532d0cf877f1041c742d2ef6`; packet SHA-256
+  `0ef3e5b42413eff9969908f391ce8e025e333c9b65b20ec9e34d18326e8055ef`.
+- Owner xác nhận các checkpoint remote đã quan sát là Owner publication của commit
+  Codex tạo trong authorized lineage. `CODEX_PUSH_COUNT=0`; Owner publication không
+  được diễn giải thành Codex transport behavior.
 - Confirmed Genesis revision `2`, source SHA-256
   `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
-- V2 evidence checkpoint `15cbe04f758c618e38fe9b3b7ae40b8f4853380f`;
-  durable handoff `handoff-f34544404dfdf430b2ce5f1d`.
-- C2 review checkpoint `34b82e0c11ef9a052ec4026e3ecc47639b4b764c`;
-  durable handoff `handoff-66a7771c24ea3b235da49dd6`.
+- V2 content checkpoint `9fa3426d8c2832e9722e83b6869a2ab70f0a6024`;
+  durable handoff `handoff-3645f0a88deafab445afa3e1`.
+- C2 review checkpoint `9b7b2c9021a0fd8d069bccdee9bddfcdc5171a17`;
+  durable handoff `handoff-3c1c21909088150ab33e5ec5`.
 - C2 verdict là `PASS_AFTER_REMEDIATION`, Final Review `PASS`, `NEW_ROOT=false`.
-  Reviewer relation là `correlated-self-review`; role count không được quảng bá
-  thành independence.
+  Reviewer relation là `correlated-codex-self-review`; role count không được quảng
+  bá thành independence.
 - H1 chỉ đồng bộ năm documentation authority surfaces và canonical Context
-  transaction; không mutate source, test, workflow hoặc release policy.
+  transactions; không mutate source, test, workflow, release policy hoặc Core
+  manifest.
 
 ## Logical node matrix
 
 | Node | Kết quả | Content commit | Durable handoff |
 | --- | --- | --- | --- |
-| S0 | Freeze causal graph, scope, STOP boundary và status ceiling | `9fce5fc4` | `handoff-97b59461f4dcd045b8191318` |
-| C1 | Shared strict mutation-target grammar | `1cb2dffe` | `handoff-0613069758be073bfff827f5` |
-| C1A | Reconcile generated manifest after Capacity split | `90223507` | `handoff-1c29e4df8783e8138e508366` |
-| T1 | Transaction plan/apply/internal-commit enforcement | `c50f1882` | `handoff-fc2595ba6d0b429eae9377b5` |
-| T1A | Align bounded transaction fixtures | `22bfc494` | `handoff-88caa4871879b0342a4dd6e6` |
-| S1 | Service, recovery và certificate boundary alignment | `44f07f71` | `handoff-2bf2a380c1d1e42db62e9c0c` |
-| B1 | Exact-256 unexpected-child explicit conflict | `4495a3a6` | `handoff-724ecf95e7eb51e9d0b8c77f` |
-| V1 | Fresh O1–O16 focused verification | `6463e39d` | `handoff-df49eca562e616db96565cd3` |
-| V2 | Integrated local regression/portability/package verification | `15cbe04f` | `handoff-f34544404dfdf430b2ce5f1d` |
-| C2 | Fresh cumulative adversarial review | `34b82e0c` | `handoff-66a7771c24ea3b235da49dd6` |
+| S0 | Freeze causal graph, scope, STOP boundary và status ceiling | `302aa79d` | `handoff-4f1de2d75fc08683441fcf3b` |
+| C1 | Shared schema-derived canonical identifier contract | `01e6807d` | `handoff-0ea67396685037cd3c5d0cd6` |
+| T1 | Transaction pre-runtime enforcement; bounded mechanical splits | `33348d30` | `handoff-d00648f750a9d70354e0e3e3` |
+| S1 | Service, recovery, certificate/retirement và detector alignment | `4fddd67d` | `handoff-7f3918609231fb46319114b1` |
+| V1 | Fresh O1–O16 focused verification | `2a5acdcf` | `handoff-dcc276336e795f85299ef045` |
+| V2 | Integrated local regression/portability/package verification | `9fa3426d` | `handoff-3645f0a88deafab445afa3e1` |
+| C2 | Fresh cumulative adversarial review | `9b7b2c90` | `handoff-3c1c21909088150ab33e5ec5` |
 | H1 | Human/machine terminal authority alignment | Git commit chứa artifact này | Canonical Context handoff theo sau content checkpoint |
 
-C1A và T1A là mechanical Capacity splits trong cùng frozen concern. T1 đã
-`STOP_AND_SPLIT` trước fixture mutation; không có `STOP_AND_REPORT`, root mới hoặc
-authority-domain expansion.
+T1 đã `STOP_AND_SPLIT` thành bounded mechanical successors trước khi vượt Capacity;
+không đổi frozen concern hoặc semantic ownership. Không có technical
+`STOP_AND_REPORT`, root mới hoặc authority-domain expansion. Một provenance stop do
+remote publication ambiguity đã được Owner continuation packet giải quyết.
 
-## Canonical mutation-target contract
+## Canonical identifier admission contract
 
-Canonical state mutation targets chỉ gồm:
+Canonical state mutation target chỉ hợp lệ khi path grammar và bound record ID cùng
+hợp lệ theo canonical schema của resolved kind:
 
 ```text
-graph.json                  graphs/<graph-id>.json
-lease.json                  leases/<lease-id>.json
-attempt.json                attempts/<attempt-id>.json
-validation.json             validations/<validation-id>.json
+orchestration-<kind>.schema.json
+        ↓
+shared schema-derived kind-aware ID validator
+        ↓
+strict mutation-target validation
+        ↓
+transaction / service / recovery / certificate / retirement consumers
 ```
 
-Plural form có đúng hai path components và filename stem phải bằng document record
-ID. Nested plural, deep nested, shadow singular, singular-under-plural và extra depth
-đều reject trước durable application mutation. Generic non-state nested transaction
-giữ compatibility hiện hành. `state_record_kind()` vẫn tolerant để diễn giải
-historical/recovery state; R2.5 không global-tighten classifier.
+Canonical targets giữ nguyên:
 
-Enforcement dùng cùng shared contract tại:
+```text
+graph.json                  graphs/<canonical-graph-id>.json
+lease.json                  leases/<canonical-lease-id>.json
+attempt.json                attempts/<canonical-attempt-id>.json
+validation.json             validations/<canonical-validation-id>.json
+```
 
-- `contracts.py`: target classification/validation, document, certificate và
-  retirement-receipt binding;
+Shared contract derive identifier pattern từ schema, không tạo bốn regex cạnh tranh.
+Direct plural có đúng hai components, đúng plural root, canonical record ID và stem
+trùng bound/document ID. Singular có explicitly bound malformed ID cũng reject.
+Malformed ID dùng `ORCHESTRATION_STATE_TARGET_NONCANONICAL`; canonical-shaped
+filename/document disagreement giữ `ORCHESTRATION_TARGET_IDENTITY_MISMATCH`.
+
+Enforcement hiện diện tại:
+
+- `contracts.py`: schema-derived ID authority, target classification/validation,
+  document, certificate và retirement-receipt binding;
 - `transactions.py`: plan, `_validate`, apply pre-runtime admission,
   `_prepare_certificate` và `_commit_record`;
 - `service.py`: public plan/apply pre-guards;
 - `recovery.py`: plan, candidate và apply fail-closed boundary;
-- `graph_repair.py`: structured direct-child detector và bootstrap/repair route.
+- `graph_repair.py`: direct-child detector cùng bootstrap/repair route;
+- `retirement.py`: retirement binding giữ cùng canonical identity contract.
+
+`state_record_kind()` vẫn tolerant cho historical interpretation/diagnostics.
+Generic nested non-state JSON vẫn legal và không nhận state membership, inventory,
+certificate, currentness, readiness hoặc execution authority.
 
 ## Finding dispositions và compatibility
 
-- F04: `REMEDIATED_IN_DECLARED_ENVELOPE`. Mutation mới không thể persist
-  noncanonical state target/certificate/runtime transaction qua declared call sites.
-- Same-ID certificate consequence:
-  `DEPENDENT_CONSEQUENCE_PREVENTED_FOR_NEW_MUTATIONS`. Rejected noncanonical attempt
-  không tạo certificate; same-ID canonical target vẫn admissible. Pre-existing
-  target-mismatch certificate vẫn fail closed, không bị filter, bless hoặc migrate.
-- F05: `DEPENDENT_REMEDIATED_IN_DECLARED_ENVELOPE`. Nested/unexpected direct child
-  cộng exact 256 canonical graph trả `GRAPH_NONCANONICAL_STATE_CONFLICT`, không trả
-  bootstrap-not-required; clean exact 256 vẫn bootstrap count-neutral.
-- Recovery gặp historical noncanonical target trả
-  `RECOVERY_NONCANONICAL_STATE_CONFLICT`, giữ current/backup bytes và không tạo
-  receipt, certificate hoặc currentness mới.
-- Direct-child detector chỉ enumerate direct entries, không traverse descendants.
-  Clean 255 là below-capacity; clean 256 và historical 257+ đi đúng bootstrap/repair
-  route; unexpected direct child luôn là explicit conflict.
-- Start gate xác nhận `.agents/project/orchestration` không tồn tại; không có actual
-  current application state cần delete, relocate, bless hoặc migrate.
+- F04: `REMEDIATED_IN_DECLARED_ENVELOPE`. Malformed matching stem/document, singular
+  malformed bound ID, normal plan, manually constructed hash-consistent plan, apply
+  có hoặc không admission đều reject trước runtime residue hay durable mutation.
+- F04 certificate-lineage dependent consequence:
+  `DEPENDENT_CONSEQUENCE_PREVENTED_FOR_NEW_MUTATIONS`. Rejected mutation không tạo
+  certificate/receipt/currentness; pre-existing conflicting lineage vẫn fail closed,
+  không bị filter, bless hoặc migrate.
+- F05: `REMEDIATED_IN_DECLARED_ENVELOPE`. Malformed/unexpected direct graph child
+  cùng exact 256 canonical graph trả explicit conflict; clean exact 256 vẫn
+  count-neutral và 255/256/257+ semantics không đổi.
+- Historical malformed recovery trả fail-closed conflict, preserve current/backup
+  bytes và không auto-finalize/migrate/bless hoặc tạo authority mới.
+- Direct graph-child inventory có chi phí tuyến tính theo finite direct-directory
+  cardinality; R2.6 không claim arbitrary unbounded-history performance guarantee.
+- Closed roots F01A/F01B/F03/F06/F02 và Root A giữ regression floor. Root A vẫn
+  `4096 progress → 4097 physical terminal reserve → NO #4098`.
+- `TL-GOV-01` và `STARTUP-OPT-01` là separate future concerns ngoài authority R2.6;
+  chúng không được implement hoặc suy thành finding mới trong H1.
 
 ## Fresh verification envelope
 
-- Mandatory O1–O16: `16/16` trên `95/95` underlying driver case.
-- Full orchestration: `936/936` trên `72/72` driver, attempt một, automatic retry
+- Mandatory O1–O16: `16/16`, `226/226` underlying case trên `18/18` driver.
+- Current R2.5 focused regression: `16/16`, `102/102`.
+- Full orchestration: `980/980` trên `74/74` driver, attempt một, automatic retry
   `0`, timeout `0`.
-- Closed-root regression: F01A `11/11`, F01B `5/5`, F03 `8/8`, F06 `7/7`, F02
-  `18/18`.
 - Root A: `32/32`, cross-version `4/4`; không tạo hoặc cần certificate `#4098`.
-- Behavioral: `67/67`; portability `83/83` trên `11/11` shard; package/update/
-  application-state preservation `13/13`.
-- C2 fresh falsification: `113/113` trên `7/7` driver, zero retry/timeout,
-  `PASS_AFTER_REMEDIATION`.
+- Exact bound `5/5`, detector `19/19`, state boundary `20/20`, recovery `19/19`,
+  retirement `18/18`.
+- Behavioral: `67/67`; portability: `83/83` trên `11/11` shard; package/update/
+  application-state preservation: `13/13`.
+- C2 fresh falsification: `175/175` trên `11/11` driver, mỗi driver attempt một,
+  automatic retry `0`, timeout `0`, verdict `PASS_AFTER_REMEDIATION`.
 - Focused evidence:
-  [`evidence/aos17-r2-5-focused-verification.json`](evidence/aos17-r2-5-focused-verification.json),
-  SHA-256 `241bea1db8b8dbac635f307277e573de477d0eb85f2f52872c483fa882d665d9`.
+  [`evidence/aos17-r2-6-focused-verification.json`](evidence/aos17-r2-6-focused-verification.json),
+  SHA-256 `b68d2908a092235faccd0dac553c95a896accaa6c3a842b1e57cfbc948e85d38`.
 - V2 evidence:
-  [`evidence/aos17-r2-5-verification.json`](evidence/aos17-r2-5-verification.json),
-  SHA-256 `2b6c070da610f09994b83c8990f91849ea6640b0cf9ffa679eddcaa1afaa53a1`.
+  [`evidence/aos17-r2-6-verification.json`](evidence/aos17-r2-6-verification.json),
+  SHA-256 `8978118512a5be925e50ab5ee46d27324f5e43a5fa465d32a3ebcce35e924be8`.
 - Cumulative review:
   [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
-  [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).
+  [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json),
+  machine companion SHA-256
+  `3579bc21744393455e6ee140445031dfe511be6339e5b173cfef243a2ca4748f`.
 
-Development tuple ban đầu ghi O8 `15/16` dù production driver `95/95`, vì oracle
-đếm lock/empty runtime infrastructure directory như application artifact. Oracle chỉ
-được sửa trên content tuple mới để đo durable non-lock file/transaction residue và
-`GRAPH_CURRENT_MEMBERSHIP_REQUIRED`; không rerun cùng content, automatic retry `0`.
+Trong chained package→update observation, package child hoàn tất `1/1` nhưng
+supervisor handle của update child không còn quan sát được. Theo one-attempt rule,
+không rerun chain. Một separately supervised direct update invocation trên cùng
+content tuple đạt `2/2`; không có failed result, failure retry hoặc automatic retry.
+Kết quả này là declared evidence provenance, không phải chứng minh chain telemetry
+hoàn hảo.
 
 Runtime chỉ được claim **zero observed critical failure trong declared local evidence
 envelope**; không suy thành guarantee ngoài sample.
@@ -127,16 +157,17 @@ envelope**; không suy thành guarantee ngoài sample.
 
 - `phase_complete=false`, `team_lead_acceptance=false`,
   `accepted_local_verified_baseline=false`, `verified_release=false`,
-  `aos18_opened=false`, `published_or_deployed=false`.
+  `aos18_opened=false`, `release_published_or_deployed=false`.
 - Hosted Ubuntu/macOS/Windows proof vẫn absent theo Owner Directive; owner là project
-  owner, target là AOS-19 và R2.5 hosted dispatch count là `0`.
+  owner, target là AOS-19 và R2.6 hosted dispatch count là `0`.
 - Local/offline evidence không chứng minh malicious-filesystem-writer defense,
   distributed consensus, non-Git operation, arbitrary unbounded historical growth,
   real-host field maturity hoặc absolute safety.
-- Direct graph-child enumeration có chi phí tuyến tính theo finite direct directory
-  cardinality; R2.5 không claim arbitrary unbounded-history performance guarantee.
+- Schema-derived validator phụ thuộc canonical schema accessibility/validity;
+  fail-closed behavior được test trong declared envelope, không phải availability
+  guarantee cho mọi future packaging surface.
 - Context doctor có `23` historical unrecoverable references từ AOS-13/AOS-14; đây
-  là informational legacy warning, không phải current R2.5 error. Final Context phải
+  là informational legacy warning, không phải current R2.6 error. Final Context phải
   `FRESH` và active task count `0` sau terminal handoff/refresh.
 - Cumulative reviewer dùng cùng repository, platform, oracles và substantial
   context; Team Lead phải audit exact final HEAD trước mọi acceptance.
@@ -144,6 +175,6 @@ envelope**; không suy thành guarantee ngoài sample.
 ## Next action
 
 Sau durable H1 Context handoff, canonical current-phase proposal, Context refresh và
-final doctors/verifiers, trả `CODEX_AOS17_R2_5_FULL_GOAL_RETURN` để Team Lead audit
+final doctors/verifiers, trả `CODEX_AOS17_R2_6_FULL_GOAL_RETURN` để Team Lead audit
 exact final HEAD. Không push, không dispatch hosted CI, không self-accept AOS-17 và
 không mở AOS-18.

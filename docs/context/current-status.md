@@ -8,17 +8,30 @@ R2.6 parent plan sở hữu node registry; Context Memory sở hữu active task
 
 ## Trạng thái hiện tại đã verify
 
-- **`AOS-17 R2.6 AUTHORIZED — S0 GOVERNANCE CHECKPOINT READY`.** Team Lead
-  adjudication tại exact start HEAD `44d069a5` không accept R2.5, reopen F04 như HIGH
-  acceptance blocker và giữ F05 ở `REMEDIATED_PENDING_FINAL`; F01A/F01B/F03/F06/F02
-  cùng Root A đóng subject to regression, `NEW_ROOT=false`, AOS-18 unopened. Residual
-  defect là strict direct-plural classifier chưa validate bound ID theo canonical
-  kind schema, cho phép matching malformed stem/document đi quá pre-runtime boundary.
-  Finite graph đúng tám node `S0 → C1 → T1 → S1 → V1 → V2 → C2 → H1` được freeze tại
-  [R2.6 plan](../evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md).
-  Active canonical task là `aos17-r2-6-s0-governance-freeze`; chưa có production
-  source mutation, hosted dispatch hoặc push. Maximum status vẫn là chờ Team Lead
-  post-R2.6 audit, không phải phase acceptance/completion, LVB, release hay AOS-18.
+- **`AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT`.**
+  Team Lead packet pin exact Full Goal start `44d069a5`, không accept R2.5 và reopen
+  F04 như HIGH blocker. Finite graph đúng tám node
+  `S0 → C1 → T1 → S1 → V1 → V2 → C2 → H1` đã hoàn tất bounded implementation,
+  integrated local verification và cumulative correlated self-review; T1 dùng
+  mechanical `STOP_AND_SPLIT` nhưng không tạo root hoặc authority domain mới.
+  Schema-derived kind-aware identifier contract hiện enforce tại shared contracts,
+  transaction plan/`_validate`/apply, service, recovery, certificate, retirement và
+  direct graph detector. F04 là `REMEDIATED_IN_DECLARED_ENVELOPE`; dependent
+  certificate-lineage consequence bị ngăn cho mutation mới; F05 là
+  `REMEDIATED_IN_DECLARED_ENVELOPE`. V1 đạt O1–O16 `16/16`, `226/226` case trên
+  `18/18` driver. V2 đạt full orchestration `980/980` trên `74/74` driver,
+  behavioral `67/67`, portability `83/83` trên `11/11` shard và package/update/
+  application-state `13/13`. C2 fresh falsification đạt `175/175` trên `11/11`
+  driver, verdict `PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`; reviewer relation là
+  `correlated-codex-self-review`. Authority/evidence:
+  [R2.6 plan](../evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md),
+  [V2 evidence](../evolution/aos-17/evidence/aos17-r2-6-verification.json),
+  [cumulative gate](../evolution/aos-17/analysis/cumulative-phase-review.md) và
+  [terminal handoff](../evolution/aos-17/handoff.md). Hosted dispatch, automatic
+  retry và Codex push đều `0`; Owner publication được ghi riêng. Team Lead
+  post-R2.6 audit giữ acceptance authority. Đây không phải AOS-17 accepted/complete,
+  accepted Local-Verified Baseline, verified release, hosted proof, independent
+  verification hoặc AOS-18 authority.
 
 - **`AOS-17 R2.5 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.5 AUDIT`.**
   Team Lead packet pin exact start HEAD `c7d34ed3`; finite graph
