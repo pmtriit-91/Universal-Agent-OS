@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 W6 FINAL LOCAL-VERIFIED BASELINE CLOSEOUT ACTIVE — S0**
+Trạng thái: **AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE AUDIT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -21,10 +21,14 @@ Không có product truth mới được tạo trong charter này.
 
 Team Lead packet `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04` đã accept bounded R2.7
 technical remediation trên exact start `a5b590ba` và mở graph phase-exit
-`S0 → P1 → G1 → H1`. Current task là S0 state/evidence lock; authority chi tiết:
+`S0 → P1 → G1 → H1`; cả bốn node đã đạt content checkpoint, Final Review và durable
+predecessor handoff, còn canonical H1 Context handoff theo sau content checkpoint.
+Authority chi tiết:
 [`analysis/aos17-w6-final-lvb-closeout-plan.md`](analysis/aos17-w6-final-lvb-closeout-plan.md).
-Đây chưa phải accepted Local-Verified Baseline, phase completion, verified release,
-hosted proof, Team Lead final phase acceptance hoặc AOS-18 authority.
+Current G1 gate là `PASS_AFTER_REMEDIATION`; P1 current-source package tuple `13/13`.
+Đây là closeout candidate, chưa phải accepted Local-Verified Baseline, phase
+completion, verified release, hosted proof, Team Lead final phase acceptance hoặc
+AOS-18 authority.
 
 ## Dependency và opening gate
 

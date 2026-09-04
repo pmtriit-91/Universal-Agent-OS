@@ -9,17 +9,19 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
-- **`AOS-17 W6 FINAL LOCAL-VERIFIED BASELINE CLOSEOUT ACTIVE — S0`.** Team Lead
-  packet `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04`, SHA-256 `0785ed5a…`, đã accept
-  R2.7 technical remediation và bind exact start/local/origin `a5b590ba`. Lifecycle
-  `BOUND`, Genesis revision 2 `confirmed`, Context Memory `FRESH`, Core `578/578`,
-  zero prior active task và worktree sạch tại entry. Delta `b9f83461..a5b590ba` chỉ
-  gồm governance/docs và Context-generated paths; production/test/workflow/manifest
-  không đổi. Current S0 claim là `aos17-w6-final-s0-state-evidence-lock`; graph hữu
-  hạn `S0 → P1 → G1 → H1`. Chưa có accepted Local-Verified Baseline, Team Lead final
-  phase acceptance, phase completion, verified release, hosted proof hoặc AOS-18
-  authority. Plan:
-  [W6 final closeout](../evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md).
+- **`AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE
+  AUDIT`.** Team Lead packet `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04`, SHA-256
+  `0785ed5a…`, đã accept R2.7 technical remediation và bind exact start/local/origin
+  `a5b590ba`. Graph `S0 → P1 → G1 → H1` đã hoàn tất: P1 fresh current-source package/
+  update/application-state `13/13`; G1 `PASS_AFTER_REMEDIATION`, blocker `0`, unowned
+  material `0`, `NEW_ROOT=false`; H1 align đúng năm documentation authority surfaces.
+  Candidate flags: `local_verified_candidate=true`; `accepted_local_verified_baseline`,
+  `team_lead_acceptance`, `phase_complete`, `verified_release`, `aos18_opened` và
+  `release_published_or_deployed` đều `false`. Hosted/canonical release thuộc defer
+  AOS-19 theo `AOS17-W6-D2`; Codex push và hosted dispatch bằng `0`. Authority:
+  [W6 final closeout](../evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md),
+  [package checkpoint](../evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json),
+  [phase-exit review](../evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md).
 
 - **Historical R2.7 checkpoint:** `AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING
   TEAM LEAD POST-R2.7 AUDIT`.

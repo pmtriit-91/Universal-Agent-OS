@@ -1,145 +1,117 @@
-# Handoff AOS17-R2.7 — Singular bound-identifier and recovery closeout
+# Handoff AOS17-W6 — Local-Verified Baseline closeout candidate
 
 Ngày: 2026-09-04
 
-Trạng thái: **AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT**
+Trạng thái: **AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE AUDIT**
 
-Đây là terminal implementation handoff của bounded lane AOS17-R2.7, không phải
-phase acceptance hoặc release promotion. Team Lead giữ quyền post-R2.7 audit trên
-exact final local HEAD trong `CODEX_AOS17_R2_7_FULL_GOAL_RETURN`. AOS-18 chưa mở;
-hosted và independent proof vẫn absent.
+Đây là terminal phase-handoff candidate, không phải accepted Local-Verified
+Baseline, phase completion, canonical verified release, publication/deployment hoặc
+AOS-18 opening. Team Lead giữ final phase audit và acceptance authority.
 
-## Authority, provenance và review gate
+## Authority và provenance
 
-- Full Goal packet: `TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04`; exact start HEAD
-  `792da167a9672fb7a10ab9f63cc10758b7a7b1a0`; packet SHA-256
-  `8cde74bed7c0e56a92dfb76526f616f394a31e86b6ffb640240dc75634bb11ec`.
-- Confirmed Genesis revision `2`, source SHA-256
+- Packet: `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04`, SHA-256
+  `0785ed5a9ef881230edb8622a202145901bf476fd3b357f764189f5f040735c6`.
+- Exact closeout start và verified `origin/main` at entry:
+  `a5b590bae380cebba5708550ca806190908cda26`.
+- Owner decision `AOS17-W6-D2`: close bằng Local-Verified Baseline; defer hosted/
+  canonical verified release sang AOS-19.
+- Genesis confirmed revision `2`, SHA-256
   `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
-- I1 content checkpoint `0cb7bd0a7733b883edc03619b84e05d2328ee4cb`; handoff
-  `handoff-e6f58190c89a6688063b1b26`.
-- R1 content checkpoint `3808d0f243c9c2d01e31c016fcaa6ea9b5029308`; handoff
-  `handoff-3d6be36013c18fe7a4fe5c7c`.
-- V1 content checkpoint `d235f79d43c25c6a2722a3f448bd15be843ab7b4`; handoff
-  `handoff-3cbf8ebbcadb147f5fafa8e6`.
-- V1P mechanical parity checkpoint `f44007df42792710b5cef518182ee1eca6f70891`;
-  handoff `handoff-b2e956383c9291d603d0e59f`.
-- V2 evidence checkpoint `b9f83461fd7470131c1840fc936ceb3cc4fd4fa3`; handoff
-  `handoff-2d352e4a00e98616c4684c25`.
-- C1 review checkpoint `39a226dc84e4a10d3c9e01b0930e2152f4b2f344`; handoff
-  `handoff-92ef116d431c505d3e96ee29`.
-- C1 verdict là `PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`. Reviewer relation là
-  `correlated-codex-self-review`; role count không được quảng bá thành independence.
-- H1 chỉ đồng bộ năm documentation authority surfaces và canonical Context
-  transactions; không mutate source, test, workflow, release policy hoặc Core.
+- Core manifest: `aos17-r2-7-v1p-adapter-parity-r1`, `578/578`, SHA-256
+  `9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805`.
 
-## Logical node matrix
-
-| Node | Kết quả | Content commit | Durable handoff |
-| --- | --- | --- | --- |
-| S0 | Freeze causal graph, scope, STOP boundary và status ceiling | `c4bc667e` | `handoff-43231c994aec617a62450788` |
-| I1 | Strict singular bound-ID preflight | `0cb7bd0a` | `handoff-e6f58190c89a6688063b1b26` |
-| R1 | Document-aware recovery identity boundary | `3808d0f2` | `handoff-3d6be36013c18fe7a4fe5c7c` |
-| V1 | Fresh O1–O18 focused verification | `d235f79d` | `handoff-3cbf8ebbcadb147f5fafa8e6` |
-| V1P | Mechanical service/adapter expectation parity after STOP_AND_SPLIT | `f44007df` | `handoff-b2e956383c9291d603d0e59f` |
-| V2 | Integrated local regression and portability evidence | `b9f83461` | `handoff-2d352e4a00e98616c4684c25` |
-| C1 | Fresh cumulative adversarial review | `39a226dc` | `handoff-92ef116d431c505d3e96ee29` |
-| H1 | Human/machine terminal authority alignment | commit containing this artifact | canonical Context handoff follows content checkpoint |
-
-V1P là bounded mechanical successor sau khi V2 đầu tiên phát hiện hai stale adapter
-expectations. Nó không tạo root, behavior domain hoặc semantic ownership mới. Không
-có technical `STOP_AND_REPORT` hay authority-domain expansion.
-
-## Implemented contract
-
-Canonical singular state mutation target chỉ hợp lệ khi schema-resolved required
-bound identifier hiện diện và canonical:
+## W6 graph và checkpoints
 
 ```text
-orchestration-<kind>.schema.json
-        ↓
-shared schema-derived identifier validator
-        ↓
-strict state mutation preflight
-        ↓
-transaction / service / recovery consumers
+S0 → P1 → G1 → H1
 ```
 
-- `graph.json`, `lease.json`, `attempt.json` và `validation.json` thiếu, null,
-  wrong-kind-only, wrong-type, empty hoặc malformed identifier trả
-  `ORCHESTRATION_STATE_TARGET_NONCANONICAL` trước runtime residue/durable mutation.
-- Direct plural document/path mismatch tiếp tục ưu tiên
-  `ORCHESTRATION_TARGET_IDENTITY_MISMATCH`; matching malformed plural ID dùng frozen
-  noncanonical reason.
-- Transaction plan, manually constructed plan `_validate`, raw apply, explicit
-  admission apply, public service và CLI/MCP đều enforce cùng contract.
-- `state_record_kind()` và `classify_state_mutation_target()` vẫn tolerant/path-only
-  cho historical interpretation. Generic nested non-state JSON vẫn legal,
-  authority-neutral và không nhận orchestration membership.
-- Recovery đọc đúng current/backup candidates liên quan đến action. Malformed
-  singular candidate trả `RECOVERY_NONCANONICAL_STATE_CONFLICT`, preserve exact
-  current, backup và journal bytes, không tạo receipt/certificate/currentness.
-  Canonical restore, delete và noop vẫn hoạt động.
+| Node | Result | Content checkpoint | Durable handoff |
+| --- | --- | --- | --- |
+| S0 | Exact state/evidence/graph lock, Final Review PASS | `7ab081af` | `handoff-f5828ade4e99273044e78e38` |
+| P1 | Fresh package/update/application-state `13/13`, Final Review PASS | `bc140467` | `handoff-6e84fc43dc5a65a13c20d53e` |
+| G1 | Cumulative phase-exit `PASS_AFTER_REMEDIATION` | `1f8a0b74` | `handoff-adef8fa1ba102a11628aefa4` |
+| H1 | Five terminal documentation authorities aligned | commit containing this artifact | canonical Context handoff follows content checkpoint |
 
-## Finding dispositions
+Plan authority:
+[`analysis/aos17-w6-final-lvb-closeout-plan.md`](analysis/aos17-w6-final-lvb-closeout-plan.md).
 
-- F04 singular identity: `REMEDIATED_IN_DECLARED_ENVELOPE`.
-- Dependent recovery adjacency: `REMEDIATED_IN_DECLARED_ENVELOPE`.
-- F05 exact-256/direct-child conflict: `PRESERVED_NOT_REOPENED`.
-- F01A, F01B, F03, F06 và F02: closed-root regression floor preserved.
-- Root A: `32/32`, physical terminal reserve `4097`, không tạo hoặc cần certificate
-  `4098`.
-- Không global strictification, recursive discovery, arbitrary JSON classification,
-  automatic legacy cleanup/migration/blessing, certificate/retirement redesign,
-  capacity semantic change hoặc new authority domain.
+## Accepted technical outcome
 
-## Verification envelope
+Team Lead accepted R2.7 F04 singular identifier and dependent recovery remediation;
+F01A, F01B, F02, F03, F05, F06 và Root A remain closed in their declared envelope.
+R2.7 evidence remains:
 
-- V1 mandatory O1–O18: `18/18`; directly counted driver cases `128/128`.
-- Current-head singular identity `16/16`, recovery identity `9/9`, service
-  transactions `15/15`, CLI/MCP parity `20/20`.
-- R2.6 focused `16/16` với underlying floor `226/226`; R2.5 focused `16/16` với
-  underlying floor `102/102`.
-- Effective direct orchestration `1005/1005` trên `76/76` drivers.
-- Behavioral `67/67`; portability `83/83` trên `11/11` shards; package/update/
-  application-state `13/13`; documentation/phase contract `12/12`.
-- C1 fresh falsification `235/235` trên `15/15` drivers; attempt một, automatic
-  retry `0`, timeout `0`, hosted dispatch `0`.
-- Focused evidence:
-  [`evidence/aos17-r2-7-focused-verification.json`](evidence/aos17-r2-7-focused-verification.json),
-  SHA-256 `a5631f4a36028f71914acf438e78b7ae63f4c3648678acdb26d0dcd6561f0c9c`.
-- V2 evidence:
-  [`evidence/aos17-r2-7-verification.json`](evidence/aos17-r2-7-verification.json),
-  SHA-256 `abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a`.
-- Cumulative review:
-  [`analysis/cumulative-phase-review.md`](analysis/cumulative-phase-review.md) và
-  [`evidence/cumulative-phase-review.json`](evidence/cumulative-phase-review.json).
+- direct orchestration `1005/1005` trên `76/76` effective drivers;
+- behavioral `67/67`;
+- portability `83/83` trên `11/11` shards;
+- Root A `32/32`, physical terminal reserve `4097`, no `4098` requirement;
+- C1 fresh falsification `235/235` trên `15/15` drivers,
+  `PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`.
 
-V2 discovery thấy 77 Python drivers. Aggregate R2.7 meta-driver vượt outer 120-second
-envelope, bị process-group kill, đóng góp zero case và không rerun. Direct-suite claim
-chỉ là 76 effective drivers `1005/1005`; current-head component composition phủ
-O1–O18, còn V1 aggregate đã pass trên cùng production content trước V1P test-only và
-manifest change. Preliminary parser-less `--help` chain cũng không được dùng làm
-authoritative evidence. Hai limitations đều được giữ trong V2/C1 machine records.
+W6 P1 re-bound package integrity on current source through three direct one-attempt
+drivers:
 
-Runtime chỉ được claim **zero observed critical failure trong declared local evidence
-envelope**; không suy thành guarantee ngoài sample.
+- release-package purity `1/1`;
+- explicit and automatic update rollback `2/2`;
+- application-owned orchestration-state preservation `10/10`.
 
-## Claim limits và known risks
+Aggregate `13/13`, timeout `0`, automatic retry `0`, hosted dispatch `0`. Evidence:
+[`evidence/aos17-w6-final-lvb-package-checkpoint.json`](evidence/aos17-w6-final-lvb-package-checkpoint.json),
+SHA-256 `9397df0f2092b3818334a7b9fa45e2b7b067785d822fe5a19825f3721a46736e`.
 
-- `phase_complete=false`, `team_lead_acceptance=false`,
-  `accepted_local_verified_baseline=false`, `verified_release=false`,
-  `aos18_opened=false`, `release_published_or_deployed=false`.
-- Hosted Ubuntu/macOS/Windows proof absent; R2.7 hosted dispatch count `0`.
-- Local correlated evidence không chứng minh independent review, malicious-writer
-  defense, distributed consensus, non-Git operation, arbitrary unbounded historical
-  growth, real-host maturity hoặc absolute safety.
-- Context doctor vẫn có `23` historical unrecoverable references từ AOS-13/AOS-14;
-  đây là informational legacy warning, không phải R2.7 error.
-- Team Lead phải audit exact final local HEAD trước mọi acceptance.
+## Current cumulative phase-exit gate
 
-## Next action
+G1 returned `PASS_AFTER_REMEDIATION`: blocker `0`, material finding `1`, owned
+material finding `1`, unowned material finding `0`, `NEW_ROOT=false`. The sole
+material gap is hosted/canonical verified-release evidence, owned by `project owner`,
+target AOS-19, with finite acceptance in `AOS17-W6-D2`.
 
-Sau canonical H1 Context handoff/refresh và final doctors, trả
-`CODEX_AOS17_R2_7_FULL_GOAL_RETURN` để Team Lead audit. Không push, không dispatch
-hosted CI, không self-accept AOS-17 và không mở AOS-18.
+Review:
+[`analysis/aos17-w6-final-phase-exit-review.md`](analysis/aos17-w6-final-phase-exit-review.md),
+SHA-256 `862a282fec15fb7157abc982ea19034ca57273bc894dc5c0446af78fd75a4011`.
+Machine evidence:
+[`evidence/aos17-w6-final-phase-exit-review.json`](evidence/aos17-w6-final-phase-exit-review.json),
+SHA-256 `5319913e72153de0a788fb82858f7c5cd9cf9f27beb435f2dd4a5d7f4d41e87d`.
+
+## Exact claim flags
+
+```text
+local_verified_candidate=true
+accepted_local_verified_baseline=false
+team_lead_acceptance=false
+phase_complete=false
+verified_release=false
+aos18_opened=false
+release_published_or_deployed=false
+```
+
+`team_lead_acceptance=false` ở đây chỉ final phase/Local-Verified Baseline acceptance;
+nó không phủ nhận Team Lead đã accept bounded R2.7 technical remediation làm
+dependency cho W6.
+
+## Limitations và successor ownership
+
+- Runtime chỉ claim zero observed critical failure trong declared local evidence
+  envelope; không bảo đảm tuyệt đối ngoài sample.
+- Hosted Ubuntu/macOS/Windows và independent evidence absent; không được suy local
+  pass thành hosted hoặc field maturity.
+- `VERIFY-HARNESS-01` là LOW, non-blocking: historical aggregate meta-driver outer
+  timeout được disclose/exclude; không có implementation trong W6.
+- Context doctor còn 23 historical unrecoverable references từ AOS-13/AOS-14; đây là
+  warning ngoài W6, không claim resolved.
+- AOS-19 sở hữu hosted/canonical release follow-up theo `AOS17-W6-D2`. AOS-18 vẫn
+  unopened và chưa có authority từ handoff này.
+
+## Final Review và next action
+
+H1 Final Review: `PASS`. Exact scope là năm documentation paths; zero production,
+test, workflow, release-policy hoặc manifest mutation; zero hosted dispatch, push,
+publication/deployment và AOS-18 opening. Canonical Context handoff/refresh cùng final
+Lifecycle, Genesis, Context Memory, Git-clean và origin-relationship checks phải
+hoàn tất sau content checkpoint.
+
+Next action: Team Lead audit exact final local HEAD và adjudicate candidate. Không mở
+AOS-18, build verified manifest, dispatch hosted CI hoặc promote/publish/deploy nếu
+chưa có authority riêng.
