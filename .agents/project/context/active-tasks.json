@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-w6-final-p1-package-rebind",
+      "title": "Rebind AOS-17 Local-Verified Baseline package, update and application state",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json"
+      ],
+      "base_commit": "0ff7504f73bab9c2b8b4c0d8de334921aac7ceb2",
+      "status": "active",
+      "claimed_at": "2026-09-04T08:33:05Z",
+      "updated_at": "2026-09-04T08:33:05Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-f5828ade4e99273044e78e38.json",
+        "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+        ".agents/_manifest/base-release-manifest.json",
+        ".agents/_tools/release_packaging/test_release_package.py",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py",
+        ".agents/_tools/multi_agent_orchestration/test_application_state_preservation.py"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
