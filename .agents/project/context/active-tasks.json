@@ -1,7 +1,26 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-7-v2b-integrated-verification",
+      "title": "Execute integrated local verification after adapter parity",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json"
+      ],
+      "base_commit": "5311c96dcc996806d89f724b0d2bd90f0f6f52f8",
+      "status": "active",
+      "claimed_at": "2026-09-04T04:38:27Z",
+      "updated_at": "2026-09-04T04:38:27Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-b2e956383c9291d603d0e59f.json",
+        ".agents/project/context/handoffs/handoff-1af1e035580816d38f27d4ff.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
