@@ -27,4 +27,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `aos17-r2-7-s0-governance-freeze` — Freeze AOS-17 R2.7 governance and execution graph (owner: `Agent OS Codex`, base: `ebba13894316`)
+- `aos17-r2-7-s0-governance-freeze` — Freeze AOS-17 R2.7 governance and execution graph (owner: `Agent OS Codex`, base: `9b424d23d9bc`)
