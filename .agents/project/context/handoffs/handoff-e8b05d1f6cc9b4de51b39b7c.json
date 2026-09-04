@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e8b05d1f6cc9b4de51b39b7c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-h1-terminal-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87",
+  "created_at": "2026-09-04T02:03:37Z",
+  "verified_outcomes": [
+    "Current status, roadmap, phase charter, R2.6 parent plan and terminal handoff align to the exact maximum status AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT.",
+    "H1 preserves C2 PASS_AFTER_REMEDIATION, correlated-codex-self-review disclosure, NEW_ROOT=false, V1/V2 declared local evidence bounds, hosted dispatch zero, automatic retry zero, Codex push zero with Owner publication separate, and AOS-18 unopened.",
+    "Documentation governance passes 6/6 plus phase review contract 6/6, all modified-surface Markdown links resolve, diff check passes and H1 Capacity is ADMITTED at 120/700 documentation lines with zero source/test/data growth.",
+    "No AOS-17 COMPLETE, Team Lead acceptance, accepted Local-Verified Baseline, verified release, hosted/three-OS proof, independent verification, release publication/deployment or AOS-18 authority claim is made."
+  ],
+  "unresolved_risks": [
+    "Team Lead post-R2.6 audit remains required before any acceptance decision.",
+    "Hosted Ubuntu/macOS/Windows proof remains Owner-deferred to AOS-19.",
+    "Cumulative review remains correlated rather than statistically, model or runtime independent; 23 historical Context evidence references remain informationally unrecoverable.",
+    "Direct graph-child detection is linear in finite direct directory cardinality; arbitrary unbounded-history performance is not claimed.",
+    "The preliminary chained update terminal status remains unavailable and is not evidence; separately supervised direct update 2/2 is authoritative.",
+    "TL-GOV-01 and STARTUP-OPT-01 remain future concerns outside R2.6 authority."
+  ],
+  "next_action": "Project canonical current-phase Context, refresh Context, run final Lifecycle/Genesis/Core/Context doctors and repository completion audit, then return CODEX_AOS17_R2_6_FULL_GOAL_RETURN without push, hosted dispatch or AOS-18 opening.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "fb96c00bf7c108675da99dd0820fd9514c7b8dc0d80d72027ada69a3e14cc238",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "514b68350e4aa0bfd6c44ad279a55a7a2866967aa0a8f0af93ab4b51b994a6e7",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "5505c4b8200e64eb47be6893cc7de6b2b130079c30dcd306c58248f06a85febb",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "e3c69e5a7f1a36fb4f911d1be0a8e9c4a0cb9207f6726159cb8da7c2f97b36cc",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
+      "sha256": "1534c437b058154fd7e124ce2304260529d3d0149d9cdbae78baffff33268aa6",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "0887f5156233292c5e1876f1f6f1ed4be85d30890d080da13d9e05c951dfdab0",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "3579bc21744393455e6ee140445031dfe511be6339e5b173cfef243a2ca4748f",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
+      "sha256": "b68d2908a092235faccd0dac553c95a896accaa6c3a842b1e57cfbc948e85d38",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-6-verification.json",
+      "sha256": "8978118512a5be925e50ab5ee46d27324f5e43a5fa465d32a3ebcce35e924be8",
+      "git_commit": "da9bfd6626d99ef697f201be4e49dbd22d0aee87"
+    }
+  ],
+  "content_sha256": "6c504d5a883a53cf1184b6553a87b36b0f9aa91c64ef6df138d8110dd18729fa"
+}

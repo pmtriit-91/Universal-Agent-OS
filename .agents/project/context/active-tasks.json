@@ -1,42 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-6-h1-terminal-alignment",
-      "title": "Align AOS-17 R2.6 terminal status and handoff",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/evolution/aos-17/handoff.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md"
-      ],
-      "base_commit": "7377a38386dc3b99f0e440e2a8bb517018f88978",
-      "status": "active",
-      "claimed_at": "2026-09-04T01:48:01Z",
-      "updated_at": "2026-09-04T02:00:30Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-3c1c21909088150ab33e5ec5.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
-        "docs/evolution/aos-17/evidence/aos17-r2-6-verification.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-6-canonical-identifier-closeout-plan.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
-        "docs/work-governance-contract.md",
-        "docs/README.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/evolution/aos-17/handoff.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "47e78d24fda14ce5590e6f8281a2234f85fb6594d9caaf2c09936c118353137a"
+    "sha256": "0903570629bff489d8719526f56b899c50d247d7d6d5dd33ca0dc8a89e8957a7"
   }
 }
