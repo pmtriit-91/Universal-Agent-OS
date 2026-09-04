@@ -267,13 +267,13 @@
     "material_findings": [],
     "remediated_findings": [
       "The runtime Capacity envelope base was corrected from the pre-claim checkpoint to the canonical V2 claim checkpoint before admission replay.",
-      "The stale intake evidence label .agents/evals/registry.json is corrected to the canonical .agents/evals/agent-os-evals.json in the V2 continuation and handoff transaction."
+      "The canonical .agents/evals/agent-os-evals.json path is appended by the V2 continuation and used by the handoff receipt; the stale intake label .agents/evals/registry.json remains historical task metadata and is not used as handoff evidence."
     ],
     "follow_ups": [
       "The preliminary chained update-test observation ambiguity is disclosed for C2 classification; no failed result, failure-triggered retry or automatic retry was observed."
     ],
     "scope_purity": "Only the claimed aggregate evidence and generated release manifest are modified.",
-    "capacity": "ADMITTED at 0 source/test lines and 12945/65536 data bytes before this bounded review annotation.",
+    "capacity": "ADMITTED at 0 source/test growth and within the declared 65536-byte data-growth envelope.",
     "reviewer_relation": "correlated-codex-self-review"
   },
   "review_boundary": {
