@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3645f0a88deafab445afa3e1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-6-v2-integrated-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85",
+  "created_at": "2026-09-04T01:23:03Z",
+  "verified_outcomes": [
+    "V2 fresh full orchestration discovery passed 980/980 reported cases on 74/74 drivers with timeout 0, one attempt per discovered driver and automatic retry 0.",
+    "R2.6 focused O1-O16 remained 16/16 with its V1 226/226 underlying-case evidence; current R2.5 focused regression remained 16/16 over 102/102 underlying cases.",
+    "Closed-root floors remained green: F01A 11/11, F01B 5/5, F03 8/8, F06 7/7, F02 18/18, Root A 32/32 plus cross-version 4/4, exact-256 5/5 and detector 19/19.",
+    "Behavioral passed 67/67, standalone portability passed 83/83 on 11/11 shards, package/update/application-state passed 13/13 and documentation/phase-review contracts passed 12/12.",
+    "Lifecycle remained BOUND and Core exact at 575/575 under manifest aos17-r2-6-v2-integrated-verification-r1; Genesis remained confirmed revision 2 and Context Memory remained FRESH with V2 active.",
+    "V2 Final Review was PASS_AFTER_REMEDIATION after correcting the Capacity base to the canonical V2 claim checkpoint and truthfully separating the canonical eval-registry evidence path from the stale historical intake label.",
+    "Owner publication of earlier authorized Codex checkpoints was accepted by the Team Lead continuation packet; Codex push count remained zero, remote divergence remained zero and no history rewrite was observed."
+  ],
+  "unresolved_risks": [
+    "C2 must perform fresh cumulative adversarial correlated self-review across schema authority, four-kind parity, every transaction boundary, zero residue, tolerant interpretation, generic JSON, recovery, certificate/retirement, F05, closed roots, Root A and NEW_ROOT.",
+    "The preliminary chained update-test observation lost its terminal handle at the quota boundary; the separately supervised direct 2/2 result is the authoritative evidence, with no observed failure-triggered or automatic retry.",
+    "Verification remains local and correlated; hosted/three-OS proof, independent review, Team Lead acceptance, accepted Local-Verified Baseline and verified release are not claimed.",
+    "TL-GOV-01 and STARTUP-OPT-01 remain outside R2.6 and queued for later governance work."
+  ],
+  "next_action": "After committing this V2 handoff with Context Memory FRESH and zero active tasks, claim C2 and execute fresh cumulative adversarial correlated self-review. Do not enter H1 unless the C2 verdict is PASS or PASS_AFTER_REMEDIATION.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
+      "sha256": "b68d2908a092235faccd0dac553c95a896accaa6c3a842b1e57cfbc948e85d38",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-6-verification.json",
+      "sha256": "8978118512a5be925e50ab5ee46d27324f5e43a5fa465d32a3ebcce35e924be8",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_6_focused_verification.py",
+      "sha256": "58e40dc216d67da8342d9a47bbfd6d034cb4f6fb35b934629004aca76d3c0426",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_5_focused_verification.py",
+      "sha256": "b38fc7c09c5b1e881aacee4ee6391231c9be87661458b95674e17a8c6adb6e6c",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_identifier_transaction_enforcement.py",
+      "sha256": "3f143b1683997af297f117b4414a3936069cd259e4ca4dae62037359e2d52c71",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_bootstrap_detector.py",
+      "sha256": "f5d76847b01e3a8dfd9328d239ab67d95c33393c0814b4ff5888db9799df1d1c",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_graph_exact_bound_bootstrap.py",
+      "sha256": "d77330fb5388810a5275e3d07312c2e5915bd865bfddb1e848df55989210a414",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_attempt_handoff_closure.py",
+      "sha256": "93d80ec02318feb1ed68b60bffd42b0d15f64530ac4f6f7bc979bc974242d584",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_transactions.py",
+      "sha256": "17d3e8506c1e62a4b843cdb3566af3a78246402f3462305a6b8d8d72d5bf09f4",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_certificate_capacity_compatibility.py",
+      "sha256": "4b4e28a7ae27ffd518444f7e93e6878c1f2384fba8ca22e870e8450a4fba8160",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_tools/test-continuity-portability.py",
+      "sha256": "da5a9b958e46162c10719f666d662f5948b3de2297f570057bb1aec7dfc7ae89",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "c173d9dde46e52a836e8167a0a9aaee743296a5eeae7d2eda23289c60e64f930",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-6-verification-closeout-subplan.md",
+      "sha256": "288d39a186a1fad62a5ea4c4fa4df59e9875942e60df5da1f5487930ebd2e7cf",
+      "git_commit": "c0536443d039cca21b4f4c6a5e215da8cf666c85"
+    }
+  ],
+  "content_sha256": "fc2065123c6729543314bdda7687a37192ce46ebf36bde3a563622cf26483ce8"
+}
