@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000522",
+  "sequence": 522,
+  "records": [
+    {
+      "id": "aos17-r2-7-v1-focused-verification",
+      "title": "Generate supervised focused O1-O18 verification evidence",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_focused_verification.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "d235f79d43c25c6a2722a3f448bd15be843ab7b4",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T03:44:13Z",
+      "updated_at": "2026-09-04T03:57:08Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-3d6be36013c18fe7a4fe5c7c.json",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_singular_identity.py",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_recovery_identity.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_focused_verification.py",
+        ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000521",
+  "successor": null
+}

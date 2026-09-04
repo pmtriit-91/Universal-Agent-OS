@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3cbf8ebbcadb147f5fafa8e6",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-v1-focused-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d235f79d43c25c6a2722a3f448bd15be843ab7b4",
+  "created_at": "2026-09-04T03:57:08Z",
+  "verified_outcomes": [
+    "Supervised R2.7 focused execution passed all 18 oracles and all 128 directly counted driver-level cases with timeout, retry and hosted dispatch counts zero.",
+    "Runtime execution covered four-kind singular missing/null/type parity, raw plan, manual validation, raw/explicit-admission apply, public service, recovery A-D, exact-256 F05, Root A and closed roots.",
+    "An initial 17 of 18 RED result exposed two stale service expectations; test-only parity was corrected to the frozen NONCANONICAL and early-plan semantics without production mutation or same-content retry.",
+    "Capacity ADMITTED at 140 of 500 source/test growth lines and 9331 of 65536 evidence bytes; root-cardinality stayed 40 of 40; manifest has 578 entries."
+  ],
+  "unresolved_risks": [
+    "V2 must run the full relevant orchestration, behavioral, portability and package/update/application-state regression envelope on the committed V1 checkpoint.",
+    "C1 cumulative adversarial review and Team Lead post-R2.7 audit remain required; focused correlated self-verification is not independent acceptance."
+  ],
+  "next_action": "Claim V2 on the committed V1 checkpoint and persist one integrated local verification record after all required supervised shards terminate.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_7_focused_verification.py",
+      "sha256": "f4c6682db222492fbe1be9c73b168fba4851978b8890cfbaf9a3ca5fd042d867",
+      "git_commit": "d235f79d43c25c6a2722a3f448bd15be843ab7b4"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_service_transactions.py",
+      "sha256": "046c4af7753d73c5d5a7e056667fbba828f868ed6bcd7f5c6ed3415d611eeb30",
+      "git_commit": "d235f79d43c25c6a2722a3f448bd15be843ab7b4"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+      "sha256": "a5631f4a36028f71914acf438e78b7ae63f4c3648678acdb26d0dcd6561f0c9c",
+      "git_commit": "d235f79d43c25c6a2722a3f448bd15be843ab7b4"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "ae43e08db06ba2478fe061f508c3a1a0dd77b2861ef43a35847cdd94875e26d1",
+      "git_commit": "d235f79d43c25c6a2722a3f448bd15be843ab7b4"
+    }
+  ],
+  "content_sha256": "27dba2c98caf92743c68459c2bfe7c0fa4faf5fc75c6824fce8f43a4f9b9ce58"
+}
