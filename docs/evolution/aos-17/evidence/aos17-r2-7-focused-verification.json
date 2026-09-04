@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04",
+  "task_id": "aos17-r2-7-v1-focused-verification",
+  "observed_at": "2026-09-04T03:54:06Z",
+  "verdict": "PASS_LOCAL_DECLARED_ENVELOPE",
+  "claim_boundary": {
+    "statement": "Zero observed critical failure in the declared local R2.7 focused O1-O18 envelope.",
+    "does_not_mean": [
+      "AOS-17 complete or accepted",
+      "Team Lead post-R2.7 audit passed",
+      "Local-Verified Baseline accepted",
+      "verified release",
+      "hosted or three-OS proof",
+      "independent verification",
+      "absolute guarantee outside the observed sample"
+    ],
+    "reviewer_relation": "correlated-codex-self-verification",
+    "independent_reviewer_runtime_proof": false,
+    "hosted_dispatch_count": 0,
+    "automatic_retry_count": 0,
+    "timeout_count": 0
+  },
+  "source_tuple": {
+    "full_goal_start_head": "792da167a9672fb7a10ab9f63cc10758b7a7b1a0",
+    "verification_base_head": "a94b1d3236c865a53ecb1853f74dbc2ae1d7a8d6",
+    "branch": "main",
+    "packet_sha256": "8cde74bed7c0e56a92dfb76526f616f394a31e86b6ffb640240dc75634bb11ec",
+    "input_manifest_release_id": "aos17-r2-7-r1-recovery-identity-r1",
+    "input_manifest_entries": 577,
+    "input_manifest_sha256": "1e078007d978e3f38c20cd40e9c1bcb9dc5106e0f6431dd6d9677706826a5d60",
+    "content_checkpoints": {
+      "i1_singular_identity": "0cb7bd0a7733b883edc03619b84e05d2328ee4cb",
+      "r1_recovery_identity": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308",
+      "r1_handoff": "handoff-3d6be36013c18fe7a4fe5c7c"
+    }
+  },
+  "execution_discipline": {
+    "execution_mode": "local governed focused verification",
+    "integration_driver": ".agents/_tools/multi_agent_orchestration/test_r2_7_focused_verification.py",
+    "per_driver_timeout_seconds": 120,
+    "heartbeat_seconds": 10,
+    "process_group_kill_on_timeout": true,
+    "attempts_per_content_tuple": 1,
+    "automatic_retries": 0,
+    "hosted_dispatch_count": 0
+  },
+  "focused_results": {
+    "oracles": {
+      "passed": 18,
+      "total": 18
+    },
+    "underlying_driver_cases": {
+      "passed": 128,
+      "total": 128,
+      "drivers_passed": 9,
+      "drivers_total": 9,
+      "counting_rule": "sum of nine directly supervised driver-level case totals; nested R2.6/R2.5 underlying cases are not added again"
+    },
+    "drivers": {
+      "singular_identity": {"result": "16/16", "duration_ms": 88, "stdout_sha256": "fa79d4e00f90713caeb656ca87543d9515059de80d220154056a60a94ec4a6a6"},
+      "recovery_identity": {"result": "9/9", "duration_ms": 99, "stdout_sha256": "323dfc0a42ac87e75a4b3a6134a07f68192f90d12bd8231d22e4086cd8fd6ccb"},
+      "service_transactions": {"result": "15/15", "duration_ms": 76, "stdout_sha256": "88b2bdbb45c092c4fc3642dfe046da7a9478100524c8b4c642c23e9500177e8e"},
+      "exact_bound_bootstrap": {"result": "5/5", "duration_ms": 61207, "stdout_sha256": "2032d683e40a710220e3d3a8369e4bdf49cebda94df5ea18cf0b72baa04d0226"},
+      "bootstrap_detector": {"result": "19/19", "duration_ms": 426, "stdout_sha256": "03cdacdf6708e93445af2e8fbb24c9c55ede61cf6a9c40e98aa21626f004873f"},
+      "certificate_transactions": {"result": "15/15", "duration_ms": 204, "stdout_sha256": "88b2bdbb45c092c4fc3642dfe046da7a9478100524c8b4c642c23e9500177e8e"},
+      "certificate_compatibility": {"result": "17/17", "duration_ms": 28627, "stdout_sha256": "72b5f127134d5b2d84a902b2798fe9976ca199187208e66e9f22950bed3719a8"},
+      "r2_6_focused": {"result": "16/16", "duration_ms": 117031, "stdout_sha256": "56b10531b4df9a6baa4432a41919cee7147354c32908e26a11fb5bddd38a6347"},
+      "r2_5_focused": {"result": "16/16", "duration_ms": 47981, "stdout_sha256": "1859b200a34a48c94918ad2d0e89a85ff1064d6b51777c389d978a766ebfe0ee"}
+    }
+  },
+  "mandatory_oracle_matrix": {
+    "O1": {"status": "VERIFIED", "claim": "All four canonical singular kinds reject an absent bound ID with ORCHESTRATION_STATE_TARGET_NONCANONICAL.", "witness": "test_r2_7_singular_identity.py 16/16"},
+    "O2": {"status": "VERIFIED", "claim": "All four canonical singular kinds reject an explicit null bound ID.", "witness": "four-kind invalid-value matrix"},
+    "O3": {"status": "VERIFIED", "claim": "A wrong-kind-only identifier does not satisfy the resolved kind binding.", "witness": "four-kind wrong-kind matrix"},
+    "O4": {"status": "VERIFIED", "claim": "Boolean, integer, object, array, empty and malformed identifiers reject; canonical identifiers remain positive.", "witness": "schema-derived invalid-value and positive matrix"},
+    "O5": {"status": "VERIFIED", "claim": "Raw transaction planning rejects graph.json plus missing/null ID before runtime creation.", "witness": "singular identity graph boundary matrix"},
+    "O6": {"status": "VERIFIED", "claim": "A manually constructed hash-consistent plan rejects in _validate.", "witness": "manual plan validation matrix"},
+    "O7": {"status": "VERIFIED", "claim": "Raw apply with admission=None rejects with zero target, transaction or receipt residue.", "witness": "raw apply matrix and runtime snapshots"},
+    "O8": {"status": "VERIFIED", "claim": "Explicit admission, including matching None, rejects before runtime or lock creation.", "witness": "explicit admission matrix"},
+    "O9": {"status": "VERIFIED", "claim": "Public service plan and apply boundaries fail closed with the frozen reason taxonomy.", "witness": "singular identity service matrix plus test_service_transactions.py 15/15"},
+    "O10": {"status": "VERIFIED", "claim": "Direct plural missing/null ID preserves ORCHESTRATION_TARGET_IDENTITY_MISMATCH precedence.", "witness": "direct plural precedence cases"},
+    "O11": {"status": "VERIFIED", "claim": "Matching malformed plural ID remains ORCHESTRATION_STATE_TARGET_NONCANONICAL.", "witness": "matching malformed plural cases"},
+    "O12": {"status": "VERIFIED", "claim": "Generic nested non-state JSON remains legal and authority-neutral.", "witness": "generic transaction case"},
+    "O13": {"status": "VERIFIED", "claim": "state_record_kind and classify_state_mutation_target retain tolerant path-only historical behavior.", "witness": "tolerant classifier case"},
+    "O14": {"status": "VERIFIED", "claim": "Malformed canonical-singular recovery candidates fail closed and preserve exact current, backup and journal bytes.", "witness": "test_r2_7_recovery_identity.py R1-01 through R1-05 and R1-09"},
+    "O15": {"status": "VERIFIED", "claim": "Canonical restore, delete and noop recovery remain positive.", "witness": "test_r2_7_recovery_identity.py R1-06 through R1-08"},
+    "O16": {"status": "VERIFIED", "claim": "Rejected mutation and recovery create no certificate lineage, receipt or currentness authority.", "witness": "singular and recovery byte/residue snapshots"},
+    "O17": {"status": "VERIFIED", "claim": "Exact-256 count-neutral bootstrap and F05 noncanonical direct-child conflict remain closed.", "witness": "exact-bound 5/5 plus bootstrap detector 19/19"},
+    "O18": {"status": "VERIFIED", "claim": "F01A, F01B, F03, F06, F02 and Root A closed-root floors remain intact.", "witness": "R2.6 focused 16/16, R2.5 focused 16/16 and certificate floor 32/32"}
+  },
+  "calibration_disclosure": {
+    "status": "EXPECTED_TEST_PARITY_CORRECTED_ON_NEW_CONTENT_TUPLE",
+    "initial_result": "17/18 oracles and 126/128 driver cases",
+    "failed_oracle": "O9",
+    "cause": "Two legacy service test expectations still required ORCHESTRATION_RECORD_INVALID after the frozen I1 contract moved missing singular identity to ORCHESTRATION_STATE_TARGET_NONCANONICAL; one case also assumed raw plan creation still succeeded.",
+    "correction": "Updated test-only expectations to the frozen reason and early raw-plan rejection. Manually constructed plan/apply enforcement remains independently exercised by the R2.7 singular driver.",
+    "production_change_for_calibration": false,
+    "same_content_retry_performed": false,
+    "automatic_retry_count": 0
+  },
+  "finding_dispositions": {
+    "F04": "REMEDIATED_IN_DECLARED_ENVELOPE",
+    "recovery_adjacency": "REMEDIATED_IN_DECLARED_ENVELOPE",
+    "F05": "PRESERVED_NOT_REOPENED",
+    "F01A_F01B_F03_F06_F02": "CLOSED_SUBJECT_TO_V2_AND_C1",
+    "Root_A": "CLOSED_SUBJECT_TO_V2_AND_C1",
+    "NEW_ROOT": false
+  },
+  "artifact_hashes": {
+    "contracts_py": "7653cee07c0a211f8aa4d5fd8aae89278c6fb7be64cdcc9a284c971f10b6901f",
+    "recovery_py": "f6f00dbf8a8eba8182209a1ef26f34288a153dfd78702c0a1bf0a38a8bdecfe5",
+    "singular_identity_driver_py": "cd8314f6e631a79a9505516d384ef84453aa1b3fa0ac0ab290d129f142d80603",
+    "recovery_identity_driver_py": "b5a72f07d8199463761ebe654fd007bfee40d035baa36204e172bfb097d9877d",
+    "focused_driver_py": "f4c6682db222492fbe1be9c73b168fba4851978b8890cfbaf9a3ca5fd042d867",
+    "service_transactions_py": "046c4af7753d73c5d5a7e056667fbba828f868ed6bcd7f5c6ed3415d611eeb30"
+  },
+  "review_boundary": {
+    "new_root": false,
+    "authority_domain_changed": false,
+    "recursive_storage_work_required": false,
+    "destructive_legacy_handling_required": false,
+    "stop_condition_triggered": false,
+    "correlated_self_verification": true,
+    "next_gate": "V2 integrated local verification on the committed V1 content checkpoint",
+    "status_ceiling": "AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT"
+  }
+}

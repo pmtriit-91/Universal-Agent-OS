@@ -55,10 +55,10 @@ def main() -> int:
         stale = service._transactions.plan(f"graphs/{stale_graph['graph_id']}.json", stale_graph, STATE)["plan"]
         head[0] = "c" * 40
         cases.append(("C07-head-parity", has(service._transactions.apply(stale, True, STATE), "STALE_GIT_HEAD")))
-        cases.append(("C07b-arbitrary-plan-rejected", has(service.plan_state("graph.json", {"arbitrary": True}, STATE), "ORCHESTRATION_RECORD_INVALID")))
+        cases.append(("C07b-arbitrary-plan-rejected", has(service.plan_state("graph.json", {"arbitrary": True}, STATE), "ORCHESTRATION_STATE_TARGET_NONCANONICAL")))
         cases.append(("C07c-unsupported-target-rejected", has(service.plan_state("state.json", graph(), STATE), "ORCHESTRATION_STATE_TARGET_UNSUPPORTED")))
         raw = service._transactions.plan("graph.json", {"arbitrary": True}, STATE)
-        cases.append(("C07d-arbitrary-apply-rejected", raw.get("ok") and has(service.apply_state(raw["plan"], True, STATE), "ORCHESTRATION_RECORD_INVALID")))
+        cases.append(("C07d-arbitrary-raw-plan-rejected", has(raw, "ORCHESTRATION_STATE_TARGET_NONCANONICAL")))
 
     manifest = json.loads((AGENT_ROOT / "_manifest/base-release-manifest.json").read_text())
     entries = {entry["path"]: entry for entry in manifest["entries"]}

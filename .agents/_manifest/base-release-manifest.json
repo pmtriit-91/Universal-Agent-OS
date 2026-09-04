@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-7-r1-recovery-identity-r1",
-  "created_at": "2026-09-04T03:38:25Z",
+  "release_id": "aos17-r2-7-v1-focused-verification-r1",
+  "created_at": "2026-09-04T03:55:11Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "7a78f892fbc15cfa17c2c4e291434a57965eeb1d"
+    "created_from_repository_head": "a94b1d3236c865a53ecb1853f74dbc2ae1d7a8d6"
   },
   "excluded_scopes": [
     "project/**",
@@ -1653,6 +1653,11 @@
       "sha256": "58e40dc216d67da8342d9a47bbfd6d034cb4f6fb35b934629004aca76d3c0426"
     },
     {
+      "path": "_tools/multi_agent_orchestration/test_r2_7_focused_verification.py",
+      "type": "file",
+      "sha256": "f4c6682db222492fbe1be9c73b168fba4851978b8890cfbaf9a3ca5fd042d867"
+    },
+    {
       "path": "_tools/multi_agent_orchestration/test_r2_7_recovery_identity.py",
       "type": "file",
       "sha256": "b5a72f07d8199463761ebe654fd007bfee40d035baa36204e172bfb097d9877d"
@@ -1705,7 +1710,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_service_transactions.py",
       "type": "file",
-      "sha256": "a197c475d41a04bb6844600351e2810c74a2600ddbb73d082288343f6ec46fdf"
+      "sha256": "046c4af7753d73c5d5a7e056667fbba828f868ed6bcd7f5c6ed3415d611eeb30"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_state_recovery_currentness_matrix.py",
