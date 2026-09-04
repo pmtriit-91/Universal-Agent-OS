@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-92ef116d431c505d3e96ee29",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-c1-cumulative-adversarial-review",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "39a226dc84e4a10d3c9e01b0930e2152f4b2f344",
+  "created_at": "2026-09-04T05:20:13Z",
+  "verified_outcomes": [
+    "Fresh C1 falsification passed 235/235 assertions on 15/15 drivers at the C1 claim head with one attempt per driver, timeout zero, automatic retry zero and hosted dispatch zero.",
+    "C1 found no singular mutation, service/adapter, recovery byte-preservation, generic compatibility, F05, Root A or closed-root regression and no independent NEW_ROOT or authority-domain expansion.",
+    "Cumulative verdict is PASS_AFTER_REMEDIATION under a disclosed correlated Codex self-review; the V2 aggregate meta-driver outer timeout and preliminary chain ambiguity remain explicitly excluded rather than counted as green evidence.",
+    "Capacity Gate ADMITTED the exact two-artifact review scope, documentation governance passed 6/6 and phase-review contract passed 6/6."
+  ],
+  "unresolved_risks": [
+    "H1 must align only roadmap, current status, phase charter, parent plan, terminal handoff and Context to the frozen R2.7 status ceiling.",
+    "Team Lead post-R2.7 audit remains required; hosted and independent proof remain absent and AOS-17 is not accepted or complete."
+  ],
+  "next_action": "After Context Memory is FRESH, claim H1 terminal alignment only. Set the exact status ceiling, preserve hosted and independent proof limits, leave AOS-18 unopened, then hand off with zero active tasks and no push.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "383e631821aa59f82b947c3becc0e17017bbf4d5474a35fb6e00f0051a027705",
+      "git_commit": "39a226dc84e4a10d3c9e01b0930e2152f4b2f344"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "74be7078b38937927a69dd9a270962efe611bc8e89bfe21b667f708c54ea4cff",
+      "git_commit": "39a226dc84e4a10d3c9e01b0930e2152f4b2f344"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+      "sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
+      "git_commit": "39a226dc84e4a10d3c9e01b0930e2152f4b2f344"
+    }
+  ],
+  "content_sha256": "efabd19038831bd88d1fef2f95a0233abc38530e60f1f340c0119fc4014ba09b"
+}
