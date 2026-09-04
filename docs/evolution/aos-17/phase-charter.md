@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT**
+Trạng thái: **AOS-17 W6 FINAL LOCAL-VERIFIED BASELINE CLOSEOUT ACTIVE — S0**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -18,6 +18,13 @@ execution không giới hạn.
 Constitution source là confirmed Genesis revision `2`, SHA-256
 `51271d71e78ae0c669834b34c51bea45c441e24dd2db5851fede01f60bf056d9`.
 Không có product truth mới được tạo trong charter này.
+
+Team Lead packet `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04` đã accept bounded R2.7
+technical remediation trên exact start `a5b590ba` và mở graph phase-exit
+`S0 → P1 → G1 → H1`. Current task là S0 state/evidence lock; authority chi tiết:
+[`analysis/aos17-w6-final-lvb-closeout-plan.md`](analysis/aos17-w6-final-lvb-closeout-plan.md).
+Đây chưa phải accepted Local-Verified Baseline, phase completion, verified release,
+hosted proof, Team Lead final phase acceptance hoặc AOS-18 authority.
 
 ## Dependency và opening gate
 

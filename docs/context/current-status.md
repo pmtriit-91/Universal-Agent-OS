@@ -4,11 +4,25 @@ Cập nhật: 2026-09-04
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
-R2.7 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
+W6 final closeout plan sở hữu node registry; Context Memory sở hữu active task và
+handoff.
 
 ## Trạng thái hiện tại đã verify
 
-- **`AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT`.**
+- **`AOS-17 W6 FINAL LOCAL-VERIFIED BASELINE CLOSEOUT ACTIVE — S0`.** Team Lead
+  packet `TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04`, SHA-256 `0785ed5a…`, đã accept
+  R2.7 technical remediation và bind exact start/local/origin `a5b590ba`. Lifecycle
+  `BOUND`, Genesis revision 2 `confirmed`, Context Memory `FRESH`, Core `578/578`,
+  zero prior active task và worktree sạch tại entry. Delta `b9f83461..a5b590ba` chỉ
+  gồm governance/docs và Context-generated paths; production/test/workflow/manifest
+  không đổi. Current S0 claim là `aos17-w6-final-s0-state-evidence-lock`; graph hữu
+  hạn `S0 → P1 → G1 → H1`. Chưa có accepted Local-Verified Baseline, Team Lead final
+  phase acceptance, phase completion, verified release, hosted proof hoặc AOS-18
+  authority. Plan:
+  [W6 final closeout](../evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md).
+
+- **Historical R2.7 checkpoint:** `AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING
+  TEAM LEAD POST-R2.7 AUDIT`.
   Team Lead packet `TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04` pin exact start
   `792da167`, không accept R2.6 và reopen F04 HIGH cho singular missing/null bound ID;
   recovery adjacency là dependent MEDIUM cùng root, `NEW_ROOT=NO`. Finite graph
@@ -26,8 +40,9 @@ R2.7 parent plan sở hữu node registry; Context Memory sở hữu active task
   Authority: [R2.7 plan](../evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md),
   [V2 evidence](../evolution/aos-17/evidence/aos17-r2-7-verification.json),
   [cumulative gate](../evolution/aos-17/analysis/cumulative-phase-review.md) và
-  [terminal handoff](../evolution/aos-17/handoff.md). Team Lead vẫn giữ acceptance;
-  Codex push/hosted dispatch `0`, AOS-18 unopened.
+  [terminal handoff](../evolution/aos-17/handoff.md). Team Lead đã adjudicate và
+  accept bounded R2.7 remediation cho W6 phase-exit dependency; Codex push/hosted
+  dispatch `0`, AOS-18 unopened.
 
 - **`AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT`.**
   Team Lead packet pin exact Full Goal start `44d069a5`, không accept R2.5 và reopen
