@@ -135,6 +135,43 @@ docs/evolution/<phase-id>/
 workstream, dependency, risk, output, exit gate và link tới task ledger cùng evidence.
 Nó không được trở thành roadmap hoặc task database thứ hai.
 
+## Phase Outcome Essence và đồng bộ semantic
+
+Mỗi major phase phải có một semantic essence ngắn gọn nhưng đủ nghĩa. Ba projection
+sau phải phân biệt rõ, không phải ba bản sao đổi cách diễn đạt:
+
+- **PHASE ESSENCE**: năng lực chính mà phase tạo ra, authority/safety boundary quan
+  trọng nhất và outcome giúp phân biệt phase này với phase khác;
+- **HUMAN OUTCOME**: điều owner/user có thể hiểu, tin cậy hoặc hoàn thành nhờ phase,
+  dùng ngôn ngữ hướng người dùng và tránh implementation jargon không cần thiết;
+- **AGENT OUTCOME**: điều agent/system có thể làm an toàn và deterministic dưới các
+  boundary vật chất đã khai báo.
+
+Ba field này là semantic projection, không phải authority độc lập và không tự tạo
+product truth, scope, acceptance, completion hoặc quyền mở phase. Ownership được giữ
+theo topology sau:
+
+1. roadmap là authority canonical cho intended purpose, phase order và exit gate;
+2. phase charter chiếu intended purpose vào boundary, acceptance và execution state
+   hiện hành;
+3. terminal handoff ghi outcome thực tế đã đạt trong đúng declared evidence envelope;
+4. task ledger, decision và evidence vẫn giữ authority riêng cho execution,
+   adjudication và verification; semantic projection chỉ liên kết tới chúng.
+
+Khi purpose, user capability, agent capability, scope, authority/safety boundary hoặc
+achieved outcome thay đổi ở mức material, owner của workstep phải review và đồng bộ
+các bề mặt đang chịu ảnh hưởng trước checkpoint/handoff. Wording cleanup, link repair
+hoặc bổ sung traceability không đổi nghĩa không bắt buộc rewrite các bề mặt khác,
+nhưng vẫn phải qua Final Review. Không được mass-rewrite historical decision,
+evidence hoặc handoff chỉ để áp template mới; historical artifact phải giữ đúng sự
+thật tại thời điểm tạo và chỉ được sửa khi đang là current authority, có contradiction
+vật chất, hoặc có explicit correction/supersession authority.
+
+Một phase không được activate, advance sang gate kế tiếp hoặc handoff khi semantic
+essence hiện hành stale ở mức material so với roadmap, charter, authority hoặc
+evidence. Đối với phase đã terminal, inconsistency mới phát hiện phải được phân loại
+và route qua correction/supersession có provenance thay vì âm thầm sửa lịch sử.
+
 ## Quy tắc chống lan man
 
 1. Một master roadmap, một current-status authority, một active-task ledger và một
@@ -219,6 +256,9 @@ review cuối dựa trên **toàn bộ diff/output của chính workstep**, khô
 gần nhất:
 
 1. đối chiếu outcome với objective, scope, acceptance gate, authority và non-goal;
+   đồng thời kiểm roadmap purpose, charter projection và handoff actual outcome có
+   còn nhất quán về phase essence, human outcome, agent outcome, scope,
+   authority/safety boundary và achieved claim hay không;
 2. review ownership, backward compatibility, security/privacy, failure/recovery,
    portability, cost và complexity;
 3. chạy diagnostics/test phù hợp; với design/docs phải tìm contradiction,
@@ -229,6 +269,13 @@ gần nhất:
    acceptance gate rõ;
 6. chạy lại verification sạch sau remediation;
 7. ghi kết quả review và evidence cần thiết vào phase/task/handoff authority.
+
+Semantic mismatch material là `blocker`: không được checkpoint như PASS, advance
+phase, activate phase phụ thuộc hoặc handoff cho tới khi bề mặt current được đồng bộ
+hoặc một correction/supersession hợp lệ đã giải quyết mismatch. Reviewer phải trả lời
+rõ: phase đang tạo năng lực gì; người dùng có thể dựa vào outcome nào; agent có thể
+làm gì; boundary nào vẫn fail-closed; actual evidence đã đạt đến đâu; và có claim nào
+đang vượt quá declared envelope hay không.
 
 Self-report của phiên implementation không thay thế review. Chỉ commit khi Final
 Review Gate trả `PASS` hoặc `PASS_AFTER_REMEDIATION`. Gate này không tự mở rộng quyền

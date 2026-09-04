@@ -25,6 +25,31 @@ canonical verified release, hosted proof, publication/deployment hoặc AOS-18 o
 - Core manifest: `aos17-r2-7-v1p-adapter-parity-r1`, `578/578`, SHA-256
   `9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805`.
 
+## Terminal semantic outcome
+
+Đây là projection của outcome thực tế đã đạt trong **Local-Verified Baseline**; nó
+không thay intended-purpose authority của roadmap, không nâng local evidence thành
+hosted/canonical verified release và không cấp quyền mở AOS-18.
+
+### PHASE ESSENCE
+
+Trong declared local envelope, nhiều lượt công việc của agent với scope và authority
+rõ ràng đã có thể phối hợp trên một canonical project truth; conflict, stale hoặc
+invalid state được chặn an toàn thay vì âm thầm trở thành authority.
+
+### HUMAN OUTCOME
+
+Owner có thể điều phối nhiều bounded attempt mà không phải quản lý từng micro-step,
+dựa vào một canonical truth và vào fail-closed handling khi state xung đột hoặc không
+hợp lệ. Outcome này chỉ được chứng minh trong Local-Verified Baseline đã khai báo.
+
+### AGENT OUTCOME
+
+Agent đã được chứng minh có thể dùng governed task/dependency/lease/attempt,
+validation và handoff mechanics; overlap, stale và invalid state fail closed;
+completion, authority, evidence và provenance được bind. Handoff không cho agent tự
+mở AOS-18 hoặc tự tạo release authority.
+
 ## W6 graph và checkpoints
 
 ```text

@@ -575,9 +575,11 @@ source composition cũ tại `97fec23` đạt `294/294` trên `18/18` driver; re
 [`aos17-r1-remediation-verification.json`](evolution/aos-17/evidence/aos17-r1-remediation-verification.json)
 chỉ là input cho E2 cumulative review, không tự phục hồi completion/release authority.
 
-Mục đích: điều phối an toàn nhiều bounded work attempt đồng thời để giảm manual
-micro-orchestration, đồng thời giữ task authority, owner sovereignty, project
-isolation và evidence-based completion.
+Mục đích: điều phối an toàn nhiều bounded work attempt trên cùng canonical project
+truth để giảm manual micro-orchestration; scope/authority phải rõ ràng và conflict,
+stale hoặc invalid state phải fail closed thay vì âm thầm trở thành authority. Task
+authority, owner sovereignty, project isolation và evidence-based completion vẫn là
+invariant.
 
 Công việc:
 

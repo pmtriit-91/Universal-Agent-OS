@@ -4,7 +4,32 @@ Trạng thái: **AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
-## Outcome và constitutional alignment
+## Semantic outcome projection
+
+Ba field dưới đây chiếu intended purpose canonical từ roadmap vào boundary và trạng
+thái hiện hành của AOS-17. Chúng không phải authority độc lập, không mở successor và
+không thay acceptance/evidence source.
+
+### PHASE ESSENCE
+
+Nhiều lượt công việc của agent, với phạm vi và quyền hạn rõ ràng, có thể phối hợp
+trên cùng một sự thật canonical của dự án; xung đột hoặc state không hợp lệ phải bị
+chặn an toàn thay vì âm thầm trở thành authority.
+
+### HUMAN OUTCOME
+
+Individual software owner/maintainer có thể điều phối nhiều bounded work attempt mà
+không phải quản lý từng micro-step, vẫn dựa vào một canonical project truth và biết
+rằng conflict, stale hoặc invalid state không thể âm thầm trở thành authority.
+
+### AGENT OUTCOME
+
+Agent có thể dùng governed task, dependency, lease, attempt, validation và handoff
+mechanics để phối hợp deterministic; overlap, stale hoặc invalid state fail closed;
+completion gắn với authority, evidence và provenance; không agent nào tự cấp quyền mở
+AOS-18.
+
+## Constitutional alignment và acceptance state
 
 AOS-17 cho phép một owner điều phối nhiều bounded work attempt đồng thời mà không
 phải quản lý từng micro-step, nhưng vẫn giữ continuity → portability → governed
