@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-adef8fa1ba102a11628aefa4",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-final-g1-phase-exit-review",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "1f8a0b74653a99c80bb136162449aa851779db9d",
+  "created_at": "2026-09-04T08:46:15Z",
+  "verified_outcomes": [
+    "Current cumulative phase-exit review returned PASS_AFTER_REMEDIATION with zero blocker, one owned material hosted-release gap, zero unowned material finding and NEW_ROOT false.",
+    "Lifecycle BOUND, Core 578/578 exact, Genesis confirmed revision 2, Context Memory FRESH, documentation governance 6/6 and phase-review contract 6/6 passed on the G1 source tuple.",
+    "Accepted R2.7 evidence and fresh W6 P1 13/13 package tuple were reconciled without rerunning the full R2.7 suite because production, test, workflow and manifest delta remained zero.",
+    "G1 Final Review passed on two artifacts and 202 lines, with no source/test/workflow/manifest mutation and all candidate claim flags bounded below acceptance/completion/release."
+  ],
+  "unresolved_risks": [
+    "Hosted and canonical verified-release evidence remains an owned material defer to project owner in AOS-19 under AOS17-W6-D2.",
+    "VERIFY-HARNESS-01 remains NONBLOCKING_LOW and excluded from green evidence.",
+    "Twenty-three historical Context evidence warnings remain informational outside W6."
+  ],
+  "next_action": "After durable G1 handoff and Context Memory FRESH, claim H1 and align exactly the five terminal documentation surfaces to AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE AUDIT; preserve all false acceptance/release/AOS-18 flags.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md",
+      "sha256": "862a282fec15fb7157abc982ea19034ca57273bc894dc5c0446af78fd75a4011",
+      "git_commit": "1f8a0b74653a99c80bb136162449aa851779db9d"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json",
+      "sha256": "5319913e72153de0a788fb82858f7c5cd9cf9f27beb435f2dd4a5d7f4d41e87d",
+      "git_commit": "1f8a0b74653a99c80bb136162449aa851779db9d"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
+      "sha256": "9397df0f2092b3818334a7b9fa45e2b7b067785d822fe5a19825f3721a46736e",
+      "git_commit": "1f8a0b74653a99c80bb136162449aa851779db9d"
+    }
+  ],
+  "content_sha256": "54fe6622b0e11e421e97f41244fd8c7f7d6502481ea9fa0a5efa514a82aae201"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000530",
+  "sequence": 530,
+  "records": [
+    {
+      "id": "aos17-w6-final-g1-phase-exit-review",
+      "title": "Run current AOS-17 W6 cumulative phase-exit review",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json"
+      ],
+      "base_commit": "1f8a0b74653a99c80bb136162449aa851779db9d",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T08:40:35Z",
+      "updated_at": "2026-09-04T08:46:15Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-6e84fc43dc5a65a13c20d53e.json",
+        "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+        "docs/release-policy.md",
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000529",
+  "successor": null
+}
