@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000527",
+  "sequence": 527,
+  "records": [
+    {
+      "id": "aos17-r2-7-h1-terminal-alignment",
+      "title": "Align AOS-17 R2.7 terminal status and handoff",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
+        "docs/evolution/aos-17/handoff.md"
+      ],
+      "base_commit": "d81483d75cc372dde10132eec9529acb27baffd4",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T05:23:07Z",
+      "updated_at": "2026-09-04T05:27:50Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-92ef116d431c505d3e96ee29.json",
+        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
+        "docs/evolution/aos-17/handoff.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000526",
+  "successor": null
+}

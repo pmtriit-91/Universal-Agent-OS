@@ -10,53 +10,80 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-17 đang ở trạng thái R2.7 ACTIVE — SINGULAR BOUND-IDENTIFIER & RECOVERY FAIL-CLOSED CLOSEOUT. Team Lead packet TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04 tại exact start 792da167 không accept R2.6, reopen F04 HIGH cho canonical singular missing/null bound ID và xác nhận recovery adjacency cùng root; NEW_ROOT=NO. Fresh isolated reproduction xác nhận bốn kind absent/null fail open, raw graph.json + {} có thể persist bytes/receipt không admission, và recovery có thể delete/restore malformed singular bytes; baseline R2.6 vẫn pass 16/16 oracle, 226/226 case, retry/timeout zero. S0 đã khóa finite graph S0 → I1 → R1 → V1 → V2 → C1 → H1, schema-derived strict preflight và document-aware recovery boundary hẹp; không đổi tolerant classifier, generic JSON ownership, schema/certificate/retirement/capacity, F05, Root A hoặc F02. Chưa có R2.7 implementation/verification/cumulative gate/acceptance. Codex push và hosted dispatch giữ zero theo packet; AOS-18 unopened. Lifecycle phải BOUND, Genesis revision 2 confirmed và Context Memory FRESH.",
+      "summary": "AOS-17 ở trạng thái R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT. Finite graph S0 → I1 → R1 → V1 → V2 → C1 → H1 đã hoàn tất bounded implementation, local verification và cumulative correlated self-review. Bốn canonical singular kind thiếu/null/wrong-kind/malformed bound ID fail closed bằng ORCHESTRATION_STATE_TARGET_NONCANONICAL; recovery kiểm action-relevant candidate bytes, trả RECOVERY_NONCANONICAL_STATE_CONFLICT và preserve bytes/authority khi identity không canonical. Tolerant classifier và generic JSON contract không đổi. V1 đạt 18/18 oracle, 128/128 case; V2 đạt effective direct orchestration 1005/1005 trên 76/76 driver, behavioral 67/67, portability 83/83 trên 11/11 shard và package/update/application-state 13/13. C1 fresh falsification đạt 235/235 trên 15/15 driver, PASS_AFTER_REMEDIATION, NEW_ROOT=false. F05, closed roots và Root A được preserve. Outer aggregate meta-driver timeout cùng preliminary observation ambiguity được disclose/exclude, không rerun hoặc đếm thành green evidence. Team Lead vẫn giữ acceptance; Codex push/hosted dispatch zero, AOS-18 unopened.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
-          "sha256": "5438877e4deeecef3a790ad21fc5932577b659457f72d3daffd0da6f42446dab",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "sha256": "2d5c73c27d4ba8b4d8f8814934744127018bc460c47737af38ab7141646f8426",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "8bf54d9d7fdb84a4ee3656766f10e3b37d23e3373a3ff7c51c97c8ffae9a6022",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "sha256": "8ee9ab88a2307c36c0d3fa8c86c59a53668c671e0ec238fec858602829ead3fe",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": "docs/evolution/aos-17/phase-charter.md",
-          "sha256": "c9913f5f9850db415050393b55507316dac77fd0501bb322218f5dea618c6ffd",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "sha256": "98dd2c6d0a2f58550150881edbb1d148d8da721748a159c471063cb993e09af2",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
-          "sha256": "30c21bc6eac8e8ef811a6eb90e2a779efd5292801e3218f2c3337980d9896f76",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "sha256": "5ea8f08267cb69014ce7ceff84bd16d9e2a9e8517656f04b575dd77ea040f209",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-7-implementation-subplan.md",
           "sha256": "17950bf56ac220c5836df42bf66c949ee791f132f22313b4696e04dacbe3ec08",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md",
           "sha256": "29e10ba5065bba6e6e9cec0eb49e2716b7cc1e288c9624745b5522ac3702a3a3",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+        },
+        {
+          "path": "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+          "sha256": "a5631f4a36028f71914acf438e78b7ae63f4c3648678acdb26d0dcd6561f0c9c",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+        },
+        {
+          "path": "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+          "sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+        },
+        {
+          "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+          "sha256": "383e631821aa59f82b947c3becc0e17017bbf4d5474a35fb6e00f0051a027705",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+        },
+        {
+          "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+          "sha256": "74be7078b38937927a69dd9a270962efe611bc8e89bfe21b667f708c54ea4cff",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+        },
+        {
+          "path": "docs/evolution/aos-17/handoff.md",
+          "sha256": "c35ca68a850e746e2fa80cdc6c5ae610cc3fc386d08902eb0d60078b0a744c23",
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T05:12:04Z",
+      "updated_at": "2026-09-04T05:27:24Z",
       "supersedes": [],
       "tags": [
         "aos-17",
         "aos17-r2-7",
-        "r2-7-active",
+        "r2-7-awaiting-team-lead-audit",
         "singular-bound-identifier",
         "recovery-fail-closed",
         "schema-derived-identifier",
         "tolerant-historical-classifier",
         "aos-18-unopened",
+        "pass-after-remediation",
+        "correlated-self-review",
         "no-codex-push",
         "confirmed-genesis"
       ]
@@ -75,36 +102,36 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": "docs/evolution/aos-13-1/phase-charter.md",
           "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/direct-research.md",
           "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/studio.md",
           "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         },
         {
           "path": ".agents/vendor/vendor-lock.json",
           "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         }
       ],
       "created_at": "2026-07-21T06:43:13Z",
-      "updated_at": "2026-09-04T05:12:04Z",
+      "updated_at": "2026-09-04T05:27:37Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -130,11 +157,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T05:12:04Z",
+      "updated_at": "2026-09-04T05:27:37Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -155,11 +182,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "c9b728e9b5bf24e2b828b33bf146159ca130ee94"
+          "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-04T05:12:04Z",
+      "updated_at": "2026-09-04T05:27:37Z",
       "supersedes": [],
       "tags": [
         "ownership",

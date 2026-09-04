@@ -1,34 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos17-r2-7-h1-terminal-alignment",
-      "title": "Align AOS-17 R2.7 terminal status and handoff",
-      "owner": "Agent OS Codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-17/phase-charter.md",
-        "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
-        "docs/evolution/aos-17/handoff.md"
-      ],
-      "base_commit": "c32770acb74fde57859d3b53ac19360d61ee4de6",
-      "status": "active",
-      "claimed_at": "2026-09-04T05:23:07Z",
-      "updated_at": "2026-09-04T05:23:07Z",
-      "evidence": [
-        ".agents/project/context/handoffs/handoff-92ef116d431c505d3e96ee29.json",
-        "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
-        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
-        "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
-        "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md"
-      ]
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "554953911e72cd82aedfaf769ab6deca7296df28394f5c66426ac84331ca7083"
+    "sha256": "9c1cc2a56af4addce627165ca483f72f425c5fd42fbf97b9be3877669dbede6e"
   }
 }

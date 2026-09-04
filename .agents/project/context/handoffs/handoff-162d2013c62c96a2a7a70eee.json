@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "id": "handoff-162d2013c62c96a2a7a70eee",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-h1-terminal-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "d81483d75cc372dde10132eec9529acb27baffd4",
+  "created_at": "2026-09-04T05:27:50Z",
+  "verified_outcomes": [
+    "All five H1 authority and handoff documents align to the exact ceiling AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT.",
+    "H1 preserves C1 PASS_AFTER_REMEDIATION, NEW_ROOT=false, correlated-self-review disclosure, the V2 execution limitations and all acceptance, hosted, release and AOS-18 claim limits.",
+    "Capacity Gate ADMITTED at 28 of 220 documentation growth lines with exactly five writable documents; documentation governance and phase-review contract each passed 6/6.",
+    "No source, test, workflow, release policy or Core mutation occurred in H1; Codex push and hosted dispatch counts remain zero."
+  ],
+  "unresolved_risks": [
+    "Team Lead post-R2.7 audit remains the acceptance authority; AOS-17 is not accepted or complete and AOS-18 remains unopened.",
+    "Hosted three-OS and independent evidence remain absent; 23 historical Context evidence references remain informational warnings outside R2.7."
+  ],
+  "next_action": "Team Lead audits the exact final local HEAD and adjudicates R2.7. Do not open AOS-18, promote a release, dispatch hosted CI or claim acceptance without separate authority.",
+  "evidence": [
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "2d5c73c27d4ba8b4d8f8814934744127018bc460c47737af38ab7141646f8426",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "8ee9ab88a2307c36c0d3fa8c86c59a53668c671e0ec238fec858602829ead3fe",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "98dd2c6d0a2f58550150881edbb1d148d8da721748a159c471063cb993e09af2",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
+      "sha256": "5ea8f08267cb69014ce7ceff84bd16d9e2a9e8517656f04b575dd77ea040f209",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "c35ca68a850e746e2fa80cdc6c5ae610cc3fc386d08902eb0d60078b0a744c23",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
+      "sha256": "383e631821aa59f82b947c3becc0e17017bbf4d5474a35fb6e00f0051a027705",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "74be7078b38937927a69dd9a270962efe611bc8e89bfe21b667f708c54ea4cff",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+      "sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
+      "git_commit": "d81483d75cc372dde10132eec9529acb27baffd4"
+    }
+  ],
+  "content_sha256": "a6783cde635d6564b7d7fc588167dd86d53f4d3ff451be052ba8833a61672045"
+}
