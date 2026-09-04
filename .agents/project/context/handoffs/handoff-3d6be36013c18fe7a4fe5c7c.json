@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3d6be36013c18fe7a4fe5c7c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-r1-recovery-identity",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308",
+  "created_at": "2026-09-04T03:40:42Z",
+  "verified_outcomes": [
+    "TDD RED reproduced malformed singular recovery deletion/restoration across current and backup candidates before the production change.",
+    "Recovery now rejects action-relevant malformed canonical-singular candidate bytes with RECOVERY_NONCANONICAL_STATE_CONFLICT before plan, restore, delete or finalize mutation.",
+    "R2.7 recovery identity driver passed 9 of 9; affected recovery, currentness, schema, portability, state-boundary and I1 shards passed 115 of 115.",
+    "Capacity ADMITTED at 243 of 460 source/test growth lines; root-cardinality stayed 40 of 40; generated manifest has 577 entries."
+  ],
+  "unresolved_risks": [
+    "The legacy service transaction shard has two stale ORCHESTRATION_RECORD_INVALID expectations for singular missing IDs; frozen R2.7 requires ORCHESTRATION_STATE_TARGET_NONCANONICAL, so test-only parity must be corrected before integrated verification.",
+    "Focused O1-O18 and full integrated regression evidence remain pending V1 and V2."
+  ],
+  "next_action": "Claim V1 at this content checkpoint, align the two stale service test expectations without changing production behavior, and generate supervised focused O1-O18 evidence.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/recovery.py",
+      "sha256": "f6f00dbf8a8eba8182209a1ef26f34288a153dfd78702c0a1bf0a38a8bdecfe5",
+      "git_commit": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308"
+    },
+    {
+      "path": ".agents/_tools/multi_agent_orchestration/test_r2_7_recovery_identity.py",
+      "sha256": "b5a72f07d8199463761ebe654fd007bfee40d035baa36204e172bfb097d9877d",
+      "git_commit": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "1e078007d978e3f38c20cd40e9c1bcb9dc5106e0f6431dd6d9677706826a5d60",
+      "git_commit": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-r2-7-implementation-subplan.md",
+      "sha256": "17950bf56ac220c5836df42bf66c949ee791f132f22313b4696e04dacbe3ec08",
+      "git_commit": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308"
+    }
+  ],
+  "content_sha256": "10bd3654b59dbe21966f005c0863d1726d551578cf6acd02d3f2e7a03b336cbe"
+}

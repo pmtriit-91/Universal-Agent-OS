@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000521",
+  "sequence": 521,
+  "records": [
+    {
+      "id": "aos17-r2-7-r1-recovery-identity",
+      "title": "Fail closed on malformed singular recovery identity",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_recovery_identity.py",
+        ".agents/_tools/tooling_topology/topology.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T03:33:28Z",
+      "updated_at": "2026-09-04T03:40:42Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-e6f58190c89a6688063b1b26.json",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_singular_identity.py",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-implementation-subplan.md",
+        ".agents/_tools/multi_agent_orchestration/recovery.py",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_recovery_identity.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000520",
+  "successor": null
+}
