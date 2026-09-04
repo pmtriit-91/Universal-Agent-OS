@@ -440,7 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT.**
+Trạng thái: **AOS-17 R2.7 ACTIVE — SINGULAR BOUND-IDENTIFIER & RECOVERY FAIL-CLOSED CLOSEOUT.**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -538,6 +538,18 @@ dispatch, automatic retry và Codex push đều `0`; Owner publication được 
 `TL-GOV-01` và `STARTUP-OPT-01` là separate future concerns ngoài R2.6 authority.
 Team Lead post-R2.6 audit giữ acceptance authority; không có AOS-17 accepted/
 complete, accepted LVB, verified release, hosted proof hoặc AOS-18 authority.
+
+Team Lead R2.7 authority tại exact start HEAD `792da167` không accept R2.6 và reopen
+F04 như HIGH blocker: canonical singular target còn cho phép required bound ID
+absent/null đi qua raw mutation preflight; recovery path-only decision có thể
+delete/restore malformed singular bytes. R2.7 giữ schema-derived identifier authority,
+tách strict admission khỏi tolerant classification, và chỉ thêm document-aware
+identity check tại recovery decision boundary. Finite graph
+`S0 → I1 → R1 → V1 → V2 → C1 → H1` nằm tại
+[`aos17-r2-7-singular-identity-recovery-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md).
+F05 không reopen; F01A/F01B/F03/F06/F02 và Root A giữ regression floor; `NEW_ROOT=NO`.
+S0 chỉ khóa governance/evidence, chưa claim remediation complete, accepted LVB,
+verified release, hosted proof hoặc AOS-18 authority. Codex push giữ `0` theo packet.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả

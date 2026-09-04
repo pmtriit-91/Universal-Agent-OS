@@ -1,12 +1,28 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-09-03
+Cập nhật: 2026-09-04
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
-R2.6 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
+R2.7 parent plan sở hữu node registry; Context Memory sở hữu active task và handoff.
 
 ## Trạng thái hiện tại đã verify
+
+- **`AOS-17 R2.7 ACTIVE — SINGULAR BOUND-IDENTIFIER & RECOVERY FAIL-CLOSED CLOSEOUT`.**
+  Team Lead packet `TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04` pin exact start
+  `792da167`, không accept R2.6 và reopen F04 HIGH cho singular missing/null bound ID;
+  recovery adjacency là dependent MEDIUM cùng root, `NEW_ROOT=NO`. Start gate đạt
+  Lifecycle `BOUND`, Genesis revision `2` confirmed, Context `FRESH`, active task
+  count `0`, main sạch và đồng bộ origin trước claim. Fresh isolated reproduction
+  xác nhận bốn kind absent/null fail open; raw `graph.json + {}` có thể persist bytes
+  và receipt không admission; recovery có thể delete/restore malformed singular
+  bytes. Baseline R2.6 vẫn pass `16/16`, `226/226`. S0 đã claim finite graph
+  `S0 → I1 → R1 → V1 → V2 → C1 → H1`; current task chỉ được mutate sáu governance
+  path. Authority:
+  [R2.7 plan](../evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md).
+  Chưa có implementation, R2.7 verification, cumulative review hay Team Lead
+  acceptance. F05, closed roots và Root A chỉ là regression floor; Codex push/hosted
+  dispatch `0`; AOS-18 unopened.
 
 - **`AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT`.**
   Team Lead packet pin exact Full Goal start `44d069a5`, không accept R2.5 và reopen
