@@ -1,7 +1,30 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "tl-gov-01-phase-outcome-essence",
+      "title": "Canonicalize phase outcome essence and semantic synchronization governance",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/work-governance-contract.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/roadmap.md"
+      ],
+      "base_commit": "0f8c81cfd1e3990fb9d6669891c93db89214b616",
+      "status": "active",
+      "claimed_at": "2026-09-04T10:05:02Z",
+      "updated_at": "2026-09-04T10:05:02Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/evolution/aos-17/decisions/team-lead-final-acceptance.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
