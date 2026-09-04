@@ -96,7 +96,7 @@ def main() -> int:
         arbitrary = {"operation": "state", "target": "graph.json", "document": {"arbitrary": True}, "state_sha256": STATE}
         cli_rejected = cli.orchestration_dispatch("plan", arbitrary, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
         mcp_rejected = mcp.orchestration_call("plan", arbitrary, agent_root=agent, head_reader=lambda: HEAD, now=lambda: NOW)
-        cases.append(("C17-adapters-reject-arbitrary-state", cli_rejected == mcp_rejected and has(cli_rejected, "ORCHESTRATION_RECORD_INVALID")))
+        cases.append(("C17-adapters-reject-arbitrary-state", cli_rejected == mcp_rejected and has(cli_rejected, "ORCHESTRATION_STATE_TARGET_NONCANONICAL")))
 
     failed = [name for name, passed in cases if not passed]
     print(json.dumps({"ok": not failed, "passed": len(cases) - len(failed), "total": len(cases), "failed": failed}, indent=2))

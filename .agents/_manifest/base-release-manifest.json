@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-7-v1-focused-verification-r1",
-  "created_at": "2026-09-04T03:55:11Z",
+  "release_id": "aos17-r2-7-v1p-adapter-parity-r1",
+  "created_at": "2026-09-04T04:34:05Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a94b1d3236c865a53ecb1853f74dbc2ae1d7a8d6"
+    "created_from_repository_head": "cc363dae2a14d31fbee5169f0302dfe2248f43e2"
   },
   "excluded_scopes": [
     "project/**",
@@ -1440,7 +1440,7 @@
     {
       "path": "_tools/multi_agent_orchestration/test_cli_mcp.py",
       "type": "file",
-      "sha256": "a1707ebf1d159320d73594d943270aa6b06e9c47008d38870bb7552c865066ae"
+      "sha256": "871f43a55df622695399c89cd4d8f51b64098266e5618812cf6cbb328dc70ba5"
     },
     {
       "path": "_tools/multi_agent_orchestration/test_completion.py",
