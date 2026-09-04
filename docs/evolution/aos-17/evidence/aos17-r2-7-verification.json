@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "phase_id": "AOS-17",
+  "packet_id": "TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04",
+  "task_id": "aos17-r2-7-v2b-integrated-verification",
+  "observed_at": "2026-09-04T05:05:07Z",
+  "verdict": "PASS_LOCAL_DECLARED_ENVELOPE",
+  "claim_boundary": {
+    "statement": "Zero observed critical failure in the declared local AOS-17 R2.7 integrated verification envelope.",
+    "does_not_mean": [
+      "AOS-17 complete or accepted",
+      "Team Lead post-R2.7 audit passed",
+      "Local-Verified Baseline accepted",
+      "verified release",
+      "hosted or three-OS proof",
+      "independent verification",
+      "absolute guarantee outside the observed sample"
+    ],
+    "reviewer_relation": "correlated-codex-self-verification",
+    "independent_reviewer_runtime_proof": false,
+    "codex_push_count": 0,
+    "hosted_dispatch_count": 0,
+    "automatic_retry_count": 0
+  },
+  "source_tuple": {
+    "full_goal_start_head": "792da167a9672fb7a10ab9f63cc10758b7a7b1a0",
+    "verification_head": "9c6db89345d2659bde910024f58727d0af69a6b6",
+    "branch": "main",
+    "ahead_from_start": 23,
+    "behind_start": 0,
+    "merge_base": "792da167a9672fb7a10ab9f63cc10758b7a7b1a0",
+    "packet_sha256": "8cde74bed7c0e56a92dfb76526f616f394a31e86b6ffb640240dc75634bb11ec",
+    "input_manifest_release_id": "aos17-r2-7-v1p-adapter-parity-r1",
+    "input_manifest_entries": 578,
+    "input_manifest_sha256": "9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805",
+    "content_checkpoints": {
+      "i1_singular_identity": "0cb7bd0a7733b883edc03619b84e05d2328ee4cb",
+      "r1_recovery_identity": "3808d0f243c9c2d01e31c016fcaa6ea9b5029308",
+      "v1_focused_verification": "d235f79d43c25c6a2722a3f448bd15be843ab7b4",
+      "v1p_adapter_parity": "f44007df42792710b5cef518182ee1eca6f70891",
+      "v2b_claim": "9c6db89345d2659bde910024f58727d0af69a6b6"
+    }
+  },
+  "execution_discipline": {
+    "execution_mode": "local governed verification",
+    "full_orchestration_discovery": ".agents/_tools/multi_agent_orchestration/test_*.py",
+    "full_orchestration_per_driver_timeout_seconds": 120,
+    "full_orchestration_heartbeat_seconds": 10,
+    "behavioral_case_timeout_seconds": "per registry, maximum 120",
+    "portability_per_shard_timeout_seconds": "120 except declared restore-admission shard 180",
+    "process_group_kill_on_timeout": true,
+    "attempts_per_content_tuple": 1,
+    "automatic_retries": 0,
+    "hosted_dispatch_count": 0,
+    "observation_recovery_disclosures": [
+      {
+        "status": "SUPERVISOR_PARSE_CORRECTED_WITHOUT_DRIVER_RERUN",
+        "driver": "test_r2_5_focused_verification.py",
+        "detail": "The temporary runtime supervisor initially merged heartbeat stderr with JSON stdout. The original driver process exited 0 and its log reported 16/16 oracles and 102/102 underlying cases. Parsing was corrected and orchestration resumed at the next driver without rerunning R2.5.",
+        "failure_triggered_retry": false
+      },
+      {
+        "status": "AGGREGATE_META_DRIVER_EXCLUDED_AFTER_OUTER_TIMEOUT",
+        "driver": "test_r2_7_focused_verification.py",
+        "detail": "The R2.7 aggregate meta-driver exceeded the outer 120-second driver envelope and its process group was terminated. It contributes zero cases to the integrated direct-suite count. Current-head coverage is composed from its directly executed singular, recovery, service, CLI/MCP, exact-bound, bootstrap, certificate, R2.6 and R2.5 components; the previously committed V1 aggregate independently passed 18/18 on the same production content before test-expectation and manifest-only V1P changes.",
+        "excluded_preliminary_outer_timeout_count": 1,
+        "process_tree_terminated": true,
+        "failure_triggered_retry": false
+      },
+      {
+        "status": "PRELIMINARY_CHAIN_NOT_USED_AS_AUTHORITATIVE_EVIDENCE",
+        "detail": "A direct invocation with --help reached a script without an argument parser and executed its chain. Package purity printed 1/1, but the parent terminal status was unavailable. No result from that chain is used as authoritative integrated evidence; package purity, update rollback and application-state coverage come from separately observed governed suites.",
+        "failure_triggered_retry": false
+      }
+    ]
+  },
+  "fresh_results": {
+    "focused_r2_7": {
+      "committed_v1_oracles": "18/18",
+      "committed_v1_underlying_driver_cases": "128/128",
+      "current_head_component_composition": "18/18",
+      "current_head_direct_singular_identity": "16/16",
+      "current_head_direct_recovery_identity": "9/9",
+      "automatic_retries": 0,
+      "evidence_sha256": "a5631f4a36028f71914acf438e78b7ae63f4c3648678acdb26d0dcd6561f0c9c"
+    },
+    "focused_r2_6": {
+      "integrated_replay": "16/16",
+      "underlying_floor_from_focused_driver": "226/226",
+      "elapsed_seconds": 107.14,
+      "log_sha256": "a107c757c40faf169048c4f82df2add557bd1c5ee4d994f0f166d205232a0dc4",
+      "automatic_retries": 0
+    },
+    "focused_r2_5": {
+      "integrated_replay": "16/16",
+      "underlying_floor_from_focused_driver": "102/102",
+      "elapsed_seconds": 49.603,
+      "log_sha256": "96287eb4a98559131bbedc3f51d4004e5d8550b66d71e9bd5861321148617ba2",
+      "automatic_retries": 0
+    },
+    "full_orchestration": {
+      "passed": 1005,
+      "total": 1005,
+      "counting_rule": "sum of reported results from 76 effective directly executed drivers; nested focused-driver underlying counts are reported separately and the timed-out R2.7 aggregate meta-driver contributes zero",
+      "discovered_drivers": 77,
+      "executed_driver_processes": 77,
+      "effective_direct_drivers_passed": 76,
+      "effective_direct_drivers_total": 76,
+      "semantic_failure_count": 0,
+      "accepted_component_timeout_count": 0,
+      "excluded_preliminary_outer_timeout_count": 1,
+      "automatic_retries": 0,
+      "summary_sha256": "8fa7f7c3003067342fc4dc422dd3e5bac5d7151e4c18871a304f761a0058ef39"
+    },
+    "singular_and_recovery": {
+      "singular_identity": "16/16",
+      "recovery_identity": "9/9",
+      "service_transactions": "15/15",
+      "cli_mcp_adapter_parity": "20/20",
+      "missing_null_runtime_witness": "all graph, lease, attempt and validation singular kinds reject missing or null bound IDs with ORCHESTRATION_STATE_TARGET_NONCANONICAL",
+      "zero_residue_witness": "raw apply and explicit-admission rejections preserve target/runtime/receipt state",
+      "recovery_byte_preservation_witness": "malformed action-relevant singular candidates preserve exact current, backup and journal bytes and create no receipt, certificate or currentness authority"
+    },
+    "f05_exact_256": {
+      "bootstrap_detector": "19/19",
+      "exact_bound_bootstrap": "5/5",
+      "disposition": "PRESERVED_NOT_REOPENED"
+    },
+    "root_A_certificate_capacity": {
+      "passed": 32,
+      "total": 32,
+      "certificate_capacity_transactions": "15/15",
+      "certificate_capacity_compatibility": "17/17",
+      "physical_terminal_reserve": 4097,
+      "certificate_4098_created_or_required": false
+    },
+    "closed_root_regression": {
+      "F01A_F01B_F03_F06_F02": "covered by R2.6 16/16 and current-head direct orchestration",
+      "Root_A": "32/32",
+      "automatic_retries": 0
+    },
+    "behavioral": {
+      "passed": 67,
+      "total": 67,
+      "registry_selection": "all except continuity-offline-portability, covered by standalone portability",
+      "duration_seconds": 290.601,
+      "automatic_retries": 0,
+      "timeout_count": 0,
+      "summary_json_sha256": "2a2472649270f7e27fa2301dc4a025ed98949831c69e5485f00c2c0dbc7438e1",
+      "summary_markdown_sha256": "492415c4f119208a07b1b5bf9640b5b62beefa3be90ecd5d52df1c7e3084dbc2"
+    },
+    "standalone_portability": {
+      "passed": 83,
+      "total": 83,
+      "shards_passed": 11,
+      "shards_total": 11,
+      "duration_seconds": 148.796,
+      "automatic_retries": 0,
+      "timeout_count": 0,
+      "summary_json_sha256": "5872ffd1eb25c7a42b2c325b6ccd805a841ad93c3959f1b3a88405ef7d71db54",
+      "summary_markdown_sha256": "f4fb6da442e090869b80d2ae3445caa146b8462b4e1096b3aea49a05c3d3e9ff"
+    },
+    "package_update_application_state": {
+      "passed": 13,
+      "total": 13,
+      "release_package_purity": "1/1",
+      "package_apply_explicit_and_auto_rollback": "2/2 through the authoritative behavioral suite",
+      "application_owned_state_preservation": "10/10 through direct orchestration",
+      "automatic_retries": 0
+    },
+    "documentation_governance": {
+      "passed": 12,
+      "total": 12,
+      "documentation_map": "6/6",
+      "phase_review_contract": "6/6"
+    },
+    "doctors": {
+      "lifecycle": "BOUND",
+      "core": "578/578 exact",
+      "genesis": "confirmed revision 2",
+      "context_memory": "FRESH with V2b active task",
+      "constitutional_authority_available": true,
+      "historical_unrecoverable_context_references": 23
+    }
+  },
+  "finding_dispositions": {
+    "F04": {
+      "status": "REMEDIATED_IN_DECLARED_ENVELOPE",
+      "claim": "Canonical singular graph, lease, attempt and validation records with missing, null, wrong-kind-only or invalid bound identifiers are rejected at strict mutation preflight before residue or durable mutation."
+    },
+    "F04_recovery_adjacency": {
+      "status": "REMEDIATED_IN_DECLARED_ENVELOPE",
+      "claim": "Recovery inspects action-relevant singular candidate documents, fails closed with RECOVERY_NONCANONICAL_STATE_CONFLICT and preserves bytes and authority state."
+    },
+    "F05": {
+      "status": "PRESERVED_NOT_REOPENED",
+      "claim": "Exact-256 count-neutral bootstrap and direct-child noncanonical conflict remain closed."
+    },
+    "closed_roots": {
+      "status": "PRESERVED_IN_DECLARED_ENVELOPE",
+      "claim": "F01A, F01B, F03, F06, F02 and Root A floors remain green."
+    },
+    "NEW_ROOT": false
+  },
+  "implementation_contract": {
+    "shared_preflight_change": "contracts.validate_record_identifier treats a schema-resolved singular record with an absent required identifier as ORCHESTRATION_STATE_TARGET_NONCANONICAL; validate_state_mutation_target supplies the strict mutation boundary.",
+    "recovery_identity_change": "recovery loads each action-relevant singular candidate document, validates the schema-derived bound identifier and fails closed before mutation when the candidate is noncanonical.",
+    "tolerant_classifier_disposition": "state_record_kind and classify_state_mutation_target retain unchanged path-only historical interpretation behavior.",
+    "reason_codes": {
+      "singular_noncanonical": "ORCHESTRATION_STATE_TARGET_NONCANONICAL",
+      "plural_identity_mismatch_precedence": "ORCHESTRATION_TARGET_IDENTITY_MISMATCH",
+      "recovery_conflict": "RECOVERY_NONCANONICAL_STATE_CONFLICT"
+    },
+    "four_kind_parity": [
+      "graph",
+      "lease",
+      "attempt",
+      "validation"
+    ],
+    "generic_compatibility": "Generic nested non-state JSON remains legal and gains no orchestration authority."
+  },
+  "artifact_hashes": {
+    "contracts_py": "7653cee07c0a211f8aa4d5fd8aae89278c6fb7be64cdcc9a284c971f10b6901f",
+    "recovery_py": "f6f00dbf8a8eba8182209a1ef26f34288a153dfd78702c0a1bf0a38a8bdecfe5",
+    "singular_identity_driver_py": "cd8314f6e631a79a9505516d384ef84453aa1b3fa0ac0ab290d129f142d80603",
+    "recovery_identity_driver_py": "b5a72f07d8199463761ebe654fd007bfee40d035baa36204e172bfb097d9877d",
+    "focused_driver_py": "f4c6682db222492fbe1be9c73b168fba4851978b8890cfbaf9a3ca5fd042d867",
+    "cli_mcp_driver_py": "871f43a55df622695399c89cd4d8f51b64098266e5618812cf6cbb328dc70ba5",
+    "service_transactions_driver_py": "046c4af7753d73c5d5a7e056667fbba828f868ed6bcd7f5c6ed3415d611eeb30",
+    "base_release_manifest": "9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805"
+  },
+  "review_boundary": {
+    "new_root": false,
+    "authority_domain_changed": false,
+    "recursive_storage_work_required": false,
+    "destructive_legacy_handling_required": false,
+    "stop_condition_triggered": false,
+    "correlated_self_verification": true,
+    "next_gate": "C1 fresh cumulative adversarial correlated self-review",
+    "status_ceiling": "AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT"
+  }
+}
