@@ -440,7 +440,7 @@ Terminal summary và claim limits:
 
 ### AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.7 ACTIVE — SINGULAR BOUND-IDENTIFIER & RECOVERY FAIL-CLOSED CLOSEOUT.**
+Trạng thái: **AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT**
 Team Lead final R2.2 adjudication tại exact start HEAD `681ceb53` giữ các root R2/R2.1
 đã đóng và mở hai independent root: per-record certificate lineage 4096 chặn
 terminalization, cùng per-kind live inventory 256 có thể tự ghi record 257 rồi làm
@@ -548,8 +548,15 @@ identity check tại recovery decision boundary. Finite graph
 `S0 → I1 → R1 → V1 → V2 → C1 → H1` nằm tại
 [`aos17-r2-7-singular-identity-recovery-closeout-plan.md`](evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md).
 F05 không reopen; F01A/F01B/F03/F06/F02 và Root A giữ regression floor; `NEW_ROOT=NO`.
-S0 chỉ khóa governance/evidence, chưa claim remediation complete, accepted LVB,
-verified release, hosted proof hoặc AOS-18 authority. Codex push giữ `0` theo packet.
+Finite graph đã hoàn tất. V1 đạt `18/18` oracle và `128/128` case; V2 đạt effective
+direct orchestration `1005/1005` trên `76/76` driver, behavioral `67/67`, portability
+`83/83` trên `11/11` shard và package/update/application-state `13/13`. C1 fresh
+correlated falsification đạt `235/235` trên `15/15` driver, verdict
+`PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`, và chỉ authorize H1 alignment. F04 cùng
+dependent recovery adjacency là `REMEDIATED_IN_DECLARED_ENVELOPE`; F05 và closed
+roots được preserve. Team Lead post-R2.7 audit giữ acceptance authority. Không claim
+AOS-17 complete, accepted LVB, verified release, hosted proof hoặc AOS-18 authority;
+Codex push và hosted dispatch đều `0`.
 
 R2.1 V1 đạt full orchestration `473/473`, behavioral `67/67` và portability
 `83/83` trên `11/11` shard; R1 fresh falsification `137/137` trả

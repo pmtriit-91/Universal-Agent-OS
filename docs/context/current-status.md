@@ -8,21 +8,26 @@ R2.7 parent plan sở hữu node registry; Context Memory sở hữu active task
 
 ## Trạng thái hiện tại đã verify
 
-- **`AOS-17 R2.7 ACTIVE — SINGULAR BOUND-IDENTIFIER & RECOVERY FAIL-CLOSED CLOSEOUT`.**
+- **`AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT`.**
   Team Lead packet `TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04` pin exact start
   `792da167`, không accept R2.6 và reopen F04 HIGH cho singular missing/null bound ID;
-  recovery adjacency là dependent MEDIUM cùng root, `NEW_ROOT=NO`. Start gate đạt
-  Lifecycle `BOUND`, Genesis revision `2` confirmed, Context `FRESH`, active task
-  count `0`, main sạch và đồng bộ origin trước claim. Fresh isolated reproduction
-  xác nhận bốn kind absent/null fail open; raw `graph.json + {}` có thể persist bytes
-  và receipt không admission; recovery có thể delete/restore malformed singular
-  bytes. Baseline R2.6 vẫn pass `16/16`, `226/226`. S0 đã claim finite graph
-  `S0 → I1 → R1 → V1 → V2 → C1 → H1`; current task chỉ được mutate sáu governance
-  path. Authority:
-  [R2.7 plan](../evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md).
-  Chưa có implementation, R2.7 verification, cumulative review hay Team Lead
-  acceptance. F05, closed roots và Root A chỉ là regression floor; Codex push/hosted
-  dispatch `0`; AOS-18 unopened.
+  recovery adjacency là dependent MEDIUM cùng root, `NEW_ROOT=NO`. Finite graph
+  `S0 → I1 → R1 → V1 → V2 → C1 → H1` đã hoàn tất bounded implementation, local
+  verification và cumulative correlated self-review. Bốn canonical singular kind
+  thiếu/null/wrong-kind/malformed bound ID nay fail closed; recovery kiểm candidate
+  bytes liên quan, preserve bytes và authority khi identity không canonical. Tolerant
+  classifier và generic JSON contract không đổi. V1 đạt O1–O18 `18/18`, `128/128`;
+  V2 đạt effective direct orchestration `1005/1005` trên `76/76` driver, behavioral
+  `67/67`, portability `83/83` trên `11/11` shard và package/update/application-state
+  `13/13`. C1 fresh falsification đạt `235/235` trên `15/15` driver, verdict
+  `PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`. F05, closed roots và Root A được
+  preserve. Outer aggregate meta-driver timeout cùng preliminary observation
+  ambiguity được disclose/exclude, không rerun hoặc đếm thành green evidence.
+  Authority: [R2.7 plan](../evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md),
+  [V2 evidence](../evolution/aos-17/evidence/aos17-r2-7-verification.json),
+  [cumulative gate](../evolution/aos-17/analysis/cumulative-phase-review.md) và
+  [terminal handoff](../evolution/aos-17/handoff.md). Team Lead vẫn giữ acceptance;
+  Codex push/hosted dispatch `0`, AOS-18 unopened.
 
 - **`AOS-17 R2.6 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.6 AUDIT`.**
   Team Lead packet pin exact Full Goal start `44d069a5`, không accept R2.5 và reopen

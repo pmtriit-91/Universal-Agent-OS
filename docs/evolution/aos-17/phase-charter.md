@@ -1,6 +1,6 @@
 # AOS-17 — Điều phối đa agent
 
-Trạng thái: **AOS-17 R2.7 ACTIVE — SINGULAR BOUND-IDENTIFIER & RECOVERY FAIL-CLOSED CLOSEOUT**
+Trạng thái: **AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT**
 
 Opening base: `245693a8885f6179dedc6f72e5b79bc8cfae10fb`
 
@@ -148,8 +148,14 @@ baseline R2.6 vẫn đạt `16/16`, `226/226`. Finite graph
 [`analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md`](analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md).
 R2.7 chỉ siết strict mutation preflight và thêm document-aware identity check trên
 recovery candidate bytes; không đổi tolerant classifier, generic JSON ownership,
-schema/certificate/retirement/capacity, F05, Root A hoặc F02. S0 đang active; chưa có
-implementation, verification, cumulative gate, AOS-17 acceptance hay AOS-18 authority.
+schema/certificate/retirement/capacity, F05, Root A hoặc F02. Finite graph đã hoàn
+tất bounded implementation, V1 `18/18` với `128/128`, V2 effective direct
+orchestration `1005/1005` trên `76/76` driver, behavioral `67/67`, portability
+`83/83` trên `11/11` shard và package/update/application-state `13/13`. C1 fresh
+correlated falsification đạt `235/235` trên `15/15` driver, verdict
+`PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`, và chỉ authorize H1 terminal alignment.
+Team Lead post-R2.7 audit giữ acceptance authority; không có AOS-17 completion,
+accepted Local-Verified Baseline, verified release, hosted proof hoặc AOS-18 authority.
 
 ## Current capability baseline
 

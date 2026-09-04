@@ -20,7 +20,7 @@ runtime, JSON evidence và Git/Context Memory governance.
 `TL-AOS17-R2.7-FULL-GOAL-FINAL-2026-09-04`, SHA-256
 `8cde74bed7c0e56a92dfb76526f616f394a31e86b6ffb640240dc75634bb11ec`.
 
-Trạng thái: **ACTIVE — S0 GOVERNANCE/EVIDENCE LOCK**.
+Trạng thái: **AOS-17 R2.7 REMEDIATION IMPLEMENTED — AWAITING TEAM LEAD POST-R2.7 AUDIT**.
 
 Exact start HEAD: `792da167a9672fb7a10ab9f63cc10758b7a7b1a0`.
 
@@ -104,6 +104,16 @@ không tự thay thế executable claim.
 
 Nếu bất kỳ node vượt Capacity thì `STOP_AND_SPLIT` trước production mutation. Một
 mechanical successor được phép giữ nguyên semantic ownership; không mở behavior domain.
+
+## Execution outcome
+
+S0–C1 cùng mechanical V1P split đã có bounded content checkpoint, Final Review và
+durable handoff. V1 đạt O1–O18 `18/18`, `128/128`; V2 đạt effective direct
+orchestration `1005/1005` trên `76/76` driver, behavioral `67/67`, portability
+`83/83` trên `11/11` shard và package/update/application-state `13/13`. C1 fresh
+falsification đạt `235/235` trên `15/15` driver, verdict
+`PASS_AFTER_REMEDIATION`, `NEW_ROOT=false`. H1 chỉ terminal-align; Team Lead giữ
+acceptance authority và AOS-18 vẫn unopened.
 
 ## Verification discipline
 
