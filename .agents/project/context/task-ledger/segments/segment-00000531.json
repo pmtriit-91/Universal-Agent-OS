@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000531",
+  "sequence": 531,
+  "records": [
+    {
+      "id": "aos17-w6-final-h1-terminal-alignment",
+      "title": "Align AOS-17 Local-Verified Baseline closeout candidate and terminal handoff",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/handoff.md"
+      ],
+      "base_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T08:50:09Z",
+      "updated_at": "2026-09-04T08:53:35Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-adef8fa1ba102a11628aefa4.json",
+        "docs/evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json",
+        "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
+        "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+        "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/handoff.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000530",
+  "successor": null
+}

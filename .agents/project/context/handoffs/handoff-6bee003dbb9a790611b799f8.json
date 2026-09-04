@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6bee003dbb9a790611b799f8",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-final-h1-terminal-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9",
+  "created_at": "2026-09-04T08:53:35Z",
+  "verified_outcomes": [
+    "All five terminal documentation authorities align to AOS-17 LOCAL-VERIFIED BASELINE CLOSEOUT READY — AWAITING TEAM LEAD FINAL PHASE AUDIT.",
+    "The W6 graph S0 to P1 to G1 to H1 completed with independent task claims, content checkpoints, Final Reviews and durable handoffs; P1 passed 13/13 and G1 returned PASS_AFTER_REMEDIATION with zero blocker, zero unowned material finding and NEW_ROOT false.",
+    "Exact candidate flags are local_verified_candidate true while accepted_local_verified_baseline, team_lead_acceptance, phase_complete, verified_release, aos18_opened and release_published_or_deployed remain false.",
+    "H1 Final Review passed on exactly five documentation paths and 148 insertion lines with zero source/test/workflow/manifest mutation, hosted dispatch, publication/deployment, AOS-18 opening or Codex push."
+  ],
+  "unresolved_risks": [
+    "Team Lead final phase audit and acceptance remain required; this handoff is a candidate only.",
+    "Hosted and canonical verified release remain deferred to project owner in AOS-19 under AOS17-W6-D2.",
+    "VERIFY-HARNESS-01 remains NONBLOCKING_LOW; 23 historical Context evidence warnings remain informational outside W6."
+  ],
+  "next_action": "Refresh Context Memory, run final Lifecycle, Genesis and Context Memory doctors, verify zero active task, clean Git and exact origin relationship, then return CODEX_AOS17_W6_FINAL_LVB_CLOSEOUT_RETURN to Team Lead. Do not push or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+      "sha256": "1f783608e3dcc5c754cfece339c6e27ca78a4fced9ef8e255dd6b93bd7ce092e",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
+      "sha256": "9397df0f2092b3818334a7b9fa45e2b7b067785d822fe5a19825f3721a46736e",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-w6-final-phase-exit-review.md",
+      "sha256": "862a282fec15fb7157abc982ea19034ca57273bc894dc5c0446af78fd75a4011",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json",
+      "sha256": "5319913e72153de0a788fb82858f7c5cd9cf9f27beb435f2dd4a5d7f4d41e87d",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    },
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "aa2707fba4504ba8def97f5c1d23d9cf6aaca9573ac30007bab072f87eddd4f1",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "112c6e2e68c43f4b6c00e3bdfd7bd0e135614c7420eda3c192fcb136118242fb",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5b94fcb7259cba4e4bac82385a776c64d3d25ab3f47cd89a25ed575fa70b1add",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "ced673a46e93ab4e8019a1076049f3e70ca04fa3d4c85aba915b16bcd1d5a238",
+      "git_commit": "a6e438ca2bdeb2d5985504ad11bd7f1e76e810b9"
+    }
+  ],
+  "content_sha256": "061618b86d4bd721daab848c830b9faea1d27fbd195e8f070d86becfd5242592"
+}
