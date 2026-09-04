@@ -14,17 +14,23 @@
         "docs/roadmap.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "792da167a9672fb7a10ab9f63cc10758b7a7b1a0",
+      "base_commit": "c4bc667e7b174705dfb669ddef6ccafd032f3ef1",
       "status": "active",
       "claimed_at": "2026-09-04T03:02:29Z",
-      "updated_at": "2026-09-04T03:02:29Z",
+      "updated_at": "2026-09-04T03:05:49Z",
       "evidence": [
         "docs/evolution/aos-17/handoff.md",
         "docs/evolution/aos-17/evidence/aos17-r2-6-focused-verification.json",
         "docs/evolution/aos-17/evidence/aos17-r2-6-verification.json",
         "docs/evolution/aos-17/analysis/cumulative-phase-review.md",
         "docs/work-governance-contract.md",
-        "docs/README.md"
+        "docs/README.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-singular-identity-recovery-closeout-plan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-implementation-subplan.md",
+        "docs/evolution/aos-17/analysis/aos17-r2-7-verification-closeout-subplan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
       ]
     }
   ],
