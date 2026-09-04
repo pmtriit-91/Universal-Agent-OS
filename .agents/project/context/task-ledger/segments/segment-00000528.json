@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000528",
+  "sequence": 528,
+  "records": [
+    {
+      "id": "aos17-w6-final-s0-state-evidence-lock",
+      "title": "Lock AOS-17 W6 final Local-Verified Baseline closeout state and evidence",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "7ab081af4063ccc92c880dc22fbba4d60d5ea7eb",
+      "status": "handed-off",
+      "claimed_at": "2026-09-04T08:24:38Z",
+      "updated_at": "2026-09-04T08:28:34Z",
+      "evidence": [
+        "Team Lead packet TL-AOS17-W6-FINAL-LVB-REBIND-2026-09-04 sha256:0785ed5a9ef881230edb8622a202145901bf476fd3b357f764189f5f040735c6",
+        "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+        "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+        "docs/evolution/aos-17/handoff.md",
+        "docs/work-governance-contract.md",
+        "docs/README.md",
+        "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+        "docs/evolution/aos-17/phase-charter.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000527",
+  "successor": null
+}

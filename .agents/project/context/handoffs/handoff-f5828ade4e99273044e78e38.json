@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "handoff-f5828ade4e99273044e78e38",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-w6-final-s0-state-evidence-lock",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "7ab081af4063ccc92c880dc22fbba4d60d5ea7eb",
+  "created_at": "2026-09-04T08:28:34Z",
+  "verified_outcomes": [
+    "Exact start and origin/main matched a5b590bae380cebba5708550ca806190908cda26 with Lifecycle BOUND, Genesis confirmed revision 2, Context Memory FRESH, zero prior active task and clean worktree.",
+    "The b9f83461..a5b590ba delta contains only governance/docs and Context-generated paths; production, test, workflow and release manifest content did not change.",
+    "The finite S0 to P1 to G1 to H1 graph, terminal flags, STOP conditions and four independent Capacity/Final Review/handoff boundaries are frozen.",
+    "S0 Final Review passed on four documentation paths and 176 committed insertion lines with source/test/workflow/manifest mutation zero; documentation governance and phase-review contract passed 6/6 each."
+  ],
+  "unresolved_risks": [
+    "P1 must run the three package/update/application-state shards exactly once because V2 lacks complete direct command-level provenance for all three current closeout checks.",
+    "Local correlated verification cannot establish hosted, independent, field-maturity or absolute-safety claims.",
+    "VERIFY-HARNESS-01 remains a non-blocking LOW limitation and receives no implementation in this goal."
+  ],
+  "next_action": "After this durable handoff and Context Memory FRESH, claim P1 and run only the three frozen package/update/application-state drivers once with hard timeout, heartbeat, process-group kill and zero retry; do not rerun the full R2.7 suite.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+      "sha256": "d1ca8840941967d3a42703839b41f8549b4d59da95ec5b118f3a9d5f9f053bf2",
+      "git_commit": "7ab081af4063ccc92c880dc22fbba4d60d5ea7eb"
+    },
+    {
+      "path": "docs/evolution/aos-17/decisions/local-verified-baseline-closeout.md",
+      "sha256": "d578eb635512b44208c150771f2844d316042b5bec31d3487096a62b9b2ff2ac",
+      "git_commit": "7ab081af4063ccc92c880dc22fbba4d60d5ea7eb"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+      "sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
+      "git_commit": "7ab081af4063ccc92c880dc22fbba4d60d5ea7eb"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/cumulative-phase-review.json",
+      "sha256": "74be7078b38937927a69dd9a270962efe611bc8e89bfe21b667f708c54ea4cff",
+      "git_commit": "7ab081af4063ccc92c880dc22fbba4d60d5ea7eb"
+    }
+  ],
+  "content_sha256": "95803d13d27c1d84e333b77e3c26ede5702de460ef2ab93c1694a260876be200"
+}
