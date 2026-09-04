@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4782cb0ad8a7862d1d9f5807",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-final-h1f-phase-charter-w6-status-alignment",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a",
+  "created_at": "2026-09-04T09:21:54Z",
+  "verified_outcomes": [
+    "TL-AOS17-FINAL-F01 was corrected: the W6 Workstream index row now matches the canonical Local-Verified Baseline closeout candidate state.",
+    "The row states Team Lead acceptance of R2.7 technical remediation, completed W6 final closeout graph, package 13/13, phase-exit PASS_AFTER_REMEDIATION, pending Team Lead final phase acceptance, hosted verified-release defer to AOS-19 and AOS-18 unopened.",
+    "No stale R2.6 or R2.7 workstream-status text remains presented as current authority; historical R2.x sections remain historical evidence.",
+    "Documentation governance and phase-review contract tests each passed 6/6; Final Review found no blocker, material finding or NEW_ROOT.",
+    "The exact semantic diff was one insertion and one deletion in phase-charter.md; no production, test, workflow or release-manifest behavior changed.",
+    "All acceptance/completion flags remain false except local_verified_candidate=true, and AOS-18 remains unopened."
+  ],
+  "unresolved_risks": [
+    "Team Lead final phase audit and acceptance remain pending; this correction does not accept or complete AOS-17.",
+    "Hosted/canonical verified release remains owner-deferred to AOS-19 under AOS17-W6-D2.",
+    "Twenty-three historical Context evidence warnings remain informational outside this correction scope."
+  ],
+  "next_action": "Refresh Context Memory, rerun documentation and phase-review checks plus Lifecycle, Genesis and Context Memory doctors, verify zero active task and clean exact fast-forward lineage, then push the bounded correction to main and return CODEX_AOS17_FINAL_CANONICAL_ALIGNMENT_RETURN without accepting AOS-17 or opening AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/phase-charter.md",
+      "sha256": "597e6864959e8b986c6fbb456378c4df1530a7de6f5d0955b81c0abb1165559c",
+      "git_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a"
+    },
+    {
+      "path": "docs/evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md",
+      "sha256": "1f783608e3dcc5c754cfece339c6e27ca78a4fced9ef8e255dd6b93bd7ce092e",
+      "git_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-w6-final-lvb-package-checkpoint.json",
+      "sha256": "9397df0f2092b3818334a7b9fa45e2b7b067785d822fe5a19825f3721a46736e",
+      "git_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-w6-final-phase-exit-review.json",
+      "sha256": "5319913e72153de0a788fb82858f7c5cd9cf9f27beb435f2dd4a5d7f4d41e87d",
+      "git_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a"
+    },
+    {
+      "path": "docs/evolution/aos-17/handoff.md",
+      "sha256": "ced673a46e93ab4e8019a1076049f3e70ca04fa3d4c85aba915b16bcd1d5a238",
+      "git_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "5b94fcb7259cba4e4bac82385a776c64d3d25ab3f47cd89a25ed575fa70b1add",
+      "git_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "112c6e2e68c43f4b6c00e3bdfd7bd0e135614c7420eda3c192fcb136118242fb",
+      "git_commit": "4ba5b1d77b3b41fb9d38f86e8f9cb4423a86807a"
+    }
+  ],
+  "content_sha256": "3a0f11eb716698e381f643b6057ad28eb86ac6c23477c868891890143d14259e"
+}
