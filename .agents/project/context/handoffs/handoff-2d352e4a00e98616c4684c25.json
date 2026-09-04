@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2d352e4a00e98616c4684c25",
+  "project_id": "universal-agent-os",
+  "task_id": "aos17-r2-7-v2b-integrated-verification",
+  "from_owner": "Agent OS Codex",
+  "to_owner": null,
+  "base_commit": "b9f83461fd7470131c1840fc936ceb3cc4fd4fa3",
+  "created_at": "2026-09-04T05:09:18Z",
+  "verified_outcomes": [
+    "Integrated local verification passed behavioral 67/67, portability 83/83 across 11 shards, package/update/application-state 13/13 and documentation governance 12/12 with automatic retry and hosted dispatch counts zero.",
+    "The effective direct orchestration passed 1005/1005 reported cases across 76 drivers; one aggregate R2.7 meta-driver outer run was terminated at 120 seconds, excluded from counting and replaced by transparent current-head component composition rather than a retry.",
+    "R2.7 singular identity 16/16, recovery identity 9/9, service transactions 15/15 and CLI/MCP parity 20/20 passed; R2.6 16/16, R2.5 16/16, F05 24/24 and Root A 32/32 remained green.",
+    "Lifecycle is BOUND, Core is 578/578 exact, Genesis is confirmed revision 2 and Context Memory is FRESH; Capacity Gate admitted the sole evidence artifact at 12263 of 65536 bytes."
+  ],
+  "unresolved_risks": [
+    "C1 fresh cumulative adversarial correlated self-review remains required before terminal status alignment.",
+    "The evidence is local correlated self-verification only; it does not establish independent, hosted, three-OS, release, acceptance or phase-completion authority."
+  ],
+  "next_action": "After Context Memory is FRESH, claim C1 on the V2b handoff checkpoint and perform the Cumulative Phase Review Gate as a fresh adversarial correlated self-review. Do not change implementation semantics or open AOS-18.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-verification.json",
+      "sha256": "abe45461c66a2ddaa5d6c52ef5bd006f4b7053175b5ef7cdf1f2a3a4f9408d7a",
+      "git_commit": "b9f83461fd7470131c1840fc936ceb3cc4fd4fa3"
+    },
+    {
+      "path": "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json",
+      "sha256": "a5631f4a36028f71914acf438e78b7ae63f4c3648678acdb26d0dcd6561f0c9c",
+      "git_commit": "b9f83461fd7470131c1840fc936ceb3cc4fd4fa3"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "9ca3849518a7f128113cf7a3821b2fb26c3e09e5241202c957f0ae762171f805",
+      "git_commit": "b9f83461fd7470131c1840fc936ceb3cc4fd4fa3"
+    }
+  ],
+  "content_sha256": "23083da3ce202963491e0a6a2ee8aadcdf315ab94ae0510c42ba18668bae5e5e"
+}
