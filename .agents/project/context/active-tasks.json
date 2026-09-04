@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos17-r2-7-v1p-adapter-parity",
+      "title": "Align adapter expectation with strict singular preflight",
+      "owner": "Agent OS Codex",
+      "scope": [
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "b492f291390072500286b664b75c87d013436c87",
+      "status": "active",
+      "claimed_at": "2026-09-04T04:33:38Z",
+      "updated_at": "2026-09-04T04:33:38Z",
+      "evidence": [
+        ".agents/project/context/handoffs/handoff-1af1e035580816d38f27d4ff.json",
+        ".agents/_tools/multi_agent_orchestration/contracts.py",
+        ".agents/_tools/multi_agent_orchestration/test_r2_7_singular_identity.py",
+        "docs/evolution/aos-17/evidence/aos17-r2-7-focused-verification.json"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
