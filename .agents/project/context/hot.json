@@ -10,55 +10,57 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-17 vẫn ở trạng thái ACCEPTED — LOCAL-VERIFIED BASELINE theo TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04; verified_release=false, release_published_or_deployed=false và aos18_opened=false. TL-GOV-01 đã canonicalize quy tắc Phase Outcome Essence: roadmap giữ intended purpose; phase charter chiếu PHASE ESSENCE, HUMAN OUTCOME và AGENT OUTCOME vào phase hiện hành; terminal handoff ghi actual achieved trong declared evidence envelope; semantic projection không tự tạo authority. Material drift về purpose, user/agent capability, scope, authority/safety hoặc achieved outcome phải được review và đồng bộ trước checkpoint, advance, activation hoặc handoff. AOS-18 vẫn unopened và cần Team Lead authority riêng. CONTINUITY-OBS-01 được defer sang STARTUP-OPT-01; hosted/canonical verified release vẫn thuộc AOS-19; VERIFY-HARNESS-01 và 23 historical Context warnings vẫn là informational follow-up.",
+      "summary": "AOS-17 vẫn ở trạng thái ACCEPTED — LOCAL-VERIFIED BASELINE theo TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04; verified_release=false, release_published_or_deployed=false và aos18_opened=false. STARTUP-OPT-01 đã canonicalize mô hình bốn lifetime SESSION/REQUEST/TASK/MUTATION cùng mutation-currentness barrier trong work-governance, bootstrap và boot bridge; focused acceptance O1–O14, phase-review, documentation governance, Capacity và Core parity đều đạt tại content checkpoint de3671a8ec24bba5a723bd4df933217c02359971. Manifest startup-opt-01-working-baseline chỉ là working-baseline với source_commit=null, không phải verified release. Canonical task ledger và terminal handoff của startup-opt-01-lifetime-currentness cung cấp audit trail; thay đổi này không mở AOS-18, không tạo router hoặc authority mới, và không thay đổi roadmap/phase state.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
           "path": "docs/context/current-status.md",
           "sha256": "c36a0645900e84971fd74dd521b364b2ac865ffc558795c25d9ec31064837e8a",
-          "git_commit": "aa0c60beba6fa2b627be04a1192f5d95623594a6"
-        },
-        {
-          "path": "docs/work-governance-contract.md",
-          "sha256": "a323912859b7facd7aa1a10580b265a5e6aeefa6c842aaef413675fe1e32bec2",
-          "git_commit": "aa0c60beba6fa2b627be04a1192f5d95623594a6"
+          "git_commit": "716cebd62881f02f88f2a7e35b03604b6ce6d4c0"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "cde782e0fcd4192610101ce6d6581c88a4edfcbc4a5502b8cf36207a9af5cab9",
-          "git_commit": "aa0c60beba6fa2b627be04a1192f5d95623594a6"
-        },
-        {
-          "path": "docs/evolution/aos-17/phase-charter.md",
-          "sha256": "3a45635afa89e1a74ff1dabf710dafc068d75d9062bd3a6f12dba59ea9f4f9d7",
-          "git_commit": "aa0c60beba6fa2b627be04a1192f5d95623594a6"
-        },
-        {
-          "path": "docs/evolution/aos-17/handoff.md",
-          "sha256": "177bb06363bbc0c96d18832ceb5de5cec25050d6760a63fabe7a38cd2dac3057",
-          "git_commit": "aa0c60beba6fa2b627be04a1192f5d95623594a6"
+          "git_commit": "716cebd62881f02f88f2a7e35b03604b6ce6d4c0"
         },
         {
           "path": "docs/evolution/aos-17/decisions/team-lead-final-acceptance.md",
           "sha256": "ac3f0cba36ffdce06242a3355304f5def1b32e50a9d48924cd0ba472e0c02294",
-          "git_commit": "aa0c60beba6fa2b627be04a1192f5d95623594a6"
+          "git_commit": "716cebd62881f02f88f2a7e35b03604b6ce6d4c0"
+        },
+        {
+          "path": "docs/work-governance-contract.md",
+          "sha256": "a323912859b7facd7aa1a10580b265a5e6aeefa6c842aaef413675fe1e32bec2",
+          "git_commit": "716cebd62881f02f88f2a7e35b03604b6ce6d4c0"
+        },
+        {
+          "path": ".agents/core/bootstrap.md",
+          "sha256": "96412c8b0c7adaccb1ead6a7b59228b331d7d92ab6f88a0395b660d8bc1adebd",
+          "git_commit": "716cebd62881f02f88f2a7e35b03604b6ce6d4c0"
+        },
+        {
+          "path": ".agents/AGENTS.md",
+          "sha256": "32e6b7eff9a473724645cfe2732ed3001f3ca7f7ce088705e3f6c1b261970a62",
+          "git_commit": "716cebd62881f02f88f2a7e35b03604b6ce6d4c0"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "sha256": "7786d50c285a017c003553cd423e9d09c2736f95f96199cef28b486ffbfa1944",
+          "git_commit": "716cebd62881f02f88f2a7e35b03604b6ce6d4c0"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-05T01:41:20Z",
+      "updated_at": "2026-09-05T01:46:02Z",
       "supersedes": [],
       "tags": [
         "aos-17",
         "local-verified-baseline",
-        "team-lead-accepted",
-        "phase-complete",
-        "phase-outcome-essence",
-        "tl-gov-01-canonicalized",
-        "hosted-deferred-aos-19",
-        "verified-release-false",
-        "aos-18-unopened",
-        "confirmed-genesis"
+        "startup-opt-01",
+        "four-lifetimes",
+        "mutation-currentness",
+        "working-baseline",
+        "aos-18-unopened"
       ]
     },
     {
