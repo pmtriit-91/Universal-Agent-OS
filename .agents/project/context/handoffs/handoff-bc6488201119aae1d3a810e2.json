@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "handoff-bc6488201119aae1d3a810e2",
+  "project_id": "universal-agent-os",
+  "task_id": "startup-opt-01-lifetime-currentness",
+  "from_owner": "Agent OS Codex",
+  "to_owner": "",
+  "base_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4",
+  "created_at": "2026-09-05T01:52:52Z",
+  "verified_outcomes": [
+    "Content checkpoint de3671a8ec24bba5a723bd4df933217c02359971 implements the canonical four-lifetime model SESSION, REQUEST, TASK and MUTATION across work-governance authority, Core bootstrap and the AGENTS boot projection.",
+    "The mutation-currentness barrier revalidates applicable task, owner/scope, Capacity, ledger currentness, relevant HEAD/source/worktree, permission/confirmation and depended-on lifecycle facts at the protected use boundary; HEAD is freshness evidence rather than a lock and no original-session-HEAD invariant was introduced.",
+    "Clean committed successors continue the same canonical task from repository evidence, while dirty, ambiguous, contradictory, divergent or unprovable continuation fails closed with STOP_AND_REPORT; account/session count remains diagnostic only and cannot create duplicate task authority.",
+    "Focused semantic acceptance passed O1 through O14 at 14/14; phase-review and documentation-governance fixtures each passed 6/6; git diff check passed. Final Review is PASS with correlated Codex self-review disclosed and no Critical or Important finding remaining.",
+    "Capacity remained ADMITTED at 111/230 documentation growth lines, zero source/test growth and zero data growth. No production Python, runtime behavior, routing registry, resolver, roadmap or phase-state semantics changed.",
+    "Canonical manifest startup-opt-01-working-baseline preserves Core parity at 578/578 with provenance status working-baseline and source_commit null; it is not a verified release, publication, deployment or hosted claim.",
+    "Hot current-phase now records STARTUP-OPT-01 content verification without changing AOS-17 acceptance or opening AOS-18; canonical task and handoff receipts provide the durable audit trail."
+  ],
+  "unresolved_risks": [
+    "No existing focused fixture directly owns the new lifetime wording; the existing phase-review and documentation-governance fixtures plus the bounded O1-O14 semantic oracle were used, and the packet prohibited creating a new test domain.",
+    "This goal is a governance/bootstrap semantic optimization, not a new production startup runtime or persisted preflight subsystem; any future runtime consumer requires separate authority and verification.",
+    "The manifest remains a working baseline only, and Context doctor retains 23 historical unrecoverable-evidence warnings that predate this task and are informational rather than current conflicts."
+  ],
+  "next_action": "Team Lead may adjudicate STARTUP-OPT-01 from this terminal handoff. Keep AOS-18 unopened unless Team Lead separately authorizes its opening; do not promote this working baseline as a verified release.",
+  "evidence": [
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "a323912859b7facd7aa1a10580b265a5e6aeefa6c842aaef413675fe1e32bec2",
+      "git_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4"
+    },
+    {
+      "path": ".agents/core/bootstrap.md",
+      "sha256": "96412c8b0c7adaccb1ead6a7b59228b331d7d92ab6f88a0395b660d8bc1adebd",
+      "git_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4"
+    },
+    {
+      "path": ".agents/AGENTS.md",
+      "sha256": "32e6b7eff9a473724645cfe2732ed3001f3ca7f7ce088705e3f6c1b261970a62",
+      "git_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4"
+    },
+    {
+      "path": ".agents/_manifest/base-release-manifest.json",
+      "sha256": "7786d50c285a017c003553cd423e9d09c2736f95f96199cef28b486ffbfa1944",
+      "git_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "c36a0645900e84971fd74dd521b364b2ac865ffc558795c25d9ec31064837e8a",
+      "git_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "cde782e0fcd4192610101ce6d6581c88a4edfcbc4a5502b8cf36207a9af5cab9",
+      "git_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4"
+    },
+    {
+      "path": "docs/evolution/aos-17/decisions/team-lead-final-acceptance.md",
+      "sha256": "ac3f0cba36ffdce06242a3355304f5def1b32e50a9d48924cd0ba472e0c02294",
+      "git_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4"
+    }
+  ],
+  "content_sha256": "aeee14e8aa58af9e93d3645725da989550c051ccab0914ecf2f1546327bbd0e8"
+}

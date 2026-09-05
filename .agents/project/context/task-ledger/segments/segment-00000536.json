@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000536",
+  "sequence": 536,
+  "records": [
+    {
+      "id": "startup-opt-01-lifetime-currentness",
+      "title": "Clarify startup lifetimes and mutation currentness",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/work-governance-contract.md",
+        ".agents/core/bootstrap.md",
+        ".agents/AGENTS.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e7cbfadfe9995738a51e57d13515dcafcf999fc4",
+      "status": "handed-off",
+      "claimed_at": "2026-09-05T01:31:39Z",
+      "updated_at": "2026-09-05T01:52:52Z",
+      "evidence": [
+        ".agents/project/context/warm.json",
+        "docs/work-governance-contract.md",
+        ".agents/core/bootstrap.md",
+        ".agents/AGENTS.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000535",
+  "successor": null
+}
