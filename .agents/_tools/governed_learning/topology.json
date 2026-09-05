@@ -29,6 +29,16 @@
         "_tools/governed_reasoning/contracts.py"
       ],
       "focused_shard": "_tools/governed_learning/test_plan_diagnosis.py"
+    },
+    {
+      "entrypoint": "_tools/governed_learning/memory_diagnosis.py",
+      "owner": "governed-learning",
+      "role": "bounded-memory-source-freshness-diagnosis",
+      "depends_on": [
+        "_tools/agent_os_context_memory.py",
+        "_tools/governed_learning/inputs.py"
+      ],
+      "focused_shard": "_tools/governed_learning/test_memory_diagnosis.py"
     }
   ]
 }

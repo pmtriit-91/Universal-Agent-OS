@@ -20,3 +20,9 @@ Plan diagnosis: `python3 -B .agents/_tools/governed_learning/plan_diagnosis.py
 Use a single line. The explicit subject must match committed HEAD bytes and project ID.
 It reports structural dependency/evidence gaps, not plan utility or acceptance.
 No free-form action, title or exception is emitted. `--root` selects a repository.
+
+Memory diagnosis uses `memory_diagnosis.py --subject .agents/project/context/hot.json
+--sha256 <file-sha256>` (single line). Warm/cold are also allowed within 64 records,
+128 references and 128 KiB. It compares committed active source references with hashes;
+missing/unsupported evidence remains unknown. It cannot infer loading, usefulness or
+semantic accuracy from storage/freshness. Archived references are not current demands.
