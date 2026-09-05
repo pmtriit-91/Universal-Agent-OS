@@ -1,25 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos18-s2",
-      "title": "S2 — Irreducible Field + Privacy Proof",
-      "owner": "codex",
-      "scope": [
-        "docs/evolution/aos-18/analysis/s2-field-privacy-proof.md",
-        "docs/evolution/aos-18/phase-charter.md"
-      ],
-      "base_commit": "4a5f619777a9d57f2a48e9dbfa0f8c62c888dad7",
-      "status": "active",
-      "claimed_at": "2026-09-05T09:39:44Z",
-      "updated_at": "2026-09-05T09:39:44Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a10df9f8a4c8fe7f4af5f5f37815c13d505fe95c48aba81a2cb89038edf0c773"
+    "sha256": "4bd859ab9a738a8bcae74d93e13e7791c563aa6281304fe7aa7fc8f4b788dcb9"
   }
 }
