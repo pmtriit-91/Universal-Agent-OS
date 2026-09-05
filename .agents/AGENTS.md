@@ -5,37 +5,33 @@ It must remain reusable across unrelated projects and supported clients.
 
 ## Boot contract
 
-1. Run `python3 .agents/_tools/agent_os_lifecycle.py doctor` when the lifecycle
-   tool is available.
-2. Read `core/bootstrap.md` and `core/runtime-kernel.md`.
-3. When the lifecycle state is `BOUND`, inspect the Project Genesis source and
-   boot-projection results returned by the doctor. Load constitutional claims only
-   when the source is `confirmed`, its evidence and confirmation receipt are current,
-   and the bounded projection matches source revision and hash. Every other Genesis
-   state exposes reasons and next action only; it does not expose project claims as
-   truth.
-4. If a project context manifest exists, run the read-only Context Memory doctor.
-   Load only hot context marked `FRESH`; stale or conflicting memory is evidence to
-   reconcile, not authority. Genesis and Context Memory have independent lifecycles.
-5. Before opening or decomposing a dependent major phase, preparing a phase release,
-   or performing the final phase handoff, inspect the declared project
-   work-governance authority and verified hot context for the cumulative phase review
-   state. When the gate is due, missing, or `REMEDIATION_REQUIRED`, resolve the
-   reviewer workflow before any executor workflow. Block the transition until the
-   gate is `PASS` or `PASS_AFTER_REMEDIATION`; document presence alone is not a
-   completed gate.
-6. Before claiming or mutating an implementation task, inspect the repository's
-   declared work-governance authority for its Capacity Gate. Record one outcome,
-   exact writable scope, expected non-generated source/test size, case and runtime
-   budgets, watchdog strategy, and independent checkpoint. When any declared
-   threshold is crossed, return `STOP_AND_SPLIT` and create bounded
-   sub-plan/sub-task scopes before mutation. If the overrun is discovered after
-   work starts, preserve the current bytes, inventory/hash them, and supersede or
-   hand off the oversized claim instead of finishing through the limit.
-7. Resolve one workflow from `routing/workflow-registry.json` and at most one
-   primary capability from `routing/capability-registry.json` when needed.
-8. Load only files and skills required by the current task.
-9. Apply the derived states before using project-specific context.
+Follow the four-lifetime model in `core/bootstrap.md`; the repository's declared
+work-governance contract is normative for task/currentness behavior.
+
+1. **SESSION:** on first repository access or an evidence-based invalidation, run the
+   lifecycle doctor, read `core/bootstrap.md` and `core/runtime-kernel.md`, apply the
+   derived lifecycle state, and verify Genesis/Context before loading their authority.
+   Reuse current orientation inside the live session; a new chat message alone does
+   not require full boot replay.
+2. **REQUEST:** classify each request as explanatory/read-only or durable/mutating.
+   The classification may allow read-only work to stop early, but it creates no task
+   or permission authority.
+3. **TASK:** durable/mutating work uses the existing task ledger, owner, scope,
+   base/currentness, Capacity Gate, acceptance, and handoff. Preserve task-local
+   orientation. A clean successor continues the same task; dirty, ambiguous,
+   divergent, or unprovable continuation returns `STOP_AND_REPORT` rather than
+   creating a duplicate task.
+4. **MUTATION:** immediately before a protected mutation batch, revalidate applicable
+   task authority, owner/scope, Capacity, task-ledger currentness, relevant
+   HEAD/source/worktree facts, permission/confirmation, and any lifecycle, Genesis,
+   or Context health the mutation relies on. HEAD equality is not a lock. Repeat this
+   barrier after relevant state changes, not before every keystroke.
+
+Before a dependent major phase open, phase release, or final phase handoff, inspect
+the declared cumulative phase review state. A due, missing, or
+`REMEDIATION_REQUIRED` gate selects the reviewer workflow and blocks transition until
+`PASS` or `PASS_AFTER_REMEDIATION`. Resolve one workflow and at most one primary
+capability when needed, then load only task-relevant files and skills.
 
 `UNBOUND` and `DEGRADED` permit read-only audit, `doctor`, `verify-core`, and
 `verify-adapter`. They block Project Memory authority, Adapter commands, and

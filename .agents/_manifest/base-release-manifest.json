@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos17-r2-7-v1p-adapter-parity-r1",
-  "created_at": "2026-09-04T04:34:05Z",
+  "release_id": "startup-opt-01-working-baseline",
+  "created_at": "2026-09-05T01:37:08Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "cc363dae2a14d31fbee5169f0302dfe2248f43e2"
+    "created_from_repository_head": "f8fe772096462deb0b932cc506c3851fb5c7a011"
   },
   "excluded_scopes": [
     "project/**",
@@ -35,7 +35,7 @@
     {
       "path": "AGENTS.md",
       "type": "file",
-      "sha256": "32b533dc2ce217259120691680e6eefa6199b000e80fdd302b83dbbca9da54cc"
+      "sha256": "32e6b7eff9a473724645cfe2732ed3001f3ca7f7ce088705e3f6c1b261970a62"
     },
     {
       "path": "OS_MAINTENANCE_PROMPTS_VI.md",
@@ -2020,7 +2020,7 @@
     {
       "path": "core/bootstrap.md",
       "type": "file",
-      "sha256": "a36d48172cf2df3d2420c980d97a7cbb6b187d46d3408318ef72301b68ff90e9"
+      "sha256": "96412c8b0c7adaccb1ead6a7b59228b331d7d92ab6f88a0395b660d8bc1adebd"
     },
     {
       "path": "core/conflict-resolution.md",

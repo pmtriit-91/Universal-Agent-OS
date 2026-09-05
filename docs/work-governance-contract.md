@@ -85,6 +85,68 @@ intake
 Nếu chưa được phép ghi, agent có thể phân tích trong chat nhưng phải gắn nhãn kết quả
 là ephemeral và không được tuyên bố dự án có thể khôi phục nó về sau.
 
+## Lifetime và mutation currentness
+
+Nguyên tắc canonical là: **cache stable orientation; revalidate mutation-relevant
+authority và volatile execution facts tại use boundary**. Tối ưu startup không được
+đo bằng số bước ít nhất; nó phải loại bỏ replay thừa mà vẫn đặt kiểm tra ở đúng lifetime
+và nơi dữ kiện được dùng.
+
+Bốn lifetime có trách nhiệm riêng:
+
+1. **SESSION — orientation.** Khi bắt đầu làm việc với repository hoặc tiếp tục bằng
+   một phiên/agent khác, agent xác lập project, constitution, lifecycle và context
+   orientation cần thiết từ canonical evidence. Trong cùng phiên, orientation ổn định
+   có thể được tái sử dụng khi evidence nền vẫn current; một chat message mới không tự
+   làm mất hiệu lực orientation. Không persist `SESSION_VALID`, global boot cache hay
+   session authority flag.
+2. **REQUEST — intent/risk classification.** Với mỗi request, agent phân loại đủ để
+   biết đây là explanatory/read-only inspection hay durable/mutating work. Phân loại
+   này chỉ phục vụ routing sớm, không phải task, permission hoặc completion authority.
+   Read-only work có thể dừng sau orientation và classification đủ dùng.
+3. **TASK — activation/admission.** Durable hoặc mutating work dùng canonical task
+   ledger hiện có với owner, exact scope, base/currentness, Capacity Gate, acceptance
+   và handoff. Task-local `Orient` của workflow vẫn có lifecycle riêng và không bị
+   session orientation thay thế. Chuyển phiên/account không tạo task mới: successor
+   tiếp tục cùng task khi clean committed checkpoint và current task authority chứng
+   minh được phép tiếp tục.
+4. **MUTATION — currentness barrier.** Ngay trước protected mutation batch hoặc
+   transaction, agent revalidate các fact biến động mà mutation thực sự dựa vào. Đây
+   là recurring barrier tại use boundary, không phải full boot trước từng edit hoặc
+   keystroke.
+
+Mutation currentness barrier phải kiểm các mục applicable:
+
+- canonical task vẫn tồn tại và cho phép continuation; owner, scope và writable scope
+  vẫn khớp;
+- Capacity envelope và acceptance vẫn bao phủ batch sắp ghi;
+- task base/currentness hợp lệ theo chính task-ledger continuation semantics hiện hành;
+- current HEAD, source target và user worktree changes liên quan chưa làm assumption
+  của batch stale;
+- matching intent, permission, confirmation và transaction gate vẫn hợp lệ;
+- Lifecycle, Genesis hoặc Context Memory health khi mutation phụ thuộc vào authority
+  tương ứng.
+
+HEAD equality chỉ là freshness evidence, không phải lock. Không áp invariant giả
+`base_commit == original session HEAD`; canonical continuation/rebind của task ledger
+quyết định base hợp lệ. Revalidation được kích hoạt bởi evidence/event như pause-resume
+trước mutation tiếp theo, session/agent continuation, known owner/agent/source
+publication, task rebind, active-task authority đổi, lifecycle/Genesis/Context state
+đổi, hoặc bước vào protected mutation boundary có assumption có thể stale. Không dùng
+TTL tùy ý và không replay toàn bộ boot chỉ vì thời gian trôi qua.
+
+Nếu successor nhận clean committed checkpoint và current authority đầy đủ, nó tiếp
+tục cùng task từ repository evidence mà không cần lịch sử chat. Nếu state inherited
+dirty, uncommitted, ambiguous, contradictory, unexpectedly diverged hoặc không chứng
+minh được current authority, agent phải fail closed bằng `STOP_AND_REPORT`. Session hay
+account count chỉ là best-effort diagnostic telemetry, không phải correctness gate và
+không được dùng làm task identity.
+
+FAST/read-only path được giảm ceremony theo authority thực sự cần. Mọi mutating FAST
+path vẫn phải qua task admission khi contract yêu cầu, mutation currentness barrier và
+permission/safety gate hiện hành. Contract này không tạo preflight database, startup
+state machine, task authority thứ hai hoặc router mới.
+
 ## Điều kiện bắt buộc lưu vật lý
 
 Tạo hoặc cập nhật durable artifact khi công việc:
