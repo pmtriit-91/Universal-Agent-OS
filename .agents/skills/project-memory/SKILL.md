@@ -28,4 +28,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `startup-opt-01-lifetime-currentness` — Clarify startup lifetimes and mutation currentness (owner: `Agent OS Codex`, base: `8e9e38653a7e`)
+- `startup-opt-01-lifetime-currentness` — Clarify startup lifetimes and mutation currentness (owner: `Agent OS Codex`, base: `b0ca3da978ba`)
