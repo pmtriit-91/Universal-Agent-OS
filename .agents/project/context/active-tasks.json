@@ -12,10 +12,10 @@
         ".agents/AGENTS.md",
         ".agents/_manifest/base-release-manifest.json"
       ],
-      "base_commit": "de3671a8ec24bba5a723bd4df933217c02359971",
+      "base_commit": "8e9e38653a7e03e61aa15ccf94945f89ef92e19f",
       "status": "active",
       "claimed_at": "2026-09-05T01:31:39Z",
-      "updated_at": "2026-09-05T01:37:53Z",
+      "updated_at": "2026-09-05T01:42:15Z",
       "evidence": [
         ".agents/project/context/warm.json",
         "docs/work-governance-contract.md",
