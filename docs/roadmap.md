@@ -617,6 +617,133 @@ Charter và finite decomposition:
 
 Mục đích: học từ kết quả mà không tự sửa đổi Core một cách thiếu an toàn.
 
+Trạng thái kiến trúc tiền kích hoạt: **FROZEN** theo Team Lead adjudication
+`TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`; AOS-18 vẫn
+`UNOPENED`. Contract này giữ nguyên purpose, thứ tự và exit intent, không tạo charter,
+task hoặc implementation authority.
+
+**PHASE ESSENCE:** Agent OS suy ra analytical claim hữu hạn, có thể review từ
+canonical execution evidence về outcome, pattern lặp lại và chất lượng
+routing/plan/memory; uncertainty được bảo toàn và learning luôn non-authoritative.
+
+**HUMAN OUTCOME:** Owner hiểu điều đã quan sát, điều lặp lại, evidence ủng hộ hoặc
+phản bác improvement hypothesis, cùng điều còn `UNKNOWN` hoặc `NOT IDENTIFIABLE`
+trước khi quyết định có cho behavioral change đi tiếp hay không.
+
+**AGENT OUTCOME:** Agent có thể evaluation canonical evidence theo nhu cầu, tham chiếu
+typed canonical subject, tách các chiều outcome, giữ confounder/uncertainty, dùng
+frozen deterministic corpus khi phù hợp, chỉ lưu sparse irreducible analytical fact
+khi đã được biện minh và đưa improvement input vào governed decision hiện có. Agent
+không được biến evaluation thành acceptance, proposal thành decision, score thành
+routing policy, shadow pass thành release, hoặc âm thầm đổi Core, policy, risk ceiling
+hay phase authority.
+
+Hai architecture root của AOS-18 là:
+
+- `AOS18-PAR-ROOT-01 — EPISTEMIC SEMANTICS & CLAIM CEILING`: định nghĩa nghĩa của
+  observation/claim, comparability, mức causal claim hợp lệ và lúc bắt buộc trả
+  `UNKNOWN` trước khi learning conclusion trở thành durable.
+- `AOS18-PAR-ROOT-02 — LEARNING NON-AUTHORITY & FAILURE ISOLATION`: learning,
+  evaluation và proposal state phải structurally non-authoritative; failure hoặc
+  corruption của chúng không được làm hỏng ordinary Agent OS continuity. `NEW_ROOT=YES`
+  chỉ áp dụng cho AOS-18 pre-activation architecture review và không reopen AOS-17.
+
+Epistemic contract:
+
+- Không dùng một scalar generic success/failure learning label. Factual terminal
+  disposition có thể tồn tại, nhưng evaluation phải tách `execution`, `task
+  completion`, `acceptance`, `safety/governance` và `owner outcome`; mỗi chiều có thể
+  độc lập là known, unknown hoặc not applicable.
+- Analytical claim tham chiếu typed canonical subjects như `task`, `attempt`,
+  `validation`, `mutation`, `handoff`, `incident`, `phase`, `eval_case`; một task
+  không mặc nhiên bằng một analytical episode và AOS-18 không tạo subject authority
+  trùng lặp.
+- Observation không chứng minh cause. Evaluation phân biệt factual observation/oracle
+  result, association/pattern, hypothesis, competing explanation, discriminating
+  evidence và causal identification chỉ khi thực sự được biện minh. `UNKNOWN` hoặc
+  `NOT IDENTIFIABLE` là evaluation result hợp lệ.
+- Phân biệt `REPEATED_OBSERVATION`, `RECURRING_PATTERN` và
+  `RECURRENCE_RATE_OR_PREVALENCE`. Pattern cần comparability, dedup, version và
+  confounder discipline; rate/prevalence cần denominator/exposure, nếu thiếu thì kết
+  quả là `UNKNOWN`. Chưa hardcode ngưỡng N.
+- Giữ riêng deterministic oracle result, producer/evaluator profile relation,
+  evaluator ancestry/correlation, human review và causal confidence. Chỉ dùng
+  `INDEPENDENT` khi evaluation-specific independence envelope đã khai báo được thỏa;
+  nếu không thì `UNKNOWN` hoặc `CORRELATION_NOT_ESTABLISHED`. Không sửa lại thuật ngữ
+  AOS-17 trong lịch sử.
+
+Durability mặc định là derive evaluation on demand từ canonical evidence hiện có,
+không tạo universal per-task Observation Record. Mỗi candidate fact phải được phân
+loại `DERIVABLE_LATER`, `MUST_CAPTURE_CONTEMPORANEOUSLY_IF_CLAIM_DEPENDS_ON_IT`,
+`MAY_REMAIN_UNKNOWN` hoặc `UNNECESSARY`. Sparse durable annotation chỉ hợp lệ khi fact
+không thể derive, durable claim phụ thuộc vật chất vào nó, fact không thể an toàn giữ
+unknown và privacy cost đã được biện minh. Quyết định physical durable analytical
+state vẫn bị chặn ở architecture decision gate; contract này chưa cấp quyền tạo schema
+hoặc storage.
+
+Authority topology bắt buộc:
+
+```text
+existing canonical authority
+  -> read-only/on-demand AOS18 evaluation
+  -> optional sparse analytical evidence khi đã biện minh
+  -> existing governed plan/challenge/decision
+  -> existing task/mutation/release authority
+```
+
+`evaluation != acceptance`; `proposal != decision`; `score != routing policy`;
+`finding != task authority`; `shadow pass != release`. Không có learning-specific
+approval authority hoặc direct learning-to-policy mutation path.
+
+Learning fail closed cho learning claim nhưng không trở thành dependency của ordinary
+continuity. Missing, corrupt hoặc stale analytical state có thể vô hiệu hoặc hạ claim,
+nhưng tự nó không được block boot, normal task continuation, mutation authority,
+orchestration recovery, rollback hoặc release rollback; learning index không phải boot
+authority.
+
+Privacy dùng nguyên tắc **MINIMIZE BEFORE COLLECTION**. Durable allowlist ưu tiên
+opaque canonical ID, evidence/source hash hiện có, bounded reason code,
+workflow/capability ID, version/config identity có liên quan, coarse outcome dimension,
+claim/hypothesis status và chỉ confounder metadata liên quan hypothesis. Mặc định cấm
+raw conversation, raw prompt, private chain-of-thought/scratchpad, credential/secret,
+dữ liệu private không cần thiết, task title, arbitrary literal project path, free-form
+error dump, account/session ID và broad future-proof telemetry. Feature combination
+cũng phải privacy review; `UNKNOWN` tốt hơn thu thập dữ liệu riêng tư không được biện
+minh.
+
+Model, host và session chỉ là execution-context confounder, không phải task identity
+hay authority. Exact model/version chỉ được giữ khi đã có hợp lệ, liên quan vật chất
+và privacy-safe; model family hoặc unknown đều hợp lệ. Không tạo account census,
+session identity infrastructure hoặc host-instance tracking.
+
+Shadow/counterfactual ưu tiên frozen synthetic/adversarial corpus với exact legitimate
+input và expected behavior. Historical exact replay chỉ hợp lệ nếu original input đã
+tồn tại dưới durable authority; không reconstruct “same prompt” từ task title, handoff,
+memory hay inferred intent, và không thêm prompt logging để replay. Counterfactual route
+selection không chứng minh counterfactual task outcome.
+
+`ROUTER-SEM-01` được giữ làm AOS-18 evaluation seed: source-proven semantic mismatch,
+có synthetic wrong-selection evidence, field impact `UNKNOWN / NOT VERIFIED`, không
+phải pre-AOS18 remediation blocker. Resolver không được dùng làm ground-truth oracle
+của chính nó; contract này không sửa resolver.
+
+Future charter chỉ được project sequence hữu hạn sau, không tạo task trước activation:
+
+```text
+S0 Authority Reuse Map
+-> S1 Epistemic Contract
+-> S2 Irreducible Field + Privacy Proof
+-> D0 Architecture / Durability Decision Gate
+-> I1 Smallest falsifiable ROUTER-SEM-01 read-only evaluator over frozen corpus
+-> I2 Routing/plan/memory diagnosis after observability contract holds
+-> G1 Proposal into existing governed decision path
+-> G2 Privacy / recovery / learning-failure isolation
+-> V1 Shadow/regression + Cumulative Phase Review
+```
+
+Không có durable learning schema hoặc engine trước `D0`. Scale/load/large-dataset proof
+vẫn thuộc AOS-19 trừ khi có dependency evidence mới.
+
 Công việc:
 
 - Outcome telemetry đã redaction và review chất lượng quyết định.

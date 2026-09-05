@@ -311,6 +311,20 @@ Trước khi activate major plan hoặc đổi thứ tự phase, phải ghi:
 Blocker ngăn activation. Material risk phải có owner hoặc mitigation. Follow-up được
 đặt vào đúng phase sau thay vì ngắt công việc đang hoạt động.
 
+## Revalidation kiến trúc ngay trước major phase
+
+Roadmap tiếp tục là authority cho purpose, thứ tự và exit gate của major phase. Khi
+platform đã tiến hóa vật chất kể từ lúc phase được lập, trước activation phải thực
+hiện một lượt revalidation kiến trúc just-in-time cho đúng một major phase kế tiếp.
+Lượt này phải đối chiếu capability hiện có, assumption triển khai có thể stale,
+authority duplication, safety boundary, dependency/currentness, alternative đáng tin,
+minimum sufficient architecture cùng unknown/blocker còn mở.
+
+Revalidation ưu tiên canonical evidence hiện hành, không viết lại evidence lịch sử,
+không redesign chỉ vì novelty và không tự activate phase. Architecture kết quả phải
+được freeze trước khi implementation authority được cấp; review không tạo governance
+subsystem, roadmap hoặc phase authority thứ hai.
+
 ## Final Review Gate sau mỗi workstep
 
 Trước checkpoint, commit hoặc handoff của mỗi workstep, agent phải thực hiện một lượt

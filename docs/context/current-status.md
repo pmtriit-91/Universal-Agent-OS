@@ -9,6 +9,16 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
+- **`AOS18 PRE-ACTIVATION ARCHITECTURE FROZEN` — AOS-18 vẫn `UNOPENED`.** Team Lead
+  final adjudication `TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`
+  kết thúc review chain Codex → Red → Opus → Blue → Team Lead và canonicalize
+  `AOS18-PAR-ROOT-01` (epistemic semantics/claim ceiling) cùng
+  `AOS18-PAR-ROOT-02` (learning non-authority/failure isolation). Architecture đã sẵn
+  sàng cho opening adjudication về sau; `aos18_opened=false`, chưa có AOS-18 phase
+  charter, task graph, schema, engine, telemetry instrumentation hoặc implementation
+  authority. Next action là Team Lead opening/currentness audit sau canonicalization;
+  roadmap giữ architecture constraint và work-governance giữ generic JIT rule.
+
 - **`AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
   `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact accepted HEAD
   `69117848c23574654c82fbc1df628cdac140aec3` và accept W6 final phase-exit. Graph

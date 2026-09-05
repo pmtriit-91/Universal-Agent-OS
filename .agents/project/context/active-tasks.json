@@ -1,7 +1,28 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos18-par02-canonical-architecture-freeze",
+      "title": "Canonicalize the final AOS18 pre-activation architecture contract",
+      "owner": "Agent OS Codex",
+      "scope": [
+        "docs/work-governance-contract.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "293c017ca1453497403ccba0568407082fbf1905",
+      "status": "active",
+      "claimed_at": "2026-09-05T03:28:02Z",
+      "updated_at": "2026-09-05T03:28:02Z",
+      "evidence": [
+        "docs/work-governance-contract.md",
+        "docs/roadmap.md",
+        "docs/context/current-status.md",
+        "docs/evolution/aos-17/decisions/team-lead-final-acceptance.md"
+      ]
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
