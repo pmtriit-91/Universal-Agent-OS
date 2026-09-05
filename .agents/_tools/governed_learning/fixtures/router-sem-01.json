@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "corpus_id": "ROUTER-SEM-01-v1",
+  "origin": "synthetic",
+  "oracle_basis": "workflow-registry load_conditions and forbidden_when; labels fixed independently of resolver output",
+  "cases": [
+    {
+      "case_id": "case-1",
+      "input": "Review this implementation plan; audit only, do not implement.",
+      "expected_workflow": "reviewer",
+      "phenomenon": "audit-scope"
+    },
+    {
+      "case_id": "case-2",
+      "input": "Review the refactoring plan; do not refactor or implement.",
+      "expected_workflow": "reviewer",
+      "phenomenon": "audit-scope"
+    },
+    {
+      "case_id": "case-3",
+      "input": "Implement the approved bounded code change.",
+      "expected_workflow": "executor",
+      "phenomenon": "positive-control"
+    },
+    {
+      "case_id": "case-4",
+      "input": "Plan a new feature before coding.",
+      "expected_workflow": "planner",
+      "phenomenon": "positive-control"
+    },
+    {
+      "case_id": "case-5",
+      "input": "Fix a concrete runtime failure.",
+      "expected_workflow": "debugging",
+      "phenomenon": "positive-control"
+    },
+    {
+      "case_id": "case-6",
+      "input": "Review code without changes.",
+      "expected_workflow": "reviewer",
+      "phenomenon": "positive-control"
+    }
+  ]
+}

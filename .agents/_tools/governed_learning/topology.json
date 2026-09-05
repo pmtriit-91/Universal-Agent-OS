@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "domain": "governed-learning",
+  "public_facade": "_tools/governed_learning/router_eval.py",
+  "entries": [
+    {
+      "entrypoint": "_tools/governed_learning/router_eval.py",
+      "owner": "governed-learning",
+      "role": "opt-in-read-only-synthetic-workflow-evaluation",
+      "depends_on": [
+        "_tools/agent_os_resolver.py",
+        "routing/workflow-registry.json"
+      ],
+      "focused_shard": "_tools/governed_learning/test_router_eval.py"
+    }
+  ]
+}
