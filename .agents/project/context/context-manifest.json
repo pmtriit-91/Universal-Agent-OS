@@ -38,7 +38,7 @@
       "format": "context-store-json",
       "load_policy": "just-in-time",
       "authority": "project-decision",
-      "content_sha256": "8e84f9c3562f5d4b3b58d5e2c3ad539bfd2af85eef6ff86c85032f499370c3bf",
+      "content_sha256": "4876c4a9d9fcb390597f764933acf251a9ebbbdd1515bcf67cb41b62966bd94a",
       "canonical_keys": [
         "decisions",
         "architecture",
@@ -71,6 +71,6 @@
     "cold_max_records": 5000,
     "projection_max_bytes": 16384
   },
-  "refreshed_at": "2026-09-04T10:14:39Z",
-  "refreshed_commit": "8cf7f8c24d370dbcce24bf4c2e0e973d04e61cef"
+  "refreshed_at": "2026-09-05T01:30:05Z",
+  "refreshed_commit": "dae43732c3456c805fae5a06d89becb804cfddac"
 }
