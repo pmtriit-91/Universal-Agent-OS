@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos18-s0-authority-reuse",
-      "title": "S0 — kiểm kê authority và activate finite execution plan",
-      "owner": "codex",
-      "scope": [
-        "docs/evolution/aos-18/analysis/execution-plan.md",
-        "docs/evolution/aos-18/analysis/s0-authority-reuse-map.md",
-        "docs/evolution/aos-18/phase-charter.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md"
-      ],
-      "base_commit": "3a29fbdf73dbe042babfc6e0a7c0d8be334fa7e8",
-      "status": "active",
-      "claimed_at": "2026-09-05T09:34:41Z",
-      "updated_at": "2026-09-05T09:34:41Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "bbdb7faf7d567d07bf3df6cc58b216b394c3058b94dd124f917c624f036ee14b"
+    "sha256": "62630c8617866eef77b3ec1d148f5db274c8ee9f116f2401e455a60f7e5df80f"
   }
 }

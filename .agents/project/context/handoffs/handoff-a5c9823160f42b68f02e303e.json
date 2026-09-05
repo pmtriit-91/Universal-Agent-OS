@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a5c9823160f42b68f02e303e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos18-s0-authority-reuse",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "ab448099c296fb5a18ce2c325d00c65590edf46b",
+  "created_at": "2026-09-05T09:37:23Z",
+  "verified_outcomes": [
+    "S0 authority reuse map và finite subplans đã đối chiếu source; không analytical schema/engine."
+  ],
+  "unresolved_risks": [],
+  "next_action": "S1 — Epistemic Contract theo full-goal authority.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-18/analysis/execution-plan.md",
+      "sha256": "c96d367362b2b33f7f34f5e29639d8b3bea4f50592711b7915325ababb0a11ed",
+      "git_commit": "ab448099c296fb5a18ce2c325d00c65590edf46b"
+    },
+    {
+      "path": "docs/evolution/aos-18/analysis/s0-authority-reuse-map.md",
+      "sha256": "e784b5968c1501295fe433738b0d1357f742a7cfe890c0e6277415372be52d3d",
+      "git_commit": "ab448099c296fb5a18ce2c325d00c65590edf46b"
+    }
+  ],
+  "content_sha256": "926371cccaea9b4a14617e5e5293f34d94ab14b490aa3166e1dd8938916fc5a2"
+}
