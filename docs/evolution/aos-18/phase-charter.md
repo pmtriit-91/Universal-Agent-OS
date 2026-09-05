@@ -165,7 +165,7 @@ giải quyết trong frozen scope; không tự nâng risk ceiling hoặc mở ph
 
 **Current execution: S0 → S1 → S2 → D0 đã verified/decided** theo linked artifacts.
 [I1 evaluator](analysis/i1-router-evaluator.md) LOCAL-VERIFIED: 2/6 synthetic mismatches,
-13 tests PASS; resolver không đổi. **Next canonical action: I2 — diagnosis.** D0 chọn zero persistent
+13 tests PASS; resolver không đổi. [I2a plan diagnosis](analysis/i2a-plan-diagnosis.md) verified; next I2b memory diagnosis. D0 chọn zero persistent
 analytical state. Opening receipt vẫn chỉ chứng minh opening, không S0 completion.
 
 Opening envelope: một outcome, ba semantic paths (charter, current-status, roadmap),

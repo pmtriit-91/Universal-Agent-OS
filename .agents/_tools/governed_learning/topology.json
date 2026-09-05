@@ -12,6 +12,23 @@
         "routing/workflow-registry.json"
       ],
       "focused_shard": "_tools/governed_learning/test_router_eval.py"
+    },
+    {
+      "entrypoint": "_tools/governed_learning/inputs.py",
+      "owner": "governed-learning",
+      "role": "bounded-explicit-git-evidence-input",
+      "depends_on": [],
+      "focused_shard": "_tools/governed_learning/test_plan_diagnosis.py"
+    },
+    {
+      "entrypoint": "_tools/governed_learning/plan_diagnosis.py",
+      "owner": "governed-learning",
+      "role": "read-only-plan-structure-and-evidence-gap-diagnosis",
+      "depends_on": [
+        "_tools/governed_learning/inputs.py",
+        "_tools/governed_reasoning/contracts.py"
+      ],
+      "focused_shard": "_tools/governed_learning/test_plan_diagnosis.py"
     }
   ]
 }

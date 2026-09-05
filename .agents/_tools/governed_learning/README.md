@@ -14,3 +14,9 @@ background work. No ordinary runtime imports this module. Results go to stdout;
 publication/persistence must use existing governed evidence paths and authority.
 Missing, corrupt or changed inputs invalidate analysis only. Updating oracle inputs
 requires deliberate corpus review and version/pin update, not relabeling to pass.
+
+Plan diagnosis: `python3 -B .agents/_tools/governed_learning/plan_diagnosis.py
+--subject .agents/project/reasoning/receipts/plan-<24hex>.json --sha256 <file-sha256>`.
+Use a single line. The explicit subject must match committed HEAD bytes and project ID.
+It reports structural dependency/evidence gaps, not plan utility or acceptance.
+No free-form action, title or exception is emitted. `--root` selects a repository.
