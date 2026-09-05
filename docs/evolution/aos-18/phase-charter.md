@@ -4,7 +4,8 @@ Trạng thái: **OPENED / ACTIVE — full-goal execution**.
 Execution authority: `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05`;
 [kế hoạch thực thi](analysis/execution-plan.md), [S0 authority reuse](analysis/s0-authority-reuse-map.md),
 [S1 epistemic contract](analysis/s1-epistemic-contract.md),
-[S2 field/privacy proof](analysis/s2-field-privacy-proof.md).
+[S2 field/privacy proof](analysis/s2-field-privacy-proof.md),
+[D0 decision](decisions/d0-architecture-durability.md).
 Opening record bên dưới giữ phạm vi tại thời điểm mở; full-goal authority cho phép S0–V1
 với task/gate riêng và Team Lead giữ final acceptance.
 Ngày mở: 2026-09-05. Owner: project owner; executor opening: Codex.
@@ -21,7 +22,7 @@ execution boundary, không tạo roadmap hoặc analytical authority thứ hai.
 [Work governance](../../work-governance-contract.md) sở hữu lifecycle/gate;
 [current status](../../context/current-status.md) sở hữu current state;
 [task ledger](../../../.agents/project/context/active-tasks.json) sở hữu task/owner/base.
-Task opening: `aos18-phase-opening-materialization`. Không claim task S0 trong packet này.
+Task opening: `aos18-phase-opening-materialization`. Không claim task S0 trong opening packet.
 
 Mission alignment: phục vụ individual software owner/maintainer đã xác nhận trong
 [Genesis](../../../.agents/project/genesis.json), giúp hiểu evidence và uncertainty
@@ -162,8 +163,9 @@ schema trước D0, privacy justification thiếu, claim vượt evidence hoặc
 Team Lead adjudication khi material architecture/authority/claim conflict không thể
 giải quyết trong frozen scope; không tự nâng risk ceiling hoặc mở phase kế tiếp.
 
-**Next canonical action: S0 — Authority Reuse Map.** S0 chưa thực hiện; dừng sau
-opening materialization để Team Lead audit. Không dùng opening receipt làm S0 completion.
+**Current execution: S0 → S1 → S2 → D0 đã verified/decided** theo linked artifacts.
+**Next canonical action: I1 — frozen read-only evaluator.** D0 chọn zero persistent
+analytical state. Opening receipt vẫn chỉ chứng minh opening, không S0 completion.
 
 Opening envelope: một outcome, ba semantic paths (charter, current-status, roadmap),
 source/test/data growth 0, docs growth tối đa 220 dòng; primitive need/max paths 3,
