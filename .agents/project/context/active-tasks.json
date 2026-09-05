@@ -1,7 +1,22 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos18-s1",
+      "title": "S1 — Epistemic Contract",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-18/analysis/s1-epistemic-contract.md",
+        "docs/evolution/aos-18/phase-charter.md"
+      ],
+      "base_commit": "ace4a7b02e3d052715b195848dc655ffdc289116",
+      "status": "active",
+      "claimed_at": "2026-09-05T09:37:59Z",
+      "updated_at": "2026-09-05T09:37:59Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

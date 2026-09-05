@@ -2,7 +2,8 @@
 
 Trạng thái: **OPENED / ACTIVE — full-goal execution**.
 Execution authority: `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05`;
-[kế hoạch thực thi](analysis/execution-plan.md), [S0 authority reuse](analysis/s0-authority-reuse-map.md).
+[kế hoạch thực thi](analysis/execution-plan.md), [S0 authority reuse](analysis/s0-authority-reuse-map.md),
+[S1 epistemic contract](analysis/s1-epistemic-contract.md).
 Opening record bên dưới giữ phạm vi tại thời điểm mở; full-goal authority cho phép S0–V1
 với task/gate riêng và Team Lead giữ final acceptance.
 Ngày mở: 2026-09-05. Owner: project owner; executor opening: Codex.
