@@ -13,7 +13,6 @@ TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from agent_os_genesis import doctor as genesis_doctor
 from agent_os_genesis_transactions import GenesisService
 from context_memory.task_ledger import scopes_overlap
 from lifecycle.binding_validation import validate_binding
@@ -38,8 +37,8 @@ def inspect_project_authority(agent_root: Path) -> dict[str, Any]:
         return {"available": False, "reason_codes": ["BINDING_UNAVAILABLE"]}
     if not isinstance(binding, dict) or validate_binding(binding)[0]:
         return {"available": False, "reason_codes": ["BINDING_INVALID"]}
-    genesis = genesis_doctor(agent_root)
-    projection = GenesisService(agent_root).projection_status()
+    health = GenesisService(agent_root).health()
+    genesis, projection = health["source"], health["projection"]
     available = bool(genesis.get("ok") and genesis.get("state") == "confirmed" and projection.get("ok") is True and projection.get("state") == "confirmed")
     reasons = list(dict.fromkeys([*genesis.get("reason_codes", []), *projection.get("reason_codes", [])]))
     return {"available": available, "project_id": binding.get("project_id"), "binding_sha256": hashlib.sha256(binding_path.read_bytes()).hexdigest(), "genesis_revision": genesis.get("revision"), "genesis_source_sha256": genesis.get("source_sha256"), "reason_codes": [] if available else reasons or ["GENESIS_UNAVAILABLE"]}

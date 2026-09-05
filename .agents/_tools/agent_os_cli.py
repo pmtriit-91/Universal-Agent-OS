@@ -30,7 +30,6 @@ from agent_os_domain import (
     skills_list,
     usage_review,
 )
-from agent_os_genesis import doctor as genesis_doctor
 from agent_os_genesis_transactions import GenesisService
 from agent_os_lifecycle import doctor
 from agent_os_publication import audit as publication_audit
@@ -440,8 +439,8 @@ def main() -> None:
     elif args.area == "genesis":
         service = GenesisService()
         if args.action == "doctor":
-            result = genesis_doctor()
-            result["projection"] = service.projection_status()
+            health = service.health()
+            result = {**health["source"], "projection": health["projection"]}
             result["constitutional_authority_available"] = (
                 result.get("state") == "confirmed"
                 and result["projection"].get("ok") is True

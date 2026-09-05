@@ -78,6 +78,9 @@ def commit_exists(service: Any, commit: str) -> bool:
     engine = _engine()
     if not engine.FULL_COMMIT.fullmatch(commit):
         return False
+    reader = _reader_for(service)
+    if reader is not None:
+        return reader.commit_exists(commit)
     try:
         result = subprocess.run(
             ["git", "cat-file", "-e", f"{commit}^{{commit}}"],

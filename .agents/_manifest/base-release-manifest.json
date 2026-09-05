@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "startup-opt-01-working-baseline",
-  "created_at": "2026-09-05T01:37:08Z",
+  "release_id": "process-remediation-working-baseline",
+  "created_at": "2026-09-05T08:45:02Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f8fe772096462deb0b932cc506c3851fb5c7a011"
+    "created_from_repository_head": "9b9dea8f802fdb6fbff96d9717fcfb530551a4d6"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "ec79d419097defc62caada377808f8eabf9212967f0d23829717ff3c76cd82e7"
+      "sha256": "9050a3ffba91119ca334b081a7e8eed08bf99aa87b153f5dcbec422fcc0f9a7f"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -210,7 +210,7 @@
     {
       "path": "_tools/agent_os_genesis_transactions.py",
       "type": "file",
-      "sha256": "7ad6e83341ca7a7bdc40d052232b31d41cf760d3fd96a3f7dfbb3712e61f6037"
+      "sha256": "3749334d74d50bdf6208838b17ac9c167c042a98b692e082b9cacccd999bae44"
     },
     {
       "path": "_tools/agent_os_lifecycle.py",
@@ -420,12 +420,12 @@
     {
       "path": "_tools/context_memory/evidence.py",
       "type": "file",
-      "sha256": "217e08c387a1a1096dd9971083303bd7a6933b89df99d354be1a10ba96c20077"
+      "sha256": "6e1e4bcec10108459f7317f8217837754022f4c7646b53304e7f36d780c869f5"
     },
     {
       "path": "_tools/context_memory/git_batch.py",
       "type": "file",
-      "sha256": "cb89c66e56fffe544da23d6d8def2b78c4ebafa33219b94852f3dc791d78a93a"
+      "sha256": "26aa8035415fd1724bc1ccb3f9ead039b0b0d42fe918c319a30373b021d93a56"
     },
     {
       "path": "_tools/context_memory/handoff_validation.py",
@@ -448,9 +448,14 @@
       "sha256": "bf50baab6f936d3029227931e4884d19b56b17f9c01ce6cbecaceea75f6eb50a"
     },
     {
+      "path": "_tools/context_memory/test_commit_batch.py",
+      "type": "file",
+      "sha256": "20bbe1594c849b7bb07881630e1f3d885f6d59a870e3c6273f44d36b9b60acf7"
+    },
+    {
       "path": "_tools/context_memory/test_deep_batch.py",
       "type": "file",
-      "sha256": "9a3155cf4dcdf4706ccc0be49e7093c00f8c11180fec0b98dd8e87c10712468e"
+      "sha256": "122d0d0c45e081f7786d397b2c3b45461baf72f827d02abbe653a63d889868ca"
     },
     {
       "path": "_tools/context_memory/test_deep_cache.py",
@@ -1020,7 +1025,7 @@
     {
       "path": "_tools/governed_reasoning/authority.py",
       "type": "file",
-      "sha256": "e8669420dc3db376103e81edd82066dffbfc2796b1b48f41b29ce7b1e0cf524b"
+      "sha256": "2f8ccc93713e96615038344decdc825374119434b271b56fb5ffdabe72e2a5a6"
     },
     {
       "path": "_tools/governed_reasoning/challenge.py",
@@ -1170,7 +1175,7 @@
     {
       "path": "_tools/lifecycle/health.py",
       "type": "file",
-      "sha256": "8609e7382fbd201fa01e9329f546d306e208019385369ee98af368ce4208fb58"
+      "sha256": "960496eac0df60fb49e239cf08323a21bd7a40f391ec0369585b471026979233"
     },
     {
       "path": "_tools/lifecycle/release_tree.py",
@@ -1243,6 +1248,11 @@
       "sha256": "1e4768b9f9227004cab9dd5c79a18e4d83d0036f3511e2aaee34ae73c3e0deaa"
     },
     {
+      "path": "_tools/lifecycle/test_validation_composition.py",
+      "type": "file",
+      "sha256": "85d22f95a20d5d54915b667c66526effc49394c8b938caf24ba38850f2e50cfc"
+    },
+    {
       "path": "_tools/lifecycle/topology.json",
       "type": "file",
       "sha256": "a84ca4f36ef25253760ba6f45d3fe180577c233631b0bbf9762728c0a5a11425"
@@ -1290,7 +1300,7 @@
     {
       "path": "_tools/multi_agent_orchestration/authority.py",
       "type": "file",
-      "sha256": "d16de0f625e51aef9053fd36bc5e58d7874580d5c3a8c14bae1468579c443f98"
+      "sha256": "9456abd0c270ee2d50e6c5d63c825ef2ffa70bea9b6e4bef8da911f1516b3740"
     },
     {
       "path": "_tools/multi_agent_orchestration/capacity.py",
@@ -1858,6 +1868,11 @@
       "sha256": "17b7de34957e4af92854bbf80cdcdc771397af2dc97d26dc48b472414c41e98c"
     },
     {
+      "path": "_tools/project_genesis/test_health_composition.py",
+      "type": "file",
+      "sha256": "19cf8d91b1d530543535e54205f385aa5e57dfe8c02e9d5afe4ede6510581413"
+    },
+    {
       "path": "_tools/project_genesis/test_lifecycle_contracts.py",
       "type": "file",
       "sha256": "7f840d47657afb3f85b5b8c0ea90ff0b7864820742a1805da355fd91b10afcd6"
@@ -1980,7 +1995,7 @@
     {
       "path": "_tools/validate-routing-sync.py",
       "type": "file",
-      "sha256": "deffa932c90afd46935f200c35ccbb314073e0ead350d461dee13616ad86a877"
+      "sha256": "ba2a6666b2a337415def4be571832793f2cef6aac530cb9105de11f5d59966d2"
     },
     {
       "path": "_tools/verify-manifest.py",
@@ -2385,7 +2400,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "e0a6fa816ced1c7efd1484b99be96e673a2e79bacf95084c8f3d9650f54e8ef1"
+      "sha256": "e5106380a0468566004c491aa1d1964f56b4bfddf2e1a3d7102eaf1cc14aaf8a"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
@@ -2880,7 +2895,7 @@
     {
       "path": "workflows/executor.md",
       "type": "file",
-      "sha256": "3d5d6a85be1a8f89690a02943dfe9ab5c565607c703f12385cade873a40c3298"
+      "sha256": "48df946b97730c03f529ddcd0488739c05c5cd8d0e245fa20a5750f81594f4c8"
     },
     {
       "path": "workflows/fast-task-loop.md",

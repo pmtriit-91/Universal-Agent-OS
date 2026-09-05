@@ -49,6 +49,10 @@ class Reader:
         self.calls.append(("ancestor", commit))
         return True
 
+    def commit_exists(self, commit: str) -> bool:
+        self.calls.append(("exists", commit))
+        return True
+
     def blob_bytes(self, commit: str, relative: str) -> bytes:
         self.calls.append((commit, relative))
         return b"payload"
@@ -83,6 +87,7 @@ def case_scope_routes_helpers(root: Path) -> bool:
         with evidence.deep_batch_reader(service) as reader:
             valid = (
                 evidence.head(service) == COMMIT
+                and evidence.commit_exists(service, COMMIT)
                 and evidence.commit_is_ancestor(service, COMMIT)
                 and evidence.git_blob_bytes(service, COMMIT, "proof") == b"payload"
             )

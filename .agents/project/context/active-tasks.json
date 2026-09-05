@@ -1,7 +1,85 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "process-remediation-git-validation",
+      "title": "Giảm tạo tiến trình Git trong validation, giữ nguyên predicate và failure semantics",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/context_memory/git_batch.py",
+        ".agents/_tools/context_memory/evidence.py",
+        ".agents/_tools/context_memory/test_deep_batch.py",
+        ".agents/_tools/context_memory/test_commit_batch.py",
+        "docs/evidence/process-remediation.md"
+      ],
+      "base_commit": "9b9dea8f802fdb6fbff96d9717fcfb530551a4d6",
+      "status": "active",
+      "claimed_at": "2026-09-05T08:32:01Z",
+      "updated_at": "2026-09-05T08:32:01Z",
+      "evidence": []
+    },
+    {
+      "id": "process-remediation-validation-composition",
+      "title": "Loại kiểm tra vendor/skill lặp trong routing invocation",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/validate-routing-sync.py",
+        ".agents/_tools/lifecycle/test_validation_composition.py"
+      ],
+      "base_commit": "9b9dea8f802fdb6fbff96d9717fcfb530551a4d6",
+      "status": "active",
+      "claimed_at": "2026-09-05T08:37:21Z",
+      "updated_at": "2026-09-05T08:37:21Z",
+      "evidence": []
+    },
+    {
+      "id": "process-remediation-executor-contract",
+      "title": "Làm rõ execution handles, evidence reuse và reviewer intake",
+      "owner": "codex",
+      "scope": [
+        ".agents/workflows/executor.md",
+        "docs/work-governance-contract.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "9b9dea8f802fdb6fbff96d9717fcfb530551a4d6",
+      "status": "active",
+      "claimed_at": "2026-09-05T08:37:28Z",
+      "updated_at": "2026-09-05T08:37:28Z",
+      "evidence": []
+    },
+    {
+      "id": "process-remediation-genesis-composition",
+      "title": "Kiểm Genesis source một lần trong mỗi health composition",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/agent_os_genesis_transactions.py",
+        ".agents/_tools/lifecycle/health.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/governed_reasoning/authority.py",
+        ".agents/_tools/multi_agent_orchestration/authority.py",
+        ".agents/_tools/project_genesis/test_health_composition.py"
+      ],
+      "base_commit": "9b9dea8f802fdb6fbff96d9717fcfb530551a4d6",
+      "status": "active",
+      "claimed_at": "2026-09-05T08:39:56Z",
+      "updated_at": "2026-09-05T08:39:56Z",
+      "evidence": []
+    },
+    {
+      "id": "process-remediation-eval-integration",
+      "title": "Đăng ký ba regression shard vào eval runner hiện có",
+      "owner": "codex",
+      "scope": [
+        ".agents/evals/agent-os-evals.json"
+      ],
+      "base_commit": "9b9dea8f802fdb6fbff96d9717fcfb530551a4d6",
+      "status": "active",
+      "claimed_at": "2026-09-05T08:41:47Z",
+      "updated_at": "2026-09-05T08:41:47Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

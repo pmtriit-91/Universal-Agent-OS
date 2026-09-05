@@ -6,8 +6,10 @@ import os
 import queue
 import re
 import signal
+import stat
 import subprocess
 import threading
+from pathlib import Path
 from typing import Any
 
 FULL_COMMIT = re.compile(r"[0-9a-f]{40}")
@@ -69,6 +71,9 @@ class GitBatchObjectReader:
         self._lock = threading.Lock()
         self._head: str | None | object = _UNSET
         self._ancestry: dict[tuple[str, str], bool] = {}
+        self._commit_process: subprocess.Popen[bytes] | None = None
+        self._commit_closed = False
+        self._common_dir: Path | None | object = _UNSET
 
     def __enter__(self) -> GitBatchObjectReader:  # noqa: PYI034 - Python 3.10 compatible
         return self
@@ -161,6 +166,99 @@ class GitBatchObjectReader:
                 self._ancestry[key] = result is not None and result[0] == 0
             return self._ancestry[key]
 
+    def _replacement_free(self) -> bool:
+        """Batch only physical objects; replacement-aware checks stay one-shot.
+
+        Git caches replacement refs inside cat-file. Inspect the ref storage on
+        both sides of each request, without caching its contents or absence.
+        Unknown/custom storage takes the existing conservative subprocess path.
+        """
+        if os.environ.get("GIT_REPLACE_REF_BASE"):
+            return False
+        if self._common_dir is _UNSET:
+            result = self._run_git(["rev-parse", "--git-common-dir"])
+            self._common_dir = (
+                (Path(self.service.project_root) / os.fsdecode(result[1].strip())).resolve()
+                if result and result[0] == 0 and result[1].strip() else None
+            )
+        if not isinstance(self._common_dir, Path):
+            return False
+        try:
+            # lstat also catches dangling symlinks; unfamiliar storage is not
+            # evidence that replacements are absent.
+            for relative in ("refs/replace", "reftable"):
+                try:
+                    (self._common_dir / relative).lstat()
+                    return False
+                except FileNotFoundError:
+                    pass
+            packed = self._common_dir / "packed-refs"
+            try:
+                if not stat.S_ISREG(packed.lstat().st_mode):
+                    return False
+                with packed.open("rb") as stream:
+                    content = stream.read(1_048_577)
+            except FileNotFoundError:
+                content = b""
+            return len(content) <= 1_048_576 and b"refs/replace/" not in content
+        except OSError:
+            return False
+
+    def commit_exists(self, commit: str) -> bool:
+        """Check every object use, sharing a process but never an existence verdict."""
+        if FULL_COMMIT.fullmatch(commit) is None:
+            return False
+        with self._lock:
+            if self._commit_closed:
+                return False
+            if not self._replacement_free():
+                result = self._run_git(["cat-file", "-e", f"{commit}^{{commit}}"])
+                return result is not None and result[0] == 0
+            if self._commit_process is None:
+                try:
+                    self._commit_process = subprocess.Popen(
+                        ["git", "cat-file", "--batch-check"], cwd=self.service.project_root,
+                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                        env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"},
+                        **_process_options(),
+                    )
+                except OSError:
+                    self._commit_closed = True
+                    return False
+            process = self._commit_process
+            query = f"{commit}^{{commit}}".encode()
+            responses: queue.Queue[bytes | None] = queue.Queue(maxsize=1)
+
+            def exchange() -> None:
+                try:
+                    assert process.stdin is not None and process.stdout is not None
+                    process.stdin.write(query + b"\n")
+                    process.stdin.flush()
+                    responses.put(process.stdout.readline(256))
+                except (OSError, ValueError):
+                    responses.put(None)
+
+            threading.Thread(target=exchange, daemon=True).start()
+            try:
+                header = responses.get(timeout=self.timeout_seconds)
+            except queue.Empty:
+                header = None
+            missing = header == query + b" missing\n"
+            fields = header[:-1].split(b" ") if header and header.endswith(b"\n") else []
+            found = (
+                len(fields) == 3
+                and FULL_COMMIT.fullmatch(fields[0].decode("ascii", errors="replace"))
+                and fields[1] == b"commit" and fields[2].isdigit()
+            )
+            if missing or found:
+                if not self._replacement_free():
+                    result = self._run_git(["cat-file", "-e", f"{commit}^{{commit}}"])
+                    return result is not None and result[0] == 0
+                return bool(found)
+            self._commit_closed = True
+            _terminate_process_tree(process)
+            return False
+
     def blob_bytes(self, commit: str, relative: str) -> bytes | None:
         if FULL_COMMIT.fullmatch(commit) is None:
             return None
@@ -192,6 +290,14 @@ class GitBatchObjectReader:
             return payload
 
     def close(self) -> None:
+        if self._commit_process is not None and self._commit_process.poll() is None:
+            try:
+                assert self._commit_process.stdin is not None
+                self._commit_process.stdin.close()
+                self._commit_process.wait(timeout=min(self.timeout_seconds, 1))
+            except (OSError, subprocess.TimeoutExpired):
+                _terminate_process_tree(self._commit_process)
+        self._commit_closed = True
         if self._process is not None and self._process.poll() is None:
             try:
                 assert self._process.stdin is not None
@@ -200,3 +306,11 @@ class GitBatchObjectReader:
             except (OSError, subprocess.TimeoutExpired):
                 _terminate_process_tree(self._process)
         self._closed = True
+        for process in (self._commit_process, self._process):
+            if process is not None:
+                for stream in (process.stdin, process.stdout):
+                    if stream is not None:
+                        try:
+                            stream.close()
+                        except (OSError, ValueError):
+                            pass

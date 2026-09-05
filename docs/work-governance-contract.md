@@ -149,6 +149,34 @@ state machine, task authority thứ hai hoặc router mới.
 
 ## Điều kiện bắt buộc lưu vật lý
 
+### Evidence thực thi và intake giữa agent
+
+Executor giữ handle của tool đang chạy tới final exit hoặc cancellation được xác
+nhận; phải resume đúng operation theo host contract. Partial stdout, response đã
+yield hoặc thời gian chờ không chứng minh completion hay tổng runtime. Evidence ghi
+command/predicate, inputs/base liên quan, exit code và kết quả cần cho claim. Tìm và
+đọc phạm vi hữu hạn; output bị truncate phải được xem là chưa đọc đủ, không phải PASS.
+
+Một validation chỉ bao hàm validation khác khi chính invocation đó đã thực thi
+predicate cần thiết trên đúng inputs. Reuse kết quả nested không tạo authority cache;
+quick load không thay full doctor, và check khác environment/oracle vẫn giữ vai trò
+riêng. Khi input hoặc authority đổi, áp dụng mutation currentness barrier ở trên.
+
+Packet giữa planner, executor và reviewer gồm outcome, acceptance độc lập với giải
+pháp đề xuất, base/scope, authority/evidence links, quyết định đã freeze, finding còn
+mở và stop trigger. Chỉ nạp tài liệu hỗ trợ khi cần. Reviewer ưu tiên kiểm requirement
+và diff trước verdict cũ khi khả thi; không bị giao quota phải tìm đủ số lỗi hay
+chứng minh tuyệt đối rằng không thể có lỗi. Cùng model/context/oracle phải khai báo
+correlated. Team Lead hợp nhất finding cùng root cause nhưng giữ material dissent,
+counterexample, disposition và bằng chứng; số vai trò hoặc số PASS không đo chất
+lượng acceptance. Workflow executor/reviewer là projection của contract này.
+
+Evidence của remediation xuyên phase được lưu tại
+[`process-remediation.md`](evidence/process-remediation.md); report này không thay
+current status, task ledger hoặc canonical acceptance.
+
+### Trigger lưu record
+
 Tạo hoặc cập nhật durable artifact khi công việc:
 
 - thay đổi mission, scope, thứ tự roadmap, trạng thái phase, architecture, public

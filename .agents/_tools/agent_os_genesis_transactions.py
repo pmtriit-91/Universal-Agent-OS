@@ -367,7 +367,14 @@ class GenesisService:
         return projection
 
     def projection_status(self) -> dict[str, Any]:
+        return self.health()["projection"]
+
+    def health(self) -> dict[str, Any]:
+        """Compose source and projection from one fresh source check, without caching."""
         health = doctor(self.root)
+        return {"source": health, "projection": self._projection_status(health)}
+
+    def _projection_status(self, health: dict[str, Any]) -> dict[str, Any]:
         if not self.projection.is_file():
             code = (
                 "GENESIS_PROJECTION_MISSING"

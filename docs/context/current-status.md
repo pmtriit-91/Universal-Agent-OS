@@ -9,6 +9,16 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
+- **Process remediation — local verified, chờ Team Lead audit độc lập.**
+  Batch commit checks giữ nguyên verdict trên 626 handoff; Genesis/routing dùng lại
+  predicate đã chạy trong cùng invocation; executor contract làm rõ handle, output
+  và correlated review. Scope, verification, deferral và Git closeout nằm trong
+  [report xuyên phase](../evidence/process-remediation.md); task ledger và handoff
+  receipt giữ authority về ownership/checkpoint. Owner đã cấp quyền commit/push cho
+  remediation này. Canonical acceptance còn pending; AOS-18/PAR-02/F01 vẫn paused.
+  Block này chỉ ghi workstream process-remediation, không thay phase/acceptance state
+  hoặc next action hiện hành của AOS-18 và không claim F01 resolved.
+
 - **`AOS18 PRE-ACTIVATION ARCHITECTURE FROZEN` — AOS-18 vẫn `UNOPENED`.** Team Lead
   final adjudication `TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`
   kết thúc review chain Codex → Red → Opus → Blue → Team Lead và canonicalize

@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agent_os_genesis import doctor as genesis_doctor
 from agent_os_genesis_transactions import GenesisService
 from lifecycle.binding_validation import (
     adapter_reason_codes,
@@ -75,8 +74,8 @@ def doctor() -> dict[str, Any]:
     core = verify_core()
     adapter = verify_adapter()
     bridge = verify_bridge()
-    genesis_source = genesis_doctor()
-    genesis_projection = GenesisService().projection_status()
+    genesis = GenesisService().health()
+    genesis_source, genesis_projection = genesis["source"], genesis["projection"]
     reasons = [*core.get("reason_codes", []), *adapter.get("reason_codes", [])]
     if not bridge.get("ok"):
         reasons.append(str(bridge.get("reason_code")))

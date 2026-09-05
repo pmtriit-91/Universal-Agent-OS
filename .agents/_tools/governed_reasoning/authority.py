@@ -12,7 +12,6 @@ TOOLS_ROOT = Path(__file__).resolve().parents[1]
 if str(TOOLS_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOLS_ROOT))
 
-from agent_os_genesis import doctor as genesis_doctor  # noqa: E402
 from agent_os_genesis_transactions import GenesisService  # noqa: E402
 from governed_reasoning.contracts import (  # noqa: E402
     canonical_bytes,
@@ -36,8 +35,8 @@ def inspect_authority(agent_root: Path) -> dict[str, Any]:
         return {"available": False, "reason_codes": ["BINDING_UNAVAILABLE"]}
     if not isinstance(binding, dict) or validate_binding(binding)[0]:
         return {"available": False, "reason_codes": ["BINDING_INVALID"]}
-    genesis = genesis_doctor(agent_root)
-    projection = GenesisService(agent_root).projection_status()
+    health = GenesisService(agent_root).health()
+    genesis, projection = health["source"], health["projection"]
     available = bool(
         genesis.get("ok")
         and genesis.get("state") == "confirmed"

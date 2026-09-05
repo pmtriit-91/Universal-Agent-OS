@@ -203,6 +203,27 @@
       "expected_ok": true
     },
     {
+      "id": "context-commit-batch-preserves-evidence",
+      "type": "command",
+      "argv": ["python3", "-B", ".agents/_tools/context_memory/test_commit_batch.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
+      "id": "validation-composition-preserves-coverage",
+      "type": "command",
+      "argv": ["python3", "-B", ".agents/_tools/lifecycle/test_validation_composition.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
+      "id": "genesis-health-composition-freshness",
+      "type": "command",
+      "argv": ["python3", "-B", ".agents/_tools/project_genesis/test_health_composition.py"],
+      "timeout_seconds": 120,
+      "expected_ok": true
+    },
+    {
       "id": "project-genesis-derived-lifecycle",
       "type": "command",
       "argv": ["python3", ".agents/_tools/project_genesis/test_lifecycle_contracts.py"],

@@ -18,11 +18,18 @@ def main() -> None:
 
     checks = {
         "routing_and_paths": validate_paths(),
-        "vendor_integrity": verify_vendors(),
-        "skills": validate_skills(),
     }
-    if not args.skip_manifest:
-        checks["core_integrity"] = verify_core()
+    core = None if args.skip_manifest else verify_core()
+    # A missing manifest returns before the nested predicates. Only reuse results
+    # actually produced by this invocation; standalone/skip paths retain coverage.
+    checks["vendor_integrity"] = (
+        core["vendor_integrity"] if core is not None and "vendor_integrity" in core else verify_vendors()
+    )
+    checks["skills"] = (
+        core["skill_validation"] if core is not None and "skill_validation" in core else validate_skills()
+    )
+    if core is not None:
+        checks["core_integrity"] = core
     errors = [name for name, result in checks.items() if not result.get("ok")]
     output = {"ok": not errors, "version": "9.1.0", "checks": checks, "errors": errors}
     print(json.dumps(output, ensure_ascii=False, indent=2))
