@@ -1,25 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos18-d0",
-      "title": "D0 — Architecture / Durability Decision",
-      "owner": "codex",
-      "scope": [
-        "docs/evolution/aos-18/decisions/d0-architecture-durability.md",
-        "docs/evolution/aos-18/phase-charter.md"
-      ],
-      "base_commit": "9a0895c97ba731132047001a0142713cfc7708a1",
-      "status": "active",
-      "claimed_at": "2026-09-05T09:41:25Z",
-      "updated_at": "2026-09-05T09:41:25Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "4bd859ab9a738a8bcae74d93e13e7791c563aa6281304fe7aa7fc8f4b788dcb9"
+    "sha256": "0e942d0f0c78ddebc329026198e6b041a29fb6ee6a0bcd2cb5de09a96cfc9774"
   }
 }

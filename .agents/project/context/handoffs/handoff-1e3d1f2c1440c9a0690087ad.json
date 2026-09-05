@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "handoff-1e3d1f2c1440c9a0690087ad",
+  "project_id": "universal-agent-os",
+  "task_id": "aos18-d0",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "93ab528023165017e6648083c1c3e3eeda71c59c",
+  "created_at": "2026-09-05T09:42:06Z",
+  "verified_outcomes": [
+    "D0 quyết định derive-on-demand, zero persistent analytical state; schema/engine chỉ được triển khai sau decision trong frozen scope."
+  ],
+  "unresolved_risks": [],
+  "next_action": "I1 — frozen corpus and read-only evaluator.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-18/decisions/d0-architecture-durability.md",
+      "sha256": "c274006d6a5dafea028ef1dd70c95df714cc59b815c2b77daafd7fd204431e21",
+      "git_commit": "93ab528023165017e6648083c1c3e3eeda71c59c"
+    },
+    {
+      "path": "docs/evolution/aos-18/phase-charter.md",
+      "sha256": "4c75858f07df8c2a3ba44010052aebd87b9a356cee279b8282554356fb9847f5",
+      "git_commit": "93ab528023165017e6648083c1c3e3eeda71c59c"
+    }
+  ],
+  "content_sha256": "7d9b39bf8f8893826a2b1a695303b0a37b659855f96036a54a5d66f817b2f426"
+}
