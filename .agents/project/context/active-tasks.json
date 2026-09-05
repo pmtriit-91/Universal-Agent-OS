@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos18-i2a",
-      "title": "I2 — plan diagnosis",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/governed_learning/inputs.py",
-        ".agents/_tools/governed_learning/plan_diagnosis.py",
-        ".agents/_tools/governed_learning/test_plan_diagnosis.py",
-        ".agents/_tools/governed_learning/topology.json",
-        ".agents/_tools/governed_learning/README.md",
-        "docs/evolution/aos-18/analysis/i2a-plan-diagnosis.md",
-        "docs/evolution/aos-18/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "259766b3c4598c1c76aeab1dbd3d369d23db40b4",
-      "status": "active",
-      "claimed_at": "2026-09-05T09:47:40Z",
-      "updated_at": "2026-09-05T09:47:40Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "13054ba3e942d61de1972e7a0236e0c1ac2cb89909998542585223579f09ce2e"
+    "sha256": "d990dff47655929b13ac7658f4a93c4179ab51c2fa3c6a2d2dee5f0e48246a69"
   }
 }
