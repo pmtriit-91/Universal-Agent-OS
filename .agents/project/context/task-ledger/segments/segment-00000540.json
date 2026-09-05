@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000540",
+  "sequence": 540,
+  "records": [
+    {
+      "id": "process-remediation-executor-contract",
+      "title": "Làm rõ execution handles, evidence reuse và reviewer intake",
+      "owner": "codex",
+      "scope": [
+        ".agents/workflows/executor.md",
+        "docs/work-governance-contract.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc",
+      "status": "handed-off",
+      "claimed_at": "2026-09-05T08:37:28Z",
+      "updated_at": "2026-09-05T08:56:57Z",
+      "evidence": [
+        ".agents/workflows/executor.md",
+        "docs/work-governance-contract.md",
+        "docs/context/current-status.md",
+        "docs/evidence/process-remediation.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000539",
+  "successor": null
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "id": "handoff-82e2da641769b4f758ff2282",
+  "project_id": "universal-agent-os",
+  "task_id": "process-remediation-eval-integration",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc",
+  "created_at": "2026-09-05T08:57:46Z",
+  "verified_outcomes": [
+    "Implementation trong scope đã commit tại 6bb1c1292d98cdf04159786bc99242c0cd173dbc.",
+    "Focused/regression checks PASS; evidence và measurement envelope trong report process-remediation."
+  ],
+  "unresolved_risks": [
+    "Canonical acceptance chờ Team Lead audit độc lập.",
+    "Deferral trong report giữ nguyên; không có hosted/cross-platform claim."
+  ],
+  "next_action": "Team Lead audit remediation đã push; AOS-18/PAR-02/F01 tiếp tục paused, không được advance từ receipt này.",
+  "evidence": [
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "e5106380a0468566004c491aa1d1964f56b4bfddf2e1a3d7102eaf1cc14aaf8a",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    },
+    {
+      "path": "docs/evidence/process-remediation.md",
+      "sha256": "cde1761579e160515faf2b5a2d8b15c3753a59207b2469ea5181c064f26a82b2",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    }
+  ],
+  "content_sha256": "d8f25b12313067f811c8fcd908adfcab781512bbf10cf0e01ff6f8de25fb9e5b"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "handoff-b249ca28b1fc7fc4bd404a86",
+  "project_id": "universal-agent-os",
+  "task_id": "process-remediation-validation-composition",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc",
+  "created_at": "2026-09-05T08:56:30Z",
+  "verified_outcomes": [
+    "Implementation trong scope đã commit tại 6bb1c1292d98cdf04159786bc99242c0cd173dbc.",
+    "Focused/regression checks PASS; evidence và measurement envelope trong report process-remediation."
+  ],
+  "unresolved_risks": [
+    "Canonical acceptance chờ Team Lead audit độc lập.",
+    "Deferral trong report giữ nguyên; không có hosted/cross-platform claim."
+  ],
+  "next_action": "Team Lead audit remediation đã push; AOS-18/PAR-02/F01 tiếp tục paused, không được advance từ receipt này.",
+  "evidence": [
+    {
+      "path": ".agents/_tools/validate-routing-sync.py",
+      "sha256": "ba2a6666b2a337415def4be571832793f2cef6aac530cb9105de11f5d59966d2",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    },
+    {
+      "path": ".agents/_tools/lifecycle/test_validation_composition.py",
+      "sha256": "85d22f95a20d5d54915b667c66526effc49394c8b938caf24ba38850f2e50cfc",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    },
+    {
+      "path": "docs/evidence/process-remediation.md",
+      "sha256": "cde1761579e160515faf2b5a2d8b15c3753a59207b2469ea5181c064f26a82b2",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    }
+  ],
+  "content_sha256": "65c2af503c52ed00011fb34a2403d8be2329e42fd10771aa73b009d1d0f9f137"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "id": "handoff-054b4204688ee6fec24cd7bd",
+  "project_id": "universal-agent-os",
+  "task_id": "process-remediation-executor-contract",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc",
+  "created_at": "2026-09-05T08:56:57Z",
+  "verified_outcomes": [
+    "Implementation trong scope đã commit tại 6bb1c1292d98cdf04159786bc99242c0cd173dbc.",
+    "Focused/regression checks PASS; evidence và measurement envelope trong report process-remediation."
+  ],
+  "unresolved_risks": [
+    "Canonical acceptance chờ Team Lead audit độc lập.",
+    "Deferral trong report giữ nguyên; không có hosted/cross-platform claim."
+  ],
+  "next_action": "Team Lead audit remediation đã push; AOS-18/PAR-02/F01 tiếp tục paused, không được advance từ receipt này.",
+  "evidence": [
+    {
+      "path": ".agents/workflows/executor.md",
+      "sha256": "48df946b97730c03f529ddcd0488739c05c5cd8d0e245fa20a5750f81594f4c8",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    },
+    {
+      "path": "docs/work-governance-contract.md",
+      "sha256": "32e3bde72d0dc5a65100f67a056ac853c5367f67b13eddb4f17b171f8f56e7d9",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "11a6c73d788c4782e0b7e547de52d32f87141be62bc88f7396e80092f05d7b5f",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    },
+    {
+      "path": "docs/evidence/process-remediation.md",
+      "sha256": "cde1761579e160515faf2b5a2d8b15c3753a59207b2469ea5181c064f26a82b2",
+      "git_commit": "6bb1c1292d98cdf04159786bc99242c0cd173dbc"
+    }
+  ],
+  "content_sha256": "dc8b4b6c5a69a2f0c5bcce2c5be3c05261a5325963e68f48f33d7feb15d5aefb"
+}
