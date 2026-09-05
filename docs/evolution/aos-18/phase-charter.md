@@ -1,6 +1,10 @@
 # AOS-18 — Tự đánh giá và học có kiểm soát
 
-Trạng thái: **OPENED / ACTIVE — opening materialized; S0 chưa bắt đầu**.
+Trạng thái: **OPENED / ACTIVE — full-goal execution**.
+Execution authority: `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05`;
+[kế hoạch thực thi](analysis/execution-plan.md), [S0 authority reuse](analysis/s0-authority-reuse-map.md).
+Opening record bên dưới giữ phạm vi tại thời điểm mở; full-goal authority cho phép S0–V1
+với task/gate riêng và Team Lead giữ final acceptance.
 Ngày mở: 2026-09-05. Owner: project owner; executor opening: Codex.
 Authority: `TL-AOS18-PHASE-OPENING-MATERIALIZATION-2026-09-05`.
 Entry baseline: `da4d287c441426efa23ed033c89a074b998d5e60`, `main`, repository

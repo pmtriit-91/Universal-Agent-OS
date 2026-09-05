@@ -31,10 +31,14 @@ handoff.
   `AOS18-PAR-ROOT-01` / `AOS18-PAR-ROOT-02` giữ nguyên. Cumulative entry gate
   `PASS_AFTER_REMEDIATION` carry forward accepted AOS-17 review và accepted
   process-remediation delta theo charter; không reopen settled architecture review.
-  `aos18_opened=true`; **next action S0 — Authority Reuse Map**, chưa thực hiện.
+  `aos18_opened=true`; S0 authority reuse đã source-verified theo
+  [execution plan](../evolution/aos-18/analysis/execution-plan.md); next S1.
+  Full-goal authority `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05` cho phép
+  S0–V1 qua từng task/gate; Team Lead giữ canonical acceptance.
   Opening không tạo learning schema/storage/engine, evaluator, telemetry hoặc thay
   routing/policy/Core. D0 vẫn chặn durable analytical schema/engine; không AOS-19
-  work hoặc phase-exit/release claim. Dừng sau opening để Team Lead audit.
+  work hoặc phase-exit/release claim trong opening packet. Full-goal execution tiếp tục
+  trong frozen roots, không self-accept phase.
 
 - **`AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
   `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact accepted HEAD

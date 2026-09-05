@@ -620,8 +620,9 @@ Mục đích: học từ kết quả mà không tự sửa đổi Core một cá
 Trạng thái kiến trúc tiền kích hoạt: **FROZEN** theo Team Lead adjudication
 `TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`; AOS-18
 **OPENED / ACTIVE** theo `TL-AOS18-PHASE-OPENING-MATERIALIZATION-2026-09-05`.
-[Phase charter](evolution/aos-18/phase-charter.md) materialize opening; next action
-S0 — Authority Reuse Map. Chưa thực hiện S0 hoặc cấp implementation authority.
+[Phase charter](evolution/aos-18/phase-charter.md) materialize opening. Execution hiện hành
+theo `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05`;
+[execution plan](evolution/aos-18/analysis/execution-plan.md) điều phối S0–V1 trong frozen scope.
 
 **PHASE ESSENCE:** Agent OS suy ra analytical claim hữu hạn, có thể review từ
 canonical execution evidence về outcome, pattern lặp lại và chất lượng
