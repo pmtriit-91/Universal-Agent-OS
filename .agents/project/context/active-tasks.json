@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos18-i1",
-      "title": "I1 — frozen synthetic routing evaluator read-only",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/governed_learning/router_eval.py",
-        ".agents/_tools/governed_learning/test_router_eval.py",
-        ".agents/_tools/governed_learning/fixtures/router-sem-01.json",
-        ".agents/_tools/governed_learning/topology.json",
-        ".agents/_tools/governed_learning/README.md",
-        "docs/evolution/aos-18/analysis/i1-router-evaluator.md",
-        "docs/evolution/aos-18/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "a2f2d65aa8f2ee964202758a590c354ed8083f49",
-      "status": "active",
-      "claimed_at": "2026-09-05T09:42:42Z",
-      "updated_at": "2026-09-05T09:42:42Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "0e942d0f0c78ddebc329026198e6b041a29fb6ee6a0bcd2cb5de09a96cfc9774"
+    "sha256": "13054ba3e942d61de1972e7a0236e0c1ac2cb89909998542585223579f09ce2e"
   }
 }

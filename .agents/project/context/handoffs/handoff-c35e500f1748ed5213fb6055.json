@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "handoff-c35e500f1748ed5213fb6055",
+  "project_id": "universal-agent-os",
+  "task_id": "aos18-i1",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "5793225c5ded3de022f7d10349aa5977a429784a",
+  "created_at": "2026-09-05T09:46:55Z",
+  "verified_outcomes": [
+    "ROUTER-SEM-01 frozen corpus evaluated without resolver mutation; comparator controls and privacy bounds verified."
+  ],
+  "unresolved_risks": [],
+  "next_action": "I2 — bounded plan/memory/routing diagnosis.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-18/analysis/i1-router-evaluator.md",
+      "sha256": "8ad11fa4cc023e665fd43b4546712f7ec47432e4e01ba355e1e6da0f34d74463",
+      "git_commit": "5793225c5ded3de022f7d10349aa5977a429784a"
+    },
+    {
+      "path": ".agents/_tools/governed_learning/router_eval.py",
+      "sha256": "be71024707754cefe0e646a376c2174b2b2f4e3205877eea4212f0c640c74a96",
+      "git_commit": "5793225c5ded3de022f7d10349aa5977a429784a"
+    },
+    {
+      "path": ".agents/_tools/governed_learning/fixtures/router-sem-01.json",
+      "sha256": "40555db31e565c21c3b3279628b1d9c2c4184d2b34e2b47079b3c2dc66564ae2",
+      "git_commit": "5793225c5ded3de022f7d10349aa5977a429784a"
+    }
+  ],
+  "content_sha256": "ad2a60db4d32e23e929d011db060bfb1ade6d58381340cb05a8b2426aa6df835"
+}
