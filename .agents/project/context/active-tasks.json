@@ -1,7 +1,21 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos18-par02-current-status-f01-f02",
+      "title": "F01/F02: đồng bộ ngày và acceptance process-remediation, không advance AOS18",
+      "owner": "codex",
+      "scope": [
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "7564922f86230e745748970de5bb34e285b0ed28",
+      "status": "active",
+      "claimed_at": "2026-09-05T09:10:09Z",
+      "updated_at": "2026-09-05T09:10:09Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
