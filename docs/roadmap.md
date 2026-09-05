@@ -446,8 +446,8 @@ accepted HEAD `69117848c23574654c82fbc1df628cdac140aec3`, accept W6 final phase-
 close confirmed các finding/root được liệt kê trong decision. Bounded graph
 `S0 → P1 → G1 → H1` đã hoàn tất package/update/application-state `13/13`, cumulative
 phase-exit `PASS_AFTER_REMEDIATION` và terminal handoff. Canonical verified release
-vẫn `false`; hosted proof deferred-owned sang AOS-19 theo `AOS17-W6-D2`; AOS-18 vẫn
-unopened. Authority:
+vẫn `false`; hosted proof deferred-owned sang AOS-19 theo `AOS17-W6-D2`. Trạng thái
+phase kế tiếp nằm tại [AOS-18 charter](evolution/aos-18/phase-charter.md). Authority:
 [`team-lead-final-acceptance.md`](evolution/aos-17/decisions/team-lead-final-acceptance.md).
 Plan:
 [`aos17-w6-final-lvb-closeout-plan.md`](evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md).
@@ -618,9 +618,10 @@ Charter và finite decomposition:
 Mục đích: học từ kết quả mà không tự sửa đổi Core một cách thiếu an toàn.
 
 Trạng thái kiến trúc tiền kích hoạt: **FROZEN** theo Team Lead adjudication
-`TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`; AOS-18 vẫn
-`UNOPENED`. Contract này giữ nguyên purpose, thứ tự và exit intent, không tạo charter,
-task hoặc implementation authority.
+`TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`; AOS-18
+**OPENED / ACTIVE** theo `TL-AOS18-PHASE-OPENING-MATERIALIZATION-2026-09-05`.
+[Phase charter](evolution/aos-18/phase-charter.md) materialize opening; next action
+S0 — Authority Reuse Map. Chưa thực hiện S0 hoặc cấp implementation authority.
 
 **PHASE ESSENCE:** Agent OS suy ra analytical claim hữu hạn, có thể review từ
 canonical execution evidence về outcome, pattern lặp lại và chất lượng
@@ -727,7 +728,7 @@ có synthetic wrong-selection evidence, field impact `UNKNOWN / NOT VERIFIED`, k
 phải pre-AOS18 remediation blocker. Resolver không được dùng làm ground-truth oracle
 của chính nó; contract này không sửa resolver.
 
-Future charter chỉ được project sequence hữu hạn sau, không tạo task trước activation:
+Charter project sequence hữu hạn sau; opening không thực thi node hoặc tự claim task:
 
 ```text
 S0 Authority Reuse Map

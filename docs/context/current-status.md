@@ -20,18 +20,21 @@ handoff.
   Acceptance chỉ bao phủ local-verified remediation; hosted, cross-platform và
   release claims không thuộc acceptance này. Task ledger/handoff giữ authority
   về ownership/checkpoint. Reconciliation F01/F02 chỉ đồng bộ current status;
-  AOS-18 architecture vẫn FROZEN, phase vẫn UNOPENED; PAR-02 không được mở/advance
-  và không có AOS-18 implementation trong packet này.
+  packet đó không mở/advance AOS-18 hoặc thực hiện implementation. Trạng thái phase
+  hiện hành thuộc opening record bên dưới.
 
-- **`AOS18 PRE-ACTIVATION ARCHITECTURE FROZEN` — AOS-18 vẫn `UNOPENED`.** Team Lead
-  final adjudication `TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`
-  kết thúc review chain Codex → Red → Opus → Blue → Team Lead và canonicalize
-  `AOS18-PAR-ROOT-01` (epistemic semantics/claim ceiling) cùng
-  `AOS18-PAR-ROOT-02` (learning non-authority/failure isolation). Architecture đã sẵn
-  sàng cho opening adjudication về sau; `aos18_opened=false`, chưa có AOS-18 phase
-  charter, task graph, schema, engine, telemetry instrumentation hoặc implementation
-  authority. Next action là Team Lead opening/currentness audit sau canonicalization;
-  roadmap giữ architecture constraint và work-governance giữ generic JIT rule.
+- **`AOS-18 OPENED / ACTIVE — ARCHITECTURE FROZEN`.** Owner authorization
+  `TL-AOS18-PHASE-OPENING-MATERIALIZATION-2026-09-05` mở đúng một active major phase:
+  AOS-18; AOS-17 vẫn accepted/closed. [Phase charter](../evolution/aos-18/phase-charter.md)
+  bind entry baseline `da4d287c441426efa23ed033c89a074b998d5e60`, roadmap và freeze
+  `TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`; hai root
+  `AOS18-PAR-ROOT-01` / `AOS18-PAR-ROOT-02` giữ nguyên. Cumulative entry gate
+  `PASS_AFTER_REMEDIATION` carry forward accepted AOS-17 review và accepted
+  process-remediation delta theo charter; không reopen settled architecture review.
+  `aos18_opened=true`; **next action S0 — Authority Reuse Map**, chưa thực hiện.
+  Opening không tạo learning schema/storage/engine, evaluator, telemetry hoặc thay
+  routing/policy/Core. D0 vẫn chặn durable analytical schema/engine; không AOS-19
+  work hoặc phase-exit/release claim. Dừng sau opening để Team Lead audit.
 
 - **`AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
   `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact accepted HEAD
@@ -41,7 +44,8 @@ handoff.
   `NEW_ROOT=false`; final acceptance không chạy lại evidence tuple. Current flags:
   `local_verified_candidate=true`, `accepted_local_verified_baseline=true`,
   `team_lead_acceptance=true`, `phase_complete=true`; `verified_release=false`,
-  `release_published_or_deployed=false`, `aos18_opened=false`. Hosted/canonical
+  `release_published_or_deployed=false`. Flag `aos18_opened=false` thuộc snapshot
+  acceptance AOS-17; current AOS-18 state nằm ở opening record phía trên. Hosted/canonical
   verified release vẫn deferred-owned sang AOS-19 theo `AOS17-W6-D2`. Authority:
   [Team Lead final acceptance](../evolution/aos-17/decisions/team-lead-final-acceptance.md),
   [W6 final closeout](../evolution/aos-17/analysis/aos17-w6-final-lvb-closeout-plan.md),

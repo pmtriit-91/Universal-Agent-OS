@@ -1,7 +1,23 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos18-phase-opening-materialization",
+      "title": "Mở AOS18 bằng charter và current state, giữ frozen architecture; không thực thi S0",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-18/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md"
+      ],
+      "base_commit": "da4d287c441426efa23ed033c89a074b998d5e60",
+      "status": "active",
+      "claimed_at": "2026-09-05T09:22:23Z",
+      "updated_at": "2026-09-05T09:22:23Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
