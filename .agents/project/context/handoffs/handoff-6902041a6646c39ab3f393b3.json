@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "handoff-6902041a6646c39ab3f393b3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos18-i2b",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "fd2d52b455388f51788e7f993b6634d77badcffb",
+  "created_at": "2026-09-05T09:52:35Z",
+  "verified_outcomes": [
+    "memory diagnosis có bounded canonical input và explicit uncertainty; không authority mutation."
+  ],
+  "unresolved_risks": [],
+  "next_action": "I2c — recurrence diagnosis.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-18/analysis/i2b-memory-diagnosis.md",
+      "sha256": "9b41606fbba878e4c45ba72fb5e1bb6befabf0c362505b7f91f6bb0a2489d29d",
+      "git_commit": "fd2d52b455388f51788e7f993b6634d77badcffb"
+    },
+    {
+      "path": ".agents/_tools/governed_learning/memory_diagnosis.py",
+      "sha256": "596a36e701615b8c937af2ad70fa748b6e3c6f5c9f8cddffe6895855c857159d",
+      "git_commit": "fd2d52b455388f51788e7f993b6634d77badcffb"
+    }
+  ],
+  "content_sha256": "e40deb40c479239cf95f128f9241024aacdfe2092ba2ce1a3d8a416776bc8567"
+}

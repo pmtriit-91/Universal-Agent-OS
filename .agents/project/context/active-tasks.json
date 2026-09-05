@@ -1,30 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos18-i2b",
-      "title": "I2 — memory diagnosis",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/governed_learning/memory_diagnosis.py",
-        ".agents/_tools/governed_learning/test_memory_diagnosis.py",
-        ".agents/_tools/governed_learning/topology.json",
-        ".agents/_tools/governed_learning/README.md",
-        "docs/evolution/aos-18/analysis/i2b-memory-diagnosis.md",
-        "docs/evolution/aos-18/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "25b2b759388a142fee4161c1fd6c059acf494ec5",
-      "status": "active",
-      "claimed_at": "2026-09-05T09:50:58Z",
-      "updated_at": "2026-09-05T09:50:58Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "d990dff47655929b13ac7658f4a93c4179ab51c2fa3c6a2d2dee5f0e48246a69"
+    "sha256": "3954337ad858becddf7a5cac6ef7bb4a61af2ea75f61843c08ad3a05cd165d30"
   }
 }
