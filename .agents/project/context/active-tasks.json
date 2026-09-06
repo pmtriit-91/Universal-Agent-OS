@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos19-r0-harness-metrics",
-      "title": "AOS19 R0 — public-operation verdict and complete direct-child resource accounting",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/scale_resilience/growth.py",
-        ".agents/_tools/scale_resilience/resources.py",
-        ".agents/_tools/scale_resilience/test_resources.py",
-        ".agents/_tools/scale_resilience/test_harness.py",
-        ".agents/_tools/scale_resilience/topology.json",
-        "docs/evolution/aos-19/analysis/harness-measurement-contract.md",
-        "docs/evolution/aos-19/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "ee46d046714bc68172769462ab57fb78e0235e45",
-      "status": "active",
-      "claimed_at": "2026-09-06T15:29:41Z",
-      "updated_at": "2026-09-06T15:29:41Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "6ec76adf5131478f54ae8ceb7eb4631f8da62d5ac4a60e2f0206e4d4e193a9a6"
+    "sha256": "41c106cab5d098c2602aa0d215eb1c4d818f7c1cbe7819cb455bb115ea421236"
   }
 }
