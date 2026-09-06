@@ -104,3 +104,7 @@ Next: E0 measured acceptance envelope; opening không đợi Team Lead audit.
 Final Review O0: **PASS**, correlated source/diff review; 2/2 cumulative-phase-review-enforcement
 và portable-documentation-governance PASS, relative links/diff/capacity PASS. Zero new
 blocker/material; không runtime/manifest/architecture redesign. Historical AOS18 evidence giữ nguyên.
+
+E0: [measurable acceptance envelope](analysis/acceptance-envelope.md) sở hữu concrete
+workloads/budgets, useful-progress denominator, acknowledgement/protected set, failure/support
+matrix và compound oracles. Targets không achieved claim; B0/F0 phải falsify trước closeout.
