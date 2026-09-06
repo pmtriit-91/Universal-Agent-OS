@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from copy import deepcopy
 import json
+import hashlib
 import os
 from pathlib import Path
 import platform
@@ -16,6 +17,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 from agent_os_context_memory import ContextMemoryService, MANIFEST_REL, TASKS_REL, json_bytes
 from continuity_portability.test_supervisor import supervise_command
+from resources import Resources
 
 WORKLOADS = {'small': (20, 1, 1, 2000), 'medium': (200, 8, 32, 2000),
              'large': (2000, 1, 128, 10000), 'fanout': (2000, 8, 128, 10000)}
@@ -26,6 +28,8 @@ def classify(result):
         return 'TIMEOUT_OR_INCOMPLETE_EVIDENCE'
     worker = result.get('worker_result')
     if not isinstance(worker, dict) or worker.get('complete') is not True:
+        return 'TIMEOUT_OR_INCOMPLETE_EVIDENCE'
+    if worker.get('evidence_complete') is False:
         return 'TIMEOUT_OR_INCOMPLETE_EVIDENCE'
     if worker.get('infrastructure_failure') is True:
         return 'INFRASTRUCTURE_FAILURE'
@@ -44,6 +48,9 @@ def fixture(base, spec):
     support['initialize'](service)
     count, fanout, depth, files = spec
     project = service.project_root
+    hooks = project/'.git/benchmark-empty-hooks'
+    hooks.mkdir()
+    subprocess.run(['git', 'config', 'core.hooksPath', str(hooks)], cwd=project, check=True)
     data = project / 'data'
     data.mkdir()
     for index in range(files):
@@ -75,60 +82,79 @@ def fixture(base, spec):
     return service
 
 
+def valid_result(operation, result):
+    if operation == 'load':
+        return result.get('ok') is True and result.get('authoritative') is True and result.get('freshness_state') == 'FRESH'
+    return result.get('ok') is True and result.get('state') == 'FRESH'
+
+
+def accepted(measurement):
+    resources = measurement['resources']
+    return (measurement['valid'] and resources.get('complete') is True
+            and measurement['seconds'] <= (10 if measurement['operation'] == 'load' else 60)
+            and measurement['output_bytes'] <= 65536
+            and resources.get('rss_upper_bound_bytes', 2**63) <= 512 * 1024 * 1024)
+
+
 def measure(service, operation):
-    counts = {'subprocesses': 0, 'source_reads': 0, 'source_bytes': 0}
-    original_popen, original_read = subprocess.Popen, service.read_bytes
-    def popen(*args, **kwargs):
-        counts['subprocesses'] += 1
-        return original_popen(*args, **kwargs)
+    counts = {'source_reads': 0, 'source_bytes': 0}
+    original_read = service.read_bytes
     def read(relative):
         result = original_read(relative)
         counts['source_reads'] += 1
         counts['source_bytes'] += len(result or b'')
         return result
-    subprocess.Popen, service.read_bytes = popen, read
+    service.read_bytes = read
     started = time.monotonic()
     try:
-        if operation == 'load':
-            result = service.load('hot')
-            ok = result.get('ok') is True
-            detail = {'state': result.get('health', {}).get('state')}
-        else:
-            result = service.validate_manifest(service.document(MANIFEST_REL, {}), verify_handoffs=False)
-            ok = not (result['errors'] or result['stale'] or result['conflicts'])
-            detail = {k: result[k][:3] for k in ('errors', 'stale', 'conflicts')}
+        with Resources() as resources:
+            result = service.load('hot') if operation == 'load' else service.doctor()
+        ok = valid_result(operation, result)
+        detail = {'state': result.get('freshness_state', result.get('state')),
+                  'reason_codes': result.get('reason_codes', [])[:3]}
         duration = time.monotonic() - started
         encoded_bytes = len(json.dumps(result).encode())
     finally:
-        subprocess.Popen, service.read_bytes = original_popen, original_read
-    try:
-        import resource
-        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        rss_bytes = rss if sys.platform == 'darwin' else rss * 1024
-    except ImportError:
-        rss_bytes = None
+        service.read_bytes = original_read
     return {'operation': operation, 'seconds': round(duration, 4), 'valid': ok,
-            'output_bytes': encoded_bytes, 'self_peak_rss_bytes': rss_bytes,
-            'io_scope': 'service.read_bytes only; excludes Git internals', **counts, **detail}
+            'output_bytes': encoded_bytes, 'resources': resources.result(),
+            'io_scope': 'service.read_bytes logical reads; separate from resource filesystem counters', **counts, **detail}
+
+
+def source_identity():
+    paths = ['_tools/scale_resilience/growth.py', '_tools/scale_resilience/resources.py',
+             '_tools/agent_os_context_memory.py', '_tools/context_memory/current_batch.py',
+             '_tools/context_memory/evidence.py', '_tools/context_memory/git_batch.py',
+             '_tools/context_memory/health.py', '_manifest/base-release-manifest.json']
+    return {p: hashlib.sha256((TOOLS.parent/p).read_bytes()).hexdigest() for p in paths}
 
 
 def worker(label):
     emit(event='scenario_start', scenario_id=label, case_ids=[label])
+    identity = source_identity()
     started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix='aos19-growth-') as temporary:
         service = fixture(Path(temporary), WORKLOADS[label])
+        baseline = service.validate_manifest(service.document(MANIFEST_REL, {}),
+                                             verify_evidence=False, verify_handoffs=False)
+        assert not (baseline['errors'] or baseline['stale'] or baseline['conflicts'])
         setup = time.monotonic() - started
         results = []
-        for operation in ('load', 'validate', 'load'):
+        for operation in ('load', 'doctor', 'load'):
             result = measure(service, operation)
             results.append(result)
             emit(event='measurement', workload=label, result=result)
-        ok = all(r['valid'] and r['seconds'] <= (10 if r['operation'] == 'load' else 60) for r in results)
+        current = identity == source_identity()
+        ok = current and all(accepted(r) for r in results)
         emit(event='shard_result', complete=True, ok=ok, workload=label,
+             evidence_complete=current and all(r['resources']['complete'] for r in results),
              setup_seconds=round(setup, 3), spec=WORKLOADS[label], results=results,
              source_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=TOOLS.parent.parent, text=True).strip(),
+             source_hashes=identity, source_unchanged=current,
              environment={'system': platform.system(), 'machine': platform.machine(), 'python': platform.python_version()},
-             claims={'os_page_cache_cold': False, 'p95': False, 'process_tree_rss': 'NOT_MEASURED'})
+             claims={'os_page_cache_cold': False, 'p95': False,
+                     'process_topology': 'synthetic worker and direct Git children; no hooks or attribute filters',
+                     'token_count': 'UNKNOWN'})
     return 0 if ok else 2
 
 

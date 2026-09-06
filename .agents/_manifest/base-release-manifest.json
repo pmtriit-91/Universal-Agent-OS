@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos19-r0-growth-working-baseline",
-  "created_at": "2026-09-06T15:26:37Z",
+  "release_id": "aos19-r0-metrics-working-baseline",
+  "created_at": "2026-09-06T15:42:08Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "deab88d64c342dbae7e8685b6533964bc95540b3"
+    "created_from_repository_head": "ee46d046714bc68172769462ab57fb78e0235e45"
   },
   "excluded_scopes": [
     "project/**",
@@ -2035,17 +2035,27 @@
     {
       "path": "_tools/scale_resilience/growth.py",
       "type": "file",
-      "sha256": "b11519f5025e9408e87462c1aac2514ce49292506b1c85d823f7b6832918ad02"
+      "sha256": "e56b2c83141608df7df22f02922f4a1aacf690456625b6f85c39ca2ec9b06128"
+    },
+    {
+      "path": "_tools/scale_resilience/resources.py",
+      "type": "file",
+      "sha256": "a663c958fea8ca0a8e0bd150546b959fa7988fc3e7b89c3d243cd20a0829f1ff"
     },
     {
       "path": "_tools/scale_resilience/test_harness.py",
       "type": "file",
-      "sha256": "8b8518081be3a914353d670457c3c097c4f454ffe9f3e7a2943889cbd85eb7bf"
+      "sha256": "e80811403cb7efe5336425dbbf52806c8b0f76964e5c866a4bc6827ee06a9ada"
+    },
+    {
+      "path": "_tools/scale_resilience/test_resources.py",
+      "type": "file",
+      "sha256": "4b7020c309fd981f6569e3ae121be6b4c8b307871c8fcb210a6994e868fd7c95"
     },
     {
       "path": "_tools/scale_resilience/topology.json",
       "type": "file",
-      "sha256": "aad5c46c1ba9fe1c19b13ffdc04cb117eb2cabe3d59ed32defd3dfe0600a4ee0"
+      "sha256": "e41ca6350b0e15c6ff1ed407ca15273a2096c27018fca646a656e635de539324"
     },
     {
       "path": "_tools/test-context-memory.py",

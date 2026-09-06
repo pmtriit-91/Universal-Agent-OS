@@ -21,6 +21,13 @@
         "_tools/agent_os_context_memory.py"
       ],
       "focused_shard": "_tools/scale_resilience/context_crash.py --stage <first-write|all-writes|receipt|ack>"
+    },
+    {
+      "entrypoint": "_tools/scale_resilience/resources.py",
+      "owner": "scale-resilience-verification",
+      "role": "isolated-posix-direct-child-resource-accounting",
+      "depends_on": [],
+      "focused_shard": "_tools/scale_resilience/test_resources.py"
     }
   ]
 }

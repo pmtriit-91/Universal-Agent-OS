@@ -4,6 +4,10 @@ R0 current-evidence batching: [decision/evidence](analysis/current-evidence-batc
 Medium timeout được remediate ở traversal; large/fanout đã có bounded measurements.
 Output/memory/I/O completeness, liveness và compound envelope vẫn cần V0; không phase PASS.
 
+R0 harness: [public measurement contract](analysis/harness-measurement-contract.md)
+kiểm authoritative freshness, public summary và direct-child resource accounting;
+remaining HARNESS-01 coverage vẫn owned Codex tới V0.
+
 Trạng thái: **OPENED / ACTIVE**, ngày 2026-09-06. Không completed/accepted/closed.
 Authority: `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`, Owner cho phép V2 Codex-first
 bounded technical autonomy, opening, implementation trong frozen roots, governed
