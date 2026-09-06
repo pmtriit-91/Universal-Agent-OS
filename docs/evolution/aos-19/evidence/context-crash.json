@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "classification": "REMEDIATION_REQUIRED",
+  "source_base": "bb198202803dd085a085c0a0fd90db5ccf4ca4b5",
+  "source_hashes": {
+    ".agents/_tools/agent_os_context_memory.py": "728a640d60ffe47326bf20975ae32ef86e137490b7f6c4d7b3b25576d2300fc8",
+    ".agents/_tools/scale_resilience/context_crash.py": "f61a941b76de29b93c39d688670b26b95513b0b16c3fd31ae7dee83cecee52c1"
+  },
+  "runs": {
+    "first-write": {
+      "shard_id": "first-write",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 1.318,
+      "return_code": 0,
+      "active_scenario": "first-write",
+      "pending_case_ids": [
+        "first-write"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "observation": {
+          "stage": "first-write",
+          "child_exit": 73,
+          "ack_seen": false,
+          "health": "DEGRADED",
+          "prior_ack_preserved": true,
+          "new_effect_count": 1,
+          "new_receipts": 0,
+          "target_states": [
+            "before",
+            "after",
+            "before"
+          ],
+          "replay_ok": false,
+          "replay_reason_codes": [
+            "STALE_TARGET_HASH"
+          ],
+          "public_context_recovery_available": false,
+          "contract_satisfied": false,
+          "scope": "actual Context service, process exit; no power-loss or compound-load claim"
+        },
+        "meaning": "probe completed; contract_satisfied is separate from harness success"
+      }
+    },
+    "all-writes": {
+      "shard_id": "all-writes",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 1.286,
+      "return_code": 0,
+      "active_scenario": "all-writes",
+      "pending_case_ids": [
+        "all-writes"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "observation": {
+          "stage": "all-writes",
+          "child_exit": 73,
+          "ack_seen": false,
+          "health": "FRESH",
+          "prior_ack_preserved": true,
+          "new_effect_count": 1,
+          "new_receipts": 0,
+          "target_states": [
+            "after",
+            "after",
+            "after"
+          ],
+          "replay_ok": false,
+          "replay_reason_codes": [
+            "STALE_TARGET_HASH"
+          ],
+          "public_context_recovery_available": false,
+          "contract_satisfied": false,
+          "scope": "actual Context service, process exit; no power-loss or compound-load claim"
+        },
+        "meaning": "probe completed; contract_satisfied is separate from harness success"
+      }
+    },
+    "receipt": {
+      "shard_id": "receipt",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 1.523,
+      "return_code": 0,
+      "active_scenario": "receipt",
+      "pending_case_ids": [
+        "receipt"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "observation": {
+          "stage": "receipt",
+          "child_exit": 73,
+          "ack_seen": false,
+          "health": "FRESH",
+          "prior_ack_preserved": true,
+          "new_effect_count": 1,
+          "new_receipts": 1,
+          "target_states": [
+            "after",
+            "after",
+            "after"
+          ],
+          "replay_ok": false,
+          "replay_reason_codes": [
+            "STALE_TARGET_HASH"
+          ],
+          "public_context_recovery_available": false,
+          "contract_satisfied": false,
+          "scope": "actual Context service, process exit; no power-loss or compound-load claim"
+        },
+        "meaning": "probe completed; contract_satisfied is separate from harness success"
+      }
+    },
+    "ack": {
+      "shard_id": "ack",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 1.513,
+      "return_code": 0,
+      "active_scenario": "ack",
+      "pending_case_ids": [
+        "ack"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "observation": {
+          "stage": "ack",
+          "child_exit": 73,
+          "ack_seen": true,
+          "health": "FRESH",
+          "prior_ack_preserved": true,
+          "new_effect_count": 1,
+          "new_receipts": 1,
+          "target_states": [
+            "after",
+            "after",
+            "after"
+          ],
+          "replay_ok": false,
+          "replay_reason_codes": [
+            "PLAN_NOT_PENDING"
+          ],
+          "public_context_recovery_available": false,
+          "contract_satisfied": true,
+          "scope": "actual Context service, process exit; no power-loss or compound-load claim"
+        },
+        "meaning": "probe completed; contract_satisfied is separate from harness success"
+      }
+    }
+  },
+  "acknowledged_prior_work_preserved": true,
+  "gaps": [
+    "No public interrupted Context reconciliation",
+    "Healthy bytes after crash before receipt do not prove recoverable transaction outcome"
+  ],
+  "claim": "local process exit only, not power-loss or compound acceptance"
+}

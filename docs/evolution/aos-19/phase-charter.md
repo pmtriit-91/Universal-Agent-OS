@@ -112,3 +112,7 @@ matrix và compound oracles. Targets không achieved claim; B0/F0 phải falsify
 B0 [baseline findings](analysis/baseline-findings.md): small actual-service workload PASS;
 medium validation TIMEOUT_OR_INCOMPLETE_EVIDENCE120s. AOS19-GROWTH-01/HARNESS-01 owned
 Codex R0/F0, no whole-phase PASS. NotebookLM evaluation current route gap, debt chưa resolved.
+
+F0 [Context crash findings](analysis/context-crash-findings.md) **REMEDIATION_REQUIRED**:
+actual abrupt exit leaves mixed/pending state, no public reconciliation path. AOS19-RECOVERY-01
+owned Codex R0; prior acknowledged work preserved trong4 probes, không toàn Root B PASS.

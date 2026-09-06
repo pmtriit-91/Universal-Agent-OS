@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos19-b0-working-baseline",
-  "created_at": "2026-09-06T13:45:12Z",
+  "release_id": "aos19-f0-working-baseline",
+  "created_at": "2026-09-06T14:04:50Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f2912d72ae52b630df230c9686fde76032f18d75"
+    "created_from_repository_head": "bb198202803dd085a085c0a0fd90db5ccf4ca4b5"
   },
   "excluded_scopes": [
     "project/**",
@@ -2008,6 +2008,11 @@
       "sha256": "4387c8ee180b92a9918c542ee0d9d0d421f1ef68e610aa2cae0beb4196792596"
     },
     {
+      "path": "_tools/scale_resilience/context_crash.py",
+      "type": "file",
+      "sha256": "f61a941b76de29b93c39d688670b26b95513b0b16c3fd31ae7dee83cecee52c1"
+    },
+    {
       "path": "_tools/scale_resilience/growth.py",
       "type": "file",
       "sha256": "b11519f5025e9408e87462c1aac2514ce49292506b1c85d823f7b6832918ad02"
@@ -2020,7 +2025,7 @@
     {
       "path": "_tools/scale_resilience/topology.json",
       "type": "file",
-      "sha256": "1bba206cfb89d928eef9c7315b60fb7fb87686cdba3aa9315fe5fb49628c12db"
+      "sha256": "aad5c46c1ba9fe1c19b13ffdc04cb117eb2cabe3d59ed32defd3dfe0600a4ee0"
     },
     {
       "path": "_tools/test-context-memory.py",
