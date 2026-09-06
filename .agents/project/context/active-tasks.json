@@ -1,30 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos19-r0-context-recovery",
-      "title": "AOS19 R0 — recover interrupted canonical Context transactions",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/context_memory/recovery.py",
-        ".agents/_tools/context_memory/test_recovery.py",
-        ".agents/_tools/agent_os_context_memory.py",
-        ".agents/_tools/context_memory/topology.json",
-        "docs/evolution/aos-19/analysis/context-recovery-decision.md",
-        "docs/evolution/aos-19/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "288e9802dd64978b15f609160ec70a60ac3c2a25",
-      "status": "active",
-      "claimed_at": "2026-09-06T14:22:37Z",
-      "updated_at": "2026-09-06T14:22:37Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "bb232689360c73269702f14f5177b62833eace4a22daba52bc8a8c1571937873"
+    "sha256": "e631aae265641edf8bece58cd347777c1e2058f04a4cb5087ed962c541745688"
   }
 }
