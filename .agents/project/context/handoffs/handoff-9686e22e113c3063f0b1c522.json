@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9686e22e113c3063f0b1c522",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-o0-opening",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "6f13d3314a6dea2dbd586b4a9b3b78de9600317c",
+  "created_at": "2026-09-06T13:38:41Z",
+  "verified_outcomes": [
+    "AOS19 OPENED/ACTIVE theo TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06; đúng hai frozen roots và compound gate; chưa runtime claim."
+  ],
+  "unresolved_risks": [
+    "AOS19 chưa completed/accepted; E0 xác định measurable envelope, AOS20 UNOPENED."
+  ],
+  "next_action": "E0 measurable envelope rồi B0/F0/R0/V0 trong frozen roots, không chờ opening audit.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/phase-charter.md",
+      "sha256": "1d48b748356e81b2add54eec7c48457cf1f0bdd828abdf06c23352be288ed144",
+      "git_commit": "6f13d3314a6dea2dbd586b4a9b3b78de9600317c"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "134e11f1d93d55ca9b83a08bb44b4ac2712ce222d1f19fb0df5ed0323b0563dd",
+      "git_commit": "6f13d3314a6dea2dbd586b4a9b3b78de9600317c"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "c50446281993552c8245d55d112d091b20c1bdaaafca60ba90574ce2542f8cfb",
+      "git_commit": "6f13d3314a6dea2dbd586b4a9b3b78de9600317c"
+    }
+  ],
+  "content_sha256": "41d15866ad52c1d5377d5febbbcc3287d0216d1967fea304dce7b427bd04ab3f"
+}

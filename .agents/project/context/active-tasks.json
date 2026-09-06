@@ -1,26 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos19-o0-opening",
-      "title": "AOS19 O0 — materialize V2 frozen phase opening",
-      "owner": "codex",
-      "scope": [
-        "docs/evolution/aos-19/phase-charter.md",
-        "docs/context/current-status.md",
-        "docs/roadmap.md"
-      ],
-      "base_commit": "b3cd93e81c749dec987dae846f1a278212e34c7b",
-      "status": "active",
-      "claimed_at": "2026-09-06T13:36:56Z",
-      "updated_at": "2026-09-06T13:36:56Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e4d84463141923ca9010eb9ea5845212fc5a795cd1eb88a727856e64c9b9b984"
+    "sha256": "a207260c71d3a1bd18802c80fc7c5a7fb8a6768b9ca3c4473dd8f4b9229a2909"
   }
 }
