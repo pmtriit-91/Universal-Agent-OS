@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2b2b986c5c4c44f856a3fb85",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-b0-growth-harness",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "89cb4feafd335ee004728bbea8bd4e27594ca6ae",
+  "created_at": "2026-09-06T14:01:53Z",
+  "verified_outcomes": [
+    "B0 reproducible growth baseline and harness classification, initial failures preserved; no runtime fix claim."
+  ],
+  "unresolved_risks": [
+    "Baseline measurements may fail E0; do not weaken acceptance."
+  ],
+  "next_action": "F0 Context abrupt-process crash/replay and contention probes then evidence-driven R0.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/baseline-findings.md",
+      "sha256": "829f6c17e6825f6e16627558cc9dbf5eb3132355b6c50a3a098b885ae7406f6c",
+      "git_commit": "89cb4feafd335ee004728bbea8bd4e27594ca6ae"
+    },
+    {
+      "path": ".agents/_tools/scale_resilience/growth.py",
+      "sha256": "b11519f5025e9408e87462c1aac2514ce49292506b1c85d823f7b6832918ad02",
+      "git_commit": "89cb4feafd335ee004728bbea8bd4e27594ca6ae"
+    },
+    {
+      "path": "docs/evolution/aos-19/evidence/growth-baseline.json",
+      "sha256": "9a9fd27e7d2e0aead4b50a4d2ef8c6efa727bd74aa3337ac29ab3cf88fa53f1e",
+      "git_commit": "89cb4feafd335ee004728bbea8bd4e27594ca6ae"
+    }
+  ],
+  "content_sha256": "a1b20fabf86b1aef724c66643f301434f6a58401fdafc292caff262c7522d3f4"
+}
