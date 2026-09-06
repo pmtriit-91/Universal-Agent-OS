@@ -59,5 +59,9 @@
       ],
       "focused_shard": "_tools/governed_learning/test_proposal.py"
     }
+  ],
+  "verification_shards": [
+    "_tools/governed_learning/test_fault_inputs.py",
+    "_tools/governed_learning/test_isolation.py --case <boot|task|authority|recovery|release-rollback|topology>"
   ]
 }

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos18-g1-working-baseline",
-  "created_at": "2026-09-06T02:52:56Z",
+  "release_id": "aos18-g2-working-baseline",
+  "created_at": "2026-09-06T02:56:34Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b3ee21fb71ef2bb5d5cf58d940ff8d46374d9aa9"
+    "created_from_repository_head": "455d5c033336084a8ee277d1ff62ff79fee1b392"
   },
   "excluded_scopes": [
     "project/**",
@@ -1025,7 +1025,7 @@
     {
       "path": "_tools/governed_learning/README.md",
       "type": "file",
-      "sha256": "01e4007a91915da24c84d94ce840b7295045b8c39bd70a81edd3f5812c2d3077"
+      "sha256": "fe871278efbeee1f85ce4b273eb701063e3a9752015aacb00ae9e5e4852c9e4b"
     },
     {
       "path": "_tools/governed_learning/fixtures/router-sem-01.json",
@@ -1063,6 +1063,16 @@
       "sha256": "be71024707754cefe0e646a376c2174b2b2f4e3205877eea4212f0c640c74a96"
     },
     {
+      "path": "_tools/governed_learning/test_fault_inputs.py",
+      "type": "file",
+      "sha256": "b17d3e913c62982c00e819aa0d37aad7cea98636396526e378db12535659fd68"
+    },
+    {
+      "path": "_tools/governed_learning/test_isolation.py",
+      "type": "file",
+      "sha256": "6bcb47688b2d67f47c224343efddb26e0be320e36f2f5d269cb47b7948e642b9"
+    },
+    {
       "path": "_tools/governed_learning/test_memory_diagnosis.py",
       "type": "file",
       "sha256": "94f22933e29b30af979e9b7d4d8e5c67af5c1325bcc88bcb367e5b7c7e21e9d5"
@@ -1090,7 +1100,7 @@
     {
       "path": "_tools/governed_learning/topology.json",
       "type": "file",
-      "sha256": "5b8eb5ab59ecd78823073834db2b0509c20cd59f54af8979e6d8a7c5b7f7ffee"
+      "sha256": "892e494cf1cd96ee49b912281ef9996a655c833e4b87557b63be559bfd44bbb4"
     },
     {
       "path": "_tools/governed_reasoning/authority.py",

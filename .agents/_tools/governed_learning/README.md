@@ -39,3 +39,8 @@ as a `git-blob` evidence reference with its real hash and containing commit.
 The service returns a governed plan candidate; use existing challenge/decision and
 persistence commands separately. It never calls plan_receipt/apply_receipt. Correlated
 critics cannot clear a challenge; existing escalation and approval gates remain intact.
+
+Isolation verification: `test_fault_inputs.py` and `test_isolation.py --case` with
+`boot`, `task`, `authority`, `recovery`, `release-rollback`, or `topology`. Run shards
+with an external process-tree watchdog (120s, <=15s heartbeat, zero automatic retry).
+The import guard is inherited by child fixtures; it does not waive Core integrity.
