@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos19-f0-working-baseline",
-  "created_at": "2026-09-06T14:04:50Z",
+  "release_id": "aos19-r0-recovery-working-baseline",
+  "created_at": "2026-09-06T14:29:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "bb198202803dd085a085c0a0fd90db5ccf4ca4b5"
+    "created_from_repository_head": "288e9802dd64978b15f609160ec70a60ac3c2a25"
   },
   "excluded_scopes": [
     "project/**",
@@ -145,7 +145,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "728a640d60ffe47326bf20975ae32ef86e137490b7f6c4d7b3b25576d2300fc8"
+      "sha256": "f01d8d3adc8b030db98dcf9bb52189149a95a143c80770c981df3e4c371a2d92"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -438,6 +438,11 @@
       "sha256": "9d723d87c06aa5d8a89f5cd5490ecac3960599a362908c76cb61b08664da7335"
     },
     {
+      "path": "_tools/context_memory/recovery.py",
+      "type": "file",
+      "sha256": "321388ee0e67162faac586c95db36789e5160de6dc8358f0b6eb7f5a395895bc"
+    },
+    {
       "path": "_tools/context_memory/task_ledger.py",
       "type": "file",
       "sha256": "7a322f465fbc7f73a0c1b656089062b15be85d63533fcba0ff29737832d63227"
@@ -488,6 +493,11 @@
       "sha256": "bd33134571fdd95f6fcf045857c718e6adaf7b7ff866ff27bd0cd3338e115dd5"
     },
     {
+      "path": "_tools/context_memory/test_recovery.py",
+      "type": "file",
+      "sha256": "4b29d69542ee4f0ae4c39e7c60c469b9a403269efffacb86796591cb230ecfe3"
+    },
+    {
       "path": "_tools/context_memory/test_task_claim_edge_freshness.py",
       "type": "file",
       "sha256": "39b78f77be258fcfbfce962b1e21a827913c60e3fe1a1ae3db92de284962c7a7"
@@ -530,7 +540,7 @@
     {
       "path": "_tools/context_memory/topology.json",
       "type": "file",
-      "sha256": "2abf1bd61c16e434474d0b48de3b89ad9864caa7e3a2517b660fe62ace4957c5"
+      "sha256": "8180285ffec8bbc00def0d16505fcf35e1b41ddd9ca636e7420d2bc32179a155"
     },
     {
       "path": "_tools/continuity_core/test_baseline_contracts.py",

@@ -33,6 +33,7 @@ from agent_os_transaction_lock import (
 from context_memory import evidence as context_evidence
 from context_memory import handoff_validation as context_handoffs
 from context_memory import health as context_health
+from context_memory import recovery as context_recovery
 from context_memory import task_ledger
 from context_memory.task_ledger import ACTIVE_TASK_STATES
 
@@ -1711,6 +1712,9 @@ class ContextMemoryService:
                 ok = False
         return ok
 
+    def recover(self, plan_id: str, confirm: bool) -> dict[str, Any]:
+        return context_recovery.recover(self, plan_id, confirm)
+
     def apply(
         self,
         plan_id: str,
@@ -1731,6 +1735,8 @@ class ContextMemoryService:
                 reason_codes.insert(0, "TRANSACTION_BUSY")
             return {"ok": False, "reason_codes": reason_codes}
         try:
+            if context_recovery.pending(self):
+                return {"ok": False, "reason_codes": ["CONTEXT_RECOVERY_REQUIRED"]}
             plan_path = self.plans / f"{plan_id}.json"
             plan = load_json(plan_path, None)
             if not isinstance(plan, dict) or plan.get("plan_id") != plan_id or plan.get("content_sha256") != receipt_hash(plan):
@@ -1758,6 +1764,7 @@ class ContextMemoryService:
             ordered = sorted(changes, key=lambda item: item.get("path") == MANIFEST_REL)
             receipt_path: Path | None = None
             receipt_written = False
+            journal = context_recovery.begin(self, plan)
             try:
                 for index, change in enumerate(ordered, start=1):
                     path = self.path(str(change["path"]))
@@ -1775,7 +1782,7 @@ class ContextMemoryService:
                     raise RuntimeError("post-apply memory doctor failed")
                 receipt = {
                     "schema_version": 1,
-                    "transaction_id": canonical_hash({"plan": plan_id, "at": iso_time(self.now()), "nonce": os.urandom(16).hex()})[:24],
+                    "transaction_id": journal["transaction_id"],
                     "plan_id": plan_id,
                     "operation": plan.get("operation"),
                     "status": "applied",
@@ -1797,6 +1804,7 @@ class ContextMemoryService:
                 plan["status"] = "applied"
                 plan["content_sha256"] = receipt_hash(plan)
                 atomic_bytes(plan_path, json_bytes(plan))
+                context_recovery.clear(self)
                 return {"ok": True, "receipt": receipt, "health": health}
             except Exception as exc:  # noqa: BLE001 - rollback is the transaction boundary
                 receipt_removed = True
@@ -1820,6 +1828,8 @@ class ContextMemoryService:
                 plan["status"] = "failed"
                 plan["content_sha256"] = receipt_hash(plan)
                 atomic_bytes(plan_path, json_bytes(plan))
+                if rollback_verified:
+                    context_recovery.clear(self)
                 return {
                     "ok": False,
                     "reason_codes": [
@@ -1879,6 +1889,9 @@ def main() -> None:
     apply = commands.add_parser("apply")
     apply.add_argument("--plan", required=True)
     apply.add_argument("--confirm", action="store_true")
+    recover = commands.add_parser("recover")
+    recover.add_argument("--plan", required=True)
+    recover.add_argument("--confirm", action="store_true")
     commands.add_parser("tasks")
     commands.add_parser("handoffs")
     args = parser.parse_args()
@@ -1910,6 +1923,8 @@ def main() -> None:
             result = service.plan_rollback_task_ledger(args.plan)
         elif args.command == "apply":
             result = service.apply(args.plan, args.confirm)
+        elif args.command == "recover":
+            result = service.recover(args.plan, args.confirm)
         elif args.command == "tasks":
             result = service.list_tasks()
         else:

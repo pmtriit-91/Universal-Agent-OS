@@ -116,3 +116,7 @@ Codex R0/F0, no whole-phase PASS. NotebookLM evaluation current route gap, debt 
 F0 [Context crash findings](analysis/context-crash-findings.md) **REMEDIATION_REQUIRED**:
 actual abrupt exit leaves mixed/pending state, no public reconciliation path. AOS19-RECOVERY-01
 owned Codex R0; prior acknowledged work preserved trong4 probes, không toàn Root B PASS.
+
+R0 [Context recovery decision](analysis/context-recovery-decision.md) bổ sung bounded
+interruption reconciliation trong existing transaction domain; không new authority/root/store.
+Verification và compound follow-up quyết định resolution, không implementation tự claim PASS.
