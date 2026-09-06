@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "handoff-222781de6e396c43f5a2b30c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos18-g2",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "e7bf2a12f8e10b26bc5fda4e611cd9e3e3c00217",
+  "created_at": "2026-09-06T02:57:00Z",
+  "verified_outcomes": [
+    "Learning failures preserve UNKNOWN; ordinary boot/task/authority/recovery/rollback verified through existing fixtures under denied learning imports."
+  ],
+  "unresolved_risks": [],
+  "next_action": "V1 — shadow/regression và cumulative phase review.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-18/analysis/g2-failure-isolation.md",
+      "sha256": "ed739226d478d93512753374a77b07a2134d9b74cad3a4c1875c81d5ed851a86",
+      "git_commit": "e7bf2a12f8e10b26bc5fda4e611cd9e3e3c00217"
+    },
+    {
+      "path": ".agents/_tools/governed_learning/test_isolation.py",
+      "sha256": "6bcb47688b2d67f47c224343efddb26e0be320e36f2f5d269cb47b7948e642b9",
+      "git_commit": "e7bf2a12f8e10b26bc5fda4e611cd9e3e3c00217"
+    },
+    {
+      "path": ".agents/_tools/governed_learning/test_fault_inputs.py",
+      "sha256": "b17d3e913c62982c00e819aa0d37aad7cea98636396526e378db12535659fd68",
+      "git_commit": "e7bf2a12f8e10b26bc5fda4e611cd9e3e3c00217"
+    }
+  ],
+  "content_sha256": "96c65fb3f647923493177fa28683b997a8cbd7f30f8afebb34e298c97536c39e"
+}

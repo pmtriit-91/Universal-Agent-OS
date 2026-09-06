@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000554",
+  "sequence": 554,
+  "records": [
+    {
+      "id": "aos18-g2",
+      "title": "G2 — privacy và ordinary-continuity isolation",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/governed_learning/test_isolation.py",
+        ".agents/_tools/governed_learning/test_fault_inputs.py",
+        ".agents/_tools/governed_learning/topology.json",
+        ".agents/_tools/governed_learning/README.md",
+        "docs/evolution/aos-18/analysis/g2-failure-isolation.md",
+        "docs/evolution/aos-18/phase-charter.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e7bf2a12f8e10b26bc5fda4e611cd9e3e3c00217",
+      "status": "handed-off",
+      "claimed_at": "2026-09-06T02:54:26Z",
+      "updated_at": "2026-09-06T02:57:00Z",
+      "evidence": [
+        "docs/evolution/aos-18/analysis/g2-failure-isolation.md",
+        ".agents/_tools/governed_learning/test_isolation.py",
+        ".agents/_tools/governed_learning/test_fault_inputs.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000553",
+  "successor": null
+}
