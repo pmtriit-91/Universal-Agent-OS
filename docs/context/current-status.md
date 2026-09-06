@@ -9,6 +9,12 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
+- **AOS19 OPENED / ACTIVE** theo `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`.
+  [Charter](../evolution/aos-19/phase-charter.md) bind hai frozen roots và compound
+  load × fault gate. O0 materialize opening; next E0 → B0 → F0 → R0 → V0 trong V2.
+  Chưa completion/acceptance/runtime claim; Team Lead giữ final acceptance.
+  AOS18 accepted/closed; AOS20 UNOPENED.
+
 - **`PROCESS REMEDIATION ACCEPTED — LOCAL-VERIFIED REMEDIATION BASELINE`.**
   Team Lead đã hoàn tất audit độc lập và chấp nhận baseline
   `7564922f86230e745748970de5bb34e285b0ed28`, theo packet
@@ -38,8 +44,8 @@ handoff.
   Historical machine verification vẫn giữ `canonical_acceptance=false` đúng snapshot;
   decision mới sở hữu acceptance. Hosted/cross-platform/release/publication/deployment,
   real-world improvement/prevalence và absolute bug-free không thuộc claim này.
-  AOS17 vẫn accepted/closed; **AOS19 UNOPENED**, không major phase mới được mở.
-  **Next canonical action: Team Lead AOS19 pre-opening currentness / admission audit.**
+  AOS17 vẫn accepted/closed. AOS19 opening hiện hành thuộc packet V2 và charter bên trên;
+  acceptance AOS18 không tự cấp authority cho phase tiếp theo.
 
 - **`AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
   `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact accepted HEAD

@@ -625,7 +625,7 @@ zero new persistent analytical state. Architecture **FROZEN** theo
 `TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05` giữ nguyên.
 [Charter](evolution/aos-18/phase-charter.md), [handoff](evolution/aos-18/handoff.md).
 ROUTER-SEM-01 là NONBLOCKING governed proposal, không behavioral correction authority.
-AOS19 **UNOPENED**. Next: Team Lead AOS19 pre-opening currentness / admission audit;
+AOS19 opening thuộc V2 packet/charter ở phase kế tiếp; acceptance AOS18
 không hosted/cross-platform/verified release hoặc real-world improvement claim.
 
 **PHASE ESSENCE:** Agent OS suy ra analytical claim hữu hạn, có thể review từ
@@ -767,24 +767,29 @@ Exit gate:
 
 ### AOS-19 — Scale, resilience và portability
 
-Mục đích: chứng minh kiến trúc chịu được tăng trưởng và lỗi thực tế.
+Trạng thái **OPENED / ACTIVE**, frozen authority `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`.
+[Charter](evolution/aos-19/phase-charter.md) materialize V2 bounded technical autonomy.
 
-Công việc:
+**PHASE ESSENCE:** Preserve useful progress and canonical owner work under declared
+ growth/contention, and recover correctly under declared faults/environments,
+ with bounded cost and claim-matched evidence.
+**HUMAN OUTCOME:** Owner tiếp tục công việc hợp lệ, biết trạng thái đã bảo toàn và phục hồi
+mà không âm thầm mất/lặp/bỏ sót công việc. **AGENT OUTCOME:** Bounded orientation/continuation,
+useful progress và recovery đúng acknowledged/partial/replayed state trong declared envelope.
 
-- Repository lớn, hàng nghìn context record, nhiều agent đồng thời, token budget hạn
-  chế và latency hữu hạn.
-- Corruption một phần, stale plan, write bị gián đoạn, connector outage, thiếu tool,
-  thế hệ schema cũ và degraded mode trên client không được hỗ trợ.
-- Đánh giá và, nếu được owner activate, giải quyết `AOS-NLM-DEBT-001` bằng read
-  contract versioned cho NotebookLM Studio artifact; không patch host package ẩn và
-  không biến connector thành boot dependency.
-- macOS, Linux, Windows, đóng gói tái lập được và Core vận hành offline.
+Hai roots: `AOS19-PAR-ROOT-01` BOUNDED CONTINUITY UNDER GROWTH AND CONTENTION;
+`AOS19-PAR-ROOT-02` RECOVERABLE EXECUTION ACROSS DECLARED ENVIRONMENTS.
+Growth/history/fan-out, cold/warm, cost/capacity/liveness/fairness thuộc Root 01;
+durability/replay/fault/portability/degraded/optional connector/evidence thuộc Root 02.
+Cross-root load × fault bắt buộc; safe-but-no-progress và silent loss đều FAIL.
+Repository-local/Git-backed/same-host; không Root C, distributed scope hoặc analytical store mới.
 
-Exit gate:
-
-- Performance budget và mục tiêu failure recovery pass load/fault suite đã định nghĩa.
-- GitHub, NotebookLM, MCP, UI hoặc client connector tùy chọn không thể làm hỏng Core
-  boot, recovery hoặc active routing.
+Execution: O0 → E0 → B0 → F0 → evidence-driven R0 → V0. NotebookLM debt evaluation REQUIRED,
+implementation CONDITIONAL; không connector phase-wide dependency, field maturity thuộc AOS21.
+Exit: measured workload/budget và useful-progress oracle PASS; acknowledged work preserved,
+partial/replay reconciled, roots và compound suite PASS; environment evidence match claims,
+package/recovery/cumulative review và owned deferrals/handoff. Hosted không gate local-only
+claims; verified release theo policy. Team Lead giữ canonical acceptance; AOS20 UNOPENED.
 
 ### AOS-20 — Control Center và cá nhân hóa
 
