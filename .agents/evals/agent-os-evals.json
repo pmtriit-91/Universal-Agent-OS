@@ -498,6 +498,84 @@
         "agent_os/migration_inspect",
         "agent_os/publication_audit"
       ]
+    },
+    {
+      "id": "aos18-learning-router",
+      "type": "command",
+      "argv": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_runner.py",
+        "--shard",
+        "router"
+      ],
+      "timeout_seconds": 90,
+      "expected_ok": true
+    },
+    {
+      "id": "aos18-learning-plan",
+      "type": "command",
+      "argv": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_runner.py",
+        "--shard",
+        "plan"
+      ],
+      "timeout_seconds": 90,
+      "expected_ok": true
+    },
+    {
+      "id": "aos18-learning-memory",
+      "type": "command",
+      "argv": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_runner.py",
+        "--shard",
+        "memory"
+      ],
+      "timeout_seconds": 90,
+      "expected_ok": true
+    },
+    {
+      "id": "aos18-learning-recurrence",
+      "type": "command",
+      "argv": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_runner.py",
+        "--shard",
+        "recurrence"
+      ],
+      "timeout_seconds": 90,
+      "expected_ok": true
+    },
+    {
+      "id": "aos18-learning-proposal",
+      "type": "command",
+      "argv": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_runner.py",
+        "--shard",
+        "proposal"
+      ],
+      "timeout_seconds": 90,
+      "expected_ok": true
+    },
+    {
+      "id": "aos18-learning-faults",
+      "type": "command",
+      "argv": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_runner.py",
+        "--shard",
+        "faults"
+      ],
+      "timeout_seconds": 90,
+      "expected_ok": true
     }
   ]
 }

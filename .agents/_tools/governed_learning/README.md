@@ -44,3 +44,8 @@ Isolation verification: `test_fault_inputs.py` and `test_isolation.py --case` wi
 `boot`, `task`, `authority`, `recovery`, `release-rollback`, or `topology`. Run shards
 with an external process-tree watchdog (120s, <=15s heartbeat, zero automatic retry).
 The import guard is inherited by child fixtures; it does not waive Core integrity.
+
+Reproducible regression: use the existing `run-agent-os-evals.py` with
+`--include-case-id aos18-learning-router` (or plan, memory, recurrence, proposal, faults).
+Each shard runs <=20 tests and returns JSON; the existing runner provides timeout,
+heartbeat and process-tree termination. No all-tests implicit replay is necessary.

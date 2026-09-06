@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos18-g2-working-baseline",
-  "created_at": "2026-09-06T02:56:34Z",
+  "release_id": "aos18-v1-working-baseline",
+  "created_at": "2026-09-06T02:59:38Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "455d5c033336084a8ee277d1ff62ff79fee1b392"
+    "created_from_repository_head": "2ae796c8934fbf7f63f7bbc44c5eba518f789db1"
   },
   "excluded_scopes": [
     "project/**",
@@ -1025,7 +1025,7 @@
     {
       "path": "_tools/governed_learning/README.md",
       "type": "file",
-      "sha256": "fe871278efbeee1f85ce4b273eb701063e3a9752015aacb00ae9e5e4852c9e4b"
+      "sha256": "db1f867ffb7a14f7b351c9bb29ae63fee9b954d624a22cda4bd8ae80678fe8ef"
     },
     {
       "path": "_tools/governed_learning/fixtures/router-sem-01.json",
@@ -1096,6 +1096,11 @@
       "path": "_tools/governed_learning/test_router_eval.py",
       "type": "file",
       "sha256": "ac44f61985d477518aeca49adeeb714892b55202475d955b39f2c672836d30a2"
+    },
+    {
+      "path": "_tools/governed_learning/test_runner.py",
+      "type": "file",
+      "sha256": "4dfb78c603ad16a2582d1aafca8d410a38eeaedc32e3297af7b65ba575731016"
     },
     {
       "path": "_tools/governed_learning/topology.json",
@@ -2480,7 +2485,7 @@
     {
       "path": "evals/agent-os-evals.json",
       "type": "file",
-      "sha256": "e5106380a0468566004c491aa1d1964f56b4bfddf2e1a3d7102eaf1cc14aaf8a"
+      "sha256": "90c5c63f0bd8e31f085607c29ec888b009606459cbb0d173e40d32103486ef60"
     },
     {
       "path": "evals/capability-lifecycle-routing.json",
