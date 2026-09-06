@@ -23,22 +23,23 @@ handoff.
   packet đó không mở/advance AOS-18 hoặc thực hiện implementation. Trạng thái phase
   hiện hành thuộc opening record bên dưới.
 
-- **`AOS18_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE` — LOCAL-VERIFIED candidate.**
-  AOS-18 vẫn OPENED/ACTIVE, chưa canonically accepted/closed; là major phase active duy nhất.
-  Full-goal authority `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05` đã thực hiện
-  S0 → S1 → S2 → D0 → I1 → I2 → G1 → G2 → V1. [Charter](../evolution/aos-18/phase-charter.md),
-  [cumulative review](../evolution/aos-18/analysis/cumulative-phase-review.md)
-  `PASS_AFTER_REMEDIATION` và [handoff](../evolution/aos-18/handoff.md) giữ exact envelope.
-  Hai frozen roots `AOS18-PAR-ROOT-01` / `AOS18-PAR-ROOT-02` và sequence không đổi.
-  D0 chọn derive-on-demand, zero persistent analytical state. Optional read-only evaluator,
-  plan/memory/recurrence diagnosis và proposal qua existing governed service đã local verify;
-  không resolver/routing/policy/Core behavior mutation. 51/51 learning tests, 3/3 governance
-  checks và sequential ordinary-continuity/recovery/rollback/package checks PASS.
-  ROUTER-SEM-01 giữ 2/6 synthetic mismatches; field prevalence/causal improvement UNKNOWN.
-  G2 concurrency deviation được ghi và revalidate tuần tự; review correlated, không independent PASS.
-  Hosted/cross-platform/release và justified deferrals giữ owner/gate; AOS17 accepted/closed,
-  AOS19 UNOPENED. **Next action: Team Lead audit và canonical acceptance adjudication.**
-  Không tự cấp phase acceptance/closure từ evaluation hoặc shadow pass.
+- **`AOS18 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
+  `TL-AOS18-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-06` chấp nhận exact HEAD
+  `f5de92565f81f06ff3d9e0865a1f12a167c0494e`, S0 → V1 và cumulative
+  `PASS_AFTER_REMEDIATION`. [Final acceptance](../evolution/aos-18/decisions/team-lead-final-acceptance.md),
+  [charter](../evolution/aos-18/phase-charter.md), [handoff](../evolution/aos-18/handoff.md).
+  `team_lead_acceptance=true`, `phase_complete=true`, `accepted_local_verified_baseline=true`;
+  `verified_release=false`, `release_published_or_deployed=false`; technical blockers `0`,
+  unowned material findings `0`, `NEW_ROOT=NO`. D0: DERIVE-ON-DEMAND, ZERO NEW PERSISTENT
+  ANALYTICAL STATE; frozen roots và implementation/eval/router bytes giữ nguyên.
+  ROUTER-SEM-01 accepted NONBLOCKING governed improvement proposal; synthetic-only,
+  field impact UNKNOWN, causal improvement NOT IDENTIFIABLE. Future correction qua
+  existing challenge/decision/task/mutation path; packet không đổi routing behavior.
+  Historical machine verification vẫn giữ `canonical_acceptance=false` đúng snapshot;
+  decision mới sở hữu acceptance. Hosted/cross-platform/release/publication/deployment,
+  real-world improvement/prevalence và absolute bug-free không thuộc claim này.
+  AOS17 vẫn accepted/closed; **AOS19 UNOPENED**, không major phase mới được mở.
+  **Next canonical action: Team Lead AOS19 pre-opening currentness / admission audit.**
 
 - **`AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
   `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact accepted HEAD

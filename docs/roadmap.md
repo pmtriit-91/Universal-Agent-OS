@@ -617,15 +617,16 @@ Charter và finite decomposition:
 
 Mục đích: học từ kết quả mà không tự sửa đổi Core một cách thiếu an toàn.
 
-Trạng thái kiến trúc tiền kích hoạt: **FROZEN** theo Team Lead adjudication
-`TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`; AOS-18
-**OPENED / ACTIVE** theo `TL-AOS18-PHASE-OPENING-MATERIALIZATION-2026-09-05`.
-[Phase charter](evolution/aos-18/phase-charter.md) materialize opening. Execution hiện hành
-theo `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05`;
-[execution plan](evolution/aos-18/analysis/execution-plan.md) đã thực hiện S0–V1 trong frozen scope.
-[Local cumulative review](evolution/aos-18/analysis/cumulative-phase-review.md):
-`PASS_AFTER_REMEDIATION`; `AOS18_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE`.
-AOS18 chưa canonical accepted/closed; AOS19 không mở.
+Trạng thái: **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE** theo
+[Team Lead final acceptance](evolution/aos-18/decisions/team-lead-final-acceptance.md)
+`TL-AOS18-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-06`, accepted HEAD `f5de9256`.
+S0–V1 và cumulative `PASS_AFTER_REMEDIATION` đã được chấp nhận; D0 derive-on-demand,
+zero new persistent analytical state. Architecture **FROZEN** theo
+`TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05` giữ nguyên.
+[Charter](evolution/aos-18/phase-charter.md), [handoff](evolution/aos-18/handoff.md).
+ROUTER-SEM-01 là NONBLOCKING governed proposal, không behavioral correction authority.
+AOS19 **UNOPENED**. Next: Team Lead AOS19 pre-opening currentness / admission audit;
+không hosted/cross-platform/verified release hoặc real-world improvement claim.
 
 **PHASE ESSENCE:** Agent OS suy ra analytical claim hữu hạn, có thể review từ
 canonical execution evidence về outcome, pattern lặp lại và chất lượng

@@ -1,8 +1,12 @@
 # AOS-18 — Tự đánh giá và học có kiểm soát
 
-Trạng thái: **AOS18_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE — OPENED / ACTIVE**.
+Trạng thái: **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE**.
+[Team Lead final acceptance](decisions/team-lead-final-acceptance.md):
+`TL-AOS18-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-06`, accepted HEAD `f5de9256`.
 S0–V1 LOCAL-VERIFIED; [cumulative review](analysis/cumulative-phase-review.md)
-PASS_AFTER_REMEDIATION, [handoff](handoff.md). Chưa canonical acceptance/closure; AOS19 unopened.
+PASS_AFTER_REMEDIATION được Team Lead accept, [handoff](handoff.md). AOS19 UNOPENED.
+`team_lead_acceptance=true`, `phase_complete=true`, `accepted_local_verified_baseline=true`;
+`verified_release=false`, `release_published_or_deployed=false`.
 Execution authority: `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05`;
 [kế hoạch thực thi](analysis/execution-plan.md), [S0 authority reuse](analysis/s0-authority-reuse-map.md),
 [S1 epistemic contract](analysis/s1-epistemic-contract.md),
@@ -142,7 +146,7 @@ local envelope, không quảng bá thành hosted/release readiness. Evidence:
 Unresolved: hosted/canonical release thuộc project owner/AOS-19 (`AOS17-W6-D2`);
 `VERIFY-HARNESS-01` low/nonblocking; 23 historical Context warnings không claim resolved;
 process-remediation justified deferrals giữ owner/gate trong report, không chặn opening.
-Cumulative gate kế tiếp tại V1; gate lại khi evidence/authority bị invalidated hoặc
+V1 cumulative PASS_AFTER_REMEDIATION đã được Team Lead accept; gate lại khi evidence/authority bị invalidated hoặc
 trước phase release/final handoff/dependent phase opening theo governance.
 
 Review adaptive theo risk và marginal information gain; không fixed reviewer council.
@@ -170,8 +174,9 @@ Actual capability: read-only routing evaluator, bounded plan/memory/recurrence d
 reviewable proposal vào existing governed service. Human outcome: phân biệt observed
 mismatch/source gaps và phần unknown trước quyết định thay đổi; agent output không cấp authority.
 D0 zero persistent analytical state; frozen roots và purpose/exit intent giữ nguyên.
-**Next canonical action: Team Lead audit candidate và acceptance adjudication.**
-Không tự accepted/closed hoặc AOS19. Opening evidence bên dưới giữ historical opening scope;
+**Next canonical action: Team Lead AOS19 pre-opening currentness / admission audit.**
+AOS18 accepted/closed theo Team Lead; AOS19 UNOPENED. ROUTER-SEM-01 giữ NONBLOCKING
+governed proposal, field impact UNKNOWN, causal improvement NOT IDENTIFIABLE. Opening evidence bên dưới giữ historical opening scope;
 current completion evidence thuộc cumulative review/handoff, không opening receipt.
 
 Opening envelope: một outcome, ba semantic paths (charter, current-status, roadmap),

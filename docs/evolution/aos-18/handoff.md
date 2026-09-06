@@ -1,6 +1,10 @@
 # AOS18 — Terminal technical handoff
 
-Status: **AOS18_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE**.
+Status: **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE**.
+[Team Lead final acceptance](decisions/team-lead-final-acceptance.md)
+`TL-AOS18-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-06` bind accepted HEAD `f5de9256`.
+`team_lead_acceptance=true`, `phase_complete=true`, `accepted_local_verified_baseline=true`;
+`verified_release=false`, `release_published_or_deployed=false`.
 Ngày 2026-09-06; executor Codex; final acceptance owner Team Lead.
 [Charter](phase-charter.md), [cumulative review](analysis/cumulative-phase-review.md),
 [machine verification](evidence/local-verification.json).
@@ -32,7 +36,8 @@ correlated challenge proceed và Git evidence binding đã sửa; G2 concurrency
 được ghi rồi revalidate sequential; không che initial error hoặc gọi nó compliant.
 Không known implementation blocker trong local envelope.
 
-Remaining: owner Team Lead/project owner tiếp nhận routing proposal qua existing challenge/
+ROUTER-SEM-01 đã accepted là NONBLOCKING governed improvement proposal, synthetic-only.
+Remaining: owner Team Lead/project owner tiếp nhận future correction qua existing challenge/
 decision trước behavior mutation. Hosted/scale/release thuộc AOS19 theo AOS17-W6-D2.
 VERIFY-HARNESS-01, 23 historical warnings và process-remediation deferrals giữ nguyên owners/
 finite gates từ sources; không claim resolved. Semantic memory harm/usage và owner utility
@@ -40,5 +45,6 @@ ngoài available evidence giữ UNKNOWN, không thu thập private data để ma
 
 Recovery/rollback: normal task/handoff transactions và reviewed revert optional package với
 working manifest rebuild; preserve application state. Không analytical database để migrate.
-Next action duy nhất: **Team Lead independently audit pushed candidate và adjudicate
-canonical phase acceptance**. AOS18 còn OPENED/ACTIVE; không self-close hoặc mở AOS19.
+Next canonical action: **Team Lead AOS19 pre-opening currentness / admission audit**.
+AOS18 accepted/closed; AOS19 UNOPENED. Historical machine verification và task/handoff
+receipts giữ nguyên snapshot, gồm canonical_acceptance=false; acceptance mới thuộc decision.
