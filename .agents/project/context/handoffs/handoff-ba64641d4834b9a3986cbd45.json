@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ba64641d4834b9a3986cbd45",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-e0-envelope",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "8e129d42ffa0189a98efdb128a6741055f43111d",
+  "created_at": "2026-09-06T13:42:38Z",
+  "verified_outcomes": [
+    "E0 có concrete workloads, eligibility/ack/protected-set/support và compound oracle; budgets evidence-derived, không achieved claim."
+  ],
+  "unresolved_risks": [
+    "Power-loss/network filesystem/distributed scope not claimed; hosted gap owned separate."
+  ],
+  "next_action": "B0 durable harness/baseline, NotebookLM evaluation rồi F0 fault probes.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/acceptance-envelope.md",
+      "sha256": "d46144a5e0199f3149b15403b3a0f7866cddadceec1114eb055ef59b904cfcf1",
+      "git_commit": "8e129d42ffa0189a98efdb128a6741055f43111d"
+    },
+    {
+      "path": "docs/evolution/aos-19/phase-charter.md",
+      "sha256": "511dd3506013fd6c339f036a83080a6edca1343b10a8d805f1c33e1d80f76430",
+      "git_commit": "8e129d42ffa0189a98efdb128a6741055f43111d"
+    }
+  ],
+  "content_sha256": "7fd7f3d8ed478642ed9fda8ce3c390fbd6c8ac7932f346638f33bb01079db750"
+}

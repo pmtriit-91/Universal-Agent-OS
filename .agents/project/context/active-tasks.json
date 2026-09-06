@@ -1,25 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos19-e0-envelope",
-      "title": "AOS19 E0 — measurable workload failure and support envelope",
-      "owner": "codex",
-      "scope": [
-        "docs/evolution/aos-19/analysis/acceptance-envelope.md",
-        "docs/evolution/aos-19/phase-charter.md"
-      ],
-      "base_commit": "980c864f81e7448ff0ae5fbc0510da6234c9db03",
-      "status": "active",
-      "claimed_at": "2026-09-06T13:39:36Z",
-      "updated_at": "2026-09-06T13:39:36Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a207260c71d3a1bd18802c80fc7c5a7fb8a6768b9ca3c4473dd8f4b9229a2909"
+    "sha256": "6562621c9109e8aa81817bcf4433390c8515ea1037aec323f76299d9a6ed10b9"
   }
 }
