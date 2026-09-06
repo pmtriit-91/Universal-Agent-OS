@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-09-05
+Cập nhật: 2026-09-06
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -23,22 +23,22 @@ handoff.
   packet đó không mở/advance AOS-18 hoặc thực hiện implementation. Trạng thái phase
   hiện hành thuộc opening record bên dưới.
 
-- **`AOS-18 OPENED / ACTIVE — ARCHITECTURE FROZEN`.** Owner authorization
-  `TL-AOS18-PHASE-OPENING-MATERIALIZATION-2026-09-05` mở đúng một active major phase:
-  AOS-18; AOS-17 vẫn accepted/closed. [Phase charter](../evolution/aos-18/phase-charter.md)
-  bind entry baseline `da4d287c441426efa23ed033c89a074b998d5e60`, roadmap và freeze
-  `TL-AOS18-PAR-02-CANONICAL-ARCHITECTURE-FREEZE-2026-09-05`; hai root
-  `AOS18-PAR-ROOT-01` / `AOS18-PAR-ROOT-02` giữ nguyên. Cumulative entry gate
-  `PASS_AFTER_REMEDIATION` carry forward accepted AOS-17 review và accepted
-  process-remediation delta theo charter; không reopen settled architecture review.
-  `aos18_opened=true`; S0 authority reuse đã source-verified theo
-  [execution plan](../evolution/aos-18/analysis/execution-plan.md); next S1.
-  Full-goal authority `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05` cho phép
-  S0–V1 qua từng task/gate; Team Lead giữ canonical acceptance.
-  Opening không tạo learning schema/storage/engine, evaluator, telemetry hoặc thay
-  routing/policy/Core. D0 vẫn chặn durable analytical schema/engine; không AOS-19
-  work hoặc phase-exit/release claim trong opening packet. Full-goal execution tiếp tục
-  trong frozen roots, không self-accept phase.
+- **`AOS18_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE` — LOCAL-VERIFIED candidate.**
+  AOS-18 vẫn OPENED/ACTIVE, chưa canonically accepted/closed; là major phase active duy nhất.
+  Full-goal authority `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05` đã thực hiện
+  S0 → S1 → S2 → D0 → I1 → I2 → G1 → G2 → V1. [Charter](../evolution/aos-18/phase-charter.md),
+  [cumulative review](../evolution/aos-18/analysis/cumulative-phase-review.md)
+  `PASS_AFTER_REMEDIATION` và [handoff](../evolution/aos-18/handoff.md) giữ exact envelope.
+  Hai frozen roots `AOS18-PAR-ROOT-01` / `AOS18-PAR-ROOT-02` và sequence không đổi.
+  D0 chọn derive-on-demand, zero persistent analytical state. Optional read-only evaluator,
+  plan/memory/recurrence diagnosis và proposal qua existing governed service đã local verify;
+  không resolver/routing/policy/Core behavior mutation. 51/51 learning tests, 3/3 governance
+  checks và sequential ordinary-continuity/recovery/rollback/package checks PASS.
+  ROUTER-SEM-01 giữ 2/6 synthetic mismatches; field prevalence/causal improvement UNKNOWN.
+  G2 concurrency deviation được ghi và revalidate tuần tự; review correlated, không independent PASS.
+  Hosted/cross-platform/release và justified deferrals giữ owner/gate; AOS17 accepted/closed,
+  AOS19 UNOPENED. **Next action: Team Lead audit và canonical acceptance adjudication.**
+  Không tự cấp phase acceptance/closure từ evaluation hoặc shadow pass.
 
 - **`AOS-17 ACCEPTED — LOCAL-VERIFIED BASELINE`.** Team Lead decision
   `TL-AOS17-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-04` bind exact accepted HEAD

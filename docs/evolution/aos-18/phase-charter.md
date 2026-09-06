@@ -1,6 +1,8 @@
 # AOS-18 — Tự đánh giá và học có kiểm soát
 
-Trạng thái: **OPENED / ACTIVE — full-goal execution**.
+Trạng thái: **AOS18_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE — OPENED / ACTIVE**.
+S0–V1 LOCAL-VERIFIED; [cumulative review](analysis/cumulative-phase-review.md)
+PASS_AFTER_REMEDIATION, [handoff](handoff.md). Chưa canonical acceptance/closure; AOS19 unopened.
 Execution authority: `TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05`;
 [kế hoạch thực thi](analysis/execution-plan.md), [S0 authority reuse](analysis/s0-authority-reuse-map.md),
 [S1 epistemic contract](analysis/s1-epistemic-contract.md),
@@ -163,10 +165,14 @@ schema trước D0, privacy justification thiếu, claim vượt evidence hoặc
 Team Lead adjudication khi material architecture/authority/claim conflict không thể
 giải quyết trong frozen scope; không tự nâng risk ceiling hoặc mở phase kế tiếp.
 
-**Current execution: S0 → S1 → S2 → D0 đã verified/decided** theo linked artifacts.
-[I1 evaluator](analysis/i1-router-evaluator.md) LOCAL-VERIFIED: 2/6 synthetic mismatches,
-13 tests PASS; resolver không đổi. [I2a plan diagnosis](analysis/i2a-plan-diagnosis.md) verified; [I2b memory diagnosis](analysis/i2b-memory-diagnosis.md) verified; [I2c recurrence](analysis/i2c-recurrence-diagnosis.md) verified; [G1 proposal](analysis/g1-proposal-integration.md) verified; [G2 isolation](analysis/g2-failure-isolation.md) verified; [V1 regression integration](analysis/v1-regression-integration.md) verified; cumulative review tiếp theo. D0 chọn zero persistent
-analytical state. Opening receipt vẫn chỉ chứng minh opening, không S0 completion.
+**Current execution: S0 → S1 → S2 → D0 → I1 → I2 → G1 → G2 → V1 hoàn tất trong local envelope.**
+Actual capability: read-only routing evaluator, bounded plan/memory/recurrence diagnosis,
+reviewable proposal vào existing governed service. Human outcome: phân biệt observed
+mismatch/source gaps và phần unknown trước quyết định thay đổi; agent output không cấp authority.
+D0 zero persistent analytical state; frozen roots và purpose/exit intent giữ nguyên.
+**Next canonical action: Team Lead audit candidate và acceptance adjudication.**
+Không tự accepted/closed hoặc AOS19. Opening evidence bên dưới giữ historical opening scope;
+current completion evidence thuộc cumulative review/handoff, không opening receipt.
 
 Opening envelope: một outcome, ba semantic paths (charter, current-status, roadmap),
 source/test/data growth 0, docs growth tối đa 220 dòng; primitive need/max paths 3,

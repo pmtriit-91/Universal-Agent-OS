@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos18-v1-closeout",
+      "title": "V1 — cumulative review và terminal phase handoff candidate",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-18/analysis/cumulative-phase-review.md",
+        "docs/evolution/aos-18/analysis/g2-failure-isolation.md",
+        "docs/evolution/aos-18/handoff.md",
+        "docs/evolution/aos-18/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-18/evidence/local-verification.json"
+      ],
+      "base_commit": "60b62bc8ef2bba40e6aed439948c7683e2b94f9f",
+      "status": "active",
+      "claimed_at": "2026-09-06T03:00:44Z",
+      "updated_at": "2026-09-06T03:00:44Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

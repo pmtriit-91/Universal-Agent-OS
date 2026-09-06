@@ -35,9 +35,18 @@ recovery và release rollback giữ nguyên implementation; test chạy trong te
 fixtures, không rollback repository hiện tại. Learning failure không bị nhầm thành ordinary
 failure. Source hash staleness chỉ hạ analytical claim, không sửa Context authority.
 
-Final Review PASS (correlated self-review + adversarial runtime evidence). Không independent
+Final Review technical predicates PASS; process deviation corrected at V1 (correlated). Không independent
 review verdict vì reviewer không hoàn tất; Team Lead final acceptance vẫn pending.
 Exact scope: test_isolation.py, test_fault_inputs.py, topology.json, README.md trong package,
 file này và charter; generated manifest/Context riêng. Source/test <=450, docs <=180,
 data <=12000, selected driver cases <=20, seconds 120, executor concurrency 1, allocated 0;
 root-cardinality replay cùng base. Next V1 cumulative local review.
+
+## V1 correction — concurrency envelope
+
+Initial G2 verification overlapped six isolated processes despite declared concurrency 1.
+Điều này không compliant; không dùng initial run làm capacity proof. V1 closeout tách
+verification thành sequential shards, giữ nguyên bytes/source, mỗi shard chỉ chạy sau
+exit trước. Sáu isolation shards đều PASS, release rollback 46.979s, zero timeout/retry.
+Evidence canonical: [local-verification.json](../evidence/local-verification.json).
+Original test results retained as technical observations; không xóa process deviation.

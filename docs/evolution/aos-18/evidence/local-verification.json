@@ -1,0 +1,1102 @@
+{
+  "schema_version": 1,
+  "phase": "AOS18",
+  "claim": "LOCAL-VERIFIED",
+  "verdict": "PASS_AFTER_REMEDIATION",
+  "reviewer_relation": "correlated-executor-source-and-adversarial-test-review",
+  "base_commit": "3a29fbdf73dbe042babfc6e0a7c0d8be334fa7e8",
+  "implementation_head": "60b62bc8ef2bba40e6aed439948c7683e2b94f9f",
+  "runtime_source_sha256": {
+    ".agents/_tools/governed_learning/README.md": "db1f867ffb7a14f7b351c9bb29ae63fee9b954d624a22cda4bd8ae80678fe8ef",
+    ".agents/_tools/governed_learning/fixtures/router-sem-01.json": "40555db31e565c21c3b3279628b1d9c2c4184d2b34e2b47079b3c2dc66564ae2",
+    ".agents/_tools/governed_learning/inputs.py": "2a6bf600ff88406a2e0106c9c199b6d81962d2ad5154bc199cf5c4b05f436b38",
+    ".agents/_tools/governed_learning/memory_diagnosis.py": "596a36e701615b8c937af2ad70fa748b6e3c6f5c9f8cddffe6895855c857159d",
+    ".agents/_tools/governed_learning/plan_diagnosis.py": "17a1d7bf0bce5b359ad70680c57ebbf2911497d4b4527d92f59f28a4bf02a31c",
+    ".agents/_tools/governed_learning/proposal.py": "3ba43c7f5d1301727c7f07b7a575ec769620e7347cf72dedf2497e5f4579c236",
+    ".agents/_tools/governed_learning/recurrence.py": "e8e6c9404d0d7d53f9d1a3db062a01025fbce5978af4fb42631f4402af5306de",
+    ".agents/_tools/governed_learning/router_eval.py": "be71024707754cefe0e646a376c2174b2b2f4e3205877eea4212f0c640c74a96",
+    ".agents/_tools/governed_learning/test_fault_inputs.py": "b17d3e913c62982c00e819aa0d37aad7cea98636396526e378db12535659fd68",
+    ".agents/_tools/governed_learning/test_isolation.py": "6bcb47688b2d67f47c224343efddb26e0be320e36f2f5d269cb47b7948e642b9",
+    ".agents/_tools/governed_learning/test_memory_diagnosis.py": "94f22933e29b30af979e9b7d4d8e5c67af5c1325bcc88bcb367e5b7c7e21e9d5",
+    ".agents/_tools/governed_learning/test_plan_diagnosis.py": "99b9ae2dac9a6c83f96d3f7cb5d284ade202b302fc4f1d3d007fd75ec3df68b1",
+    ".agents/_tools/governed_learning/test_proposal.py": "d41651e289b9d66fe17b656a9aa5ddfd3e776557cc73876cc8539486b9e0054a",
+    ".agents/_tools/governed_learning/test_recurrence.py": "97aacb6bb5279965ec5f8009462886f1670267dc7c32a5c8ed3fb03c0d8c1742",
+    ".agents/_tools/governed_learning/test_router_eval.py": "ac44f61985d477518aeca49adeeb714892b55202475d955b39f2c672836d30a2",
+    ".agents/_tools/governed_learning/test_runner.py": "4dfb78c603ad16a2582d1aafca8d410a38eeaedc32e3297af7b65ba575731016",
+    ".agents/_tools/governed_learning/topology.json": "892e494cf1cd96ee49b912281ef9996a655c833e4b87557b63be559bfd44bbb4",
+    ".agents/evals/agent-os-evals.json": "90c5c63f0bd8e31f085607c29ec888b009606459cbb0d173e40d32103486ef60"
+  },
+  "checks": {
+    "v1-learning-evals": {
+      "ok": true,
+      "version": "9.1.0",
+      "passed": 6,
+      "total": 6,
+      "results": [
+        {
+          "id": "aos18-learning-router",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        },
+        {
+          "id": "aos18-learning-plan",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        },
+        {
+          "id": "aos18-learning-memory",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        },
+        {
+          "id": "aos18-learning-recurrence",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        },
+        {
+          "id": "aos18-learning-proposal",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        },
+        {
+          "id": "aos18-learning-faults",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 90,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        }
+      ],
+      "selection": {
+        "mode": "include",
+        "requested_case_ids": [
+          "aos18-learning-faults",
+          "aos18-learning-memory",
+          "aos18-learning-plan",
+          "aos18-learning-proposal",
+          "aos18-learning-recurrence",
+          "aos18-learning-router"
+        ],
+        "selected_count": 6,
+        "spec_count": 77
+      }
+    },
+    "v1-governance-evals": {
+      "ok": true,
+      "version": "9.1.0",
+      "passed": 3,
+      "total": 3,
+      "results": [
+        {
+          "id": "integrity-core",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        },
+        {
+          "id": "cumulative-phase-review-enforcement",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        },
+        {
+          "id": "portable-documentation-governance",
+          "type": "command",
+          "passed": true,
+          "actual_ok": true,
+          "returncode": 0,
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "attempts": 1,
+          "automatic_retries": 0,
+          "process_tree_terminated": false
+        }
+      ],
+      "selection": {
+        "mode": "include",
+        "requested_case_ids": [
+          "cumulative-phase-review-enforcement",
+          "integrity-core",
+          "portable-documentation-governance"
+        ],
+        "selected_count": 3,
+        "spec_count": 77
+      }
+    },
+    "v1-isolation-boot": {
+      "command": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_isolation.py",
+        "--case",
+        "boot"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.556,
+      "result": {
+        "case": "boot",
+        "evidence_sha256": "b6fe27e531e268b6ff38c77fd338a269c1b779fc8566c77fa2aa94fadbb446df",
+        "import_fault_witnessed": true,
+        "nested_cases": null,
+        "ok": true,
+        "state": "BOUND"
+      }
+    },
+    "v1-isolation-task": {
+      "command": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_isolation.py",
+        "--case",
+        "task"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.132,
+      "result": {
+        "case": "task",
+        "evidence_sha256": "3868153e4bdb22f13848374cba8a67c9092c961475f7fb9e68e28b10b0b1a057",
+        "import_fault_witnessed": true,
+        "nested_cases": 14,
+        "ok": true,
+        "state": null
+      }
+    },
+    "v1-isolation-authority": {
+      "command": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_isolation.py",
+        "--case",
+        "authority"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.223,
+      "result": {
+        "case": "authority",
+        "evidence_sha256": "88b2bdbb45c092c4fc3642dfe046da7a9478100524c8b4c642c23e9500177e8e",
+        "import_fault_witnessed": true,
+        "nested_cases": 15,
+        "ok": true,
+        "state": null
+      }
+    },
+    "v1-isolation-recovery": {
+      "command": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_isolation.py",
+        "--case",
+        "recovery"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.182,
+      "result": {
+        "case": "recovery",
+        "evidence_sha256": "72b5f127134d5b2d84a902b2798fe9976ca199187208e66e9f22950bed3719a8",
+        "import_fault_witnessed": true,
+        "nested_cases": 17,
+        "ok": true,
+        "state": null
+      }
+    },
+    "v1-isolation-release-rollback": {
+      "command": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_isolation.py",
+        "--case",
+        "release-rollback"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 46.979,
+      "result": {
+        "case": "release-rollback",
+        "evidence_sha256": "ebe0b2de04581ab2c8f93377f120ec2034cc145e576acaedab604df44f5a1b6d",
+        "import_fault_witnessed": true,
+        "nested_cases": 2,
+        "ok": true,
+        "state": null
+      }
+    },
+    "v1-isolation-topology": {
+      "command": [
+        "python3",
+        "-B",
+        ".agents/_tools/governed_learning/test_isolation.py",
+        "--case",
+        "topology"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.4,
+      "result": {
+        "case": "topology",
+        "ok": true,
+        "runtime_modules_inspected": 111
+      }
+    },
+    "v1-package": {
+      "command": [
+        "python3",
+        "-B",
+        ".agents/_tools/release_packaging/test_release_package.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.377,
+      "result": {
+        "ok": true,
+        "passed": 1,
+        "total": 1,
+        "results": [
+          {
+            "id": "manifest-only-release-package",
+            "passed": true
+          }
+        ]
+      }
+    }
+  },
+  "capacity_envelopes": {
+    "aos18-i2c": {
+      "base_commit": "ab2de31740c2ca2a21a361a8027154433c283e01",
+      "paths": [
+        {
+          "path": ".agents/_tools/governed_learning/recurrence.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/test_recurrence.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/topology.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/README.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/i2c-recurrence-diagnosis.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-8df2e8cab4dfe4a052ad45c5.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000552.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 450,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 12000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-v1-regression": {
+      "base_commit": "2ae796c8934fbf7f63f7bbc44c5eba518f789db1",
+      "paths": [
+        {
+          "path": ".agents/_tools/governed_learning/test_runner.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/evals/agent-os-evals.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/README.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/v1-regression-integration.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-691f6da9287f3b823e26ec15.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000555.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 150,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 12000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-v1-closeout": {
+      "base_commit": "60b62bc8ef2bba40e6aed439948c7683e2b94f9f",
+      "paths": [
+        {
+          "path": "docs/evolution/aos-18/analysis/cumulative-phase-review.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/g2-failure-isolation.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/handoff.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/context/current-status.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/roadmap.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/evidence/local-verification.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 0,
+        "documentation_growth_lines": 500,
+        "data_growth_bytes": 100000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-s1": {
+      "base_commit": "ace4a7b02e3d052715b195848dc655ffdc289116",
+      "paths": [
+        {
+          "path": "docs/evolution/aos-18/analysis/s1-epistemic-contract.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-0be14d59d0ffe38ad522a663.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000546.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 0,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 0,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-i2b": {
+      "base_commit": "25b2b759388a142fee4161c1fd6c059acf494ec5",
+      "paths": [
+        {
+          "path": ".agents/_tools/governed_learning/memory_diagnosis.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/test_memory_diagnosis.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/topology.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/README.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/i2b-memory-diagnosis.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-6902041a6646c39ab3f393b3.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000551.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 450,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 12000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-s0-authority-reuse": {
+      "base_commit": "3a29fbdf73dbe042babfc6e0a7c0d8be334fa7e8",
+      "paths": [
+        {
+          "path": "docs/evolution/aos-18/analysis/execution-plan.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/s0-authority-reuse-map.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/context/current-status.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/roadmap.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-a5c9823160f42b68f02e303e.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000545.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 0,
+        "documentation_growth_lines": 250,
+        "data_growth_bytes": 0,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-i1": {
+      "base_commit": "a2f2d65aa8f2ee964202758a590c354ed8083f49",
+      "paths": [
+        {
+          "path": ".agents/_tools/governed_learning/router_eval.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/test_router_eval.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/fixtures/router-sem-01.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/topology.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/README.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/i1-router-evaluator.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-c35e500f1748ed5213fb6055.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000549.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 450,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 16000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-g2": {
+      "base_commit": "455d5c033336084a8ee277d1ff62ff79fee1b392",
+      "paths": [
+        {
+          "path": ".agents/_tools/governed_learning/test_isolation.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/test_fault_inputs.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/topology.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/README.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/g2-failure-isolation.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-222781de6e396c43f5a2b30c.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000554.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 450,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 12000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-g1": {
+      "base_commit": "b3ee21fb71ef2bb5d5cf58d940ff8d46374d9aa9",
+      "paths": [
+        {
+          "path": ".agents/_tools/governed_learning/proposal.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/test_proposal.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/topology.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/README.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/g1-proposal-integration.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-d6dd4b8ee872d01b2cfa99dd.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000553.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 450,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 12000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-s2": {
+      "base_commit": "4a5f619777a9d57f2a48e9dbfa0f8c62c888dad7",
+      "paths": [
+        {
+          "path": "docs/evolution/aos-18/analysis/s2-field-privacy-proof.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-730ace48c457b6535b393acb.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000547.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 0,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 0,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-i2a": {
+      "base_commit": "259766b3c4598c1c76aeab1dbd3d369d23db40b4",
+      "paths": [
+        {
+          "path": ".agents/_tools/governed_learning/inputs.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/plan_diagnosis.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/test_plan_diagnosis.py",
+          "artifact_class": "source-test"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/topology.json",
+          "artifact_class": "data"
+        },
+        {
+          "path": ".agents/_tools/governed_learning/README.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/analysis/i2a-plan-diagnosis.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/_manifest/base-release-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-668368ec41ba205ba65b79aa.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000550.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 450,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 12000,
+        "max_file_bytes": 1048576
+      }
+    },
+    "aos18-d0": {
+      "base_commit": "9a0895c97ba731132047001a0142713cfc7708a1",
+      "paths": [
+        {
+          "path": "docs/evolution/aos-18/decisions/d0-architecture-durability.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "artifact_class": "documentation"
+        },
+        {
+          "path": ".agents/project/context/active-tasks.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/context-manifest.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/skills/project-memory/SKILL.md",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/hot.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/warm.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/handoffs/handoff-1e3d1f2c1440c9a0690087ad.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/index.json",
+          "artifact_class": "generated"
+        },
+        {
+          "path": ".agents/project/context/task-ledger/segments/segment-00000548.json",
+          "artifact_class": "generated"
+        }
+      ],
+      "budgets": {
+        "oversized_source_test_lines": 2000,
+        "source_test_growth_lines": 0,
+        "documentation_growth_lines": 180,
+        "data_growth_bytes": 0,
+        "max_file_bytes": 1048576
+      }
+    }
+  },
+  "frozen_roots_unchanged": true,
+  "persistent_analytical_state_created": false,
+  "canonical_acceptance": false,
+  "aos19_opened": false,
+  "limitations": [
+    "SYNTHETIC_ONLY_ROUTING_EVIDENCE",
+    "FIELD_PREVALENCE_UNKNOWN",
+    "CAUSAL_IMPROVEMENT_NOT_IDENTIFIABLE",
+    "NO_COMPLETED_INDEPENDENT_REVIEW",
+    "G2_INITIAL_CONCURRENCY_DEVIATION_REVALIDATED_SEQUENTIALLY"
+  ]
+}
