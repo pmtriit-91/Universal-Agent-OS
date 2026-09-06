@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000552",
+  "sequence": 552,
+  "records": [
+    {
+      "id": "aos18-i2c",
+      "title": "I2 — recurrence diagnosis",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/governed_learning/recurrence.py",
+        ".agents/_tools/governed_learning/test_recurrence.py",
+        ".agents/_tools/governed_learning/topology.json",
+        ".agents/_tools/governed_learning/README.md",
+        "docs/evolution/aos-18/analysis/i2c-recurrence-diagnosis.md",
+        "docs/evolution/aos-18/phase-charter.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "77e7451309fff3327aca9e073d15e80924524291",
+      "status": "handed-off",
+      "claimed_at": "2026-09-06T02:31:48Z",
+      "updated_at": "2026-09-06T02:33:00Z",
+      "evidence": [
+        "docs/evolution/aos-18/analysis/i2c-recurrence-diagnosis.md",
+        ".agents/_tools/governed_learning/recurrence.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000551",
+  "successor": null
+}
