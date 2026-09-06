@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "classification": "B0_BASELINE_WITH_INCOMPLETE_MEDIUM",
+  "source_base": "f2912d72ae52b630df230c9686fde76032f18d75",
+  "source_hashes": {
+    ".agents/_tools/scale_resilience/growth.py": "b11519f5025e9408e87462c1aac2514ce49292506b1c85d823f7b6832918ad02",
+    ".agents/_tools/scale_resilience/test_harness.py": "8b8518081be3a914353d670457c3c097c4f454ffe9f3e7a2943889cbd85eb7bf",
+    ".agents/_tools/agent_os_context_memory.py": "728a640d60ffe47326bf20975ae32ef86e137490b7f6c4d7b3b25576d2300fc8",
+    ".agents/_tools/context_memory/evidence.py": "6e1e4bcec10108459f7317f8217837754022f4c7646b53304e7f36d780c869f5"
+  },
+  "runs": {
+    "small": {
+      "shard_id": "small",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 3.526,
+      "return_code": 0,
+      "active_scenario": "small",
+      "pending_case_ids": [
+        "small"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "workload": "small",
+        "setup_seconds": 1.451,
+        "spec": [
+          20,
+          1,
+          1,
+          2000
+        ],
+        "results": [
+          {
+            "operation": "load",
+            "seconds": 0.0522,
+            "valid": true,
+            "output_bytes": 2392,
+            "self_peak_rss_bytes": 34914304,
+            "io_scope": "service.read_bytes only; excludes Git internals",
+            "subprocesses": 4,
+            "source_reads": 5,
+            "source_bytes": 15083,
+            "state": null
+          },
+          {
+            "operation": "validate",
+            "seconds": 1.7174,
+            "valid": true,
+            "output_bytes": 21666,
+            "self_peak_rss_bytes": 34914304,
+            "io_scope": "service.read_bytes only; excludes Git internals",
+            "subprocesses": 143,
+            "source_reads": 5,
+            "source_bytes": 15083,
+            "errors": [],
+            "stale": [],
+            "conflicts": []
+          },
+          {
+            "operation": "load",
+            "seconds": 0.0502,
+            "valid": true,
+            "output_bytes": 2392,
+            "self_peak_rss_bytes": 34914304,
+            "io_scope": "service.read_bytes only; excludes Git internals",
+            "subprocesses": 4,
+            "source_reads": 5,
+            "source_bytes": 15083,
+            "state": null
+          }
+        ],
+        "source_head": "f2912d72ae52b630df230c9686fde76032f18d75",
+        "environment": {
+          "system": "Darwin",
+          "machine": "arm64",
+          "python": "3.14.6"
+        },
+        "claims": {
+          "os_page_cache_cold": false,
+          "p95": false,
+          "process_tree_rss": "NOT_MEASURED"
+        }
+      },
+      "classification": "PASS"
+    },
+    "medium": {
+      "shard_id": "medium",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": true,
+      "timeout_seconds": 120,
+      "duration_seconds": 120.062,
+      "return_code": -15,
+      "active_scenario": "medium",
+      "pending_case_ids": [
+        "medium"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [
+        {
+          "code": "SHARD_TIMEOUT",
+          "timeout_seconds": 120,
+          "active_scenario": "medium",
+          "pending_case_ids": [
+            "medium"
+          ]
+        }
+      ],
+      "worker_result": null,
+      "classification": "TIMEOUT_OR_INCOMPLETE_EVIDENCE"
+    }
+  },
+  "notebooklm": {
+    "server_version": "0.9.0",
+    "latest_reported": "0.10.1",
+    "auth_status": "configured",
+    "notebook_id": "f8cadf96-6ffb-4e5b-afe2-7d8c258ca7b1",
+    "artifact_id": "2c76c555-7749-49b5-be33-a68f4b462d37",
+    "operation": "studio_status include_details=True scoped artifact",
+    "status": "completed",
+    "report_content_value": "Custom Report",
+    "report_content_characters": 13,
+    "source_id_count": 23,
+    "generation_prompt_available": false,
+    "versioned_content_contract": false,
+    "sha256_returned": false,
+    "citation_map_returned": false,
+    "raw_private_content_persisted": false,
+    "conclusion": "Installed status does not satisfy exact artifact read debt; targeted retrieval remains separate; upstream0.10.1 name scan not proof of all capabilities."
+  },
+  "upstream": {
+    "version": "0.10.1",
+    "url": "https://files.pythonhosted.org/packages/06/f7/2d4bc913268e46590f8d22e07223d6f91aa8d64f52623f79e2c968bc1a27/notebooklm_mcp_cli-0.10.1.tar.gz",
+    "sdist_sha256": "9710622c3c1dda5c9669779f219cbfb598c6dc8612f8269a11c3fe8513903acf",
+    "inspected_mcp_python_files": 24,
+    "matches": [
+      {
+        "path": "notebooklm_mcp_cli-0.10.1/src/notebooklm_tools/mcp/tools/downloads.py",
+        "sha256": "30f6fea4be71210929f8a79a0e53c638ffe36d4e32aff77f4245394bff3065db",
+        "unified_artifact_get_content": false,
+        "studio_status": false,
+        "download_artifact": true
+      },
+      {
+        "path": "notebooklm_mcp_cli-0.10.1/src/notebooklm_tools/mcp/tools/studio.py",
+        "sha256": "c09070364b2653fe6e4050cbe9c494140884bca8f23aa5cebd96e13757caad0b",
+        "unified_artifact_get_content": false,
+        "studio_status": true,
+        "download_artifact": false
+      }
+    ]
+  },
+  "claim_limits": [
+    "No large/fanout pass yet",
+    "No repeated-sample p95",
+    "Process-tree RSS not yet measured",
+    "Medium timed-out result not promoted to product success",
+    "No hosted/cross-platform claim"
+  ]
+}

@@ -18,7 +18,7 @@ healthy same-semantics optimization tái sử dụng, không so cache hit với 
 | --- | --- |
 | W-real | Current repository; record exact HEAD/files/history/refs/segments tại run; 3 fresh-process traversals và 3 warm operations; không mutate source |
 | W-context | Disposable Git repo: 20/200/2,000 records, hot <=20/warm <=100, phần còn lại cold; 1 và 8 refs/record; history depth 1/32/128; 2,000/10,000 tracked small files để tách repo growth khỏi record growth |
-| W-bound | Existing budget tại source: hot20/warm100/cold5000, projection16384 bytes; đúng bound và bound+1. Không đổi policy để fixture pass; inspect actual rejection reason |
+| W-bound | Existing default budget tại source: hot32768 bytes/warm131072 bytes/cold5000 records, projection16384 bytes; đúng bound và bound+1. Không đổi policy để fixture pass; inspect actual rejection reason |
 | W-history | Task v2 index/segment: 32/512/4,096 terminal segments; 4,097 index entries phải reject. Current-authority không cần đọc terminal payload; explicit history phải kiểm hash/corruption |
 | W-contend | Same host, 2 và 4 worker processes, 4 legitimate work items/worker; initial denominator 8/16; finite arrival batch, no new arrivals after batch start |
 | W-fault | Context and orchestration canonical apply/recovery; crash after first target, all targets, receipt, acknowledgement; recovery interruption/replay; explicit disk/permission failure fixtures |
@@ -142,3 +142,8 @@ R0 không được đổi architecture hoặc weaken acceptance để đạt PAS
 
 Final Review E0 **PASS**: two docs/governance checks2/2, capacity/diff PASS; explicit
 unknowns và failure oracles giữ nguyên. Implementation/result claims chưa được cấp.
+
+B0 source correction (không acceptance weakening): E0-1 nhầm hot20/warm100 như policy
+limits; đó chỉ là workload record allocation. Actual source defaults32768/131072 bytes
+được thay rõ trong W-bound; cold5000/projection16384 không đổi. Byte-bound fixtures phải
+use measured serialized records bytes. Correction không tăng runtime limit.

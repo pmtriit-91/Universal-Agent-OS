@@ -108,3 +108,7 @@ blocker/material; không runtime/manifest/architecture redesign. Historical AOS1
 E0: [measurable acceptance envelope](analysis/acceptance-envelope.md) sở hữu concrete
 workloads/budgets, useful-progress denominator, acknowledgement/protected set, failure/support
 matrix và compound oracles. Targets không achieved claim; B0/F0 phải falsify trước closeout.
+
+B0 [baseline findings](analysis/baseline-findings.md): small actual-service workload PASS;
+medium validation TIMEOUT_OR_INCOMPLETE_EVIDENCE120s. AOS19-GROWTH-01/HARNESS-01 owned
+Codex R0/F0, no whole-phase PASS. NotebookLM evaluation current route gap, debt chưa resolved.

@@ -1,7 +1,28 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos19-b0-growth-harness",
+      "title": "AOS19 B0 — reproducible bounded growth harness and baseline",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/scale_resilience/growth.py",
+        ".agents/_tools/scale_resilience/test_harness.py",
+        ".agents/_tools/scale_resilience/topology.json",
+        "docs/evolution/aos-19/analysis/baseline-findings.md",
+        "docs/evolution/aos-19/analysis/acceptance-envelope.md",
+        "docs/evolution/aos-19/phase-charter.md",
+        "docs/evolution/aos-19/evidence/growth-baseline.json",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "f2912d72ae52b630df230c9686fde76032f18d75",
+      "status": "active",
+      "claimed_at": "2026-09-06T13:43:45Z",
+      "updated_at": "2026-09-06T13:43:45Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

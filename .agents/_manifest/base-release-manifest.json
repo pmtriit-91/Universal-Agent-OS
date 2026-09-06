@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos18-v1-working-baseline",
-  "created_at": "2026-09-06T02:59:38Z",
+  "release_id": "aos19-b0-working-baseline",
+  "created_at": "2026-09-06T13:45:12Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "2ae796c8934fbf7f63f7bbc44c5eba518f789db1"
+    "created_from_repository_head": "f2912d72ae52b630df230c9686fde76032f18d75"
   },
   "excluded_scopes": [
     "project/**",
@@ -2006,6 +2006,21 @@
       "path": "_tools/run-agent-os-evals.py",
       "type": "file",
       "sha256": "4387c8ee180b92a9918c542ee0d9d0d421f1ef68e610aa2cae0beb4196792596"
+    },
+    {
+      "path": "_tools/scale_resilience/growth.py",
+      "type": "file",
+      "sha256": "b11519f5025e9408e87462c1aac2514ce49292506b1c85d823f7b6832918ad02"
+    },
+    {
+      "path": "_tools/scale_resilience/test_harness.py",
+      "type": "file",
+      "sha256": "8b8518081be3a914353d670457c3c097c4f454ffe9f3e7a2943889cbd85eb7bf"
+    },
+    {
+      "path": "_tools/scale_resilience/topology.json",
+      "type": "file",
+      "sha256": "1bba206cfb89d928eef9c7315b60fb7fb87686cdba3aa9315fe5fb49628c12db"
     },
     {
       "path": "_tools/test-context-memory.py",
