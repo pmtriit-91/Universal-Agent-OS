@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos18-i2c-working-baseline",
-  "created_at": "2026-09-06T02:32:35Z",
+  "release_id": "aos18-g1-working-baseline",
+  "created_at": "2026-09-06T02:52:56Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "ab2de31740c2ca2a21a361a8027154433c283e01"
+    "created_from_repository_head": "b3ee21fb71ef2bb5d5cf58d940ff8d46374d9aa9"
   },
   "excluded_scopes": [
     "project/**",
@@ -1025,7 +1025,7 @@
     {
       "path": "_tools/governed_learning/README.md",
       "type": "file",
-      "sha256": "b572bdc99b647d1cd175ae653b192bcf7037c91d600db77647293b7285587b23"
+      "sha256": "01e4007a91915da24c84d94ce840b7295045b8c39bd70a81edd3f5812c2d3077"
     },
     {
       "path": "_tools/governed_learning/fixtures/router-sem-01.json",
@@ -1048,6 +1048,11 @@
       "sha256": "17a1d7bf0bce5b359ad70680c57ebbf2911497d4b4527d92f59f28a4bf02a31c"
     },
     {
+      "path": "_tools/governed_learning/proposal.py",
+      "type": "file",
+      "sha256": "3ba43c7f5d1301727c7f07b7a575ec769620e7347cf72dedf2497e5f4579c236"
+    },
+    {
       "path": "_tools/governed_learning/recurrence.py",
       "type": "file",
       "sha256": "e8e6c9404d0d7d53f9d1a3db062a01025fbce5978af4fb42631f4402af5306de"
@@ -1068,6 +1073,11 @@
       "sha256": "99b9ae2dac9a6c83f96d3f7cb5d284ade202b302fc4f1d3d007fd75ec3df68b1"
     },
     {
+      "path": "_tools/governed_learning/test_proposal.py",
+      "type": "file",
+      "sha256": "d41651e289b9d66fe17b656a9aa5ddfd3e776557cc73876cc8539486b9e0054a"
+    },
+    {
       "path": "_tools/governed_learning/test_recurrence.py",
       "type": "file",
       "sha256": "97aacb6bb5279965ec5f8009462886f1670267dc7c32a5c8ed3fb03c0d8c1742"
@@ -1080,7 +1090,7 @@
     {
       "path": "_tools/governed_learning/topology.json",
       "type": "file",
-      "sha256": "7ccb89f7947a8ea39d7a0384d12ab6da49a923dbee4e950452c5d14c6f52ba41"
+      "sha256": "5b8eb5ab59ecd78823073834db2b0509c20cd59f54af8979e6d8a7c5b7f7ffee"
     },
     {
       "path": "_tools/governed_reasoning/authority.py",

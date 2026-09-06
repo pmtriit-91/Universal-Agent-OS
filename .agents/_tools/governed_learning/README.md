@@ -31,3 +31,11 @@ semantic accuracy from storage/freshness. Archived references are not current de
 corpus and groups comparable observations. Missing denominator stays UNKNOWN.
 Its bounded corpus fraction is not a field rate. Repeated audit-intent mismatches
 support a synthetic pattern and a hypothesis, not a real-world causal conclusion.
+
+Proposal API: with `.agents/_tools` on `PYTHONPATH`, call
+`governed_learning.proposal.propose(request, policy, current_intent_sha256=...)`.
+Request/policy use existing governed-reasoning contracts. Include the bundled corpus
+as a `git-blob` evidence reference with its real hash and containing commit.
+The service returns a governed plan candidate; use existing challenge/decision and
+persistence commands separately. It never calls plan_receipt/apply_receipt. Correlated
+critics cannot clear a challenge; existing escalation and approval gates remain intact.

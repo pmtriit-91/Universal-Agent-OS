@@ -48,6 +48,16 @@
         "_tools/governed_learning/router_eval.py"
       ],
       "focused_shard": "_tools/governed_learning/test_recurrence.py"
+    },
+    {
+      "entrypoint": "_tools/governed_learning/proposal.py",
+      "owner": "governed-learning",
+      "role": "advisory-input-to-existing-governed-plan-service",
+      "depends_on": [
+        "_tools/governed_learning/recurrence.py",
+        "_tools/governed_reasoning/service.py"
+      ],
+      "focused_shard": "_tools/governed_learning/test_proposal.py"
     }
   ]
 }
