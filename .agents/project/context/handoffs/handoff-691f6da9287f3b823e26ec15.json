@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "id": "handoff-691f6da9287f3b823e26ec15",
+  "project_id": "universal-agent-os",
+  "task_id": "aos18-v1-regression",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "e32f356e79482a7c57eb483a72ea08f7c0eb51aa",
+  "created_at": "2026-09-06T03:00:04Z",
+  "verified_outcomes": [
+    "Existing eval runner discovers six learning shards; each remains independently selectable with bounded evidence."
+  ],
+  "unresolved_risks": [],
+  "next_action": "V1 cumulative source/evidence review and phase handoff pending Team Lead.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-18/analysis/v1-regression-integration.md",
+      "sha256": "fbd9667278eee7f62ee222106edc0dce29f43a378ff8e27c349b81ed11bc8ac9",
+      "git_commit": "e32f356e79482a7c57eb483a72ea08f7c0eb51aa"
+    },
+    {
+      "path": ".agents/_tools/governed_learning/test_runner.py",
+      "sha256": "4dfb78c603ad16a2582d1aafca8d410a38eeaedc32e3297af7b65ba575731016",
+      "git_commit": "e32f356e79482a7c57eb483a72ea08f7c0eb51aa"
+    },
+    {
+      "path": ".agents/evals/agent-os-evals.json",
+      "sha256": "90c5c63f0bd8e31f085607c29ec888b009606459cbb0d173e40d32103486ef60",
+      "git_commit": "e32f356e79482a7c57eb483a72ea08f7c0eb51aa"
+    }
+  ],
+  "content_sha256": "81c0a494faec8236c17bb15ba8989017ed53c73d3eea1118aeb6c32ca409eece"
+}

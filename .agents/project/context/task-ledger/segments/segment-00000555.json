@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000555",
+  "sequence": 555,
+  "records": [
+    {
+      "id": "aos18-v1-regression",
+      "title": "V1 — register reproducible bounded regression shards",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/governed_learning/test_runner.py",
+        ".agents/evals/agent-os-evals.json",
+        ".agents/_tools/governed_learning/README.md",
+        "docs/evolution/aos-18/analysis/v1-regression-integration.md",
+        "docs/evolution/aos-18/phase-charter.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "e32f356e79482a7c57eb483a72ea08f7c0eb51aa",
+      "status": "handed-off",
+      "claimed_at": "2026-09-06T02:58:28Z",
+      "updated_at": "2026-09-06T03:00:04Z",
+      "evidence": [
+        "docs/evolution/aos-18/analysis/v1-regression-integration.md",
+        ".agents/_tools/governed_learning/test_runner.py",
+        ".agents/evals/agent-os-evals.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000554",
+  "successor": null
+}
