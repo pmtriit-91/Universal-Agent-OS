@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos19-r0-growth-batch",
-      "title": "AOS19 R0 — bounded current-evidence traversal batching",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/context_memory/current_batch.py",
-        ".agents/_tools/context_memory/test_current_batch.py",
-        ".agents/_tools/context_memory/evidence.py",
-        ".agents/_tools/agent_os_context_memory.py",
-        ".agents/_tools/context_memory/topology.json",
-        "docs/evolution/aos-19/analysis/current-evidence-batch-decision.md",
-        "docs/evolution/aos-19/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "deab88d64c342dbae7e8685b6533964bc95540b3",
-      "status": "active",
-      "claimed_at": "2026-09-06T14:32:07Z",
-      "updated_at": "2026-09-06T14:32:07Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e631aae265641edf8bece58cd347777c1e2058f04a4cb5087ed962c541745688"
+    "sha256": "6ec76adf5131478f54ae8ceb7eb4631f8da62d5ac4a60e2f0206e4d4e193a9a6"
   }
 }

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-33ed1b39696a6cd3619c577b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-r0-growth-batch",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "c47676aa9304407c5c3adde3dcd03ad7d72b515b",
+  "created_at": "2026-09-06T15:27:23Z",
+  "verified_outcomes": [
+    "Current evidence subprocess reduction with request-local guarded cleanliness reuse; source/HEAD/index drift fail closed; no cross-task authority cache."
+  ],
+  "unresolved_risks": [
+    "Fallback for unsupported Git storage/config retains slow semantics; no arbitrary concurrent ABA claim."
+  ],
+  "next_action": "Replay medium/large/fanout and history/liveness/compound envelope, matched V0.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/current-evidence-batch-decision.md",
+      "sha256": "50b90a8b655f24f6893b73765ee573542da936f088727b243090f4f583e34a81",
+      "git_commit": "c47676aa9304407c5c3adde3dcd03ad7d72b515b"
+    },
+    {
+      "path": ".agents/_tools/context_memory/current_batch.py",
+      "sha256": "09a6812ea473075fc34eca4282039791ccee66ba17d16cddcfbd6ece2a909807",
+      "git_commit": "c47676aa9304407c5c3adde3dcd03ad7d72b515b"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_current_batch.py",
+      "sha256": "22ff3ad2af2788fa2087f12a748e56626e15cb21fcf4a26afd42c843fb6cab73",
+      "git_commit": "c47676aa9304407c5c3adde3dcd03ad7d72b515b"
+    }
+  ],
+  "content_sha256": "c4d330d8c9e46acddacbed45065796f4cce6dd6a0765f0f6fc520cb0ad814eb4"
+}
