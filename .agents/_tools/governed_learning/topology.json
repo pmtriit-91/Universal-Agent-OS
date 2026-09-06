@@ -39,6 +39,15 @@
         "_tools/governed_learning/inputs.py"
       ],
       "focused_shard": "_tools/governed_learning/test_memory_diagnosis.py"
+    },
+    {
+      "entrypoint": "_tools/governed_learning/recurrence.py",
+      "owner": "governed-learning",
+      "role": "bounded-synthetic-comparability-and-recurrence",
+      "depends_on": [
+        "_tools/governed_learning/router_eval.py"
+      ],
+      "focused_shard": "_tools/governed_learning/test_recurrence.py"
     }
   ]
 }

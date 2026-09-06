@@ -26,3 +26,8 @@ Memory diagnosis uses `memory_diagnosis.py --subject .agents/project/context/hot
 128 references and 128 KiB. It compares committed active source references with hashes;
 missing/unsupported evidence remains unknown. It cannot infer loading, usefulness or
 semantic accuracy from storage/freshness. Archived references are not current demands.
+
+`python3 -B .agents/_tools/governed_learning/recurrence.py` recomputes the frozen
+corpus and groups comparable observations. Missing denominator stays UNKNOWN.
+Its bounded corpus fraction is not a field rate. Repeated audit-intent mismatches
+support a synthetic pattern and a hypothesis, not a real-world causal conclusion.
