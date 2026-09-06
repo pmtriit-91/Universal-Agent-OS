@@ -505,7 +505,18 @@ class ContextMemoryService:
     def validate_handoffs(self) -> dict[str, Any]:
         return context_handoffs.validate_handoffs(self)
 
-    def validate_manifest(
+    def validate_manifest(self, manifest: Any, verify_hashes: bool = True,
+                          verify_evidence: bool = True, verify_handoffs: bool = True) -> dict[str, Any]:
+        if not verify_evidence:
+            return self._validate_manifest(manifest, verify_hashes, verify_evidence, verify_handoffs)
+        from context_memory.current_batch import traversal
+        with traversal(self) as batch:
+            result = self._validate_manifest(manifest, verify_hashes, verify_evidence, verify_handoffs)
+            if not batch.finish():
+                result['errors'].append({'code': 'CONTEXT_EVIDENCE_CHANGED_DURING_VALIDATION'})
+            return result
+
+    def _validate_manifest(
         self,
         manifest: Any,
         verify_hashes: bool = True,

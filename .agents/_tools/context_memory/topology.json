@@ -87,6 +87,16 @@
         "_tools/agent_os_transaction_lock.py"
       ],
       "focused_shard": "_tools/context_memory/test_recovery.py"
+    },
+    {
+      "entrypoint": "_tools/context_memory/current_batch.py",
+      "owner": "context-memory",
+      "role": "invocation-local-current-evidence-batching",
+      "depends_on": [
+        "_tools/context_memory/evidence.py",
+        "_tools/context_memory/git_batch.py"
+      ],
+      "focused_shard": "_tools/context_memory/test_current_batch.py"
     }
   ]
 }

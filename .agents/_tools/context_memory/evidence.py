@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import subprocess
+import os
 from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any
@@ -111,6 +112,19 @@ def git_blob_bytes(service: Any, commit: str, relative: str) -> bytes | None:
 
 
 def git_path_is_clean(service: Any, relative: str) -> bool:
+    from context_memory.current_batch import active
+    batch = active(service)
+    if batch is not None:
+        return batch.is_clean(relative, lambda: _git_path_is_clean(service, relative))
+    return _git_path_is_clean(service, relative)
+
+
+def _git_path_is_clean(service: Any, relative: str) -> bool:
+    from context_memory.current_batch import active
+    batch = active(service)
+    environment = dict(os.environ)
+    if batch is not None and batch.index_path is not None:
+        environment['GIT_INDEX_FILE'] = str(batch.index_path)
     try:
         path = service.evidence_path(relative)
         canonical = path.relative_to(service.project_root).as_posix()
@@ -121,6 +135,7 @@ def git_path_is_clean(service: Any, relative: str) -> bool:
         for command in checks:
             result = subprocess.run(
                 command, cwd=service.project_root, capture_output=True, timeout=10, check=False,
+                env=environment,
             )
             if result.returncode != 0:
                 return False

@@ -1,5 +1,9 @@
 # AOS19 — Scale, resilience và portability
 
+R0 current-evidence batching: [decision/evidence](analysis/current-evidence-batch-decision.md).
+Medium timeout được remediate ở traversal; large/fanout đã có bounded measurements.
+Output/memory/I/O completeness, liveness và compound envelope vẫn cần V0; không phase PASS.
+
 Trạng thái: **OPENED / ACTIVE**, ngày 2026-09-06. Không completed/accepted/closed.
 Authority: `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`, Owner cho phép V2 Codex-first
 bounded technical autonomy, opening, implementation trong frozen roots, governed

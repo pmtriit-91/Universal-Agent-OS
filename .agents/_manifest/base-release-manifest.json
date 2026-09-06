@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos19-r0-recovery-working-baseline",
-  "created_at": "2026-09-06T14:29:56Z",
+  "release_id": "aos19-r0-growth-working-baseline",
+  "created_at": "2026-09-06T15:26:37Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "288e9802dd64978b15f609160ec70a60ac3c2a25"
+    "created_from_repository_head": "deab88d64c342dbae7e8685b6533964bc95540b3"
   },
   "excluded_scopes": [
     "project/**",
@@ -145,7 +145,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "f01d8d3adc8b030db98dcf9bb52189149a95a143c80770c981df3e4c371a2d92"
+      "sha256": "996b46acc551ed92dd8649780917a6278f749820c11649a76b27058c1f8507df"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -413,6 +413,11 @@
       "sha256": "678e5873c7d2d84873cc076d7deed6423fd34a43f5d9f1479bc6eea6f9ff7087"
     },
     {
+      "path": "_tools/context_memory/current_batch.py",
+      "type": "file",
+      "sha256": "09a6812ea473075fc34eca4282039791ccee66ba17d16cddcfbd6ece2a909807"
+    },
+    {
       "path": "_tools/context_memory/deep_receipt.py",
       "type": "file",
       "sha256": "aa00de9e8bf0fef182175c38289e83ab23192f21c80e3d0290d837ed70550325"
@@ -420,7 +425,7 @@
     {
       "path": "_tools/context_memory/evidence.py",
       "type": "file",
-      "sha256": "6e1e4bcec10108459f7317f8217837754022f4c7646b53304e7f36d780c869f5"
+      "sha256": "b76450059ab00693875ca42630f76bc65edf7588917ce44a57a6a6ee55e1dc54"
     },
     {
       "path": "_tools/context_memory/git_batch.py",
@@ -456,6 +461,11 @@
       "path": "_tools/context_memory/test_commit_batch.py",
       "type": "file",
       "sha256": "20bbe1594c849b7bb07881630e1f3d885f6d59a870e3c6273f44d36b9b60acf7"
+    },
+    {
+      "path": "_tools/context_memory/test_current_batch.py",
+      "type": "file",
+      "sha256": "22ff3ad2af2788fa2087f12a748e56626e15cb21fcf4a26afd42c843fb6cab73"
     },
     {
       "path": "_tools/context_memory/test_deep_batch.py",
@@ -540,7 +550,7 @@
     {
       "path": "_tools/context_memory/topology.json",
       "type": "file",
-      "sha256": "8180285ffec8bbc00def0d16505fcf35e1b41ddd9ca636e7420d2bc32179a155"
+      "sha256": "adaccb6c542a966a6024b0b2e897dc2506a48f0dd509ce1605c34516fdaec80a"
     },
     {
       "path": "_tools/continuity_core/test_baseline_contracts.py",
