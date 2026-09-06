@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8e30c3b68d42d218822802b5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-f0-context-crash",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "a833f1e6496ea5ecf31bf9218ed351faa2ad910a",
+  "created_at": "2026-09-06T14:05:27Z",
+  "verified_outcomes": [
+    "F0 actual abrupt-process Context fault probes; acknowledged/partial/replay observations persisted without false phase PASS."
+  ],
+  "unresolved_risks": [
+    "Any reproduced recovery gap blocks Root B until repaired and verified."
+  ],
+  "next_action": "R0 bounded Context recovery and evidence growth remediation, compound/liveness follow-up.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/context-crash-findings.md",
+      "sha256": "a6148e33fc2da216c0b7c50ebc7ba1656366f9c49f8371d8c02b9ddc21c3f192",
+      "git_commit": "a833f1e6496ea5ecf31bf9218ed351faa2ad910a"
+    },
+    {
+      "path": ".agents/_tools/scale_resilience/context_crash.py",
+      "sha256": "f61a941b76de29b93c39d688670b26b95513b0b16c3fd31ae7dee83cecee52c1",
+      "git_commit": "a833f1e6496ea5ecf31bf9218ed351faa2ad910a"
+    },
+    {
+      "path": "docs/evolution/aos-19/evidence/context-crash.json",
+      "sha256": "bd9b8f90c5375fb8130f0333bf5111c89883c1da928dd290b50c5df500f25a82",
+      "git_commit": "a833f1e6496ea5ecf31bf9218ed351faa2ad910a"
+    }
+  ],
+  "content_sha256": "04fa02e4f9513501de433dca3e1655ff55e16768e0f87ab6170f3a77e60b2606"
+}

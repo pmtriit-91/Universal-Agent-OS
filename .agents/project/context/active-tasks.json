@@ -1,29 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos19-f0-context-crash",
-      "title": "AOS19 F0 — abrupt Context crash acknowledgement probes",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/scale_resilience/context_crash.py",
-        ".agents/_tools/scale_resilience/topology.json",
-        "docs/evolution/aos-19/analysis/context-crash-findings.md",
-        "docs/evolution/aos-19/evidence/context-crash.json",
-        "docs/evolution/aos-19/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "bb198202803dd085a085c0a0fd90db5ccf4ca4b5",
-      "status": "active",
-      "claimed_at": "2026-09-06T14:02:48Z",
-      "updated_at": "2026-09-06T14:02:48Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "2bab2b7280e317eb94c6d14fc7c0bfaae46cf99fb4ccb10d8031568ccc0e2d37"
+    "sha256": "bb232689360c73269702f14f5177b62833eace4a22daba52bc8a8c1571937873"
   }
 }
