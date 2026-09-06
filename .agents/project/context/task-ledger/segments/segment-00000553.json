@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000553",
+  "sequence": 553,
+  "records": [
+    {
+      "id": "aos18-g1",
+      "title": "G1 — proposal qua governed plan service",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/governed_learning/proposal.py",
+        ".agents/_tools/governed_learning/test_proposal.py",
+        ".agents/_tools/governed_learning/topology.json",
+        ".agents/_tools/governed_learning/README.md",
+        "docs/evolution/aos-18/analysis/g1-proposal-integration.md",
+        "docs/evolution/aos-18/phase-charter.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "033e67a35a211301332447590d38b970599e11d2",
+      "status": "handed-off",
+      "claimed_at": "2026-09-06T02:33:39Z",
+      "updated_at": "2026-09-06T02:53:21Z",
+      "evidence": [
+        "docs/evolution/aos-18/analysis/g1-proposal-integration.md",
+        ".agents/_tools/governed_learning/proposal.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000552",
+  "successor": null
+}

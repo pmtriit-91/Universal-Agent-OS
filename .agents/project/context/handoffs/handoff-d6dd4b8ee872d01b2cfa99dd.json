@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "handoff-d6dd4b8ee872d01b2cfa99dd",
+  "project_id": "universal-agent-os",
+  "task_id": "aos18-g1",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "033e67a35a211301332447590d38b970599e11d2",
+  "created_at": "2026-09-06T02:53:21Z",
+  "verified_outcomes": [
+    "Read-only proposal dùng existing request/plan contract và authority gates; không decision/apply tự động."
+  ],
+  "unresolved_risks": [],
+  "next_action": "G2 — privacy/recovery/failure isolation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-18/analysis/g1-proposal-integration.md",
+      "sha256": "74544969718c953df17a3b90331b8727d84f76256a30938c726ea749d897d01c",
+      "git_commit": "033e67a35a211301332447590d38b970599e11d2"
+    },
+    {
+      "path": ".agents/_tools/governed_learning/proposal.py",
+      "sha256": "3ba43c7f5d1301727c7f07b7a575ec769620e7347cf72dedf2497e5f4579c236",
+      "git_commit": "033e67a35a211301332447590d38b970599e11d2"
+    }
+  ],
+  "content_sha256": "a9f5856afd2b9caf1181a70be20910b48ce41d5d33ffab9af1d159af45bb386e"
+}
