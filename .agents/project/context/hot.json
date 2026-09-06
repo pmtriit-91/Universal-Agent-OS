@@ -10,53 +10,43 @@
       "tier": "hot",
       "kind": "current-state",
       "title": "Phase triển khai hiện tại",
-      "summary": "AOS-18 OPENED/ACTIVE, S0→V1 local-verified candidate hoàn tất theo TL-AOS18-FULL-GOAL-AUTONOMOUS-EXECUTION-2026-09-05; AOS18_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE. Cumulative review PASS_AFTER_REMEDIATION trong local envelope. D0 derive-on-demand, zero persistent analytical state. Optional evaluator/plan-memory-recurrence diagnosis/proposal qua governed service, không routing/policy/Core behavior mutation; frozen roots giữ nguyên. ROUTER-SEM-01 2/6 synthetic mismatches được giữ, field impact/prevalence/causal improvement UNKNOWN. AOS17 accepted/closed; AOS18 chưa canonical accepted/closed, AOS19 chưa mở. Next action Team Lead audit candidate; không tự advance. Hosted/cross-platform/release và inherited justified deferrals giữ owner/gate trong handoff.",
+      "summary": "AOS18 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE theo TL-AOS18-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-06 tại accepted HEAD f5de92565f81f06ff3d9e0865a1f12a167c0494e. Team Lead accept S0→V1 và cumulative PASS_AFTER_REMEDIATION; team_lead_acceptance=true, phase_complete=true, accepted_local_verified_baseline=true; verified_release=false, release_published_or_deployed=false. D0 DERIVE-ON-DEMAND, ZERO NEW PERSISTENT ANALYTICAL STATE; frozen roots unchanged, NEW_ROOT=NO. ROUTER-SEM-01 accepted NONBLOCKING governed improvement proposal, synthetic-only, field impact UNKNOWN, causal improvement NOT IDENTIFIABLE; future correction qua existing challenge/decision/task/mutation path. AOS17 vẫn accepted/closed; AOS19 UNOPENED, không major phase mới được activate. Next: Team Lead AOS19 pre-opening currentness / admission audit.",
       "status": "active",
       "authority": "project-decision",
       "source_refs": [
         {
-          "path": "docs/evolution/aos-18/analysis/cumulative-phase-review.md",
-          "sha256": "6510e974733ee465dca1e29e3251b85bc5e8eb3ceac30763f29fc916a3bae8b0",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
-        },
-        {
-          "path": "docs/evolution/aos-18/analysis/g2-failure-isolation.md",
-          "sha256": "2dec776d24d0b88d5f6c3511bf7b933d6361bcdeabe7452bc3e76a5e199aa3e7",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
-        },
-        {
-          "path": "docs/evolution/aos-18/handoff.md",
-          "sha256": "4e3915afd03505ccfcb2ece7294e9e66ecb1f811dba93ea48e32ace67210eb55",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
-        },
-        {
-          "path": "docs/evolution/aos-18/phase-charter.md",
-          "sha256": "e7424e9b496d99e466481c0d29c62a60a3d89132affac9e25e8daefdf989f25e",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
-        },
-        {
           "path": "docs/context/current-status.md",
-          "sha256": "8987a69583c372695bb9746a3703bf6f1f0de1c5f9583dab2990be74ecb6fbcc",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "sha256": "ee7039216a8f8f8fe6fe38d72772f37fd2d3c1027afd7ebd7bc7d1dcfb369c93",
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         },
         {
           "path": "docs/roadmap.md",
-          "sha256": "09bdbf19c35f5645c746593a333d5e394c491d52c81116962f8f06751ad13555",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "sha256": "88c5cccbeec90f9c62b9d922e523d3980ad602a1a23de05875d10ee72dd4ca61",
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         },
         {
-          "path": "docs/evolution/aos-18/evidence/local-verification.json",
-          "sha256": "a49f109d2556ec71238ee8e918d263828938afe18f6b2f6e3e13c78108cbbd91",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "path": "docs/evolution/aos-18/phase-charter.md",
+          "sha256": "b33d9540378991cc98d2c26a877e6ee527eea85b77a988e5cadcc6fba2f5dfeb",
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
+        },
+        {
+          "path": "docs/evolution/aos-18/handoff.md",
+          "sha256": "31937fdcdefbbff121a33c706ef0939e4fac8371ef982e7b9d1b44aeb3797e00",
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
+        },
+        {
+          "path": "docs/evolution/aos-18/decisions/team-lead-final-acceptance.md",
+          "sha256": "32ea7c7a224d3ab71047cd4c733bd7752c894d1c6e2c7579fff75fe665d08152",
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-06T03:04:09Z",
+      "updated_at": "2026-09-06T03:48:09Z",
       "supersedes": [],
       "tags": [
         "aos-18",
         "local-verified",
-        "pending-team-lead",
+        "accepted-closed",
         "architecture-frozen"
       ]
     },
@@ -74,36 +64,36 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         },
         {
           "path": "docs/evolution/aos-13-1/phase-charter.md",
           "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/direct-research.md",
           "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/studio.md",
           "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         },
         {
           "path": ".agents/vendor/vendor-lock.json",
           "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         }
       ],
       "created_at": "2026-07-21T06:43:13Z",
-      "updated_at": "2026-09-06T03:03:58Z",
+      "updated_at": "2026-09-06T03:47:55Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -129,11 +119,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-06T03:03:58Z",
+      "updated_at": "2026-09-06T03:47:55Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -154,11 +144,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "de4def5b802db76ce80ad20d927d63b0c4d03ff3"
+          "git_commit": "53f5ceef7f2a5988ada47540700f3b07475aae8b"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-06T03:03:58Z",
+      "updated_at": "2026-09-06T03:47:55Z",
       "supersedes": [],
       "tags": [
         "ownership",

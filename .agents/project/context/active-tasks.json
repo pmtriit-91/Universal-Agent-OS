@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos18-final-acceptance-alignment",
-      "title": "AOS18 — canonicalize Team Lead acceptance và phase closeout",
-      "owner": "codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-18/phase-charter.md",
-        "docs/evolution/aos-18/handoff.md",
-        "docs/evolution/aos-18/decisions/team-lead-final-acceptance.md"
-      ],
-      "base_commit": "f5de92565f81f06ff3d9e0865a1f12a167c0494e",
-      "status": "active",
-      "claimed_at": "2026-09-06T03:44:56Z",
-      "updated_at": "2026-09-06T03:44:56Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "15a077525f366705269298b04bf9ffb3f8731888f9d2c58211da4371f6c71ba8"
+    "sha256": "e4d84463141923ca9010eb9ea5845212fc5a795cd1eb88a727856e64c9b9b984"
   }
 }
