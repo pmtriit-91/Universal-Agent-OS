@@ -42,6 +42,13 @@
         "_tools/agent_os_domain.py"
       ],
       "focused_shard": "_tools/control_center/baseline_probe.py"
+    },
+    {
+      "entrypoint": "_tools/control_center/test_settings_review.py",
+      "owner": "control-center-aos20-settings-binding",
+      "role": "review-to-effect-settings-owner-lock-and-minimized-receipt",
+      "depends_on": ["_tools/agent_os_transactions.py", "_tools/control_center/settings_review.py"],
+      "focused_shard": "_tools/control_center/test_settings_review.py"
     }
   ]
 }

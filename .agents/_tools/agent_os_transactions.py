@@ -165,7 +165,24 @@ class TransactionService:
         except FileNotFoundError:
             pass
 
-    def apply_settings(self, plan_id: str, confirm: bool, test_fail_after_write: bool = False) -> dict[str, Any]:
+    def plan_reviewed_settings(self, changes: Any) -> dict[str, Any]:
+        from control_center.settings_review import plan
+        return plan(self, changes)
+
+    def review_settings(self, plan_id: str) -> dict[str, Any]:
+        from control_center.settings_review import review
+        return review(self, plan_id)
+
+    def apply_reviewed_settings(self, reviewed: Any, confirm: bool) -> dict[str, Any]:
+        if not isinstance(reviewed, dict):
+            return {"ok": False, "reason_codes": ["REVIEW_REQUIRED"]}
+        return self.apply_settings(reviewed.get("plan_id"), confirm, expected_review=reviewed)
+
+    def reviewed_settings_result(self, reviewed: Any) -> dict[str, Any]:
+        from control_center.settings_review import applied_result
+        return applied_result(self, reviewed)
+
+    def apply_settings(self, plan_id: str, confirm: bool, test_fail_after_write: bool = False, *, expected_review: Any = None) -> dict[str, Any]:
         if not confirm:
             return {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
         if not PLAN_ID.fullmatch(plan_id or ""):
@@ -174,6 +191,13 @@ class TransactionService:
         if descriptor is None:
             return {"ok": False, "reason_codes": ["TRANSACTION_BUSY"]}
         try:
+            if expected_review is not None:
+                from control_center.settings_review import build
+                current = build(self, plan_id)
+                if not current.get("ok"):
+                    return current
+                if current["review"] != expected_review:
+                    return {"ok": False, "reason_codes": ["REVIEW_MISMATCH"]}
             plan_path = self.plans / f"{plan_id}.json"
             plan = load_json(plan_path, None)
             if not isinstance(plan, dict) or plan.get("plan_id") != plan_id:
@@ -225,6 +249,8 @@ class TransactionService:
                 "commit_created": False,
                 "push_performed": False,
             }
+            if expected_review is not None:
+                receipt["review"] = expected_review
             try:
                 self.target.parent.mkdir(parents=True, exist_ok=True)
                 with tempfile.NamedTemporaryFile(mode="wb", dir=self.target.parent, prefix=f".{self.target.name}.", suffix=".tmp", delete=False) as handle:
