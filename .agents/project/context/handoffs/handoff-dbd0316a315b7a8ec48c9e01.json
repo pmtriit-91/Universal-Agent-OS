@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-dbd0316a315b7a8ec48c9e01",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-v0-cumulative-review",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "910742ab9f3b874d209ed7e49117e1103681645a",
+  "created_at": "2026-09-07T13:38:43Z",
+  "verified_outcomes": [
+    "Cumulative review covers phase intent, inherited boundaries, current source and matched evidence; current authorities reflect actual AOS20 execution rather than stale O0-only state."
+  ],
+  "unresolved_risks": [
+    "Team Lead final acceptance and terminal handoff/push remain required."
+  ],
+  "next_action": "Final candidate handoff and push origin/main; AOS21 remains unopened.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/analysis/v0-cumulative-review.md",
+      "sha256": "80a9b8ce97bc842bee831724c12d32d348b44356998949755abf70ee7443228b",
+      "git_commit": "910742ab9f3b874d209ed7e49117e1103681645a"
+    },
+    {
+      "path": "docs/evolution/aos-20/phase-charter.md",
+      "sha256": "0dab21ff1a3a63a25efe4c1524ff0c123803cdb2552f26ec46e88455be56e26e",
+      "git_commit": "910742ab9f3b874d209ed7e49117e1103681645a"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "f048cc596d7504bd0e4b727a6be958ac1a0c1c10756168ffaf555145cf83afa2",
+      "git_commit": "910742ab9f3b874d209ed7e49117e1103681645a"
+    }
+  ],
+  "content_sha256": "cafa38cadfb8f2b6096b1a2b9e999407746bc1a89c3a5bcea8305f843a164966"
+}
