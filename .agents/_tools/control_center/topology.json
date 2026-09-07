@@ -32,6 +32,16 @@
       "role": "shared-settings-and-git-fixture-primitives",
       "depends_on": [],
       "focused_shard": "_tools/control_center/test_transaction_contracts.py"
+    },
+    {
+      "entrypoint": "_tools/control_center/baseline_probe.py",
+      "owner": "control-center-aos20-falsification",
+      "role": "bounded-baseline-http-and-composition-observations-with-explicit-service-double-ceiling",
+      "depends_on": [
+        "_tools/agent_os_control_center.py",
+        "_tools/agent_os_domain.py"
+      ],
+      "focused_shard": "_tools/control_center/baseline_probe.py"
     }
   ]
 }

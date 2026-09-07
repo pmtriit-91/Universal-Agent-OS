@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "phase": "AOS20",
+  "complete": true,
+  "source_unchanged": true,
+  "classification": "REMEDIATION_REQUIRED",
+  "source_head": "68f2e39bf94153842fd057b5c10f4c79279ca817",
+  "source_hashes": {
+    "_tools/agent_os_control_center.py": "8cc6a09f6fc2aa7252d42a81149c32e5e4a46590a0444b52a92782b0302ee739",
+    "_tools/agent_os_domain.py": "86137eb83567b97c79d6b80ed8636002fd74755b20ccc64495da9e2798c7e74c",
+    "control-center/app.js": "f1d2e5b29c39a58f2112845c47a77a78fa19d64a4a88a36af937f7075ca0bca0",
+    "_tools/agent_os_transactions.py": "049d44cb17878fcfa5fa438677c65f0e6fbf9243d0df9fe27eb2a871d870c854",
+    "_tools/context_memory/recovery.py": "321388ee0e67162faac586c95db36789e5160de6dc8358f0b6eb7f5a395895bc",
+    "_tools/capability_lifecycle/transaction_engine.py": "14769c4a7bf8f295d050f2debaf5822632c8ecb87b78d349f36bd017a9a8ab9f",
+    "_tools/control_center/baseline_probe.py": "1526219f4f85678d6ef1bcebab2c613e1db76f6fe3b146feb3a3eb8bd49dde96"
+  },
+  "observations": [
+    {
+      "id": "F01-project-root-mismatch",
+      "gap_observed": true,
+      "evidence_scope": "real constructor; injected service doubles",
+      "detail": "Constructor accepts three distinct service roots without root-consistency validation; default launch not implicated."
+    },
+    {
+      "id": "F02-domain-inference",
+      "gap_observed": true,
+      "evidence_scope": "real HTTP dispatcher; no engine mutation",
+      "detail": "Same request switches service when memory plan file appears. No valid hash collision or wrong production effect established."
+    },
+    {
+      "id": "F03-raw-plan-disclosure",
+      "gap_observed": true,
+      "evidence_scope": "real HTTP queue serialization; synthetic file",
+      "detail": "Authenticated queue returns arbitrary private plan field without minimization. No external exfiltration claimed."
+    },
+    {
+      "id": "F04-recovery-target-unbound",
+      "gap_observed": true,
+      "evidence_scope": "real HTTP; recovery service double",
+      "detail": "Confirmation has no reviewed transaction/state/effect binding; service selects current journal. Engine safety not falsified."
+    },
+    {
+      "id": "F05-composite-no-witness",
+      "gap_observed": true,
+      "evidence_scope": "real shared composition with controlled sequential domain observations",
+      "detail": "Returns successful composition of before-health and after-context with no composite verdict; not an atomic concurrency trace."
+    },
+    {
+      "id": "F06-raw-review-and-settings-advertising",
+      "gap_observed": true,
+      "evidence_scope": "source observation; usability not measured",
+      "detail": "Diagnostic raw-object rendering and settings field control exist; execution consumer for default_mode not established by inventory."
+    }
+  ],
+  "claims": {
+    "production_exploit": false,
+    "actual_user_usability": false,
+    "hosted": false,
+    "production_project_mutation": false,
+    "critic_relation": "correlated-executor-with-correlated-source-review"
+  }
+}

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos19-v0-compound-working-baseline",
-  "created_at": "2026-09-07T01:25:47Z",
+  "release_id": "aos20-f0-working-baseline",
+  "created_at": "2026-09-07T03:10:45Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "0d1ad2a7491c3d1d953a57fd0f57c2e6f9507759"
+    "created_from_repository_head": "68f2e39bf94153842fd057b5c10f4c79279ca817"
   },
   "excluded_scopes": [
     "project/**",
@@ -988,6 +988,11 @@
       "sha256": "b4c49f8b6d0af33b7fa42cd704c7275dcfb53a01bf29eb99aee2c0b788e336e6"
     },
     {
+      "path": "_tools/control_center/baseline_probe.py",
+      "type": "file",
+      "sha256": "1526219f4f85678d6ef1bcebab2c613e1db76f6fe3b146feb3a3eb8bd49dde96"
+    },
+    {
       "path": "_tools/control_center/test_security_contracts.py",
       "type": "file",
       "sha256": "6a7f39a49272ab5fa48035589cfd8b22e043cc15ec67e7e1047d3fafacbd0cb5"
@@ -1005,7 +1010,7 @@
     {
       "path": "_tools/control_center/topology.json",
       "type": "file",
-      "sha256": "beb196db2919f16b9a87f7288fa8da17298b1af29564e4a53f4bda250ed2d448"
+      "sha256": "022f044edb4ea0f9d349911b480ec112d797f432e260c96232bc3625b3978bed"
     },
     {
       "path": "_tools/documentation_governance/test_documentation_governance.py",

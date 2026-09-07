@@ -1,7 +1,26 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos20-f0-counterexamples",
+      "title": "AOS20 F0 — bounded adapter counterexamples",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/control_center/baseline_probe.py",
+        ".agents/_tools/control_center/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/analysis/baseline-findings.md",
+        "docs/evolution/aos-20/evidence/baseline-counterexamples.json",
+        "docs/evolution/aos-20/phase-charter.md"
+      ],
+      "base_commit": "68f2e39bf94153842fd057b5c10f4c79279ca817",
+      "status": "active",
+      "claimed_at": "2026-09-07T03:08:47Z",
+      "updated_at": "2026-09-07T03:08:47Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

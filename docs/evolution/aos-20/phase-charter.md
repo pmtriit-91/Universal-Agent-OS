@@ -127,3 +127,7 @@ binding rồi F0 falsification. Không coi inventory là implementation hoặc r
 C0: [interaction contracts](analysis/interaction-contracts.md) bind falsifiable
 coherence/review-effect/recovery/explanation/status/privacy/support oracles và finite
 R0 checkpoint index; next F0, chưa implementation hoặc whole-phase PASS.
+
+F0: [baseline findings](analysis/baseline-findings.md) record sáu scoped observations;
+product **REMEDIATION_REQUIRED**. No production exploit claim. Remaining C0 counterexamples
+và all J1–J4 evidence vẫn required; Codex sở hữu bounded R0/V0, không phase PASS.
