@@ -1,29 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-settings-binding",
-      "title": "AOS20 R0 — settings review bound at owning service",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/agent_os_transactions.py",
-        ".agents/_tools/control_center/settings_review.py",
-        ".agents/_tools/control_center/test_settings_review.py",
-        ".agents/_tools/control_center/topology.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/decisions/settings-review-binding.md"
-      ],
-      "base_commit": "8cb983b0d499984eeae24eb8dde4d9008b3a77f1",
-      "status": "active",
-      "claimed_at": "2026-09-07T03:17:01Z",
-      "updated_at": "2026-09-07T03:17:01Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a31ed960536562dbc00f408a41bb1b83e171d9e508af9014b06a5ad27bc84e31"
+    "sha256": "5efcd6f9f54bc8d0ef1ed286979f25b1b259caa65614071c10c2b3526288b1c1"
   }
 }
