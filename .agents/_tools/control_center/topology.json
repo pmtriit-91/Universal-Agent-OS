@@ -56,6 +56,13 @@
       "role": "reviewed-context-journal-target-and-outcome-recovery",
       "depends_on": ["_tools/context_memory/recovery.py", "_tools/agent_os_context_memory.py"],
       "focused_shard": "_tools/context_memory/test_recovery_review.py"
+    },
+    {
+      "entrypoint": "_tools/control_center/test_read_projection.py",
+      "owner": "control-center-aos20-read-projection",
+      "role": "bounded-owner-read-allowlist-coherence-unknown-privacy",
+      "depends_on": ["_tools/agent_os_domain.py", "_tools/control_center/read_projection.py"],
+      "focused_shard": "_tools/control_center/test_read_projection.py"
     }
   ]
 }

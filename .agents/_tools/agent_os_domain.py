@@ -293,7 +293,7 @@ def memory_snapshot(tier: str = "hot", service: ContextMemoryService | None = No
         "tasks": [],
     }
     handoffs = service.list_handoffs()
-    return {
+    snapshot = {
         "ok": health.get("state") in {"FRESH", "STALE"},
         "health": health,
         "context": loaded,
@@ -301,6 +301,8 @@ def memory_snapshot(tier: str = "hot", service: ContextMemoryService | None = No
         "raw_conversation_stored": False,
         "notebooklm_authority": "cold-research-only",
     }
+    from control_center.read_projection import memory_projection
+    return memory_projection(snapshot)
 
 
 def route_cli(args: argparse.Namespace) -> dict[str, Any]:
