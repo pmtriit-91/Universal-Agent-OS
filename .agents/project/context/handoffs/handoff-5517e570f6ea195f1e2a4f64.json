@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5517e570f6ea195f1e2a4f64",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-v0-terminal-handoff",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "381673cc3abbd6b6580edcfefa508835e20eec96",
+  "created_at": "2026-09-07T13:41:09Z",
+  "verified_outcomes": [
+    "O0 through V0 execution and cumulative PASS_AFTER_REMEDIATION complete within the declared local Owner support matrix; no known in-scope technical blockers."
+  ],
+  "unresolved_risks": [
+    "Team Lead canonical acceptance pending; AOS21 unopened; hosted/cross-platform/actual-user/release claims not established."
+  ],
+  "next_action": "Push completed AOS20 candidate to origin/main, verify final remote/HEAD and clean task/Context, then STOP for Team Lead independent final audit.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/handoff.md",
+      "sha256": "96f23416150ad8a74e5e871bdb25843c16abc59bffc83ab6659213ba1f68ba14",
+      "git_commit": "381673cc3abbd6b6580edcfefa508835e20eec96"
+    },
+    {
+      "path": "docs/evolution/aos-20/phase-charter.md",
+      "sha256": "0739ee39efba29f39ab4695217861fa2f37dc5e6125be346b7b76ede1d3b118f",
+      "git_commit": "381673cc3abbd6b6580edcfefa508835e20eec96"
+    },
+    {
+      "path": "docs/evolution/aos-20/analysis/v0-cumulative-review.md",
+      "sha256": "80a9b8ce97bc842bee831724c12d32d348b44356998949755abf70ee7443228b",
+      "git_commit": "381673cc3abbd6b6580edcfefa508835e20eec96"
+    },
+    {
+      "path": "docs/evolution/aos-20/evidence/v0-verification.json",
+      "sha256": "ebb9c6cae79e1f126bf6f9a1e8a5ed75ee2bd1cca1b52a707339dda2463cd2d5",
+      "git_commit": "381673cc3abbd6b6580edcfefa508835e20eec96"
+    }
+  ],
+  "content_sha256": "b668ad6ba34af09c94a1558cc0b9b0daade4cc06f445ed23c3d713a18585dcb1"
+}

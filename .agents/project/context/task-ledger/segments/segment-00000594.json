@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000594",
+  "sequence": 594,
+  "records": [
+    {
+      "id": "aos20-v0-terminal-handoff",
+      "title": "AOS20 V0 — terminal candidate handoff pending Team Lead acceptance",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-20/handoff.md",
+        "docs/evolution/aos-20/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md"
+      ],
+      "base_commit": "381673cc3abbd6b6580edcfefa508835e20eec96",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T13:39:31Z",
+      "updated_at": "2026-09-07T13:41:09Z",
+      "evidence": [
+        "docs/evolution/aos-20/handoff.md",
+        "docs/evolution/aos-20/phase-charter.md",
+        "docs/evolution/aos-20/analysis/v0-cumulative-review.md",
+        "docs/evolution/aos-20/evidence/v0-verification.json"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000593",
+  "successor": null
+}
