@@ -1,7 +1,23 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos19-nlm-evaluation",
+      "title": "AOS19 — current NotebookLM artifact-read debt disposition",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-19/analysis/notebooklm-debt-evaluation.md",
+        "docs/evolution/aos-19/evidence/notebooklm-debt-evaluation.json",
+        "docs/evolution/aos-19/phase-charter.md"
+      ],
+      "base_commit": "4c1eb5c7e322e0554fe6624429784ce6a57cb702",
+      "status": "active",
+      "claimed_at": "2026-09-07T00:59:55Z",
+      "updated_at": "2026-09-07T00:59:55Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

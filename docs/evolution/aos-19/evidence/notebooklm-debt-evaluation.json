@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "finding_id": "AOS-NLM-DEBT-001",
+  "observed_on": "2026-09-07",
+  "evaluation": "COMPLETE",
+  "implementation": "DEFERRED",
+  "debt_status": "DEFERRED",
+  "live_server": {
+    "version": "0.9.0",
+    "auth_status": "configured",
+    "latest_reported": "0.10.1"
+  },
+  "status_route_observation": {
+    "artifact_alias": "existing-owned-aos13-report",
+    "report_content_bytes": 13,
+    "placeholder_only": true,
+    "source_id_count": 23,
+    "generation_prompt_present": false
+  },
+  "targeted_retrieval": {
+    "operation": "download_artifact",
+    "type": "report",
+    "bytes": 11002,
+    "sha256": "225bea31ea745632544505a5071440e29775f86a3c6dd38a06b46345eea26cda",
+    "placeholder_only": false,
+    "citation_numeric_tokens": 0,
+    "raw_persisted": false,
+    "method": "targeted existing artifact, concrete status-content limitation, no semantic requery"
+  },
+  "upstream": {
+    "version": "0.10.1",
+    "sdist_url": "https://files.pythonhosted.org/packages/06/f7/2d4bc913268e46590f8d22e07223d6f91aa8d64f52623f79e2c968bc1a27/notebooklm_mcp_cli-0.10.1.tar.gz",
+    "sdist_sha256": "9710622c3c1dda5c9669779f219cbfb598c6dc8612f8269a11c3fe8513903acf",
+    "inspected_files": [
+      {
+        "path": "notebooklm_mcp_cli-0.10.1/src/notebooklm_tools/mcp/tools/downloads.py",
+        "sha256": "30f6fea4be71210929f8a79a0e53c638ffe36d4e32aff77f4245394bff3065db"
+      },
+      {
+        "path": "notebooklm_mcp_cli-0.10.1/src/notebooklm_tools/mcp/tools/studio.py",
+        "sha256": "c09070364b2653fe6e4050cbe9c494140884bca8f23aa5cebd96e13757caad0b"
+      },
+      {
+        "path": "notebooklm_mcp_cli-0.10.1/src/notebooklm_tools/services/downloads.py",
+        "sha256": "30f45c4a07337e277c86ca0dc476a3da9335c6fa2d76e76dc739fa71bba0deaa"
+      },
+      {
+        "path": "notebooklm_mcp_cli-0.10.1/src/notebooklm_tools/services/studio.py",
+        "sha256": "accb1014f145a92be63d2f74c03abb37999ea181f59ae7437fdaa19f49026b62"
+      }
+    ]
+  },
+  "contract_findings": {
+    "download_return_fields": [
+      "status",
+      "artifact_type",
+      "path"
+    ],
+    "status_details": "optional raw prompt/content/source IDs; no unified content hash or versioned completeness/citation contract",
+    "equivalent_routes_inspected": true,
+    "all_upstream_capabilities_exhaustively_proven_absent": false,
+    "artifact_data_loss_proven": false,
+    "citation_mapping": "UNAVAILABLE; zero numeric tokens is not proof of source absence"
+  },
+  "disposition": {
+    "owner": "Codex / Agent OS maintainer",
+    "decision_gate": "bounded optional companion-adapter admission with pinned upstream, parser/failure contract and maintenance owner",
+    "field_gate": "AOS21 fresh-session and field evidence",
+    "reason": "Existing scoped status plus targeted download meets current bounded read need; new adapter is conditional, adds lifecycle/parser/provenance maintenance across five modalities; no current evidence requires deployment for Root01/02 exit.",
+    "aos19_exit_effect": "required evaluation satisfied; no one-call/debt-closure claim; Core and root acceptance remain independently required"
+  },
+  "privacy": {
+    "raw_artifact_retained": false,
+    "temporary_file_deleted": true,
+    "notebook_ids_persisted": false,
+    "created_or_modified_notebook": false,
+    "bulk_download": false,
+    "package_upgraded": false
+  },
+  "review": {
+    "relation": "correlated",
+    "auxiliary_reviewer": "usage-limit-before-verdict",
+    "independent_proof": false
+  }
+}

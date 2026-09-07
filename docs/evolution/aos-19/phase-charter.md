@@ -11,6 +11,10 @@ remaining HARNESS-01 coverage vẫn owned Codex tới V0.
 F0 [capacity/history findings](analysis/capacity-history-findings.md): Context defaults
 at/over và terminal history32/512/4096/4097 đã falsify; fixture repair không thay C4.
 
+NotebookLM required [debt evaluation](analysis/notebooklm-debt-evaluation.md) COMPLETE:
+targeted report retrieval đã verify; optional implementation/debt closure vẫn DEFERRED
+với owner/gate, không Core dependency hoặc AOS21 field claim.
+
 Trạng thái: **OPENED / ACTIVE**, ngày 2026-09-06. Không completed/accepted/closed.
 Authority: `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`, Owner cho phép V2 Codex-first
 bounded technical autonomy, opening, implementation trong frozen roots, governed
