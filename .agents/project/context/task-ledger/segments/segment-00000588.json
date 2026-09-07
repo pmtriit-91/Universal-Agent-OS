@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000588",
+  "sequence": 588,
+  "records": [
+    {
+      "id": "aos20-r0-owner-client",
+      "title": "AOS20 R0 — implement bounded Owner client journeys",
+      "owner": "codex",
+      "scope": [
+        ".agents/control-center/app.js",
+        ".agents/control-center/index.html",
+        ".agents/control-center/styles.css",
+        ".agents/control-center/README.md",
+        ".agents/_tools/control_center/test_owner_client.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/owner-client-journeys.md"
+      ],
+      "base_commit": "99de197477c141565946d301471df92448092f23",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T07:21:30Z",
+      "updated_at": "2026-09-07T07:26:45Z",
+      "evidence": [
+        "docs/evolution/aos-20/decisions/owner-client-journeys.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000587",
+  "successor": null
+}

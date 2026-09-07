@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-afbb0223faacbfc550587758",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-owner-client",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "99de197477c141565946d301471df92448092f23",
+  "created_at": "2026-09-07T07:26:45Z",
+  "verified_outcomes": [
+    "The local client presents structured J1-J4 journeys, exact review tuples, explicit confirmation and bounded receipts without raw JSON forms or broad diagnostic dumps."
+  ],
+  "unresolved_risks": [
+    "Real browser evidence remains pending the next R0 verification task."
+  ],
+  "next_action": "Run the actual localhost client in a browser, capture bounded journey evidence, then execute cumulative review and V0.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/owner-client-journeys.md",
+      "sha256": "acd21ce9398530aa44e1fb33437d477fc9b2df6cbe14662475cf61daec6ec5cc",
+      "git_commit": "99de197477c141565946d301471df92448092f23"
+    }
+  ],
+  "content_sha256": "ea42a801e601f7c0b69dbe631bc8633a4273ea6256501f597b654e16f978f360"
+}
