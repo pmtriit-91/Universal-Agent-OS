@@ -18,6 +18,9 @@ với owner/gate, không Core dependency hoặc AOS21 field claim.
 R0 [terminal capacity reserve](analysis/terminal-capacity-reserve.md) sửa admission
 nhận task khi không còn slot terminalize; full liveness/compound vẫn cần verify.
 
+R0 [bounded submission](analysis/bounded-submission-decision.md): public confirmed
+new-record path,16-work contention failure đã remediate backoff; compound/V0 còn required.
+
 Trạng thái: **OPENED / ACTIVE**, ngày 2026-09-06. Không completed/accepted/closed.
 Authority: `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`, Owner cho phép V2 Codex-first
 bounded technical autonomy, opening, implementation trong frozen roots, governed

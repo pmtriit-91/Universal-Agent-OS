@@ -107,6 +107,16 @@
         "_tools/scale_resilience/boundaries.py"
       ],
       "focused_shard": "_tools/context_memory/test_terminal_reserve.py"
+    },
+    {
+      "entrypoint": "_tools/context_memory/submission.py",
+      "owner": "context-memory",
+      "role": "bounded-explicit-new-record-submission",
+      "depends_on": [
+        "_tools/agent_os_context_memory.py",
+        "_tools/context_memory/recovery.py"
+      ],
+      "focused_shard": "_tools/context_memory/test_submission.py"
     }
   ]
 }

@@ -1,7 +1,28 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos19-r0-bounded-record-submission",
+      "title": "AOS19 R0 — bounded explicit submission for finite concurrent Context work",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/context_memory/submission.py",
+        ".agents/_tools/context_memory/test_submission.py",
+        ".agents/_tools/agent_os_context_memory.py",
+        ".agents/_tools/context_memory/topology.json",
+        ".agents/_tools/scale_resilience/contention.py",
+        "docs/evolution/aos-19/analysis/bounded-submission-decision.md",
+        "docs/evolution/aos-19/phase-charter.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "5cee7a6954ca45d24df6768a9687afd20bcc3e11",
+      "status": "active",
+      "claimed_at": "2026-09-07T01:10:24Z",
+      "updated_at": "2026-09-07T01:10:24Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

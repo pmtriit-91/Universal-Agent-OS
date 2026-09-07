@@ -1627,6 +1627,10 @@ class ContextMemoryService:
     def plan_claim_task(self, proposal: Any) -> dict[str, Any]:
         return task_ledger.plan_claim_task(self, proposal)
 
+    def submit_record(self, proposal: Any, confirm: bool, *, deadline_seconds: float = 30, max_attempts: int = 32) -> dict[str, Any]:
+        from context_memory.submission import submit_record
+        return submit_record(self, proposal, confirm, deadline_seconds=deadline_seconds, max_attempts=max_attempts)
+
     def plan_continue_task(self, proposal: Any) -> dict[str, Any]:
         return task_ledger.plan_continue_task(self, proposal)
 
@@ -1884,6 +1888,11 @@ def main() -> None:
     commands.add_parser("plan-refresh")
     propose = commands.add_parser("plan-propose")
     propose.add_argument("--input", required=True)
+    submit = commands.add_parser('submit-record')
+    submit.add_argument('--input', required=True)
+    submit.add_argument('--confirm', action='store_true')
+    submit.add_argument('--deadline-seconds', type=float, default=30)
+    submit.add_argument('--max-attempts', type=int, default=32)
     claim = commands.add_parser("plan-claim")
     claim.add_argument("--input", required=True)
     continuation = commands.add_parser("plan-continue")
@@ -1918,6 +1927,8 @@ def main() -> None:
             result = service.plan_refresh()
         elif args.command == "plan-propose":
             result = service.plan_upsert(read_input(args.input))
+        elif args.command == 'submit-record':
+            result = service.submit_record(read_input(args.input), args.confirm, deadline_seconds=args.deadline_seconds, max_attempts=args.max_attempts)
         elif args.command == "plan-claim":
             result = service.plan_claim_task(read_input(args.input))
         elif args.command == "plan-continue":
