@@ -15,6 +15,9 @@ NotebookLM required [debt evaluation](analysis/notebooklm-debt-evaluation.md) CO
 targeted report retrieval đã verify; optional implementation/debt closure vẫn DEFERRED
 với owner/gate, không Core dependency hoặc AOS21 field claim.
 
+R0 [terminal capacity reserve](analysis/terminal-capacity-reserve.md) sửa admission
+nhận task khi không còn slot terminalize; full liveness/compound vẫn cần verify.
+
 Trạng thái: **OPENED / ACTIVE**, ngày 2026-09-06. Không completed/accepted/closed.
 Authority: `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`, Owner cho phép V2 Codex-first
 bounded technical autonomy, opening, implementation trong frozen roots, governed

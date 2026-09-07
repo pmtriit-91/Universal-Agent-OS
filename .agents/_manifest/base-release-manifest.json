@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos19-f0-boundaries-working-baseline",
-  "created_at": "2026-09-07T00:58:10Z",
+  "release_id": "aos19-r0-reserve-working-baseline",
+  "created_at": "2026-09-07T01:08:51Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "c5d0617885f17049ab5a2e49ff00b27e938c557b"
+    "created_from_repository_head": "e6c3a89e84fb98b46ef6a3cc0ec7b22829238427"
   },
   "excluded_scopes": [
     "project/**",
@@ -450,7 +450,7 @@
     {
       "path": "_tools/context_memory/task_ledger.py",
       "type": "file",
-      "sha256": "7a322f465fbc7f73a0c1b656089062b15be85d63533fcba0ff29737832d63227"
+      "sha256": "593029f037faf20655d260b4773b63dca4f5e7e24849eeaa31e172031f2c70db"
     },
     {
       "path": "_tools/context_memory/test_bounded_load.py",
@@ -543,6 +543,11 @@
       "sha256": "47816275705e39bfc5385dde765f69893d88fea630cf9f739e84fa059f4374c2"
     },
     {
+      "path": "_tools/context_memory/test_terminal_reserve.py",
+      "type": "file",
+      "sha256": "c41260e754137118d59dfbab1c477ff5438ccb53d7ee6c1bceec92fec002d33d"
+    },
+    {
       "path": "_tools/context_memory/test_transaction_lock.py",
       "type": "file",
       "sha256": "dd79f7462e3c3ec969cecce4e8648b6b30dfd80b968f3d3b445e63d428979cf0"
@@ -550,7 +555,7 @@
     {
       "path": "_tools/context_memory/topology.json",
       "type": "file",
-      "sha256": "adaccb6c542a966a6024b0b2e897dc2506a48f0dd509ce1605c34516fdaec80a"
+      "sha256": "362e363a0cc65e8329afafbfe99ea04f68835623539814de6ae7275249990f54"
     },
     {
       "path": "_tools/continuity_core/test_baseline_contracts.py",

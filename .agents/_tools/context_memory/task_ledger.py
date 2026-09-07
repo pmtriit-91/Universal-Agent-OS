@@ -422,6 +422,11 @@ def validate_tasks(
             checkpoint_ledger=ledger,
         )
         errors.extend(index_errors)
+        if index is not None and isinstance(ledger.get('tasks'), list):
+            reserved = sum(isinstance(item, dict) and item.get('status') in ACTIVE_TASK_STATES
+                           for item in ledger['tasks'])
+            if len(index['entries']) + reserved > 4096:
+                errors.append({'code': 'TASK_LEDGER_V2_TERMINAL_CAPACITY_OVERCOMMITTED'})
         errors.extend({"code": "TASK_LEDGER_V2_ACTIVE_STATUS_INVALID", "id": item.get("id")} for item in ledger.get("tasks", []) if isinstance(item, dict) and item.get("status") not in ACTIVE_TASK_STATES)
         return errors, stale, conflicts
     errors: list[dict[str, Any]] = []
@@ -536,6 +541,13 @@ def plan_claim_task(service: Any, proposal: Any) -> dict[str, Any]:
         }
     if any(item.get("id") == identifier for item in history):
         return {"ok": False, "reason_codes": ["TASK_TERMINAL_ID_REUSE"]}
+    if ledger.get('schema_version') == 2:
+        index, index_errors = _v2_index(service, ledger, str(service.binding().get('project_id', '')))
+        if index_errors or index is None:
+            return {'ok': False, 'reason_codes': ['TASK_CLAIM_HISTORY_INVALID']}
+        reserved = sum(isinstance(item, dict) and item.get('status') in ACTIVE_TASK_STATES for item in tasks)
+        if len(index['entries']) + reserved >= 4096:
+            return {'ok': False, 'reason_codes': ['TASK_TERMINAL_CAPACITY_EXHAUSTED']}
     for task in tasks:
         if task.get("status") in ACTIVE_TASK_STATES and scopes_overlap(scope, task.get("scope", [])):
             return {"ok": False, "reason_codes": ["TASK_SCOPE_CONFLICT"], "conflicting_task": task.get("id")}

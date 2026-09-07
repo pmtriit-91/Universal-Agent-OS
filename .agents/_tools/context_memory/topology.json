@@ -97,6 +97,16 @@
         "_tools/context_memory/git_batch.py"
       ],
       "focused_shard": "_tools/context_memory/test_current_batch.py"
+    },
+    {
+      "entrypoint": "_tools/context_memory/test_terminal_reserve.py",
+      "owner": "context-memory",
+      "role": "terminal-capacity-admission-regression",
+      "depends_on": [
+        "_tools/context_memory/task_ledger.py",
+        "_tools/scale_resilience/boundaries.py"
+      ],
+      "focused_shard": "_tools/context_memory/test_terminal_reserve.py"
     }
   ]
 }
