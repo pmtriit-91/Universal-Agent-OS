@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000583",
+  "sequence": 583,
+  "records": [
+    {
+      "id": "aos20-r0-bounded-observation",
+      "title": "AOS20 R0 — bounded Context observation and project-state provenance",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/control_center/observation.py",
+        ".agents/_tools/control_center/test_observation.py",
+        ".agents/_tools/control_center/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/bounded-observation.md"
+      ],
+      "base_commit": "4cfe4355541e76787f150d6675b8323a35da363c",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T06:48:04Z",
+      "updated_at": "2026-09-07T06:54:18Z",
+      "evidence": [
+        "docs/evolution/aos-20/decisions/bounded-observation.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000582",
+  "successor": null
+}

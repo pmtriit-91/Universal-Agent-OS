@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-bounded-observation",
-      "title": "AOS20 R0 — bounded Context observation and project-state provenance",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/control_center/observation.py",
-        ".agents/_tools/control_center/test_observation.py",
-        ".agents/_tools/control_center/topology.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/decisions/bounded-observation.md"
-      ],
-      "base_commit": "4c03ecf6bcf6177c9380035ca2c6b4ab4e4fdba7",
-      "status": "active",
-      "claimed_at": "2026-09-07T06:48:04Z",
-      "updated_at": "2026-09-07T06:48:04Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9ac42a7d8364e8cffab20def81655bed1912a2f53220919965827e1fb2ba1dcf"
+    "sha256": "d196432e3f17363fe6f11f161172a708f4106e500d8de8db92ca02bcfab5449c"
   }
 }

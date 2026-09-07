@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-5edcdc97cb78e87522a2251e",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-bounded-observation",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "4cfe4355541e76787f150d6675b8323a35da363c",
+  "created_at": "2026-09-07T06:54:18Z",
+  "verified_outcomes": [
+    "Finite Context observer uses owning validators, source digests, current-phase metadata, task/recovery condition and explicit coherence uncertainty; no history scan."
+  ],
+  "unresolved_risks": [
+    "HTTP/CLI/MCP and frontend integration remain pending; actual-user proof outside local phase claim."
+  ],
+  "next_action": "Align canonical status and implement reviewed HTTP adapter and owner journey panels.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/bounded-observation.md",
+      "sha256": "51eb2d93441e3bcbe6d92ad77fc9b29d160f0a65474a5310d1fe72e4e255349e",
+      "git_commit": "4cfe4355541e76787f150d6675b8323a35da363c"
+    }
+  ],
+  "content_sha256": "21b1ee2b4be136ede336ecc61ba1471675699b991c37b34dc697bea5281e5ee5"
+}
