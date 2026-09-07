@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-4f05b65e2efeef443aa3a0d1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-http-fixture-migration",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "78045b0ad0b88138331ed7c7ac16b69b9c133c8b",
+  "created_at": "2026-09-07T07:10:00Z",
+  "verified_outcomes": [
+    "Security regression reflects bounded read and reviewed apply; historical F0 harness classifies remediated cross-root/domain/privacy/recovery/coherence observations without losing baseline evidence."
+  ],
+  "unresolved_risks": [
+    "CLI/MCP and browser journey remain pending R0/V0."
+  ],
+  "next_action": "Implement CLI/MCP support matrix, frontend owner journeys and matched cumulative verification.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/http-adapter-semantics.md",
+      "sha256": "bcb25ceb2e02804bf7d83006a26c4b73ba9479f3b165bc76186cb78e6a6c033f",
+      "git_commit": "78045b0ad0b88138331ed7c7ac16b69b9c133c8b"
+    },
+    {
+      "path": "docs/evolution/aos-20/analysis/checkpoint-corrections.md",
+      "sha256": "ef84e25c6d7f80359ed9b56cfa77ba86cc73aa3b49fb9459c999467eaecd48fb",
+      "git_commit": "78045b0ad0b88138331ed7c7ac16b69b9c133c8b"
+    }
+  ],
+  "content_sha256": "25be0cb1152985ddce7dd17f07a7fb936c263ae997cdd74de42b932266c160c1"
+}

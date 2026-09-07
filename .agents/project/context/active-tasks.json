@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-http-fixture-migration",
-      "title": "AOS20 R0 — migrate stale HTTP and F0 regression fixtures",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/control_center/test_security_contracts.py",
-        ".agents/_tools/control_center/baseline_probe.py",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/decisions/http-adapter-semantics.md",
-        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
-      ],
-      "base_commit": "1b4f6aca0dd48ed6071385c851cf1f29f3ee48c4",
-      "status": "active",
-      "claimed_at": "2026-09-07T07:05:36Z",
-      "updated_at": "2026-09-07T07:05:36Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "806f2ea82b52f1e0857e1b403e13b6d3a0db3299bc5529d5fb9f8535b8c6c9f9"
+    "sha256": "479a1afca53e422d2c4668fdf69564e07d158ca375b6beaca4e5395c32ee73b9"
   }
 }
