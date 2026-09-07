@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ada6e0048fc62fb5a24e4e33",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-read-contract-correction",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "92870bdb697cd0aed12eba7d6f46dba9f63128f4",
+  "created_at": "2026-09-07T06:37:11Z",
+  "verified_outcomes": [
+    "Projection no longer advertises ok as freshness or truncation as redaction; bounded enum/ID projections tested with sensitive fields and mixed currentness."
+  ],
+  "unresolved_risks": [
+    "Source observation bounds, phase presentation and actual client journey evidence remain required R0 work."
+  ],
+  "next_action": "Bound source observation and establish current-phase/recovery provenance for J1 before HTTP/UI integration.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/read-projection-privacy.md",
+      "sha256": "fed94c9789df5fc6fb067f233fb3109abb22b486a508a78685733e8bc8d3fe3a",
+      "git_commit": "92870bdb697cd0aed12eba7d6f46dba9f63128f4"
+    },
+    {
+      "path": "docs/evolution/aos-20/analysis/checkpoint-corrections.md",
+      "sha256": "520c7a4307123d189290a5e0e043c6e6c3d0196bbacd6aebde559b204e20abed",
+      "git_commit": "92870bdb697cd0aed12eba7d6f46dba9f63128f4"
+    }
+  ],
+  "content_sha256": "4618ba65019abba4d371ae5ff4b1f56a0f30470cbc9dbe2f85bab3ddae49248b"
+}

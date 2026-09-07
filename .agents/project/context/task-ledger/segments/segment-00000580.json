@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000580",
+  "sequence": 580,
+  "records": [
+    {
+      "id": "aos20-r0-read-contract-correction",
+      "title": "AOS20 R0 — correct projection privacy and freshness semantics",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/control_center/read_projection.py",
+        ".agents/_tools/control_center/test_read_projection.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/read-projection-privacy.md",
+        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
+      ],
+      "base_commit": "92870bdb697cd0aed12eba7d6f46dba9f63128f4",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T06:34:18Z",
+      "updated_at": "2026-09-07T06:37:11Z",
+      "evidence": [
+        "docs/evolution/aos-20/decisions/read-projection-privacy.md",
+        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000579",
+  "successor": null
+}
