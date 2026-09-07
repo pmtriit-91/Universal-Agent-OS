@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a64e32acb5271152b1fe8050",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-recovery-contract-correction",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "95d7a06ea53ff1671e94d9171d204201a8893828",
+  "created_at": "2026-09-07T06:43:30Z",
+  "verified_outcomes": [
+    "Reviewed recovery rejects valid foreign-root/journal/state/effect substitution; current effect is disclosed with authoritative plan metadata and byte targets."
+  ],
+  "unresolved_risks": [
+    "HTTP/CLI/UI integration and full J4 evidence remain required; no phase acceptance."
+  ],
+  "next_action": "Correct settings review counterexamples then integrate Owner controls and bounded observation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/recovery-review-binding.md",
+      "sha256": "c2d2ac00520e90d8e620081de5e31b17945c5ec7c849484bcf124b65239ac725",
+      "git_commit": "95d7a06ea53ff1671e94d9171d204201a8893828"
+    },
+    {
+      "path": "docs/evolution/aos-20/analysis/checkpoint-corrections.md",
+      "sha256": "2ce98d6172e2e699fbb2372823a42614740778813d5472deb44461c4dd44353f",
+      "git_commit": "95d7a06ea53ff1671e94d9171d204201a8893828"
+    }
+  ],
+  "content_sha256": "91878e856db2519bd6f55575b7924b7aaa48b455007b405c779434226b195fbb"
+}

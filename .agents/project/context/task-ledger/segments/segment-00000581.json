@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000581",
+  "sequence": 581,
+  "records": [
+    {
+      "id": "aos20-r0-recovery-contract-correction",
+      "title": "AOS20 R0 — falsify and correct recovery review identity and effect",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/context_memory/recovery.py",
+        ".agents/_tools/context_memory/test_recovery_review.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/recovery-review-binding.md",
+        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
+      ],
+      "base_commit": "95d7a06ea53ff1671e94d9171d204201a8893828",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T06:37:52Z",
+      "updated_at": "2026-09-07T06:43:30Z",
+      "evidence": [
+        "docs/evolution/aos-20/decisions/recovery-review-binding.md",
+        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000580",
+  "successor": null
+}

@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-recovery-contract-correction",
-      "title": "AOS20 R0 — falsify and correct recovery review identity and effect",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/context_memory/recovery.py",
-        ".agents/_tools/context_memory/test_recovery_review.py",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/decisions/recovery-review-binding.md",
-        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
-      ],
-      "base_commit": "b3757e551d4db88b9d825e14d010063f75568093",
-      "status": "active",
-      "claimed_at": "2026-09-07T06:37:52Z",
-      "updated_at": "2026-09-07T06:37:52Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "e83b383fd89d9b66b17e1a2960e88e1905dacb7b7cf3d4628797aebc4c557e53"
+    "sha256": "fdc86b15167a9c3980357b8bc839444c47eef3fa773f53e758d1c20390412aed"
   }
 }
