@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0ce48200aba9301469d642d1",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-a0-inventory",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "dee3e5c67f4a22b50a6f894d8881a628b0dcb36d",
+  "created_at": "2026-09-07T03:04:27Z",
+  "verified_outcomes": [
+    "A0 xác định source consumers, domain owners, baseline adapter coverage và finite candidate J1–J4 matrix; không giả consumer hoặc runtime PASS."
+  ],
+  "unresolved_risks": [
+    "Cross-domain dispatch, composite coherence, privacy và recovery-control gaps cần F0; candidate support chưa implemented."
+  ],
+  "next_action": "C0 bind concrete falsifiable review/projection/recovery contracts; F0 reproduce gaps trước remediation.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/analysis/authority-consumer-inventory.md",
+      "sha256": "13f58c560b849266652b8d45e5cde4edaab50a88e6044f47b78abc4154c0af97",
+      "git_commit": "dee3e5c67f4a22b50a6f894d8881a628b0dcb36d"
+    }
+  ],
+  "content_sha256": "45ee84ecc50cc7b3f9e08691c5a82ef051f41bfb7d0548d02e36d5098439b390"
+}
