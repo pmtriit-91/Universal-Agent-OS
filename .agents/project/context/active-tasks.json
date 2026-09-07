@@ -1,28 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-final-acceptance-alignment",
-      "title": "AOS20 — Team Lead final acceptance canonicalization",
-      "owner": "codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/roadmap.md",
-        "docs/evolution/aos-20/phase-charter.md",
-        "docs/evolution/aos-20/handoff.md",
-        "docs/evolution/aos-20/decisions/team-lead-final-acceptance.md"
-      ],
-      "base_commit": "1d30579f153a38d43b53aac48071a493fb4c7e00",
-      "status": "active",
-      "claimed_at": "2026-09-07T14:22:19Z",
-      "updated_at": "2026-09-07T14:22:19Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "9c2e1ff082f886e76e1398ec2097abd7e9231b2ce09d73ca245cf75209c0536d"
+    "sha256": "8ac4961dbb9fdec9471263c9bf0e40f6dbc77065460a4aa924ea1b4e4301f16d"
   }
 }
