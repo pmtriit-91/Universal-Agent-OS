@@ -793,14 +793,18 @@ claims; verified release theo policy. V0 evidence tại `docs/evolution/aos-19/e
 
 ### AOS-20 — Control Center và cá nhân hóa
 
-Trạng thái **OPENED / ACTIVE**, authority `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`.
-[Charter](evolution/aos-20/phase-charter.md) bind frozen architecture và execution authority.
-O0 → R0 và V0 matched verification đã đạt; cumulative review
-[PASS_AFTER_REMEDIATION](evolution/aos-20/analysis/v0-cumulative-review.md), correlated,
+Trạng thái **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE**, theo
+[Team Lead final decision](evolution/aos-20/decisions/team-lead-final-acceptance.md),
+`TL-AOS20-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-07`, baseline `1d30579f`.
+[Charter](evolution/aos-20/phase-charter.md) giữ frozen architecture;
+O0 → V0, hai roots, XR-01 và local J1–J4 accepted; cumulative
+[PASS_AFTER_REMEDIATION](evolution/aos-20/analysis/v0-cumulative-review.md),
 blockers0/unowned material0/NEW_ROOT=NO. [Claim matrix](evolution/aos-20/analysis/v0-claim-matrix.md)
-giữ local/actual-client proof và limits; [terminal handoff](evolution/aos-20/handoff.md)
-ghi execution candidate hoàn tất. Next: Team Lead independent AOS20 final audit.
-Chưa Team Lead acceptance, chưa accepted/closed/release; AOS21 UNOPENED.
+và [handoff](evolution/aos-20/handoff.md) giữ support/claim limits: bounded local security,
+correlated Chrome localhost fixtures; không actual-user/field/hosted/cross-platform/
+release/publication claim. PROCESS-01 nonblocking historical deviation,
+NOT RETROACTIVELY COMPLIANT. AOS21 UNOPENED. Next canonical action:
+**AOS21 Codex-first pre-activation admission / architecture audit**.
 
 **PHASE ESSENCE:** Enable the Owner to understand authoritative project state and
 operational consequences faithfully, then exercise supported controls whose effects

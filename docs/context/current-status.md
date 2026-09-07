@@ -9,16 +9,21 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
-- **AOS20 OPENED / ACTIVE** theo `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`.
-  [Charter](../evolution/aos-20/phase-charter.md) materialize hai frozen roots Faithful
-  Understanding / Faithful Control và `AOS20-XR-01` review-to-effect. O0 → R0 hoàn tất;
-  V0 local verification 197/197, CLI effect6 và actual-client evidence đã đạt theo
-  [claim matrix](../evolution/aos-20/analysis/v0-claim-matrix.md). Cumulative review
-  [PASS_AFTER_REMEDIATION](../evolution/aos-20/analysis/v0-cumulative-review.md), correlated;
-  [Terminal handoff](../evolution/aos-20/handoff.md) ghi execution candidate hoàn tất;
-  next canonical action: Team Lead independent AOS20 final audit sau Git/Context closeout.
-  Chưa canonical acceptance/closed/release. AOS19 accepted/closed; AOS21 UNOPENED.
-  Team Lead giữ final acceptance; hosted/cross-platform/actual-user claims chưa được lập.
+- **AOS20 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE** theo
+  [Team Lead final decision](../evolution/aos-20/decisions/team-lead-final-acceptance.md),
+  packet `TL-AOS20-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-07`, accepted baseline `1d30579f`.
+  O0 → A0 → C0 → F0 → R0 → V0, hai frozen roots Faithful Understanding / Faithful
+  Control, `AOS20-XR-01` và local J1–J4 accepted; cumulative
+  [PASS_AFTER_REMEDIATION](../evolution/aos-20/analysis/v0-cumulative-review.md).
+  Technical blockers0, unowned material0, NEW_ROOT=NO. [Charter](../evolution/aos-20/phase-charter.md)
+  và [handoff](../evolution/aos-20/handoff.md) aligned; historical evidence không rewrite.
+  [Claim matrix](../evolution/aos-20/analysis/v0-claim-matrix.md) giữ declared operations;
+  security chỉ bounded local contracts, actual-client chỉ correlated Chrome localhost
+  isolated fixtures. Không actual-user/field/hosted/cross-platform/release/publication
+  claim; liveness/coherence thiếu witness vẫn UNKNOWN. PROCESS-01 là valid nonblocking
+  historical governance deviation, **NOT RETROACTIVELY COMPLIANT**.
+  AOS21 **UNOPENED**. Next canonical action:
+  **AOS21 Codex-first pre-activation admission / architecture audit**.
 
 - **AOS19 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE** theo `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`. O0 → E0 → B0 → F0 → R0 → V0 đã hoàn tất trong declared local same-host envelope: W-real 3 fresh + 3 warm, portability 83/83 với zero automatic retry, compound C1–C4 PASS, package/update checks và cumulative correlated review. [V0 evidence](../evolution/aos-19/evidence/v0-verification.json), [review](../evolution/aos-19/analysis/v0-cumulative-review.md), [handoff](../evolution/aos-19/handoff.md). Team Lead đã chấp nhận technical envelope repository-local / Git-backed / same-host finite envelope; roots ROOT-01 và ROOT-02 cùng compound C1–C4 đều accepted, technical blockers 0, NEW_ROOT=NO. Hosted, cross-platform, verified-release, publication/deployment, distributed/power-loss durability, external exactly-once effects, NotebookLM implementation và AOS21 field maturity không được claim. AOS18 accepted/closed; AOS20 unopened là snapshot acceptance AOS19; opening hiện hành nằm ở record phía trên. [Final acceptance](../evolution/aos-19/decisions/team-lead-final-acceptance.md).
 

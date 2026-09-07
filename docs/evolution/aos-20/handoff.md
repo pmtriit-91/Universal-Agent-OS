@@ -1,10 +1,12 @@
-# AOS20 — Terminal candidate handoff
+# AOS20 — Terminal acceptance handoff
 
-Trạng thái execution: **LOCAL_VERIFIED_CANDIDATE_PENDING_TEAM_LEAD_ACCEPTANCE**.
-O0 → A0 → C0 → F0 → R0 → V0 hoàn tất; cumulative **PASS_AFTER_REMEDIATION**.
-Phase vẫn **OPENED / ACTIVE**, chưa Team Lead accepted/closed. AOS21 **UNOPENED**.
-Owner thực hiện: Codex. Consumer: Team Lead independent final audit.
-Authority: `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`.
+Trạng thái: **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE**, 2026-09-07.
+Team Lead [final decision](decisions/team-lead-final-acceptance.md), packet
+`TL-AOS20-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-07`, chấp nhận baseline
+`1d30579f153a38d43b53aac48071a493fb4c7e00`, O0 → A0 → C0 → F0 → R0 → V0,
+hai roots, XR-01 và local J1–J4; cumulative **PASS_AFTER_REMEDIATION**.
+AOS21 **UNOPENED**. Owner canonical acceptance: Team Lead; executor alignment: Codex.
+Historical execution/evidence bên dưới giữ nguyên claim ceilings tại thời điểm tạo.
 
 ## Verified outcomes và evidence
 
@@ -22,7 +24,7 @@ Authority: `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`.
   có exact settings hash/receipt và recovery before-image oracle. Evidence nguồn
   `87634755933f083401b5a2c025b36352d1ea7360`; runtime bytes giữ nguyên tại terminal handoff.
 - Cumulative content `910742ab`, governed closeout `95006e21c4d7a3179e8f4dcc1c02501b11ba76b6`.
-  Terminal commit chứa file này; final Context handoff commit là descendant của nó.
+  Historical terminal content commit `381673cc`; Context closeout `1d30579f`.
   Exact SHA cuối và remote equality thuộc terminal Git verification, không self-reference
   hash nằm trong chính commit. Không cần dựng lại chat để tiếp tục audit.
 
@@ -73,7 +75,10 @@ correlated; lượt security reviewer cuối không chạy được do usage lim
 No known in-scope technical blockers; unowned material findings0; NEW_ROOT=NO.
 Production exploit/hash-collision, globally coherent snapshot, absolute bug-free và
 actual liveness không được suy từ probes. Process pre-claim edits ở checkpoint cũ là
-historical deviation đã disclose, không retroactively compliant.
+**PROCESS-01 — VALID NONBLOCKING HISTORICAL GOVERNANCE DEVIATION**: một số early
+recovery/read edits trước canonical task claim không thỏa mutation-time admission.
+**NOT RETROACTIVELY COMPLIANT; NONBLOCKING FOR AOS20 LOCAL BASELINE ACCEPTANCE**.
+Disclosure không bị xóa hoặc làm yếu; final decision ghi căn cứ acceptance.
 
 | Deferral / not claimed | Owner → gate | AOS20 impact |
 | --- | --- | --- |
@@ -91,18 +96,19 @@ matching inputs; không replay unrelated W-real/C1–C4/router suites.
 
 ## Git, Context và next action
 
-Task `aos20-v0-terminal-handoff` owns this closeout. Context active task/ledger/handoff
-và current-phase projection chỉ qua owning transactions. Final transaction phải để
-zero active tasks và FRESH/recoverable Context; push phải normal fast-forward origin/main
-và remote SHA bằng final HEAD, worktree clean. Terminal status
-`AOS20_GOAL_COMPLETE_PENDING_TEAM_LEAD_ACCEPTANCE` chỉ được report sau các checks đó.
+Historical execution closeout task: `aos20-v0-terminal-handoff`; acceptance alignment:
+`aos20-final-acceptance-alignment`. Context/task/handoff/current-phase projection chỉ qua
+owning transactions. Final Git verification kiểm normal fast-forward origin/main bằng
+final HEAD, clean worktree; final Context kiểm FRESH, zero active tasks và recoverability.
+Historical machine candidate/acceptance=false fields không đổi; final decision sở hữu
+later acceptance. Actual-client evidence chỉ correlated Chrome localhost isolated fixtures;
+không nâng thành actual-user hoặc broader security assurance.
 
-Next canonical action: **Team Lead independent AOS20 final audit**. Team Lead có thể
-accept finite local presentation/control baseline của hai roots, XR-01 và J1–J4 theo
-support/claim matrix, O0→V0 và cumulative PASS_AFTER_REMEDIATION. Không tự mở AOS21,
-không tự accepted/closed AOS20, không triển khai thêm trong lúc chờ audit.
+Next canonical action: **AOS21 Codex-first pre-activation admission / architecture audit**.
+AOS20 đã accepted/closed theo Team Lead; AOS21 vẫn UNOPENED. Existing deferrals và
+UNKNOWN ceilings giữ nguyên; packet này không thực hiện audit hoặc mở AOS21.
 
-## Exact semantic path inventory
+## Historical execution semantic path inventory
 
 Inventory dưới đây loại riêng generated Context/task/manifest records; Git diff từ
 opening base tới final HEAD giữ đầy đủ exact generated paths.

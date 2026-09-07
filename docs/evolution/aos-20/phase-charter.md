@@ -1,6 +1,8 @@
 # AOS20 — Faithful Understanding và Faithful Control
 
-Trạng thái: **OPENED / ACTIVE**, 2026-09-07; chưa complete/accepted/closed.
+Trạng thái: **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE**, 2026-09-07.
+[Team Lead final decision](decisions/team-lead-final-acceptance.md) sở hữu acceptance
+baseline `1d30579f`; opening authority dưới đây là lịch sử execution.
 Authority: `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`. Owner cho phép O0 opening,
 implementation/refactoring/testing trong frozen architecture, governed Context/task,
 bounded commits và push `origin/main`; không force-push. Exact start local/remote:
@@ -132,7 +134,7 @@ F0: [baseline findings](analysis/baseline-findings.md) record sáu scoped observ
 product **REMEDIATION_REQUIRED**. No production exploit claim. Remaining C0 counterexamples
 và all J1–J4 evidence vẫn required; Codex sở hữu bounded R0/V0, không phase PASS.
 
-## Current R0 / V0 candidate
+## Terminal accepted state
 
 R0 remediation và V0 matched verification hoàn tất; historical checkpoint statements
 phía trên không là current unresolved status. [Claim matrix](analysis/v0-claim-matrix.md)
@@ -140,7 +142,11 @@ bind 197/197 local predicates, CLI effect6 và bounded actual Chrome effects.
 [Cumulative review](analysis/v0-cumulative-review.md): **PASS_AFTER_REMEDIATION**,
 correlated, blockers0/unowned material0/NEW_ROOT=NO. F01–F06 và source follow-up đã
 resolved locally; historical process deviation được giữ, không sửa receipts quá khứ.
-[Terminal handoff](handoff.md) ghi O0 → V0 execution candidate hoàn tất; Git/Context
-closeout phải được verify trước terminal goal report. Next: Team Lead independent final audit.
-Team Lead final acceptance chưa có; phase vẫn OPENED / ACTIVE, chưa accepted/closed.
-AOS21 UNOPENED; no hosted/cross-platform/actual-user/release claim.
+[Terminal handoff](handoff.md) ghi accepted O0 → V0, hai roots, XR-01 và local J1–J4
+trong declared support matrix. Team Lead đã accepted/closed local baseline theo
+[final decision](decisions/team-lead-final-acceptance.md). PROCESS-01 vẫn valid nonblocking
+historical governance deviation, NOT RETROACTIVELY COMPLIANT; disclosure giữ nguyên.
+Security claim chỉ bounded local contracts; actual-client chỉ correlated Chrome
+localhost isolated fixtures. Không hosted/cross-platform/actual-user/field/release/
+publication claim; UNKNOWN liveness/coherence thiếu witness giữ nguyên.
+AOS21 UNOPENED. Next: **AOS21 Codex-first pre-activation admission / architecture audit**.
