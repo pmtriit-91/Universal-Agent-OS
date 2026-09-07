@@ -28,6 +28,16 @@
       "role": "isolated-posix-direct-child-resource-accounting",
       "depends_on": [],
       "focused_shard": "_tools/scale_resilience/test_resources.py"
+    },
+    {
+      "entrypoint": "_tools/scale_resilience/boundaries.py",
+      "owner": "scale-resilience-verification",
+      "role": "real-service-context-capacity-and-history-probes",
+      "depends_on": [
+        "_tools/agent_os_context_memory.py",
+        "_tools/context_memory/task_ledger.py"
+      ],
+      "focused_shard": "_tools/scale_resilience/boundaries.py --case <hot|warm|cold|projection|history32|history512|history4096|history4097>"
     }
   ]
 }
