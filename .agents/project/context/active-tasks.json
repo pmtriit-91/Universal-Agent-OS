@@ -1,7 +1,22 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos20-a0-inventory",
+      "title": "AOS20 A0 — authority consumer and journey inventory",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-20/analysis/authority-consumer-inventory.md",
+        "docs/evolution/aos-20/phase-charter.md"
+      ],
+      "base_commit": "181325b1334bd027975c00bf16b4e645f1fd5a5e",
+      "status": "active",
+      "claimed_at": "2026-09-07T03:02:29Z",
+      "updated_at": "2026-09-07T03:02:29Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

@@ -119,3 +119,7 @@ Final Review O0: **PASS**, correlated source/diff review. Documentation governan
 6/6 và phase-review contract 6/6 PASS; capacity/link/scope/semantic review PASS.
 Không source/test/manifest delta; zero known O0 blocker/material. Accepted AOS19
 checkpoint và lịch sử evidence giữ nguyên; opening không là runtime achieved claim.
+
+A0: [authority/consumer/journey inventory](analysis/authority-consumer-inventory.md)
+đã phân biệt existing source facts và candidate supported matrix; next C0 contract
+binding rồi F0 falsification. Không coi inventory là implementation hoặc runtime PASS.
