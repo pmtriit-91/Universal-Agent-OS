@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-a0df957f73485429dc6a75f5",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-v0-matched-verification",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "7b04435ddb4355da664273c83fbc42e834bb1f36",
+  "created_at": "2026-09-07T12:39:44Z",
+  "verified_outcomes": [
+    "Matched source verification records root, XR-01, journey, adapter, privacy, package/update and regression evidence without expanding claims."
+  ],
+  "unresolved_risks": [
+    "Cumulative phase review and final handoff remain required."
+  ],
+  "next_action": "Cumulative phase review, then terminal candidate handoff pending Team Lead acceptance.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/evidence/v0-verification.json",
+      "sha256": "ebb9c6cae79e1f126bf6f9a1e8a5ed75ee2bd1cca1b52a707339dda2463cd2d5",
+      "git_commit": "7b04435ddb4355da664273c83fbc42e834bb1f36"
+    },
+    {
+      "path": "docs/evolution/aos-20/analysis/v0-claim-matrix.md",
+      "sha256": "3933abe512d9ecdcb422526c31b7a2e35424661904d1a6cefda9dbeb26a58d5b",
+      "git_commit": "7b04435ddb4355da664273c83fbc42e834bb1f36"
+    }
+  ],
+  "content_sha256": "57a7f3e44d215cc8f11b39969626c131e1ed723872e2d7f81b0d812c4d7247a4"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000592",
+  "sequence": 592,
+  "records": [
+    {
+      "id": "aos20-v0-matched-verification",
+      "title": "AOS20 V0 — matched verification and claim evidence",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-20/evidence/v0-verification.json",
+        "docs/evolution/aos-20/evidence/remediated-counterexamples.json",
+        "docs/evolution/aos-20/analysis/v0-claim-matrix.md"
+      ],
+      "base_commit": "7b04435ddb4355da664273c83fbc42e834bb1f36",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T12:29:16Z",
+      "updated_at": "2026-09-07T12:39:44Z",
+      "evidence": [
+        "docs/evolution/aos-20/evidence/v0-verification.json",
+        "docs/evolution/aos-20/analysis/v0-claim-matrix.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000591",
+  "successor": null
+}
