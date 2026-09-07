@@ -54,6 +54,39 @@ def orient(memory_service):
     return observe(memory_service)
 
 
+def explain(topic, memory_service, settings_service):
+    """Explain one current action/block without leaking the underlying records."""
+    if topic == 'context':
+        state = orient(memory_service)
+        return bounded({'ok': True, 'topic': topic, 'project': state.get('project'),
+                        'temporality': 'CURRENT_OBSERVATION', 'coherence': state.get('coherence', 'UNKNOWN'),
+                        'verdict': 'AVAILABLE' if state.get('ok') else 'BLOCKED_OR_DEGRADED',
+                        'reason_codes': state.get('reason_codes', [f"CONTEXT_{state.get('freshness', 'UNKNOWN')}" ]),
+                        'consequence': 'USE_ONLY_WITH_DISPLAYED_FRESHNESS_AND_COHERENCE',
+                        'next_safe_action': state.get('next_safe_action'),
+                        'source_refs': state.get('source_refs', []), 'mutation_authority': False})
+    if topic == 'settings':
+        state = settings(settings_service)
+        return bounded({'ok': state.get('ok', False), 'topic': topic, 'project': state.get('project'),
+                        'temporality': 'CURRENT_OBSERVATION', 'coherence': state.get('coherence', 'UNKNOWN'),
+                        'verdict': 'REVIEW_AVAILABLE' if state.get('ok') else 'BLOCKED_OR_DEGRADED',
+                        'reason_codes': state.get('reason_codes', ['SUPPORTED_CONSUMERS_VERIFIED']),
+                        'consequence': 'ONLY_LISTED_FIELDS_CAN_CREATE_A_REVIEW',
+                        'next_safe_action': 'CREATE_EXACT_SETTINGS_REVIEW' if state.get('ok') else state.get('next_safe_action'),
+                        'source_refs': state.get('source_refs', []), 'mutation_authority': False})
+    if topic == 'recovery':
+        state = orient(memory_service)
+        recovery = state.get('recovery', {'state': 'UNKNOWN'})
+        return bounded({'ok': state.get('ok', False), 'topic': topic, 'project': state.get('project'),
+                        'temporality': 'CURRENT_OBSERVATION', 'coherence': state.get('coherence', 'UNKNOWN'),
+                        'verdict': recovery.get('state', 'UNKNOWN'),
+                        'reason_codes': [f"RECOVERY_{recovery.get('state', 'UNKNOWN')}"] ,
+                        'consequence': 'REVIEW_EXACT_TARGET_STATE_AND_EFFECT_BEFORE_CONFIRMATION',
+                        'next_safe_action': state.get('next_safe_action'),
+                        'source_refs': state.get('source_refs', []), 'mutation_authority': False})
+    return unsupported('EXPLANATION_TOPIC_UNSUPPORTED', 'USE_CONTEXT_SETTINGS_OR_RECOVERY_TOPIC')
+
+
 def support_matrix():
     return {'ok': True, 'schema_version': 1, 'semantics': 'AOS20_OWNER_EXPERIENCE',
             'operations': {

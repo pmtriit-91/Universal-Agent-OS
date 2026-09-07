@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "control-center"
 MAX_BODY = 1024 * 1024
 REVIEWED_BODY = 64 * 1024
+MAX_RESPONSE = 256 * 1024
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
 
 
@@ -75,7 +76,13 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def send_json(self, status: int, data: Any) -> None:
-        self.send_payload(status, (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"), "application/json; charset=utf-8")
+        payload = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        if len(payload) > MAX_RESPONSE:
+            status = HTTPStatus.REQUEST_ENTITY_TOO_LARGE
+            payload = (json.dumps({"ok": False, "reason_codes": ["RESPONSE_BOUND_EXCEEDED"],
+                                   "next_safe_action": "NARROW_THE_REQUEST", "mutation_authority": False},
+                                  indent=2) + "\n").encode("utf-8")
+        self.send_payload(status, payload, "application/json; charset=utf-8")
 
     def request_host_valid(self) -> bool:
         return self.headers.get("Host", "") == f"127.0.0.1:{self.server.server_address[1]}"
@@ -141,39 +148,25 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
         if not self.api_guard():
             return
         try:
-            if parsed.path == "/api/overview":
-                result = overview()
-            elif parsed.path == "/api/skills":
-                result = skills_list()
-            elif parsed.path.startswith("/api/skills/") and parsed.path.endswith("/usage"):
-                capability = unquote(parsed.path.removeprefix("/api/skills/").removesuffix("/usage").strip("/"))
-                result = usage_review(capability)
-            elif parsed.path.startswith("/api/skills/"):
-                result = skill_show(unquote(parsed.path.removeprefix("/api/skills/")))
-            elif parsed.path == "/api/research":
-                result = research_snapshot()
-            elif parsed.path.startswith("/api/research/"):
-                result = candidate_show(unquote(parsed.path.removeprefix("/api/research/")))
-            elif parsed.path == "/api/lifecycle":
-                result = lifecycle_snapshot()
-            elif parsed.path == "/api/settings":
-                result = settings_snapshot()
-            elif parsed.path == "/api/memory":
-                from control_center.observation import observe
-                result = observe(self.server.memory_transactions)
+            from control_center.owner_surface import explain, orient, settings, support_matrix, unsupported
+            if parsed.path in {"/api/owner/orient", "/api/memory"}:
+                result = orient(self.server.memory_transactions)
+            elif parsed.path in {"/api/owner/settings", "/api/settings"}:
+                result = settings(self.server.transactions)
+            elif parsed.path == "/api/owner/support":
+                result = support_matrix()
+            elif parsed.path == "/api/owner/explain":
+                topic = parse_qs(parsed.query).get("topic", [""])[0]
+                result = explain(topic, self.server.memory_transactions, self.server.transactions)
             elif parsed.path == "/api/memory/tasks":
-                result = self.server.memory_transactions.list_tasks()
+                result = unsupported("BROAD_TASK_HISTORY_UNSUPPORTED", "USE_OWNER_ORIENT")
             elif parsed.path == "/api/memory/handoffs":
-                result = self.server.memory_transactions.list_handoffs()
+                result = unsupported("BROAD_HANDOFF_HISTORY_UNSUPPORTED", "USE_OWNER_ORIENT")
             elif parsed.path == "/api/transactions":
-                result = {"ok": False, "reason_codes": ["RAW_TRANSACTION_QUEUE_UNSUPPORTED"],
-                          "supported": False, "next_safe_action": "USE_DOMAIN_REVIEW_ENDPOINT",
-                          "mutation_authority": False}
-            elif parsed.path == "/api/routing":
-                prompt = parse_qs(parsed.query).get("prompt", [""])[0]
-                if not prompt or len(prompt) > 4000:
-                    raise ValueError("prompt is required and limited to 4000 characters")
-                result = simulate(prompt)
+                result = unsupported("RAW_TRANSACTION_QUEUE_UNSUPPORTED", "USE_DOMAIN_REVIEW_ENDPOINT")
+            elif (parsed.path in {"/api/overview", "/api/skills", "/api/research", "/api/lifecycle", "/api/routing"}
+                  or parsed.path.startswith("/api/skills/") or parsed.path.startswith("/api/research/")):
+                result = unsupported("LEGACY_BROAD_READ_UNSUPPORTED", "USE_OWNER_API")
             else:
                 self.send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": {"code": "NOT_FOUND", "message": parsed.path}})
                 return
@@ -194,46 +187,31 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             body = self.read_json(REVIEWED_BODY)
             if not isinstance(body, dict):
                 raise ValueError("JSON body must be an object")
-            if parsed.path == "/api/settings/plan":
+            if parsed.path in {"/api/owner/settings/review", "/api/settings/plan"}:
                 result = self.server.transactions.plan_reviewed_settings(body.get("changes"))
-            elif parsed.path == "/api/settings/apply":
+            elif parsed.path in {"/api/owner/settings/apply", "/api/settings/apply"}:
                 result = self.server.transactions.apply_reviewed_settings(body.get("review"), body.get("confirm"))
-            elif parsed.path == "/api/settings/result":
+            elif parsed.path in {"/api/owner/settings/result", "/api/settings/result"}:
                 result = self.server.transactions.reviewed_settings_result(body.get("review"))
-            elif parsed.path == "/api/skills/integrations/plan":
-                result = self.server.capability_transactions.plan_integration(body.get("candidate"), body.get("assembly"))
-            elif parsed.path == "/api/skills/states/plan":
-                result = self.server.capability_transactions.plan_state_change(
-                    str(body.get("capability_id", "")), str(body.get("state", "")), body.get("replacement")
-                )
-            elif parsed.path == "/api/skills/rollbacks/plan":
-                result = self.server.capability_transactions.plan_rollback(str(body.get("transaction_id", "")))
             elif parsed.path == "/api/lifecycle/recover":
                 result = {"ok": False, "reason_codes": ["CAPABILITY_RECOVERY_REVIEW_UNSUPPORTED"],
                           "supported": False, "mutation_authority": False}
-            elif parsed.path == "/api/memory/recovery/review":
+            elif parsed.path in {"/api/owner/recovery/review", "/api/memory/recovery/review"}:
                 result = self.server.memory_transactions.review_recovery(str(body.get("plan_id", "")))
-            elif parsed.path == "/api/memory/recovery/apply":
+            elif parsed.path in {"/api/owner/recovery/apply", "/api/memory/recovery/apply"}:
                 result = self.server.memory_transactions.recover_reviewed(body.get("review"), body.get("confirm"))
-            elif parsed.path == "/api/memory/initialize/plan":
-                result = self.server.memory_transactions.plan_initialize()
-            elif parsed.path == "/api/memory/refresh/plan":
-                result = self.server.memory_transactions.plan_refresh()
-            elif parsed.path == "/api/memory/proposals/plan":
-                result = self.server.memory_transactions.plan_upsert(body.get("proposal"))
-            elif parsed.path == "/api/memory/tasks/plan":
-                result = self.server.memory_transactions.plan_claim_task(body.get("task"))
-            elif parsed.path == "/api/memory/handoffs/plan":
-                result = self.server.memory_transactions.plan_handoff(body.get("handoff"))
-            elif parsed.path == "/api/memory/compactions/plan":
-                result = self.server.memory_transactions.plan_compact(body.get("compaction"))
             elif parsed.path.startswith("/api/transactions/") and parsed.path.endswith("/apply"):
                 result = {"ok": False, "reason_codes": ["EXPLICIT_TRANSACTION_DOMAIN_REQUIRED"],
                           "supported": False, "mutation_authority": False}
+            elif (parsed.path.startswith("/api/memory/") or parsed.path.startswith("/api/skills/")):
+                result = {"ok": False, "reason_codes": ["OWNER_CONTROL_UNSUPPORTED"],
+                          "supported": False, "next_safe_action": "USE_REVIEWED_SETTINGS_OR_CONTEXT_RECOVERY",
+                          "mutation_authority": False}
             else:
                 self.send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": {"code": "NOT_FOUND", "message": parsed.path}})
                 return
-            success_status = HTTPStatus.CREATED if parsed.path.endswith("/plan") and result.get("ok") else HTTPStatus.OK
+            creates_review = parsed.path.endswith("/plan") or parsed.path == "/api/owner/settings/review"
+            success_status = HTTPStatus.CREATED if creates_review and result.get("ok") else HTTPStatus.OK
             self.send_json(success_status if result.get("ok") else HTTPStatus.CONFLICT, result)
         except (ValueError, json.JSONDecodeError) as exc:
             self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": {"code": "INVALID_INPUT", "message": str(exc)}})

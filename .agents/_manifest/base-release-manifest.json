@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-owner-surfaces-working",
-  "created_at": "2026-09-07T07:15:09Z",
+  "release_id": "aos20-r0-owner-http-working",
+  "created_at": "2026-09-07T07:19:31Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "51b04c1b88f3dcdd47e53c7b97ae2c4daae6755a"
+    "created_from_repository_head": "1fa59c86226edecdeec134469e020b89663962e7"
   },
   "excluded_scopes": [
     "project/**",
@@ -195,7 +195,7 @@
     {
       "path": "_tools/agent_os_control_center.py",
       "type": "file",
-      "sha256": "2f8e80f61c3f1e7581bef2ac0414d440b79ed7e3bda14f425e2e9ada9df35865"
+      "sha256": "67b25554171608f88348729ec5e94c5b79ab2c76ee0601eaf788aefdae302aaa"
     },
     {
       "path": "_tools/agent_os_domain.py",
@@ -1005,7 +1005,7 @@
     {
       "path": "_tools/control_center/owner_surface.py",
       "type": "file",
-      "sha256": "cd25b9b112fd9cf694dde216a50b49a62ee5a1f8c62b9cc360a6ec673ad81051"
+      "sha256": "b5c41d3226606193e5b7b269f57b90dd7471a82903603767714675a134f2b24f"
     },
     {
       "path": "_tools/control_center/read_projection.py",
@@ -1020,7 +1020,7 @@
     {
       "path": "_tools/control_center/test_http_semantics.py",
       "type": "file",
-      "sha256": "dc9ce17a38b6cd79653d784df425ad5474fd938baecef70d7105093b4200faea"
+      "sha256": "8a1b0f7b4b95dc4b25b5ec24fe216f076892e3f7ddcb8bd57a87508473317750"
     },
     {
       "path": "_tools/control_center/test_observation.py",
@@ -1040,7 +1040,7 @@
     {
       "path": "_tools/control_center/test_security_contracts.py",
       "type": "file",
-      "sha256": "b225c75580c02a5e56e4e40cf5e91888ac4385dbfde48c957825dac2fb3bf121"
+      "sha256": "f048ed4ba1ce8b407708438f976f82923a3aadf47d1777842752e7674e757164"
     },
     {
       "path": "_tools/control_center/test_settings_review.py",
