@@ -789,26 +789,32 @@ implementation CONDITIONAL; không connector phase-wide dependency, field maturi
 Exit: measured workload/budget và useful-progress oracle PASS; acknowledged work preserved,
 partial/replay reconciled, roots và compound suite PASS; environment evidence match claims,
 package/recovery/cumulative review và owned deferrals/handoff. Hosted không gate local-only
-claims; verified release theo policy. V0 evidence tại `docs/evolution/aos-19/evidence/v0-verification.json`; Team Lead đã chấp nhận local baseline, technical blockers `0`, `NEW_ROOT=NO`; AOS20 UNOPENED và next action là Codex-first pre-activation architecture audit.
+claims; verified release theo policy. V0 evidence tại `docs/evolution/aos-19/evidence/v0-verification.json`; Team Lead đã chấp nhận local baseline, technical blockers `0`, `NEW_ROOT=NO`; AOS20 UNOPENED tại snapshot acceptance này; opening V2 hiện hành được ghi ở phase kế tiếp.
 
 ### AOS-20 — Control Center và cá nhân hóa
 
-Mục đích: làm cho mission, memory, automation, decision, permission, task graph và
-recovery dễ hiểu, dễ điều chỉnh mà không buộc người dùng thao tác file nội bộ thô.
+Trạng thái **OPENED / ACTIVE**, authority `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`.
+[Charter](evolution/aos-20/phase-charter.md) bind frozen architecture và execution authority.
 
-Công việc:
+**PHASE ESSENCE:** Enable the Owner to understand authoritative project state and
+operational consequences faithfully, then exercise supported controls whose effects
+remain exactly bound to the reviewed intent through existing governed authorities.
+**HUMAN OUTCOME:** Owner hiểu state/consequence và dùng control hợp lệ mà không sửa raw
+internal files. **AGENT OUTCOME:** Faithful presentation và service-bound mutation.
 
-- Bề mặt Project Genesis và mission health.
-- Current phase, task graph, trạng thái agent/subagent, giải thích decision, memory
-  freshness, conflict, recovery và rollback.
-- Mức automation, approval/risk budget, preference do người dùng sở hữu và giải thích
-  lỗi dễ tiếp cận.
+`AOS20-PAR-ROOT-01` FAITHFUL UNDERSTANDING sở hữu identity, authority/freshness/coherence,
+provenance, explanation temporality, status/UNKNOWN và minimized/redacted presentation.
+`AOS20-PAR-ROOT-02` FAITHFUL CONTROL sở hữu intent/project/domain, confirmation/currentness,
+personalization, recovery-control và supported adapter equivalence.
+`AOS20-XR-01`: PROJECT + DOMAIN + PLAN/VERSION + REVIEWED EFFECT không được đổi dưới
+approval cũ; view có zero mutation authority. Không Root C/store thứ hai.
 
-Exit gate:
-
-- UI, CLI và MCP chỉ đọc trình bày cùng một domain state.
-- Personalization không thể vượt Core hard safety hoặc project ownership.
-- Người không phải maintainer vẫn hiểu vì sao OS hành động và cách recovery an toàn.
+O0 → A0 → C0 → F0 → R0 → V0; J1 Orient, J2 Understand action/block, J3 Adjust, J4 Recover.
+Exit cần local matched evidence cho hai roots, XR-01, journeys, privacy, stale/mixed/
+UNKNOWN, recovery và semantic equivalence cho supported operations. Không feature-count
+parity, không fixture-as-real-user claim. AOS21 giữ actual comprehension/fresh-session/
+field maturity, hiện UNOPENED. Team Lead giữ AOS20 canonical acceptance.
+AOS18 D0 và AOS19 recovery boundaries giữ nguyên; reuse Control Center/services hiện hữu.
 
 ### AOS-21 — Chứng minh độ trưởng thành thực tế
 
