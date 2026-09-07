@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import secrets
+import re
 
 JOURNAL = 'active-transaction.json'
 MAX_PLAN_BYTES = 16 * 1024 * 1024
@@ -111,30 +112,67 @@ def _review(service, plan_id):
     receipt = _receipt(service, journal, plan)
     state = []
     engine = _engine()
+    if (plan['status'] == 'applied' and receipt is None) or (plan['status'] == 'failed' and receipt is not None):
+        raise ValueError('acknowledgement conflict')
+    if receipt is not None and service.doctor().get('state') not in {'FRESH', 'STALE'}:
+        raise ValueError('invalid recovered state')
+    identifiers = {'upsert-record': ('record_id', 'tier'), 'claim-task': ('task_id', 'owner'),
+                   'continue-task': ('task_id', 'owner'), 'handoff': ('task_id',),
+                   'rekey-task': ('task_id',), 'compact': ('summary_id',),
+                   'initialize': (), 'refresh': (), 'migrate-task-ledger': (), 'rollback-task-ledger': ()}
+    if plan['operation'] not in identifiers or not 1 <= len(plan['changes']) <= 20:
+        raise ValueError('review scope unsupported')
+    subject = {}
+    for key in identifiers[plan['operation']]:
+        value = plan.get('metadata', {}).get(key)
+        if (not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}', value)
+                or re.search(r'password|credential|secret|bearer', value, re.I)):
+            raise ValueError('review label unavailable')
+        subject[key] = value
+    binding = service.binding()
+    if not isinstance(binding.get('project_id'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}', binding['project_id']):
+        raise ValueError('review identity unavailable')
     for change in plan['changes']:
+        if (len(change['path']) > 200 or not re.fullmatch(r'[A-Za-z0-9_./-]+', change['path'])
+                or re.search(r'password|credential|secret|bearer', change['path'], re.I)):
+            raise ValueError('review scope label unavailable')
         raw = service.read_bytes(change['path'])
-        state.append({'path': change['path'], 'sha256': engine.sha256_bytes(raw) if raw is not None else None})
+        state.append({'path': change['path'], 'sha256': engine.sha256_bytes(raw) if raw is not None else None,
+                      'result_sha256': change['after_sha256' if receipt is not None else 'before_sha256']})
     value = {
         'schema_version': 1,
         'project_id': plan['project_id'],
+        'project': {'project_id': plan['project_id'], 'binding_sha256': engine.canonical_hash(binding),
+                    'root_fingerprint': engine.sha256_bytes(str(service.root.resolve()).encode())},
         'transaction_domain': 'context-recovery',
+        'authority': 'ContextMemoryService.recover',
+        'operation': plan['operation'],
+        'subject': subject,
         'plan_id': plan_id,
         'plan_version': plan['content_sha256'],
         'transaction_id': journal['transaction_id'],
         'target_state': state,
         'expected_outcome': 'finalized' if receipt is not None else 'rolled-back',
+        'consequence': 'PRESERVE_ACKNOWLEDGED_EFFECT_CLEAR_JOURNAL' if receipt is not None else 'RESTORE_EXACT_BEFORE_IMAGE_CLEAR_JOURNAL',
+        'receipt_sha256': receipt.get('content_sha256') if receipt is not None else None,
+        'preconditions': {'git_head': plan['git_head'], 'core_manifest_sha256': plan['core_manifest_sha256'],
+                          'engine_sha256': engine.sha256_bytes(Path(__file__).read_bytes())},
         'affected_scope': [c['path'] for c in plan['changes']],
         'mutation_authority': False,
     }
     value['review_sha256'] = engine.receipt_hash(value)
+    if len(engine.json_bytes(value)) > 65536:
+        raise ValueError('review output exceeds bound')
     return value
 
 
 def review(service, plan_id):
     try:
         lock = service.acquire_lock()
-    except Exception:
-        return {'ok': False, 'reason_codes': ['TRANSACTION_BUSY'], 'mutation_authority': False}
+    except _engine().TransactionLockError as error:
+        return {'ok': False, 'reason_codes': [error.reason_code], 'mutation_authority': False}
+    except OSError:
+        return {'ok': False, 'reason_codes': ['RECOVERY_REVIEW_UNAVAILABLE'], 'mutation_authority': False}
     try:
         return {'ok': True, 'review': _review(service, plan_id)}
     except (OSError, ValueError, KeyError, TypeError):
@@ -144,7 +182,7 @@ def review(service, plan_id):
 
 
 def recover(service, plan_id, confirm, expected_review=None):
-    if not confirm:
+    if not confirm or (expected_review is not None and confirm is not True):
         return {'ok': False, 'reason_codes': ['WRITE_CONFIRMATION_REQUIRED']}
     engine = _engine()
     try:

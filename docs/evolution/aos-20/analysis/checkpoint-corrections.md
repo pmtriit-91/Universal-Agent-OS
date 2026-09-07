@@ -24,7 +24,10 @@ receipt/handoff lịch sử; không thay frozen roots hoặc C0 acceptance.
 - RECOVERY-01: test4 dùng byte conflict bị engine cũ chặn; chưa chứng minh guard
   chặn valid state/outcome substitution. Thiếu root binding và bounded meaningful
   operation consequence; review có thể trả outcome dù acknowledged receipt thiếu.
-  Codex sở hữu tại recovery follow-up trước HTTP/J4 acceptance.
+  Correction shard10 fail3→pass10 đã bổ sung root/binding, operation/subject,
+  bounded targets và acknowledged-receipt consistency. Valid journal/target/outcome
+  substitution có zero-effect oracle; existing recovery16 PASS. HTTP/J4 integration
+  vẫn Codex sở hữu; xem [recovery decision](../decisions/recovery-review-binding.md).
 - PROCESS-01: recovery/read edits đã xảy ra trước task claim rồi stash để claim.
   Cách làm đó không thỏa mutation-time admission. Các byte đã committed được giữ
   nguyên để truy vết; tất cả correction tiếp theo claim/admit trước source edit.
