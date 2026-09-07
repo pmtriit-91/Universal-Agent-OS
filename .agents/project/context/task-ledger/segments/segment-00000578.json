@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000578",
+  "sequence": 578,
+  "records": [
+    {
+      "id": "aos20-r0-read-projection",
+      "title": "AOS20 R0 — bounded owner read projection and privacy",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/agent_os_domain.py",
+        ".agents/_tools/control_center/read_projection.py",
+        ".agents/_tools/control_center/test_read_projection.py",
+        ".agents/_tools/control_center/topology.json",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/read-projection-privacy.md"
+      ],
+      "base_commit": "7d84a22cf9e40dfec95d6813511d1d043d3a3d9f",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T04:21:42Z",
+      "updated_at": "2026-09-07T04:23:29Z",
+      "evidence": [
+        "docs/evolution/aos-20/decisions/read-projection-privacy.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000577",
+  "successor": null
+}

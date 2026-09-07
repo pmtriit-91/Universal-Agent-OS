@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-662c9d012672ec8a7d897efc",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-read-projection",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "7d84a22cf9e40dfec95d6813511d1d043d3a3d9f",
+  "created_at": "2026-09-07T04:23:29Z",
+  "verified_outcomes": [
+    "J1/J2 Context read is bounded, allowlisted and explicit about coherence and liveness uncertainty."
+  ],
+  "unresolved_risks": [
+    "HTTP, CLI/MCP parity and browser evidence remain later R0/V0 work."
+  ],
+  "next_action": "R0 integrate explicit domain/project binding through HTTP and supported surface adapters.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/read-projection-privacy.md",
+      "sha256": "56966d7a39ea6fca24ddb47e60044c16bec76e16b7b3a8dda4ab7a88ef0ef385",
+      "git_commit": "7d84a22cf9e40dfec95d6813511d1d043d3a3d9f"
+    }
+  ],
+  "content_sha256": "7040080c1ff7d983f0e361372a914991a078295b0255b17db1d305a79c69b0c9"
+}
