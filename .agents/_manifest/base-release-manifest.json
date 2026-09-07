@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-http-regression-working",
-  "created_at": "2026-09-07T07:07:23Z",
+  "release_id": "aos20-r0-owner-surfaces-working",
+  "created_at": "2026-09-07T07:15:09Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1b4f6aca0dd48ed6071385c851cf1f29f3ee48c4"
+    "created_from_repository_head": "51b04c1b88f3dcdd47e53c7b97ae2c4daae6755a"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "9050a3ffba91119ca334b081a7e8eed08bf99aa87b153f5dcbec422fcc0f9a7f"
+      "sha256": "691ed363a408ace343475b20783817762fffe995443ee14336fefda562beb182"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "2c46acca09099c870fe00f609540d188e15b87eeac1fa025a6e528464e7d20e9"
+      "sha256": "9788a5187649e094744e6a3e1818f4ae5bd2688ecaad9f531a20000c142a49f7"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -1003,6 +1003,11 @@
       "sha256": "605926ec61efa4ed09a5e985faefa8a11f4f3f07341019e764a43ac84bde5dcd"
     },
     {
+      "path": "_tools/control_center/owner_surface.py",
+      "type": "file",
+      "sha256": "cd25b9b112fd9cf694dde216a50b49a62ee5a1f8c62b9cc360a6ec673ad81051"
+    },
+    {
       "path": "_tools/control_center/read_projection.py",
       "type": "file",
       "sha256": "e39685502fc55fdaf0835da681f8bf97965e6b3f1e600dcf5b6061317c20e5e9"
@@ -1021,6 +1026,11 @@
       "path": "_tools/control_center/test_observation.py",
       "type": "file",
       "sha256": "c9489dbf72c43b79737ebdd79db9cfff3f799e29448fbbe341c67b46fb851244"
+    },
+    {
+      "path": "_tools/control_center/test_owner_surfaces.py",
+      "type": "file",
+      "sha256": "e91939ac5815f40059ac348d399090cd9e839ac221fad452bc15b738f404ca29"
     },
     {
       "path": "_tools/control_center/test_read_projection.py",

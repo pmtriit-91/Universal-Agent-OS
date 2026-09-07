@@ -34,6 +34,7 @@ from agent_os_genesis_transactions import GenesisService
 from agent_os_lifecycle import doctor
 from agent_os_publication import audit as publication_audit
 from agent_os_transactions import TransactionService
+from control_center.owner_surface import orient as owner_orient, settings as owner_settings, support_matrix
 from governed_reasoning.service import GovernedReasoningService
 from multi_agent_orchestration.service import OrchestrationService
 
@@ -142,6 +143,10 @@ def main() -> None:
     top = parser.add_subparsers(dest="area", required=True)
     top.add_parser("doctor")
 
+    owner = top.add_parser("owner").add_subparsers(dest="action", required=True)
+    owner.add_parser("orient")
+    owner.add_parser("support")
+
     skills = top.add_parser("skills").add_subparsers(dest="action", required=True)
     skills.add_parser("list")
     for action in ("show", "explain"):
@@ -241,6 +246,13 @@ def main() -> None:
     apply_settings = settings.add_parser("apply")
     apply_settings.add_argument("--plan", required=True)
     apply_settings.add_argument("--confirm", action="store_true")
+    review_settings = settings.add_parser("review")
+    review_settings.add_argument("input")
+    apply_reviewed_settings = settings.add_parser("apply-review")
+    apply_reviewed_settings.add_argument("--review", required=True)
+    apply_reviewed_settings.add_argument("--confirm", action="store_true")
+    settings_result = settings.add_parser("result")
+    settings_result.add_argument("--review", required=True)
     lifecycle = top.add_parser("lifecycle").add_subparsers(dest="action", required=True)
     lifecycle.add_parser("status")
     recover_lifecycle = lifecycle.add_parser("recover")
@@ -304,6 +316,11 @@ def main() -> None:
     memory_apply.add_argument("--confirm", action="store_true")
     memory.add_parser("tasks")
     memory.add_parser("handoffs")
+    review_recovery = memory.add_parser("review-recovery")
+    review_recovery.add_argument("--plan", required=True)
+    apply_recovery = memory.add_parser("apply-recovery")
+    apply_recovery.add_argument("--review", required=True)
+    apply_recovery.add_argument("--confirm", action="store_true")
 
     continuity = top.add_parser("continuity").add_subparsers(dest="action", required=True)
     continuity.add_parser("doctor")
@@ -419,8 +436,10 @@ def main() -> None:
         result = run_json([".agents/_tools/agent_os_clients.py", args.action])
     elif args.area == "publication" and args.action == "audit":
         result = publication_audit()
+    elif args.area == "owner":
+        result = owner_orient(ContextMemoryService()) if args.action == "orient" else support_matrix()
     elif args.area == "settings" and args.action == "show":
-        result = settings_snapshot()
+        result = owner_settings(TransactionService())
     elif args.area == "settings" and args.action == "serve":
         os.execv(sys.executable, [sys.executable, str(ROOT / "_tools" / "agent_os_control_center.py"), "--port", str(args.port), "--session-seconds", str(args.session_seconds)])
     elif args.area == "settings" and args.action == "plan":
@@ -432,6 +451,17 @@ def main() -> None:
             result = TransactionService().plan_settings(desired)
     elif args.area == "settings" and args.action == "apply":
         result = TransactionService().apply_settings(args.plan, args.confirm)
+    elif args.area == "settings" and args.action in {"review", "apply-review", "result"}:
+        service = TransactionService()
+        document, input_error = read_json_input(args.input if args.action == "review" else args.review)
+        if input_error:
+            result = {"ok": False, "reason_codes": ["REVIEW_INPUT_INVALID"], "mutation_authority": False}
+        elif args.action == "review":
+            result = service.plan_reviewed_settings(document)
+        elif args.action == "apply-review":
+            result = service.apply_reviewed_settings(document, args.confirm)
+        else:
+            result = service.reviewed_settings_result(document)
     elif args.area == "lifecycle" and args.action == "status":
         result = lifecycle_snapshot()
     elif args.area == "lifecycle" and args.action == "recover":
@@ -523,7 +553,9 @@ def main() -> None:
         if args.action == "doctor":
             result = service.doctor()
         elif args.action == "load":
-            result = service.load(args.tier)
+            result = owner_orient(service) if args.tier == "hot" else {
+                "ok": False, "supported": False, "reason_codes": ["OWNER_HISTORY_TIER_UNSUPPORTED"],
+                "next_safe_action": "USE_OWNER_ORIENT", "mutation_authority": False}
         elif args.action == "initialize":
             result = service.plan_initialize()
         elif args.action == "refresh":
@@ -545,6 +577,12 @@ def main() -> None:
             result = {"ok": False, "error": {"code": "MEMORY_INPUT_INVALID", "message": input_error}} if input_error else service.plan_compact(document)
         elif args.action == "apply":
             result = service.apply(args.plan, args.confirm)
+        elif args.action == "review-recovery":
+            result = service.review_recovery(args.plan)
+        elif args.action == "apply-recovery":
+            document, input_error = read_json_input(args.review)
+            result = ({"ok": False, "reason_codes": ["REVIEW_INPUT_INVALID"], "mutation_authority": False}
+                      if input_error else service.recover_reviewed(document, args.confirm))
         elif args.action == "tasks":
             result = service.list_tasks()
         else:

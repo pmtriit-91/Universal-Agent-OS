@@ -16,6 +16,8 @@ from agent_os_continuity_transactions import ContinuityTransactionService
 from agent_os_paths import portable_relative
 from governed_reasoning.service import GovernedReasoningService
 from multi_agent_orchestration.service import OrchestrationService
+from agent_os_transactions import TransactionService
+from control_center.owner_surface import orient as owner_orient, settings as owner_settings, support_matrix, unsupported
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -172,7 +174,7 @@ def tool_validate_research_registry(_arguments: dict[str, Any]) -> dict[str, Any
 
 
 def tool_effective_settings(_arguments: dict[str, Any]) -> dict[str, Any]:
-    return run_script([".agents/_tools/agent_os_domain.py", "settings"])
+    return owner_settings(TransactionService())
 
 
 def tool_capability_lifecycle_status(_arguments: dict[str, Any]) -> dict[str, Any]:
@@ -204,15 +206,21 @@ def tool_context_memory_load(arguments: dict[str, Any]) -> dict[str, Any]:
     tier = arguments.get("tier", "hot")
     if tier not in {"hot", "warm", "cold"}:
         return error("INVALID_ARGUMENT", "tier must be hot, warm, or cold")
-    return run_script([".agents/_tools/agent_os_context_memory.py", "load", "--tier", tier])
+    if tier != "hot":
+        return unsupported("OWNER_HISTORY_TIER_UNSUPPORTED", "USE_CONTEXT_MEMORY_LOAD_WITH_HOT")
+    return owner_orient(ContextMemoryService())
 
 
 def tool_context_memory_tasks(_arguments: dict[str, Any]) -> dict[str, Any]:
-    return run_script([".agents/_tools/agent_os_context_memory.py", "tasks"])
+    return unsupported("BROAD_TASK_HISTORY_UNSUPPORTED", "USE_CONTEXT_MEMORY_LOAD_WITH_HOT")
 
 
 def tool_context_memory_handoffs(_arguments: dict[str, Any]) -> dict[str, Any]:
-    return run_script([".agents/_tools/agent_os_context_memory.py", "handoffs"])
+    return unsupported("BROAD_HANDOFF_HISTORY_UNSUPPORTED", "USE_CONTEXT_MEMORY_LOAD_WITH_HOT")
+
+
+def tool_owner_support(_arguments: dict[str, Any]) -> dict[str, Any]:
+    return support_matrix()
 
 
 def tool_context_memory_plan_continue(arguments: dict[str, Any]) -> dict[str, Any]:
@@ -488,6 +496,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/context_memory_load": tool_context_memory_load,
     "agent_os/context_memory_tasks": tool_context_memory_tasks,
     "agent_os/context_memory_handoffs": tool_context_memory_handoffs,
+    "agent_os/owner_support": tool_owner_support,
     "agent_os/context_memory_plan_continue": tool_context_memory_plan_continue,
     "agent_os/continuity_doctor": tool_continuity_doctor,
     "agent_os/continuity_plan": tool_continuity_plan,
@@ -640,13 +649,18 @@ TOOLS = [
         },
     },
     {
+        "name": "agent_os/owner_support",
+        "description": "Report which bounded owner operations each local client supports; this MCP adapter is read-only.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
+    {
         "name": "agent_os/context_memory_doctor",
         "description": "Diagnose project-bound Context Memory freshness, contamination, authority conflicts, and task overlap without writing.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
         "name": "agent_os/context_memory_load",
-        "description": "Read one Context Memory tier with explicit freshness and authority metadata; stale memory is never promoted to authority.",
+        "description": "Read the bounded owner projection for hot Context; broad warm/cold history is explicitly unsupported.",
         "inputSchema": {
             "type": "object",
             "properties": {"tier": {"type": "string", "enum": ["hot", "warm", "cold"]}},
@@ -654,12 +668,12 @@ TOOLS = [
     },
     {
         "name": "agent_os/context_memory_tasks",
-        "description": "Read the project-owned active-task ledger and overlap/stale-base diagnostics.",
+        "description": "Return an explicit unsupported result for broad task history; use bounded hot Context instead.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
         "name": "agent_os/context_memory_handoffs",
-        "description": "Read hash-verifiable project handoff receipts without mutating tasks or memory.",
+        "description": "Return an explicit unsupported result for broad handoff history; use bounded hot Context instead.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
