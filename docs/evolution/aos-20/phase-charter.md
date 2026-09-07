@@ -123,3 +123,7 @@ checkpoint và lịch sử evidence giữ nguyên; opening không là runtime ac
 A0: [authority/consumer/journey inventory](analysis/authority-consumer-inventory.md)
 đã phân biệt existing source facts và candidate supported matrix; next C0 contract
 binding rồi F0 falsification. Không coi inventory là implementation hoặc runtime PASS.
+
+C0: [interaction contracts](analysis/interaction-contracts.md) bind falsifiable
+coherence/review-effect/recovery/explanation/status/privacy/support oracles và finite
+R0 checkpoint index; next F0, chưa implementation hoặc whole-phase PASS.
