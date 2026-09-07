@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2390c832672c9bdf3c8a7248",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-nlm-evaluation",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "b0aa64e2de3dbc99ccec6de39e074d59d9219652",
+  "created_at": "2026-09-07T01:05:58Z",
+  "verified_outcomes": [
+    "Required AOS-NLM-DEBT-001 evaluation completed: scoped exact retrieval succeeds, unified provenance/completeness contract remains absent on inspected routes; bounded implementation deferred with gate."
+  ],
+  "unresolved_risks": [
+    "Debt remains DEFERRED, no one-call integration or field/fresh-session/cross-platform maturity claim."
+  ],
+  "next_action": "Continue Root01/02 liveness/compound and V0; NLM future owner gate retained.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/notebooklm-debt-evaluation.md",
+      "sha256": "24532dcf9793f5f447bbc1e38da6ffaadb78c0da2c54cffb200bb032a51b08c2",
+      "git_commit": "b0aa64e2de3dbc99ccec6de39e074d59d9219652"
+    },
+    {
+      "path": "docs/evolution/aos-19/evidence/notebooklm-debt-evaluation.json",
+      "sha256": "386318ca486bf0b237016fc91af6ffdecb10b57835c4166d1bb2af3747dfa7ee",
+      "git_commit": "b0aa64e2de3dbc99ccec6de39e074d59d9219652"
+    }
+  ],
+  "content_sha256": "66ad4e5903472028af1ec189619c2a7bcd66b7cf9467780c0e7fa3ebb1b3ec25"
+}
