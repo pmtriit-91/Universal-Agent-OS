@@ -5,7 +5,8 @@ const token = tokenParams.get("token") || sessionStorage.getItem("agent-os-token
 if (token) sessionStorage.setItem("agent-os-token", token);
 history.replaceState({}, "", location.pathname);
 
-const state = {orientation: null, settings: null, settingsReview: null, recoveryReview: null};
+const state = {orientation: null, settings: null, settingsReview: null, recoveryReview: null, lastSettingsReview: null};
+let reviewGeneration = 0;
 
 async function api(path, options = {}) {
   const response = await fetch(path, {
@@ -15,7 +16,7 @@ async function api(path, options = {}) {
   const data = await response.json();
   if (!response.ok) {
     const codes = Array.isArray(data.reason_codes) ? data.reason_codes.join(", ") : data.error?.code || `HTTP_${response.status}`;
-    throw new Error(codes);
+    const error = new Error(codes); error.data = data; throw error;
   }
   return data;
 }
@@ -71,7 +72,10 @@ function renderSources(target, sources) {
 }
 
 async function loadOrientation() {
-  const data = await api("/api/owner/orient");
+  invalidateReviews();
+  let data;
+  try { data = await api("/api/owner/orient"); }
+  catch (error) { data = error.data || {}; }
   state.orientation = data;
   const cards = query("#orient-cards");
   clear(cards);
@@ -81,6 +85,18 @@ async function loadOrientation() {
   card(cards, "Phase authority", data.phase?.state, tone(data.phase?.state));
   card(cards, "Recovery", data.recovery?.state, tone(data.recovery?.state));
   card(cards, "Process liveness", data.process_liveness, tone(data.process_liveness));
+  const details = query("#orient-details"); clear(details);
+  line(details, "Declared phase labels", (data.phase?.labels || []).join(" · ") || "UNKNOWN");
+  line(details, "Authority", data.phase?.authority || "UNKNOWN");
+  line(details, "Read authority", "Projection only; source authority and service revalidation required");
+  line(details, "Next safe action", data.next_safe_action || "REESTABLISH_CONTEXT_AUTHORITY");
+  line(details, "Observed interval", `${data.observed_from || "UNKNOWN"} → ${data.observed_to || "UNKNOWN"}`);
+  line(details, "Limitations", (data.limitations || data.reason_codes || ["OBSERVATION_UNAVAILABLE"]).join(" · "));
+  const tasks = query("#task-state"); clear(tasks);
+  line(tasks, "Status basis", data.status_basis || "UNKNOWN");
+  for (const task of (data.tasks || []).slice(0, 20)) line(tasks, task.id || "REDACTED", `${task.status} · ${task.owner || "UNKNOWN"}`);
+  if (!(data.tasks || []).length) line(tasks, "Tasks", data.known ? "No active tasks in this bounded observation" : "UNKNOWN");
+  line(tasks, "Omitted tasks", data.tasks_omitted ?? "UNKNOWN");
   renderSources(query("#orient-sources"), data.source_refs);
   query("#health").textContent = `${data.freshness || "UNKNOWN"} · ${data.coherence || "UNKNOWN"}`;
   query("#health").className = `status ${tone(data.freshness)}`;
@@ -103,7 +119,13 @@ function renderExplanation(data) {
 }
 
 async function loadSettings() {
-  const data = await api("/api/owner/settings");
+  let data;
+  try { data = await api("/api/owner/settings"); }
+  catch (error) {
+    state.settings = null; invalidateReviews();
+    query("#settings-form").querySelectorAll("input,button").forEach(item => { item.disabled = true; });
+    throw error;
+  }
   state.settings = data;
   for (const setting of data.settings || []) {
     if (setting.field === "budgets.max_snapshot_bytes") query("#snapshot-bytes").value = setting.value;
@@ -121,8 +143,9 @@ function renderReview(target, review) {
   line(target, "Plan", review.plan_id);
   line(target, "Plan version", review.plan_version);
   line(target, "Reviewed effect", review.effect_sha256 || review.review_sha256);
-  line(target, "Expected outcome", review.expected_outcome);
-  line(target, "Consequence", review.consequence);
+  line(target, "Expected outcome", review.expected_outcome || "Apply only the listed settings changes");
+  line(target, "Consequence", review.consequence || "Policy effects are shown per field below");
+  line(target, "Subject", Object.entries(review.subject || {}).map(([key, value]) => `${key}: ${value}`).join(" · ") || "Listed settings fields");
   const effects = review.effects || review.target_state || [];
   const table = node("table");
   const head = node("tr"); ["Target", "Before/current", "After/result", "Meaning"].forEach(value => head.append(node("th", value))); table.append(head);
@@ -147,6 +170,8 @@ function renderOutcome(target, data) {
 
 async function createSettingsReview(event) {
   event.preventDefault(); hideNotice();
+  invalidateReviews();
+  const generation = reviewGeneration;
   const changes = {};
   const current = Object.fromEntries((state.settings?.settings || []).map(item => [item.field, item.value]));
   const snapshot = Number(query("#snapshot-bytes").value), expiry = Number(query("#expiry-seconds").value);
@@ -154,32 +179,41 @@ async function createSettingsReview(event) {
   if (expiry !== current["budgets.plan_expiry_seconds"]) changes["budgets.plan_expiry_seconds"] = expiry;
   if (!Object.keys(changes).length) { showNotice("No supported setting changed; no review was created."); return; }
   const data = await api("/api/owner/settings/review", {method: "POST", body: JSON.stringify({changes})});
+  if (generation !== reviewGeneration) return;
   state.settingsReview = data.review;
+  state.lastSettingsReview = data.review;
   renderReview(query("#settings-review"), data.review);
   query("#settings-confirm").checked = false; query("#settings-apply").disabled = true; query("#settings-result").disabled = false;
 }
 
 async function applySettingsReview() {
-  const data = await api("/api/owner/settings/apply", {method: "POST", body: JSON.stringify({review: state.settingsReview, confirm: true})});
+  if (!state.settingsReview || !query("#settings-confirm").checked) return;
+  const review = state.settingsReview; invalidateReviews();
+  const data = await api("/api/owner/settings/apply", {method: "POST", body: JSON.stringify({review, confirm: true})});
   renderOutcome(query("#settings-outcome"), data);
   query("#settings-apply").disabled = true;
   await Promise.all([loadSettings(), loadOrientation()]);
 }
 async function findSettingsResult() {
-  const data = await api("/api/owner/settings/result", {method: "POST", body: JSON.stringify({review: state.settingsReview})});
+  const data = await api("/api/owner/settings/result", {method: "POST", body: JSON.stringify({review: state.lastSettingsReview})});
   renderOutcome(query("#settings-outcome"), data);
 }
 
 async function loadRecoveryReview() {
+  invalidateReviews();
+  const generation = reviewGeneration;
   const planId = state.orientation?.recovery?.plan_id;
   if (!planId) return;
   const data = await api("/api/owner/recovery/review", {method: "POST", body: JSON.stringify({plan_id: planId})});
+  if (generation !== reviewGeneration) return;
   state.recoveryReview = data.review;
   renderReview(query("#recovery-review"), data.review);
   query("#recovery-confirm").checked = false; query("#recovery-apply").disabled = true;
 }
 async function applyRecovery() {
-  const data = await api("/api/owner/recovery/apply", {method: "POST", body: JSON.stringify({review: state.recoveryReview, confirm: true})});
+  if (!state.recoveryReview || !query("#recovery-confirm").checked) return;
+  const review = state.recoveryReview; invalidateReviews();
+  const data = await api("/api/owner/recovery/apply", {method: "POST", body: JSON.stringify({review, confirm: true})});
   renderOutcome(query("#recovery-outcome"), data);
   query("#recovery-apply").disabled = true;
   await loadOrientation();
@@ -201,6 +235,7 @@ function bind() {
   query("#refresh-orient").addEventListener("click", () => guarded(loadOrientation));
   query("#explain-form").addEventListener("submit", event => guarded(async () => { event.preventDefault(); renderExplanation(await api(`/api/owner/explain?topic=${encodeURIComponent(query("#explain-topic").value)}`)); }));
   query("#settings-form").addEventListener("submit", event => guarded(() => createSettingsReview(event)));
+  query("#settings-form").addEventListener("input", invalidateReviews);
   query("#settings-confirm").addEventListener("change", event => { query("#settings-apply").disabled = !(event.target.checked && state.settingsReview); });
   query("#settings-apply").addEventListener("click", () => guarded(applySettingsReview));
   query("#settings-result").addEventListener("click", () => guarded(findSettingsResult));
@@ -208,6 +243,16 @@ function bind() {
   query("#recovery-confirm").addEventListener("change", event => { query("#recovery-apply").disabled = !(event.target.checked && state.recoveryReview); });
   query("#recovery-apply").addEventListener("click", () => guarded(applyRecovery));
 }
-async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { showNotice(`Operation unavailable: ${error.message}`); } }
+function invalidateReviews() {
+  reviewGeneration += 1;
+  state.settingsReview = null; state.recoveryReview = null;
+  for (const kind of ["settings", "recovery"]) {
+    query(`#${kind}-confirm`).checked = false;
+    query(`#${kind}-apply`).disabled = true;
+    const target = query(`#${kind}-review`); clear(target);
+    target.append(node("p", "No current approval. Create a fresh review before applying."));
+  }
+}
+async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { invalidateReviews(); showNotice(`Operation unavailable: ${error.message}. Review again; for uncertain settings effects, check historical result without replay.`); } }
 async function start() { bind(); await guarded(async () => Promise.all([loadOrientation(), loadSettings(), loadSupport()])); }
 start();

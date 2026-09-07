@@ -1,7 +1,29 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos20-r0-owner-journey-correction",
+      "title": "AOS20 R0 — correct Owner journey completeness and degraded semantics",
+      "owner": "codex",
+      "scope": [
+        ".agents/control-center/app.js",
+        ".agents/control-center/index.html",
+        ".agents/_tools/control_center/owner_surface.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_tools/agent_os_control_center.py",
+        ".agents/_tools/control_center/test_journey_correction.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/owner-journey-correction.md"
+      ],
+      "base_commit": "4244816533b9532ccb3c38146884aa5720635818",
+      "status": "active",
+      "claimed_at": "2026-09-07T07:37:01Z",
+      "updated_at": "2026-09-07T07:37:01Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

@@ -35,6 +35,7 @@ from agent_os_lifecycle import doctor
 from agent_os_publication import audit as publication_audit
 from agent_os_transactions import TransactionService
 from control_center.owner_surface import orient as owner_orient, settings as owner_settings, support_matrix
+from control_center.owner_surface import explain as owner_explain, apply_settings as owner_apply_settings, apply_recovery as owner_apply_recovery
 from governed_reasoning.service import GovernedReasoningService
 from multi_agent_orchestration.service import OrchestrationService
 
@@ -146,6 +147,7 @@ def main() -> None:
     owner = top.add_parser("owner").add_subparsers(dest="action", required=True)
     owner.add_parser("orient")
     owner.add_parser("support")
+    owner.add_parser("explain").add_argument("topic", choices=["context", "settings", "recovery"])
 
     skills = top.add_parser("skills").add_subparsers(dest="action", required=True)
     skills.add_parser("list")
@@ -437,7 +439,10 @@ def main() -> None:
     elif args.area == "publication" and args.action == "audit":
         result = publication_audit()
     elif args.area == "owner":
-        result = owner_orient(ContextMemoryService()) if args.action == "orient" else support_matrix()
+        if args.action == "explain":
+            result = owner_explain(args.topic, ContextMemoryService(), TransactionService())
+        else:
+            result = owner_orient(ContextMemoryService()) if args.action == "orient" else support_matrix()
     elif args.area == "settings" and args.action == "show":
         result = owner_settings(TransactionService())
     elif args.area == "settings" and args.action == "serve":
@@ -459,7 +464,7 @@ def main() -> None:
         elif args.action == "review":
             result = service.plan_reviewed_settings(document)
         elif args.action == "apply-review":
-            result = service.apply_reviewed_settings(document, args.confirm)
+            result = owner_apply_settings(service, document, args.confirm)
         else:
             result = service.reviewed_settings_result(document)
     elif args.area == "lifecycle" and args.action == "status":
@@ -582,7 +587,7 @@ def main() -> None:
         elif args.action == "apply-recovery":
             document, input_error = read_json_input(args.review)
             result = ({"ok": False, "reason_codes": ["REVIEW_INPUT_INVALID"], "mutation_authority": False}
-                      if input_error else service.recover_reviewed(document, args.confirm))
+                      if input_error else owner_apply_recovery(service, document, args.confirm))
         elif args.action == "tasks":
             result = service.list_tasks()
         else:

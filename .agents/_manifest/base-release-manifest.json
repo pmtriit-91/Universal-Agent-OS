@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-owner-client-working",
-  "created_at": "2026-09-07T07:26:13Z",
+  "release_id": "aos20-r0-journey-correction-working",
+  "created_at": "2026-09-07T07:42:49Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b0f41d235d51e4021dede7b785bf522af0f850c8"
+    "created_from_repository_head": "4244816533b9532ccb3c38146884aa5720635818"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "691ed363a408ace343475b20783817762fffe995443ee14336fefda562beb182"
+      "sha256": "6566eb770d356fc020dbb9fbeb53d82ed1d9af9674591d9ecd754c9951736a08"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -195,7 +195,7 @@
     {
       "path": "_tools/agent_os_control_center.py",
       "type": "file",
-      "sha256": "67b25554171608f88348729ec5e94c5b79ab2c76ee0601eaf788aefdae302aaa"
+      "sha256": "9ab1b68c53b5a3e643407f5e9df3f38117662127401eff58f193df741612dca6"
     },
     {
       "path": "_tools/agent_os_domain.py",
@@ -220,7 +220,7 @@
     {
       "path": "_tools/agent_os_mcp_server.py",
       "type": "file",
-      "sha256": "9788a5187649e094744e6a3e1818f4ae5bd2688ecaad9f531a20000c142a49f7"
+      "sha256": "270e98cf3140cc156d2460508a8787c459fc6bc73114b9cd8bb6111665866b99"
     },
     {
       "path": "_tools/agent_os_migrate.py",
@@ -1005,7 +1005,7 @@
     {
       "path": "_tools/control_center/owner_surface.py",
       "type": "file",
-      "sha256": "b5c41d3226606193e5b7b269f57b90dd7471a82903603767714675a134f2b24f"
+      "sha256": "58c6a0c01ed41ba2c3ca6add969aac7b418f6fc7e1285274949a6be778668740"
     },
     {
       "path": "_tools/control_center/read_projection.py",
@@ -1021,6 +1021,11 @@
       "path": "_tools/control_center/test_http_semantics.py",
       "type": "file",
       "sha256": "8a1b0f7b4b95dc4b25b5ec24fe216f076892e3f7ddcb8bd57a87508473317750"
+    },
+    {
+      "path": "_tools/control_center/test_journey_correction.py",
+      "type": "file",
+      "sha256": "645a8267d0d98740d7573334a491552773a4dfb4d8363ba73a114667d1a19267"
     },
     {
       "path": "_tools/control_center/test_observation.py",
@@ -2235,12 +2240,12 @@
     {
       "path": "control-center/app.js",
       "type": "file",
-      "sha256": "b861e09092d6c4d6159e595be7802a6f1e1b8beab0d3b2e8e703dda4387c58de"
+      "sha256": "520845c429926232e14ac596b59b5e8f278703d5309d40ad52a92c3f32065b32"
     },
     {
       "path": "control-center/index.html",
       "type": "file",
-      "sha256": "a928124db5bd426594b4e3c1cf4ab78870b6341e6df1e079880fa09ae0e8fe73"
+      "sha256": "458f83c749016edc921b2210c48ef35e2387e287018564b07ba09ebeec4e2eb3"
     },
     {
       "path": "control-center/styles.css",

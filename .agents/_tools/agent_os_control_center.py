@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "control-center"
 MAX_BODY = 1024 * 1024
 REVIEWED_BODY = 64 * 1024
-MAX_RESPONSE = 256 * 1024
+MAX_RESPONSE = 64 * 1024
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
 
 
@@ -190,7 +190,8 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             if parsed.path in {"/api/owner/settings/review", "/api/settings/plan"}:
                 result = self.server.transactions.plan_reviewed_settings(body.get("changes"))
             elif parsed.path in {"/api/owner/settings/apply", "/api/settings/apply"}:
-                result = self.server.transactions.apply_reviewed_settings(body.get("review"), body.get("confirm"))
+                from control_center.owner_surface import apply_settings
+                result = apply_settings(self.server.transactions, body.get("review"), body.get("confirm"))
             elif parsed.path in {"/api/owner/settings/result", "/api/settings/result"}:
                 result = self.server.transactions.reviewed_settings_result(body.get("review"))
             elif parsed.path == "/api/lifecycle/recover":
@@ -199,7 +200,8 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             elif parsed.path in {"/api/owner/recovery/review", "/api/memory/recovery/review"}:
                 result = self.server.memory_transactions.review_recovery(str(body.get("plan_id", "")))
             elif parsed.path in {"/api/owner/recovery/apply", "/api/memory/recovery/apply"}:
-                result = self.server.memory_transactions.recover_reviewed(body.get("review"), body.get("confirm"))
+                from control_center.owner_surface import apply_recovery
+                result = apply_recovery(self.server.memory_transactions, body.get("review"), body.get("confirm"))
             elif parsed.path.startswith("/api/transactions/") and parsed.path.endswith("/apply"):
                 result = {"ok": False, "reason_codes": ["EXPLICIT_TRANSACTION_DOMAIN_REQUIRED"],
                           "supported": False, "mutation_authority": False}

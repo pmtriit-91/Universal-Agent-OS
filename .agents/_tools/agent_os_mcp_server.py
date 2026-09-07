@@ -18,6 +18,7 @@ from governed_reasoning.service import GovernedReasoningService
 from multi_agent_orchestration.service import OrchestrationService
 from agent_os_transactions import TransactionService
 from control_center.owner_surface import orient as owner_orient, settings as owner_settings, support_matrix, unsupported
+from control_center.owner_surface import explain as owner_explain
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = ROOT.parent
@@ -221,6 +222,10 @@ def tool_context_memory_handoffs(_arguments: dict[str, Any]) -> dict[str, Any]:
 
 def tool_owner_support(_arguments: dict[str, Any]) -> dict[str, Any]:
     return support_matrix()
+
+
+def tool_owner_explain(arguments: dict[str, Any]) -> dict[str, Any]:
+    return owner_explain(arguments.get('topic'), ContextMemoryService(), TransactionService())
 
 
 def tool_context_memory_plan_continue(arguments: dict[str, Any]) -> dict[str, Any]:
@@ -497,6 +502,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "agent_os/context_memory_tasks": tool_context_memory_tasks,
     "agent_os/context_memory_handoffs": tool_context_memory_handoffs,
     "agent_os/owner_support": tool_owner_support,
+    "agent_os/owner_explain": tool_owner_explain,
     "agent_os/context_memory_plan_continue": tool_context_memory_plan_continue,
     "agent_os/continuity_doctor": tool_continuity_doctor,
     "agent_os/continuity_plan": tool_continuity_plan,
@@ -518,6 +524,8 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
 }
 
 TOOLS = [
+    {"name": "agent_os/owner_explain", "description": "Explain current Context/settings/recovery gates using bounded authority metadata; not historical causality.",
+     "inputSchema": _closed_schema(["topic"], {"topic": {"type": "string", "enum": ["context", "settings", "recovery"]}})},
     *ORCHESTRATION_TOOLS,
     *REASONING_TOOLS,
     {
