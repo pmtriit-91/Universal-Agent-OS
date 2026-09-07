@@ -26,3 +26,10 @@ degraded UI vẫn là gate cần hoàn tất trước V0.
 Final Review: PASS cho correction scope. Journey correction12/12, HTTP18/18,
 security14/14, owner surfaces14/14 và static client16/16 đều PASS; manifest
 working-baseline627 khớp exact source. Không claim phase exit hay field usability.
+
+Matched browser correction: [client effects](../evidence/client-effects.json) ghi
+7/7 observations PASS trên source correction. J3 apply thật khớp effect hash và một
+receipt; input edit vô hiệu hóa approval. J4 review subject/target/consequence rồi
+rollback qua service, oracle xác nhận before-image và giữ prior acknowledgement.
+Nguồn invalid sau refresh làm view UNKNOWN/INCOMPLETE, không giữ green cũ. Final Review
+client-effect workstep PASS; V0 cumulative gate vẫn riêng, chưa phase acceptance.

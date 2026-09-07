@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "phase": "AOS20",
+  "source_head": "c834568cbb0a969e3b8338a457d5051fde923101",
+  "client": "actual Chrome localhost client; isolated Git fixtures",
+  "critic_relation": "correlated-executor",
+  "observed_at": "2026-09-07",
+  "checks": [
+    {
+      "id": "CE01-orient",
+      "result": "PASS",
+      "evidence": "phase UNKNOWN when absent, DURABLE_LAST_KNOWN task basis, next safe action and observation interval visibly rendered"
+    },
+    {
+      "id": "CE02-intent-edit",
+      "result": "PASS",
+      "evidence": "apply enabled after checking review, disabled immediately after input changed 10485761 to 10485762"
+    },
+    {
+      "id": "CE03-settings-effect",
+      "result": "PASS",
+      "before": 10485760,
+      "after": 10485762,
+      "field": "budgets.max_snapshot_bytes",
+      "plan_id": "320e29d1b5d43f5d87050a93",
+      "transaction_id": "ba9f8c0e46db43675a5c12a6",
+      "effect_sha256": "9f0d68cc1a635cb7aec9caafd5dba9078bd79f36cfa96c071212196e3fe4ccfe",
+      "oracle": "actual fixture file hash equals receipt after_sha256; one receipt"
+    },
+    {
+      "id": "CE04-historical-receipt",
+      "result": "PASS",
+      "receipt_sha256": "a299da6295d02f0bf2c13c95f5ab285f0e92994cde179c58bafc835917bd2f16",
+      "temporality": "HISTORICAL_RECEIPT",
+      "current_state_claimed": false,
+      "apply_disabled_after_effect": true,
+      "lookup_replayed": false
+    },
+    {
+      "id": "CE05-recovery-review",
+      "result": "PASS",
+      "domain": "context-recovery",
+      "operation": "upsert-record",
+      "subject": "new-work / hot",
+      "outcome": "rolled-back",
+      "consequence": "RESTORE_EXACT_BEFORE_IMAGE_CLEAR_JOURNAL",
+      "target_count": 3,
+      "confirmation_initially_disabled": true
+    },
+    {
+      "id": "CE06-recovery-effect",
+      "result": "PASS",
+      "plan_id": "146f9d41abba9aa297264ca8",
+      "transaction_id": "7479621f6c4daf850a5fbe21",
+      "restored_before_images": true,
+      "journal_pending": false,
+      "remaining_record_ids": [
+        "prior-ack"
+      ],
+      "apply_disabled_after_effect": true
+    },
+    {
+      "id": "CE07-degraded-refresh",
+      "result": "PASS",
+      "before": "STALE / COHERENCE_UNVERIFIED",
+      "invalidation": "disposable fixture hot.json becomes invalid",
+      "after": "UNKNOWN / INCOMPLETE",
+      "prior_state_reused": false
+    }
+  ],
+  "limitations": [
+    "Browser settings fixture and recovery fixture are different isolated repositories.",
+    "Original server stopped across interruption; only unfinished degraded predicate rerun on a fresh fixture.",
+    "No production project setting mutated.",
+    "No actual-user comprehension, hosted, cross-platform or field claim."
+  ]
+}
