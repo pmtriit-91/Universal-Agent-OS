@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-145c2448b60acedbe3a579bd",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-f0-counterexamples",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "7a1d84818a2a338c0a2045dafe9163136f5aa9c0",
+  "created_at": "2026-09-07T03:16:07Z",
+  "verified_outcomes": [
+    "F0 giữ bounded HTTP/service-double/source observations và exact source provenance; phân biệt source gap/dispatch observation với production exploit."
+  ],
+  "unresolved_risks": [
+    "Known in-scope findings owned Codex R0; F0 task completion không phase PASS."
+  ],
+  "next_action": "R0 resolve established review binding, projection/privacy, recovery-control và Owner journey gaps theo C0 bounded checkpoints.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/analysis/baseline-findings.md",
+      "sha256": "57e0c6e77ccdab76732f7df30720ca0314e24cd23593ec2579277c99c7fea152",
+      "git_commit": "7a1d84818a2a338c0a2045dafe9163136f5aa9c0"
+    },
+    {
+      "path": "docs/evolution/aos-20/evidence/baseline-counterexamples.json",
+      "sha256": "ecf1670cfbe82a8ec38650c279420c5744138fdadada5532446298022a8da8cf",
+      "git_commit": "7a1d84818a2a338c0a2045dafe9163136f5aa9c0"
+    }
+  ],
+  "content_sha256": "794abde29f2c1888e121a5af7a423c2168f2bd06425e45c54bcf4cbb58da1fe4"
+}
