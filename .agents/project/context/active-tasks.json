@@ -1,25 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-checkpoint-integrity",
-      "title": "AOS20 R0 — restore checkpoint manifest integrity and qualify evidence",
-      "owner": "codex",
-      "scope": [
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
-      ],
-      "base_commit": "052ff1777c95736ade2bfc3c646b09325c35b58c",
-      "status": "active",
-      "claimed_at": "2026-09-07T06:32:39Z",
-      "updated_at": "2026-09-07T06:32:39Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "73b487d60eecf76d981b755b4640d52b608762be93931b1dc62de6e7ececdda6"
+    "sha256": "f3889b78da4d5bb8e716ddc259bc022e486896d4f96c542d188307ae2c18e17b"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000579",
+  "sequence": 579,
+  "records": [
+    {
+      "id": "aos20-r0-checkpoint-integrity",
+      "title": "AOS20 R0 — restore checkpoint manifest integrity and qualify evidence",
+      "owner": "codex",
+      "scope": [
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
+      ],
+      "base_commit": "c2d05c746430c058c4ff1899881140e46e3f4555",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T06:32:39Z",
+      "updated_at": "2026-09-07T06:33:28Z",
+      "evidence": [
+        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000578",
+  "successor": null
+}
