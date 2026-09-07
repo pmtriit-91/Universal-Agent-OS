@@ -11,9 +11,13 @@ handoff.
 
 - **AOS20 OPENED / ACTIVE** theo `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`.
   [Charter](../evolution/aos-20/phase-charter.md) materialize hai frozen roots Faithful
-  Understanding / Faithful Control và `AOS20-XR-01` review-to-effect. O0 opening;
-  tiếp tục A0 → C0 → F0 → R0 → V0; chưa implementation/completion/acceptance claim.
-  AOS19 accepted/closed; AOS21 UNOPENED. Team Lead giữ final acceptance.
+  Understanding / Faithful Control và `AOS20-XR-01` review-to-effect. O0 → R0 hoàn tất;
+  V0 local verification 197/197, CLI effect6 và actual-client evidence đã đạt theo
+  [claim matrix](../evolution/aos-20/analysis/v0-claim-matrix.md). Cumulative review
+  [PASS_AFTER_REMEDIATION](../evolution/aos-20/analysis/v0-cumulative-review.md), correlated;
+  còn terminal handoff/Context closeout và push trước goal-complete candidate.
+  Chưa canonical acceptance/closed/release. AOS19 accepted/closed; AOS21 UNOPENED.
+  Team Lead giữ final acceptance; hosted/cross-platform/actual-user claims chưa được lập.
 
 - **AOS19 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE** theo `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`. O0 → E0 → B0 → F0 → R0 → V0 đã hoàn tất trong declared local same-host envelope: W-real 3 fresh + 3 warm, portability 83/83 với zero automatic retry, compound C1–C4 PASS, package/update checks và cumulative correlated review. [V0 evidence](../evolution/aos-19/evidence/v0-verification.json), [review](../evolution/aos-19/analysis/v0-cumulative-review.md), [handoff](../evolution/aos-19/handoff.md). Team Lead đã chấp nhận technical envelope repository-local / Git-backed / same-host finite envelope; roots ROOT-01 và ROOT-02 cùng compound C1–C4 đều accepted, technical blockers 0, NEW_ROOT=NO. Hosted, cross-platform, verified-release, publication/deployment, distributed/power-loss durability, external exactly-once effects, NotebookLM implementation và AOS21 field maturity không được claim. AOS18 accepted/closed; AOS20 unopened là snapshot acceptance AOS19; opening hiện hành nằm ở record phía trên. [Final acceptance](../evolution/aos-19/decisions/team-lead-final-acceptance.md).
 

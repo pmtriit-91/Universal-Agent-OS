@@ -1,7 +1,26 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos20-v0-cumulative-review",
+      "title": "AOS20 V0 — cumulative review and current status alignment",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-20/analysis/v0-cumulative-review.md",
+        "docs/evolution/aos-20/phase-charter.md",
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        ".agents/control-center/README.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "a2c5fa274427e3a797cc873b6f0d65d26368faf9",
+      "status": "active",
+      "claimed_at": "2026-09-07T13:28:55Z",
+      "updated_at": "2026-09-07T13:28:55Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

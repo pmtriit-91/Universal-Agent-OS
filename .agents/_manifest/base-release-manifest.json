@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-journey-correction-working",
-  "created_at": "2026-09-07T07:42:49Z",
+  "release_id": "working-baseline628",
+  "created_at": "2026-09-07T13:38:06Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4244816533b9532ccb3c38146884aa5720635818"
+    "created_from_repository_head": "a2c5fa274427e3a797cc873b6f0d65d26368faf9"
   },
   "excluded_scopes": [
     "project/**",
@@ -2235,7 +2235,7 @@
     {
       "path": "control-center/README.md",
       "type": "file",
-      "sha256": "0adadb75ff0ffb2724ff38274939c7363ad2b46b43d4eed0a4dd41a8414413ee"
+      "sha256": "6d6e0ea6fb8b0a4564b1527344e98b66d24bad5318ef1798b4eeb19aaf0d4a18"
     },
     {
       "path": "control-center/app.js",

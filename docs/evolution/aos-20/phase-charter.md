@@ -106,7 +106,7 @@ privacy/safety ceiling cần đổi, required evidence không khả dụng và k
 hoặc tiếp tục phải fabricate/weaken acceptance. Routine bugs/failures sửa trong scope.
 Capacity vượt phải STOP_AND_SPLIT; không tự nới limit. Không tự accept AOS20/mở AOS21.
 
-## O0 task boundary
+## Historical O0 → F0 checkpoints
 
 Task `aos20-o0-opening`, Codex; charter/current-status/roadmap, <=220 docs growth lines,
 source/test/data 0. Generated Context claim/refresh/continue/upsert/handoff/index/new
@@ -131,3 +131,15 @@ R0 checkpoint index; next F0, chưa implementation hoặc whole-phase PASS.
 F0: [baseline findings](analysis/baseline-findings.md) record sáu scoped observations;
 product **REMEDIATION_REQUIRED**. No production exploit claim. Remaining C0 counterexamples
 và all J1–J4 evidence vẫn required; Codex sở hữu bounded R0/V0, không phase PASS.
+
+## Current R0 / V0 candidate
+
+R0 remediation và V0 matched verification hoàn tất; historical checkpoint statements
+phía trên không là current unresolved status. [Claim matrix](analysis/v0-claim-matrix.md)
+bind 197/197 local predicates, CLI effect6 và bounded actual Chrome effects.
+[Cumulative review](analysis/v0-cumulative-review.md): **PASS_AFTER_REMEDIATION**,
+correlated, blockers0/unowned material0/NEW_ROOT=NO. F01–F06 và source follow-up đã
+resolved locally; historical process deviation được giữ, không sửa receipts quá khứ.
+Terminal handoff/Context closeout và push còn required trước goal-complete candidate.
+Team Lead final acceptance chưa có; phase vẫn OPENED / ACTIVE, chưa accepted/closed.
+AOS21 UNOPENED; no hosted/cross-platform/actual-user/release claim.

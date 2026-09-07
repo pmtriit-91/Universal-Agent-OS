@@ -795,6 +795,11 @@ claims; verified release theo policy. V0 evidence tại `docs/evolution/aos-19/e
 
 Trạng thái **OPENED / ACTIVE**, authority `TL-AOS20-V2-FULL-GOAL-EXECUTION-2026-09-07`.
 [Charter](evolution/aos-20/phase-charter.md) bind frozen architecture và execution authority.
+O0 → R0 và V0 matched verification đã đạt; cumulative review
+[PASS_AFTER_REMEDIATION](evolution/aos-20/analysis/v0-cumulative-review.md), correlated,
+blockers0/unowned material0/NEW_ROOT=NO. [Claim matrix](evolution/aos-20/analysis/v0-claim-matrix.md)
+giữ local/actual-client proof và limits; terminal handoff/Context closeout/push còn required.
+Chưa Team Lead acceptance, chưa accepted/closed/release; AOS21 UNOPENED.
 
 **PHASE ESSENCE:** Enable the Owner to understand authoritative project state and
 operational consequences faithfully, then exercise supported controls whose effects

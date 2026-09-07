@@ -14,7 +14,7 @@ install or background daemon.
 Every visible state claim includes freshness/coherence limits and bounded source metadata.
 Free-form Context text, broad task/handoff history, raw plans/receipts, diagnostics, remotes
 and research URLs are not rendered. Explanations are current observations, never presented
-as historical outcomes. Every JSON response is limited to 256 KiB.
+as historical outcomes. Every JSON response is limited to 64 KiB.
 
 Settings expose only fields with verified consumers. Creating a review shows the exact
 project, transaction domain, plan version and effects. Apply remains disabled until the
