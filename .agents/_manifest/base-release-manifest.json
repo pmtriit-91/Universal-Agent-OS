@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-settings-correction-working",
-  "created_at": "2026-09-07T06:46:12Z",
+  "release_id": "aos20-r0-observation-working",
+  "created_at": "2026-09-07T06:53:40Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "78399d5ef726db9a59700c19d824438778a34975"
+    "created_from_repository_head": "4c03ecf6bcf6177c9380035ca2c6b4ab4e4fdba7"
   },
   "excluded_scopes": [
     "project/**",
@@ -998,6 +998,11 @@
       "sha256": "1526219f4f85678d6ef1bcebab2c613e1db76f6fe3b146feb3a3eb8bd49dde96"
     },
     {
+      "path": "_tools/control_center/observation.py",
+      "type": "file",
+      "sha256": "605926ec61efa4ed09a5e985faefa8a11f4f3f07341019e764a43ac84bde5dcd"
+    },
+    {
       "path": "_tools/control_center/read_projection.py",
       "type": "file",
       "sha256": "e39685502fc55fdaf0835da681f8bf97965e6b3f1e600dcf5b6061317c20e5e9"
@@ -1006,6 +1011,11 @@
       "path": "_tools/control_center/settings_review.py",
       "type": "file",
       "sha256": "0a9eba24cf75e90bcea5840785d4e1d96b64da42e1b91a8e4c13832c216a79d4"
+    },
+    {
+      "path": "_tools/control_center/test_observation.py",
+      "type": "file",
+      "sha256": "c9489dbf72c43b79737ebdd79db9cfff3f799e29448fbbe341c67b46fb851244"
     },
     {
       "path": "_tools/control_center/test_read_projection.py",
@@ -1035,7 +1045,7 @@
     {
       "path": "_tools/control_center/topology.json",
       "type": "file",
-      "sha256": "00882d3606d02ec0d3faa95756eedcfb0a69edf0d70f5b86add2e13fad03bc03"
+      "sha256": "31a1f209f9fcc1786cfcf409f0266f8d3360197ab4adea4f4fe416ef23c03322"
     },
     {
       "path": "_tools/documentation_governance/test_documentation_governance.py",

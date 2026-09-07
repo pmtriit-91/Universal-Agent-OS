@@ -4,6 +4,20 @@
   "public_facade": "_tools/agent_os_control_center.py",
   "entries": [
     {
+      "entrypoint": "_tools/control_center/observation.py",
+      "owner": "control-center-owner-observation",
+      "role": "finite-read-only-context-source-observer",
+      "depends_on": ["_tools/agent_os_context_memory.py", "_tools/control_center/read_projection.py"],
+      "focused_shard": "_tools/control_center/test_observation.py"
+    },
+    {
+      "entrypoint": "_tools/control_center/test_observation.py",
+      "owner": "control-center-observation-acceptance",
+      "role": "bounded-source-phase-privacy-recovery-observation-tests",
+      "depends_on": ["_tools/control_center/observation.py"],
+      "focused_shard": "_tools/control_center/test_observation.py"
+    },
+    {
       "entrypoint": "_tools/control_center/test_security_contracts.py",
       "owner": "control-center-security-acceptance",
       "role": "localhost-token-origin-csp-api-session-and-bind-acceptance",
