@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-f0-working-baseline",
-  "created_at": "2026-09-07T03:10:45Z",
+  "release_id": "aos20-r0-working-baseline",
+  "created_at": "2026-09-07T06:32:52Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "68f2e39bf94153842fd057b5c10f4c79279ca817"
+    "created_from_repository_head": "052ff1777c95736ade2bfc3c646b09325c35b58c"
   },
   "excluded_scopes": [
     "project/**",
@@ -145,7 +145,7 @@
     {
       "path": "_tools/agent_os_context_memory.py",
       "type": "file",
-      "sha256": "01f3f26543287391a81f091df944ce3f79c2972373fd0cd1cb4937c3115db401"
+      "sha256": "579785c9ee6ce5827870cef72d47bb6420a03e90f573ad05ff06952df856b57b"
     },
     {
       "path": "_tools/agent_os_continuity.py",
@@ -200,7 +200,7 @@
     {
       "path": "_tools/agent_os_domain.py",
       "type": "file",
-      "sha256": "86137eb83567b97c79d6b80ed8636002fd74755b20ccc64495da9e2798c7e74c"
+      "sha256": "c12e665bc8e1283f17cc3cb350a9c4014b90fe6eecb2119d9300a0865935d0e3"
     },
     {
       "path": "_tools/agent_os_genesis.py",
@@ -255,7 +255,7 @@
     {
       "path": "_tools/agent_os_transactions.py",
       "type": "file",
-      "sha256": "049d44cb17878fcfa5fa438677c65f0e6fbf9243d0df9fe27eb2a871d870c854"
+      "sha256": "0ef09106b34ee3b0a2596b71a8c3b6e2600393bc883cb39ba93f8bae8c3fd8ce"
     },
     {
       "path": "_tools/capability_lifecycle/candidate_validation.py",
@@ -445,7 +445,7 @@
     {
       "path": "_tools/context_memory/recovery.py",
       "type": "file",
-      "sha256": "321388ee0e67162faac586c95db36789e5160de6dc8358f0b6eb7f5a395895bc"
+      "sha256": "a56058fcf9ebf9df391ffe1834faf8b57d9c4e99f2646fd78573288364d879f1"
     },
     {
       "path": "_tools/context_memory/submission.py",
@@ -511,6 +511,11 @@
       "path": "_tools/context_memory/test_recovery.py",
       "type": "file",
       "sha256": "4b29d69542ee4f0ae4c39e7c60c469b9a403269efffacb86796591cb230ecfe3"
+    },
+    {
+      "path": "_tools/context_memory/test_recovery_review.py",
+      "type": "file",
+      "sha256": "2910fbeb3d4ad224083123ed14d1fa73384b30552b5933d3b463b96170d1bd13"
     },
     {
       "path": "_tools/context_memory/test_submission.py",
@@ -993,9 +998,29 @@
       "sha256": "1526219f4f85678d6ef1bcebab2c613e1db76f6fe3b146feb3a3eb8bd49dde96"
     },
     {
+      "path": "_tools/control_center/read_projection.py",
+      "type": "file",
+      "sha256": "4043ec2bacfff1d2b6f8523a7c334b838ba9eca4249d71187d94c0aad52ba865"
+    },
+    {
+      "path": "_tools/control_center/settings_review.py",
+      "type": "file",
+      "sha256": "43f5be18be07d4f303e69d0163ca92b4e7f5a1d73637321d6381900b1a915a61"
+    },
+    {
+      "path": "_tools/control_center/test_read_projection.py",
+      "type": "file",
+      "sha256": "bfdd838a7a87a2ae4fe1e7aee6ce852c59acae31d9d0cb645a05988ed2067ce9"
+    },
+    {
       "path": "_tools/control_center/test_security_contracts.py",
       "type": "file",
       "sha256": "6a7f39a49272ab5fa48035589cfd8b22e043cc15ec67e7e1047d3fafacbd0cb5"
+    },
+    {
+      "path": "_tools/control_center/test_settings_review.py",
+      "type": "file",
+      "sha256": "ef7e50f9f0cbc9b6c514595def143d671c69a93d8637449107a014fc4386ea1c"
     },
     {
       "path": "_tools/control_center/test_support.py",
@@ -1010,7 +1035,7 @@
     {
       "path": "_tools/control_center/topology.json",
       "type": "file",
-      "sha256": "022f044edb4ea0f9d349911b480ec112d797f432e260c96232bc3625b3978bed"
+      "sha256": "00882d3606d02ec0d3faa95756eedcfb0a69edf0d70f5b86add2e13fad03bc03"
     },
     {
       "path": "_tools/documentation_governance/test_documentation_governance.py",
