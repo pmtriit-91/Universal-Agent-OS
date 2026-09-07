@@ -16,22 +16,22 @@
       "source_refs": [
         {
           "path": "docs/evolution/aos-19/phase-charter.md",
-          "sha256": "819f385169b02ea8a65623615ff06374c1eca9b58f50f144734ecf9f7a50fa32",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "sha256": "568a96399037767535838b496b258daefe532ceed02c74824ebae08f30dd6c25",
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         },
         {
           "path": "docs/context/current-status.md",
           "sha256": "134e11f1d93d55ca9b83a08bb44b4ac2712ce222d1f19fb0df5ed0323b0563dd",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         },
         {
           "path": "docs/roadmap.md",
           "sha256": "c50446281993552c8245d55d112d091b20c1bdaaafca60ba90574ce2542f8cfb",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-07T01:09:21Z",
+      "updated_at": "2026-09-07T01:16:02Z",
       "supersedes": [],
       "tags": [
         "aos-19",
@@ -53,36 +53,36 @@
         {
           "path": "docs/notebooklm-research-operating-model.md",
           "sha256": "e2ade322e5f32b3e6e33404db3201b6cdec8f80d77c6ca4a4f1e30819387f579",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         },
         {
           "path": "docs/evolution/aos-13-1/phase-charter.md",
           "sha256": "b8d7f33e307402e77b05275b098b5266d0e3642e934a0c3d39f6a2fa7cdfce3c",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         },
         {
           "path": ".agents/skills/notebooklm-research/SKILL.md",
           "sha256": "661f5a46ef8d011a5c950176a05bda85f3f7c47c28453be0c703cf80f2636743",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/direct-research.md",
           "sha256": "87aa52633a3f11e7563608fb2f3e5ca1ef448616d51457e6754b3d7529367d4e",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         },
         {
           "path": ".agents/skills/notebooklm-research/references/studio.md",
           "sha256": "6b8caae6aaaf3ca9d812d93d99078e89b65964e20a926b2f0e426c75560d63d9",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         },
         {
           "path": ".agents/vendor/vendor-lock.json",
           "sha256": "571f15f71fbf2fc4e5d516475a5b2189156f2467ab9dff1a65967d5170126af5",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         }
       ],
       "created_at": "2026-07-21T06:43:13Z",
-      "updated_at": "2026-09-07T01:09:21Z",
+      "updated_at": "2026-09-07T01:16:02Z",
       "supersedes": [],
       "tags": [
         "notebooklm",
@@ -108,11 +108,11 @@
         {
           "path": "README.md",
           "sha256": "a9a6a74d07bd109fdcb1d06dab049d76b0002efab06a17cf08858cadd10631fd",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-07T01:09:21Z",
+      "updated_at": "2026-09-07T01:16:02Z",
       "supersedes": [],
       "tags": [
         "identity",
@@ -133,11 +133,11 @@
         {
           "path": "docs/release-policy.md",
           "sha256": "94e2761c6dcd310222a25de300671eb1f24a764d935d4ec494b16615eea2674a",
-          "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+          "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
         }
       ],
       "created_at": "2026-07-19T08:24:36Z",
-      "updated_at": "2026-09-07T01:09:21Z",
+      "updated_at": "2026-09-07T01:16:02Z",
       "supersedes": [],
       "tags": [
         "ownership",

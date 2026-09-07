@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-8786345d9bd3797f912079ff",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-r0-bounded-record-submission",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "119542c158e4188e16c1c7384e04f81db130d606",
+  "created_at": "2026-09-07T01:16:05Z",
+  "verified_outcomes": [
+    "Explicit confirmed new-record submission uses bounded contention wait and fresh planning; retries only proved pre-effect conflicts, keeps failed work denominator."
+  ],
+  "unresolved_risks": [
+    "Finite same-host supported envelope only; arbitrary scheduler fairness and unknown external effects not claimed."
+  ],
+  "next_action": "Compound C1-C4 recovery and matched W-real/V0 evidence.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/bounded-submission-decision.md",
+      "sha256": "fc1bf2aae418243bdb0e0aa56c0830eaa1665be651d3a03e716e2455fa30433b",
+      "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
+    },
+    {
+      "path": ".agents/_tools/context_memory/submission.py",
+      "sha256": "e1b5d769c1a4ec6de97dccc1e97e3da2d79ad971158aedb786efe384e97c4377",
+      "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
+    },
+    {
+      "path": ".agents/_tools/scale_resilience/contention.py",
+      "sha256": "2a92cd43795938426421f3be6fc8ca1e962e41da524f1e14d02b981334a539ee",
+      "git_commit": "119542c158e4188e16c1c7384e04f81db130d606"
+    }
+  ],
+  "content_sha256": "09345c2debf9cf64c1c0d803990b31c7abe4eac282436d732813f61b7d6c612c"
+}
