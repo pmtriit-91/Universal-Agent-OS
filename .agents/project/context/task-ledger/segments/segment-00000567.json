@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000567",
+  "sequence": 567,
+  "records": [
+    {
+      "id": "aos19-r0-terminal-reserve",
+      "title": "AOS19 R0 — reserve terminal history capacity before task admission",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/context_memory/task_ledger.py",
+        ".agents/_tools/context_memory/test_terminal_reserve.py",
+        ".agents/_tools/context_memory/topology.json",
+        "docs/evolution/aos-19/analysis/terminal-capacity-reserve.md",
+        "docs/evolution/aos-19/phase-charter.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T01:06:54Z",
+      "updated_at": "2026-09-07T01:09:24Z",
+      "evidence": [
+        "docs/evolution/aos-19/analysis/terminal-capacity-reserve.md",
+        ".agents/_tools/context_memory/test_terminal_reserve.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000566",
+  "successor": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3f21915a07dc533e3a46c169",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-r0-terminal-reserve",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e",
+  "created_at": "2026-09-07T01:09:24Z",
+  "verified_outcomes": [
+    "Task admission reserves terminal capacity for active/blocked work; at-capacity claim rejects before owner work is accepted."
+  ],
+  "unresolved_risks": [
+    "Finite history remains4096; existing overcommitted histories require explicit remediation, no deletion or limit expansion."
+  ],
+  "next_action": "Complete liveness, compound recovery and W-real/V0 verification.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/terminal-capacity-reserve.md",
+      "sha256": "e4ef0a7b19eb6a278d3a4e43233c14326780e2f320e5dc1b54879df37ecf7d68",
+      "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+    },
+    {
+      "path": ".agents/_tools/context_memory/test_terminal_reserve.py",
+      "sha256": "c41260e754137118d59dfbab1c477ff5438ccb53d7ee6c1bceec92fec002d33d",
+      "git_commit": "9fce6b20813c83bfe6b69b0078728a6c1903d16e"
+    }
+  ],
+  "content_sha256": "4d56c158b864c20e41188f568aab1bcf314c1313f29aff66a937815f88486522"
+}
