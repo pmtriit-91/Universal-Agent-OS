@@ -1,27 +1,213 @@
-const sections = [
-  ["overview","Overview"],["skills","Skills"],["research","Research Inbox"],["assembly","Assembly"],
-  ["approvals","Approvals"],["routing","Routing Simulator"],["automation","Automation"],
-  ["updates","Updates & Rollback"],["memory","Context Memory"],["diagnostics","Diagnostics"]
-];
-const params = new URLSearchParams(location.search);
-const token = params.get("token") || sessionStorage.getItem("agent-os-token") || "";
+const journeys = [["orient", "Orient"], ["explain", "Explain"], ["settings", "Settings"], ["recovery", "Recovery"], ["support", "Support"]];
+const query = selector => document.querySelector(selector);
+const tokenParams = new URLSearchParams(location.search);
+const token = tokenParams.get("token") || sessionStorage.getItem("agent-os-token") || "";
 if (token) sessionStorage.setItem("agent-os-token", token);
 history.replaceState({}, "", location.pathname);
-const headers = () => ({"Authorization":`Bearer ${token}`,"Content-Type":"application/json"});
-async function api(path, options={}) { const response=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}}); const data=await response.json(); if(!response.ok) throw new Error(data.error?.message || data.reason_codes?.join(", ") || `HTTP ${response.status}`); return data; }
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-function showSection(id){ document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id)); document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.target===id)); }
-function setupNav(){ const nav=document.querySelector("#nav"); sections.forEach(([id,label],i)=>{const b=document.createElement("button");b.textContent=label;b.dataset.target=id;b.className=i===0?"active":"";b.onclick=()=>showSection(id);nav.appendChild(b);}); }
-function card(title,value,state="neutral"){return `<article class="card"><h3>${esc(title)}</h3><div class="status ${state}">${esc(value)}</div></article>`;}
-async function loadOverview(){ const d=await api("/api/overview"); document.querySelector("#health").textContent=d.doctor.state;document.querySelector("#health").className=`status ${d.doctor.state==="BOUND"?"good":"bad"}`;document.querySelector("#overview-content").innerHTML=[card("Doctor",d.doctor.state,d.doctor.state==="BOUND"?"good":"bad"),card("Release",d.release.release_id,"good"),card("Core entries",d.release.entries,"neutral"),card("Git",`${d.git.branch} · ${d.git.dirty?"dirty":"clean"}`,d.git.dirty?"warn":"good"),card("Remote",d.git.remotes.length?"configured":"not configured",d.git.remotes.length?"good":"warn"),card("Connectors",d.connectors.map(x=>`${x.id}: ${x.status}`).join(" · "),"neutral")].join("");document.querySelector("#updates-content").textContent=`Release ${d.release.release_id}; source ${d.release.source_commit}. Capability integration creates a working-baseline manifest; verified release still requires the separate content and manifest commits.`;document.querySelector("#diagnostics-content").textContent=JSON.stringify(d,null,2);}
-async function loadSkills(){ const d=await api("/api/skills");const target=document.querySelector("#skill-list");target.innerHTML=d.capabilities.map(x=>`<article class="card"><div class="row"><span class="pill ${x.lifecycle_state==="active"?"good":"warn"}">${esc(x.lifecycle_state)}</span><span class="pill">${esc(x.integration_mode)}</span><span class="pill">${esc(x.project_override)}</span></div><h3>${esc(x.id)}</h3><p>${esc(x.summary)}</p><p><b>Use:</b> ${esc(x.when_to_use[0])}</p><p><b>Risk:</b> ${esc(x.risk.level)} · <b>Eval:</b> ${esc(x.eval.status)} · <b>Usage:</b> ${esc(d.usage_counts[x.id]||0)}</p><button class="secondary" data-skill="${esc(x.id)}">Explain</button></article>`).join("");target.querySelectorAll("[data-skill]").forEach(b=>b.onclick=async()=>{const detail=await api(`/api/skills/${encodeURIComponent(b.dataset.skill)}`);const el=document.querySelector("#skill-detail");el.classList.remove("hidden");el.textContent=JSON.stringify(detail,null,2);});}
-async function loadResearch(){ const d=await api("/api/research");document.querySelector("#research-content").innerHTML=`<div class="grid">${card("Candidates",d.candidates.length,"neutral")}${card("Decision receipts",d.decisions.length,"neutral")}${card("Registry",d.validation.ok?"valid":"invalid",d.validation.ok?"good":"bad")}</div><pre class="detail">${esc(JSON.stringify(d.status,null,2))}</pre>`;document.querySelector("#assembly-content").textContent=d.candidates.length?"Select a candidate from Research Inbox to compare.":"No candidate is in release authority. Discovery results remain outside active routing until approved.";}
-function setupIntegration(){const form=document.querySelector("#integration-form");form.onsubmit=async e=>{e.preventDefault();let candidate,assembly;try{candidate=JSON.parse(form.candidate.value);assembly=JSON.parse(form.assembly.value);}catch(error){alert(`Invalid JSON: ${error.message}`);return;}const planned=await api("/api/skills/integrations/plan",{method:"POST",body:JSON.stringify({candidate,assembly})});const el=document.querySelector("#integration-plan");el.classList.remove("hidden");el.textContent=JSON.stringify(planned.plan,null,2);await loadApprovals();};}
-async function loadLifecycle(){const d=await api("/api/lifecycle");document.querySelector("#lifecycle-content").textContent=JSON.stringify(d,null,2);}
-async function loadMemory(){const healthTarget=document.querySelector("#memory-health"),detail=document.querySelector("#memory-content");try{const d=await api("/api/memory");healthTarget.innerHTML=[card("State",d.health.state,d.health.state==="FRESH"?"good":d.health.state==="STALE"?"warn":"bad"),card("Authoritative",d.context.authoritative?"yes":"no",d.context.authoritative?"good":"warn"),card("Hot records",d.context.records.length,"neutral"),card("Active tasks",d.context.tasks.length,"neutral"),card("Handoffs",d.handoff_count,"neutral")].join("");detail.textContent=JSON.stringify(d,null,2);}catch(error){healthTarget.innerHTML=card("Context Memory","unconfigured or degraded","warn");detail.textContent=error.message;}}
-function setupMemory(){document.querySelector("#memory-initialize").onclick=async()=>{await api("/api/memory/initialize/plan",{method:"POST",body:JSON.stringify({})});await loadApprovals();};document.querySelector("#memory-refresh").onclick=async()=>{await api("/api/memory/refresh/plan",{method:"POST",body:JSON.stringify({})});await loadApprovals();};document.querySelector("#memory-plan").onclick=async()=>{const operation=document.querySelector("#memory-operation").value;let value;try{value=JSON.parse(document.querySelector("#memory-input").value);}catch(error){alert(`Invalid JSON: ${error.message}`);return;}const key={proposals:"proposal",tasks:"task",handoffs:"handoff",compactions:"compaction"}[operation];await api(`/api/memory/${operation}/plan`,{method:"POST",body:JSON.stringify({[key]:value})});await loadApprovals();};}
-async function loadSettings(){ const d=await api("/api/settings");const s=d.project;const form=document.querySelector("#settings-form");form.innerHTML=`<div class="split"><label>Default mode<select name="default_mode"><option>FAST</option><option>STANDARD</option><option>DEEP</option></select></label><label>Discovery<select name="discovery"><option value="event-driven-and-manual">Event-driven + manual</option><option value="manual-only">Manual only</option><option value="disabled">Disabled</option></select></label><label>GitHub<select name="github"><option>optional</option><option>disabled</option></select></label><label>NotebookLM<select name="notebooklm"><option>optional</option><option>disabled</option></select></label><label>Max candidates<input name="max_candidates" type="number" min="1" max="100"></label><label>Plan expiry seconds<input name="expiry" type="number" min="60" max="3600"></label></div><label>Capability overrides JSON<textarea name="overrides" rows="6" placeholder='{"capability-id":"manual-only"}'></textarea></label><div class="callout">Allowed overrides: automatic · manual-only · disabled. Locked: activation approval ON · background daemon OFF · auto-commit OFF · auto-push OFF</div><p><button type="submit">Create settings plan</button></p>`;form.default_mode.value=s.default_mode;form.discovery.value=s.automation.discovery;form.github.value=s.connectors.github;form.notebooklm.value=s.connectors.notebooklm;form.max_candidates.value=s.budgets.max_candidates_per_scan;form.expiry.value=s.budgets.plan_expiry_seconds;form.overrides.value=JSON.stringify(s.capability_overrides||{},null,2);form.onsubmit=async e=>{e.preventDefault();let overrides;try{overrides=JSON.parse(form.overrides.value||"{}");}catch(error){alert(`Invalid overrides JSON: ${error.message}`);return;}const desired=structuredClone(s);desired.default_mode=form.default_mode.value;desired.automation.discovery=form.discovery.value;desired.connectors.github=form.github.value;desired.connectors.notebooklm=form.notebooklm.value;desired.budgets.max_candidates_per_scan=Number(form.max_candidates.value);desired.budgets.plan_expiry_seconds=Number(form.expiry.value);desired.capability_overrides=overrides;const planned=await api("/api/settings/plan",{method:"POST",body:JSON.stringify({desired})});const el=document.querySelector("#settings-plan");el.classList.remove("hidden");el.textContent=JSON.stringify(planned.plan,null,2);await loadApprovals();};}
-async function loadApprovals(){const d=await api("/api/transactions");const target=document.querySelector("#approval-content");const pending=d.plans.filter(x=>x.status==="pending-approval");target.innerHTML=pending.length?`<table><thead><tr><th>Plan</th><th>Domain</th><th>Risk</th><th>Diff</th><th>Action</th></tr></thead><tbody>${pending.map(x=>`<tr><td>${esc(x.plan_id)}</td><td>${esc(x.transaction_domain)}</td><td>${esc(x.risk||x.operation)}</td><td><pre>${esc(x.exact_diff)}</pre></td><td><button data-apply="${esc(x.plan_id)}">Approve & Apply</button></td></tr>`).join("")}</tbody></table>`:`<div class="callout">No pending approval.</div>`;target.querySelectorAll("[data-apply]").forEach(b=>b.onclick=async()=>{if(!confirm(`Apply reviewed plan ${b.dataset.apply}?`))return;await api(`/api/transactions/${encodeURIComponent(b.dataset.apply)}/apply`,{method:"POST",body:JSON.stringify({confirm:true})});await Promise.all([loadApprovals(),loadSettings(),loadOverview(),loadSkills(),loadResearch(),loadLifecycle(),loadMemory()]);});}
-function setupRouting(){document.querySelector("#routing-form").onsubmit=async e=>{e.preventDefault();const p=document.querySelector("#routing-prompt").value;const d=await api(`/api/routing?prompt=${encodeURIComponent(p)}`);document.querySelector("#routing-result").textContent=JSON.stringify(d,null,2);};}
-async function start(){setupNav();setupRouting();setupIntegration();setupMemory();try{await Promise.all([loadOverview(),loadSkills(),loadResearch(),loadSettings(),loadApprovals(),loadLifecycle(),loadMemory()]);}catch(e){document.querySelector("#health").textContent="Unavailable";document.querySelector("#health").className="status bad";document.querySelector("#diagnostics-content").textContent=e.stack||e.message;showSection("diagnostics");}}
+
+const state = {orientation: null, settings: null, settingsReview: null, recoveryReview: null};
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    ...options,
+    headers: {"Authorization": `Bearer ${token}`, "Content-Type": "application/json", ...(options.headers || {})}
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    const codes = Array.isArray(data.reason_codes) ? data.reason_codes.join(", ") : data.error?.code || `HTTP_${response.status}`;
+    throw new Error(codes);
+  }
+  return data;
+}
+
+function clear(target) { while (target.firstChild) target.removeChild(target.firstChild); }
+function node(tag, text, className) {
+  const value = document.createElement(tag);
+  if (text !== undefined) value.textContent = String(text);
+  if (className) value.className = className;
+  return value;
+}
+function line(target, label, value) {
+  const row = node("div", undefined, "fact");
+  row.append(node("span", label, "fact-label"), node("span", value ?? "UNKNOWN", "fact-value"));
+  target.append(row);
+}
+function card(target, title, value, cardTone = "neutral") {
+  const item = node("article", undefined, "card");
+  item.append(node("h3", title), node("div", value ?? "UNKNOWN", `status ${cardTone}`));
+  target.append(item);
+}
+function tone(value) {
+  if (["FRESH", "COHERENT", "CURRENT_SOURCE", "PROJECT_DECLARED", "NONE_OBSERVED", "SUPPORTED"].includes(value)) return "good";
+  if (["STALE", "UNKNOWN", "COHERENCE_UNVERIFIED", "MIXED", "REVIEW_REQUIRED"].includes(value)) return "warn";
+  return "bad";
+}
+function showNotice(message) {
+  const target = query("#notice");
+  target.textContent = message;
+  target.classList.remove("hidden");
+}
+function hideNotice() { query("#notice").classList.add("hidden"); }
+function showJourney(id) {
+  document.querySelectorAll(".panel").forEach(item => item.classList.toggle("active", item.id === id));
+  document.querySelectorAll("nav button").forEach(item => item.classList.toggle("active", item.dataset.target === id));
+}
+function setupNavigation() {
+  const nav = query("#nav");
+  journeys.forEach(([id, label], index) => {
+    const button = node("button", label);
+    button.type = "button";
+    button.dataset.target = id;
+    if (index === 0) button.className = "active";
+    button.addEventListener("click", () => showJourney(id));
+    nav.append(button);
+  });
+}
+function renderSources(target, sources) {
+  clear(target);
+  const safe = Array.isArray(sources) ? sources.slice(0, 32) : [];
+  if (!safe.length) target.append(node("li", "No verified source reference is available.", "muted"));
+  safe.forEach(source => target.append(node("li", `${source.path} · ${source.availability || source.authority || "OBSERVED"} · ${(source.sha256 || "UNKNOWN").slice(0, 12)}`)));
+}
+
+async function loadOrientation() {
+  const data = await api("/api/owner/orient");
+  state.orientation = data;
+  const cards = query("#orient-cards");
+  clear(cards);
+  card(cards, "Project", data.project?.project_id);
+  card(cards, "Freshness", data.freshness, tone(data.freshness));
+  card(cards, "Coherence", data.coherence, tone(data.coherence));
+  card(cards, "Phase authority", data.phase?.state, tone(data.phase?.state));
+  card(cards, "Recovery", data.recovery?.state, tone(data.recovery?.state));
+  card(cards, "Process liveness", data.process_liveness, tone(data.process_liveness));
+  renderSources(query("#orient-sources"), data.source_refs);
+  query("#health").textContent = `${data.freshness || "UNKNOWN"} · ${data.coherence || "UNKNOWN"}`;
+  query("#health").className = `status ${tone(data.freshness)}`;
+  const canReview = data.recovery?.state === "REVIEW_REQUIRED" && Boolean(data.recovery?.plan_id);
+  query("#recovery-review-button").disabled = !canReview;
+  query("#recovery-review-button").textContent = canReview ? "Load exact recovery review" : `Recovery ${data.recovery?.state || "UNKNOWN"}`;
+}
+
+function renderExplanation(data) {
+  const target = query("#explain-result"); clear(target); target.classList.remove("empty");
+  line(target, "Topic", data.topic);
+  line(target, "Project", data.project?.project_id);
+  line(target, "Temporality", data.temporality);
+  line(target, "Coherence", data.coherence);
+  line(target, "Verdict", data.verdict);
+  line(target, "Reasons", (data.reason_codes || ["UNKNOWN"]).join(", "));
+  line(target, "Consequence", data.consequence);
+  line(target, "Next safe action", data.next_safe_action);
+  const list = node("ul", undefined, "source-list"); target.append(list); renderSources(list, data.source_refs);
+}
+
+async function loadSettings() {
+  const data = await api("/api/owner/settings");
+  state.settings = data;
+  for (const setting of data.settings || []) {
+    if (setting.field === "budgets.max_snapshot_bytes") query("#snapshot-bytes").value = setting.value;
+    if (setting.field === "budgets.plan_expiry_seconds") query("#expiry-seconds").value = setting.value;
+  }
+  const locked = query("#locked-controls"); clear(locked);
+  (data.locked_controls || []).forEach(item => locked.append(node("li", `${item.field}: ${item.value}`)));
+}
+
+function renderReview(target, review) {
+  clear(target); target.classList.remove("empty");
+  line(target, "Project", review.project?.project_id || review.project_id);
+  line(target, "Domain", review.transaction_domain);
+  line(target, "Operation", review.operation);
+  line(target, "Plan", review.plan_id);
+  line(target, "Plan version", review.plan_version);
+  line(target, "Reviewed effect", review.effect_sha256 || review.review_sha256);
+  line(target, "Expected outcome", review.expected_outcome);
+  line(target, "Consequence", review.consequence);
+  const effects = review.effects || review.target_state || [];
+  const table = node("table");
+  const head = node("tr"); ["Target", "Before/current", "After/result", "Meaning"].forEach(value => head.append(node("th", value))); table.append(head);
+  effects.slice(0, 20).forEach(effect => {
+    const row = node("tr");
+    row.append(node("td", effect.field || effect.path), node("td", effect.before ?? effect.sha256 ?? "ABSENT"),
+      node("td", effect.after ?? effect.result_sha256 ?? "ABSENT"), node("td", effect.consequence || review.consequence || "EXACT_HASH_TRANSITION"));
+    table.append(row);
+  });
+  target.append(table);
+}
+
+function renderOutcome(target, data) {
+  clear(target); target.classList.remove("empty");
+  line(target, "Evidence temporality", data.temporality || "CURRENT_OPERATION_RESULT");
+  line(target, "Status", data.status || data.outcome || "OBSERVED");
+  line(target, "Plan", data.plan_id);
+  line(target, "Transaction", data.transaction_id);
+  line(target, "Receipt", data.receipt_sha256 || "NOT_RETURNED");
+  line(target, "Current state claimed", data.current_state_claimed === false ? "false" : "UNKNOWN");
+}
+
+async function createSettingsReview(event) {
+  event.preventDefault(); hideNotice();
+  const changes = {};
+  const current = Object.fromEntries((state.settings?.settings || []).map(item => [item.field, item.value]));
+  const snapshot = Number(query("#snapshot-bytes").value), expiry = Number(query("#expiry-seconds").value);
+  if (snapshot !== current["budgets.max_snapshot_bytes"]) changes["budgets.max_snapshot_bytes"] = snapshot;
+  if (expiry !== current["budgets.plan_expiry_seconds"]) changes["budgets.plan_expiry_seconds"] = expiry;
+  if (!Object.keys(changes).length) { showNotice("No supported setting changed; no review was created."); return; }
+  const data = await api("/api/owner/settings/review", {method: "POST", body: JSON.stringify({changes})});
+  state.settingsReview = data.review;
+  renderReview(query("#settings-review"), data.review);
+  query("#settings-confirm").checked = false; query("#settings-apply").disabled = true; query("#settings-result").disabled = false;
+}
+
+async function applySettingsReview() {
+  const data = await api("/api/owner/settings/apply", {method: "POST", body: JSON.stringify({review: state.settingsReview, confirm: true})});
+  renderOutcome(query("#settings-outcome"), data);
+  query("#settings-apply").disabled = true;
+  await Promise.all([loadSettings(), loadOrientation()]);
+}
+async function findSettingsResult() {
+  const data = await api("/api/owner/settings/result", {method: "POST", body: JSON.stringify({review: state.settingsReview})});
+  renderOutcome(query("#settings-outcome"), data);
+}
+
+async function loadRecoveryReview() {
+  const planId = state.orientation?.recovery?.plan_id;
+  if (!planId) return;
+  const data = await api("/api/owner/recovery/review", {method: "POST", body: JSON.stringify({plan_id: planId})});
+  state.recoveryReview = data.review;
+  renderReview(query("#recovery-review"), data.review);
+  query("#recovery-confirm").checked = false; query("#recovery-apply").disabled = true;
+}
+async function applyRecovery() {
+  const data = await api("/api/owner/recovery/apply", {method: "POST", body: JSON.stringify({review: state.recoveryReview, confirm: true})});
+  renderOutcome(query("#recovery-outcome"), data);
+  query("#recovery-apply").disabled = true;
+  await loadOrientation();
+}
+
+async function loadSupport() {
+  const data = await api("/api/owner/support");
+  const target = query("#support-result"); clear(target);
+  const table = node("table"), head = node("tr");
+  ["Operation", "Web", "CLI", "MCP"].forEach(value => head.append(node("th", value))); table.append(head);
+  Object.entries(data.operations || {}).forEach(([operation, clients]) => {
+    const row = node("tr"); row.append(node("td", operation), node("td", clients.web), node("td", clients.cli), node("td", clients.mcp)); table.append(row);
+  });
+  target.append(table, node("p", (data.limitations || []).join(" · "), "muted"));
+}
+
+function bind() {
+  setupNavigation();
+  query("#refresh-orient").addEventListener("click", () => guarded(loadOrientation));
+  query("#explain-form").addEventListener("submit", event => guarded(async () => { event.preventDefault(); renderExplanation(await api(`/api/owner/explain?topic=${encodeURIComponent(query("#explain-topic").value)}`)); }));
+  query("#settings-form").addEventListener("submit", event => guarded(() => createSettingsReview(event)));
+  query("#settings-confirm").addEventListener("change", event => { query("#settings-apply").disabled = !(event.target.checked && state.settingsReview); });
+  query("#settings-apply").addEventListener("click", () => guarded(applySettingsReview));
+  query("#settings-result").addEventListener("click", () => guarded(findSettingsResult));
+  query("#recovery-review-button").addEventListener("click", () => guarded(loadRecoveryReview));
+  query("#recovery-confirm").addEventListener("change", event => { query("#recovery-apply").disabled = !(event.target.checked && state.recoveryReview); });
+  query("#recovery-apply").addEventListener("click", () => guarded(applyRecovery));
+}
+async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { showNotice(`Operation unavailable: ${error.message}`); } }
+async function start() { bind(); await guarded(async () => Promise.all([loadOrientation(), loadSettings(), loadSupport()])); }
 start();

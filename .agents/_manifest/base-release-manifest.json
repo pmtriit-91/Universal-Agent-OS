@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-owner-http-working",
-  "created_at": "2026-09-07T07:19:31Z",
+  "release_id": "aos20-r0-owner-client-working",
+  "created_at": "2026-09-07T07:26:13Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "1fa59c86226edecdeec134469e020b89663962e7"
+    "created_from_repository_head": "b0f41d235d51e4021dede7b785bf522af0f850c8"
   },
   "excluded_scopes": [
     "project/**",
@@ -1026,6 +1026,11 @@
       "path": "_tools/control_center/test_observation.py",
       "type": "file",
       "sha256": "c9489dbf72c43b79737ebdd79db9cfff3f799e29448fbbe341c67b46fb851244"
+    },
+    {
+      "path": "_tools/control_center/test_owner_client.py",
+      "type": "file",
+      "sha256": "ed58285084961332cfbe68ebbef63f36b8168b3a5aef5f13bd54fe557e643fef"
     },
     {
       "path": "_tools/control_center/test_owner_surfaces.py",
@@ -2225,22 +2230,22 @@
     {
       "path": "control-center/README.md",
       "type": "file",
-      "sha256": "b7cb8baffc6ef5d0b7dd05d5bbb896ab131e09732e966317769f3e6bec0552da"
+      "sha256": "0adadb75ff0ffb2724ff38274939c7363ad2b46b43d4eed0a4dd41a8414413ee"
     },
     {
       "path": "control-center/app.js",
       "type": "file",
-      "sha256": "f1d2e5b29c39a58f2112845c47a77a78fa19d64a4a88a36af937f7075ca0bca0"
+      "sha256": "b861e09092d6c4d6159e595be7802a6f1e1b8beab0d3b2e8e703dda4387c58de"
     },
     {
       "path": "control-center/index.html",
       "type": "file",
-      "sha256": "7a0ed3b004e6fb9365e20066a0b9548a2385569831abe2672f0d305e580eaf75"
+      "sha256": "a928124db5bd426594b4e3c1cf4ab78870b6341e6df1e079880fa09ae0e8fe73"
     },
     {
       "path": "control-center/styles.css",
       "type": "file",
-      "sha256": "68275c2e4cd837e91c5cfa2d846046a027fbb5d438608c82d0d9570acaffd36c"
+      "sha256": "c7d2b143b2702f46857b0f1d335b7339879530f05cc99661611f900d723645c1"
     },
     {
       "path": "core/agent-intelligence-hierarchy.md",
