@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000586",
+  "sequence": 586,
+  "records": [
+    {
+      "id": "aos20-r0-cli-mcp-owner-surfaces",
+      "title": "AOS20 R0 — bind CLI and MCP owner surfaces",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/control_center/owner_surface.py",
+        ".agents/_tools/control_center/test_owner_surfaces.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/_tools/agent_os_mcp_server.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/owner-surface-semantics.md"
+      ],
+      "base_commit": "834cd1edf67eec6f61736ea8eace6d3ee692cd54",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T07:12:36Z",
+      "updated_at": "2026-09-07T07:15:45Z",
+      "evidence": [
+        "docs/evolution/aos-20/decisions/owner-surface-semantics.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000585",
+  "successor": null
+}

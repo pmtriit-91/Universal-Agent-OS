@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-93822354a7be1f9371554c34",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-cli-mcp-owner-surfaces",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "834cd1edf67eec6f61736ea8eace6d3ee692cd54",
+  "created_at": "2026-09-07T07:15:45Z",
+  "verified_outcomes": [
+    "CLI and MCP expose bounded owner state and settings semantics; CLI supports exact reviewed settings and context recovery; MCP mutations and broad history are explicitly unsupported."
+  ],
+  "unresolved_risks": [
+    "Browser client and legacy HTTP privacy surfaces remain pending the next R0 task."
+  ],
+  "next_action": "Replace broad Control Center reads and raw forms with bounded J1-J4 owner journeys, then verify in an actual browser.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/owner-surface-semantics.md",
+      "sha256": "5a56146c5f54d35deed96c999532cb985f156eb87733814906744685f47b204f",
+      "git_commit": "834cd1edf67eec6f61736ea8eace6d3ee692cd54"
+    }
+  ],
+  "content_sha256": "b3b5681981399955733b0ca930d87015222554203befa2f9d3b2d40d7991ad01"
+}
