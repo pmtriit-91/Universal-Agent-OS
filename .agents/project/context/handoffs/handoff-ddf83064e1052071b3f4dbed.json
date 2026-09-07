@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ddf83064e1052071b3f4dbed",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-c0-contracts",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "81e0daea48186b185e682dd84099b9f3ecc132f9",
+  "created_at": "2026-09-07T03:07:40Z",
+  "verified_outcomes": [
+    "C0 bind bounded projection, typed review/effect, recovery target/state, explanation/status/privacy và semantic support oracles."
+  ],
+  "unresolved_risks": [
+    "Contract chưa implementation; F0 phải giữ observed failures, R0 không được weaken acceptance để pass."
+  ],
+  "next_action": "F0 bounded source/HTTP counterexamples cho domain substitution, recovery drift, raw sensitive display và coherence/status gaps.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/analysis/interaction-contracts.md",
+      "sha256": "b3b5fc7d1b364305cad19e48e59b16d3a0b74b414185befc2940e8180b00498f",
+      "git_commit": "81e0daea48186b185e682dd84099b9f3ecc132f9"
+    }
+  ],
+  "content_sha256": "284db7f09bb6d39950aa4d0214d6bbe625a8dcba5886df63c8f6dccde8d16682"
+}

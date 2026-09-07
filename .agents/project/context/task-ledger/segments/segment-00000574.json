@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000574",
+  "sequence": 574,
+  "records": [
+    {
+      "id": "aos20-c0-contracts",
+      "title": "AOS20 C0 — bind falsifiable Owner interaction contracts",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-20/analysis/interaction-contracts.md",
+        "docs/evolution/aos-20/phase-charter.md"
+      ],
+      "base_commit": "81e0daea48186b185e682dd84099b9f3ecc132f9",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T03:05:11Z",
+      "updated_at": "2026-09-07T03:07:40Z",
+      "evidence": [
+        "docs/evolution/aos-20/analysis/interaction-contracts.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000573",
+  "successor": null
+}
