@@ -21,6 +21,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 from agent_os_control_center import ControlCenterServer
 from agent_os_domain import memory_snapshot
+from control_center.read_projection import memory_projection
 
 PLAN = 'a' * 24
 FILES = ['_tools/agent_os_control_center.py', '_tools/agent_os_domain.py',
@@ -38,7 +39,7 @@ class DomainDouble:
     """Only route selection is observed; never substitutes for engine validation."""
     def __init__(self, root, name):
         self.root, self.name = root, name
-        self.plans, self.receipts = root / 'plans', root / 'receipts'
+        self.plans, self.receipts = root / name / 'plans', root / name / 'receipts'
         self.plans.mkdir(parents=True)
         self.receipts.mkdir()
         self.current_journal = 'reviewed-A'
@@ -46,6 +47,15 @@ class DomainDouble:
 
     def queue(self):
         return {'ok': True, 'plans': [], 'receipts': []}
+
+    def project_id(self):
+        return 'fixture-project'
+
+    def document(self, relative, default):
+        return {'project_id': 'fixture-project'} if relative == 'project/project-binding.json' else default
+
+    def binding(self):
+        return {'project_id': 'fixture-project'}
 
     def apply(self, plan, confirm):
         self.calls.append((plan, confirm))
@@ -91,11 +101,17 @@ def observe():
                          'evidence_scope': boundary, 'detail': detail})
     with tempfile.TemporaryDirectory(prefix='aos20-baseline-') as tmp:
         base = Path(tmp)
-        settings, capability, memory = [DomainDouble(base / n, n) for n in ('settings', 'capability', 'memory')]
+        settings, capability, memory = [DomainDouble(base, n) for n in ('settings', 'capability', 'memory')]
         server = ControlCenterServer(('127.0.0.1', 0), 'fixture-token', 300,
                                      settings, capability, memory)
-        record('F01-project-root-mismatch', True, 'real constructor; injected service doubles',
-               'Constructor accepts three distinct service roots without root-consistency validation; default launch not implicated.')
+        rejected_root = False
+        try:
+            ControlCenterServer(('127.0.0.1', 0), 'fixture-token', 300,
+                                DomainDouble(base / 'foreign', 'settings'), capability, memory)
+        except ValueError:
+            rejected_root = True
+        record('F01-project-root-mismatch', not rejected_root, 'real constructor; injected service doubles',
+               'Remediated only when constructor rejects distinct service roots before serving.')
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -103,29 +119,28 @@ def observe():
             _, first = request(server, 'POST', f'/api/transactions/{PLAN}/apply', {'confirm': True})
             (memory.plans / f'{PLAN}.json').write_text('{}')
             _, second = request(server, 'POST', f'/api/transactions/{PLAN}/apply', {'confirm': True})
-            record('F02-domain-inference', first.get('selected_domain') == 'settings' and second.get('selected_domain') == 'memory',
+            record('F02-domain-inference', first.get('reason_codes') != ['EXPLICIT_TRANSACTION_DOMAIN_REQUIRED'] or second.get('reason_codes') != ['EXPLICIT_TRANSACTION_DOMAIN_REQUIRED'],
                    'real HTTP dispatcher; no engine mutation',
                    'Same request switches service when memory plan file appears. No valid hash collision or wrong production effect established.')
             sentinel = 'password=synthetic-aos20-private-canary'
             (memory.plans / f'{PLAN}.json').write_text(json.dumps({'plan_id': PLAN, 'private_diagnostic': sentinel}))
             status, queue = request(server, 'GET', '/api/transactions')
-            record('F03-raw-plan-disclosure', status == 200 and sentinel in json.dumps(queue),
+            record('F03-raw-plan-disclosure', sentinel in json.dumps(queue) or queue.get('reason_codes') != ['RAW_TRANSACTION_QUEUE_UNSUPPORTED'],
                    'real HTTP queue serialization; synthetic file',
                    'Authenticated queue returns arbitrary private plan field without minimization. No external exfiltration claimed.')
             capability.current_journal = 'new-B-after-review'
             _, recovered = request(server, 'POST', '/api/lifecycle/recover', {'confirm': True})
-            record('F04-recovery-target-unbound', recovered.get('selected_journal') == 'new-B-after-review',
+            record('F04-recovery-target-unbound', recovered.get('reason_codes') != ['CAPABILITY_RECOVERY_REVIEW_UNSUPPORTED'],
                    'real HTTP; recovery service double',
                    'Confirmation has no reviewed transaction/state/effect binding; service selects current journal. Engine safety not falsified.')
         finally:
             server.shutdown()
             thread.join(timeout=5)
             server.server_close()
-        composed = memory_snapshot(service=memory)
-        record('F05-composite-no-witness', composed['health']['source_version'] != composed['context']['source_version']
-               and composed['ok'] and 'coherence' not in composed,
-               'real shared composition with controlled sequential domain observations',
-               'Returns successful composition of before-health and after-context with no composite verdict; not an atomic concurrency trace.')
+        composed = memory_projection({'health': memory.doctor(), 'context': memory.load('hot')})
+        record('F05-composite-no-witness', composed.get('coherence') not in {'COHERENCE_UNVERIFIED', 'MIXED', 'INCOMPLETE'},
+               'controlled sequential domain observations through current projection',
+               'Remediated only when composition discloses lack of joint witness or incompatibility.')
         app = (TOOLS.parent / 'control-center/app.js').read_text()
         record('F06-raw-review-and-settings-advertising',
                'JSON.stringify(d,null,2)' in app and 'form.default_mode.value' in app,

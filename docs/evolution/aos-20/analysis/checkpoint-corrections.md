@@ -34,6 +34,10 @@ receipt/handoff lịch sử; không thay frozen roots hoặc C0 acceptance.
 - PROCESS-01: recovery/read edits đã xảy ra trước task claim rồi stash để claim.
   Cách làm đó không thỏa mutation-time admission. Các byte đã committed được giữ
   nguyên để truy vết; tất cả correction tiếp theo claim/admit trước source edit.
+- HTTP-01: adapter checkpoint làm security fixture11/14 và F0 current probe crash
+  do expectations cũ. Task migration riêng đã cập nhật reviewed API/bounded read;
+  current security14/14 và HTTP13/13 PASS. F0 probe hiện F01–F05 remediated,
+  F06 frontend còn gap; historical baseline evidence giữ nguyên.
 
 ## Evidence ceiling và xử lý
 

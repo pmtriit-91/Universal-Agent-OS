@@ -89,7 +89,8 @@ def run_security_contracts(
     results.append({"id": "api-token-required", "passed": status == 401})
 
     status, _, payload = request(port, "GET", "/api/transactions", token=token)
-    results.append({"id": "authorized-read", "passed": status == 200 and json.loads(payload).get("ok") is True})
+    transactions = json.loads(payload)
+    results.append({"id": "authorized-read-is-minimized", "passed": status == 422 and transactions.get("reason_codes") == ["RAW_TRANSACTION_QUEUE_UNSUPPORTED"]})
 
     parity = True
     for endpoint, expected in (
@@ -102,7 +103,8 @@ def run_security_contracts(
     results.append({"id": "ui-domain-read-parity", "passed": parity})
 
     api_status, _, api_payload = request(port, "GET", "/api/memory", token=token)
-    results.append({"id": "memory-ui-domain-read-parity", "passed": api_status == 200 and json.loads(api_payload) == memory_snapshot(service=memory_service)})
+    actual, expected = json.loads(api_payload), memory_snapshot(service=memory_service)
+    results.append({"id": "memory-ui-domain-read-parity", "passed": api_status == 200 and all(actual.get(key) == expected.get(key) for key in ("project", "coherence", "phase", "recovery", "mutation_authority"))})
 
     status, _, _ = request(port, "GET", "/api/transactions", token="wrong")
     results.append({"id": "wrong-token-rejected", "passed": status == 401})
@@ -110,9 +112,7 @@ def run_security_contracts(
     status, _, _ = request(port, "GET", "/", host="malicious.example")
     results.append({"id": "host-header-rejected", "passed": status == 400})
 
-    desired = deepcopy(BASE_SETTINGS)
-    desired["default_mode"] = "FAST"
-    body = json.dumps({"desired": desired})
+    body = json.dumps({"changes": {"budgets.max_snapshot_bytes": 2097152}})
     status, _, _ = request(port, "POST", "/api/settings/plan", token=token, body=body)
     results.append({"id": "mutation-origin-required", "passed": status == 403})
 
@@ -147,9 +147,9 @@ def main() -> None:
 
             status, _, payload = request(port, "POST", "/api/settings/plan", token=token, origin=origin, body=body)
             planned = json.loads(payload)
-            plan_id = planned.get("plan", {}).get("plan_id", "")
-            apply_status, _, apply_payload = request(port, "POST", f"/api/transactions/{plan_id}/apply", token=token, origin=origin, body=json.dumps({"confirm": True}))
-            results.append({"id": "two-phase-api-apply", "passed": status == 201 and apply_status == 200 and json.loads(apply_payload).get("ok") is True})
+            review = planned.get("review", {})
+            apply_status, _, apply_payload = request(port, "POST", "/api/settings/apply", token=token, origin=origin, body=json.dumps({"review": review, "confirm": True}))
+            results.append({"id": "reviewed-api-apply", "passed": status == 201 and apply_status == 200 and json.loads(apply_payload).get("ok") is True})
 
             memory_status, _, memory_payload = request(port, "POST", "/api/memory/refresh/plan", token=token, origin=origin, body="{}")
             memory_plan = json.loads(memory_payload)

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-http-working",
-  "created_at": "2026-09-07T07:04:17Z",
+  "release_id": "aos20-r0-http-regression-working",
+  "created_at": "2026-09-07T07:07:23Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "07545a4f257726e5cb3508c153630f12e35b551d"
+    "created_from_repository_head": "1b4f6aca0dd48ed6071385c851cf1f29f3ee48c4"
   },
   "excluded_scopes": [
     "project/**",
@@ -995,7 +995,7 @@
     {
       "path": "_tools/control_center/baseline_probe.py",
       "type": "file",
-      "sha256": "1526219f4f85678d6ef1bcebab2c613e1db76f6fe3b146feb3a3eb8bd49dde96"
+      "sha256": "96e550e3b00f3efe58ff62f9216a6370d25633bfcf5dcb299984f46391f97cd6"
     },
     {
       "path": "_tools/control_center/observation.py",
@@ -1030,7 +1030,7 @@
     {
       "path": "_tools/control_center/test_security_contracts.py",
       "type": "file",
-      "sha256": "6a7f39a49272ab5fa48035589cfd8b22e043cc15ec67e7e1047d3fafacbd0cb5"
+      "sha256": "b225c75580c02a5e56e4e40cf5e91888ac4385dbfde48c957825dac2fb3bf121"
     },
     {
       "path": "_tools/control_center/test_settings_review.py",
