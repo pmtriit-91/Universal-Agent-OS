@@ -14,7 +14,9 @@ receipt/handoff lịch sử; không thay frozen roots hoặc C0 acceptance.
 - READ-01: `_record` vẫn trả raw summary/owner/ID; giới hạn độ dài không phải
   redaction. `context.ok` còn bị diễn giải thành FRESH và output mới làm mất nested
   records mà UI cũ đọc. Test5 không chứng minh privacy hay hành trình J1/J2 đầy đủ.
-  Codex sở hữu tại bounded read correction tiếp theo.
+  Read correction đã bỏ summary/title, giữ loader freshness, giới hạn metadata và
+  khôi phục nested record/task shape; 11/11 projection predicates. Bounded source
+  reads và meaningful current-phase/recovery view vẫn Codex sở hữu trước J1/J2.
 - SETTINGS-01: test7 chưa cover domain/project/version substitution, duplicate,
   lost-response invalid receipt, registry/code drift hoặc consumer effect thực.
   Review của max_snapshot_bytes chưa chứng minh consumer acceptance; scope claim

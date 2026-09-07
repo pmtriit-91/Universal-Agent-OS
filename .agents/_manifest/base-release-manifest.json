@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-working-baseline",
-  "created_at": "2026-09-07T06:32:52Z",
+  "release_id": "aos20-r0-read-correction-working",
+  "created_at": "2026-09-07T06:36:38Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "052ff1777c95736ade2bfc3c646b09325c35b58c"
+    "created_from_repository_head": "ca160c1cda3e952d3575413602dcde9299e43327"
   },
   "excluded_scopes": [
     "project/**",
@@ -1000,7 +1000,7 @@
     {
       "path": "_tools/control_center/read_projection.py",
       "type": "file",
-      "sha256": "4043ec2bacfff1d2b6f8523a7c334b838ba9eca4249d71187d94c0aad52ba865"
+      "sha256": "e39685502fc55fdaf0835da681f8bf97965e6b3f1e600dcf5b6061317c20e5e9"
     },
     {
       "path": "_tools/control_center/settings_review.py",
@@ -1010,7 +1010,7 @@
     {
       "path": "_tools/control_center/test_read_projection.py",
       "type": "file",
-      "sha256": "bfdd838a7a87a2ae4fe1e7aee6ce852c59acae31d9d0cb645a05988ed2067ce9"
+      "sha256": "b37c84db8d4154f4408d35faaa301ade93ac76bead50dbb320786e0452c3cc0c"
     },
     {
       "path": "_tools/control_center/test_security_contracts.py",
