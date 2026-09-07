@@ -1,29 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos19-v0-compound",
-      "title": "AOS19 — compound load contention crash replay and history recovery verification",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/scale_resilience/compound.py",
-        ".agents/_tools/scale_resilience/topology.json",
-        "docs/evolution/aos-19/analysis/compound-verification.md",
-        "docs/evolution/aos-19/evidence/compound-verification.json",
-        "docs/evolution/aos-19/phase-charter.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "0d1ad2a7491c3d1d953a57fd0f57c2e6f9507759",
-      "status": "active",
-      "claimed_at": "2026-09-07T01:17:03Z",
-      "updated_at": "2026-09-07T01:17:03Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a3fb94e302c7cf4d32e02a7006beee31ed973194f4df40a0f91b4d785ebe109e"
+    "sha256": "00c3caf154066726a4faaa0a718877da9bbedcc0011d47d739e23f0ee000b144"
   }
 }

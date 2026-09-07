@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "id": "handoff-3a960358494174be856081ad",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-v0-compound",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "d6b85754bd77f15368c5345adc1923ab8513ef66",
+  "created_at": "2026-09-07T01:26:22Z",
+  "verified_outcomes": [
+    "C1-C4 compound observations retain predeclared eligible sets, actual crash/recovery handles and exact effect/replay outcomes."
+  ],
+  "unresolved_risks": [
+    "Local same-host evidence; matched real/environment/package/cumulative V0 still required."
+  ],
+  "next_action": "Complete W-real matched runs, package/environment support matrix and final cumulative review.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/compound-verification.md",
+      "sha256": "33e4aaa925dd21e478f1bc4cb20866ba02bd7b5cc8208948a63d35f5366abdcc",
+      "git_commit": "d6b85754bd77f15368c5345adc1923ab8513ef66"
+    },
+    {
+      "path": "docs/evolution/aos-19/evidence/compound-verification.json",
+      "sha256": "84e5a0a7090b1573c6bcd6dd5d8cf45847cd5eb13566439ca1eaa06583252743",
+      "git_commit": "d6b85754bd77f15368c5345adc1923ab8513ef66"
+    },
+    {
+      "path": ".agents/_tools/scale_resilience/compound.py",
+      "sha256": "198968bcb0f0afb73a9e1ad2a4fca08f8cc49b5375b6471b7995600defbf46a2",
+      "git_commit": "d6b85754bd77f15368c5345adc1923ab8513ef66"
+    }
+  ],
+  "content_sha256": "3ce58a646bcc60c98235a0817a0292649f42c286771ca403d986942208dc2737"
+}
