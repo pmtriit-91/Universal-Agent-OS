@@ -1,29 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-recovery-binding",
-      "title": "AOS20 R0 — bind reviewed Context recovery effect",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/context_memory/recovery.py",
-        ".agents/_tools/agent_os_context_memory.py",
-        ".agents/_tools/context_memory/test_recovery_review.py",
-        ".agents/_tools/control_center/topology.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/decisions/recovery-review-binding.md"
-      ],
-      "base_commit": "b165c876a493a5530e3f1ca53b919e1d549365db",
-      "status": "active",
-      "claimed_at": "2026-09-07T04:18:02Z",
-      "updated_at": "2026-09-07T04:18:02Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "5efcd6f9f54bc8d0ef1ed286979f25b1b259caa65614071c10c2b3526288b1c1"
+    "sha256": "12664ca241b7b78ce4c161b8b4f264231e2d8af30daed7878ef2185bbc2e1763"
   }
 }

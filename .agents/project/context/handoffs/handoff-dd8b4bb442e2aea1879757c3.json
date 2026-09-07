@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-dd8b4bb442e2aea1879757c3",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-recovery-binding",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "4f2bd98f048aacf5f9e13d910eaa2b434f1876f2",
+  "created_at": "2026-09-07T04:18:40Z",
+  "verified_outcomes": [
+    "Context recovery review binds journal transaction, plan version, target digests and expected effect under existing recovery lock."
+  ],
+  "unresolved_risks": [
+    "Read projection, HTTP, CLI/MCP and frontend support remain later R0 work; no phase PASS claim."
+  ],
+  "next_action": "R0 implement bounded derived read/privacy projection with explicit coherence and UNKNOWN.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/recovery-review-binding.md",
+      "sha256": "e1a3ef2c39777f97f15c51b644bc2b69ddb5192b1d8e0e15dbfa048c03ed4e30",
+      "git_commit": "4f2bd98f048aacf5f9e13d910eaa2b434f1876f2"
+    }
+  ],
+  "content_sha256": "e2d15bb761c0d4faf9312be752baf2c469c0f246c480cfd4b06e22d379682669"
+}
