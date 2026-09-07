@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-9fb1fbdb59c69d6560083133",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-client-effect-verification",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "934d4a04ec12a409861640ed6a5696a4e2d0ea16",
+  "created_at": "2026-09-07T12:28:21Z",
+  "verified_outcomes": [
+    "Actual localhost browser confirms settings review invalidation, exact apply with historical receipt and interrupted Context recovery with exact rollback proof."
+  ],
+  "unresolved_risks": [
+    "Local fixtures do not prove actual-user comprehension or multi-environment maturity."
+  ],
+  "next_action": "V0 matched verification and cumulative phase review.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/evidence/client-effects.json",
+      "sha256": "03e3d43ec016391106b8ac6203b8616382c73edbb4e88e857df93f04087b9fec",
+      "git_commit": "934d4a04ec12a409861640ed6a5696a4e2d0ea16"
+    },
+    {
+      "path": "docs/evolution/aos-20/decisions/owner-journey-correction.md",
+      "sha256": "e49985d9df0d96e4582b3cdeec1c28aca20ca74f4357ee892e2f9e9cb2fc76f1",
+      "git_commit": "934d4a04ec12a409861640ed6a5696a4e2d0ea16"
+    }
+  ],
+  "content_sha256": "482e36067b0c42e506d703a972a1329d82d58f00f2018c4e1ef37583c3f45026"
+}

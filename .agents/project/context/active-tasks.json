@@ -1,25 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-client-effect-verification",
-      "title": "AOS20 R0 — actual client effects and recovery verification",
-      "owner": "codex",
-      "scope": [
-        "docs/evolution/aos-20/evidence/client-effects.json",
-        "docs/evolution/aos-20/decisions/owner-journey-correction.md"
-      ],
-      "base_commit": "c834568cbb0a969e3b8338a457d5051fde923101",
-      "status": "active",
-      "claimed_at": "2026-09-07T07:44:08Z",
-      "updated_at": "2026-09-07T07:44:08Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "7d051f431f440dac0406424225ae898732037edacbc6a25d644908a6f5573a75"
+    "sha256": "8d31f1ebcd6b74b06f4669f633a78fe220c573252805bc0667953ed9230f0f0e"
   }
 }
