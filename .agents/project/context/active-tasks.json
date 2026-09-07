@@ -1,29 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-http-adapter",
-      "title": "AOS20 R0 — explicit project/domain HTTP adapter semantics",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/agent_os_control_center.py",
-        ".agents/_tools/agent_os_domain.py",
-        ".agents/_tools/control_center/test_http_semantics.py",
-        ".agents/_tools/control_center/topology.json",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/decisions/http-adapter-semantics.md"
-      ],
-      "base_commit": "07545a4f257726e5cb3508c153630f12e35b551d",
-      "status": "active",
-      "claimed_at": "2026-09-07T06:55:26Z",
-      "updated_at": "2026-09-07T06:55:26Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "d196432e3f17363fe6f11f161172a708f4106e500d8de8db92ca02bcfab5449c"
+    "sha256": "806f2ea82b52f1e0857e1b403e13b6d3a0db3299bc5529d5fb9f8535b8c6c9f9"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-2623ff56360ff668538eae5c",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-http-adapter",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "c376ff914404f62e42f56653e875c4822b6b7e26",
+  "created_at": "2026-09-07T07:04:51Z",
+  "verified_outcomes": [
+    "Control Center HTTP reads use bounded observer; mutations select explicit validated domain and reviewed settings/recovery controls reject cross-root substitution."
+  ],
+  "unresolved_risks": [
+    "CLI/MCP adapter parity and actual browser journey remain separate work; no hosted/cross-platform claim."
+  ],
+  "next_action": "Implement supported CLI/MCP projections and explicit unsupported mutation semantics, then frontend journey checks.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/http-adapter-semantics.md",
+      "sha256": "5bc9662f9a7365a8e150d9e5fe8dfd8fb41f3a434ce888afb29f2252467f29cf",
+      "git_commit": "c376ff914404f62e42f56653e875c4822b6b7e26"
+    }
+  ],
+  "content_sha256": "ef08ef565dbe2040f1845c12f972f18160f592ca58ff57f5f68e9c31a615478d"
+}
