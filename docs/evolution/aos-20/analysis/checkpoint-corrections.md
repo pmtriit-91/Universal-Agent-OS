@@ -20,7 +20,10 @@ receipt/handoff lịch sử; không thay frozen roots hoặc C0 acceptance.
 - SETTINGS-01: test7 chưa cover domain/project/version substitution, duplicate,
   lost-response invalid receipt, registry/code drift hoặc consumer effect thực.
   Review của max_snapshot_bytes chưa chứng minh consumer acceptance; scope claim
-  hiện chỉ settings file effect. Codex sở hữu tại settings follow-up trước V0.
+  ban đầu chỉ settings file effect. Correction shard16 phát hiện descriptor drift
+  và sửa: hash consumer source/code + active descriptor, actual budget/selection
+  consumer probes, substitution/duplicate/UNKNOWN receipt. 16/16 + native regression10
+  PASS; adapter/client verification vẫn required trước V0.
 - RECOVERY-01: test4 dùng byte conflict bị engine cũ chặn; chưa chứng minh guard
   chặn valid state/outcome substitution. Thiếu root binding và bounded meaningful
   operation consequence; review có thể trả outcome dù acknowledged receipt thiếu.

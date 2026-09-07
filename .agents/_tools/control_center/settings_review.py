@@ -20,6 +20,8 @@ def read(root, relative):
         raise ValueError('unsafe input')
     if any(p.is_symlink() for p in (path, *path.parents) if p.is_relative_to(root)):
         raise ValueError('unsafe input')
+    if not path.is_file():
+        raise ValueError('input is not a regular file')
     with path.open('rb') as stream:
         raw = stream.read(LIMIT + 1)
     if len(raw) > LIMIT:
@@ -68,6 +70,10 @@ def effects(service, before, after):
             registry = read(service.root, 'routing/capability-registry.json')
             if not TOKEN.fullmatch(identifier) or identifier not in {**registry.get('capabilities', {}), **registry.get('vendor_skills', {})}:
                 raise ValueError('unsupported capability')
+            descriptors = read(service.root, 'routing/capability-descriptors.json')
+            if not any(d.get('id') == identifier and d.get('lifecycle_state') == 'active'
+                       for d in descriptors.get('capabilities', []) if isinstance(d, dict)):
+                raise ValueError('no active capability consumer')
             category, consequence = 'BEHAVIOR_PREFERENCE', 'CAPABILITY_SELECTION_FILTER_NOT_PERMISSION'
             if any(v not in (None, 'automatic', 'manual-only', 'disabled') for v in (old.get(field), new.get(field))):
                 raise ValueError('unsupported value')
@@ -103,14 +109,20 @@ def build(service, plan_id):
                 or service.protected_digest() != inputs['protected_digest']):
             return failure('REVIEW_STALE')
         code = {p: sha256_bytes((Path(__file__).resolve().parents[1] / p).read_bytes())
-                for p in ('agent_os_transactions.py', 'control_center/settings_review.py', 'agent_os_domain.py')}
+                for p in ('agent_os_transactions.py', 'control_center/settings_review.py', 'agent_os_domain.py',
+                          'agent_os_capabilities.py', 'capability_lifecycle/shared.py', 'capability_lifecycle/candidate_validation.py')}
+        consumer_sources = {}
+        for relative in ('routing/capability-registry.json', 'routing/capability-descriptors.json',
+                         'routing/capability-policy.json'):
+            source = service.root / relative
+            consumer_sources[relative] = digest(read(service.root, relative)) if source.exists() or source.is_symlink() else None
         value = {'schema_version': 1, 'project': project, 'transaction_domain': 'settings',
                  'operation': 'project-settings-update', 'plan_id': plan_id,
                  'plan_version': digest(plan), 'effect_sha256': inputs['after_sha256'],
                  'effects': effects(service, before, after), 'authority': 'TransactionService',
                  'preconditions': {'git_head': inputs['git_head'], 'before_sha256': inputs['before_sha256'],
                                    'protected_digest': inputs['protected_digest'], 'expires_at': inputs['expires_at'],
-                                   'code_sha256': digest(code)}, 'mutation_authority': False}
+                                   'code_sha256': digest(code), 'consumer_sources_sha256': digest(consumer_sources)}, 'mutation_authority': False}
         value['review_sha256'] = digest(value)
         return {'ok': True, 'review': value}
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
@@ -164,7 +176,12 @@ def applied_result(service, reviewed):
             return failure('OUTCOME_UNKNOWN_DO_NOT_REPLAY')
         receipt = read(service.root, f'_runtime/control-center/receipts/{txid}.json')
         hashed = {k: v for k, v in receipt.items() if k != 'content_sha256'}
-        if receipt.get('content_sha256') != digest(hashed) or receipt.get('review') != reviewed or receipt.get('plan_id') != plan_id:
+        if (receipt.get('content_sha256') != digest(hashed) or receipt.get('review') != reviewed
+                or receipt.get('plan_id') != plan_id or receipt.get('transaction_id') != txid
+                or receipt.get('status') not in {'applied', 'rolled-back'}
+                or receipt.get('operation') != 'project-settings-update'
+                or not re.fullmatch(r'[a-f0-9]{64}', str(receipt.get('after_sha256')))
+                or not re.fullmatch(r'[a-f0-9]{40}(?:[a-f0-9]{24})?', str(receipt.get('git_head')))):
             return failure('OUTCOME_UNKNOWN_DO_NOT_REPLAY')
         return {'ok': True, 'temporality': 'HISTORICAL_RECEIPT', 'status': receipt['status'],
                 'plan_id': plan_id, 'transaction_id': txid, 'project': reviewed['project'],

@@ -174,8 +174,12 @@ class TransactionService:
         return review(self, plan_id)
 
     def apply_reviewed_settings(self, reviewed: Any, confirm: bool) -> dict[str, Any]:
+        if confirm is not True:
+            return {"ok": False, "reason_codes": ["WRITE_CONFIRMATION_REQUIRED"]}
         if not isinstance(reviewed, dict):
             return {"ok": False, "reason_codes": ["REVIEW_REQUIRED"]}
+        if not isinstance(reviewed.get("plan_id"), str) or not PLAN_ID.fullmatch(reviewed["plan_id"]):
+            return {"ok": False, "reason_codes": ["PLAN_ID_INVALID"]}
         return self.apply_settings(reviewed.get("plan_id"), confirm, expected_review=reviewed)
 
     def reviewed_settings_result(self, reviewed: Any) -> dict[str, Any]:

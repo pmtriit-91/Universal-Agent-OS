@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-recovery-correction-working",
-  "created_at": "2026-09-07T06:42:39Z",
+  "release_id": "aos20-r0-settings-correction-working",
+  "created_at": "2026-09-07T06:46:12Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b3757e551d4db88b9d825e14d010063f75568093"
+    "created_from_repository_head": "78399d5ef726db9a59700c19d824438778a34975"
   },
   "excluded_scopes": [
     "project/**",
@@ -255,7 +255,7 @@
     {
       "path": "_tools/agent_os_transactions.py",
       "type": "file",
-      "sha256": "0ef09106b34ee3b0a2596b71a8c3b6e2600393bc883cb39ba93f8bae8c3fd8ce"
+      "sha256": "b70b0fd41ed30cf2dbb3a51f33b15254d08caf5a702293f7013ccf69660300b4"
     },
     {
       "path": "_tools/capability_lifecycle/candidate_validation.py",
@@ -1005,7 +1005,7 @@
     {
       "path": "_tools/control_center/settings_review.py",
       "type": "file",
-      "sha256": "43f5be18be07d4f303e69d0163ca92b4e7f5a1d73637321d6381900b1a915a61"
+      "sha256": "0a9eba24cf75e90bcea5840785d4e1d96b64da42e1b91a8e4c13832c216a79d4"
     },
     {
       "path": "_tools/control_center/test_read_projection.py",
@@ -1020,7 +1020,7 @@
     {
       "path": "_tools/control_center/test_settings_review.py",
       "type": "file",
-      "sha256": "ef7e50f9f0cbc9b6c514595def143d671c69a93d8637449107a014fc4386ea1c"
+      "sha256": "288c42d81eb9dff3e76c05c901c54a1a4407177b4aa55ac175952c3e10fe5ae9"
     },
     {
       "path": "_tools/control_center/test_support.py",
