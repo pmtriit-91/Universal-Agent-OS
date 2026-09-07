@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-ef2a7175a1f465fbd5862f4b",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-settings-contract-correction",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "8da559eb728e5a3904db9b62899ba762bbde1ac8",
+  "created_at": "2026-09-07T06:46:54Z",
+  "verified_outcomes": [
+    "Settings review contract exercised against exact project/domain/version/effect substitutions, duplicates, uncertain receipts and actual capability consumer."
+  ],
+  "unresolved_risks": [
+    "Adapter and actual client evidence remain R0/V0 requirements."
+  ],
+  "next_action": "Implement bounded source observation and integrate explicit HTTP/CLI/MCP contracts with frontend journeys.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/settings-review-binding.md",
+      "sha256": "d1c265113f8e1d91e189230f05a870749438437829732acef9eeaa07e2e8d51e",
+      "git_commit": "8da559eb728e5a3904db9b62899ba762bbde1ac8"
+    },
+    {
+      "path": "docs/evolution/aos-20/analysis/checkpoint-corrections.md",
+      "sha256": "7bfe070752a4551164585fec78270765ba7639d82e70ace18f9af0708ca6b2e0",
+      "git_commit": "8da559eb728e5a3904db9b62899ba762bbde1ac8"
+    }
+  ],
+  "content_sha256": "cf996bccf057ac5b073389f718034b149cbe951460560acc3f2f9a653472a729"
+}

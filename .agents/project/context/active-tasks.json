@@ -1,29 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "aos20-r0-settings-contract-correction",
-      "title": "AOS20 R0 — verify settings substitution and consumer binding",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/agent_os_transactions.py",
-        ".agents/_tools/control_center/settings_review.py",
-        ".agents/_tools/control_center/test_settings_review.py",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evolution/aos-20/decisions/settings-review-binding.md",
-        "docs/evolution/aos-20/analysis/checkpoint-corrections.md"
-      ],
-      "base_commit": "78399d5ef726db9a59700c19d824438778a34975",
-      "status": "active",
-      "claimed_at": "2026-09-07T06:44:18Z",
-      "updated_at": "2026-09-07T06:44:18Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "fdc86b15167a9c3980357b8bc839444c47eef3fa773f53e758d1c20390412aed"
+    "sha256": "9ac42a7d8364e8cffab20def81655bed1912a2f53220919965827e1fb2ba1dcf"
   }
 }
