@@ -140,6 +140,7 @@ bind 197/197 local predicates, CLI effect6 và bounded actual Chrome effects.
 [Cumulative review](analysis/v0-cumulative-review.md): **PASS_AFTER_REMEDIATION**,
 correlated, blockers0/unowned material0/NEW_ROOT=NO. F01–F06 và source follow-up đã
 resolved locally; historical process deviation được giữ, không sửa receipts quá khứ.
-Terminal handoff/Context closeout và push còn required trước goal-complete candidate.
+[Terminal handoff](handoff.md) ghi O0 → V0 execution candidate hoàn tất; Git/Context
+closeout phải được verify trước terminal goal report. Next: Team Lead independent final audit.
 Team Lead final acceptance chưa có; phase vẫn OPENED / ACTIVE, chưa accepted/closed.
 AOS21 UNOPENED; no hosted/cross-platform/actual-user/release claim.

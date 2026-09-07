@@ -798,7 +798,8 @@ Trạng thái **OPENED / ACTIVE**, authority `TL-AOS20-V2-FULL-GOAL-EXECUTION-20
 O0 → R0 và V0 matched verification đã đạt; cumulative review
 [PASS_AFTER_REMEDIATION](evolution/aos-20/analysis/v0-cumulative-review.md), correlated,
 blockers0/unowned material0/NEW_ROOT=NO. [Claim matrix](evolution/aos-20/analysis/v0-claim-matrix.md)
-giữ local/actual-client proof và limits; terminal handoff/Context closeout/push còn required.
+giữ local/actual-client proof và limits; [terminal handoff](evolution/aos-20/handoff.md)
+ghi execution candidate hoàn tất. Next: Team Lead independent AOS20 final audit.
 Chưa Team Lead acceptance, chưa accepted/closed/release; AOS21 UNOPENED.
 
 **PHASE ESSENCE:** Enable the Owner to understand authoritative project state and

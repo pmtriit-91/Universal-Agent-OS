@@ -15,7 +15,8 @@ handoff.
   V0 local verification 197/197, CLI effect6 và actual-client evidence đã đạt theo
   [claim matrix](../evolution/aos-20/analysis/v0-claim-matrix.md). Cumulative review
   [PASS_AFTER_REMEDIATION](../evolution/aos-20/analysis/v0-cumulative-review.md), correlated;
-  còn terminal handoff/Context closeout và push trước goal-complete candidate.
+  [Terminal handoff](../evolution/aos-20/handoff.md) ghi execution candidate hoàn tất;
+  next canonical action: Team Lead independent AOS20 final audit sau Git/Context closeout.
   Chưa canonical acceptance/closed/release. AOS19 accepted/closed; AOS21 UNOPENED.
   Team Lead giữ final acceptance; hosted/cross-platform/actual-user claims chưa được lập.
 
