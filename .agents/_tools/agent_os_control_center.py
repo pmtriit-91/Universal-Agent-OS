@@ -21,6 +21,7 @@ from agent_os_transactions import TransactionService
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "control-center"
 MAX_BODY = 1024 * 1024
+REVIEWED_BODY = 64 * 1024
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
 
 
@@ -30,12 +31,22 @@ class ControlCenterServer(ThreadingHTTPServer):
     def __init__(self, address: tuple[str, int], token: str, session_seconds: int, transactions: TransactionService | None = None, capability_transactions: CapabilityLifecycleService | None = None, memory_transactions: ContextMemoryService | None = None):
         if address[0] != "127.0.0.1":
             raise ValueError("Control Center must bind exactly 127.0.0.1")
+        transactions = transactions or TransactionService()
+        capability_transactions = capability_transactions or CapabilityLifecycleService(transactions.root)
+        memory_transactions = memory_transactions or ContextMemoryService(transactions.root)
+        roots = {transactions.root.resolve(), capability_transactions.root.resolve(), memory_transactions.root.resolve()}
+        if len(roots) != 1:
+            raise ValueError("Control Center services must bind one project root")
         super().__init__(address, ControlCenterHandler)
         self.session_token = token
         self.session_deadline = time.monotonic() + session_seconds
-        self.transactions = transactions or TransactionService()
-        self.capability_transactions = capability_transactions or CapabilityLifecycleService()
-        self.memory_transactions = memory_transactions or ContextMemoryService()
+        self.transactions = transactions
+        self.capability_transactions = capability_transactions
+        self.memory_transactions = memory_transactions
+        self.project_id = transactions.project_id()
+        if not self.project_id or capability_transactions.document("project/project-binding.json", {}).get("project_id") != self.project_id or memory_transactions.binding().get("project_id") != self.project_id:
+            self.server_close()
+            raise ValueError("Control Center project identity unavailable or inconsistent")
 
     @property
     def origin(self) -> str:
@@ -92,12 +103,12 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             return False
         return True
 
-    def read_json(self) -> Any:
+    def read_json(self, maximum: int = MAX_BODY) -> Any:
         try:
             length = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             raise ValueError("Invalid Content-Length")
-        if length <= 0 or length > MAX_BODY:
+        if length <= 0 or length > maximum:
             raise ValueError("Request body size is invalid")
         return json.loads(self.rfile.read(length))
 
@@ -148,29 +159,16 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             elif parsed.path == "/api/settings":
                 result = settings_snapshot()
             elif parsed.path == "/api/memory":
-                result = memory_snapshot(service=self.server.memory_transactions)
+                from control_center.observation import observe
+                result = observe(self.server.memory_transactions)
             elif parsed.path == "/api/memory/tasks":
                 result = self.server.memory_transactions.list_tasks()
             elif parsed.path == "/api/memory/handoffs":
                 result = self.server.memory_transactions.list_handoffs()
             elif parsed.path == "/api/transactions":
-                settings_queue = self.server.transactions.queue()
-                capability_queue = self.server.capability_transactions.queue()
-                memory_plans = [load_json(path, {}) for path in sorted(self.server.memory_transactions.plans.glob("*.json"))] if self.server.memory_transactions.plans.is_dir() else []
-                memory_receipts = [load_json(path, {}) for path in sorted(self.server.memory_transactions.receipts.glob("*.json"))] if self.server.memory_transactions.receipts.is_dir() else []
-                result = {
-                    "ok": settings_queue.get("ok") is True and capability_queue.get("ok") is True,
-                    "plans": [
-                        *({**item, "transaction_domain": "settings"} for item in settings_queue.get("plans", [])),
-                        *({**item, "transaction_domain": "capability"} for item in capability_queue.get("plans", [])),
-                        *({**item, "transaction_domain": "memory"} for item in memory_plans),
-                    ],
-                    "receipts": [
-                        *({**item, "transaction_domain": "settings"} for item in settings_queue.get("receipts", [])),
-                        *({**item, "transaction_domain": "capability"} for item in capability_queue.get("receipts", [])),
-                        *({**item, "transaction_domain": "memory"} for item in memory_receipts),
-                    ],
-                }
+                result = {"ok": False, "reason_codes": ["RAW_TRANSACTION_QUEUE_UNSUPPORTED"],
+                          "supported": False, "next_safe_action": "USE_DOMAIN_REVIEW_ENDPOINT",
+                          "mutation_authority": False}
             elif parsed.path == "/api/routing":
                 prompt = parse_qs(parsed.query).get("prompt", [""])[0]
                 if not prompt or len(prompt) > 4000:
@@ -193,11 +191,15 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
         if not self.api_guard(mutation=True):
             return
         try:
-            body = self.read_json()
+            body = self.read_json(REVIEWED_BODY)
             if not isinstance(body, dict):
                 raise ValueError("JSON body must be an object")
             if parsed.path == "/api/settings/plan":
-                result = self.server.transactions.plan_settings(body.get("desired"))
+                result = self.server.transactions.plan_reviewed_settings(body.get("changes"))
+            elif parsed.path == "/api/settings/apply":
+                result = self.server.transactions.apply_reviewed_settings(body.get("review"), body.get("confirm"))
+            elif parsed.path == "/api/settings/result":
+                result = self.server.transactions.reviewed_settings_result(body.get("review"))
             elif parsed.path == "/api/skills/integrations/plan":
                 result = self.server.capability_transactions.plan_integration(body.get("candidate"), body.get("assembly"))
             elif parsed.path == "/api/skills/states/plan":
@@ -207,7 +209,12 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             elif parsed.path == "/api/skills/rollbacks/plan":
                 result = self.server.capability_transactions.plan_rollback(str(body.get("transaction_id", "")))
             elif parsed.path == "/api/lifecycle/recover":
-                result = self.server.capability_transactions.recover(body.get("confirm") is True)
+                result = {"ok": False, "reason_codes": ["CAPABILITY_RECOVERY_REVIEW_UNSUPPORTED"],
+                          "supported": False, "mutation_authority": False}
+            elif parsed.path == "/api/memory/recovery/review":
+                result = self.server.memory_transactions.review_recovery(str(body.get("plan_id", "")))
+            elif parsed.path == "/api/memory/recovery/apply":
+                result = self.server.memory_transactions.recover_reviewed(body.get("review"), body.get("confirm"))
             elif parsed.path == "/api/memory/initialize/plan":
                 result = self.server.memory_transactions.plan_initialize()
             elif parsed.path == "/api/memory/refresh/plan":
@@ -221,15 +228,8 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             elif parsed.path == "/api/memory/compactions/plan":
                 result = self.server.memory_transactions.plan_compact(body.get("compaction"))
             elif parsed.path.startswith("/api/transactions/") and parsed.path.endswith("/apply"):
-                plan_id = unquote(parsed.path.removeprefix("/api/transactions/").removesuffix("/apply").strip("/"))
-                capability_plan = self.server.capability_transactions.plans / f"{plan_id}.json"
-                memory_plan = self.server.memory_transactions.plans / f"{plan_id}.json"
-                if memory_plan.is_file():
-                    result = self.server.memory_transactions.apply(plan_id, body.get("confirm") is True)
-                elif capability_plan.is_file():
-                    result = self.server.capability_transactions.apply(plan_id, body.get("confirm") is True)
-                else:
-                    result = self.server.transactions.apply_settings(plan_id, body.get("confirm") is True)
+                result = {"ok": False, "reason_codes": ["EXPLICIT_TRANSACTION_DOMAIN_REQUIRED"],
+                          "supported": False, "mutation_authority": False}
             else:
                 self.send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": {"code": "NOT_FOUND", "message": parsed.path}})
                 return

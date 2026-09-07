@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos20-r0-observation-working",
-  "created_at": "2026-09-07T06:53:40Z",
+  "release_id": "aos20-r0-http-working",
+  "created_at": "2026-09-07T07:04:17Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "4c03ecf6bcf6177c9380035ca2c6b4ab4e4fdba7"
+    "created_from_repository_head": "07545a4f257726e5cb3508c153630f12e35b551d"
   },
   "excluded_scopes": [
     "project/**",
@@ -195,12 +195,12 @@
     {
       "path": "_tools/agent_os_control_center.py",
       "type": "file",
-      "sha256": "8cc6a09f6fc2aa7252d42a81149c32e5e4a46590a0444b52a92782b0302ee739"
+      "sha256": "2f8e80f61c3f1e7581bef2ac0414d440b79ed7e3bda14f425e2e9ada9df35865"
     },
     {
       "path": "_tools/agent_os_domain.py",
       "type": "file",
-      "sha256": "c12e665bc8e1283f17cc3cb350a9c4014b90fe6eecb2119d9300a0865935d0e3"
+      "sha256": "460d47a713ab90dfa8f56ed35aeac31616e39653f81ad9750e3410e942a95252"
     },
     {
       "path": "_tools/agent_os_genesis.py",
@@ -1013,6 +1013,11 @@
       "sha256": "0a9eba24cf75e90bcea5840785d4e1d96b64da42e1b91a8e4c13832c216a79d4"
     },
     {
+      "path": "_tools/control_center/test_http_semantics.py",
+      "type": "file",
+      "sha256": "dc9ce17a38b6cd79653d784df425ad5474fd938baecef70d7105093b4200faea"
+    },
+    {
       "path": "_tools/control_center/test_observation.py",
       "type": "file",
       "sha256": "c9489dbf72c43b79737ebdd79db9cfff3f799e29448fbbe341c67b46fb851244"
@@ -1045,7 +1050,7 @@
     {
       "path": "_tools/control_center/topology.json",
       "type": "file",
-      "sha256": "31a1f209f9fcc1786cfcf409f0266f8d3360197ab4adea4f4fe416ef23c03322"
+      "sha256": "3df1d10035a278ec493b08c8e4ffb841d251f1aac9012aed08a322d9b982515a"
     },
     {
       "path": "_tools/documentation_governance/test_documentation_governance.py",

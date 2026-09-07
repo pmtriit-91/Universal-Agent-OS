@@ -4,6 +4,13 @@
   "public_facade": "_tools/agent_os_control_center.py",
   "entries": [
     {
+      "entrypoint": "_tools/control_center/test_http_semantics.py",
+      "owner": "control-center-aos20-http-adapter",
+      "role": "explicit-project-domain-reviewed-effect-http-acceptance",
+      "depends_on": ["_tools/agent_os_control_center.py", "_tools/control_center/observation.py", "_tools/control_center/settings_review.py", "_tools/context_memory/recovery.py"],
+      "focused_shard": "_tools/control_center/test_http_semantics.py"
+    },
+    {
       "entrypoint": "_tools/control_center/observation.py",
       "owner": "control-center-owner-observation",
       "role": "finite-read-only-context-source-observer",

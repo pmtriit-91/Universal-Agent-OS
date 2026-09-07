@@ -285,24 +285,11 @@ def lifecycle_snapshot() -> dict[str, Any]:
 
 def memory_snapshot(tier: str = "hot", service: ContextMemoryService | None = None) -> dict[str, Any]:
     service = service or ContextMemoryService()
-    health = service.doctor()
-    loaded = service.load(tier) if health.get("state") not in {"UNCONFIGURED", "DEGRADED"} else {
-        "ok": False,
-        "authoritative": False,
-        "records": [],
-        "tasks": [],
-    }
-    handoffs = service.list_handoffs()
-    snapshot = {
-        "ok": health.get("state") in {"FRESH", "STALE"},
-        "health": health,
-        "context": loaded,
-        "handoff_count": len(handoffs.get("handoffs", [])),
-        "raw_conversation_stored": False,
-        "notebooklm_authority": "cold-research-only",
-    }
-    from control_center.read_projection import memory_projection
-    return memory_projection(snapshot)
+    if tier != "hot":
+        return {"ok": False, "reason_codes": ["BOUNDED_OWNER_READ_TIER_UNSUPPORTED"],
+                "mutation_authority": False, "next_safe_action": "USE_CONTEXT_AUTHORITY_CLI"}
+    from control_center.observation import observe
+    return observe(service)
 
 
 def route_cli(args: argparse.Namespace) -> dict[str, Any]:
