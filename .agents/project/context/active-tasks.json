@@ -1,7 +1,27 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos19-v0-closeout",
+      "title": "AOS19 V0 matched verification and terminal handoff candidate",
+      "owner": "codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/roadmap.md",
+        "docs/evolution/aos-19/phase-charter.md",
+        "docs/evolution/aos-19/analysis/compound-verification.md",
+        "docs/evolution/aos-19/analysis/v0-cumulative-review.md",
+        "docs/evolution/aos-19/evidence/v0-verification.json",
+        "docs/evolution/aos-19/handoff.md"
+      ],
+      "base_commit": "52606b5173eb6e3142d635a38b543a2827242609",
+      "status": "active",
+      "claimed_at": "2026-09-07T01:47:48Z",
+      "updated_at": "2026-09-07T01:47:48Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",

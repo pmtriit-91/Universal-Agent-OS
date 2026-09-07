@@ -15,13 +15,13 @@ journal/lock; no test-only global mutex, no automatic retry for unknown effects.
 | --- | --- | --- |
 | C1 | Medium growth tuple 200/8/32/2000 + first-write crash | PASS: rollback, protected records preserved, interrupted request resumed exactly once |
 | C2 | 16 concurrent submissions + recovery process crash during rollback | PASS: denominator17 (16 concurrent + interrupted request), all effects once, 10.6585s |
-| C3 | 16 concurrent submissions + acknowledged receipt crash/replay | PASS: receipt finalized before dispatch, 16 replay attempts reject PLAN_NOT_PENDING, no duplicate, 9.6682s |
+| C3 | 16 concurrent submissions + receipt-finalization crash before response/replay | PASS: receipt finalized before dispatch, 16 replay attempts reject PLAN_NOT_PENDING, no duplicate, 9.6682s |
 | C4 | History4095 + corruption + verified Git source repair + continuation | PASS: corruption hash mismatch, no deletion, 4096 records after explicit repair, continuation/handoff |
 
 C1 uses medium growth setup and one interrupted eligible request; recovery returns
 `rolled-back`, then explicit submit completes it. C2 starts a real recovery child,
-waits for its signal, observes child exit74, explicitly recovers, then dispatches the
-16-item batch and resumes the interrupted request. C3 crashes after receipt creation;
+waits for its signal, observes child exit74, explicitly recovers, starts the 16 concurrent children before the recovery child completes, then explicitly
+recovers and resumes the interrupted request; the denominator is 17 including the interrupted request. C3 crashes after receipt creation;
 recovery returns `finalized`; concurrent replay attempts are explicit and all reject
 duplicate plan. C4 alters one declared segment, gets
 `TASK_LEDGER_V2_SEGMENT_HASH_OR_SIZE_MISMATCH`, restores exact bytes from an acknowledged
@@ -43,7 +43,7 @@ The current C4 record was produced before the final compound source edit and mus
 rerun after checkpoint if its source hash does not match. No claim is promoted from
 stale output. Hosted/cross-platform/package/release evidence remains separate.
 
-Final Review is correlated. C1–C4 PASS is a compound candidate, not Root A/B or phase
-PASS: W-real repetitions, supported tuple matrix, package/update clean-tree checks,
-hosted semantics and cumulative review remain required. No runtime resolver/router,
+Final Review is correlated. C1–C4 PASS, W-real PASS, package/update checks, and the local
+portability aggregate are the AOS19 local verification candidate; Team Lead cumulative review
+and acceptance remain required. Hosted/cross-platform/release claims remain outside this candidate. No runtime resolver/router,
 AOS18 D0, NotebookLM implementation or AOS20 opening is included.

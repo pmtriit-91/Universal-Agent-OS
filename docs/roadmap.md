@@ -767,7 +767,7 @@ Exit gate:
 
 ### AOS-19 — Scale, resilience và portability
 
-Trạng thái **OPENED / ACTIVE**, frozen authority `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`.
+Trạng thái **LOCAL-VERIFIED CANDIDATE — PENDING TEAM LEAD ACCEPTANCE**, frozen authority `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`.
 [Charter](evolution/aos-19/phase-charter.md) materialize V2 bounded technical autonomy.
 
 **PHASE ESSENCE:** Preserve useful progress and canonical owner work under declared
@@ -789,7 +789,7 @@ implementation CONDITIONAL; không connector phase-wide dependency, field maturi
 Exit: measured workload/budget và useful-progress oracle PASS; acknowledged work preserved,
 partial/replay reconciled, roots và compound suite PASS; environment evidence match claims,
 package/recovery/cumulative review và owned deferrals/handoff. Hosted không gate local-only
-claims; verified release theo policy. Team Lead giữ canonical acceptance; AOS20 UNOPENED.
+claims; verified release theo policy. V0 evidence tại `docs/evolution/aos-19/evidence/v0-verification.json`; Team Lead giữ canonical acceptance và AOS20 UNOPENED.
 
 ### AOS-20 — Control Center và cá nhân hóa
 

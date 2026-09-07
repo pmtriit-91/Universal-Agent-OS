@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "phase": "AOS19",
+  "run_date": "2026-09-07",
+  "status": "LOCAL_VERIFIED_CANDIDATE_PENDING_TEAM_LEAD_ACCEPTANCE",
+  "w_real": {
+    "required_runs": 3,
+    "fresh_process_runs": 3,
+    "warm_same_process_runs": 3,
+    "attempts": [
+      {
+        "return_code": 0,
+        "duration_seconds": 33.22,
+        "ok": true,
+        "identity": {
+          "head": "52606b5173eb6e3142d635a38b543a2827242609",
+          "tracked_files": 2091,
+          "worktree": "",
+          "tracked_bytes_sha256": "db0dddf04f3b32640742f32947a99a9271e062b4b4b9a97ebe10d6ed14a3c55b"
+        },
+        "source_unchanged": true,
+        "results": [
+          {
+            "mode": "fresh-process",
+            "operation": "orientation",
+            "seconds": 0.8705,
+            "valid": true,
+            "warnings": 0,
+            "summary": null,
+            "resources": {
+              "complete": true,
+              "subprocesses": 59,
+              "children_accounted": 59,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 29933568,
+              "rss_upper_bound_bytes": 46432256,
+              "cpu_seconds": 0.794562,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 49960,
+            "budget_seconds": 5,
+            "ok": true
+          },
+          {
+            "mode": "fresh-process",
+            "operation": "deep",
+            "seconds": 18.3705,
+            "valid": true,
+            "warnings": 23,
+            "summary": {
+              "receipts": 658,
+              "legacy_receipts": 25,
+              "git_durable_receipts": 633,
+              "evidence_references": 4079,
+              "recoverable_references": 4056,
+              "legacy_recoverable_references": 146,
+              "unrecoverable_references": 23
+            },
+            "resources": {
+              "complete": true,
+              "subprocesses": 790,
+              "children_accounted": 790,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 36847616,
+              "rss_upper_bound_bytes": 129728512,
+              "cpu_seconds": 17.586928,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 2204537,
+            "budget_seconds": 30,
+            "ok": true
+          },
+          {
+            "mode": "warm-same-process",
+            "operation": "orientation",
+            "seconds": 0.8085,
+            "valid": true,
+            "warnings": 0,
+            "summary": null,
+            "resources": {
+              "complete": true,
+              "subprocesses": 59,
+              "children_accounted": 59,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 42450944,
+              "rss_upper_bound_bytes": 58867712,
+              "cpu_seconds": 0.7454690000000004,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 49960,
+            "budget_seconds": 5,
+            "ok": true
+          },
+          {
+            "mode": "warm-same-process",
+            "operation": "deep",
+            "seconds": 12.3751,
+            "valid": true,
+            "warnings": 23,
+            "summary": {
+              "receipts": 658,
+              "legacy_receipts": 25,
+              "git_durable_receipts": 633,
+              "evidence_references": 4079,
+              "recoverable_references": 4056,
+              "legacy_recoverable_references": 146,
+              "unrecoverable_references": 23
+            },
+            "resources": {
+              "complete": true,
+              "subprocesses": 652,
+              "children_accounted": 652,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 42516480,
+              "rss_upper_bound_bytes": 123518976,
+              "cpu_seconds": 11.658338999999998,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 2204537,
+            "budget_seconds": 30,
+            "ok": true
+          }
+        ],
+        "environment": {
+          "system": "Darwin",
+          "machine": "arm64",
+          "python": "3.14.6",
+          "git": "git version 2.50.1 (Apple Git-155)"
+        },
+        "claims": {
+          "os_page_cache_cold": false,
+          "public_summary_output": false,
+          "api": "validate_manifest without handoffs; validate_handoffs uncached"
+        }
+      },
+      {
+        "return_code": 0,
+        "duration_seconds": 30.865,
+        "ok": true,
+        "identity": {
+          "head": "52606b5173eb6e3142d635a38b543a2827242609",
+          "tracked_files": 2091,
+          "worktree": "",
+          "tracked_bytes_sha256": "db0dddf04f3b32640742f32947a99a9271e062b4b4b9a97ebe10d6ed14a3c55b"
+        },
+        "source_unchanged": true,
+        "results": [
+          {
+            "mode": "fresh-process",
+            "operation": "orientation",
+            "seconds": 0.7839,
+            "valid": true,
+            "warnings": 0,
+            "summary": null,
+            "resources": {
+              "complete": true,
+              "subprocesses": 59,
+              "children_accounted": 59,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 29589504,
+              "rss_upper_bound_bytes": 46088192,
+              "cpu_seconds": 0.7168840000000001,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 49960,
+            "budget_seconds": 5,
+            "ok": true
+          },
+          {
+            "mode": "fresh-process",
+            "operation": "deep",
+            "seconds": 17.1114,
+            "valid": true,
+            "warnings": 23,
+            "summary": {
+              "receipts": 658,
+              "legacy_receipts": 25,
+              "git_durable_receipts": 633,
+              "evidence_references": 4079,
+              "recoverable_references": 4056,
+              "legacy_recoverable_references": 146,
+              "unrecoverable_references": 23
+            },
+            "resources": {
+              "complete": true,
+              "subprocesses": 790,
+              "children_accounted": 790,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 36847616,
+              "rss_upper_bound_bytes": 129794048,
+              "cpu_seconds": 16.595508,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 2204537,
+            "budget_seconds": 30,
+            "ok": true
+          },
+          {
+            "mode": "warm-same-process",
+            "operation": "orientation",
+            "seconds": 0.7756,
+            "valid": true,
+            "warnings": 0,
+            "summary": null,
+            "resources": {
+              "complete": true,
+              "subprocesses": 59,
+              "children_accounted": 59,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 42434560,
+              "rss_upper_bound_bytes": 58851328,
+              "cpu_seconds": 0.7156359999999996,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 49960,
+            "budget_seconds": 5,
+            "ok": true
+          },
+          {
+            "mode": "warm-same-process",
+            "operation": "deep",
+            "seconds": 11.9058,
+            "valid": true,
+            "warnings": 23,
+            "summary": {
+              "receipts": 658,
+              "legacy_receipts": 25,
+              "git_durable_receipts": 633,
+              "evidence_references": 4079,
+              "recoverable_references": 4056,
+              "legacy_recoverable_references": 146,
+              "unrecoverable_references": 23
+            },
+            "resources": {
+              "complete": true,
+              "subprocesses": 652,
+              "children_accounted": 652,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 42434560,
+              "rss_upper_bound_bytes": 123600896,
+              "cpu_seconds": 11.307972,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 2204537,
+            "budget_seconds": 30,
+            "ok": true
+          }
+        ],
+        "environment": {
+          "system": "Darwin",
+          "machine": "arm64",
+          "python": "3.14.6",
+          "git": "git version 2.50.1 (Apple Git-155)"
+        },
+        "claims": {
+          "os_page_cache_cold": false,
+          "public_summary_output": false,
+          "api": "validate_manifest without handoffs; validate_handoffs uncached"
+        }
+      },
+      {
+        "return_code": 0,
+        "duration_seconds": 30.889,
+        "ok": true,
+        "identity": {
+          "head": "52606b5173eb6e3142d635a38b543a2827242609",
+          "tracked_files": 2091,
+          "worktree": "",
+          "tracked_bytes_sha256": "db0dddf04f3b32640742f32947a99a9271e062b4b4b9a97ebe10d6ed14a3c55b"
+        },
+        "source_unchanged": true,
+        "results": [
+          {
+            "mode": "fresh-process",
+            "operation": "orientation",
+            "seconds": 0.8956,
+            "valid": true,
+            "warnings": 0,
+            "summary": null,
+            "resources": {
+              "complete": true,
+              "subprocesses": 59,
+              "children_accounted": 59,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 29704192,
+              "rss_upper_bound_bytes": 46284800,
+              "cpu_seconds": 0.7717700000000001,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 49960,
+            "budget_seconds": 5,
+            "ok": true
+          },
+          {
+            "mode": "fresh-process",
+            "operation": "deep",
+            "seconds": 16.8246,
+            "valid": true,
+            "warnings": 23,
+            "summary": {
+              "receipts": 658,
+              "legacy_receipts": 25,
+              "git_durable_receipts": 633,
+              "evidence_references": 4079,
+              "recoverable_references": 4056,
+              "legacy_recoverable_references": 146,
+              "unrecoverable_references": 23
+            },
+            "resources": {
+              "complete": true,
+              "subprocesses": 790,
+              "children_accounted": 790,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 36716544,
+              "rss_upper_bound_bytes": 129499136,
+              "cpu_seconds": 16.426288999999997,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 2204537,
+            "budget_seconds": 30,
+            "ok": true
+          },
+          {
+            "mode": "warm-same-process",
+            "operation": "orientation",
+            "seconds": 0.8053,
+            "valid": true,
+            "warnings": 0,
+            "summary": null,
+            "resources": {
+              "complete": true,
+              "subprocesses": 59,
+              "children_accounted": 59,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 42303488,
+              "rss_upper_bound_bytes": 58802176,
+              "cpu_seconds": 0.7411039999999999,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 49960,
+            "budget_seconds": 5,
+            "ok": true
+          },
+          {
+            "mode": "warm-same-process",
+            "operation": "deep",
+            "seconds": 12.1116,
+            "valid": true,
+            "warnings": 23,
+            "summary": {
+              "receipts": 658,
+              "legacy_receipts": 25,
+              "git_durable_receipts": 633,
+              "evidence_references": 4079,
+              "recoverable_references": 4056,
+              "legacy_recoverable_references": 146,
+              "unrecoverable_references": 23
+            },
+            "resources": {
+              "complete": true,
+              "subprocesses": 652,
+              "children_accounted": 652,
+              "rss_scope": "worker-max-plus-overlapping-direct-child-lifetime-maxima",
+              "self_peak_rss_bytes": 42713088,
+              "rss_upper_bound_bytes": 123994112,
+              "cpu_seconds": 11.439901,
+              "filesystem_input_ops": 0,
+              "filesystem_output_ops": 0,
+              "filesystem_scope": "getrusage input/output operations; cache-dependent, not logical bytes"
+            },
+            "raw_api_output_bytes": 2204537,
+            "budget_seconds": 30,
+            "ok": true
+          }
+        ],
+        "environment": {
+          "system": "Darwin",
+          "machine": "arm64",
+          "python": "3.14.6",
+          "git": "git version 2.50.1 (Apple Git-155)"
+        },
+        "claims": {
+          "os_page_cache_cold": false,
+          "public_summary_output": false,
+          "api": "validate_manifest without handoffs; validate_handoffs uncached"
+        }
+      }
+    ],
+    "budgets_seconds": {
+      "orientation": 5,
+      "deep": 30
+    },
+    "rss_upper_bound_bytes_max": 129794048,
+    "source_unchanged": true
+  },
+  "portability": {
+    "status": "completed",
+    "conclusion": "success",
+    "passed": 83,
+    "total": 83,
+    "failure_count": 0,
+    "automatic_retries": 0,
+    "summary_path": ".agents/_runtime/aos19-full/v0-portability.json",
+    "claim": "same-host local portability harness only"
+  },
+  "compound": {
+    "cases": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "status": "PASS",
+    "evidence": "compound-verification.json",
+    "claim": "local same-host cooperative only"
+  },
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.14.6",
+    "git": "2.50.1 Apple Git-155"
+  },
+  "deferred": [
+    "hosted verification",
+    "cross-platform verification",
+    "verified release",
+    "NotebookLM implementation/debt closure",
+    "AOS21 field evidence"
+  ],
+  "implementation_scope": "No resolver/router behavior, AOS18 D0, analytical store, distributed scope, or AOS20 opening changed."
+}

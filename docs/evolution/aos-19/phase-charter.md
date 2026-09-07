@@ -21,7 +21,7 @@ nhận task khi không còn slot terminalize; full liveness/compound vẫn cần
 R0 [bounded submission](analysis/bounded-submission-decision.md): public confirmed
 new-record path,16-work contention failure đã remediate backoff; compound/V0 còn required.
 
-Trạng thái: **OPENED / ACTIVE**, ngày 2026-09-06. Không completed/accepted/closed.
+Trạng thái: **V0 LOCAL-VERIFIED CANDIDATE — PENDING TEAM LEAD ACCEPTANCE**, ngày 2026-09-07. Không completed/accepted/closed.
 Authority: `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`, Owner cho phép V2 Codex-first
 bounded technical autonomy, opening, implementation trong frozen roots, governed
 transactions, bounded commit/push `origin/main`, claim-relative hosted verification.
