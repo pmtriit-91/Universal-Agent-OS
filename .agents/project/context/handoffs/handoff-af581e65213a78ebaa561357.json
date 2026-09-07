@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-af581e65213a78ebaa561357",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-browser-verification",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "a8260c8a3e5fc975ef1f8eee778a27c3f836d9e4",
+  "created_at": "2026-09-07T07:36:18Z",
+  "verified_outcomes": [
+    "An actual localhost browser renders bounded orientation, current explanation, supported settings review controls, explicit confirmation gates, recovery status and client support limits."
+  ],
+  "unresolved_risks": [
+    "No real-project mutation is applied during browser verification; exact effect remains established by isolated HTTP transaction fixtures."
+  ],
+  "next_action": "Run cumulative review, close R0, and produce V0 local-verified candidate evidence for Team Lead acceptance.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/evidence/browser-journey.json",
+      "sha256": "36c3e18c73658785e0a799f62a188b6b72d9ecea3a8ebd95d76fe788ae7c8d61",
+      "git_commit": "a8260c8a3e5fc975ef1f8eee778a27c3f836d9e4"
+    },
+    {
+      "path": "docs/evolution/aos-20/decisions/owner-client-journeys.md",
+      "sha256": "a6be3deee5234a9857fe31362a5084c581169fed8ed646368f396fe5871127dd",
+      "git_commit": "a8260c8a3e5fc975ef1f8eee778a27c3f836d9e4"
+    }
+  ],
+  "content_sha256": "4600438c3886e904538b5b7937f17616086dc0fd5c110f34c72ca56a8915d09a"
+}
