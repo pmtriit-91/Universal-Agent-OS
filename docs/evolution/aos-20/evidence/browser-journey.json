@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "phase": "AOS20",
+  "workstep": "R0",
+  "observed_at": "2026-09-07",
+  "client": "actual Chrome extension browser against localhost HTTP server",
+  "source_head": "116bff9075dcc76cfeaf1b0ae761a1394daf3a86",
+  "scope": "repository-local and clean isolated repository fixture",
+  "mutation_policy": "no reviewed effect applied during browser verification",
+  "results": [
+    {
+      "id": "BR-01-ACTUAL-PROJECT-ORIENT",
+      "passed": true,
+      "evidence": {
+        "project": "universal-agent-os",
+        "freshness": "FRESH",
+        "coherence": "COHERENCE_UNVERIFIED",
+        "phase_authority": "PROJECT_DECLARED",
+        "recovery": "NONE_OBSERVED",
+        "process_liveness": "UNKNOWN",
+        "bounded_source_count": 5
+      }
+    },
+    {
+      "id": "BR-02-ACTUAL-PROJECT-EXPLAIN",
+      "passed": true,
+      "evidence": {
+        "topic": "settings",
+        "temporality": "CURRENT_OBSERVATION",
+        "coherence": "CURRENT_SOURCE",
+        "verdict": "REVIEW_AVAILABLE",
+        "reason": "SUPPORTED_CONSUMERS_VERIFIED",
+        "source": "project/skill-config.json"
+      }
+    },
+    {
+      "id": "BR-03-DIRTY-WORKTREE-FAIL-CLOSED",
+      "passed": true,
+      "evidence": {
+        "result": "DIRTY_GIT",
+        "review_created": false,
+        "effect_applied": false,
+        "cause": "governed browser-evidence task was active in the production worktree"
+      }
+    },
+    {
+      "id": "BR-04-CLEAN-FIXTURE-EXACT-SETTINGS-REVIEW",
+      "passed": true,
+      "evidence": {
+        "project": "fixture-project",
+        "domain": "settings",
+        "operation": "project-settings-update",
+        "plan_version_present": true,
+        "effect_sha256_present": true,
+        "field": "budgets.max_snapshot_bytes",
+        "before": 10485760,
+        "after": 10485761,
+        "consequence": "ASSEMBLY_SNAPSHOT_BYTE_LIMIT"
+      }
+    },
+    {
+      "id": "BR-05-CONFIRMATION-GATE",
+      "passed": true,
+      "evidence": {
+        "apply_enabled_before_confirmation": false,
+        "apply_enabled_after_confirmation": true,
+        "confirmation_cleared_after_check": true,
+        "effect_applied": false
+      }
+    },
+    {
+      "id": "BR-06-LOST-RESPONSE-LOOKUP-NO-REPLAY",
+      "passed": true,
+      "evidence": {
+        "lookup_before_apply": "OUTCOME_UNKNOWN_DO_NOT_REPLAY",
+        "apply_remained_disabled": true,
+        "effect_applied": false
+      }
+    },
+    {
+      "id": "BR-07-RECOVERY-ABSENCE-EXPLICIT",
+      "passed": true,
+      "evidence": {
+        "state": "NONE_OBSERVED",
+        "review_button_enabled": false,
+        "apply_button_enabled": false
+      }
+    },
+    {
+      "id": "BR-08-CLIENT-SUPPORT-EXPLICIT",
+      "passed": true,
+      "evidence": {
+        "orient": {"web": "SUPPORTED", "cli": "SUPPORTED", "mcp": "SUPPORTED"},
+        "explain": {"web": "SUPPORTED", "cli": "SUPPORTED", "mcp": "SUPPORTED"},
+        "reviewed_settings_mcp": "UNSUPPORTED_READ_ONLY_ADAPTER",
+        "reviewed_recovery_mcp": "UNSUPPORTED_READ_ONLY_ADAPTER"
+      }
+    },
+    {
+      "id": "BR-09-PAGE-CONSOLE",
+      "passed": true,
+      "evidence": {
+        "application_origin_errors": 0,
+        "application_origin_warnings": 0,
+        "excluded_external_noise": "Chrome extension locator warning only"
+      }
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "total": 9,
+    "status": "PASS",
+    "limitations": [
+      "settings exact effect is established by isolated HTTP transaction fixtures, not this browser run",
+      "no pending recovery journal existed in the browser fixture",
+      "hosted, cross-platform, multi-host and field behavior are not tested"
+    ]
+  }
+}

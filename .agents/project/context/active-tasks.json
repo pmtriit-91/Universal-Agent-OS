@@ -1,7 +1,23 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos20-r0-browser-verification",
+      "title": "AOS20 R0 — verify actual Owner client journeys",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-20/evidence/browser-journey.json",
+        "docs/evolution/aos-20/decisions/owner-client-journeys.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "116bff9075dcc76cfeaf1b0ae761a1394daf3a86",
+      "status": "active",
+      "claimed_at": "2026-09-07T07:27:51Z",
+      "updated_at": "2026-09-07T07:27:51Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
