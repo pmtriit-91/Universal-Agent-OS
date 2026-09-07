@@ -1,0 +1,1279 @@
+{
+  "schema_version": 1,
+  "phase": "AOS20",
+  "state": "LOCAL_VERIFIED_CANDIDATE_PENDING_CUMULATIVE_REVIEW",
+  "base_head": "89d3cc2dfbe5ae543fc8a4ee182566086c43afa3",
+  "source_head": "87634755933f083401b5a2c025b36352d1ea7360",
+  "source_hashes": {
+    ".agents/_tools/agent_os_cli.py": "6566eb770d356fc020dbb9fbeb53d82ed1d9af9674591d9ecd754c9951736a08",
+    ".agents/_tools/agent_os_context_memory.py": "579785c9ee6ce5827870cef72d47bb6420a03e90f573ad05ff06952df856b57b",
+    ".agents/_tools/agent_os_control_center.py": "9ab1b68c53b5a3e643407f5e9df3f38117662127401eff58f193df741612dca6",
+    ".agents/_tools/agent_os_domain.py": "460d47a713ab90dfa8f56ed35aeac31616e39653f81ad9750e3410e942a95252",
+    ".agents/_tools/agent_os_mcp_server.py": "270e98cf3140cc156d2460508a8787c459fc6bc73114b9cd8bb6111665866b99",
+    ".agents/_tools/agent_os_transactions.py": "b70b0fd41ed30cf2dbb3a51f33b15254d08caf5a702293f7013ccf69660300b4",
+    ".agents/_tools/context_memory/recovery.py": "3abdd98cd776ac76f2de19e657b3064d1ec03ee62af56c98c5d21bfa4ffb7690",
+    ".agents/_tools/context_memory/test_recovery_review.py": "e3ea4abcc2a5a667fb1b0d8d334795423eda7a5dda203a1e554fe505a988beef",
+    ".agents/_tools/control_center/baseline_probe.py": "96e550e3b00f3efe58ff62f9216a6370d25633bfcf5dcb299984f46391f97cd6",
+    ".agents/_tools/control_center/observation.py": "605926ec61efa4ed09a5e985faefa8a11f4f3f07341019e764a43ac84bde5dcd",
+    ".agents/_tools/control_center/owner_surface.py": "58c6a0c01ed41ba2c3ca6add969aac7b418f6fc7e1285274949a6be778668740",
+    ".agents/_tools/control_center/read_projection.py": "e39685502fc55fdaf0835da681f8bf97965e6b3f1e600dcf5b6061317c20e5e9",
+    ".agents/_tools/control_center/settings_review.py": "0a9eba24cf75e90bcea5840785d4e1d96b64da42e1b91a8e4c13832c216a79d4",
+    ".agents/_tools/control_center/test_http_semantics.py": "8a1b0f7b4b95dc4b25b5ec24fe216f076892e3f7ddcb8bd57a87508473317750",
+    ".agents/_tools/control_center/test_journey_correction.py": "645a8267d0d98740d7573334a491552773a4dfb4d8363ba73a114667d1a19267",
+    ".agents/_tools/control_center/test_observation.py": "c9489dbf72c43b79737ebdd79db9cfff3f799e29448fbbe341c67b46fb851244",
+    ".agents/_tools/control_center/test_owner_client.py": "ed58285084961332cfbe68ebbef63f36b8168b3a5aef5f13bd54fe557e643fef",
+    ".agents/_tools/control_center/test_owner_surfaces.py": "e91939ac5815f40059ac348d399090cd9e839ac221fad452bc15b738f404ca29",
+    ".agents/_tools/control_center/test_read_projection.py": "b37c84db8d4154f4408d35faaa301ade93ac76bead50dbb320786e0452c3cc0c",
+    ".agents/_tools/control_center/test_security_contracts.py": "f048ed4ba1ce8b407708438f976f82923a3aadf47d1777842752e7674e757164",
+    ".agents/_tools/control_center/test_settings_review.py": "288c42d81eb9dff3e76c05c901c54a1a4407177b4aa55ac175952c3e10fe5ae9",
+    ".agents/_tools/control_center/topology.json": "3df1d10035a278ec493b08c8e4ffb841d251f1aac9012aed08a322d9b982515a",
+    ".agents/control-center/README.md": "0adadb75ff0ffb2724ff38274939c7363ad2b46b43d4eed0a4dd41a8414413ee",
+    ".agents/control-center/app.js": "520845c429926232e14ac596b59b5e8f278703d5309d40ad52a92c3f32065b32",
+    ".agents/control-center/index.html": "458f83c749016edc921b2210c48ef35e2387e287018564b07ba09ebeec4e2eb3",
+    ".agents/control-center/styles.css": "c7d2b143b2702f46857b0f1d335b7339879530f05cc99661611f900d723645c1"
+  },
+  "inherited_bytes_unchanged": {
+    ".agents/core": true,
+    ".agents/routing": true,
+    "docs/evolution/aos-18": true,
+    "docs/evolution/aos-19": true,
+    ".agents/_tools/agent_os_resolver.py": true,
+    ".agents/_tools/multi_agent_orchestration": true,
+    ".agents/_tools/governed_learning": true
+  },
+  "critic_relation": "correlated-executor",
+  "verification": [
+    {
+      "name": "baseline",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/baseline_probe.py"
+      ],
+      "source_sha256": "96e550e3b00f3efe58ff62f9216a6370d25633bfcf5dcb299984f46391f97cd6",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.638,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "schema_version": 1,
+        "phase": "AOS20",
+        "complete": true,
+        "source_unchanged": true,
+        "classification": "NO_BASELINE_GAP_OBSERVED",
+        "source_head": "87634755933f083401b5a2c025b36352d1ea7360",
+        "source_hashes": {
+          "_tools/agent_os_control_center.py": "9ab1b68c53b5a3e643407f5e9df3f38117662127401eff58f193df741612dca6",
+          "_tools/agent_os_domain.py": "460d47a713ab90dfa8f56ed35aeac31616e39653f81ad9750e3410e942a95252",
+          "control-center/app.js": "520845c429926232e14ac596b59b5e8f278703d5309d40ad52a92c3f32065b32",
+          "_tools/agent_os_transactions.py": "b70b0fd41ed30cf2dbb3a51f33b15254d08caf5a702293f7013ccf69660300b4",
+          "_tools/context_memory/recovery.py": "3abdd98cd776ac76f2de19e657b3064d1ec03ee62af56c98c5d21bfa4ffb7690",
+          "_tools/capability_lifecycle/transaction_engine.py": "14769c4a7bf8f295d050f2debaf5822632c8ecb87b78d349f36bd017a9a8ab9f",
+          "_tools/control_center/baseline_probe.py": "96e550e3b00f3efe58ff62f9216a6370d25633bfcf5dcb299984f46391f97cd6"
+        },
+        "observations": [
+          {
+            "id": "F01-project-root-mismatch",
+            "gap_observed": false,
+            "evidence_scope": "real constructor; injected service doubles",
+            "detail": "Remediated only when constructor rejects distinct service roots before serving."
+          },
+          {
+            "id": "F02-domain-inference",
+            "gap_observed": false,
+            "evidence_scope": "real HTTP dispatcher; no engine mutation",
+            "detail": "Same request switches service when memory plan file appears. No valid hash collision or wrong production effect established."
+          },
+          {
+            "id": "F03-raw-plan-disclosure",
+            "gap_observed": false,
+            "evidence_scope": "real HTTP queue serialization; synthetic file",
+            "detail": "Authenticated queue returns arbitrary private plan field without minimization. No external exfiltration claimed."
+          },
+          {
+            "id": "F04-recovery-target-unbound",
+            "gap_observed": false,
+            "evidence_scope": "real HTTP; recovery service double",
+            "detail": "Confirmation has no reviewed transaction/state/effect binding; service selects current journal. Engine safety not falsified."
+          },
+          {
+            "id": "F05-composite-no-witness",
+            "gap_observed": false,
+            "evidence_scope": "controlled sequential domain observations through current projection",
+            "detail": "Remediated only when composition discloses lack of joint witness or incompatibility."
+          },
+          {
+            "id": "F06-raw-review-and-settings-advertising",
+            "gap_observed": false,
+            "evidence_scope": "source observation; usability not measured",
+            "detail": "Diagnostic raw-object rendering and settings field control exist; execution consumer for default_mode not established by inventory."
+          }
+        ],
+        "claims": {
+          "production_exploit": false,
+          "actual_user_usability": false,
+          "hosted": false,
+          "production_project_mutation": false,
+          "critic_relation": "correlated-executor-with-correlated-source-review"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "name": "documentation",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/documentation_governance/test_documentation_governance.py"
+      ],
+      "source_sha256": "879adbea6ab95270338f0e27adef380b2457740ba18a32bdaa0714097c0d3f98",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.165,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 6,
+        "total": 6,
+        "cases": [
+          {
+            "id": "documentation-map-is-task-time-only",
+            "passed": true
+          },
+          {
+            "id": "portable-scaffold-is-not-project-authority",
+            "passed": true
+          },
+          {
+            "id": "planner-routes-documentation-before-creation",
+            "passed": true
+          },
+          {
+            "id": "reviewer-detects-documentation-drift",
+            "passed": true
+          },
+          {
+            "id": "notebooklm-proactive-activation-is-bounded",
+            "passed": true
+          },
+          {
+            "id": "research-routing-positive-and-negative",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "http",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_http_semantics.py"
+      ],
+      "source_sha256": "8a1b0f7b4b95dc4b25b5ec24fe216f076892e3f7ddcb8bd57a87508473317750",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 2.166,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 18,
+        "seconds": 2.049,
+        "results": [
+          {
+            "id": "bounded-read-shared-semantics",
+            "passed": true
+          },
+          {
+            "id": "owner-support-matrix-bounded",
+            "passed": true
+          },
+          {
+            "id": "owner-settings-allowlist",
+            "passed": true
+          },
+          {
+            "id": "owner-explanation-grounded",
+            "passed": true
+          },
+          {
+            "id": "legacy-broad-read-unsupported",
+            "passed": true
+          },
+          {
+            "id": "raw-queue-explicitly-unsupported",
+            "passed": true
+          },
+          {
+            "id": "plan-id-inference-removed",
+            "passed": true
+          },
+          {
+            "id": "settings-plan-returns-review-tuple",
+            "passed": true
+          },
+          {
+            "id": "domain-substitution-zero-effect",
+            "passed": true
+          },
+          {
+            "id": "reviewed-settings-exact-effect",
+            "passed": true
+          },
+          {
+            "id": "lost-response-lookup-no-replay",
+            "passed": true
+          },
+          {
+            "id": "generic-capability-recovery-unsupported",
+            "passed": true
+          },
+          {
+            "id": "legacy-memory-control-unsupported",
+            "passed": true
+          },
+          {
+            "id": "review-request-byte-bound",
+            "passed": true
+          },
+          {
+            "id": "recovery-review-via-owning-service",
+            "passed": true
+          },
+          {
+            "id": "recovery-effect-substitution-zero-effect",
+            "passed": true
+          },
+          {
+            "id": "reviewed-recovery-exact-effect",
+            "passed": true
+          },
+          {
+            "id": "cross-root-services-rejected",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "journey",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_journey_correction.py"
+      ],
+      "source_sha256": "645a8267d0d98740d7573334a491552773a4dfb4d8363ba73a114667d1a19267",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 1.755,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 12,
+        "results": [
+          {
+            "id": "settings-source-hash-is-file-hash",
+            "passed": true
+          },
+          {
+            "id": "no-false-composite-coherence",
+            "passed": true
+          },
+          {
+            "id": "settings-project-substitution-hidden",
+            "passed": true
+          },
+          {
+            "id": "invalid-consumer-value-not-advertised",
+            "passed": true
+          },
+          {
+            "id": "unvalidated-private-override-not-displayed",
+            "passed": true
+          },
+          {
+            "id": "dirty-git-explained-before-plan",
+            "passed": true
+          },
+          {
+            "id": "confirmation-zero-effect",
+            "passed": true
+          },
+          {
+            "id": "bounded-applied-receipt-with-real-effect",
+            "passed": true
+          },
+          {
+            "id": "duplicate-no-effect",
+            "passed": true
+          },
+          {
+            "id": "recovery-effect-without-raw-receipt",
+            "passed": true
+          },
+          {
+            "id": "mcp-explain-same-service-semantics",
+            "passed": true
+          },
+          {
+            "id": "cli-explain-real-entrypoint",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "observation",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_observation.py"
+      ],
+      "source_sha256": "c9489dbf72c43b79737ebdd79db9cfff3f799e29448fbbe341c67b46fb851244",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 2.282,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 9,
+        "results": [
+          {
+            "id": "bounded-existing-authority",
+            "passed": true
+          },
+          {
+            "id": "project-declared-phase-no-private-prose",
+            "passed": true
+          },
+          {
+            "id": "phase-evidence-stale-not-declared-current",
+            "passed": true
+          },
+          {
+            "id": "observed-change-mixed-no-authority",
+            "passed": true
+          },
+          {
+            "id": "oversize-source-bounded-failure",
+            "passed": true
+          },
+          {
+            "id": "symlink-source-rejected",
+            "passed": true
+          },
+          {
+            "id": "nonregular-source-no-block",
+            "passed": true
+          },
+          {
+            "id": "interrupted-condition-visible",
+            "passed": true
+          },
+          {
+            "id": "foreign-ledger-fails-closed",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "orchestration-adapters",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/multi_agent_orchestration/test_cli_mcp.py"
+      ],
+      "source_sha256": "871f43a55df622695399c89cd4d8f51b64098266e5618812cf6cbb328dc70ba5",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.204,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 20,
+        "total": 20,
+        "failed": []
+      },
+      "stderr": ""
+    },
+    {
+      "name": "owner-surfaces",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_owner_surfaces.py"
+      ],
+      "source_sha256": "e91939ac5815f40059ac348d399090cd9e839ac221fad452bc15b738f404ca29",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.67,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 14,
+        "seconds": 0.581,
+        "results": [
+          {
+            "id": "support-matrix-cli-mcp-parity",
+            "passed": true
+          },
+          {
+            "id": "mcp-mutations-explicitly-unsupported",
+            "passed": true
+          },
+          {
+            "id": "bounded-state-cli-mcp-parity",
+            "passed": true
+          },
+          {
+            "id": "owner-state-hides-free-text",
+            "passed": true
+          },
+          {
+            "id": "owner-state-bounded",
+            "passed": true
+          },
+          {
+            "id": "settings-cli-mcp-parity",
+            "passed": true
+          },
+          {
+            "id": "settings-allowlist-only",
+            "passed": true
+          },
+          {
+            "id": "settings-effects-explained",
+            "passed": true
+          },
+          {
+            "id": "mcp-warm-explicitly-unsupported",
+            "passed": true
+          },
+          {
+            "id": "mcp-task-history-explicitly-unsupported",
+            "passed": true
+          },
+          {
+            "id": "mcp-handoff-history-explicitly-unsupported",
+            "passed": true
+          },
+          {
+            "id": "mcp-catalog-declares-owner-support",
+            "passed": true
+          },
+          {
+            "id": "cli-review-input-fails-closed",
+            "passed": true
+          },
+          {
+            "id": "cli-recovery-review-fails-closed",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "package",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/release_packaging/test_release_package.py"
+      ],
+      "source_sha256": "1c95f4d94fb2dcc8fc8067b9df80a1cd16b222f02d2fa2f357f15b7da4f4d003",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 1.842,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 1,
+        "total": 1,
+        "results": [
+          {
+            "id": "manifest-only-release-package",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "phase-review",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/phase_review/test_phase_review_contract.py"
+      ],
+      "source_sha256": "24157d49513be3d0982c66a1dcf976f262951be16818f825c03253d783f17fae",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.1,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 6,
+        "total": 6,
+        "cases": [
+          {
+            "id": "normative-governance-authority",
+            "passed": true
+          },
+          {
+            "id": "boot-transition-block",
+            "passed": true
+          },
+          {
+            "id": "kernel-invariant",
+            "passed": true
+          },
+          {
+            "id": "reviewer-execution-contract",
+            "passed": true
+          },
+          {
+            "id": "routing-trigger",
+            "passed": true
+          },
+          {
+            "id": "source-bridge-and-maintenance-guard",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "projection",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_read_projection.py"
+      ],
+      "source_sha256": "b37c84db8d4154f4408d35faaa301ade93ac76bead50dbb320786e0452c3cc0c",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.026,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 11,
+        "results": [
+          {
+            "id": "all-fresh-without-witness",
+            "passed": true
+          },
+          {
+            "id": "durable-not-process-liveness",
+            "passed": true
+          },
+          {
+            "id": "metadata-and-legacy-nesting",
+            "passed": true
+          },
+          {
+            "id": "ok-never-upgrades-stale",
+            "passed": true
+          },
+          {
+            "id": "missing-currentness-not-healthy",
+            "passed": true
+          },
+          {
+            "id": "foreign-project-not-displayed",
+            "passed": true
+          },
+          {
+            "id": "comparable-source-version-drift",
+            "passed": true
+          },
+          {
+            "id": "sensitive-fields-not-returned",
+            "passed": true
+          },
+          {
+            "id": "visible-bound-disclosed",
+            "passed": true
+          },
+          {
+            "id": "malformed-and-oversize-metadata",
+            "passed": true
+          },
+          {
+            "id": "response-budget-fails-closed",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "reasoning-mcp",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/governed_reasoning/test_mcp.py"
+      ],
+      "source_sha256": "d9443d48ca651af5e7761d6dddc4a37542385dea433114e6a8cdfe9b68aba760",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.079,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 16,
+        "total": 16,
+        "cases": [
+          {
+            "id": "seven-tools-have-handlers-and-closed-input-schemas",
+            "passed": true
+          },
+          {
+            "id": "validate-preserves-service-result",
+            "passed": true
+          },
+          {
+            "id": "mcp-root-is-release-bound-not-cwd-derived",
+            "passed": true
+          },
+          {
+            "id": "plan-preserves-service-semantics",
+            "passed": true
+          },
+          {
+            "id": "challenge-preserves-service-semantics",
+            "passed": true
+          },
+          {
+            "id": "decision-preserves-service-semantics",
+            "passed": true
+          },
+          {
+            "id": "persist-only-plans-bounded-receipt-write",
+            "passed": true
+          },
+          {
+            "id": "apply-requires-literal-confirmation-before-service",
+            "passed": true
+          },
+          {
+            "id": "apply-forwards-explicit-confirmation",
+            "passed": true
+          },
+          {
+            "id": "recovery-requires-literal-confirmation-before-service",
+            "passed": true
+          },
+          {
+            "id": "recovery-forwards-explicit-confirmation",
+            "passed": true
+          },
+          {
+            "id": "terminal-recovery-refusal-is-not-rewritten",
+            "passed": true
+          },
+          {
+            "id": "invalid-normalization-envelopes-fail-before-service",
+            "passed": true
+          },
+          {
+            "id": "invalid-or-oversized-source-receipt-list-fails-before-service",
+            "passed": true
+          },
+          {
+            "id": "mcp-result-retains-reason-code-and-error-bit",
+            "passed": true
+          },
+          {
+            "id": "ambient-cwd-never-selects-authority-root",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "recovery-regression",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/context_memory/test_recovery.py"
+      ],
+      "source_sha256": "4b29d69542ee4f0ae4c39e7c60c469b9a403269efffacb86796591cb230ecfe3",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 11.381,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 16,
+        "results": [
+          {
+            "id": "first-write",
+            "passed": true
+          },
+          {
+            "id": "first-write-resume",
+            "passed": true
+          },
+          {
+            "id": "all-writes",
+            "passed": true
+          },
+          {
+            "id": "all-writes-resume",
+            "passed": true
+          },
+          {
+            "id": "receipt",
+            "passed": true
+          },
+          {
+            "id": "receipt-resume",
+            "passed": true
+          },
+          {
+            "id": "ack-preserved",
+            "passed": true
+          },
+          {
+            "id": "confirmation",
+            "passed": true
+          },
+          {
+            "id": "competing-apply-blocked",
+            "passed": true
+          },
+          {
+            "id": "foreign-plan",
+            "passed": true
+          },
+          {
+            "id": "live-lock",
+            "passed": true
+          },
+          {
+            "id": "recovery-crash-replay",
+            "passed": true
+          },
+          {
+            "id": "byte-conflict",
+            "passed": true
+          },
+          {
+            "id": "head-drift",
+            "passed": true
+          },
+          {
+            "id": "journal-tamper",
+            "passed": true
+          },
+          {
+            "id": "receipt-tamper",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "recovery-review",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/context_memory/test_recovery_review.py"
+      ],
+      "source_sha256": "e3ea4abcc2a5a667fb1b0d8d334795423eda7a5dda203a1e554fe505a988beef",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 3.398,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 10,
+        "seconds": 3.32,
+        "results": [
+          {
+            "id": "meaningful-bound-review",
+            "passed": true
+          },
+          {
+            "id": "confirmation-zero-effect",
+            "passed": true
+          },
+          {
+            "id": "same-id-cloned-root-rejected",
+            "passed": true
+          },
+          {
+            "id": "valid-new-journal-rejected",
+            "passed": true
+          },
+          {
+            "id": "valid-target-version-change-rejected",
+            "passed": true
+          },
+          {
+            "id": "fresh-review-rolls-back-exactly",
+            "passed": true
+          },
+          {
+            "id": "duplicate-no-second-effect",
+            "passed": true
+          },
+          {
+            "id": "receipt-changes-outcome-rejected",
+            "passed": true
+          },
+          {
+            "id": "reviewed-finalize-preserves-ack",
+            "passed": true
+          },
+          {
+            "id": "missing-acknowledged-receipt-no-review",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "security",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_security_contracts.py"
+      ],
+      "source_sha256": "f048ed4ba1ce8b407708438f976f82923a3aadf47d1777842752e7674e757164",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.632,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 14,
+        "total": 14,
+        "results": [
+          {
+            "id": "static-local-no-cdn-csp",
+            "passed": true
+          },
+          {
+            "id": "api-token-required",
+            "passed": true
+          },
+          {
+            "id": "authorized-read-is-minimized",
+            "passed": true
+          },
+          {
+            "id": "ui-domain-read-parity",
+            "passed": true
+          },
+          {
+            "id": "memory-ui-domain-read-parity",
+            "passed": true
+          },
+          {
+            "id": "wrong-token-rejected",
+            "passed": true
+          },
+          {
+            "id": "host-header-rejected",
+            "passed": true
+          },
+          {
+            "id": "mutation-origin-required",
+            "passed": true
+          },
+          {
+            "id": "cross-origin-rejected",
+            "passed": true
+          },
+          {
+            "id": "malformed-json-rejected",
+            "passed": true
+          },
+          {
+            "id": "reviewed-api-apply",
+            "passed": true
+          },
+          {
+            "id": "legacy-memory-mutation-unsupported",
+            "passed": true
+          },
+          {
+            "id": "session-expiry-enforced",
+            "passed": true
+          },
+          {
+            "id": "non-localhost-bind-rejected",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "settings",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_settings_review.py"
+      ],
+      "source_sha256": "288c42d81eb9dff3e76c05c901c54a1a4407177b4aa55ac175952c3e10fe5ae9",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 1.178,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 16,
+        "total": 16,
+        "results": [
+          {
+            "id": "meaningful-allowlisted-effect",
+            "passed": true
+          },
+          {
+            "id": "effect-applied-through-owner",
+            "passed": true
+          },
+          {
+            "id": "receipt-binds-review",
+            "passed": true
+          },
+          {
+            "id": "historical-result-is-bounded",
+            "passed": true
+          },
+          {
+            "id": "duplicate-no-second-effect",
+            "passed": true
+          },
+          {
+            "id": "lost-response-no-proof-no-replay",
+            "passed": true
+          },
+          {
+            "id": "transaction_domain-substitution-rejected",
+            "passed": true
+          },
+          {
+            "id": "project-substitution-rejected",
+            "passed": true
+          },
+          {
+            "id": "plan_version-substitution-rejected",
+            "passed": true
+          },
+          {
+            "id": "effects-substitution-rejected",
+            "passed": true
+          },
+          {
+            "id": "same-id-cloned-root-rejected",
+            "passed": true
+          },
+          {
+            "id": "actual-governed-consumer-effect",
+            "passed": true
+          },
+          {
+            "id": "consumer-state-drift-rejects-old-review",
+            "passed": true
+          },
+          {
+            "id": "changed-target-requires-new-review",
+            "passed": true
+          },
+          {
+            "id": "unproven-consumer-unsupported",
+            "passed": true
+          },
+          {
+            "id": "hard-safety-not-personalization",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "static-client",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_owner_client.py"
+      ],
+      "source_sha256": "ed58285084961332cfbe68ebbef63f36b8168b3a5aef5f13bd54fe557e643fef",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.029,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "total": 16,
+        "results": [
+          {
+            "id": "five-bounded-journeys",
+            "passed": true
+          },
+          {
+            "id": "no-raw-json-textarea",
+            "passed": true
+          },
+          {
+            "id": "no-broad-diagnostic-surface",
+            "passed": true
+          },
+          {
+            "id": "client-uses-owner-api-only",
+            "passed": true
+          },
+          {
+            "id": "legacy-api-not-called",
+            "passed": true
+          },
+          {
+            "id": "untrusted-data-never-innerhtml",
+            "passed": true
+          },
+          {
+            "id": "token-removed-from-url",
+            "passed": true
+          },
+          {
+            "id": "settings-review-before-apply",
+            "passed": true
+          },
+          {
+            "id": "recovery-review-before-apply",
+            "passed": true
+          },
+          {
+            "id": "settings-explicit-confirmation",
+            "passed": true
+          },
+          {
+            "id": "recovery-explicit-confirmation",
+            "passed": true
+          },
+          {
+            "id": "lost-response-lookup-no-replay",
+            "passed": true
+          },
+          {
+            "id": "temporality-rendered",
+            "passed": true
+          },
+          {
+            "id": "bounded-rendering",
+            "passed": true
+          },
+          {
+            "id": "field-ranges-present",
+            "passed": true
+          },
+          {
+            "id": "limitations-disclosed",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "transaction-regression",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/control_center/test_transaction_contracts.py"
+      ],
+      "source_sha256": "87af3efb933bf6fd05596772b945fcb040ffebe3393c708b39183fec1acd2fc2",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 1.548,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 10,
+        "total": 10,
+        "results": [
+          {
+            "id": "settings-plan-apply",
+            "passed": true
+          },
+          {
+            "id": "hard-safety-cannot-be-disabled",
+            "passed": true
+          },
+          {
+            "id": "dirty-git-rejected",
+            "passed": true
+          },
+          {
+            "id": "stale-head-rejected",
+            "passed": true
+          },
+          {
+            "id": "stale-target-rejected",
+            "passed": true
+          },
+          {
+            "id": "expired-plan-rejected",
+            "passed": true
+          },
+          {
+            "id": "concurrent-plan-invalidated",
+            "passed": true
+          },
+          {
+            "id": "post-write-failure-rolls-back",
+            "passed": true
+          },
+          {
+            "id": "confirmation-required",
+            "passed": true
+          },
+          {
+            "id": "tampered-plan-rejected",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "name": "update",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        ".agents/_tools/lifecycle/test_update_transaction_integration.py"
+      ],
+      "source_sha256": "1e4768b9f9227004cab9dd5c79a18e4d83d0036f3511e2aaee34ae73c3e0deaa",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 54.808,
+      "supervisor_limit_seconds": 120,
+      "heartbeat_seconds": 10,
+      "automatic_retries": 0,
+      "ok": true,
+      "result": {
+        "ok": true,
+        "passed": 2,
+        "total": 2,
+        "results": [
+          {
+            "id": "package-apply-explicit-rollback-preserves-live-history-admissions-retirement",
+            "passed": true
+          },
+          {
+            "id": "package-apply-failure-auto-rollback-preserves-live-history-admissions-retirement",
+            "passed": true
+          }
+        ]
+      },
+      "stderr": ""
+    }
+  ],
+  "cli_effects": {
+    "ok": true,
+    "total": 6,
+    "fixture_seam": "real CLI main/argparse with services injected to isolated actual Git-backed repositories",
+    "results": [
+      {
+        "id": "cli-confirmation",
+        "passed": true
+      },
+      {
+        "id": "cli-settings-exact-effect",
+        "passed": true
+      },
+      {
+        "id": "cli-duplicate",
+        "passed": true
+      },
+      {
+        "id": "cli-result",
+        "passed": true
+      },
+      {
+        "id": "cli-recovery-confirmation",
+        "passed": true
+      },
+      {
+        "id": "cli-recovery-exact-effect",
+        "passed": true
+      }
+    ]
+  },
+  "actual_client_evidence": "docs/evolution/aos-20/evidence/client-effects.json",
+  "claims": {
+    "team_lead_acceptance": false,
+    "canonical_acceptance": false,
+    "verified_release": false,
+    "hosted": false,
+    "cross_platform": false,
+    "actual_user_comprehension": false,
+    "new_analytical_store": false,
+    "aos21_opened": false
+  },
+  "reuse_policy": "Each source-bound shard ran once in V0; baseline observation is not a runtime test count. Historical narrow/failing observations remain in original artifacts."
+}

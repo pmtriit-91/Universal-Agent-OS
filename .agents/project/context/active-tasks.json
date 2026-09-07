@@ -1,7 +1,23 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "aos20-v0-matched-verification",
+      "title": "AOS20 V0 — matched verification and claim evidence",
+      "owner": "codex",
+      "scope": [
+        "docs/evolution/aos-20/evidence/v0-verification.json",
+        "docs/evolution/aos-20/evidence/remediated-counterexamples.json",
+        "docs/evolution/aos-20/analysis/v0-claim-matrix.md"
+      ],
+      "base_commit": "87634755933f083401b5a2c025b36352d1ea7360",
+      "status": "active",
+      "claimed_at": "2026-09-07T12:29:16Z",
+      "updated_at": "2026-09-07T12:29:16Z",
+      "evidence": []
+    }
+  ],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
