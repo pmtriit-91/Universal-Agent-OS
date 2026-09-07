@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000587",
+  "sequence": 587,
+  "records": [
+    {
+      "id": "aos20-r0-http-owner-boundary",
+      "title": "AOS20 R0 — enforce bounded Owner HTTP boundary",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/control_center/owner_surface.py",
+        ".agents/_tools/agent_os_control_center.py",
+        ".agents/_tools/control_center/test_http_semantics.py",
+        ".agents/_tools/control_center/test_security_contracts.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evolution/aos-20/decisions/owner-http-boundary.md"
+      ],
+      "base_commit": "5171ee4696d980d8c60eba0d43227bf36ee76fa3",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T07:17:17Z",
+      "updated_at": "2026-09-07T07:20:02Z",
+      "evidence": [
+        "docs/evolution/aos-20/decisions/owner-http-boundary.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000586",
+  "successor": null
+}

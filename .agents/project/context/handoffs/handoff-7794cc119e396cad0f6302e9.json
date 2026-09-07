@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "handoff-7794cc119e396cad0f6302e9",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-r0-http-owner-boundary",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "5171ee4696d980d8c60eba0d43227bf36ee76fa3",
+  "created_at": "2026-09-07T07:20:02Z",
+  "verified_outcomes": [
+    "Control Center HTTP exposes bounded orient, explain, settings, and recovery semantics; broad legacy reads and controls fail explicitly; all JSON responses are byte-bounded."
+  ],
+  "unresolved_risks": [
+    "Static client still targets legacy forms until the immediately following frontend task."
+  ],
+  "next_action": "Replace the static client with J1-J4 Owner journeys and verify it in a real local browser.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/decisions/owner-http-boundary.md",
+      "sha256": "3f07f6a0edcd3c8c7841611f6a72b4fcf984164f675a0262daff66759e77fabb",
+      "git_commit": "5171ee4696d980d8c60eba0d43227bf36ee76fa3"
+    }
+  ],
+  "content_sha256": "6fd4abd264c0f37fd86cdeed4dae3849d9755130e03567483e2a0bb37c6b3cb1"
+}
