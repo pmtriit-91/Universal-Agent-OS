@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-0f55a1dc40832f14981f27df",
+  "project_id": "universal-agent-os",
+  "task_id": "aos20-o0-opening",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "6ee965500b5565ffb0ddd72c0adf22e963487447",
+  "created_at": "2026-09-07T03:01:13Z",
+  "verified_outcomes": [
+    "AOS20 OPENED / ACTIVE theo packet V2; hai roots, XR-01, inherited boundaries và local claim ceiling được materialize."
+  ],
+  "unresolved_risks": [
+    "Opening không chứng minh implementation; A0/C0/F0/R0/V0 vẫn required."
+  ],
+  "next_action": "A0 bounded authority/consumer/journey inventory; tiếp tục C0/F0 trong full-goal authority.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-20/phase-charter.md",
+      "sha256": "d31286557e48248acdebe33c1b919d7a64524d16971fba4e6cbe36bf662862e4",
+      "git_commit": "6ee965500b5565ffb0ddd72c0adf22e963487447"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "ca2e01da67ee61065eb68627d82b334e087cb58708039d4d3e59f20a52a8c25e",
+      "git_commit": "6ee965500b5565ffb0ddd72c0adf22e963487447"
+    }
+  ],
+  "content_sha256": "a143e793006c8f8eebf204e2b7b685b839b3f1e48d757bd67047b38066d939cd"
+}
