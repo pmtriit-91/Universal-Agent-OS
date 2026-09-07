@@ -38,6 +38,18 @@
         "_tools/context_memory/task_ledger.py"
       ],
       "focused_shard": "_tools/scale_resilience/boundaries.py --case <hot|warm|cold|projection|history32|history512|history4096|history4097>"
+    },
+    {
+      "entrypoint": "_tools/scale_resilience/compound.py",
+      "owner": "scale-resilience-verification",
+      "role": "compound-load-fault-recovery-replay-verification",
+      "depends_on": [
+        "_tools/agent_os_context_memory.py",
+        "_tools/scale_resilience/context_crash.py",
+        "_tools/scale_resilience/growth.py",
+        "_tools/scale_resilience/boundaries.py"
+      ],
+      "focused_shard": "_tools/scale_resilience/compound.py --case <C1|C2|C3|C4>"
     }
   ]
 }

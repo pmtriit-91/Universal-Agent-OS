@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "aos19-r0-submission-working-baseline",
-  "created_at": "2026-09-07T01:15:29Z",
+  "release_id": "aos19-v0-compound-working-baseline",
+  "created_at": "2026-09-07T01:25:47Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "5cee7a6954ca45d24df6768a9687afd20bcc3e11"
+    "created_from_repository_head": "0d1ad2a7491c3d1d953a57fd0f57c2e6f9507759"
   },
   "excluded_scopes": [
     "project/**",
@@ -2048,6 +2048,11 @@
       "sha256": "9c86210ee8380ce5a20fec3a41198a102a7a6aa556524970739afabf72201f10"
     },
     {
+      "path": "_tools/scale_resilience/compound.py",
+      "type": "file",
+      "sha256": "198968bcb0f0afb73a9e1ad2a4fca08f8cc49b5375b6471b7995600defbf46a2"
+    },
+    {
       "path": "_tools/scale_resilience/contention.py",
       "type": "file",
       "sha256": "2a92cd43795938426421f3be6fc8ca1e962e41da524f1e14d02b981334a539ee"
@@ -2080,7 +2085,7 @@
     {
       "path": "_tools/scale_resilience/topology.json",
       "type": "file",
-      "sha256": "6931125fc4f2df2b228f23f757d93ba7356cb5ec09ebcbf4ad0e968d7f3b3ed7"
+      "sha256": "e3ac56d087d466b2420530a4a5338fab0f1f20a9d65e5e539e58724f9fe6c885"
     },
     {
       "path": "_tools/test-context-memory.py",

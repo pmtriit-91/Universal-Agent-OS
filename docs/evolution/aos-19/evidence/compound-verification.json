@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "source_head": "current-working-tree-before-checkpoint",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.14.6"
+  },
+  "cases": {
+    "C1-final": {
+      "shard_id": "C1",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 20.1,
+      "return_code": 0,
+      "active_scenario": "C1",
+      "pending_case_ids": [
+        "C1"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "result": {
+          "ok": true,
+          "workload": [
+            200,
+            8,
+            32,
+            2000
+          ],
+          "eligible": [
+            "interrupted-work"
+          ],
+          "protected_existing_records": 201,
+          "recovery": "rolled-back",
+          "seconds": 19.7931
+        },
+        "source_unchanged": true,
+        "tools_source_sha256": "dec9d52953c8201d45c85296653135d40c6a53370341874f8e1f637afb3f5b6f"
+      },
+      "classification": "PASS"
+    },
+    "C2-final": {
+      "shard_id": "C2",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 10.866,
+      "return_code": 0,
+      "active_scenario": "C2",
+      "pending_case_ids": [
+        "C2"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "result": {
+          "ok": true,
+          "eligible": [
+            "compound-0-0",
+            "compound-0-1",
+            "compound-0-2",
+            "compound-0-3",
+            "compound-1-0",
+            "compound-1-1",
+            "compound-1-2",
+            "compound-1-3",
+            "compound-2-0",
+            "compound-2-1",
+            "compound-2-2",
+            "compound-2-3",
+            "compound-3-0",
+            "compound-3-1",
+            "compound-3-2",
+            "compound-3-3",
+            "interrupted-work"
+          ],
+          "denominator": 17,
+          "concurrent_denominator": 16,
+          "outcomes": [
+            {
+              "id": "compound-0-0",
+              "ok": true,
+              "submission": {
+                "attempts": 4,
+                "pre_effect_conflicts": 3,
+                "elapsed_seconds": 1.011567,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "706da4e0c43671d47baafd77"
+            },
+            {
+              "id": "compound-0-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.499739,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "977e41f89c212a191c11cedd"
+            },
+            {
+              "id": "compound-0-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.501446,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "ba419a451a5c3dae78559c7e"
+            },
+            {
+              "id": "compound-0-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.501976,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "48cf9a221fbdd86b5af284bb"
+            },
+            {
+              "id": "compound-1-0",
+              "ok": true,
+              "submission": {
+                "attempts": 12,
+                "pre_effect_conflicts": 11,
+                "elapsed_seconds": 5.330244,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "23cf941cf6aae137b963e4bc"
+            },
+            {
+              "id": "compound-1-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.448603,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "dd61fe095b545082696ec897"
+            },
+            {
+              "id": "compound-1-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.450539,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "24904e24032b6c79053b9d95"
+            },
+            {
+              "id": "compound-1-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.46566,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "383ca37963ba20e6f5d4e460"
+            },
+            {
+              "id": "compound-2-0",
+              "ok": true,
+              "submission": {
+                "attempts": 14,
+                "pre_effect_conflicts": 13,
+                "elapsed_seconds": 7.173298,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "cf1833484f69e7629d4fa19a"
+            },
+            {
+              "id": "compound-2-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.486642,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "515c31f85bc30105ac64c309"
+            },
+            {
+              "id": "compound-2-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.492621,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "2f57d13bee9eef35a2583f82"
+            },
+            {
+              "id": "compound-2-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.538468,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "5bd7c7cf18755c769db3e6fb"
+            },
+            {
+              "id": "compound-3-0",
+              "ok": true,
+              "submission": {
+                "attempts": 7,
+                "pre_effect_conflicts": 6,
+                "elapsed_seconds": 3.139179,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "15842c2976bf6843e7f19a74"
+            },
+            {
+              "id": "compound-3-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.474454,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "e8b5d7aae01780bf9c62e04a"
+            },
+            {
+              "id": "compound-3-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.452275,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "803eab1d6060a9f422189463"
+            },
+            {
+              "id": "compound-3-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.465912,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "c4b01e024fec8c6c21a363a4"
+            }
+          ],
+          "interrupted_request_completed": true,
+          "replays": [],
+          "response_ack_observed": false,
+          "recovery": {
+            "ok": true,
+            "outcome": "rolled-back",
+            "plan_id": "cb82c0334830a41713c79b88",
+            "transaction_id": "14d224256442ec2b7fd6dd47",
+            "receipt": null,
+            "acknowledged_effect_preserved": false,
+            "commit_created": false,
+            "push_performed": false
+          },
+          "seconds": 10.6585
+        },
+        "source_unchanged": true,
+        "tools_source_sha256": "dec9d52953c8201d45c85296653135d40c6a53370341874f8e1f637afb3f5b6f"
+      },
+      "classification": "PASS"
+    },
+    "C3-final": {
+      "shard_id": "C3",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 9.789,
+      "return_code": 0,
+      "active_scenario": "C3",
+      "pending_case_ids": [
+        "C3"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "result": {
+          "ok": true,
+          "eligible": [
+            "compound-0-0",
+            "compound-0-1",
+            "compound-0-2",
+            "compound-0-3",
+            "compound-1-0",
+            "compound-1-1",
+            "compound-1-2",
+            "compound-1-3",
+            "compound-2-0",
+            "compound-2-1",
+            "compound-2-2",
+            "compound-2-3",
+            "compound-3-0",
+            "compound-3-1",
+            "compound-3-2",
+            "compound-3-3",
+            "interrupted-work"
+          ],
+          "denominator": 17,
+          "concurrent_denominator": 16,
+          "outcomes": [
+            {
+              "id": "compound-0-0",
+              "ok": true,
+              "submission": {
+                "attempts": 13,
+                "pre_effect_conflicts": 12,
+                "elapsed_seconds": 6.709093,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "b712a65eef91c8629fe38448"
+            },
+            {
+              "id": "compound-0-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.476617,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "1c22551f733c57ba115e7452"
+            },
+            {
+              "id": "compound-0-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.484365,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "e3c861a8578edb67721e07f9"
+            },
+            {
+              "id": "compound-0-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.48109,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "a90247cbac82a75407803de8"
+            },
+            {
+              "id": "compound-1-0",
+              "ok": true,
+              "submission": {
+                "attempts": 6,
+                "pre_effect_conflicts": 5,
+                "elapsed_seconds": 2.359098,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "ce639a31d5877d0e8086eae1"
+            },
+            {
+              "id": "compound-1-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.439202,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "5fc2ba38800c011d51829a6f"
+            },
+            {
+              "id": "compound-1-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.454227,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "b00aea7c21c054d7310c8e27"
+            },
+            {
+              "id": "compound-1-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.449122,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "5c61f5a1dbb7f6bd25d98905"
+            },
+            {
+              "id": "compound-2-0",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.482041,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "8e56f3f44b6ef36c4218098c"
+            },
+            {
+              "id": "compound-2-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.444835,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "ed5f697433dbe143bb1687c0"
+            },
+            {
+              "id": "compound-2-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.498731,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "e90d767a2dfb97842a86a275"
+            },
+            {
+              "id": "compound-2-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.450347,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "5dd65b7dcc3f03d1ea7b5bca"
+            },
+            {
+              "id": "compound-3-0",
+              "ok": true,
+              "submission": {
+                "attempts": 10,
+                "pre_effect_conflicts": 9,
+                "elapsed_seconds": 4.469336,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "ee00ababe33d7de4dbc2041f"
+            },
+            {
+              "id": "compound-3-1",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.467009,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "169cecec9d0bb2be374178b0"
+            },
+            {
+              "id": "compound-3-2",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.463771,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "d7066f54ac8440fcdb4b2c59"
+            },
+            {
+              "id": "compound-3-3",
+              "ok": true,
+              "submission": {
+                "attempts": 1,
+                "pre_effect_conflicts": 0,
+                "elapsed_seconds": 0.473319,
+                "within_deadline": true
+              },
+              "reasons": [],
+              "recovery_predecessor": null,
+              "transaction_id": "0b6bc98d5ae86ce85fd8b3fb"
+            }
+          ],
+          "interrupted_request_completed": true,
+          "replays": [
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "TRANSACTION_BUSY",
+              "TRANSACTION_LOCK_BUSY"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ],
+            [
+              "PLAN_NOT_PENDING"
+            ]
+          ],
+          "response_ack_observed": false,
+          "recovery": {
+            "ok": true,
+            "outcome": "finalized",
+            "plan_id": "7af3d0f24da0220f14e6ffb9",
+            "transaction_id": "b0a00b95207a8a7c4a0cfcf9",
+            "receipt": {
+              "schema_version": 1,
+              "transaction_id": "b0a00b95207a8a7c4a0cfcf9",
+              "plan_id": "7af3d0f24da0220f14e6ffb9",
+              "operation": "upsert-record",
+              "status": "applied",
+              "applied_at": "2026-07-19T09:00:00Z",
+              "changes": [
+                {
+                  "path": "project/context/context-manifest.json",
+                  "before_sha256": "42d11e28dc083946b0708d13a8cce1be22a556d99fc860ac733c566501211efb",
+                  "after_sha256": "4a3f9f9c8f2a65832dc2bdfae43b42b165cb8190a1a201b3472034514827df6a"
+                },
+                {
+                  "path": "project/context/hot.json",
+                  "before_sha256": "320dfa9d7971bdb68dce17485004fac32004aaa29cb2a5fa0a1c3ae20e426b3c",
+                  "after_sha256": "642b2fd2de5c103de05cb921a858a633c7674104271c51b50e5f240e352e7095"
+                },
+                {
+                  "path": "skills/project-memory/SKILL.md",
+                  "before_sha256": "a947451ea223198e026d3e93881e99f407bd2b905ac4a45555978894a226a444",
+                  "after_sha256": "d7dc9d50497b050a8c2b4157903e31331b5460f6e22bafa778110377911ddf77"
+                }
+              ],
+              "project_id": "fixture-project",
+              "commit_created": false,
+              "push_performed": false,
+              "content_sha256": "5790dba3670d7257a96db92d73cec6dd0e0d2f49b70ebdf08fd64f648ee9afe2"
+            },
+            "acknowledged_effect_preserved": true,
+            "commit_created": false,
+            "push_performed": false
+          },
+          "seconds": 9.6682
+        },
+        "source_unchanged": true,
+        "tools_source_sha256": "dec9d52953c8201d45c85296653135d40c6a53370341874f8e1f637afb3f5b6f"
+      },
+      "classification": "PASS"
+    },
+    "C4": {
+      "shard_id": "C4",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 7.37,
+      "return_code": 0,
+      "active_scenario": "C4",
+      "pending_case_ids": [
+        "C4"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "result": {
+          "ok": true,
+          "history_segments_before": 4095,
+          "history_segments_after": 4096,
+          "eligible": [
+            "after-history-repair"
+          ],
+          "corruption_reasons": [
+            "TASK_LEDGER_V2_SEGMENT_HASH_OR_SIZE_MISMATCH"
+          ],
+          "repair": "explicit-authorized-Git-restore-from-verified-HEAD-path",
+          "seconds": 6.7919
+        }
+      },
+      "classification": "PASS"
+    },
+    "C4-final": {
+      "shard_id": "C4",
+      "attempts": 1,
+      "automatic_retries": 0,
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "duration_seconds": 7.256,
+      "return_code": 0,
+      "active_scenario": "C4",
+      "pending_case_ids": [
+        "C4"
+      ],
+      "streams_closed": true,
+      "protocol_errors": [],
+      "worker_result": {
+        "event": "shard_result",
+        "complete": true,
+        "ok": true,
+        "result": {
+          "ok": true,
+          "history_segments_before": 4095,
+          "history_segments_after": 4096,
+          "eligible": [
+            "after-history-repair"
+          ],
+          "corruption_reasons": [
+            "TASK_LEDGER_V2_SEGMENT_HASH_OR_SIZE_MISMATCH"
+          ],
+          "repair": "explicit-authorized-Git-restore-from-verified-HEAD-path",
+          "seconds": 6.6764
+        },
+        "source_unchanged": true,
+        "tools_source_sha256": "dec9d52953c8201d45c85296653135d40c6a53370341874f8e1f637afb3f5b6f"
+      },
+      "classification": "PASS"
+    }
+  },
+  "claim_ceiling": "local same-host cooperative finite envelope; no hosted/cross-platform/release claim",
+  "source_hashes": {
+    ".agents/_tools/scale_resilience/compound.py": "198968bcb0f0afb73a9e1ad2a4fca08f8cc49b5375b6471b7995600defbf46a2",
+    ".agents/_tools/agent_os_context_memory.py": "01f3f26543287391a81f091df944ce3f79c2972373fd0cd1cb4937c3115db401",
+    ".agents/_tools/context_memory/recovery.py": "321388ee0e67162faac586c95db36789e5160de6dc8358f0b6eb7f5a395895bc",
+    ".agents/_tools/context_memory/submission.py": "e1b5d769c1a4ec6de97dccc1e97e3da2d79ad971158aedb786efe384e97c4377"
+  }
+}
