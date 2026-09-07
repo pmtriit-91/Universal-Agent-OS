@@ -1730,6 +1730,14 @@ class ContextMemoryService:
     def recover(self, plan_id: str, confirm: bool) -> dict[str, Any]:
         return context_recovery.recover(self, plan_id, confirm)
 
+    def review_recovery(self, plan_id: str) -> dict[str, Any]:
+        return context_recovery.review(self, plan_id)
+
+    def recover_reviewed(self, review: dict[str, Any], confirm: bool) -> dict[str, Any]:
+        if not isinstance(review, dict):
+            return {"ok": False, "reason_codes": ["RECOVERY_REVIEW_REQUIRED"]}
+        return context_recovery.recover(self, review.get("plan_id"), confirm, expected_review=review)
+
     def apply(
         self,
         plan_id: str,

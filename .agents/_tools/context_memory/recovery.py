@@ -105,7 +105,45 @@ def _receipt(service, journal, plan):
     return value
 
 
-def recover(service, plan_id, confirm):
+def _review(service, plan_id):
+    """Recompute the owner-facing recovery effect under the engine lock."""
+    journal, plan, _ = _inputs(service, plan_id)
+    receipt = _receipt(service, journal, plan)
+    state = []
+    engine = _engine()
+    for change in plan['changes']:
+        raw = service.read_bytes(change['path'])
+        state.append({'path': change['path'], 'sha256': engine.sha256_bytes(raw) if raw is not None else None})
+    value = {
+        'schema_version': 1,
+        'project_id': plan['project_id'],
+        'transaction_domain': 'context-recovery',
+        'plan_id': plan_id,
+        'plan_version': plan['content_sha256'],
+        'transaction_id': journal['transaction_id'],
+        'target_state': state,
+        'expected_outcome': 'finalized' if receipt is not None else 'rolled-back',
+        'affected_scope': [c['path'] for c in plan['changes']],
+        'mutation_authority': False,
+    }
+    value['review_sha256'] = engine.receipt_hash(value)
+    return value
+
+
+def review(service, plan_id):
+    try:
+        lock = service.acquire_lock()
+    except Exception:
+        return {'ok': False, 'reason_codes': ['TRANSACTION_BUSY'], 'mutation_authority': False}
+    try:
+        return {'ok': True, 'review': _review(service, plan_id)}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {'ok': False, 'reason_codes': ['RECOVERY_REVIEW_UNAVAILABLE'], 'mutation_authority': False}
+    finally:
+        service.release_lock(lock)
+
+
+def recover(service, plan_id, confirm, expected_review=None):
     if not confirm:
         return {'ok': False, 'reason_codes': ['WRITE_CONFIRMATION_REQUIRED']}
     engine = _engine()
@@ -116,6 +154,10 @@ def recover(service, plan_id, confirm):
     try:
         if not pending(service):
             return {'ok': False, 'reason_codes': ['CONTEXT_RECOVERY_NOT_PENDING']}
+        if expected_review is not None:
+            current = _review(service, plan_id)
+            if current != expected_review:
+                return {'ok': False, 'reason_codes': ['RECOVERY_REVIEW_STALE']}
         journal, plan, path = _inputs(service, plan_id)
         receipt = _receipt(service, journal, plan)
         if plan['status'] == 'applied' and receipt is None:
@@ -140,6 +182,7 @@ def recover(service, plan_id, confirm):
         return {'ok': True, 'outcome': outcome, 'plan_id': plan_id,
                 'transaction_id': journal['transaction_id'], 'receipt': receipt,
                 'acknowledged_effect_preserved': receipt is not None,
+                'review': expected_review,
                 'commit_created': False, 'push_performed': False}
     except (OSError, ValueError, KeyError, TypeError):
         return {'ok': False, 'reason_codes': ['CONTEXT_RECOVERY_CONFLICT_OR_INCOMPLETE']}
