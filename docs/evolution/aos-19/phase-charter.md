@@ -21,7 +21,7 @@ nhận task khi không còn slot terminalize; full liveness/compound vẫn cần
 R0 [bounded submission](analysis/bounded-submission-decision.md): public confirmed
 new-record path,16-work contention failure đã remediate backoff; compound/V0 còn required.
 
-Trạng thái: **V0 LOCAL-VERIFIED CANDIDATE — PENDING TEAM LEAD ACCEPTANCE**, ngày 2026-09-07. Không completed/accepted/closed.
+Trạng thái: **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE**, ngày 2026-09-07, theo Team Lead final acceptance. Technical blockers: `0`; `NEW_ROOT=NO`.
 Authority: `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`, Owner cho phép V2 Codex-first
 bounded technical autonomy, opening, implementation trong frozen roots, governed
 transactions, bounded commit/push `origin/main`, claim-relative hosted verification.
@@ -93,8 +93,7 @@ hạ acceptance để đạt PASS, phải rerun invalidated evidence. Không ch�
 
 Closest cumulative gate: [AOS18 review](../aos-18/analysis/cumulative-phase-review.md)
 PASS_AFTER_REMEDIATION được [Team Lead accept](../aos-18/decisions/team-lead-final-acceptance.md).
-V0 gate bắt buộc trước terminal handoff; lặp nếu evidence/authority invalidated, phase release
-hoặc dependent phase opening. Không self-accept hoặc mở AOS20.
+V0 gate đã được Team Lead chấp nhận; acceptance record tại [Team Lead decision](decisions/team-lead-final-acceptance.md). Hosted/cross-platform/release và AOS21 field evidence giữ nguyên claim ceiling. AOS20 vẫn unopened; next canonical action là Codex-first pre-activation architecture audit.
 
 ## Challenge và stop boundary
 

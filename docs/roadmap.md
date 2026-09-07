@@ -446,7 +446,7 @@ accepted HEAD `69117848c23574654c82fbc1df628cdac140aec3`, accept W6 final phase-
 close confirmed các finding/root được liệt kê trong decision. Bounded graph
 `S0 → P1 → G1 → H1` đã hoàn tất package/update/application-state `13/13`, cumulative
 phase-exit `PASS_AFTER_REMEDIATION` và terminal handoff. Canonical verified release
-vẫn `false`; hosted proof deferred-owned sang AOS-19 theo `AOS17-W6-D2`. Trạng thái
+vẫn `false`; hosted/actual cross-platform/multi-environment proof thuộc project Owner → AOS21 evidence/maturity gate; verified release/publication thuộc current release-policy transaction sau matching evidence. Trạng thái
 phase kế tiếp nằm tại [AOS-18 charter](evolution/aos-18/phase-charter.md). Authority:
 [`team-lead-final-acceptance.md`](evolution/aos-17/decisions/team-lead-final-acceptance.md).
 Plan:
@@ -463,7 +463,7 @@ alignment. Durable service-issued membership sống qua disposable runtime loss;
 record + certificate dùng crash-consistent protocol; progress-bearing mutation bind
 exact canonical Context snapshot tại visibility. Kế hoạch authority:
 [`aos17-r2-1-remediation-plan.md`](evolution/aos-17/analysis/aos17-r2-1-remediation-plan.md).
-Hosted proof vẫn deferred-owned sang AOS-19; hosted dispatch count R2.1 là `0`.
+Hosted proof remains deferred to the Owner-owned AOS21 evidence/maturity gate; hosted dispatch count R2.1 là `0`.
 Không có Local-Verified Baseline acceptance, canonical verified release, phase
 acceptance hoặc AOS-18 authority. Terminal artifact hiện hành:
 [`handoff.md`](evolution/aos-17/handoff.md).
@@ -767,7 +767,7 @@ Exit gate:
 
 ### AOS-19 — Scale, resilience và portability
 
-Trạng thái **LOCAL-VERIFIED CANDIDATE — PENDING TEAM LEAD ACCEPTANCE**, frozen authority `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`.
+Trạng thái **ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE**, theo Team Lead packet `TL-AOS19-FINAL-ACCEPTANCE-ALIGNMENT-2026-09-07`; frozen authority `TL-AOS19-V2-FULL-GOAL-EXECUTION-2026-09-06`.
 [Charter](evolution/aos-19/phase-charter.md) materialize V2 bounded technical autonomy.
 
 **PHASE ESSENCE:** Preserve useful progress and canonical owner work under declared
@@ -789,7 +789,7 @@ implementation CONDITIONAL; không connector phase-wide dependency, field maturi
 Exit: measured workload/budget và useful-progress oracle PASS; acknowledged work preserved,
 partial/replay reconciled, roots và compound suite PASS; environment evidence match claims,
 package/recovery/cumulative review và owned deferrals/handoff. Hosted không gate local-only
-claims; verified release theo policy. V0 evidence tại `docs/evolution/aos-19/evidence/v0-verification.json`; Team Lead giữ canonical acceptance và AOS20 UNOPENED.
+claims; verified release theo policy. V0 evidence tại `docs/evolution/aos-19/evidence/v0-verification.json`; Team Lead đã chấp nhận local baseline, technical blockers `0`, `NEW_ROOT=NO`; AOS20 UNOPENED và next action là Codex-first pre-activation architecture audit.
 
 ### AOS-20 — Control Center và cá nhân hóa
 
