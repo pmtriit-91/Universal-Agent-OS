@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-e55bb4d916a2121129fa4cce",
+  "project_id": "universal-agent-os",
+  "task_id": "aos19-f0-capacity-history",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "053b35d61575f62d1d4678833eda6cd63b263fe0",
+  "created_at": "2026-09-07T00:58:50Z",
+  "verified_outcomes": [
+    "Real-service at/over capacity and terminal history current-read/explicit-audit evidence retained with bounded verdicts."
+  ],
+  "unresolved_risks": [
+    "Capacity/history fixtures alone do not establish compound recovery or useful-progress liveness."
+  ],
+  "next_action": "W-real repetitions and C1-C4 useful progress/recovery, then matched V0.",
+  "evidence": [
+    {
+      "path": "docs/evolution/aos-19/analysis/capacity-history-findings.md",
+      "sha256": "460ca33147e469211164c0f5d84eb79974646c5918108dd00fde9c8308b2167f",
+      "git_commit": "053b35d61575f62d1d4678833eda6cd63b263fe0"
+    },
+    {
+      "path": ".agents/_tools/scale_resilience/boundaries.py",
+      "sha256": "9c86210ee8380ce5a20fec3a41198a102a7a6aa556524970739afabf72201f10",
+      "git_commit": "053b35d61575f62d1d4678833eda6cd63b263fe0"
+    }
+  ],
+  "content_sha256": "cc3992c02a78b20a2ec316d15d2587fbc2e470d5ebec372fbad2360e97e4689e"
+}

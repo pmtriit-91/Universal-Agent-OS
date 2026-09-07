@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000565",
+  "sequence": 565,
+  "records": [
+    {
+      "id": "aos19-f0-capacity-history",
+      "title": "AOS19 F0 — real-service capacity and terminal history boundaries",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/scale_resilience/boundaries.py",
+        ".agents/_tools/scale_resilience/topology.json",
+        "docs/evolution/aos-19/analysis/capacity-history-findings.md",
+        "docs/evolution/aos-19/phase-charter.md",
+        ".agents/_manifest/base-release-manifest.json"
+      ],
+      "base_commit": "053b35d61575f62d1d4678833eda6cd63b263fe0",
+      "status": "handed-off",
+      "claimed_at": "2026-09-06T15:45:51Z",
+      "updated_at": "2026-09-07T00:58:50Z",
+      "evidence": [
+        "docs/evolution/aos-19/analysis/capacity-history-findings.md",
+        ".agents/_tools/scale_resilience/boundaries.py"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000564",
+  "successor": null
+}
