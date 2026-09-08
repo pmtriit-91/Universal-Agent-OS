@@ -224,14 +224,19 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Serve the local Agent OS Control Center")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--session-seconds", type=int, default=1800)
     args = parser.parse_args()
     if args.host != "127.0.0.1" or not 60 <= args.session_seconds <= 86400 or not 0 <= args.port <= 65535:
         print(json.dumps({"ok": False, "reason_codes": ["UNSAFE_SERVER_CONFIGURATION"]}, indent=2))
         raise SystemExit(2)
     token = secrets.token_urlsafe(32)
-    server = ControlCenterServer((args.host, args.port), token, args.session_seconds)
+    try:
+        server = ControlCenterServer((args.host, args.port), token, args.session_seconds)
+    except OSError:
+        print(json.dumps({"ok": False, "reason_codes": ["LOCAL_PORT_UNAVAILABLE"], "port": args.port,
+                          "next_action": "STOP_THE_EXISTING_SERVER_OR_SELECT_AN_EXPLICIT_PORT"}), flush=True)
+        raise SystemExit(2) from None
     print(json.dumps({"ok": True, "url": f"{server.origin}/?token={token}", "bind": args.host, "port": server.server_address[1], "session_seconds": args.session_seconds}, ensure_ascii=False), flush=True)
     try:
         server.serve_forever(poll_interval=0.25)

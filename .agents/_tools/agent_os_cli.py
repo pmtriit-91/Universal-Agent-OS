@@ -241,7 +241,7 @@ def main() -> None:
     settings = top.add_parser("settings").add_subparsers(dest="action", required=True)
     settings.add_parser("show")
     serve = settings.add_parser("serve")
-    serve.add_argument("--port", type=int, default=0)
+    serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--session-seconds", type=int, default=1800)
     plan_settings = settings.add_parser("plan")
     plan_settings.add_argument("input")

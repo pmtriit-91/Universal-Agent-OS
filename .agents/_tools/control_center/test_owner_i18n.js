@@ -9,11 +9,12 @@ function check(id, fn) { try { fn(); results.push({id, passed:true}); } catch (e
 function fixture(storage = new Map(), broken = false) {
   const nodes = [], ids = new Map(), requests = [];
   class Element {
-    constructor() { this.dataset = {}; this.children = []; this.textContent = ''; this.disabled = true; this.checked = false; this.value = ''; this.classList = {add(){}, remove(){}, toggle(){}}; nodes.push(this); }
+    constructor() { this.dataset = {}; this.children = []; this.textContent = ''; this.disabled = true; this.checked = false; this.value = ''; this.classList = {add(){}, remove(){}, toggle(){}, contains(){return false;}}; nodes.push(this); }
     append(...children) { this.children.push(...children); }
     get firstChild() { return this.children[0]; }
     removeChild(child) { this.children.splice(this.children.indexOf(child), 1); }
     setAttribute(key, value) { this[key] = String(value); }
+    querySelectorAll() { return []; }
     addEventListener() {}
   }
   const document = {documentElement:{lang:'en'}, createElement:()=>new Element(),

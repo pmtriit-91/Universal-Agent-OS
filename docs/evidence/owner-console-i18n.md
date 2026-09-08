@@ -113,3 +113,11 @@ Changed semantic source paths: `.agents/control-center/app.js`, `index.html`,
 Working manifest qua lifecycle; documentation chỉ report này/current-status; generated
 Context/task/handoff paths theo owning transaction inventory. Không sửa existing static
 client test để che failure; 16 predicates cũ vẫn PASS trên source mới.
+
+## Phán quyết Team Lead bổ sung — 2026-09-08
+
+Theo `TL-OWNER-CONSOLE-I18N-01-DELTA-ACCEPTANCE-2026-09-08`,
+OWNER-CONSOLE-I18N-01 được **ACCEPTED / DELTA PASS**. Phán quyết sau này không
+viết lại execution evidence ở trên. Counterexample bootstrap hiện tại thuộc
+[UX02](owner-console-ux02.md), không mở lại historical AOS20 acceptance;
+AOS21 vẫn UNOPENED.

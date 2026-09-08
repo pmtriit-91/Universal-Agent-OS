@@ -88,6 +88,17 @@ const VI = {
   "Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.": "Không thể thực hiện thao tác: {0}. Hãy xem xét lại; nếu chưa rõ tác động cài đặt, kiểm tra kết quả lịch sử mà không thực thi lại.",
   "Machine codes are shown unchanged: UNKNOWN = unknown; STALE = stale; MIXED = mixed; UNSUPPORTED = unsupported.": "Mã máy được giữ nguyên: UNKNOWN = không xác định; STALE = chưa cập nhật; MIXED = trạng thái trộn; UNSUPPORTED = không được hỗ trợ."
 };
+Object.assign(VI, {
+  "↻ Refresh": "↻ Làm mới",
+  "Connecting to the local server…": "Đang kết nối máy chủ cục bộ…",
+  "Connected and authenticated": "Đã kết nối và xác thực",
+  "Access is not authenticated. Current project data could not be read. Open the complete launch URL printed by the running server.": "Phiên truy cập chưa được xác thực. Chưa thể đọc dữ liệu dự án hiện tại. Hãy mở đầy đủ URL khởi chạy do máy chủ đang chạy cung cấp.",
+  "The server session has expired. Current project data could not be read. Restart the console server and open its new launch URL. Refreshing this page cannot renew the session.": "Phiên máy chủ đã hết hạn. Chưa thể đọc dữ liệu dự án hiện tại. Hãy khởi động lại máy chủ console và mở URL mới. Tải lại trang không thể gia hạn phiên.",
+  "The local server is unavailable. Current project data could not be read. Check that the console server is running, then open its launch URL.": "Không kết nối được máy chủ cục bộ. Chưa thể đọc dữ liệu dự án hiện tại. Hãy kiểm tra máy chủ console đang chạy rồi mở URL khởi chạy.",
+  "Readiness is being checked. Controls require authenticated current observations.": "Đang kiểm tra khả năng truy cập. Các điều khiển cần dữ liệu quan sát hiện tại đã được xác thực.",
+  "Refresh invalidated previous reviews and confirmations. Create a fresh review before applying.": "Làm mới đã hủy hiệu lực bản xem xét và xác nhận cũ. Hãy tạo bản xem xét mới trước khi áp dụng.",
+  "Current project data is unavailable because session access is not established. No domain verdict is claimed.": "Chưa có dữ liệu dự án hiện tại vì quyền truy cập phiên chưa được xác lập. Đây không phải kết luận về trạng thái dự án."
+});
 let language = "vi";
 const uiArguments = new WeakMap();
 function uiText(target, key, args = []) {
@@ -123,13 +134,56 @@ history.replaceState({}, "", location.pathname);
 
 const state = {orientation: null, settings: null, settingsReview: null, recoveryReview: null, lastSettingsReview: null};
 let reviewGeneration = 0;
+let observationGeneration = 0;
+let connection = "CONNECTING";
+const sessionFailures = ["AUTH_REQUIRED", "SESSION_EXPIRED", "SERVER_UNREACHABLE"];
+function sessionBlocked() { return sessionFailures.includes(connection); }
+function sessionMessage(code) {
+  return {
+    AUTH_REQUIRED: "Access is not authenticated. Current project data could not be read. Open the complete launch URL printed by the running server.",
+    SESSION_EXPIRED: "The server session has expired. Current project data could not be read. Restart the console server and open its new launch URL. Refreshing this page cannot renew the session.",
+    SERVER_UNREACHABLE: "The local server is unavailable. Current project data could not be read. Check that the console server is running, then open its launch URL."
+  }[code] || "Readiness is being checked. Controls require authenticated current observations.";
+}
+function showConnection(code) {
+  connection = code;
+  query("#session-state").textContent = code;
+  uiText(query("#session-help"), code === "CONNECTED_AUTHENTICATED" ? "Connected and authenticated" : sessionMessage(code));
+  query("#session-banner").classList.toggle("session-failure", sessionFailures.includes(code));
+}
+function disableOwnerControls() {
+  for (const selector of ["#settings-form", "#explain-form"]) query(selector).querySelectorAll("input,select,button").forEach(item => { item.disabled = true; });
+  for (const id of ["settings-confirm", "settings-apply", "settings-result", "recovery-review-button", "recovery-confirm", "recovery-apply"]) query(`#${id}`).disabled = true;
+}
+function failSession(code) {
+  showConnection(code); invalidateReviews(); disableOwnerControls();
+  state.orientation = null; state.settings = null;
+  query("#snapshot-bytes").value = ""; query("#expiry-seconds").value = "";
+  for (const id of ["orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls", "settings-outcome", "recovery-outcome"]) clear(query(`#${id}`));
+  uiText(query("#orient-details"), "Current project data is unavailable because session access is not established. No domain verdict is claimed.");
+  query("#health").textContent = code; query("#health").className = "status bad";
+}
+
 
 async function api(path, options = {}) {
-  const response = await fetch(path, {
+  const observedGeneration = observationGeneration;
+  let response;
+  try { response = await fetch(path, {
     ...options,
     headers: {"Authorization": `Bearer ${token}`, "Content-Type": "application/json", ...(options.headers || {})}
-  });
+  }); } catch (cause) {
+    if (observedGeneration === observationGeneration) failSession("SERVER_UNREACHABLE");
+    throw new Error("SERVER_UNREACHABLE");
+  }
+  if (observedGeneration !== observationGeneration) throw new Error("OBSERVATION_SUPERSEDED");
   const data = await response.json();
+  if (observedGeneration !== observationGeneration) throw new Error("OBSERVATION_SUPERSEDED");
+  const code = data.error?.code || data.reason_codes?.[0];
+  if (response.status === 401 || code === "AUTH_REQUIRED" || code === "SESSION_EXPIRED") {
+    failSession(code === "SESSION_EXPIRED" ? code : "AUTH_REQUIRED");
+    const error = new Error(connection); error.sessionFailure = true; throw error;
+  }
+  if (sessionBlocked()) { const error = new Error(connection); error.sessionFailure = true; throw error; }
   if (!response.ok) {
     const codes = Array.isArray(data.reason_codes) ? data.reason_codes.join(", ") : data.error?.code || `HTTP_${response.status}`;
     const error = new Error(codes); error.data = data; throw error;
@@ -191,7 +245,8 @@ async function loadOrientation() {
   invalidateReviews();
   let data;
   try { data = await api("/api/owner/orient"); }
-  catch (error) { data = error.data || {}; }
+  catch (error) { if (sessionBlocked() || error.message === "OBSERVATION_SUPERSEDED") throw error; data = error.data || {}; }
+  if (sessionBlocked()) return;
   state.orientation = data;
   const cards = query("#orient-cards");
   clear(cards);
@@ -201,7 +256,7 @@ async function loadOrientation() {
   card(cards, "Phase authority", data.phase?.state, tone(data.phase?.state));
   card(cards, "Recovery", data.recovery?.state, tone(data.recovery?.state));
   card(cards, "Process liveness", data.process_liveness, tone(data.process_liveness));
-  const details = query("#orient-details"); clear(details);
+  const details = query("#orient-details"); delete details.dataset.ui; clear(details);
   line(details, "Declared phase labels", (data.phase?.labels || []).join(" · ") || "UNKNOWN");
   line(details, "Authority", data.phase?.authority || "UNKNOWN");
   line(details, "Read authority", "Projection only; source authority and service revalidation required", true);
@@ -217,11 +272,12 @@ async function loadOrientation() {
   query("#health").textContent = `${data.freshness || "UNKNOWN"} · ${data.coherence || "UNKNOWN"}`;
   query("#health").className = `status ${tone(data.freshness)}`;
   const canReview = data.recovery?.state === "REVIEW_REQUIRED" && Boolean(data.recovery?.plan_id);
-  query("#recovery-review-button").disabled = !canReview;
+  query("#recovery-review-button").disabled = !(canReview && connection === "CONNECTED_AUTHENTICATED");
   uiText(query("#recovery-review-button"), canReview ? "Load exact recovery review" : "Recovery {0}", [data.recovery?.state || "UNKNOWN"]);
 }
 
 function renderExplanation(data) {
+  if (sessionBlocked()) return;
   const target = query("#explain-result"); clear(target); target.classList.remove("empty");
   line(target, "Topic", data.topic);
   line(target, "Project", data.project?.project_id);
@@ -238,10 +294,12 @@ async function loadSettings() {
   let data;
   try { data = await api("/api/owner/settings"); }
   catch (error) {
+    if (error.message === "OBSERVATION_SUPERSEDED") throw error;
     state.settings = null; invalidateReviews();
     query("#settings-form").querySelectorAll("input,button").forEach(item => { item.disabled = true; });
     throw error;
   }
+  if (sessionBlocked()) return;
   state.settings = data;
   for (const setting of data.settings || []) {
     if (setting.field === "budgets.max_snapshot_bytes") query("#snapshot-bytes").value = setting.value;
@@ -337,6 +395,7 @@ async function applyRecovery() {
 
 async function loadSupport() {
   const data = await api("/api/owner/support");
+  if (sessionBlocked()) return;
   const target = query("#support-result"); clear(target);
   const table = node("table"), head = node("tr");
   ["Operation", "Web", "CLI", "MCP"].forEach(value => head.append(uiNode("th", value))); table.append(head);
@@ -348,15 +407,16 @@ async function loadSupport() {
 
 function bind() {
   setupNavigation();
-  query("#refresh-orient").addEventListener("click", () => guarded(loadOrientation));
+  query("#global-refresh").addEventListener("click", () => refreshDashboard());
+  query("#refresh-orient").addEventListener("click", () => refreshDashboard());
   query("#explain-form").addEventListener("submit", event => guarded(async () => { event.preventDefault(); renderExplanation(await api(`/api/owner/explain?topic=${encodeURIComponent(query("#explain-topic").value)}`)); }));
   query("#settings-form").addEventListener("submit", event => guarded(() => createSettingsReview(event)));
   query("#settings-form").addEventListener("input", invalidateReviews);
-  query("#settings-confirm").addEventListener("change", event => { query("#settings-apply").disabled = !(event.target.checked && state.settingsReview); });
+  query("#settings-confirm").addEventListener("change", event => { query("#settings-apply").disabled = !(connection === "CONNECTED_AUTHENTICATED" && event.target.checked && state.settingsReview); });
   query("#settings-apply").addEventListener("click", () => guarded(applySettingsReview));
   query("#settings-result").addEventListener("click", () => guarded(findSettingsResult));
   query("#recovery-review-button").addEventListener("click", () => guarded(loadRecoveryReview));
-  query("#recovery-confirm").addEventListener("change", event => { query("#recovery-apply").disabled = !(event.target.checked && state.recoveryReview); });
+  query("#recovery-confirm").addEventListener("change", event => { query("#recovery-apply").disabled = !(connection === "CONNECTED_AUTHENTICATED" && event.target.checked && state.recoveryReview); });
   query("#recovery-apply").addEventListener("click", () => guarded(applyRecovery));
 }
 function invalidateReviews() {
@@ -369,6 +429,29 @@ function invalidateReviews() {
     target.append(uiNode("p", "No current approval. Create a fresh review before applying."));
   }
 }
-async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { invalidateReviews(); showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [error.message]); } }
-async function start() { initializeLanguage(); bind(); await guarded(async () => Promise.all([loadOrientation(), loadSettings(), loadSupport()])); }
+async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { if (sessionBlocked() || error.message === "OBSERVATION_SUPERSEDED") return; invalidateReviews(); showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [error.message]); } }
+async function refreshDashboard() {
+  const generation = ++observationGeneration;
+  invalidateReviews(); disableOwnerControls(); hideNotice(); showConnection("CONNECTING");
+  state.orientation = null; state.settings = null;
+  for (const id of ["orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls"]) clear(query(`#${id}`));
+  delete query("#orient-details").dataset.ui;
+  query("#health").textContent = "CONNECTING"; query("#health").className = "status neutral";
+  uiText(query("#refresh-help"), "Refresh invalidated previous reviews and confirmations. Create a fresh review before applying.");
+  const explainVisible = query("#explain").classList.contains("active");
+  const reads = [loadOrientation(), loadSettings(), loadSupport()];
+  if (explainVisible) reads.push(api(`/api/owner/explain?topic=${encodeURIComponent(query("#explain-topic").value)}`).then(renderExplanation));
+  const results = await Promise.allSettled(reads);
+  if (generation !== observationGeneration || sessionBlocked()) return;
+  showConnection("CONNECTED_AUTHENTICATED");
+  query("#explain-form").querySelectorAll("select,button").forEach(item => { item.disabled = false; });
+  if (state.settings?.ok) query("#settings-form").querySelectorAll("input,button").forEach(item => { item.disabled = false; });
+  query("#settings-confirm").disabled = !state.settings?.ok;
+  query("#recovery-confirm").disabled = false;
+  query("#recovery-review-button").disabled = !(state.orientation?.recovery?.state === "REVIEW_REQUIRED" && state.orientation?.recovery?.plan_id);
+  query("#settings-result").disabled = !state.lastSettingsReview;
+  const failure = results.find(result => result.status === "rejected");
+  if (failure) showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [failure.reason.message]);
+}
+async function start() { initializeLanguage(); bind(); await refreshDashboard(); }
 start();

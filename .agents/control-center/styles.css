@@ -36,3 +36,8 @@ footer { color:var(--muted); text-align:center; padding:28px; }
 #language-control button { padding:5px 9px; background:transparent; color:var(--muted); }
 #language-control button[aria-pressed="true"] { background:var(--accent); color:#07110c; }
 .code-help { max-width:1320px; margin:0 auto; padding:0 28px; color:var(--muted); font-size:13px; }
+
+#session-banner { border:1px solid var(--line); padding:12px 16px; border-radius:10px; margin-bottom:12px; }
+#session-banner p { margin:6px 0 0; }
+#session-banner.session-failure { border-color:var(--bad); color:var(--bad); }
+button:disabled { opacity:.5; cursor:not-allowed; }

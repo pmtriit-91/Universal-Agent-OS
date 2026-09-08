@@ -7,9 +7,23 @@ orient, explain, reviewed settings and reviewed Context recovery. Start it with:
 python3 .agents/_tools/agent_os_cli.py settings serve
 ```
 
-The server binds exactly `127.0.0.1`, chooses a free port, issues an expiring session
+The server binds exactly `127.0.0.1:8765`, issues an expiring session
 token and removes that token from browser history. It has no CDN, cloud backend, package
 install or background daemon.
+
+Open the complete launch URL printed by the running process. The stable port does
+not make credentials stable: each restart rotates the token; a bare bookmark cannot
+establish access. The default session lasts 1800 seconds. After `SESSION_EXPIRED`,
+restart the server and open its new launch URL; page refresh cannot renew it.
+An occupied port fails with `LOCAL_PORT_UNAVAILABLE` without silently changing ports.
+Use `--port <number>` to select another port, or `--port 0` for an ephemeral test port.
+
+The global Refresh control rereads orientation, settings, support and a visible
+explanation through bounded GET requests. It invalidates settings/recovery reviews
+and confirmations before reading; create a new review before Apply. It creates no
+review, approval or project/Context effect. `AUTH_REQUIRED`, `SESSION_EXPIRED` and
+`SERVER_UNREACHABLE` describe connection/session access, not domain `UNKNOWN`.
+Failed access clears current observations and disables review/mutation controls.
 
 Every visible state claim includes freshness/coherence limits and bounded source metadata.
 Free-form Context text, broad task/handoff history, raw plans/receipts, diagnostics, remotes

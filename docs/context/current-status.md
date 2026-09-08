@@ -9,6 +9,15 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
+- **OWNER-CONSOLE-UX-02 đang remediation; F01 chưa xác định nguyên nhân.** Owner đã
+  báo `AUTH_REQUIRED` khi mở exact fresh launch URL sau restart. Các lần canonical
+  launch trên Chrome tại workspace đọc được dự án; chưa tái hiện failing boundary,
+  không bác bỏ counterexample và không claim bootstrap đã sửa. F02/F03/F04 được
+  triển khai với kiểm chứng cục bộ; bằng chứng và giới hạn tại
+  [UX02](../evidence/owner-console-ux02.md). Current-client readiness vẫn chưa đạt;
+  bước tiếp theo là cô lập F01 trong môi trường tái hiện của Owner, rồi Team Lead
+  delta audit. AOS20 giữ **ACCEPTED / CLOSED**, AOS21 **UNOPENED**.
+
 - **Owner Console VI/EN — post-AOS20 presentation follow-up hoàn tất**, 2026-09-08,
   theo `TL-OWNER-CONSOLE-I18N-01-POST-AOS20-FOLLOWUP-2026-09-07`.
   [Decision/evidence](../evidence/owner-console-i18n.md): VI mặc định ở fresh page session,
@@ -17,9 +26,10 @@ handoff.
   Behavioral15/static16/security14/docs6/package1 PASS; correlated actual Chrome smoke
   xác minh session behavior, no-request/no-project-mutation toggle và exact reviewed
   effect sau explicit confirmation. Source `534c274a`; historical acceptance/evidence
-  không rewrite. AOS20 **ACCEPTED / CLOSED**, AOS21 **UNOPENED**. Chờ Team Lead delta
-  audit; next canonical phase action vẫn **AOS21 Codex-first pre-activation admission /
-  architecture audit**.
+  không rewrite. Team Lead đã **ACCEPTED / DELTA PASS** theo
+  `TL-OWNER-CONSOLE-I18N-01-DELTA-ACCEPTANCE-2026-09-08`. AOS20 **ACCEPTED / CLOSED**,
+  AOS21 **UNOPENED**. Counterexample bootstrap hiện tại được xử lý riêng dưới UX02;
+  admission / architecture audit AOS21 chỉ được tiếp tục sau remediation và delta audit.
 
 - **AOS20 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE** theo
   [Team Lead final decision](../evolution/aos-20/decisions/team-lead-final-acceptance.md),

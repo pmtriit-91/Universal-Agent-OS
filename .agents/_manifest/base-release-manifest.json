@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "owner-console-i18n-working",
-  "created_at": "2026-09-07T15:20:05Z",
+  "release_id": "owner-console-ux02-working",
+  "created_at": "2026-09-08T02:54:58Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "a4df10dbc9292f0b577e66fcb537cb49f9ed7329"
+    "created_from_repository_head": "b2eb6543a93b0b366026126ba7380d73c23169f6"
   },
   "excluded_scopes": [
     "project/**",
@@ -135,7 +135,7 @@
     {
       "path": "_tools/agent_os_cli.py",
       "type": "file",
-      "sha256": "6566eb770d356fc020dbb9fbeb53d82ed1d9af9674591d9ecd754c9951736a08"
+      "sha256": "89ab201999c422c2e81cc9a5b30410fb98eaa7a1faf967c985d903d7eb9102cc"
     },
     {
       "path": "_tools/agent_os_clients.py",
@@ -195,7 +195,7 @@
     {
       "path": "_tools/agent_os_control_center.py",
       "type": "file",
-      "sha256": "9ab1b68c53b5a3e643407f5e9df3f38117662127401eff58f193df741612dca6"
+      "sha256": "fc68d26c5185d0a2eb77b7fef2c358cb0167fd6945edaaab0f90bad59e3185bb"
     },
     {
       "path": "_tools/agent_os_domain.py",
@@ -1040,7 +1040,12 @@
     {
       "path": "_tools/control_center/test_owner_i18n.js",
       "type": "file",
-      "sha256": "9b94eb7cfca5601d1d06dec3554507a82f4fa6f510cb943b2d0bec5795b6f7b0"
+      "sha256": "b956e4ef3a00a17fb3d6be3a5fb99aefb0b4a80edf416be777a6658a2a3a493d"
+    },
+    {
+      "path": "_tools/control_center/test_owner_session.py",
+      "type": "file",
+      "sha256": "b153e575f08557c1d362b4f87f22f38981aeb2c12f131d72b671418bf1760ff0"
     },
     {
       "path": "_tools/control_center/test_owner_surfaces.py",
@@ -2240,22 +2245,22 @@
     {
       "path": "control-center/README.md",
       "type": "file",
-      "sha256": "bfc25c270416fbd2c504726810efcfd76edd2caca2b007b392264a069d606e6d"
+      "sha256": "61ce25fc449b61d102471c333973c213ed5b629e4055731923c9eceb47585491"
     },
     {
       "path": "control-center/app.js",
       "type": "file",
-      "sha256": "4656751ca920b9e1e741b6a09e456a44d31da6aa5c26754b6841af0f534af042"
+      "sha256": "11abec7a02601b6e2d72f0353f3440c183ac57ec69bdafbac24a3654ac259dbd"
     },
     {
       "path": "control-center/index.html",
       "type": "file",
-      "sha256": "75749842562c84595b041d236f6cd17f85bcfb314af4529c60afa152afc518ff"
+      "sha256": "e76311c9d36c59f0da7aaf913f6f3e2ea36b26a5d697a58096e71392de974c5c"
     },
     {
       "path": "control-center/styles.css",
       "type": "file",
-      "sha256": "1123728ff9be80f624565189d1603939303f2605f68d33dce406e3f52e0615af"
+      "sha256": "b9e0ffb5392051ed6b086da4fc43ac58207560a5bcd1a35b56863617fc4fee0f"
     },
     {
       "path": "core/agent-intelligence-hierarchy.md",

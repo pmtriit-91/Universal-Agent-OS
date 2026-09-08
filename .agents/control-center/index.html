@@ -9,12 +9,14 @@
 <body>
   <header>
     <div><span class="eyebrow"><span data-ui="LOCAL · PROJECT-BOUND">CỤC BỘ · GẮN VỚI DỰ ÁN</span></span><h1 data-ui="Agent OS Owner Console">Bảng điều khiển Agent OS</h1></div>
-    <div class="header-controls"><div id="language-control" role="group" aria-label="Ngôn ngữ"><button type="button" data-language="vi" aria-pressed="true">VI</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+    <div class="header-controls"><button id="global-refresh" type="button" data-ui="↻ Refresh">↻ Làm mới</button><div id="language-control" role="group" aria-label="Ngôn ngữ"><button type="button" data-language="vi" aria-pressed="true">VI</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
     <div id="health" class="status neutral" role="status"><span data-ui="Connecting">Đang kết nối</span></div>
     </div>
   </header>
   <nav id="nav" aria-label="Thao tác của chủ sở hữu"></nav>
   <main>
+    <section id="session-banner" role="status"><strong id="session-state">CONNECTING</strong><p id="session-help" data-ui="Connecting to the local server…">Đang kết nối máy chủ cục bộ…</p></section>
+    <p id="refresh-help" class="muted"></p>
     <div id="notice" class="notice hidden" role="alert"></div>
     <section id="orient" class="panel active">
       <h2><span data-ui="Orient">Tổng quan</span></h2>
