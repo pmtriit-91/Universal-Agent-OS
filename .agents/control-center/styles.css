@@ -271,17 +271,17 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
    SCREEN 01: OVERVIEW — RETRO CODER / LIGHT MATTE VINTAGE TERMINAL
    ========================================================================== */
 
-/* 1. Executive Brief Hero (Editorial, Unboxed, High-Contrast Typewriter Aesthetic) */
+/* 1. Executive Brief Hero (Open Editorial, Generous Spacing, High Contrast) */
 .mission-brief.mission-hero {
   background: transparent;
   border: none;
-  border-bottom: 1.5px solid var(--line);
+  border-bottom: 1px solid var(--line);
   border-radius: 0;
-  padding: 4px 0 32px;
-  margin: 8px 0 32px;
+  padding: 8px 0 40px;
+  margin: 12px 0 44px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 26px;
   box-shadow: none;
 }
 .mission-hero-meta {
@@ -289,30 +289,30 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 .project-name {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
 }
 .mission-main-title {
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 450;
-  line-height: 1.7;
-  letter-spacing: -0.01em;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.005em;
   margin: 0;
   color: var(--text-heading);
-  max-width: 900px;
+  max-width: 860px;
 }
 /* Tactile Retro Coder Action Button */
 .mission-guide-trigger.primary-button {
   align-self: flex-start;
-  padding: 9px 20px;
-  border-radius: 3px;
+  padding: 10px 22px;
+  border-radius: 2px;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 11px;
@@ -327,6 +327,7 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-top: 4px;
 }
 .mission-guide-trigger.primary-button::before {
   content: "✦";
@@ -342,29 +343,31 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   color: #f5f1e8;
 }
 
-/* 2. Visual Journey Flow (Retro Computer Paper Strip - NO BLUE LINE!) */
+/* 2. Visual Journey Flow (Open, Cardless Architectural Ribbon) */
 .mission-journey-strip {
   display: flex;
-  align-items: stretch;
-  gap: 14px;
-  margin: 0 0 36px;
-  padding: 16px 20px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 0 0 52px;
+  padding: 24px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
   overflow-x: auto;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 .journey-step {
   flex: 1;
   min-width: 175px;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  padding: 8px 12px;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
   box-shadow: none;
   transition: all 0.12s ease;
 }
@@ -372,18 +375,20 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   color: var(--muted);
   font-weight: 500;
 }
-/* Active Step: Clean paper highlight card with subtle border & shadow */
+/* Active Step: Minimalist tactile indicator, NO CARD BOX */
 .journey-step.step-current {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.06);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-left: 2.5px solid var(--accent);
+  padding-left: 14px;
 }
 .journey-tag {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #8c867a;
+  letter-spacing: 0.12em;
+  color: var(--muted);
   text-transform: uppercase;
 }
 .journey-tag.active {
@@ -395,7 +400,7 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   vertical-align: middle;
 }
 .journey-step strong {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-heading);
   line-height: 1.45;
@@ -404,7 +409,7 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--accent);
-  line-height: 1.4;
+  line-height: 1.45;
   font-weight: 600;
 }
 .journey-icon {
@@ -413,19 +418,20 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
 .journey-arrow {
   display: flex;
   align-items: center;
-  color: #b5ada0;
-  font-size: 14px;
+  color: #cfc7b4;
+  font-size: 13px;
   user-select: none;
+  margin-top: 2px;
 }
 
-/* 3. Operational Status Grid (Open 4-Column Editorial Briefing, Warm Contrast) */
+/* 3. Operational Status Grid (Open 4-Column Minimalist Ledger, Generous Air) */
 .mission-status-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
-  margin: 0 0 36px;
-  padding: 0 0 32px;
-  border-bottom: 1.5px solid var(--line);
+  gap: 44px;
+  margin: 0 0 52px;
+  padding: 0 0 44px;
+  border-bottom: 1px solid var(--line);
 }
 .status-card {
   background: transparent;
@@ -434,7 +440,7 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   box-shadow: none;
 }
 .status-card:hover {
@@ -445,43 +451,46 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 2px;
+  margin: 0;
 }
 .status-card h3::before {
   content: "// ";
-  color: #9e978a;
+  color: var(--muted);
 }
 .status-card p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.75;
   color: var(--text-heading);
 }
 .status-card .sub-fact {
   font-size: 12px;
   color: var(--muted);
+  line-height: 1.5;
   margin-top: 4px;
 }
 .status-card .role-decision {
+  font-size: 14.5px;
   font-weight: 700;
+  line-height: 1.6;
   color: #000000;
 }
 .status-card .role-participation {
   font-size: 12.5px;
   color: var(--muted);
-  margin-top: 4px;
-  line-height: 1.5;
+  line-height: 1.6;
+  margin-top: 2px;
 }
 
-/* 4. Context & Milestones Grid (Minimalist 2-Column Monograph) */
+/* 4. Context & Milestones Grid (Minimalist 2-Column Ledger) */
 .mission-context-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
-  margin: 0 0 32px;
+  gap: 64px;
+  margin: 0 0 44px;
 }
 .context-card {
   background: transparent;
@@ -494,10 +503,10 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 .context-card h3::before {
   content: "// ";
@@ -509,12 +518,12 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 .context-card ul.mission-list li {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--text-heading);
-  line-height: 1.55;
+  line-height: 1.65;
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -533,16 +542,15 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   border: none;
   border-top: 1px solid var(--line);
   border-radius: 0;
-  padding: 16px 0 6px;
+  padding: 20px 0 6px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
-  margin: 32px 0 16px;
+  margin: 36px 0 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-}
 .mission-quality strong {
   color: var(--text-heading);
   font-weight: 700;
