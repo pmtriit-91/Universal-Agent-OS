@@ -20,11 +20,14 @@
         "docs/evidence/owner-console-i18n.md",
         "docs/context/current-status.md"
       ],
-      "base_commit": "b2eb6543a93b0b366026126ba7380d73c23169f6",
+      "base_commit": "ac38544c1921be5d4703b9ce6a4f3809a24c1943",
       "status": "active",
       "claimed_at": "2026-09-08T01:45:51Z",
-      "updated_at": "2026-09-08T01:45:51Z",
-      "evidence": []
+      "updated_at": "2026-09-08T03:50:09Z",
+      "evidence": [
+        "docs/evidence/owner-console-ux02.md",
+        "docs/context/current-status.md"
+      ]
     }
   ],
   "index": {
