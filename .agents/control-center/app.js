@@ -199,6 +199,12 @@ function setLanguage(value) {
   document.querySelectorAll("[data-language]").forEach(button => button.setAttribute("aria-pressed", button.dataset.language === language));
   query("#nav").setAttribute("aria-label", language === "vi" ? VI["Owner journeys"] : "Owner journeys");
   query("#language-control").setAttribute("aria-label", language === "vi" ? VI.Language : "Language");
+  const refreshTime = query("#refresh-time");
+  if (refreshTime && refreshTime.dataset.timestamp) {
+    const d = new Date(Number(refreshTime.dataset.timestamp));
+    const timeStr = d.toLocaleTimeString(language === "en" ? "en-GB" : "vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    refreshTime.textContent = `· ${language === "en" ? "at " : "lúc "}${timeStr}`;
+  }
   if (typeof missionLanguageChanged === "function") missionLanguageChanged();
 }
 function initializeLanguage() {
@@ -682,6 +688,13 @@ async function refreshDashboard() {
   query("#settings-result").disabled = !state.lastSettingsReview;
   const failure = results.find(result => result.status === "rejected");
   uiText(query("#refresh-help"), invalidated ? "The observation has been refreshed. The old review is no longer valid; review again before applying." : failure ? "The read is incomplete. Check the explanation before deciding." : "Current status refreshed.");
+  const refreshTime = query("#refresh-time");
+  if (refreshTime) {
+    const now = new Date();
+    refreshTime.dataset.timestamp = String(now.getTime());
+    const timeStr = now.toLocaleTimeString(language === "en" ? "en-GB" : "vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    refreshTime.textContent = `· ${language === "en" ? "at " : "lúc "}${timeStr}`;
+  }
   if (failure) showNotice("The read is incomplete. Check the explanation before deciding.", [], "attention", true);
 }
 async function start() { initializeLanguage(); bind(); await refreshDashboard(); }
