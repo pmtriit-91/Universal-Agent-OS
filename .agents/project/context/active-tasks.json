@@ -1,36 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "owner-console-ux04-project-mission-control",
-      "title": "Owner Console UX04 — Project Mission Control từ nguồn canonical, chỉ đọc",
-      "owner": "codex",
-      "scope": [
-        ".agents/_tools/control_center/mission_control.py",
-        ".agents/_tools/control_center/mission_text.py",
-        ".agents/_tools/control_center/test_mission_control.py",
-        ".agents/_tools/control_center/test_mission_ui.js",
-        ".agents/_tools/agent_os_control_center.py",
-        ".agents/control-center/mission.js",
-        ".agents/control-center/app.js",
-        ".agents/control-center/index.html",
-        ".agents/control-center/styles.css",
-        ".agents/control-center/README.md",
-        "docs/evidence/owner-console-ux04.md",
-        "docs/context/current-status.md",
-        ".agents/_manifest/base-release-manifest.json"
-      ],
-      "base_commit": "9c5eaa6785258cc94e1e73addf7f735df44f395e",
-      "status": "active",
-      "claimed_at": "2026-09-08T07:55:48Z",
-      "updated_at": "2026-09-08T07:55:48Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "a6f4408319885b97fdd4764820ae44e8e812f75a18961d67da2a1da34d51ce92"
+    "sha256": "4a9850ca94f4c383b2777bc29d3790d931e8122f72f0e7ffd244dfa75a8f446d"
   }
 }

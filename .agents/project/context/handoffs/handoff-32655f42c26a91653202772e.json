@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "id": "handoff-32655f42c26a91653202772e",
+  "project_id": "universal-agent-os",
+  "task_id": "owner-console-ux04-project-mission-control",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "faed9952170479880e26c4fd0fbf2928acab395e",
+  "created_at": "2026-09-08T08:17:29Z",
+  "verified_outcomes": [
+    "UX04 Mission Control từ canonical sources, zero authority store; map/plan/Work/Decisions/Controls và guided VI/EN.",
+    "Projection20, UI16, security14, HTTP4, package1 và actual Chrome journeys được kiểm chứng trong finite local envelope.",
+    "UX02 accepted; UX03 accepted human-first foundation; UX04 complete pending Team Lead + Owner product audit. AOS20 CLOSED; AOS21 UNOPENED."
+  ],
+  "unresolved_risks": [
+    "Source-authored narratives giữ ngôn ngữ gốc; finite grammar không hỗ trợ mọi historical document.",
+    "Task-to-phase link, live process, item-specific owner/ETA và field maturity không được suy diễn.",
+    "UX04 chưa được Team Lead/Owner product acceptance; actual Chrome là correlated local verification."
+  ],
+  "next_action": "Team Lead và Owner product audit UX04; AOS21 UNOPENED.",
+  "evidence": [
+    {
+      "path": "docs/evidence/owner-console-ux04.md",
+      "sha256": "3cce59f89cbe79ef2fe6e9b5ea11cbb3b386351535f09a5ca8117634f55bf87d",
+      "git_commit": "faed9952170479880e26c4fd0fbf2928acab395e"
+    },
+    {
+      "path": "docs/context/current-status.md",
+      "sha256": "aebc4aa898488eae4d78ecd596297557dddcbd9d87989adc50d474830866981b",
+      "git_commit": "faed9952170479880e26c4fd0fbf2928acab395e"
+    }
+  ],
+  "content_sha256": "2fac2963b93ecea652efd88104c5142a7ddc67d13b7514004edb7965966cf057"
+}
