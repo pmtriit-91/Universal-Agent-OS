@@ -37,7 +37,7 @@ existing invalidation và zero API requests khi toggle. Existing transaction/API
 không đổi; không runtime/recovery/router/MCP/CLI hoặc accepted dossier mutation.
 
 Actual-browser smoke và package/manifest verification đã hoàn tất bên dưới; terminal
-current-status/Context closeout và push còn required. Không replay full AOS20/AOS19 suites.
+closeout cập nhật current-status/Context. Không replay full AOS20/AOS19 suites.
 
 ## Actual-browser smoke — 2026-09-08
 
@@ -97,3 +97,19 @@ Implementation source fingerprints tại browser/verification checkpoint:
 - `.agents/control-center/index.html`: `75749842562c84595b041d236f6cd17f85bcfb314af4529c60afa152afc518ff`
 - `.agents/control-center/styles.css`: `1123728ff9be80f624565189d1603939303f2605f68d33dce406e3f52e0615af`
 - `.agents/_tools/control_center/test_owner_i18n.js`: `9b94eb7cfca5601d1d06dec3554507a82f4fa6f510cb943b2d0bec5795b6f7b0`
+
+## Terminal follow-up closeout
+
+Implementation/evidence commit `534c274a`; governed handoff `fb302381`.
+Task `owner-console-i18n-closeout` record completed follow-up tại
+[current-status](../context/current-status.md), giữ phase action AOS21 pre-activation
+admission / architecture audit; AOS20 accepted/closed, AOS21 UNOPENED.
+Accepted AOS18/AOS19/AOS20 decisions/evidence và backend runtime bytes unchanged.
+Final task/Context và normal fast-forward origin/main phải được verify tại terminal
+report; không có locale preference trong generated Context ngoài summary công việc.
+
+Changed semantic source paths: `.agents/control-center/app.js`, `index.html`,
+`styles.css`, `README.md`; focused test `.agents/_tools/control_center/test_owner_i18n.js`.
+Working manifest qua lifecycle; documentation chỉ report này/current-status; generated
+Context/task/handoff paths theo owning transaction inventory. Không sửa existing static
+client test để che failure; 16 predicates cũ vẫn PASS trên source mới.

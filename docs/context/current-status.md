@@ -1,6 +1,6 @@
 # Trạng thái source Universal Agent OS
 
-Cập nhật: 2026-09-07
+Cập nhật: 2026-09-08
 
 Tài liệu này chỉ giữ trạng thái hiện tại đã verify và next action. Roadmap sở hữu
 phase order/purpose/exit gate; phase charter sở hữu boundary/workstream/dependency;
@@ -8,6 +8,18 @@ W6 final closeout plan sở hữu node registry; Context Memory sở hữu activ
 handoff.
 
 ## Trạng thái hiện tại đã verify
+
+- **Owner Console VI/EN — post-AOS20 presentation follow-up hoàn tất**, 2026-09-08,
+  theo `TL-OWNER-CONSOLE-I18N-01-POST-AOS20-FOLLOWUP-2026-09-07`.
+  [Decision/evidence](../evidence/owner-console-i18n.md): VI mặc định ở fresh page session,
+  EN qua toggle hiển thị; sessionStorage giữ lựa chọn khi reload cùng tab. Không lưu
+  language vào project/Context/policy; canonical values và review/approval giữ nguyên.
+  Behavioral15/static16/security14/docs6/package1 PASS; correlated actual Chrome smoke
+  xác minh session behavior, no-request/no-project-mutation toggle và exact reviewed
+  effect sau explicit confirmation. Source `534c274a`; historical acceptance/evidence
+  không rewrite. AOS20 **ACCEPTED / CLOSED**, AOS21 **UNOPENED**. Chờ Team Lead delta
+  audit; next canonical phase action vẫn **AOS21 Codex-first pre-activation admission /
+  architecture audit**.
 
 - **AOS20 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE** theo
   [Team Lead final decision](../evolution/aos-20/decisions/team-lead-final-acceptance.md),
