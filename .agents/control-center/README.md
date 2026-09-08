@@ -27,3 +27,12 @@ requires a separate review checkbox and the unchanged review tuple. CLI supports
 reviewed operations. MCP is explicitly read-only for J3/J4.
 
 This local client does not prove hosted, cross-platform, multi-host or field behavior.
+
+The visible VI / EN control defaults to Vietnamese in each new browser page session.
+English is optional. Selection survives reloads in that same tab via `sessionStorage`;
+a new independent tab/session defaults to Vietnamese (browser-cloned/restored sessions
+may inherit their session storage). If storage is unavailable, switching still works
+for the current page. Language changes only localized text and accessibility labels;
+it does not reload observations, alter approval state, create reviews or call an API.
+Canonical IDs, codes, enums, paths and hashes remain exact in both languages. This
+presentation preference is never saved in project settings, Context or project policy.

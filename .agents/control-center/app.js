@@ -1,3 +1,119 @@
+// Presentation only: catalog keys never participate in API requests or authority values.
+const VI = {
+  "Agent OS Owner Console": "Bảng điều khiển Agent OS",
+  "LOCAL · PROJECT-BOUND": "CỤC BỘ · GẮN VỚI DỰ ÁN",
+  "Connecting": "Đang kết nối",
+  "Owner journeys": "Thao tác của chủ sở hữu",
+  "Language": "Ngôn ngữ",
+  "Orient": "Tổng quan",
+  "Explain": "Giải thích",
+  "Settings": "Cài đặt",
+  "Recovery": "Khôi phục",
+  "Support": "Hỗ trợ",
+  "Current, bounded project state. Freshness and coherence limit every claim.": "Trạng thái dự án hiện tại trong phạm vi kiểm tra. Mọi kết luận đều chịu giới hạn về độ cập nhật và tính nhất quán.",
+  "Durable task state": "Trạng thái tác vụ đã lưu",
+  "Verified sources": "Nguồn đã xác minh",
+  "Read current state again": "Đọc lại trạng thái hiện tại",
+  "Explain an action or block": "Giải thích thao tác hoặc lý do bị chặn",
+  "Explanations use current source metadata. They are not historical receipts.": "Giải thích dựa trên thông tin nguồn hiện tại, không phải biên nhận lịch sử.",
+  "Topic": "Chủ đề",
+  "Context": "Ngữ cảnh",
+  "Explain current result": "Giải thích kết quả hiện tại",
+  "Choose a topic to inspect.": "Chọn chủ đề cần kiểm tra.",
+  "Reviewed settings": "Cài đặt qua bước xem xét",
+  "Only fields with a verified current consumer are available. Creating a review does not apply it.": "Chỉ hiển thị cài đặt đã xác minh có thành phần sử dụng thực tế. Tạo bản xem xét chưa áp dụng thay đổi.",
+  "Snapshot byte limit": "Giới hạn bản chụp (byte)",
+  "Review lifetime, seconds": "Thời hạn bản xem xét (giây)",
+  "Create exact review": "Tạo bản xem xét chính xác",
+  "No settings review is active.": "Chưa có bản xem xét cài đặt đang hiệu lực.",
+  "I reviewed the project, domain, plan version and exact effects shown above.": "Tôi đã xem xét dự án, miền giao dịch, phiên bản kế hoạch và tác động chính xác ở trên.",
+  "Confirm and apply exact review": "Xác nhận và áp dụng đúng bản xem xét",
+  "Check historical result without replay": "Kiểm tra kết quả lịch sử, không thực thi lại",
+  "No application outcome observed.": "Chưa quan sát được kết quả áp dụng.",
+  "Locked safety": "Ràng buộc an toàn đã khóa",
+  "Reviewed Context recovery": "Khôi phục ngữ cảnh qua bước xem xét",
+  "Recovery is available only for the exact pending journal observed in this project.": "Chỉ khôi phục đúng nhật ký giao dịch đang chờ đã quan sát trong dự án này.",
+  "Load exact recovery review": "Tải bản xem xét khôi phục chính xác",
+  "No recovery review is active.": "Chưa có bản xem xét khôi phục đang hiệu lực.",
+  "I reviewed the exact target state, effect and expected outcome shown above.": "Tôi đã xem xét trạng thái đích, tác động và kết quả dự kiến chính xác ở trên.",
+  "Confirm and apply exact recovery": "Xác nhận và khôi phục đúng bản xem xét",
+  "No recovery outcome observed.": "Chưa quan sát được kết quả khôi phục.",
+  "Client support": "Phạm vi hỗ trợ của giao diện",
+  "Unsupported operations are explicit. MCP remains read-only for Owner mutations.": "Các thao tác không được hỗ trợ được ghi rõ. MCP chỉ hỗ trợ đọc đối với các thao tác thay đổi của chủ sở hữu.",
+  "Repository-local evidence only · Process liveness may remain UNKNOWN · No hosted or cross-platform claim": "Chỉ có bằng chứng cục bộ trong repository · Tiến trình có đang chạy hay không có thể vẫn UNKNOWN · Không khẳng định đã xác minh trên môi trường hosted hoặc đa nền tảng",
+  "Project": "Dự án",
+  "Freshness": "Độ cập nhật",
+  "Coherence": "Tính nhất quán",
+  "Phase authority": "Trạng thái nguồn xác lập giai đoạn",
+  "Process liveness": "Tiến trình đang chạy",
+  "Declared phase labels": "Nhãn giai đoạn đã công bố",
+  "Authority": "Nguồn thẩm quyền",
+  "Read authority": "Thẩm quyền của bản đọc",
+  "Projection only; source authority and service revalidation required": "Chỉ là bản trình bày; cần nguồn thẩm quyền và dịch vụ kiểm tra lại",
+  "Next safe action": "Thao tác an toàn tiếp theo",
+  "Observed interval": "Khoảng thời gian quan sát",
+  "Limitations": "Giới hạn",
+  "Status basis": "Căn cứ trạng thái",
+  "Tasks": "Tác vụ",
+  "No active tasks in this bounded observation": "Không thấy tác vụ đang hoạt động trong phạm vi quan sát này",
+  "Omitted tasks": "Số tác vụ không hiển thị",
+  "No verified source reference is available.": "Chưa có tham chiếu nguồn đã xác minh.",
+  "Recovery {0}": "Khôi phục: {0}",
+  "Temporality": "Thời điểm của bằng chứng",
+  "Verdict": "Kết luận",
+  "Reasons": "Mã lý do",
+  "Consequence": "Hệ quả",
+  "Domain": "Miền giao dịch",
+  "Operation": "Thao tác",
+  "Plan": "Kế hoạch",
+  "Plan version": "Phiên bản kế hoạch",
+  "Reviewed effect": "Tác động đã xem xét",
+  "Expected outcome": "Kết quả dự kiến",
+  "Apply only the listed settings changes": "Chỉ áp dụng các thay đổi cài đặt được liệt kê",
+  "Policy effects are shown per field below": "Tác động của chính sách được ghi theo từng trường bên dưới",
+  "Subject": "Đối tượng",
+  "Listed settings fields": "Các trường cài đặt được liệt kê",
+  "Target": "Đích",
+  "Before/current": "Trước / hiện tại",
+  "After/result": "Sau / kết quả",
+  "Meaning": "Ý nghĩa",
+  "Evidence temporality": "Thời điểm của bằng chứng",
+  "Status": "Trạng thái",
+  "Transaction": "Giao dịch",
+  "Receipt": "Biên nhận",
+  "Current state claimed": "Có khẳng định trạng thái hiện tại",
+  "Web": "Trình duyệt",
+  "No supported setting changed; no review was created.": "Không có cài đặt được hỗ trợ nào thay đổi; chưa tạo bản xem xét.",
+  "No current approval. Create a fresh review before applying.": "Chưa có xác nhận hiện hành. Hãy tạo bản xem xét mới trước khi áp dụng.",
+  "Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.": "Không thể thực hiện thao tác: {0}. Hãy xem xét lại; nếu chưa rõ tác động cài đặt, kiểm tra kết quả lịch sử mà không thực thi lại.",
+  "Machine codes are shown unchanged: UNKNOWN = unknown; STALE = stale; MIXED = mixed; UNSUPPORTED = unsupported.": "Mã máy được giữ nguyên: UNKNOWN = không xác định; STALE = chưa cập nhật; MIXED = trạng thái trộn; UNSUPPORTED = không được hỗ trợ."
+};
+let language = "vi";
+const uiArguments = new WeakMap();
+function uiText(target, key, args = []) {
+  target.dataset.ui = key;
+  uiArguments.set(target, args);
+  const template = language === "vi" ? VI[key] || key : key;
+  target.textContent = template.replace(/\{(\d+)\}/g, (_, i) => String(args[Number(i)] ?? ""));
+  return target;
+}
+function uiNode(tag, key, className) { return uiText(node(tag, undefined, className), key); }
+function setLanguage(value) {
+  language = value === "en" ? "en" : "vi";
+  try { sessionStorage.setItem("agent-os-language", language); } catch { /* Session storage may be disabled. */ }
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-ui]").forEach(element => uiText(element, element.dataset.ui, uiArguments.get(element) || []));
+  document.querySelectorAll("[data-language]").forEach(button => button.setAttribute("aria-pressed", button.dataset.language === language));
+  query("#nav").setAttribute("aria-label", language === "vi" ? VI["Owner journeys"] : "Owner journeys");
+  query("#language-control").setAttribute("aria-label", language === "vi" ? VI.Language : "Language");
+}
+function initializeLanguage() {
+  let saved;
+  try { saved = sessionStorage.getItem("agent-os-language"); } catch { /* Fall back to Vietnamese. */ }
+  setLanguage(saved);
+  document.querySelectorAll("[data-language]").forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+}
+
 const journeys = [["orient", "Orient"], ["explain", "Explain"], ["settings", "Settings"], ["recovery", "Recovery"], ["support", "Support"]];
 const query = selector => document.querySelector(selector);
 const tokenParams = new URLSearchParams(location.search);
@@ -28,14 +144,14 @@ function node(tag, text, className) {
   if (className) value.className = className;
   return value;
 }
-function line(target, label, value) {
+function line(target, label, value, localizedValue = false, localizedLabel = true) {
   const row = node("div", undefined, "fact");
-  row.append(node("span", label, "fact-label"), node("span", value ?? "UNKNOWN", "fact-value"));
+  row.append((localizedLabel ? uiNode : node)("span", label, "fact-label"), (localizedValue ? uiNode : node)("span", value ?? "UNKNOWN", "fact-value"));
   target.append(row);
 }
 function card(target, title, value, cardTone = "neutral") {
   const item = node("article", undefined, "card");
-  item.append(node("h3", title), node("div", value ?? "UNKNOWN", `status ${cardTone}`));
+  item.append(uiNode("h3", title), node("div", value ?? "UNKNOWN", `status ${cardTone}`));
   target.append(item);
 }
 function tone(value) {
@@ -43,9 +159,9 @@ function tone(value) {
   if (["STALE", "UNKNOWN", "COHERENCE_UNVERIFIED", "MIXED", "REVIEW_REQUIRED"].includes(value)) return "warn";
   return "bad";
 }
-function showNotice(message) {
+function showNotice(message, args = []) {
   const target = query("#notice");
-  target.textContent = message;
+  uiText(target, message, args);
   target.classList.remove("hidden");
 }
 function hideNotice() { query("#notice").classList.add("hidden"); }
@@ -56,7 +172,7 @@ function showJourney(id) {
 function setupNavigation() {
   const nav = query("#nav");
   journeys.forEach(([id, label], index) => {
-    const button = node("button", label);
+    const button = uiNode("button", label);
     button.type = "button";
     button.dataset.target = id;
     if (index === 0) button.className = "active";
@@ -67,7 +183,7 @@ function setupNavigation() {
 function renderSources(target, sources) {
   clear(target);
   const safe = Array.isArray(sources) ? sources.slice(0, 32) : [];
-  if (!safe.length) target.append(node("li", "No verified source reference is available.", "muted"));
+  if (!safe.length) target.append(uiNode("li", "No verified source reference is available.", "muted"));
   safe.forEach(source => target.append(node("li", `${source.path} · ${source.availability || source.authority || "OBSERVED"} · ${(source.sha256 || "UNKNOWN").slice(0, 12)}`)));
 }
 
@@ -88,21 +204,21 @@ async function loadOrientation() {
   const details = query("#orient-details"); clear(details);
   line(details, "Declared phase labels", (data.phase?.labels || []).join(" · ") || "UNKNOWN");
   line(details, "Authority", data.phase?.authority || "UNKNOWN");
-  line(details, "Read authority", "Projection only; source authority and service revalidation required");
+  line(details, "Read authority", "Projection only; source authority and service revalidation required", true);
   line(details, "Next safe action", data.next_safe_action || "REESTABLISH_CONTEXT_AUTHORITY");
   line(details, "Observed interval", `${data.observed_from || "UNKNOWN"} → ${data.observed_to || "UNKNOWN"}`);
   line(details, "Limitations", (data.limitations || data.reason_codes || ["OBSERVATION_UNAVAILABLE"]).join(" · "));
   const tasks = query("#task-state"); clear(tasks);
   line(tasks, "Status basis", data.status_basis || "UNKNOWN");
-  for (const task of (data.tasks || []).slice(0, 20)) line(tasks, task.id || "REDACTED", `${task.status} · ${task.owner || "UNKNOWN"}`);
-  if (!(data.tasks || []).length) line(tasks, "Tasks", data.known ? "No active tasks in this bounded observation" : "UNKNOWN");
+  for (const task of (data.tasks || []).slice(0, 20)) line(tasks, task.id || "REDACTED", `${task.status} · ${task.owner || "UNKNOWN"}`, false, false);
+  if (!(data.tasks || []).length) line(tasks, "Tasks", data.known ? "No active tasks in this bounded observation" : "UNKNOWN", Boolean(data.known));
   line(tasks, "Omitted tasks", data.tasks_omitted ?? "UNKNOWN");
   renderSources(query("#orient-sources"), data.source_refs);
   query("#health").textContent = `${data.freshness || "UNKNOWN"} · ${data.coherence || "UNKNOWN"}`;
   query("#health").className = `status ${tone(data.freshness)}`;
   const canReview = data.recovery?.state === "REVIEW_REQUIRED" && Boolean(data.recovery?.plan_id);
   query("#recovery-review-button").disabled = !canReview;
-  query("#recovery-review-button").textContent = canReview ? "Load exact recovery review" : `Recovery ${data.recovery?.state || "UNKNOWN"}`;
+  uiText(query("#recovery-review-button"), canReview ? "Load exact recovery review" : "Recovery {0}", [data.recovery?.state || "UNKNOWN"]);
 }
 
 function renderExplanation(data) {
@@ -143,12 +259,12 @@ function renderReview(target, review) {
   line(target, "Plan", review.plan_id);
   line(target, "Plan version", review.plan_version);
   line(target, "Reviewed effect", review.effect_sha256 || review.review_sha256);
-  line(target, "Expected outcome", review.expected_outcome || "Apply only the listed settings changes");
-  line(target, "Consequence", review.consequence || "Policy effects are shown per field below");
-  line(target, "Subject", Object.entries(review.subject || {}).map(([key, value]) => `${key}: ${value}`).join(" · ") || "Listed settings fields");
+  line(target, "Expected outcome", review.expected_outcome || "Apply only the listed settings changes", !review.expected_outcome);
+  line(target, "Consequence", review.consequence || "Policy effects are shown per field below", !review.consequence);
+  line(target, "Subject", Object.entries(review.subject || {}).map(([key, value]) => `${key}: ${value}`).join(" · ") || "Listed settings fields", !Object.keys(review.subject || {}).length);
   const effects = review.effects || review.target_state || [];
   const table = node("table");
-  const head = node("tr"); ["Target", "Before/current", "After/result", "Meaning"].forEach(value => head.append(node("th", value))); table.append(head);
+  const head = node("tr"); ["Target", "Before/current", "After/result", "Meaning"].forEach(value => head.append(uiNode("th", value))); table.append(head);
   effects.slice(0, 20).forEach(effect => {
     const row = node("tr");
     row.append(node("td", effect.field || effect.path), node("td", effect.before ?? effect.sha256 ?? "ABSENT"),
@@ -223,7 +339,7 @@ async function loadSupport() {
   const data = await api("/api/owner/support");
   const target = query("#support-result"); clear(target);
   const table = node("table"), head = node("tr");
-  ["Operation", "Web", "CLI", "MCP"].forEach(value => head.append(node("th", value))); table.append(head);
+  ["Operation", "Web", "CLI", "MCP"].forEach(value => head.append(uiNode("th", value))); table.append(head);
   Object.entries(data.operations || {}).forEach(([operation, clients]) => {
     const row = node("tr"); row.append(node("td", operation), node("td", clients.web), node("td", clients.cli), node("td", clients.mcp)); table.append(row);
   });
@@ -250,9 +366,9 @@ function invalidateReviews() {
     query(`#${kind}-confirm`).checked = false;
     query(`#${kind}-apply`).disabled = true;
     const target = query(`#${kind}-review`); clear(target);
-    target.append(node("p", "No current approval. Create a fresh review before applying."));
+    target.append(uiNode("p", "No current approval. Create a fresh review before applying."));
   }
 }
-async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { invalidateReviews(); showNotice(`Operation unavailable: ${error.message}. Review again; for uncertain settings effects, check historical result without replay.`); } }
-async function start() { bind(); await guarded(async () => Promise.all([loadOrientation(), loadSettings(), loadSupport()])); }
+async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { invalidateReviews(); showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [error.message]); } }
+async function start() { initializeLanguage(); bind(); await guarded(async () => Promise.all([loadOrientation(), loadSettings(), loadSupport()])); }
 start();

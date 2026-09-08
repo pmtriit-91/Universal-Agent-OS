@@ -1,69 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent OS Owner Console</title>
+  <title data-ui="Agent OS Owner Console">Bảng điều khiển Agent OS</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header>
-    <div><span class="eyebrow">LOCAL · PROJECT-BOUND</span><h1>Agent OS Owner Console</h1></div>
-    <div id="health" class="status neutral" role="status">Connecting</div>
+    <div><span class="eyebrow"><span data-ui="LOCAL · PROJECT-BOUND">CỤC BỘ · GẮN VỚI DỰ ÁN</span></span><h1 data-ui="Agent OS Owner Console">Bảng điều khiển Agent OS</h1></div>
+    <div class="header-controls"><div id="language-control" role="group" aria-label="Ngôn ngữ"><button type="button" data-language="vi" aria-pressed="true">VI</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
+    <div id="health" class="status neutral" role="status"><span data-ui="Connecting">Đang kết nối</span></div>
+    </div>
   </header>
-  <nav id="nav" aria-label="Owner journeys"></nav>
+  <nav id="nav" aria-label="Thao tác của chủ sở hữu"></nav>
   <main>
     <div id="notice" class="notice hidden" role="alert"></div>
     <section id="orient" class="panel active">
-      <h2>Orient</h2>
-      <p class="muted">Current, bounded project state. Freshness and coherence limit every claim.</p>
+      <h2><span data-ui="Orient">Tổng quan</span></h2>
+      <p class="muted"><span data-ui="Current, bounded project state. Freshness and coherence limit every claim.">Trạng thái dự án hiện tại trong phạm vi kiểm tra. Mọi kết luận đều chịu giới hạn về độ cập nhật và tính nhất quán.</span></p>
       <div id="orient-cards" class="grid"></div>
       <div id="orient-details" class="result"></div>
-      <h3>Durable task state</h3><div id="task-state" class="result"></div>
-      <h3>Verified sources</h3><ul id="orient-sources" class="source-list"></ul>
-      <p><button id="refresh-orient" type="button" class="secondary">Read current state again</button></p>
+      <h3><span data-ui="Durable task state">Trạng thái tác vụ đã lưu</span></h3><div id="task-state" class="result"></div>
+      <h3><span data-ui="Verified sources">Nguồn đã xác minh</span></h3><ul id="orient-sources" class="source-list"></ul>
+      <p><button id="refresh-orient" type="button" class="secondary"><span data-ui="Read current state again">Đọc lại trạng thái hiện tại</span></button></p>
     </section>
     <section id="explain" class="panel">
-      <h2>Explain an action or block</h2>
-      <p class="muted">Explanations use current source metadata. They are not historical receipts.</p>
+      <h2><span data-ui="Explain an action or block">Giải thích thao tác hoặc lý do bị chặn</span></h2>
+      <p class="muted"><span data-ui="Explanations use current source metadata. They are not historical receipts.">Giải thích dựa trên thông tin nguồn hiện tại, không phải biên nhận lịch sử.</span></p>
       <form id="explain-form" class="compact-form">
-        <label>Topic<select id="explain-topic"><option value="context">Context</option><option value="settings">Settings</option><option value="recovery">Recovery</option></select></label>
-        <button type="submit">Explain current result</button>
+        <label><span data-ui="Topic">Chủ đề</span><select id="explain-topic"><option value="context" data-ui="Context">Ngữ cảnh</option><option value="settings" data-ui="Settings">Cài đặt</option><option value="recovery" data-ui="Recovery">Khôi phục</option></select></label>
+        <button type="submit"><span data-ui="Explain current result">Giải thích kết quả hiện tại</span></button>
       </form>
-      <div id="explain-result" class="result empty">Choose a topic to inspect.</div>
+      <div id="explain-result" class="result empty"><span data-ui="Choose a topic to inspect.">Chọn chủ đề cần kiểm tra.</span></div>
     </section>
     <section id="settings" class="panel">
-      <h2>Reviewed settings</h2>
-      <p class="muted">Only fields with a verified current consumer are available. Creating a review does not apply it.</p>
+      <h2><span data-ui="Reviewed settings">Cài đặt qua bước xem xét</span></h2>
+      <p class="muted"><span data-ui="Only fields with a verified current consumer are available. Creating a review does not apply it.">Chỉ hiển thị cài đặt đã xác minh có thành phần sử dụng thực tế. Tạo bản xem xét chưa áp dụng thay đổi.</span></p>
       <form id="settings-form">
         <div class="split">
-          <label>Snapshot byte limit<input id="snapshot-bytes" type="number" min="1024" max="104857600" required></label>
-          <label>Review lifetime, seconds<input id="expiry-seconds" type="number" min="60" max="3600" required></label>
+          <label><span data-ui="Snapshot byte limit">Giới hạn bản chụp (byte)</span><input id="snapshot-bytes" type="number" min="1024" max="104857600" required></label>
+          <label><span data-ui="Review lifetime, seconds">Thời hạn bản xem xét (giây)</span><input id="expiry-seconds" type="number" min="60" max="3600" required></label>
         </div>
-        <button type="submit">Create exact review</button>
+        <button type="submit"><span data-ui="Create exact review">Tạo bản xem xét chính xác</span></button>
       </form>
-      <div id="settings-review" class="result empty">No settings review is active.</div>
-      <label class="confirm-line"><input id="settings-confirm" type="checkbox"> I reviewed the project, domain, plan version and exact effects shown above.</label>
-      <div class="row"><button id="settings-apply" type="button" disabled>Confirm and apply exact review</button><button id="settings-result" type="button" class="secondary" disabled>Check historical result without replay</button></div>
-      <div id="settings-outcome" class="result empty">No application outcome observed.</div>
-      <h3>Locked safety</h3><ul id="locked-controls" class="source-list"></ul>
+      <div id="settings-review" class="result empty"><span data-ui="No settings review is active.">Chưa có bản xem xét cài đặt đang hiệu lực.</span></div>
+      <label class="confirm-line"><input id="settings-confirm" type="checkbox"> <span data-ui="I reviewed the project, domain, plan version and exact effects shown above.">Tôi đã xem xét dự án, miền giao dịch, phiên bản kế hoạch và tác động chính xác ở trên.</span></label>
+      <div class="row"><button id="settings-apply" type="button" disabled><span data-ui="Confirm and apply exact review">Xác nhận và áp dụng đúng bản xem xét</span></button><button id="settings-result" type="button" class="secondary" disabled><span data-ui="Check historical result without replay">Kiểm tra kết quả lịch sử, không thực thi lại</span></button></div>
+      <div id="settings-outcome" class="result empty"><span data-ui="No application outcome observed.">Chưa quan sát được kết quả áp dụng.</span></div>
+      <h3><span data-ui="Locked safety">Ràng buộc an toàn đã khóa</span></h3><ul id="locked-controls" class="source-list"></ul>
     </section>
     <section id="recovery" class="panel">
-      <h2>Reviewed Context recovery</h2>
-      <p class="muted">Recovery is available only for the exact pending journal observed in this project.</p>
-      <button id="recovery-review-button" type="button" disabled>Load exact recovery review</button>
-      <div id="recovery-review" class="result empty">No recovery review is active.</div>
-      <label class="confirm-line"><input id="recovery-confirm" type="checkbox"> I reviewed the exact target state, effect and expected outcome shown above.</label>
-      <button id="recovery-apply" type="button" disabled>Confirm and apply exact recovery</button>
-      <div id="recovery-outcome" class="result empty">No recovery outcome observed.</div>
+      <h2><span data-ui="Reviewed Context recovery">Khôi phục ngữ cảnh qua bước xem xét</span></h2>
+      <p class="muted"><span data-ui="Recovery is available only for the exact pending journal observed in this project.">Chỉ khôi phục đúng nhật ký giao dịch đang chờ đã quan sát trong dự án này.</span></p>
+      <button id="recovery-review-button" type="button" disabled><span data-ui="Load exact recovery review">Tải bản xem xét khôi phục chính xác</span></button>
+      <div id="recovery-review" class="result empty"><span data-ui="No recovery review is active.">Chưa có bản xem xét khôi phục đang hiệu lực.</span></div>
+      <label class="confirm-line"><input id="recovery-confirm" type="checkbox"> <span data-ui="I reviewed the exact target state, effect and expected outcome shown above.">Tôi đã xem xét trạng thái đích, tác động và kết quả dự kiến chính xác ở trên.</span></label>
+      <button id="recovery-apply" type="button" disabled><span data-ui="Confirm and apply exact recovery">Xác nhận và khôi phục đúng bản xem xét</span></button>
+      <div id="recovery-outcome" class="result empty"><span data-ui="No recovery outcome observed.">Chưa quan sát được kết quả khôi phục.</span></div>
     </section>
     <section id="support" class="panel">
-      <h2>Client support</h2>
-      <p class="muted">Unsupported operations are explicit. MCP remains read-only for Owner mutations.</p>
+      <h2><span data-ui="Client support">Phạm vi hỗ trợ của giao diện</span></h2>
+      <p class="muted"><span data-ui="Unsupported operations are explicit. MCP remains read-only for Owner mutations.">Các thao tác không được hỗ trợ được ghi rõ. MCP chỉ hỗ trợ đọc đối với các thao tác thay đổi của chủ sở hữu.</span></p>
       <div id="support-result" class="result"></div>
     </section>
   </main>
-  <footer>Repository-local evidence only · Process liveness may remain UNKNOWN · No hosted or cross-platform claim</footer>
+  <p class="code-help" data-ui="Machine codes are shown unchanged: UNKNOWN = unknown; STALE = stale; MIXED = mixed; UNSUPPORTED = unsupported.">Mã máy được giữ nguyên: UNKNOWN = không xác định; STALE = chưa cập nhật; MIXED = trạng thái trộn; UNSUPPORTED = không được hỗ trợ.</p>
+  <footer><span data-ui="Repository-local evidence only · Process liveness may remain UNKNOWN · No hosted or cross-platform claim">Chỉ có bằng chứng cục bộ trong repository · Tiến trình có đang chạy hay không có thể vẫn UNKNOWN · Không khẳng định đã xác minh trên môi trường hosted hoặc đa nền tảng</span></footer>
   <script src="/app.js" defer></script>
 </body>
 </html>
