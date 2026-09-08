@@ -853,6 +853,117 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
 #engineering { overflow-wrap: anywhere; }
 #session-banner:not(.session-failure) { display: none; }
 
+/* ==========================================================================
+   AUTHOR SIGNATURE & SOVEREIGN FOOTER
+   ========================================================================== */
+.site-footer {
+  margin-top: 64px;
+  padding: 48px 0 36px;
+  border-top: 1.5px solid var(--line-bold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.author-signature-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 36px;
+  background: #ede7d8;
+  border: 1.5px solid var(--line-bold);
+  box-shadow: 3px 3px 0px #1e1e22;
+  max-width: 580px;
+  width: 100%;
+}
+.signature-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.signature-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.signature-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.signature-name-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.signature-name {
+  font-family: "Georgia", "Times New Roman", "Playfair Display", serif;
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e1e22;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.signature-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.signature-contacts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+.signature-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e1e22;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line-bold);
+  padding-bottom: 1px;
+  transition: all 0.12s ease;
+}
+.signature-link:hover {
+  color: var(--accent);
+  border-bottom-style: solid;
+}
+.signature-link .sig-prefix {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 2px;
+}
+.sig-sep {
+  color: #c4baa7;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.signature-seal {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8c867a;
+  padding-top: 8px;
+  border-top: 1px solid #ddd6c5;
+  width: 100%;
+}
+
 /* Responsive rules */
 @media(max-width: 700px) {
   header { flex-direction: column; padding: 18px; align-items: flex-start; gap: 12px; }
