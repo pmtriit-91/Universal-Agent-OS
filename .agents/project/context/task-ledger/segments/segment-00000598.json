@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000598",
+  "sequence": 598,
+  "records": [
+    {
+      "id": "owner-console-ux02-remediation",
+      "title": "Owner Console UX02 — bootstrap investigation, session state, stable port and safe refresh",
+      "owner": "codex",
+      "scope": [
+        ".agents/_tools/agent_os_control_center.py",
+        ".agents/_tools/agent_os_cli.py",
+        ".agents/control-center/app.js",
+        ".agents/control-center/index.html",
+        ".agents/control-center/styles.css",
+        ".agents/control-center/README.md",
+        ".agents/_tools/control_center/test_owner_i18n.js",
+        ".agents/_tools/control_center/test_owner_session.py",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evidence/owner-console-ux02.md",
+        "docs/evidence/owner-console-i18n.md",
+        "docs/context/current-status.md"
+      ],
+      "base_commit": "3142411f683ee1e882d3c8f42cb54cda104cafc5",
+      "status": "handed-off",
+      "claimed_at": "2026-09-08T01:45:51Z",
+      "updated_at": "2026-09-08T07:12:20Z",
+      "evidence": [
+        "docs/evidence/owner-console-ux02.md",
+        "docs/context/current-status.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000597",
+  "successor": null
+}
