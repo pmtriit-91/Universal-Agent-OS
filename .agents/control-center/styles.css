@@ -256,15 +256,23 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   cursor: pointer;
   transition: all 0.1s ease;
 }
-#language-control button.active {
+#language-control button.active,
+#language-control button[aria-pressed="true"] {
   background: var(--line-bold);
   color: var(--bg);
   box-shadow: none;
 }
-#language-control button:hover:not(.active) {
+#language-control button:hover:not(.active):not([aria-pressed="true"]) {
   background: #ded7c8;
   color: var(--text-heading);
   transform: none;
+}
+#health.status.neutral {
+  display: none;
+}
+#health.status.bad,
+#health.status.warn {
+  display: inline-flex;
 }
 
 /* ==========================================================================
