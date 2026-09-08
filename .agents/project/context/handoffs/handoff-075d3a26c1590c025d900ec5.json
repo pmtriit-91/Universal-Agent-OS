@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "handoff-075d3a26c1590c025d900ec5",
+  "project_id": "universal-agent-os",
+  "task_id": "owner-console-i18n-implementation",
+  "from_owner": "codex",
+  "to_owner": null,
+  "base_commit": "534c274aba5271811b7027f5a011de35835a4560",
+  "created_at": "2026-09-08T01:16:20Z",
+  "verified_outcomes": [
+    "Dependency-free VI/EN presentation defaults Vietnamese, retains canonical values and existing controls; focused local verification complete."
+  ],
+  "unresolved_risks": [
+    "Current-status/Context closeout and push remain before final report; browser evidence is correlated/local only."
+  ],
+  "next_action": "Record completed post-AOS20 follow-up in current-status through a bounded closeout task, then push and stop for Team Lead delta audit.",
+  "evidence": [
+    {
+      "path": "docs/evidence/owner-console-i18n.md",
+      "sha256": "6d7d0070a4b13597855f15e51275115feb7b77003985c871b3e0f32b23000462",
+      "git_commit": "534c274aba5271811b7027f5a011de35835a4560"
+    },
+    {
+      "path": ".agents/control-center/README.md",
+      "sha256": "bfc25c270416fbd2c504726810efcfd76edd2caca2b007b392264a069d606e6d",
+      "git_commit": "534c274aba5271811b7027f5a011de35835a4560"
+    }
+  ],
+  "content_sha256": "65422a886fdd01ea63e91c911fcadd8452a0b06d024bf92225637f850500cefd"
+}

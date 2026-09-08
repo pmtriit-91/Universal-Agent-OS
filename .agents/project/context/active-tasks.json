@@ -1,31 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "owner-console-i18n-implementation",
-      "title": "Owner Console VI/EN — session-local presentation",
-      "owner": "codex",
-      "scope": [
-        ".agents/control-center/app.js",
-        ".agents/control-center/index.html",
-        ".agents/control-center/styles.css",
-        ".agents/control-center/README.md",
-        ".agents/_tools/control_center/test_owner_client.py",
-        ".agents/_tools/control_center/test_owner_i18n.js",
-        ".agents/_manifest/base-release-manifest.json",
-        "docs/evidence/owner-console-i18n.md"
-      ],
-      "base_commit": "a4df10dbc9292f0b577e66fcb537cb49f9ed7329",
-      "status": "active",
-      "claimed_at": "2026-09-07T15:17:49Z",
-      "updated_at": "2026-09-07T15:17:49Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "8ac4961dbb9fdec9471263c9bf0e40f6dbc77065460a4aa924ea1b4e4301f16d"
+    "sha256": "c3e7f903496f83bacd86d8df42d5493acc1748a17dfdafede27aaa61024ec65f"
   }
 }

@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000596",
+  "sequence": 596,
+  "records": [
+    {
+      "id": "owner-console-i18n-implementation",
+      "title": "Owner Console VI/EN — session-local presentation",
+      "owner": "codex",
+      "scope": [
+        ".agents/control-center/app.js",
+        ".agents/control-center/index.html",
+        ".agents/control-center/styles.css",
+        ".agents/control-center/README.md",
+        ".agents/_tools/control_center/test_owner_client.py",
+        ".agents/_tools/control_center/test_owner_i18n.js",
+        ".agents/_manifest/base-release-manifest.json",
+        "docs/evidence/owner-console-i18n.md"
+      ],
+      "base_commit": "534c274aba5271811b7027f5a011de35835a4560",
+      "status": "handed-off",
+      "claimed_at": "2026-09-07T15:17:49Z",
+      "updated_at": "2026-09-08T01:16:20Z",
+      "evidence": [
+        "docs/evidence/owner-console-i18n.md",
+        ".agents/control-center/README.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000595",
+  "successor": null
+}
