@@ -8,7 +8,7 @@
 </head>
 <body>
   <header>
-    <div><span class="eyebrow"><span data-ui="LOCAL · PROJECT-BOUND">CỤC BỘ · GẮN VỚI DỰ ÁN</span></span><h1 data-ui="Agent OS Owner Console">Bảng điều khiển Agent OS</h1></div>
+    <div><span class="eyebrow"><span data-ui="YOUR PROJECT">DỰ ÁN CỦA BẠN</span></span><h1 data-ui="Agent OS Owner Console">Bảng điều khiển Agent OS</h1></div>
     <div class="header-controls"><button id="global-refresh" type="button" data-ui="↻ Refresh">↻ Làm mới</button><div id="language-control" role="group" aria-label="Ngôn ngữ"><button type="button" data-language="vi" aria-pressed="true">VI</button><button type="button" data-language="en" aria-pressed="false">EN</button></div>
     <div id="health" class="status neutral" role="status"><span data-ui="Connecting">Đang kết nối</span></div>
     </div>
@@ -20,28 +20,28 @@
     <div id="notice" class="notice hidden" role="alert"></div>
     <section id="orient" class="panel active">
       <h2 data-ui="Overview">Tổng quan</h2>
-      <div id="owner-summary" class="grid"></div>
-      <details><summary data-ui="Technical details">Chi tiết kỹ thuật</summary>
-      <div id="orient-cards" class="grid"></div>
-      <div id="orient-details" class="result"></div>
-      <h3><span data-ui="Verified sources">Nguồn đã xác minh</span></h3><ul id="orient-sources" class="source-list"></ul>
-      </details>
+      <div id="mission-overview" aria-live="polite"></div>
       <p><button id="refresh-orient" type="button" class="secondary"><span data-ui="Read current state again">Đọc lại trạng thái hiện tại</span></button></p>
     </section>
+    <section id="map" class="panel"><h2 data-ui="Project Map">Bản đồ dự án</h2><div id="project-map" aria-live="polite"></div></section>
     <section id="work" class="panel">
-      <h2 data-ui="Work">Công việc</h2><div id="work-summary" class="grid"></div>
-      <details><summary data-ui="Technical details">Chi tiết kỹ thuật</summary><div id="task-state" class="result"></div></details>
+      <h2 data-ui="Work">Công việc</h2><div id="mission-work"></div>
+
     </section>
     <section id="explain" class="panel">
-      <h2 data-ui="Decisions">Quyết định</h2>
+      <h2 data-ui="Decisions">Quyết định</h2><div id="mission-decisions"></div>
+      <details><summary data-ui="Understand the current situation">Hiểu trạng thái hiện tại</summary>
       <p class="muted"><span data-ui="Explanations use current source metadata. They are not historical receipts.">Giải thích dựa trên thông tin nguồn hiện tại, không phải biên nhận lịch sử.</span></p>
       <form id="explain-form" class="compact-form">
         <label><span data-ui="Topic">Chủ đề</span><select id="explain-topic"><option value="context" data-ui="Context">Ngữ cảnh</option><option value="settings" data-ui="Settings">Cài đặt</option><option value="recovery" data-ui="Recovery">Khôi phục</option></select></label>
         <button type="submit"><span data-ui="Explain current result">Giải thích kết quả hiện tại</span></button>
       </form>
       <div id="explain-result" class="result empty"><span data-ui="Choose a topic to inspect.">Chọn chủ đề cần kiểm tra.</span></div>
+      </details>
     </section>
-    <section id="settings" class="panel">
+    <section id="controls" class="panel"><h2 data-ui="Controls">Điều khiển</h2>
+    <div class="row" role="group"><button id="control-settings" data-ui="Settings">Cài đặt</button><button id="control-recovery" data-ui="Recovery">Khôi phục</button></div>
+    <section id="settings" class="control-panel">
       <h2><span data-ui="Reviewed settings">Cài đặt qua bước xem xét</span></h2>
       <p class="muted"><span data-ui="Only fields with a verified current consumer are available. Creating a review does not apply it.">Chỉ hiển thị cài đặt đã xác minh có thành phần sử dụng thực tế. Tạo bản xem xét chưa áp dụng thay đổi.</span></p>
       <form id="settings-form">
@@ -55,12 +55,12 @@
         <button type="submit"><span data-ui="Create exact review">Tạo bản xem xét chính xác</span></button>
       </form>
       <div id="settings-review" class="result empty"><span data-ui="No settings review is active.">Chưa có bản xem xét cài đặt đang hiệu lực.</span></div>
-      <label class="confirm-line"><input id="settings-confirm" type="checkbox"> <span data-ui="I reviewed the project, domain, plan version and exact effects shown above.">Tôi đã xem xét dự án, miền giao dịch, phiên bản kế hoạch và tác động chính xác ở trên.</span></label>
+      <label class="confirm-line"><input id="settings-confirm" type="checkbox"> <span data-ui="I confirm the project and the reviewed change shown above.">Tôi xác nhận dự án và thay đổi đã được xem xét ở trên.</span></label>
       <div class="row"><button id="settings-apply" type="button" disabled><span data-ui="Confirm and apply exact review">Xác nhận và áp dụng đúng bản xem xét</span></button><button id="settings-result" type="button" class="secondary" disabled><span data-ui="Check historical result without replay">Kiểm tra kết quả lịch sử, không thực thi lại</span></button></div>
       <div id="settings-outcome" class="result empty"><span data-ui="No application outcome observed.">Chưa quan sát được kết quả áp dụng.</span></div>
-      <details><summary data-ui="Technical details">Chi tiết kỹ thuật</summary><h3><span data-ui="Locked safety">Ràng buộc an toàn đã khóa</span></h3><ul id="locked-controls" class="source-list"></ul></details>
+
     </section>
-    <section id="recovery" class="panel">
+    <section id="recovery" class="control-panel" hidden>
       <h2><span data-ui="Reviewed Context recovery">Khôi phục ngữ cảnh qua bước xem xét</span></h2>
       <p id="recovery-human"></p>
       <div id="recovery-controls" hidden>
@@ -71,6 +71,15 @@
       </div>
       <div id="recovery-outcome" class="result empty"><span data-ui="No recovery outcome observed.">Chưa quan sát được kết quả khôi phục.</span></div>
     </section>
+    </section>
+    <section id="engineering" class="panel"><h2 data-ui="Engineering diagnostics">Chẩn đoán dành cho kỹ sư</h2>
+      <div id="owner-summary" hidden></div>
+      <details><summary data-ui="Technical details">Chi tiết kỹ thuật</summary>
+      <div id="orient-cards" class="grid"></div>
+      <div id="orient-details" class="result"></div>
+      <h3><span data-ui="Verified sources">Nguồn đã xác minh</span></h3><ul id="orient-sources" class="source-list"></ul>
+      </details>
+<div id="work-summary" hidden></div><div id="task-state" class="result"></div><div id="mission-diagnostics"></div><div id="operation-diagnostics"></div><ul id="locked-controls" class="source-list"></ul>
     <details id="support"><summary data-ui="System information">Thông tin hệ thống</summary>
       <p data-ui="This is a limited local observation, not proof that every part of the project is healthy.">Đây là quan sát cục bộ có giới hạn, chưa chứng minh toàn bộ dự án đều ổn.</p>
       <p id="session-code"></p>
@@ -79,8 +88,11 @@
       <div id="support-result" class="result"></div>
       <p class="code-help" data-ui="Machine codes are shown unchanged: UNKNOWN = unknown; STALE = stale; MIXED = mixed; UNSUPPORTED = unsupported.">Mã máy được giữ nguyên: UNKNOWN = không xác định; STALE = chưa cập nhật; MIXED = trạng thái trộn; UNSUPPORTED = không được hỗ trợ.</p>
     </details>
+    </section>
   </main>
+  <p class="diagnostics-entry"><button id="engineering-button" class="secondary" data-ui="Engineering diagnostics">Chẩn đoán dành cho kỹ sư</button></p>
   <footer data-ui="A limited view of this project on this machine. Agent activity has not been verified live.">Góc nhìn có giới hạn về dự án trên máy này. Chưa xác minh agent còn đang chạy.</footer>
+  <script src="/mission.js" defer></script>
   <script src="/app.js" defer></script>
 </body>
 </html>

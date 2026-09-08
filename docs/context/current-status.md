@@ -9,7 +9,16 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
-- **OWNER-CONSOLE-UX02/UX03 — local product remediation hoàn tất, chờ Team Lead delta audit.**
+- **Bảng điều khiển dự án — đã bổ sung sứ mệnh, bản đồ và kế hoạch; chờ kiểm tra sản phẩm.**
+  OWNER-CONSOLE-UX04 hoàn tất local verification trong một task hậu AOS20, theo
+  `TL-OWNER-CONSOLE-UX04-PROJECT-MISSION-CONTROL-FULL-GOAL-2026-09-08`.
+  Bước tiếp theo: Team Lead và Owner kiểm tra, chấp nhận sản phẩm UX04.
+  Trạng thái executor: `OWNER_CONSOLE_UX04_COMPLETE_PENDING_TEAM_LEAD_OWNER_PRODUCT_AUDIT`.
+  Đây chưa phải product acceptance, field maturity hay verified release.
+  AOS20 **ACCEPTED / CLOSED**, AOS21 **UNOPENED**. Task này không mở phase.
+  [Phạm vi và bằng chứng](../evidence/owner-console-ux04.md).
+
+- **OWNER-CONSOLE-UX02 ACCEPTED; UX03 ACCEPTED AS HUMAN-FIRST FOUNDATION.**
   Theo `TL-OWNER-CONSOLE-UX02-UX03-HUMAN-FIRST-CONSOLIDATED-CONTINUATION-2026-09-08`,
   Owner field retest F01 **PASS** trên Chrome thường/macOS, port 8765: đọc được
   universal-agent-os và CONNECTED_AUTHENTICATED. Lỗi AUTH_REQUIRED lịch sử vẫn hợp lệ,
@@ -19,7 +28,7 @@ handoff.
   canonical codes trong chi tiết kỹ thuật; không thêm authority hay live-process claim.
   [Bằng chứng và giới hạn](../evidence/owner-console-ux02.md) ghi actual Chrome journeys,
   exact reviewed effect, read-only refresh, targeted tests và preserved boundaries.
-  Bước tiếp theo: **Team Lead independent product/delta audit**. AOS20 giữ
+  Team Lead đã chấp nhận UX02 và nền tảng UX03 trong packet UX04. AOS20 giữ
   **ACCEPTED / CLOSED**, AOS21 **UNOPENED**; admission AOS21 chưa được thực hiện.
 
 - **Owner Console VI/EN — post-AOS20 presentation follow-up hoàn tất**, 2026-09-08,

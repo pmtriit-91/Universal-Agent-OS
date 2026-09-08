@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "owner-console-ux03-working",
-  "created_at": "2026-09-08T07:08:39Z",
+  "release_id": "owner-console-ux04-working",
+  "created_at": "2026-09-08T08:14:48Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "f09151eb8c97b4c5e7804b26ecc7626dc9bca319"
+    "created_from_repository_head": "9c5eaa6785258cc94e1e73addf7f735df44f395e"
   },
   "excluded_scopes": [
     "project/**",
@@ -195,7 +195,7 @@
     {
       "path": "_tools/agent_os_control_center.py",
       "type": "file",
-      "sha256": "fc68d26c5185d0a2eb77b7fef2c358cb0167fd6945edaaab0f90bad59e3185bb"
+      "sha256": "bb5539f1442f4b45079d7280b8e46748489eb01b25a0abf9ca3ee8bc9fe2ffee"
     },
     {
       "path": "_tools/agent_os_domain.py",
@@ -998,6 +998,16 @@
       "sha256": "96e550e3b00f3efe58ff62f9216a6370d25633bfcf5dcb299984f46391f97cd6"
     },
     {
+      "path": "_tools/control_center/mission_control.py",
+      "type": "file",
+      "sha256": "b455a89847a73560be6b0727fe4a69c02048cc418cdf253f55a8b3d6b241fa9e"
+    },
+    {
+      "path": "_tools/control_center/mission_text.py",
+      "type": "file",
+      "sha256": "45b29183e20a17190be336988dfaa926219632ffa4ade959cb5da6bdfa9feea8"
+    },
+    {
       "path": "_tools/control_center/observation.py",
       "type": "file",
       "sha256": "605926ec61efa4ed09a5e985faefa8a11f4f3f07341019e764a43ac84bde5dcd"
@@ -1026,6 +1036,16 @@
       "path": "_tools/control_center/test_journey_correction.py",
       "type": "file",
       "sha256": "645a8267d0d98740d7573334a491552773a4dfb4d8363ba73a114667d1a19267"
+    },
+    {
+      "path": "_tools/control_center/test_mission_control.py",
+      "type": "file",
+      "sha256": "94e1c4ca11e6949a6c107a8143f590ad2bc583c167fd7189bdec21d3883ee625"
+    },
+    {
+      "path": "_tools/control_center/test_mission_ui.js",
+      "type": "file",
+      "sha256": "a8c5b4e6f71a139f9f240c6d9bdfbe9a76a3caad4cd1b6568957ceb93d1fdf44"
     },
     {
       "path": "_tools/control_center/test_observation.py",
@@ -2245,22 +2265,27 @@
     {
       "path": "control-center/README.md",
       "type": "file",
-      "sha256": "f05e4d3cf30036ff69e9e60943cb486d14aa140209e5006517a3279082acd09f"
+      "sha256": "d075416c9718f4d03b861abea4f3753e32e7f62c18f2fc90e6ffa4a671147e29"
     },
     {
       "path": "control-center/app.js",
       "type": "file",
-      "sha256": "36928ec2671791f0c32a816f147df0e61b03fdd308b1391dca821696037633da"
+      "sha256": "6f5f6e8f8c2590a234fe631d7fadcfac3f864e1a88d97361a381c5c197fe7787"
     },
     {
       "path": "control-center/index.html",
       "type": "file",
-      "sha256": "c58dc6a30bab57535e75a0ecb961b4919a5f8a42caf16c23d1c019f76992d900"
+      "sha256": "189c2bf40680f4570ac3950be13d1b47a236b28f7e0720419080201e73e37a8f"
+    },
+    {
+      "path": "control-center/mission.js",
+      "type": "file",
+      "sha256": "67f7f743d629f9317353e0dfed0496d56819b60c53cb4daf9ec668d1d8a086ea"
     },
     {
       "path": "control-center/styles.css",
       "type": "file",
-      "sha256": "eafbb5cab1a8bacd2cfb66303174cb397f95aca72503cdccbc2731fa0c037c6a"
+      "sha256": "524ed2b139d926452fb931d57df10b4f763b66b9a78d1f2a857e30db6ccf7d51"
     },
     {
       "path": "core/agent-intelligence-hierarchy.md",

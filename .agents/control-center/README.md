@@ -65,3 +65,32 @@ changes a reviewed payload. No recovery checkbox or Apply appears without a boun
 recovery candidate. Decisions describes current observations in four human sections;
 canonical temporality/reasons remain available, without claiming historical causality.
 Refresh reports ordinary successful reads separately from actual review invalidation.
+
+## UX04 — Project Mission Control
+
+Owner navigation: Overview, Project Map, Work, Decisions, Controls (Settings and
+Recovery). Engineering diagnostics is a separate secondary destination. The guided
+six-step tour, map window/full journey, stage and plan-item drilldown are read-only.
+Vietnamese is default; English translates interface copy. Source-authored names and
+narratives retain their original language, explicitly labelled; unsupported detail
+is unavailable, not synthesized.
+
+`GET /api/owner/project[?stage=<opaque selector>]` uses the existing authenticated,
+project-bound service. Mission comes from a confirmed Genesis claim with a matching
+receipt. Roadmap and current-status must be declared binding entrypoints. Stage
+links select same-phase charter/decision/finite plan; no caller filesystem path is
+accepted. The finite Markdown grammar supports labelled fields/lists and explicit
+execution graphs; this is not an arbitrary document or history browser.
+
+Bounds: 50 stages, 12 narrative items/section, 360 characters/narrative, 20 current
+tasks, 192 KiB/document, existing ReadWindow budgets and 64 KiB response ceiling.
+Task narratives require owning validation plus the same ledger hash and identity.
+Unsafe text is omitted. Source change, ambiguity and absent fields preserve unknown;
+recorded work never proves liveness. Data quality never becomes project health.
+A local acceptance flag never implies release or field maturity.
+
+No project model, cache, task store, telemetry or approval system is added. Settings
+human units convert to existing exact integer bytes/seconds; reviewed effect and
+service-side revalidation remain authoritative. Local notices disappear on navigation.
+Tests: `control_center/test_mission_control.py` (Python) and
+`control_center/test_mission_ui.js` (Node), under `.agents/_tools/`.

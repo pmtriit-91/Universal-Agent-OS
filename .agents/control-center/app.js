@@ -190,6 +190,7 @@ function uiText(target, key, args = []) {
   return target;
 }
 function uiNode(tag, key, className) { return uiText(node(tag, undefined, className), key); }
+Object.assign(VI, {"Project Map":"Bản đồ dự án", "Controls":"Điều khiển", "Engineering diagnostics":"Chẩn đoán dành cho kỹ sư", "Understand the current situation":"Hiểu trạng thái hiện tại", "YOUR PROJECT":"DỰ ÁN CỦA BẠN", "I confirm the project and the reviewed change shown above.":"Tôi xác nhận dự án và thay đổi đã được xem xét ở trên.", "This change does not increase agent permissions.":"Thay đổi này không tăng quyền của trợ lý.", "The operation could not be completed. Ask the responsible agent to check before trying again.":"Không thể hoàn tất thao tác. Nhờ trợ lý phụ trách kiểm tra trước khi thử lại.", "The reviewed project and consequences are shown here. Exact identifiers remain in engineering diagnostics.":"Dự án và tác động đã xem xét được nêu ở đây. Mã định danh chính xác nằm trong chẩn đoán dành cho kỹ sư."});
 function setLanguage(value) {
   language = value === "en" ? "en" : "vi";
   try { sessionStorage.setItem("agent-os-language", language); } catch { /* Session storage may be disabled. */ }
@@ -198,6 +199,7 @@ function setLanguage(value) {
   document.querySelectorAll("[data-language]").forEach(button => button.setAttribute("aria-pressed", button.dataset.language === language));
   query("#nav").setAttribute("aria-label", language === "vi" ? VI["Owner journeys"] : "Owner journeys");
   query("#language-control").setAttribute("aria-label", language === "vi" ? VI.Language : "Language");
+  if (typeof missionLanguageChanged === "function") missionLanguageChanged();
 }
 function initializeLanguage() {
   let saved;
@@ -206,7 +208,8 @@ function initializeLanguage() {
   document.querySelectorAll("[data-language]").forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.language)));
 }
 
-const journeys = [["orient", "Overview"], ["work", "Work"], ["explain", "Decisions"], ["settings", "Settings"], ["recovery", "Recovery"]];
+const journeys = [["orient", "Overview"], ["map", "Project Map"], ["work", "Work"], ["explain", "Decisions"], ["controls", "Controls"]];
+let activeJourney = "orient", activeControl = "settings";
 const query = selector => document.querySelector(selector);
 const tokenParams = new URLSearchParams(location.search);
 const token = tokenParams.get("token") || sessionStorage.getItem("agent-os-token") || "";
@@ -230,7 +233,7 @@ function showConnection(code) {
   connection = code;
   query("#session-code").textContent = code;
   delete query("#session-state").dataset.ui;
-  if (code === "CONNECTED_AUTHENTICATED") uiText(query("#session-state"), "✓ Connected"); else query("#session-state").textContent = code;
+  if (code === "CONNECTED_AUTHENTICATED") uiText(query("#session-state"), "✓ Connected"); else if (code === "CONNECTING") uiText(query("#session-state"), "Connecting"); else query("#session-state").textContent = code;
   query("#session-help").hidden = code === "CONNECTED_AUTHENTICATED";
   uiText(query("#session-help"), code === "CONNECTED_AUTHENTICATED" ? "Connected and authenticated" : sessionMessage(code));
   query("#session-banner").classList.toggle("session-failure", sessionFailures.includes(code));
@@ -240,12 +243,13 @@ function disableOwnerControls() {
   for (const id of ["settings-confirm", "settings-apply", "settings-result", "recovery-review-button", "recovery-confirm", "recovery-apply"]) query(`#${id}`).disabled = true;
 }
 function failSession(code) {
+  if (typeof clearMission === "function") clearMission();
   showConnection(code); invalidateReviews(); disableOwnerControls();
   query("#recovery-controls").hidden = true;
   uiText(query("#refresh-help"), "The read is incomplete. Check the explanation before deciding.");
   state.orientation = null; state.settings = null;
   query("#snapshot-bytes").value = ""; query("#expiry-seconds").value = "";
-  for (const id of ["owner-summary", "work-summary", "settings-human", "recovery-human", "orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls", "settings-outcome", "recovery-outcome"]) clear(query(`#${id}`));
+  for (const id of ["owner-summary", "work-summary", "settings-human", "recovery-human", "orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls", "mission-diagnostics", "operation-diagnostics", "settings-outcome", "recovery-outcome"]) clear(query(`#${id}`));
   uiText(query("#orient-details"), "Current project data is unavailable because session access is not established. No domain verdict is claimed.");
   uiText(query("#recovery-human"), "Current project data is unavailable because session access is not established. No domain verdict is claimed.");
   query("#health").textContent = code; query("#health").className = "status bad";
@@ -301,15 +305,20 @@ function tone(value) {
   if (["STALE", "UNKNOWN", "COHERENCE_UNVERIFIED", "MIXED", "REVIEW_REQUIRED"].includes(value)) return "warn";
   return "bad";
 }
-function showNotice(message, args = []) {
+function showNotice(message, args = [], severity = "info", global = false) {
   const target = query("#notice");
+  const container = global ? query("main") : query(`#${activeJourney === "controls" ? activeControl : activeJourney}`);
+  container.prepend(target); target.dataset.severity = severity;
+  target.setAttribute("role", severity === "error" ? "alert" : "status");
   uiText(target, message, args);
   target.classList.remove("hidden");
 }
 function hideNotice() { query("#notice").classList.add("hidden"); }
 function showJourney(id) {
+  hideNotice(); activeJourney = id;
   document.querySelectorAll(".panel").forEach(item => item.classList.toggle("active", item.id === id));
   document.querySelectorAll("nav button").forEach(item => item.classList.toggle("active", item.dataset.target === id));
+  document.querySelectorAll("#nav button").forEach(item => item.setAttribute("aria-current", item.dataset.target === id ? "page" : "false"));
 }
 function setupNavigation() {
   const nav = query("#nav");
@@ -332,7 +341,10 @@ function renderSources(target, sources) {
 
 // Human summaries are ephemeral presentation only. Canonical payloads remain unchanged.
 function technicalDetails(target) {
-  const details = node("details"); details.append(uiNode("summary", "Technical details")); target.append(details); return details;
+  const diagnostics = query("#operation-diagnostics");
+  const id = `diagnostic-${target.id || "work"}`; let details = query(`#${id}`);
+  if (!details) { details = node("section"); details.id = id; diagnostics.append(details); }
+  clear(details); details.append(node("h3", target.id)); return details;
 }
 function humanBlock(target, title, message, args = [], className = "card") {
   const box = node("article", undefined, className); box.append(uiNode("h3", title), uiText(node("p"), message, args)); target.append(box); return box;
@@ -401,10 +413,16 @@ function friendlyValue(field, value) { return field === "budgets.max_snapshot_by
 function renderHumanSettings() {
   const target = query("#settings-human"); clear(target);
   if (!state.settings?.ok || sessionBlocked()) return;
-  humanBlock(target, "Snapshot size limit", "{0} MiB", [Number(query("#snapshot-bytes").value) / 1048576]);
+  const size = humanBlock(target, "Snapshot size limit", "{0} MiB", [Number(query("#snapshot-bytes").value) / 1048576]);
+  const duration = node("div");
+  for (const [box, id, raw, factor, min, max, label] of [[size,"snapshot-mib","snapshot-bytes",1048576,1024/1048576,100,"MiB"], [duration,"review-minutes","expiry-seconds",60,1,60,language === "vi" ? "phút" : "minutes"]]) {
+    const field = node("label"), unit = raw === "expiry-seconds" ? uiText(node("span"), "{0} minutes", [""]) : node("span", label), input = node("input"); input.id = id; input.type = "number"; input.min = min; input.max = max; input.step = "any"; input.required = true; input.value = Number(query(`#${raw}`).value) / factor; input.dataset.humanUnit = "true";
+    input.addEventListener("input", () => { query(`#${raw}`).value = String(Math.round(Number(input.value) * factor)); invalidateReviews(); });
+    field.append(unit, input); box.append(field);
+  }
   target.append(uiNode("p", "Limits the size of a transaction snapshot; it does not increase the model context window."));
   humanBlock(target, "Review validity period", "{0} minutes", [Number(query("#expiry-seconds").value) / 60]);
-  target.append(uiNode("p", "Sets how long a review may be used. Expired reviews must be created again; this does not extend the browser session."));
+  target.append(duration, uiNode("p", "Sets how long a review may be used. Expired reviews must be created again; this does not extend the browser session."));
 }
 function renderHumanReview(target, review) {
   if (review.transaction_domain === "settings") {
@@ -419,7 +437,9 @@ function renderHumanReview(target, review) {
   } else {
     target.append(uiNode("p", review.expected_outcome === "finalized" ? "Recovery will finish recording the already acknowledged operation." : review.expected_outcome === "rolled-back" ? "Recovery will restore the reviewed targets to their state before the interrupted operation." : "Recovery status could not be established. Ask the responsible agent to inspect it."));
   }
-  target.append(uiNode("p", "Read the exact targets and expected result below before confirming."));
+  line(target, "Project", review.project?.project_id || review.project_id);
+  target.append(uiNode("p", "The reviewed project and consequences are shown here. Exact identifiers remain in engineering diagnostics."));
+  if (review.transaction_domain === "settings") target.append(uiNode("p", "This change does not increase agent permissions."));
 }
 
 async function loadOrientation() {
@@ -451,7 +471,7 @@ async function loadOrientation() {
   if (!(data.tasks || []).length) line(tasks, "Tasks", data.known ? "No active tasks in this bounded observation" : "UNKNOWN", Boolean(data.known));
   line(tasks, "Omitted tasks", data.tasks_omitted ?? "UNKNOWN");
   renderSources(query("#orient-sources"), data.source_refs);
-  renderHumanOverview(data);
+  uiText(query("#recovery-human"), recoveryMeaning(data.recovery?.state));
   query("#recovery-controls").hidden = !(data.recovery?.state === "REVIEW_REQUIRED" && data.recovery?.plan_id);
   const canReview = data.recovery?.state === "REVIEW_REQUIRED" && Boolean(data.recovery?.plan_id);
   query("#recovery-review-button").disabled = !(canReview && connection === "CONNECTED_AUTHENTICATED");
@@ -565,7 +585,7 @@ async function applySettingsReview() {
   const data = await api("/api/owner/settings/apply", {method: "POST", body: JSON.stringify({review, confirm: true})});
   renderOutcome(query("#settings-outcome"), data);
   query("#settings-apply").disabled = true;
-  await Promise.all([loadSettings(), loadOrientation()]);
+  await Promise.all([loadSettings(), loadOrientation(), ...(typeof loadMission === "function" ? [loadMission()] : [])]);
 }
 async function findSettingsResult() {
   const data = await api("/api/owner/settings/result", {method: "POST", body: JSON.stringify({review: state.lastSettingsReview})});
@@ -590,6 +610,7 @@ async function applyRecovery() {
   renderOutcome(query("#recovery-outcome"), data);
   query("#recovery-apply").disabled = true;
   await loadOrientation();
+  if (typeof loadMission === "function") await loadMission();
 }
 
 async function loadSupport() {
@@ -606,11 +627,13 @@ async function loadSupport() {
 
 function bind() {
   setupNavigation();
+  query("#engineering-button").addEventListener("click", () => showJourney("engineering"));
+  for (const id of ["settings", "recovery"]) query(`#control-${id}`).addEventListener("click", () => { hideNotice(); activeControl = id; for (const k of ["settings", "recovery"]) { query(`#${k}`).hidden = k !== id; query(`#control-${k}`).setAttribute("aria-pressed", k === id); } });
   query("#global-refresh").addEventListener("click", () => refreshDashboard());
   query("#refresh-orient").addEventListener("click", () => refreshDashboard());
   query("#explain-form").addEventListener("submit", event => guarded(async () => { event.preventDefault(); await loadExplanation(); }));
   query("#settings-form").addEventListener("submit", event => guarded(() => createSettingsReview(event)));
-  query("#settings-form").addEventListener("input", () => { invalidateReviews(); renderHumanSettings(); });
+  query("#settings-form").addEventListener("input", event => { if (event.target.dataset.humanUnit) return; invalidateReviews(); renderHumanSettings(); });
   query("#settings-confirm").addEventListener("change", event => { query("#settings-apply").disabled = !(connection === "CONNECTED_AUTHENTICATED" && event.target.checked && state.settingsReview); });
   query("#settings-apply").addEventListener("click", () => guarded(applySettingsReview));
   query("#settings-result").addEventListener("click", () => guarded(findSettingsResult));
@@ -622,31 +645,35 @@ function invalidateReviews() {
   reviewGeneration += 1;
   state.settingsReview = null; state.recoveryReview = null;
   for (const kind of ["settings", "recovery"]) {
+    const priorDetails = query(`#diagnostic-${kind}-review`); if (priorDetails) clear(priorDetails);
     query(`#${kind}-confirm`).checked = false;
     query(`#${kind}-apply`).disabled = true;
     const target = query(`#${kind}-review`); clear(target);
     target.append(uiNode("p", "No current approval. Create a fresh review before applying."));
   }
 }
-async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { if (sessionBlocked() || error.message === "OBSERVATION_SUPERSEDED") return; invalidateReviews(); showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [error.message]); } }
+async function guarded(operation) { const noticeScope = `${activeJourney}/${activeControl}`; try { hideNotice(); await operation(); } catch (error) { if (sessionBlocked() || error.message === "OBSERVATION_SUPERSEDED") return; invalidateReviews(); query("#operation-diagnostics").append(node("p", error.message)); if (noticeScope !== `${activeJourney}/${activeControl}`) return; showNotice("The operation could not be completed. Ask the responsible agent to check before trying again.", [], "error"); } }
 async function refreshDashboard() {
   const invalidated = Boolean(state.settingsReview || state.recoveryReview || query("#settings-confirm").checked || query("#recovery-confirm").checked);
   const generation = ++observationGeneration;
+  if (typeof clearMission === "function") clearMission(true);
   invalidateReviews(); disableOwnerControls(); hideNotice(); showConnection("CONNECTING");
   query("#recovery-controls").hidden = true;
   delete query("#recovery-human").dataset.ui;
   state.orientation = null; state.settings = null;
-  for (const id of ["owner-summary", "work-summary", "settings-human", "recovery-human", "orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls"]) clear(query(`#${id}`));
+  for (const id of ["owner-summary", "work-summary", "settings-human", "recovery-human", "orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls", "mission-diagnostics", "operation-diagnostics"]) clear(query(`#${id}`));
   delete query("#orient-details").dataset.ui;
-  query("#health").textContent = "CONNECTING"; query("#health").className = "status neutral";
+  uiText(query("#health"), "Connecting"); query("#health").className = "status neutral";
   delete query("#health").dataset.ui;
   uiText(query("#refresh-help"), invalidated ? "The observation has been refreshed. The old review is no longer valid; review again before applying." : "Connecting to the local server…");
   const explainVisible = query("#explain").classList.contains("active");
   const reads = [loadOrientation(), loadSettings(), loadSupport()];
+  if (typeof loadMission === "function") reads.push(loadMission());
   if (explainVisible) reads.push(loadExplanation());
   const results = await Promise.allSettled(reads);
   if (generation !== observationGeneration || sessionBlocked()) return;
   showConnection("CONNECTED_AUTHENTICATED");
+  uiText(query("#health"), "✓ Connected"); query("#health").className = "status neutral";
   query("#explain-form").querySelectorAll("select,button").forEach(item => { item.disabled = false; });
   if (state.settings?.ok) query("#settings-form").querySelectorAll("input,button").forEach(item => { item.disabled = false; });
   query("#settings-confirm").disabled = !state.settings?.ok;
@@ -655,7 +682,7 @@ async function refreshDashboard() {
   query("#settings-result").disabled = !state.lastSettingsReview;
   const failure = results.find(result => result.status === "rejected");
   uiText(query("#refresh-help"), invalidated ? "The observation has been refreshed. The old review is no longer valid; review again before applying." : failure ? "The read is incomplete. Check the explanation before deciding." : "Current status refreshed.");
-  if (failure) showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [failure.reason.message]);
+  if (failure) showNotice("The read is incomplete. Check the explanation before deciding.", [], "attention", true);
 }
 async function start() { initializeLanguage(); bind(); await refreshDashboard(); }
 start();

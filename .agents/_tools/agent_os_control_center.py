@@ -142,6 +142,9 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
         if parsed.path == "/styles.css":
             self.serve_static("styles.css", "text/css; charset=utf-8")
             return
+        if parsed.path == "/mission.js":
+            self.serve_static("mission.js", "text/javascript; charset=utf-8")
+            return
         if not parsed.path.startswith("/api/"):
             self.send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": {"code": "NOT_FOUND", "message": parsed.path}})
             return
@@ -151,6 +154,10 @@ class ControlCenterHandler(BaseHTTPRequestHandler):
             from control_center.owner_surface import explain, orient, settings, support_matrix, unsupported
             if parsed.path in {"/api/owner/orient", "/api/memory"}:
                 result = orient(self.server.memory_transactions)
+            elif parsed.path == "/api/owner/project":
+                from control_center.mission_control import project_view
+                selected = parse_qs(parsed.query).get("stage", [None])[0]
+                result = project_view(self.server.memory_transactions, selected)
             elif parsed.path in {"/api/owner/settings", "/api/settings"}:
                 result = settings(self.server.transactions)
             elif parsed.path == "/api/owner/support":
