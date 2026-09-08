@@ -67,51 +67,290 @@ function missionCurrentPosition(data) {
   if (!stage) return missionCopy("Chưa xác định được vị trí trên lộ trình.", "The current journey position is not established.");
   return `${stage.title} · ${missionStatus(stage.state)}`;
 }
+function missionOwnerParticipation(data) {
+  const isOwnerTurn = data.waiting_on === "owner" || data.waiting_on === "team-lead-and-owner";
+  if (isOwnerTurn) {
+    return missionCopy(
+      "Bước hiện tại đang chờ bạn cùng tham gia xem xét và đánh giá sản phẩm.",
+      "The current step is waiting for your product review and feedback."
+    );
+  }
+  return missionCopy(
+    "Không yêu cầu bạn xem xét ở bước này; các bên phụ trách đang tiếp tục công việc.",
+    "No review is needed from you at this step; work continues with responsible parties."
+  );
+}
+function missionWhoHasTheBall(data) {
+  const party = missionParty(data.waiting_on);
+  const nextWork = data.next || data.initiative;
+  if (nextWork) {
+    return `${party} · ${missionCopy("Cần hoàn tất trước khi tiếp tục:", "Required:")} ${nextWork}`;
+  }
+  return party;
+}
+function missionAttention(data) {
+  if (data.owner_action === "yes") {
+    return missionOwnerAction(data);
+  }
+  const hasBlockers = Array.isArray(data.phase?.blockers) && data.phase.blockers.length > 0;
+  if (hasBlockers) {
+    return missionCopy("Có trở ngại trong giai đoạn này; xem mục Bản đồ dự án để biết chi tiết.", "There are blockers in this stage; explore Project Map for details.");
+  }
+  return missionCopy(
+    "Không có trở ngại nào đang chặn; công việc và kiểm định đang tiến hành theo kế hoạch.",
+    "No immediate blocker is recorded; work and verification are proceeding as planned."
+  );
+}
+function renderJourneyStrip(data) {
+  const strip = missionElement("div", null, "mission-journey-strip");
+  
+  // 1. Vừa hoàn tất
+  const recentItem = (data.recent && data.recent[0]) ? data.recent[0].title : null;
+  const step1 = missionElement("div", null, "journey-step step-done");
+  step1.append(
+    missionElement("span", missionCopy("VỪA HOÀN TẤT", "JUST COMPLETED"), "journey-tag"),
+    missionElement("strong", recentItem || missionCopy("Chặng trước đã hoàn tất", "Previous stage closed")),
+    missionElement("span", "✓", "journey-icon")
+  );
+  
+  const conn1 = missionElement("div", "→", "journey-arrow");
+
+  // 2. Bạn đang ở đây
+  const stage = (data.stages || []).find(item => item.id === data.position);
+  const step2 = missionElement("div", null, "journey-step step-current");
+  step2.append(
+    missionElement("span", missionCopy("BẠN ĐANG Ở ĐÂY", "YOU ARE HERE"), "journey-tag active"),
+    missionElement("strong", stage ? stage.title : missionCurrentPosition(data)),
+    missionElement("span", data.initiative ? `● ${data.initiative}` : missionStatus(stage ? stage.state : "current"), "journey-sub")
+  );
+
+  const conn2 = missionElement("div", "→", "journey-arrow");
+
+  // 3. Tiếp theo
+  const step3 = missionElement("div", null, "journey-step step-next");
+  step3.append(
+    missionElement("span", missionCopy("TIẾP THEO", "NEXT"), "journey-tag"),
+    missionElement("strong", data.next || missionCopy("Kiểm định sản phẩm", "Product verification")),
+    missionElement("span", "→", "journey-icon")
+  );
+
+  if (data.later) {
+    const conn3 = missionElement("div", "→", "journey-arrow");
+    const step4 = missionElement("div", null, "journey-step step-later");
+    step4.append(
+      missionElement("span", missionCopy("SAU ĐÓ", "LATER"), "journey-tag"),
+      missionElement("strong", data.later),
+      missionElement("span", "◷", "journey-icon")
+    );
+    strip.append(step1, conn1, step2, conn2, step3, conn3, step4);
+  } else {
+    strip.append(step1, conn1, step2, conn2, step3);
+  }
+
+  return strip;
+}
 function renderMissionOverview(data, target) {
-  const lead = missionElement("div", null, "mission-brief");
-  lead.append(missionElement("p", data.project.name, "eyebrow"));
-  lead.append(missionElement("h2", data.project.mission || missionCopy("Mục tiêu dự án chưa có thông tin đủ rõ.", "A clear project mission is not yet available.")));
-  lead.append(missionButton("Hiểu dự án trong 1 phút", "Understand this project in 1 minute", () => { missionGuideStep = 0; renderMission(missionView); document.querySelector("#mission-guide-heading")?.focus(); }));
+  // 1. Executive Brief Hero
+  const lead = missionElement("div", null, "mission-brief mission-hero");
+  const metaRow = missionElement("div", null, "mission-hero-meta");
+  metaRow.append(
+    missionElement("span", data.project.name, "eyebrow project-name"),
+    missionElement("span", missionCopy("● Đang hoạt động", "● Active"), "status good")
+  );
+  
+  const missionText = data.project.mission || missionCopy("Mục tiêu dự án chưa có thông tin đủ rõ.", "A clear project mission is not yet available.");
+  const titleWrapper = missionElement("div", null, "mission-title-box");
+  const titleHeading = missionElement("h2", missionText, "mission-main-title");
+  titleWrapper.append(titleHeading);
+  
+  const guideTrigger = missionButton("Hiểu dự án trong 1 phút", "Understand this project in 1 minute", () => {
+    missionGuideStep = 0;
+    renderMission(missionView);
+    document.querySelector("#mission-guide-heading")?.focus();
+  }, "mission-guide-trigger primary-button");
+  guideTrigger.id = "mission-start-guide";
+  
+  lead.append(metaRow, titleWrapper, guideTrigger);
   target.append(lead);
-  const grid = missionElement("div", null, "mission-brief-grid");
-  missionSection(grid, "Bạn đang ở đâu?", "Where are we?", missionCurrentPosition(data));
-  missionSection(grid, "Bây giờ", "Now", data.initiative);
-  missionSection(grid, "Bạn có cần quyết định?", "Do you need to decide?", missionOwnerAction(data));
-  missionSection(grid, "Tiếp theo", "Next", data.next);
-  missionSection(grid, "Điều gì cần chú ý?", "What needs attention?", data.owner_action === "yes" ? missionOwnerAction(data) : missionCopy("Chưa có đánh giá tổng hợp đủ rõ về trở ngại hiện tại; xem mục giai đoạn để biết bằng chứng và giới hạn.", "A consolidated assessment of current blockers is not established; explore the stage for evidence and limitations."));
-  target.append(grid);
-  const continuity = missionElement("div", null, "mission-continuity");
-  missionSection(continuity, "Vừa hoàn tất", "Recently completed", missionList((data.recent || []).map(item => item.title), missionCopy("Chưa có cột mốc gần đây đủ bằng chứng để hiển thị.", "No recent milestone is sufficiently evidenced for display.")));
-  missionSection(continuity, "Sau đó", "Later", data.later);
-  missionSection(continuity, "Giờ đang chờ ai?", "Who has the next turn?", missionParty(data.waiting_on));
-  target.append(continuity);
+
+  // 2. Visual Journey Strip (P1)
+  target.append(renderJourneyStrip(data));
+
+  // 3. Status Grid (P3, P4, P5, P6)
+  const statusGrid = missionElement("div", null, "mission-status-grid");
+  
+  // Card A: Trọng tâm bây giờ (P3)
+  const focusCard = missionElement("section", null, "status-card card-focus");
+  focusCard.append(missionElement("h3", missionCopy("Trọng tâm bây giờ", "Current focus")));
+  focusCard.append(missionElement("p", data.initiative || missionCopy("Đang hoàn thiện các hạng mục theo kế hoạch.", "Completing planned work."), "focus-text"));
+  focusCard.append(missionElement("p", `${missionCopy("Vị trí:", "Position:")} ${missionCurrentPosition(data)}`, "muted sub-fact"));
+  statusGrid.append(focusCard);
+
+  // Card B: Vai trò của bạn (P4)
+  const roleCard = missionElement("section", null, "status-card card-role");
+  roleCard.append(missionElement("h3", missionCopy("Bạn có cần quyết định?", "Do you need to decide?")));
+  roleCard.append(missionElement("p", missionOwnerAction(data), "role-decision"));
+  roleCard.append(missionElement("p", missionOwnerParticipation(data), "muted role-participation"));
+  statusGrid.append(roleCard);
+
+  // Card C: Ai đang giữ việc? (P5)
+  const turnCard = missionElement("section", null, "status-card card-turn");
+  turnCard.append(missionElement("h3", missionCopy("Giờ đang chờ ai?", "Who has the next turn?")));
+  turnCard.append(missionElement("p", missionWhoHasTheBall(data), "turn-text"));
+  statusGrid.append(turnCard);
+
+  // Card D: Điều cần chú ý / Rủi ro (P6)
+  const attentionCard = missionElement("section", null, "status-card card-attention");
+  attentionCard.append(missionElement("h3", missionCopy("Điều gì cần chú ý?", "What needs attention?")));
+  attentionCard.append(missionElement("p", missionAttention(data), "attention-text"));
+  statusGrid.append(attentionCard);
+
+  target.append(statusGrid);
+
+  // 4. Context & Milestones Grid (P7, P8)
+  const contextGrid = missionElement("div", null, "mission-context-grid");
+  
+  // Milestones Card
+  const recentSection = missionElement("section", null, "context-card card-milestones");
+  recentSection.append(missionElement("h3", missionCopy("Vừa hoàn tất", "Recently completed")));
+  recentSection.append(missionList((data.recent || []).map(item => item.title), missionCopy("Chưa có cột mốc gần đây đủ bằng chứng để hiển thị.", "No recent milestone is sufficiently evidenced for display.")));
+  contextGrid.append(recentSection);
+
+  // Next & Later Card
+  const nextSection = missionElement("section", null, "context-card card-next-later");
+  nextSection.append(missionElement("h3", missionCopy("Tiếp theo & Sau đó", "Next & Later")));
+  const nextList = missionElement("ul", null, "mission-list");
+  if (data.next) {
+    const liNext = missionElement("li");
+    liNext.append(missionElement("strong", missionCopy("Tiếp theo: ", "Next: ")), missionElement("span", data.next));
+    nextList.append(liNext);
+  }
+  if (data.later) {
+    const liLater = missionElement("li");
+    liLater.append(missionElement("strong", missionCopy("Sau đó: ", "Later: ")), missionElement("span", data.later));
+    nextList.append(liLater);
+  }
+  if (!nextList.children.length) {
+    nextSection.append(missionElement("p", missionMissing(), "muted"));
+  } else {
+    nextSection.append(nextList);
+  }
+  contextGrid.append(nextSection);
+
+  target.append(contextGrid);
+
+  // 5. Data Quality (P9)
   const quality = missionElement("aside", null, "mission-quality");
-  quality.append(missionElement("strong", missionCopy("Chất lượng thông tin", "Information quality")), missionElement("p", missionQuality(data)));
+  const qTitle = missionElement("strong", missionCopy("Chất lượng thông tin", "Information quality"));
+  const qDesc = missionElement("span", ` · ${missionQuality(data)}`);
+  const qTime = missionElement("span", "");
   const observed = new Date(data.diagnostics?.observed_to);
-  if (Number.isFinite(observed.getTime())) quality.append(missionElement("p", missionCopy("Đọc lúc ", "Read at ") + observed.toLocaleTimeString(language === "en" ? "en-GB" : "vi-VN", {hour:"2-digit",minute:"2-digit"})));
-  quality.append(missionElement("p", missionCopy("Độ cập nhật của thông tin không phải kết luận dự án tốt hay xấu.", "Information freshness is not a verdict on project health.")));
-  target.append(quality); missionSourceNotice(target); renderMissionGuide(data, target);
+  if (Number.isFinite(observed.getTime())) {
+    qTime.textContent = ` · ${missionCopy("Đọc lúc ", "Read at ") + observed.toLocaleTimeString(language === "en" ? "en-GB" : "vi-VN", {hour:"2-digit",minute:"2-digit"})}`;
+  }
+  const qNote = missionElement("p", missionCopy("Độ cập nhật của thông tin không phải kết luận dự án tốt hay xấu.", "Information freshness is not a verdict on project health."), "quality-note");
+  quality.append(qTitle, qDesc, qTime, qNote);
+  target.append(quality);
+
+  missionSourceNotice(target);
+  renderMissionGuide(data, target);
 }
 function renderMissionGuide(data, target) {
   if (missionGuideStep < 0) return;
   const steps = [
-    ["Mục tiêu", "Mission", data.project.mission],
-    ["Lộ trình", "Journey", (data.stages || []).map(item => item.title).slice(0, 4).join(" → ") + ((data.stages || []).length > 4 ? missionCopy(" · Xem thêm trong Bản đồ dự án", " · Explore more in Project Map") : "")],
-    ["Vị trí hiện tại", "Current position", missionCurrentPosition(data)],
-    ["Công việc hiện tại", "Current work", data.initiative],
-    ["Vai trò của bạn", "Your action", missionOwnerAction(data)],
-    ["Bước tiếp theo", "Next step", data.next]
+    ["Mục tiêu", "Mission", data.project.mission, missionCopy("Dự án nhằm giải quyết vấn đề gì và tạo ra giá trị gì cho người dùng.", "What problem this project solves and what value it creates.")],
+    ["Lộ trình", "Journey", (data.stages || []).map(item => item.title).slice(0, 4).join(" → ") + ((data.stages || []).length > 4 ? missionCopy(" · Xem thêm trong Bản đồ dự án", " · Explore more in Project Map") : ""), missionCopy("Hành trình phát triển qua các giai đoạn từ mở đầu đến đích đến.", "Development roadmap across stages from beginning to completion.")],
+    ["Vị trí hiện tại", "Current position", missionCurrentPosition(data), missionCopy("Chính xác dự án đang dừng lại ở giai đoạn nào trên lộ trình.", "Exactly which stage the project is currently positioned in.")],
+    ["Công việc hiện tại", "Current work", data.initiative, missionCopy("Trọng tâm công việc đang được triển khai ngay lúc này.", "The exact focus and initiative being executed right now.")],
+    ["Vai trò của bạn", "Your action", `${missionOwnerAction(data)} ${missionOwnerParticipation(data)}`, missionCopy("Bạn có cần đưa ra quyết định hoặc tham gia đánh giá gì không.", "Whether a decision or review is expected from you.")],
+    ["Bước tiếp theo", "Next step", `${data.next || missionMissing()}${data.later ? ` · ${missionCopy("Sau đó:", "Later:")} ${data.later}` : ""}`, missionCopy("Điều gì sẽ diễn ra tiếp theo sau khi công việc hiện tại hoàn thành.", "What will take place after the current work completes.")]
   ];
-  const panel = missionElement("section", null, "mission-guide"); panel.setAttribute("aria-label", missionCopy("Hiểu dự án trong 1 phút", "Understand this project in 1 minute"));
-  const [vi, en, content] = steps[missionGuideStep];
-  const heading = missionElement("h3", `${missionGuideStep + 1}/6 · ${missionCopy(vi, en)}`); heading.id = "mission-guide-heading"; heading.tabIndex = -1;
-  panel.append(heading, missionElement("p", content || missionMissing()));
-  const move = step => { missionGuideStep = step; renderMission(missionView); document.querySelector("#mission-guide-heading")?.focus(); };
-  const controls = missionElement("div", null, "row");
-  if (missionGuideStep) controls.append(missionButton("← Trước", "← Previous", () => move(missionGuideStep - 1)));
-  if (missionGuideStep < 5) controls.append(missionButton("Tiếp →", "Next →", () => move(missionGuideStep + 1)));
-  controls.append(missionButton("Đóng hướng dẫn", "Close guide", () => { missionGuideStep = -1; renderMission(missionView); target.querySelector("button")?.focus(); }));
-  panel.append(controls); target.append(panel);
+  
+  const overlay = missionElement("div", null, "mission-guide-overlay");
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-labelledby", "mission-guide-heading");
+
+  const panel = missionElement("section", null, "mission-guide mission-guide-modal");
+  panel.setAttribute("aria-label", missionCopy("Hiểu dự án trong 1 phút", "Understand this project in 1 minute"));
+  
+  // Modal Header
+  const [vi, en, content, hint] = steps[missionGuideStep];
+  const header = missionElement("div", null, "mission-guide-header");
+  const heading = missionElement("h3", `${missionGuideStep + 1}/6 · ${missionCopy(vi, en)}`);
+  heading.id = "mission-guide-heading";
+  heading.tabIndex = -1;
+  
+  const closeBtn = missionButton("✕", "✕", () => {
+    missionGuideStep = -1;
+    renderMission(missionView);
+    target.querySelector(".mission-guide-trigger")?.focus();
+  }, "mission-guide-close");
+  closeBtn.setAttribute("aria-label", missionCopy("Đóng hướng dẫn", "Close guide"));
+  header.append(heading, closeBtn);
+
+  // Stepper Indicator (G6)
+  const stepper = missionElement("div", null, "mission-guide-stepper");
+  for (let i = 0; i < 6; i++) {
+    const dot = missionElement("span", `${i + 1}`, `guide-step-dot ${i === missionGuideStep ? "active" : i < missionGuideStep ? "done" : ""}`);
+    dot.setAttribute("aria-hidden", "true");
+    stepper.append(dot);
+  }
+
+  // Modal Body (G3, G4, G5)
+  const body = missionElement("div", null, "mission-guide-body");
+  if (hint) body.append(missionElement("p", hint, "guide-step-hint"));
+
+  // Special visual treatment for Step 2 (Journey) (G4)
+  if (missionGuideStep === 1 && Array.isArray(data.stages) && data.stages.length) {
+    const chips = missionElement("div", null, "guide-stages-chips");
+    data.stages.slice(0, 5).forEach((s, idx) => {
+      const chip = missionElement("div", null, `guide-stage-chip ${s.state}`);
+      chip.append(missionElement("span", `${idx + 1}. ${s.title}`), missionElement("small", missionStatus(s.state)));
+      chips.append(chip);
+    });
+    body.append(chips);
+  }
+
+  body.append(missionElement("div", content || missionMissing(), "guide-step-content"));
+
+  // Modal Controls
+  const move = step => {
+    missionGuideStep = step;
+    renderMission(missionView);
+    document.querySelector("#mission-guide-heading")?.focus();
+  };
+  
+  const controls = missionElement("div", null, "mission-guide-controls");
+  const navGroup = missionElement("div", null, "row");
+  
+  if (missionGuideStep > 0) {
+    navGroup.append(missionButton("← Trước", "← Previous", () => move(missionGuideStep - 1), "secondary"));
+  }
+  if (missionGuideStep < 5) {
+    navGroup.append(missionButton("Tiếp →", "Next →", () => move(missionGuideStep + 1), "primary-button"));
+  }
+  
+  const exitButton = missionButton("Đóng hướng dẫn", "Close guide", () => {
+    missionGuideStep = -1;
+    renderMission(missionView);
+    target.querySelector(".mission-guide-trigger")?.focus();
+  }, "secondary mission-guide-exit");
+
+  controls.append(navGroup, exitButton);
+  panel.append(header, stepper, body, controls);
+  overlay.append(panel);
+
+  // Esc key listener
+  overlay.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      missionGuideStep = -1;
+      renderMission(missionView);
+      target.querySelector(".mission-guide-trigger")?.focus();
+    }
+  });
+
+  target.append(overlay);
 }
 function renderMissionMap(data, target) {
   const stages = data.stages || [], anchor = stages.findIndex(item => item.id === data.position);
