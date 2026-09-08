@@ -108,7 +108,7 @@ function renderJourneyStrip(data) {
   const recentItem = (data.recent && data.recent[0]) ? data.recent[0].title : null;
   const step1 = missionElement("div", null, "journey-step step-done");
   step1.append(
-    missionElement("span", missionCopy("VỪA HOÀN TẤT", "JUST COMPLETED"), "journey-tag"),
+    missionElement("span", missionCopy("01 · VỪA HOÀN TẤT", "01 · JUST COMPLETED"), "journey-tag"),
     missionElement("strong", recentItem || missionCopy("Chặng trước đã hoàn tất", "Previous stage closed")),
     missionElement("span", "✓", "journey-icon")
   );
@@ -119,9 +119,9 @@ function renderJourneyStrip(data) {
   const stage = (data.stages || []).find(item => item.id === data.position);
   const step2 = missionElement("div", null, "journey-step step-current");
   step2.append(
-    missionElement("span", missionCopy("BẠN ĐANG Ở ĐÂY", "YOU ARE HERE"), "journey-tag active"),
+    missionElement("span", missionCopy("02 · BẠN ĐANG Ở ĐÂY", "02 · YOU ARE HERE"), "journey-tag active"),
     missionElement("strong", stage ? stage.title : missionCurrentPosition(data)),
-    missionElement("span", data.initiative ? `● ${data.initiative}` : missionStatus(stage ? stage.state : "current"), "journey-sub")
+    missionElement("span", data.initiative ? data.initiative : missionStatus(stage ? stage.state : "current"), "journey-sub")
   );
 
   const conn2 = missionElement("div", "→", "journey-arrow");
@@ -129,7 +129,7 @@ function renderJourneyStrip(data) {
   // 3. Tiếp theo
   const step3 = missionElement("div", null, "journey-step step-next");
   step3.append(
-    missionElement("span", missionCopy("TIẾP THEO", "NEXT"), "journey-tag"),
+    missionElement("span", missionCopy("03 · TIẾP THEO", "03 · NEXT"), "journey-tag"),
     missionElement("strong", data.next || missionCopy("Kiểm định sản phẩm", "Product verification")),
     missionElement("span", "→", "journey-icon")
   );
@@ -138,7 +138,7 @@ function renderJourneyStrip(data) {
     const conn3 = missionElement("div", "→", "journey-arrow");
     const step4 = missionElement("div", null, "journey-step step-later");
     step4.append(
-      missionElement("span", missionCopy("SAU ĐÓ", "LATER"), "journey-tag"),
+      missionElement("span", missionCopy("04 · SAU ĐÓ", "04 · LATER"), "journey-tag"),
       missionElement("strong", data.later),
       missionElement("span", "◷", "journey-icon")
     );
