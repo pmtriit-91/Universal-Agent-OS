@@ -9,14 +9,18 @@ handoff.
 
 ## Trạng thái hiện tại đã verify
 
-- **OWNER-CONSOLE-UX-02 đang remediation; F01 chưa xác định nguyên nhân.** Owner đã
-  báo `AUTH_REQUIRED` khi mở exact fresh launch URL sau restart. Các lần canonical
-  launch trên Chrome tại workspace đọc được dự án; chưa tái hiện failing boundary,
-  không bác bỏ counterexample và không claim bootstrap đã sửa. F02/F03/F04 được
-  triển khai với kiểm chứng cục bộ; bằng chứng và giới hạn tại
-  [UX02](../evidence/owner-console-ux02.md). Current-client readiness vẫn chưa đạt;
-  bước tiếp theo là cô lập F01 trong môi trường tái hiện của Owner, rồi Team Lead
-  delta audit. AOS20 giữ **ACCEPTED / CLOSED**, AOS21 **UNOPENED**.
+- **OWNER-CONSOLE-UX02/UX03 — local product remediation hoàn tất, chờ Team Lead delta audit.**
+  Theo `TL-OWNER-CONSOLE-UX02-UX03-HUMAN-FIRST-CONSOLIDATED-CONTINUATION-2026-09-08`,
+  Owner field retest F01 **PASS** trên Chrome thường/macOS, port 8765: đọc được
+  universal-agent-os và CONNECTED_AUTHENTICATED. Lỗi AUTH_REQUIRED lịch sử vẫn hợp lệ,
+  nguyên nhân lịch sử **UNKNOWN**; không claim đã tìm/sửa nguyên nhân đó.
+  UX02 F02–F05 giữ auth/session separation, stable port, safe refresh và i18n DELTA PASS.
+  UX03 có Tổng quan/Công việc/Quyết định/Cài đặt/Khôi phục, lời giải thích trước,
+  canonical codes trong chi tiết kỹ thuật; không thêm authority hay live-process claim.
+  [Bằng chứng và giới hạn](../evidence/owner-console-ux02.md) ghi actual Chrome journeys,
+  exact reviewed effect, read-only refresh, targeted tests và preserved boundaries.
+  Bước tiếp theo: **Team Lead independent product/delta audit**. AOS20 giữ
+  **ACCEPTED / CLOSED**, AOS21 **UNOPENED**; admission AOS21 chưa được thực hiện.
 
 - **Owner Console VI/EN — post-AOS20 presentation follow-up hoàn tất**, 2026-09-08,
   theo `TL-OWNER-CONSOLE-I18N-01-POST-AOS20-FOLLOWUP-2026-09-07`.
@@ -28,7 +32,7 @@ handoff.
   effect sau explicit confirmation. Source `534c274a`; historical acceptance/evidence
   không rewrite. Team Lead đã **ACCEPTED / DELTA PASS** theo
   `TL-OWNER-CONSOLE-I18N-01-DELTA-ACCEPTANCE-2026-09-08`. AOS20 **ACCEPTED / CLOSED**,
-  AOS21 **UNOPENED**. Counterexample bootstrap hiện tại được xử lý riêng dưới UX02;
+  AOS21 **UNOPENED**. Owner field retest bootstrap hiện tại đã PASS dưới UX02;
   admission / architecture audit AOS21 chỉ được tiếp tục sau remediation và delta audit.
 
 - **AOS20 ACCEPTED / CLOSED — LOCAL-VERIFIED BASELINE** theo

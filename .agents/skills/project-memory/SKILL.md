@@ -28,4 +28,4 @@ canonical project evidence override stale or conflicting memory.
 
 ## Active tasks
 
-- `owner-console-ux02-remediation` — Owner Console UX02 — bootstrap investigation, session state, stable port and safe refresh (owner: `codex`, base: `ac38544c1921`)
+- `owner-console-ux02-remediation` — Owner Console UX02 — bootstrap investigation, session state, stable port and safe refresh (owner: `codex`, base: `f09151eb8c97`)

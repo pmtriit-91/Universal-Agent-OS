@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "agent_os_version": "9.1.0",
-  "release_id": "owner-console-ux02-working",
-  "created_at": "2026-09-08T02:54:58Z",
+  "release_id": "owner-console-ux03-working",
+  "created_at": "2026-09-08T07:08:39Z",
   "hash_algorithm": "sha256",
   "provenance": {
     "status": "working-baseline",
     "source_locator": null,
     "source_commit": null,
-    "created_from_repository_head": "b2eb6543a93b0b366026126ba7380d73c23169f6"
+    "created_from_repository_head": "f09151eb8c97b4c5e7804b26ecc7626dc9bca319"
   },
   "excluded_scopes": [
     "project/**",
@@ -1045,7 +1045,7 @@
     {
       "path": "_tools/control_center/test_owner_session.py",
       "type": "file",
-      "sha256": "b153e575f08557c1d362b4f87f22f38981aeb2c12f131d72b671418bf1760ff0"
+      "sha256": "476b5c4a0b9ba4e52eae08d1baa901c14f6f69469634fdb1951e4b71eab286ee"
     },
     {
       "path": "_tools/control_center/test_owner_surfaces.py",
@@ -2245,22 +2245,22 @@
     {
       "path": "control-center/README.md",
       "type": "file",
-      "sha256": "61ce25fc449b61d102471c333973c213ed5b629e4055731923c9eceb47585491"
+      "sha256": "f05e4d3cf30036ff69e9e60943cb486d14aa140209e5006517a3279082acd09f"
     },
     {
       "path": "control-center/app.js",
       "type": "file",
-      "sha256": "11abec7a02601b6e2d72f0353f3440c183ac57ec69bdafbac24a3654ac259dbd"
+      "sha256": "36928ec2671791f0c32a816f147df0e61b03fdd308b1391dca821696037633da"
     },
     {
       "path": "control-center/index.html",
       "type": "file",
-      "sha256": "e76311c9d36c59f0da7aaf913f6f3e2ea36b26a5d697a58096e71392de974c5c"
+      "sha256": "c58dc6a30bab57535e75a0ecb961b4919a5f8a42caf16c23d1c019f76992d900"
     },
     {
       "path": "control-center/styles.css",
       "type": "file",
-      "sha256": "b9e0ffb5392051ed6b086da4fc43ac58207560a5bcd1a35b56863617fc4fee0f"
+      "sha256": "eafbb5cab1a8bacd2cfb66303174cb397f95aca72503cdccbc2731fa0c037c6a"
     },
     {
       "path": "core/agent-intelligence-hierarchy.md",

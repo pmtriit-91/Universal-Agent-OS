@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Session UI, refresh sequencing and actual launcher port contracts; no token logging."""
-import json, subprocess, sys, signal, select
+import argparse, json, subprocess, sys, signal, select
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 NODE=r'''
@@ -23,6 +23,29 @@ await check('domain-unknown-does-not-mean-auth-failed',async()=>{const f=setup()
 await check('visible-explanation-refreshed-as-get',async()=>{const f=setup();f.document.querySelector('#explain').classList.contains=()=>true;f.document.querySelector('#explain-topic').value='settings';await f.run('refreshDashboard()');assert.equal(f.requests.length,4);assert(f.requests.some(r=>r.url==='/api/owner/explain?topic=settings'));});
 console.log(JSON.stringify({ok:results.every(r=>r.passed),total:results.length,results}));})();
 '''
+
+HUMAN = NODE.split('(async()=>{')[0] + r"""
+const healthy={...orient,phase:{state:'PROJECT_DECLARED'},coherence:'COHERENT',status_basis:'DURABLE_LAST_KNOWN',process_liveness:'UNKNOWN',tasks:[]};
+const content=e=>[e.textContent,...e.children.map(content)].join(' ');
+function render(f,data){f.c.observed=data;f.run('renderHumanOverview(observed)');return content(f.document.querySelector('#owner-summary'));}
+(async()=>{
+await check('stale-and-unverified-never-good',()=>{const f=setup();assert.match(render(f,{...healthy,freshness:'STALE',coherence:'COHERENCE_UNVERIFIED'}),/Cần chú ý/);assert.doesNotMatch(content(f.document.querySelector('#owner-summary')),/✓ Ổn/);});
+await check('unknown-mixed-incomplete-and-unsupported-conservative',()=>{const f=setup();for(const d of [{freshness:'UNKNOWN'},{coherence:'MIXED'},{coherence:'INCOMPLETE'},{coherence:'COHERENCE_UNVERIFIED'},{phase:{state:'UNKNOWN'}},{freshness:'UNSUPPORTED'}])assert.doesNotMatch(render(f,{...healthy,...d}),/✓ Ổn/);});
+await check('work-and-decision-status-evidence-priority',()=>{const f=setup();f.c.observed={...healthy,tasks:[{status:'blocked'}]};assert.equal(f.run('humanStatus(observed)[1]'),'warn');f.c.observed={...healthy,recovery:{state:'REVIEW_REQUIRED',plan_id:'valid'}};assert.equal(f.run('humanStatus(observed)[1]'),'decision');});
+await check('durable-work-is-not-live-and-no-free-text-leak',()=>{const f=setup();render(f,{...healthy,tasks:[{id:'task-a',status:'active',owner:'codex',title:'PRIVATE-FREE-TEXT'}]});const t=content(f.document.querySelector('#work-summary'));assert.match(t,/Được ghi nhận đang thực hiện/);assert.match(t,/Chưa xác minh agent còn đang chạy/);assert.match(t,/codex/);assert.doesNotMatch(t,/PRIVATE-FREE-TEXT/);});
+await check('no-recovery-candidate-hides-controls',async()=>{const f=setup();await f.run('refreshDashboard()');assert(f.document.querySelector('#recovery-controls').hidden);assert.match(content(f.document.querySelector('#recovery-human')),/Không phát hiện sự cố/);});
+await check('healthy-connection-compact-canonical-secondary',()=>{const f=setup();f.run('showConnection("CONNECTED_AUTHENTICATED")');assert.equal(f.document.querySelector('#session-code').textContent,'CONNECTED_AUTHENTICATED');assert.equal(f.document.querySelector('#session-state').textContent,'✓ Đã kết nối');assert(f.document.querySelector('#session-help').hidden);});
+await check('session-failure-survives-language-switch',()=>{const f=setup();render(f,healthy);f.run('failSession("AUTH_REQUIRED");setLanguage("en")');assert.equal(f.document.querySelector('#health').textContent,'AUTH_REQUIRED');assert.equal(f.document.querySelector('#owner-summary').children.length,0);assert.equal(f.document.querySelector('#work-summary').children.length,0);assert.match(f.document.querySelector('#recovery-human').textContent,/unavailable because session/);assert(f.document.querySelector('#settings-apply').disabled);assert(!f.document.querySelector('#session-help').hidden);});
+await check('ordinary-refresh-no-false-invalidation-warning',async()=>{const f=setup();await f.run('refreshDashboard()');assert.equal(f.document.querySelector('#refresh-help').textContent,'Đã cập nhật trạng thái mới nhất.');f.run('setLanguage("en")');assert.equal(f.document.querySelector('#refresh-help').textContent,'Current status refreshed.');});
+await check('actual-review-refresh-invalidates-and-explains',async()=>{const f=setup();f.run('state.settingsReview={plan_id:"prior"};query("#settings-confirm").checked=true');await f.run('refreshDashboard()');assert.equal(f.run('state.settingsReview'),null);assert(!f.document.querySelector('#settings-confirm').checked);assert.match(f.document.querySelector('#refresh-help').textContent,/Bản xem xét cũ không còn hiệu lực/);assert(f.requests.every(r=>!r.options.method));});
+await check('human-units-keep-exact-settings-review-payload',async()=>{const f=setup();f.run('state.settings={ok:true,settings:[{field:"budgets.max_snapshot_bytes",value:10485760},{field:"budgets.plan_expiry_seconds",value:900}]};query("#snapshot-bytes").value="10485760";query("#expiry-seconds").value="960";renderHumanSettings()');const t=content(f.document.querySelector('#settings-human'));assert.match(t,/10 MiB/);assert.match(t,/16 phút/);assert.match(t,/không gia hạn phiên trình duyệt/);f.c.fetch=async(url,options)=>{f.requests.push({url,options});return {ok:true,status:200,json:async()=>({review:{transaction_domain:'settings',effects:[]}})}};f.c.event={preventDefault(){}};await f.run('createSettingsReview(event)');assert.deepEqual(JSON.parse(f.requests[0].options.body),{changes:{'budgets.plan_expiry_seconds':960}});});
+await check('decisions-four-human-sections-exact-secondary-truth',async()=>{const f=setup();f.c.explanation={topic:'context',temporality:'CURRENT_OBSERVATION',verdict:'AVAILABLE',coherence:'COHERENCE_UNVERIFIED',reason_codes:['CONTEXT_STALE'],next_safe_action:'INSPECT_CONTEXT_AUTHORITY',source_refs:[]};f.run('renderExplanation(explanation)');const e=f.document.querySelector('#explain-result'),t=content(e);for(const heading of ['Điều gì đang xảy ra?','Vì sao?','Điều này ảnh hưởng gì?','Bạn nên làm gì tiếp theo?'])assert(t.includes(heading));const detail=e.children[4];assert(content(detail).includes('CONTEXT_STALE'));assert(content(detail).includes('CURRENT_OBSERVATION'));assert(t.includes('chưa đủ mới'));f.document.querySelector('#explain-topic').value='settings';f.c.fetch=async()=>({ok:false,status:422,json:async()=>({ok:false,reason_codes:['SETTINGS_OBSERVATION_UNAVAILABLE']})});await f.run('loadExplanation()');assert(content(f.document.querySelector('#explain-result')).includes('Điều gì đang xảy ra?'));assert(content(f.document.querySelector('#explain-result')).includes('SETTINGS_OBSERVATION_UNAVAILABLE'));assert.equal(f.run('connection'),'CONNECTING');});
+await check('new-copy-localized-in-both-languages-codes-unchanged',()=>{const f=setup();render(f,healthy);f.run('setLanguage("en")');assert.match(content(f.document.querySelector('#owner-summary')),/Overall status/);f.run('setLanguage("vi")');assert.match(content(f.document.querySelector('#owner-summary')),/Tình trạng chung/);assert.equal(f.c.observed.coherence,'COHERENT');for(const key of ['Work','Decisions','System information','Advanced: edit exact values','Current status refreshed.','What is happening?']){f.c.key=key;assert.notEqual(f.run('VI[key]'),key);assert.equal(typeof f.run('VI[key]'),'string');}});
+await check('human-reads-do-not-mutate-canonical-payload-or-call-api',()=>{const f=setup();const d={...healthy,tasks:[{id:'bounded',status:'active',owner:'codex'}]},before=JSON.stringify(d);render(f,d);assert.equal(JSON.stringify(d),before);assert.equal(f.requests.length,0);assert.equal(f.storage.size,0);});
+await check('recovery-review-human-outcome-keeps-exact-target',()=>{const f=setup();f.c.review={transaction_domain:'context-recovery',plan_id:'exact',expected_outcome:'rolled-back',target_state:[{path:'project/context/hot.json',sha256:'abc',result_sha256:'def'}]};const before=JSON.stringify(f.c.review);f.run('renderReview(query("#recovery-review"),review)');const t=content(f.document.querySelector('#recovery-review'));assert.match(t,/trạng thái trước thao tác bị gián đoạn/);for(const code of ['rolled-back','project/context/hot.json','abc','def'])assert(t.includes(code));assert.equal(JSON.stringify(f.c.review),before);assert(f.document.querySelector('#recovery-apply').disabled);});
+console.log(JSON.stringify({ok:results.every(r=>r.passed),total:results.length,results}));})();
+"""
+
 def launcher_checks(results):
     """Exercise real canonical child processes; keep launch credentials in memory."""
     command = [sys.executable, str(ROOT/'.agents/_tools/agent_os_cli.py'), 'settings', 'serve']
@@ -71,10 +94,16 @@ def launcher_checks(results):
             stop(child)
 
 def main():
-    ran=subprocess.run(['node','-e',NODE,str(ROOT/'.agents/_tools/control_center/test_owner_i18n.js')],capture_output=True,text=True,timeout=20)
-    if ran.returncode:raise RuntimeError(ran.stderr[:1000])
-    result=json.loads(ran.stdout)
-    launcher_checks(result['results'])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--suite', choices=['session', 'human', 'launcher'], default='session')
+    suite = parser.parse_args().suite
+    if suite == 'launcher':
+        result = {'results': []}
+        launcher_checks(result['results'])
+    else:
+        ran=subprocess.run(['node','-e',HUMAN if suite == 'human' else NODE,str(ROOT/'.agents/_tools/control_center/test_owner_i18n.js')],capture_output=True,text=True,timeout=20)
+        if ran.returncode:raise RuntimeError(ran.stderr[:1000])
+        result=json.loads(ran.stdout)
     result.update(ok=all(r['passed'] for r in result['results']), total=len(result['results']))
     print(json.dumps(result,indent=2));return 0 if result['ok'] else 2
 if __name__=='__main__':raise SystemExit(main())

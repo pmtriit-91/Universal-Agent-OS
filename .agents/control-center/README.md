@@ -50,3 +50,18 @@ for the current page. Language changes only localized text and accessibility lab
 it does not reload observations, alter approval state, create reviews or call an API.
 Canonical IDs, codes, enums, paths and hashes remain exact in both languages. This
 presentation preference is never saved in project settings, Context or project policy.
+
+The current Owner navigation is Overview, Work, Decisions, Settings and Recovery.
+System information is secondary. Human summaries are derived on demand, with exact
+codes/source references under collapsed Technical details. They carry no authority.
+Unverified coherence, stale/mixed/unknown observations and unknown liveness never
+produce an unqualified Good status. Active work is explicitly recorded state, not
+proof of a running process. The bounded API hides task free text, titles and update
+times; Work states this limitation instead of reading a larger task/history store.
+
+Settings first show MiB/minutes and consequences. Advanced controls retain exact
+bytes/seconds and the existing service-side ranges; unit display never rounds or
+changes a reviewed payload. No recovery checkbox or Apply appears without a bounded
+recovery candidate. Decisions describes current observations in four human sections;
+canonical temporality/reasons remain available, without claiming historical causality.
+Refresh reports ordinary successful reads separately from actual review invalidation.

@@ -99,6 +99,87 @@ Object.assign(VI, {
   "Refresh invalidated previous reviews and confirmations. Create a fresh review before applying.": "Làm mới đã hủy hiệu lực bản xem xét và xác nhận cũ. Hãy tạo bản xem xét mới trước khi áp dụng.",
   "Current project data is unavailable because session access is not established. No domain verdict is claimed.": "Chưa có dữ liệu dự án hiện tại vì quyền truy cập phiên chưa được xác lập. Đây không phải kết luận về trạng thái dự án."
 });
+Object.assign(VI, {
+  "The recorded result is shown below. It is not a new check of the current project state.": "Kết quả được ghi nhận nằm bên dưới. Đây không phải lần kiểm tra mới về trạng thái dự án hiện tại.",
+  "Overview": "Tổng quan",
+  "Work": "Công việc",
+  "Decisions": "Quyết định",
+  "Technical details": "Chi tiết kỹ thuật",
+  "System information": "Thông tin hệ thống",
+  "Advanced: edit exact values": "Nâng cao: chỉnh giá trị chính xác",
+  "✓ Good within this observation": "✓ Ổn trong phạm vi quan sát",
+  "⚠ Needs attention": "⚠ Cần chú ý",
+  "◷ In progress (recorded)": "◷ Đang xử lý (theo ghi nhận)",
+  "◆ Needs your decision": "◆ Cần bạn quyết định",
+  "○ Unable to determine": "○ Không thể xác định",
+  "✓ Connected": "✓ Đã kết nối",
+  "Overall status": "Tình trạng chung",
+  "A recorded work item is blocked or awaiting review. Open Work and ask the responsible agent.": "Có công việc được ghi nhận đang bị chặn hoặc chờ xem xét. Mở Công việc và trao đổi với agent phụ trách.",
+  "Current work": "Công việc hiện tại",
+  "Attention": "Điều cần chú ý",
+  "Next step": "Bước tiếp theo",
+  "Last observation": "Lần đọc gần nhất",
+  "Project identity is unavailable.": "Chưa xác định được dự án.",
+  "This is a limited local observation, not proof that every part of the project is healthy.": "Đây là quan sát cục bộ có giới hạn, chưa chứng minh toàn bộ dự án đều ổn.",
+  "Some project information is out of date. Ask the responsible agent to update Context, then refresh.": "Một phần thông tin dự án chưa đủ mới. Nhờ agent phụ trách cập nhật Context, rồi làm mới.",
+  "Sources changed during the read. Refresh before making a decision.": "Nguồn thay đổi trong lúc đọc. Hãy làm mới trước khi quyết định.",
+  "There is not enough verified information to determine the current situation.": "Chưa đủ thông tin đã xác minh để xác định tình hình hiện tại.",
+  "The sources have not been verified together as one consistent state.": "Chưa xác minh các nguồn cùng phản ánh một trạng thái nhất quán.",
+  "An interrupted Context operation needs review before any recovery.": "Một thao tác Context bị gián đoạn cần được xem xét trước khi khôi phục.",
+  "No issue requiring recovery was detected.": "Không phát hiện sự cố cần khôi phục.",
+  "Recovery status could not be established. Ask the responsible agent to inspect it.": "Chưa xác định được trạng thái khôi phục. Nhờ agent phụ trách kiểm tra.",
+  "No additional attention condition is shown in this bounded observation.": "Trong phạm vi lần đọc này, chưa thấy điều kiện khác cần chú ý.",
+  "Read Work to see the recorded work and responsible agent.": "Xem Công việc để biết việc đã ghi nhận và agent phụ trách.",
+  "Ask the responsible agent to check the project information; then refresh.": "Nhờ agent phụ trách kiểm tra thông tin dự án, rồi làm mới.",
+  "Open Recovery and review the proposed effect before confirming.": "Mở Khôi phục và xem tác động được đề xuất trước khi xác nhận.",
+  "Refresh the current status and review again.": "Làm mới trạng thái và xem xét lại.",
+  "Choose a supported setting, create a review, and confirm only the intended effect.": "Chọn cài đặt được hỗ trợ, tạo bản xem xét và chỉ xác nhận tác động bạn muốn.",
+  "Ask the responsible agent to check settings prerequisites before creating a review.": "Nhờ agent phụ trách kiểm tra điều kiện cài đặt trước khi tạo bản xem xét.",
+  "The next step is not established by this observation. Ask the responsible agent.": "Lần đọc này chưa xác lập bước tiếp theo. Hãy hỏi agent phụ trách.",
+  "{0} work item(s) recorded; this does not prove an agent is running.": "Có {0} công việc được ghi nhận; chưa chứng minh agent còn đang chạy.",
+  "No active work is shown in this bounded observation.": "Không thấy công việc đang thực hiện trong phạm vi lần đọc này.",
+  "Current work could not be read.": "Chưa đọc được công việc hiện tại.",
+  "Recorded work {0}": "Công việc được ghi nhận {0}",
+  "Responsible agent": "Agent phụ trách",
+  "Not available in this observation": "Chưa có trong lần đọc này",
+  "Recorded as in progress": "Được ghi nhận đang thực hiện",
+  "Recorded as blocked": "Được ghi nhận đang bị chặn",
+  "Recorded as awaiting review": "Được ghi nhận đang chờ xem xét",
+  "Recorded as planned": "Được ghi nhận đã lên kế hoạch",
+  "Recorded state is unavailable": "Chưa có trạng thái được ghi nhận",
+  "Whether the agent is still running right now has not been verified.": "Chưa xác minh agent còn đang chạy tại thời điểm này.",
+  "Task titles, update times and individual next steps are not exposed by this bounded read.": "Lần đọc giới hạn này không cung cấp tên mô tả công việc, thời điểm cập nhật và bước tiếp theo của từng việc.",
+  "Observation window: {0} → {1}. The sources were not read as one atomic snapshot.": "Khoảng thời gian đọc: {0} → {1}. Các nguồn không được đọc trong một bản chụp đồng thời.",
+  "Observation time is unavailable.": "Chưa có thời điểm quan sát.",
+  "What is happening?": "Điều gì đang xảy ra?",
+  "Why?": "Vì sao?",
+  "What does this affect?": "Điều này ảnh hưởng gì?",
+  "What should you do next?": "Bạn nên làm gì tiếp theo?",
+  "Current project information can be inspected, with the stated limits.": "Có thể xem thông tin dự án hiện tại trong giới hạn đã nêu.",
+  "The selected action is not ready for a decision yet.": "Thao tác đã chọn chưa đủ điều kiện để quyết định.",
+  "A settings review can be requested; the service will check it again.": "Có thể yêu cầu bản xem xét cài đặt; dịch vụ sẽ kiểm tra lại.",
+  "The current sources support this limited read. This is not an explanation of past events.": "Nguồn hiện tại hỗ trợ lần đọc có giới hạn này. Đây không phải lời giải thích nguyên nhân sự kiện trong quá khứ.",
+  "The repository is changed or its state is unavailable; a settings review requires a clean, verifiable state.": "Repository có thay đổi hoặc chưa xác định được trạng thái; bản xem xét cài đặt cần trạng thái sạch và kiểm chứng được.",
+  "The current reason is not mapped to a reliable human explanation. Inspect technical details with the responsible agent.": "Chưa có lời giải thích đáng tin cậy cho lý do hiện tại. Xem chi tiết kỹ thuật cùng agent phụ trách.",
+  "Only settings with a verified effect can be reviewed. Nothing changes until you confirm that exact review.": "Chỉ cài đặt có tác động đã xác minh mới được xem xét. Chưa có thay đổi cho đến khi bạn xác nhận đúng bản xem xét đó.",
+  "Use this information with its freshness and consistency limits. It does not authorize changes.": "Dùng thông tin này kèm giới hạn về độ mới và tính nhất quán. Thông tin không cấp quyền thay đổi.",
+  "Recovery changes only the exact reviewed targets after confirmation.": "Khôi phục chỉ thay đổi đúng các đích đã xem xét sau khi xác nhận.",
+  "This explanation is not a verified account of historical causes. See its exact evidence type below.": "Lời giải thích này không xác minh nguyên nhân lịch sử. Xem loại bằng chứng chính xác bên dưới.",
+  "Snapshot size limit": "Dung lượng bản chụp tối đa",
+  "Review validity period": "Thời gian hiệu lực của bản xem xét",
+  "{0} MiB": "{0} MiB",
+  "{0} minutes": "{0} phút",
+  "Limits the size of a transaction snapshot; it does not increase the model context window.": "Giới hạn dung lượng bản chụp giao dịch; không tăng cửa sổ ngữ cảnh của mô hình.",
+  "Sets how long a review may be used. Expired reviews must be created again; this does not extend the browser session.": "Đặt thời gian có thể sử dụng bản xem xét. Hết hạn phải tạo lại; không gia hạn phiên trình duyệt.",
+  "Proposed change: {0} → {1}": "Thay đổi đề xuất: {0} → {1}",
+  "Recovery will finish recording the already acknowledged operation.": "Khôi phục sẽ hoàn tất ghi nhận thao tác đã được xác nhận.",
+  "Recovery will restore the reviewed targets to their state before the interrupted operation.": "Khôi phục sẽ đưa các đích đã xem xét về trạng thái trước thao tác bị gián đoạn.",
+  "Read the exact targets and expected result below before confirming.": "Đọc các đích chính xác và kết quả dự kiến bên dưới trước khi xác nhận.",
+  "Current status refreshed.": "Đã cập nhật trạng thái mới nhất.",
+  "The observation has been refreshed. The old review is no longer valid; review again before applying.": "Trạng thái đã được đọc lại. Bản xem xét cũ không còn hiệu lực; hãy xem lại trước khi áp dụng.",
+  "The read is incomplete. Check the explanation before deciding.": "Lần đọc chưa đầy đủ. Kiểm tra lời giải thích trước khi quyết định.",
+  "A limited view of this project on this machine. Agent activity has not been verified live.": "Góc nhìn có giới hạn về dự án trên máy này. Chưa xác minh agent còn đang chạy."
+});
 let language = "vi";
 const uiArguments = new WeakMap();
 function uiText(target, key, args = []) {
@@ -125,7 +206,7 @@ function initializeLanguage() {
   document.querySelectorAll("[data-language]").forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.language)));
 }
 
-const journeys = [["orient", "Orient"], ["explain", "Explain"], ["settings", "Settings"], ["recovery", "Recovery"], ["support", "Support"]];
+const journeys = [["orient", "Overview"], ["work", "Work"], ["explain", "Decisions"], ["settings", "Settings"], ["recovery", "Recovery"]];
 const query = selector => document.querySelector(selector);
 const tokenParams = new URLSearchParams(location.search);
 const token = tokenParams.get("token") || sessionStorage.getItem("agent-os-token") || "";
@@ -147,7 +228,10 @@ function sessionMessage(code) {
 }
 function showConnection(code) {
   connection = code;
-  query("#session-state").textContent = code;
+  query("#session-code").textContent = code;
+  delete query("#session-state").dataset.ui;
+  if (code === "CONNECTED_AUTHENTICATED") uiText(query("#session-state"), "✓ Connected"); else query("#session-state").textContent = code;
+  query("#session-help").hidden = code === "CONNECTED_AUTHENTICATED";
   uiText(query("#session-help"), code === "CONNECTED_AUTHENTICATED" ? "Connected and authenticated" : sessionMessage(code));
   query("#session-banner").classList.toggle("session-failure", sessionFailures.includes(code));
 }
@@ -157,11 +241,15 @@ function disableOwnerControls() {
 }
 function failSession(code) {
   showConnection(code); invalidateReviews(); disableOwnerControls();
+  query("#recovery-controls").hidden = true;
+  uiText(query("#refresh-help"), "The read is incomplete. Check the explanation before deciding.");
   state.orientation = null; state.settings = null;
   query("#snapshot-bytes").value = ""; query("#expiry-seconds").value = "";
-  for (const id of ["orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls", "settings-outcome", "recovery-outcome"]) clear(query(`#${id}`));
+  for (const id of ["owner-summary", "work-summary", "settings-human", "recovery-human", "orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls", "settings-outcome", "recovery-outcome"]) clear(query(`#${id}`));
   uiText(query("#orient-details"), "Current project data is unavailable because session access is not established. No domain verdict is claimed.");
+  uiText(query("#recovery-human"), "Current project data is unavailable because session access is not established. No domain verdict is claimed.");
   query("#health").textContent = code; query("#health").className = "status bad";
+  delete query("#health").dataset.ui;
 }
 
 
@@ -241,6 +329,99 @@ function renderSources(target, sources) {
   safe.forEach(source => target.append(node("li", `${source.path} · ${source.availability || source.authority || "OBSERVED"} · ${(source.sha256 || "UNKNOWN").slice(0, 12)}`)));
 }
 
+
+// Human summaries are ephemeral presentation only. Canonical payloads remain unchanged.
+function technicalDetails(target) {
+  const details = node("details"); details.append(uiNode("summary", "Technical details")); target.append(details); return details;
+}
+function humanBlock(target, title, message, args = [], className = "card") {
+  const box = node("article", undefined, className); box.append(uiNode("h3", title), uiText(node("p"), message, args)); target.append(box); return box;
+}
+function recoveryMeaning(code) {
+  return code === "NONE_OBSERVED" ? "No issue requiring recovery was detected." : code === "REVIEW_REQUIRED" ? "An interrupted Context operation needs review before any recovery." : "Recovery status could not be established. Ask the responsible agent to inspect it.";
+}
+function humanStatus(data) {
+  if (!data?.project?.project_id || data.coherence === "INCOMPLETE" || !data.known) return ["○ Unable to determine", "neutral"];
+  if (data.recovery?.state === "REVIEW_REQUIRED" && data.recovery?.plan_id) return ["◆ Needs your decision", "decision"];
+  if (data.coherence === "MIXED" || data.freshness === "STALE") return ["⚠ Needs attention", "warn"];
+  if (data.freshness !== "FRESH" || data.coherence !== "COHERENT" || data.recovery?.state !== "NONE_OBSERVED") return ["○ Unable to determine", "neutral"];
+  if (data.phase?.state !== "PROJECT_DECLARED") return ["○ Unable to determine", "neutral"];
+  if ((data.tasks || []).some(t => ["blocked", "review"].includes(t.status))) return ["⚠ Needs attention", "warn"];
+  if ((data.tasks || []).some(t => t.status === "active")) return ["◷ In progress (recorded)", "progress"];
+  // The current bounded contract has no live-process witness. Do not invent one.
+  return ["○ Unable to determine", "neutral"];
+}
+function attentionMeaning(data) {
+  if (data.coherence === "MIXED") return "Sources changed during the read. Refresh before making a decision.";
+  if (data.freshness === "STALE") return "Some project information is out of date. Ask the responsible agent to update Context, then refresh.";
+  if (!data.known || data.coherence === "INCOMPLETE" || data.freshness !== "FRESH") return "There is not enough verified information to determine the current situation.";
+  if (data.coherence !== "COHERENT") return "The sources have not been verified together as one consistent state.";
+  if ((data.tasks || []).some(t => ["blocked", "review"].includes(t.status))) return "A recorded work item is blocked or awaiting review. Open Work and ask the responsible agent.";
+  return "No additional attention condition is shown in this bounded observation.";
+}
+function nextMeaning(code) {
+  return ({REFRESH_AND_REVIEW_AGAIN:"Refresh the current status and review again.", REVIEW_CONTEXT_RECOVERY:"Open Recovery and review the proposed effect before confirming.", INSPECT_RECOVERY_AUTHORITY:"Recovery status could not be established. Ask the responsible agent to inspect it.", INSPECT_CONTEXT_AUTHORITY:"Ask the responsible agent to check the project information; then refresh.", REESTABLISH_CONTEXT_AUTHORITY:"Ask the responsible agent to check the project information; then refresh.", CREATE_EXACT_SETTINGS_REVIEW:"Choose a supported setting, create a review, and confirm only the intended effect.", REESTABLISH_SETTINGS_PRECONDITIONS:"Ask the responsible agent to check settings prerequisites before creating a review."})[code] || "The next step is not established by this observation. Ask the responsible agent.";
+}
+function renderHumanOverview(data) {
+  const target = query("#owner-summary"); clear(target);
+  const project = humanBlock(target, "Project", "Project identity is unavailable.");
+  if (data.project?.project_id) { clear(project); project.append(uiNode("h3", "Project"), node("p", data.project.project_id)); }
+  const [label, color] = humanStatus(data); humanBlock(target, "Overall status", label, [], `card ${color}`);
+  uiText(query("#health"), label); query("#health").className = `status ${color}`;
+  humanBlock(target, "Attention", attentionMeaning(data));
+  const tasks = (data.tasks || []).slice(0, 20);
+  const workCard = humanBlock(target, "Current work", !data.known ? "Current work could not be read." : tasks.length ? "{0} work item(s) recorded; this does not prove an agent is running." : "No active work is shown in this bounded observation.", [tasks.length]);
+  if (tasks.length) line(workCard, "Responsible agent", [...new Set(tasks.map(task => task.owner).filter(Boolean))].join(", ") || "Not available in this observation", !tasks.some(task => task.owner));
+  humanBlock(target, "Next step", nextMeaning(data.next_safe_action));
+  humanBlock(target, "Recovery", recoveryMeaning(data.recovery?.state));
+  uiText(query("#recovery-human"), recoveryMeaning(data.recovery?.state));
+  const dates = [data.observed_from, data.observed_to].map(value => new Date(value));
+  humanBlock(target, "Last observation", dates.every(d => Number.isFinite(d.getTime())) ? "Observation window: {0} → {1}. The sources were not read as one atomic snapshot." : "Observation time is unavailable.", dates.map(d => Number.isFinite(d.getTime()) ? d.toLocaleString('vi-VN') : ""));
+  const work = query("#work-summary"); clear(work);
+  work.append(uiNode("p", "Whether the agent is still running right now has not been verified."));
+  if (!tasks.length) work.append(uiNode("p", data.known ? "No active work is shown in this bounded observation." : "Current work could not be read."));
+  tasks.forEach((task, i) => {
+    const box = node("article", undefined, "card"); box.append(uiText(node("h3"), "Recorded work {0}", [i + 1]));
+    box.append(uiNode("p", ({active:"Recorded as in progress", blocked:"Recorded as blocked", review:"Recorded as awaiting review", planned:"Recorded as planned"})[task.status] || "Recorded state is unavailable"));
+    line(box, "Responsible agent", task.owner || "Not available in this observation", !task.owner);
+    const detail = technicalDetails(box); line(detail, "Task", task.id || "UNKNOWN"); line(detail, "Status", task.status || "UNKNOWN"); work.append(box);
+  });
+  work.append(uiNode("p", "Task titles, update times and individual next steps are not exposed by this bounded read."));
+}
+function renderHumanExplanation(target, data) {
+  const codes = data.reason_codes || [];
+  const happening = data.topic === "recovery" ? recoveryMeaning(data.verdict) : data.verdict === "AVAILABLE" ? "Current project information can be inspected, with the stated limits." : data.verdict === "REVIEW_ELIGIBLE_REVALIDATION_REQUIRED" ? "A settings review can be requested; the service will check it again." : "The selected action is not ready for a decision yet.";
+  const why = codes.includes("DIRTY_OR_UNAVAILABLE_GIT") ? "The repository is changed or its state is unavailable; a settings review requires a clean, verifiable state." : codes.includes("CONTEXT_STALE") ? "Some project information is out of date. Ask the responsible agent to update Context, then refresh." : codes.includes("RECOVERY_REVIEW_REQUIRED") ? recoveryMeaning("REVIEW_REQUIRED") : codes.includes("RECOVERY_NONE_OBSERVED") ? recoveryMeaning("NONE_OBSERVED") : codes.some(c => ["CONTEXT_FRESH", "SUPPORTED_CONSUMERS_VERIFIED"].includes(c)) ? "The current sources support this limited read. This is not an explanation of past events." : "The current reason is not mapped to a reliable human explanation. Inspect technical details with the responsible agent.";
+  humanBlock(target, "What is happening?", happening); humanBlock(target, "Why?", why);
+  humanBlock(target, "What does this affect?", data.topic === "settings" ? "Only settings with a verified effect can be reviewed. Nothing changes until you confirm that exact review." : data.topic === "recovery" && data.verdict === "REVIEW_REQUIRED" ? "Recovery changes only the exact reviewed targets after confirmation." : "Use this information with its freshness and consistency limits. It does not authorize changes.");
+  humanBlock(target, "What should you do next?", nextMeaning(data.next_safe_action));
+  if (data.temporality !== "CURRENT_OBSERVATION") target.append(uiNode("p", "This explanation is not a verified account of historical causes. See its exact evidence type below."));
+}
+function friendlyValue(field, value) { return field === "budgets.max_snapshot_bytes" ? `${value / 1048576} MiB` : `${value / 60}`; }
+function renderHumanSettings() {
+  const target = query("#settings-human"); clear(target);
+  if (!state.settings?.ok || sessionBlocked()) return;
+  humanBlock(target, "Snapshot size limit", "{0} MiB", [Number(query("#snapshot-bytes").value) / 1048576]);
+  target.append(uiNode("p", "Limits the size of a transaction snapshot; it does not increase the model context window."));
+  humanBlock(target, "Review validity period", "{0} minutes", [Number(query("#expiry-seconds").value) / 60]);
+  target.append(uiNode("p", "Sets how long a review may be used. Expired reviews must be created again; this does not extend the browser session."));
+}
+function renderHumanReview(target, review) {
+  if (review.transaction_domain === "settings") {
+    for (const effect of (review.effects || []).slice(0, 20)) {
+      const snapshot = effect.field === "budgets.max_snapshot_bytes", lifetime = effect.field === "budgets.plan_expiry_seconds";
+      if (snapshot || lifetime) {
+        const box = humanBlock(target, snapshot ? "Snapshot size limit" : "Review validity period", "Proposed change: {0} → {1}", [friendlyValue(effect.field, effect.before), friendlyValue(effect.field, effect.after)]);
+        box.append(uiNode("p", snapshot ? "Limits the size of a transaction snapshot; it does not increase the model context window." : "Sets how long a review may be used. Expired reviews must be created again; this does not extend the browser session."));
+        if (lifetime) box.append(uiText(node("p"), "{0} minutes", [`${effect.before / 60} → ${effect.after / 60}`]));
+      }
+    }
+  } else {
+    target.append(uiNode("p", review.expected_outcome === "finalized" ? "Recovery will finish recording the already acknowledged operation." : review.expected_outcome === "rolled-back" ? "Recovery will restore the reviewed targets to their state before the interrupted operation." : "Recovery status could not be established. Ask the responsible agent to inspect it."));
+  }
+  target.append(uiNode("p", "Read the exact targets and expected result below before confirming."));
+}
+
 async function loadOrientation() {
   invalidateReviews();
   let data;
@@ -265,24 +446,37 @@ async function loadOrientation() {
   line(details, "Limitations", (data.limitations || data.reason_codes || ["OBSERVATION_UNAVAILABLE"]).join(" · "));
   const tasks = query("#task-state"); clear(tasks);
   line(tasks, "Status basis", data.status_basis || "UNKNOWN");
+  line(tasks, "Process liveness", data.process_liveness || "UNKNOWN");
   for (const task of (data.tasks || []).slice(0, 20)) line(tasks, task.id || "REDACTED", `${task.status} · ${task.owner || "UNKNOWN"}`, false, false);
   if (!(data.tasks || []).length) line(tasks, "Tasks", data.known ? "No active tasks in this bounded observation" : "UNKNOWN", Boolean(data.known));
   line(tasks, "Omitted tasks", data.tasks_omitted ?? "UNKNOWN");
   renderSources(query("#orient-sources"), data.source_refs);
-  query("#health").textContent = `${data.freshness || "UNKNOWN"} · ${data.coherence || "UNKNOWN"}`;
-  query("#health").className = `status ${tone(data.freshness)}`;
+  renderHumanOverview(data);
+  query("#recovery-controls").hidden = !(data.recovery?.state === "REVIEW_REQUIRED" && data.recovery?.plan_id);
   const canReview = data.recovery?.state === "REVIEW_REQUIRED" && Boolean(data.recovery?.plan_id);
   query("#recovery-review-button").disabled = !(canReview && connection === "CONNECTED_AUTHENTICATED");
   uiText(query("#recovery-review-button"), canReview ? "Load exact recovery review" : "Recovery {0}", [data.recovery?.state || "UNKNOWN"]);
 }
 
+async function loadExplanation() {
+  const topic = query("#explain-topic").value;
+  try { renderExplanation(await api(`/api/owner/explain?topic=${encodeURIComponent(topic)}`)); }
+  catch (error) {
+    if (sessionBlocked() || error.message === "OBSERVATION_SUPERSEDED" || !error.data) throw error;
+    renderExplanation({...error.data, topic});
+  }
+}
 function renderExplanation(data) {
   if (sessionBlocked()) return;
-  const target = query("#explain-result"); clear(target); target.classList.remove("empty");
+  let target = query("#explain-result"); clear(target); target.classList.remove("empty");
+  renderHumanExplanation(target, data);
+  target = technicalDetails(target);
   line(target, "Topic", data.topic);
   line(target, "Project", data.project?.project_id);
   line(target, "Temporality", data.temporality);
   line(target, "Coherence", data.coherence);
+  line(target, "Freshness", data.freshness || "NOT_RETURNED");
+  if (data.operation) line(target, "Operation", data.operation);
   line(target, "Verdict", data.verdict);
   line(target, "Reasons", (data.reason_codes || ["UNKNOWN"]).join(", "));
   line(target, "Consequence", data.consequence);
@@ -305,12 +499,15 @@ async function loadSettings() {
     if (setting.field === "budgets.max_snapshot_bytes") query("#snapshot-bytes").value = setting.value;
     if (setting.field === "budgets.plan_expiry_seconds") query("#expiry-seconds").value = setting.value;
   }
+  renderHumanSettings();
   const locked = query("#locked-controls"); clear(locked);
   (data.locked_controls || []).forEach(item => locked.append(node("li", `${item.field}: ${item.value}`)));
 }
 
 function renderReview(target, review) {
   clear(target); target.classList.remove("empty");
+  renderHumanReview(target, review);
+  target = technicalDetails(target);
   line(target, "Project", review.project?.project_id || review.project_id);
   line(target, "Domain", review.transaction_domain);
   line(target, "Operation", review.operation);
@@ -334,6 +531,8 @@ function renderReview(target, review) {
 
 function renderOutcome(target, data) {
   clear(target); target.classList.remove("empty");
+  target.append(uiNode("p", "The recorded result is shown below. It is not a new check of the current project state."));
+  target = technicalDetails(target);
   line(target, "Evidence temporality", data.temporality || "CURRENT_OPERATION_RESULT");
   line(target, "Status", data.status || data.outcome || "OBSERVED");
   line(target, "Plan", data.plan_id);
@@ -409,9 +608,9 @@ function bind() {
   setupNavigation();
   query("#global-refresh").addEventListener("click", () => refreshDashboard());
   query("#refresh-orient").addEventListener("click", () => refreshDashboard());
-  query("#explain-form").addEventListener("submit", event => guarded(async () => { event.preventDefault(); renderExplanation(await api(`/api/owner/explain?topic=${encodeURIComponent(query("#explain-topic").value)}`)); }));
+  query("#explain-form").addEventListener("submit", event => guarded(async () => { event.preventDefault(); await loadExplanation(); }));
   query("#settings-form").addEventListener("submit", event => guarded(() => createSettingsReview(event)));
-  query("#settings-form").addEventListener("input", invalidateReviews);
+  query("#settings-form").addEventListener("input", () => { invalidateReviews(); renderHumanSettings(); });
   query("#settings-confirm").addEventListener("change", event => { query("#settings-apply").disabled = !(connection === "CONNECTED_AUTHENTICATED" && event.target.checked && state.settingsReview); });
   query("#settings-apply").addEventListener("click", () => guarded(applySettingsReview));
   query("#settings-result").addEventListener("click", () => guarded(findSettingsResult));
@@ -431,16 +630,20 @@ function invalidateReviews() {
 }
 async function guarded(operation) { try { hideNotice(); await operation(); } catch (error) { if (sessionBlocked() || error.message === "OBSERVATION_SUPERSEDED") return; invalidateReviews(); showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [error.message]); } }
 async function refreshDashboard() {
+  const invalidated = Boolean(state.settingsReview || state.recoveryReview || query("#settings-confirm").checked || query("#recovery-confirm").checked);
   const generation = ++observationGeneration;
   invalidateReviews(); disableOwnerControls(); hideNotice(); showConnection("CONNECTING");
+  query("#recovery-controls").hidden = true;
+  delete query("#recovery-human").dataset.ui;
   state.orientation = null; state.settings = null;
-  for (const id of ["orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls"]) clear(query(`#${id}`));
+  for (const id of ["owner-summary", "work-summary", "settings-human", "recovery-human", "orient-cards", "orient-details", "task-state", "orient-sources", "explain-result", "support-result", "locked-controls"]) clear(query(`#${id}`));
   delete query("#orient-details").dataset.ui;
   query("#health").textContent = "CONNECTING"; query("#health").className = "status neutral";
-  uiText(query("#refresh-help"), "Refresh invalidated previous reviews and confirmations. Create a fresh review before applying.");
+  delete query("#health").dataset.ui;
+  uiText(query("#refresh-help"), invalidated ? "The observation has been refreshed. The old review is no longer valid; review again before applying." : "Connecting to the local server…");
   const explainVisible = query("#explain").classList.contains("active");
   const reads = [loadOrientation(), loadSettings(), loadSupport()];
-  if (explainVisible) reads.push(api(`/api/owner/explain?topic=${encodeURIComponent(query("#explain-topic").value)}`).then(renderExplanation));
+  if (explainVisible) reads.push(loadExplanation());
   const results = await Promise.allSettled(reads);
   if (generation !== observationGeneration || sessionBlocked()) return;
   showConnection("CONNECTED_AUTHENTICATED");
@@ -451,6 +654,7 @@ async function refreshDashboard() {
   query("#recovery-review-button").disabled = !(state.orientation?.recovery?.state === "REVIEW_REQUIRED" && state.orientation?.recovery?.plan_id);
   query("#settings-result").disabled = !state.lastSettingsReview;
   const failure = results.find(result => result.status === "rejected");
+  uiText(query("#refresh-help"), invalidated ? "The observation has been refreshed. The old review is no longer valid; review again before applying." : failure ? "The read is incomplete. Check the explanation before deciding." : "Current status refreshed.");
   if (failure) showNotice("Operation unavailable: {0}. Review again; for uncertain settings effects, check historical result without replay.", [failure.reason.message]);
 }
 async function start() { initializeLanguage(); bind(); await refreshDashboard(); }
