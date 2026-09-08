@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "project_id": "universal-agent-os",
+  "segment_id": "segment-00000597",
+  "sequence": 597,
+  "records": [
+    {
+      "id": "owner-console-i18n-closeout",
+      "title": "Owner Console VI/EN — verified post-acceptance follow-up closeout",
+      "owner": "codex",
+      "scope": [
+        "docs/context/current-status.md",
+        "docs/evidence/owner-console-i18n.md"
+      ],
+      "base_commit": "f4843ec25500dcb9978244095b90f65fa154fed9",
+      "status": "handed-off",
+      "claimed_at": "2026-09-08T01:16:59Z",
+      "updated_at": "2026-09-08T01:24:45Z",
+      "evidence": [
+        "docs/context/current-status.md",
+        "docs/evidence/owner-console-i18n.md",
+        "docs/evolution/aos-20/decisions/team-lead-final-acceptance.md"
+      ]
+    }
+  ],
+  "predecessor": "segment-00000596",
+  "successor": null
+}

@@ -1,25 +1,10 @@
 {
   "schema_version": 2,
   "project_id": "universal-agent-os",
-  "tasks": [
-    {
-      "id": "owner-console-i18n-closeout",
-      "title": "Owner Console VI/EN — verified post-acceptance follow-up closeout",
-      "owner": "codex",
-      "scope": [
-        "docs/context/current-status.md",
-        "docs/evidence/owner-console-i18n.md"
-      ],
-      "base_commit": "fb302381662f007d98f13ad4b2425102b409e644",
-      "status": "active",
-      "claimed_at": "2026-09-08T01:16:59Z",
-      "updated_at": "2026-09-08T01:16:59Z",
-      "evidence": []
-    }
-  ],
+  "tasks": [],
   "index": {
     "schema_version": 2,
     "path": "task-ledger/index.json",
-    "sha256": "c3e7f903496f83bacd86d8df42d5493acc1748a17dfdafede27aaa61024ec65f"
+    "sha256": "596b4c961177ccc77208993000538f851f1d990633a073c580ff5bae73da443c"
   }
 }
