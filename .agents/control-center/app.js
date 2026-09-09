@@ -887,10 +887,9 @@ function initCatAfkNarrative() {
   let isAlarmActive = false;
   let alarmStartTime = 0;
   let scurryScheduledTimer = null;
-  let dropOnButtonCooldownUntil = 0;
 
   function wakeCatAlarm() {
-    if (!isAfk || isAlarmActive || isCustomPlaced || isDragging || Date.now() < dropOnButtonCooldownUntil) return;
+    if (!isAfk || isAlarmActive || isCustomPlaced || isDragging) return;
     isAlarmActive = true;
     alarmStartTime = Date.now();
     clearTimeout(alarmTimer);
@@ -905,12 +904,12 @@ function initCatAfkNarrative() {
       percher.classList.add("is-alarm");
     }
 
-    // Giữ hoạt cảnh báo thức chuông reng và mèo hoảng hốt kéo dài >=3s (3600ms) để người dùng xem rõ
+    // Giữ hoạt cảnh báo thức chuông reng và mèo hoảng hốt chậm rãi ~2.8s để người dùng xem rõ
     scurryScheduledTimer = setTimeout(() => {
       if (isAlarmActive && !isCustomPlaced && !isDragging) {
         scurryToDesk();
       }
-    }, 3600);
+    }, 2800);
   }
 
   function scurryToDesk() {
@@ -964,9 +963,9 @@ function initCatAfkNarrative() {
   }
 
   // 1. Rê chuột vào button: hiện đồng hồ báo thức reng reng, mèo giật nảy mình tỉnh giấc
-  // (Bỏ qua nếu mèo đang ở vị trí tự do do người dùng kéo thả, đang kéo, hoặc trong cooldown vừa thả vào nút)
+  // (Bỏ qua nếu mèo đang ở vị trí tự do do người dùng kéo thả hoặc đang kéo)
   document.addEventListener("mouseover", (e) => {
-    if (!isAfk || isCustomPlaced || isDragging || Date.now() < dropOnButtonCooldownUntil) return;
+    if (!isAfk || isCustomPlaced || isDragging) return;
     const target = e.target;
     if (target && (target.id === "mission-start-guide" || target.closest?.("#mission-start-guide") || target.closest?.(".mission-guide-box") || target.closest?.("#cat-button-percher"))) {
       wakeCatAlarm();
@@ -974,7 +973,7 @@ function initCatAfkNarrative() {
   }, true);
 
   // 2. Rê chuột THOÁT KHỎI button:
-  // Giữ hoạt cảnh báo thức kéo dài >= 3s (3.6 giây) để người dùng xem trọn vẹn, không bị mất ngay
+  // Giữ hoạt cảnh báo thức tối thiểu 2.6s để người dùng xem trọn vẹn, không bị mất ngay
   // (Bỏ qua nếu mèo đang ở vị trí tự do do người dùng kéo thả hoặc đang kéo)
   document.addEventListener("mouseout", (e) => {
     if (!isAfk || !isAlarmActive || isCustomPlaced || isDragging) return;
@@ -984,7 +983,7 @@ function initCatAfkNarrative() {
     const toInside = e.relatedTarget && guideBox.contains(e.relatedTarget);
     if (fromInside && !toInside) {
       const elapsed = Date.now() - alarmStartTime;
-      const minAlarmDisplayMs = 3600; // Kéo dài >= 3s (3.6 giây)
+      const minAlarmDisplayMs = 2600; // Tối thiểu 2.6 giây để xem được hoạt ảnh
       const remaining = Math.max(0, minAlarmDisplayMs - elapsed);
       clearTimeout(scurryScheduledTimer);
       scurryScheduledTimer = setTimeout(() => {
@@ -1036,205 +1035,15 @@ function initCatAfkNarrative() {
     }, 700);
   }
 
-  const CAT_POSE_LIST = ["pose-stand", "pose-sit", "pose-stretch", "pose-wiggle", "pose-groom", "pose-lie", "pose-walk", "pose-silly"];
-  let activeCatPose = "pose-stand";
-  let poseCycleTimer = null;
-  let standingGreetInterval = null;
-
-  function clearStandingTimers() {
-    if (standingGreetInterval) {
-      clearInterval(standingGreetInterval);
-      standingGreetInterval = null;
-    }
-    if (poseCycleTimer) {
-      clearTimeout(poseCycleTimer);
-      poseCycleTimer = null;
-    }
-  }
-
-  function setCatPose(percher, poseName) {
-    if (!percher) return;
-    CAT_POSE_LIST.forEach(p => percher.classList.remove(p));
-    activeCatPose = poseName;
-    percher.classList.add(poseName, "is-standing");
-
-    if (poseName === "pose-silly") {
-      if (Math.random() > 0.5) {
-        percher.classList.add("think-smart");
-      } else {
-        percher.classList.remove("think-smart");
-      }
-    } else {
-      percher.classList.remove("think-smart");
-    }
-  }
-
-  function senseCatEnvironment(percher) {
-    if (!percher || typeof document.elementFromPoint !== "function") return "open";
-    const rect = percher.getBoundingClientRect();
-    const probeX = Math.max(10, Math.min(window.innerWidth - 10, rect.left + rect.width / 2));
-    const probeY = Math.max(10, Math.min(window.innerHeight - 10, rect.bottom + 12));
-    
-    const prevPE = percher.style.pointerEvents;
-    percher.style.pointerEvents = "none";
-    let elem = null;
-    try { elem = document.elementFromPoint(probeX, probeY); } catch (_) {}
-    percher.style.pointerEvents = prevPE;
-
-    if (!elem) return "open";
-    if (elem.closest(".engineering-content") || elem.closest("#operation-diagnostics") || elem.closest(".status") || elem.closest("pre") || elem.closest("code")) {
-      return "tech";
-    }
-    if (elem.closest(".mission-journey-strip") || elem.closest(".journey-step") || elem.closest(".mission-card") || elem.closest(".mission-brief")) {
-      return "step";
-    }
-    if (elem.closest("button") || elem.closest(".mission-guide-box")) {
-      return "button";
-    }
-    if (elem.closest("p") || elem.closest("h1") || elem.closest("h2") || elem.closest("h3") || elem.closest("article")) {
-      return "reading";
-    }
-    return "open";
-  }
-
-  function pickNextPose(currentPose, env) {
-    let candidates;
-    if (env === "tech") {
-      // Fascinated by code & bugs, or totally derpy/confused!
-      candidates = [
-        { pose: "pose-wiggle", weight: 4 },
-        { pose: "pose-sit", weight: 3 },
-        { pose: "pose-silly", weight: 3 },
-        { pose: "pose-stand", weight: 2 },
-        { pose: "pose-stretch", weight: 1 }
-      ];
-    } else if (env === "step") {
-      // Inspecting journey milestones! Walk patrol, silly face, or stretch
-      candidates = [
-        { pose: "pose-walk", weight: 3 },
-        { pose: "pose-stand", weight: 3 },
-        { pose: "pose-sit", weight: 2 },
-        { pose: "pose-silly", weight: 2 },
-        { pose: "pose-stretch", weight: 2 }
-      ];
-    } else if (env === "reading") {
-      // Sitting like a gentle cat paperweight, silly face, or grooming
-      candidates = [
-        { pose: "pose-sit", weight: 4 },
-        { pose: "pose-groom", weight: 3 },
-        { pose: "pose-silly", weight: 2 },
-        { pose: "pose-lie", weight: 2 },
-        { pose: "pose-stretch", weight: 1 }
-      ];
-    } else {
-      // Open space: rich expressive variety
-      candidates = [
-        { pose: "pose-silly", weight: 3 },
-        { pose: "pose-stretch", weight: 3 },
-        { pose: "pose-sit", weight: 3 },
-        { pose: "pose-walk", weight: 3 },
-        { pose: "pose-stand", weight: 2 },
-        { pose: "pose-groom", weight: 2 },
-        { pose: "pose-wiggle", weight: 2 },
-        { pose: "pose-lie", weight: 2 }
-      ];
-    }
-
-    const filtered = candidates.filter(c => c.pose !== currentPose);
-    const pool = filtered.length > 0 ? filtered : candidates;
-    const totalWeight = pool.reduce((acc, c) => acc + c.weight, 0);
-    let rand = Math.random() * totalWeight;
-    for (const c of pool) {
-      if (rand < c.weight) return c.pose;
-      rand -= c.weight;
-    }
-    return "pose-sit";
-  }
-
-  function startAutonomousFsm(percher) {
-    clearStandingTimers();
-    if (!percher) return;
-
-    // Cycle every 5.5s to 9s
-    const nextDuration = 5500 + Math.random() * 3500;
-
-    poseCycleTimer = setTimeout(() => {
-      if (!isCustomPlaced || isDragging || !percher.classList.contains("is-standing")) return;
-
-      const env = senseCatEnvironment(percher);
-      const nextPose = pickNextPose(activeCatPose, env);
-      setCatPose(percher, nextPose);
-
-      // Real Walking Patrol with smooth horizontal translation and orientation flip
-      if (nextPose === "pose-walk") {
-        const currentLeft = parseFloat(percher.style.left) || 0;
-        const screenW = typeof window !== "undefined" ? window.innerWidth : 1000;
-        let dir = Math.random() > 0.5 ? 1 : -1;
-        if (currentLeft > screenW - 130) dir = -1;
-        if (currentLeft < 70) dir = 1;
-
-        const walkDist = (35 + Math.random() * 25) * dir;
-        const targetLeft = Math.max(30, Math.min(screenW - 90, currentLeft + walkDist));
-
-        if (dir > 0) {
-          percher.classList.remove("is-walking-left");
-          percher.classList.add("is-walking-right");
-        } else {
-          percher.classList.remove("is-walking-right");
-          percher.classList.add("is-walking-left");
-        }
-
-        if (typeof percher.animate === "function") {
-          const walkDuration = 1800 + Math.abs(walkDist) * 15;
-          const walkAnim = percher.animate([
-            { left: `${currentLeft}px` },
-            { left: `${targetLeft}px` }
-          ], {
-            duration: walkDuration,
-            easing: "linear",
-            fill: "forwards"
-          });
-          walkAnim.onfinish = () => {
-            try { walkAnim.cancel(); } catch (_) {}
-            percher.style.left = `${targetLeft}px`;
-            percher.classList.remove("is-walking-left", "is-walking-right");
-          };
-        } else {
-          percher.style.left = `${targetLeft}px`;
-        }
-      }
-
-      // Occasional greeting wave (20% chance during sit or stand)
-      if ((nextPose === "pose-stand" || nextPose === "pose-sit") && Math.random() < 0.25) {
-        percher.classList.add("is-greeting", "show-greet-msg");
-        setTimeout(() => {
-          if (percher) percher.classList.remove("is-greeting", "show-greet-msg");
-        }, 2200);
-      }
-
-      startAutonomousFsm(percher);
-    }, nextDuration);
-  }
-
   function resetPercherPosition(percher) {
     if (!percher) return;
-    clearStandingTimers();
     percher.style.position = "";
     percher.style.left = "";
     percher.style.top = "";
     percher.style.right = "";
     percher.style.bottom = "";
     percher.style.zIndex = "";
-    CAT_POSE_LIST.forEach(p => percher.classList.remove(p));
-    percher.classList.remove(
-      "is-perched", "is-custom-placed", "is-over-desk", "is-over-btn",
-      "is-standing", "is-greeting", "show-greet-msg", "think-smart",
-      "is-walking-left", "is-walking-right", "is-poked"
-    );
-    const guideBox = document.querySelector(".mission-guide-box");
-    if (guideBox && percher.parentNode !== guideBox) {
-      guideBox.appendChild(percher);
-    }
+    percher.classList.remove("is-custom-placed", "is-over-desk");
   }
 
   function recallCatToDesk(message = "🫡 DẠ SẾP! · EM VỀ BÀN CODE NGAY ĐÂY!") {
@@ -1243,7 +1052,7 @@ function initCatAfkNarrative() {
     showDeskNotice(message);
     spinDeskChair();
 
-    if (percher && (isCustomPlaced || percher.style.position === "fixed" || percher.style.position === "absolute")) {
+    if (percher && percher.style.position === "fixed") {
       // If it was dragged to custom position, animate flight back to desk!
       const deskRect = catCorner?.getBoundingClientRect?.();
       const percherRect = percher?.getBoundingClientRect?.();
@@ -1252,13 +1061,6 @@ function initCatAfkNarrative() {
         const targetY = deskRect.top + 20;
         const fromX = percherRect.left;
         const fromY = percherRect.top;
-
-        clearStandingTimers();
-        percher.classList.remove("is-standing", "is-greeting", "show-greet-msg");
-        percher.style.position = "fixed";
-        percher.style.left = `${fromX}px`;
-        percher.style.top = `${fromY}px`;
-        percher.style.zIndex = "1000";
 
         percher.classList.add("is-flung");
         const anim = percher.animate([
@@ -1282,9 +1084,7 @@ function initCatAfkNarrative() {
       }
     }
 
-    clearStandingTimers();
     isCustomPlaced = false;
-    resetPercherPosition(percher);
     scurryToDesk();
   }
 
@@ -1305,17 +1105,16 @@ function initCatAfkNarrative() {
     if (!catTarget) return;
 
     const percher = getPercher();
-    if (!percher || (!percher.classList.contains("is-perched") && !percher.classList.contains("is-standing") && !isCustomPlaced)) return;
+    if (!percher || !percher.classList.contains("is-perched")) return;
     if (typeof percher.getBoundingClientRect !== "function") return;
 
     isDragging = true;
     draggedPercher = percher;
 
-    // Immediately cancel any hover alarm, scurry, or standing greet timers so drag overrides!
+    // Immediately cancel any hover alarm or scurry timers so drag overrides hover!
     clearTimeout(alarmTimer);
     clearTimeout(scurryTimer);
     clearTimeout(scurryScheduledTimer);
-    clearStandingTimers();
     isAlarmActive = false;
 
     if (typeof catTarget.setPointerCapture === "function") {
@@ -1333,24 +1132,14 @@ function initCatAfkNarrative() {
     posHistory.length = 0;
     posHistory.push({ time: Date.now(), x: e.clientX, y: e.clientY });
 
-    // Move to document.body with position: fixed during drag for absolute screen freedom
-    if (percher.parentNode !== document.body) {
-      document.body.appendChild(percher);
-    }
-
     percher.style.position = "fixed";
     percher.style.left = `${startElemX}px`;
     percher.style.top = `${startElemY}px`;
     percher.style.right = "auto";
     percher.style.bottom = "auto";
     percher.style.zIndex = "1000";
-    isAfk = false;
     percher.classList.add("is-dragging");
-    percher.classList.remove(
-      "is-perched", "is-alarm", "is-caught", "is-landed", "is-flung",
-      "is-standing", "is-greeting", "show-greet-msg", "is-custom-placed",
-      "think-smart", "is-walking-left", "is-walking-right", "is-poked"
-    );
+    percher.classList.remove("is-alarm", "is-caught", "is-landed", "is-flung");
 
     playMechanicalClick("high");
     e.preventDefault();
@@ -1382,30 +1171,12 @@ function initCatAfkNarrative() {
       e.clientY <= deskRect.bottom + 40
     );
 
-    // Check if dragging directly over the "1p" button / guide box
-    const guideBox = document.querySelector(".mission-guide-box") || document.querySelector("#mission-start-guide");
-    const btnRect = guideBox?.getBoundingClientRect?.();
-    const isOverButton = btnRect && (
-      e.clientX >= btnRect.left - 25 &&
-      e.clientX <= btnRect.right + 25 &&
-      e.clientY >= btnRect.top - 25 &&
-      e.clientY <= btnRect.bottom + 25
-    );
-
     if (isOverDesk) {
       catCorner.classList.add("is-drop-target");
       draggedPercher.classList.add("is-over-desk");
     } else {
-      catCorner?.classList?.remove("is-drop-target");
+      catCorner.classList.remove("is-drop-target");
       draggedPercher.classList.remove("is-over-desk");
-    }
-
-    if (isOverButton) {
-      guideBox?.classList?.add("is-drop-target");
-      draggedPercher.classList.add("is-over-btn");
-    } else {
-      guideBox?.classList?.remove("is-drop-target");
-      draggedPercher.classList.remove("is-over-btn");
     }
   }
 
@@ -1422,9 +1193,7 @@ function initCatAfkNarrative() {
     } catch (_) {}
 
     catCorner?.classList?.remove("is-drop-target");
-    const guideBox = document.querySelector(".mission-guide-box") || document.querySelector("#mission-start-guide");
-    guideBox?.classList?.remove("is-drop-target");
-    percher.classList.remove("is-dragging", "is-over-desk", "is-over-btn");
+    percher.classList.remove("is-dragging", "is-over-desk");
 
     // 1. Deliberate Drop onto Desk: Return Chip directly to workstation chair!
     const deskRect = catCorner?.getBoundingClientRect?.();
@@ -1437,13 +1206,12 @@ function initCatAfkNarrative() {
 
     if (isDroppedOnDesk) {
       isCustomPlaced = false;
-      clearStandingTimers();
       if (typeof percher.getAnimations === "function") {
         percher.getAnimations().forEach((a) => {
           try { a.cancel(); } catch (_) {}
         });
       }
-      percher.classList.remove("is-dragging", "is-flung", "is-perched", "is-alarm", "is-caught", "is-landed", "is-over-desk", "is-over-btn", "is-custom-placed", "is-standing", "is-greeting", "show-greet-msg");
+      percher.classList.remove("is-dragging", "is-flung", "is-perched", "is-alarm", "is-caught", "is-landed", "is-over-desk", "is-custom-placed");
       resetPercherPosition(percher);
 
       // Restore desk cat state immediately
@@ -1476,31 +1244,7 @@ function initCatAfkNarrative() {
       return;
     }
 
-    // 2. Deliberate Drop onto "1p" Button: Return Chip to sleeping loaf mode on button!
-    const btnRect = guideBox?.getBoundingClientRect?.();
-    const isDroppedOnButton = btnRect && (
-      e.clientX >= btnRect.left - 30 &&
-      e.clientX <= btnRect.right + 30 &&
-      e.clientY >= btnRect.top - 30 &&
-      e.clientY <= btnRect.bottom + 30
-    );
-
-    if (isDroppedOnButton) {
-      isCustomPlaced = false;
-      dropOnButtonCooldownUntil = Date.now() + 3500; // Cooldown 3.5s sau khi vừa thả vào nút, tránh dính hover ngay lập tức
-      clearStandingTimers();
-      if (typeof percher.getAnimations === "function") {
-        percher.getAnimations().forEach((a) => {
-          try { a.cancel(); } catch (_) {}
-        });
-      }
-      resetPercherPosition(percher);
-      startAfk();
-      playMechanicalClick("high");
-      return;
-    }
-
-    // 3. Calculate release velocity for Fling detection
+    // 2. Calculate release velocity for Fling detection
     const now = Date.now();
     let vx = 0;
     let vy = 0;
@@ -1523,14 +1267,11 @@ function initCatAfkNarrative() {
   }
 
   function executeFling(percher, fromX, fromY) {
-    isAfk = false;
     const deskRect = catCorner?.getBoundingClientRect?.();
     if (deskRect && typeof percher.animate === "function") {
       const targetX = deskRect.left + 24;
       const targetY = deskRect.top + 20;
 
-      clearStandingTimers();
-      percher.classList.remove("is-standing", "is-greeting", "show-greet-msg");
       percher.classList.add("is-flung");
       playMechanicalClick("chunky");
 
@@ -1547,90 +1288,27 @@ function initCatAfkNarrative() {
       anim.onfinish = () => {
         try { anim.cancel(); } catch (_) {}
         isCustomPlaced = false;
-        percher.classList.remove("is-flung", "is-perched", "is-alarm", "is-caught", "is-landed", "is-custom-placed", "is-over-desk", "is-over-btn");
+        percher.classList.remove("is-flung", "is-perched", "is-alarm", "is-caught", "is-landed", "is-custom-placed", "is-over-desk");
         resetPercherPosition(percher);
         spinDeskChair();
         showDeskNotice("🚀 BAY VÈO VỀ BÀN · SẾP NÉM ĐỈNH THẬT!");
         scurryToDesk();
       };
     } else {
-      clearStandingTimers();
       isCustomPlaced = false;
-      resetPercherPosition(percher);
       scurryToDesk();
     }
   }
 
   function executeDrop(percher) {
     isCustomPlaced = true;
-    isAfk = false;
-    clearStandingTimers();
-
-    if (typeof percher.getAnimations === "function") {
-      percher.getAnimations().forEach((a) => {
-        try { a.cancel(); } catch (_) {}
-      });
-    }
-
-    // Convert from viewport coordinates (clientX/Y) to document-space coordinates (pageX/Y)
-    // so Chip scrolls naturally with page content instead of being sticky!
-    const scrollX = window.scrollX || window.pageXOffset || 0;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const pageX = currentPosX + scrollX;
-    const pageY = currentPosY + scrollY;
-
-    if (percher.parentNode !== document.body) {
-      document.body.appendChild(percher);
-    }
-
-    percher.style.position = "absolute";
-    percher.style.left = `${pageX}px`;
-    percher.style.top = `${pageY}px`;
-    percher.style.right = "auto";
-    percher.style.bottom = "auto";
-    percher.style.zIndex = "100";
-
-    percher.classList.remove(
-      "is-perched", "is-alarm", "is-caught", "is-flung", "is-dragging",
-      "is-over-desk", "is-over-btn", "think-smart", "is-walking-left", "is-walking-right", "is-poked"
-    );
-    percher.classList.add("is-custom-placed", "is-standing", "is-landed");
-
-    // Smart initial pose on landing based on environment context
-    const env = senseCatEnvironment(percher);
-    const initialPose = env === "tech" ? "pose-wiggle" : (env === "reading" ? "pose-sit" : (Math.random() > 0.4 ? "pose-stand" : (Math.random() > 0.5 ? "pose-silly" : "pose-stretch")));
-    setCatPose(percher, initialPose);
-
+    percher.classList.remove("is-alarm", "is-caught", "is-flung", "is-dragging", "is-over-desk");
+    percher.classList.add("is-custom-placed", "is-landed");
     playMechanicalClick("low");
     setTimeout(() => {
       percher.classList.remove("is-landed");
     }, 400);
-
-    startAutonomousFsm(percher);
   }
-
-  // Poke / pet Chip when custom-placed on the page to trigger an instant playful reaction
-  document.addEventListener("click", (e) => {
-    if (!isCustomPlaced || isDragging) return;
-    const catTarget = e.target?.closest?.("#cat-button-percher .percher-cat");
-    if (!catTarget) return;
-    const percher = getPercher();
-    if (!percher || !percher.classList.contains("is-standing")) return;
-
-    playMechanicalClick("high");
-    percher.classList.remove("is-poked");
-    void percher.offsetWidth;
-    percher.classList.add("is-poked");
-    setTimeout(() => {
-      if (percher) percher.classList.remove("is-poked");
-    }, 450);
-
-    const reactivePoses = ["pose-silly", "pose-stretch", "pose-wiggle", "pose-groom", "pose-sit"];
-    const filtered = reactivePoses.filter(p => p !== activeCatPose);
-    const next = filtered[Math.floor(Math.random() * filtered.length)];
-    setCatPose(percher, next);
-    startAutonomousFsm(percher);
-  });
 
   if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
     document.addEventListener("pointerdown", onPointerDown);
