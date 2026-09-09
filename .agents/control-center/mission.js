@@ -224,7 +224,11 @@ function renderCatPercher() {
     missionElement("span", "Khò... Ưỡn người ngủ tiếp... 😴", "thought-msg msg-roll"),
     missionElement("span", "ỐI ỐI TRƯỢT CHÂN RỒI! 🙀", "thought-msg msg-slip"),
     missionElement("span", "MÓC KỊP RỒI... ĐẠP LÊN! 💦🐾", "thought-msg msg-dangle"),
-    missionElement("span", "Hú hồn... suýt dập mông =)) 😮‍💨", "thought-msg msg-safe")
+    missionElement("span", "Hú hồn... suýt dập mông =)) 😮‍💨", "thought-msg msg-safe"),
+    missionElement("span", "Nắm gáy em chi dọ?! 🙀", "thought-msg msg-drag"),
+    missionElement("span", "Á á á Sếp đừng ném emmm! 🙀🚀", "thought-msg msg-fling"),
+    missionElement("span", "Thả em xuống bàn hả Sếp? 😺⌨️", "thought-msg msg-desk-target"),
+    missionElement("span", "Nằm đây canh cho Sếp! 🐾", "thought-msg msg-custom-rest")
   );
 
   // Sweat drops during panic slip

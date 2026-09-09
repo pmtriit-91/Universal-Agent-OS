@@ -1090,11 +1090,14 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
    AMBIENT PIXEL ART CORNER VIGNETTE (CHIP THE CAT CODER - SCENARIO 1: STARTLED)
    ========================================================================== */
 .ambient-pixel-corners {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 320px;
   pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
+  z-index: 10;
+  overflow: visible;
 }
 
 .ambient-corner {
@@ -2136,6 +2139,172 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
 @keyframes pedal-leg-2 {
   0% { transform: rotate(25deg) translateY(3px); }
   100% { transform: rotate(-25deg) translateY(-2px); }
+}
+
+/* ==========================================================================
+   MODULE: CAT DRAGGABLE, FLING VELOCITY PHYSICS & DESK RECALL (TASK 1.1 & 1.2)
+   ========================================================================== */
+
+/* Draggable Cat & Pointer Capture */
+.cat-button-percher {
+  touch-action: none;
+}
+
+.cat-button-percher .percher-cat {
+  cursor: grab;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 1. Dragging State: "Túm gáy nhấc bổng", 4 chân buông thõng */
+.cat-button-percher.is-dragging {
+  cursor: grabbing !important;
+  z-index: 1000 !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+
+.cat-button-percher.is-dragging .percher-cat {
+  cursor: grabbing !important;
+  animation: cat-scruff-dangle 0.45s infinite alternate ease-in-out !important;
+  filter: drop-shadow(0 14px 18px rgba(24, 24, 27, 0.45)) !important;
+}
+
+@keyframes cat-scruff-dangle {
+  0% {
+    transform: scale(1.15) rotate(-6deg) translateY(-2px);
+  }
+  100% {
+    transform: scale(1.15) rotate(5deg) translateY(2px);
+  }
+}
+
+.cat-button-percher.is-dragging .percher-paws {
+  animation: paws-dangle-anim 0.35s infinite alternate ease-in-out !important;
+}
+
+@keyframes paws-dangle-anim {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(4px) rotate(6deg); }
+}
+
+.cat-button-percher.is-dragging .percher-scramble-legs {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  animation: legs-dangle-anim 0.32s infinite alternate ease-in-out !important;
+}
+
+@keyframes legs-dangle-anim {
+  0% { transform: translateY(0) rotate(-10deg); }
+  100% { transform: translateY(5px) rotate(14deg); }
+}
+
+.cat-button-percher.is-dragging .percher-tail {
+  animation: tail-dangle-anim 0.4s infinite alternate ease-in-out !important;
+}
+
+@keyframes tail-dangle-anim {
+  0% { transform: rotate(10deg); }
+  100% { transform: rotate(-10deg); }
+}
+
+/* Dragging Thought Bubble */
+.cat-button-percher.is-dragging .percher-thought {
+  opacity: 1 !important;
+  display: block !important;
+  top: -34px !important;
+}
+
+.cat-button-percher.is-dragging .thought-msg {
+  display: none !important;
+}
+
+.cat-button-percher.is-dragging .thought-msg.msg-drag {
+  display: block !important;
+}
+
+/* 2. Flung State: Flying through the air with trail particles */
+.cat-button-percher.is-flung {
+  z-index: 1000 !important;
+  pointer-events: none !important;
+}
+
+.cat-button-percher.is-flung .percher-thought {
+  opacity: 1 !important;
+  display: block !important;
+  top: -38px !important;
+}
+
+.cat-button-percher.is-flung .thought-msg {
+  display: none !important;
+}
+
+.cat-button-percher.is-flung .thought-msg.msg-fling {
+  display: block !important;
+}
+
+/* 3. Gentle Landing Bounce */
+.cat-button-percher.is-landed {
+  animation: cat-land-bounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cat-land-bounce {
+  0% { transform: scale(1.22) translateY(-10px); }
+  50% { transform: scale(0.92, 1.08) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* 4. Desk Swivel Chair Spin on Cat Landing / Recall */
+.ambient-corner.top-right.is-swivel-spinning .desk-afk,
+.ambient-corner.top-right.is-swivel-spinning .cat-figure {
+  animation: chair-swivel-spin 0.65s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  transform-origin: 27px 35px;
+}
+
+@keyframes chair-swivel-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(360deg) scale(1.15); }
+  100% { transform: rotate(720deg) scale(1); }
+}
+
+/* 4b. Desk Drop Target Zone Glow on Drag Hover */
+.ambient-corner.top-right.is-drop-target {
+  transform: scale(1.09) !important;
+  filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.9)) drop-shadow(0 0 4px rgba(251, 191, 36, 1)) !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease !important;
+}
+
+/* 4c. Dragging Over Desk Thought Message */
+.cat-button-percher.is-over-desk .thought-msg {
+  display: none !important;
+}
+.cat-button-percher.is-over-desk .thought-msg.msg-desk-target {
+  display: block !important;
+}
+
+/* 4d. Custom Rest State on Drag Drop */
+.cat-button-percher.is-custom-placed .thought-msg {
+  display: none !important;
+}
+.cat-button-percher.is-custom-placed .thought-msg.msg-custom-rest {
+  display: block !important;
+}
+
+/* 5. Custom Recall Label on Desk Corner */
+.custom-recall-label {
+  display: none;
+  color: #ea580c;
+  font-weight: 800;
+}
+
+.ambient-corner.top-right.show-custom-recall .corner-label > span {
+  display: none !important;
+}
+
+.ambient-corner.top-right.show-custom-recall .custom-recall-label {
+  display: inline-block !important;
 }
 
 @media (max-width: 960px) {
