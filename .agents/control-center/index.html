@@ -54,6 +54,12 @@
           <rect x="6" y="29" width="6" height="2" fill="#f87171"/>
           <rect x="5" y="32" width="8" height="2" fill="#ef4444"/>
         </g>
+        <!-- CRT Screen (AFK Amber Screensaver) -->
+        <g class="screen-afk">
+          <rect x="4" y="24" width="10" height="12" fill="#1c1917"/>
+          <text x="9" y="29.5" font-family="var(--font-mono, monospace)" font-size="3" font-weight="900" fill="#f59e0b" text-anchor="middle">AFK</text>
+          <text x="9" y="34.5" font-family="var(--font-mono, monospace)" font-size="3" fill="#f59e0b" text-anchor="middle">🐾</text>
+        </g>
         <!-- Stand -->
         <rect x="6" y="39" width="6" height="2" fill="#b5aa96"/>
         <rect x="4" y="41" width="10" height="2" fill="#9c917d"/>
@@ -71,6 +77,27 @@
         <rect x="24" y="41" width="2" height="1" fill="#475569"/>
         <rect x="27" y="41" width="2" height="1" fill="#475569"/>
         <rect x="30" y="41" width="2" height="1" fill="#475569"/>
+
+        <!-- Empty Swivel Chair (When Chip is AFK) -->
+        <g class="desk-afk">
+          <!-- Chair backrest -->
+          <rect x="21" y="21" width="12" height="13" rx="2" fill="#334155" stroke="#1e293b" stroke-width="0.8"/>
+          <rect x="23" y="23" width="8" height="9" rx="1" fill="#475569"/>
+          <!-- Armrests -->
+          <rect x="18" y="28" width="3" height="6" rx="1" fill="#1e293b"/>
+          <rect x="33" y="28" width="3" height="6" rx="1" fill="#1e293b"/>
+          <!-- Seat cushion -->
+          <rect x="19" y="34" width="16" height="5" rx="1" fill="#1e293b"/>
+          <rect x="20.5" y="35" width="13" height="2" fill="#334155"/>
+          <!-- Pneumatic stem -->
+          <rect x="26" y="39" width="2" height="7" fill="#0f172a"/>
+          <!-- Base wheels -->
+          <polygon points="27,45 19,49 20,50 27,46" fill="#1e293b"/>
+          <polygon points="27,45 35,49 34,50 27,46" fill="#1e293b"/>
+          <circle cx="19" cy="50" r="1.2" fill="#0f172a"/>
+          <circle cx="35" cy="50" r="1.2" fill="#0f172a"/>
+          <circle cx="27" cy="50" r="1.2" fill="#0f172a"/>
+        </g>
 
         <!-- Animated Cat Figure (Jumps on hover) -->
         <g class="cat-figure">
@@ -249,6 +276,8 @@
         <span class="label-normal">// CHIP · DEV COMPANION</span>
         <span class="label-shocked">// ⚡ Á SẾP TỚI! · GIẬT CẢ MÌNH</span>
         <span class="label-grooming">// 🍗 KHOE CHÂN DÀI · MLEM MLEM (CLICK ĐỂ GÕ TIẾP)</span>
+        <span class="label-afk">// 🐾 SẾP ĐI RỒI · TRỐN VIỆC ĐI DẠO</span>
+        <span class="label-busted">// ⚡ HÚ HỒN · EM ĐANG CODE CHĂM CHỈ NHA SẾP!</span>
       </div>
     </div>
   </aside>

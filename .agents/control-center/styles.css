@@ -354,9 +354,8 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
 .mission-hero-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
   flex-wrap: wrap;
-  gap: 16px;
 }
 .project-name {
   font-family: var(--font-mono);
@@ -391,7 +390,7 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
 /* Tactile Retro Coder Action Button */
 .mission-guide-trigger.primary-button {
   align-self: flex-start;
-  padding: 9px 20px;
+  padding: 9px 52px 9px 20px;
   border-radius: 2px;
   font-family: var(--font-mono);
   font-weight: 700;
@@ -1107,7 +1106,7 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
 }
 
 .ambient-corner.top-right {
-  top: 124px;
+  top: 172px;
   right: 28px;
   opacity: 0.55;
 }
@@ -1330,6 +1329,813 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
   color: #ec4899;
   font-weight: 700;
   animation: label-pulse 0.6s infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   DESK AFK & BUSTED STATES (OPTION B NARRATIVE)
+   -------------------------------------------------------------------------- */
+.desk-afk { display: none; }
+.screen-afk { display: none; }
+
+/* AFK State: Cat leaves desk, chair is empty, CRT shows AFK screensaver */
+.ambient-corner.top-right.is-afk .cat-figure,
+.ambient-corner.top-right.is-afk .cat-meme-grooming,
+.ambient-corner.top-right.is-afk .alert-bubble,
+.ambient-corner.top-right.is-afk .screen-normal,
+.ambient-corner.top-right.is-afk .screen-alarm {
+  display: none !important;
+}
+.ambient-corner.top-right.is-afk .desk-afk,
+.ambient-corner.top-right.is-afk .screen-afk {
+  display: block !important;
+}
+.ambient-corner.top-right.is-afk .screen-afk text {
+  animation: afk-text-glow 1.2s infinite alternate ease-in-out;
+}
+@keyframes afk-text-glow {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* Labels for AFK and Busted */
+.corner-label .label-afk,
+.corner-label .label-busted {
+  display: none;
+}
+.ambient-corner.top-right.is-afk .corner-label .label-normal,
+.ambient-corner.top-right.is-afk .corner-label .label-shocked,
+.ambient-corner.top-right.is-afk .corner-label .label-grooming {
+  display: none !important;
+}
+.ambient-corner.top-right.is-afk .corner-label .label-afk {
+  display: inline-block !important;
+  color: #f59e0b;
+  font-weight: 700;
+  animation: label-pulse 1s infinite alternate;
+}
+
+/* Busted State: Frantic fast typing (pretending to work) */
+.ambient-corner.top-right.is-busted .cat-figure {
+  display: block !important;
+}
+.ambient-corner.top-right.is-busted .desk-afk,
+.ambient-corner.top-right.is-busted .screen-afk,
+.ambient-corner.top-right.is-busted .cat-meme-grooming {
+  display: none !important;
+}
+.ambient-corner.top-right.is-busted .face-normal {
+  display: none !important;
+}
+.ambient-corner.top-right.is-busted .face-shocked {
+  display: block !important;
+}
+.ambient-corner.top-right.is-busted .sweat-drops {
+  display: block !important;
+}
+.ambient-corner.top-right.is-busted .sweat-drops circle {
+  animation: sweat-drop-pop 0.2s infinite alternate !important;
+}
+.ambient-corner.top-right.is-busted .anim-paws {
+  animation: paws-typing-fast 0.08s infinite alternate !important;
+}
+@keyframes paws-typing-fast {
+  0% { transform: translateY(0px) rotate(-3deg); }
+  100% { transform: translateY(-2.5px) rotate(4deg); }
+}
+.ambient-corner.top-right.is-busted .corner-label .label-normal,
+.ambient-corner.top-right.is-busted .corner-label .label-shocked,
+.ambient-corner.top-right.is-busted .corner-label .label-grooming,
+.ambient-corner.top-right.is-busted .corner-label .label-afk {
+  display: none !important;
+}
+.ambient-corner.top-right.is-busted .corner-label .label-busted {
+  display: inline-block !important;
+  color: #ef4444;
+  font-weight: 800;
+  animation: label-pulse 0.4s infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   CAT BUTTON PERCHER (OPTION B: CHIP LOAFING ON BUTTON)
+   -------------------------------------------------------------------------- */
+.mission-guide-box {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 56px;
+}
+
+.cat-button-percher {
+  position: absolute;
+  top: -15px;
+  right: -2px;
+  width: 56px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateY(-8px) scale(0.85);
+}
+
+/* Active perching state */
+.cat-button-percher.is-perched {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Caught & Scurry Escape state */
+.cat-button-percher.is-caught {
+  opacity: 1;
+  visibility: visible;
+  animation: scurry-escape 0.75s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+@keyframes scurry-escape {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    transform: translateY(-22px) scale(1.25);
+  }
+  50% {
+    transform: translate(90px, -65px) scale(0.95);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(280px, -190px) scale(0.3);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PIXEL ALARM CLOCK (Wakes Chip up on hover / click)
+   -------------------------------------------------------------------------- */
+.percher-alarm-clock {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: -56px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 25;
+}
+.alarm-bell {
+  position: absolute;
+  top: 1px;
+  width: 7px;
+  height: 4px;
+  background: #f59e0b;
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #78350f;
+}
+.alarm-bell.bell-l { left: 1px; transform: rotate(-30deg); }
+.alarm-bell.bell-r { right: 1px; transform: rotate(30deg); }
+.alarm-dial {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  background: #ef4444;
+  border: 1.5px solid #18181b;
+  border-radius: 50%;
+  box-shadow: 1px 1px 0px #18181b;
+}
+.alarm-dial::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  width: 6px;
+  height: 6px;
+  border-left: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+}
+.alarm-wave-text {
+  position: absolute;
+  top: -10px;
+  left: -12px;
+  white-space: nowrap;
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #ef4444;
+  text-shadow: 1px 1px 0px #ffffff, -1px -1px 0px #ffffff;
+  animation: wave-ring 0.28s infinite alternate ease-in-out;
+}
+@keyframes alarm-ring {
+  0% { transform: rotate(-14deg) scale(1.05); }
+  100% { transform: rotate(14deg) scale(1.18); }
+}
+@keyframes wave-ring {
+  0% { transform: scale(0.92) translateY(0); opacity: 0.85; }
+  100% { transform: scale(1.1) translateY(-2px); opacity: 1; }
+}
+.cat-button-percher.is-alarm .percher-alarm-clock,
+.cat-button-percher.is-caught .percher-alarm-clock {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: alarm-ring 0.18s infinite alternate ease-in-out !important;
+}
+
+/* Alert Bubble "! ỐI SẾP TỚI! 🙀" (Lifted above Chip's head with clear breathing room) */
+.percher-alert {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: -32px;
+  left: -16px;
+  white-space: nowrap;
+  background: #ef4444;
+  border: 1px solid #7f1d1d;
+  color: #ffffff;
+  font-family: var(--font-mono, monospace);
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2.5px 7px;
+  border-radius: 3px;
+  box-shadow: 1px 1px 0px #18181b;
+  z-index: 20;
+}
+.percher-alert::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 32px;
+  border-width: 5px 4px 0 4px;
+  border-style: solid;
+  border-color: #ef4444 transparent transparent transparent;
+}
+.cat-button-percher.is-alarm .percher-alert,
+.cat-button-percher.is-caught .percher-alert {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: alert-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+.cat-button-percher.is-alarm .percher-thought,
+.cat-button-percher.is-alarm .percher-zzz,
+.cat-button-percher.is-caught .percher-thought,
+.cat-button-percher.is-caught .percher-zzz {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+.cat-button-percher.is-alarm .percher-cat {
+  animation: cat-startled-hop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, cat-panic-shiver 0.2s 0.35s infinite alternate !important;
+}
+@keyframes cat-startled-hop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-12px) scale(1.2); }
+  75% { transform: translateY(-6px) scale(1.12); }
+  100% { transform: translateY(-8px) scale(1.16); }
+}
+@keyframes cat-panic-shiver {
+  0% { transform: translateY(-8px) scale(1.16) rotate(-2deg); }
+  100% { transform: translateY(-8px) scale(1.16) rotate(2deg); }
+}
+.cat-button-percher.is-alarm .eyes-sleepy,
+.cat-button-percher.is-caught .eyes-sleepy {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+.cat-button-percher.is-alarm .eyes-shocked,
+.cat-button-percher.is-caught .eyes-shocked {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.cat-button-percher.is-alarm .percher-sweat,
+.cat-button-percher.is-caught .percher-sweat {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.cat-button-percher.is-alarm .sweat-drop,
+.cat-button-percher.is-caught .sweat-drop {
+  opacity: 1 !important;
+  animation: sweat-pop 0.25s infinite alternate !important;
+}
+@keyframes sweat-pop {
+  0% { transform: translate(-8px, 6px) scale(0.9); }
+  100% { transform: translate(-13px, 3px) scale(1.15); }
+}
+@keyframes alert-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   MULTI-STATE NARRATIVE THOUGHT BUBBLES
+   -------------------------------------------------------------------------- */
+.percher-thought {
+  position: absolute;
+  top: -28px;
+  left: -24px;
+  white-space: nowrap;
+  background: #fef08a;
+  border: 1px solid #ca8a04;
+  color: #713f12;
+  font-family: var(--font-mono, monospace);
+  font-size: 7.5px;
+  font-weight: 800;
+  padding: 2.5px 7px;
+  border-radius: 3px;
+  box-shadow: 1px 1px 0px rgba(0,0,0,0.15);
+  pointer-events: none;
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+}
+.percher-thought::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 36px;
+  border-width: 3px 3px 0 3px;
+  border-style: solid;
+  border-color: #fef08a transparent transparent transparent;
+}
+
+/* Individual Stage Thought Messages */
+.thought-msg {
+  display: inline-block;
+  max-width: 0;
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.cat-button-percher.is-perched .msg-nap {
+  animation: msg-nap-cycle 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .msg-roll {
+  animation: msg-roll-cycle 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .msg-slip {
+  animation: msg-slip-cycle 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .msg-dangle {
+  animation: msg-dangle-cycle 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .msg-safe {
+  animation: msg-safe-cycle 28s infinite ease-in-out;
+}
+
+@keyframes msg-nap-cycle {
+  0%, 23.5% { max-width: 180px; max-height: 24px; opacity: 1; visibility: visible; }
+  24%, 89.5% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+  90%, 100% { max-width: 180px; max-height: 24px; opacity: 1; visibility: visible; }
+}
+@keyframes msg-roll-cycle {
+  0%, 23.5% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+  24%, 42.5% { max-width: 180px; max-height: 24px; opacity: 1; visibility: visible; }
+  43%, 100% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+}
+@keyframes msg-slip-cycle {
+  0%, 42.5% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+  43%, 50.5% { max-width: 180px; max-height: 24px; opacity: 1; visibility: visible; color: #b91c1c; }
+  51%, 100% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+}
+@keyframes msg-dangle-cycle {
+  0%, 50.5% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+  51%, 72.5% { max-width: 180px; max-height: 24px; opacity: 1; visibility: visible; color: #0369a1; }
+  73%, 100% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+}
+@keyframes msg-safe-cycle {
+  0%, 72.5% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+  73%, 89.5% { max-width: 180px; max-height: 24px; opacity: 1; visibility: visible; color: #15803d; }
+  90%, 100% { max-width: 0; max-height: 0; opacity: 0; visibility: hidden; }
+}
+
+/* Sweat Drops (during slip & scramble) */
+.percher-sweat {
+  position: absolute;
+  top: -10px;
+  left: 14px;
+  pointer-events: none;
+  z-index: 22;
+}
+.sweat-drop {
+  position: absolute;
+  font-size: 8px;
+  opacity: 0;
+}
+.cat-button-percher.is-perched .sweat-drop.s1 {
+  animation: sweat-anim-1 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .sweat-drop.s2 {
+  animation: sweat-anim-2 28s infinite ease-in-out;
+}
+@keyframes sweat-anim-1 {
+  0%, 42.5% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  43%, 56% { opacity: 1; transform: translate(-4px, -6px) scale(1.1); }
+  59%, 72.5% { opacity: 0.9; transform: translate(-6px, -4px) scale(0.9); }
+  73%, 100% { opacity: 0; transform: translate(-8px, 2px) scale(0.5); }
+}
+@keyframes sweat-anim-2 {
+  0%, 44% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  45%, 62% { opacity: 1; transform: translate(6px, -4px) scale(1); }
+  65%, 72.5% { opacity: 0.85; transform: translate(4px, -2px) scale(0.85); }
+  73%, 100% { opacity: 0; transform: translate(8px, 4px) scale(0.5); }
+}
+
+/* Sleep Zzz Particles */
+.percher-zzz {
+  position: absolute;
+  top: -14px;
+  left: 10px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 800;
+  color: #0284c7;
+  pointer-events: none;
+  z-index: 16;
+}
+.percher-zzz .zzz {
+  position: absolute;
+  opacity: 0;
+}
+.cat-button-percher.is-perched .percher-zzz .z1 {
+  font-size: 6px;
+  animation: zzz-drift-1 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .percher-zzz .z2 {
+  font-size: 7.5px;
+  animation: zzz-drift-2 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .percher-zzz .z3 {
+  font-size: 9px;
+  animation: zzz-drift-3 28s infinite ease-in-out;
+}
+@keyframes zzz-drift-1 {
+  0%, 41% { opacity: 0.9; transform: translate(0, 0) scale(0.8); }
+  10%, 25% { opacity: 0.95; transform: translate(-6px, -10px) scale(1); }
+  42%, 89.5% { opacity: 0; transform: translate(-10px, -18px) scale(1.1); }
+  90%, 100% { opacity: 0.9; transform: translate(-4px, -6px) scale(0.85); }
+}
+@keyframes zzz-drift-2 {
+  0%, 4% { opacity: 0; }
+  5%, 39% { opacity: 0.85; transform: translate(-8px, -8px) scale(0.9); }
+  40%, 91% { opacity: 0; }
+  92%, 100% { opacity: 0.8; transform: translate(-6px, -8px) scale(0.85); }
+}
+@keyframes zzz-drift-3 {
+  0%, 9% { opacity: 0; }
+  10%, 37% { opacity: 0.8; transform: translate(-12px, -14px) scale(1.05); }
+  38%, 94% { opacity: 0; }
+  95%, 100% { opacity: 0.75; transform: translate(-8px, -12px) scale(0.95); }
+}
+
+/* --------------------------------------------------------------------------
+   CAT FIGURE: 28-SECOND NARRATIVE MISADVENTURE
+   (Nap -> Roll -> Slip -> Dangle & Scramble -> Pull Up -> Safe)
+   -------------------------------------------------------------------------- */
+.percher-cat {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  transform-origin: 14px 18px;
+}
+.cat-button-percher.is-perched .percher-cat {
+  animation: cat-misadventure-cycle 28s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cat-misadventure-cycle {
+  /* 1. Loafing Nap (0% - 23.5%): Head left, mông right on button edge */
+  0%, 23.5% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  /* 2. Rolling Over Sleepy & Stretching towards right edge (24% - 42.5%) */
+  25% {
+    transform: translate(3px, 0px) rotate(4deg) scale(0.99);
+  }
+  32% {
+    transform: translate(7px, 1px) rotate(8deg) scale(0.99);
+  }
+  38% {
+    transform: translate(12px, 2px) rotate(14deg) scale(0.98);
+  }
+  42% {
+    transform: translate(18px, 3px) rotate(20deg) scale(0.98);
+  }
+  /* 3. Slipping! Rear drops off right edge into the air under gravity (43% - 50.5%) */
+  43% {
+    transform: translate(22px, 4px) rotate(35deg);
+  }
+  45% {
+    transform: translate(25px, 5px) rotate(55deg);
+  }
+  48% {
+    transform: translate(28px, 3px) rotate(75deg);
+  }
+  50% {
+    transform: translate(28px, 0px) rotate(85deg);
+  }
+  /* 4. Dangling & Scrambling Vertically along Right Flank (51% - 72.5%) */
+  /* Body is vertical (~85°), claws hooked at corner, legs kicking button right wall */
+  51% {
+    transform: translate(28px, 0px) rotate(86deg);
+  }
+  55% {
+    transform: translate(28px, 1px) rotate(83deg);
+  }
+  59% {
+    transform: translate(27px, -1px) rotate(87deg);
+  }
+  63% {
+    transform: translate(25px, -3px) rotate(80deg);
+  }
+  67% {
+    transform: translate(19px, -4px) rotate(55deg);
+  }
+  70% {
+    transform: translate(11px, -3px) rotate(30deg);
+  }
+  72% {
+    transform: translate(3px, -1px) rotate(8deg);
+  }
+  /* 5. Safe on Ledge! (73% - 89.5%) */
+  73%, 88% {
+    transform: translate(0, 0) rotate(0deg) scale(1.03);
+  }
+  /* 6. Curl Back into Loaf (90% - 100%) */
+  90% {
+    transform: translate(0, 0) scale(0.98);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* Loaf Body (Facing LEFT: chest on left, mông on right) */
+.percher-body {
+  position: absolute;
+  left: 16px;
+  top: 9px;
+  width: 28px;
+  height: 14px;
+  background: #18181b;
+  border-radius: 6px 4px 8px 7px;
+  border: 1px solid #27272a;
+  transform-origin: bottom center;
+}
+.percher-fur-patch {
+  position: absolute;
+  right: 6px;
+  top: 2px;
+  width: 14px;
+  height: 3px;
+  background: #27272a;
+  border-radius: 2px;
+}
+
+/* Tail Attached to Mông at Right */
+.percher-tail {
+  position: absolute;
+  right: 6px;
+  top: 13px;
+  width: 10px;
+  height: 15px;
+  transform-origin: top left;
+  animation: percher-tail-swish 3.2s infinite ease-in-out;
+  z-index: 20;
+}
+@keyframes percher-tail-swish {
+  0%, 100% { transform: rotate(12deg); }
+  50% { transform: rotate(-10deg); }
+}
+.tail-joint {
+  position: absolute;
+  right: 2px;
+  top: 0px;
+  width: 4px;
+  height: 8px;
+  background: #18181b;
+  border-radius: 2px;
+}
+.tail-tip {
+  position: absolute;
+  right: 1px;
+  top: 7px;
+  width: 4px;
+  height: 6px;
+  background: #18181b;
+  border-radius: 2px;
+}
+
+/* Head (Facing LEFT) */
+.percher-head {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 18px;
+  height: 15px;
+  background: #18181b;
+  border-radius: 4px;
+  border: 1px solid #27272a;
+}
+.percher-ear {
+  position: absolute;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+.percher-ear.ear-l {
+  left: 1px;
+  border-width: 0 3px 5px 3px;
+  border-color: transparent transparent #18181b transparent;
+}
+.percher-ear.ear-r {
+  right: 2px;
+  border-width: 0 3px 5px 3px;
+  border-color: transparent transparent #18181b transparent;
+}
+.percher-glasses {
+  position: absolute;
+  left: 1px;
+  top: 4px;
+  width: 12px;
+  height: 5px;
+  border: 1px solid #f8fafc;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.percher-nose {
+  position: absolute;
+  left: 3px;
+  top: 8px;
+  width: 3px;
+  height: 2px;
+  background: #f472b6;
+  border-radius: 1px;
+}
+
+/* Sleepy vs Shocked Eyes (Looking LEFT) */
+.eyes-sleepy {
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 10px;
+  height: 2px;
+  background: transparent;
+  border-bottom: 1.5px solid #22c55e;
+}
+.eyes-shocked {
+  display: none;
+  position: absolute;
+  left: 1px;
+  top: 2px;
+  width: 12px;
+  height: 6px;
+}
+.eyes-shocked::before,
+.eyes-shocked::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #f8fafc;
+  border-radius: 50%;
+  border: 1px solid #09090b;
+}
+.eyes-shocked::before { left: 0; }
+.eyes-shocked::after { right: 0; }
+
+/* Dynamic eye switching during misadventure cycle */
+.cat-button-percher.is-perched .eyes-shocked {
+  animation: shocked-eye-anim 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .eyes-sleepy {
+  animation: sleepy-eye-anim 28s infinite ease-in-out;
+}
+
+@keyframes shocked-eye-anim {
+  0%, 42.5% { display: none; opacity: 0; }
+  43%, 72.5% { display: block; opacity: 1; }
+  73%, 100% { display: none; opacity: 0; }
+}
+@keyframes sleepy-eye-anim {
+  0%, 42.5% { opacity: 1; }
+  43%, 72.5% { opacity: 0; }
+  73%, 100% { opacity: 1; }
+}
+
+.cat-button-percher.is-caught .eyes-sleepy { display: none !important; }
+.cat-button-percher.is-caught .eyes-shocked { display: block !important; }
+
+/* Front Paws (Resting under chin on top ledge) */
+.percher-paws {
+  position: absolute;
+  left: 10px;
+  top: 18px;
+  display: flex;
+  gap: 3px;
+}
+.percher-paw {
+  width: 5px;
+  height: 4px;
+  background: #f8fafc;
+  border-radius: 2px;
+  border: 1px solid #cbd5e1;
+}
+
+/* Claws Hooked on Ledge (anchored on button's top ledge during vertical dangle) */
+.percher-claws {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  left: 38px;
+  top: 14px;
+  display: flex;
+  gap: 4px;
+  z-index: 22;
+  pointer-events: none;
+}
+.claw {
+  position: relative;
+  width: 5px;
+  height: 6px;
+  background: #f8fafc;
+  border: 1px solid #18181b;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.4);
+}
+.claw::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 1px;
+  width: 2px;
+  height: 3px;
+  background: #09090b;
+  border-radius: 0 0 2px 2px;
+}
+.cat-button-percher.is-perched .percher-claws {
+  animation: claws-anim 28s infinite ease-in-out;
+}
+@keyframes claws-anim {
+  0%, 50.5% { opacity: 0; visibility: hidden; }
+  51%, 72.5% { opacity: 1; visibility: visible; }
+  73%, 100% { opacity: 0; visibility: hidden; }
+}
+
+/* Scrambling Back Legs (at rear/mông, kicking against button vertical right wall) */
+.percher-scramble-legs {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  right: 8px;
+  top: 18px;
+  display: flex;
+  gap: 5px;
+  z-index: 19;
+}
+.scramble-leg {
+  position: relative;
+  width: 4.5px;
+  height: 9px;
+  background: #18181b;
+  border-radius: 2px;
+  border: 0.8px solid #27272a;
+  transform-origin: top center;
+}
+.scramble-leg::after {
+  content: "";
+  position: absolute;
+  bottom: 0px;
+  left: -1px;
+  width: 5.5px;
+  height: 3px;
+  background: #f8fafc;
+  border-radius: 1.5px;
+}
+.cat-button-percher.is-perched .percher-scramble-legs {
+  animation: scramble-legs-visibility 28s infinite ease-in-out;
+}
+.cat-button-percher.is-perched .scramble-leg.leg-1 {
+  animation: pedal-leg-1 0.11s infinite alternate ease-in-out;
+}
+.cat-button-percher.is-perched .scramble-leg.leg-2 {
+  animation: pedal-leg-2 0.11s infinite alternate ease-in-out;
+}
+
+@keyframes scramble-legs-visibility {
+  0%, 50.5% { opacity: 0; visibility: hidden; }
+  51%, 72.5% { opacity: 1; visibility: visible; }
+  73%, 100% { opacity: 0; visibility: hidden; }
+}
+@keyframes pedal-leg-1 {
+  0% { transform: rotate(-25deg) translateY(-2px); }
+  100% { transform: rotate(25deg) translateY(3px); }
+}
+@keyframes pedal-leg-2 {
+  0% { transform: rotate(25deg) translateY(3px); }
+  100% { transform: rotate(-25deg) translateY(-2px); }
 }
 
 @media (max-width: 960px) {

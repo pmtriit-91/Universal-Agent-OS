@@ -200,6 +200,98 @@ function renderHorizonTrack() {
 
   return track;
 }
+function renderCatPercher() {
+  const percher = missionElement("div", null, "cat-button-percher");
+  percher.id = "cat-button-percher";
+  percher.setAttribute("aria-hidden", "true");
+
+  // Retro Pixel Alarm Clock (Rings & vibrates when hovered to wake Chip up)
+  const alarmClock = missionElement("div", null, "percher-alarm-clock");
+  const bellL = missionElement("span", null, "alarm-bell bell-l");
+  const dial = missionElement("span", null, "alarm-dial");
+  const bellR = missionElement("span", null, "alarm-bell bell-r");
+  const wave = missionElement("span", "⏰ REENG REENG!", "alarm-wave-text");
+  alarmClock.append(bellL, dial, bellR, wave);
+
+  // Alert Bubble: "! ỐI SẾP TỚI! 🙀"
+  const alertBubble = missionElement("div", null, "percher-alert");
+  alertBubble.append(missionElement("span", "⚡ ỐI SẾP TỚI! 🙀", "alert-bubble-text"));
+
+  // Multi-State Narrative Thought Bubbles (Timed with the 28s cat misadventure cycle)
+  const thoughtBubble = missionElement("div", null, "percher-thought");
+  thoughtBubble.append(
+    missionElement("span", "Nút này êm ghê... 🐾", "thought-msg msg-nap"),
+    missionElement("span", "Khò... Ưỡn người ngủ tiếp... 😴", "thought-msg msg-roll"),
+    missionElement("span", "ỐI ỐI TRƯỢT CHÂN RỒI! 🙀", "thought-msg msg-slip"),
+    missionElement("span", "MÓC KỊP RỒI... ĐẠP LÊN! 💦🐾", "thought-msg msg-dangle"),
+    missionElement("span", "Hú hồn... suýt dập mông =)) 😮‍💨", "thought-msg msg-safe")
+  );
+
+  // Sweat drops during panic slip
+  const sweatBox = missionElement("div", null, "percher-sweat");
+  sweatBox.append(
+    missionElement("span", "💦", "sweat-drop s1"),
+    missionElement("span", "💦", "sweat-drop s2")
+  );
+
+  // Sleep Zzz Particles
+  const zzzBox = missionElement("div", null, "percher-zzz");
+  zzzBox.append(
+    missionElement("span", "z", "zzz z1"),
+    missionElement("span", "z", "zzz z2"),
+    missionElement("span", "Z", "zzz z3")
+  );
+
+  // Pixel Cat Figure
+  const cat = missionElement("div", null, "percher-cat");
+
+  // Tail (Dangles over button face)
+  const tail = missionElement("div", null, "percher-tail");
+  tail.append(
+    missionElement("span", null, "tail-joint"),
+    missionElement("span", null, "tail-tip")
+  );
+
+  // Loaf Body
+  const body = missionElement("div", null, "percher-body");
+  const fur = missionElement("span", null, "percher-fur-patch");
+  body.append(fur);
+
+  // Head with ears, glasses, eyes, nose
+  const head = missionElement("div", null, "percher-head");
+  const earL = missionElement("span", null, "percher-ear ear-l");
+  const earR = missionElement("span", null, "percher-ear ear-r");
+  const glasses = missionElement("span", null, "percher-glasses");
+  const eyesSleepy = missionElement("span", null, "percher-eyes eyes-sleepy");
+  const eyesShocked = missionElement("span", null, "percher-eyes eyes-shocked");
+  const nose = missionElement("span", null, "percher-nose");
+  head.append(earL, earR, glasses, eyesSleepy, eyesShocked, nose);
+
+  // Claws hooked on ledge (Active during dangling / scramble)
+  const claws = missionElement("div", null, "percher-claws");
+  claws.append(
+    missionElement("span", null, "claw claw-l"),
+    missionElement("span", null, "claw claw-r")
+  );
+
+  // Scrambling / Pedaling Back Legs
+  const scrambleLegs = missionElement("div", null, "percher-scramble-legs");
+  scrambleLegs.append(
+    missionElement("span", null, "scramble-leg leg-1"),
+    missionElement("span", null, "scramble-leg leg-2")
+  );
+
+  // Front Paws
+  const paws = missionElement("div", null, "percher-paws");
+  const pawL = missionElement("span", null, "percher-paw paw-l");
+  const pawR = missionElement("span", null, "percher-paw paw-r");
+  paws.append(pawL, pawR);
+
+  cat.append(tail, body, head, paws, scrambleLegs);
+  percher.append(alarmClock, alertBubble, thoughtBubble, sweatBox, zzzBox, claws, cat);
+
+  return percher;
+}
 function renderMissionOverview(data, target) {
   // 1. Executive Brief Hero
   const lead = missionElement("div", null, "mission-brief mission-hero");
@@ -220,8 +312,12 @@ function renderMissionOverview(data, target) {
     document.querySelector("#mission-guide-heading")?.focus();
   }, "mission-guide-trigger primary-button");
   guideTrigger.id = "mission-start-guide";
+
+  const guideBox = missionElement("div", null, "mission-guide-box");
+  const catPercher = renderCatPercher();
+  guideBox.append(guideTrigger, catPercher);
   
-  lead.append(metaRow, titleWrapper, guideTrigger, renderHorizonTrack());
+  lead.append(metaRow, titleWrapper, guideBox, renderHorizonTrack());
   target.append(lead);
 
   // 2. Visual Journey Strip (P1)

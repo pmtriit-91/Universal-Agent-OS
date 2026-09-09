@@ -409,6 +409,9 @@ function showJourney(id) {
   document.querySelectorAll(".panel").forEach(item => item.classList.toggle("active", item.id === id));
   document.querySelectorAll("nav button").forEach(item => item.classList.toggle("active", item.dataset.target === id));
   document.querySelectorAll("#nav button").forEach(item => item.setAttribute("aria-current", item.dataset.target === id ? "page" : "false"));
+  if (typeof window !== "undefined" && typeof window.__onJourneyChange === "function") {
+    window.__onJourneyChange(id);
+  }
 }
 function setupNavigation() {
   const nav = query("#nav");
@@ -792,10 +795,220 @@ function bind() {
   const catCorner = query(".ambient-corner.top-right");
   if (catCorner) {
     catCorner.addEventListener("click", () => {
+      if (catCorner.classList.contains("is-afk") || catCorner.classList.contains("is-busted")) return;
       catCorner.classList.remove("is-startled");
       catCorner.classList.toggle("is-grooming");
       playMechanicalClick("high");
     });
+  }
+
+  // Option B: Narrative Arc (Cat AFK -> Perches on button -> Busted frantic typing)
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    initCatAfkNarrative();
+  }
+}
+function initCatAfkNarrative() {
+  const catCorner = query(".ambient-corner.top-right");
+  let isAfk = false;
+  let alarmTimer = null;
+  let scurryTimer = null;
+  let bustedTimer = null;
+  let sneakOutTimer = null;
+
+  function getPercher() {
+    return document.querySelector("#cat-button-percher");
+  }
+
+  function startAfk() {
+    if (isAfk) return;
+    const percher = getPercher();
+    if (!catCorner || !percher || activeJourney !== "orient") return;
+
+    isAfk = true;
+    clearTimeout(alarmTimer);
+    clearTimeout(scurryTimer);
+    clearTimeout(bustedTimer);
+    clearTimeout(sneakOutTimer);
+
+    catCorner.classList.remove("is-grooming", "is-startled", "is-busted");
+    catCorner.classList.add("is-afk");
+
+    percher.classList.remove("is-alarm", "is-caught");
+    percher.classList.add("is-perched");
+    // Notice: NO auto-return! Chip is playful and loves loafing on the button,
+    // leaving the chair empty indefinitely until the user hovers/clicks!
+  }
+
+  function endAfkNaturally() {
+    if (!isAfk) return;
+    isAfk = false;
+    clearTimeout(alarmTimer);
+    clearTimeout(scurryTimer);
+    clearTimeout(bustedTimer);
+    clearTimeout(sneakOutTimer);
+
+    const percher = getPercher();
+    if (percher) {
+      percher.classList.remove("is-perched", "is-alarm", "is-caught");
+    }
+
+    if (catCorner) {
+      catCorner.classList.remove("is-afk", "is-busted");
+    }
+  }
+
+  let isAlarmActive = false;
+  let alarmStartTime = 0;
+  let scurryScheduledTimer = null;
+
+  function wakeCatAlarm() {
+    if (!isAfk || isAlarmActive) return;
+    isAlarmActive = true;
+    alarmStartTime = Date.now();
+    clearTimeout(alarmTimer);
+    clearTimeout(scurryTimer);
+    clearTimeout(scurryScheduledTimer);
+
+    playMechanicalClick("high");
+
+    const percher = getPercher();
+    if (percher) {
+      percher.classList.remove("is-caught");
+      percher.classList.add("is-alarm");
+    }
+
+    // Giữ hoạt cảnh báo thức chuông reng và mèo hoảng hốt chậm rãi ~2.8s để người dùng xem rõ
+    scurryScheduledTimer = setTimeout(() => {
+      if (isAlarmActive) {
+        scurryToDesk();
+      }
+    }, 2800);
+  }
+
+  function scurryToDesk() {
+    if (!isAfk && !isAlarmActive) return;
+    isAfk = false;
+    isAlarmActive = false;
+    clearTimeout(alarmTimer);
+    clearTimeout(scurryTimer);
+    clearTimeout(scurryScheduledTimer);
+    clearTimeout(bustedTimer);
+    clearTimeout(sneakOutTimer);
+
+    const percher = getPercher();
+    if (percher) {
+      // Phase 2: Scurry Escape! Bay người nhào về bàn làm việc góc trên bên phải (0.75s)
+      percher.classList.remove("is-alarm");
+      percher.classList.add("is-caught");
+
+      scurryTimer = setTimeout(() => {
+        percher.classList.remove("is-caught", "is-perched");
+      }, 800);
+
+      // Phase 3: BUSTED at the desk! Frantic typing at 2.5x speed with sweat
+      if (catCorner) {
+        catCorner.classList.remove("is-afk", "is-grooming");
+        catCorner.classList.add("is-busted");
+
+        // Work frantically for 10 seconds, then calm down
+        bustedTimer = setTimeout(() => {
+          if (catCorner) {
+            catCorner.classList.remove("is-busted");
+          }
+
+          // Phase 4: Mèo ham chơi lắm! Sau ~16s làm việc ngoan ngoãn,
+          // Chip lại lén ra button nằm chơi tiếp!
+          sneakOutTimer = setTimeout(() => {
+            if (!isAfk && activeJourney === "orient") {
+              startAfk();
+            }
+          }, 16000);
+        }, 10000);
+      }
+    }
+  }
+
+  // 1. Rê chuột vào button: hiện đồng hồ báo thức reng reng, mèo giật nảy mình tỉnh giấc
+  document.addEventListener("mouseover", (e) => {
+    if (!isAfk) return;
+    const target = e.target;
+    if (target && (target.id === "mission-start-guide" || target.closest?.("#mission-start-guide") || target.closest?.(".mission-guide-box") || target.closest?.("#cat-button-percher"))) {
+      wakeCatAlarm();
+    }
+  }, true);
+
+  // 2. Rê chuột THOÁT KHỎI button:
+  // Giữ hoạt cảnh báo thức tối thiểu 2.6s để người dùng xem trọn vẹn, không bị mất ngay
+  document.addEventListener("mouseout", (e) => {
+    if (!isAfk && !isAlarmActive) return;
+    const guideBox = document.querySelector(".mission-guide-box") || document.querySelector("#mission-start-guide");
+    if (!guideBox) return;
+    const fromInside = guideBox.contains(e.target);
+    const toInside = e.relatedTarget && guideBox.contains(e.relatedTarget);
+    if (fromInside && !toInside) {
+      const elapsed = Date.now() - alarmStartTime;
+      const minAlarmDisplayMs = 2600; // Tối thiểu 2.6 giây để xem được hoạt ảnh
+      const remaining = Math.max(0, minAlarmDisplayMs - elapsed);
+      clearTimeout(scurryScheduledTimer);
+      scurryScheduledTimer = setTimeout(() => {
+        if (isAlarmActive) {
+          scurryToDesk();
+        }
+      }, remaining);
+    }
+  }, true);
+
+  // 3. Nếu click chuột vào nút bấm:
+  document.addEventListener("click", (e) => {
+    if (!isAfk && !isAlarmActive) return;
+    const target = e.target;
+    if (target && (target.id === "mission-start-guide" || target.closest?.("#mission-start-guide") || target.closest?.(".mission-guide-box") || target.closest?.("#cat-button-percher"))) {
+      const elapsed = Date.now() - alarmStartTime;
+      const minDisplay = Math.max(400, 1600 - elapsed);
+      clearTimeout(scurryScheduledTimer);
+      scurryScheduledTimer = setTimeout(() => {
+        if (isAlarmActive) {
+          scurryToDesk();
+        }
+      }, minDisplay);
+    }
+  }, true);
+
+  // Allow double clicking top-right corner to test/trigger AFK cycle immediately
+  if (catCorner) {
+    catCorner.addEventListener("dblclick", () => {
+      if (isAfk || isAlarmActive) {
+        scurryToDesk();
+      } else {
+        startAfk();
+      }
+    });
+  }
+
+  // Initial sneak-out: start first AFK after a brief 3.5s so the chair is empty by default!
+  setTimeout(() => {
+    if (!isAfk && activeJourney === "orient") {
+      startAfk();
+    }
+  }, 3500);
+
+  if (typeof window !== "undefined") {
+    window.__triggerCatAfk = startAfk;
+    window.__triggerCatAlarm = wakeCatAlarm;
+    window.__triggerCatBusted = scurryToDesk;
+    window.__endCatAfk = endAfkNaturally;
+    window.__onJourneyChange = (id) => {
+      if (id !== "orient") {
+        endAfkNaturally();
+      } else {
+        clearTimeout(sneakOutTimer);
+        sneakOutTimer = setTimeout(() => {
+          if (!isAfk && activeJourney === "orient") {
+            startAfk();
+          }
+        }, 4000);
+      }
+    };
   }
 }
 function invalidateReviews() {
