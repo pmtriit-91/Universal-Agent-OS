@@ -228,6 +228,19 @@ function renderCatPercher() {
     missionElement("span", "Nắm gáy em chi dọ?! 🙀", "thought-msg msg-drag"),
     missionElement("span", "Á á á Sếp đừng ném emmm! 🙀🚀", "thought-msg msg-fling"),
     missionElement("span", "Thả em xuống bàn hả Sếp? 😺⌨️", "thought-msg msg-desk-target"),
+    missionElement("span", "Cho em nằm ngủ tiếp hả Sếp? 😴🐾", "thought-msg msg-btn-target"),
+    missionElement("span", "Em đang thám hiểm... 🐾", "thought-msg msg-standing-explore"),
+    missionElement("span", "Chỗ này view đẹp ghê! 😸", "thought-msg msg-standing-view"),
+    missionElement("span", "Em chào Sếp nha! 🐾✨", "thought-msg msg-standing-greet"),
+    missionElement("span", "Đang tuần tra quanh trang web... 🐾", "thought-msg msg-pose-stand"),
+    missionElement("span", "Ngồi đây quan sát Sếp làm việc 😸", "thought-msg msg-pose-sit"),
+    missionElement("span", "Ưỡn người cái cho giãn gân cốt... 🧘🐾", "thought-msg msg-pose-stretch"),
+    missionElement("span", "Phát hiện con bug... Chuẩn bị vồ! 🎯⚡", "thought-msg msg-pose-wiggle"),
+    missionElement("span", "Rửa mặt liếm lông cho bảnh trai xíu ✨🐾", "thought-msg msg-pose-groom"),
+    missionElement("span", "Chỗ này êm ghê... nằm phè một xíu 🥱", "thought-msg msg-pose-lie"),
+    missionElement("span", "Rón rén đi dạo một vòng... 🐾", "thought-msg msg-pose-walk"),
+    missionElement("span", "Ủa uôi... chỗ này là đâu dị? 🤪🐾", "thought-msg msg-pose-silly"),
+    missionElement("span", "Mặt em có ngu đâu... em đang suy nghĩ đó! 😜", "thought-msg msg-silly-think"),
     missionElement("span", "Nằm đây canh cho Sếp! 🐾", "thought-msg msg-custom-rest")
   );
 
@@ -261,15 +274,36 @@ function renderCatPercher() {
   const fur = missionElement("span", null, "percher-fur-patch");
   body.append(fur);
 
-  // Head with ears, glasses, eyes, nose
+  // Chest transition between head and body
+  const chest = missionElement("span", null, "percher-chest");
+
+  // Head with ears, glasses, eyes, nose, blep tongue, and whiskers
   const head = missionElement("div", null, "percher-head");
   const earL = missionElement("span", null, "percher-ear ear-l");
   const earR = missionElement("span", null, "percher-ear ear-r");
   const glasses = missionElement("span", null, "percher-glasses");
   const eyesSleepy = missionElement("span", null, "percher-eyes eyes-sleepy");
   const eyesShocked = missionElement("span", null, "percher-eyes eyes-shocked");
+  const eyesAlert = missionElement("div", null, "percher-eyes eyes-alert");
+  eyesAlert.append(
+    missionElement("span", null, "eye-pupil eye-l"),
+    missionElement("span", null, "eye-pupil eye-r")
+  );
+  const eyesSilly = missionElement("div", null, "percher-eyes eyes-silly");
+  eyesSilly.append(
+    missionElement("span", null, "silly-pupil eye-l"),
+    missionElement("span", null, "silly-pupil eye-r")
+  );
   const nose = missionElement("span", null, "percher-nose");
-  head.append(earL, earR, glasses, eyesSleepy, eyesShocked, nose);
+  const tongueBlep = missionElement("span", null, "percher-tongue tongue-blep");
+  const whiskers = missionElement("div", null, "percher-whiskers");
+  whiskers.append(
+    missionElement("span", null, "whisker w-l1"),
+    missionElement("span", null, "whisker w-l2"),
+    missionElement("span", null, "whisker w-r1"),
+    missionElement("span", null, "whisker w-r2")
+  );
+  head.append(earL, earR, glasses, eyesSleepy, eyesShocked, eyesAlert, eyesSilly, nose, tongueBlep, whiskers);
 
   // Claws hooked on ledge (Active during dangling / scramble)
   const claws = missionElement("div", null, "percher-claws");
@@ -285,13 +319,25 @@ function renderCatPercher() {
     missionElement("span", null, "scramble-leg leg-2")
   );
 
-  // Front Paws
+  // Front Paws (Loaf Mode)
   const paws = missionElement("div", null, "percher-paws");
   const pawL = missionElement("span", null, "percher-paw paw-l");
   const pawR = missionElement("span", null, "percher-paw paw-r");
   paws.append(pawL, pawR);
 
-  cat.append(tail, body, head, paws, scrambleLegs);
+  // Natural Feline Legs & Anatomy (Supports Sitting, Standing, Stretching, Wiggling, Grooming)
+  const standingLegs = missionElement("div", null, "percher-standing-legs");
+  const legFL = missionElement("span", null, "stand-leg leg-front-l");
+  legFL.append(missionElement("span", null, "leg-thigh"), missionElement("span", null, "leg-foot"));
+  const legFR = missionElement("span", null, "stand-leg leg-front-r");
+  legFR.append(missionElement("span", null, "leg-thigh"), missionElement("span", null, "leg-foot"));
+  const legBL = missionElement("span", null, "stand-leg leg-back-l");
+  legBL.append(missionElement("span", null, "leg-thigh"), missionElement("span", null, "leg-foot"));
+  const legBR = missionElement("span", null, "stand-leg leg-back-r");
+  legBR.append(missionElement("span", null, "leg-thigh"), missionElement("span", null, "leg-foot"));
+  standingLegs.append(legFL, legFR, legBL, legBR);
+
+  cat.append(tail, body, chest, head, paws, scrambleLegs, standingLegs);
   percher.append(alarmClock, alertBubble, thoughtBubble, sweatBox, zzzBox, claws, cat);
 
   return percher;
