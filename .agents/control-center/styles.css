@@ -79,6 +79,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 header {
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -140,6 +142,8 @@ nav button[data-target="explain"]::after { content: " [4]"; font-size: 10px; fon
 nav button[data-target="controls"]::after { content: " [5]"; font-size: 10px; font-weight: 400; opacity: 0.45; margin-left: 3px; font-family: var(--font-mono); }
 nav button.active::after { color: #f0a202; opacity: 0.9; }
 main {
+  position: relative;
+  z-index: 2;
   max-width: 1240px;
   margin: 0 auto;
   padding: 32px 32px 48px;
@@ -842,6 +846,8 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
   display: none !important;
 }
 .diagnostics-entry {
+  position: relative;
+  z-index: 2;
   text-align: center;
   margin: 44px auto 20px;
 }
@@ -924,6 +930,8 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
    AUTHOR SIGNATURE & SOVEREIGN FOOTER
    ========================================================================== */
 .site-footer {
+  position: relative;
+  z-index: 2;
   margin-top: 64px;
   padding: 48px 0 36px;
   border-top: 1.5px solid var(--line-bold);
@@ -1076,6 +1084,257 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
   padding-top: 8px;
   border-top: 1px solid #ddd6c5;
   width: 100%;
+}
+
+/* ==========================================================================
+   AMBIENT PIXEL ART CORNER VIGNETTE (CHIP THE CAT CODER - SCENARIO 1: STARTLED)
+   ========================================================================== */
+.ambient-pixel-corners {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.ambient-corner {
+  position: absolute;
+  pointer-events: auto;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(2px 2px 0px rgba(30, 30, 34, 0.12));
+  cursor: pointer;
+}
+
+.ambient-corner.top-right {
+  top: 124px;
+  right: 28px;
+  opacity: 0.55;
+}
+.ambient-corner.top-right:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* Baseline Vignette animations */
+@keyframes steam-rise {
+  0% { transform: translateY(0) scaleY(1); opacity: 0.2; }
+  50% { transform: translateY(-4px) scaleY(1.1); opacity: 0.85; }
+  100% { transform: translateY(-9px) scaleY(0.8); opacity: 0; }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes cat-typing {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@keyframes tail-swish {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.anim-steam-1 { animation: steam-rise 2.2s infinite ease-out; transform-origin: center bottom; }
+.anim-steam-2 { animation: steam-rise 2.2s infinite 0.7s ease-out; transform-origin: center bottom; }
+.anim-steam-3 { animation: steam-rise 2.2s infinite 1.4s ease-out; transform-origin: center bottom; }
+
+.anim-star-1 { animation: star-twinkle 2.5s infinite ease-in-out; transform-origin: 8px 6px; }
+.anim-star-2 { animation: star-twinkle 3s infinite 0.8s ease-in-out; transform-origin: 52px 8px; }
+.anim-star-3 { animation: star-twinkle 2.2s infinite 1.5s ease-in-out; transform-origin: 60px 20px; }
+
+.anim-paws { animation: cat-typing 0.22s infinite alternate ease-in-out; }
+.anim-tail { animation: tail-swish 1.8s infinite alternate ease-in-out; transform-origin: 33px 40px; }
+
+/* --------------------------------------------------------------------------
+   SCENARIO 1: STARTLED / CAUGHT RED-HANDED HOVER & CLICK INTERACTIONS
+   -------------------------------------------------------------------------- */
+/* Cat figure jump & shiver */
+.cat-figure {
+  transform-origin: 27px 43px;
+  transition: transform 0.15s ease-out;
+}
+.ambient-corner.top-right:hover .cat-figure,
+.ambient-corner.top-right.is-startled .cat-figure {
+  animation: cat-startle 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, cat-tremble 0.09s infinite 0.35s alternate ease-in-out;
+}
+@keyframes cat-startle {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-7px) scaleY(1.08); }
+  50% { transform: translateY(-4px) scaleY(0.96); }
+  75% { transform: translateY(-5.5px) scaleY(1.02); }
+  100% { transform: translateY(-5px) scaleY(1); }
+}
+@keyframes cat-tremble {
+  0% { transform: translateY(-5px) rotate(-1deg); }
+  100% { transform: translateY(-5px) rotate(1deg); }
+}
+
+/* Exclamation bubble pop-in */
+.alert-bubble {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.3) translateY(6px);
+  transform-origin: 29px 4px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ambient-corner.top-right:hover .alert-bubble,
+.ambient-corner.top-right.is-startled .alert-bubble {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Fur bristles toggle */
+.fur-bristles { display: none; }
+.ambient-corner.top-right:hover .fur-bristles,
+.ambient-corner.top-right.is-startled .fur-bristles {
+  display: block;
+}
+
+/* Tail swap & panic shivering */
+.tail-shocked { display: none; }
+.ambient-corner.top-right:hover .tail-normal,
+.ambient-corner.top-right.is-startled .tail-normal { display: none; }
+.ambient-corner.top-right:hover .tail-shocked,
+.ambient-corner.top-right.is-startled .tail-shocked {
+  display: block;
+  animation: tail-panic 0.08s infinite alternate ease-in-out;
+  transform-origin: 33px 35px;
+}
+@keyframes tail-panic {
+  0% { transform: rotate(-5deg) scaleX(1); }
+  100% { transform: rotate(6deg) scaleX(1.15); }
+}
+
+/* Face swap: glasses down, huge shocked eyes O O */
+.face-shocked { display: none; }
+.ambient-corner.top-right:hover .face-normal,
+.ambient-corner.top-right.is-startled .face-normal { display: none; }
+.ambient-corner.top-right:hover .face-shocked,
+.ambient-corner.top-right.is-startled .face-shocked { display: block; }
+
+/* Paws swap: hands raised in surrender */
+.paws-shocked { display: none; }
+.ambient-corner.top-right:hover .paws-typing,
+.ambient-corner.top-right.is-startled .paws-typing { display: none; }
+.ambient-corner.top-right:hover .paws-shocked,
+.ambient-corner.top-right.is-startled .paws-shocked {
+  display: block;
+  animation: paws-panic 0.12s infinite alternate ease-in-out;
+}
+@keyframes paws-panic {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+/* Screen code swap: green -> blinking red alarm */
+.screen-alarm { display: none; }
+.ambient-corner.top-right:hover .screen-normal,
+.ambient-corner.top-right.is-startled .screen-normal { display: none; }
+.ambient-corner.top-right:hover .screen-alarm,
+.ambient-corner.top-right.is-startled .screen-alarm {
+  display: block;
+  animation: screen-blink 0.25s infinite alternate;
+}
+@keyframes screen-blink {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* Corner label toggle */
+.corner-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #71717a;
+  text-align: center;
+  margin-top: 6px;
+  user-select: none;
+}
+.corner-label .label-shocked { display: none; }
+.ambient-corner.top-right:hover .corner-label .label-normal,
+.ambient-corner.top-right.is-startled .corner-label .label-normal { display: none; }
+.ambient-corner.top-right:hover .corner-label .label-shocked,
+.ambient-corner.top-right.is-startled .corner-label .label-shocked {
+  display: inline-block;
+  color: #d97706;
+  font-weight: 700;
+  animation: label-pulse 0.5s infinite alternate;
+}
+@keyframes label-pulse {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   MEME STATE (CLICK): MÈO KHOE CHÂN DÀI LIẾM LÔNG (MLEM MLEM)
+   -------------------------------------------------------------------------- */
+.cat-meme-grooming { display: none; }
+.ambient-corner.top-right.is-grooming .cat-figure { display: none !important; }
+.ambient-corner.top-right.is-grooming .alert-bubble { display: none !important; }
+.ambient-corner.top-right.is-grooming .cat-meme-grooming { display: block; }
+.ambient-corner.top-right.is-grooming:hover {
+  transform: scale(1.08);
+}
+
+/* Licking tongue animation */
+@keyframes mlem-lick {
+  0%, 100% { transform: scaleX(0.75) translateX(0.5px); }
+  50% { transform: scaleX(1.35) translateX(-2px); }
+}
+.anim-tongue {
+  animation: mlem-lick 0.3s infinite ease-in-out;
+  transform-origin: 25px 27px;
+}
+
+/* Long leg sway */
+@keyframes leg-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.5deg); }
+}
+.anim-long-leg {
+  animation: leg-sway 1.4s infinite ease-in-out;
+  transform-origin: 21px 38px;
+}
+
+/* Sparkle on raised leg toe beans ✨ */
+@keyframes leg-sparkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.anim-sparkle {
+  animation: leg-sparkle 0.8s infinite ease-in-out;
+  transform-origin: 14px 5px;
+}
+
+/* Float for meme bubble */
+@keyframes meme-bubble-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.meme-bubble {
+  animation: meme-bubble-float 1.8s infinite ease-in-out;
+}
+
+/* Label for meme grooming state */
+.corner-label .label-grooming { display: none; }
+.ambient-corner.top-right.is-grooming .corner-label .label-normal,
+.ambient-corner.top-right.is-grooming .corner-label .label-shocked {
+  display: none !important;
+}
+.ambient-corner.top-right.is-grooming .corner-label .label-grooming {
+  display: inline-block !important;
+  color: #ec4899;
+  font-weight: 700;
+  animation: label-pulse 0.6s infinite alternate;
+}
+
+@media (max-width: 960px) {
+  .ambient-pixel-corners {
+    display: none;
+  }
 }
 
 /* Responsive rules */

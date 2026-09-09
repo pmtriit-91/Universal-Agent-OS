@@ -787,6 +787,16 @@ function bind() {
       });
     });
   }
+
+  // Ambient Cat Coder click interaction (toggle meme khoe chân dài liếm lông with tactile audio)
+  const catCorner = query(".ambient-corner.top-right");
+  if (catCorner) {
+    catCorner.addEventListener("click", () => {
+      catCorner.classList.remove("is-startled");
+      catCorner.classList.toggle("is-grooming");
+      playMechanicalClick("high");
+    });
+  }
 }
 function invalidateReviews() {
   reviewGeneration += 1;

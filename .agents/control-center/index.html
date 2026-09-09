@@ -7,6 +7,251 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <aside id="ambient-corners" class="ambient-pixel-corners" aria-hidden="true">
+    <!-- TOP-RIGHT CORNER: CAT CODER & COFFEE -->
+    <div class="ambient-corner top-right" title="Chip the Agent Coder">
+      <svg width="150" height="140" viewBox="0 -8 68 64" shape-rendering="crispEdges" style="display:block; overflow:visible;">
+        <!-- Alert Bubble (Hover State: '!') -->
+        <g class="alert-bubble">
+          <rect x="21" y="-6" width="16" height="9" fill="#fef08a" stroke="#18181b" stroke-width="0.8"/>
+          <rect x="37" y="-5" width="1" height="8" fill="#ca8a04"/>
+          <rect x="22" y="3" width="16" height="1" fill="#ca8a04"/>
+          <polygon points="27,3 31,3 28,6" fill="#fef08a"/>
+          <polygon points="27,3 27,4 28,6" fill="#18181b"/>
+          <rect x="28" y="-4" width="2" height="3" fill="#dc2626"/>
+          <rect x="28" y="0" width="2" height="1.5" fill="#dc2626"/>
+        </g>
+
+        <!-- Stars -->
+        <g class="anim-star-1" fill="#d97706">
+          <rect x="7" y="6" width="3" height="1"/>
+          <rect x="8" y="5" width="1" height="3"/>
+        </g>
+        <g class="anim-star-2" fill="#f59e0b">
+          <rect x="51" y="8" width="3" height="1"/>
+          <rect x="52" y="7" width="1" height="3"/>
+        </g>
+        <g class="anim-star-3" fill="#d97706">
+          <rect x="59" y="20" width="3" height="1"/>
+          <rect x="60" y="19" width="1" height="3"/>
+        </g>
+
+        <!-- Vintage CRT Terminal -->
+        <rect x="2" y="22" width="14" height="17" fill="#d4ccbe"/>
+        <rect x="1" y="23" width="1" height="15" fill="#b5aa96"/>
+        
+        <!-- CRT Screen (Normal Green Code) -->
+        <g class="screen-normal">
+          <rect x="4" y="24" width="10" height="12" fill="#0f172a"/>
+          <rect x="5" y="26" width="6" height="1" fill="#22c55e"/>
+          <rect x="5" y="29" width="8" height="1" fill="#4ade80"/>
+          <rect x="5" y="32" width="5" height="1" fill="#22c55e"/>
+        </g>
+        <!-- CRT Screen (Startled Red Alarm Code) -->
+        <g class="screen-alarm">
+          <rect x="4" y="24" width="10" height="12" fill="#450a0a"/>
+          <rect x="5" y="26" width="8" height="2" fill="#ef4444"/>
+          <rect x="6" y="29" width="6" height="2" fill="#f87171"/>
+          <rect x="5" y="32" width="8" height="2" fill="#ef4444"/>
+        </g>
+        <!-- Stand -->
+        <rect x="6" y="39" width="6" height="2" fill="#b5aa96"/>
+        <rect x="4" y="41" width="10" height="2" fill="#9c917d"/>
+
+        <!-- Desk Surface -->
+        <rect x="0" y="43" width="68" height="3" fill="#8c6d48"/>
+        <rect x="0" y="46" width="68" height="1" fill="#5c4428"/>
+        <rect x="4" y="47" width="3" height="9" fill="#6b5336"/>
+        <rect x="61" y="47" width="3" height="9" fill="#6b5336"/>
+
+        <!-- Keyboard -->
+        <rect x="17" y="40" width="16" height="3" fill="#e2e8f0"/>
+        <rect x="18" y="41" width="2" height="1" fill="#475569"/>
+        <rect x="21" y="41" width="2" height="1" fill="#475569"/>
+        <rect x="24" y="41" width="2" height="1" fill="#475569"/>
+        <rect x="27" y="41" width="2" height="1" fill="#475569"/>
+        <rect x="30" y="41" width="2" height="1" fill="#475569"/>
+
+        <!-- Animated Cat Figure (Jumps on hover) -->
+        <g class="cat-figure">
+          <!-- Fur bristles on back and ears (Startled state) -->
+          <g class="fur-bristles" fill="#18181b">
+            <polygon points="20,26 16,25 20,28"/>
+            <polygon points="20,30 15,29 20,32"/>
+            <polygon points="20,34 16,33 20,36"/>
+            <polygon points="20,13 18,10 22,12"/>
+            <polygon points="34,13 36,10 32,12"/>
+          </g>
+
+          <!-- Tail (Normal: gentle swish) -->
+          <g class="tail-normal anim-tail">
+            <path d="M33 34 h3 v3 h2 v4 h-2 v-3 h-3 z" fill="#18181b"/>
+          </g>
+          <!-- Tail (Shocked: erect, bristled, shivering) -->
+          <g class="tail-shocked">
+            <path d="M33 35 h3 v-3 h2 v-2 h-1 v-2 h2 v-2 h-1 v-3 h2 v-3 h-2 v-2 h-2 v2 h1 v3 h-2 v2 h1 v2 h-2 v2 h1 v3 z" fill="#18181b"/>
+          </g>
+
+          <!-- Cat Body -->
+          <rect x="20" y="25" width="14" height="16" fill="#18181b"/>
+          <!-- Ears -->
+          <polygon points="20,12 24,12 20,17" fill="#18181b"/>
+          <polygon points="30,12 34,12 34,17" fill="#18181b"/>
+          <rect x="21" y="14" width="2" height="2" fill="#f472b6"/>
+          <rect x="31" y="14" width="2" height="2" fill="#f472b6"/>
+          <!-- Head -->
+          <rect x="19" y="15" width="16" height="11" fill="#18181b"/>
+
+          <!-- Face Normal (Glasses + Focused green eyes) -->
+          <g class="face-normal">
+            <rect x="20" y="18" width="6" height="5" fill="none" stroke="#f8fafc" stroke-width="1"/>
+            <rect x="28" y="18" width="6" height="5" fill="none" stroke="#f8fafc" stroke-width="1"/>
+            <rect x="26" y="20" width="2" height="1" fill="#f8fafc"/>
+            <rect x="22" y="20" width="2" height="2" fill="#22c55e"/>
+            <rect x="30" y="20" width="2" height="2" fill="#22c55e"/>
+          </g>
+
+          <!-- Face Shocked (Slid-down glasses + HUGE round shocked eyes + gasp mouth) -->
+          <g class="face-shocked">
+            <!-- Giant shocked eyes -->
+            <rect x="20" y="16" width="6" height="5" fill="#f8fafc"/>
+            <rect x="21" y="17" width="4" height="3" fill="#22c55e"/>
+            <rect x="22" y="18" width="2" height="2" fill="#09090b"/>
+            <rect x="23" y="17" width="1" height="1" fill="#ffffff"/>
+
+            <rect x="28" y="16" width="6" height="5" fill="#f8fafc"/>
+            <rect x="29" y="17" width="4" height="3" fill="#22c55e"/>
+            <rect x="30" y="18" width="2" height="2" fill="#09090b"/>
+            <rect x="31" y="17" width="1" height="1" fill="#ffffff"/>
+
+            <!-- Glasses slipped down to nose -->
+            <rect x="20" y="21" width="6" height="4" fill="none" stroke="#f8fafc" stroke-width="0.8"/>
+            <rect x="28" y="21" width="6" height="4" fill="none" stroke="#f8fafc" stroke-width="0.8"/>
+            <rect x="26" y="22" width="2" height="0.8" fill="#f8fafc"/>
+
+            <!-- Gasping 'O' mouth -->
+            <rect x="26" y="24" width="2" height="2" fill="#ef4444"/>
+            <rect x="26.5" y="24.5" width="1" height="1" fill="#fca5a5"/>
+          </g>
+
+          <!-- Nose -->
+          <rect x="26" y="23" width="2" height="1" fill="#f472b6"/>
+
+          <!-- Paws Normal (Typing on keyboard) -->
+          <g class="paws-typing anim-paws" fill="#f8fafc">
+            <rect x="19" y="38" width="3" height="3"/>
+            <rect x="28" y="37" width="3" height="3"/>
+          </g>
+
+          <!-- Paws Shocked (Raised in the air, trembling) -->
+          <g class="paws-shocked" fill="#f8fafc">
+            <rect x="16" y="30" width="4" height="3"/>
+            <rect x="15" y="29" width="2" height="2"/>
+            <rect x="34" y="30" width="4" height="3"/>
+            <rect x="37" y="29" width="2" height="2"/>
+          </g>
+        </g>
+
+        <!-- MEME STATE (CLICK): MÈO KHOE CHÂN DÀI LIẾM LÔNG -->
+        <g class="cat-meme-grooming">
+          <!-- Meme Bubble "✨ MLEM ✨" -->
+          <g class="meme-bubble">
+            <rect x="14" y="-7" width="26" height="9" fill="#fef08a" stroke="#18181b" stroke-width="0.8"/>
+            <rect x="40" y="-6" width="1" height="8" fill="#ca8a04"/>
+            <rect x="15" y="2" width="26" height="1" fill="#ca8a04"/>
+            <polygon points="24,2 28,2 25,5" fill="#fef08a"/>
+            <polygon points="24,2 24,3 25,5" fill="#18181b"/>
+            <!-- Crisp MLEM text -->
+            <text x="27" y="-0.5" font-family="var(--font-mono, monospace)" font-size="5.5" font-weight="900" fill="#b45309" text-anchor="middle">✨MLEM✨</text>
+          </g>
+
+          <!-- Cat Sitting Body on Desk -->
+          <rect x="18" y="29" width="15" height="14" fill="#18181b"/>
+          <!-- Other leg resting folded on desk -->
+          <rect x="18" y="39" width="7" height="4" fill="#27272a"/>
+          <rect x="16" y="40" width="2" height="3" fill="#f472b6"/>
+          <!-- Front paw on desk for balance -->
+          <rect x="27" y="40" width="3" height="3" fill="#f8fafc"/>
+          <!-- Tail curled behind body -->
+          <path d="M18 36 h-3 v3 h-2 v3 h2 v-2 h3 z" fill="#18181b"/>
+
+          <!-- Cat Head tilted towards raised leg -->
+          <g class="cat-head">
+            <rect x="19" y="17" width="13" height="12" fill="#18181b"/>
+            <!-- Ears -->
+            <polygon points="19,13 23,13 20,17" fill="#18181b"/>
+            <polygon points="28,13 32,13 31,17" fill="#18181b"/>
+            <rect x="20" y="14" width="2" height="2" fill="#f472b6"/>
+            <rect x="29" y="14" width="2" height="2" fill="#f472b6"/>
+            <!-- Smug Half-Closed Eyes -->
+            <rect x="21" y="21" width="3" height="1" fill="#22c55e"/>
+            <rect x="22" y="20" width="2" height="1" fill="#09090b"/>
+            <rect x="27" y="21" width="3" height="1" fill="#22c55e"/>
+            <rect x="28" y="20" width="2" height="1" fill="#09090b"/>
+            <!-- Nose -->
+            <rect x="25" y="23" width="2" height="1" fill="#f472b6"/>
+
+            <!-- Animated Tongue sticking out towards leg (Mlem Mlem) -->
+            <g class="anim-tongue">
+              <path d="M27 24 h4 v2 h-4 z" fill="#fb7185"/>
+              <rect x="30" y="24" width="2" height="2" fill="#f43f5e"/>
+            </g>
+          </g>
+
+          <!-- THE LEGENDARY LONG LEG RAISED STRAIGHT UP 90 DEGREES ("KHOE CHÂN DÀI") -->
+          <g class="anim-long-leg">
+            <!-- Hip joint -->
+            <circle cx="33" cy="36" r="3" fill="#18181b"/>
+            <!-- Long vertical leg shaft -->
+            <rect x="33" y="10" width="5" height="27" fill="#18181b"/>
+            <!-- Leg inner highlight / contour -->
+            <rect x="34" y="12" width="1" height="23" fill="#3f3f46"/>
+
+            <!-- Foot / Paw at top pointing up -->
+            <rect x="32" y="5" width="7" height="6" fill="#18181b"/>
+            <!-- Main Pink Toe Bean -->
+            <rect x="33" y="7" width="5" height="3" fill="#f472b6"/>
+            <!-- 3 Little Pink Toe Beans -->
+            <rect x="33" y="5" width="1" height="1.5" fill="#f472b6"/>
+            <rect x="35" y="4.5" width="1" height="1.5" fill="#f472b6"/>
+            <rect x="37" y="5" width="1" height="1.5" fill="#f472b6"/>
+
+            <!-- Sparkle on the leg ✨ -->
+            <g class="anim-sparkle">
+              <rect x="41" y="5" width="3" height="1" fill="#f59e0b"/>
+              <rect x="42" y="4" width="1" height="3" fill="#f59e0b"/>
+              <rect x="42" y="5" width="1" height="1" fill="#fef08a"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Coffee Mug -->
+        <rect x="41" y="36" width="8" height="7" fill="#b45309"/>
+        <rect x="49" y="38" width="2" height="4" fill="#b45309"/>
+        <rect x="42" y="35" width="6" height="1" fill="#78350f"/>
+        <!-- Steam particles -->
+        <g fill="#c4baa7">
+          <g class="anim-steam-1">
+            <rect x="43" y="31" width="1" height="2"/>
+            <rect x="44" y="29" width="1" height="2"/>
+          </g>
+          <g class="anim-steam-2">
+            <rect x="46" y="30" width="1" height="2"/>
+            <rect x="45" y="28" width="1" height="2"/>
+          </g>
+          <g class="anim-steam-3">
+            <rect x="44" y="26" width="1" height="2"/>
+            <rect x="43" y="24" width="1" height="2"/>
+          </g>
+        </g>
+      </svg>
+      <div class="corner-label">
+        <span class="label-normal">// CHIP · DEV COMPANION</span>
+        <span class="label-shocked">// ⚡ Á SẾP TỚI! · GIẬT CẢ MÌNH</span>
+        <span class="label-grooming">// 🍗 KHOE CHÂN DÀI · MLEM MLEM (CLICK ĐỂ GÕ TIẾP)</span>
+      </div>
+    </div>
+  </aside>
   <header>
     <div><span class="eyebrow"><span data-ui="YOUR PROJECT">DỰ ÁN CỦA BẠN</span></span><h1 data-ui="Agent OS Owner Console">Bảng điều khiển Agent OS</h1></div>
     <div class="header-controls"><button id="global-refresh" type="button" data-ui="↻ Refresh">↻ Làm mới</button><div id="language-control" role="group" aria-label="Ngôn ngữ"><button type="button" data-language="vi" aria-pressed="true">VI</button><button type="button" data-language="en" aria-pressed="false">EN</button></div><button id="sound-toggle" type="button" class="sound-toggle" aria-label="Âm thanh phím cơ" title="Bật/Tắt âm thanh phím cơ">🔊</button>
@@ -106,7 +351,7 @@
           <span class="signature-title">Architect &amp; Sovereign Creator</span>
         </div>
         <div class="signature-contacts">
-          <a href="https://github.com/pmtriit-91" target="_blank" rel="noopener noreferrer" class="signature-link">
+          <a href="//github.com/pmtriit-91" target="_blank" rel="noopener noreferrer" class="signature-link">
             <span class="sig-prefix">github:</span> pmtriit-91
           </a>
           <span class="sig-sep">/</span>
