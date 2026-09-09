@@ -211,7 +211,91 @@ function initializeLanguage() {
   let saved;
   try { saved = sessionStorage.getItem("agent-os-language"); } catch { /* Fall back to Vietnamese. */ }
   setLanguage(saved);
-  document.querySelectorAll("[data-language]").forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+  document.querySelectorAll("[data-language]").forEach(button => button.addEventListener("click", () => {
+    playMechanicalClick("normal");
+    setLanguage(button.dataset.language);
+  }));
+}
+
+// Web Audio Mechanical Switch Synthesizer (0kb external, pure Web Audio)
+let soundEnabled = true;
+try {
+  if (typeof localStorage !== "undefined") {
+    const saved = localStorage.getItem("agent-os-sound");
+    if (saved !== null) soundEnabled = saved === "on";
+  }
+} catch (_) {}
+
+function playMechanicalClick(pitch = "normal") {
+  if (!soundEnabled) return;
+  try {
+    if (typeof window === "undefined") return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = window.__agentOsAudioCtx || (window.__agentOsAudioCtx = new AudioCtx());
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+
+    osc.type = "triangle";
+    const freq = pitch === "high" ? 1100 : pitch === "low" ? 420 : 750;
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(80, now + 0.022);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(pitch === "high" ? 4000 : 2500, now);
+
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.026);
+  } catch (_) {}
+}
+
+// Pro Coder Global Keyboard Shortcuts [1]-[5], [R], [G], [Esc]
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("keydown", (e) => {
+    if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const key = (e.key || "").toUpperCase();
+    if (key === "1") {
+      playMechanicalClick("normal");
+      showJourney("orient");
+    } else if (key === "2") {
+      playMechanicalClick("normal");
+      showJourney("map");
+    } else if (key === "3") {
+      playMechanicalClick("normal");
+      showJourney("work");
+    } else if (key === "4") {
+      playMechanicalClick("normal");
+      showJourney("explain");
+    } else if (key === "5") {
+      playMechanicalClick("normal");
+      showJourney("controls");
+    } else if (key === "R") {
+      playMechanicalClick("high");
+      const refreshBtn = document.querySelector("#global-refresh");
+      if (refreshBtn) refreshBtn.click();
+    } else if (key === "G" || key === "?") {
+      playMechanicalClick("normal");
+      const guideBtn = document.querySelector("#mission-start-guide");
+      if (guideBtn) guideBtn.click();
+    } else if (key === "ESCAPE") {
+      const closeBtn = document.querySelector(".mission-guide-close");
+      if (closeBtn) {
+        playMechanicalClick("low");
+        closeBtn.click();
+      }
+    }
+  });
 }
 
 const journeys = [["orient", "Overview"], ["map", "Project Map"], ["work", "Work"], ["explain", "Decisions"], ["controls", "Controls"]];
@@ -333,7 +417,10 @@ function setupNavigation() {
     button.type = "button";
     button.dataset.target = id;
     if (index === 0) button.className = "active";
-    button.addEventListener("click", () => showJourney(id));
+    button.addEventListener("click", () => {
+      playMechanicalClick("normal");
+      showJourney(id);
+    });
     nav.append(button);
   });
 }
@@ -635,8 +722,14 @@ function bind() {
   setupNavigation();
   query("#engineering-button").addEventListener("click", () => showJourney("engineering"));
   for (const id of ["settings", "recovery"]) query(`#control-${id}`).addEventListener("click", () => { hideNotice(); activeControl = id; for (const k of ["settings", "recovery"]) { query(`#${k}`).hidden = k !== id; query(`#control-${k}`).setAttribute("aria-pressed", k === id); } });
-  query("#global-refresh").addEventListener("click", () => refreshDashboard());
-  query("#refresh-orient").addEventListener("click", () => refreshDashboard());
+  query("#global-refresh").addEventListener("click", () => {
+    playMechanicalClick("high");
+    refreshDashboard();
+  });
+  query("#refresh-orient").addEventListener("click", () => {
+    playMechanicalClick("high");
+    refreshDashboard();
+  });
   query("#explain-form").addEventListener("submit", event => guarded(async () => { event.preventDefault(); await loadExplanation(); }));
   query("#settings-form").addEventListener("submit", event => guarded(() => createSettingsReview(event)));
   query("#settings-form").addEventListener("input", event => { if (event.target.dataset.humanUnit) return; invalidateReviews(); renderHumanSettings(); });
@@ -646,6 +739,54 @@ function bind() {
   query("#recovery-review-button").addEventListener("click", () => guarded(loadRecoveryReview));
   query("#recovery-confirm").addEventListener("change", event => { query("#recovery-apply").disabled = !(connection === "CONNECTED_AUTHENTICATED" && event.target.checked && state.recoveryReview); });
   query("#recovery-apply").addEventListener("click", () => guarded(applyRecovery));
+
+  // Sound toggle button wiring
+  const soundToggle = query("#sound-toggle");
+  if (soundToggle) {
+    const updateSoundUI = () => {
+      soundToggle.textContent = soundEnabled ? "🔊" : "🔇";
+      soundToggle.classList.toggle("muted", !soundEnabled);
+      soundToggle.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+    };
+    updateSoundUI();
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      try {
+        if (typeof localStorage !== "undefined") {
+          localStorage.setItem("agent-os-sound", soundEnabled ? "on" : "off");
+        }
+      } catch (_) {}
+      updateSoundUI();
+      if (soundEnabled) playMechanicalClick("high");
+    });
+  }
+
+  // Click-to-copy for author signature contacts
+  if (typeof document !== "undefined" && typeof document.querySelectorAll === "function") {
+    document.querySelectorAll(".signature-link").forEach(link => {
+      link.addEventListener("click", () => {
+        playMechanicalClick("high");
+        const href = link.getAttribute("href") || "";
+        let textToCopy = "";
+        if (href.startsWith("mailto:")) {
+          textToCopy = href.replace("mailto:", "");
+        } else if (href.includes("github.com")) {
+          textToCopy = "https://github.com/pmtriit-91";
+        }
+        if (textToCopy && typeof navigator !== "undefined" && navigator.clipboard) {
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            const original = link.innerHTML;
+            link.classList.add("copied");
+            link.textContent = "✓ ĐÃ SAO CHÉP";
+            setTimeout(() => {
+              link.classList.remove("copied");
+              link.innerHTML = original;
+            }, 1500);
+          }).catch(() => {});
+        }
+      });
+    });
+  }
 }
 function invalidateReviews() {
   reviewGeneration += 1;
