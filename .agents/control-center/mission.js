@@ -149,6 +149,57 @@ function renderJourneyStrip(data) {
 
   return strip;
 }
+function renderHorizonTrack() {
+  const track = missionElement("div", null, "mission-horizon-track");
+  track.setAttribute("aria-hidden", "true");
+
+  const hour = new Date().getHours();
+  const isNight = hour < 6 || hour >= 18;
+
+  const celestial = missionElement("div", null, `horizon-celestial ${isNight ? "celestial-night" : "celestial-day"}`);
+  if (isNight) {
+    const moon = missionElement("span", null, "pixel-moon");
+    const star = missionElement("span", null, "pixel-star");
+    celestial.append(moon, star);
+  } else {
+    const sun = missionElement("span", null, "pixel-sun");
+    const rayT = missionElement("span", null, "sun-ray ray-t");
+    const rayB = missionElement("span", null, "sun-ray ray-b");
+    const rayL = missionElement("span", null, "sun-ray ray-l");
+    const rayR = missionElement("span", null, "sun-ray ray-r");
+    celestial.append(sun, rayT, rayB, rayL, rayR);
+  }
+
+  // Playful Pixel Butterfly Companion
+  const butterfly = missionElement("div", null, "horizon-butterfly");
+  const wingL = missionElement("span", null, "butterfly-wing wing-l");
+  const bBody = missionElement("span", null, "butterfly-body");
+  const wingR = missionElement("span", null, "butterfly-wing wing-r");
+  butterfly.append(wingL, bBody, wingR);
+
+  // Runner Unit (Translates along the horizon line)
+  const runner = missionElement("div", null, "horizon-runner");
+  const bobber = missionElement("div", null, "cat-bobber");
+  const cat = missionElement("div", null, "horizon-cat");
+  const tail = missionElement("span", null, "cat-tail");
+  const body = missionElement("span", null, "cat-body");
+  const head = missionElement("span", null, "cat-head");
+  const earL = missionElement("span", null, "cat-ear ear-l");
+  const earR = missionElement("span", null, "cat-ear ear-r");
+  const eye = missionElement("span", null, "cat-eye");
+  head.append(earL, earR, eye);
+
+  const legBack = missionElement("span", null, "cat-leg leg-back");
+  const legFront = missionElement("span", null, "cat-leg leg-front");
+  const heart = missionElement("span", "❤", "cat-heart");
+
+  cat.append(tail, body, head, legBack, legFront, heart);
+  bobber.append(cat);
+  runner.append(bobber);
+  track.append(celestial, butterfly, runner);
+
+  return track;
+}
 function renderMissionOverview(data, target) {
   // 1. Executive Brief Hero
   const lead = missionElement("div", null, "mission-brief mission-hero");
@@ -170,7 +221,7 @@ function renderMissionOverview(data, target) {
   }, "mission-guide-trigger primary-button");
   guideTrigger.id = "mission-start-guide";
   
-  lead.append(metaRow, titleWrapper, guideTrigger);
+  lead.append(metaRow, titleWrapper, guideTrigger, renderHorizonTrack());
   target.append(lead);
 
   // 2. Visual Journey Strip (P1)

@@ -339,6 +339,7 @@ footer { color: var(--muted); text-align: center; padding: 28px; font-family: va
 
 /* 1. Executive Brief Hero (Open Editorial, Generous Spacing, High Contrast) */
 .mission-brief.mission-hero {
+  position: relative;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--line);
@@ -1333,6 +1334,493 @@ button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-v
 
 @media (max-width: 960px) {
   .ambient-pixel-corners {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   AMBIENT PIXEL HORIZON RUNNER: CAT & BUTTERFLY STROLL (IDEA 4)
+   Intermittent cycle: ~18s leisurely stroll & pounce + ~36s calm rest = 55s total
+   ========================================================================== */
+
+.mission-horizon-track {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+/* Celestial Body (Sun by Day, Moon + Star by Night) */
+.horizon-celestial {
+  position: absolute;
+  right: 28px;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(28px);
+  animation: celestial-horizon-cycle 55s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+
+/* Pixel Sun (Daytime) */
+.celestial-day .pixel-sun {
+  width: 12px;
+  height: 12px;
+  background: #f59e0b;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.55), inset 0 0 0 2px #fef08a;
+  position: relative;
+}
+
+.celestial-day .sun-ray {
+  position: absolute;
+  background: #f59e0b;
+  border-radius: 1px;
+}
+.celestial-day .ray-t {
+  width: 2px;
+  height: 3px;
+  top: -4px;
+  left: 5px;
+}
+.celestial-day .ray-b {
+  width: 2px;
+  height: 3px;
+  bottom: -4px;
+  left: 5px;
+}
+.celestial-day .ray-l {
+  width: 3px;
+  height: 2px;
+  left: -4px;
+  top: 5px;
+}
+.celestial-day .ray-r {
+  width: 3px;
+  height: 2px;
+  right: -4px;
+  top: 5px;
+}
+
+/* Pixel Moon & Twinkling Star (Nighttime) */
+.celestial-night .pixel-moon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: -3px 1px 0 1px #f59e0b, -3px 1px 6px rgba(245, 158, 11, 0.45);
+  margin-left: 6px;
+}
+.celestial-night .pixel-star {
+  position: absolute;
+  top: -2px;
+  left: -3px;
+  width: 3px;
+  height: 3px;
+  background: #fde047;
+  box-shadow: 0 0 4px #fde047;
+  animation: star-pulse 1.4s ease-in-out infinite alternate;
+}
+
+/* Playful Pixel Butterfly Companion */
+.horizon-butterfly {
+  position: absolute;
+  bottom: 12px;
+  left: -25px;
+  width: 10px;
+  height: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  animation: butterfly-flight 55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  z-index: 5;
+}
+
+.horizon-butterfly .butterfly-body {
+  width: 2px;
+  height: 5px;
+  background: #1e293b;
+  border-radius: 1px;
+}
+
+.horizon-butterfly .butterfly-wing {
+  width: 4px;
+  height: 5px;
+  background: #38bdf8;
+  border-radius: 2px 2px 1px 1px;
+  box-shadow: 0 0 4px rgba(56, 189, 248, 0.7);
+  animation: butterfly-flutter 0.16s ease-in-out infinite alternate;
+}
+
+.horizon-butterfly .wing-l {
+  margin-right: 0.5px;
+  transform-origin: right center;
+}
+
+.horizon-butterfly .wing-r {
+  margin-left: 0.5px;
+  transform-origin: left center;
+}
+
+/* Runner Wrapper (moves leisurely along the rail) */
+.horizon-runner {
+  position: absolute;
+  bottom: 0;
+  left: -35px;
+  width: 22px;
+  height: 16px;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  animation: cat-horizon-stroll 55s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+/* Step Bobber: Vertical footstep cadence (No more 'sliding on runway'!) */
+.cat-bobber {
+  width: 100%;
+  height: 100%;
+  animation: cat-stride-bob 0.36s ease-in-out infinite alternate;
+}
+
+/* Cat Figure */
+.horizon-cat {
+  position: relative;
+  width: 22px;
+  height: 14px;
+  image-rendering: pixelated;
+  animation: cat-loaf-sit 55s ease-in-out infinite;
+}
+
+.horizon-cat .cat-body {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  width: 12px;
+  height: 7px;
+  background: var(--text, #18181b);
+  border-radius: 2px 3px 1px 1px;
+}
+
+.horizon-cat .cat-head {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  width: 8px;
+  height: 7px;
+  background: var(--text, #18181b);
+  border-radius: 2px 3px 2px 2px;
+}
+
+.horizon-cat .cat-ear {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 3px;
+  background: var(--text, #18181b);
+}
+.horizon-cat .ear-l { left: 1px; }
+.horizon-cat .ear-r { right: 1px; }
+
+.horizon-cat .cat-eye {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  width: 2px;
+  height: 1.5px;
+  background: #22c55e;
+  box-shadow: 0 0 2px rgba(34, 197, 94, 0.6);
+}
+
+.horizon-cat .cat-leg {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 4px;
+  background: var(--text, #18181b);
+}
+.horizon-cat .leg-back {
+  left: 5px;
+  animation: cat-leg-back-stride 0.36s steps(2, start) infinite;
+}
+.horizon-cat .leg-front {
+  right: 3px;
+  animation: cat-leg-front-stride 0.36s steps(2, start) infinite;
+}
+
+.horizon-cat .cat-tail {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 2px;
+  height: 6px;
+  background: var(--text, #18181b);
+  border-radius: 1px;
+  transform-origin: bottom center;
+  animation: cat-tail-trot 0.6s ease-in-out infinite alternate;
+}
+
+/* Floating Pixel Heart */
+.horizon-cat .cat-heart {
+  position: absolute;
+  top: -12px;
+  right: -2px;
+  font-size: 11px;
+  line-height: 1;
+  color: #ef4444;
+  text-shadow: 0 0 3px rgba(239, 68, 68, 0.4);
+  opacity: 0;
+  transform: translateY(4px) scale(0.6);
+  animation: cat-heart-float 55s ease-out infinite;
+}
+
+/* Keyframes */
+@keyframes celestial-horizon-cycle {
+  0% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  2% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  33% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  34.5% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  35%, 100% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+
+@keyframes star-pulse {
+  0% { opacity: 0.4; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes butterfly-flutter {
+  0% { transform: scaleX(1) rotate(-8deg); }
+  100% { transform: scaleX(0.18) rotate(8deg); }
+}
+
+@keyframes butterfly-flight {
+  0% {
+    left: -25px;
+    bottom: 10px;
+    opacity: 0;
+  }
+  1.5% {
+    left: 20px;
+    bottom: 14px;
+    opacity: 1;
+  }
+  5% {
+    left: 140px;
+    bottom: 18px;
+  }
+  7% {
+    left: 235px;
+    bottom: 6px; /* Dips low teasing cat */
+  }
+  8.5% {
+    left: 270px;
+    bottom: 24px; /* Cat pounces! Butterfly darts up high! */
+    transform: scale(1.15);
+  }
+  11% {
+    left: 350px;
+    bottom: 12px;
+    transform: scale(1);
+  }
+  15% {
+    left: 540px;
+    bottom: 18px;
+  }
+  19% {
+    left: 740px;
+    bottom: 10px;
+  }
+  23% {
+    left: 940px;
+    bottom: 16px;
+  }
+  25.5% {
+    left: calc(100% - 46px);
+    bottom: 18px;
+    opacity: 1;
+  }
+  26%, 32% {
+    left: calc(100% - 46px);
+    bottom: 18px;
+    opacity: 1;
+  }
+  33.5% {
+    left: calc(100% - 35px);
+    bottom: 35px;
+    opacity: 0;
+  }
+  34%, 100% {
+    left: -25px;
+    opacity: 0;
+  }
+}
+
+/* Stride Bob: Real feline stepping cadence per footstep */
+@keyframes cat-stride-bob {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+/* Cat Stroll & Playful Pounce ("Nhảy vờn") */
+@keyframes cat-horizon-stroll {
+  0% {
+    left: -35px;
+    transform: translateY(0);
+    opacity: 0;
+  }
+  2% {
+    left: -5px;
+    opacity: 1;
+  }
+  5.5% {
+    left: 120px;
+    transform: translateY(0);
+  }
+  6.8% {
+    left: 180px;
+    transform: translateY(2px); /* Crouches to stalk butterfly */
+  }
+  7.6% {
+    left: 190px;
+    transform: translateY(3px); /* Wiggles preparing to pounce */
+  }
+  8.4% {
+    left: 235px;
+    transform: translateY(-11px) rotate(-14deg); /* POUNCE! Springs high into the air */
+  }
+  9.2% {
+    left: 260px;
+    transform: translateY(0) rotate(0); /* Lands gracefully */
+  }
+  10.5% {
+    left: 285px;
+    transform: translateY(0);
+  }
+  14.5% {
+    left: 480px;
+    transform: translateY(0);
+  }
+  18.5% {
+    left: 680px;
+    transform: translateY(0);
+  }
+  22.5% {
+    left: 880px;
+    transform: translateY(0);
+  }
+  25.5% {
+    left: calc(100% - 82px);
+    transform: translateY(0);
+  }
+  26% {
+    left: calc(100% - 78px);
+    transform: translateY(-5px); /* Joyful arrival hop */
+  }
+  26.5% {
+    left: calc(100% - 76px);
+    transform: translateY(0);
+  }
+  27%, 33% {
+    left: calc(100% - 76px);
+    transform: translateY(0);
+    opacity: 1;
+  }
+  34.5% {
+    left: calc(100% - 76px);
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  35%, 100% {
+    left: -35px;
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes cat-loaf-sit {
+  0%, 6.5% {
+    transform: scaleY(1) translateY(0);
+  }
+  6.8%, 7.6% {
+    transform: scaleY(0.75) translateY(2px); /* Crouch stalk */
+  }
+  8.4% {
+    transform: scaleY(1) rotate(-8deg); /* Spring */
+  }
+  9.2%, 26.5% {
+    transform: scaleY(1) translateY(0);
+  }
+  27%, 33% {
+    transform: scaleY(0.86) translateY(1px); /* Loaf sitting in front of Sun/Moon */
+  }
+  34%, 100% {
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+@keyframes cat-leg-back-stride {
+  0% { transform: translateY(0) rotate(16deg); }
+  50% { transform: translateY(-1px) rotate(-16deg); }
+  100% { transform: translateY(0) rotate(16deg); }
+}
+
+@keyframes cat-leg-front-stride {
+  0% { transform: translateY(-1px) rotate(-16deg); }
+  50% { transform: translateY(0) rotate(16deg); }
+  100% { transform: translateY(-1px) rotate(-16deg); }
+}
+
+@keyframes cat-tail-trot {
+  0% { transform: rotate(10deg); }
+  100% { transform: rotate(-22deg); }
+}
+
+@keyframes cat-heart-float {
+  0%, 27% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.6);
+  }
+  28.2% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+  30.5% {
+    opacity: 0.95;
+    transform: translateY(-10px) scale(1);
+  }
+  32.5% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.85);
+  }
+  32.6%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .mission-horizon-track {
     display: none;
   }
 }
